@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T02:49:12.889Z",
+  "last_updated": "2026-12-31T03:11:39.764Z",
   "directives": [
     {
       "id": "CD-001",
@@ -208904,6 +208904,50 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-M0O8",
+      "directive_title": "getDataAccess drops MatchedInstanceArn from the S3 Control response",
+      "source_repo": "aws-amplify/amplify-js",
+      "source_commit": "182c4c59",
+      "staged_file": "11_INBOX/candidate-directives/CD-M0O8-getdataaccess-drops-matchedinstancearn-from-the-s3-control-response.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-M20P",
+      "directive_title": "bump github.com/bits-and-blooms/bitset from 1.30.0 to 1.30.3",
+      "source_repo": "dragonflyoss/dragonfly",
+      "source_commit": "530b8d90",
+      "staged_file": "11_INBOX/candidate-directives/CD-M20P-bump-github-com-bits-and-blooms-bitset-from-1-30-0-to-1-30-3.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-M9DS",
+      "directive_title": "storage): getDataAccess drops MatchedInstanceArn from the S3 Control response",
+      "source_repo": "aws-amplify-amplify-js-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M9DS-storage-getdataaccess-drops-matchedinstancearn-from-the-s3-control-response.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-MBXV",
+      "directive_title": "deps): bump github.com/bits-and-blooms/bitset from 1.30.0 to 1.30.3",
+      "source_repo": "dragonflyoss-dragonfly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MBXV-deps-bump-github-com-bits-and-blooms-bitset-from-1-30-0-to-1-30-3.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "I"
     }
   ]
 }

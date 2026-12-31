@@ -4,24 +4,24 @@
 {
   "source_repository": "aws-amplify/amplify-js",
   "source_url": "https://github.com/aws-amplify/amplify-js",
-  "source_version": "7356a57f",
+  "source_version": "182c4c59",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T21:44:30.701Z",
+  "timestamp": "2026-12-31T03:11:25.160Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aws-amplify-amplify-js",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js) (Revision: `7356a57f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T21:44:30.701Z`  
+> **Provenance**: Harvested from [aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js) (Revision: `182c4c59`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T03:11:25.160Z`  
 > **Learning ID**: `learn-github-aws-amplify-amplify-js`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aws-amplify/amplify-js:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T21:44:28.291Z  
+> **Harvest Timestamp**: 2026-12-31T03:11:22.686Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A declarative JavaScript library for application development using cloud services.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9555 stars
+- **Stars / Engagement**: 9551 stars
 
 ---
 
@@ -460,11 +460,14 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15026** (2026-11-26): **GraphQL subscriptions: after a retry that follows a connection ack timeout, the state stays ConnectedPendingDisconnect**
-  *Symptoms*: ### Before opening, please confirm:  - [x] I have searched for duplicate or closed issues.  ### Category  GraphQL API (subscriptions)  ### Describe the bug  When the `connection_ack` of the real-time WebSocket does not come within `CONNECTION_INIT_TIMEOUT` (15 s), `_initiateHandshake` records `CONNECTION_CHANGE.CONNECTION_FAILED`. In `ConnectionStateMonitor`, that change sets `intendedConnectionState: 'disconnected'`.  `jitteredExponentialRetry` then calls `_establishConnection` again. The retry does not record `OPENING_CONNECTION`, which happens only once, in `_startSubscriptionWithAWSAppSyncRealTime`. When the retry socket gets its ack and the subscription starts, `CONNECTION_ESTABLISHED` sets `connectionState: 'connected'`, but the intended state stays `disconnected`.  So the Hub reports `ConnectedPendingDisconnect` for a subscription that works, and it never reports `Connected`. An app that waits for `Connected` (to refetch data after a reconnect, for example) never sees it.  Observed states: `Disconnected -> Connecting -> Disconnected -> ConnectedPendingDisconnect`  ### Expected behavior  After the retry socket is connected and the subscription starts, the state is `Connected`.  ### Reproduction steps  Run the script below with Node.js 24 (`node repro.ts`, aws-amplify 6.22.2). It uses a fake `WebSocket` and the real timers, and runs about 21 s. The first socket never gets an ack. The retry socket gets `connection_ack` and `start_ack`.  Output:  ``` states: Disconnected -
+- **Issue #15060** (2026-12-28): **Remove deprecated @types/uuid dependency from @aws-amplify/core**
+  *Symptoms*: ### Before opening, please confirm:   - [x] I have [searched for duplicate or closed issues](https://github.com/aws-amplify/amplify-js/issues?q=is%3Aissue+) and [discussions](https://github.com/aws-amplify/amplify-js/discussions). - [x] I have read the guide for [submitting bug reports](https://github.com/aws-amplify/amplify-js/blob/main/CONTRIBUTING.md#bug-reports). - [x] I have done my best to include a minimal, self-contained set of instructions for consistently reproducing the issue.  ### JavaScript Framework  React  ### Amplify APIs  Storage  ### Amplify Version  v6  ### Amplify Categories  storage  ### Backend  None  ### Environment information  <details>  ``` # Put output below this line    ```  </details>   ### Describe the bug  The @aws-amplify/core package(6.19.3) currently declares the following dependencies: "@type/uuid": "^9.0.0"' "uuid": "^11.1.1"  @type/uuid is deprecated (https://www.npmjs.com/package/@types/uuid)https://www.npmjs.com/package/@types/uuid)  Since uuid v11 provides its own TypeScript definitions, the separate @types/uuid dependency appears to be redundant.  IMPACT  Enterprise environments that restrict deprecated dependencies are unable to install aws-amplify and associated packages, including @aws-amplify/ui-react-storage.  The installation fails with: ENOVERSIONS No versions available for @types/uuid  REQUESTED RESOLUTION  Evaluate removing @types/uuid from the @aws-amplify/core dependency list and relying on the TypeScript definitions provide
 
-- **Issue #15025** (2026-11-30): **GraphQL subscriptions: a socket whose connection ack timed out is never closed, and its later close stops the keep-alive check of the new socket**
-  *Symptoms*: ### Before opening, please confirm:  - [x] I have searched for duplicate or closed issues.  ### Category  GraphQL API (subscriptions)  ### Describe the bug  When the `connection_ack` of a real-time WebSocket does not arrive within `CONNECTION_INIT_TIMEOUT` (15 s), `_initiateHandshake` rejects and `_establishRetryableConnection` opens a new socket. Nothing closes the first socket, and it keeps its handshake handlers. The two handlers act on the provider, not on their own socket:  1. The first socket stays open for as long as the server or the network keeps it. 2. When the first socket closes later, its `onclose` calls `this._closeSocket()`. This clears `keepAliveHeartbeatIntervalId`, which now belongs to the new, working socket. It also records `CLOSED`, so the Hub reports `Disconnected` while the new socket still delivers data. 3. After that, the keep-alive check does not run for the new socket. If the new socket goes silent (a half-open connection), the provider never detects it, and the subscriptions hang with no error.  A late `connection_ack` on the first socket has a similar effect: `_registerWebsocketHandlers` starts a second interval and loses the id of the first one.  This is likely on a slow mobile network: the ack is late, and the close event of the old socket comes minutes later, when the TCP connection times out.  ### Expected behavior  The socket whose handshake timed out is closed, and its handlers have no effect on the socket that replaced it. The keep-alive ch
+- **Issue #15056** (2026-12-15): **api-graphql, pubsub: ReconnectionMonitor leaks timers when halted synchronously during reconnect or when close() is called**
+  *Symptoms*: ### Describe the bug  In both \packages/api-graphql/src/utils/ReconnectionMonitor.ts\ and \packages/pubsub/src/utils/ReconnectionMonitor.ts\:  1. Inside \ecord(ReconnectEvent.START_RECONNECT)\, \	his._triggerReconnect()\ runs before \	his.reconnectIntervalId = setInterval(...)\:    \\\	s    this.reconnectSetTimeoutId = setTimeout(() => {    	// Reconnect now    	this._triggerReconnect();    	// Retry reconnect every periodically until it works    	this.reconnectIntervalId = setInterval(() => {    		this._triggerReconnect();    	}, RECONNECT_INTERVAL);    }, RECONNECT_DELAY);    \\\    If an observer synchronously triggers \ecord(ReconnectEvent.HALT_RECONNECT)\ during \_triggerReconnect()\, \	his.reconnectIntervalId\ is still \undefined\, so \HALT_RECONNECT\ clears nothing and \setInterval\ starts immediately afterward and keeps firing. Also \	his.reconnectSetTimeoutId\ is never reset to \undefined\ when the timeout fires.  2. \close()\ completes all \econnectObservers\ without halting pending reconnect timers (\	his.record(ReconnectEvent.HALT_RECONNECT)\), leaving \econnectSetTimeoutId\ or \econnectIntervalId\ active if \close()\ is called while reconnecting.  ### Expected behavior  - \econnectSetTimeoutId\ should be cleared and \econnectIntervalId\ should be assigned before \_triggerReconnect()\ so a synchronous \HALT_RECONNECT\ clears it. - \close()\ should halt any pending reconnect timers before completing observers.  ### Environment  - Packages: \@aws-amplify/api-
+  **Post-Mortem & Fix Analysis**:
+  > Hi @AP24110011695, thank you for the report.  I checked `main`: in both copies of `ReconnectionMonitor`, the reconnect interval is assigned after the first `_triggerReconnect()` call, and `close()` completes the observers without clearing the pending timers. I have marked this as a bug.  #15057 is linked to this issue. The next step is CI and review on that pull request, and feedback will come there.  One question that will help us set the priority: did you see this in an application, for example a timer that kept firing after a subscription closed, or did you find it by reading the code? 
+  > Hi @xyos, I found this by reading the code in \packages/api-graphql\ and \packages/pubsub\ and reproduced both cases with unit tests (fake timers), rather than observing it in a live application.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -481,332 +484,159 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7356a57f` (2026-12-10)
-**Commit Message**: chore(deps): remediate open Dependabot alerts (#369) (#15039)
+### Incident Patch 1: `cafdbdc2` (2026-12-28)
+**Commit Message**: fix(storage): getDataAccess drops MatchedInstanceArn from the S3 Control response (#15068)
 
-**File**: `package.json` (modified, +5/-4)
+Co-authored-by: Daz <[REDACTED_EMAIL]>
+
+**File**: `.changeset/tidy-pandas-report.md` (added, +5/-0)
 ```diff
-@@ -104,7 +104,7 @@
- 		"eslint-plugin-promise": "^7.1.0",
- 		"eslint-plugin-unused-imports": "^4.1.4",
- 		"expect": "^29.7.0",
--		"glob": "^14.0.2",
-+		"glob": "^14.0.9",
- 		"husky": "^9.0.11",
- 		"jest": "^29.7.0",
- 		"jest-environment-jsdom": "^29.7.0",
-@@ -145,9 +145,10 @@
- 		"**/next/sharp": "^0.35.0",
- 		"fast-uri": "^3.1.6",
- 		"@humanfs/node": "^0.16.8",
--		"**/babel-plugin-module-resolver/glob": "^14.0.2",
--		"**/@typescript-eslint/typescript-estree/minimatch": "^11.0.4",
--		"**/type-coverage-core/minimatch": "^11.0.4",
-+		"**/babel-plugin-module-resolver/glob": "^14.0.9",
-+		"terser": "^5.51.4",
-+		"**/@typescript-eslint/typescript-estree/minimatch": "^11.0.12",
-+		"**/type-coverage-core/minimatch": "^11.0.12",
- 		"**/typedoc/minimatch": "6.2.3"
- 	},
- 	"packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+@@ -0,0 +1,5 @@
++---
++'@aws-amplify/storage': patch
++---
++
++fix(storage): getDataAccess drops MatchedInstanceArn from the S3 Control response
 ```
 
-**File**: `yarn.lock` (modified, +20/-29)
+**File**: `packages/storage/__tests__/providers/s3/utils/client/S3/cases/getDataAccess.ts` (modified, +52/-0)
 ```diff
-@@ -2962,10 +2962,10 @@
-     chardet "^2.1.1"
-     iconv-lite "^0.7.0"
+@@ -17,6 +17,8 @@ const MOCK_SESSION_TOKEN = 'sessionToken';
+ const MOCK_EXPIRATION = '2013-09-17T18:07:53.000Z';
+ const MOCK_EXPIRATION_DATE = new Date(MOCK_EXPIRATION);
+ const MOCK_GRANT_TARGET = 'matchedGrantTarget';
++const MOCK_MATCHED_INSTANCE_ARN =
++	'arn:aws:s3:us-east-1:111122223333:access-grants/default';
  
--"@isaacs/nonrecursive-glob-match@^1.0.3":
--  version "1.0.3"
--  resolved "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz#7f6724fd8a6ca315d6bb7f63f0e4d079060da246"
--  integrity sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==
-+"@isaacs/nonrecursive-glob-match@^1.1.0":
-+  version "1.1.0"
-+  resolved "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz#b1d69b8938aab4c292f7fde628c47dc1dbd737ef"
-+  integrity sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==
+ // API Reference: https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetDataAccess.html
+ const getDataAccessHappyCase: ApiFunctionalTestCase<typeof getDataAccess> = [
+@@ -199,10 +201,60 @@ const getDataAccessWithInstanceScope: ApiFunctionalTestCase<
+ 	}) as any,
+ ];
  
- "@isaacs/ttlcache@^1.4.1":
-   version "1.4.1"
-@@ -5619,7 +5619,7 @@ acorn-walk@^8.0.2:
-   dependencies:
-     acorn "^8.11.0"
++// Asserts MatchedInstanceArn is deserialized from the response body.
++const getDataAccessDeserializesMatchedInstanceArn: ApiFunctionalTestCase<
++	typeof getDataAccess
++> = [
++	'happy case',
++	'getDataAccess deserializes MatchedInstanceArn',
++	getDataAccess,
++	defaultConfig,
++	{
++		AccountId: MOCK_ACCOUNT_ID,
++		Target: 's3://my-bucket/path/to/object.md',
++		Permission: 'READWRITE',
++		InstanceScope: 'ALL',
++	},
++	expect.objectContaining({
++		method: 'GET',
++	}),
++	{
++		status: 200,
++		headers: {
++			...DEFAULT_RESPONSE_HEADERS,
++		},
++		body: `
++		<?xml version="1.0" encoding="UTF-8"?>
++		<GetDataAccessResult>
++			<Credentials>
++				<AccessKeyId>${MOCK_ACCESS_ID}</AccessKeyId>
++				<SecretAccessKey>${MOCK_SECRET_ACCESS_KEY}</SecretAccessKey>
++				<SessionToken>${MOCK_SESSION_TOKEN}</SessionToken>
++				<Expiration>${MOCK_EXPIRATION}</Expiration>
++			</Credentials>
++			<MatchedGrantTarget>${MOCK_GRANT_TARGET}</MatchedGrantTarget>
++			<MatchedInstanceArn>${MOCK_MATCHED_INSTANCE_ARN}</MatchedInstanceArn>
++		</GetDataAccessResult>
++	`,
++	},
++	{
++		$metadata: expect.objectContaining(expectedMetadata),
++		Credentials: {
++			AccessKeyId: MOCK_ACCESS_ID,
++			SecretAccessKey: MOCK_SECRET_ACCESS_KEY,
++			SessionToken: MOCK_SESSION_TOKEN,
++			Expiration: MOCK_EXPIRATION_DATE,
++		},
++		MatchedGrantTarget: MOCK_GRANT_TARGET,
++		MatchedInstanceArn: MOCK_MATCHED_INSTANCE_ARN,
++	},
++];
++
+ export default [
+ 	getDataAccessHappyCase,
+ 	getDataAccessHappyCaseCustomEndpoint,
+ 	getDataAccessErrorCase,
+ 	getDataAccessErrorCaseInvalidCustomEndpoint,
+ 	getDataAccessWithInstanceScope,
++	getDataAccessDeserializesMatchedInstanceArn,
+ ];
+```
+
+**File**: `packages/storage/src/providers/s3/utils/client/s3control/getDataAccess.ts` (modified, +1/-0)
+```diff
+@@ -71,6 +71,7 @@ const getDataAccessDeserializer = async (
+ 		const contents = map(parsed, {
+ 			Credentials: ['Credentials', deserializeCredentials],
+ 			MatchedGrantTarget: 'MatchedGrantTarget',
++			MatchedInstanceArn: 'MatchedInstanceArn',
+ 		});
  
--acorn@^8.1.0, acorn@^8.11.0, acorn@^8.14.0, acorn@^8.15.0, acorn@^8.8.1:
-+acorn@^8.1.0, acorn@^8.11.0, acorn@^8.15.0, acorn@^8.8.1:
-   version "8.15.0"
-   resolved "https://registry.yarnpkg.com/acorn/-/acorn-8.15.0.tgz#a360898bc415edaac46c8241f6383975b930b816"
-   integrity sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg==
-@@ -8082,21 +8082,12 @@ glob-to-regexp@^0.4.1:
-   resolved "https://registry.yarnpkg.com/glob-to-regexp/-/glob-to-regexp-0.4.1.tgz#c75297087c851b9a578bd217dd59a92f59fe546e"
-   integrity sha512-lkX1HJXwyMcprw/5YUZc2s7DrpAiHB21/V+E1rHUrVNokkvB6bqMzT0VfV6/86ZNabt1k14YOIaT7nDvOX3Iiw==
- 
--glob@^14.0.2, glob@^9.3.3:
--  version "14.0.2"
--  resolved "https://registry.yarnpkg.com/glob/-/glob-14.0.2.tgz#17a9838fb6502b6a32d2125fe55bff6a0960e2b7"
--  integrity sha512-vfMgTR2djMHPUchsJMLpZlYQvtjVL+mHpEr5wPpoCbQs2vr/FBNK+3Gnl9Ara1DSs4Aeg4eG9HiADb5/rkY/ZA==
-+glob@^14.0.3, glob@^14.0.9, glob@^9.3.3:
-+  version "14.0.9"
-+  resolved "https://registry.yarnpkg.com/glob/-/glob-14.0.9.tgz#be87ef7a3dbf685daa142223d1df18bfb8587566"
-+  integrity sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==
-   dependencies:
--    minimatch "^11.0.0"
--    minipass "^7.1.3"
--    path-scurry "^3.0.0"
--
--glob@^14.0.3:
--  version "14.0.3"
--  resolved "https://registry.yarnpkg.com/glob/-/glob-14.0.3.tgz#71e124649b3e28fdb09bdb07ef478b10c68fd6e1"
--  integrity sha512-A1vjIwC3qpdCso45Iw127gnp7sPhqgY8lUQhDrArIs+GbmfaaVPFuoyy7WyLT9EPZCRZ7j7aLdwUhQmHWesEow==
--  dependencies:
--    minimatch "^11.0.2"
-+    minimatch "^11.0.8"
-     minipass "^7.1.3"
-     path-scurry "^3.0.0"
- 
-@@ -10202,12 +10193,12 @@ mimic-response@^3.1.0:
-   resolved "https://registry.yarnpkg.com/mimic-response/-/mimic-response-3.1.0.tgz#2d1d59af9c1b129815accc2c46a022a5ce1fa3c9"
-   integrity sha512-z0yWI+4FDrrweS8Zmt4Ej5HdJmky15+L2e6Wgn3+iK5fWzb6T3fhNFq2+MeTRb064c6Wr4N/wv0DzQTjNzHNGQ==
- 
--minimatch@*, "minimatch@6 || 7 || 8 || 9 || 10", minimatch@^10.2.2, minimatch@^11.0.0, minimatch@^11.0.2, minimatch@^11.0.4, minimatch@^9.0.4:
--  version "11.0.4"
--  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.4.tgz#3ed156790c2754647ee94dab305a3f93cd16481e"
--  integrity sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==
-+minimatch@*, "minimatch@6 || 7 || 8 || 9 || 10", minimatch@^10.2.2, minimatch@^11.0.12, minimatch@^11.0.8, minimatch@^9.0.4:
-+  version "11.0.12"
-+  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.12.tgz#39457022d518aa122861b4506288d7b26ea63eaa"
-+  integrity sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==
-   dependencies:
--    "@isaacs/nonrecursive-glob-match" "^1.0.3"
-+    "@isaacs/nonrecursive-glob-match" "^1.1.0"
-     brace-expansion "^5.0.12"
- 
- minimatch@6.2.3, minimatch@^9.0.5:
-@@ -12231,13 +12222,13 @@ terser-webpack-plugin@^5.3.17:
-     schema-utils "^4.3.0"
-     terser "^5.31.1"
- 
--terser@^5.15.0, terser@^5.31.1:
--  version "5.43.1"
--  resolved "https://registry.yarnpkg.com/terser/-/terser-5.43.1.tgz#88387f4f9794ff1a29e7ad61fb2932e25b4fdb6d"
--  integrity sha512-+6erLbBm0+LROX2sPXlUYx/ux5PyE9K/a92Wrt6oA+WDAoFTdpHE5tCYCI5PNzq2y8df4rA+QgHLJuR4jNymsg==
-+terser@^5.15.0, terser@^5.31.1, terser@^5.51.4:
-+  version "5.51.4"
-+  resolved "https://registry.yarnpkg.com/terser/-/terser-5.51.4.tgz#b3874fdb414054ec2cb54522fef78c6773a0fc85"
-+  integrity sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==
-   dependencies:
-     "@jridgewell/source-map" "^0.3.3"
--    acorn "^8.14.0"
-+    acorn "^8.15.0"
-     commander "^2.20.0"
-     source-map-support "~0.5.20"
- 
+ 		return {
 ```
 
 ---
 
-### Incident Patch 2: `1dbd6661` (2026-12-10)
-**Commit Message**: chore(ci): use aws-amplify-ops-app token instead of PATs (#15052)
+### Incident Patch 2: `3df2e85f` (2026-12-28)
+**Commit Message**: chore(core): remove deprecated @types/uuid dependency (#15064)
 
-* chore(ci): use aws-amplify-ops-app token instead of PATs
+Co-authored-by: kidfjury-del <[REDACTED_EMAIL]>
 
-* chore(ci): use the default token in the publish jobs
-
-* chore(ci): use client-id input for create-github-app-token
-
-**File**: `.github/actions/setup-samples-staging/action.yml` (modified, +15/-3)
+**File**: `.changeset/core-remove-types-uuid.md` (added, +5/-0)
 ```diff
-@@ -2,8 +2,11 @@ name: Setup Amplify Integration Test Package
- description: Checks out "amplify-js-samples-staging" and builds the package with caching
- 
- inputs:
--  GH_TOKEN_STAGING_READ:
--    description: The token that grants read access to the sample staging repo
-+  CLIENT_ID:
-+    description: The client ID of the aws-amplify-ops-app GitHub App
-+    required: true
-+  APP_PRIVATE_KEY:
-+    description: The private key of the aws-amplify-ops-app GitHub App
-     required: true
- 
- runs:
-@@ -19,12 +22,21 @@ runs:
-           /home/runner/.cache/Cypress
-       env:
-         SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
-+    - name: Generate ops app token
-+      id: app-token
-+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-+      with:
-+        client-id: ${{ inputs.CLIENT_ID }}
-+        private-key: ${{ inputs.APP_PRIVATE_KEY }}
-+        repositories: amplify-js-samples-staging
-+        permission-contents: read
+@@ -0,0 +1,5 @@
++---
++'@aws-amplify/core': patch
++---
 +
-     - name: Checkout staging repo
-       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-       with:
-         repository: ${{ github.repository_owner }}/amplify-js-samples-staging
-         path: amplify-js-samples-staging
--        token: ${{ inputs.GH_TOKEN_STAGING_READ }}
-+        token: ${{ steps.app-token.outputs.token }}
++chore(core): remove the deprecated @types/uuid dependency, uuid ships its own types
+```
+
+**File**: `packages/core/package.json` (modified, +0/-1)
+```diff
+@@ -54,7 +54,6 @@
+ 		"@aws-crypto/sha256-js": "5.2.0",
+ 		"@aws-sdk/types": "^3.973.6",
+ 		"@smithy/util-hex-encoding": "2.0.0",
+-		"@types/uuid": "^9.0.0",
+ 		"js-cookie": "^3.0.7",
+ 		"rxjs": "^7.8.1",
+ 		"tslib": "^2.5.0",
+```
+
+**File**: `yarn.lock` (modified, +0/-5)
+```diff
+@@ -5098,11 +5098,6 @@
+   resolved "https://registry.yarnpkg.com/@types/uuid-validate/-/uuid-validate-0.0.1.tgz#b4eedecbd9db25851490d65a58f13feaa89dd509"
+   integrity sha512-RbX9q0U00SLoV+l7loYX0Wrtv4QTClBC0QcdNts6x2b5G1HJN8NI9YlS1HNA6THrI9EH3OXSgya6eMQIlDjKFA==
  
-     # We test on the staging branch that corresponds to the amplify-js branch
-     #   when it exists and test on the default branch `main` otherwise
-```
-
-**File**: `.github/workflows/callable-canary-e2e-tests.yml` (modified, +2/-1)
-```diff
-@@ -77,7 +77,8 @@ jobs:
-       - name: Setup samples staging repository
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
-       - name: Modify package.json to run against aws-amplify latest
-         env:
-           E2E_FRAMEWORK: ${{ inputs.framework }}
-```
-
-**File**: `.github/workflows/callable-canary-sampleapp-tests.yml` (modified, +2/-1)
-```diff
-@@ -28,7 +28,8 @@ jobs:
-       - name: Setup samples staging repository
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
-       - name: Setup node and build the repository
-         uses: ./amplify-js/.github/actions/node-and-build
- 
-```
-
-**File**: `.github/workflows/callable-docs-update.yml` (modified, +12/-4)
-```diff
-@@ -3,7 +3,7 @@ name: Build the API References and open a docs PR
- on:
-   workflow_call:
-     secrets:
--      GH_TOKEN_AMPLIFY_JS_WRITE:
-+      AWS_AMPLIFY_OPS_APP_PRIVATE_KEY:
-         required: true
- 
- jobs:
-@@ -23,6 +23,14 @@ jobs:
-     runs-on: ubuntu-latest
-     needs: docs-update-prep
-     steps:
-+      - name: Generate ops app token
-+        id: app-token
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-+        with:
-+          client-id: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          private-key: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
-+          repositories: docs
-+
-       - name: Checkout repository
-         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-         with:
-@@ -34,7 +42,7 @@ jobs:
-         with:
-           repository: ${{ github.repository_owner }}/docs
-           path: docs
--          token: ${{ secrets.GH_TOKEN_AMPLIFY_JS_WRITE }}
-+          token: ${{ steps.app-token.outputs.token }}
- 
-       - name: Setup node and build the repository
-         uses: ./amplify-js/.github/actions/node-and-build
-@@ -56,7 +64,7 @@ jobs:
-         working-directory: ./docs
-         env:
-           TEMP_BRANCH_NAME: ${{ needs.docs-update-prep.outputs.branch_name }}
--          GITHUB_TOKEN: ${{ secrets.GH_TOKEN_AMPLIFY_JS_WRITE }}
-+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-         run: |
-           # First sync pre-prod/main with main using the "theirs" strategy to resolve conflicts
-           git fetch origin main pre-prod/main
-@@ -85,7 +93,7 @@ jobs:
-         working-directory: ./docs
-         env:
-           TEMP_BRANCH_NAME: ${{ needs.docs-update-prep.outputs.branch_name }}
--          GITHUB_TOKEN: ${{ secrets.GH_TOKEN_AMPLIFY_JS_WRITE }}
-+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-         run: |
-           git push origin $TEMP_BRANCH_NAME
-           
-```
-
-**File**: `.github/workflows/callable-e2e-test-detox.yml` (modified, +2/-1)
-```diff
-@@ -115,7 +115,8 @@ jobs:
-       - name: Setup samples staging repository
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
-       - name: Load Verdaccio with AmplifyJs
-         uses: ./amplify-js/.github/actions/load-verdaccio-with-amplify-js
-         env:
-```
-
-**File**: `.github/workflows/callable-e2e-test-headless.yml` (modified, +2/-1)
-```diff
-@@ -37,7 +37,8 @@ jobs:
-       - name: Setup samples staging repository
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
- 
-       - name: Change directory into build and run link
-         run: |
-```
-
-**File**: `.github/workflows/callable-e2e-test.yml` (modified, +2/-1)
-```diff
-@@ -73,7 +73,8 @@ jobs:
-       - name: Setup samples staging repository
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
-       - name: Load Verdaccio with AmplifyJs
-         uses: ./amplify-js/.github/actions/load-verdaccio-with-amplify-js
-         env:
-```
-
-**File**: `.github/workflows/callable-prebuild-samples-staging.yml` (modified, +3/-2)
-```diff
-@@ -3,7 +3,7 @@ name: Prebuild AmplifyJsSamplesStaging
- on:
-   workflow_call:
-     secrets:
--      GH_TOKEN_STAGING_READ:
-+      AWS_AMPLIFY_OPS_APP_PRIVATE_KEY:
-         required: true
- jobs:
-   pre-staging:
-@@ -17,4 +17,5 @@ jobs:
-       - name: Setup samples staging
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
+-"@types/uuid@^9.0.0":
+-  version "9.0.8"
+-  resolved "https://registry.yarnpkg.com/@types/uuid/-/uuid-9.0.8.tgz#7545ba4fc3c003d6c756f651f3bf163d8f0f29ba"
+-  integrity sha512-jg+97EGIcY9AGHJJRaaPVgetKDsrTgbRjQ5Msgjh/DQKEFl0DtyRr/VCOyD1T2R1MNeWPK/u7JoGhlDZnKBAfA==
+-
+ "@types/webpack@^5.0.0":
+   version "5.28.5"
+   resolved "https://registry.yarnpkg.com/@types/webpack/-/webpack-5.28.5.tgz#0e9d9a15efa09bbda2cef41356ca4ac2031ea9a2"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15069** (2026-12-30): chore(deps): bump semver from 6.3.1 to 6.3.2 (@dependabot[bot])
+- **PR #15068** (2026-12-28): fix(storage): getDataAccess drops MatchedInstanceArn from the S3 Control response (@8dazo)
+- **PR #15064** (2026-12-28): chore(core): remove deprecated @types/uuid dependency (@kidfjury-del)
+- **PR #15057** (2026-12-15): fix(api-graphql,pubsub): clear ReconnectionMonitor timers when halted synchronously or closed (@AP24110011695)
+- **PR #15054** (2026-12-16): fix(auth): fetchDevices reads every ListDevices page (@belgac)
 - **PR #15052** (2026-12-10): chore(ci): use aws-amplify-ops-app token instead of PATs (@soberm)
-- **PR #15051** (closed): chore(ci): use aws-amplify-ops-app token instead of PATs (@soberm)
-- **PR #15043** (closed): chore(deps): bump terser from 5.43.1 to 5.51.4 (@dependabot[bot])
-- **PR #15042** (2026-12-09): chore(deps): bump ws from 6.2.4 to 6.2.7 (@dependabot[bot])
-- **PR #15039** (2026-12-10): chore(deps): remediate open Dependabot alerts (#369) (@bobbor)
-- **PR #15037** (2026-12-09): chore(deps): bump cross-spawn from 7.0.5 to 7.1.2 (@dependabot[bot])
 
 ---
 
@@ -826,38 +656,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): remediate open Dependabot alerts
+## X. storage): getDataAccess drops MatchedInstanceArn from the S3 Control response
 
 **RULE**:
-When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/tidy-pandas-report.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7356a57f`: deps): remediate open Dependabot alerts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cafdbdc2`: storage): getDataAccess drops MatchedInstanceArn from the S3 Control response. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/tidy-pandas-report.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-		"glob": "^14.0.9",
-		"**/babel-plugin-module-resolver/glob": "^14.0.9",
-		"terser": "^5.51.4",
-		"**/@typescript-eslint/typescript-estree/minimatch": "^11.0.12",
-		"**/type-coverage-core/minimatch": "^11.0.12",
+---
+'@aws-amplify/storage': patch
+---
+
+fix(storage): getDataAccess drops MatchedInstanceArn from the S3 Control response
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-		"glob": "^14.0.2",
-		"**/babel-plugin-module-resolver/glob": "^14.0.2",
-		"**/@typescript-eslint/typescript-estree/minimatch": "^11.0.4",
-		"**/type-coverage-core/minimatch": "^11.0.4",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7356a57f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cafdbdc2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

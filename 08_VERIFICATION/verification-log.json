@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-GFNN",
-    "timestamp": "2026-12-28T23:47:46.883Z",
-    "repository": "CrawlCove/xml-sitemap-validator",
-    "learningId": "learn-github-crawlcove-xml-sitemap-validator",
-    "contentHash": "9ae128705268c5091e3a8abd5a93853172daac35329515ef5837831f5471661d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-0QXG",
-    "timestamp": "2026-12-29T00:03:34.612Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "34d5f2405a1f8aeae70c2ef242c609699e427ed22d6b0a7f0712ef3c8d437785",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-0T3G",
-    "timestamp": "2026-12-29T00:03:37.420Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "7df54cf112f6b946dd997691ce44b016fcb18f4b7ecdfeca8719973f1e0addc4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-NA0Y",
-    "timestamp": "2026-12-29T00:21:05.794Z",
-    "repository": "o2sh/onefetch",
-    "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "608e1ea6e30bf3114f05fccc7018452481988019b707285df537922a4eaf1669",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-NEHG",
     "timestamp": "2026-12-29T00:21:11.572Z",
     "repository": "prof18/feed-flow",
@@ -7492,6 +7432,66 @@
     "contentHash": "2d9e07d5366b6ddc8cc39deb7b017566e7615b550ffc710034147ca83e881fd1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-LT19",
+    "timestamp": "2026-12-31T03:11:15.261Z",
+    "repository": "ricursiveAI/Ripple-65B-Preview",
+    "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
+    "contentHash": "1522c5a6c2aaadc69a09bb4c261c44fd08010ec562337f841d3e04c77a26334a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-M0C0",
+    "timestamp": "2026-12-31T03:11:24.720Z",
+    "repository": "aws-amplify/amplify-js",
+    "learningId": "learn-github-aws-amplify-amplify-js",
+    "contentHash": "70397425c895d1915dfc83d3b2fe732dc74d2936bba9225bdd0cb91de0e20282",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-M1NW",
+    "timestamp": "2026-12-31T03:11:26.444Z",
+    "repository": "dragonflyoss/dragonfly",
+    "learningId": "learn-github-dragonflyoss-dragonfly",
+    "contentHash": "57ccd1850bfbc00a98f25bc51de7dadbf0a241130a860751aefd650f0dea801a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-M478",
+    "timestamp": "2026-12-31T03:11:29.732Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "b4510b43965b4a2b17d92457b2643670088d3155cc7812700af2a1630ece16a6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

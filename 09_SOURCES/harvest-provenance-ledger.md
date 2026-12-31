@@ -23032,3 +23032,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotronlabs-re-use` | `https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-31T02:48:49.884Z |
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `97bb2885` | Multi-dimensional audit evidence | 2026-12-31T02:49:00.922Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `30ee721a` | Multi-dimensional audit evidence | 2026-12-31T02:49:03.448Z |
+| `learn-huggingface-ricursiveai-ripple-65b-preview` | `https://huggingface.co/ricursiveAI/Ripple-65B-Preview` | `hf-ricursi` | Multi-dimensional audit evidence | 2026-12-31T03:11:15.269Z |
+| `learn-github-aws-amplify-amplify-js` | `https://github.com/aws-amplify/amplify-js` | `182c4c59` | Multi-dimensional audit evidence | 2026-12-31T03:11:24.727Z |
+| `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `530b8d90` | Multi-dimensional audit evidence | 2026-12-31T03:11:26.452Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `4c7c2a8c` | Multi-dimensional audit evidence | 2026-12-31T03:11:29.739Z |

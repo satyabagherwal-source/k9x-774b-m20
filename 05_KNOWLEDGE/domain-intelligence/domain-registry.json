@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T02:49:13.241Z",
+  "last_updated": "2026-12-31T03:11:40.159Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -12602,8 +12602,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "992dd0526be525b6ee2d2e4d892b7e67692496f9a2c32e24068307594029438e",
-      "created_at": "2026-12-29T15:30:09.162Z"
+      "content_hash": "b2a148bc251fd70645e04b32128d6ad5f3effd18e018aebee70e8ad84faa8f2f",
+      "created_at": "2026-12-31T03:11:30.149Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -14839,8 +14839,8 @@
       "title": "Research & Knowledge Intelligence: ricursiveAI/Ripple-65B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ricursiveai-ripple-65b-preview-research-knowledge-intelligence-ricursiveai-ri.md",
       "repository": "ricursiveAI/Ripple-65B-Preview",
-      "content_hash": "9edc1c9bdfa19e3207a78717555a102aa856b40c90593e76d7914d46329dfed7",
-      "created_at": "2026-12-22T22:44:02.719Z"
+      "content_hash": "fe61f3a2c21a8b85559fa5657de4cb0050b4405de15b56d11aa503c25e2788d3",
+      "created_at": "2026-12-31T03:11:15.715Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -14917,8 +14917,8 @@
       "title": "Research & Knowledge Intelligence: hf-ricursiveai-ripple-65b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ricursiveai-ripple-65b-preview-learnings-research-knowledge-intelligence-hf-r.md",
       "repository": "hf-ricursiveai-ripple-65b-preview-learnings",
-      "content_hash": "6169f47e3b3f174a2f945b5258625c26471695c12292cf2ac27205782691b3a6",
-      "created_at": "2026-12-22T22:44:24.169Z"
+      "content_hash": "ffcecd729ffe7589726b7637dbeb031de78c0f41b96dfb4cc3d851a6525acb0b",
+      "created_at": "2026-12-31T03:11:34.046Z"
     },
     "DOM-H-E98BDD0E": {
       "record_id": "DOM-H-E98BDD0E",
@@ -32588,8 +32588,8 @@
       "title": "Content & Information Intelligence: dragonflyoss/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-content-information-intelligence-dragonflyoss-dragonfly-c.md",
       "repository": "dragonflyoss/dragonfly",
-      "content_hash": "6538f8245f6a7e78f41203df187d9dc64e4d9113749e6e3c26e2c3ecf9bacec8",
-      "created_at": "2026-12-22T21:25:12.789Z"
+      "content_hash": "454ed99318fdcc1cf25891682ad8cbb314dd6c08593a48c13b2aa9221d25bbaa",
+      "created_at": "2026-12-31T03:11:27.291Z"
     },
     "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-learnings-core-invariant",
@@ -32597,8 +32597,8 @@
       "title": "Content & Information Intelligence: dragonflyoss-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-learnings-content-information-intelligence-dragonflyoss-d.md",
       "repository": "dragonflyoss-dragonfly-learnings",
-      "content_hash": "e51e9552345177223dc8ff73cc80489b4a104f7c0c18b11e645316ccc24b9467",
-      "created_at": "2026-12-22T21:25:22.294Z"
+      "content_hash": "6b56ca5a6d7c394f9ad536f8b4c09586c527fb1f33d40137184cc0a09e7d6c1f",
+      "created_at": "2026-12-31T03:11:40.159Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-core-invariants",
@@ -49276,8 +49276,8 @@
       "title": "Architecture Intelligence: aws-amplify/amplify-js Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-architecture-intelligence-aws-amplify-amplify-js-core-inv.md",
       "repository": "aws-amplify/amplify-js",
-      "content_hash": "4d25ba865b575a3a14f28c840688706c8db8b53ac6a6a68066e22e4a4df99daf",
-      "created_at": "2026-12-11T21:44:31.076Z"
+      "content_hash": "2c17b1dd310ac8dd2c3860b4d399a7ce5659282cae9120f67ceaf8e55e7416ea",
+      "created_at": "2026-12-31T03:11:25.556Z"
     },
     "domain_intelligence-architecture-intelligence-aws-amplify-amplify-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aws-amplify-amplify-js-learnings-core-invariants",
@@ -49285,8 +49285,8 @@
       "title": "Architecture Intelligence: aws-amplify-amplify-js-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-learnings-architecture-intelligence-aws-amplify-amplify-j.md",
       "repository": "aws-amplify-amplify-js-learnings",
-      "content_hash": "c3ae2f1c0b27bf11d906ae7963d55f1456ab219915e85756e698829962edb6ca",
-      "created_at": "2026-12-11T21:44:51.175Z"
+      "content_hash": "7d62064a82862007e6d07bac4b6f67314fb0b713f009dfdf4c00c2a6c440a0f7",
+      "created_at": "2026-12-31T03:11:36.832Z"
     },
     "DOM-D-A715B2E4": {
       "record_id": "DOM-D-A715B2E4",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T22:54:52.755Z",
+  "timestamp": "2026-12-31T03:11:36.244Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-amplify-amplify-js-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-amplify-amplify-js-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T22:54:52.755Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T03:11:36.244Z`  
 > **Learning ID**: `LEARN-EVO-aws-amplify-amplify-js-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source**: github ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
-> **Source Version**: `d1d038ea`  
+> **Source Version**: `182c4c59`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T22:54:39.785Z  
+> **Timestamp**: 2026-12-31T03:11:22.690Z  
 > **Learning ID**: `learn-github-aws-amplify-amplify-js`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T22:54:39.779Z  
+> **Harvest Timestamp**: 2026-12-31T03:11:22.686Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A declarative JavaScript library for application development using cloud services.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9554 stars
+- **Stars / Engagement**: 9551 stars
 
 ---
 
@@ -471,14 +471,14 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #15060** (2026-12-28): **Remove deprecated @types/uuid dependency from @aws-amplify/core**
+  *Symptoms*: ### Before opening, please confirm:   - [x] I have [searched for duplicate or closed issues](https://github.com/aws-amplify/amplify-js/issues?q=is%3Aissue+) and [discussions](https://github.com/aws-amplify/amplify-js/discussions). - [x] I have read the guide for [submitting bug reports](https://github.com/aws-amplify/amplify-js/blob/main/CONTRIBUTING.md#bug-reports). - [x] I have done my best to include a minimal, self-contained set of instructions for consistently reproducing the issue.  ### JavaScript Framework  React  ### Amplify APIs  Storage  ### Amplify Version  v6  ### Amplify Categories  storage  ### Backend  None  ### Environment information  <details>  ``` # Put output below this line    ```  </details>   ### Describe the bug  The @aws-amplify/core package(6.19.3) currently declares the following dependencies: "@type/uuid": "^9.0.0"' "uuid": "^11.1.1"  @type/uuid is deprecated (https://www.npmjs.com/package/@types/uuid)https://www.npmjs.com/package/@types/uuid)  Since uuid v11 provides its own TypeScript definitions, the separate @types/uuid dependency appears to be redundant.  IMPACT  Enterprise environments that restrict deprecated dependencies are unable to install aws-amplify and associated packages, including @aws-amplify/ui-react-storage.  The installation fails with: ENOVERSIONS No versions available for @types/uuid  REQUESTED RESOLUTION  Evaluate removing @types/uuid from the @aws-amplify/core dependency list and relying on the TypeScript definitions provide
+
 - **Issue #15056** (2026-12-15): **api-graphql, pubsub: ReconnectionMonitor leaks timers when halted synchronously during reconnect or when close() is called**
   *Symptoms*: ### Describe the bug  In both \packages/api-graphql/src/utils/ReconnectionMonitor.ts\ and \packages/pubsub/src/utils/ReconnectionMonitor.ts\:  1. Inside \ecord(ReconnectEvent.START_RECONNECT)\, \	his._triggerReconnect()\ runs before \	his.reconnectIntervalId = setInterval(...)\:    \\\	s    this.reconnectSetTimeoutId = setTimeout(() => {    	// Reconnect now    	this._triggerReconnect();    	// Retry reconnect every periodically until it works    	this.reconnectIntervalId = setInterval(() => {    		this._triggerReconnect();    	}, RECONNECT_INTERVAL);    }, RECONNECT_DELAY);    \\\    If an observer synchronously triggers \ecord(ReconnectEvent.HALT_RECONNECT)\ during \_triggerReconnect()\, \	his.reconnectIntervalId\ is still \undefined\, so \HALT_RECONNECT\ clears nothing and \setInterval\ starts immediately afterward and keeps firing. Also \	his.reconnectSetTimeoutId\ is never reset to \undefined\ when the timeout fires.  2. \close()\ completes all \econnectObservers\ without halting pending reconnect timers (\	his.record(ReconnectEvent.HALT_RECONNECT)\), leaving \econnectSetTimeoutId\ or \econnectIntervalId\ active if \close()\ is called while reconnecting.  ### Expected behavior  - \econnectSetTimeoutId\ should be cleared and \econnectIntervalId\ should be assigned before \_triggerReconnect()\ so a synchronous \HALT_RECONNECT\ clears it. - \close()\ should halt any pending reconnect timers before completing observers.  ### Environment  - Packages: \@aws-amplify/api-
   **Post-Mortem & Fix Analysis**:
   > Hi @AP24110011695, thank you for the report.  I checked `main`: in both copies of `ReconnectionMonitor`, the reconnect interval is assigned after the first `_triggerReconnect()` call, and `close()` completes the observers without clearing the pending timers. I have marked this as a bug.  #15057 is linked to this issue. The next step is CI and review on that pull request, and feedback will come there.  One question that will help us set the priority: did you see this in an application, for example a timer that kept firing after a subscription closed, or did you find it by reading the code? 
   > Hi @xyos, I found this by reading the code in \packages/api-graphql\ and \packages/pubsub\ and reproduced both cases with unit tests (fake timers), rather than observing it in a live application.
-
-- **Issue #15053** (2026-12-16): **fetchDevices returns some or none of the remembered devices once a user has more than 60 device records**
-  *Symptoms*: ### Before opening, please confirm:  - [x] I have [searched for duplicate or closed issues](https://github.com/aws-amplify/amplify-js/issues?q=is%3Aissue+) and [discussions](https://github.com/aws-amplify/amplify-js/discussions). - [x] I have read the guide for [submitting bug reports](https://github.com/aws-amplify/amplify-js/blob/main/CONTRIBUTING.md#bug-reports). - [x] I have done my best to include a minimal, self-contained set of instructions for consistently reproducing the issue.  ### JavaScript Framework  React  ### Amplify APIs  Authentication  ### Amplify Version  v6  ### Amplify Categories  auth  ### Backend  CDK ### Environment information  ``` @aws-amplify/auth: 6.21.2 @aws-amplify/core: 6.19.3 aws-amplify: 6.22.2 ```  `fetchDevices` on `main` still makes the same single `ListDevices` call (`packages/auth/src/providers/cognito/apis/fetchDevices.ts`), so the latest release has the bug too.  ### Describe the bug  `fetchDevices()` calls `ListDevices` once with `Limit: 60` and never reads the `PaginationToken` in the response. Callers can't pass one either.  That misses devices because of how `ListDevices` pages:  - Cognito keeps a device record for every sign-in from a browser with no stored device key. Amplify confirms each one with `ConfirmDevice` (`getNewDeviceMetadata`), so every new browser, private window or cleared storage adds a record. In a user pool where users choose whether to remember a device, the records they never remember stay `not_remembered`. - `L
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -495,395 +495,159 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b4dfdf61` (2026-12-16)
-**Commit Message**: fix(auth): fetchDevices reads every ListDevices page (#15054)
+### Incident Patch 1: `cafdbdc2` (2026-12-28)
+**Commit Message**: fix(storage): getDataAccess drops MatchedInstanceArn from the S3 Control response (#15068)
 
-* fix(auth): fetchDevices reads every ListDevices page
+Co-authored-by: Daz <[REDACTED_EMAIL]>
 
-* chore(auth): add changeset for fetchDevices pagination
-
-* fix(auth): keep devices without a key and simplify the token guard
-
-**File**: `.changeset/auth-fetch-devices-pagination.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@aws-amplify/auth': patch
-+---
-+
-+fix(auth): fetchDevices reads every ListDevices page
-```
-
-**File**: `packages/auth/__tests__/providers/cognito/fetchDevices.test.ts` (modified, +70/-0)
-```diff
-@@ -107,6 +107,76 @@ describe('fetchDevices', () => {
- 		expect(mockListDevices).toHaveBeenCalledTimes(1);
- 	});
- 
-+	it('should read every page when a page is empty but carries a pagination token', async () => {
-+		mockListDevices
-+			.mockResolvedValueOnce({
-+				Devices: [],
-+				PaginationToken: 'page-2',
-+				$metadata: {},
-+			})
-+			.mockResolvedValueOnce({
-+				Devices: [clientResponseDevice],
-+				$metadata: {},
-+			});
-+
-+		const devices = await fetchDevices(mockCtx);
-+
-+		expect(devices.map(({ id }) => id)).toEqual([apiOutputDevice.id]);
-+		expect(mockListDevices).toHaveBeenCalledTimes(2);
-+		expect(mockListDevices).toHaveBeenNthCalledWith(
-+			1,
-+			expect.anything(),
-+			expect.objectContaining({ PaginationToken: undefined }),
-+		);
-+		expect(mockListDevices).toHaveBeenNthCalledWith(
-+			2,
-+			expect.anything(),
-+			expect.objectContaining({
-+				AccessToken: mockAccessToken,
-+				Limit: 60,
-+				PaginationToken: 'page-2',
-+			}),
-+		);
-+	});
-+
-+	it('should return a device listed on two pages once', async () => {
-+		const otherDevice = { ...clientResponseDevice, DeviceKey: 'OtherKey' };
-+		mockListDevices
-+			.mockResolvedValueOnce({
-+				Devices: [clientResponseDevice],
-+				PaginationToken: 'page-2',
-+				$metadata: {},
-+			})
-+			.mockResolvedValueOnce({
-+				Devices: [clientResponseDevice, otherDevice],
-+				$metadata: {},
-+			});
-+
-+		const devices = await fetchDevices(mockCtx);
-+
-+		expect(devices.map(({ id }) => id)).toEqual(['DeviceKey', 'OtherKey']);
-+	});
-+
-+	it('should stop when the service returns a pagination token it already returned', async () => {
-+		const otherDevice = { ...clientResponseDevice, DeviceKey: 'OtherKey' };
-+		mockListDevices
-+			.mockResolvedValueOnce({
-+				Devices: [clientResponseDevice],
-+				PaginationToken: 'page-2',
-+				$metadata: {},
-+			})
-+			.mockResolvedValue({
-+				Devices: [otherDevice],
-+				PaginationToken: 'page-2',
-+				$metadata: {},
-+			});
-+
-+		const devices = await fetchDevices(mockCtx);
-+
-+		expect(devices.map(({ id }) => id)).toEqual(['DeviceKey', 'OtherKey']);
-+		expect(mockListDevices).toHaveBeenCalledTimes(2);
-+	});
-+
- 	it('invokes mockCreateCognitoUserPoolEndpointResolver with expected endpointOverride', async () => {
- 		const expectedUserPoolEndpoint = 'https://my-custom-endpoint.com';
- 		const customCtx = createMockAmplifyContext({
-```
-
-**File**: `packages/auth/src/providers/cognito/apis/fetchDevices.ts` (modified, +31/-11)
-```diff
-@@ -47,18 +47,38 @@ export async function fetchDevices(
- 			endpointOverride: userPoolEndpoint,
- 		}),
- 	});
--	const response = await listDevices(
--		{
--			region: getRegionFromUserPoolId(userPoolId),
--			userAgentValue: getAuthUserAgentValue(AuthAction.FetchDevices),
--		},
--		{
--			AccessToken: tokens.accessToken.toString(),
--			Limit: MAX_DEVICES,
--		},
--	);
-+	// ListDevices pages through every device record of the user, remembered or
-+	// not, and returns only the remembered devices of each page, so a page can
-+	// be empty and still carry a PaginationToken: every page has to be read.
-+	const devicesByKey = new Map<string, DeviceType>();
-+	const seenTokens = new Set<string>();
-+	let paginationToken: string | undefined;
-+	do {
-+		const response = await listDevices(
-+			{
-+				region: getRegionFromUserPoolId(userPoolId),
-+				userAgentValue: getAuthUserAgentValue(AuthAction.FetchDevices),
-+			},
-+			{
-+				AccessToken: tokens.accessToken.toString(),
-+				Limit: MAX_DEVICES,
-+				PaginationToken: paginationToken,
-+			},
-+		);
-+		// A device removed between two page reads can shift a later device onto
-+		// both pages.
-+		for (const device of response.Devices ?? []) {
-+			const deviceKey = device.DeviceKey ?? '';
-+			if (!devicesByKey.has(deviceKey)) devicesByKey.set(deviceKey, device);
-+		}
-+		// A token Cognito already returned would make this loop forever.
-+		const nextToken = response.PaginationToken;
-+		if (!nextToken || seenTokens.has(nextToken)) break;
-+		seenTokens.add(nextToken);
-+		paginationToken = nextToken;
-+	} while (paginationToken);
- 
--	return parseDevicesResponse(response.Devices ?? []);
-+	return parseDevicesResponse([...devicesByKey.values()]);
- }
- 
- const parseDevicesResponse = async (
-```
-
----
-
-### Incident Patch 2: `5c4b9456` (2026-12-15)
-**Commit Message**: fix(auth): clear the code autoSignIn timeout when confirmSignUp completes (#15046)
-
-Co-authored-by: Ayush Kumar Saha <[REDACTED_EMAIL]>
-
-**File**: `.changeset/auth-clear-autosignin-timeout-on-confirm.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@aws-amplify/auth': patch
-+---
-+
-+fix(auth): clear the code autoSignIn timeout when confirmSignUp completes
-```
-
-**File**: `packages/auth/__tests__/providers/cognito/autoSignIn.test.ts` (modified, +34/-0)
-```diff
-@@ -276,5 +276,39 @@ describe('autoSignIn()', () => {
- 			expect(autoSignInResult.nextStep.signInStep).toBe('DONE');
- 			expect(autoSignInStore.getState()).toMatchObject({ active: false });
- 		});
-+
-+		it('should clear the autoSignIn timeout when confirmSignUp completes', async () => {
-+			mockCacheCognitoTokens.mockResolvedValue(undefined);
-+			mockDispatchSignedInHubEvent.mockResolvedValue(undefined);
-+
-+			await signUp({
-+				username: user1.username,
-+				password: user1.password,
-+				options: {
-+					userAttributes: { email: user1.email },
-+					autoSignIn: {
-+						authFlowType: 'USER_AUTH',
-+					},
-+				},
-+			});
-+
-+			await confirmSignUp({
-+				username: user1.username,
-+				confirmationCode: '123456',
-+			});
-+
-+			// Advance past MAX_AUTOSIGNIN_POLLING_MS (3 minutes) before calling autoSignIn()
-+			jest.advanceTimersByTime(3 * 60 * 1000);
-+
-+			expect(autoSignInStore.getState()).toMatchObject({
-+				active: true,
-+				username: user1.username,
-+				session: 'ASDFGHJKL',
-+			});
-+
-+			const autoSignInResult = await autoSignIn();
-+			expect(autoSignInResult.isSignedIn).toBe(true);
-+			expect(autoSignInResult.nextStep.signInStep).toBe('DONE');
-+		});
- 	});
- });
-```
-
-**File**: `packages/auth/src/providers/cognito/utils/signUpHelpers.ts` (modified, +1/-1)
-```diff
-@@ -28,6 +28,7 @@ export function handleCodeAutoSignIn(signInInput: SignInInput) {
- 						});
- 						setAutoSignIn(autoSignInWithCode(signInInput));
- 						stopHubListener();
-+						clearTimeout(timeOutId);
- 					}
- 				}
- 			}
-@@ -37,7 +38,6 @@ export function handleCodeAutoSignIn(signInInput: SignInInput) {
- 	// This will stop the listener if confirmSignUp is not resolved.
- 	const timeOutId = setTimeout(() => {
- 		stopHubListener();
--		clearTimeout(timeOutId);
- 		resetAutoSignIn();
- 	}, MAX_AUTOSIGNIN_POLLING_MS);
- }
-```
-
----
-
-### Incident Patch 3: `d1d038ea` (2026-12-16)
-**Commit Message**: fix(storage): preserve bucket in DeleteObjects path-style URLs (#15041)
-
-* fix(storage): preserve bucket in DeleteObjects path-style URLs
-
-* fix(storage): remove redundant DeleteObjects pathname assignment
-
-**File**: `.changeset/storage-delete-objects-path-style.md` (added, +5/-0)
+**File**: `.changeset/tidy-pandas-report.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'@aws-amplify/storage': patch
 +---
 +
-+fix(storage): preserve bucket in DeleteObjects path-style URLs
++fix(storage): getDataAccess drops MatchedInstanceArn from the S3 Control response
 ```
 
-**File**: `packages/storage/__tests__/providers/s3/utils/client/S3/cases/deleteObjects.ts` (added, +91/-0)
+**File**: `packages/storage/__tests__/providers/s3/utils/client/S3/cases/getDataAccess.ts` (modified, +52/-0)
 ```diff
-@@ -0,0 +1,91 @@
-+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
-+// SPDX-License-Identifier: Apache-2.0
-+
-+import { deleteObjects } from '../../../../../../../src/providers/s3/utils/client/s3data';
-+import { ApiFunctionalTestCase } from '../../testUtils/types';
-+
-+import {
-+	DEFAULT_RESPONSE_HEADERS,
-+	defaultConfig,
-+	expectedMetadata,
-+} from './shared';
-+
-+// API Reference: https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html
-+const deleteObjectsHappyCaseVirtualHostedBucket: ApiFunctionalTestCase<
-+	typeof deleteObjects
+@@ -17,6 +17,8 @@ const MOCK_SESSION_TOKEN = 'sessionToken';
+ const MOCK_EXPIRATION = '2013-09-17T18:07:53.000Z';
+ const MOCK_EXPIRATION_DATE = new Date(MOCK_EXPIRATION);
+ const MOCK_GRANT_TARGET = 'matchedGrantTarget';
++const MOCK_MATCHED_INSTANCE_ARN =
++	'arn:aws:s3:us-east-1:111122223333:access-grants/default';
+ 
+ // API Reference: https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetDataAccess.html
+ const getDataAccessHappyCase: ApiFunctionalTestCase<typeof getDataAccess> = [
+@@ -199,10 +201,60 @@ const getDataAccessWithInstanceScope: ApiFunctionalTestCase<
+ 	}) as any,
+ ];
+ 
++// Asserts MatchedInstanceArn is deserialized from the response body.
++const getDataAccessDeserializesMatchedInstanceArn: ApiFunctionalTestCase<
++	typeof getDataAccess
 +> = [
 +	'happy case',
-+	'deleteObjects with virtual-hosted bucket',
-+	deleteObjects,
++	'getDataAccess deserializes MatchedInstanceArn',
++	getDataAccess,
 +	defaultConfig,
 +	{
-+		Bucket: 'bucket',
-+		Delete: {
-+			Objects: [{ Key: 'key' }],
-+			Quiet: false,
-+		},
++		AccountId: MOCK_ACCOUNT_ID,
++		Target: 's3://my-bucket/path/to/object.md',
++		Permission: 'READWRITE',
++		InstanceScope: 'ALL',
 +	},
 +	expect.objectContaining({
-+		url: expect.objectContaining({
-+			href: 'https://bucket.s3.us-east-1.amazonaws.com/?delete=',
-+		}),
-+		method: 'POST',
++		method: 'GET',
 +	}),
 +	{
 +		status: 200,
-+		headers: DEFAULT_RESPONSE_HEADERS,
-+		body: `<?xml version="1.0" encoding="UTF-8"?>
-+		<DeleteResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-+			<Deleted>
-+				<Key>key</Key>
-+			</Deleted>
-+		</DeleteResult>`,
-+	},
-+	{
-+		Deleted: [{ Key: 'key' }],
-+		Errors: [],
-+		$metadata: expect.objectContaining(expectedMetadata),
-+	},
-+];
-+
-+const deleteObjectsHappyCaseDottedBucket: ApiFunctionalTestCase<
-+	typeof deleteObjects
-+> = [
-+	'happy case',
-+	'deleteObjects with dotted bucket',
-+	deleteObjects,
-+	defaultConfig,
-+	{
-+		Bucket: 'project.example.com',
-+		Delete: {
-+			Objects: [{ Key: 'key' }],
-+			Quiet: false,
++		headers: {
++			...DEFAULT_RESPONSE_HEADERS,
 +		},
-+	},
-+	expect.objectContaining({
-+		url: expect.objectContaining({
-+			href: 'https://s3.us-east-1.amazonaws.com/project.example.com?delete=',
-+		}),
-+		method: 'POST',
-+	}),
-+	{
-+		status: 200,
-+		headers: DEFAULT_RESPONSE_HEADERS,
-+		body: `<?xml version="1.0" encoding="UTF-8"?>
-+		<DeleteResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-+			<Deleted>
-+				<Key>key</Key>
-+			</Deleted>
-+		</DeleteResult>`,
++		body: `
++		<?xml version="1.0" encoding="UTF-8"?>
++		<GetDataAccessResult>
++			<Credentials>
++				<AccessKeyId>${MOCK_ACCESS_ID}</AccessKeyId>
++				<SecretAccessKey>${MOCK_SECRET_ACCESS_KEY}</SecretAccessKey>
++				<SessionToken>${MOCK_SESSION_TOKEN}</SessionToken>
++				<Expiration>${MOCK_EXPIRATION}</Expiration>
++			</Credentials>
++			<MatchedGrantTarget>${MOCK_GRANT_TARGET}</MatchedGrantTarget>
++			<MatchedInstanceArn>${MOCK_MATCHED_INSTANCE_ARN}</MatchedInstanceArn>
++		</GetDataAccessResult>
++	`,
 +	},
 +	{
-+		Deleted: [{ Key: 'key' }],
-+		Errors: [],
 +		$metadata: expect.objectContaining(expectedMetadata),
++		Credentials: {
++			AccessKeyId: MOCK_ACCESS_ID,
++			SecretAccessKey: MOCK_SECRET_ACCESS_KEY,
++			SessionToken: MOCK_SESSION_TOKEN,
++			Expiration: MOCK_EXPIRATION_DATE,
++		},
++		MatchedGrantTarget: MOCK_GRANT_TARGET,
++		MatchedInstanceArn: MOCK_MATCHED_INSTANCE_ARN,
 +	},
 +];
 +
-+export default [
-+	deleteObjectsHappyCaseVirtualHostedBucket,
-+	deleteObjectsHappyCaseDottedBucket,
-+];
+ export default [
+ 	getDataAccessHappyCase,
+ 	getDataAccessHappyCaseCustomEndpoint,
+ 	getDataAccessErrorCase,
+ 	getDataAccessErrorCaseInvalidCustomEndpoint,
+ 	getDataAccessWithInstanceScope,
++	getDataAccessDeserializesMatchedInstanceArn,
+ ];
 ```
 
-**File**: `packages/storage/__tests__/providers/s3/utils/client/S3/cases/index.ts` (modified, +2/-0)
+**File**: `packages/storage/src/providers/s3/utils/client/s3control/getDataAccess.ts` (modified, +1/-0)
 ```diff
-@@ -10,6 +10,7 @@ import abortMultipartUploadCases from './abortMultipartUpload';
- import listPartsCases from './listParts';
- import copyObjectCases from './copyObject';
- import deleteObjectCases from './deleteObject';
-+import deleteObjectsCases from './deleteObjects';
- import getObjectCases from './getObject';
- import headObjectCases from './headObject';
- import getDataAccess from './getDataAccess';
-@@ -25,6 +26,7 @@ export default [
- 	...listPartsCases,
- 	...copyObjectCases,
- 	...deleteObjectCases,
-+	...deleteObjectsCases,
- 	...getObjectCases,
- 	...headObjectCases,
- 	...listCallerAccessGrants,
+@@ -71,6 +71,7 @@ const getDataAccessDeserializer = async (
+ 		const contents = map(parsed, {
+ 			Credentials: ['Credentials', deserializeCredentials],
+ 			MatchedGrantTarget: 'MatchedGrantTarget',
++			MatchedInstanceArn: 'MatchedInstanceArn',
+ 		});
+ 
+ 		return {
 ```
 
-**File**: `packages/storage/src/providers/s3/utils/client/s3data/deleteObjects.ts` (modified, +0/-1)
+---
+
+### Incident Patch 2: `3df2e85f` (2026-12-28)
+**Commit Message**: chore(core): remove deprecated @types/uuid dependency (#15064)
+
+Co-authored-by: kidfjury-del <[REDACTED_EMAIL]>
+
+**File**: `.changeset/core-remove-types-uuid.md` (added, +5/-0)
 ```diff
-@@ -43,7 +43,6 @@ const deleteObjectsSerializer = async (
- ): Promise<HttpRequest> => {
- 	const url = new AmplifyUrl(endpoint.url.toString());
- 	validateS3RequiredParameter(!!input.Delete, 'Delete');
--	url.pathname = '/';
- 	url.search = new AmplifyUrlSearchParams({
- 		delete: '',
- 	}).toString();
+@@ -0,0 +1,5 @@
++---
++'@aws-amplify/core': patch
++---
++
++chore(core): remove the deprecated @types/uuid dependency, uuid ships its own types
+```
+
+**File**: `packages/core/package.json` (modified, +0/-1)
+```diff
+@@ -54,7 +54,6 @@
+ 		"@aws-crypto/sha256-js": "5.2.0",
+ 		"@aws-sdk/types": "^3.973.6",
+ 		"@smithy/util-hex-encoding": "2.0.0",
+-		"@types/uuid": "^9.0.0",
+ 		"js-cookie": "^3.0.7",
+ 		"rxjs": "^7.8.1",
+ 		"tslib": "^2.5.0",
+```
+
+**File**: `yarn.lock` (modified, +0/-5)
+```diff
+@@ -5098,11 +5098,6 @@
+   resolved "https://registry.yarnpkg.com/@types/uuid-validate/-/uuid-validate-0.0.1.tgz#b4eedecbd9db25851490d65a58f13feaa89dd509"
+   integrity sha512-RbX9q0U00SLoV+l7loYX0Wrtv4QTClBC0QcdNts6x2b5G1HJN8NI9YlS1HNA6THrI9EH3OXSgya6eMQIlDjKFA==
+ 
+-"@types/uuid@^9.0.0":
+-  version "9.0.8"
+-  resolved "https://registry.yarnpkg.com/@types/uuid/-/uuid-9.0.8.tgz#7545ba4fc3c003d6c756f651f3bf163d8f0f29ba"
+-  integrity sha512-jg+97EGIcY9AGHJJRaaPVgetKDsrTgbRjQ5Msgjh/DQKEFl0DtyRr/VCOyD1T2R1MNeWPK/u7JoGhlDZnKBAfA==
+-
+ "@types/webpack@^5.0.0":
+   version "5.28.5"
+   resolved "https://registry.yarnpkg.com/@types/webpack/-/webpack-5.28.5.tgz#0e9d9a15efa09bbda2cef41356ca4ac2031ea9a2"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15069** (2026-12-30): chore(deps): bump semver from 6.3.1 to 6.3.2 (@dependabot[bot])
+- **PR #15068** (2026-12-28): fix(storage): getDataAccess drops MatchedInstanceArn from the S3 Control response (@8dazo)
+- **PR #15064** (2026-12-28): chore(core): remove deprecated @types/uuid dependency (@kidfjury-del)
 - **PR #15057** (2026-12-15): fix(api-graphql,pubsub): clear ReconnectionMonitor timers when halted synchronously or closed (@AP24110011695)
 - **PR #15054** (2026-12-16): fix(auth): fetchDevices reads every ListDevices page (@belgac)
 - **PR #15052** (2026-12-10): chore(ci): use aws-amplify-ops-app token instead of PATs (@soberm)
-- **PR #15051** (closed): chore(ci): use aws-amplify-ops-app token instead of PATs (@soberm)
-- **PR #15050** (2026-12-16): docs(datastore): fix typos in README and docs (@m3tinbekar)
-- **PR #15046** (2026-12-15): fix(auth): clear the code autoSignIn timeout when confirmSignUp completes (@AP24110011695)
 
 ---
 
@@ -903,25 +667,25 @@ Co-authored-by: Ayush Kumar Saha <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. auth): fetchDevices reads every ListDevices page
+## X. storage): getDataAccess drops MatchedInstanceArn from the S3 Control response
 
 **RULE**:
-When implementing operations in `.changeset/auth-fetch-devices-pagination.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/tidy-pandas-report.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b4dfdf61`: auth): fetchDevices reads every ListDevices page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cafdbdc2`: storage): getDataAccess drops MatchedInstanceArn from the S3 Control response. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/auth-fetch-devices-pagination.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/tidy-pandas-report.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'@aws-amplify/auth': patch
+'@aws-amplify/storage': patch
 ---
 
-fix(auth): fetchDevices reads every ListDevices page
+fix(storage): getDataAccess drops MatchedInstanceArn from the S3 Control response
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -931,7 +695,7 @@ fix(auth): fetchDevices reads every ListDevices page
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b4dfdf61` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cafdbdc2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

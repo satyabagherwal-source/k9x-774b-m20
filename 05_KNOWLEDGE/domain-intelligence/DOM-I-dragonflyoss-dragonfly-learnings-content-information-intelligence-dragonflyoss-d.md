@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T21:25:21.737Z",
+  "timestamp": "2026-12-31T03:11:39.561Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dragonflyoss-dragonfly-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dragonflyoss-dragonfly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T21:25:21.737Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T03:11:39.561Z`  
 > **Learning ID**: `LEARN-EVO-dragonflyoss-dragonfly-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
-> **Source Version**: `c63e197e`  
+> **Source Version**: `530b8d90`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T21:25:09.914Z  
+> **Timestamp**: 2026-12-31T03:11:24.206Z  
 > **Learning ID**: `learn-github-dragonflyoss-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T21:25:09.909Z  
+> **Harvest Timestamp**: 2026-12-31T03:11:24.200Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Delivers efficient, stable, and secure data distribution and acceleration powered by P2P technology, with an optional content‑addressable filesystem that accelerates OCI container launch.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3392 stars
+- **Stars / Engagement**: 3398 stars
 
 ---
 
@@ -1182,15 +1182,19 @@ func runScheduler(ctx context.Context, d dfpath.Dfpath, dynconfigPath string) er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c63e197e` (2026-12-22)
-**Commit Message**: chore(deps): bump d7y.io/api/v2 from 2.3.17 to 2.3.18 (#5208)
+### Incident Patch 1: `530b8d90` (2026-12-30)
+**Commit Message**: chore(deps): bump github.com/bits-and-blooms/bitset from 1.30.0 to 1.30.3 (#5219)
 
-Bumps d7y.io/api/v2 from 2.3.17 to 2.3.18.
+chore(deps): bump github.com/bits-and-blooms/bitset
+
+Bumps [github.com/bits-and-blooms/bitset](https://github.com/bits-and-blooms/bitset) from 1.30.0 to 1.30.3.
+- [Release notes](https://github.com/bits-and-blooms/bitset/releases)
+- [Commits](https://github.com/bits-and-blooms/bitset/compare/v1.30.0...v1.30.3)
 
 ---
 updated-dependencies:
-- dependency-name: d7y.io/api/v2
-  dependency-version: 2.3.18
+- dependency-name: github.com/bits-and-blooms/bitset
+  dependency-version: 1.30.3
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -1200,87 +1204,112 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,7 @@ module d7y.io/dragonfly/v2
- go 1.25.0
- 
- require (
--	d7y.io/api/v2 v2.3.17
-+	d7y.io/api/v2 v2.3.18
- 	d7y.io/hashring v0.3.0
- 	github.com/Showmax/go-fqdn v1.0.0
+@@ -9,7 +9,7 @@ require (
  	github.com/VividCortex/mysqlerr v1.0.0
+ 	github.com/appleboy/gin-jwt/v2 v2.10.3
+ 	github.com/avast/retry-go/v5 v5.1.1
+-	github.com/bits-and-blooms/bitset v1.30.0
++	github.com/bits-and-blooms/bitset v1.30.3
+ 	github.com/casbin/casbin/v2 v2.81.0
+ 	github.com/casbin/gorm-adapter/v3 v3.5.0
+ 	github.com/cespare/xxhash/v2 v2.3.0
 ```
 
 **File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -53,8 +53,8 @@ cloud.google.com/go/storage v1.5.0/go.mod h1:tpKbwo567HUNpVclU5sGELwQWBDZ8gh0Zeo
- cloud.google.com/go/storage v1.6.0/go.mod h1:N7U0C8pVQ/+NIKOBQyamJIeKQKkZ+mxpohlUTyfDhBk=
- cloud.google.com/go/storage v1.8.0/go.mod h1:Wv1Oy7z6Yz3DshWRJFhqM/UCfaWIRTdp0RXyy7KQOVs=
- cloud.google.com/go/storage v1.10.0/go.mod h1:FLPqc6j+Ki4BU591ie1oL6qBQGu2Bl/tZ9ullr3+Kg0=
--d7y.io/api/v2 v2.3.17 h1:b7r+i/rXOvZ5tvkaHeM+7GWVEZBookFLN1ofTHebnTY=
--d7y.io/api/v2 v2.3.17/go.mod h1:hQOqfvk0SSuSUZ25VrF/L4dlP4JnREaUiUui07muLws=
-+d7y.io/api/v2 v2.3.18 h1:D6Oxr38m6/rnM7IHaxXlNlRldKg8yUlgrAoEyeisMuE=
-+d7y.io/api/v2 v2.3.18/go.mod h1:hQOqfvk0SSuSUZ25VrF/L4dlP4JnREaUiUui07muLws=
- d7y.io/hashring v0.3.0 h1:qGIkSNa/g6hSFYV2mBE+mZU16NzzMiCKobti072ACL0=
- d7y.io/hashring v0.3.0/go.mod h1:NY2/+76/hCcBzcTEJiqJG2AX0gzlSq+YJJgSJyZWd1c=
- dmitri.shuralyov.com/gpu/mtl v0.0.0-20190408044501-666a987793e9/go.mod h1:H6x//7gZCb22OMCxBHrMx7a5I7Hp++hsVxbQ4BYO7hU=
+@@ -94,8 +94,8 @@ github.com/beorn7/perks v0.0.0-20180321164747-3a771d992973/go.mod h1:Dwedo/Wpr24
+ github.com/beorn7/perks v1.0.0/go.mod h1:KWe93zE9D1o94FZ5RNwFwVgaQK1VOXiVxmqh+CedLV8=
+ github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
+ github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
+-github.com/bits-and-blooms/bitset v1.30.0 h1:6hfTqCR1/asc49NZlk4RR/X+IFGcl75YlV2AvKesMCk=
+-github.com/bits-and-blooms/bitset v1.30.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
++github.com/bits-and-blooms/bitset v1.30.3 h1:Z/DKdLNfpY0etoaHysQhZsjuRrW9htpxtXMqrfDj4Sw=
++github.com/bits-and-blooms/bitset v1.30.3/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+ github.com/bradfitz/gomemcache v0.0.0-20190913173617-a41fca850d0b/go.mod h1:H0wQNHz2YrLsuXOZozoeDmnHXkNCRmMW0gwFWDfEZDA=
+ github.com/bradfitz/gomemcache v0.0.0-20230905024940-24af94b03874 h1:N7oVaKyGp8bttX0bfZGmcGkjz7DLQXhAn3DNd3T0ous=
+ github.com/bradfitz/gomemcache v0.0.0-20230905024940-24af94b03874/go.mod h1:r5xuitiExdLAJ09PR7vBVENGvp4ZuTBeWTGtxuX3K+c=
 ```
 
 ---
 
-### Incident Patch 2: `81237ed0` (2026-12-22)
-**Commit Message**: chore(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7 (#5203)
+### Incident Patch 2: `4b3283e2` (2026-12-30)
+**Commit Message**: chore(deps): bump codecov/codecov-action from 7.1.1 to 7.2.0 (#5216)
 
-chore(deps): bump github/codeql-action/upload-sarif
-
-Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.6 to 4.39.7.
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc8699600736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)
+Bumps [codecov/codecov-action](https://github.com/codecov/codecov-action) from 7.1.1 to 7.2.0.
+- [Release notes](https://github.com/codecov/codecov-action/releases)
+- [Changelog](https://github.com/codecov/codecov-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/codecov/codecov-action/compare/303a32d7a59b442fa8d48b6a1cc6825c09c847a5...84b928902c8a96b3233d9019a0c1384c2a593d32)
 
 ---
 updated-dependencies:
-- dependency-name: github/codeql-action/upload-sarif
-  dependency-version: 4.39.7
+- dependency-name: codecov/codecov-action
+  dependency-version: 7.2.0
   dependency-type: direct:production
-  update-type: version-update:semver-patch
+  update-type: version-update:semver-minor
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/docker.yml` (modified, +1/-1)
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -114,7 +114,7 @@ jobs:
-           output: 'trivy-results.sarif'
+@@ -48,7 +48,7 @@ jobs:
+           sudo make test-coverage
  
-       - name: Upload Trivy scan results to GitHub Security tab
--        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
-+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+       - name: Upload coverage to Codecov
+-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
++        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32
          with:
-           sarif_file: 'trivy-results.sarif'
- 
+           token: ${{ secrets.CODECOV_TOKEN }}
+           files: ./coverage.txt
 ```
 
-**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
+**File**: `.github/workflows/e2e-compatibility.yml` (modified, +1/-1)
 ```diff
-@@ -64,6 +64,6 @@ jobs:
-       # Upload the results to GitHub's code scanning dashboard (optional).
-       # Commenting out will disable upload of results to your repo's Code Scanning dashboard
-       - name: 'Upload to code-scanning'
--        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
-+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+@@ -175,7 +175,7 @@ jobs:
+           mv /tmp/.buildx-cache-new /tmp/.buildx-cache
+ 
+       - name: Upload coverage to Codecov
+-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
++        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32
          with:
-           sarif_file: results.sarif
+           token: ${{ secrets.CODECOV_TOKEN }}
+           files: ./coverage.txt
+```
+
+**File**: `.github/workflows/e2e-rate-limit.yml` (modified, +1/-1)
+```diff
+@@ -146,7 +146,7 @@ jobs:
+           mv /tmp/.buildx-cache-new /tmp/.buildx-cache
+ 
+       - name: Upload coverage to Codecov
+-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
++        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32
+         with:
+           token: ${{ secrets.CODECOV_TOKEN }}
+           files: ./coverage.txt
+```
+
+**File**: `.github/workflows/e2e.yml` (modified, +1/-1)
+```diff
+@@ -168,7 +168,7 @@ jobs:
+           mv /tmp/.buildx-cache-new /tmp/.buildx-cache
+ 
+       - name: Upload coverage to Codecov
+-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
++        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32
+         with:
+           token: ${{ secrets.CODECOV_TOKEN }}
+           files: ./coverage.txt
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5209** (closed): chore(deps): bump github.com/onsi/ginkgo/v2 from 2.35.0 to 2.38.0 (@dependabot[bot])
-- **PR #5208** (2026-12-22): chore(deps): bump d7y.io/api/v2 from 2.3.17 to 2.3.18 (@dependabot[bot])
-- **PR #5207** (closed): chore(deps): bump github/codeql-action/autobuild from 4.36.2 to 4.39.7 (@dependabot[bot])
-- **PR #5206** (closed): chore(deps): bump go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin from 0.66.0 to 0.73.0 (@dependabot[bot])
-- **PR #5205** (closed): chore(deps): bump go.opentelemetry.io/otel/trace from 1.46.0 to 1.48.0 (@dependabot[bot])
-- **PR #5204** (closed): chore(deps): bump github/codeql-action/analyze from 4.36.2 to 4.39.7 (@dependabot[bot])
+- **PR #5220** (closed): chore(deps): bump github.com/onsi/gomega from 1.42.0 to 1.47.4 (@dependabot[bot])
+- **PR #5219** (2026-12-30): chore(deps): bump github.com/bits-and-blooms/bitset from 1.30.0 to 1.30.3 (@dependabot[bot])
+- **PR #5218** (closed): chore(deps): bump golang.org/x/crypto from 0.55.0 to 0.62.0 (@dependabot[bot])
+- **PR #5217** (closed): chore(deps): bump google.golang.org/grpc from 1.84.0 to 1.86.0 (@dependabot[bot])
+- **PR #5216** (2026-12-30): chore(deps): bump codecov/codecov-action from 7.1.1 to 7.2.0 (@dependabot[bot])
+- **PR #5215** (2026-12-30): chore(deps): bump golangci/golangci-lint-action from 9.3.0 to 10.0.0 (@dependabot[bot])
 
 ---
 
@@ -1300,13 +1329,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump d7y.io/api/v2 from 2.3.17 to 2.3.18
+## X. deps): bump github.com/bits-and-blooms/bitset from 1.30.0 to 1.30.3
 
 **RULE**:
 When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c63e197e`: deps): bump d7y.io/api/v2 from 2.3.17 to 2.3.18. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `530b8d90`: deps): bump github.com/bits-and-blooms/bitset from 1.30.0 to 1.30.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
@@ -1314,17 +1343,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	d7y.io/api/v2 v2.3.18
+	github.com/bits-and-blooms/bitset v1.30.3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	d7y.io/api/v2 v2.3.17
+	github.com/bits-and-blooms/bitset v1.30.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c63e197e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `530b8d90` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

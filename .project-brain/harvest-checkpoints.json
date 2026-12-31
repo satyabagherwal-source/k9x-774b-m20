@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T02:49:03.458Z",
+  "last_updated": "2026-12-31T03:11:29.749Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5391,14 +5391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflyoss-dragonfly",
-      "content_hash": "c0b760c490f8adc518129e8583f9205cf9ca015acd786df15cba1e1936cd2be3",
-      "verified_at": "2026-12-22T21:25:12.011Z",
+      "content_hash": "57ccd1850bfbc00a98f25bc51de7dadbf0a241130a860751aefd650f0dea801a",
+      "verified_at": "2026-12-31T03:11:26.462Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T21:25:12.011Z"
+      "last_updated": "2026-12-31T03:11:26.462Z"
     },
     "sigstore/cosign": {
       "repository": "sigstore/cosign",
@@ -6501,14 +6501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-amplify-amplify-js",
-      "content_hash": "07691fb3db359134236906fb6454818fc5fb2e670c07e52751ecba45c250a51a",
-      "verified_at": "2026-12-16T22:54:41.937Z",
+      "content_hash": "70397425c895d1915dfc83d3b2fe732dc74d2936bba9225bdd0cb91de0e20282",
+      "verified_at": "2026-12-31T03:11:24.737Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T22:54:41.937Z"
+      "last_updated": "2026-12-31T03:11:24.737Z"
     },
     "go-eagle/eagle": {
       "repository": "go-eagle/eagle",
@@ -10341,14 +10341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-weaviate-weaviate",
-      "content_hash": "1bc8ae822f3a3796e461f0897064e833fcf33820c9b38da1f7fe4261e4df4319",
-      "verified_at": "2026-12-29T15:30:08.328Z",
+      "content_hash": "b4510b43965b4a2b17d92457b2643670088d3155cc7812700af2a1630ece16a6",
+      "verified_at": "2026-12-31T03:11:29.749Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T15:30:08.328Z"
+      "last_updated": "2026-12-31T03:11:29.749Z"
     },
     "topgrade-rs/topgrade": {
       "repository": "topgrade-rs/topgrade",
@@ -17991,14 +17991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ricursiveai-ripple-65b-preview",
-      "content_hash": "57be5f638fedbe5d4cf415fd877cf5a8ccdb9e737c342fc4fa40927dea3b33c9",
-      "verified_at": "2026-12-22T22:44:02.222Z",
+      "content_hash": "1522c5a6c2aaadc69a09bb4c261c44fd08010ec562337f841d3e04c77a26334a",
+      "verified_at": "2026-12-31T03:11:15.322Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T22:44:02.222Z"
+      "last_updated": "2026-12-31T03:11:15.322Z"
     },
     "apache/pinot": {
       "repository": "apache/pinot",

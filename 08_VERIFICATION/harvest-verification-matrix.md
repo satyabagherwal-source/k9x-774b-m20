@@ -22999,3 +22999,7 @@
 | `CYCLE-20261231-SYXH` | `2026-12-31T02:48:49.877Z` | `nvidia/NVIDIA-NemotronLabs-RE-USE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md` | Yes (`336a0a3e...`) |
 | `CYCLE-20261231-T7G3` | `2026-12-31T02:49:00.915Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16719` | Yes (`53efed43...`) |
 | `CYCLE-20261231-T9E8` | `2026-12-31T02:49:03.440Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16720` | Yes (`2d9e07d5...`) |
+| `CYCLE-20261231-LT19` | `2026-12-31T03:11:15.261Z` | `ricursiveAI/Ripple-65B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md` | Yes (`1522c5a6...`) |
+| `CYCLE-20261231-M0C0` | `2026-12-31T03:11:24.720Z` | `aws-amplify/amplify-js` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16721` | Yes (`70397425...`) |
+| `CYCLE-20261231-M1NW` | `2026-12-31T03:11:26.444Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16722` | Yes (`57ccd185...`) |
+| `CYCLE-20261231-M478` | `2026-12-31T03:11:29.732Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md` | Yes (`b4510b43...`) |
