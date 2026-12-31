@@ -23009,3 +23009,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-31T00:17:23.787Z |
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `a2614082` | Multi-dimensional audit evidence | 2026-12-31T00:17:26.407Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `feb288b5` | Multi-dimensional audit evidence | 2026-12-31T00:17:38.225Z |
+| `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-12-31T00:31:24.129Z |
+| `learn-github-openkruise-kruise` | `https://github.com/openkruise/kruise` | `ef1b8a49` | Multi-dimensional audit evidence | 2026-12-31T00:31:34.737Z |
+| `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `e324d79e` | Multi-dimensional audit evidence | 2026-12-31T00:31:40.091Z |

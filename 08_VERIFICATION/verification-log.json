@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-IAZU",
-    "timestamp": "2026-12-28T21:01:16.458Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "f93640fbf3926dec09d071c8915134f8e4cb8d3a9ecfbf33193a76ecce922599",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-1L7A",
-    "timestamp": "2026-12-28T21:16:16.150Z",
-    "repository": "zeronsh/zeron",
-    "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "f7a428ddd406414e395dc3463f041d80b5ff286e1f2f8ea978b7c63ce49e0d1c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-1PLW",
-    "timestamp": "2026-12-28T21:16:21.860Z",
-    "repository": "rainbow-me/rainbow",
-    "learningId": "learn-github-rainbow-me-rainbow",
-    "contentHash": "ffbc30fdc4b7961b9b5b1b10cda9322ce1cbcfde7ded76a97a9e2874d44f20be",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-1RAH",
     "timestamp": "2026-12-28T21:16:24.041Z",
     "repository": "goss-org/goss",
@@ -7490,6 +7445,51 @@
     "repository": "Mintplex-Labs/anything-llm",
     "learningId": "learn-github-mintplex-labs-anything-llm",
     "contentHash": "39a4ee6b7ff8faf6d4dc9634f9d1199bb5feb0fe6e31b1164554101630c9f4e6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-W8F2",
+    "timestamp": "2026-12-31T00:31:24.062Z",
+    "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
+    "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
+    "contentHash": "d4f9d736ca2d8ce9065ee6332635dbca1be3cfaa40eb6046bdc7965d7ac32d93",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-WGNB",
+    "timestamp": "2026-12-31T00:31:34.727Z",
+    "repository": "openkruise/kruise",
+    "learningId": "learn-github-openkruise-kruise",
+    "contentHash": "756c92ebf9af33a581b36e5fbbb40cb6a9c00227aa73b330f9f1c78370fae6f7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-WKS3",
+    "timestamp": "2026-12-31T00:31:40.083Z",
+    "repository": "meilisearch/meilisearch",
+    "learningId": "learn-github-meilisearch-meilisearch",
+    "contentHash": "c846290b140e2e84768ead8e6d2e121ec3d85669c01bdedf27b91260dbeed752",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

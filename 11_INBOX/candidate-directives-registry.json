@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T00:17:46.924Z",
+  "last_updated": "2026-12-31T00:31:48.948Z",
   "directives": [
     {
       "id": "CD-001",
@@ -208577,6 +208577,48 @@
       "source_repo": "mintplex-labs-anything-llm",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C30500-drop-websocket-connections-that-send-inv.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-WH0D",
+      "directive_title": "scope pull secrets to tag owner namespaces",
+      "source_repo": "openkruise/kruise",
+      "source_commit": "ef1b8a49",
+      "staged_file": "11_INBOX/candidate-directives/CD-WH0D-scope-pull-secrets-to-tag-owner-namespaces.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-WRMC",
+      "directive_title": "Empirical Invariant Guard in check-dependencies.yml",
+      "source_repo": "meilisearch-meilisearch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WRMC-empirical-invariant-guard-in-check-dependencies-yml.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-WPLE",
+      "directive_title": "imagepulljob): scope pull secrets to tag owner namespaces",
+      "source_repo": "openkruise-kruise-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WPLE-imagepulljob-scope-pull-secrets-to-tag-owner-namespaces.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-2087C4",
+      "directive_title": "Empirical Invariant Guard in check-dependencies.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "meilisearch-meilisearch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2087C4-empirical-invariant-guard-in-check-depen.md",
       "staged_date": "2026-12-31"
     }
   ]

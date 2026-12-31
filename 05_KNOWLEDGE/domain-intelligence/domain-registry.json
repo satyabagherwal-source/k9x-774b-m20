@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T00:17:47.334Z",
+  "last_updated": "2026-12-31T00:31:49.450Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -11828,8 +11828,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "02c72ea1d150bc8dffe2b6d94444b137b4cb700184605a65bbe13151af1f9ba8",
-      "created_at": "2026-12-22T00:41:26.303Z"
+      "content_hash": "0aff73578c84d28d29153e3b15bf5dfd6dd937f5dcd5f5011e8775f29f24a908",
+      "created_at": "2026-12-31T00:31:40.964Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -11897,8 +11897,8 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-learnings-technical-construction-intelligence-meilisearc.md",
       "repository": "meilisearch-meilisearch-learnings",
-      "content_hash": "09ec9828b19d04144798a35c21cdc49b09a16bead7e23c6b1b000d4221e7b24c",
-      "created_at": "2026-12-22T00:41:37.988Z"
+      "content_hash": "38599daf7b32b8afbd462ad2b5d06874cf151cdb5802b9cd157dba04c4c0b5f4",
+      "created_at": "2026-12-31T00:31:49.450Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -27407,8 +27407,8 @@
       "title": "Research & Knowledge Intelligence: divagr1925/Qwen3.5-4B-Qwenputer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-research-knowledge-intelligence-divagr1925-qw.md",
       "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-      "content_hash": "77a88b2f3542684409d7944fa3e3c76db0caa7e462cca9931f1d3dc4a7d56280",
-      "created_at": "2026-12-22T20:28:10.018Z"
+      "content_hash": "76472be28bbf50cdb06ad74b83a0203c89da509f340380cb74180522638736c5",
+      "created_at": "2026-12-31T00:31:24.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor",
@@ -27416,8 +27416,8 @@
       "title": "Research & Knowledge Intelligence: hf-divagr1925-qwen3.5-4b-qwenputer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-divagr1925-qwen3.5-4b-qwenputer-learnings",
-      "content_hash": "ded3d93ce1fd431c7819e7b94ed9089116bc5d24dbd02cfcec96448e79b52a1d",
-      "created_at": "2026-12-22T20:28:30.235Z"
+      "content_hash": "17fff481883ee1072372c249dfabbf59ee69dceb56c13fb5d6c3e0bfd1ab7eaa",
+      "created_at": "2026-12-31T00:31:45.074Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants",
@@ -28229,8 +28229,8 @@
       "title": "Architecture Intelligence: openkruise/kruise Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openkruise-kruise-architecture-intelligence-openkruise-kruise-core-invariants.md",
       "repository": "openkruise/kruise",
-      "content_hash": "36feac8cfd82557bf3bc9c8b76d3f01db9c3b1ee23755802db94a8aaadeefa77",
-      "created_at": "2026-12-19T04:43:32.687Z"
+      "content_hash": "80e2054e7ad07a520efcbad9f5fcb3548da66b9ffd7bf435471bd83a2c7b61f7",
+      "created_at": "2026-12-31T00:31:35.681Z"
     },
     "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-core-invariants",
@@ -28298,8 +28298,8 @@
       "title": "Architecture Intelligence: openkruise-kruise-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openkruise-kruise-learnings-architecture-intelligence-openkruise-kruise-learning.md",
       "repository": "openkruise-kruise-learnings",
-      "content_hash": "1aa5f08a08ee0ebb90803c0f92638f0924f24574f6b4bf1eefa066430e04ddc7",
-      "created_at": "2026-12-19T04:43:44.541Z"
+      "content_hash": "1101d07616e25faecf0f3ffd05535d247c77b6c79a9db82116b25f389ea9ff8e",
+      "created_at": "2026-12-31T00:31:46.724Z"
     },
     "domain_intelligence-research-knowledge-intelligence-viggle-viggle-remake-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-viggle-viggle-remake-core-invariants",

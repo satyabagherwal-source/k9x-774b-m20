@@ -4,24 +4,24 @@
 {
   "source_repository": "openkruise/kruise",
   "source_url": "https://github.com/openkruise/kruise",
-  "source_version": "01214155",
+  "source_version": "ef1b8a49",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-19T04:43:32.273Z",
+  "timestamp": "2026-12-31T00:31:35.197Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-openkruise-kruise",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `01214155`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-19T04:43:32.273Z`  
+> **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `ef1b8a49`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-31T00:31:35.197Z`  
 > **Learning ID**: `learn-github-openkruise-kruise`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from openkruise/kruise:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openkruise-kruise-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openkruise/kruise](https://github.com/openkruise/kruise))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T04:43:30.005Z  
+> **Harvest Timestamp**: 2026-12-31T00:31:32.529Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Automated management of large-scale applications on Kubernetes (incubating project under CNCF)
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 5403 stars
+- **Stars / Engagement**: 5405 stars
 
 ---
 
@@ -1225,14 +1225,11 @@ func main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2718** (2026-12-18): **fix(containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env**
-  *Symptoms*: ## What this PR does  `GetContainerPriority` in `pkg/util/containerlaunchpriority/container_launch_priority.go` assumed the `KRUISE_CONTAINER_BARRIER` env was always injected by the Kruise webhook and read `e.ValueFrom.ConfigMapKeyRef.Key[2:]` without any check. A user-set env with that name crashes kruise-manager when:  - `ValueFrom` is nil (env set with a plain `value`) - `ConfigMapKeyRef` is nil (e.g. `secretKeyRef` / `fieldRef`) - the key is shorter than 2 chars (e.g. `p`)  The function is called from `findNextPriorities`, which runs inside the pod watch predicate of the container-launch-priority controller for every pod create/update event, so the panic is not recovered and crash-loops the manager while the pod exists. It is also called from the in-place update path (`pkg/util/inplaceupdate/inplace_update_defaults.go`).  This PR makes `GetContainerPriority` skip malformed envs (treated as "no priority") instead of panicking, and keep scanning so a valid webhook-injected env appended after a user-set malformed one still takes effect. Legitimate webhook-generated envs (`p_%d` from `GetKey`) are unaffected.  ## Related  - Supersedes #1413, which only guarded the short-key case and still panicked on nil `ValueFrom`/`ConfigMapKeyRef`.  ## Tests  - `pkg/util/containerlaunchpriority`: replaced the former `assert.Panics` expectations with nil results for all malformed forms; added cases for `secretKeyRef`, empty key, prefix-only key, and a malformed user env followed by a valid 
+- **Issue #2771** (2026-12-30): **fix(imagepulljob): scope pull secrets to tag owner namespaces**
+  *Symptoms*: ## Summary  - Hardens kruise-daemon image pulling: `NodeImage` merges ImagePullJobs of all namespaces into one per-repository entry with a shared `pullSecrets` list, and the daemon previously passed the whole list to every tag's pull worker. Each tag's worker now only receives secrets whose source namespace (`imagepulljobs.kruise.io/source-key` annotation, falling back to the secret's own namespace) matches one of the tag's `ownerReferences` namespaces. - Moves the source-key annotation constant to the shared daemon util package; the controller keeps an alias so existing references are unchanged. No API or CRD change; only kruise-daemon behavior changes. - Adds unit tests covering per-tag filtering, source-namespace resolution (including malformed/missing annotations), and worker secret refresh on tag version bump.  ## Behavior notes  - Secrets without the source annotation (e.g. created directly in `kruise-daemon-config`) are only used by jobs in that namespace, no longer lent to other namespaces. - Tags without `ownerReferences` pull anonymously. - The fix is daemon-side: upgrading kruise-daemon is required for it to take effect (Helm upgrades manager and daemon together).  ## Test plan  - [x] `go test -race ./pkg/daemon/imagepuller/... ./pkg/daemon/util/... ./pkg/controller/imagepulljob/...` passes - [x] `go vet` and `gofmt` clean on touched packages; e2e framework builds - [ ] Reviewer check: jobs from multiple namespaces on the same repository each pull with their own se
 
-- **Issue #2713** (2026-12-17): **fix(daemonset): guard image pre-download for OnDelete**
-  *Symptoms*: ### Ⅰ. Describe what this PR does Skip OnDelete/nil RollingUpdate image pre-download to prevent panic. Fix test queries to use v1beta1 ImagePullJobs and upgrade License CI to Ruby 3.3. ### Ⅱ. Does this pull request fix one issue? NONE ### Ⅲ. Describe how to verify it All three added DaemonSet regression tests passed locally (1.496s). GitHub CI is pending. ### Ⅳ. Special notes for reviews Gate remains disabled by default.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/openkruise/kruise/pull/2713?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=openkruise) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.37%. Comparing base ([`8b5db6e`](https://app.codecov.io/gh/openkruise/kruise/commit/8b5db6e2d3153657f2e544458369ff953e78bdd3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=openkruise)) to head ([`730b38b`](https://app.codecov.io/gh/openkruise/kruise/commit/730b38be6223c7201889371e4f95e11c60921852?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=openkruise)). :warning: Report is 1 commits behind head on master.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ 
-  > /lgtm /approve
+- **Issue #2751** (2026-12-30): **fix(imagelistpulljob): ignore removed images when calculating status**
+  *Symptoms*: ### Ⅰ. Describe what this PR does  `calculateStatus` counts all owned ImagePullJobs, including those pending deletion after an image is removed from `spec.images`. This can cause the ImageListPullJob to report completion while another image is still being pulled.  This change calculates status using only images present in `spec.images` and adds a regression test for premature completion.  ### Ⅱ. Does this pull request fix one issue?  Fixes #2750  ### Ⅲ. Describe how to verify it  Run `go test ./pkg/controller/imagelistpulljob -count=1`  The regression test fails before the fix and passes afterward.  ### Ⅳ. Special notes for reviews  None. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1249,204 +1246,408 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01214155` (2026-12-18)
-**Commit Message**: fix(containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env (#2718)
+### Incident Patch 1: `ef1b8a49` (2026-12-30)
+**Commit Message**: fix(imagepulljob): scope pull secrets to tag owner namespaces (#2771)
 
-GetContainerPriority dereferenced e.ValueFrom.ConfigMapKeyRef.Key[2:]
-unconditionally, so a user-set KRUISE_CONTAINER_BARRIER env with a nil
-ValueFrom, a nil ConfigMapKeyRef, or a key shorter than 2 chars crashed
-kruise-manager inside the pod watch predicate, and again on every restart
-while the pod exists. Skip malformed envs and keep scanning so a valid
-webhook-injected env appended later still takes effect.
+NodeImage merges ImagePullJobs of all namespaces into one per-repository
+entry with a shared pullSecrets list, and kruise-daemon passed the whole
+list to every tag's pull worker. A tag now only receives secrets whose
+source namespace (imagepulljobs.kruise.io/source-key annotation, falling
+back to the secret's own namespace) matches one of its ownerReferences
+namespaces, so credentials synced for one namespace are no longer used
+to pull tags owned by another namespace.
 
-Signed-off-by: 守辰 <[REDACTED_EMAIL]>
+The source-key annotation constant moves to the shared daemon util
+package; the controller keeps an alias so existing references are
+unchanged. No API or CRD change; only kruise-daemon behavior changes.
 
-**File**: `pkg/controller/containerlaunchpriority/container_launch_priority_controller_test.go` (modified, +21/-0)
+Behavior notes:
+- Secrets without the source annotation (e.g. created directly in
+  kruise-daemon-config) are only used by jobs in that namespace.
+- Tags without ownerReferences pull anonymously.
+
+Signed-off-by: furykerry-bot <[REDACTED_EMAIL]>
+Co-authored-by: furykerry-bot <[REDACTED_EMAIL]>
+
+**File**: `pkg/controller/imagepulljob/imagepulljob_controller.go` (modified, +1/-1)
 ```diff
-@@ -187,6 +187,27 @@ func TestFindNextPriorities(t *testing.T) {
- 			},
- 			expected: []int{-1, 0, 3},
- 		},
-+		{
-+			// user-set malformed barrier envs must be skipped without panicking
-+			pod: &v1.Pod{
-+				Spec: v1.PodSpec{Containers: []v1.Container{
-+					{Name: "a", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, Value: "user-set-value"}}},
-+					{Name: "b", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, ValueFrom: &v1.EnvVarSource{
-+						ConfigMapKeyRef: &v1.ConfigMapKeySelector{Key: "p"},
-+					}}}},
-+					{Name: "c", Env: []v1.EnvVar{utilcontainerlaunchpriority.GeneratePriorityEnv(3, podName)}},
-+				}},
-+			},
-+			expected: []int{3},
-+		},
-+		{
-+			pod: &v1.Pod{
-+				Spec: v1.PodSpec{Containers: []v1.Container{
-+					{Name: "a", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, Value: "user-set-value"}}},
-+				}},
-+			},
-+			expected: nil,
-+		},
- 	}
+@@ -71,7 +71,7 @@ const (
  
- 	for i, tc := range cases {
+ 	// SecretAnnotationSourceSecretKey stores the reference (namespace/name) to the source secret
+ 	// that was used to create the corresponding secret in kruise-daemon-config namespace.
+-	SecretAnnotationSourceSecretKey = "imagepulljobs.kruise.io/source-key"
++	SecretAnnotationSourceSecretKey = daemonutil.SecretAnnotationSourceSecretKey
+ 
+ 	// Deprecated: New code should not include this annotation for secrets
+ 	SecretLabelSourceSecretUID = "imagepulljobs.kruise.io/source-uid"
 ```
 
-**File**: `pkg/util/containerlaunchpriority/container_launch_priority.go` (modified, +18/-3)
+**File**: `pkg/daemon/imagepuller/imagepuller_worker.go` (modified, +29/-1)
 ```diff
-@@ -19,6 +19,7 @@ package containerlaunchpriority
- import (
- 	"fmt"
- 	"strconv"
-+	"strings"
- 
+@@ -26,6 +26,7 @@ import (
  	v1 "k8s.io/api/core/v1"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/util/sets"
++	"k8s.io/client-go/tools/cache"
+ 	"k8s.io/client-go/tools/record"
+ 	"k8s.io/klog/v2"
  
-@@ -32,10 +33,24 @@ const (
+@@ -218,14 +219,41 @@ func (w *realWorkerPool) Sync(spec *appsv1beta1.ImageSpec, status *appsv1beta1.I
+ 		_, ok := w.pullWorkers[tagSpec.Tag]
  
- func GetContainerPriority(c *v1.Container) *int {
- 	for _, e := range c.Env {
--		if e.Name == appspub.ContainerLaunchBarrierEnvName {
--			p, _ := strconv.Atoi(e.ValueFrom.ConfigMapKeyRef.Key[priorityStartIndex:])
--			return &p
-+		if e.Name != appspub.ContainerLaunchBarrierEnvName {
-+			continue
+ 		if !ok {
+-			worker := newPullWorker(w.name, tagSpec, spec.SandboxConfig, secrets, w.runtime, w, ref, w.eventRecorder)
++			worker := newPullWorker(w.name, tagSpec, spec.SandboxConfig, filterSecretsForTag(secrets, tagSpec), w.runtime, w, ref, w.eventRecorder)
+ 			w.pullWorkers[tagSpec.Tag] = worker
  		}
-+		// The env may be set by users instead of the Kruise webhook, so skip
-+		// any malformed value rather than panicking. Keep scanning since the
-+		// webhook appends its generated env after user-set ones.
-+		if e.ValueFrom == nil || e.ValueFrom.ConfigMapKeyRef == nil {
-+			continue
-+		}
-+		key := e.ValueFrom.ConfigMapKeyRef.Key
-+		if !strings.HasPrefix(key, "p_") {
-+			continue
-+		}
-+		p, err := strconv.Atoi(key[priorityStartIndex:])
-+		if err != nil {
-+			continue
-+		}
-+		return &p
  	}
+ 
  	return nil
  }
+ 
++// filterSecretsForTag only passes secrets whose source namespace matches one of the tag's
++// owner namespaces, so a tag never borrows credentials synced for another namespace.
++func filterSecretsForTag(secrets []v1.Secret, tagSpec appsv1beta1.ImageTagSpec) []v1.Secret {
++	ownerNamespaces := sets.NewString()
++	for _, ref := range tagSpec.OwnerReferences {
++		ownerNamespaces.Insert(ref.Namespace)
++	}
++	var ret []v1.Secret
++	for _, secret := range secrets {
++		if ownerNamespaces.Has(secretSourceNamespace(secret)) {
++			ret = append(ret, secret)
++		}
++	}
++	return ret
++}
++
++// secretSourceNamespace resolves the namespace a pull secret was synced from. Secrets without
++// the source annotation (e.g. created directly in kruise-daemon-config) belong to their own namespace.
++func secretSourceNamespace(secret v1.Secret) string {
++	if sourceKey := secret.Annotations[daemonutil.SecretAnnotationSourceSecretKey]; sourceKey != "" {
++		if ns, _, err := cache.SplitMetaNamespaceKey(sourceKey); err == nil && ns != "" {
++			return ns
++		}
++	}
++	return secret.Namespace
++}
++
+ func (w *realWorkerPool) GetStatus() *appsv1beta1.ImageStatus {
+ 	w.Lock()
+ 	defer w.Unlock()
 ```
 
-**File**: `pkg/util/containerlaunchpriority/container_launch_priority_test.go` (modified, +67/-11)
+**File**: `pkg/daemon/imagepuller/imagepuller_worker_secret_test.go` (added, +293/-0)
 ```diff
-@@ -294,7 +294,7 @@ func TestGetContainerPriority_EdgeCases(t *testing.T) {
- 					},
- 				},
- 			},
--			expected: intPtr(5),
-+			expected: nil,
- 		},
- 		{
- 			name: "container with non-numeric priority",
-@@ -311,7 +311,7 @@ func TestGetContainerPriority_EdgeCases(t *testing.T) {
- 					},
- 				},
- 			},
--			expected: intPtr(0),
-+			expected: nil,
- 		},
- 		{
- 			name: "container with very large priority",
-@@ -343,19 +343,75 @@ func TestGetContainerPriority_EdgeCases(t *testing.T) {
- 			},
- 			expected: nil,
- 		},
+@@ -0,0 +1,293 @@
++/*
++Copyright 2025 The Kruise Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package imagepuller
++
++import (
++	"context"
++	"testing"
++	"time"
++
++	v1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/client-go/tools/record"
++
++	appsv1beta1 "github.com/openkruise/kruise/apis/apps/v1beta1"
++	daemonutil "github.com/openkruise/kruise/pkg/daemon/util"
++)
++
++func TestSecretSourceNamespace(t *testing.T) {
++	testCases := []struct {
++		name        string
++		annotations map[string]string
++		namespace   string
++		expect      string
++	}{
 +		{
-+			name: "container with ValueFrom but no ConfigMapKeyRef",
-+			container: &v1.Container{
-+				Name: "test-container",
-+				Env: []v1.EnvVar{
-+					{
-+						Name: appspub.ContainerLaunchBarrierEnvName,
-+						ValueFrom: &v1.EnvVarSource{
-+							SecretKeyRef: &v1.SecretKeySelector{
-+								Key: "p_5",
-+							},
-+						},
-+					},
-+				},
-+			},
-+			expected: nil,
++			name:        "synced secret with source namespace",
++			annotations: map[string]string{daemonutil.SecretAnnotationSourceSecretKey: "ns-a/regcred"},
++			namespace:   "kruise-daemon-config",
++			expect:      "ns-a",
 +		},
 +		{
-+			name: "container with empty key",
-+			container: &v1.Container{
-+				Name: "test-container",
-+				Env: []v1.EnvVar{
-+					{
-+						Name: appspub.ContainerLaunchBarrierEnvName,
-+						ValueFrom: &v1.EnvVarSource{
-+							ConfigMapKeyRef: &v1.ConfigMapKeySelector{
-+								Key: "",
-+							},
-+						},
-+					},
-+				},
-+			},
-+			expected: nil,
++			name:        "source key without namespace",
++			annotations: map[string]string{daemonutil.SecretAnnotationSourceSecretKey: "regcred"},
++			namespace:   "kruise-daemon-config",
++			expect:      "kruise-daemon-config",
 +		},
 +		{
-+			name: "container with prefix-only key",
-+			container: &v1.Container{
-+				Name: "test-container",
-+				Env: []v1.EnvVar{
-+					{
-+						Name: appspub.ContainerLaunchBarrierEnvName,
-+						ValueFrom: &v1.EnvVarSource{
-+							ConfigMapKeyRef: &v1.ConfigMapKeySelector{
-+								Key: "p_",
-+							},
-+						},
-+					},
-+				},
-+			},
-+			expected: nil,
++			name:        "malformed source key",
++			annotations: map[string]string{daemonutil.SecretAnnotationSourceSecretKey: "a/b/c"},
++			namespace:   "kruise-daemon-config",
++			expect:      "kruise-daemon-config",
 +		},
 +		{
-+			name: "malformed user-set env followed by webhook-injected env",
-+			container: &v1.Container{
-+				Name: "test-container",
-+				Env: []v1.EnvVar{
-+					{
-+						Name:  appspub.ContainerLaunchBarrierEnvName,
-+						Value: "direct-value",
-+					},
-+					GeneratePriorityEnv(7, "test-pod"),
-+				},
-+			},
-+			expected: intPtr(7),
++			name:        "empty source key",
++			annotations: map[string]string{daemonutil.SecretAnnotationSourceSecretKey: ""},
++			namespace:   "kruise-daemon-config",
++			expect:      "kruise-daemon-config",
 +		},
++		{
++			name:      "no annotation",
++			namespace: "kruise-daemon-config",
++			expect:    "kruise-daemon-config",
++		},
++	}
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			secret := v1.Secret{
++				ObjectMeta: metav1.ObjectMeta{
++					Namespace:   tc.namespace,
++					Name:        "regcred",
++					Annotations: tc.annotations,
++				},
++			}
++			if got := secretSourceNamespace(secret); got != tc.expect {
++				t.Errorf("expect source namespace %q, but got %q", tc.expect, got)
++			}
++		})
++	}
++}
++
++func TestFilterSecretsForTag(t *testing.T) {
++	synced := func(name, sourceNS string) v1.Secret {
++		s := v1.Secret{
++			ObjectMeta: metav1.ObjectMeta{
++				Namespace: "kruise-daemon-config",
++				Name:      name,
++			},
++		}
++		if sourceNS != "" {
++			s.Annotations = map[string]string{daemonutil.SecretAnnotationSourceSecretKey: sourceNS + "/regcred"}
++		}
++		return s
++	}
++	copyA := synced("copy-a", "ns-a")
++	copyB := synced("copy-b", "ns-b")
++	local := synced("local", "")
++	secrets := []v1.Secret{copyA, copyB, local}
++
++	owner := func(namespaces ...string) []v1.ObjectReference {
++		var refs []v1.ObjectReference
++		for _, ns := range namespaces {
++			refs = append(refs, v1.ObjectReference{Namespace: ns, Name: "job"})
++		}
++		return refs
++	}
++
++	testCases := []struct {
++		name   string
++		owners []v1.ObjectReference
++		expect []string
++	}{
++		{name: "owner in ns-a gets only ns-a secret", owners: owner("ns-a"), expect: []string{"copy-a"}},
++		{name: "owner in ns-b gets only ns-b secret", owners: owner("ns-b"), expect: []string{"copy-b"}},
++		{name: "owners in both namespaces get both secrets", owners: owner("ns-a", "ns-b"), expect: []string{"copy-a", "copy-b"}},
++		{name: "no owner gets no secret", owners: nil, expect: nil},
++		{name: "unrelated namespace gets no secret", owners: owner("ns-c"), expect: nil},
++		{name: "kruise-daemon-config owner gets local secret", owners: owner("kruise-daemon-config"), expect: []string{"local"}},
++	}
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			tagSpec := appsv1beta1.ImageTagSpec{Tag: "v1", OwnerReferences: tc.owners}
++			got := filterSecretsForTag(secrets, tagSpec)
++			if len(got) != len(tc.expect) {
++				t.Fatalf("expect %v secrets, but got %d", tc.expect, len(got))
++			}
++			for i, s := range got {
++				if s.Name != tc.expect[i] {
++					t.Errorf("expect secret %q at %d, but got %q", tc.expect[i], i, s.Name)
++				}
++			}
++		})
++	}
++}
++
++type mapSecretManager struct {
++	secrets map[string]v1.Secret
++}
++
++func (m *mapSecretManager) GetSecrets(refs []appsv1beta1.ReferenceObject) ([]v1.Secret, error) {
++	var ret []v1.Secret
++	for _, ref := range refs {
++		if s, ok := m.secrets[ref.Namespace+"/"+ref.Name]; ok {
++			ret = append(ret, s)
++		}
++	}
++	return ret, nil
++}
++
++func secretNames(secrets []v1.Secret) []string {
++	var names []string
++	for _, s := range secrets {
++		names = append(names, s.Name)
++	}
++	return names
++}
++
++func equalNames(a, b []string) bool {
++	if len(a) != len(b) {
++
+```
+
+**File**: `pkg/daemon/util/secret_manager.go` (modified, +4/-0)
+```diff
+@@ -29,6 +29,10 @@ import (
+ 	appsv1beta1 "github.com/openkruise/kruise/apis/apps/v1beta1"
+ )
+ 
++// SecretAnnotationSourceSecretKey stores the reference (namespace/name) to the source secret
++// that was used to create the corresponding secret in kruise-daemon-config namespace.
++const SecretAnnotationSourceSecretKey = "imagepulljobs.kruise.io/source-key"
++
+ // SecretManager is the interface to get secrets from API Server.
+ type SecretManager interface {
+ 	GetSecrets(secret []appsv1beta1.ReferenceObject) ([]v1.Secret, error)
+```
+
+---
+
+### Incident Patch 2: `87261db9` (2026-12-22)
+**Commit Message**: fix(imagelistpulljob): sort failed images by name
+
+Signed-off-by: Santhil Kherwal <[REDACTED_EMAIL]>
+
+**File**: `pkg/controller/imagelistpulljob/imagelistpulljob_controller.go` (modified, +5/-0)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	"fmt"
+ 	"hash/fnv"
+ 	"reflect"
++	"sort"
+ 	"time"
+ 
+ 	appsv1 "k8s.io/api/apps/v1"
+@@ -291,6 +292,10 @@ func (r *ReconcileImageListPullJob) calculateStatus(job *appsv1beta1.ImageListPu
+ 		}
  	}
  
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
--			// For cases that would panic, we need to handle them specially
--			if tt.name == "container with env var but no ValueFrom" ||
--				tt.name == "container with invalid key format (too short)" {
--				assert.Panics(t, func() {
--					GetContainerPriority(tt.container)
--				})
--				return
--			}
--
- 			result := GetContainerPriority(tt.container)
- 			if tt.expected == nil {
- 				assert.Nil(t, result)
++	sort.Slice(failedImageStatuses, func(i, j int) bool {
++		return failedImageStatuses[i].Name < failedImageStatuses[j].Name
++	})
++
+ 	// 4. status
+ 	newStatus := &appsv1beta1.ImageListPullJobStatus{
+ 		Desired:             int32(len(job.Spec.Images)),
+```
+
+**File**: `pkg/controller/imagelistpulljob/imagelistpulljob_controller_test.go` (modified, +22/-0)
+```diff
+@@ -74,6 +74,28 @@ func TestCalculateStatusIgnoresRemovedImage(t *testing.T) {
+ 	assert.Nil(t, status.CompletionTime)
+ }
+ 
++func TestCalculateStatusSortsFailedImages(t *testing.T) {
++	now := metav1.Now()
++	job := &appsv1beta1.ImageListPullJob{}
++	job.Spec.Images = []string{"nginx", "httpd", "busybox"}
++	job.Spec.CompletionPolicy.Type = appsv1beta1.Never
++	children := make(map[string]*appsv1beta1.ImagePullJob)
++	for _, image := range job.Spec.Images {
++		children[image] = &appsv1beta1.ImagePullJob{
++			Spec:   appsv1beta1.ImagePullJobSpec{Image: image},
++			Status: appsv1beta1.ImagePullJobStatus{StartTime: &now, Desired: 1, Failed: 1},
++		}
++	}
++
++	r := ReconcileImageListPullJob{clock: clock.RealClock{}}
++	status := r.calculateStatus(job, children)
++	var failed []string
++	for _, f := range status.FailedImageStatuses {
++		failed = append(failed, f.Name)
++	}
++	assert.Equal(t, []string{"busybox", "httpd", "nginx"}, failed)
++}
++
+ func TestReconcile(t *testing.T) {
+ 	now := metav1.Now()
+ 	instance := &appsv1beta1.ImageListPullJob{
+```
+
+---
+
+### Incident Patch 3: `e627be33` (2026-12-30)
+**Commit Message**: fix(imagelistpulljob): ignore removed images when calculating status (#2751)
+
+Signed-off-by: Santhil Kherwal <[REDACTED_EMAIL]>
+
+**File**: `pkg/controller/imagelistpulljob/imagelistpulljob_controller.go` (modified, +3/-2)
+```diff
+@@ -263,8 +263,9 @@ func (r *ReconcileImageListPullJob) calculateStatus(job *appsv1beta1.ImageListPu
+ 	// record the failed image status
+ 	var failedImageStatuses []*appsv1beta1.FailedImageStatus
+ 
+-	for _, imagePullJob := range imagePullJobs {
+-		if imagePullJob.Status.StartTime == nil {
++	for _, image := range job.Spec.Images {
++		imagePullJob := imagePullJobs[image]
++		if imagePullJob == nil || imagePullJob.Status.StartTime == nil {
+ 			continue
+ 		}
+ 
+```
+
+**File**: `pkg/controller/imagelistpulljob/imagelistpulljob_controller_test.go` (modified, +24/-0)
+```diff
+@@ -50,6 +50,30 @@ func init() {
+ 	utilruntime.Must(appsv1beta1.AddToScheme(testscheme))
+ }
+ 
++func TestCalculateStatusIgnoresRemovedImage(t *testing.T) {
++	now := metav1.Now()
++	job := &appsv1beta1.ImageListPullJob{}
++	job.Spec.Images = []string{"busybox:1.35"}
++	job.Spec.CompletionPolicy.Type = appsv1beta1.Always
++	children := map[string]*appsv1beta1.ImagePullJob{
++		"nginx:1.9.1": {
++			Spec:   appsv1beta1.ImagePullJobSpec{Image: "nginx:1.9.1"},
++			Status: appsv1beta1.ImagePullJobStatus{StartTime: &now, CompletionTime: &now, Desired: 1, Succeeded: 1},
++		},
++		"busybox:1.35": {
++			Spec:   appsv1beta1.ImagePullJobSpec{Image: "busybox:1.35"},
++			Status: appsv1beta1.ImagePullJobStatus{StartTime: &now, Desired: 1, Active: 1},
++		},
++	}
++
++	r := ReconcileImageListPullJob{clock: clock.RealClock{}}
++	status := r.calculateStatus(job, children)
++	assert.Equal(t, int32(1), status.Active)
++	assert.Zero(t, status.Completed)
++	assert.Zero(t, status.Succeeded)
++	assert.Nil(t, status.CompletionTime)
++}
++
+ func TestReconcile(t *testing.T) {
+ 	now := metav1.Now()
+ 	instance := &appsv1beta1.ImageListPullJob{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2771** (2026-12-30): fix(imagepulljob): scope pull secrets to tag owner namespaces (@furykerry-bot)
+- **PR #2751** (2026-12-30): fix(imagelistpulljob): ignore removed images when calculating status (@santhil-cyber)
+- **PR #2747** (2026-12-30): fix(imagelistpulljob): sort failed images by name (@santhil-cyber)
 - **PR #2718** (2026-12-18): fix(containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env (@furykerry)
 - **PR #2713** (2026-12-17): fix(daemonset): guard image pre-download for OnDelete (@zmberg)
 - **PR #2709** (2026-12-17): fix: handle UnitedDeployment matchExpressions-only selectors (@gaoyk19)
-- **PR #2706** (closed): fix: deep copy image pull job nested fields (@gaoyk19)
-- **PR #2699** (2026-12-17): chore(ci): pin license_finder and the ginkgo CLI (@Darshanpawar7)
-- **PR #2696** (2026-12-17): fix(statefulset): restore the spec fields after the update validation (@LAKSHYAMEWARA0025)
 
 ---
 
@@ -1466,51 +1667,31 @@ Signed-off-by: 守辰 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env
+## X. imagepulljob): scope pull secrets to tag owner namespaces
 
 **RULE**:
-When implementing operations in `pkg/controller/containerlaunchpriority/container_launch_priority_controller_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openkruise/kruise. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/controller/imagepulljob/imagepulljob_controller.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openkruise/kruise. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01214155`: containerlaunchpriority): avoid panic on user-set KRUISE_CONTAINER_BARRIER env. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ef1b8a49`: imagepulljob): scope pull secrets to tag owner namespaces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/controller/containerlaunchpriority/container_launch_priority_controller_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/controller/imagepulljob/imagepulljob_controller.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		{
-			// user-set malformed barrier envs must be skipped without panicking
-			pod: &v1.Pod{
-				Spec: v1.PodSpec{Containers: []v1.Container{
-					{Name: "a", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, Value: "user-set-value"}}},
-					{Name: "b", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, ValueFrom: &v1.EnvVarSource{
-						ConfigMapKeyRef: &v1.ConfigMapKeySelector{Key: "p"},
-					}}}},
-					{Name: "c", Env: []v1.EnvVar{utilcontainerlaunchpriority.GeneratePriorityEnv(3, podName)}},
-				}},
-			},
-			expected: []int{3},
-		},
-		{
-			pod: &v1.Pod{
-				Spec: v1.PodSpec{Containers: []v1.Container{
-					{Name: "a", Env: []v1.EnvVar{{Name: appspub.ContainerLaunchBarrierEnvName, Value: "user-set-value"}}},
-				}},
-			},
-			expected: nil,
-		},
+	SecretAnnotationSourceSecretKey = daemonutil.SecretAnnotationSourceSecretKey
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	SecretAnnotationSourceSecretKey = "imagepulljobs.kruise.io/source-key"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01214155` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ef1b8a49` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -3023,10 +3023,10 @@
     "repository": "openkruise/kruise",
     "platform": "github",
     "sourceUrl": "https://github.com/openkruise/kruise",
-    "sourceVersion": "01214155",
+    "sourceVersion": "ef1b8a49",
     "license": "NOASSERTION",
-    "contentHash": "7825b6824a22047c1e9db2036395dc41be40311de87e0ae60250470e7fe54081",
-    "lastHarvestedAt": "2026-12-19T04:43:31.905Z",
+    "contentHash": "756c92ebf9af33a581b36e5fbbb40cb6a9c00227aa73b330f9f1c78370fae6f7",
+    "lastHarvestedAt": "2026-12-31T00:31:34.737Z",
     "learningId": "learn-github-openkruise-kruise"
   },
   "callstack-react-native-paper": {
@@ -6423,10 +6423,10 @@
     "repository": "meilisearch/meilisearch",
     "platform": "github",
     "sourceUrl": "https://github.com/meilisearch/meilisearch",
-    "sourceVersion": "0c7f8f47",
+    "sourceVersion": "e324d79e",
     "license": "NOASSERTION",
-    "contentHash": "cbdce12281698c4dc55bc16bc955336b1e132077621e32aa0e231f53cb7832f9",
-    "lastHarvestedAt": "2026-12-22T00:41:25.579Z",
+    "contentHash": "c846290b140e2e84768ead8e6d2e121ec3d85669c01bdedf27b91260dbeed752",
+    "lastHarvestedAt": "2026-12-31T00:31:40.091Z",
     "learningId": "learn-github-meilisearch-meilisearch"
   },
   "pacocoursey-cmdk": {
@@ -11825,8 +11825,8 @@
     "sourceUrl": "https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer",
     "sourceVersion": "hf-divagr1925-qwen3.5-4b-qwenputer",
     "license": "Open-Source",
-    "contentHash": "483de8f5f4a11a553c8b366d73ed89121492427a0f49dfe13b0d96e31a9a30ef",
-    "lastHarvestedAt": "2026-12-22T20:28:09.476Z",
+    "contentHash": "d4f9d736ca2d8ce9065ee6332635dbca1be3cfaa40eb6046bdc7965d7ac32d93",
+    "lastHarvestedAt": "2026-12-31T00:31:24.129Z",
     "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer"
   },
   "hf-abenzerps-qwen-image-2.1-turbo-quantized": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T00:17:38.234Z",
+  "last_updated": "2026-12-31T00:31:40.103Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4656,14 +4656,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openkruise-kruise",
-      "content_hash": "7825b6824a22047c1e9db2036395dc41be40311de87e0ae60250470e7fe54081",
-      "verified_at": "2026-12-19T04:43:31.917Z",
+      "content_hash": "756c92ebf9af33a581b36e5fbbb40cb6a9c00227aa73b330f9f1c78370fae6f7",
+      "verified_at": "2026-12-31T00:31:34.747Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T04:43:31.917Z"
+      "last_updated": "2026-12-31T00:31:34.747Z"
     },
     "callstack/react-native-paper": {
       "repository": "callstack/react-native-paper",
@@ -9726,14 +9726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meilisearch-meilisearch",
-      "content_hash": "cbdce12281698c4dc55bc16bc955336b1e132077621e32aa0e231f53cb7832f9",
-      "verified_at": "2026-12-22T00:41:25.588Z",
+      "content_hash": "c846290b140e2e84768ead8e6d2e121ec3d85669c01bdedf27b91260dbeed752",
+      "verified_at": "2026-12-31T00:31:40.102Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T00:41:25.588Z"
+      "last_updated": "2026-12-31T00:31:40.102Z"
     },
     "dip/cmdk": {
       "repository": "dip/cmdk",
@@ -17796,14 +17796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-      "content_hash": "483de8f5f4a11a553c8b366d73ed89121492427a0f49dfe13b0d96e31a9a30ef",
-      "verified_at": "2026-12-22T20:28:09.489Z",
+      "content_hash": "d4f9d736ca2d8ce9065ee6332635dbca1be3cfaa40eb6046bdc7965d7ac32d93",
+      "verified_at": "2026-12-31T00:31:24.140Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T20:28:09.489Z"
+      "last_updated": "2026-12-31T00:31:24.140Z"
     },
     "abenzerps/Qwen-Image-2.1-Turbo-Quantized": {
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
