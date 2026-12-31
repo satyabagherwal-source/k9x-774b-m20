@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T01:39:18.959Z",
+  "last_updated": "2026-12-31T01:53:28.660Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "78a6f2e9c7d831fd3a326d4cb225dac33b06578b96c44afa9acd6d93a8bb903c",
+      "content_hash": "37203f4d09dd1fdc72652b6a4364d53d98979fce3fef9f2874d03bf3e19a9127",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T23:33:36.794Z"
+      "persisted_at": "2026-12-31T01:53:28.660Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d186e145b780b16e34b37fad8595b390aa0b657868ffb3bbb2210888c07b3ca5",
+      "content_hash": "63b5e8c8d7974dc8f0065825d16f62da3fe4bf8d0a68b775559230b8596849a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T01:02:52.174Z"
+      "persisted_at": "2026-12-31T01:53:26.018Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -300358,9 +300358,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "80ed9ea82f59ba7859dc3083f84614b97f15147c8c4c981bbef8bc70ad3f0de7",
+      "content_hash": "cf83c89e3d9ca4b46457f12e9cc5b30b5073910234a8b011b45ca8cbc89a8e65",
       "domain_letter": "A",
-      "persisted_at": "2026-12-30T23:33:35.867Z"
+      "persisted_at": "2026-12-31T01:53:28.024Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -302862,7 +302862,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
       "source_version": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4",
-      "content_hash": "2f3d741f2e142b33848961d15ec6c14fb481a42227abdf6e709fd5ee4893545a",
+      "content_hash": "6a84acfe310c01a982ae1436392e7f4fe24ce4ac3a61bf0f25766a2669885a00",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -302871,7 +302871,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T21:38:22.111Z",
+      "verified_at": "2026-12-31T01:53:11.131Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302888,9 +302888,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/DeepSeek-V4.1-Flash-1017-NVFP4 Core Invariants",
       "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
       "source_version": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4",
-      "content_hash": "8d6707993a82f4501e423e5eff9395e766af7ffc9e6db70983503cf064b1f6eb",
+      "content_hash": "0547f51ce5d20f5c4b8aa825b65ec2b208be6a11183baa125d9c5e802d699bff",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T21:38:23.111Z"
+      "persisted_at": "2026-12-31T01:53:12.007Z"
     },
     "rule-8986": {
       "learning_id": "rule-8986",
@@ -302926,9 +302926,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings Core Invariants",
       "repository": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e574d6362bfe421f6bb25ae22413328ad4be455191cd866db30e16f1a2df121",
+      "content_hash": "b67edadfc1051c9a8b78e0e4e203d54b82a38d55689ae2232e56360611ade336",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T21:38:45.019Z"
+      "persisted_at": "2026-12-31T01:53:23.596Z"
     },
     "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4": {
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
@@ -476521,9 +476521,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "65c0bee5c133f0ea7392196d0a98ba49439d201f7e38ad92a19f24af302ef184",
+      "content_hash": "a203d53fab1d56a227e32efb8ce4383e968cdbc747fdcc44d26006bd38bcc201",
       "domain_letter": "A",
-      "persisted_at": "2026-12-30T23:33:36.349Z"
+      "persisted_at": "2026-12-31T01:53:28.367Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -573096,9 +573096,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "056cbe3b34e8ca138e467beeedb73c33db2fa04ac6e232f8d1013c6161084d5d",
+      "content_hash": "5f146d56ba10270b881aaddf26bde5eb0db5373ace24a4892d988830690c61e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T01:02:51.808Z"
+      "persisted_at": "2026-12-31T01:53:25.675Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -587508,13 +587508,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0OPY-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TPNN-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "43c4f9b00570e146979907d3a37e3c4bd25b19429dcf7ec20be4fb0769359d71",
+      "content_hash": "e838a8f9034366b4e1842aea080002d5e04eb3bac0d9840b27233916a77a6604",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T01:02:51.431Z"
+      "persisted_at": "2026-12-31T01:53:25.283Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -607211,13 +607211,13 @@
       "item_id": "candidate_directive-triage-bot-fix-crash-on-inline-comments-without-a-user",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TVYU-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TRGX-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "title": "triage-bot: Fix crash on inline comments without a user.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7f5a87c8ad31b30b6f1111c59173708d4ce51c0007e43a75bc54e2883d2b50c",
+      "content_hash": "388188b63c2ccdd6975330f12b0d6eb0a8ab4edd49e3c5c75161e1a0e7bd2f40",
       "domain_letter": "A",
-      "persisted_at": "2026-12-30T23:33:35.383Z"
+      "persisted_at": "2026-12-31T01:53:27.634Z"
     },
     "rule-16669": {
       "learning_id": "rule-16669",

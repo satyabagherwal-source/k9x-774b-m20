@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T01:39:13.873Z",
-    "lastVerified": "2026-12-31T01:39:13.873Z",
+    "lastChecked": "2026-12-31T01:53:22.856Z",
+    "lastVerified": "2026-12-31T01:53:22.856Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-31T00:45:58.525Z",
+    "lastChecked": "2026-12-31T01:53:22.848Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-31T00:45:58.525Z"
+    "lastVerified": "2026-12-31T01:53:22.848Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -533,9 +533,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-12-29T14:18:43.131Z",
+    "lastChecked": "2026-12-31T01:53:20.345Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-12-29T14:18:43.131Z"
+    "lastVerified": "2026-12-31T01:53:20.345Z"
   },
   "hf-baai-bge-small-en-v1.5": {
     "name": "BAAI/bge-small-en-v1.5",
@@ -934,8 +934,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T17:57:36.630Z",
-    "lastVerified": "2026-12-30T17:57:36.630Z",
+    "lastChecked": "2026-12-31T01:53:17.692Z",
+    "lastVerified": "2026-12-31T01:53:17.692Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -3154,16 +3154,16 @@
   "devhubapp-devhub": {
     "name": "devhub",
     "officialUrl": "https://github.com/devhubapp/devhub",
-    "lastChecked": "2026-12-26T22:30:07.838Z",
+    "lastChecked": "2026-12-31T01:53:13.086Z",
     "revisionIdentifier": "1d0d66a3",
-    "lastVerified": "2026-12-26T22:30:07.838Z"
+    "lastVerified": "2026-12-31T01:53:13.086Z"
   },
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-29T17:54:24.362Z",
+    "lastChecked": "2026-12-31T01:53:15.223Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-29T17:54:24.362Z"
+    "lastVerified": "2026-12-31T01:53:15.223Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -3667,9 +3667,9 @@
   "mfontanini-presenterm": {
     "name": "presenterm",
     "officialUrl": "https://github.com/mfontanini/presenterm",
-    "lastChecked": "2026-12-29T02:23:20.902Z",
+    "lastChecked": "2026-12-31T01:53:07.692Z",
     "revisionIdentifier": "aa667f91",
-    "lastVerified": "2026-12-29T02:23:20.902Z"
+    "lastVerified": "2026-12-31T01:53:07.692Z"
   },
   "hf-baai-bge-m3": {
     "name": "BAAI/bge-m3",
@@ -13725,6 +13725,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
     "contentHash": "680e326456166e926a30f7a844e59d6a9e7d5c88359796a9aef4f2d0dd0d2dea",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4": {
+    "name": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
+    "officialUrl": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T01:53:10.485Z",
+    "lastVerified": "2026-12-31T01:53:10.485Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
+    "contentHash": "6a84acfe310c01a982ae1436392e7f4fe24ce4ac3a61bf0f25766a2669885a00",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

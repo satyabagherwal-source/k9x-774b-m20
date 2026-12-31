@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-WLZ8",
-    "timestamp": "2026-12-28T22:08:23.108Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "9a33ff5ccf91ea08ae02187cce64e7e340e103d4d10a8fd00a8dc65c296a2d52",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-IA7J",
     "timestamp": "2026-12-28T22:25:14.287Z",
     "repository": "octodns/octodns",
@@ -7492,6 +7477,21 @@
     "contentHash": "29237a679049bcf2c02fd80118a9671665445c2c0be27f560a635e6569e44617",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-TF2I",
+    "timestamp": "2026-12-31T01:53:11.562Z",
+    "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
+    "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
+    "contentHash": "6a84acfe310c01a982ae1436392e7f4fe24ce4ac3a61bf0f25766a2669885a00",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

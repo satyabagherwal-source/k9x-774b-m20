@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T01:39:18.002Z",
+  "last_updated": "2026-12-31T01:53:27.634Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-0OPY",
+      "id": "CD-TPNN",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-0OPY-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TPNN-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
@@ -207673,14 +207673,14 @@
       "staged_date": "2026-12-30"
     },
     {
-      "id": "CD-TVYU",
+      "id": "CD-TRGX",
       "directive_title": "triage-bot: Fix crash on inline comments without a user.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TVYU-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TRGX-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-30",
+      "date_staged": "2026-12-31",
       "domain_letter": "A"
     },
     {
@@ -208751,6 +208751,24 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-613CC7",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-613CC7-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-BAB84A",
+      "directive_title": "triage-bot: Fix crash on inline comments without a user.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BAB84A-triage-bot-fix-crash-on-inline-comments-.md",
+      "staged_date": "2026-12-31"
     }
   ]
 }

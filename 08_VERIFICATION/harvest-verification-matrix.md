@@ -22988,3 +22988,4 @@
 | `CYCLE-20261231-B696` | `2026-12-31T01:39:00.330Z` | `moonshotai/Kimi-K3.1-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md` | Yes (`680e3264...`) |
 | `CYCLE-20261231-B8VN` | `2026-12-31T01:39:03.731Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16714` | Yes (`e4c96ccf...`) |
 | `CYCLE-20261231-BD8U` | `2026-12-31T01:39:09.390Z` | `RunanywhereAI/runanywhere-sdks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16715` | Yes (`29237a67...`) |
+| `CYCLE-20261231-TF2I` | `2026-12-31T01:53:11.562Z` | `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md` | Yes (`6a84acfe...`) |

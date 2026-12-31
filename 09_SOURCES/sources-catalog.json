@@ -11885,8 +11885,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
     "sourceVersion": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4",
     "license": "Open-Source",
-    "contentHash": "2f3d741f2e142b33848961d15ec6c14fb481a42227abdf6e709fd5ee4893545a",
-    "lastHarvestedAt": "2026-12-22T21:38:22.646Z",
+    "contentHash": "6a84acfe310c01a982ae1436392e7f4fe24ce4ac3a61bf0f25766a2669885a00",
+    "lastHarvestedAt": "2026-12-31T01:53:11.570Z",
     "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4"
   },
   "hf-moonshotai-kimi-k3.1-pro": {

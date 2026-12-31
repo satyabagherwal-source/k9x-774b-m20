@@ -23021,3 +23021,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonshotai-kimi-k3-1-pro` | `https://huggingface.co/moonshotai/Kimi-K3.1-Pro` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-31T01:39:00.337Z |
 | `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `c5bea53e` | Multi-dimensional audit evidence | 2026-12-31T01:39:03.737Z |
 | `learn-github-runanywhereai-runanywhere-sdks` | `https://github.com/RunanywhereAI/runanywhere-sdks` | `24152334` | Multi-dimensional audit evidence | 2026-12-31T01:39:09.396Z |
+| `learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4` | `https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-31T01:53:11.570Z |
