@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T06:40:33.439Z",
+  "last_updated": "2026-12-31T06:58:18.002Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7926,14 +7926,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wix-react-native-ui-lib",
-      "content_hash": "aee4b5331fe7185912f30ed95dd9533431db7057c5bb3ba5c7db45f6733373b0",
-      "verified_at": "2026-12-27T03:01:06.078Z",
+      "content_hash": "491e9e07bc5cfdd88dc93f414378c65aa538b22050b4332025a60ee9c705ab1b",
+      "verified_at": "2026-12-31T06:58:18.001Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T03:01:06.078Z"
+      "last_updated": "2026-12-31T06:58:18.001Z"
     },
     "goss-org/goss": {
       "repository": "goss-org/goss",
@@ -23954,6 +23954,36 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-31T04:44:16.846Z"
+    },
+    "RunMaestro/Maestro": {
+      "repository": "RunMaestro/Maestro",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-runmaestro-maestro",
+      "content_hash": "c03a3f54eab78aaed78b88e97875fbe382c652dd2c29b03447f8fe0234600558",
+      "verified_at": "2026-12-31T06:58:06.266Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-31T06:58:06.267Z"
+    },
+    "Aloxaf/silicon": {
+      "repository": "Aloxaf/silicon",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-aloxaf-silicon",
+      "content_hash": "bb2e641c2eb727cc6419d30734574458cd01c2a8cc100ab543062cf3045b38ce",
+      "verified_at": "2026-12-31T06:58:12.671Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-31T06:58:12.671Z"
     }
   },
   "repos": {

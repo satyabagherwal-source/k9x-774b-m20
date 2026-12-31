@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-31T05:53:30.687Z",
-    "lastVerified": "2026-12-31T05:53:30.687Z",
+    "lastChecked": "2026-12-31T06:58:20.798Z",
+    "lastVerified": "2026-12-31T06:58:20.798Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T06:40:36.984Z",
-    "lastVerified": "2026-12-31T06:40:36.984Z",
+    "lastChecked": "2026-12-31T06:58:22.587Z",
+    "lastVerified": "2026-12-31T06:58:22.587Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2012,9 +2012,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-29T19:41:51.614Z",
+    "lastChecked": "2026-12-31T06:58:17.857Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-29T19:41:51.614Z"
+    "lastVerified": "2026-12-31T06:58:17.857Z"
   },
   "unhappychoice-gitlogue": {
     "name": "gitlogue",
@@ -2337,9 +2337,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-30T23:04:05.381Z",
+    "lastChecked": "2026-12-31T06:58:15.621Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-30T23:04:05.381Z"
+    "lastVerified": "2026-12-31T06:58:15.621Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -4243,14 +4243,14 @@
     "officialUrl": "https://github.com/wix/react-native-ui-lib",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-27T03:01:04.095Z",
-    "lastVerified": "2026-12-27T03:01:04.095Z",
+    "lastChecked": "2026-12-31T06:58:15.443Z",
+    "lastVerified": "2026-12-31T06:58:15.443Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-wix-react-native-ui-lib",
-    "contentHash": "aee4b5331fe7185912f30ed95dd9533431db7057c5bb3ba5c7db45f6733373b0",
+    "contentHash": "491e9e07bc5cfdd88dc93f414378c65aa538b22050b4332025a60ee9c705ab1b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4258,9 +4258,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-12-29T22:51:42.313Z",
+    "lastChecked": "2026-12-31T06:58:13.156Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-12-29T22:51:42.313Z"
+    "lastVerified": "2026-12-31T06:58:13.156Z"
   },
   "helixdb-helix-db": {
     "name": "HelixDB/helix-db",
@@ -14072,6 +14072,40 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "runmaestro-maestro": {
+    "name": "RunMaestro/Maestro",
+    "officialUrl": "https://github.com/RunMaestro/Maestro",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-31T06:58:04.744Z",
+    "lastVerified": "2026-12-31T06:58:04.744Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-runmaestro-maestro",
+    "contentHash": "c03a3f54eab78aaed78b88e97875fbe382c652dd2c29b03447f8fe0234600558",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "aloxaf-silicon": {
+    "name": "Aloxaf/silicon",
+    "officialUrl": "https://github.com/Aloxaf/silicon",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-31T06:58:09.958Z",
+    "lastVerified": "2026-12-31T06:58:09.958Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aloxaf-silicon",
+    "contentHash": "bb2e641c2eb727cc6419d30734574458cd01c2a8cc100ab543062cf3045b38ce",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

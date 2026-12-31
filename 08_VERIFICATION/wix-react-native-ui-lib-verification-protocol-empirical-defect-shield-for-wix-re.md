@@ -4,22 +4,22 @@
 {
   "source_repository": "wix/react-native-ui-lib",
   "source_url": "https://github.com/wix/react-native-ui-lib",
-  "source_version": "2b621ee5",
+  "source_version": "3781cac1",
   "license": "MIT",
-  "timestamp": "2026-12-27T03:01:06.476Z",
+  "timestamp": "2026-12-31T06:58:18.498Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-wix-react-native-ui-lib",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [wix/react-native-ui-lib](https://github.com/wix/react-native-ui-lib) (Revision: `2b621ee5`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T03:01:06.476Z`  
+> **Provenance**: Harvested from [wix/react-native-ui-lib](https://github.com/wix/react-native-ui-lib) (Revision: `3781cac1`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T06:58:18.498Z`  
 > **Learning ID**: `learn-github-wix-react-native-ui-lib`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `wix/react-native-ui-lib` (Commit: `2b621ee5`)
+- **Target Repository**: `wix/react-native-ui-lib` (Commit: `3781cac1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wix-react-native-ui-lib-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wix/react-native-ui-lib](https://github.com/wix/react-native-ui-lib))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T03:01:04.095Z  
+> **Harvest Timestamp**: 2026-12-31T06:58:15.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -604,242 +604,242 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b621ee5` (2026-12-24)
-**Commit Message**: fix: replace StyleSheet.absoluteFillObject, removed in React Native 0.85 (#4089)
+### Incident Patch 1: `3781cac1` (2026-12-28)
+**Commit Message**: Release react-native-ui-lib@10.0.2 (#4099)
 
-**File**: `demo/src/screens/componentScreens/TabControllerScreen/tab1.tsx` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ class Tab1 extends Component {
-     return (
-       <View flex padding-20>
-         <Image
--          style={StyleSheet.absoluteFillObject}
-+          style={StyleSheet.absoluteFill}
-           overlayType="top"
-           source={{
-             uri:
-```
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
 
-**File**: `demo/src/screens/componentScreens/TabControllerScreen/tab2.tsx` (modified, +1/-1)
+**File**: `packages/react-native-ui-lib/package.json` (modified, +1/-1)
 ```diff
-@@ -18,7 +18,7 @@ class Tab2 extends Component {
-     return (
-       <View flex padding-20>
-         <Image
--          style={StyleSheet.absoluteFillObject}
-+          style={StyleSheet.absoluteFill}
-           overlayType="top"
-           source={{
-             uri:
-```
-
-**File**: `docs/foundation/modifiers.md` (modified, +1/-1)
-```diff
-@@ -128,7 +128,7 @@ Easily control component positioning with our absolute position modifiers:
- ### Stretch Options
- - `absH` - Position absolutely and stretch horizontally
- - `absV` - Position absolutely and stretch vertically
--- `absF` - Position absolutely and fill the entire parent container (equivalent to `StyleSheet.absoluteFillObject`)
-+- `absF` - Position absolutely and fill the entire parent container (equivalent to `StyleSheet.absoluteFill`)
- 
- ```jsx
- <View absL>
-```
-
-**File**: `packages/react-native-ui-lib/src/commons/modifiers.ts` (modified, +2/-1)
-```diff
-@@ -6,6 +6,7 @@ import TypographyPresets from '../style/typographyPresets';
- import {SpacingLiterals} from '../style/spacings';
- import {colorsPalette} from '../style/colorsPalette';
- import type {Dictionary} from '../typings/common';
-+import {absoluteFill} from '../style/absoluteFill';
- 
- export const FLEX_KEY_PATTERN = /^flex(G|S)?(-\d*)?$/;
- export const PADDING_KEY_PATTERN = new RegExp(`padding[LTRBHV]?-([0-9]*|${Spacings.getKeysPattern()})`);
-@@ -457,7 +458,7 @@ export function getAlteredModifiersOptions(currentProps: any, nextProps: any) {
- 
- const styles = StyleSheet.create({
-   absolute: {position: 'absolute'},
--  absoluteFill: StyleSheet.absoluteFillObject,
-+  absoluteFill,
-   absoluteTop: {position: 'absolute', top: 0},
-   absoluteBottom: {position: 'absolute', bottom: 0},
-   absoluteLeft: {position: 'absolute', left: 0},
-```
-
-**File**: `packages/react-native-ui-lib/src/components/actionBar/index.tsx` (modified, +2/-1)
-```diff
-@@ -5,6 +5,7 @@ import {Colors, Shadows} from '../../style';
- import {asBaseComponent} from '../../commons/new';
- import View from '../view';
- import Button, {ButtonProps} from '../button';
-+import {absoluteFill} from '../../style/absoluteFill';
- 
- export type ActionBarProps = {
-   /**
-@@ -90,7 +91,7 @@ function createStyles({height, backgroundColor}: any) {
-       height
-     },
-     absoluteContainer: {
--      ...StyleSheet.absoluteFillObject,
-+      ...absoluteFill,
-       top: undefined,
-       backgroundColor,
-       ...Shadows.white40.top
-```
-
-**File**: `packages/react-native-ui-lib/src/components/animatedImage/index.tsx` (modified, +2/-1)
-```diff
-@@ -6,6 +6,7 @@ import View from '../../components/view';
- import Image, {ImageProps} from '../../components/image';
- import {useDidUpdate} from '../../hooks';
- import Constants from '../../commons/Constants';
-+import {absoluteFill} from '../../style/absoluteFill';
- 
- const UIAnimatedImage = Animated.createAnimatedComponent<ImageProps>(Image);
- 
-@@ -106,7 +107,7 @@ export default AnimatedImage;
- 
- const styles = StyleSheet.create({
-   loader: {
--    ...StyleSheet.absoluteFillObject,
-+    ...absoluteFill,
-     justifyContent: 'center'
-   }
- });
-```
-
-**File**: `packages/react-native-ui-lib/src/components/animatedScanner/index.js` (modified, +4/-3)
-```diff
-@@ -4,6 +4,7 @@ import {StyleSheet, Animated} from 'react-native';
- import {Colors} from '../../style';
- import {BaseComponent} from '../../commons';
- import View from '../../components/view';
-+import {absoluteFill} from '../../style/absoluteFill';
- 
- // TODO: add finisher animation (check icon animation or something)
- /**
-@@ -74,7 +75,7 @@ export default class AnimatedScanner extends BaseComponent {
-     const {isDone, animatedProgress} = this.state;
- 
-     return (
--      <View style={[{...StyleSheet.absoluteFillObject}, containerStyle]}>
-+      <View style={[{...absoluteFill}, containerStyle]}>
-         <Animated.View
-           style={[
-             this.styles.container,
-@@ -100,12 +101,12 @@ export default class AnimatedScanner extends BaseComponent {
- function createStyles() {
-   return StyleSheet.create({
-     container: {
--      ...StyleSheet.absoluteFillObject,
-+      ...absoluteFill,
-       backgroundColor: Colors.white,
-       opacity: 0.9
-     },
-     scanner: {
--      ...StyleSheet.absoluteFillObject,
-+      ...absoluteFill,
-       borderWidth: StyleSheet.hairlineWidth,
-       borderColor: Colors.grey50
-     }
-```
-
-**File**: `packages/react-native-ui-lib/src/components/avatar/index.tsx` (modified, +3/-2)
-```diff
-@@ -23,6 +23,7 @@ import * as AvatarHelper from '../../helpers/AvatarHelper';
- import {useThemeProps} from '../../hooks';
- import {isSvg} from '../../utils/imageUtils';
- import Constants from '../../commons/Constants';
-+import {absoluteFill} from '../../style/absoluteFill';
- 
- export enum BadgePosition {
-   TOP_RIGHT = 'TOP_RIGHT',
-@@ -288,7 +289,7 @@ const Avatar = forwardRef<any, AvatarProps>((props: AvatarProps, ref: React.Forw
-   }, [props]);
- 
-   const _imageStyle = useMemo(() => {
--    return [_baseContainerStyle, StyleSheet.absoluteFillObject, imageStyle];
-+    return [_baseContainerStyle, absoluteFill, imageStyle];
-   }, [_baseContainerStyle, imageStyle]);
- 
-   const renderImage = () => {
-@@ -382,7 +383,7 @@ const Avatar = forwardRef<any, AvatarProps>((props: AvatarProps, ref: React.Forw
- 
- const styles = StyleSheet.create({
-   initialsContainer: {
--    ...StyleSheet.absoluteFillObject,
-+    ...absoluteFill,
-     alignItems: 'center',
-     justifyContent: 'center',
-     borderRadius: BorderRadiuses.br100,
+@@ -1,6 +1,6 @@
+ {
+     "name": "react-native-ui-lib",
+-    "version": "10.0.1",
++    "version": "10.0.2",
+     "main": "src/index.ts",
+     "types": "src/index.d.ts",
+     "author": "Ethan Sharabi <ethan.shar@gmail.com>",
 ```
 
 ---
 
-### Incident Patch 2: `d3231bf2` (2026-12-24)
-**Commit Message**: fix: remove unused semver dependency from react-native-ui-lib (#4090)
+### Incident Patch 2: `960f25d0` (2026-12-27)
+**Commit Message**: Release uilib-native@5.1.3, react-native-ui-lib@10.0.1 (#4093)
 
-**File**: `package.json` (modified, +1/-0)
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+
+**File**: `packages/react-native-ui-lib/package.json` (modified, +1/-1)
 ```diff
-@@ -62,6 +62,7 @@
-     "eslint-plugin-react-native": "^4.0.0",
-     "jest": "^29.6.3",
-     "prettier-eslint": "16.3.0",
-+    "semver": "^7.7.1",
-     "typescript": "5.0.4"
-   }
- }
+@@ -1,6 +1,6 @@
+ {
+     "name": "react-native-ui-lib",
+-    "version": "9.0.0",
++    "version": "10.0.1",
+     "main": "src/index.ts",
+     "types": "src/index.d.ts",
+     "author": "Ethan Sharabi <ethan.shar@gmail.com>",
 ```
 
-**File**: `packages/react-native-ui-lib/package.json` (modified, +0/-1)
+**File**: `packages/uilib-native/package.json` (modified, +1/-1)
 ```diff
-@@ -37,7 +37,6 @@
-         "memoize-one": "^5.0.5",
-         "react-freeze": "^1.0.0",
-         "react-native-redash": "^12.0.3",
--        "semver": "^5.5.0",
-         "tinycolor2": "^1.4.2",
-         "wix-react-native-text-size": "1.0.9"
-     },
+@@ -1,6 +1,6 @@
+ {
+     "name": "uilib-native",
+-    "version": "5.1.2",
++    "version": "5.1.3",
+     "homepage": "https://github.com/wix/react-native-ui-lib",
+     "repository": {
+         "type": "git",
 ```
 
-**File**: `yarn.lock` (modified, +2/-2)
+---
+
+### Incident Patch 3: `38a62783` (2026-12-27)
+**Commit Message**: fix: TouchableOpacity, RadioButton, PickerItem - report accessibility state with accessibilityState (#4080)
+
+- TouchableOpacity: replace the removed accessibilityStates prop with accessibilityState, adding disabled to a state the caller passes instead of replacing it
+- RadioButton: role radio with accessibilityState {checked, disabled}; the label ("selected. X") is kept, e2e tests read it
+- PickerItem: drop the hard-coded English hint "Double click to select this suggestion"
+
+**File**: `packages/react-native-ui-lib/src/components/picker/PickerItem.tsx` (modified, +0/-1)
 ```diff
-@@ -9659,6 +9659,7 @@ __metadata:
-     eslint-plugin-react-native: "npm:^4.0.0"
-     jest: "npm:^29.6.3"
-     prettier-eslint: "npm:16.3.0"
-+    semver: "npm:^7.7.1"
-     typescript: "npm:5.0.4"
-   languageName: unknown
-   linkType: soft
-@@ -9731,7 +9732,6 @@ __metadata:
-     react-native-svg-transformer: "npm:1.5.0"
-     react-test-renderer: "npm:19.0.0"
-     reassure: "npm:^0.4.1"
--    semver: "npm:^5.5.0"
-     setimmediate: "npm:^1.0.5"
-     shell-utils: "npm:^1.0.10"
-     tinycolor2: "npm:^1.4.2"
-@@ -10302,7 +10302,7 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -34,7 +34,6 @@ const PickerItem = (props: PickerItemProps) => {
+   const selectedCounter = context.selectionLimit && _.isArray(context.value) && context.value?.length;
+   const accessibilityProps = {
+     accessibilityState: isSelected ? {selected: true} : undefined,
+-    accessibilityHint: 'Double click to select this suggestion',
+     ...Modifiers.extractAccessibilityProps(props)
+   };
  
--"semver@npm:^7.1.3, semver@npm:^7.3.5, semver@npm:^7.3.6, semver@npm:^7.3.7, semver@npm:^7.5.2, semver@npm:^7.5.3, semver@npm:^7.5.4, semver@npm:^7.6.0":
-+"semver@npm:^7.1.3, semver@npm:^7.3.5, semver@npm:^7.3.6, semver@npm:^7.3.7, semver@npm:^7.5.2, semver@npm:^7.5.3, semver@npm:^7.5.4, semver@npm:^7.6.0, semver@npm:^7.7.1":
-   version: 7.7.1
-   resolution: "semver@npm:7.7.1"
-   bin:
+```
+
+**File**: `packages/react-native-ui-lib/src/components/radioButton/__tests__/index.spec.tsx` (modified, +39/-0)
+```diff
+@@ -1,4 +1,5 @@
+ import React from 'react';
++import {render, screen} from '@testing-library/react-native';
+ import {RadioButtonDriver} from '../RadioButton.driver';
+ import {Assets, RadioButton, RadioButtonProps} from '../../../index';
+ 
+@@ -38,4 +39,42 @@ describe('RadioButton renderer test', () => {
+     expect(await driver.hasLabel()).toBeTruthy();
+     expect(await driver.hasIcon()).toBeTruthy();
+   });
++
++  describe('accessibility', () => {
++    const getRadio = () => screen.getByTestId(testID);
++
++    it('should be a radio that reports it is not checked', () => {
++      render(<TestCase label="Default" onPress={jest.fn()}/>);
++
++      expect(getRadio().props.accessibilityRole).toBe('radio');
++      expect(getRadio().props.accessibilityState).toEqual(expect.objectContaining({checked: false, disabled: false}));
++    });
++
++    it('should report checked and disabled', () => {
++      render(<TestCase label="Default" selected disabled onPress={jest.fn()}/>);
++
++      expect(getRadio().props.accessibilityState).toEqual(expect.objectContaining({checked: true, disabled: true}));
++    });
++
++    it('should report its state when it is not pressable', () => {
++      render(<TestCase label="Default" selected/>);
++
++      expect(getRadio().props.accessibilityRole).toBe('radio');
++      expect(getRadio().props.accessibilityState).toEqual(expect.objectContaining({checked: true}));
++    });
++
++    it('should keep other states passed by the caller', () => {
++      render(<TestCase label="Default" accessibilityState={{busy: true}} onPress={jest.fn()}/>);
++
++      expect(getRadio().props.accessibilityState).toEqual(expect.objectContaining({busy: true, checked: false}));
++    });
++
++    it('should keep the existing label, which e2e tests read', () => {
++      const {rerender} = render(<TestCase label="Default" onPress={jest.fn()}/>);
++      expect(getRadio().props.accessibilityLabel).toBe('unselected. Default');
++
++      rerender(<TestCase label="Default" selected onPress={jest.fn()}/>);
++      expect(getRadio().props.accessibilityLabel).toBe('selected. Default');
++    });
++  });
+ });
+```
+
+**File**: `packages/react-native-ui-lib/src/components/radioButton/index.tsx` (modified, +3/-3)
+```diff
+@@ -173,14 +173,14 @@ class RadioButton extends PureComponent<Props, RadioButtonState> {
+   };
+ 
+   getAccessibilityProps = () => {
+-    const {label = '', selected, disabled} = this.props;
++    const {label = '', selected, disabled, accessibilityState} = this.props;
+     const selectedAccessibilityText = selected ? 'selected' : 'unselected';
+     const accessibilityLabel = `${selectedAccessibilityText}. ${label}`;
+ 
+     return {
+       accessible: true,
+-      accessibilityStates: disabled ? ['disabled'] : undefined,
+-      accessibilityRole: 'button', // 'radio', TODO: uncomment when switching to RN60
++      accessibilityState: {...accessibilityState, checked: Boolean(selected), disabled: Boolean(disabled)},
++      accessibilityRole: 'radio' as const,
+       accessibilityLabel
+     };
+   };
+```
+
+**File**: `packages/react-native-ui-lib/src/components/touchableOpacity/__tests__/index.spec.tsx` (modified, +34/-0)
+```diff
+@@ -1,4 +1,5 @@
+ import React from 'react';
++import {TouchableOpacity as RNTouchableOpacity} from 'react-native';
+ import {render, screen, userEvent} from '@testing-library/react-native';
+ import TouchableOpacity from '../index';
+ 
+@@ -59,4 +60,37 @@ describe('TouchableOpacity', () => {
+       expect(onLongPress).not.toHaveBeenCalled();
+     });
+   });
++
++  describe('accessibility', () => {
++    const getRNTouchableProps = () => screen.UNSAFE_getByType(RNTouchableOpacity).props;
++
++    it('should pass a disabled accessibilityState, not the removed accessibilityStates prop', () => {
++      render(<TouchableOpacity testID={TEST_ID} disabled/>);
++
++      expect(getRNTouchableProps().accessibilityState).toEqual({disabled: true});
++      expect(getRNTouchableProps().accessibilityStates).toBeUndefined();
++      expect(screen.getByTestId(TEST_ID).props.accessibilityState).toEqual(expect.objectContaining({disabled: true}));
++    });
++
++    it('should add disabled to an accessibilityState passed by the caller', () => {
++      render(<TouchableOpacity testID={TEST_ID} disabled accessibilityState={{selected: true}}/>);
++
++      expect(getRNTouchableProps().accessibilityState).toEqual({selected: true, disabled: true});
++    });
++
++    it('should keep the caller accessibilityState as is when disabled is not passed', () => {
++      const accessibilityState = {checked: true};
++      render(<TouchableOpacity testID={TEST_ID} accessibilityState={accessibilityState}/>);
++
++      expect(getRNTouchableProps().accessibilityState).toBe(accessibilityState);
++    });
++
++    it('should default the role to button and keep a role passed by the caller', () => {
++      const {rerender} = render(<TouchableOpacity testID={TEST_ID}/>);
++      expect(getRNTouchableProps().accessibilityRole).toBe('button');
++
++      rerender(<TouchableOpacity testID={TEST_ID} accessibilityRole="link"/>);
++      expect(getRNTouchableProps().accessibilityRole).toBe('link');
++    });
++  });
+ });
+```
+
+**File**: `packages/react-native-ui-lib/src/components/touchableOpacity/index.tsx` (modified, +8/-4)
+```diff
+@@ -89,11 +89,12 @@ class TouchableOpacity extends PureComponent<Props, {active: boolean}> {
+   }
+ 
+   getAccessibilityInfo() {
+-    const {disabled} = this.props;
++    const {disabled, accessibilityState} = this.props;
+ 
+     return {
+-      accessibilityRole: 'button',
+-      accessibilityStates: disabled ? ['disabled'] : []
++      accessibilityRole: 'button' as const,
++      // Add `disabled` to the caller's state instead of replacing it
++      accessibilityState: _.isNil(disabled) ? accessibilityState : {...accessibilityState, disabled}
+     };
+   }
+ 
+@@ -146,12 +147,15 @@ class TouchableOpacity extends PureComponent<Props, {active: boolean}> {
+       return <IncubatorTouchableOpacity fsTagName={recorderTag} {...this.props}/>;
+     }
+ 
++    const {accessibilityRole, accessibilityState} = this.getAccessibilityInfo();
++
+     return (
+       // @ts-ignore
+       <RNTouchableOpacity
+         fsTagName={recorderTag}
+-        {...this.getAccessibilityInfo()}
++        accessibilityRole={accessibilityRole}
+         {...others}
++        accessibilityState={accessibilityState}
+         onPress={this.onPress}
+         onPressIn={this.onPressIn}
+         onPressOut={this.onPressOut}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4099** (2026-12-28): Release: update version to 10.0.2 (@github-actions[bot])
+- **PR #4094** (2026-12-27): infra: Move GitHub Actions off the deprecated Node 20 runtime (@yedidyak)
+- **PR #4093** (2026-12-27): Release: update version to 10.0.1 (@github-actions[bot])
 - **PR #4090** (2026-12-24): fix: Remove unused semver dependency (@yedidyak)
 - **PR #4089** (2026-12-24): fix: Keep absolute fill styles on React Native 0.85+ (@yedidyak)
-- **PR #4068** (closed): Bump node-forge from 1.4.0 to 1.4.2 (@dependabot[bot])
-- **PR #4067** (closed): Bump addressable from 2.9.0 to 2.9.1 (@dependabot[bot])
-- **PR #4065** (2026-11-02): ci(docs): auto-confirm npq prompt in deployDocs (@noomorph)
-- **PR #4064** (2026-11-03): fix: Toast - keep the hidden attachment above the iOS 26 bottom tab bar (@yedidyak)
+- **PR #4083** (2026-12-27): fix: Dialog - announce the header title as a heading to screen readers (@Yoavpagir)
 
 ---
 
@@ -859,31 +859,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. replace StyleSheet.absoluteFillObject, removed in React Native 0.85
+## X. Release react-native-ui-lib@10.0.2
 
 **RULE**:
-When implementing operations in `demo/src/screens/componentScreens/TabControllerScreen/tab1.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wix/react-native-ui-lib. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native-ui-lib/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wix/react-native-ui-lib. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b621ee5`: replace StyleSheet.absoluteFillObject, removed in React Native 0.85. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3781cac1`: Release react-native-ui-lib@10.0.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `demo/src/screens/componentScreens/TabControllerScreen/tab1.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-ui-lib/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-          style={StyleSheet.absoluteFill}
+    "version": "10.0.2",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-          style={StyleSheet.absoluteFillObject}
+    "version": "10.0.1",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b621ee5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3781cac1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

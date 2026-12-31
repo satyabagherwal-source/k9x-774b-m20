@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T06:40:43.042Z",
+  "last_updated": "2026-12-31T07:00:03.393Z",
   "directives": [
     {
       "id": "CD-001",
@@ -209462,6 +209462,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-QY8G",
+      "directive_title": "update time-rs crate",
+      "source_repo": "aloxaf-silicon-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QY8G-update-time-rs-crate.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-S1Q9",
+      "directive_title": "Release react-native-ui-lib@10.0.2",
+      "source_repo": "wix-react-native-ui-lib-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S1Q9-release-react-native-ui-lib-10-0-2.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AD1390",
+      "directive_title": "update time-rs crate",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aloxaf-silicon",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD1390-update-time-rs-crate.md",
+      "staged_date": "2026-12-31"
     }
   ]
 }

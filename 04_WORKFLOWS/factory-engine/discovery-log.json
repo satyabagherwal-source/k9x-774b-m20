@@ -25453,5 +25453,35 @@
     "qualityScore": 3855,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-31T04:42:01.252Z"
+  },
+  {
+    "name": "Maestro",
+    "fullName": "RunMaestro/Maestro",
+    "url": "https://github.com/RunMaestro/Maestro",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Agent Orchestration Command Center",
+    "stars": 3701,
+    "forks": 403,
+    "openIssues": 107,
+    "language": "TypeScript",
+    "qualityScore": 2321,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-31T06:54:21.426Z"
+  },
+  {
+    "name": "silicon",
+    "fullName": "Aloxaf/silicon",
+    "url": "https://github.com/Aloxaf/silicon",
+    "type": "github",
+    "domain": "high-perf-systems",
+    "description": "Create beautiful image of your source code.",
+    "stars": 3595,
+    "forks": 98,
+    "openIssues": 8,
+    "language": "Rust",
+    "qualityScore": 2093,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-31T06:55:25.550Z"
   }
 ]

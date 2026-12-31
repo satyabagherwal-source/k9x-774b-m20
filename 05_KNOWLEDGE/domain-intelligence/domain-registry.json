@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T06:40:43.406Z",
-  "total_records": 5075,
+  "last_updated": "2026-12-31T07:00:04.043Z",
+  "total_records": 5081,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1608,
+      "total": 1609,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1766,7 +1766,8 @@
         "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-learnings-core-i",
         "domain_intelligence-research-knowledge-intelligence-vllm-sr-mobius-1-flash-core-invariants",
         "DOM-D-F2E8851A",
-        "domain_intelligence-research-knowledge-intelligence-hf-vllm-sr-mobius-1-flash-learnings-core-invaria"
+        "domain_intelligence-research-knowledge-intelligence-hf-vllm-sr-mobius-1-flash-learnings-core-invaria",
+        "DOM-D-B8541A94"
       ]
     },
     "E": {
@@ -1779,7 +1780,7 @@
       ]
     },
     "F": {
-      "total": 252,
+      "total": 254,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2032,7 +2033,9 @@
         "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-core-invariants",
         "domain_intelligence-design-intelligence-jarvis322-macos-sysdata-learnings-core-invariants",
         "DOM-F-B98451C3",
-        "DOM-F-5F4A0BB3"
+        "DOM-F-5F4A0BB3",
+        "domain_intelligence-design-intelligence-aloxaf-silicon-core-invariants",
+        "domain_intelligence-design-intelligence-aloxaf-silicon-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2783,7 +2786,7 @@
       ]
     },
     "H": {
-      "total": 1384,
+      "total": 1387,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4168,7 +4171,10 @@
         "DOM-H-80E73D8A",
         "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-core-invariants",
         "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-learnings-core-invariants",
-        "DOM-H-81D4A16D"
+        "DOM-H-81D4A16D",
+        "domain_intelligence-technical-construction-intelligence-runmaestro-maestro-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-runmaestro-maestro-learnings-core-invariants",
+        "DOM-H-CE69D061"
       ]
     },
     "I": {
@@ -88992,8 +88998,8 @@
       "title": "Architecture Intelligence: wix/react-native-ui-lib Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wix-react-native-ui-lib-architecture-intelligence-wix-react-native-ui-lib-core-i.md",
       "repository": "wix/react-native-ui-lib",
-      "content_hash": "e4ebaf66408a56b21738e6899fc22bb4df1bfe08f66d40d7c02abfccb3da992a",
-      "created_at": "2026-12-27T03:01:06.851Z"
+      "content_hash": "9116ffba14b72a6f681ca697b63746c837d90fae2ca73c0607f2b08260556f0a",
+      "created_at": "2026-12-31T06:58:19.055Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants",
@@ -89052,8 +89058,8 @@
       "title": "Architecture Intelligence: wix-react-native-ui-lib-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wix-react-native-ui-lib-learnings-architecture-intelligence-wix-react-native-ui-.md",
       "repository": "wix-react-native-ui-lib-learnings",
-      "content_hash": "a2a948b0b0e0e7f632645c1c75628da6e64e231f85032208f92812ce7628d54b",
-      "created_at": "2026-12-27T03:02:14.078Z"
+      "content_hash": "83a844f825ed69c18a49f23e0ac95b79871f08b8115152f34574a8e0b59ea839",
+      "created_at": "2026-12-31T07:00:04.043Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-core-invariants",
@@ -92694,6 +92700,132 @@
       "repository": "lancedb-lancedb-learnings",
       "content_hash": "c8a7a2d9adc1a3701002f39ca9e8104c38079369b2ffe4cd1265b2ab3310d3d7",
       "created_at": "2026-12-31T06:40:43.406Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-runmaestro-maestro-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-runmaestro-maestro-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: RunMaestro/Maestro Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-runmaestro-maestro-technical-construction-intelligence-runmaestro-maestro-core-i.md",
+      "repository": "RunMaestro/Maestro",
+      "content_hash": "2f6def2137f05106fef340ff163bae9c21694e1be9d79a54279c40d0e44ebbb5",
+      "created_at": "2026-12-31T06:58:06.808Z"
+    },
+    "domain_intelligence-design-intelligence-aloxaf-silicon-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-aloxaf-silicon-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: Aloxaf/silicon Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-aloxaf-silicon-design-intelligence-aloxaf-silicon-core-invariants.md",
+      "repository": "Aloxaf/silicon",
+      "content_hash": "ddbb7e90f232aef9f13bc71d0b78b6229d41af249cabbdcd37a6a5d65778d230",
+      "created_at": "2026-12-31T06:58:13.807Z"
+    },
+    "DOM-D-B8541A94": {
+      "record_id": "DOM-D-B8541A94",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): RunMaestro/Maestro",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/runmaestro-maestro-learnings.md`  \n> **Source**: github ([https://github.com/RunMaestro/Maestro](https://github.com/RunMaestro/Maestro))  \n> **Source Version**: `c87a2ccc`  \n> **License**: AGPL-3.0  \n> **Synthesized By**: zero-clone-structural-",
+      "content_hash": "ffaedc83cfa2b9b53000809a9ebbad770b45b5408f431803682a49cd1fa9a794",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/runmaestro-maestro-learnings.md`  \n> **Source**: github ([https://github.com/RunMaes -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/runmaestro-maestro-learnings.md`  \n> **Source**: github ([https://github.com/RunMaes",
+      "provenance": {
+        "source_uri": "project://runmaestro-maestro/runmaestro-maestro-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T06:58:22.825Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (runmaestro-maestro)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of runmaestro-maestro"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T06:59:03.897Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-runmaestro-maestro-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-runmaestro-maestro-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: runmaestro-maestro-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-runmaestro-maestro-learnings-technical-construction-intelligence-runmaestro-maes.md",
+      "repository": "runmaestro-maestro-learnings",
+      "content_hash": "ac5002146fd85158bdb379487f0c7aec0e137e36e7b8e7a5b957e04057dfda10",
+      "created_at": "2026-12-31T06:59:05.687Z"
+    },
+    "domain_intelligence-design-intelligence-aloxaf-silicon-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-aloxaf-silicon-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: aloxaf-silicon-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-aloxaf-silicon-learnings-design-intelligence-aloxaf-silicon-learnings-core-invar.md",
+      "repository": "aloxaf-silicon-learnings",
+      "content_hash": "619f169c8f17a7d4560e9c31f3e773a86ca84e74714917d77ddcd181e2203be0",
+      "created_at": "2026-12-31T06:59:12.798Z"
+    },
+    "DOM-H-CE69D061": {
+      "record_id": "DOM-H-CE69D061",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "F",
+          "id": "design",
+          "name": "Design Intelligence"
+        },
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Release react-native-ui-lib@10.0.2",
+      "content": "When implementing operations in `packages/react-native-ui-lib/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wix/react-native-ui-lib. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "2ae79460c0f246acb0cb84855b49240dbaa85c766ae845652c7b3c2b50a9c2a3",
+      "summary": "Prevents defects observed in production commit `3781cac1`: Release react-native-ui-lib@10.0.2. Unvalidated execution paths cause runtime exc -> When implementing operations in `packages/react-native-ui-lib/package.json`, engineers MUST enforce rigorous boundary validation, safe state",
+      "provenance": {
+        "source_uri": "project://wix-react-native-ui-lib/wix-react-native-ui-lib-learnings.md",
+        "source_version": "3781cac1",
+        "observed_at": "2026-12-31T06:58:15.449Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (wix-react-native-ui-lib)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of wix-react-native-ui-lib"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "F",
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T07:00:01.866Z"
     }
   }
 }

@@ -5203,10 +5203,10 @@
     "repository": "wix/react-native-ui-lib",
     "platform": "github",
     "sourceUrl": "https://github.com/wix/react-native-ui-lib",
-    "sourceVersion": "2b621ee5",
+    "sourceVersion": "3781cac1",
     "license": "MIT",
-    "contentHash": "aee4b5331fe7185912f30ed95dd9533431db7057c5bb3ba5c7db45f6733373b0",
-    "lastHarvestedAt": "2026-12-27T03:01:06.068Z",
+    "contentHash": "491e9e07bc5cfdd88dc93f414378c65aa538b22050b4332025a60ee9c705ab1b",
+    "lastHarvestedAt": "2026-12-31T06:58:17.988Z",
     "learningId": "learn-github-wix-react-native-ui-lib"
   },
   "goss-org-goss": {
@@ -15828,5 +15828,25 @@
     "contentHash": "b6536c1e8fb8a29575a5389a195f1b16dbf18b65783fcac5fbb3f4c989acef6f",
     "lastHarvestedAt": "2026-12-31T04:44:16.837Z",
     "learningId": "learn-github-ejbills-dockdoor"
+  },
+  "runmaestro-maestro": {
+    "repository": "RunMaestro/Maestro",
+    "platform": "github",
+    "sourceUrl": "https://github.com/RunMaestro/Maestro",
+    "sourceVersion": "c87a2ccc",
+    "license": "AGPL-3.0",
+    "contentHash": "c03a3f54eab78aaed78b88e97875fbe382c652dd2c29b03447f8fe0234600558",
+    "lastHarvestedAt": "2026-12-31T06:58:06.251Z",
+    "learningId": "learn-github-runmaestro-maestro"
+  },
+  "aloxaf-silicon": {
+    "repository": "Aloxaf/silicon",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Aloxaf/silicon",
+    "sourceVersion": "605e7110",
+    "license": "MIT",
+    "contentHash": "bb2e641c2eb727cc6419d30734574458cd01c2a8cc100ab543062cf3045b38ce",
+    "lastHarvestedAt": "2026-12-31T06:58:12.657Z",
+    "learningId": "learn-github-aloxaf-silicon"
   }
 }

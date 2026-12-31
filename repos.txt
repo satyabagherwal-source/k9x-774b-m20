@@ -6342,3 +6342,9 @@ https://huggingface.co/vllm-sr/mobius-1-flash
 # --- Automatically Discovered by AI Scout Engine [2026-12-31T04:44:05.127Z] ---
 # [MOBILE-CROSS-PLATFORM] ejbills/DockDoor (3855 score) - Window peeking, alt-tab and other enhancements for macOS
 https://github.com/ejbills/DockDoor
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-31T06:57:59.559Z] ---
+# [AI-AGENTS] RunMaestro/Maestro (2321 score) - Agent Orchestration Command Center
+https://github.com/RunMaestro/Maestro
+# [HIGH-PERF-SYSTEMS] Aloxaf/silicon (2093 score) - Create beautiful image of your source code.
+https://github.com/Aloxaf/silicon

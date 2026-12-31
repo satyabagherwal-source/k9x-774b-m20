@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-B8H8",
-    "timestamp": "2026-12-29T04:51:40.076Z",
-    "repository": "StarTrail-org/LEANN",
-    "learningId": "learn-github-startrail-org-leann",
-    "contentHash": "6f41ac55d20129c4d73999beca173c4faf7721110bc9004f418694e4e9245d9f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-103L",
-    "timestamp": "2026-12-29T05:11:42.273Z",
-    "repository": "stakater/Reloader",
-    "learningId": "learn-github-stakater-reloader",
-    "contentHash": "b7dd3aee9950b100696369ce73a47076eff85367962372e7c8021cbdc6335d44",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-MULH",
-    "timestamp": "2026-12-29T05:28:41.573Z",
-    "repository": "MariaDB/server",
-    "learningId": "learn-github-mariadb-server",
-    "contentHash": "22cb7ed379df6acdfe0c86d5333514dcc2f76f9bc307234c21e2700329a97ff5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-5KZU",
     "timestamp": "2026-12-29T05:43:15.594Z",
     "repository": "mtkennerly/ludusavi",
@@ -7492,6 +7447,51 @@
     "contentHash": "4273cf9cbaedeed6184ca0efb97c78a2b2d6cd8d8b38b5e7107e879eaa1412cd",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-PJC3",
+    "timestamp": "2026-12-31T06:58:06.243Z",
+    "repository": "RunMaestro/Maestro",
+    "learningId": "learn-github-runmaestro-maestro",
+    "contentHash": "c03a3f54eab78aaed78b88e97875fbe382c652dd2c29b03447f8fe0234600558",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-POA1",
+    "timestamp": "2026-12-31T06:58:12.649Z",
+    "repository": "Aloxaf/silicon",
+    "learningId": "learn-github-aloxaf-silicon",
+    "contentHash": "bb2e641c2eb727cc6419d30734574458cd01c2a8cc100ab543062cf3045b38ce",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-PSE4",
+    "timestamp": "2026-12-31T06:58:17.980Z",
+    "repository": "wix/react-native-ui-lib",
+    "learningId": "learn-github-wix-react-native-ui-lib",
+    "contentHash": "491e9e07bc5cfdd88dc93f414378c65aa538b22050b4332025a60ee9c705ab1b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

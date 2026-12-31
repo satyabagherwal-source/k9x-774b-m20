@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T06:40:42.450Z",
+  "updated_at": "2026-12-31T06:59:11.252Z",
   "stats": {
-    "total_discovered": 24973,
-    "approved_pending_harvest": 23767,
+    "total_discovered": 24983,
+    "approved_pending_harvest": 23777,
     "harvested_count": 0,
     "rejected_count": 1206,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23727,
+      "COMMUNITY_AND_EXPERT": 23737,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -540999,6 +540999,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
         "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-1FE58AE9C7B6": {
+      "id": "SRC-1FE58AE9C7B6",
+      "url": "https://github.com/RunMaestro/Maestro",
+      "title": "https://github.com/RunMaestro/Maestro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:59:04.190Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/runmaestro-maestro-learnings.md",
+        "fileName": "runmaestro-maestro-learnings.md"
+      }
+    },
+    "SRC-D5F7AF397917": {
+      "id": "SRC-D5F7AF397917",
+      "url": "https://github.com/RunMaestro/Maestro-Playbooks/blob/375b72611f4ed517c8b0db02864831118951c804/manifest.json",
+      "title": "https://github.com/RunMaestro/Maestro-Playbooks/blob/375b72611f4ed517c8b0db02864831118951c804/manifest.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:59:04.533Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/runmaestro-maestro-learnings.md",
+        "fileName": "runmaestro-maestro-learnings.md"
+      }
+    },
+    "SRC-D3E252ADF8D9": {
+      "id": "SRC-D3E252ADF8D9",
+      "url": "https://github.com/RunMaestro/Maestro-Playbooks/blob/375b72611f4ed517c8b0db02864831118951c804/Development/Documentation/README.md",
+      "title": "https://github.com/RunMaestro/Maestro-Playbooks/blob/375b72611f4ed517c8b0db02864831118951c804/Development/Documentation/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:59:04.890Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/runmaestro-maestro-learnings.md",
+        "fileName": "runmaestro-maestro-learnings.md"
+      }
+    },
+    "SRC-73579463E63B": {
+      "id": "SRC-73579463E63B",
+      "url": "https://github.com/Aloxaf/silicon",
+      "title": "https://github.com/Aloxaf/silicon",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:59:07.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aloxaf-silicon-learnings.md",
+        "fileName": "aloxaf-silicon-learnings.md"
+      }
+    },
+    "SRC-5E6EF2CB8F21": {
+      "id": "SRC-5E6EF2CB8F21",
+      "url": "https://github.com/image-rs/image/pull/1008",
+      "title": "https://github.com/image-rs/image/pull/1008",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:59:08.329Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aloxaf-silicon-learnings.md",
+        "fileName": "aloxaf-silicon-learnings.md"
+      }
+    },
+    "SRC-11C4BDB0917E": {
+      "id": "SRC-11C4BDB0917E",
+      "url": "https://github.com/TeXitoi/structopt/blob/master/CHANGELOG.md",
+      "title": "https://github.com/TeXitoi/structopt/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:59:08.917Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aloxaf-silicon-learnings.md",
+        "fileName": "aloxaf-silicon-learnings.md"
+      }
+    },
+    "SRC-A84FC1B0C4F4": {
+      "id": "SRC-A84FC1B0C4F4",
+      "url": "https://github.com/fschutt/fastblur",
+      "title": "https://github.com/fschutt/fastblur",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:59:10.209Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aloxaf-silicon-learnings.md",
+        "fileName": "aloxaf-silicon-learnings.md"
+      }
+    },
+    "SRC-9FAEBD053C3E": {
+      "id": "SRC-9FAEBD053C3E",
+      "url": "https://i.imgur.com/FjfCeJk.png",
+      "title": "https://i.imgur.com/FjfCeJk.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:59:10.566Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aloxaf-silicon-learnings.md",
+        "fileName": "aloxaf-silicon-learnings.md"
+      }
+    },
+    "SRC-E992432EF2CA": {
+      "id": "SRC-E992432EF2CA",
+      "url": "https://github.com/servo/font-kit/issues/127",
+      "title": "https://github.com/servo/font-kit/issues/127",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:59:10.923Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aloxaf-silicon-learnings.md",
+        "fileName": "aloxaf-silicon-learnings.md"
+      }
+    },
+    "SRC-F1D2BA0CC8DC": {
+      "id": "SRC-F1D2BA0CC8DC",
+      "url": "https://github.com/rust-lang/rust/issues/127343",
+      "title": "https://github.com/rust-lang/rust/issues/127343",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:59:11.252Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aloxaf-silicon-learnings.md",
+        "fileName": "aloxaf-silicon-learnings.md"
       }
     }
   }
