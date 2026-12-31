@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T00:04:04.586Z",
+  "last_updated": "2026-12-31T00:17:47.709Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43109,
+  "total_items": 43114,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113654,10 +113654,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "14df84ad",
-      "content_hash": "bb21405af3a7a113f189cf029091d27d66d27c6007af29a98666dc5d54a5ddf0",
+      "source_version": "feb288b5",
+      "content_hash": "341a841cd66091394c13a94c834c6bf5a5ef7bdc54df7a051e3a083783805dde",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T00:07:53.299Z"
+      "persisted_at": "2026-12-31T00:17:38.951Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm",
@@ -113666,10 +113666,10 @@
       "relative_path": "08_VERIFICATION/mintplex-labs-anything-llm-verification-protocol-empirical-defect-shield-for-min.md",
       "title": "Verification Protocol: Empirical Defect Shield for Mintplex-Labs/anything-llm",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "14df84ad",
-      "content_hash": "782fcd6a6edbd4145f35dbefda73203bd9b547388d4e4388828a992ed96dd05b",
+      "source_version": "feb288b5",
+      "content_hash": "0bf5e5cec88335a9552febb63116ef4b0518ef9d3511f5247fc781a66b1f0766",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T00:07:53.616Z"
+      "persisted_at": "2026-12-31T00:17:39.353Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants",
@@ -113691,9 +113691,9 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "0be35fc83e54e168c947b19a6c9e548516f958ed96d19c8bd29f94a4c5ded17b",
+      "content_hash": "44b91da07c12e163fd24f8c4c1cad5c001986c5a5ed17a498db15076686f0d7b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T00:08:01.739Z"
+      "persisted_at": "2026-12-31T00:17:47.334Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea",
@@ -113703,9 +113703,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mintplex-labs-anything-llm-learnings",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "7dbfe904c486268ddd57ece1c4838dd18b4a6a743067fdb5e0841c779e9b7ab0",
+      "content_hash": "a41417a07dbf1142a7d17b5582e8b79653f0aa1cc8dece8b4eecf87967a39163",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T00:08:02.148Z"
+      "persisted_at": "2026-12-31T00:17:47.709Z"
     },
     "candidate_directive-editor-add-scoped-ios-account-deletion": {
       "item_id": "candidate_directive-editor-add-scoped-ios-account-deletion",
@@ -259550,8 +259550,8 @@
       "slug": "mintplex-labs-anything-llm",
       "platform": "github",
       "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-      "source_version": "14df84ad",
-      "content_hash": "0cf242b808c179e08cef77ad25f75c89b9e51d8d6fbfbb4d706b497c9937ec6c",
+      "source_version": "feb288b5",
+      "content_hash": "39a4ee6b7ff8faf6d4dc9634f9d1199bb5feb0fe6e31b1164554101630c9f4e6",
       "dossier_path": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "promoted_rules": [
@@ -259669,6 +259669,11 @@
           "number": 15832,
           "title": "include files attached to the thread in developer API chats",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16708,
+          "title": "drop WebSocket connections that send invalid frames instead of exiting the serve",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259676,7 +259681,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T00:07:51.824Z",
+      "verified_at": "2026-12-31T00:17:37.735Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266472,8 +266477,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "5ead4faa",
-      "content_hash": "8a509988eafa0f94730926bb55c128fa3a8fdce719c947b407fcad0c8835907a",
+      "source_version": "a2614082",
+      "content_hash": "85b2d47c89eddebeea95bbbe99557e0c4c7f0c997e6119b6d83a1ffc7476e6c2",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -266661,6 +266666,11 @@
           "number": 16342,
           "title": "flush a configuration file to disk before it replaces the original",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16707,
+          "title": "require local Windows volumes for ownership trust",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266668,7 +266678,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T00:38:41.200Z",
+      "verified_at": "2026-12-31T00:17:25.779Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266710,10 +266720,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "5ead4faa",
-      "content_hash": "d059f2125684cda9893cc1c4d304eed70b58e9ed36a46c85de73f00fed3da84f",
+      "source_version": "a2614082",
+      "content_hash": "e878012badad51b63d1a3ca4c3ae98e83e655083db4284227da3f659234defe3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T00:38:43.080Z"
+      "persisted_at": "2026-12-31T00:17:27.140Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -266722,10 +266732,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "5ead4faa",
-      "content_hash": "1dcae5531c83e88db39d469380da01a46fa44109ef162ff9fcd400b04bd6f2e9",
+      "source_version": "a2614082",
+      "content_hash": "d2939c0268f634fb53c9bac426a6e2140bac9e6b5d56fe0b08fbabd2f9f4acad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:38:43.596Z"
+      "persisted_at": "2026-12-31T00:17:27.535Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -266907,9 +266917,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e5ff36d1ac31b7eb5bbe85e7d2690264f16fede12a2b35085eff27e76c991b7",
+      "content_hash": "9fd6f12ca43cb82c591b14d3c90076c036612f29d4ee505fe00ea48cdacae874",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T00:39:03.128Z"
+      "persisted_at": "2026-12-31T00:17:44.124Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -266919,9 +266929,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "543311749082aaab8df07d9cf4aa3038124f02c2753e2a913183f637e92fc3b4",
+      "content_hash": "84473021d52338a02d696bf3a1db1a3c4e4580c621c4dedba71be47bf15791f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:39:03.652Z"
+      "persisted_at": "2026-12-31T00:17:44.504Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -280668,7 +280678,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
-      "content_hash": "b85102f6186ce9d7e15503ef41e1d42c25df313608fa04c1e986868479a21cbe",
+      "content_hash": "5909b76d0bf1925f834c6d39f0e2246ac17cf3665c1b43e0fa065375ee84c417",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md",
       "promoted_rules": [],
@@ -280677,7 +280687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T20:12:50.699Z",
+      "verified_at": "2026-12-31T00:17:23.290Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280694,9 +280704,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1017-GGUF Core Invariants",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
-      "content_hash": "3a5d2e127b90dc2be63b55ff836c84535523d912fc209dde3ab42b2eff35c05a",
+      "content_hash": "407f7cc58693fdacce002d3eb1d7199b92e31f31503f7e3eceb637dc73859bb3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T20:12:51.492Z"
+      "persisted_at": "2026-12-31T00:17:24.160Z"
     },
     "learn-github-meilisearch-meilisearch": {
       "learning_id": "learn-github-meilisearch-meilisearch",
@@ -280830,9 +280840,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "62fea4e16c541edc6a306f707dd912f6b418555284d7d52cfc626d42e811e6ff",
+      "content_hash": "804aa5206ca2c4140e6849fdd29f57c00adac7a79dd599edb89ee4e8692e6ffc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T20:13:15.758Z"
+      "persisted_at": "2026-12-31T00:17:45.319Z"
     },
     "candidate_directive-ci-fix-cimodel-expectations-and-tiup-bootstrap-failures": {
       "item_id": "candidate_directive-ci-fix-cimodel-expectations-and-tiup-bootstrap-failures",
@@ -608445,6 +608455,70 @@
       "content_hash": "e7bc6fccd50de22a38a7574519daa7f73d086b5cfd1f33708824078c0927fbec",
       "domain_letter": "I",
       "persisted_at": "2026-12-31T00:04:03.650Z"
+    },
+    "rule-16707": {
+      "learning_id": "rule-16707",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16707,
+      "title": "require local Windows volumes for ownership trust",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "a2614082",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T00:17:25.779Z"
+    },
+    "candidate_directive-require-local-windows-volumes-for-ownership-trust": {
+      "item_id": "candidate_directive-require-local-windows-volumes-for-ownership-trust",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EADW-require-local-windows-volumes-for-ownership-trust.md",
+      "title": "require local Windows volumes for ownership trust",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "a2614082",
+      "content_hash": "2e4f624f080ce9e73df5ce521f0f1b586e6262c4434ce54fadca7cc58ec50538",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T00:17:26.805Z"
+    },
+    "rule-16708": {
+      "learning_id": "rule-16708",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16708,
+      "title": "drop WebSocket connections that send invalid frames instead of exiting the serve",
+      "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "source_version": "feb288b5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T00:17:37.735Z"
+    },
+    "candidate_directive-drop-websocket-connections-that-send-invalid-frames-instead-of-exiting-the-serve": {
+      "item_id": "candidate_directive-drop-websocket-connections-that-send-invalid-frames-instead-of-exiting-the-serve",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EPWS-drop-websocket-connections-that-send-invalid-frames-instead-of-exiting-the-serve.md",
+      "title": "drop WebSocket connections that send invalid frames instead of exiting the serve",
+      "repository": "mintplex-labs-anything-llm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "12d94206fabec9248e4ef2e02f46bff6541c9d22f26459c2ed81c3af07d5470e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T00:17:46.924Z"
+    },
+    "candidate_directive-gix-sec-require-local-windows-volumes-for-ownership-trust": {
+      "item_id": "candidate_directive-gix-sec-require-local-windows-volumes-for-ownership-trust",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ENGT-gix-sec-require-local-windows-volumes-for-ownership-trust.md",
+      "title": "gix-sec): require local Windows volumes for ownership trust",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "957369f0ca17a0e3172e5baabbe289fa91d14ed143dd0fa0dca4dfba0fc5b74f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T00:17:43.758Z"
     }
   },
   "ai-builder-brain": {

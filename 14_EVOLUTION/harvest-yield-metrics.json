@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T00:03:53.676Z",
-  "total_cycles_completed": 21538,
-  "total_learnings_persisted": 21538,
-  "total_rules_promoted": 18066,
+  "last_updated": "2026-12-31T00:17:38.231Z",
+  "total_cycles_completed": 21541,
+  "total_learnings_persisted": 21541,
+  "total_rules_promoted": 18068,
   "history": [
-    {
-      "timestamp": "2026-12-30T05:23:41.744Z",
-      "repository": "mistralai/Timestral-209M",
-      "learningId": "learn-huggingface-mistralai-timestral-209m",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T05:23:44.202Z",
-      "repository": "matthart1983/netwatch",
-      "learningId": "learn-github-matthart1983-netwatch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T05:23:48.945Z",
-      "repository": "yazinsai/OpenOats",
-      "learningId": "learn-github-yazinsai-openoats",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T05:23:58.746Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-31T00:03:53.676Z",
       "repository": "ShayanAbbas1/dbdelve",
       "learningId": "learn-github-shayanabbas1-dbdelve",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T00:17:23.792Z",
+      "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+      "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T00:17:26.413Z",
+      "repository": "GitoxideLabs/gitoxide",
+      "learningId": "learn-github-gitoxidelabs-gitoxide",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T00:17:38.231Z",
+      "repository": "Mintplex-Labs/anything-llm",
+      "learningId": "learn-github-mintplex-labs-anything-llm",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

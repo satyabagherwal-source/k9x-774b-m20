@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T00:03:53.681Z",
+  "last_updated": "2026-12-31T00:17:38.234Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "8a509988eafa0f94730926bb55c128fa3a8fdce719c947b407fcad0c8835907a",
-      "verified_at": "2026-12-29T00:38:41.951Z",
+      "content_hash": "85b2d47c89eddebeea95bbbe99557e0c4c7f0c997e6119b6d83a1ffc7476e6c2",
+      "verified_at": "2026-12-31T00:17:26.415Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T00:38:41.951Z"
+      "last_updated": "2026-12-31T00:17:26.415Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -9801,14 +9801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "0cf242b808c179e08cef77ad25f75c89b9e51d8d6fbfbb4d706b497c9937ec6c",
-      "verified_at": "2026-12-25T00:07:52.404Z",
+      "content_hash": "39a4ee6b7ff8faf6d4dc9634f9d1199bb5feb0fe6e31b1164554101630c9f4e6",
+      "verified_at": "2026-12-31T00:17:38.234Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T00:07:52.404Z"
+      "last_updated": "2026-12-31T00:17:38.234Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",
@@ -17766,14 +17766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
-      "content_hash": "b85102f6186ce9d7e15503ef41e1d42c25df313608fa04c1e986868479a21cbe",
-      "verified_at": "2026-12-22T20:12:51.113Z",
+      "content_hash": "5909b76d0bf1925f834c6d39f0e2246ac17cf3665c1b43e0fa065375ee84c417",
+      "verified_at": "2026-12-31T00:17:23.795Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T20:12:51.113Z"
+      "last_updated": "2026-12-31T00:17:23.795Z"
     },
     "kortix-ai/CompanyOS": {
       "repository": "kortix-ai/CompanyOS",

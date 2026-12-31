@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "5ead4faa",
+    "sourceVersion": "a2614082",
     "license": "Apache-2.0",
-    "contentHash": "8a509988eafa0f94730926bb55c128fa3a8fdce719c947b407fcad0c8835907a",
-    "lastHarvestedAt": "2026-12-29T00:38:41.937Z",
+    "contentHash": "85b2d47c89eddebeea95bbbe99557e0c4c7f0c997e6119b6d83a1ffc7476e6c2",
+    "lastHarvestedAt": "2026-12-31T00:17:26.407Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "14df84ad",
+    "sourceVersion": "feb288b5",
     "license": "MIT",
-    "contentHash": "0cf242b808c179e08cef77ad25f75c89b9e51d8d6fbfbb4d706b497c9937ec6c",
-    "lastHarvestedAt": "2026-12-25T00:07:52.395Z",
+    "contentHash": "39a4ee6b7ff8faf6d4dc9634f9d1199bb5feb0fe6e31b1164554101630c9f4e6",
+    "lastHarvestedAt": "2026-12-31T00:17:38.225Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {
@@ -11805,8 +11805,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
     "sourceVersion": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
     "license": "Open-Source",
-    "contentHash": "b85102f6186ce9d7e15503ef41e1d42c25df313608fa04c1e986868479a21cbe",
-    "lastHarvestedAt": "2026-12-22T20:12:51.104Z",
+    "contentHash": "5909b76d0bf1925f834c6d39f0e2246ac17cf3665c1b43e0fa065375ee84c417",
+    "lastHarvestedAt": "2026-12-31T00:17:23.787Z",
     "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf"
   },
   "kortix-ai-companyos": {

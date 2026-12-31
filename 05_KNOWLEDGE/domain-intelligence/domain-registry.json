@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T00:04:04.128Z",
+  "last_updated": "2026-12-31T00:17:47.334Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -11732,8 +11732,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "bb21405af3a7a113f189cf029091d27d66d27c6007af29a98666dc5d54a5ddf0",
-      "created_at": "2026-12-25T00:07:53.299Z"
+      "content_hash": "341a841cd66091394c13a94c834c6bf5a5ef7bdc54df7a051e3a083783805dde",
+      "created_at": "2026-12-31T00:17:38.951Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -11792,8 +11792,8 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-learnings-technical-construction-intelligence-mintple.md",
       "repository": "mintplex-labs-anything-llm-learnings",
-      "content_hash": "0be35fc83e54e168c947b19a6c9e548516f958ed96d19c8bd29f94a4c5ded17b",
-      "created_at": "2026-12-25T00:08:01.739Z"
+      "content_hash": "44b91da07c12e163fd24f8c4c1cad5c001986c5a5ed17a498db15076686f0d7b",
+      "created_at": "2026-12-31T00:17:47.334Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant",
@@ -23458,8 +23458,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "d059f2125684cda9893cc1c4d304eed70b58e9ed36a46c85de73f00fed3da84f",
-      "created_at": "2026-12-29T00:38:43.080Z"
+      "content_hash": "e878012badad51b63d1a3ca4c3ae98e83e655083db4284227da3f659234defe3",
+      "created_at": "2026-12-31T00:17:27.140Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -23476,8 +23476,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "0e5ff36d1ac31b7eb5bbe85e7d2690264f16fede12a2b35085eff27e76c991b7",
-      "created_at": "2026-12-29T00:39:03.128Z"
+      "content_hash": "9fd6f12ca43cb82c591b14d3c90076c036612f29d4ee505fe00ea48cdacae874",
+      "created_at": "2026-12-31T00:17:44.124Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -26785,8 +26785,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1017-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1017-gguf-research-knowledge-intelligence-unsloth.md",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-      "content_hash": "3a5d2e127b90dc2be63b55ff836c84535523d912fc209dde3ab42b2eff35c05a",
-      "created_at": "2026-12-22T20:12:51.492Z"
+      "content_hash": "407f7cc58693fdacce002d3eb1d7199b92e31f31503f7e3eceb637dc73859bb3",
+      "created_at": "2026-12-31T00:17:24.160Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnin",
@@ -26794,8 +26794,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnings-research-knowledge-intelligen.md",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings",
-      "content_hash": "62fea4e16c541edc6a306f707dd912f6b418555284d7d52cfc626d42e811e6ff",
-      "created_at": "2026-12-22T20:13:15.758Z"
+      "content_hash": "804aa5206ca2c4140e6849fdd29f57c00adac7a79dd599edb89ee4e8692e6ffc",
+      "created_at": "2026-12-31T00:17:45.319Z"
     },
     "domain_intelligence-architecture-intelligence-juicedata-juicefs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-juicedata-juicefs-learnings-core-invariants",

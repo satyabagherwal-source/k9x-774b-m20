@@ -22973,3 +22973,6 @@
 | `CYCLE-20261231-WI35` | `2026-12-31T00:03:36.977Z` | `AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md` | Yes (`dff405df...`) |
 | `CYCLE-20261231-WQTD` | `2026-12-31T00:03:48.289Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16705` | Yes (`7c0631ed...`) |
 | `CYCLE-20261231-WUYM` | `2026-12-31T00:03:53.662Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16706` | Yes (`6969260b...`) |
+| `CYCLE-20261231-E81Y` | `2026-12-31T00:17:23.782Z` | `unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md` | Yes (`5909b76d...`) |
+| `CYCLE-20261231-EA2Q` | `2026-12-31T00:17:26.402Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16707` | Yes (`85b2d47c...`) |
+| `CYCLE-20261231-EJ70` | `2026-12-31T00:17:38.220Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16708` | Yes (`39a4ee6b...`) |

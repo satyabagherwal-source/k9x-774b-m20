@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `14df84ad`  
+> **Source Version**: `feb288b5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T00:07:50.405Z  
+> **Timestamp**: 2026-12-31T00:17:36.521Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T00:07:50.401Z  
+> **Harvest Timestamp**: 2026-12-31T00:17:36.517Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69581 stars
+- **Stars / Engagement**: 69808 stars
 
 ---
 
@@ -1297,177 +1297,440 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3097ab1` (2026-12-24)
-**Commit Message**: fix: include files attached to the thread in developer API chats (#7900)
+### Incident Patch 1: `47ef4b66` (2026-12-30)
+**Commit Message**: fix: drop WebSocket connections that send invalid frames instead of exiting the server (#8070)
 
-* fix: include files attached to the thread in developer API chats
+https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-8vp2-fvf9-5g7f
 
-* remove redundant comments
+**File**: `server/index.js` (modified, +2/-2)
+```diff
+@@ -22,7 +22,7 @@ const { inviteEndpoints } = require("./endpoints/invite");
+ const { utilEndpoints } = require("./endpoints/utils");
+ const { developerEndpoints } = require("./endpoints/api");
+ const { extensionEndpoints } = require("./endpoints/extensions");
+-const { bootHTTP, bootSSL } = require("./utils/boot");
++const { bootHTTP, bootSSL, mountWebSockets } = require("./utils/boot");
+ const { workspaceThreadEndpoints } = require("./endpoints/workspaceThreads");
+ const { documentEndpoints } = require("./endpoints/document");
+ const { agentWebsocket } = require("./endpoints/agentWebsocket");
+@@ -94,7 +94,7 @@ app.use((err, request, response, next) => {
+ if (!!process.env.ENABLE_HTTPS) {
+   bootSSL(app, process.env.SERVER_PORT || 3001);
+ } else {
+-  require("@mintplex-labs/express-ws").default(app); // load WebSockets in non-SSL mode.
++  mountWebSockets(app); // load WebSockets in non-SSL mode.
+ }
+ 
+ app.use("/api", apiRouter);
+```
+
+**File**: `server/utils/boot/index.js` (modified, +18/-1)
+```diff
+@@ -9,6 +9,22 @@ const migrateWebBrowsingToDefault = require("./migrateWebBrowsingToDefault");
+ const { PushNotifications } = require("../PushNotifications");
+ const { TelegramBotService } = require("../telegramBot");
+ 
++/**
++ * Adds WebSocket routes to the app. A socket emits `error` when a client sends
++ * a frame that breaks the protocol, and an `error` event with no listener ends
++ * the process, so every accepted socket gets one that drops the connection.
++ * @param {import("express").Application} app
++ * @param {import("https").Server} [server] - the HTTPS server, when there is one
++ * @returns {{ app: import("express").Application, getWss: () => import("ws").Server }}
++ */
++function mountWebSockets(app, server) {
++  const wsInstance = require("@mintplex-labs/express-ws").default(app, server);
++  wsInstance.getWss().on("connection", (socket) => {
++    socket.on("error", () => socket.terminate());
++  });
++  return wsInstance;
++}
++
+ // Testing SSL? You can make a self signed certificate and point the ENVs to that location
+ // make a directory in server called 'sslcert' - cd into it
+ // - openssl genrsa -aes256 -passout pass:gsahdg -out server.pass.key 4096
+@@ -45,7 +61,7 @@ function bootSSL(app, port = 3001) {
+       })
+       .on("error", catchSigTerms);
+ 
+-    require("@mintplex-labs/express-ws").default(app, server);
++    mountWebSockets(app, server);
+     return { app, server };
+   } catch (e) {
+     console.error(
+@@ -96,4 +112,5 @@ function catchSigTerms() {
+ module.exports = {
+   bootHTTP,
+   bootSSL,
++  mountWebSockets,
+ };
+```
+
+---
+
+### Incident Patch 2: `4fbe2dbf` (2026-12-30)
+**Commit Message**: fix(i18n): roll up ten community translation fixes (#8073)
+
+* fix(i18n): correct Arabic labels that say something else
+
+* fix(i18n): use the singular for one file
+
+* fix(i18n): fix French (fr) HTML tags and truncated connector token descriptions
+
+* fix: correct the username length in the Persian and Traditional Chinese texts
+
+* fix(i18n): replace garbled UI labels in 11 languages
+
+Some short labels held leftover machine output instead of a clean translation. Values only; no keys changed.
+
+* fix(i18n): repair broken markup in 8 languages
+
+Unclosed or misplaced code and b tags styled the rest of the sentence. Values only; no keys changed.
+
+* fix(i18n): show the pause speech tooltip instead of its key
+
+The key was looked up without its chat_window prefix and had been removed as unused.
+
+* fix: correct wording of five pause tooltips
+
+* fix(i18n): restore missing document count labels
+
+* fix(i18n): use "Agent" instead of "Vertreter" in German UI
+
+### Pull Request Type
+
+- [x] 🐛 fix (Bug fix)
+
+### Relevant Issues
+
+Not applicable. This corrects an existing translation.
+
+### Description
+
+In the German UI, the "Agent" chat mode is labelled "Vertreter". This is a literal translatio
+
+**File**: `frontend/src/components/WorkspaceChat/ChatContainer/ChatHistory/HistoricalMessage/Actions/TTSButton/asyncTts.jsx` (modified, +1/-1)
+```diff
+@@ -99,7 +99,7 @@ export default function AsyncTTSMessage({ slug, chatId }) {
+         data-tooltip-id="message-to-speech"
+         data-tooltip-content={
+           speaking
+-            ? t("pause_tts_speech_message")
++            ? t("chat_window.pause_tts_speech_message")
+             : t("chat_window.tts_speak_message")
+         }
+         className="border-none text-zinc-300 light:text-slate-500"
+```
+
+**File**: `frontend/src/locales/ar/common.js` (modified, +200/-205)
+```diff
+@@ -365,13 +365,13 @@ const TRANSLATIONS = {
+           "اسمح لوكيلك بقراءة وكتابة الملفات والبحث عنها وإدارتها داخل مجلد محدد. يدعم تعديل الملفات وتصفح المجلدات والبحث عن المحتوى.",
+         learnMore: "تعرف على المزيد حول كيفية استخدام هذه المهارة.",
+         configuration: "التكوين",
+-        readActions: "اقرأ الإجراءات",
+-        writeActions: "الإجراءات",
++        readActions: "إجراءات القراءة",
++        writeActions: "إجراءات الكتابة",
+         warning:
+           "الوصول إلى نظام الملفات يمكن أن يكون خطيرًا، لأنه يمكنه تعديل أو حذف الملفات. يرجى الرجوع إلى <a>الوثائق</a> قبل تمكينه.",
+         skills: {
+           "read-text-file": {
+-            title: "اقرأ الملف",
++            title: "قراءة ملف",
+             description:
+               "قراءة محتويات الملفات (النصوص، الشيفرة، ملفات PDF، الصور، إلخ).",
+           },
+@@ -380,7 +380,7 @@ const TRANSLATIONS = {
+             description: "اقرأ ملفات متعددة في وقت واحد.",
+           },
+           "list-directory": {
+-            title: "قائمة الاتجاهات",
++            title: "عرض محتويات المجلد",
+             description: "اعرض قائمة الملفات والمجلدات الموجودة في مجلد معين.",
+           },
+           "search-files": {
+@@ -442,7 +442,7 @@ const TRANSLATIONS = {
+               "إنشاء مستندات Excel للبيانات الجدولية مع الأوراق والتصميم.",
+           },
+           "create-docx": {
+-            title: "ملفات مستندات مايكروسوفت",
++            title: "مستندات Word",
+             description: "إنشاء مستندات Word مع تنسيق وتصميم أساسي.",
+           },
+         },
+@@ -454,7 +454,7 @@ const TRANSLATIONS = {
+         multiUserWarning:
+           "لا تتوفر تكامل Gmail في الوضع متعدد المستخدمين لأسباب تتعلق بالأمان. يرجى تعطيل الوضع متعدد المستخدمين لاستخدام هذه الميزة.",
+         configuration: "إعدادات Gmail",
+-        deploymentId: "رقم التوزيع",
++        deploymentId: "معرّف النشر",
+         deploymentIdHelp:
+           "معرّف النشر من تطبيق الويب الخاص بك في Google Apps Script",
+         apiKey: "مفتاح واجهة برمجة التطبيقات",
+@@ -463,7 +463,7 @@ const TRANSLATIONS = {
+         configurationRequired:
+           "يرجى تكوين مُعرّف النشر والمفتاح الخاص لواجهة برمجة التطبيقات لتمكين ميزات Gmail.",
+         configured: "تم التكوين",
+-        searchSkills: "مهارات البحث...",
++        searchSkills: "ابحث في المهارات...",
+         noSkillsFound: "لا توجد مهارات تتطابق مع بحثك.",
+         categories: {
+           search: {
+@@ -472,7 +472,7 @@ const TRANSLATIONS = {
+               "ابحث و اقرأ رسائل البريد الإلكتروني من صندوق بريدك الوارد في Gmail.",
+           },
+           drafts: {
+-            title: "نماذج رسائل بريد إلكتروني",
++            title: "إنشاء مسودات البريد الإلكتروني",
+             description: "إنشاء، وتحرير، وإدارة مسودات الرسائل الإلكترونية.",
+           },
+           send: {
+@@ -496,7 +496,7 @@ const TRANSLATIONS = {
+               "ابحث في رسائل البريد الإلكتروني باستخدام صيغة استعلام Gmail.",
+           },
+           readThread: {
+-            title: "اقرأ الموضوع",
++            title: "قراءة سلسلة الرسائل",
+             description:
+               "اقرأ سلسلة رسائل بريد إلكتروني كاملة من خلال معرف المستخدم (ID).",
+           },
+@@ -505,20 +505,20 @@ const TRANSLATIONS = {
+             description: "إنشاء رسالة بريد إلكتروني جديدة.",
+           },
+           createDraftReply: {
+-            title: "إنشاء رد مقترح",
++            title: "إنشاء مسودة رد",
+             description: "قم بإنشاء رد مقترح على موضوع قائم.",
+           },
+           updateDraft: {
+             title: "تحديث المسودة",
+             description: "تحديث رسالة بريد إلكتروني مسودة موجودة.",
+           },
+           getDraft: {
+-            title: "الحصول على النسخة الأولية",
++            title: "الحصول على المسودة",
+             description: "استرجاع مسودة محددة باستخدام رقم التعريف.",
+           },
+           listDrafts: {
+             title: "قائمة المسودات",
+-            description: "اعرض جميع رسائل البريد الإلكتروني المقترحة.",
++            description: "عرض جميع مسودات البريد الإلكتروني",
+           },
+           deleteDraft: {
+             title: "حذف المسودة",
+@@ -533,15 +533,15 @@ const TRANSLATIONS = {
+             description: "أرسل بريدًا إلكترونيًا على الفور.",
+           },
+           replyToThread: {
+-            title: "الرد على الموضوع",
++            title: "الرد على سلسلة الرسائل",
+             description: "الرد على سلسلة رسائل البريد الإلكتروني على الفور.",
+           },
+           markRead: {
+-            title: "مارك ريد",
++            title: "تمييز كمقروء",
+             description: "ضع علامة على الموضوع بأنه تمت قراءته.",
+           },
+           markUnread: {
+-            title: 'وضع علامة "لم يقرأ"',
++            title: "تمييز كغير مقروء",
+             description: 'ضع علامة على الموضوع ليكون "غير مقروء".',
+           },
+           moveToTrash: {
+@@ -550,10 +550,10 @@ const TRANSLATIONS = {
+           },
+           moveToArchive: {
+             title: "أرشيف",
+-            description: "أرشفة الموضوع",
++            description: "أرشفة سلسلة رسائل",
+      
+```
+
+**File**: `frontend/src/locales/bg/common.js` (modified, +1/-0)
+```diff
+@@ -1771,6 +1771,7 @@ const TRANSLATIONS = {
+     stt_transcription_failed: "Транскрипцията се провали: {{error}}",
+     send: "Изпрати съобщението към пространството",
+     tts_speak_message: "Изговори съобщението (TTS)",
++    pause_tts_speech_message: null,
+     copy: "Копирай",
+     regenerate: "Генерирай наново",
+     regenerate_response: "Генерирай отговора наново",
+```
+
+**File**: `frontend/src/locales/ca/common.js` (modified, +1/-0)
+```diff
+@@ -1577,6 +1577,7 @@ const TRANSLATIONS = {
+     microphone: "Parla el teu missatge.",
+     send: "Envia el missatge a l'espai de treball",
+     tts_speak_message: "TTS Llegeix el missatge",
++    pause_tts_speech_message: null,
+     copy: "Copia",
+     regenerate: "Regenera",
+     regenerate_response: "Regenera la resposta",
+```
+
+**File**: `frontend/src/locales/cs/common.js` (modified, +1/-0)
+```diff
+@@ -1485,6 +1485,7 @@ const TRANSLATIONS = {
+     microphone: "Mluvit svou výzvu.",
+     send: "Odeslat zprávu výzvy do pracovního prostoru",
+     tts_speak_message: "TTS Číst zprávu",
++    pause_tts_speech_message: "Pozastavit předčítání zprávy",
+     copy: "Kopírovat",
+     regenerate: "Regenerovat",
+     regenerate_response: "Regenerovat odpověď",
+```
+
+**File**: `frontend/src/locales/da/common.js` (modified, +6/-9)
+```diff
+@@ -96,8 +96,7 @@ const TRANSLATIONS = {
+     "experimental-features": "Eksperimentelle funktioner",
+     contact: "Kontakt support",
+     "browser-extension": "Browserudvidelse",
+-    "system-prompt-variables":
+-      "System Prompt Variables\n\nSystem Prompt Variabler",
++    "system-prompt-variables": "Systemprompt-variabler",
+     interface: "Brugerpræferencer",
+     branding: "Brandstrategi og white-labeling",
+     chat: "Chat",
+@@ -210,8 +209,7 @@ const TRANSLATIONS = {
+       description:
+         "Prompten, der vil blive brugt i dette arbejdsområde. Definér konteksten og instruktionerne til, at AI'en kan generere et svar. Du bør levere en omhyggeligt udformet prompt, så AI'en kan generere et relevant og præcist svar.",
+       history: {
+-        title:
+-          "System Prompt History\n\nHistorikken over system prompts er gemt i en fil, der er placeret i din lokale mappe.\nDu kan få adgang til historikken ved at åbne filen og læse indholdet.\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.txt\n<|file_name|>system_prompt_history.
+```
+
+**File**: `frontend/src/locales/de/common.js` (modified, +5/-6)
+```diff
+@@ -238,7 +238,7 @@ const TRANSLATIONS = {
+       automatic: {
+         description:
+           "wird automatisch Werkzeuge verwenden, wenn das Modell und der Anbieter native Werkzeugaufrufe unterstützen. <br />Wenn native Werkzeugaufrufe nicht unterstützt werden, müssen Sie den Befehl `@agent` verwenden, um Werkzeuge zu nutzen.",
+-        title: "Vertreter",
++        title: "Agent",
+       },
+     },
+     prompt: {
+@@ -864,7 +864,7 @@ const TRANSLATIONS = {
+       },
+       "clarifying-questions": {
+         title:
+-          "Ermöglichen Sie dem Vertreter, Nachfragen zu stellen, um Unklarheiten zu beseitigen.",
++          "Ermöglichen Sie dem Agenten, Nachfragen zu stellen, um Unklarheiten zu beseitigen.",
+         "beta-badge": "TESTVERSION",
+         description:
+           "Wenn die Funktion aktiviert ist, können die Agenten eine kurze, klärende Frage stellen, falls Ihre Anfrage unklar ist.",
+@@ -1488,6 +1488,7 @@ const TRANSLATIONS = {
+     microphone: "Spreche deinen Prompt ein.",
+     send: "Versende den Prompt an den Workspace.",
+     tts_speak_message: "Nachricht vorlesen (TTS)",
++    pause_tts_speech_message: "Vorlesen der Nachricht pausieren",
+     copy: "Kopieren",
+     regenerate: "Neu generieren",
+     regenerate_response: "Antwort neu generieren",
+@@ -1718,8 +1719,7 @@ const TRANSLATIONS = {
+           "Ihre System-Anweisung wurde im Community Hub veröffentlicht!",
+         success_thank_you: "Vielen Dank für die Weitergabe an die Community!",
+         view_on_hub: "Ansicht im Community Hub",
+-        modal_title:
+-          "Veröffentlichen Sie das System, um die Benutzer zu informieren, dass das System nicht mehr verfügbar ist.",
++        modal_title: "System-Prompt veröffentlichen",
+         name_label: "Name",
+         visibility_label: "Sichtbarkeit",
+         public_description: "Öffentliche Anweisungen sind für alle sichtbar.",
+@@ -1798,8 +1798,7 @@ const TRANSLATIONS = {
+         private_description: "Private Slash-Befehle sind nur für Sie sichtbar.",
+         publish_button: "Veröffentlichen Sie im Community Hub",
+         submitting: "Veröffentlichung...",
+-        prompt_label:
+-          "Bitte geben Sie den Namen des Produkts an, das Sie verkaufen möchten.",
++        prompt_label: "Prompt",
+         prompt_description:
+           "Dies ist der Befehl, der verwendet wird, wenn der Slash-Befehl ausgelöst wird.",
+         prompt_placeholder: "Bitte geben Sie Ihre Anfrage hier ein...",
+```
+
+**File**: `frontend/src/locales/en/common.js` (modified, +1/-0)
+```diff
+@@ -1897,6 +1897,7 @@ const TRANSLATIONS = {
+     stt_transcription_failed: "Transcription failed: {{error}}",
+     send: "Send prompt message to workspace",
+     tts_speak_message: "TTS Speak message",
++    pause_tts_speech_message: "Pause TTS speech of message",
+     copy: "Copy",
+     regenerate: "Regenerate",
+     regenerate_response: "Regenerate response",
+```
+
+---
+
+### Incident Patch 3: `5334d516` (2026-12-30)
+**Commit Message**: fix: validate userIds in admin update-users/manage-users API (#7945)
+
+* fix: validate userIds in admin update-users/manage-users API
+
+POST /v1/admin/workspaces/:workspaceId/update-users called
+Workspace.updateUsers(id, undefined) when userIds was missing from the
+body; the default parameter turned it into [] so every member was
+removed and the request answered 200. manage-users crashed with a
+TypeError (500) when userIds was missing or not an array.
+
+Return 400 from both endpoints when userIds is not an array and leave
+the members as they are.
+
+Signed-off-by: kunsheng tang <[REDACTED_EMAIL]>
+
+* remove admin endpoint test
+
+* return the 400 response directly
 
 ---------
 
+Signed-off-by: kunsheng tang <[REDACTED_EMAIL]>
 Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
-**File**: `server/utils/chats/apiChatHandler.js` (modified, +9/-2)
+**File**: `server/endpoints/api/admin/index.js` (modified, +14/-0)
 ```diff
-@@ -1,6 +1,7 @@
- const { v4: uuidv4 } = require("uuid");
- const { DocumentManager } = require("../DocumentManager");
- const { WorkspaceChats } = require("../../models/workspaceChats");
-+const { WorkspaceParsedFiles } = require("../../models/workspaceParsedFiles");
- const { getVectorDbClass, resolveProviderConnector } = require("../helpers");
- const { addChatCostToMetrics } = require("../helpers/modelPricing");
- const { writeResponseChunk } = require("../helpers/chat/responses");
-@@ -349,7 +350,10 @@ async function chatSync({
-       });
-     });
+@@ -555,6 +555,13 @@ function apiAdminEndpoints(app) {
+         }
  
--  parsedDocuments.forEach((doc) => {
-+  const threadFiles = thread
-+    ? await WorkspaceParsedFiles.getContextFiles(workspace, thread, user)
-+    : [];
-+  [...threadFiles, ...parsedDocuments].forEach((doc) => {
-     if (doc.pageContent) {
-       contextTexts.push(doc.pageContent);
-       const { pageContent, ...metadata } = doc;
-@@ -765,7 +769,10 @@ async function streamChat({
-       });
-     });
- 
--  parsedDocuments.forEach((doc) => {
-+  const threadFiles = thread
-+    ? await WorkspaceParsedFiles.getContextFiles(workspace, thread, user)
-+    : [];
-+  [...threadFiles, ...parsedDocuments].forEach((doc) => {
-     if (doc.pageContent) {
-       contextTexts.push(doc.pageContent);
-       const { pageContent, ...metadata } = doc;
-```
-
----
-
-### Incident Patch 2: `53764daf` (2026-12-24)
-**Commit Message**: fix: keep model reasoning out of the Agent Flow LLM Instruction result (#7886)
-
-Reasoning models return <think>...</think> ahead of the answer, and the block stored that whole string in its result variable, so later blocks received the reasoning too.
-
-Co-authored-by: Israel Kliger <[REDACTED_EMAIL]>
-
-**File**: `server/__tests__/utils/agentFlows/executor.test.js` (modified, +34/-0)
-```diff
-@@ -243,4 +243,38 @@ describe("FlowExecutor: executeFlow", () => {
-     expect(execute).toHaveBeenCalledTimes(1);
-     expect(result.success).toBe(false);
-   });
+         const { userIds } = reqBody(request);
++        if (!Array.isArray(userIds)) {
++          return response.status(400).json({
++            success: false,
++            error: "userIds must be an array of user ids.",
++          });
++        }
 +
-+  it("keeps a reasoning model's <think> block out of an LLM Instruction result", async () => {
-+    const provider = {
-+      supportsAgentStreaming: true,
-+      stream: jest.fn().mockResolvedValue({
-+        textResponse:
-+          "<think>The user wants one line. Keep it short.</think>Sales rose 12% in Q3.",
-+      }),
-+    };
-+    const aibitat = {
-+      defaultProvider: { provider: "deepseek", model: "deepseek-reasoner" },
-+      getProviderForConfig: () => provider,
-+      introspect: () => {},
-+      handlerProps: { log: () => {} },
-+    };
-+    const steps = [
-+      {
-+        type: "llmInstruction",
-+        config: {
-+          instruction: "Summarize the report",
-+          resultVariable: "summary",
-+        },
-+      },
-+    ];
-+    const result = await new FlowExecutor().executeFlow(
-+      { config: { steps } },
-+      {},
-+      aibitat
-+    );
-+    expect(result.results).toEqual([
-+      { success: true, result: "Sales rose 12% in Q3." },
-+    ]);
-+    expect(result.variables.summary).toBe("Sales rose 12% in Q3.");
-+  });
- });
-```
-
-**File**: `server/utils/agentFlows/executors/llm-instruction.js` (modified, +6/-1)
-```diff
-@@ -1,3 +1,5 @@
-+const { stripThinkingFromText } = require("../../helpers");
-+
- /**
-  * Execute an LLM instruction flow step
-  * @param {Object} config Flow step configuration
-@@ -37,7 +39,10 @@ async function executeLLMInstruction(config, context) {
+         const { success, error } = await Workspace.updateUsers(
+           response.locals.workspace.id,
+           userIds
+@@ -625,6 +632,13 @@ function apiAdminEndpoints(app) {
+         }
  
-     introspect(`Successfully received LLM response`);
-     if (resultVariable) config.resultVariable = resultVariable;
--    return completion.textResponse;
-+    const { textResponse } = completion;
-+    return typeof textResponse === "string"
-+      ? stripThinkingFromText(textResponse)
-+      : textResponse;
-   } catch (error) {
-     logger(`LLM processing failed: ${error.message}`, error);
-     throw new Error(`LLM processing failed: ${error.message}`);
-```
-
----
-
-### Incident Patch 3: `0e277cd0` (2026-12-24)
-**Commit Message**: fix: include files attached to the thread in Telegram chats (#7881)
-
-**File**: `server/utils/telegramBot/chat/stream.js` (modified, +20/-2)
-```diff
-@@ -1,4 +1,7 @@
- const { WorkspaceChats } = require("../../../models/workspaceChats");
-+const {
-+  WorkspaceParsedFiles,
-+} = require("../../../models/workspaceParsedFiles");
- const { getVectorDbClass, resolveProviderConnector } = require("../../helpers");
- const { addChatCostToMetrics } = require("../../helpers/modelPricing");
- const { DocumentManager } = require("../../DocumentManager");
-@@ -136,8 +139,23 @@ async function streamResponse({
-     return await ctx.bot.sendMessage(chatId, searchError);
-   }
- 
--  const contextTexts = [...pinnedContextTexts, ...searchContextTexts];
--  const sources = [...pinnedSources, ...searchSources];
-+  // Files attached to this thread in the web UI, as web chat does.
-+  const parsedFiles = await WorkspaceParsedFiles.getContextFiles(
-+    workspace,
-+    thread
-+  );
-+  const parsedContextTexts = parsedFiles.map((doc) => doc.pageContent);
-+  const parsedSources = parsedFiles.map(({ pageContent, ...metadata }) => ({
-+    text: pageContent.slice(0, 1_000) + "...continued on in source document...",
-+    ...metadata,
-+  }));
+         const { userIds: _uids, reset = false } = reqBody(request);
++        if (!Array.isArray(_uids)) {
++          return response.status(400).json({
++            success: false,
++            error: "userIds must be an array of user ids.",
++          });
++        }
 +
-+  const contextTexts = [
-+    ...pinnedContextTexts,
-+    ...parsedContextTexts,
-+    ...searchContextTexts,
-+  ];
-+  const sources = [...pinnedSources, ...parsedSources, ...searchSources];
-   const messages = await fitChatMessages({
-     LLMConnector,
-     workspace,
+         const userIds = (
+           await User.where({ id: { in: _uids.map(Number) } })
+         ).map((user) => user.id);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7913** (2026-12-24): fix: cache the Groq STT key under STT_GROQ_API_KEY after listing models (@corawz)
-- **PR #7910** (2026-12-24): fix: keep date columns on the stored day in the SQL agent (@davidcelekli)
-- **PR #7908** (2026-12-24): fix: draw agent charts when the value field is not named "value" (@davidcelekli)
-- **PR #7906** (2026-12-24): fix: skip folders matched by GitHub File Ignores instead of walking them (@pgqihere)
-- **PR #7904** (2026-12-24): fix: use the shared tokenizer for Obsidian vault token estimates (@corawz)
-- **PR #7903** (2026-12-24): fix: return the error from Outlook getMailboxStats when the profile request fails (@corawz)
+- **PR #8076** (2026-12-30): fix: preserve unicode letters in slash command presets (@TR2335)
+- **PR #8075** (2026-12-30): fix: require a paired user with mobile access for device requests in multi-user mode (@timothycarambat)
+- **PR #8073** (2026-12-30): fix(i18n): roll up ten community translation fixes (@timothycarambat)
+- **PR #8072** (2026-12-30): perf: update node-html-parser to 9.0.5 so pages with unclosed tags parse in linear time (@timothycarambat)
+- **PR #8070** (2026-12-30): fix: drop WebSocket connections that send invalid frames instead of exiting the server (@timothycarambat)
+- **PR #8069** (2026-12-30): fix: encode long runs of one character in short pieces so tokenizing stays fast (@timothycarambat)
 
 ---
 
@@ -1487,37 +1750,30 @@ Co-authored-by: Israel Kliger <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. include files attached to the thread in developer API chats
+## X. drop WebSocket connections that send invalid frames instead of exiting the serve
 
 **RULE**:
-When implementing operations in `server/utils/chats/apiChatHandler.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/index.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3097ab1`: include files attached to the thread in developer API chats. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47ef4b66`: drop WebSocket connections that send invalid frames instead of exiting the server. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/utils/chats/apiChatHandler.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/index.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-const { WorkspaceParsedFiles } = require("../../models/workspaceParsedFiles");
-  const threadFiles = thread
-    ? await WorkspaceParsedFiles.getContextFiles(workspace, thread, user)
-    : [];
-  [...threadFiles, ...parsedDocuments].forEach((doc) => {
-  const threadFiles = thread
-    ? await WorkspaceParsedFiles.getContextFiles(workspace, thread, user)
-    : [];
-  [...threadFiles, ...parsedDocuments].forEach((doc) => {
+const { bootHTTP, bootSSL, mountWebSockets } = require("./utils/boot");
+  mountWebSockets(app); // load WebSockets in non-SSL mode.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-  parsedDocuments.forEach((doc) => {
-  parsedDocuments.forEach((doc) => {
+const { bootHTTP, bootSSL } = require("./utils/boot");
+  require("@mintplex-labs/express-ws").default(app); // load WebSockets in non-SSL mode.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3097ab1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47ef4b66` are properly handled with clean fallback behavior.
