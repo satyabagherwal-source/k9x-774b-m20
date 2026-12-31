@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T11:29:14.994Z",
-    "lastVerified": "2026-12-31T11:29:14.994Z",
+    "lastChecked": "2026-12-31T11:45:25.130Z",
+    "lastVerified": "2026-12-31T11:45:25.130Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,8 +183,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T10:15:52.338Z",
-    "lastVerified": "2026-12-31T10:15:52.338Z",
+    "lastChecked": "2026-12-31T11:44:11.138Z",
+    "lastVerified": "2026-12-31T11:44:11.138Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1066,12 +1066,12 @@
     "lastVerified": "2026-12-30T18:12:24.192Z"
   },
   "provablehq-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T02:33:57.193Z",
-    "lastVerified": "2026-12-31T02:33:57.193Z",
+    "lastChecked": "2026-12-31T11:44:06.134Z",
+    "lastVerified": "2026-12-31T11:44:06.134Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1080,7 +1080,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f22f025d"
   },
   "clockworklabs-spacetimedb": {
     "name": "clockworklabs/SpacetimeDB",
@@ -2884,9 +2885,9 @@
   "pingcap-autoflow": {
     "name": "autoflow",
     "officialUrl": "https://github.com/pingcap/autoflow",
-    "lastChecked": "2026-12-29T23:06:00.138Z",
+    "lastChecked": "2026-12-31T11:44:08.592Z",
     "revisionIdentifier": "bea6675e",
-    "lastVerified": "2026-12-29T23:06:00.138Z"
+    "lastVerified": "2026-12-31T11:44:08.592Z"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -5024,16 +5025,16 @@
   "flipkart-recyclerlistview": {
     "name": "recyclerlistview",
     "officialUrl": "https://github.com/Flipkart/recyclerlistview",
-    "lastChecked": "2026-12-27T06:22:20.440Z",
+    "lastChecked": "2026-12-31T11:44:01.113Z",
     "revisionIdentifier": "3485036e",
-    "lastVerified": "2026-12-27T06:22:20.440Z"
+    "lastVerified": "2026-12-31T11:44:01.113Z"
   },
   "encoredev-encore": {
     "name": "encore",
     "officialUrl": "https://github.com/encoredev/encore",
-    "lastChecked": "2026-12-30T02:00:00.068Z",
+    "lastChecked": "2026-12-31T11:44:03.570Z",
     "revisionIdentifier": "60eb09d2",
-    "lastVerified": "2026-12-30T02:00:00.068Z"
+    "lastVerified": "2026-12-31T11:44:03.570Z"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -5380,9 +5381,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-29T10:16:59.909Z",
+    "lastChecked": "2026-12-31T11:43:56.081Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-29T10:16:59.909Z"
+    "lastVerified": "2026-12-31T11:43:56.081Z"
   },
   "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
     "name": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -14356,6 +14357,23 @@
     "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
     "contentHash": "ebdd7f7ef56dd0b274a07c6fb18d061c514e008b33dad16a526033eb14eb6243",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf": {
+    "name": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+    "officialUrl": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T11:43:58.599Z",
+    "lastVerified": "2026-12-31T11:43:58.599Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
+    "contentHash": "c89396673a6ea5ff33a206f2651efecfc8da0130ac4527f62c667713a2d5686e",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

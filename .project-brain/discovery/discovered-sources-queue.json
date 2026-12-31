@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T11:07:24.591Z",
+  "updated_at": "2026-12-31T11:45:25.545Z",
   "stats": {
-    "total_discovered": 25037,
+    "total_discovered": 25038,
     "approved_pending_harvest": 23825,
     "harvested_count": 0,
-    "rejected_count": 1212,
+    "rejected_count": 1213,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23791,
+      "COMMUNITY_AND_EXPERT": 23792,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -542365,6 +542365,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
         "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-AF328F9D7C4A": {
+      "id": "SRC-AF328F9D7C4A",
+      "url": "http://localhost:8080/completion",
+      "title": "http://localhost:8080/completion",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-31T11:45:25.545Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md",
+        "fileName": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md"
       }
     }
   }

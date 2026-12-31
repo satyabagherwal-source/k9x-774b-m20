@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T11:29:22.392Z",
-  "total_records": 5101,
+  "last_updated": "2026-12-31T11:45:32.416Z",
+  "total_records": 5103,
   "domains": {
     "A": {
       "total": 66,
@@ -2789,7 +2789,7 @@
       ]
     },
     "H": {
-      "total": 1403,
+      "total": 1405,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4193,7 +4193,9 @@
         "domain_intelligence-technical-construction-intelligence-cactus-compute-mirage-core-invariants",
         "DOM-H-1A6CC6E9",
         "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-mirage-learnings-core-inva",
-        "domain_intelligence-technical-construction-intelligence-crate-crate-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-crate-crate-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-ggu",
+        "domain_intelligence-technical-construction-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-"
       ]
     },
     "I": {
@@ -26272,8 +26274,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "b50eae3b11f428f726d2282c09204f63da9214f38efc0d9db106432aebafdd23",
-      "created_at": "2026-12-31T07:34:58.842Z"
+      "content_hash": "2e95bd12f455644f0518203d8896c333230a6b091df4da04f7f83b3583f4be2c",
+      "created_at": "2026-12-31T11:45:29.828Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -92143,8 +92145,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "b02cc825ff0d15c24cca596260b7f3e22b793aebdb7ff2e57d635dc3b5a7f57d",
-      "created_at": "2026-12-30T18:12:36.977Z"
+      "content_hash": "b9d6687f9d5a535757c8c61890d046655092a119ce3d63e259f1c63a72f4197e",
+      "created_at": "2026-12-31T11:45:32.416Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
@@ -93201,6 +93203,24 @@
       "repository": "crate-crate-learnings",
       "content_hash": "0c94459ba95c7795f07f237023fa8a2795ff31c994aa802f6b17e26ce08aebcb",
       "created_at": "2026-12-31T10:02:22.999Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-ggu": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-ggu",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-technical-construction-intellig.md",
+      "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "content_hash": "65796bc25053d83f280fdb07c512b389cf83ca3fbbf2379de4ed594ef696019f",
+      "created_at": "2026-12-31T11:45:21.168Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-learnings-technical-constructio.md",
+      "repository": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
+      "content_hash": "3e13a88c9ca3e8672382846021ae2dad98cdcd18943ca2f27deb81b25f8140e2",
+      "created_at": "2026-12-31T11:45:27.164Z"
     }
   }
 }
