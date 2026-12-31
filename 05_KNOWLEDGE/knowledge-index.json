@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T05:53:45.017Z",
+  "last_updated": "2026-12-31T06:10:51.164Z",
   "total_verified_learnings": 9456,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43197,
+  "total_items": 43203,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114806,10 +114806,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "repository": "kucherenko/jscpd",
-      "source_version": "30fbcc6e",
-      "content_hash": "df4c1e35d2b1a51c7a44f4f7ea3bf2911a81399aaf6e1b9d9ed3e0cc9298cd20",
+      "source_version": "40ff7dca",
+      "content_hash": "4880a21db00c474cb4d482564614410afafd04e19cb13d960cad41d34fd9da88",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T05:57:20.499Z"
+      "persisted_at": "2026-12-31T06:10:25.484Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd",
@@ -114818,10 +114818,10 @@
       "relative_path": "08_VERIFICATION/kucherenko-jscpd-verification-protocol-empirical-defect-shield-for-kucherenko-js.md",
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko/jscpd",
       "repository": "kucherenko/jscpd",
-      "source_version": "30fbcc6e",
-      "content_hash": "eaf9295a63959c9985b9476536e9cdcc7aefb950f015f8686319623d1ef0c36d",
+      "source_version": "40ff7dca",
+      "content_hash": "ae276f011eaf4af78befef8e54da25d343bd8e1dd02513564a6c24ae69af417d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:57:20.896Z"
+      "persisted_at": "2026-12-31T06:10:26.036Z"
     },
     "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359": {
       "item_id": "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359",
@@ -114867,9 +114867,9 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a20f77a6f88b47cd07a3e30d02ccec16efb5e344219b5df57fec9879c6ed11d",
+      "content_hash": "413a847aaf5bf80ed1e8f5252b98c93c62b2514ce38851f9b70b22b8cc9dda2a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T05:57:42.505Z"
+      "persisted_at": "2026-12-31T06:10:43.436Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings",
@@ -114879,9 +114879,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko-jscpd-learnings",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "c516dfbf1e98fc65f2f33f728349bfce22d8d44fb9708f709365ea4188868317",
+      "content_hash": "92e8855db04370582d669befc3a27a3de7b90775fa82ee0ff7f9cc671d8911b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:57:42.831Z"
+      "persisted_at": "2026-12-31T06:10:43.879Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -219007,8 +219007,8 @@
       "slug": "langchain4j-langchain4j",
       "platform": "github",
       "source_url": "https://github.com/langchain4j/langchain4j",
-      "source_version": "96ec4f56",
-      "content_hash": "b6af4ac8364f894b02ff74ae12f5f2ad37d71ac56263f350b53a0b7b8c10fcb5",
+      "source_version": "3f5fb68b",
+      "content_hash": "a76af871e3afef465d41ab3643d3742e63a25b98c1f628bb80f3f6e3f811734f",
       "dossier_path": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "promoted_rules": [
@@ -219161,6 +219161,11 @@
           "number": 16470,
           "title": "Suspend instead of blocking on an unanswered human-in-the-loop question",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16740,
+          "title": "ignore invalid SSE retry values in StreamableHttpMcpTransport",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219168,7 +219173,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T18:48:35.404Z",
+      "verified_at": "2026-12-31T06:10:35.418Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219210,10 +219215,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "repository": "langchain4j/langchain4j",
-      "source_version": "96ec4f56",
-      "content_hash": "5e34a2057d6dce65431cbbe36c7a86f295a23d86f332799c1292a881d4f9adc4",
+      "source_version": "3f5fb68b",
+      "content_hash": "7b2749e4e8d2a956c861259349c3b6b9c9b017d9f6dd342e3cf79ada3a96fa0f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T18:48:37.186Z"
+      "persisted_at": "2026-12-31T06:10:37.118Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j",
@@ -219222,10 +219227,10 @@
       "relative_path": "08_VERIFICATION/langchain4j-langchain4j-verification-protocol-empirical-defect-shield-for-langch.md",
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j/langchain4j",
       "repository": "langchain4j/langchain4j",
-      "source_version": "957ea920",
-      "content_hash": "5885d300394e720c19a0ca9357df9cf6ebbc619b28d1536e2aea8ee92983a33b",
+      "source_version": "3f5fb68b",
+      "content_hash": "f3ab7448161778661704e7e6c044809d13c61ffa31d20cb934df6548716a7377",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T15:36:45.696Z"
+      "persisted_at": "2026-12-31T06:10:37.566Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c",
@@ -307101,9 +307106,9 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c7963e8842f8decc4fc06600ab0f1aeb67a053fbf4d0093bb40e1fe36021077",
+      "content_hash": "405c1f59efd03c5851b6e81f74ab48a66ffbbb09ff9ad15ee11c3fce077b8ade",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:36:53.577Z"
+      "persisted_at": "2026-12-31T06:10:50.718Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni",
@@ -307113,9 +307118,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j-langchain4j-learnings",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "f09341243e395d5f7de3a4b4358b2fac8e9be77e132f2dda215f0e4ac03e1e16",
+      "content_hash": "9b53a3ce9e77cab8109fdecd1afb74cac16719753ed646031bb33b6428bfc228",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T15:36:54.019Z"
+      "persisted_at": "2026-12-31T06:10:51.164Z"
     },
     "learn-huggingface-fastvideo-fasth3-omni-comfy": {
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
@@ -309253,7 +309258,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
       "source_version": "hf-audio-cpp-audio.cpp-gguf",
-      "content_hash": "884f35ffad81df815409a863c5b995cf29213f3971bd62de2a96adfea775e784",
+      "content_hash": "57ead09ec6f3d0bc71676cc9bf1aae9aac62b8726d544b96f23d5684e3e6c872",
       "dossier_path": "07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md",
       "promoted_rules": [],
@@ -309262,7 +309267,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T01:19:12.015Z",
+      "verified_at": "2026-12-31T06:10:20.960Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309279,9 +309284,9 @@
       "title": "Research & Knowledge Intelligence: audio-cpp/audio.cpp-gguf Core Invariants",
       "repository": "audio-cpp/audio.cpp-gguf",
       "source_version": "hf-audio-cpp-audio.cpp-gguf",
-      "content_hash": "8d71cf7280d60412abb88c7873f1557e494514f603cd18c4413e390f9fce2b54",
+      "content_hash": "2d06423abe6451c86445a47299a8361efbeb62ea6d800d84622366277c52f463",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T01:19:13.020Z"
+      "persisted_at": "2026-12-31T06:10:22.526Z"
     },
     "rule-9075": {
       "learning_id": "rule-9075",
@@ -309355,9 +309360,9 @@
       "title": "Research & Knowledge Intelligence: hf-audio-cpp-audio.cpp-gguf-learnings Core Invariants",
       "repository": "hf-audio-cpp-audio.cpp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "36b144d3979ba384d34a2e5eadd35e0a72aea0e017676e58a4b9f897c23e0f70",
+      "content_hash": "536e7965173f2052cf9d6fc92ad56ea94e9aa27705565a19a076d2fc02119563",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T01:19:31.956Z"
+      "persisted_at": "2026-12-31T06:10:45.006Z"
     },
     "learn-huggingface-black-forest-labs-flux-1-dev": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-dev",
@@ -333683,8 +333688,8 @@
       "slug": "kucherenko-jscpd",
       "platform": "github",
       "source_url": "https://github.com/kucherenko/jscpd",
-      "source_version": "30fbcc6e",
-      "content_hash": "89861c511ef038e0e017e9434c78aa16ddd733a96449e591d56c443430dc1f2a",
+      "source_version": "40ff7dca",
+      "content_hash": "9e3bdf3e2f346f22ab8018a27d128e361ace99db0e6211ec3c347fde91d88809",
       "dossier_path": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "promoted_rules": [
@@ -333757,6 +333762,11 @@
           "number": 16377,
           "title": "review of the report links fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16739,
+          "title": "keep closed blocks whole beside a stray quote, count indentation in stri",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -333764,7 +333774,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T05:57:19.275Z",
+      "verified_at": "2026-12-31T06:10:23.700Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -609754,6 +609764,82 @@
       "content_hash": "f5ddfea2e9fe2de81057401bd65d772051668c8b1816b45c274017cfbe3be385",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T05:53:41.922Z"
+    },
+    "rule-16739": {
+      "learning_id": "rule-16739",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16739,
+      "title": "keep closed blocks whole beside a stray quote, count indentation in stri",
+      "source_url": "https://github.com/kucherenko/jscpd",
+      "source_version": "40ff7dca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T06:10:23.700Z"
+    },
+    "candidate_directive-keep-closed-blocks-whole-beside-a-stray-quote-count-indentation-in-stri": {
+      "item_id": "candidate_directive-keep-closed-blocks-whole-beside-a-stray-quote-count-indentation-in-stri",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-07HN-keep-closed-blocks-whole-beside-a-stray-quote-count-indentation-in-stri.md",
+      "title": "keep closed blocks whole beside a stray quote, count indentation in stri",
+      "repository": "kucherenko/jscpd",
+      "source_version": "40ff7dca",
+      "content_hash": "128d12be43176c59282df2713d6181e85c1af917d10d206b77925773be556bdd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T06:10:24.876Z"
+    },
+    "rule-16740": {
+      "learning_id": "rule-16740",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16740,
+      "title": "ignore invalid SSE retry values in StreamableHttpMcpTransport",
+      "source_url": "https://github.com/langchain4j/langchain4j",
+      "source_version": "3f5fb68b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T06:10:35.418Z"
+    },
+    "candidate_directive-ignore-invalid-sse-retry-values-in-streamablehttpmcptransport": {
+      "item_id": "candidate_directive-ignore-invalid-sse-retry-values-in-streamablehttpmcptransport",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0GJV-ignore-invalid-sse-retry-values-in-streamablehttpmcptransport.md",
+      "title": "ignore invalid SSE retry values in StreamableHttpMcpTransport",
+      "repository": "langchain4j/langchain4j",
+      "source_version": "3f5fb68b",
+      "content_hash": "7b3baa8bc576cbe08d1c92319b5acf95ea75936cb1aebc48892e258737327f8d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T06:10:36.621Z"
+    },
+    "candidate_directive-blood-keep-closed-blocks-whole-beside-a-stray-quote-count-indentation-in-stri": {
+      "item_id": "candidate_directive-blood-keep-closed-blocks-whole-beside-a-stray-quote-count-indentation-in-stri",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0LFL-blood-keep-closed-blocks-whole-beside-a-stray-quote-count-indentation-in-stri.md",
+      "title": "blood): keep closed blocks whole beside a stray quote, count indentation in stri",
+      "repository": "kucherenko-jscpd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "279bb56e32d838f01c815e5b9b1ca10637236d8742598b4fb2cc2364dd37b2b9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T06:10:42.946Z"
+    },
+    "candidate_directive-mcp-ignore-invalid-sse-retry-values-in-streamablehttpmcptransport": {
+      "item_id": "candidate_directive-mcp-ignore-invalid-sse-retry-values-in-streamablehttpmcptransport",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0R1P-mcp-ignore-invalid-sse-retry-values-in-streamablehttpmcptransport.md",
+      "title": "mcp): ignore invalid SSE retry values in StreamableHttpMcpTransport",
+      "repository": "langchain4j-langchain4j-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b4eaf0efb9c77804024dbd0545f6e47e909498fc5af2a443e9738fab61736b8d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T06:10:50.222Z"
     }
   },
   "ai-builder-brain": {

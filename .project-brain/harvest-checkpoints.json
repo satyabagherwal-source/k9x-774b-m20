@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T05:53:34.942Z",
+  "last_updated": "2026-12-31T06:10:36.051Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7596,14 +7596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kucherenko-jscpd",
-      "content_hash": "89861c511ef038e0e017e9434c78aa16ddd733a96449e591d56c443430dc1f2a",
-      "verified_at": "2026-12-29T05:57:19.723Z",
+      "content_hash": "9e3bdf3e2f346f22ab8018a27d128e361ace99db0e6211ec3c347fde91d88809",
+      "verified_at": "2026-12-31T06:10:24.259Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T05:57:19.723Z"
+      "last_updated": "2026-12-31T06:10:24.259Z"
     },
     "akveo/kittenTricks": {
       "repository": "akveo/kittenTricks",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "b6af4ac8364f894b02ff74ae12f5f2ad37d71ac56263f350b53a0b7b8c10fcb5",
-      "verified_at": "2026-12-29T18:48:36.064Z",
+      "content_hash": "a76af871e3afef465d41ab3643d3742e63a25b98c1f628bb80f3f6e3f811734f",
+      "verified_at": "2026-12-31T06:10:36.050Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T18:48:36.064Z"
+      "last_updated": "2026-12-31T06:10:36.050Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -18351,14 +18351,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-audio-cpp-audio-cpp-gguf",
-      "content_hash": "884f35ffad81df815409a863c5b995cf29213f3971bd62de2a96adfea775e784",
-      "verified_at": "2026-12-23T01:19:12.556Z",
+      "content_hash": "57ead09ec6f3d0bc71676cc9bf1aae9aac62b8726d544b96f23d5684e3e6c872",
+      "verified_at": "2026-12-31T06:10:21.644Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T01:19:12.556Z"
+      "last_updated": "2026-12-31T06:10:21.645Z"
     },
     "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF": {
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",

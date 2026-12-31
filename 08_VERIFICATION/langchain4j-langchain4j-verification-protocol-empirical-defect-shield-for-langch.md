@@ -4,22 +4,22 @@
 {
   "source_repository": "langchain4j/langchain4j",
   "source_url": "https://github.com/langchain4j/langchain4j",
-  "source_version": "96ec4f56",
+  "source_version": "3f5fb68b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T18:48:36.658Z",
+  "timestamp": "2026-12-31T06:10:36.620Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-langchain4j-langchain4j",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `96ec4f56`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T18:48:36.658Z`  
+> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `3f5fb68b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T06:10:36.620Z`  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `langchain4j/langchain4j` (Commit: `96ec4f56`)
+- **Target Repository**: `langchain4j/langchain4j` (Commit: `3f5fb68b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T18:48:33.515Z  
+> **Harvest Timestamp**: 2026-12-31T06:10:33.596Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13578 stars
+- **Stars / Engagement**: 13582 stars
 
 ---
 
@@ -873,8 +873,8 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41b3d88c` (2026-12-28)
-**Commit Message**: Suspend instead of blocking on an unanswered human-in-the-loop question (#7731)
+### Incident Patch 1: `186a9d64` (2026-12-30)
+**Commit Message**: fix(mcp): ignore invalid SSE retry values in StreamableHttpMcpTransport (#7880)
 
 <!--
 Thank you so much for your contribution!
@@ -894,1499 +894,559 @@ you for understanding!
 -->
 
 ## Issue
-Closes #7712
+<!-- Please specify the ID of the issue this PR is addressing. For
+example: "Closes #1234" or "Fixes #1234" -->
+Closes #7879
 
 ## Change
+<!-- Please describe the changes you made. -->
 
-All nine points of the issue were reproduced on `main`, the three "not
-verified" ones included, and are fixed here.
+Fixes #[7879](https://github.com/langchain4j/langchain4j/issues/7879) 
 
-### A read suspends instead of blocking
+## Summary
+- Validate that the trimmed SSE `retry:` field value is non-empty and
+consists only of ASCII digits (`'0'..'9'`) before calling
+`Long.parseLong` in `StreamableHttpMcpTransport.handleSseLine()`.
+- Log a warning and preserve the existing `subsidiaryRetryMs` delay for
+invalid val
 
-Points 1, 2 and 9 have one cause: `readState` blocks on a
-`SuspendedResponse` that is not completed, and returns the response
-object itself when it finds it behind the `AsyncResponse` of an
-asynchronous agent. #7658 avoided the read with the
-`hasSuspendedResponses` check, which cannot be exact: a question can
-land after it, from a parallel or an asynchronous 
-
-**File**: `docs/docs/tutorials/agents.md` (modified, +32/-6)
+**File**: `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/http/StreamableHttpMcpTransport.java` (modified, +10/-4)
 ```diff
-@@ -659,7 +659,7 @@ The condition is evaluated each time the agent is about to be invoked as a subag
- 
- A condition can also be evaluated more than once for a single invocation: some planners, like the [supervisor](#pure-agentic-ai) and the [peer-to-peer](#peer-to-peer-agentic-pattern), [blackboard](#blackboard-agentic-pattern), [goal oriented](#goal-oriented-agentic-pattern), [decision router](#decision-router-agentic-pattern), [confidence cascade](#confidence-cascade-agentic-pattern) and [decision scheduler](#decision-scheduler-agentic-pattern) ones, evaluate it while selecting their next agents, and it is evaluated again when the agent is invoked. For this reason a condition must be cheap and free of side effects. In particular the arguments of a condition declared with `@ActivationCondition` are only read from the `AgenticScope`: unlike what happens for the arguments of an agent, the values converted to their declared types are not written back to the scope.
- 
--A condition throwing an exception is handled as a failure of the agent: the exception is wrapped in an `AgentInvocationException` and passed to the [error handler](#error-handling) of the parent, so that, for instance, retrying the agent evaluates the condition again.
-+A condition throwing an exception is handled as a failure of the agent: the exception is wrapped in an `AgentInvocationException` and passed to the [error handler](#error-handling) of the parent, so that, for instance, retrying the agent evaluates the condition again. A condition that reads the answer of a [human-in-the-loop](#human-in-the-loop) step before it is there is the exception: the `AgenticSystemSuspendedException` thrown by `readState` suspends the agentic system instead, without reaching the error handler, and the condition is evaluated again when the system is resumed.
- 
- The condition of a workflow or of a planner gates all its subagents together: when it is false, none of them is invoked. Once its condition holds, a composite agent is considered activated until it completes, so that, when it is resumed after a suspension, for instance waiting for a human, or recovered after a crash, it continues where it stopped even if its own subagents made the condition false in the meantime.
- 
-@@ -772,6 +772,10 @@ When such an agent suspends the agentic system, like an A2A client agent whose r
- - its pending response is left in the `AgenticScope`, as for a synchronous agent, and an agent reading its result suspends the agentic system as usual.
- - when the root call returns without noticing the suspension, it cannot throw the `AgenticSystemSuspendedException` to its caller, so the `onAgenticSystemSuspended` of the listener of the agentic system is notified instead. The next root call on the same memory id resumes from the pending response once it is completed, or suspends again otherwise.
- 
-+An asynchronous agent can also return the pending response as its result, like a [human-in-the-loop](#human-in-the-loop) step declared `async` whose response provider returns a `SuspendedResponse`. The agentic system then suspends once that response is in the `AgenticScope`, and at the latest where the result of the agent is read, so the agents that do not read it can still be invoked before. In this case the listener is not notified when the root call has already returned: the pending response is found with `pendingResponseIds()`, and the next root call on the same memory id suspends until it is completed.
-+
-+An asynchronous agent can also read from the `AgenticScope` a response that another agent left and that is still to be completed, like the answer of a human. The `AgenticSystemSuspendedException` thrown by `readState` interrupts it, as it does for any other agent, also when the root call has already returned. Such an agent has not done its work, so its invocation stays recorded, and the next root call on the same memory id invokes it again with the same arguments, as it does for an asynchronous agent [lost with the JVM](#agenticscope-and-agentic-systems-recoverability): it completes if the response was completed in the meantime, and is interrupted again otherwise. As for any agent that can be invoked again, its side effects should be idempotent.
-+
- The `AgenticScope` and the later root calls behave as follows:
- 
- - an ephemeral `AgenticScope` is destroyed at the end of the root call as usual, so `beforeAgenticScopeDestroyed` is notified before the events of the asynchronous agents of that scope still running. These agents keep writing their results to it, where the caller can read them through a `ResultWithAgenticScope`.
-@@ -784,6 +788,7 @@ Also note that:
- - an untyped agent, or a nested workflow without an interface of its own, receives the whole state as its input map. The result of an asynchronous agent that is still running is not in that map, unless the untyped agent declares it among its inputs: it is then awaited, as for a typed agent.
- - when the root call ends while some asynchr
-```
-
-**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/cascade/ConfidenceCascadePlanner.java` (modified, +8/-1)
-```diff
-@@ -19,6 +19,7 @@
- import dev.langchain4j.agentic.planner.PlanningContext;
- import dev.langchain4j.agentic.scope.AgentInvocation;
- import dev.langchain4j.agentic.scope.AgenticScope;
-+import dev.langchain4j.agentic.scope.AgenticSystemSuspendedException;
- import dev.langchain4j.data.message.Content;
- import dev.langchain4j.exception.AuthenticationException;
- import dev.langchain4j.exception.ModelNotFoundException;
-@@ -310,7 +311,13 @@ public Action nextAction(PlanningContext planningContext) {
-                 return suspend();
-             }
-             // an asynchronous tier: the grade has to wait for its answer
--            answer = planningContext.agenticScope().readState(current.outputKey());
-+            try {
-+                answer = planningContext.agenticScope().readState(current.outputKey());
-+            } catch (AgenticSystemSuspendedException e) {
-+                // the asynchronous tier left a question, whose answer will be graded when the cascade is resumed
-+                pending = true;
-+                return suspend();
-+            }
-         } else if (DelayedResponse.PENDING.equals(answer)) {
-             throw new IllegalStateException("The answer of the tier '" + current.name() + "' is not available yet, "
-                     + "but the tier has no output key where ConfidenceCascadePlanner can read it when it arrives: "
-```
-
-**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/p2p/P2PPlanner.java` (modified, +19/-3)
-```diff
-@@ -13,6 +13,7 @@
- import dev.langchain4j.agentic.planner.PlanningContext;
- import dev.langchain4j.agentic.scope.AgentInvocation;
- import dev.langchain4j.agentic.scope.AgenticScope;
-+import dev.langchain4j.agentic.scope.AgenticSystemSuspendedException;
- import dev.langchain4j.model.chat.ChatModel;
- import dev.langchain4j.observability.api.listener.AiServiceResponseReceivedListener;
- import dev.langchain4j.service.AiServices;
-@@ -81,7 +82,14 @@ public Action firstAction(PlanningContext planningContext) {
-         if (resumed) {
-             // the variables were extracted from the request before the interruption, and the agents that have to
-             // run are the ones restored from the saved state
--            return terminated(planningContext.agenticScope()) ? done() : nextCallAction(planningContext);
-+            boolean terminated;
-+            try {
-+                terminated = terminated(planningContext.agenticScope());
-+            } catch (AgenticSystemSuspendedException e) {
-+                // the exit condition read a response that is still to be completed
-+                return suspend();
-+            }
-+            return terminated ? done() : nextCallAction(planningContext);
-         }
-         if (planningContext.agenticScope().hasState(P2P_REQUEST_KEY)) {
-             String request = planningContext.agenticScope().readState(P2P_REQUEST_KEY, "");
-@@ -103,8 +111,16 @@ public Action firstAction(PlanningContext planningContext) {
-     public Action nextAction(PlanningContext planningContext) {
-         boolean suspended = hasSuspendedResponses(planningContext.agenticScope());
-         // the exit condition can depend on the answer, so it is tested when the system is resumed
--        if (!suspended && terminated(planningContext.agenticScope())) {
--            return done();
-+        if (!suspended) {
-+            try {
-+                if (terminated(planningContext.agenticScope())) {
-+                    return done();
-+                }
-+            } catch (AgenticSystemSuspendedException e) {
-+                // the exit condition read a response that was not in the scope when it was checked above, like the
-+                // question that a peer running in parallel leaves when it completes
-+                suspended = true;
-+            }
-         }
- 
-         AgentInvocation lastInvocation = planningContext.previousAgentInvocation();
-```
-
-**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/voting/VotingPlanner.java` (modified, +118/-14)
-```diff
-@@ -1,28 +1,41 @@
- package dev.langchain4j.agentic.patterns.voting;
- 
-+import static dev.langchain4j.internal.Utils.isNullOrBlank;
-+
-+import dev.langchain4j.agentic.internal.DelayedResponse;
-+import dev.langchain4j.agentic.internal.SuspendedResponse;
- import dev.langchain4j.agentic.planner.Action;
- import dev.langchain4j.agentic.planner.AgentInstance;
-+import dev.langchain4j.agentic.planner.AgenticSystemConfigurationException;
- import dev.langchain4j.agentic.planner.AgenticSystemTopology;
- import dev.langchain4j.agentic.planner.InitPlanningContext;
- import dev.langchain4j.agentic.planner.PlanningContext;
- import dev.langchain4j.agentic.planner.Planner;
- 
- import dev.langchain4j.agentic.scope.AgentInvocation;
-+import dev.langchain4j.agentic.scope.AgenticScope;
-+import dev.langchain4j.agentic.scope.AgenticSystemSuspendedException;
- import dev.langchain4j.agentic.scope.PersistedDecisionAnswers;
- import java.util.ArrayList;
-+import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
-+import java.util.Objects;
- 
- public class VotingPlanner implements Planner {
- 
-     private static final String COMPLETED_VOTERS_KEY = "completedVoters";
-     private static final String VOTES_KEY = "votes";
-+    private static final String AWAITED_VOTES_KEY = "awaitedVotes";
- 
-     private final VotingStrategy strategy;
- 
-     private List<AgentInstance> subagents;
-     private int completedCount;
-     private final List<Object> votes = new ArrayList<>();
-+    // the output keys of the voters that completed with a vote that is not there yet, like the one of a human who
-+    // has still to answer, or of a voter running asynchronously: it is read when the votes are counted
-+    private final List<String> awaitedVotes = new ArrayList<>();
- 
-     public VotingPlanner() {
-         this(VotingStrategy.majority());
-@@ -35,6 +48,37 @@ public VotingPlanner(VotingStrategy strategy) {
-     @Override
-     public void init(InitPlanningContext initPlanningContext) {
-         this.subagents = initPlanningContext.subagents();
-+        subagents.stream().filter(VotingPlanner::canVoteLater).forEach(this::checkOutputKey);
-+    }
-+
-+    /**
-+     * Whether the vote of the given voter can arrive after the planner is told that it was invoked: it runs
-+     * asynchronously, or it asks a human.
-+     */
-+    private static boolean canVoteLater(AgentInstance voter) {
-+        return voter.async() || voter.topology() == AgenticSystemTopology.HUMAN_IN_THE_LOOP;
-+    }
-+
-+    /**
-+     * A vote that arrives later is read from the output key of its voter, which then has to hold nothing else.
-+     */
-+    private void checkOutputKey(AgentInstance voter) {
-+        String outputKey = voter.outputKey();
-+        if (isNullOrBlank(outputKey)) {
-+            throw new AgenticSystemConfigurationException("The voter '" + voter.name() + "' of a VotingPlanner is"
-+                    + " asynchronous or asks a human, so its vote can arrive later, and it has no output key where"
-+                    + " the planner can read that vote when it arrives: declare an output key on that voter");
-+        }
-+        subagents.stream()
-+                .filter(other -> other != voter && outputKey.equals(other.outputKey()))
-+                .findFirst()
-+                .ifPresent(other -> {
-+                    throw new AgenticSystemConfigurationException("The voter '" + voter.name() + "' of a"
-+                            + " VotingPlanner is asynchronous or asks a human, so its vote can arrive later, and it"
-+                            + " has the output key '" + outputKey + "', where the planner reads that vote when it"
-+                            + " arrives, in common with the voter '" + other.name() + "': one of the two votes would"
-+                            + " be lost and the other one counted twice, so give each of them its own output key");
-+                });
-     }
- 
-     @Override
-@@ -43,46 +87,103 @@ public Action firstAction(PlanningContext planningContext) {
-             return done();
-         }
-         if (completedCount >= subagents.size()) {
--            // resumed once all the voters had voted, with a result that could not be saved with its completion
--            return doneWithTheVotes();
-+            // resumed once all the voters had voted, with a result that could not be saved with its completion, or
-+            // while a vote was still awaited
-+            return countVotes(planningContext.agenticScope());
-         }
-         return call(subagents);
-     }
- 
-     @Override
-     public Action nextAction(PlanningContext planningContext) {
-         AgentInvocation invocation = planningContext.previousAgentInvocation();
--        // a skipped voter didn't vote
-+        // a skipped voter didn't vote, and neither did one that returned no value
-         if (!invocation.skipped()) {
--            votes.add(invocation.output());
-+            String awaitedVote = awaitedVoteKey(planningContext.agenticScope(), invocation);
-+            
-```
-
-**File**: `langchain4j-agentic-patterns/src/test/java/dev/langchain4j/agentic/patterns/PatternsHumanStepTest.java` (modified, +281/-0)
-```diff
-@@ -8,13 +8,19 @@
- import dev.langchain4j.agentic.Agent;
- import dev.langchain4j.agentic.AgenticServices;
- import dev.langchain4j.agentic.JsonInMemoryAgenticScopeStore;
-+import dev.langchain4j.agentic.internal.AsyncResponse;
- import dev.langchain4j.agentic.internal.SuspendedResponse;
- import dev.langchain4j.agentic.patterns.bdi.BDIPlanner;
- import dev.langchain4j.agentic.patterns.bdi.Desire;
- import dev.langchain4j.agentic.patterns.blackboard.BlackboardPlanner;
- import dev.langchain4j.agentic.patterns.goap.GoalOrientedPlanner;
- import dev.langchain4j.agentic.patterns.p2p.P2PPlanner;
-+import dev.langchain4j.agentic.patterns.voting.VotingPlanner;
-+import dev.langchain4j.agentic.patterns.voting.VotingStrategy;
-+import dev.langchain4j.agentic.planner.Action;
-+import dev.langchain4j.agentic.planner.AgenticSystemConfigurationException;
- import dev.langchain4j.agentic.planner.Planner;
-+import dev.langchain4j.agentic.planner.PlanningContext;
- import dev.langchain4j.agentic.scope.AgenticScope;
- import dev.langchain4j.agentic.scope.AgenticScopeAccess;
- import dev.langchain4j.agentic.scope.AgenticScopeStore;
-@@ -377,4 +383,279 @@ void peers_go_on_when_the_answer_arrives_while_one_of_them_is_running() {
-         assertThat(workflow.get().run(MEMORY_ID, "in")).isEqualTo("yes, reviewed");
-         assertThat(invoked).containsExactly("draft", "ask", "yes", "publish");
-     }
-+
-+    /**
-+     * A peer leaves its question while the planner, which had found no question in the scope, is testing its exit
-+     * condition for another peer. The condition reads the answer: the system suspends, instead of waiting for it
-+     * with the planner locked, and the peer that had completed is not invoked again when the system is resumed.
-+     */
-+    @Test
-+    void peer_that_leaves_its_question_while_the_exit_condition_is_tested_suspends_the_system() {
-+        CountDownLatch conditionTested = new CountDownLatch(1);
-+        Workflow workflow = AgenticServices.plannerBuilder(Workflow.class)
-+                .subAgents(
-+                        new Drafter(invoked),
-+                        AgenticServices.humanInTheLoopBuilder()
-+                                .description("Approves the publication")
-+                                .inputKey(String.class, "input")
-+                                .outputKey("answer")
-+                                .responseProvider(scope -> {
-+                                    awaitUninterruptibly(conditionTested);
-+                                    invoked.add("ask");
-+                                    return new SuspendedResponse<>("question");
-+                                })
-+                                .build(),
-+                        AgenticServices.nonAiAgentBuilder(scope -> {
-+                                    invoked.add("publish");
-+                                    return "published, " + scope.readState("answer");
-+                                })
-+                                .name("publisher")
-+                                .inputKey(String.class, "answer")
-+                                .outputKey("published")
-+                                .build())
-+                .outputKey("published")
-+                .planner(() -> new P2PPlanner(10, scope -> {
-+                    conditionTested.countDown();
-+                    // the question arrives now, after the planner checked that the scope was waiting for none
-+                    await().atMost(10, SECONDS).until(() -> scope.state().containsKey("answer"));
-+                    scope.readState("answer");
-+                    return scope.hasState("published");
-+                }))
-+                .agenticScopeStore(new JsonInMemoryAgenticScopeStore())
-+                .build();
-+
-+        assertThatThrownBy(() -> workflow.run(MEMORY_ID, "in")).isInstanceOf(AgenticSystemSuspendedException.class);
-+        assertThat(invoked).containsExactly("draft", "ask");
-+
-+        workflow.getAgenticScope(MEMORY_ID).completePendingResponse("question", "yes");
-+        assertThat(workflow.run(MEMORY_ID, "in")).isEqualTo("published, yes");
-+        assertThat(invoked).containsExactly("draft", "ask", "publish");
-+    }
-+
-+    public interface Voting extends AgenticScopeAccess {
-+
-+        @Agent
-+        Object vote(@MemoryId String memoryId, @V("input") String input);
-+    }
-+
-+    /** A voting among two agents, which vote what they are given, and a human. */
-+    private static Voting voting(VotingStrategy strategy, Object firstVote, Object secondVote, AgenticScopeStore store) {
-+        return AgenticServices.plannerBuilder(Voting.class)
-+                .subAgents(
-+                        AgenticServices.nonAiAgentBuilder(scope -> firstVote)
-+                                .name("first")
-+                                .outputKey("firstVote")
-+                                .build(),
-+                        AgenticServices.nonAiAgentBuilder(scope -> secondVote)
-+                                .name("second")
-
-```
-
-**File**: `langchain4j-agentic-patterns/src/test/java/dev/langchain4j/agentic/patterns/cascade/ConfidenceCascadePlannerResumeTest.java` (modified, +31/-0)
-```diff
-@@ -174,6 +174,37 @@ void shouldGradeTheAnswerOfAHumanInTheMiddleOnResume() {
-                 .isEqualTo(FieldsInput.from(Map.of("request", REQUEST, ANSWER_KEY, "operator answer")));
-     }
- 
-+    @Test
-+    void shouldGradeTheAnswerOfAnAsynchronousHumanInTheMiddleOnceOnResume() {
-+        AgenticScopePersister.setStore(new JsonInMemoryStore());
-+        MockDecisionModel model = modelGradingInTurn(0.1, 0.1);
-+        AtomicInteger questions = new AtomicInteger();
-+        HumanInTheLoop asynchronousOperator = AgenticServices.humanInTheLoopBuilder()
-+                .description("A support operator")
-+                .outputKey("operatorAnswer")
-+                .async(true)
-+                .responseProvider(scope -> {
+@@ -58,6 +58,7 @@
+ public class StreamableHttpMcpTransport implements McpTransport {
+     private static final Logger LOG = LoggerFactory.getLogger(StreamableHttpMcpTransport.class);
+     private static final long DEFAULT_SUBSIDIARY_RETRY_MS = 5000;
++    private static final long MIN_SUBSIDIARY_RETRY_MS = 100;
+     private static final int DEFAULT_MAX_MESSAGE_SIZE = 20 * 1024 * 1024;
+     private static final int SSE_DATA_FIELD_NAME_LENGTH = "data:".length();
+     private static final String HTTP_CLIENT_FACTORY_PROPERTY = "langchain4j.http.clientBuilderFactory";
+@@ -844,10 +845,15 @@ private void handleSseLine(String line, long lineBytes) {
+             } else if (opened != null && line.startsWith("id:")) {
+                 subsidiaryLastEventId.set(line.substring(3).trim());
+             } else if (opened != null && line.startsWith("retry:")) {
+-                try {
+-                    subsidiaryRetryMs.set(Long.parseLong(line.substring(6).trim()));
+-                } catch (NumberFormatException e) {
+-                    trafficLog.warn("Failed to parse SSE retry value: " + line, e);
++                String value = line.substring(6).trim();
++                if (!value.isEmpty() && value.chars().allMatch(ch -> ch >= '0' && ch <= '9')) {
 +                    try {
-+                        Thread.sleep(100); // still running when the cascade grades the tier
-+                    } catch (InterruptedException e) {
-+                        Thread.currentThread().interrupt();
++                        subsidiaryRetryMs.set(Math.max(Long.parseLong(value), MIN_SUBSIDIARY_RETRY_MS));
++                    } catch (NumberFormatException e) {
++                        trafficLog.warn("Failed to parse SSE retry value: " + line, e);
 +                    }
-+                    return new SuspendedResponse<>("ticket " + questions.incrementAndGet());
-+                })
-+                .build();
-+        ResumableCascade cascade = cascade(model, faqAgent, asynchronousOperator, expertAgent);
++                } else {
++                    trafficLog.warn("Ignoring invalid SSE retry value: " + line);
+                 }
+             }
+         }
+```
+
+**File**: `langchain4j-mcp/src/test/java/dev/langchain4j/mcp/client/transport/StreamableHttpMcpTransportSpiTest.java` (modified, +65/-0)
+```diff
+@@ -827,6 +827,71 @@ void should_complete_an_open_sse_future_when_the_stream_ends() throws Exception
+         assertThat(listen.get()).isNull();
+     }
+ 
++    @ParameterizedTest
++    @ValueSource(strings = {"-1", "+50", "abc", "", "9999999999999999999999999"})
++    void should_ignore_invalid_sse_retry_values(String invalidRetry) throws Exception {
++        CountDownLatch reconnected = new CountDownLatch(1);
++        AtomicInteger getCalls = new AtomicInteger();
++        start(builder().subsidiaryChannel(true).customHeaders(context -> {
++            if (context == null && getCalls.incrementAndGet() >= 2) {
++                reconnected.countDown();
++            }
++            return Map.of();
++        }));
 +
-+        suspensionOf(() -> cascade.ask("s7", REQUEST));
-+        simulateCrash(cascade);
-+        cascade.getAgenticScope("s7").completePendingResponse("ticket 1", "operator answer");
++        CompletableFuture<String> initialized = transport.sendInitializeRequest(new McpInitializeRequest(0L));
++        StreamExchange initialization = httpClient.nextExchange();
++        initialization.open(200, Map.of("Content-Type", List.of("application/json")));
++        initialization.body(INITIALIZE_RESULT);
++        initialization.complete();
++        StreamExchange notification = httpClient.nextExchange();
++        notification.open(202, Map.of());
++        notification.complete();
 +
-+        assertThat(cascade.ask("s7", REQUEST)).isEqualTo("expert answer");
-+        assertThat(questions).hasValue(1);
-+        assertThat(model.requests()).hasSize(2);
-+        assertThat(model.requests().get(1).input())
-+                .isEqualTo(FieldsInput.from(Map.of("request", REQUEST, ANSWER_KEY, "operator answer")));
++        StreamExchange channel = httpClient.nextExchange();
++        channel.open(200, Map.of("Content-Type", List.of("text/event-stream")));
++        assertThat(initialized.get(5, TimeUnit.SECONDS)).isEqualTo(INITIALIZE_RESULT);
++        channel.body("retry: " + invalidRetry + "\n\n");
++        channel.complete();
++
++        // Default retry delay is 5000 ms; invalid values must not overwrite it with 0 or 50 ms.
++        assertThat(reconnected.await(250, TimeUnit.MILLISECONDS)).isFalse();
++        transport.close();
 +    }
 +
-     @Test
-     void shouldAcceptTheAnswerOfAHumanInTheMiddleOnResume() {
-         AgenticScopePersister.setStore(new JsonInMemoryStore());
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/Agent.java` (modified, +12/-2)
-```diff
-@@ -152,12 +152,22 @@
- 
-     /**
-      * If true, the agent will be invoked in an asynchronous manner, allowing the workflow to continue without waiting for the agent's result.
--     * The result is awaited only where it is read: by another agent taking it as an argument, or by the output
--     * function or output key of the agentic system.
-+     * The result is awaited only where it is read: by another agent taking it as an argument, by the output
-+     * function or output key of the agentic system, or by a planner that needs it to decide, like the supervisor
-+     * and the voting one. The thread that reads it waits for the agent, so it must not be one that the agent needs
-+     * in order to run, as it can be when the default executor of LangChain4j is replaced by one with a limited
-+     * number of threads.
-      * <p>
-      * When nothing reads the result, the call to the agentic system returns while the agent is still running, and
-      * the result or the failure of the agent is then reported only to its {@link AgentListener}. The next call on
-      * the same memory id waits for these agents to complete before it starts.
-+     * <p>
-+     * When the result of the agent is a response that suspends the agentic system until somebody completes it, like
-+     * the question of a human-in-the-loop step, the system suspends once that response is there, and at the latest
-+     * where the result is read: the agents that do not read it can still be invoked before.
-+     * <p>
-+     * When the agent itself reads from the scope such a response, left by another agent and still to be completed,
-+     * it is interrupted, and the next call on the same memory id invokes it again.
-      *
-      * @return true if the agent should be invoked in an asynchronous manner, false otherwise.
-      */
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentBuilder.java` (modified, +3/-0)
-```diff
-@@ -1055,6 +1055,9 @@ public B toolArgumentsErrorHandler(ToolArgumentsErrorHandler toolArgumentsErrorH
- 
-     /**
-      * Sets the handler invoked when a tool execution throws an exception.
-+     * <p>
-+     * A tool that reads from the {@link AgenticScope} a response that is still to be completed, like the answer of
-+     * a human, suspends the agentic system: this handler, like the default one, is not invoked for it.
-      *
-      * @param toolExecutionErrorHandler the tool execution error handler
-      * @return {@code this}
++    @ParameterizedTest
++    @ValueSource(strings = {"0", "50"})
++    void should_floor_small_sse_retry_values(String smallRetry) throws Exception {
++        CountDownLatch reconnected = new CountDownLatch(1);
++        AtomicInteger getCalls = new AtomicInteger();
++        start(builder().subsidiaryChannel(true).customHeaders(context -> {
++            if (context == null && getCalls.incrementAndGet() >= 2) {
++                reconnected.countDown();
++            }
++            return Map.of();
++        }));
++
++        CompletableFuture<String> initialized = transport.sendInitializeRequest(new McpInitializeRequest(0L));
++        StreamExchange initialization = httpClient.nextExchange();
++        initialization.open(200, Map.of("Content-Type", List.of("application/json")));
++        initialization.body(INITIALIZE_RESULT);
++        initialization.complete();
++        StreamExchange notification = httpClient.nextExchange();
++        notification.open(202, Map.of());
++        notification.complete();
++
++        StreamExchange channel = httpClient.nextExchange();
++        channel.open(200, Map.of("Content-Type", List.of("text/event-stream")));
++        assertThat(initialized.get(5, TimeUnit.SECONDS)).isEqualTo(INITIALIZE_RESULT);
++        channel.body("retry: " + smallRetry + "\n\n");
++        channel.complete();
++
++        // Values below the 100 ms floor must not trigger an immediate reconnect.
++        assertThat(reconnected.await(50, TimeUnit.MILLISECONDS)).isFalse();
++        assertThat(reconnected.await(2, TimeUnit.SECONDS)).isTrue();
++        transport.close();
++    }
++
+     private StreamableHttpMcpTransport.Builder builder() {
+         when(httpClientBuilder.build()).thenReturn(httpClient);
+         return StreamableHttpMcpTransport.builder().url(URL).httpClientBuilder(httpClientBuilder);
 ```
 
 ---
 
-### Incident Patch 2: `a6b2ea55` (2026-12-28)
-**Commit Message**: Docs: build the site from expanded pages (compiled snippets, version markers, link check) (#7825)
+### Incident Patch 2: `9824aca4` (2026-12-30)
+**Commit Message**: Build(deps): Bump minimatch from 11.0.12 to 11.0.31 in /docs (#7926)
 
-## Issue
-No issue.
+Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.12 to
+11.0.31.
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/cdcd3ab3aefed6df9b4b510b26ddf3313c7071ab"><code>cdcd3ab</code></a>
+11.0.31</li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/27fca454c2693a9710c665d03307509e5f91ca02"><code>27fca45</code></a>
+Do not scan again for an end that is not there</li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/30fd4df98c85380266d648306438587ab7e77ead"><code>30fd4df</code></a>
+test: set the platform in the literal backslash test</li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/391ff8d8743d941d05ea76eaca8dfc827b8e87a9"><code>391ff8d</code></a>
+11.0.30</li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/9a2309cd4ee2b36c1d338bb67404945f34654645"><code>9a2309c</code></a>
+update <code>@​isaacs/nonrecursive-glob-match</code></li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/1c5e671a43f6e85e0052b013f37c4a035695cfb4"><code>1c5e671</code></a>
+update devDeps</li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/
 
-Merge after #7823 and #7824. This branch contains the commit of #7823;
-the new commit here is the last one.
-
-## Change
-Docusaurus now builds the site from an expanded copy of the pages.
-`docs/scripts/expand.mjs` (Node built-ins only, no new dependency) reads
-the sources in `docs/docs` and writes the finished pages to
-`docs/.generated/next` (not committed):
-
-- **Code snippets:** an empty code block such as
-  ````markdown
-  ```java snippet="snippets/core/FirstCall.java#call"
-  ```
-  ````
-gets the lines between `// tag::call[]` and `// end::call[]` of that
-file. The files come from the snippet modules of #7824, which CI
-compiles, so the code shown in a page compiles too.
-- **Versions:** `{{version core}}` becomes the version of that release
-line, and `{{since 1.27.0}}` becomes "Since 1.27.0" once that version is
-released, or "Not released yet" before. The versions come from the new
-`docs/release.json` (lines `core`, `beta`, `community`, `spring`).
-- **Link check:** an absolute link to a documentation page
-(`/tutorials/x` or `https://docs.langchain4j.dev/tutorials/x`) 
-
-**File**: `.github/workflows/docs-pr-check.yaml` (modified, +2/-0)
+**File**: `docs/package-lock.json` (modified, +11/-11)
 ```diff
-@@ -31,6 +31,8 @@ jobs:
-       # Checks links and anchors (onBrokenLinks and onBrokenAnchors in docs/docusaurus.config.js decide whether they fail the build).
-       # Javadoc is not needed: the documentation links to it with absolute URLs.
-       - run: cd docs && npm ci --ignore-scripts
-+      - name: Test the scripts that prepare the pages
-+        run: cd docs && npm run test:scripts
-       - run: cd docs && npm run build
- 
-       - name: Check the documentation files for coding agents
+@@ -4023,9 +4023,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.0",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
++      "version": "1.1.14",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
++      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
+       "license": "BlueOak-1.0.0"
+     },
+     "node_modules/@jest/schemas": {
+@@ -8525,9 +8525,9 @@
+       }
+     },
+     "node_modules/docusaurus-plugin-llms/node_modules/brace-expansion": {
+-      "version": "5.1.4",
+-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.4.tgz",
+-      "integrity": "sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==",
++      "version": "5.1.6",
++      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
++      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
+       "license": "MIT",
+       "dependencies": {
+         "balanced-match": "^4.0.2"
+@@ -8537,13 +8537,13 @@
+       }
+     },
+     "node_modules/docusaurus-plugin-llms/node_modules/minimatch": {
+-      "version": "11.0.12",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.12.tgz",
+-      "integrity": "sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==",
++      "version": "11.0.31",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.31.tgz",
++      "integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+-        "brace-expansion": "^5.0.12"
++        "@isaacs/nonrecursive-glob-match": "^1.1.14",
++        "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+         "node": "20 || >=22"
 ```
 
-**File**: `.gitignore` (modified, +3/-0)
+---
+
+### Incident Patch 3: `701e856f` (2026-12-30)
+**Commit Message**: Docs: realistic examples instead of fantasy themes, tool hints without the ToolHint prefix (#7929)
+
+Some tutorial examples used fantasy themes (dragons, wizards, a
+"fantasy" style). This PR replaces them with everyday business and life
+examples, so the docs read more professionally. It also drops the
+`ToolHint.` prefix in the tool hints snippets, the same way the 1.26.0
+release blog post shows them.
+
+## Changes
+
+- `tutorials/agents.md`: the story topic "dragons and wizards" is now "a
+family bakery that opens an online shop", the "fantasy" style is now
+"humorous", and the parallel styles are "formal", "casual" and "poetic".
+The sample monitor output and the hand-written draft in the rollback
+example follow the new topic.
+- `tutorials/ai-agents-in-java.md`: "a dragon who is afraid of fire" is
+now "a girl who builds her first robot".
+- `tutorials/structured-outputs.md`: the "fictional character" example
+is now a person with a job, and the sample JSON and record outputs match
+it.
+- `integrations/image-models/gemini.md`: "wizard hat" is now "party
+hat".
+- `tutorials/tool-approval.md`, `tutorials/mcp.md`,
+`tutorials/skills.md`, `tutorials/tools.md`: the tool hints snippets use
+`READ_ONLY
+
+**File**: `docs/docs/integrations/image-models/gemini.md` (modified, +1/-1)
 ```diff
-@@ -55,3 +55,6 @@ CLAUDE.md
- /jdk/
- /.tasks/
- /.explyt/
-+
-+### Documentation: pages written by docs/scripts/expand.mjs ###
-+/docs/.generated/
+@@ -174,7 +174,7 @@ Image sourceImage = Image.builder()
+ 
+ Response<Image> edited = imageModel.edit(
+     sourceImage,
+-    "Add a small wizard hat on the cat's head. " +
++    "Add a small party hat on the cat's head. " +
+     "Make it look natural with matching lighting."
+ );
+ ```
 ```
 
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
+**File**: `docs/docs/tutorials/agents.md` (modified, +31/-31)
 ```diff
-@@ -26,7 +26,7 @@ Thank you for investing your time and effort in contributing to our project, we
- - Please open the PR as ready for review, not as a draft.
- - Before opening the PR, please make sure it is complete:
-   - Add unit and/or integration tests for your change (see the testing guidelines above). This is critical: no tests, no review!
--  - Add [documentation](https://github.com/langchain4j/langchain4j/tree/main/docs/docs) (if required).
-+  - Add [documentation](https://github.com/langchain4j/langchain4j/tree/main/docs/docs) (if required). [docs/README.md](docs/README.md) explains how to write and preview pages.
-   - Run `./mvnw spotless:check` and `./mvnw spotless:apply` to ensure compliance with the source code formatting of the project.
- - Fill in all the sections of the PR template.
- - Please make it easier to review your PR:
-```
-
-**File**: `docs/README.md` (modified, +52/-2)
-```diff
-@@ -36,13 +36,63 @@ Run it before you open a pull request: it checks links and anchors, and `npm run
+@@ -185,8 +185,8 @@ UntypedAgent novelCreator = AgenticServices
+         .build();
  
- ### Local Development
+ Map<String, Object> input = Map.of(
+-        "topic", "dragons and wizards",
+-        "style", "fantasy",
++        "topic", "a family bakery that opens an online shop",
++        "style", "humorous",
+         "audience", "young adults"
+ );
  
--This command starts a local development server and opens up a browser window. Most changes are reflected live without
--having to restart the server.
-+This command starts a local development server and opens up a browser window. Changes to pages, snippets and
-+`release.json` are shown live, without restarting the server.
+@@ -242,7 +242,7 @@ NovelCreator novelCreator = AgenticServices
+         .outputKey("story")
+         .build();
  
- ```bash
- npm run start
+-String story = novelCreator.createNovel("dragons and wizards", "young adults", "fantasy");
++String story = novelCreator.createNovel("a family bakery that opens an online shop", "young adults", "humorous");
  ```
  
-+### How the pages are built
-+
-+The page sources are in `docs`. Before Docusaurus reads them, `npm run start` and `npm run build` run
-+`scripts/expand.mjs`, which writes the finished pages to `.generated/next`: it pastes code snippets, fills in versions
-+and checks links (see [Writing pages](#writing-pages)). Always edit the files in `docs`: `.generated` is not committed,
-+and every run overwrites it. Run the expansion alone with `npm run expand`, and its tests with `npm run test:scripts`.
-+
-+If the expansion finds a problem, it prints it as `file:line: message` and the build fails. `npm run start` keeps
-+running and shows the last good version of that page until you fix it.
-+
-+### Writing pages
-+
-+**Links.** Link to another page by its file, with a relative path, for example
-+`[AI Services](../tutorials/ai-services.md#chat-memory)`. Do not use absolute links such as `/tutorials/ai-services` or
-+`https://docs.langchain4j.dev/tutorials/ai-services`: the site has one copy of the docs per release, and an absolute
-+link takes the reader to another release. The build rejects them. Absolute links are fine for files that exist once,
-+such as `/img/...` and `/apidocs/...`.
-+
-+**Code snippets.** Code that a page shows can come from a compiled Java file instead of being typed into the page:
-+
-+1. Put the code in a Maven module under `docs/snippets` (for example `docs/snippets/core`, listed in `docs/pom.xml`),
-+   in `src/main/java` or `src/test/java`, and mark the lines to show:
-+
-+   ```java
-+   // tag::call[]
-+   String answer = model.chat("Hello!");
-+   // end::call[]
-+   ```
-+
-+2. In the page, write an empty code block that names the module, the file and the region:
-+
-+   ````markdown
-+   ```java snippet="snippets/core/FirstCall.java#call"
-+   ```
-+   ````
-+
-+   The file is found by its name, so each file name must be unique in its module.
-+3. Check that the snippets compile (CI does the same in every pull request):
-+
-+   ```bash
-+   ./mvnw -Pdocs -pl docs/snippets/core -am compile
-+   ```
-+
-+**Versions.** `release.json` holds the latest released version of each release line: `core` (for example
-+`langchain4j`), `beta` (modules with `-betaN` versions), `community` and `spring`. In a page:
-+
-+- `{{version core}}` becomes the version, for example in a Maven dependency.
-+- `{{since 1.27.0}}` becomes "Since 1.27.0" once 1.27.0 is released, and "Not released yet" before that. A `-betaN`
-+  version means the `beta` line; for the other lines, name the line: `{{since community 1.27.0-beta37}}`.
-+
- ### Blog
+ ### Loop workflow
+@@ -334,7 +334,7 @@ StyledWriter styledWriter = AgenticServices
+         .outputKey("story")
+         .build();
  
- Blog posts are Markdown files in `blog`, published under `/blog`, with an RSS and an Atom feed. Each post has:
+-String story = styledWriter.writeStoryWithStyle("dragons and wizards", "comedy");
++String story = styledWriter.writeStoryWithStyle("a family bakery that opens an online shop", "comedy");
+ ```
+ 
+ ### Parallel workflow
+@@ -597,8 +597,8 @@ UntypedAgent novelCreator = AgenticServices
+ 
+ // No "audience" key is provided, so the audienceEditor will be skipped
+ Map<String, Object> input = Map.of(
+-        "topic", "dragons and wizards",
+-        "style", "fantasy"
++        "topic", "a family bakery that opens an online shop",
++        "style", "humorous"
+ );
+ 
+ String story = (String) novelCreator.invoke(input);
+@@ -817,7 +817,7 @@ StreamingCreativeWriter creativeWriter = AgenticServices.agentBuilder(StreamingC
+         .outputKey("story")
+         .build();
+ 
+-TokenStream tokenStream = creativeWriter.generateStory("dragons and wizards");
++TokenStream tokenStream = creativeWriter.generateStory("a family bakery that opens an online shop");
+ ```
+ 
+ When used inside an agentic system, a streaming agent can propagate its streaming response to the whole system only if it is the last agent to be invoked. In all other cases it behaves like an asynchronous agent, so that the subsequent agents would need to wait for the completion of its streaming response to get and use its result.
+@@ -858,7 +858,7 @@ StreamingReviewedWriter novelCreator = AgenticServices.sequenceBuilder(Streaming
+ When this `novelCreator` agent is invoked
+ 
+ ```java
+-TokenStream tokenStream = novelCreator.writeStory("dragons and wizards", "young adults", "fantasy");
++TokenStream tokenStream = novelCreator.writeStory("a family bakery that opens an online shop", "young adults", "humorous");
+ ```
+ 
+ the streaming responses of the first two agents are internally fully consumed before the invocation of the subsequent agents can start, and only the streaming response of the last `StyleEditor` agent is propagated as the streaming response of the whole `novelCreator` agent.
+@@ -910,8 +910,8 @@ UntypedAgent novelCreator = AgenticServices
+ 
+ Map<String, Object> input = Map.of(
+         // missing "topic" entry to trigger an error
+-        // "topic", "dragons and wizards",
+-        "style", "fantasy",
++        // "topic", "a family bakery that opens an online shop",
++        "style", "humorous",
+         "audience", "young adults"
+ );
+ ```
+@@ -930,7 +930,7 @@ UntypedAgent novelCreator = AgenticServices.sequenceBuilder()
+         .errorHandler(errorContext -> {
+             if (errorContext.agentName().equals("generateStory") &&
+                     errorContext.exception() instanceof MissingArgumentException mEx && mEx.argumentName().equals("topic")) {
+-                errorContext.agenticScope().writeState("topic", "dragons and wizards");
++                errorContext.agenticScope().writeState("topic", "a family bakery that opens an online shop");
+                 errorRecoveryCalled.set(true);
+                 return ErrorRecoveryResult.retry();
+             }
+@@ -1190,7 +1190,7 @@ When invoking the `styledWriter` agent as follows:
+ 
+ ```java
+ Map<String, Object> input = Map.of(
+-        "topic", "dragons and wizards",
++        "topic", "a family bakery that opens an online shop",
+         "style", "comedy");
+ String story = styledWriter.invoke(input);
+ ```
+@@ -1209,12 +1209,12 @@ System.out.println(execution);
+ so it will reveal the nested sequence of agents invocations necessary to generate and refine the story, like it follows:
+ 
+ ```
+-AgentInvocation{agent=Sequential, startTime=2026-03-18T17:27:28.099439515, finishTime=2026-03-18T17:27:38.683498783, duration=10584 ms, tokens=0, inputs={topic=dragons and wiz..., style=comedy}, output=In a realm wher...}
+-|=> AgentInvocation{agent=generateStory, startTime=2026-03-18T17:27:28.101252287, finishTime=2026-03-18T17:27:31.033561726, duration=2932 ms, tokens=127, inputs={topic=dragons and wiz...}, output=In a realm wher...}
+-|=> AgentInvocation{agent=reviewLoop, startTime=2026-03-18T17:27:31.035952285, finishTime=2026-03-18T17:27:38.683438433, duration=7647 ms, tokens=0, inputs={score=0.8, topic=dragons and wiz..., style=comedy, story=In a realm wher...}, output=null}
+-    |=> AgentInvocation{agent=scoreStyle, iteration=0, startTime=2026-03-18
 ```
 
-**File**: `docs/docusaurus.config.js` (modified, +3/-3)
+**File**: `docs/docs/tutorials/ai-agents-in-java.md` (modified, +2/-2)
 ```diff
-@@ -53,13 +53,12 @@ const config = {
-             /** @type {import('@docusaurus/preset-classic').Options} */
-             ({
-                 docs: {
--                    path: 'docs',
-+                    path: '.generated/next',
-                     routeBasePath: '', // change this to any URL route you'd want. For example: `home` - if you want /home/intro.
-                     sidebarPath: './sidebars.js',
-                     // Please change this to your repo.
-                     // Remove this to remove the "edit this page" links.
--                    editUrl:
--                        'https://github.com/langchain4j/langchain4j/blob/main/docs',
-+                    editUrl: ({docPath}) => `https://github.com/langchain4j/langchain4j/blob/main/docs/docs/${docPath}`,
-                 },
-                 blog: {
-                     blogTitle: 'LangChain4j Blog',
-@@ -260,6 +259,7 @@ const config = {
-                     '',
-                     ...LLMS_GUIDANCE,
-                 ].join('\n'),
-+                docsDir: '.generated/next',
-                 generateMarkdownFiles: true,
-                 excludeImports: true,
-                 removeDuplicateHeadings: true,
+@@ -149,7 +149,7 @@ StoryCreator storyCreator = AgenticServices.sequenceBuilder(StoryCreator.class)
+         .outputKey("story")
+         .build();
+ 
+-String story = storyCreator.createStory("a dragon who is afraid of fire", "children");
++String story = storyCreator.createStory("a girl who builds her first robot", "children");
+ ```
+ 
+ To let a model decide which agent to call instead, give the same agents to a supervisor:
+@@ -160,7 +160,7 @@ SupervisorAgent supervisor = AgenticServices.supervisorBuilder()
+         .subAgents(writer, editor)
+         .build();
+ 
+-String result = supervisor.invoke("Write a story about a dragon who is afraid of fire, for children");
++String result = supervisor.invoke("Write a story about a girl who builds her first robot, for children");
+ ```
+ 
+ ## Running agents in production
 ```
 
-**File**: `docs/package.json` (modified, +6/-4)
+**File**: `docs/docs/tutorials/mcp.md` (modified, +1/-1)
 ```diff
-@@ -4,14 +4,16 @@
-   "private": true,
-   "scripts": {
-     "docusaurus": "docusaurus",
--    "start": "docusaurus start",
--    "build": "docusaurus build",
-+    "start": "node scripts/start.mjs",
-+    "build": "npm run expand && docusaurus build",
-     "swizzle": "docusaurus swizzle",
--    "deploy": "docusaurus deploy",
-+    "deploy": "npm run expand && docusaurus deploy",
-     "clear": "docusaurus clear",
-     "serve": "docusaurus serve",
-     "write-translations": "docusaurus write-translations",
--    "write-heading-ids": "docusaurus write-heading-ids"
-+    "write-heading-ids": "docusaurus write-heading-ids . \"docs/**/*.{md,mdx}\"",
-+    "expand": "node scripts/expand.mjs",
-+    "test:scripts": "node --test scripts/expand.test.mjs"
-   },
-   "dependencies": {
-     "@docusaurus/core": "^3.10.0",
+@@ -629,7 +629,7 @@ URL does: it changes nothing, but its arguments can carry data from the conversa
+ approval for these calls too, use the stricter policy:
+ 
+ ```java
+-ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD);
++ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(NON_DESTRUCTIVE, CLOSED_WORLD);
+ ```
+ 
+ Also, even a trusted server can describe a tool wrongly. Then require approval by tool name as well:
 ```
 
-**File**: `docs/release.json` (added, +8/-0)
+**File**: `docs/docs/tutorials/skills.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,8 @@
-+{
-+  "versions": {
-+    "core": "1.25.1",
-+    "beta": "1.25.1-beta35",
-+    "community": "1.25.0-beta35",
-+    "spring": "1.25.1-beta35"
-+  }
-+}
+@@ -180,7 +180,7 @@ Because only your pre-defined tools can be invoked, **there is no risk of arbitr
+ [tool hint](tool-approval.md#approval-by-what-a-tool-does-tool-hints) `READ_ONLY`.
+ `ToolCallPolicy.requireApprovalForSideEffects()` lets them run without approval. They have no `CLOSED_WORLD` hint,
+ because a `Skill` or `SkillResource` of your own may read its content from outside your application. So a policy that
+-requires `CLOSED_WORLD`, such as `ToolCallPolicy.requireApprovalUnlessAll(ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD)`,
++requires `CLOSED_WORLD`, such as `ToolCallPolicy.requireApprovalUnlessAll(NON_DESTRUCTIVE, CLOSED_WORLD)`,
+ requires approval for them. If you load skills that you do not trust, for example from a folder that others write to,
+ require approval for these tools by name with `ToolCallPolicy.requireApprovalFor("activate_skill", "read_skill_resource")`,
+ combined with your other policies through `ToolCallPolicy.strictest(...)`. These are the default names: if you renamed
 ```
 
-**File**: `docs/scripts/expand.mjs` (added, +429/-0)
+**File**: `docs/docs/tutorials/structured-outputs.md` (modified, +13/-13)
 ```diff
-@@ -0,0 +1,429 @@
-+#!/usr/bin/env node
-+// Expands the documentation page sources in `docs/docs` into plain Markdown in `docs/.generated/next`, which is what
-+// Docusaurus, the llms plugin and the Markdown copies of the pages read.
-+//
-+// - A fenced block with a `snippet="<module>/<File>.java#<region>"` attribute and an empty body is replaced with the
-+//   code between `// tag::<region>[]` and `// end::<region>[]` in that file. `<module>` is a Maven module under the
-+//   docs root that `docs/pom.xml` lists (for example `snippets/core`), so the code is compiled by `./mvnw -Pdocs`.
-+//   The file is searched by name under its `src/main/java` and `src/test/java` folders and must be unique.
-+// - `{{version <line>}}` is replaced with the version of that line in `docs/release.json`.
-+// - `{{since [<line>] <version>}}` becomes "Since <version>" when `docs/release.json` shows that version as released,
-+//   and "Not released yet" otherwise. Without a line, a `-betaN` version means `beta`, any other version `core`.
-+// - Absolute links to docs pages (`](/tutorials/...)`, `](https://docs.langchain4j.dev/tutorials/...)`) are
-+//   rejected: they leave the version the reader is in.
-+//
-+// Every problem is reported as `file:line: message`; the exit code is 1 if there is any. Pages with a problem are not
-+// written, so a running `npm run start` keeps showing their last good version.
-+//
-+// Usage: node scripts/expand.mjs (`npm run expand`; `npm run start` also expands again on every change)
-+
-+import fs from 'node:fs';
-+import path from 'node:path';
-+import { fileURLToPath, pathToFileURL } from 'node:url';
-+
-+const DOCS_ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-+
-+export const DOCS_PATHS = {
-+    root: DOCS_ROOT,
-+    src: path.join(DOCS_ROOT, 'docs'),
-+    out: path.join(DOCS_ROOT, '.generated', 'next'),
-+    release: path.join(DOCS_ROOT, 'release.json'),
-+};
-+
-+const PAGE_EXTENSIONS = new Set(['.md', '.mdx']);
-+const RELEASE_LINES = ['core', 'beta', 'community', 'spring'];
-+const CORE_VERSION = /^\d+\.\d+\.\d+$/;
-+const BETA_VERSION = /^\d+\.\d+\.\d+-beta\d+$/;
-+const SNIPPET_SOURCE_FOLDERS = ['src/main/java', 'src/test/java'];
-+const SNIPPET_FILE = /^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*\/[A-Za-z0-9_]+\.java$/;
-+
-+const NON_DOC_ROUTES = ['/apidocs', '/blog', '/img', '/llms.txt', '/llms-full.txt'];
-+const SITE_PATH = String.raw`((?:https?://docs\.langchain4j\.dev)?/[^\s)"'>]*)`;
-+const LINKS = [
-+    new RegExp(String.raw`\]\(\s*<?${SITE_PATH}`, 'g'),
-+    new RegExp(String.raw`^\s{0,3}\[[^\]]+\]:\s*<?${SITE_PATH}`, 'g'),
-+    new RegExp(String.raw`\b(?:href|to)=["']${SITE_PATH}`, 'g'),
-+];
-+const INLINE_CODE = /(`+)[^`]*?\1/g;
-+
-+const FENCE_OPEN = /^(\s*)(`{3,}|~{3,})(.*)$/;
-+const SNIPPET_ATTRIBUTE = /\bsnippet="([^"]*)"/;
-+const TOKEN = /\{\{\s*(since|version)\s+([^}\s][^}]*)\}\}/g;
-+const TOKEN_START = /\{\{\s*(since|version)\s+[^}\s]/;
-+const TAG = /^\s*\/\/\s*(tag|end)::([A-Za-z0-9_.-]+)\[\]\s*$/;
-+
-+/**
-+ * Expands one page. Returns the expanded text and the problems found (`<pagePath>:<line>: <message>`).
-+ * `context` holds `pagePath` (used in messages), `root` (the docs root), `release` (the parsed release record),
-+ * `modules` (the Maven module folders that may hold snippets, relative to `root`) and an optional `cache`.
-+ */
-+export function expandPage(text, { pagePath, root, release, modules, cache = new Map() }) {
-+    const problems = [];
-+    const report = (lineIndex, message) => problems.push(`${pagePath}:${lineIndex + 1}: ${message}`);
-+    // Each line keeps its own line ending; pasted code lines take the ending of the line that opens their block.
-+    const parts = text.split(/(\r?\n)/);
-+    const lines = parts.filter((_, index) => index % 2 === 0);
-+    const endings = parts.filter((_, index) => index % 2 === 1);
-+    const output = [];
-+    const emit = (line, lineIndex) => output.push(line + (endings[lineIndex] ?? ''));
-+    const prose = (line, lineIndex) => {
-+        checkLinks(line, lineIndex, report);
-+        return replaceTokens(line, lineIndex, release, report);
-+    };
-+
-+    for (let i = 0; i < lines.length; i++) {
-+        const open = FENCE_OPEN.exec(lines[i]);
-+        if (!open) {
-+            emit(prose(lines[i], i), i);
-+            continue;
-+        }
-+        const [, indent, fence, info] = open;
-+        const closeIndex = findClosingFence(lines, i + 1, fence);
-+        if (closeIndex === -1) {
-+            report(i, 'code block is not closed');
-+            lines.slice(i).forEach((line, offset) => emit(line, i + offset));
-+            break;
-+        }
-+        const snippet = SNIPPET_ATTRIBUTE.exec(info);
-+        if (!snippet) {
-+            for (let j = i; j < closeIndex; j++) {
-+                emit(replaceTokens(lines[j], j, release, report), j);
-+            }
-+            emit(lines[closeIndex], closeIndex);
-+            i = closeIndex;
-+            continue;
-+        }
-+        if (lines.slice(i + 1, closeIndex).some(bodyLine => bodyLin
-```
-
----
-
-### Incident Patch 3: `acfd952b` (2026-12-29)
-**Commit Message**: Add builders to OnnxScoringModel, AstraDbEmbeddingStore, TablestoreEmbeddingStore, TablestoreChatMemoryStore and SessionsREPLTool (#7912)
-
-## Issue
-No issue.
-
-## Change
-
-Five classes could only be created with constructors, and their defaults
-were hidden in constructor chains (for example `this(client, 20, 8)`).
-This adds a builder to each of them:
-
-- `OnnxScoringModel` (`langchain4j-onnx-scoring`)
-- `AstraDbEmbeddingStore` (`langchain4j-cassandra`)
-- `TablestoreEmbeddingStore` and `TablestoreChatMemoryStore`
-(`langchain4j-tablestore`)
-- `SessionsREPLTool` (`langchain4j-code-execution-engine-azure-acads`)
-
-The builders follow the usual LangChain4j style: optional values take
-boxed types, `null` means the default, and the defaults are applied in
-the constructor with `getOrDefault(...)`. Missing required values fail
-with a clear `IllegalArgumentException`.
-
-All existing constructors stay as they are and are not deprecated. The
-builder and the constructors share one code path, so validation and
-behaviour are the same.
-
-### Examples
-
-```java
-TablestoreEmbeddingStore store = TablestoreEmbeddingStore.builder()
-        .client(syncClient)
-        .dimension(384)
-        .tableName("my_tab
-
-**File**: `code-execution-engines/langchain4j-code-execution-engine-azure-acads/pom.xml` (modified, +9/-0)
-```diff
-@@ -78,6 +78,15 @@
-             <scope>test</scope>
-         </dependency>
- 
-+        <dependency>
-+            <groupId>dev.langchain4j</groupId>
-+            <artifactId>langchain4j-http-client</artifactId>
-+            <version>1.26.0-SNAPSHOT</version>
-+            <classifier>tests</classifier>
-+            <type>test-jar</type>
-+            <scope>test</scope>
-+        </dependency>
-+
-     </dependencies>
- 
-     <profiles>
-```
-
-**File**: `code-execution-engines/langchain4j-code-execution-engine-azure-acads/revapi.json` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+[
-+  {
-+    "extension": "revapi.differences",
-+    "configuration": {
-+      "ignore": true,
-+      "differences": [
-+        {
-+          "ignore": true,
-+          "code": "java.class.externalClassExposedInAPI",
-+          "new": "missing-class com.azure.core.credential.TokenCredential",
-+          "justification": "SessionsREPLTool.Builder.credential(TokenCredential) takes the Azure credential interface on purpose, so that any Azure credential can authenticate the tool. azure-core is already a compile dependency of this module."
-+        }
-+      ]
-+    }
-+  }
-+]
-```
-
-**File**: `code-execution-engines/langchain4j-code-execution-engine-azure-acads/src/main/java/dev/langchain4j/code/azure/acads/SessionsREPLTool.java` (modified, +141/-11)
-```diff
-@@ -1,20 +1,26 @@
- package dev.langchain4j.code.azure.acads;
- 
- import static dev.langchain4j.http.client.HttpClientBuilderLoader.loadHttpClientBuilder;
-+import static dev.langchain4j.internal.Utils.getOrDefault;
-+import static dev.langchain4j.internal.ValidationUtils.ensureNotBlank;
- 
- import com.azure.core.credential.AccessToken;
-+import com.azure.core.credential.TokenCredential;
- import com.azure.core.credential.TokenRequestContext;
- import com.azure.identity.DefaultAzureCredential;
- import com.azure.identity.DefaultAzureCredentialBuilder;
- import dev.langchain4j.agent.tool.Tool;
- import dev.langchain4j.code.CodeExecutionEngine;
- import dev.langchain4j.http.client.HttpClient;
-+import dev.langchain4j.http.client.HttpClientBuilder;
-+import dev.langchain4j.http.client.HttpClientBuilderLoader;
- import dev.langchain4j.http.client.HttpMethod;
- import dev.langchain4j.http.client.HttpRequest;
- import dev.langchain4j.http.client.SuccessfulHttpResponse;
- import dev.langchain4j.internal.Json;
- import dev.langchain4j.internal.ProviderJson;
- import dev.langchain4j.internal.ProviderJsonSpec;
-+import dev.langchain4j.internal.Utils;
- import java.io.ByteArrayOutputStream;
- import java.io.File;
- import java.io.IOException;
-@@ -30,6 +36,7 @@
- import java.util.UUID;
- import java.util.concurrent.atomic.AtomicReference;
- import java.util.regex.Pattern;
-+import org.jspecify.annotations.Nullable;
- import org.slf4j.Logger;
- import org.slf4j.LoggerFactory;
- 
-@@ -52,7 +59,7 @@
-  *   sessionId:  The unique identifier for the ACA dynamic session.
-  *   nativeHttpClient:  A standard Java HttpClient instance for multipart form data operations.
-  *   langchainHttpClient:  A langchain4j HttpClient abstraction for standard HTTP operations.
-- *   credential:  A DefaultAzureCredential instance for authenticating with Azure services.
-+ *   credential:  A TokenCredential (by default a DefaultAzureCredential) for authenticating with Azure services.
-  *   accessTokenRef:  An AtomicReference to store and manage the access token.
-  *   FileUploader, FileDownloader, FileLister:  Interfaces defining file management operations.
-  *   DefaultFileUploader, DefaultFileDownloader, DefaultFileLister:  Implementations of the file management interfaces.
-@@ -64,12 +71,12 @@
-  *      - Implements {@link CodeExecutionEngine#execute(String)} for standardized execution API
-  *      - Provides a {@link Tool} annotated {@link #use(String)} method for integration with AI services
-  *   File Management:  Allows uploading, downloading, and listing files within the session's environment.
-- *   Authentication:  Handles authentication with Azure services using the DefaultAzureCredential.
-+ *   Authentication:  Handles authentication with Azure services using a TokenCredential, by default the DefaultAzureCredential.
-  *   Input Sanitization:  Provides an option to sanitize input code for security and compatibility.
-  *
-  * Usage:
-  * To use the SessionsREPLTool, you need to:
-- *  Create an instance of the class, providing the pool management endpoint.
-+ *  Create an instance with {@link #builder()}, providing the pool management endpoint.
-  *  Call the use() or execute() method to execute code, passing the code snippet as a string.
-  *  Use the file management interfaces and implementations to interact with files in the session.
-  *  Ensure proper error handling and resource management.
-@@ -80,6 +87,7 @@ public class SessionsREPLTool implements CodeExecutionEngine {
-     private static final String USER_AGENT = "langchain4j-azure-dynamic-sessions";
-     private static final String API_VERSION = "2024-02-02-preview";
-     private static final Logger log = LoggerFactory.getLogger(SessionsREPLTool.class);
-+    private static final boolean DEFAULT_SANITIZE_INPUT = true;
-     private static final Json.JsonCodec CODEC = ProviderJson.codec(ProviderJsonSpec.builder().build());
-     private static final Json.JsonCodec PRETTY_CODEC =
-             ProviderJson.codec(ProviderJsonSpec.builder().prettyPrint(true).build());
-@@ -95,7 +103,7 @@ public class SessionsREPLTool implements CodeExecutionEngine {
-     private final String sessionId;
-     private final java.net.http.HttpClient nativeHttpClient;
-     private final HttpClient langchainHttpClient;
--    private final DefaultAzureCredential credential;
-+    private final TokenCredential credential;
-     private final AtomicReference<AccessToken> accessTokenRef = new AtomicReference<>();
- 
-     /**
-@@ -104,7 +112,7 @@ public class SessionsREPLTool implements CodeExecutionEngine {
-      * @param poolManagementEndpoint the pool management endpoint URL
-      */
-     public SessionsREPLTool(String poolManagementEndpoint) {
--        this(poolManagementEndpoint, UUID.randomUUID().toString(), true);
-+        this(poolManagementEndpoint, UUID.randomUUID().toString(), DEFAULT_SANITIZE_INPUT);
-     }
- 
-     /**
-@@ -163,12 +171,12 @@ public String execute(String code) {
-      * @param sanitizeInput whether to sanitize the input code
-      */
- 
-```
-
-**File**: `code-execution-engines/langchain4j-code-execution-engine-azure-acads/src/test/java/dev/langchain4j/code/azure/acads/SessionsREPLToolTest.java` (modified, +107/-76)
-```diff
-@@ -16,70 +16,65 @@
-  * 4. Response handling - Testing that responses are correctly parsed and transformed
-  *
-  * Implementation approach:
-- * - Uses a custom TestSessionsREPLTool subclass that allows dependency injection via reflection
-- * - Mocks HTTP client responses to simulate Azure Container Apps service responses
-- * - Uses ArgumentCaptor to inspect request details for verification
-+ * - Uses a custom TestSessionsREPLTool subclass that injects the dependencies through the protected constructor
-+ * - Uses MockHttpClient to simulate Azure Container Apps service responses and to record the requests
-  *
-  * This approach allows comprehensive testing of the SessionsREPLTool's functionality
-  * without requiring actual Azure credentials or incurring costs from real service calls.
-  */
- import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
- import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
- import static org.mockito.ArgumentMatchers.any;
--import static org.mockito.Mockito.*;
-+import static org.mockito.Mockito.mock;
-+import static org.mockito.Mockito.when;
- 
- import com.azure.core.credential.AccessToken;
- import com.azure.core.credential.TokenRequestContext;
- import com.azure.identity.DefaultAzureCredential;
- import com.fasterxml.jackson.databind.ObjectMapper;
- import dev.langchain4j.code.CodeExecutionEngine;
--import dev.langchain4j.http.client.HttpClient;
- import dev.langchain4j.http.client.HttpRequest;
-+import dev.langchain4j.http.client.MockHttpClient;
-+import dev.langchain4j.http.client.MockHttpClientBuilder;
- import dev.langchain4j.http.client.SuccessfulHttpResponse;
- import java.nio.charset.StandardCharsets;
- import java.time.Duration;
- import java.time.OffsetDateTime;
- import java.util.Base64;
--import java.util.Collections;
--import java.util.HashMap;
- import java.util.Map;
- import org.junit.jupiter.api.BeforeEach;
- import org.junit.jupiter.api.Test;
--import org.mockito.ArgumentCaptor;
- import reactor.core.publisher.Mono;
- 
- class SessionsREPLToolTest {
- 
--    private SessionsREPLTool sessionsREPLTool;
--    private DefaultAzureCredential mockCredential;
--    private HttpClient mockHttpClient;
-     private static final String TEST_ENDPOINT = "https://test-endpoint.com";
-     private static final String TEST_CODE = "print('Hello World')";
-+    private static final String CODE_IN_MARKDOWN = "```python\nprint('Hello World')\n```";
-     private static final String TEST_TOKEN = "test-token";
-+    private static final SuccessfulHttpResponse EXECUTION_RESPONSE = SuccessfulHttpResponse.builder()
-+            .statusCode(200)
-+            .headers(Map.of())
-+            .body("{\"properties\":{\"result\":\"Hello World\",\"stdout\":\"Hello World\",\"stderr\":\"\"}}")
-+            .build();
-+
-+    private DefaultAzureCredential credential;
- 
-     @BeforeEach
--    void setUp() throws Exception {
--        // Create mocks
--        mockCredential = mock(DefaultAzureCredential.class);
--        mockHttpClient = mock(HttpClient.class);
--
--        // Set up the mock credential
--        AccessToken accessToken =
--                new AccessToken(TEST_TOKEN, OffsetDateTime.now().plusHours(1));
--        when(mockCredential.getToken(any(TokenRequestContext.class))).thenReturn(Mono.just(accessToken));
--
--        // Create a custom SessionsREPLTool with mocked dependencies
--        sessionsREPLTool = new TestSessionsREPLTool(TEST_ENDPOINT, mockCredential, mockHttpClient);
-+    void setUp() {
-+        credential = mock(DefaultAzureCredential.class);
-+        AccessToken accessToken = new AccessToken(TEST_TOKEN, OffsetDateTime.now().plusHours(1));
-+        when(credential.getToken(any(TokenRequestContext.class))).thenReturn(Mono.just(accessToken));
-     }
- 
-     @Test
-     void testExecuteMethodImplementsCodeExecutionEngineInterface() {
-+        SessionsREPLTool sessionsREPLTool = tool(new MockHttpClient(EXECUTION_RESPONSE));
-+
-         // Verify that SessionsREPLTool implements CodeExecutionEngine
-         assertThat(sessionsREPLTool).isInstanceOf(CodeExecutionEngine.class);
- 
--        // Set up mock response for execute call
--        setupMockHttpResponse();
--
-         // Execute code using the CodeExecutionEngine interface method
-         String result = sessionsREPLTool.execute(TEST_CODE);
- 
-@@ -91,14 +86,12 @@ void testExecuteMethodImplementsCodeExecutionEngineInterface() {
- 
-     @Test
-     void testUseMethodCallsExecuteCode() {
--        // Set up mock response
--        setupMockHttpResponse();
-+        MockHttpClient httpClient = new MockHttpClient(EXECUTION_RESPONSE);
- 
--        // Call the use method
--        String result = sessionsREPLTool.use(TEST_CODE);
-+        String result = tool(httpClient).use(TEST_CODE);
- 
--        // Verify HTTP request was made
--        verify(mockHttpClient).execute(any(HttpRequest.class));
-+        // Verify that exactly one HTTP request was made
-+        assertThat(httpClient.request()).isNotNull
-```
-
-**File**: `langchain4j-cassandra/src/main/java/dev/langchain4j/store/embedding/astradb/AstraDbEmbeddingStore.java` (modified, +90/-1)
-```diff
-@@ -14,18 +14,28 @@
- import io.stargate.sdk.data.domain.odm.Document;
- import io.stargate.sdk.data.domain.query.Filter;
- import org.jspecify.annotations.NonNull;
-+import org.jspecify.annotations.Nullable;
- 
- import java.util.ArrayList;
- import java.util.List;
- import java.util.Map;
- import java.util.Objects;
- import java.util.stream.Collectors;
- 
-+import static dev.langchain4j.internal.Utils.getOrDefault;
- import static dev.langchain4j.internal.Utils.randomUUID;
- import static dev.langchain4j.internal.Utils.toStringValueMap;
-+import static dev.langchain4j.internal.ValidationUtils.ensureNotNull;
- 
- /**
-  * Implementation of {@link EmbeddingStore} using AstraDB.
-+ * <p>
-+ * Create it with {@link #builder()}:
-+ * <pre>{@code
-+ * AstraDbEmbeddingStore embeddingStore = AstraDbEmbeddingStore.builder()
-+ *         .astraDBCollection(astraDBCollection)
-+ *         .build();
-+ * }</pre>
-  *
-  * @see EmbeddingStore
-  */
-@@ -41,6 +51,10 @@ public class AstraDbEmbeddingStore implements EmbeddingStore<TextSegment> {
-      */
-     public static final String KEY_SIMILARITY = "$similarity";
- 
-+    private static final int DEFAULT_ITEMS_PER_CHUNK = 20;
-+
-+    private static final int DEFAULT_CONCURRENT_THREADS = 8;
-+
-     /**
-      * Client to work with an Astra Collection
-      */
-@@ -62,7 +76,7 @@ public class AstraDbEmbeddingStore implements EmbeddingStore<TextSegment> {
-      * @param client astra db collection client
-      */
-     public AstraDbEmbeddingStore(@NonNull AstraDBCollection client) {
--        this(client, 20, 8);
-+        this(client, DEFAULT_ITEMS_PER_CHUNK, DEFAULT_CONCURRENT_THREADS);
-     }
- 
-     /**
-@@ -84,6 +98,23 @@ public AstraDbEmbeddingStore(@NonNull AstraDBCollection client, int itemsPerChun
-         this.concurrentThreads = concurrentThreads;
-     }
- 
-+    private AstraDbEmbeddingStore(Builder builder) {
-+        this(
-+                ensureNotNull(builder.astraDBCollection, "astraDBCollection"),
-+                getOrDefault(builder.itemsPerChunk, DEFAULT_ITEMS_PER_CHUNK),
-+                getOrDefault(builder.concurrentThreads, DEFAULT_CONCURRENT_THREADS));
-+    }
-+
-+    /**
-+     * Creates a builder for an {@link AstraDbEmbeddingStore}.
-+     * {@link Builder#astraDBCollection(AstraDBCollection)} is required.
-+     *
-+     * @return a new builder
-+     */
-+    public static Builder builder() {
-+        return new Builder();
-+    }
-+
-     /**
-      * Delete all records from the table.
-      */
-@@ -241,4 +272,62 @@ public int itemsPerChunk() {
-     public int concurrentThreads() {
-         return this.concurrentThreads;
-     }
-+
-+    /**
-+     * Builder for {@link AstraDbEmbeddingStore}. Create it with {@link AstraDbEmbeddingStore#builder()}.
-+     * Only {@link #astraDBCollection(AstraDBCollection)} is required; every other value has a default.
-+     */
-+    public static class Builder {
-+
-+        private AstraDBCollection astraDBCollection;
-+        private Integer itemsPerChunk;
-+        private Integer concurrentThreads;
-+
-+        /**
-+         * Sets the client of the Astra DB collection that stores the embeddings. The collection must already exist.
-+         * Required.
-+         *
-+         * @param astraDBCollection the collection client
-+         * @return this builder
-+         */
-+        public Builder astraDBCollection(AstraDBCollection astraDBCollection) {
-+            this.astraDBCollection = astraDBCollection;
-+            return this;
-+        }
-+
-+        /**
-+         * Sets how many embeddings are sent in one request when several are added at once.
-+         * Must be between 1 and 20. Default: 20.
-+         *
-+         * @param itemsPerChunk the number of embeddings per request, or {@code null} for the default
-+         * @return this builder
-+         */
-+        public Builder itemsPerChunk(@Nullable Integer itemsPerChunk) {
-+            this.itemsPerChunk = itemsPerChunk;
-+            return this;
-+        }
-+
-+        /**
-+         * Sets how many threads send these requests in parallel when several embeddings are added at once.
-+         * Must be at least 1. Default: 8.
-+         *
-+         * @param concurrentThreads the number of threads, or {@code null} for the default
-+         * @return this builder
-+         */
-+        public Builder concurrentThreads(@Nullable Integer concurrentThreads) {
-+            this.concurrentThreads = concurrentThreads;
-+            return this;
-+        }
-+
-+        /**
-+         * Creates the embedding store.
-+         *
-+         * @return the embedding store
-+         * @throws IllegalArgumentException if the collection is missing, if {@code itemsPerChunk} is not between
-+         *                                  1 and 20, or if {@code concurrentThreads} is less than 1
-+         */
-+        public AstraDbEmbeddingStore build() {
-+            return new AstraDbEmbeddingStore(this);
-+        }
-+    }
+@@ -22,11 +22,11 @@ For instance, let’s assume we have a `Person` class:
+ record Person(String name, int age, double height, boolean married) {
  }
+ ```
+-We aim to extract a `Person` object from unstructured text describing a fictional character:
++We aim to extract a `Person` object from unstructured text describing a person:
+ ```
+-Eldwin Brightblade is 412 years old and serves as court wizard in the kingdom of Aelyria.
+-He stands 1.65 meters tall and is known for his flowing white beard.
+-Currently unmarried, he devotes his time to studying ancient runes.
++Anna Novak is 42 years old and works as a software architect at a bank in Prague.
++She is 1.68 meters tall and leads a team of twelve developers.
++She is not married and spends her free time running marathons.
+ ```
+ 
+ Currently, depending on the LLM and the LLM provider, there are three ways how this can be achieved
+@@ -71,9 +71,9 @@ ResponseFormat responseFormat = ResponseFormat.builder()
+         .build();
+ 
+ UserMessage userMessage = UserMessage.from("""
+-        Eldwin Brightblade is 412 years old and serves as court wizard in the kingdom of Aelyria.
+-        He stands 1.65 meters tall and is known for his flowing white beard.
+-        Currently unmarried, he devotes his time to studying ancient runes.
++        Anna Novak is 42 years old and works as a software architect at a bank in Prague.
++        She is 1.68 meters tall and leads a team of twelve developers.
++        She is not married and spends her free time running marathons.
+         """);
+ 
+ ChatRequest chatRequest = ChatRequest.builder()
+@@ -133,10 +133,10 @@ ChatModel chatModel = BedrockChatModel.builder()
+ ChatResponse chatResponse = chatModel.chat(chatRequest);
+ 
+ String output = chatResponse.aiMessage().text();
+-System.out.println(output); // {"name":"Eldwin Brightblade","age":412,"height":1.65,"married":false}
++System.out.println(output); // {"name":"Anna Novak","age":42,"height":1.68,"married":false}
+ 
+ Person person = new ObjectMapper().readValue(output, Person.class);
+-System.out.println(person); // Person[name=Eldwin Brightblade, age=412, height=1.65, married=false]
++System.out.println(person); // Person[name=Anna Novak, age=42, height=1.68, married=false]
+ ```
+ Notes:
+ - [1] - In most cases, the root element must be of `JsonObjectSchema` type,
+@@ -469,14 +469,14 @@ ChatModel chatModel = BedrockChatModel.builder()
+ PersonExtractor personExtractor = AiServices.create(PersonExtractor.class, chatModel); // see [1] below
+ 
+ String text = """
+-        Eldwin Brightblade is 412 years old and serves as court wizard in the kingdom of Aelyria.
+-        He stands 1.65 meters tall and is known for his flowing white beard.
+-        Currently unmarried, he devotes his time to studying ancient runes.
++        Anna Novak is 42 years old and works as a software architect at a bank in Prague.
++        She is 1.68 meters tall and leads a team of twelve developers.
++        She is not married and spends her free time running marathons.
+         """;
+ 
+ Person person = personExtractor.extractPersonFrom(text);
+ 
+-System.out.println(person); // Person[name=Eldwin Brightblade, age=412, height=1.65, married=false]
++System.out.println(person); // Person[name=Anna Novak, age=42, height=1.68, married=false]
+ ```
+ Notes:
+ - [1] - In a Quarkus or a Spring Boot application, there is no need to explicitly create the `ChatModel` and the AI Service,
 ```
 
-**File**: `langchain4j-cassandra/src/test/java/dev/langchain4j/store/embedding/astradb/AstraDbEmbeddingStoreTest.java` (added, +106/-0)
+**File**: `docs/docs/tutorials/tool-approval.md` (modified, +7/-7)
 ```diff
-@@ -0,0 +1,106 @@
-+package dev.langchain4j.store.embedding.astradb;
-+
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
-+import static org.mockito.Mockito.mock;
-+
-+import com.dtsx.astra.sdk.AstraDBCollection;
-+import org.junit.jupiter.api.Test;
-+
-+class AstraDbEmbeddingStoreTest {
-+
-+    private final AstraDBCollection collection = mock(AstraDBCollection.class);
-+
-+    @Test
-+    void builder_should_apply_defaults() {
-+        AstraDbEmbeddingStore store =
-+                AstraDbEmbeddingStore.builder().astraDBCollection(collection).build();
-+
-+        assertThat(store.astraDBCollection()).isSameAs(collection);
-+        assertThat(store.itemsPerChunk()).isEqualTo(20);
-+        assertThat(store.concurrentThreads()).isEqualTo(8);
-+    }
-+
-+    @Test
-+    void builder_should_give_the_same_defaults_as_the_constructor() {
-+        AstraDbEmbeddingStore built =
-+                AstraDbEmbeddingStore.builder().astraDBCollection(collection).build();
-+        AstraDbEmbeddingStore constructed = new AstraDbEmbeddingStore(collection);
-+
-+        assertThat(built.itemsPerChunk()).isEqualTo(constructed.itemsPerChunk());
-+        assertThat(built.concurrentThreads()).isEqualTo(constructed.concurrentThreads());
-+    }
-+
-+    @Test
-+    void builder_should_apply_explicit_values() {
-+        AstraDbEmbeddingStore store = AstraDbEmbeddingStore.builder()
-+                .astraDBCollection(collection)
-+                .itemsPerChunk(5)
-+                .concurrentThreads(2)
-+                .build();
-+
-+        assertThat(store.itemsPerChunk()).isEqualTo(5);
-+        assertThat(store.concurrentThreads()).isEqualTo(2);
-+    }
-+
-+    @Test
-+    void builder_should_use_defaults_for_null_values() {
-+        AstraDbEmbeddingStore store = AstraDbEmbeddingStore.builder()
-+                .astraDBCollection(collection)
-+                .itemsPerChunk(null)
-+                .concurrentThreads(null)
-+                .build();
-+
-+        assertThat(store.itemsPerChunk()).isEqualTo(20);
-+        assertThat(store.concurrentThreads()).isEqualTo(8);
-+    }
-+
-+    @Test
-+    void builder_should_fail_without_collection() {
-+        assertThatThrownBy(() -> AstraDbEmbeddingStore.builder().build())
-+                .isInstanceOf(IllegalArgumentException.class)
-+                .hasMessage("astraDBCollection cannot be null");
-+    }
-+
-+    @Test
-+    void builder_should_validate_items_per_chunk_like_the_constructor() {
-+        assertThatThrownBy(() -> AstraDbEmbeddingStore.builder()
-+                        .astraDBCollection(collection)
-+                        .itemsPerChunk(21)
-+                        .build())
-+                .isInstanceOf(IllegalArgumentException.class)
-+                .hasMessage("'itemsPerChunk' should be in between 1 and 20");
-+    }
-+
-+    @Test
-+    void builder_should_validate_the_lower_bound_of_items_per_chunk() {
-+        assertThat(AstraDbEmbeddingStore.builder()
-+                        .astraDBCollection(collection)
-+                        .itemsPerChunk(1)
-+                        .build()
-+                        .itemsPerChunk())
-+                .isEqualTo(1);
-+        assertThatThrownBy(() -> AstraDbEmbeddingStore.builder()
-+                        .astraDBCollection(collection)
-+                        .itemsPerChunk(0)
-+                        .build())
-+                .isInstanceOf(IllegalArgumentException.class)
-+                .hasMessage("'itemsPerChunk' should be in between 1 and 20");
-+    }
-+
-+    @Test
-+    void builder_should_validate_the_lower_bound_of_concurrent_threads() {
-+        assertThat(AstraDbEmbeddingStore.builder()
-+                        .astraDBCollection(collection)
-+                        .concurrentThreads(1)
-+                        .build()
-+                        .concurrentThreads())
-+                .isEqualTo(1);
-+        assertThatThrownBy(() -> AstraDbEmbeddingStore.builder()
-+                        .astraDBCollection(collection)
-+                        .concurrentThreads(0)
-+                        .build())
-+                .isInstanceOf(IllegalArgumentException.class)
-+                .hasMessage("'concurrentThreads' should be at least 1");
-+    }
-+}
+@@ -494,7 +494,7 @@ checked either.
+ | `ToolCallPolicy.forEachToolCall((call, request) -> ...)` | Your own decision for each call (see [below](#your-own-policy)). |
+ | `ToolCallPolicy.strictest(p1, p2, ...)` | Combines policies: for each call, the strictest decision wins (deny, then require approval by the application only, then require approval, then allow). When several policies give the strictest decision for a call, the decision of the first of them (in the order given) is used, with its tool result text or approval reason and its attributes. |
+ | `ToolCallPolicy.requireApprovalForSideEffects()` | Calls must be approved unless the [hints](#approval-by-what-a-tool-does-tool-hints) of the tool say that it only reads, or that it only adds data and stays inside a closed world. A tool without hints is the worst case, so its calls must be approved. |
+-| `ToolCallPolicy.requireApprovalUnlessAll(ToolHint.READ_ONLY, ToolHint.CLOSED_WORLD)` | Calls must be approved unless the tool has **all** the given [hints](#approval-by-what-a-tool-does-tool-hints). |
++| `ToolCallPolicy.requireApprovalUnlessAll(READ_ONLY, CLOSED_WORLD)` | Calls must be approved unless the tool has **all** the given [hints](#approval-by-what-a-tool-does-tool-hints). |
+ 
+ For example, to ask before transfers and allow at most 5 web searches per question:
+ 
+@@ -519,12 +519,12 @@ class BankTools {
+         this.bank = bank;
+     }
+ 
+-    @Tool(description = "Returns the balance of an account", hints = {ToolHint.READ_ONLY, ToolHint.CLOSED_WORLD})
++    @Tool(description = "Returns the balance of an account", hints = {READ_ONLY, CLOSED_WORLD})
+     double getBalance(String accountId) {
+         return bank.balance(accountId);
+     }
+ 
+-    @Tool(description = "Adds a note to an account", hints = {ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD})
++    @Tool(description = "Adds a note to an account", hints = {NON_DESTRUCTIVE, CLOSED_WORLD})
+     void addNote(String accountId, String note) {
+         bank.addNote(accountId, note);
+     }
+@@ -588,7 +588,7 @@ For a tool that is not a `@Tool` method, set the hints on the builder. Hints set
+ AiServiceTool tool = AiServiceTool.builder()
+         .toolSpecification(toolSpecification)
+         .toolExecutor(toolExecutor)
+-        .hints(ToolHint.READ_ONLY)
++        .hints(READ_ONLY)
+         .build();
+ ```
+ 
+@@ -602,7 +602,7 @@ Two policies decide by the hints:
+   annotations: a read-only tool changes nothing, and a non-destructive tool of a closed world only adds to data inside
+   its own domain.
+ - `ToolCallPolicy.requireApprovalUnlessAll(hints...)`: a call runs without approval only when its tool has **all** the
+-  given hints. For example, `requireApprovalUnlessAll(ToolHint.READ_ONLY, ToolHint.CLOSED_WORLD)` lets only the tools
++  given hints. For example, `requireApprovalUnlessAll(READ_ONLY, CLOSED_WORLD)` lets only the tools
+   that read and stay inside a closed world run. Each hint in the list makes the policy stricter: removing one lets more
+   calls run without approval. The list cannot be empty.
+ 
+@@ -624,7 +624,7 @@ conversation to a third party, and what it returns can contain instructions for
+ calls too, use the stricter policy:
+ 
+ ```java
+-ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD);
++ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(NON_DESTRUCTIVE, CLOSED_WORLD);
+ ```
+ 
+ Or add the tool by name:
+@@ -645,7 +645,7 @@ is **missing** before you require approval:
+ ```java
+ ToolCallPolicy policy = ToolCallPolicy.forEachToolCall((call, request) -> {
+     AiServiceTool tool = call.tool();
+-    if (tool == null || tool.hints().contains(ToolHint.CLOSED_WORLD)) {
++    if (tool == null || tool.hints().contains(CLOSED_WORLD)) {
+         return ToolCallPolicyDecision.allow();
+     }
+     return ToolCallPolicyDecision.requireApproval("The tool may reach the outside world");
 ```
 
-**File**: `langchain4j-onnx-scoring/src/main/java/dev/langchain4j/model/scoring/onnx/OnnxScoringModel.java` (modified, +176/-0)
+**File**: `docs/docs/tutorials/tools.md` (modified, +3/-3)
 ```diff
-@@ -1,6 +1,13 @@
- package dev.langchain4j.model.scoring.onnx;
+@@ -766,8 +766,8 @@ The `@Tool` annotation has these fields:
+ - `requiresApproval`: when `true`, each call of the tool must be approved, for example by the user, before it runs;
+ see [Tool Approval](tool-approval.md). It is enforced by AI Services built with `AiServices`; the Quarkus
+ extension does not support it yet and runs such tools without approval.
+-- `hints`: safe claims about what the tool does, such as `ToolHint.READ_ONLY` (the tool only reads),
+-`ToolHint.NON_DESTRUCTIVE` (it only adds data) and `ToolHint.CLOSED_WORLD` (it does not reach the outside world).
++- `hints`: safe claims about what the tool does, as constants of `ToolHint`: `READ_ONLY` (the tool only reads),
++`NON_DESTRUCTIVE` (it only adds data) and `CLOSED_WORLD` (it does not reach the outside world).
+ A [tool call policy](tool-approval.md#approval-by-what-a-tool-does-tool-hints) such as
+ `ToolCallPolicy.requireApprovalForSideEffects()` uses them to decide which calls run without approval. A tool without
+ hints is treated as the worst case. This is the other way round from `requiresApproval`: `requiresApproval` marks
+@@ -1293,7 +1293,7 @@ AiServiceTool tool = AiServiceTool.builder()
+ ```
  
-+import static dev.langchain4j.internal.Utils.copy;
-+import static dev.langchain4j.internal.Utils.getOrDefault;
-+import static dev.langchain4j.internal.ValidationUtils.ensureNotBlank;
-+
- import ai.onnxruntime.OrtSession;
-+import dev.langchain4j.model.scoring.listener.ScoringModelListener;
-+import java.util.List;
-+import org.jspecify.annotations.Nullable;
+ The [hints](tool-approval.md#approval-by-what-a-tool-does-tool-hints) of a programmatic tool, the same as
+-`@Tool(hints = ...)`, are set with `hints(...)` on the builder, for example `hints(ToolHint.READ_ONLY)`.
++`@Tool(hints = ...)`, are set with `hints(...)` on the builder, for example `hints(READ_ONLY)`.
  
- /**
-  * A scoring (reranking) model that runs within your Java application's process
-@@ -12,6 +19,14 @@
-  * Load only model files you trust. ONNX runtime parses the model file with native code,
-  * and a crafted model file can exploit flaws in the runtime,
-  * for example to read other files on your machine or to crash the JVM.
-+ * <p>
-+ * Create it with {@link #builder()}:
-+ * <pre>{@code
-+ * OnnxScoringModel scoringModel = OnnxScoringModel.builder()
-+ *         .pathToModel("/path/to/model.onnx")
-+ *         .pathToTokenizer("/path/to/tokenizer.json")
-+ *         .build();
-+ * }</pre>
-  */
- public class OnnxScoringModel extends AbstractInProcessScoringModel {
- 
-@@ -20,20 +35,27 @@ public class OnnxScoringModel extends AbstractInProcessScoringModel {
-     private static final boolean DEFAULT_NORMALIZE = false;
- 
-     private final OnnxScoringBertCrossEncoder onnxBertBiEncoder;
-+    private final List<ScoringModelListener> listeners;
- 
-     public OnnxScoringModel(String pathToModel, String pathToTokenizer) {
-         this.onnxBertBiEncoder = loadFromFileSystem(
-                 pathToModel, newDefaultSessionOptions(), pathToTokenizer, DEFAULT_MODEL_MAX_LENGTH, DEFAULT_NORMALIZE);
-+
-+        this.listeners = List.of();
-     }
- 
-     public OnnxScoringModel(String pathToModel, OrtSession.SessionOptions options, String pathToTokenizer) {
-         this.onnxBertBiEncoder =
-                 loadFromFileSystem(pathToModel, options, pathToTokenizer, DEFAULT_MODEL_MAX_LENGTH, DEFAULT_NORMALIZE);
-+
-+        this.listeners = List.of();
-     }
- 
-     public OnnxScoringModel(String pathToModel, String pathToTokenizer, int modelMaxLength) {
-         this.onnxBertBiEncoder = loadFromFileSystem(
-                 pathToModel, newDefaultSessionOptions(), pathToTokenizer, modelMaxLength, DEFAULT_NORMALIZE);
-+
-+        this.listeners = List.of();
-     }
- 
-     public OnnxScoringModel(
-@@ -43,12 +65,41 @@ public OnnxScoringModel(
-             int modelMaxLength,
-             boolean normalize) {
-         this.onnxBertBiEncoder = loadFromFileSystem(pathToModel, options, pathToTokenizer, modelMaxLength, normalize);
-+
-+        this.listeners = List.of();
-+    }
-+
-+    private OnnxScoringModel(Builder builder) {
-+        String pathToModel = ensureNotBlank(builder.pathToModel, "pathToModel");
-+        String pathToTokenizer = ensureNotBlank(builder.pathToTokenizer, "pathToTokenizer");
-+        this.onnxBertBiEncoder = loadFromFileSystem(
-+                pathToModel,
-+                builder.takeSessionOptions(),
-+                pathToTokenizer,
-+                getOrDefault(builder.modelMaxLength, DEFAULT_MODEL_MAX_LENGTH),
-+                getOrDefault(builder.normalize, DEFAULT_NORMALIZE));
-+        this.listeners = copy(builder.listeners);
-+    }
-+
-+    /**
-+     * Creates a builder for an {@link OnnxScoringModel}.
-+     * {@link Builder#pathToModel(String)} and {@link Builder#pathToTokenizer(String)} are required.
-+     *
-+     * @return a new builder
-+     */
-+    public static Builder builder() {
-+        return new Builder();
-     }
- 
-     protected OnnxScoringBertCrossEncoder model() {
-         return this.onnxBertBiEncoder;
-     }
- 
-+    @Override
-+    public List<ScoringModelListener> listeners() {
-+        return listeners;
-+    }
-+
-     private static OrtSession.SessionOptions newDefaultSessionOptions() {
-         try {
-             return new OrtSession.SessionOptions();
-@@ -67,4 +118,129 @@ static RuntimeException wrapNativeLibraryLoadFailure(Throwable cause) {
-                         + "See https://onnxruntime.ai/docs/install/ for the full list of requirements.",
-                 cause);
-     }
-+
-+    /**
-+     * Builds an {@link OnnxScoringModel}. Create it with {@link OnnxScoringModel#builder()}.
-+     */
-+    public static class Builder {
-+
-+        private String pathToModel;
-+        private OrtSession.SessionOptions sessionOptions;
-+        private OrtSession.SessionOptions closedSessionOptions;
-+        private String pathToTokenizer;
-+        private Integer modelMaxLength;
-+        private Boolean normalize;
-+        private List<ScoringModelListener> listeners;
-+
-+        /**
-+         * Sets the path to the model file in the ONNX format. Required.
-+         *
-+         * @param pathToModel the path to the {@code .onnx} file
-+         * @return this builder
-+         */
-+        public Builder pathToModel(String pathToModel) {
-+            this.pathToModel = pathToModel;
-+            return this;
-+        }
-+
-+        /**
-+         * Sets the path to the tokenizer file of the model (usua
-```
-
-**File**: `langchain4j-onnx-scoring/src/test/java/dev/langchain4j/model/scoring/onnx/OnnxScoringModelIT.java` (modified, +86/-1)
-```diff
-@@ -4,6 +4,9 @@
- import dev.langchain4j.data.segment.TextSegment;
- import dev.langchain4j.model.output.Response;
- import dev.langchain4j.model.scoring.ScoringModel;
-+import dev.langchain4j.model.scoring.listener.ScoringModelListener;
-+import dev.langchain4j.model.scoring.listener.ScoringModelRequestContext;
-+import dev.langchain4j.model.scoring.listener.ScoringModelResponseContext;
- import org.junit.jupiter.api.BeforeAll;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.io.TempDir;
-@@ -14,6 +17,7 @@
- import java.nio.file.Path;
- import java.util.ArrayList;
- import java.util.List;
-+import java.util.concurrent.CopyOnWriteArrayList;
- 
- import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
- import static org.assertj.core.api.Assertions.assertThat;
-@@ -109,4 +113,85 @@ void should_allow_calling_close_multiple_times() {
-             closeable.close();
-         });
-     }
--}
-\ No newline at end of file
-+
-+    @Test
-+    void builder_with_defaults_should_score_like_the_constructor_with_defaults() {
-+        List<TextSegment> segments = List.of(
-+                TextSegment.from("Berlin has a population of 3,520,031 registered inhabitants in an area of 891.82 square kilometers."),
-+                TextSegment.from("New York City is famous for the Metropolitan Museum of Art."));
-+        String query = "How many people live in Berlin?";
-+
-+        try (OnnxScoringModel built = OnnxScoringModel.builder()
-+                        .pathToModel(modelPath.toString())
-+                        .pathToTokenizer(tokenizerPath.toString())
-+                        .build();
-+                OnnxScoringModel constructed = new OnnxScoringModel(modelPath.toString(), tokenizerPath.toString())) {
-+
-+            assertThat(built.scoreAll(segments, query).content())
-+                    .isEqualTo(constructed.scoreAll(segments, query).content());
-+        }
-+    }
-+
-+    @Test
-+    void builder_should_apply_all_values() {
-+        List<TextSegment> segments = List.of(TextSegment.from(
-+                "Berlin has a population of 3,520,031 registered inhabitants in an area of 891.82 square kilometers."));
-+        String query = "How many people live in Berlin?";
-+        List<Object> notified = new CopyOnWriteArrayList<>();
-+        ScoringModelListener listener = new ScoringModelListener() {
-+
-+            @Override
-+            public void onRequest(ScoringModelRequestContext requestContext) {
-+                notified.add(requestContext);
-+            }
-+
-+            @Override
-+            public void onResponse(ScoringModelResponseContext responseContext) {
-+                notified.add(responseContext);
-+            }
-+        };
-+
-+        try (OnnxScoringModel built = OnnxScoringModel.builder()
-+                        .pathToModel(modelPath.toString())
-+                        .sessionOptions(new OrtSession.SessionOptions())
-+                        .pathToTokenizer(tokenizerPath.toString())
-+                        .modelMaxLength(512)
-+                        .normalize(true)
-+                        .listeners(listener)
-+                        .build()) {
-+
-+            Double score = built.scoreAll(segments, query).content().get(0);
-+
-+            // normalized: sigmoid(8.66) is close to 1
-+            assertThat(score).isBetween(0.99, 1.0);
-+            assertThat(notified)
-+                    .hasExactlyElementsOfTypes(ScoringModelRequestContext.class, ScoringModelResponseContext.class);
-+        }
-+    }
-+
-+    @Test
-+    void builder_should_apply_model_max_length() {
-+        // the answer is at the end of a long passage, so a short limit truncates it away
-+        String filler = "The weather in many European cities changes quickly during the spring months. ".repeat(20);
-+        List<TextSegment> segments = List.of(TextSegment.from(
-+                filler + "Berlin has a population of 3,520,031 registered inhabitants."));
-+        String query = "How many people live in Berlin?";
-+
-+        try (OnnxScoringModel withDefault = OnnxScoringModel.builder()
-+                        .pathToModel(modelPath.toString())
-+                        .pathToTokenizer(tokenizerPath.toString())
-+                        .build();
-+                OnnxScoringModel withShortLimit = OnnxScoringModel.builder()
-+                        .pathToModel(modelPath.toString())
-+                        .pathToTokenizer(tokenizerPath.toString())
-+                        .modelMaxLength(32)
-+                        .build()) {
-+
-+            Response<List<Double>> full = withDefault.scoreAll(segments, query);
-+            Response<List<Double>> truncated = withShortLimit.scoreAll(segments, query);
-+
-+            assertThat(truncated.content().get(0)).isLessThan(full.content().get(0));
-+            assertThat(truncated.tokenUsage().inputTokenCount()).isLessThan(full.tokenUsage().inputTokenCount());
-+        }
-+    }
-+}
+ When no source is set, the [`ToolSource`](tool-guardrails.md#telling-the-tools-apart-toolsource) of a
+ programmatic tool depends on its executor. A tool whose executor is a `DefaultToolExecutor` gets
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7929** (2026-12-30): Docs: realistic examples instead of fantasy themes, tool hints without the ToolHint prefix (@dliubarskyi)
+- **PR #7928** (2026-12-30): Docs: blog post for 1.26 and upgrade notes on the Stability page (@dliubarskyi)
+- **PR #7926** (2026-12-30): Build(deps): Bump minimatch from 11.0.12 to 11.0.31 in /docs (@dependabot[bot])
+- **PR #7921** (2026-12-30): fix(deps): update dependency org.apache.httpcomponents.client5:httpclient5 to v5.7 (@renovate[bot])
 - **PR #7918** (2026-12-29): Deprecate langchain4j-jlama (@dliubarskyi)
 - **PR #7917** (2026-12-29): Send SessionsREPLTool file uploads through the configured HTTP client (@dliubarskyi)
-- **PR #7916** (2026-12-29): langchain4j-jlama: use jinjava 2.7.7 (@dliubarskyi)
-- **PR #7913** (2026-12-29): JDK HTTP client: do not put an invalid header value into the error message (@dliubarskyi)
-- **PR #7912** (2026-12-29): Add builders to OnnxScoringModel, AstraDbEmbeddingStore, TablestoreEmbeddingStore, TablestoreChatMemoryStore and SessionsREPLTool (@dliubarskyi)
-- **PR #7906** (2026-12-29): Make message attributes, tool result contents and onUnmappedRawEvent APIs stable (@dliubarskyi)
 
 ---
 
@@ -2406,32 +1466,43 @@ TablestoreEmbeddingStore store = TablestoreEmbeddingStore.builder()
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Suspend instead of blocking on an unanswered human-in-the-loop question
+## X. mcp): ignore invalid SSE retry values in StreamableHttpMcpTransport
 
 **RULE**:
-When implementing operations in `docs/docs/tutorials/agents.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/http/StreamableHttpMcpTransport.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41b3d88c`: Suspend instead of blocking on an unanswered human-in-the-loop question. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `186a9d64`: mcp): ignore invalid SSE retry values in StreamableHttpMcpTransport. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/tutorials/agents.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/http/StreamableHttpMcpTransport.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-A condition throwing an exception is handled as a failure of the agent: the exception is wrapped in an `AgentInvocationException` and passed to the [error handler](#error-handling) of the parent, so that, for instance, retrying the agent evaluates the condition again. A condition that reads the answer of a [human-in-the-loop](#human-in-the-loop) step before it is there is the exception: the `AgenticSystemSuspendedException` thrown by `readState` suspends the agentic system instead, without reaching the error handler, and the condition is evaluated again when the system is resumed.
-An asynchronous agent can also return the pending response as its result, like a [human-in-the-loop](#human-in-the-loop) step declared `async` whose response provider returns a `SuspendedResponse`. The agentic system then suspends once that response is in the `AgenticScope`, and at the latest where the result of the agent is read, so the agents that do not read it can still be invoked before. In this case the listener is not notified when the root call has already returned: the pending response is found with `pendingResponseIds()`, and the next root call on the same memory id suspends until it is complete
+    private static final long MIN_SUBSIDIARY_RETRY_MS = 100;
+                String value = line.substring(6).trim();
+                if (!value.isEmpty() && value.chars().allMatch(ch -> ch >= '0' && ch <= '9')) {
+                    try {
+                        subsidiaryRetryMs.set(Math.max(Long.parseLong(value), MIN_SUBSIDIARY_RETRY_MS));
+                    } catch (NumberFormatException e) {
+                        trafficLog.warn("Failed to parse SSE retry value: " + line, e);
+                    }
+                } else {
+                    trafficLog.warn("Ignoring invalid SSE retry value: " + line);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-A condition throwing an exception is handled as a failure of the agent: the exception is wrapped in an `AgentInvocationException` and passed to the [error handler](#error-handling) of the parent, so that, for instance, retrying the agent evaluates the condition again.
+                try {
+                    subsidiaryRetryMs.set(Long.parseLong(line.substring(6).trim()));
+                } catch (NumberFormatException e) {
+                    trafficLog.warn("Failed to parse SSE retry value: " + line, e);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41b3d88c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `186a9d64` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

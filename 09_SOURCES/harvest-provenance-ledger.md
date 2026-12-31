@@ -23066,3 +23066,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1ee9b17f` | Multi-dimensional audit evidence | 2026-12-31T05:39:11.341Z |
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `aa81ef67` | Multi-dimensional audit evidence | 2026-12-31T05:53:22.620Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `4f747921` | Multi-dimensional audit evidence | 2026-12-31T05:53:34.932Z |
+| `learn-huggingface-audio-cpp-audio-cpp-gguf` | `https://huggingface.co/audio-cpp/audio.cpp-gguf` | `hf-audio-c` | Multi-dimensional audit evidence | 2026-12-31T06:10:21.626Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `40ff7dca` | Multi-dimensional audit evidence | 2026-12-31T06:10:24.246Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `3f5fb68b` | Multi-dimensional audit evidence | 2026-12-31T06:10:36.037Z |

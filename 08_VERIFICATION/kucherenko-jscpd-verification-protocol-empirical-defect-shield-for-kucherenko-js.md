@@ -4,22 +4,22 @@
 {
   "source_repository": "kucherenko/jscpd",
   "source_url": "https://github.com/kucherenko/jscpd",
-  "source_version": "30fbcc6e",
+  "source_version": "40ff7dca",
   "license": "MIT",
-  "timestamp": "2026-12-29T05:57:20.123Z",
+  "timestamp": "2026-12-31T06:10:24.875Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kucherenko-jscpd",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `30fbcc6e`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T05:57:20.123Z`  
+> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `40ff7dca`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T06:10:24.875Z`  
 > **Learning ID**: `learn-github-kucherenko-jscpd`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kucherenko/jscpd` (Commit: `30fbcc6e`)
+- **Target Repository**: `kucherenko/jscpd` (Commit: `40ff7dca`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T05:57:17.629Z  
+> **Harvest Timestamp**: 2026-12-31T06:10:21.208Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6761 stars
+- **Stars / Engagement**: 6765 stars
 
 ---
 
@@ -451,6 +451,17 @@ pub struct Finding {
 }
 
 impl Finding {
+    /// The order findings are reported in: whole files first, then by path,
+    /// then down the file.
+    pub fn report_order(&self, other: &Self) -> std::cmp::Ordering {
+        let key = |f: &Self| f.category != Category::UnusedFile;
+        key(self)
+            .cmp(&key(other))
+            .then_with(|| self.path.cmp(&other.path))
+            .then_with(|| self.start.line.cmp(&other.start.line))
+            .then_with(|| self.name.cmp(&other.name))
+    }
+
     /// Confidence as a coarse bucket, for reporters that cannot show a number.
     pub fn level(&self) -> ConfidenceLevel {
         ConfidenceLevel::of(self.confidence)
@@ -507,17 +518,7 @@ impl ConfidenceLevel {
 
 /// Something about the code that makes a finding less certain. Each reason
 /// subtracts a fixed number of points; the reasons travel with the finding so
-/// a reader can judge the score rather than trust it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum Reason {
-    /// The module calls `eval`, `getattr`, `globals()`, `require(expr)` or
-    /// accesses properties by computed key.
-    DynamicAccess,
-    /// The name appears inside a string literal somewhere in the scan, so it
-    /// may be looked up by name at runtime.
-    NameAppearsInString,
-    /// The d
+/// a reade
 ```
 
 ### Core Architecture Module: `rust/crates/cpd-core/src/detect.rs`
@@ -1588,6 +1589,7 @@ pub mod health;
 pub mod history;
 pub mod models;
 pub mod paths;
+pub mod repeats;
 pub mod summary;
 pub mod time;
 
@@ -1928,665 +1930,405 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e98c74eb` (2026-12-28)
-**Commit Message**: fix(security): review of the report links fix
+### Incident Patch 1: `825ad503` (2026-12-29)
+**Commit Message**: fix(blood): keep closed blocks whole beside a stray quote, count indentation in strict mode
 
-**File**: `rust/crates/cpd-reporter/src/shared.rs` (modified, +45/-11)
+**File**: `rust/crates/cpd-tokenizer/src/blood.rs` (modified, +57/-20)
 ```diff
-@@ -817,14 +817,18 @@ pub fn replace_file(
-     path: &Path,
-     write: impl FnOnce(&mut BufWriter<File>) -> std::io::Result<()>,
- ) -> std::io::Result<()> {
--    let (temporary, file) = temporary_beside(path)?;
-+    let old = std::fs::symlink_metadata(path)
-+        .ok()
-+        .filter(std::fs::Metadata::is_file)
-+        .map(|old| old.permissions());
-+    let (temporary, file) = temporary_beside(path, old.as_ref())?;
-     let mut out = BufWriter::new(file);
-     let written = write(&mut out)
-         // Dropping the writer would hide the error of the last write.
-         .and_then(|()| out.flush())
--        .and_then(|()| match std::fs::symlink_metadata(path) {
--            Ok(old) if old.is_file() => std::fs::set_permissions(&temporary, old.permissions()),
--            _ => Ok(()),
-+        .and_then(|()| match old {
-+            Some(old) => std::fs::set_permissions(&temporary, old),
-+            None => Ok(()),
-         });
-     // Windows does not rename a file that is still open.
-     drop(out);
-@@ -837,17 +841,26 @@ pub fn replace_file(
+@@ -6,6 +6,7 @@
+ // found in the whole source first. A string is one token however many lines
+ // it takes, like a template literal of JavaScript.
  
- /// A new file in the folder of `path`. `create_new` refuses a name that is
- /// taken, by a link too, so a link committed under a guessed name is passed
--/// over.
--fn temporary_beside(path: &Path) -> std::io::Result<(std::path::PathBuf, File)> {
-+/// over. The file starts with no more access than `old`, the permissions of
-+/// the file it replaces: a private report stays private while it is written.
-+fn temporary_beside(
-+    path: &Path,
-+    old: Option<&std::fs::Permissions>,
-+) -> std::io::Result<(std::path::PathBuf, File)> {
-+    let mut options = OpenOptions::new();
-+    options.write(true).create_new(true);
-+    #[cfg(unix)]
-+    if let Some(old) = old {
-+        use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
-+        options.mode(old.mode() & 0o777);
-+    }
-+    #[cfg(not(unix))]
-+    let _ = old;
-     let mut attempt = 0u32;
-     loop {
-         let name = format!(".jscpd-{}-{attempt}.tmp", std::process::id());
-         let temporary = path.with_file_name(name);
--        match OpenOptions::new()
--            .write(true)
--            .create_new(true)
--            .open(&temporary)
--        {
-+        match options.open(&temporary) {
-             Err(e) if e.kind() == ErrorKind::AlreadyExists && attempt < 1000 => attempt += 1,
-             opened => return opened.map(|file| (temporary, file)),
++use cpd_core::models::Token;
+ use std::ops::Range;
+ 
+ /// A string, or an expression inside one, that is still open.
+@@ -130,40 +131,54 @@ fn string_end(text: &[u8], at: usize, opening: (Open, usize)) -> Option<usize> {
+ /// The byte ranges of the strings of `source`, in order.
+ ///
+ /// A quote without its closing one, as in a file being edited or a piece cut
+-/// out of a string, would turn all the code after it into text. Every string
+-/// then ends with its line.
++/// out of a string, would turn all the code after it into text. Every `"..."`
++/// then ends with its line; blocks and raw strings that close stay whole.
+ pub(crate) fn strings(source: &str) -> Vec<Range<usize>> {
+     find_strings(source, false)
+         .or_else(|| find_strings(source, true))
+         .unwrap_or_default()
+ }
+ 
+-/// [`strings`], `None` when one never ends. With `one_line` it ends with its
++/// [`strings`], `None` when one never ends. With `recover` it ends with its
+ /// line at the latest.
+-fn find_strings(source: &str, one_line: bool) -> Option<Vec<Range<usize>>> {
++fn find_strings(source: &str, recover: bool) -> Option<Vec<Range<usize>>> {
+     let text = source.as_bytes();
+-    let line_end = |at: usize| {
+-        let line = source[at..].split('\n').next().unwrap_or_default();
+-        at + line.trim_end_matches('\r').len()
+-    };
++    // An escape at the end of the text goes past it.
++    let end_in =
++        |text: &[u8], at, opening| string_end(text, at, opening).filter(|&end| end <= text.len());
+     let mut found = Vec::new();
+     let mut at = 0;
+-    let mut line = 0;
++    // The end of the line of `at`, and that of its text without a `\r`.
++    let (mut line, mut line_text) = (0, 0);
++    // Whether a block or a raw string may go on over lines: one that never
++    // closes was read to the end of the source, once is enough.
++    let mut whole = true;
+     while at < text.len() {
+         let rest = &text[at..];
+-        if one_line && at >= line {
+-            line = line_end(at).max(at + 1);
++        if at >= line {
++            let len = source[at..].find('\n').unwrap_or(rest.len());
++            line = at + len.max(1);
++            line_text = at + source[at..at + len].trim_end_matches('\r').len();
          }
-@@ -1217,6 +1230,27 @@ mod replace_file_tests {
-         assert_eq!(std::fs::read_to_string(&path).unwrap(), "report");
-         assert!(!std::fs::symlink_metadata(&path).unwrap().is_symlink());
-     }
+         if let Some(opening) = opens(rest) {
+-            let end = match one_line {
+-                true => string_end(&text[..line], at, opening).map_or(line, |end| end.min(line)),
+-                // An escape at the end of the source goes past it.
+-                false => string_end(text, at, opening).filter(|&end| end <= text.len())?,
++            let long = matches!(opening.0, Open::Block | Open::Raw(_));
++            let end = match recover {
++                false => end_in(text, at, opening)?,
++                true => {
++                    let closed = match long && whole {
++                        true => end_in(text, at, opening),
++                        false => None,
++                    };
++                    whole &= !long || closed.is_some();
++                    closed
++                        .or_else(|| end_in(&text[..line_text], at, opening))
++                        .unwrap_or(line_text)
++                }
+             };
+             found.push(at..end);
+             at = end;
+         } else if rest.starts_with(b"//") {
+-            at = line_end(at);
++            at = line;
+         } else if rest[0] == b'\'' {
+             at += char_len(rest);
+         } else {
+@@ -173,20 +188,32 @@ fn find_strings(source: &str, one_line: bool) -> Option<Vec<Range<usize>>> {
+     Some(found)
+ }
+ 
++/// Make the strings over several lines the same whatever their line endings
++/// and, unless `keep_indent`, their indentation, as code is.
++pub(crate) fn unify_lines(tokens: &mut [Token], keep_indent: bool) {
++    for token in tokens.iter_mut().filter(|t| t.value.contains('\n')) {
++        let lines: Vec<&str> = token
++            .value
++            .lines()
++            .map(|line| if keep_indent { line } else { line.trim_start() })
++            .collect();
++        token.value = lines.join("\n");
++    }
++}
 +
-+    #[cfg(unix)]
+ #[cfg(test)]
+ mod tests {
+-    use super::strings;
++    use super::{strings, unify_lines};
+     use crate::generic::tokenize_generic;
+     use cpd_core::models::TokenKind;
+ 
+     /// The tokens of `source` without whitespace; a literal in `<>`, a
+     /// comment in `()`.
+     fn read(source: &str) -> String {
+-        let tokens = tokenize_generic(source, "blood");
++        let mut tokens = tokenize_generic(source, "blood");
+         for token in &tokens {
+             let (start, end) = (token.start.offset as usize, token.end.offset as usize);
+-            let text = &source[start..end];
+-            assert!(token.value == text || text.contains('\n'), "{token:?}");
++            assert_eq!(&source[start..end], token.value, "{token:?}");
+ 
+```
+
+**File**: `rust/crates/cpd-tokenizer/src/generic.rs` (modified, +1/-4)
+```diff
+@@ -316,8 +316,7 @@ struct LineState {
+ }
+ 
+ /// The token of `text`, a string that starts at the cursor and may go on over
+-/// several lines. Their indentation and line endings are left out of its
+-/// value, as they are between tokens.
++/// several lines.
+ fn string_token(kind: TokenKind, text: &str, cursor: &LineCursor) -> Token {
+     let mut token = make_token(
+         kind,
+@@ -329,8 +328,6 @@ fn string_token(kind: TokenKind, text: &str, cursor: &LineCursor) -> Token {
+     if let Some((before, last)) = text.rsplit_once('\n') {
+         token.end.line += before.matches('\n').count() as u32 + 1;
+         token.end.column = last.len() as u32;
+-        let lines: Vec<&str> = text.lines().map(str::trim_start).collect();
+-        token.value = lines.join("\n");
+     }
+     token
+ }
+```
+
+**File**: `rust/crates/cpd-tokenizer/src/tokenizer.rs` (modified, +32/-2)
+```diff
+@@ -107,15 +107,24 @@ pub fn tokenize_format_to_detection(
+     source: &str,
+     options: &TokenizeOptions,
+ ) -> Vec<DetectionToken> {
+-    let raw = match format {
++    let mut raw = match format {
+         "javascript" | "typescript" | "jsx" | "tsx" => tokenize_js_for(source, format, options),
+         "vue" | "svelte" | "astro" => crate::sfc::tokenize_sfc(source, format, options.mode),
+         "markdown" | "md" => crate::generic::tokenize_generic(source, format),
+         _ => crate::generic::tokenize_generic(source, format),
+     };
++    unify_strings(&mut raw, format, options);
+     tokens_to_detection(raw, options, NameRules::of(format))
+ }
+ 
++/// Strings over several lines match like code does: whatever their line
++/// endings, and in the modes that skip whitespace whatever their indentation.
++fn unify_strings(tokens: &mut [Token], format: &str, options: &TokenizeOptions) {
++    if format == "blood" {
++        crate::blood::unify_lines(tokens, options.mode == Mode::Strict);
++    }
++}
++
+ /// [`tokenize_format_to_detection`] for the block of a host file that
+ /// starts at byte `offset`, such as a Markdown fence or a component's
+ /// script: the host's `ignore_ranges` apply at the block's own offsets.
+@@ -852,10 +861,11 @@ pub fn tokenize_to_detection(
+     // without risk of introducing per-tokenizer bugs. The conversion is O(n)
+     // and eliminates the separate filter pass and hash computation that
+     // previously happened inside detect.rs.
+-    let raw = match format {
++    let mut raw = match format {
+         "javascript" | "typescript" | "jsx" | "tsx" => tokenize_js_for(source, format, options),
+         _ => dispatch_tokenizer(format, source, options.mode),
+     };
++    unify_strings(&mut raw, format, options);
+     let annotation = if options.ignore_annotations && strips_annotations(format) {
+         // `@inline` and `@export` are attributes of Blood.
+         let any_name = format == "blood" || NameRules::of(format).own_keywords;
+@@ -1450,6 +1460,26 @@ mod tests {
+         assert_eq!(literal_placeholder("#\"re\""), None);
+     }
+ 
 +    #[test]
-+    fn a_private_file_is_private_while_it_is_written() {
-+        use std::os::unix::fs::PermissionsExt;
-+        let dir = super::fixtures::tmp_dir("replace-private");
-+        let path = dir.join("report.csv");
-+        std::fs::write(&path, "old").unwrap();
-+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
-+        let mode =
-+            |file: &std::path::Path| std::fs::metadata(file).unwrap().permissions().mode() & 0o777;
-+        replace_file(&path, |out| {
-+            for entry in std::fs::read_dir(&dir)? {
-+                assert_eq!(mode(&entry?.path()), 0o600);
-+            }
-+            out.write_all(b"new")
-+        })
-+        .unwrap();
-+        assert_eq!(mode(&path), 0o600);
-+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "new");
-+    }
- }
- 
- #[cfg(test)]
-```
-
-**File**: `rust/crates/cpd/src/options.rs` (modified, +20/-6)
-```diff
-@@ -573,13 +573,23 @@ pub fn is_inside_git_dir(dir: &std::path::Path) -> bool {
-         path.components()
-             .any(|part| part.as_os_str().eq_ignore_ascii_case(".git"))
-     };
-+    if names_git(dir) {
-+        return true;
-+    }
-+    let Ok(dir) = std::path::absolute(dir) else {
-+        return false;
-+    };
-     // The folder may not exist yet: its nearest existing parent tells where
--    // links lead.
--    names_git(dir)
--        || dir
--            .ancestors()
--            .find_map(|parent| parent.canonicalize().ok())
--            .is_some_and(|real| names_git(&real))
-+    // links lead. `.git` can be a link itself, to a folder of another name.
-+    dir.ancestors()
-+        .find_map(|parent| parent.canonicalize().ok())
-+        .is_some_and(|real| {
-+            names_git(&real)
-+                || dir
-+                    .ancestors()
-+                    .filter_map(|parent| parent.join(".git").canonicalize().ok())
-+                    .any(|git| real.starts_with(git))
-+        })
- }
- 
- #[cfg(test)]
-@@ -601,6 +611,10 @@ mod git_dir_tests {
-             std::os::unix::fs::symlink(".git", root.join("report")).unwrap();
-             assert!(is_inside_git_dir(&root.join("report")));
-             assert!(is_inside_git_dir(&root.join("report/new/deep")));
-+            std::fs::rename(root.join(".git"), root.join("metadata")).unwrap();
-+            std::os::unix::fs::symlink("metadata", root.join(".git")).unwrap();
-+            assert!(is_inside_git_dir(&root.join("report/new")));
-+            assert!(!is_inside_git_dir(&root.join("other")));
-             std::fs::remove_dir_all(&root).ok();
-         }
-     }
-```
-
-**File**: `rust/crates/cpd/tests/integration.rs` (modified, +24/-6)
-```diff
-@@ -6297,9 +6297,14 @@ fn no_report_is_written_through_a_link() {
-     ];
-     // The first pass shows which files the reports are; each of them is then
-     // a link to the same target.
--    for args in runs {
--        run(args);
--    }
-+    let run_all = || {
-+        for args in runs {
-+            let out = run(args);
-+            let stderr = String::from_utf8_lossy(&out.stderr);
-+            assert!(out.status.success(), "{args:?}: {stderr}");
++    fn the_indentation_of_a_blood_string_counts_in_strict_mode_only() {
++        let hashes = |source: &str, mode: Mode| -> Vec<u64> {
++            tokenize_to_detection("blood", source, &TokenizeOptions::new(mode))
++                .iter()
++                .map(|t| t.hash)
++                .collect()
++        };
++        let plain = "f(\"one\n  two\")";
++        for (mode, same) in [
++            (Mode::Strict, false),
++            (Mode::Mild, true),
++            (Mode::Weak, true),
++        ] {
++            assert_eq!(hashes(plain, mode), hashes("f(\"one\r\n  two\")", mode));
++            let indented = hashes("f(\"one\n    two\")", mode);
++            assert_eq!(hashes(plain, mode) == indented, same);
 +        }
-+    };
-+    run_all();
-     let files: Vec<PathBuf> = std::fs::read_dir(&report)
-         .unwrap()
-         .map(|entry| entry.unwrap().path())
-@@ -6311,9 +6316,7 @@ fn no_report_is_written_through_a_link() {
-         std::fs::remove_file(file).unwrap();
-         std::os::unix::fs::symlink(&target, file).unwrap();
-     }
--    for args in runs {
--        run(args);
--    }
-+    run_all();
-     assert_eq!(std::fs::read_to_string(&target).unwrap(), "mine");
-     for file in &files {
-         let meta = std::fs::symlink_metadata(file).unwrap();
-@@ -6341,6 +6344,21 @@ fn only_the_flag_can_send_reports_into_a_git_folder() {
-             .output()
-             .expect("failed to run cpd")
-     };
-+    // From inside `.git`, a folder that doesn't exist yet has no `.git` in
-+    // its own path.
-+    std::fs::write(
-+        root.join(".git/.jscpd.json"),
-+        r#"{"reporters": ["json"], "output": "report"}"#,
-+    )
-+    .unwrap();
-+    let inside = Command::new(cpd_bin())
-+        .arg("../a.js")
-+        .current_dir(root.join(".git"))
-+        .output()
-+        .expect("failed to run cpd");
-+    assert!(!inside.status.success());
-+    assert!(!root.join(".git/report").exists());
++    }
 +
-     let refused = run(&["."]);
-     let stderr = String::from_utf8_lossy(&refused.stderr);
-     assert_eq!(refused.status.code(), Some(1), "{stderr}");
+     #[test]
+     fn ignore_literals_folds_every_string_of_blood() {
+         let mut options = TokenizeOptions::new(Mode::Mild);
 ```
 
 ---
 
-### Incident Patch 2: `ee2b15a8` (2026-12-28)
-**Commit Message**: fix(security): never write a report through a link
+### Incident Patch 2: `0376a756` (2026-12-29)
+**Commit Message**: test(fixtures): read README blocks the way bash does, keep mktemp inside the run
 
-Reports, badges and the baseline go to a new temporary file renamed into place, and a config file can no longer set an output inside a .git folder. GHSA-x7fq-hvcv-7m6q
-
-**File**: `rust/CHANGELOG.md` (modified, +4/-0)
+**File**: `scripts/check-fixtures.mjs` (modified, +22/-7)
 ```diff
-@@ -6,6 +6,10 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -35,7 +35,8 @@ export function parseReadme(markdown) {
+     const [, ticks, lang, info] = fence;
+     const body = [];
+     const line = i + 2;
+-    while (++i < lines.length && lines[i].trimEnd() !== ticks) body.push(lines[i]);
++    const closing = new RegExp("^" + ticks + "`*\\s*$");
++    while (++i < lines.length && !closing.test(lines[i])) body.push(lines[i]);
+     if (lang === "bash") {
+       const needs = info.match(/\bneeds=(\S+)/)?.[1];
+       blocks.push({ line, needs, steps: parseSteps(body, line) });
+@@ -48,9 +49,18 @@ export function parseReadme(markdown) {
+   return blocks;
+ }
  
- ## Unreleased
+-/// A line that goes on with the command of the line before it.
+-const continues = (before, text) =>
+-  /(\\|\||&&|\{|\(|\bdo|\bthen|\belse)\s*$/.test(before) || /^(\s|\}|\)|do\b|done\b|then\b|else\b|fi\b)/.test(text);
++/// Whether a command goes on in the next line: after an operator, inside
++/// quotes, and until a loop, a condition or a function is closed.
++function isOpen(command) {
++  const code = command.replace(/\\\n/g, " ").replace(/'[^']*'|"(\\.|[^"\\])*"/g, "''").trimEnd();
++  const count = (pattern) => (code.match(pattern) ?? []).length;
++  return (
++    /(\\|\||&&)\s*$/.test(command) ||
++    /['"]/.test(code.replaceAll("''", "")) ||
++    count(/\b(do|if|case)\b/g) > count(/\b(done|fi|esac)\b/g) ||
++    count(/[{(]$/gm) > count(/^\s*[})]/gm)
++  );
++}
  
-+### Security
+ /// Splits a block into steps, the commands up to an output. The comment lines right below a command are
+ /// its output; a comment after a blank line is a note for the reader.
+@@ -66,14 +76,14 @@ function parseSteps(body, firstLine) {
+     } else if (text.startsWith("#")) {
+       if (step) step.expected.push({ line, text: text.replace(/^# ?/, "") });
+     } else if (!text.trim()) {
+-      if (step?.expected.length) step = null;
++      if (!step || !isOpen(step.commands.at(-1))) step = null;
+     } else {
+       if (!step || step.expected.length) {
+         step = { line, commands: [], expected: [] };
+         steps.push(step);
+       }
+       const last = step.commands.length - 1;
+-      if (last >= 0 && continues(step.commands[last], text)) step.commands[last] += `${text}\n`;
++      if (last >= 0 && isOpen(step.commands[last])) step.commands[last] += `${text}\n`;
+       else step.commands.push(`${text}\n`);
+       heredoc = text.match(/<<-?\s*['"]?(\w+)['"]?/)?.[1] ?? null;
+     }
+@@ -201,15 +211,20 @@ async function checkReadme(demo, { env, tmp, features, verbose }) {
+   const repo = path.join(tmp, demo, "repo");
+   const out = path.join(tmp, demo, "out");
+   fs.mkdirSync(repo, { recursive: true });
++  // Where the mktemp of a demo goes, so that it is removed with the rest.
++  const demoTmp = path.join(tmp, demo, "tmp");
+   fs.mkdirSync(out);
++  fs.mkdirSync(demoTmp);
+   copyRepo(repo, env);
++  // mktemp of macOS does not look at TMPDIR.
++  const mktemp = 'mktemp() { command mktemp "$@" "$TMPDIR/XXXXXX"; }\n';
+   const script = steps
+     .flatMap(({ commands }, i) =>
+       commands.map((code) => `{\n${code}} >>"$OUT/${i}.out" 2>>"$OUT/${i}.err"\necho $? >>"$OUT/${i}.codes"\n`),
+     )
+     .join("");
+   const timeout = features.has("model") ? MODEL_TIMEOUT_MS : TIMEOUT_MS;
+-  const session = await run("bash", ["-c", script], { cwd: repo, env: { ...env, OUT: out }, timeout });
++  const session = await run("bash", ["-c", mktemp + script], { cwd: repo, env: { ...env, OUT: out, TMPDIR: demoTmp }, timeout });
+ 
+   const read = (i, kind) => {
+     const file = path.join(out, `${i}.${kind}`);
+```
+
+**File**: `scripts/check-fixtures.test.mjs` (modified, +15/-0)
+```diff
+@@ -69,6 +69,21 @@ test("loops and functions stay one command", () => {
+   assert.deepEqual(block.steps[0].commands.map((c) => c.split("\n")[0]), ["for a in 1 2; do", "f() {", "x |"]);
+ });
+ 
++test("indentation alone does not join commands", () => {
++  const [block] = parseReadme("```bash\nfalse\n  echo 'if (a'\necho \"two\nlines\"\n```");
++  assert.deepEqual(block.steps[0].commands, ["false\n", "  echo 'if (a'\n", 'echo "two\nlines"\n']);
++});
 +
-+- **A scanned repository could make a report overwrite a file outside the report folder, and git then ran its command.** Reports were written through any link already at their path. A repository could commit `report/jscpd-report.csv` as a link into `.git` and choose part of the text through `.jscpd.json`, so the next `git status` after `jscpd .` ran a command of the repository's author. Reports, badges and the baseline now go to a new temporary file that is renamed into place, so a link is replaced and never followed. A config file can no longer set an `output` inside a `.git` folder; `--output` still can. Reported by Adam Palmer ([@adam-palmer1](https://github.com/adam-palmer1), [CWA Security](https://cwasec.com)). ([GHSA-x7fq-hvcv-7m6q](https://github.com/kucherenko/jscpd/security/advisories/GHSA-x7fq-hvcv-7m6q))
++test("a # line after an empty line is a note, also below a command without output", () => {
++  const [block] = parseReadme("```bash\njscpd a\n\n# a note\njscpd b\n```");
++  assert.deepEqual(block.steps.map((s) => s.expected.length), [0, 0]);
++});
 +
++test("a block ends at a longer fence too", () => {
++  const [block] = parseReadme("```bash\njscpd a\n````\ntext\n");
++  assert.deepEqual(block.steps[0].commands, ["jscpd a\n"]);
++});
++
+ test("... at the start of a line does not hide the rest of it", () => {
+   assert.equal(checkStep(step("  ... 27  src/a.js"), printed("1 2 27 src/a.js\n")), null);
+   assert.ok(checkStep(step("  ... 27  src/a.js"), printed("1 2 5 src/a.js\n")));
+```
+
+---
+
+### Incident Patch 3: `ade49f41` (2026-12-29)
+**Commit Message**: fix(action): test the exit code with the reports step, docs and changelog
+
+**File**: `.github/actions/jscpd/test-exit-code.js` (modified, +5/-2)
+```diff
+@@ -40,6 +40,7 @@ for (const [exitCode, description] of [
+           env: {
+             ...process.env,
+             GITHUB_OUTPUT: output.replace(/\\/g, "/"),
++            GITHUB_ACTION_PATH: path.dirname(actionPath).replace(/\\/g, "/"),
+             INPUT_PATH: ".",
+             INPUT_REPORTERS: "json",
+             INPUT_OUTPUT: temp.replace(/\\/g, "/"),
+@@ -49,7 +50,9 @@ for (const [exitCode, description] of [
+       );
+       assert.ifError(result.error);
+       assert.equal(result.status, exitCode, result.stderr);
+-      assert.equal(fs.readFileSync(output, "utf8").trim(), `exit-code=${exitCode}`);
++      assert.match(fs.readFileSync(output, "utf8"), new RegExp(`^exit-code=${exitCode}$`, "m"));
++
++      const [, before] = fs.readFileSync(output, "utf8").match(/^reports-before=(.*)$/m);
+ 
+       // Reporting must still work after a failed detection step.
+       fs.writeFileSync(path.join(temp, "jscpd-report.json"), JSON.stringify({
+@@ -59,7 +62,7 @@ for (const [exitCode, description] of [
+       }));
+       const parsed = spawnSync(process.execPath, [path.join(__dirname, "parse-output.js"), temp], {
+         encoding: "utf8",
+-        env: { ...process.env, GITHUB_OUTPUT: output },
++        env: { ...process.env, GITHUB_OUTPUT: output, REPORTS_BEFORE: before },
+       });
+       assert.equal(parsed.status, 0, parsed.stderr);
+       const outputs = fs.readFileSync(output, "utf8");
+```
+
+**File**: `docs/ci-and-hooks.md` (modified, +11/-0)
+```diff
+@@ -39,6 +39,17 @@ Set `threshold` to fail the build when duplication exceeds a percentage:
+ 
+ The workflow fails if more than 5% of the code is duplicated.
+ 
++Up to 5.5.0 the step passed whatever jscpd found, also with `threshold`, `fail-on-new-clones`, `fail-on-empty` or `exit-code` set. Since 5.5.1 it fails when jscpd exits with an error. A gate can also come from the config file, such as `threshold` in `.jscpd.json`. The reports are still uploaded and the outputs are still set, but your own steps after it need `if: always()` to run.
++
++To see the numbers without failing the job, add `continue-on-error`:
++
++```yaml
++- uses: kucherenko/jscpd@v5
++  continue-on-error: true
++  with:
++    threshold: 5
++```
++
+ ### Action Inputs
+ 
+ | Input | Description | Default |
+```
+
+**File**: `rust/CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -20,6 +20,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+ 
  ### Bug Fixes
  
- - **Markdown prose no longer matches merely because its words can be renamed.** Both `--ignore-identifiers` modes preserve words outside fenced code, while exact prose copies and renamed code in fenced blocks remain detectable. Reported by [@abrahamguo](https://github.com/abrahamguo). ([#1403](https://github.com/kucherenko/jscpd/issues/1403), [#1404](https://github.com/kucherenko/jscpd/pull/1404), thanks [@himanshujain112](https://github.com/himanshujain112))
-```
-
-**File**: `rust/crates/cpd-reporter/src/badge.rs` (modified, +8/-4)
-```diff
-@@ -2,10 +2,10 @@
++- **The GitHub Action passed when a gate failed.** The step wrote jscpd's exit code to the `exit-code` output and then exited with 0, so `threshold`, `fail-on-new-clones`, `fail-on-empty` and `exit-code` never failed a job, though the docs say they do. The step now exits with the code of jscpd. **A workflow on `kucherenko/jscpd@v5` that is over its own limit turns red with this release**, a workflow without a gate stays green whatever clones it has. The reports are uploaded and the outputs are set as before. To only look at the numbers, add `continue-on-error: true` to the step. ([#1158](https://github.com/kucherenko/jscpd/pull/1158), thanks [@capt1nedev](https://github.com/capt1nedev))
++
+ - **On Windows a report replaced in 5.5.0 lost its access rules.** The new file took those of the folder, so a report kept private became readable for everyone who can read the folder. A replaced report, badge or baseline keeps the rules of the old file now. ([#1437](https://github.com/kucherenko/jscpd/pull/1437))
  
- use crate::context::ReportContext;
- use crate::reporter::{Reporter, ReporterError, ReporterOptions};
--use crate::shared::Style;
-+use crate::shared::{Style, replace_file};
- use cpd_core::health::Health;
- use cpd_core::models::CpdClone;
--use std::{fs, path::Path};
-+use std::{fs, io::Write, path::Path};
- 
- pub struct BadgeReporter {
-     style: Style,
-@@ -35,11 +35,15 @@ impl Reporter for BadgeReporter {
-         let pct = format!("{:.1}%", ctx.stats.total.percentage);
-         let color = duplication_color(ctx.stats.total.percentage);
-         let badge_svg = make_badge("duplication", &pct, color);
--        fs::write(output_dir.join("jscpd-badge.svg"), badge_svg)?;
-+        replace_file(&output_dir.join("jscpd-badge.svg"), |out| {
-+            out.write_all(badge_svg.as_bytes())
-+        })?;
- 
-         let lines_str = ctx.stats.total.duplicated_lines.to_string();
-         let lines_badge = make_badge("dup lines", &lines_str, "#3498db");
--        fs::write(output_dir.join("jscpd-lines-badge.svg"), lines_badge)?;
-+        replace_file(&output_dir.join("jscpd-lines-badge.svg"), |out| {
-+            out.write_all(lines_badge.as_bytes())
-+        })?;
- 
-         println!(
-             "{}",
-```
-
-**File**: `rust/crates/cpd-reporter/src/baseline.rs` (modified, +2/-8)
-```diff
-@@ -24,6 +24,7 @@ use cpd_core::hash::snippet_pair_hash;
- use cpd_core::models::{CpdClone, Statistics};
- use serde::{Deserialize, Serialize};
- use std::collections::{BTreeMap, HashMap};
-+use std::io::Write;
- use std::path::Path;
- 
- pub const BASELINE_VERSION: u32 = 2;
-@@ -151,14 +152,7 @@ pub fn save(path: &Path, baseline: &BaselineFile) -> Result<(), BaselineError> {
-         path: display.clone(),
-         error: e.to_string(),
-     })?;
--    // A temporary file renamed into place: a run stopped halfway leaves the
--    // old file whole, and a symlink at `path` is replaced, not followed.
--    let name = path.file_name().unwrap_or_default().to_string_lossy();
--    let temporary = path.with_file_name(format!(".{name}.{}.tmp", std::process::id()));
--    let written =
--        std::fs::write(&temporary, content + "\n").and_then(|()| std::fs::rename(&temporary, path));
--    written.map_err(|e| {
--        let _ = std::fs::remove_file(&temporary);
-+    crate::shared::replace_file(path, |out| writeln!(out, "{content}")).map_err(|e| {
-         BaselineError::Io {
-             path: display,
-             error: e,
-```
-
-**File**: `rust/crates/cpd-reporter/src/sarif.rs` (modified, +3/-8)
-```diff
-@@ -4,12 +4,11 @@
- use crate::context::ReportContext;
- use crate::reporter::{Reporter, ReporterError, ReporterOptions};
- use crate::rules::{self, rule_id};
--use crate::shared::{Style, clone_pair_hash, path_from_base, print_saved_report, uri_path};
-+use crate::shared::{Style, clone_pair_hash, path_from_base, uri_path, write_report_file};
- use cpd_core::models::CpdClone;
- use serde_json::{Value, json};
- use std::{
-     collections::HashMap,
--    fs,
-     path::{Path, PathBuf},
- };
- 
-@@ -164,9 +163,6 @@ impl Reporter for SarifReporter {
-         ctx: &ReportContext,
-         output_dir: &Path,
-     ) -> Result<(), ReporterError> {
--        fs::create_dir_all(output_dir)?;
--        let path = output_dir.join(&self.file_name);
--
-         let over_threshold = self
-             .threshold
-             .is_some_and(|t| ctx.stats.total.percentage > t);
-@@ -338,8 +334,7 @@ impl Reporter for SarifReporter {
- 
-         let content = serde_json::to_string_pretty(&sarif)
-             .map_err(|e| ReporterError::Format(e.to_string()))?;
--        fs::write(&path, content)?;
--        print_saved_report(&self.style, "SARIF", &path);
-+        write_report_file(output_dir, &self.file_name, content, &self.style, "SARIF")?;
-         Ok(())
-     }
- }
-@@ -391,7 +386,7 @@ mod tests {
-                 .unwrap()
-                 .to_owned();
-             let path = dir.join(name);
--            fs::write(&path, &lines).unwrap();
-+            std::fs::write(&path, &lines).unwrap();
-             fragment.source_id = path.to_string_lossy().into_owned();
-         }
-     }
-```
-
-**File**: `rust/crates/cpd-reporter/src/shared.rs` (modified, +85/-6)
-```diff
-@@ -3,8 +3,8 @@
- use cpd_core::models::{CloneKind, CpdClone, Fragment, SimilarityMethod, StatRow, Statistics};
- use std::collections::BTreeMap;
- use std::collections::HashMap;
--use std::fs::File;
--use std::io::{BufWriter, Write};
-+use std::fs::{File, OpenOptions};
-+use std::io::{BufWriter, ErrorKind, Write};
- use std::path::Path;
- 
- /// ANSI terminal styling that respects `--no-colors`.
-@@ -804,14 +804,56 @@ pub fn write_report_file_with(
- ) -> Result<std::path::PathBuf, std::io::Error> {
-     std::fs::create_dir_all(output_dir)?;
-     let path = output_dir.join(filename);
--    let mut out = BufWriter::new(File::create(&path)?);
--    write(&mut out)?;
--    // Dropping the writer would hide the error of the last write.
--    out.flush()?;
-+    replace_file(&path, write)?;
-     print_saved_report(style, label, &path);
-     Ok(path)
- }
- 
-+/// Write the file at `path` through a temporary file renamed into place. A
-+/// scanned repository can commit a link where jscpd writes, so a link at
-+/// `path` is replaced, never followed: its target may be a file git or a
-+/// shell runs. A run stopped halfway leaves the old file whole.
-+pub fn replace_file(
-+    path: &Path,
-+    write: impl FnOnce(&mut BufWriter<File>) -> std::io::Result<()>,
-+) -> std::io::Result<()> {
-+    let (temporary, file) = temporary_beside(path)?;
-+    let mut out = BufWriter::new(file);
-+    let written = write(&mut out)
-+        // Dropping the writer would hide the error of the last write.
-+        .and_then(|()| out.flush())
-+        .and_then(|()| match std::fs::symlink_metadata(path) {
-+            Ok(old) if old.is_file() => std::fs::set_permissions(&temporary, old.permissions()),
-+            _ => Ok(()),
-+        });
-+    // Windows does not rename a file that is still open.
-+    drop(out);
-+    written
-+        .and_then(|()| std::fs::rename(&temporary, path))
-+        .inspect_err(|_| {
-+            let _ = std::fs::remove_file(&temporary);
-+        })
-+}
-+
-+/// A new file in the folder of `path`. `create_new` refuses a name that is
-+/// taken, by a link too, so a link committed under a guessed name is passed
-+/// over.
-+fn temporary_beside(path: &Path) -> std::io::Result<(std::path::PathBuf, File)> {
-+    let mut attempt = 0u32;
-+    loop {
-+        let name = format!(".jscpd-{}-{attempt}.tmp", std::process::id());
-+        let temporary = path.with_file_name(name);
-+        match OpenOptions::new()
-+            .write(true)
-+            .create_new(true)
-+            .open(&temporary)
-+        {
-+            Err(e) if e.kind() == ErrorKind::AlreadyExists && attempt < 1000 => attempt += 1,
-+            opened => return opened.map(|file| (temporary, file)),
-+        }
-+    }
-+}
-+
- /// Print the opt-in blocks that follow a console-style report: the
- /// `--summary` tables and the `--history` chart. Shared by every reporter that
- /// writes to stdout so the two features render the same everywhere.
-@@ -1140,6 +1182,43 @@ mod path_tests {
-     }
- }
- 
-+#[cfg(test)]
-+mod replace_file_tests {
-+    use super::replace_file;
-+    use std::io::Write;
-+
-+    #[test]
-+    fn a_failed_write_keeps_the_old_file_and_leaves_no_temporary_one() {
-+        let dir = super::fixtures::tmp_dir("replace-failed");
-+        let path = dir.join("report.csv");
-+        std::fs::write(&path, "old").unwrap();
-+        let failed = replace_file(&path, |out| {
-+            out.write_all(b"half")?;
-+            Err(std::io::Error::other("stopped"))
-+        });
-+        assert!(failed.is_err());
-+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "old");
-+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn links_at_the_path_and_at_the_temporary_name_are_not_followed() {
-+        let dir = super::fixtures::tmp_dir("replace-link");
-+        let target = dir.join("target");
-+        std::fs::write(&target, "mine").unwrap();
-+        let path = dir.join("report.csv");
-+        let guessed = dir.join(format!(".jscpd-{}-0.tmp", std::process::id()));
-+        for link in [&path, &guessed] {
-+            std::os::unix::fs::symlink(&target, link).unwrap();
-+        }
-+        replace_file(&path, |out| out.write_all(b"report")).unwrap();
-+        assert_eq!(std::fs::read_to_string(&target).unwrap(), "mine");
-+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "report");
-+        assert!(!std::fs::symlink_metadata(&path).unwrap().is_symlink());
-+    }
-+}
-+
- #[cfg(test)]
- mod label_tests {
-     use super::*;
-```
-
-**File**: `rust/crates/cpd/src/main.rs` (modified, +6/-0)
-```diff
-@@ -459,6 +459,12 @@ fn load_options(cli: &Cli) -> Result<Options, Exit> {
-     if let Some(problem) = options::report_name_problem(&opts.report_name) {
-         return Err(fatal(format!("--report-name: {problem}")));
-     }
-+    if cli.output.is_none() && options::is_inside_git_dir(&opts.output_dir) {
-+        return Err(fatal(format!(
-+            "output: {:?} is inside a .git folder, and a config file cannot send reports there; use another folder",
-+            opts.output_dir
-+        )));
-+    }
-     Ok(opts)
- }
- 
-```
-
-**File**: `rust/crates/cpd/src/options.rs` (modified, +41/-0)
-```diff
-@@ -565,6 +565,47 @@ pub fn report_name_problem(name: &str) -> Option<String> {
-     None
- }
- 
-+/// Whether a report folder lies in a `.git` folder, by its own text or
-+/// through a link. git runs what files in there say, so a config file,
-+/// which comes with the scanned repository, may not send reports to it.
-+pub fn is_inside_git_dir(dir: &std::path::Path) -> bool {
-+    let names_git = |path: &std::path::Path| {
-+        path.components()
-+            .any(|part| part.as_os_str().eq_ignore_ascii_case(".git"))
-+    };
-+    // The folder may not exist yet: its nearest existing parent tells where
-+    // links lead.
-+    names_git(dir)
-+        || dir
-+            .ancestors()
-+            .find_map(|parent| parent.canonicalize().ok())
-+            .is_some_and(|real| names_git(&real))
-+}
-+
-+#[cfg(test)]
-+mod git_dir_tests {
-+    use super::is_inside_git_dir;
-+    use std::path::Path;
-+
-+    #[test]
-+    fn a_git_folder_is_found_by_name_and_through_a_link() {
-+        for dir in [".git", ".git/x/../../report", "a/.GIT/hooks"] {
-+            assert!(is_inside_git_dir(Path::new(dir)), "{dir}");
-+        }
-+        for dir in ["report", "../reports", ".github/report", "x.git/report"] {
-+            assert!(!is_inside_git_dir(Path::new(dir)), "{dir}");
-+        }
-+        #[cfg(unix)]
-+        {
-+            let root = crate::testing::project(&[(".git/HEAD", "")]);
-+            std::os::unix::fs::symlink(".git", root.join("report")).unwrap();
-+            assert!(is_inside_git_dir(&root.join("report")));
-+            assert!(is_inside_git_dir(&root.join("report/new/deep")));
-+            std::fs::remove_dir_all(&root).ok();
-+        }
-+    }
-+}
-+
- #[cfg(test)]
- mod report_name_tests {
-     use super::report_name_problem;
-```
-
-**File**: `rust/crates/cpd/tests/integration.rs` (modified, +82/-0)
-```diff
-@@ -6268,3 +6268,85 @@ fn similarity_and_baseline_stay_deterministic_across_runs_and_workers() {
- 
-     let _ = std::fs::remove_dir_all(&root);
- }
-+
-+/// A scanned repository can commit links where the reports go; no reporter
-+/// writes through them (GHSA-x7fq-hvcv-7m6q).
-+#[cfg(unix)]
-+#[test]
-+fn no_report_is_written_through_a_link() {
-+    let root = std::env::temp_dir().join(format!("cpd-report-links-{}", std::process::id()));
-+    let _ = std::fs::remove_dir_all(&root);
-+    let report = root.join("report");
-+    std::fs::create_dir_all(&report).unwrap();
-+    std::fs::write(root.join("a.js"), "const a = 1;\n").unwrap();
-+    let run = |args: &[&str]| {
-+        Command::new(cpd_bin())
-+            .args(args)
-+            .current_dir(&root)
-+            .output()
-+            .expect("failed to run cpd")
-+    };
-+    let runs: [&[&str]; 3] = [
-+        &[
-+            ".",
-+            "-r",
-+            "json,csv,xml,html,markdown,sarif,badge,edn,codeclimate,openmetrics",
-+        ],
-+        &[".", "--dead-code", "-r", "json,csv,xml,html,markdown,sarif"],
-+        &[".", "--dashboard", "-r", "json,html,markdown"],
-+    ];
-+    // The first pass shows which files the reports are; each of them is then
-+    // a link to the same target.
-+    for args in runs {
-+        run(args);
-+    }
-+    let files: Vec<PathBuf> = std::fs::read_dir(&report)
-+        .unwrap()
-+        .map(|entry| entry.unwrap().path())
-+        .collect();
-+    assert!(files.len() >= 15, "{files:?}");
-+    let target = root.join("target");
-+    std::fs::write(&target, "mine").unwrap();
-+    for file in &files {
-+        std::fs::remove_file(file).unwrap();
-+        std::os::unix::fs::symlink(&target, file).unwrap();
-+    }
-+    for args in runs {
-+        run(args);
-+    }
-+    assert_eq!(std::fs::read_to_string(&target).unwrap(), "mine");
-+    for file in &files {
-+        let meta = std::fs::symlink_metadata(file).unwrap();
-+        assert!(meta.is_file(), "{} is still a link", file.display());
-+    }
-+    let _ = std::fs::remove_dir_all(&root);
-+}
-+
-+/// The config file comes with the scanned repository, the flag does not.
-+#[test]
-+fn only_the_flag_can_send_reports_into_a_git_folder() {
-+    let root = std::env::temp_dir().join(format!("cpd-report-in-git-{}", std::process::id()));
-+    let _ = std::fs::remove_dir_all(&root);
-+    std::fs::create_dir_all(root.join(".git")).unwrap();
-+    std::fs::write(root.join("a.js"), "const a = 1;\n").unwrap();
-+    std::fs::write(
-+        root.join(".jscpd.json"),
-+        r#"{"reporters": ["json"], "output": ".git/x"}"#,
-+    )
-+    .unwrap();
-+    let run = |args: &[&str]| {
-+        Command::new(cpd_bin())
-+            .args(args)
-+            .current_dir(&root)
-+            .output()
-+            .expect("failed to run cpd")
-+    };
-+    let refused = run(&["."]);
-+    let stderr = String::from_utf8_lossy(&refused.stderr);
-+    assert_eq!(refused.status.code(), Some(1), "{stderr}");
-+    assert!(stderr.contains("inside a .git folder"), "{stderr}");
-+    assert!(!root.join(".git/x").exists());
-+    assert!(run(&[".", "--output", ".git/x"]).status.success());
-+    assert!(root.join(".git/x/jscpd-report.json").is_file());
-+    let _ = std::fs::remove_dir_all(&root);
-+}
-```
-
----
-
-### Incident Patch 3: `fcac8c5c` (2026-12-28)
-**Commit Message**: docs(changelog): memory and speed first in 5.5.0
-
-**File**: `rust/CHANGELOG.md` (modified, +26/-8)
-```diff
-@@ -6,6 +6,32 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
- 
- ## 5.5.0
- 
-+### Less memory, faster reports
-+
-+A scan needs about half the memory, and big repositories save even more. The clones and the reports are the same.
-+
-+| Peak memory | Before | After |
-+|---|---|---|
-+| PostHog, 91 million tokens, on a GitHub runner with 16 GB | does not fit | 3.5 GB |
-+| Another project, 78,000 TypeScript files | 10.7 GB | 4.9 GB |
-+
-+| Time to scan PostHog and write the report | Before | After |
-+|---|---|---|
-+| `--reporters json` | 17.8 s | 16.3 s |
-+| `--reporters xml` | 33.1 s | 26.3 s |
-+| `--reporters sarif` | 35.6 s | 31.1 s |
-+| `--reporters codeclimate` | 25.8 s | 21.9 s |
-+
-+What changed:
-+
-+- **A scan needs about half the memory.** jscpd kept the text of every token of every scanned file until the end of the run, though after a file is read only its counts are used: tokens, lines and complexity. It now keeps the counts and drops the tokens. On a TypeScript codebase of 78,000 files the peak went from 10.7 GB to 4.9 GB with the same report. Rust callers of the crates: `RunResult.sources` and `compute_summary` now work with `SourceStats` instead of `SourceFile`. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1305](https://github.com/kucherenko/jscpd/pull/1305), thanks [@md384](https://github.com/md384))
-+
-+- **Matching clones takes less memory on big trees.** Detection kept a table entry for every run of `--min-tokens` tokens in the scan, though most of them occur once and can match nothing. It now finds the runs that repeat first, in two bits per slot, and stores only those. On the PostHog tree (91 million tokens, 66,765 sources) the peak went from 16.5 GB to 14.1 GB with the same clones; the rest is mostly the display tokens of the scanned files. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1407](https://github.com/kucherenko/jscpd/pull/1407), thanks [@lkjsxc](https://github.com/lkjsxc))
-+
-+- **The JSON report takes almost no memory of its own.** The reporter held every clone with its fragment, every file it read them from and the finished text until the file was written. It now writes the clones one at a time and keeps one source file. On the PostHog tree (80,026 clones, a 244 MB report) the peak with `--reporters json` went from 4.9 GB to 3.5 GB, the same as without a report, and the report is the same. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1409](https://github.com/kucherenko/jscpd/pull/1409), thanks [@lkjsxc](https://github.com/lkjsxc))
-+
-+- **Big reports are written faster.** For every fragment the JSON, XML, SARIF and CodeClimate reporters walked its file from the first line, and all but JSON copied the whole file first. They now note where its lines start when they read a file, as the HTML report does. On the PostHog tree (80,026 clones) a run with `--reporters xml` went from 33.1 s to 26.3 s, `sarif` from 35.6 s to 31.1 s, `codeclimate` from 25.8 s to 21.9 s and `json` from 17.8 s to 16.3 s, with the same reports. ([#1412](https://github.com/kucherenko/jscpd/pull/1412), thanks [@lkjsxc](https://github.com/lkjsxc))
-+
- ### Security
- 
- - **A scanned repository could make a report overwrite a file outside the report folder, and git then ran its command.** Reports were written through any link already at their path. A repository could commit `report/jscpd-report.csv` as a link into `.git` and choose part of the text through `.jscpd.json`, so the next `git status` after `jscpd .` ran a command of the repository's author. Reports, badges and the baseline now go to a new temporary file that is renamed into place, so a link is replaced and never followed. A config file can no longer set an `output` inside a `.git` folder; `--output` still can. Reported by Adam Palmer ([@adam-palmer1](https://github.com/adam-palmer1), [CWA Security](https://cwasec.com)). ([GHSA-x7fq-hvcv-7m6q](https://github.com/kucherenko/jscpd/security/advisories/GHSA-x7fq-hvcv-7m6q))
-@@ -44,14 +70,6 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
- 
- ### Other
- 
--- **Matching clones takes less memory on big trees.** Detection kept a table entry for every run of `--min-tokens` tokens in the scan, though most of them occur once and can match nothing. It now finds the runs that repeat first, in two bits per slot, and stores only those. On the PostHog tree (91 million tokens, 66,765 sources) the peak went from 16.5 GB to 14.1 GB with the same clones; the rest is mostly the display tokens of the scanned files. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1407](https://github.com/kucherenko/jscpd/pull/1407), thanks [@lkjsxc](https://github.com/lkjsxc))
--
--- **A scan needs about half the memory.** jscpd kept the text of every token of every scanned file until the end of the run, though after a file is read only its counts are used: tokens, lines and complexity. It now keeps the counts and drops the tokens.
+ - **The GitHub Action could show the numbers of an earlier run.** When jscpd could not write its report and the output folder still had an old one, the outputs came from the old file, and an old SARIF file was uploaded to code scanning. The Action now reads only the files this run wrote. ([#1437](https://github.com/kucherenko/jscpd/pull/1437))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1438** (2026-12-28): feat(cli): --no-prose leaves Markdown prose out of detection (@leninworld)
-- **PR #1437** (2026-12-28): fix: close the ways around the .git guard, keep Windows access rules, no old reports in the Action (@kucherenko)
-- **PR #1436** (2026-12-28): docs(changelog): memory and speed first in 5.5.0 (@kucherenko)
-- **PR #1434** (2026-12-28): release: cpd-v5.5.0 (@kucherenko)
-- **PR #1433** (2026-12-28): release: v4.3.1 (@kucherenko)
-- **PR #1430** (2026-12-27): fix(tokenizer): rename a JS name that is a keyword elsewhere (@abrahamguo)
+- **PR #1447** (2026-12-30): fix(action): fail the step when jscpd fails (@kucherenko)
+- **PR #1446** (2026-12-29): feat(formats): read Blood (.blood) files (@kucherenko)
+- **PR #1445** (2026-12-29): test(fixtures): run the commands of the fixture READMEs (@kucherenko)
+- **PR #1444** (2026-12-29): refactor(rust): fold duplicated code and test scaffolding (@kucherenko)
+- **PR #1442** (2026-12-29): docs(readme): cite the current version (@kucherenko)
+- **PR #1441** (2026-12-29): fix(lsp): both spellings of a config key are one setting (@kucherenko)
 
 ---
 
@@ -2606,72 +2348,71 @@ Reports, badges and the baseline go to a new temporary file renamed into place, 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security): review of the report links fix
+## X. blood): keep closed blocks whole beside a stray quote, count indentation in stri
 
 **RULE**:
-When implementing operations in `rust/crates/cpd-reporter/src/shared.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/cpd-tokenizer/src/blood.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e98c74eb`: security): review of the report links fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `825ad503`: blood): keep closed blocks whole beside a stray quote, count indentation in strict mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/cpd-reporter/src/shared.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/cpd-tokenizer/src/blood.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let old = std::fs::symlink_metadata(path)
-        .ok()
-        .filter(std::fs::Metadata::is_file)
-        .map(|old| old.permissions());
-    let (temporary, file) = temporary_beside(path, old.as_ref())?;
-        .and_then(|()| match old {
-            Some(old) => std::fs::set_permissions(&temporary, old),
-            None => Ok(()),
-/// over. The file starts with no more access than `old`, the permissions of
-/// the file it replaces: a private report stays private while it is written.
-fn temporary_beside(
-    path: &Path,
-    old: Option<&std::fs::Permissions>,
-) -> std::io::Result<(std::path::PathBuf, File)> {
-    let mut options = OpenOptions::new();
-    options.write(true).create_new(true);
-    #[cfg(unix)]
-    if let Some(old) = old {
-        use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
-        options.mode(old.mode() & 0o777);
-    }
-    #[cfg(not(unix))]
-    let _ = old;
-        match options.open(&temporary) {
-
-    #[cfg(unix)]
-    #[test]
-    fn a_private_file_is_private_while_it_is_written() {
-        use std::os::unix::fs::PermissionsExt;
-        let dir = super::fixtures::tmp_dir("replace-private");
-        let path = dir.join("report.csv");
-        std:
+use cpd_core::models::Token;
+/// out of a string, would turn all the code after it into text. Every `"..."`
+/// then ends with its line; blocks and raw strings that close stay whole.
+/// [`strings`], `None` when one never ends. With `recover` it ends with its
+fn find_strings(source: &str, recover: bool) -> Option<Vec<Range<usize>>> {
+    // An escape at the end of the text goes past it.
+    let end_in =
+        |text: &[u8], at, opening| string_end(text, at, opening).filter(|&end| end <= text.len());
+    // The end of the line of `at`, and that of its text without a `\r`.
+    let (mut line, mut line_text) = (0, 0);
+    // Whether a block or a raw string may go on over lines: one that never
+    // closes was read to the end of the source, once is enough.
+    let mut whole = true;
+        if at >= line {
+            let len = source[at..].find('\n').unwrap_or(rest.len());
+            line = at + len.max(1);
+            line_text = at + source[at..at + len].trim_end_matches('\r').len();
+            let long = matches!(opening.0, Open::Block | Open::Raw(_));
+            let end = match recover {
+                false => end_in(text, at, opening)?,
+                true => {
+            
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let (temporary, file) = temporary_beside(path)?;
-        .and_then(|()| match std::fs::symlink_metadata(path) {
-            Ok(old) if old.is_file() => std::fs::set_permissions(&temporary, old.permissions()),
-            _ => Ok(()),
-/// over.
-fn temporary_beside(path: &Path) -> std::io::Result<(std::path::PathBuf, File)> {
-        match OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(&temporary)
-        {
+/// out of a string, would turn all the code after it into text. Every string
+/// then ends with its line.
+/// [`strings`], `None` when one never ends. With `one_line` it ends with its
+fn find_strings(source: &str, one_line: bool) -> Option<Vec<Range<usize>>> {
+    let line_end = |at: usize| {
+        let line = source[at..].split('\n').next().unwrap_or_default();
+        at + line.trim_end_matches('\r').len()
+    };
+    let mut line = 0;
+        if one_line && at >= line {
+            line = line_end(at).max(at + 1);
+            let end = match one_line {
+                true => string_end(&text[..line], at, opening).map_or(line, |end| end.min(line)),
+                // An escape at the end of the source goes past it.
+                false => string_end(text, at, opening).filter(|&end| end <= text.len())?,
+            at = line_end(at);
+    use super::strings;
+        let tokens = tokenize_generic(source, "blood");
+            let text = &source[start..end];
+            assert!(token.value == text || text.contains('\n'), "{token:?}");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e98c74eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `825ad503` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

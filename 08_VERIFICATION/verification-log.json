@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-S0DE",
-    "timestamp": "2026-12-29T03:12:44.258Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "7d01d20a48570fa9ecfce3649a7acd3e1fa08d421b01d927641ea2e2422369b7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-9SCW",
-    "timestamp": "2026-12-29T03:26:33.680Z",
-    "repository": "joreilly/Confetti",
-    "learningId": "learn-github-joreilly-confetti",
-    "contentHash": "7975049ef3a964a7dcdd63a9c8e72f192026466fb4e5be52baad3c1029c7e8bc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-9UKE",
-    "timestamp": "2026-12-29T03:26:36.542Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "7295d98c8ee0631567e0ec46099ca6214a8366df92c85392f8c85527fc424428",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-024S",
     "timestamp": "2026-12-29T03:46:59.404Z",
     "repository": "mufeedvh/code2prompt",
@@ -7490,6 +7445,51 @@
     "repository": "alibaba/zvec",
     "learningId": "learn-github-alibaba-zvec",
     "contentHash": "d97dbad7261ad09c57b1fe01d3cea8f0d809b0d167b4699af4cca4108db06dcf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-04Z5",
+    "timestamp": "2026-12-31T06:10:21.617Z",
+    "repository": "audio-cpp/audio.cpp-gguf",
+    "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
+    "contentHash": "57ead09ec6f3d0bc71676cc9bf1aae9aac62b8726d544b96f23d5684e3e6c872",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-06ZY",
+    "timestamp": "2026-12-31T06:10:24.238Z",
+    "repository": "kucherenko/jscpd",
+    "learningId": "learn-github-kucherenko-jscpd",
+    "contentHash": "9e3bdf3e2f346f22ab8018a27d128e361ace99db0e6211ec3c347fde91d88809",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-0G3I",
+    "timestamp": "2026-12-31T06:10:36.030Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "a76af871e3afef465d41ab3643d3742e63a25b98c1f628bb80f3f6e3f811734f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

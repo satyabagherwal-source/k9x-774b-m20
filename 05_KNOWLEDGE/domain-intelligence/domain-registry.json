@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T05:53:44.662Z",
+  "last_updated": "2026-12-31T06:10:50.718Z",
   "total_records": 5074,
   "domains": {
     "A": {
@@ -12536,8 +12536,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "df4c1e35d2b1a51c7a44f4f7ea3bf2911a81399aaf6e1b9d9ed3e0cc9298cd20",
-      "created_at": "2026-12-29T05:57:20.499Z"
+      "content_hash": "4880a21db00c474cb4d482564614410afafd04e19cb13d960cad41d34fd9da88",
+      "created_at": "2026-12-31T06:10:25.484Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -12554,8 +12554,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "1a20f77a6f88b47cd07a3e30d02ccec16efb5e344219b5df57fec9879c6ed11d",
-      "created_at": "2026-12-29T05:57:42.505Z"
+      "content_hash": "413a847aaf5bf80ed1e8f5252b98c93c62b2514ce38851f9b70b22b8cc9dda2a",
+      "created_at": "2026-12-31T06:10:43.436Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -13535,8 +13535,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "5e34a2057d6dce65431cbbe36c7a86f295a23d86f332799c1292a881d4f9adc4",
-      "created_at": "2026-12-29T18:48:37.186Z"
+      "content_hash": "7b2749e4e8d2a956c861259349c3b6b9c9b017d9f6dd342e3cf79ada3a96fa0f",
+      "created_at": "2026-12-31T06:10:37.118Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -31616,8 +31616,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "6c7963e8842f8decc4fc06600ab0f1aeb67a053fbf4d0093bb40e1fe36021077",
-      "created_at": "2026-12-26T15:36:53.577Z"
+      "content_hash": "405c1f59efd03c5851b6e81f74ab48a66ffbbb09ff9ad15ee11c3fce077b8ade",
+      "created_at": "2026-12-31T06:10:50.718Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
@@ -32042,8 +32042,8 @@
       "title": "Research & Knowledge Intelligence: audio-cpp/audio.cpp-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-audio-cpp-audio-cpp-gguf-research-knowledge-intelligence-audio-cpp-audio-cpp-.md",
       "repository": "audio-cpp/audio.cpp-gguf",
-      "content_hash": "8d71cf7280d60412abb88c7873f1557e494514f603cd18c4413e390f9fce2b54",
-      "created_at": "2026-12-23T01:19:13.020Z"
+      "content_hash": "2d06423abe6451c86445a47299a8361efbeb62ea6d800d84622366277c52f463",
+      "created_at": "2026-12-31T06:10:22.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-audio-cpp-audio-cpp-gguf-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-audio-cpp-audio-cpp-gguf-learnings-core-invar",
@@ -32051,8 +32051,8 @@
       "title": "Research & Knowledge Intelligence: hf-audio-cpp-audio.cpp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-audio-cpp-audio-cpp-gguf-learnings-research-knowledge-intelligence-hf-audio-c.md",
       "repository": "hf-audio-cpp-audio.cpp-gguf-learnings",
-      "content_hash": "36b144d3979ba384d34a2e5eadd35e0a72aea0e017676e58a4b9f897c23e0f70",
-      "created_at": "2026-12-23T01:19:31.956Z"
+      "content_hash": "536e7965173f2052cf9d6fc92ad56ea94e9aa27705565a19a076d2fc02119563",
+      "created_at": "2026-12-31T06:10:45.006Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-dev-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-dev-core-invariants",

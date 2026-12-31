@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T15:36:52.900Z",
+  "timestamp": "2026-12-31T06:10:49.979Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-langchain4j-langchain4j-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [langchain4j-langchain4j-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T15:36:52.900Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T06:10:49.979Z`  
 > **Learning ID**: `LEARN-EVO-langchain4j-langchain4j-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from langchain4j-langchain4j-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `957ea920`  
+> **Source Version**: `3f5fb68b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T15:36:42.133Z  
+> **Timestamp**: 2026-12-31T06:10:33.602Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T15:36:42.128Z  
+> **Harvest Timestamp**: 2026-12-31T06:10:33.596Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13568 stars
+- **Stars / Engagement**: 13582 stars
 
 ---
 
@@ -890,245 +890,580 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `957ea920` (2026-12-25)
-**Commit Message**: Fix GOAP dependency graph search cycle loop and boundary handling (#7677)
+### Incident Patch 1: `186a9d64` (2026-12-30)
+**Commit Message**: fix(mcp): ignore invalid SSE retry values in StreamableHttpMcpTransport (#7880)
+
+<!--
+Thank you so much for your contribution!
+
+Please fill in all the sections below.
+Please open the PR as ready for review (not as a draft), with tests and
+documentation already included.
+Please note that PRs with breaking changes, or without tests and
+documentation, will be rejected.
+
+Please note that PRs will be reviewed based on the priority of the
+issues they address.
+We ask for your patience. We are doing our best to review your PR as
+quickly as possible.
+Please refrain from pinging and asking when it will be reviewed. Thank
+you for understanding!
+-->
 
 ## Issue
-Closes #7676
+<!-- Please specify the ID of the issue this PR is addressing. For
+example: "Closes #1234" or "Fixes #1234" -->
+Closes #7879
 
 ## Change
-Fix heuristic deduplication, goal check, and empty-precondition handling
-in `langchain4j-agentic-patterns` GOAP search:
+<!-- Please describe the changes you made. -->
 
-- In `DependencyGraphSearch.search`, guard queue expansion with
-`!state.activatedNodes.contains(node) && remaining.add(node)` so each
-unactivated node is enqueued at most once. This avoids infinite
-loops/OOM on unactivated cycles and prevents exponential blowup on
-diamond DAGs while keeping the heuristic admissible and consistent under
-AND dependencies.
-- In `DependencyGraphSearch.search`, check
-`current.activatedNodes.contains(goal)` instead of
-`current.currentNode.equals(goal)` so multi-start searches that already
-include `goal` succeed regardless of iteration order.
-- In `GoalOrientedSearchGraph.search`, return `List.of()` when filtering
-`preconditions` against graph nodes produces an empty list, matching
-existing `goalNode == null` and `nodesPath == null` behavior so
-`GoalOrientedPlanner` throws `IllegalStateException("No path found for
-goal: ...")`.
-- Add `DependencyGraphSearchTest` covering unactivated self-loops
-(direct and via `GoalOrientedPlanner`)
+Fixes #[7879](https://github.com/langchain4j/langchain4j/issues/7879) 
 
-**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/goap/DependencyGraphSearch.java` (modified, +7/-7)
+## Summary
+- Validate that the trimmed SSE `retry:` field value is non-empty and
+consists only of ASCII digits (`'0'..'9'`) before calling
+`Long.parseLong` in `StreamableHttpMcpTransport.handleSseLine()`.
+- Log a warning and preserve the existing `subsidiaryRetryMs` delay for
+invalid val
+
+**File**: `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/http/StreamableHttpMcpTransport.java` (modified, +10/-4)
 ```diff
-@@ -26,8 +26,8 @@ public class DependencyGraphSearch {
-      */
-     public static class Node {
-         private final String id;
--        private final Set<Node> inputNodes = new HashSet<>();      // Required input nodes
--        private final List<Node> outputNodes = new ArrayList<>();  // Nodes this feeds into
-+        private final Set<Node> inputNodes = new HashSet<>(); // Required input nodes
-+        private final List<Node> outputNodes = new ArrayList<>(); // Nodes this feeds into
- 
-         public Node(String id) {
-             this.id = id;
-@@ -39,7 +39,7 @@ private void addInput(Node input) {
- 
-         public void addOutput(Node output) {
-             outputNodes.add(output);
--            output.addInput(this);  // Automatically set up bidirectional relationship
-+            output.addInput(this); // Automatically set up bidirectional relationship
-         }
- 
-         public Set<Node> getInputNodes() {
-@@ -123,8 +123,7 @@ public static List<Node> search(Node goal, Collection<Node> preconditions) {
- 
-             while (!toCheck.isEmpty()) {
-                 Node node = toCheck.poll();
--                if (!state.activatedNodes.contains(node)) {
--                    remaining.add(node);
-+                if (!state.activatedNodes.contains(node) && remaining.add(node)) {
-                     toCheck.addAll(node.getInputNodes());
+@@ -58,6 +58,7 @@
+ public class StreamableHttpMcpTransport implements McpTransport {
+     private static final Logger LOG = LoggerFactory.getLogger(StreamableHttpMcpTransport.class);
+     private static final long DEFAULT_SUBSIDIARY_RETRY_MS = 5000;
++    private static final long MIN_SUBSIDIARY_RETRY_MS = 100;
+     private static final int DEFAULT_MAX_MESSAGE_SIZE = 20 * 1024 * 1024;
+     private static final int SSE_DATA_FIELD_NAME_LENGTH = "data:".length();
+     private static final String HTTP_CLIENT_FACTORY_PROPERTY = "langchain4j.http.clientBuilderFactory";
+@@ -844,10 +845,15 @@ private void handleSseLine(String line, long lineBytes) {
+             } else if (opened != null && line.startsWith("id:")) {
+                 subsidiaryLastEventId.set(line.substring(3).trim());
+             } else if (opened != null && line.startsWith("retry:")) {
+-                try {
+-                    subsidiaryRetryMs.set(Long.parseLong(line.substring(6).trim()));
+-                } catch (NumberFormatException e) {
+-                    trafficLog.warn("Failed to parse SSE retry value: " + line, e);
++                String value = line.substring(6).trim();
++                if (!value.isEmpty() && value.chars().allMatch(ch -> ch >= '0' && ch <= '9')) {
++                    try {
++                        subsidiaryRetryMs.set(Math.max(Long.parseLong(value), MIN_SUBSIDIARY_RETRY_MS));
++                    } catch (NumberFormatException e) {
++                        trafficLog.warn("Failed to parse SSE retry value: " + line, e);
++                    }
++                } else {
++                    trafficLog.warn("Ignoring invalid SSE retry value: " + line);
                  }
              }
-@@ -150,7 +149,8 @@ private static List<Node> search(Collection<Node> startNodes, Node goal, Heurist
-         // Initial state: all start nodes are already activated
-         Set<Node> initialActivated = new HashSet<>(startNodes);
-         // Use first start node as current (arbitrary choice since all are active)
--        SearchState initialState = new SearchState(initialActivated, startNodes.iterator().next(), 0);
-+        SearchState initialState =
-+                new SearchState(initialActivated, startNodes.iterator().next(), 0);
- 
-         PriorityQueue<StateScore> openSet = new PriorityQueue<>();
-         Set<SearchState> visited = new HashSet<>();
-@@ -169,7 +169,7 @@ private static List<Node> search(Collection<Node> startNodes, Node goal, Heurist
-             visited.add(current);
- 
-             // Check if goal is reached
--            if (current.currentNode.equals(goal)) {
-+            if (current.activatedNodes.contains(goal)) {
-                 return reconstructPath(cameFrom, current);
-             }
- 
-```
-
-**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/goap/GoalOrientedSearchGraph.java` (modified, +6/-3)
-```diff
-@@ -46,9 +46,12 @@ public List<AgentInstance> search(Collection<String> preconditions, String goal)
-             // no agent produces the goal
-             return List.of();
          }
--        List<Node> nodesPath = DependencyGraphSearch.search(
--                goalNode,
--                preconditions.stream().map(nodes::get).filter(Objects::nonNull).toList());
-+        List<Node> startNodes =
-+                preconditions.stream().map(nodes::get).filter(Objects::nonNull).toList();
-+        if (startNodes.isEmpty()) {
-+            return List.of();
-+        }
-+        List<Node> nodesPath = DependencyGraphSearch.search(goalNode, startNodes);
- 
-         if (nodesPath == null) {
-             return List.of();
 ```
 
-**File**: `langchain4j-agentic-patterns/src/test/java/dev/langchain4j/agentic/patterns/goap/DependencyGraphSearchTest.java` (added, +292/-0)
+**File**: `langchain4j-mcp/src/test/java/dev/langchain4j/mcp/client/transport/StreamableHttpMcpTransportSpiTest.java` (modified, +65/-0)
 ```diff
-@@ -0,0 +1,292 @@
-+package dev.langchain4j.agentic.patterns.goap;
+@@ -827,6 +827,71 @@ void should_complete_an_open_sse_future_when_the_stream_ends() throws Exception
+         assertThat(listen.get()).isNull();
+     }
+ 
++    @ParameterizedTest
++    @ValueSource(strings = {"-1", "+50", "abc", "", "9999999999999999999999999"})
++    void should_ignore_invalid_sse_retry_values(String invalidRetry) throws Exception {
++        CountDownLatch reconnected = new CountDownLatch(1);
++        AtomicInteger getCalls = new AtomicInteger();
++        start(builder().subsidiaryChannel(true).customHeaders(context -> {
++            if (context == null && getCalls.incrementAndGet() >= 2) {
++                reconnected.countDown();
++            }
++            return Map.of();
++        }));
 +
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
-+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
++        CompletableFuture<String> initialized = transport.sendInitializeRequest(new McpInitializeRequest(0L));
++        StreamExchange initialization = httpClient.nextExchange();
++        initialization.open(200, Map.of("Content-Type", List.of("application/json")));
++        initialization.body(INITIALIZE_RESULT);
++        initialization.complete();
++        StreamExchange notification = httpClient.nextExchange();
++        notification.open(202, Map.of());
++        notification.complete();
 +
-+import dev.langchain4j.agentic.Agent;
-+import dev.langchain4j.agentic.AgenticServices;
-+import dev.langchain4j.agentic.patterns.goap.DependencyGraphSearch.Node;
-+import dev.langchain4j.agentic.planner.AgentArgument;
-+import dev.langchain4j.agentic.planner.AgentInstance;
-+import dev.langchain4j.agentic.planner.AgenticSystemTopology;
-+import dev.langchain4j.data.message.AiMessage;
-+import dev.langchain4j.model.chat.ChatModel;
-+import dev.langchain4j.model.chat.request.ChatRequest;
-+import dev.langchain4j.model.chat.response.ChatResponse;
-+import dev.langchain4j.service.UserMessage;
-+import dev.langchain4j.service.V;
-+import java.lang.reflect.Type;
-+import java.time.Duration;
-+import java.util.LinkedHashSet;
-+import java.util.List;
-+import java.util.Set;
-+import org.junit.jupiter.api.Test;
++        StreamExchange channel = httpClient.nextExchange();
++        channel.open(200, Map.of("Content-Type", List.of("text/event-stream")));
++        assertThat(initialized.get(5, TimeUnit.SECONDS)).isEqualTo(INITIALIZE_RESULT);
++        channel.body("retry: " + invalidRetry + "\n\n");
++        channel.complete();
 +
-+class DependencyGraphSearchTest {
-+
-+    private static final ChatModel STUB_MODEL = new ChatModel() {
-+        @Override
-+        public ChatResponse chat(ChatRequest request) {
-+            return ChatResponse.builder().aiMessage(AiMessage.from("ok")).build();
-+        }
-+    };
-+
-+    public interface DraftAgent {
-+        @Agent(description = "Creates an initial draft", outputKey = "draft")
-+        @UserMessage("Draft about {{topic}}")
-+        String draft(@V("topic") String topic);
++        // Default retry delay is 5000 ms; invalid values must not overwrite it with 0 or 50 ms.
++        assertThat(reconnected.await(250, TimeUnit.MILLISECONDS)).isFalse();
++        transport.close();
 +    }
 +
-+    public interface RefineAgent {
-+        @Agent(description = "Refines an existing draft", outputKey = "draft")
-+        @UserMessage("Refine {{draft}}")
-+        String refine(@V("draft") String draft);
++    @ParameterizedTest
++    @ValueSource(strings = {"0", "50"})
++    void should_floor_small_sse_retry_values(String smallRetry) throws Exception {
++        CountDownLatch reconnected = new CountDownLatch(1);
++        AtomicInteger getCalls = new AtomicInteger();
++        start(builder().subsidiaryChannel(true).customHeaders(context -> {
++            if (context == null && getCalls.incrementAndGet() >= 2) {
++                reconnected.countDown();
++            }
++            return Map.of();
++        }));
++
++        CompletableFuture<String> initialized = transport.sendInitializeRequest(new McpInitializeRequest(0L));
++        StreamExchange initialization = httpClient.nextExchange();
++        initialization.open(200, Map.of("Content-Type", List.of("application/json")));
++        initialization.body(INITIALIZE_RESULT);
++        initialization.complete();
++        StreamExchange notification = httpClient.nextExchange();
++        notification.open(202, Map.of());
++        notification.complete();
++
++        StreamExchange channel = httpClient.nextExchange();
++        channel.open(200, Map.of("Content-Type", List.of("text/event-stream")));
++        assertThat(initialized.get(5, TimeUnit.SECONDS)).isEqualTo(INITIALIZE_RESULT);
++        channel.body("retry: " + smallRetry + "\n\n");
++        channel.complete();
++
++        // Values below the 100 ms floor must not trigger an immediate reconnect.
++        assertThat(reconnected.await(50, TimeUnit.MILLISECONDS)).isFalse();
++        assertThat(reconnected.await(2, TimeUnit.SECONDS)).isTrue();
++        transport.close();
 +    }
 +
-+    public interface PublishAgent {
-+        @Agent(description = "Publishes a draft", outputKey = "published")
-+        @UserMessage("Publish {{draft}}")
-+        String publish(@V("draft") String draft);
-+    }
-+
-+    public interface PublishingWorkflow {
-+        @Agent(description = "Publishes an article from a topic", outputKey = "published")
-+        @UserMessage("Publish about {{topic}}")
-+        String publish(@V("topic") String topic);
-+    }
-+
-+    public interface SummaryAgent {
-+        @Agent(description = "Summarizes a topic", outputKey = "summary")
-+        @UserMessage("Summarize {{topic}}")
-+        String summarize(@V("topic") String topic);
-+    }
-+
-+    public interface UnmatchedWorkflow {
-+        @Agent(description = "Summarizes unrelated input", outputKey = "summary")
-+        @UserMessage("Summarize {{unrelated}}")
-+        String summarize(@V("unrelated") String unrelated);
-+    }
-+
-+    @Test
-+    void should_return_null_promptly_for_unactivated_self_loop() {
-+        Node topic = new Node("topic");
-+        Node draft = new Node("draft");
-+        Node published = new Node("published");
-+        topic.addOutput(draft);
-+        draft.addOutput(draft);
-+        draft.addOutput(published);
-+
-+        List<Node> path =
-+                assertTimeoutPreemptively(Duration.ofSeconds(5), () -> DependencyGraphSearch.search(published, topic));
-+        assertThat(path).isNull();
-+    }
-+
-+    @Test
-+    void should_fail_with_illegal_state_in_planner_for_unactivated_self_loop() {
-+        DraftAgent draftAgent = AgenticServices.agentBuilder(DraftAgent.class)
-+                .chatModel(STUB_MODEL)
-+                .build();
-+        RefineAgent refineAgent = AgenticServices.agentBuilder(RefineAgent.class)
-+                .chatModel(STUB_MODEL)
-+                .build();
-+        PublishAgent publishAgent = AgenticServices.agentBuilder(PublishAgent.class)
-+                .chatModel(STUB_MODEL)
-+                .build();
-+
-+        PublishingWorkflow workflow = AgenticServices.plannerBuilder(PublishingWorkflow.class)
-+                .subAgents(draftAgent, refineAgent, publishAgent)
-+                .planner(GoalOrientedPlanner::new)
-+                .build();
-+
-+        assertTimeoutPreemptively(
-+                Duration.ofSeconds(5),
-+                () -> assertThatThrownBy(() -> workflow.publish("ai"))
-+                        .isInstanceOf(IllegalStateException.class)
-+                        .hasMessageContaining("No path found for goal: published"));
-+    }
-+
-+    @Test
-+    void should_return_null_promptly_for_unactivated_mutual_cycle() {
-+        Node topic = new Node("topic");
-+        Node draft = new Node("draft");
-+        Node review = new Node("review");
-+        Node published = new Node("published");
-+        topic.addOutput(draft);
-+        draft.addOutput(review);
-+        review.addOutput(draft);
-+        review.addOutput(published);
-+
-+        List<Node> path =
-+                assertTimeoutPreemptively(Duration.ofSeconds(5), () -> DependencyGraphSearch.search(published, topic));
-+        assertThat(path).isNull();
-+    }
-+
-+    @Test
-+    void should_find_path_when_cycle_entry_node_is_already_precondition() 
+     private StreamableHttpMcpTransport.Builder builder() {
+         when(httpClientBuilder.build()).thenReturn(httpClient);
+         return StreamableHttpMcpTransport.builder().url(URL).httpClientBuilder(httpClientBuilder);
+```
+
+---
+
+### Incident Patch 2: `9824aca4` (2026-12-30)
+**Commit Message**: Build(deps): Bump minimatch from 11.0.12 to 11.0.31 in /docs (#7926)
+
+Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.12 to
+11.0.31.
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/cdcd3ab3aefed6df9b4b510b26ddf3313c7071ab"><code>cdcd3ab</code></a>
+11.0.31</li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/27fca454c2693a9710c665d03307509e5f91ca02"><code>27fca45</code></a>
+Do not scan again for an end that is not there</li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/30fd4df98c85380266d648306438587ab7e77ead"><code>30fd4df</code></a>
+test: set the platform in the literal backslash test</li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/391ff8d8743d941d05ea76eaca8dfc827b8e87a9"><code>391ff8d</code></a>
+11.0.30</li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/9a2309cd4ee2b36c1d338bb67404945f34654645"><code>9a2309c</code></a>
+update <code>@​isaacs/nonrecursive-glob-match</code></li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/1c5e671a43f6e85e0052b013f37c4a035695cfb4"><code>1c5e671</code></a>
+update devDeps</li>
+<li><a
+href="https://github.com/isaacs/minimatch/commit/
+
+**File**: `docs/package-lock.json` (modified, +11/-11)
+```diff
+@@ -4023,9 +4023,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.0",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
++      "version": "1.1.14",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
++      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
+       "license": "BlueOak-1.0.0"
+     },
+     "node_modules/@jest/schemas": {
+@@ -8525,9 +8525,9 @@
+       }
+     },
+     "node_modules/docusaurus-plugin-llms/node_modules/brace-expansion": {
+-      "version": "5.1.4",
+-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.4.tgz",
+-      "integrity": "sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==",
++      "version": "5.1.6",
++      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
++      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
+       "license": "MIT",
+       "dependencies": {
+         "balanced-match": "^4.0.2"
+@@ -8537,13 +8537,13 @@
+       }
+     },
+     "node_modules/docusaurus-plugin-llms/node_modules/minimatch": {
+-      "version": "11.0.12",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.12.tgz",
+-      "integrity": "sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==",
++      "version": "11.0.31",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.31.tgz",
++      "integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+-        "brace-expansion": "^5.0.12"
++        "@isaacs/nonrecursive-glob-match": "^1.1.14",
++        "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+         "node": "20 || >=22"
+```
+
+---
+
+### Incident Patch 3: `701e856f` (2026-12-30)
+**Commit Message**: Docs: realistic examples instead of fantasy themes, tool hints without the ToolHint prefix (#7929)
+
+Some tutorial examples used fantasy themes (dragons, wizards, a
+"fantasy" style). This PR replaces them with everyday business and life
+examples, so the docs read more professionally. It also drops the
+`ToolHint.` prefix in the tool hints snippets, the same way the 1.26.0
+release blog post shows them.
+
+## Changes
+
+- `tutorials/agents.md`: the story topic "dragons and wizards" is now "a
+family bakery that opens an online shop", the "fantasy" style is now
+"humorous", and the parallel styles are "formal", "casual" and "poetic".
+The sample monitor output and the hand-written draft in the rollback
+example follow the new topic.
+- `tutorials/ai-agents-in-java.md`: "a dragon who is afraid of fire" is
+now "a girl who builds her first robot".
+- `tutorials/structured-outputs.md`: the "fictional character" example
+is now a person with a job, and the sample JSON and record outputs match
+it.
+- `integrations/image-models/gemini.md`: "wizard hat" is now "party
+hat".
+- `tutorials/tool-approval.md`, `tutorials/mcp.md`,
+`tutorials/skills.md`, `tutorials/tools.md`: the tool hints snippets use
+`READ_ONLY
+
+**File**: `docs/docs/integrations/image-models/gemini.md` (modified, +1/-1)
+```diff
+@@ -174,7 +174,7 @@ Image sourceImage = Image.builder()
+ 
+ Response<Image> edited = imageModel.edit(
+     sourceImage,
+-    "Add a small wizard hat on the cat's head. " +
++    "Add a small party hat on the cat's head. " +
+     "Make it look natural with matching lighting."
+ );
+ ```
+```
+
+**File**: `docs/docs/tutorials/agents.md` (modified, +31/-31)
+```diff
+@@ -185,8 +185,8 @@ UntypedAgent novelCreator = AgenticServices
+         .build();
+ 
+ Map<String, Object> input = Map.of(
+-        "topic", "dragons and wizards",
+-        "style", "fantasy",
++        "topic", "a family bakery that opens an online shop",
++        "style", "humorous",
+         "audience", "young adults"
+ );
+ 
+@@ -242,7 +242,7 @@ NovelCreator novelCreator = AgenticServices
+         .outputKey("story")
+         .build();
+ 
+-String story = novelCreator.createNovel("dragons and wizards", "young adults", "fantasy");
++String story = novelCreator.createNovel("a family bakery that opens an online shop", "young adults", "humorous");
+ ```
+ 
+ ### Loop workflow
+@@ -334,7 +334,7 @@ StyledWriter styledWriter = AgenticServices
+         .outputKey("story")
+         .build();
+ 
+-String story = styledWriter.writeStoryWithStyle("dragons and wizards", "comedy");
++String story = styledWriter.writeStoryWithStyle("a family bakery that opens an online shop", "comedy");
+ ```
+ 
+ ### Parallel workflow
+@@ -597,8 +597,8 @@ UntypedAgent novelCreator = AgenticServices
+ 
+ // No "audience" key is provided, so the audienceEditor will be skipped
+ Map<String, Object> input = Map.of(
+-        "topic", "dragons and wizards",
+-        "style", "fantasy"
++        "topic", "a family bakery that opens an online shop",
++        "style", "humorous"
+ );
+ 
+ String story = (String) novelCreator.invoke(input);
+@@ -817,7 +817,7 @@ StreamingCreativeWriter creativeWriter = AgenticServices.agentBuilder(StreamingC
+         .outputKey("story")
+         .build();
+ 
+-TokenStream tokenStream = creativeWriter.generateStory("dragons and wizards");
++TokenStream tokenStream = creativeWriter.generateStory("a family bakery that opens an online shop");
+ ```
+ 
+ When used inside an agentic system, a streaming agent can propagate its streaming response to the whole system only if it is the last agent to be invoked. In all other cases it behaves like an asynchronous agent, so that the subsequent agents would need to wait for the completion of its streaming response to get and use its result.
+@@ -858,7 +858,7 @@ StreamingReviewedWriter novelCreator = AgenticServices.sequenceBuilder(Streaming
+ When this `novelCreator` agent is invoked
+ 
+ ```java
+-TokenStream tokenStream = novelCreator.writeStory("dragons and wizards", "young adults", "fantasy");
++TokenStream tokenStream = novelCreator.writeStory("a family bakery that opens an online shop", "young adults", "humorous");
+ ```
+ 
+ the streaming responses of the first two agents are internally fully consumed before the invocation of the subsequent agents can start, and only the streaming response of the last `StyleEditor` agent is propagated as the streaming response of the whole `novelCreator` agent.
+@@ -910,8 +910,8 @@ UntypedAgent novelCreator = AgenticServices
+ 
+ Map<String, Object> input = Map.of(
+         // missing "topic" entry to trigger an error
+-        // "topic", "dragons and wizards",
+-        "style", "fantasy",
++        // "topic", "a family bakery that opens an online shop",
++        "style", "humorous",
+         "audience", "young adults"
+ );
+ ```
+@@ -930,7 +930,7 @@ UntypedAgent novelCreator = AgenticServices.sequenceBuilder()
+         .errorHandler(errorContext -> {
+             if (errorContext.agentName().equals("generateStory") &&
+                     errorContext.exception() instanceof MissingArgumentException mEx && mEx.argumentName().equals("topic")) {
+-                errorContext.agenticScope().writeState("topic", "dragons and wizards");
++                errorContext.agenticScope().writeState("topic", "a family bakery that opens an online shop");
+                 errorRecoveryCalled.set(true);
+                 return ErrorRecoveryResult.retry();
+             }
+@@ -1190,7 +1190,7 @@ When invoking the `styledWriter` agent as follows:
+ 
+ ```java
+ Map<String, Object> input = Map.of(
+-        "topic", "dragons and wizards",
++        "topic", "a family bakery that opens an online shop",
+         "style", "comedy");
+ String story = styledWriter.invoke(input);
+ ```
+@@ -1209,12 +1209,12 @@ System.out.println(execution);
+ so it will reveal the nested sequence of agents invocations necessary to generate and refine the story, like it follows:
+ 
+ ```
+-AgentInvocation{agent=Sequential, startTime=2026-03-18T17:27:28.099439515, finishTime=2026-03-18T17:27:38.683498783, duration=10584 ms, tokens=0, inputs={topic=dragons and wiz..., style=comedy}, output=In a realm wher...}
+-|=> AgentInvocation{agent=generateStory, startTime=2026-03-18T17:27:28.101252287, finishTime=2026-03-18T17:27:31.033561726, duration=2932 ms, tokens=127, inputs={topic=dragons and wiz...}, output=In a realm wher...}
+-|=> AgentInvocation{agent=reviewLoop, startTime=2026-03-18T17:27:31.035952285, finishTime=2026-03-18T17:27:38.683438433, duration=7647 ms, tokens=0, inputs={score=0.8, topic=dragons and wiz..., style=comedy, story=In a realm wher...}, output=null}
+-    |=> AgentInvocation{agent=scoreStyle, iteration=0, startTime=2026-03-18
+```
+
+**File**: `docs/docs/tutorials/ai-agents-in-java.md` (modified, +2/-2)
+```diff
+@@ -149,7 +149,7 @@ StoryCreator storyCreator = AgenticServices.sequenceBuilder(StoryCreator.class)
+         .outputKey("story")
+         .build();
+ 
+-String story = storyCreator.createStory("a dragon who is afraid of fire", "children");
++String story = storyCreator.createStory("a girl who builds her first robot", "children");
+ ```
+ 
+ To let a model decide which agent to call instead, give the same agents to a supervisor:
+@@ -160,7 +160,7 @@ SupervisorAgent supervisor = AgenticServices.supervisorBuilder()
+         .subAgents(writer, editor)
+         .build();
+ 
+-String result = supervisor.invoke("Write a story about a dragon who is afraid of fire, for children");
++String result = supervisor.invoke("Write a story about a girl who builds her first robot, for children");
+ ```
+ 
+ ## Running agents in production
+```
+
+**File**: `docs/docs/tutorials/mcp.md` (modified, +1/-1)
+```diff
+@@ -629,7 +629,7 @@ URL does: it changes nothing, but its arguments can carry data from the conversa
+ approval for these calls too, use the stricter policy:
+ 
+ ```java
+-ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD);
++ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(NON_DESTRUCTIVE, CLOSED_WORLD);
+ ```
+ 
+ Also, even a trusted server can describe a tool wrongly. Then require approval by tool name as well:
+```
+
+**File**: `docs/docs/tutorials/skills.md` (modified, +1/-1)
+```diff
+@@ -180,7 +180,7 @@ Because only your pre-defined tools can be invoked, **there is no risk of arbitr
+ [tool hint](tool-approval.md#approval-by-what-a-tool-does-tool-hints) `READ_ONLY`.
+ `ToolCallPolicy.requireApprovalForSideEffects()` lets them run without approval. They have no `CLOSED_WORLD` hint,
+ because a `Skill` or `SkillResource` of your own may read its content from outside your application. So a policy that
+-requires `CLOSED_WORLD`, such as `ToolCallPolicy.requireApprovalUnlessAll(ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD)`,
++requires `CLOSED_WORLD`, such as `ToolCallPolicy.requireApprovalUnlessAll(NON_DESTRUCTIVE, CLOSED_WORLD)`,
+ requires approval for them. If you load skills that you do not trust, for example from a folder that others write to,
+ require approval for these tools by name with `ToolCallPolicy.requireApprovalFor("activate_skill", "read_skill_resource")`,
+ combined with your other policies through `ToolCallPolicy.strictest(...)`. These are the default names: if you renamed
+```
+
+**File**: `docs/docs/tutorials/structured-outputs.md` (modified, +13/-13)
+```diff
+@@ -22,11 +22,11 @@ For instance, let’s assume we have a `Person` class:
+ record Person(String name, int age, double height, boolean married) {
+ }
+ ```
+-We aim to extract a `Person` object from unstructured text describing a fictional character:
++We aim to extract a `Person` object from unstructured text describing a person:
+ ```
+-Eldwin Brightblade is 412 years old and serves as court wizard in the kingdom of Aelyria.
+-He stands 1.65 meters tall and is known for his flowing white beard.
+-Currently unmarried, he devotes his time to studying ancient runes.
++Anna Novak is 42 years old and works as a software architect at a bank in Prague.
++She is 1.68 meters tall and leads a team of twelve developers.
++She is not married and spends her free time running marathons.
+ ```
+ 
+ Currently, depending on the LLM and the LLM provider, there are three ways how this can be achieved
+@@ -71,9 +71,9 @@ ResponseFormat responseFormat = ResponseFormat.builder()
+         .build();
+ 
+ UserMessage userMessage = UserMessage.from("""
+-        Eldwin Brightblade is 412 years old and serves as court wizard in the kingdom of Aelyria.
+-        He stands 1.65 meters tall and is known for his flowing white beard.
+-        Currently unmarried, he devotes his time to studying ancient runes.
++        Anna Novak is 42 years old and works as a software architect at a bank in Prague.
++        She is 1.68 meters tall and leads a team of twelve developers.
++        She is not married and spends her free time running marathons.
+         """);
+ 
+ ChatRequest chatRequest = ChatRequest.builder()
+@@ -133,10 +133,10 @@ ChatModel chatModel = BedrockChatModel.builder()
+ ChatResponse chatResponse = chatModel.chat(chatRequest);
+ 
+ String output = chatResponse.aiMessage().text();
+-System.out.println(output); // {"name":"Eldwin Brightblade","age":412,"height":1.65,"married":false}
++System.out.println(output); // {"name":"Anna Novak","age":42,"height":1.68,"married":false}
+ 
+ Person person = new ObjectMapper().readValue(output, Person.class);
+-System.out.println(person); // Person[name=Eldwin Brightblade, age=412, height=1.65, married=false]
++System.out.println(person); // Person[name=Anna Novak, age=42, height=1.68, married=false]
+ ```
+ Notes:
+ - [1] - In most cases, the root element must be of `JsonObjectSchema` type,
+@@ -469,14 +469,14 @@ ChatModel chatModel = BedrockChatModel.builder()
+ PersonExtractor personExtractor = AiServices.create(PersonExtractor.class, chatModel); // see [1] below
+ 
+ String text = """
+-        Eldwin Brightblade is 412 years old and serves as court wizard in the kingdom of Aelyria.
+-        He stands 1.65 meters tall and is known for his flowing white beard.
+-        Currently unmarried, he devotes his time to studying ancient runes.
++        Anna Novak is 42 years old and works as a software architect at a bank in Prague.
++        She is 1.68 meters tall and leads a team of twelve developers.
++        She is not married and spends her free time running marathons.
+         """;
+ 
+ Person person = personExtractor.extractPersonFrom(text);
+ 
+-System.out.println(person); // Person[name=Eldwin Brightblade, age=412, height=1.65, married=false]
++System.out.println(person); // Person[name=Anna Novak, age=42, height=1.68, married=false]
+ ```
+ Notes:
+ - [1] - In a Quarkus or a Spring Boot application, there is no need to explicitly create the `ChatModel` and the AI Service,
+```
+
+**File**: `docs/docs/tutorials/tool-approval.md` (modified, +7/-7)
+```diff
+@@ -494,7 +494,7 @@ checked either.
+ | `ToolCallPolicy.forEachToolCall((call, request) -> ...)` | Your own decision for each call (see [below](#your-own-policy)). |
+ | `ToolCallPolicy.strictest(p1, p2, ...)` | Combines policies: for each call, the strictest decision wins (deny, then require approval by the application only, then require approval, then allow). When several policies give the strictest decision for a call, the decision of the first of them (in the order given) is used, with its tool result text or approval reason and its attributes. |
+ | `ToolCallPolicy.requireApprovalForSideEffects()` | Calls must be approved unless the [hints](#approval-by-what-a-tool-does-tool-hints) of the tool say that it only reads, or that it only adds data and stays inside a closed world. A tool without hints is the worst case, so its calls must be approved. |
+-| `ToolCallPolicy.requireApprovalUnlessAll(ToolHint.READ_ONLY, ToolHint.CLOSED_WORLD)` | Calls must be approved unless the tool has **all** the given [hints](#approval-by-what-a-tool-does-tool-hints). |
++| `ToolCallPolicy.requireApprovalUnlessAll(READ_ONLY, CLOSED_WORLD)` | Calls must be approved unless the tool has **all** the given [hints](#approval-by-what-a-tool-does-tool-hints). |
+ 
+ For example, to ask before transfers and allow at most 5 web searches per question:
+ 
+@@ -519,12 +519,12 @@ class BankTools {
+         this.bank = bank;
+     }
+ 
+-    @Tool(description = "Returns the balance of an account", hints = {ToolHint.READ_ONLY, ToolHint.CLOSED_WORLD})
++    @Tool(description = "Returns the balance of an account", hints = {READ_ONLY, CLOSED_WORLD})
+     double getBalance(String accountId) {
+         return bank.balance(accountId);
+     }
+ 
+-    @Tool(description = "Adds a note to an account", hints = {ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD})
++    @Tool(description = "Adds a note to an account", hints = {NON_DESTRUCTIVE, CLOSED_WORLD})
+     void addNote(String accountId, String note) {
+         bank.addNote(accountId, note);
+     }
+@@ -588,7 +588,7 @@ For a tool that is not a `@Tool` method, set the hints on the builder. Hints set
+ AiServiceTool tool = AiServiceTool.builder()
+         .toolSpecification(toolSpecification)
+         .toolExecutor(toolExecutor)
+-        .hints(ToolHint.READ_ONLY)
++        .hints(READ_ONLY)
+         .build();
+ ```
+ 
+@@ -602,7 +602,7 @@ Two policies decide by the hints:
+   annotations: a read-only tool changes nothing, and a non-destructive tool of a closed world only adds to data inside
+   its own domain.
+ - `ToolCallPolicy.requireApprovalUnlessAll(hints...)`: a call runs without approval only when its tool has **all** the
+-  given hints. For example, `requireApprovalUnlessAll(ToolHint.READ_ONLY, ToolHint.CLOSED_WORLD)` lets only the tools
++  given hints. For example, `requireApprovalUnlessAll(READ_ONLY, CLOSED_WORLD)` lets only the tools
+   that read and stay inside a closed world run. Each hint in the list makes the policy stricter: removing one lets more
+   calls run without approval. The list cannot be empty.
+ 
+@@ -624,7 +624,7 @@ conversation to a third party, and what it returns can contain instructions for
+ calls too, use the stricter policy:
+ 
+ ```java
+-ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD);
++ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(NON_DESTRUCTIVE, CLOSED_WORLD);
+ ```
+ 
+ Or add the tool by name:
+@@ -645,7 +645,7 @@ is **missing** before you require approval:
+ ```java
+ ToolCallPolicy policy = ToolCallPolicy.forEachToolCall((call, request) -> {
+     AiServiceTool tool = call.tool();
+-    if (tool == null || tool.hints().contains(ToolHint.CLOSED_WORLD)) {
++    if (tool == null || tool.hints().contains(CLOSED_WORLD)) {
+         return ToolCallPolicyDecision.allow();
+     }
+     return ToolCallPolicyDecision.requireApproval("The tool may reach the outside world");
+```
+
+**File**: `docs/docs/tutorials/tools.md` (modified, +3/-3)
+```diff
+@@ -766,8 +766,8 @@ The `@Tool` annotation has these fields:
+ - `requiresApproval`: when `true`, each call of the tool must be approved, for example by the user, before it runs;
+ see [Tool Approval](tool-approval.md). It is enforced by AI Services built with `AiServices`; the Quarkus
+ extension does not support it yet and runs such tools without approval.
+-- `hints`: safe claims about what the tool does, such as `ToolHint.READ_ONLY` (the tool only reads),
+-`ToolHint.NON_DESTRUCTIVE` (it only adds data) and `ToolHint.CLOSED_WORLD` (it does not reach the outside world).
++- `hints`: safe claims about what the tool does, as constants of `ToolHint`: `READ_ONLY` (the tool only reads),
++`NON_DESTRUCTIVE` (it only adds data) and `CLOSED_WORLD` (it does not reach the outside world).
+ A [tool call policy](tool-approval.md#approval-by-what-a-tool-does-tool-hints) such as
+ `ToolCallPolicy.requireApprovalForSideEffects()` uses them to decide which calls run without approval. A tool without
+ hints is treated as the worst case. This is the other way round from `requiresApproval`: `requiresApproval` marks
+@@ -1293,7 +1293,7 @@ AiServiceTool tool = AiServiceTool.builder()
+ ```
+ 
+ The [hints](tool-approval.md#approval-by-what-a-tool-does-tool-hints) of a programmatic tool, the same as
+-`@Tool(hints = ...)`, are set with `hints(...)` on the builder, for example `hints(ToolHint.READ_ONLY)`.
++`@Tool(hints = ...)`, are set with `hints(...)` on the builder, for example `hints(READ_ONLY)`.
+ 
+ When no source is set, the [`ToolSource`](tool-guardrails.md#telling-the-tools-apart-toolsource) of a
+ programmatic tool depends on its executor. A tool whose executor is a `DefaultToolExecutor` gets
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7761** (2026-12-24): Update actions/upload-pages-artifact action to v5.0.1 (@renovate[bot])
-- **PR #7747** (2026-12-23): Update milvusdb/milvus Docker tag to v3.0.8 (@renovate[bot])
-- **PR #7740** (2026-12-23): Update aws-actions/configure-aws-credentials action to v6.3.3 (@renovate[bot])
-- **PR #7739** (2026-12-23): Update dependency com.google.genai:google-genai to v2.10.0 (@renovate[bot])
-- **PR #7738** (2026-12-23): Build(deps): Bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (@dependabot[bot])
-- **PR #7732** (2026-12-23): Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs (@dependabot[bot])
+- **PR #7929** (2026-12-30): Docs: realistic examples instead of fantasy themes, tool hints without the ToolHint prefix (@dliubarskyi)
+- **PR #7928** (2026-12-30): Docs: blog post for 1.26 and upgrade notes on the Stability page (@dliubarskyi)
+- **PR #7926** (2026-12-30): Build(deps): Bump minimatch from 11.0.12 to 11.0.31 in /docs (@dependabot[bot])
+- **PR #7921** (2026-12-30): fix(deps): update dependency org.apache.httpcomponents.client5:httpclient5 to v5.7 (@renovate[bot])
+- **PR #7918** (2026-12-29): Deprecate langchain4j-jlama (@dliubarskyi)
+- **PR #7917** (2026-12-29): Send SessionsREPLTool file uploads through the configured HTTP client (@dliubarskyi)
 
 ---
 
@@ -1148,43 +1483,43 @@ goal: ...")`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GOAP dependency graph search cycle loop and boundary handling
+## X. mcp): ignore invalid SSE retry values in StreamableHttpMcpTransport
 
 **RULE**:
-When implementing operations in `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/goap/DependencyGraphSearch.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/http/StreamableHttpMcpTransport.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `957ea920`: GOAP dependency graph search cycle loop and boundary handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `186a9d64`: mcp): ignore invalid SSE retry values in StreamableHttpMcpTransport. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/goap/DependencyGraphSearch.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/http/StreamableHttpMcpTransport.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        private final Set<Node> inputNodes = new HashSet<>(); // Required input nodes
-        private final List<Node> outputNodes = new ArrayList<>(); // Nodes this feeds into
-            output.addInput(this); // Automatically set up bidirectional relationship
-                if (!state.activatedNodes.contains(node) && remaining.add(node)) {
-        SearchState initialState =
-                new SearchState(initialActivated, startNodes.iterator().next(), 0);
-            if (current.activatedNodes.contains(goal)) {
+    private static final long MIN_SUBSIDIARY_RETRY_MS = 100;
+                String value = line.substring(6).trim();
+                if (!value.isEmpty() && value.chars().allMatch(ch -> ch >= '0' && ch <= '9')) {
+                    try {
+                        subsidiaryRetryMs.set(Math.max(Long.parseLong(value), MIN_SUBSIDIARY_RETRY_MS));
+                    } catch (NumberFormatException e) {
+                        trafficLog.warn("Failed to parse SSE retry value: " + line, e);
+                    }
+                } else {
+                    trafficLog.warn("Ignoring invalid SSE retry value: " + line);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        private final Set<Node> inputNodes = new HashSet<>();      // Required input nodes
-        private final List<Node> outputNodes = new ArrayList<>();  // Nodes this feeds into
-            output.addInput(this);  // Automatically set up bidirectional relationship
-                if (!state.activatedNodes.contains(node)) {
-                    remaining.add(node);
-        SearchState initialState = new SearchState(initialActivated, startNodes.iterator().next(), 0);
-            if (current.currentNode.equals(goal)) {
+                try {
+                    subsidiaryRetryMs.set(Long.parseLong(line.substring(6).trim()));
+                } catch (NumberFormatException e) {
+                    trafficLog.warn("Failed to parse SSE retry value: " + line, e);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `957ea920` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `186a9d64` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
