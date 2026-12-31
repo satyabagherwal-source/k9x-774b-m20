@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source**: github ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
-> **Source Version**: `5cef3a55`  
+> **Source Version**: `4be779da`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T12:08:09.641Z  
+> **Timestamp**: 2026-12-31T21:00:48.921Z  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T12:08:09.635Z  
+> **Harvest Timestamp**: 2026-12-31T21:00:48.915Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3624 stars
+- **Stars / Engagement**: 3677 stars
 
 ---
 
@@ -1823,408 +1823,201 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `10e766fb` (2026-12-29)
-**Commit Message**: The changelog records the mixed property cycle fix (#621)
+### Incident Patch 1: `5d2bef14` (2026-12-31)
+**Commit Message**: Merge pull request #630 from fabio-rovai/fix/broken-blocking-watcher
+
+A block_next_apply watcher that cannot run blocks the next apply
 
 **File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -98,6 +98,10 @@ All notable changes to Open Ontologies are documented here.
- 
- ### Fixed
- 
-+- **The `owl2_dl` check now finds a property cycle that mixes property chains
-+  with `rdfs:subPropertyOf` or `owl:inverseOf` (#620, #621).** It used to report
-+  `in_owl2_dl: true` for such an ontology, which the OWL API rejects. Reported
-+  and fixed by @TheHugoHypothesis.
- - **A failing CLI command keeps its exit code on a persistent store.** The
-   process ran RocksDB's static destructors while the store was still open, and
-   its timer thread sometimes crashed on them. The shell then saw 139 instead of
+@@ -29,6 +29,10 @@ All notable changes to Open Ontologies are documented here.
+   the status is `error`, and `open-ontologies monitor` exits 2 when it does not
+   go through a daemon. `onto_monitor` also returns an error for a `watchers`
+   value it cannot read, which it used to ignore.
++- **A `block_next_apply` watcher that cannot run now blocks the next apply.** The
++  status is `blocked`, with the reason under `errors`. To lift the block, add a
++  corrected watcher with the same `id` and run `monitor-clear`. An existing
++  watcher with a broken query starts to block after this change.
+ - **Words in a PDF that places its text letter by letter are read whole.** Chrome
+   does this with many fonts, and so does wkhtmltopdf. "Harrow" was read as
+   "H a r r o w", so quotes were not found in the document and their facts were
 ```
 
----
-
-### Incident Patch 2: `28f4b32a` (2026-12-29)
-**Commit Message**: Merge pull request #625 from fabio-rovai/fix/swrl-rules-not-modelled
-
-List SWRL rules as not modelled in owl-dl, the EL classifier and the first-order export
-
-**File**: `CHANGELOG.md` (modified, +6/-0)
+**File**: `docs/lifecycle.md` (modified, +3/-1)
 ```diff
-@@ -4,6 +4,12 @@ All notable changes to Open Ontologies are documented here.
+@@ -166,7 +166,9 @@ than a missing one. Every bridge is reported with its similarity score in
  
- ## [Unreleased]
+ SPARQL watchers with threshold alerts. Actions: `notify`, `block_next_apply`, `auto_rollback`, `log`.
  
-+### Fixed
+-A watcher's query is a `SELECT` that returns `?count`; a query with no rows counts as 0. A watcher that cannot run (a syntax error, no numeric `?count`, an unknown `check_type`) is listed under `errors` with the reason. It has not passed and its action does not fire. The status is then `error`, unless another watcher blocked or rolled back, and `open-ontologies monitor` exits 2 when it does not go through a daemon. If a `block_next_apply` watcher cannot run, apply can still proceed.
++A watcher's query is a `SELECT` that returns `?count`; a query with no rows counts as 0. A watcher that cannot run (a syntax error, no numeric `?count`, an unknown `check_type`) is listed under `errors` with the reason. It has not passed, and a `notify`, `log` or `auto_rollback` action does not fire. The status is then `error`, unless another watcher blocked or rolled back, and `open-ontologies monitor` exits 2 when it does not go through a daemon.
 +
-+- **owl-dl, the EL classifier and the first-order export now list SWRL rules
-+  as not modelled (#624).** They never read the rules, but an ontology with
-+  rules was still reported as complete. Found by @TheHugoHypothesis.
-+
- ## [3.0.1] - 2026-12-29
++A `block_next_apply` watcher that cannot run blocks the next apply, as if it had passed its threshold: the status is `blocked` and the exit code is 1. To lift the block, add a corrected watcher with the same `id`, then run `monitor-clear`.
  
- ### Security
+ ## Drift
+ 
 ```
 
-**File**: `src/tableaux.rs` (modified, +11/-0)
+**File**: `src/main.rs` (modified, +2/-1)
 ```diff
-@@ -10904,6 +10904,17 @@ impl DlReasoner {
-                 found.push((label.to_string(), n));
-             }
-         }
-+        // No reader here applies a rule (#624). A rule is counted once, and by
-+        // its body or head too, since one without its type still says something.
-+        let n = count(
-+            "SELECT (COUNT(DISTINCT ?r) AS ?n) WHERE { \
-+             { ?r a <http://www.w3.org/2003/11/swrl#Imp> } \
-+             UNION { ?r <http://www.w3.org/2003/11/swrl#body> ?b } \
-+             UNION { ?r <http://www.w3.org/2003/11/swrl#head> ?h } }",
-+        );
-+        if n > 0 {
-+            found.push(("SWRL rule".to_string(), n));
-+        }
-         if tableau {
-             let n = count(
-                 "SELECT (COUNT(*) AS ?n) WHERE { \
+@@ -1153,7 +1153,8 @@ enum Commands {
+     /// Run active SPARQL watchers
+     ///
+     /// Exit code: 1 when a watcher blocked the next apply or rolled back, 2 when
+-    /// none did and a watcher could not run, else 0. Through a daemon or in
++    /// none did and a watcher could not run, else 0. A block_next_apply watcher
++    /// that could not run blocks. Through a daemon or in
+     /// `batch` it is 0 in all these cases: read `status`.
+     Monitor,
+     /// Clear monitor block state
 ```
 
-**File**: `src/tptp.rs` (modified, +19/-0)
+**File**: `src/monitor.rs` (modified, +5/-0)
 ```diff
-@@ -3639,6 +3639,25 @@ impl Reader {
+@@ -104,6 +104,11 @@ impl Monitor {
+                         watcher: w.id.clone(),
+                         error: format!("{e:#}"),
+                     });
++                    // A guard that cannot check must not let the change through.
++                    if matches!(w.action, WatcherAction::BlockNextApply) {
++                        blocked = true;
++                        self.set_blocked(true);
++                    }
+                     continue;
                  }
-             }
-         }
-+        // A rule is one axiom of several triples, so it is counted by its node.
-+        const SWRL: &str = "http://www.w3.org/2003/11/swrl#";
-+        let swrl = |iri: &str, local: &str| iri.strip_prefix(SWRL) == Some(local);
-+        let rules = self
-+            .by_subject
-+            .values()
-+            .filter(|ps| {
-+                ps.iter().any(|(p, o)| {
-+                    swrl(bare(p), "body")
-+                        || swrl(bare(p), "head")
-+                        || (bare(p) == RDF_TYPE && swrl(bare(o), "Imp"))
-+                })
-+            })
-+            .count() as u64;
-+        if rules > 0 {
-+            let why = "no rule constructor in OwlLean/Syntax.lean, so a model of the export \
-+                       may break the rule";
-+            self.dropped.insert("SWRL rule".to_string(), (rules, why.to_string()));
-+        }
-         for (label, _, why) in OUT {
-             if let Some(n) = counts.get(label) {
-                 let e = self
+             };
 ```
 
-**File**: `tests/swrl_rules_not_modelled_test.rs` (added, +98/-0)
+**File**: `src/server.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,98 @@
-+// SPDX-FileCopyrightText: 2026 Fabio Rovai
-+// SPDX-License-Identifier: MIT
-+
-+//! A SWRL rule is an axiom, and none of these readers reads one (#624).
-+//!
-+//! The ontology below is inconsistent because of its rule. Every reader that
-+//! leaves the rule out has to say so, or its answer reads as one about the
-+//! whole ontology.
-+
-+use open_ontologies::graph::GraphStore;
-+use open_ontologies::tableaux::DlReasoner;
-+use std::sync::Arc;
-+
-+const PREFIXES: &str = r#"
-+@prefix ex: <http://example.org/> .
-+@prefix owl: <http://www.w3.org/2002/07/owl#> .
-+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
-+"#;
-+const ONTOLOGY: &str = r#"
-+ex:A a owl:Class .
-+ex:B a owl:Class ; owl:disjointWith ex:A .
-+ex:a a owl:NamedIndividual , ex:A .
-+"#;
-+const RULE: &str = r#"
-+<urn:x> a swrl:Variable .
-+[] a swrl:Imp ;
-+  swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate ex:A ; swrl:argument1 <urn:x> ] ) ;
-+  swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate ex:B ; swrl:argument1 <urn:x> ] ) .
-+"#;
-+
-+fn store(parts: &[&str]) -> Arc<GraphStore> {
-+    let store = Arc::new(GraphStore::new());
-+    store.load_turtle(&format!("{PREFIXES}{}", parts.concat()), None).unwrap();
-+    store
-+}
-+
-+fn owl_dl(parts: &[&str]) -> serde_json::Value {
-+    serde_json::from_str(&DlReasoner::run(&store(parts), false).unwrap()).unwrap()
-+}
-+
-+fn listed(report: &serde_json::Value, field: &str) -> Vec<(String, u64)> {
-+    let entries = report[field].as_array().unwrap();
-+    entries
-+        .iter()
-+        .filter(|e| e["construct"].as_str().unwrap().contains("SWRL"))
-+        .map(|e| (e["construct"].as_str().unwrap().to_string(), e["occurrences"].as_u64().unwrap()))
-+        .collect()
-+}
-+
-+#[test]
-+fn owl_dl_lists_the_rules_and_withholds_consistent() {
-+    let with = owl_dl(&[ONTOLOGY, RULE]);
-+    assert_eq!(listed(&with, "constructs_not_modelled"), [("SWRL rule".to_string(), 1)]);
-+    assert_eq!(with["complete"], false);
-+    assert_eq!(with["consistent"], serde_json::Value::Null);
-+
-+    let two = owl_dl(&[ONTOLOGY, RULE, RULE]);
-+    assert_eq!(listed(&two, "constructs_not_modelled"), [("SWRL rule".to_string(), 2)]);
-+
-+    let without = owl_dl(&[ONTOLOGY]);
-+    assert_eq!(listed(&without, "constructs_not_modelled"), []);
-+    assert_eq!(without["complete"], true);
-+    assert_eq!(without["consistent"], true);
-+}
-+
-+/// A rule only adds consequences, so a clash found without it stands.
-+#[test]
-+fn a_clash_found_without_the_rules_still_stands() {
-+    assert_eq!(owl_dl(&[ONTOLOGY, RULE, "ex:a a ex:B ."])["consistent"], false);
-+}
-+
-+/// `rdf:type swrl:Imp` is what makes a rule in the RDF of SWRL, but a rule
-+/// that lacks it still states something nobody read.
-+#[test]
-+fn a_rule_without_its_type_is_listed_too() {
-+    let untyped = RULE.replace("[] a swrl:Imp ;", "[]");
-+    assert_ne!(untyped, RULE);
-+    let report = owl_dl(&[ONTOLOGY, &untyped]);
-+    assert_eq!(listed(&report, "constructs_not_modelled"), [("SWRL rule".to_string(), 1)]);
-+    assert_eq!(report["complete"], false);
-+}
-+
-+#[test]
-+fn the_el_classifier_lists_the_rules() {
-+    let found = DlReasoner::unmodelled_constructs(&store(&[ONTOLOGY, RULE]));
-+    assert!(found.contains(&("SWRL rule".to_string(), 1)), "{found:?}");
-+}
-+
-+#[test]
-+fn the_first_order_export_lists_the_rules() {
-+    let read = open_ontologies::tptp::read_graph(store(&[ONTOLOGY, RULE]).all_triples().unwrap());
-+    let rules: Vec<_> = read.dropped.iter().filter(|d| d.construct == "SWRL rule").collect();
-+    assert_eq!(rules.len(), 1, "{:?}", read.dropped.iter().map(|d| &d.construct).collect::<Vec<_>>());
-+    assert_eq!(rules[0].occurrences, 1);
-+
-+    let read = open_ontologies::tptp::read_graph(store(&[ONTOLOGY]).all_triples().unwrap());
-+    assert!(read.dropped.iter().all(|d| d.construct != "SWRL rule"));
-+}
-```
-
----
-
-### Incident Patch 3: `7854dd6d` (2026-12-29)
-**Commit Message**: Merge pull request #621 from TheHugoHypothesis/fix/owl2-dl-mixed-property-chain-cycles
-
-Fix owl2_dl §11.2 checker for mixed SubObjectPropertyOf + chain cycles
-
-**File**: `src/owl2_dl.rs` (modified, +30/-8)
-```diff
-@@ -2237,33 +2237,55 @@ fn property_hierarchy(o: &Ontology, arrows: &HashMap<Ope, BTreeSet<Ope>>, out: &
-             less.entry(sup.property.clone()).or_default().insert(c.chain[i].property.clone());
+@@ -2925,7 +2925,7 @@ impl OpenOntologiesServer {
          }
      }
--    // Transitive closure: x < P and P < Q give x < Q.
-+    // Every property reachable from each chain super-property under `→*`
-+    // (modulo INV), and its inverse index: for any property `p`, the chain
-+    // super-properties `r` with `r →* p`.
-+    let mut reach_names: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-+    let mut chain_heads_below: BTreeMap<String, Vec<String>> = BTreeMap::new();
-+    for r in less.keys() {
-+        let names: BTreeSet<String> = reachable(arrows, &Ope::named(r))
-+            .into_iter()
-+            .map(|ope| ope.property)
-+            .collect();
-+        for y in &names {
-+            chain_heads_below.entry(y.clone()).or_default().push(r.clone());
-+        }
-+        reach_names.insert(r.clone(), names);
-+    }
-+    // Transitive closure of `<` composed with `→*`: if `x < r`, `r →* p`
-+    // (including `r == p`), and `p < q`, then `x < q`. Closing under `→*`
-+    // catches mixed cycles alternating chain constraints and
-+    // `SubObjectPropertyOf` / `InverseObjectProperties` edges (e.g.
-+    // `nS < hX → mX < lS → nS`), matching `role_automata` and OWL API.
-     let mut changed = true;
-     while changed {
-         changed = false;
-         let snapshot = less.clone();
-         for (q, below) in &snapshot {
-             for p in below {
--                if let Some(further) = snapshot.get(p) {
-+                if let Some(heads) = chain_heads_below.get(p) {
-                     let entry = less.get_mut(q).expect("present");
--                    for x in further {
--                        if entry.insert(x.clone()) {
--                            changed = true;
-+                    for r in heads {
-+                        if let Some(further) = snapshot.get(r) {
-+                            for x in further {
-+                                if entry.insert(x.clone()) {
-+                                    changed = true;
-+                                }
-+                            }
-                         }
-                     }
-                 }
-             }
-         }
-     }
-     for (p, below) in &less {
--        let top = Ope::named(p);
--        let reach = reachable(arrows, &top);
-+        let reach = &reach_names[p];
-         for x in below {
-             if x == p {
-                 bad.entry(p.clone()).or_insert_with(|| {
-                     format!("no strict order can put {p} below itself, and its chains need it")
-                 });
--            } else if reach.contains(&Ope::named(x)) || reach.contains(&Ope::named(x).inv()) {
-+            } else if reach.contains(x) {
-                 bad.entry(p.clone()).or_insert_with(|| {
-                     format!(
-                         "its chains need {x} < {p}, and {p} →* {x} in the property hierarchy, \
+ 
+-    #[tool(name = "onto_monitor", description = "Run active monitoring watchers. Optionally add new watchers via inline JSON. Watchers with action=notify and a webhook_url will POST alerts to the URL. Returns ok/alert/error/blocked/auto_rolled_back status with details. 'error' means that a watcher under errors could not run, so it neither passed nor alerted.")]
++    #[tool(name = "onto_monitor", description = "Run active monitoring watchers. Optionally add new watchers via inline JSON. Watchers with action=notify and a webhook_url will POST alerts to the URL. Returns ok/alert/error/blocked/auto_rolled_back status with details. 'error' means that a watcher under errors could not run, so it neither passed nor alerted. A block_next_apply watcher that could not run blocks the next apply.")]
+     pub async fn onto_monitor(&self, Parameters(input): Parameters<OntoMonitorInput>) -> String {
+         let monitor = self.monitor();
+ 
 ```
 
-**File**: `tests/owl2_dl_global_restrictions_test.rs` (modified, +104/-0)
+**File**: `tests/cli_gate_exit_codes_test.rs` (modified, +18/-4)
 ```diff
-@@ -317,6 +317,91 @@ const REGULAR_CHAINS: &str = r#"
- :r owl:propertyChainAxiom ( :s :t ) .
- "#;
- 
-+/// Mixed cycle alternating chains and `SubObjectPropertyOf` edges:
-+/// `nS < hX → mX < lS → nS` (SABRINA T2 counterexample, issue #620).
-+/// OWL API: NOT_OWL2_DL, UseOfPropertyInChainCausesCycle.
-+const MIXED_CHAIN_AND_SUB_PROPERTY_CYCLE: &str = r#"
-+:nA a owl:ObjectProperty .
-+:nB a owl:ObjectProperty .
-+:hX a owl:ObjectProperty .
-+:mX a owl:ObjectProperty .
-+:lS a owl:ObjectProperty .
-+:nS a owl:ObjectProperty .
-+:lS owl:propertyChainAxiom ( :nA :nB ) .
-+:hX owl:propertyChainAxiom ( :nA :nS ) .
-+:hX rdfs:subPropertyOf :mX .
-+:lS owl:propertyChainAxiom ( :mX :nB ) .
-+:lS rdfs:subPropertyOf :nS .
-+"#;
-+
-+/// Mixed cycle through `owl:inverseOf` (SABRINA T3b counterexample, issue #620):
-+/// `nS < hX ↔ mX⁻` and `mX < lS ↔ nS⁻`.
-+/// OWL API: NOT_OWL2_DL, UseOfPropertyInChainCausesCycle.
-+const MIXED_CHAIN_AND_INVERSE_CYCLE: &str = r#"
-+:nA a owl:ObjectProperty .
-+:nB a owl:ObjectProperty .
-+:hX a owl:ObjectProperty .
-+:mX a owl:ObjectProperty .
-+:lS a owl:ObjectProperty .
-+:nS a owl:ObjectProperty .
-+:lS owl:propertyChainAxiom ( [ owl:inverseOf :nB ] [ owl:inverseOf :nA ] ) .
-+:hX owl:propertyChainAxiom ( [ owl:inverseOf :nS ] [ owl:inverseOf :nA ] ) .
-+:hX owl:inverseOf :mX .
-+:lS owl:propertyChainAxiom ( [ owl:inverseOf :nB ] [ owl:inverseOf :mX ] ) .
-+:lS owl:inverseOf :nS .
-+"#;
-+
-+/// Mixed cycle through 1-way `owl:inverseOf` sub-properties (SABRINA T3
-+/// counterexample, issue #620): `nS < hX → mX⁻` and `mX < lS → nS⁻`.
-+/// OWL API: NOT_OWL2_DL, UseOfPropertyInChainCausesCycle.
-+const MIXED_CHAIN_AND_ONEWAY_INVERSE_CYCLE: &str = r#"
-+:nA a owl:ObjectProperty .
-+:nB a owl:ObjectProperty .
-+:hX a owl:ObjectProperty .
-+:mX a owl:ObjectProperty .
-+:lS a owl:ObjectProperty .
-+:nS a owl:ObjectProperty .
-+:lS owl:propertyChainAxiom ( [ owl:inverseOf :nB ] [ owl:inverseOf :nA ] ) .
-+:hX owl:propertyChainAxiom ( [ owl:inverseOf :nS ] [ owl:inverseOf :nA ] ) .
-+[ owl:inverseOf :hX ] rdfs:subPropertyOf :mX .
-+:lS owl:propertyChainAxiom ( [ owl:inverseOf :nB ] [ owl:inverseOf :mX ] ) .
-+[ owl:inverseOf :lS ] rdfs:subPropertyOf :nS .
-+"#;
-+
-+/// Acyclic control with chains and 1-way inverse sub-properties
-+/// (`p, q < h → m⁻ < l → n⁻`, `r < l`, SABRINA T1).
-+/// OWL API: IN_OWL2_DL.
-+const ACYCLIC_CHAINS_WITH_ONEWAY_INVERSES: &str = r#"
-+:p a owl:ObjectProperty .
-+:q a owl:ObjectProperty .
-+:r a owl:ObjectProperty .
-+:h a owl:ObjectProperty .
-+:m a owl:ObjectProperty .
-+:l a owl:ObjectProperty .
-+:n a owl:ObjectProperty .
-+:h owl:propertyChainAxiom ( [ owl:inverseOf :q ] [ owl:inverseOf :p ] ) .
-+[ owl:inverseOf :h ] rdfs:subPropertyOf :m .
-+:l owl:propertyChainAxiom ( [ owl:inverseOf :r ] [ owl:inverseOf :m ] ) .
-+[ owl:inverseOf :l ] rdfs:subPropertyOf :n .
-+"#;
-+
-+/// Acyclic control with chains and two-way `owl:inverseOf` links
-+/// (`p, q < h ↔ m⁻ < l ↔ n⁻`, `r < l`, SABRINA T1b).
-+/// OWL API: IN_OWL2_DL.
-+const ACYCLIC_CHAINS_WITH_INVERSES: &str = r#"
-+:p a owl:ObjectProperty .
-+:q a owl:ObjectProperty .
-+:r a owl:ObjectProperty .
-+:h a owl:ObjectProperty .
-+:m a owl:ObjectProperty .
-+:l a owl:ObjectProperty .
-+:n a owl:ObjectProperty .
-+:h owl:propertyChainAxiom ( [ owl:inverseOf :q ] [ owl:inverseOf :p ] ) .
-+:h owl:inverseOf :m .
-+:l owl:propertyChainAxiom ( [ owl:inverseOf :r ] [ owl:inverseOf :m ] ) .
-+:l owl:inverseOf :n .
-+"#;
-+
- #[test]
- fn a_property_hierarchy_with_no_regular_order_is_outside_owl2_dl() {
-     assert_violations(
-@@ -336,7 +421,26 @@ fn a_property_hierarchy_with_no_regular_order_is_outside_owl2_dl() {
-         "{:?}",
-         r.violations
-     );
-+    for body in [
-+        MIXED_CHAIN_AND_SUB_PROPERTY_CYCLE,
-+        MIXED_CHAIN_AND_ONEWAY_INVERSE_CYCLE,
-+        MIXED_CHAIN_AND_INVERSE_CYCLE,
-+    ] {
-+        let mixed = report(body);
-+        assert!(
-+            !mixed.in_owl2_dl()
-+                && !mixed.violations.is_empty()
-+                && mixed
-+                    .violations
-+                    .iter()
-+                    .all(|v| v.kind == Kind::PropertyHierarchy),
-+            "{:?}",
-+            mixed.violations
-+        );
-+    }
-     assert_in_dl(REGULAR_CHAINS);
-+    assert_in_dl(ACYCLIC_CHAINS_WITH_ONEWAY_INVERSES);
-+    assert_in_dl(ACYCLIC_CHAINS_WITH_INVERSES);
+@@ -210,28 +210,42 @@ fn monitor_exits_0_with_no_blocking_watcher() {
+     assert_eq!(code, 0, "{out}");
  }
  
- // ── Section 11.2, Restrictions on the Usage of Anonymous Individuals ────
+-#[test]
+-fn monitor_exits_2_when_a_watcher_could_not_run() {
+-    use open_ontologies::monitor::{Monitor, Watcher, WatcherAction};
++/// A store whose only watcher has a query that does not parse.
++fn store_with_a_broken_watcher(action: open_ontologies::monitor::WatcherAction) -> tempfile::TempDir {
++    use open_ontologies::monitor::{Monitor, Watcher};
+     let d = store_dir();
+     let db = open_ontologies::state::StateDb::open(&d.path().join("data/open-ontologies.db")).unwrap();
+     Monitor::new(db, Arc::new(GraphStore::new())).add_watcher(Watcher {
+         id: "typo".into(),
+         check_type: "sparql".into(),
+         threshold: 0.0,
+         severity: "error".into(),
+-        action: WatcherAction::BlockNextApply,
++        action,
+         query: Some("SELCT (COUNT(?s) AS ?count) WHERE { ?s ?p ?o }".into()),
+         message: None,
+         webhook_url: None,
+         webhook_headers: None,
+     });
++    d
++}
++
++#[test]
++fn monitor_exits_2_when_a_watcher_could_not_run() {
++    let d = store_with_a_broken_watcher(open_ontologies::monitor::WatcherAction::Notify);
+     let (code, out) = run(d.path(), &["monitor"]);
+     assert_eq!(code, 2, "{out}");
+     let (_, human) = run(d.path(), &["--human", "monitor"]);
+     assert!(human.contains("Could not run typo: "), "{human}");
+ }
+ 
++#[test]
++fn monitor_exits_1_when_a_blocking_watcher_could_not_run() {
++    let d = store_with_a_broken_watcher(open_ontologies::monitor::WatcherAction::BlockNextApply);
++    let (code, out) = run(d.path(), &["monitor"]);
++    assert!(out.contains("\"status\":\"blocked\""), "{out}");
++    assert_eq!(code, 1, "{out}");
++}
++
+ fn fake_checker(dir: &Path, code: i32) -> PathBuf {
+     let ext = if cfg!(windows) { "cmd" } else { "sh" };
+     let p = dir.join(format!("exit{code}.{ext}"));
+```
+
+**File**: `tests/monitor_test.rs` (modified, +33/-2)
+```diff
+@@ -226,7 +226,9 @@ fn a_watcher_that_cannot_run_has_not_passed() {
+     for (id, check_type, query) in cases {
+         let tmp = NamedTempFile::new().unwrap();
+         let monitor = Monitor::new(StateDb::open(tmp.path()).unwrap(), Arc::new(GraphStore::new()));
+-        monitor.add_watcher(sparql_watcher(id, check_type, query));
++        let mut watcher = sparql_watcher(id, check_type, query);
++        watcher.action = WatcherAction::Notify;
++        monitor.add_watcher(watcher);
+ 
+         let result = monitor.run_watchers();
+         assert_eq!(result.status, "error", "{id}");
+@@ -237,13 +239,42 @@ fn a_watcher_that_cannot_run_has_not_passed() {
+     }
+ }
+ 
++#[test]
++fn a_blocking_watcher_that_cannot_run_blocks_the_next_apply() {
++    let tmp = NamedTempFile::new().unwrap();
++    let db = StateDb::open(tmp.path()).unwrap();
++    let graph = Arc::new(GraphStore::new());
++    let planner = open_ontologies::plan::Planner::new(db.clone(), graph.clone());
++    planner.plan("<urn:a> <urn:b> <urn:c> .").unwrap();
++    let monitor = Monitor::new(db, graph.clone());
++    monitor.add_watcher(sparql_watcher("guard", "sparql", Some("SELCT")));
++
++    let result = monitor.run_watchers();
++    assert_eq!(result.status, "blocked");
++    assert_eq!(result.errors.len(), 1, "the reason is still reported");
++    assert!(result.alerts.is_empty() && result.passed.is_empty());
++    let refused: serde_json::Value =
++        serde_json::from_str(&planner.apply("safe").unwrap()).unwrap();
++    assert_eq!(refused["blocked"], true, "{refused}");
++    assert_eq!(graph.triple_count(), 0);
++
++    // Replacing the watcher and clearing the block lets apply through again.
++    monitor.add_watcher(sparql_watcher("guard", "sparql", Some("SELECT (COUNT(*) AS ?count) WHERE { ?s a <urn:none> }")));
++    monitor.clear_blocked();
++    assert_eq!(monitor.run_watchers().status, "ok");
++    planner.apply("safe").unwrap();
++    assert_eq!(graph.triple_count(), 1);
++}
++
+ #[test]
+ fn a_watcher_that_cannot_run_does_not_hide_the_others() {
+     let tmp = NamedTempFile::new().unwrap();
+     let graph = Arc::new(GraphStore::new());
+     graph.load_turtle("<urn:a> <urn:b> <urn:c> .", None).unwrap();
+     let monitor = Monitor::new(StateDb::open(tmp.path()).unwrap(), graph);
+-    monitor.add_watcher(sparql_watcher("broken", "sparql", Some("SELCT")));
++    let mut broken = sparql_watcher("broken", "sparql", Some("SELCT"));
++    broken.action = WatcherAction::Notify;
++    monitor.add_watcher(broken);
+     monitor.add_watcher(sparql_watcher("grouped", "sparql", Some("SELECT (COUNT(?s) AS ?count) WHERE { ?s a <urn:none> } GROUP BY ?s")));
+ 
+     let result = monitor.run_watchers();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #625** (2026-12-29): List SWRL rules as not modelled in owl-dl, the EL classifier and the first-order export (@fabio-rovai)
-- **PR #623** (2026-12-29): Add SABRINA as an alternative OWL 2 DL reasoner (@fabio-rovai)
-- **PR #622** (2026-12-29): Version 3.0.1 (@fabio-rovai)
-- **PR #621** (2026-12-29): Fix owl2_dl §11.2 checker for mixed SubObjectPropertyOf + chain cycles (@TheHugoHypothesis)
-- **PR #619** (2026-12-29): Land #605, #606, #607, #608, #613 and #618, and pass clippy on the Rust 1.102 beta (@fabio-rovai)
-- **PR #618** (2026-12-29): A failing CLI command keeps its exit code with a persistent store open (@fabio-rovai)
+- **PR #632** (2026-12-31): The English README says the same things in clearer prose (@fabio-rovai)
+- **PR #631** (2026-12-31): Add a Japanese README (@fabio-rovai)
+- **PR #630** (2026-12-31): A block_next_apply watcher that cannot run blocks the next apply (@fabio-rovai)
+- **PR #629** (2026-12-31): Land #626, #627 and #628 (@fabio-rovai)
+- **PR #628** (2026-12-31): Read PDF text placed letter by letter as whole words (@alialrikabi313)
+- **PR #627** (2026-12-31): open-ontologies-lite can replay a Horn certificate without the Lean checker (@fabio-rovai)
 
 ---
 
@@ -2244,13 +2037,13 @@ Fix owl2_dl §11.2 checker for mixed SubObjectPropertyOf + chain cycles
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. The changelog records the mixed property cycle fix
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `10e766fb`: The changelog records the mixed property cycle fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d2bef14`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2258,10 +2051,10 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **The `owl2_dl` check now finds a property cycle that mixes property chains
-  with `rdfs:subPropertyOf` or `owl:inverseOf` (#620, #621).** It used to report
-  `in_owl2_dl: true` for such an ontology, which the OWL API rejects. Reported
-  and fixed by @TheHugoHypothesis.
+- **A `block_next_apply` watcher that cannot run now blocks the next apply.** The
+  status is `blocked`, with the reason under `errors`. To lift the block, add a
+  corrected watcher with the same `id` and run `monitor-clear`. An existing
+  watcher with a broken query starts to block after this change.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2271,4 +2064,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `10e766fb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d2bef14` are properly handled with clean fallback behavior.

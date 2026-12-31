@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T20:45:58.152Z",
+  "last_updated": "2026-12-31T21:01:07.168Z",
   "total_records": 5124,
   "domains": {
     "A": {
@@ -18194,8 +18194,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "1dd1f0c91d56f40748815b5a370574287334db04b680252dc73d2d8993d0308c",
-      "created_at": "2026-12-30T07:28:07.046Z"
+      "content_hash": "6731aa8f261d3659191cd72a7a0812690bd24f80464e63fd9f18eac9aaa229a2",
+      "created_at": "2026-12-31T21:00:58.001Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -25468,8 +25468,8 @@
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "3efa6274f9256ef47c2a13316e512c697927b543aee93a0addb95c027a629e1d",
-      "created_at": "2026-12-30T12:08:12.324Z"
+      "content_hash": "295ba148267a281eb4999f300efe3c258c5c6460d2c76f9e78447fd770708e4a",
+      "created_at": "2026-12-31T21:00:51.520Z"
     },
     "DOM-D-5FCF2E96": {
       "record_id": "DOM-D-5FCF2E96",
@@ -25528,8 +25528,8 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-learnings-architecture-intelligence-fabio-rovai-open.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "47937ba2c1644bb48d9c5281f4221a919ae00663a61a70016c1cd04d53b207b2",
-      "created_at": "2026-12-30T12:08:28.410Z"
+      "content_hash": "1c6651fd9f1f70c0601131be7c15d18d970bd9905b18ed6b5e04bc242f2ff209",
+      "created_at": "2026-12-31T21:01:04.463Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants",
@@ -25564,8 +25564,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "37030544ba84445ac3ce12bbbc67154a80d5ab4cb85166740c6e94d86239a354",
-      "created_at": "2026-12-28T21:33:43.172Z"
+      "content_hash": "e845a9e411b7019601b54387060bea7644a0b2fcf2263c92a814831481ee0c69",
+      "created_at": "2026-12-31T21:01:07.168Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",
@@ -35919,8 +35919,8 @@
       "title": "Research & Knowledge Intelligence: Reson8/Rumble-2-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reson8-rumble-2-flash-research-knowledge-intelligence-reson8-rumble-2-flash-c.md",
       "repository": "Reson8/Rumble-2-Flash",
-      "content_hash": "537150917e36619e22656f3fe813ee8b8219455ec75315d70a80a66599e89a45",
-      "created_at": "2026-12-23T15:10:00.820Z"
+      "content_hash": "6cc8e80cb72a1775ebbceda12d765c2d004bf21c025e9d2b14a45b2a71400293",
+      "created_at": "2026-12-31T21:00:41.918Z"
     },
     "DOM-D-28CD838B": {
       "record_id": "DOM-D-28CD838B",
@@ -35970,8 +35970,8 @@
       "title": "Research & Knowledge Intelligence: hf-reson8-rumble-2-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reson8-rumble-2-flash-learnings-research-knowledge-intelligence-hf-reson8-rum.md",
       "repository": "hf-reson8-rumble-2-flash-learnings",
-      "content_hash": "c16e8bf2b076198b9bda3aa4635cf23fca614d8a1d6e704317c5b2c8fed17d0c",
-      "created_at": "2026-12-23T15:10:20.772Z"
+      "content_hash": "3ee1155006df4b4fcadee40c3ad964ec4c59ec72f6994259883266649f4aadb5",
+      "created_at": "2026-12-31T21:01:02.319Z"
     },
     "domain_intelligence-content-information-intelligence-tickernelz-opencode-mem-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tickernelz-opencode-mem-core-invariants",

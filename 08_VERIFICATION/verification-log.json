@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-KMGG",
-    "timestamp": "2026-12-29T19:54:45.808Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "56de9790c32a4f1b6dc665c8e1f32e24c2e3c018e0134b81d7880cd35e6d380b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-KO7R",
-    "timestamp": "2026-12-29T19:54:48.087Z",
-    "repository": "oceanbase/oceanbase",
-    "learningId": "learn-github-oceanbase-oceanbase",
-    "contentHash": "a2bffdc1380a6e5ba9e06a3313a0f0044f497197f1e800306a16012ecc59a14e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-KPRP",
-    "timestamp": "2026-12-29T19:54:50.101Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "cadda63d015668247b477d8a78da6d19a0e9d43bc7ca2853b81fefb079327a8c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-14LD",
     "timestamp": "2026-12-29T20:07:35.809Z",
     "repository": "TanStack/router",
@@ -7490,6 +7445,51 @@
     "repository": "prometheus/prometheus",
     "learningId": "learn-github-prometheus-prometheus",
     "contentHash": "c66a64e1a892cc155de10984b6158de0d5e2ab78ae145bb9cebee6bc9e37054b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-T3XJ",
+    "timestamp": "2026-12-31T21:00:41.383Z",
+    "repository": "Reson8/Rumble-2-Flash",
+    "learningId": "learn-huggingface-reson8-rumble-2-flash",
+    "contentHash": "a762b84d5415e2614d18c607e3918f8d99e143691dda0ac7b7f154dfc906e887",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-TAXS",
+    "timestamp": "2026-12-31T21:00:50.464Z",
+    "repository": "fabio-rovai/open-ontologies",
+    "learningId": "learn-github-fabio-rovai-open-ontologies",
+    "contentHash": "2f1c68a2b052542b6f0c679e67180496aa0e13e10ec1217cea4e0dfc6037399b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-TFZZ",
+    "timestamp": "2026-12-31T21:00:57.023Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "07079886c06883805ccc413cf38ea803d18f356e6cd92be7413246c21e954100",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

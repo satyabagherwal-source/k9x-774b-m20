@@ -23214,3 +23214,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `720f9de9` | Multi-dimensional audit evidence | 2026-12-31T20:26:37.246Z |
 | `learn-huggingface-inworld-voice-isolator` | `https://huggingface.co/inworld/voice-isolator` | `hf-inworld` | Multi-dimensional audit evidence | 2026-12-31T20:45:37.943Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `cd2d6af3` | Multi-dimensional audit evidence | 2026-12-31T20:45:47.398Z |
+| `learn-huggingface-reson8-rumble-2-flash` | `https://huggingface.co/Reson8/Rumble-2-Flash` | `hf-reson8-` | Multi-dimensional audit evidence | 2026-12-31T21:00:41.389Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `4be779da` | Multi-dimensional audit evidence | 2026-12-31T21:00:50.470Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `6097b74b` | Multi-dimensional audit evidence | 2026-12-31T21:00:57.029Z |

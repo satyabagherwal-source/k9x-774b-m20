@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "bc69cc9a",
+    "sourceVersion": "6097b74b",
     "license": "Apache-2.0",
-    "contentHash": "1f09d951c7d45d12138be60a3efa42b0f3a2bb0d0a8fb580ddb6858464ff8e49",
-    "lastHarvestedAt": "2026-12-30T07:28:05.795Z",
+    "contentHash": "07079886c06883805ccc413cf38ea803d18f356e6cd92be7413246c21e954100",
+    "lastHarvestedAt": "2026-12-31T21:00:57.029Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "5cef3a55",
+    "sourceVersion": "4be779da",
     "license": "MIT",
-    "contentHash": "9c543ea1bf772c5e698c0e4256943dd46e4042111e1c680c68ce6931d4e15dae",
-    "lastHarvestedAt": "2026-12-30T12:08:11.580Z",
+    "contentHash": "2f1c68a2b052542b6f0c679e67180496aa0e13e10ec1217cea4e0dfc6037399b",
+    "lastHarvestedAt": "2026-12-31T21:00:50.470Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {
@@ -12945,8 +12945,8 @@
     "sourceUrl": "https://huggingface.co/Reson8/Rumble-2-Flash",
     "sourceVersion": "hf-reson8-rumble-2-flash",
     "license": "Open-Source",
-    "contentHash": "c0254ed0df85cc04fbeea467a75dc70f4dd3651ebffbe48eafb66b0139b40234",
-    "lastHarvestedAt": "2026-12-23T15:10:00.420Z",
+    "contentHash": "a762b84d5415e2614d18c607e3918f8d99e143691dda0ac7b7f154dfc906e887",
+    "lastHarvestedAt": "2026-12-31T21:00:41.389Z",
     "learningId": "learn-huggingface-reson8-rumble-2-flash"
   },
   "vcaesar-riot": {

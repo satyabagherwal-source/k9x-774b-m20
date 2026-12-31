@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T20:45:47.412Z",
+  "last_updated": "2026-12-31T21:00:57.042Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "1f09d951c7d45d12138be60a3efa42b0f3a2bb0d0a8fb580ddb6858464ff8e49",
-      "verified_at": "2026-12-30T07:28:05.809Z",
+      "content_hash": "07079886c06883805ccc413cf38ea803d18f356e6cd92be7413246c21e954100",
+      "verified_at": "2026-12-31T21:00:57.041Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T07:28:05.809Z"
+      "last_updated": "2026-12-31T21:00:57.041Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "9c543ea1bf772c5e698c0e4256943dd46e4042111e1c680c68ce6931d4e15dae",
-      "verified_at": "2026-12-30T12:08:11.589Z",
+      "content_hash": "2f1c68a2b052542b6f0c679e67180496aa0e13e10ec1217cea4e0dfc6037399b",
+      "verified_at": "2026-12-31T21:00:50.481Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T12:08:11.589Z"
+      "last_updated": "2026-12-31T21:00:50.481Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",
@@ -19506,14 +19506,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-reson8-rumble-2-flash",
-      "content_hash": "c0254ed0df85cc04fbeea467a75dc70f4dd3651ebffbe48eafb66b0139b40234",
-      "verified_at": "2026-12-23T15:10:00.430Z",
+      "content_hash": "a762b84d5415e2614d18c607e3918f8d99e143691dda0ac7b7f154dfc906e887",
+      "verified_at": "2026-12-31T21:00:41.400Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T15:10:00.430Z"
+      "last_updated": "2026-12-31T21:00:41.400Z"
     },
     "vcaesar/riot": {
       "repository": "vcaesar/riot",

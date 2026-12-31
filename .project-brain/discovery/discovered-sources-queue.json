@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T20:12:17.890Z",
+  "updated_at": "2026-12-31T21:01:06.040Z",
   "stats": {
-    "total_discovered": 25150,
-    "approved_pending_harvest": 23932,
+    "total_discovered": 25152,
+    "approved_pending_harvest": 23934,
     "harvested_count": 0,
     "rejected_count": 1218,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23901,
+      "COMMUNITY_AND_EXPERT": 23903,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -544809,6 +544809,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
         "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-CA8CF10B4CAD": {
+      "id": "SRC-CA8CF10B4CAD",
+      "url": "https://github.com/slatedb/slatedb/blob/cb2aff10cddfe92392641c692922bb427419f739/slatedb/src/db_reader.rs",
+      "title": "https://github.com/slatedb/slatedb/blob/cb2aff10cddfe92392641c692922bb427419f739/slatedb/src/db_reader.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:01:05.784Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
+        "fileName": "slatedb-slatedb-learnings.md"
+      }
+    },
+    "SRC-1B65970BDDE8": {
+      "id": "SRC-1B65970BDDE8",
+      "url": "https://github.com/slatedb/slatedb/blob/cb2aff10cddfe92392641c692922bb427419f739/slatedb/src/manifest/store.rs",
+      "title": "https://github.com/slatedb/slatedb/blob/cb2aff10cddfe92392641c692922bb427419f739/slatedb/src/manifest/store.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T21:01:06.040Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
+        "fileName": "slatedb-slatedb-learnings.md"
       }
     }
   }

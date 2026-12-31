@@ -4,22 +4,22 @@
 {
   "source_repository": "slatedb/slatedb",
   "source_url": "https://github.com/slatedb/slatedb",
-  "source_version": "bc69cc9a",
+  "source_version": "6097b74b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T07:28:06.512Z",
+  "timestamp": "2026-12-31T21:00:57.528Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-slatedb-slatedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `bc69cc9a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T07:28:06.512Z`  
+> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `6097b74b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T21:00:57.528Z`  
 > **Learning ID**: `learn-github-slatedb-slatedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `slatedb/slatedb` (Commit: `bc69cc9a`)
+- **Target Repository**: `slatedb/slatedb` (Commit: `6097b74b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T07:28:02.908Z  
+> **Harvest Timestamp**: 2026-12-31T21:00:54.814Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3949 stars
+- **Stars / Engagement**: 3956 stars
 
 ---
 
@@ -454,7 +454,7 @@ impl MirrorOptions {
 //! The coordinator emits complementary metrics (`jobs_claimed`, `jobs_reclaimed`,
 //! `worker_last_heartbeat_ms`) on its own recorder.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 use async_trait::async_trait;
@@ -595,7 +595,13 @@ pub(crate) struct CompactionWorkerHandler {
     /// to `.compactions` with the next heartbeat tick (see
     /// [`Self::heartbeat_owned_jobs`]); progress reports themselves never
     /// write.
-    job_progress: BTreeMap<Ulid, Option<CompactionContext>>,
+    job_progress: BTreeMap<Ulid, ActiveJob>,
+}
+
+struct ActiveJob {
+    /// New for each claim, so messages from an earlier run do not match.
+    job_id: Ulid,
+    ctx: Option<CompactionContext>,
 }
 
 impl CompactionWorkerHandler {
@@ -632,11 +638,7 @@ impl CompactionWorkerHandler {
         table_store: Arc<TableStore>,
         options: Arc<CompactionWorkerOptions>,
         worker_runtime: Handle,
-        rand: Arc<DbRand>,
-        stats: Arc<CompactionStats>,
-        recorder: MetricsRecorderHelper,
-        system_clock: Arc<dyn SystemClock>,
-        fp_registr
+        rand: Arc<DbR
 ```
 
 ### Core Architecture Module: `slatedb/src/compactor_state.rs`
@@ -2336,11 +2338,11 @@ func uniffiCheckChecksums() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2356** (2026-12-22): **DbReader replays ghost WAL SSTs from fenced epochs when WAL fence GC runs**
-  *Symptoms*: **Describe the bug**  When WAL fence garbage collection is enabled (`wal_fence_options.dry_run = false`), `DbReader` can replay WAL SSTs written by a fenced zombie writer from an older epoch. Neither `SlateDbWalIterator::try_open_file_iter` nor `DbReaderInner::replay_wal_into` checks `sst.info.writer_epoch`.  In `DbReaderMode::Checkpoint`, this corrupts the reader permanently with zero errors or truncation. The reader serves uncommitted ghost keys that neither the winning writer nor the checkpoint ever accepted. Polling readers (`FollowLatest` and `ManagedCheckpoint`) can also serve ghost writes until a later manifest poll advances past the affected WAL range.  This bug extends the writer-side risk in #352 to `DbReader`. It also differs from the newer-epoch check planned on top of #2345 and #2346:  - The #2345/#2346 stack catches a **newer** epoch (`wal.writer_epoch > manifest.writer_epoch`) so   readers refresh their manifest after non-WAL or bulk-ingest writes. - This bug injects an **older** epoch (`wal.writer_epoch < manifest.writer_epoch`) after fence GC   deletes a zero-byte WAL fence. - Readers cannot reject every `wal.writer_epoch < manifest.writer_epoch` SST, because normal crash   failover legitimately replays pre-fence WALs from the prior epoch.  **Root cause**  1. `SlateDbWalGc::collect` (`slatedb/src/wal/slatedb/gc.rs:153-185`) deletes zero-byte WAL fence    objects older than `min_age` once no active manifest or checkpoint references them (when    `wal_fence_opt
+- **Issue #2444** (2026-12-30): **DbReader (ManagedCheckpoint): deletes active checkpoint before reestablish_checkpoint/install_state, allowing GC to delete live SSTs under point reads**
+  *Symptoms*: **Describe the bug**  In `DbReaderMode::ManagedCheckpoint` (the default mode, documented at [`slatedb/src/db_reader.rs#L53-L57`](https://github.com/slatedb/slatedb/blob/cb2aff10cddfe92392641c692922bb427419f739/slatedb/src/db_reader.rs#L53-L57) to ensure *"that the reader can continue to read the latest database state without being affected by garbage collection"*), `ManifestPoller::poll_managed_checkpoint` deletes the reader's active checkpoint **before** rebuilding and installing the new `ReaderState`:  ```rust // slatedb/src/db_reader.rs:812-820 let checkpoint = self.inner.replace_checkpoint(&mut manifest).await?; let checkpoint_id = checkpoint.id; if let Err(error) = self.inner.reestablish_checkpoint(checkpoint).await {     if let Err(cleanup_error) = manifest.delete_checkpoint(checkpoint_id).await {         warn!("failed to delete reader checkpoint [error={cleanup_error:?}]");     }     return Err(error); } ```  `StoredManifest::replace_checkpoint` ([`slatedb/src/manifest/store.rs#L425-L460`](https://github.com/slatedb/slatedb/blob/cb2aff10cddfe92392641c692922bb427419f739/slatedb/src/manifest/store.rs#L425-L460)) immediately deletes `old_checkpoint_id` (the **only** checkpoint pinning the currently installed manifest `M_old` and its SSTs `S1`) and inserts `new_checkpoint_id` pointing to `M_new` (where `S1` has already been compacted away). This causes two failure modes that break **brand-new point reads `reader.get(k)`** (distinct from `#2073`, which covers pre-existing `
 
-- **Issue #2318** (2026-12-15): **DbIterator::seek skips a key after a merge only key**
-  *Symptoms*: **Describe the bug**  `DbIterator::seek` skips a key when the last key that the iterator returned was written only with `merge`.  **To Reproduce**  Open a database with a merge operator. Then do these steps:  1. `merge("a", "1")`, `put("b", "2")`, `put("c", "3")` 2. `scan(..)`, then `next()`. The result is `a`. 3. `seek("b")`, then `next()`. The result is `c`.  If I write `a` with `put` instead of `merge` the same steps give me `b`.  here is some attached code, I made two tests to show the behavior; one is an control the other is the bug.  ```rust use slatedb::bytes::Bytes; use slatedb::object_store::{ObjectStore, memory::InMemory}; use slatedb::{Db, Error, MergeOperator, MergeOperatorError}; use std::sync::Arc;  struct Concat;  impl MergeOperator for Concat {     fn merge(         &self,         _key: &Bytes,         existing: Option<Bytes>,         operand: Bytes,     ) -> Result<Bytes, MergeOperatorError> {         let mut out = existing.map(|b| b.to_vec()).unwrap_or_default();         out.extend_from_slice(&operand);         Ok(out.into())     } }  async fn run_test<F>(callback: F) -> Result<(), Error> where     F: AsyncFnOnce(&Db) -> Result<(), Error>, {     let db = create_db().await?;     let got = callback(&db).await;     db.close().await?;     got }  async fn create_db() -> Result<Db, Error> {     let store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());     Db::builder("/test", store)         .with_merge_operator(Arc::new(Concat))         .build()         .await 
+- **Issue #2357** (2026-12-30): **DbReader::replay_wal_into swallows WalTruncated, corrupting Checkpoint reads**
+  *Symptoms*: **Describe the bug**  `DbReaderInner::replay_wal_into` silently swallows `SlateDBError::WalTruncated` and returns `Ok` with a partial WAL prefix. Under default garbage collection settings, `DbReader::open` in `DbReaderMode::Checkpoint` can succeed with permanently corrupted state: deleted keys resurrect, and committed keys disappear.  Because `DbReader::open_internal` skips `ManifestPoller` for `DbReaderMode::Checkpoint`, the reader never refreshes or detects the corruption. The same swallowed arm also affects `WalReplayEnd::Latest` (`FollowLatest` and `ManagedCheckpoint`) if WAL GC deletes a file between `wal_reader.last_wal_file_id()` and `replay_iter.next()`.  **Root cause**  1. `DbReaderInner::replay_wal_into` (`slatedb/src/db_reader.rs:701-706`) maps    `Err(SlateDBError::WalTruncated(_))` to `None`:     ```rust    while let Some(replayed_table) = match replay_iter.next().await {        Ok(Some(replayed_table)) => Some(replayed_table),        Ok(None) => None,        Err(SlateDBError::WalTruncated(_)) => None,        Err(err) => return Err(err),    } {    ```  2. `SlateDbWalIterator::open_file_iter` (`slatedb/src/wal/slatedb/iterator.rs:298-311`) returns    `Err(WalError::WalTruncated(wal_id))` whenever a bounded replay (`WalReplayEnd::Manifest` or    `WalReplayEnd::Latest`) hits `NotFound`. 3. `DbReader::open_internal` (`slatedb/src/db_reader.rs:1019-1021`) does not spawn `ManifestPoller`    for `DbReaderMode::Checkpoint(_)`, so the truncated snapshot persists permanent
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2357,326 +2359,532 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc69cc9a` (2026-12-30)
-**Commit Message**: Fix panic when WalFileIterator::next is called after an error (#2445)
+### Incident Patch 1: `631ed59a` (2026-12-30)
+**Commit Message**: Fix panic in scans between two adjacent keys (#2439)
 
-**File**: `slatedb/src/wal/slatedb/sst_iterator.rs` (modified, +94/-8)
+**File**: `slatedb/src/bytes_range.rs` (modified, +17/-1)
 ```diff
-@@ -68,6 +68,9 @@ pub(crate) struct WalSstIterator {
-     fetch_tasks: VecDeque<FetchTask>,
-     table_store: Arc<WalTableStore>,
-     options: WalSstIteratorOptions,
-+    /// The first error from `next`. Each later call returns it again, because the
-+    /// iterator would otherwise skip the rows of the failed fetch.
-+    invalidated_error: Option<SlateDBError>,
+@@ -142,9 +142,14 @@ impl RangeBounds<Bytes> for BytesRange {
  }
  
- impl WalSstIterator {
-@@ -86,6 +89,7 @@ impl WalSstIterator {
-             fetch_tasks: VecDeque::new(),
-             table_store,
-             options,
-+            invalidated_error: None,
-         })
+ impl BytesRange {
++    /// Build a `BytesRange`. Panics when the start key is after the end key, or when the keys are
++    /// equal and a bound is `Excluded`.
++    ///
++    /// Ordered bounds that hold no key, such as `(Excluded("k"), Excluded("k\0"))`, do not
++    /// panic. A scan over them returns no rows.
+     pub(crate) fn new(start_bound: Bound<Bytes>, end_bound: Bound<Bytes>) -> Self {
+         let inner = ComparableRange::new(start_bound, end_bound);
+-        assert!(inner.non_empty(), "Range must be non-empty");
++        assert!(inner.is_ordered(), "Range must be non-empty");
+         Self { inner }
      }
  
-@@ -96,8 +100,20 @@ impl WalSstIterator {
-         self.do_spawn_fetches(false)
+@@ -348,6 +353,17 @@ pub(crate) mod tests {
+         assert!(BytesRange::try_new(Excluded(a), Included(next)).is_some());
      }
  
--    /// Returns the next WAL row in ascending sequence order.
-+    /// Returns the next WAL row in ascending sequence order. After an error, each
-+    /// later call returns the same error.
-     pub(crate) async fn next(&mut self) -> Result<Option<RowEntry>, SlateDBError> {
-+        if let Some(error) = &self.invalidated_error {
-+            return Err(error.clone());
-+        }
-+        let result = self.next_inner().await;
-+        if let Err(error) = &result {
-+            self.invalidated_error = Some(error.clone());
-+        }
-+        result
++    #[test]
++    fn test_new_accepts_excluded_bounds_with_no_key_between() {
++        let range = BytesRange::new(
++            Excluded(Bytes::from_static(b"k")),
++            Excluded(Bytes::from_static(b"k\0")),
++        );
++        assert!(!range.non_empty());
++        assert!(!range.intersects(&BytesRange::unbounded()));
++        assert_eq!(range.intersect(&BytesRange::unbounded()), None);
 +    }
 +
-+    async fn next_inner(&mut self) -> Result<Option<RowEntry>, SlateDBError> {
-         loop {
-             if let Some(iter) = &mut self.block_iter {
-                 if let Some(row) = iter.next().await? {
-@@ -189,15 +205,14 @@ impl WalSstIterator {
-                 self.do_spawn_fetches(true);
-             }
- 
--            let fetched_blocks = match self.fetch_tasks.front_mut() {
--                Some(FetchTask::InFlight { join_handle, .. }) => Some(
--                    join_handle
--                        .await
--                        .map_err(|error| block_fetch_join_error(error, self.table.id.value()))??,
--                ),
-+            // Await a mutable reference so cancellation leaves the task in the queue.
-+            let fetch_result = match self.fetch_tasks.front_mut() {
-+                Some(FetchTask::InFlight { join_handle, .. }) => Some(join_handle.await),
-                 _ => None,
-             };
--            if let Some(blocks) = fetched_blocks {
-+            if let Some(result) = fetch_result {
-+                // Remove the finished task before returning its error. A `JoinHandle`
-+                // panics if it is polled again after it completes.
-                 let buffer_guard = match self.fetch_tasks.pop_front().expect("task must exist") {
-                     FetchTask::InFlight {
-                         _fetch_guard: fetch_guard,
-@@ -209,6 +224,8 @@ impl WalSstIterator {
-                     }
-                     FetchTask::Finished { .. } => unreachable!("task state changed unexpectedly"),
-                 };
-+                let blocks = result
-+                    .map_err(|error| block_fetch_join_error(error, self.table.id.value()))??;
-                 self.fetch_tasks.push_front(FetchTask::Finished {
-                     blocks,
-                     _buffer_guard: buffer_guard,
-@@ -254,6 +271,7 @@ fn block_fetch_join_error(error: JoinError, wal_id: u64) -> SlateDBError {
- 
- #[cfg(test)]
- mod tests {
-+    use futures::FutureExt;
-     use object_store::memory::InMemory;
-     use object_store::path::Path;
-     use object_store::ObjectStore;
-@@ -414,4 +432,72 @@ mod tests {
-         drop(iter);
-         assert!(buffer_limiter.allocate(buffer_usage, false).is_some());
-     }
-+
-+    #[tokio::test]
-+    async fn repeats_error_after_failed_fetch() {
-+        let store = test_store();
-+        let rows = test_rows();
-+        let table = write_test_wal(&store, 1, &rows).await;
-+        let options = WalSstIteratorOptions::default();
-+        let fetch_limiter = options.fetch_limiter.clone();
-+        let mut iter = WalSstIterator::new(table, Arc::clone(&store), options)
-+            .await
-+            .unwrap();
-+        store.delete_sst(1.into()).await.unwrap();
-+
-+        let first = iter.next().await.unwrap_err();
-+        assert!(first.has_object_store_not_found());
-+        assert!(iter.fetch_tasks.is_empty());
-+        assert!(fetch_limiter.allocate(1, false).is_some());
-+
-+        // Restore the file. The iterator must not skip the failed blocks and continue.
-+        write_test_wal(&store, 1, &rows).await;
-+        for _ in 0..2 {
-+            let next = iter.next().await.unwrap_err();
-+            assert_eq!(next.to_string(), first.to_string());
-+            assert!(next.has_object_store_not_found());
-+        }
-+    }
-+
-+    #[tokio::test]
-+    async fn repeats_error_after_panicked_fetch_task() {
-+        let store = test_store();
-+        let table = write_test_wal(&store, 1, &test_rows()).await;
-+        let mut iter = WalSstIterator::new(table, store, WalSstIteratorOptions::default())
-+            .await
-+            .unwrap();
-+        let (fetch_guard, buffer_guard) = iter.allocate_fetch_resources(1, true).unwrap();
-+        iter.fetch_tasks.push
+     #[test]
+     fn test_from_prefix_and_subrange_full_subrange_equals_from_prefix() {
+         proptest!(|(prefix in arbitrary::bytes(8))| {
 ```
 
-**File**: `slatedb/src/wal_reader.rs` (modified, +51/-1)
+**File**: `slatedb/src/clone.rs` (modified, +57/-1)
 ```diff
-@@ -245,7 +245,7 @@ mod tests {
-     use crate::config::{FlushOptions, FlushType, PutOptions, WriteOptions};
-     use crate::test_utils::StringConcatMergeOperator;
-     use crate::types::ValueDeletable;
--    use crate::Db;
-+    use crate::{Db, WriteBatch};
-     use object_store::memory::InMemory;
-     use object_store::ObjectStoreExt;
+@@ -322,7 +322,12 @@ async fn build_source<R: RangeBounds<Bytes> + Clone>(
+     let mut manifest_at_checkpoint = manifest_store.read_manifest(checkpoint.manifest_id).await?;
  
-@@ -522,6 +522,56 @@ mod tests {
-         assert!(has_not_found_object_store_source(&err));
+     let range: Option<BytesRange> = match (source.projection_range.clone(), projection_range) {
+-        (Some(l), Some(r)) => to_byte_range(&l).intersect(&to_byte_range(r)),
++        // `None` applies no projection, so an empty intersection must stay an empty range.
++        (Some(l), Some(r)) => Some(
++            to_byte_range(&l)
++                .intersect(&to_byte_range(r))
++                .unwrap_or_else(BytesRange::new_empty),
++        ),
+         (Some(l), None) => Some(to_byte_range(&l)),
+         (None, Some(r)) => Some(to_byte_range(r)),
+         (None, None) => None,
+@@ -2332,6 +2337,57 @@ mod tests {
+         clone_db.close().await.unwrap();
      }
  
++    #[rstest::rstest]
++    #[case::disjoint_ranges(
++        (Bound::Unbounded, Bound::Excluded(Bytes::from_static(b"bbb"))),
++        (Bound::Included(Bytes::from_static(b"bbb")), Bound::Unbounded),
++    )]
++    #[case::adjacent_keys(
++        // No key lies between "aaa-001" and "aaa-001\0".
++        (
++            Bound::Excluded(Bytes::from_static(b"aaa-001")),
++            Bound::Excluded(Bytes::from_static(b"aaa-001\0")),
++        ),
++        (Bound::Unbounded, Bound::Unbounded),
++    )]
 +    #[tokio::test]
-+    async fn test_iterator_repeats_error_after_failed_block_read() {
-+        let main_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
-+        let path = "/test_wal_reader_failed_block_read";
-+        let db = Db::open(path, main_store.clone()).await.unwrap();
-+        // Exceed the 128 KiB cached footer, so that `next` must read from the object store.
-+        let mut batch = WriteBatch::new();
-+        for i in 0..64u32 {
-+            batch.put(i.to_be_bytes(), vec![b'v'; 4096]);
++    async fn should_create_empty_clone_when_projection_ranges_share_no_key(
++        #[case] source_range: (Bound<Bytes>, Bound<Bytes>),
++        #[case] clone_range: (Bound<Bytes>, Bound<Bytes>),
++        #[values(false, true)] with_segment_filter: bool,
++    ) {
++        let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
++        let parent_path = Path::from("/tmp/test_parent_empty_projection");
++        let clone_path = Path::from("/tmp/test_clone_empty_projection");
++        let extractor = Arc::new(test_utils::FixedThreeBytePrefixExtractor);
++
++        build_segmented_parent(
++            &parent_path,
++            object_store.clone(),
++            extractor.clone(),
++            Settings::default(),
++            &segmented_table(),
++        )
++        .await;
++
++        let mut builder = crate::db::builder::CloneBuilder::new(
++            clone_path.clone(),
++            CloneSourceSpec::new(parent_path).with_projection_range(source_range),
++            object_store.clone(),
++        )
++        .with_projection_range(Some(clone_range));
++        if with_segment_filter {
++            builder = builder.with_segment_filter(|_| true);
 +        }
-+        db.write(batch).await.unwrap();
-+        db.flush_with_options(FlushOptions {
-+            flush_type: FlushType::Wal,
-+        })
-+        .await
-+        .unwrap();
++        builder.build().await.unwrap();
 +
-+        let wal_reader = WalReader::new(path, main_store.clone());
-+        let wal_file = wal_reader.list(..).await.unwrap().pop().unwrap();
-+        let location = wal_file.metadata().await.unwrap().metadata.location;
-+        let mut iter = wal_file.iterator().await.unwrap();
-+
-+        // Delete the file as the garbage collector does.
-+        let data = main_store
-+            .get(&location)
-+            .await
-+            .unwrap()
-+            .bytes()
-+            .await
-+            .unwrap();
-+        main_store.delete(&location).await.unwrap();
-+        let first = iter.next().await.unwrap_err();
-+        assert_eq!(first.kind(), crate::ErrorKind::Data);
-+        assert!(has_not_found_object_store_source(&first));
-+
-+        // Restore the file, as if the read error was transient.
-+        main_store.put(&location, data.into()).await.unwrap();
-+        let second = iter.next().await.unwrap_err();
-+        assert_eq!(second.kind(), first.kind());
-+        assert_eq!(second.to_string(), first.to_string());
-+
-+        // A new iterator recovers.
-+        let mut iter = wal_file.iterator().await.unwrap();
-+        let mut rows = 0;
-+        while iter.next().await.unwrap().is_some() {
-+            rows += 1;
-+        }
-+        assert_eq!(rows, 64);
++        let clone_db =
++            open_segmented_clone(&clone_path, object_store, extractor, Settings::default()).await;
++        let mut iter = clone_db.scan(..).await.unwrap();
++        assert_eq!(iter.next().await.unwrap(), None);
++        clone_db.close().await.unwrap();
 +    }
 +
      #[tokio::test]
-     async fn test_iterator_returns_tombstones() {
-         let main_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
+     async fn should_clone_segmented_db() {
+         let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
+```
+
+**File**: `slatedb/src/comparable_range.rs` (modified, +38/-3)
+```diff
+@@ -203,17 +203,27 @@ impl RangeKey for &[u8] {
+     }
+ }
+ 
+-fn bounds_non_empty<T: RangeKey>(start: &Bound<T>, end: &Bound<T>) -> bool {
++/// Whether the bounds are in order. They are not when the start key is after the end key, or when
++/// the keys are equal and a bound is `Excluded`. Ordered bounds can still hold no key, see
++/// [`bounds_non_empty`].
++fn bounds_ordered<T: Ord>(start: &Bound<T>, end: &Bound<T>) -> bool {
+     match (start, end) {
+         (Bound::Included(a), Bound::Included(b)) => a <= b,
+         (Bound::Included(a), Bound::Excluded(b)) => a < b,
+-        // `a < b` is not enough: no key lies between `a` and the next key after it.
+-        (Bound::Excluded(a), Bound::Excluded(b)) => a < b && !b.is_next_key_after(a),
++        (Bound::Excluded(a), Bound::Excluded(b)) => a < b,
+         (Bound::Excluded(a), Bound::Included(b)) => a < b,
+         (Bound::Unbounded, _) | (_, Bound::Unbounded) => true,
+     }
+ }
+ 
++fn bounds_non_empty<T: RangeKey>(start: &Bound<T>, end: &Bound<T>) -> bool {
++    match (start, end) {
++        // No key lies between `a` and the next key after it.
++        (Bound::Excluded(a), Bound::Excluded(b)) if b.is_next_key_after(a) => false,
++        _ => bounds_ordered(start, end),
++    }
++}
++
+ #[derive(Debug, Eq, PartialEq, Ord, PartialOrd)]
+ pub(crate) struct ComparableRange<T: Ord> {
+     start: StartBound<T>,
+@@ -237,6 +247,10 @@ impl<T: Ord> ComparableRange<T> {
+         bounds_non_empty(&max_start.inner, &min_end.inner)
+     }
+ 
++    pub(crate) fn is_ordered(&self) -> bool {
++        bounds_ordered(&self.start.inner, &self.end.inner)
++    }
++
+     pub(crate) fn non_empty(&self) -> bool
+     where
+         T: RangeKey,
+@@ -501,4 +515,25 @@ pub(crate) mod tests {
+         let before_next = ComparableRange::new(Bound::Unbounded, Bound::Excluded(next()));
+         assert_eq!(after_b.intersect(&before_next), None);
+     }
++
++    #[test]
++    fn test_is_ordered() {
++        let k = || Bytes::from_static(b"k");
++        let next = || Bytes::from_static(b"k\0");
++        // Each case is (start, end, is_ordered, non_empty).
++        let cases = vec![
++            // Only these bounds are in order and hold no key.
++            (Bound::Excluded(k()), Bound::Excluded(next()), true, false),
++            (Bound::Included(k()), Bound::Included(k()), true, true),
++            (Bound::Included(k()), Bound::Excluded(k()), false, false),
++            (Bound::Excluded(k()), Bound::Included(k()), false, false),
++            (Bound::Excluded(k()), Bound::Excluded(k()), false, false),
++            (Bound::Included(next()), Bound::Included(k()), false, false),
++        ];
++        for (start, end, is_ordered, non_empty) in cases {
++            let range = ComparableRange::new(start, end);
++            assert_eq!(range.is_ordered(), is_ordered, "{range:?}");
++            assert_eq!(range.non_empty(), non_empty, "{range:?}");
++        }
++    }
+ }
+```
+
+**File**: `slatedb/src/db.rs` (modified, +81/-1)
+```diff
+@@ -2301,7 +2301,7 @@ mod tests {
+         HistogramFn, MetricValue, MetricsRecorder, NoopMetricsRecorder, UpDownCounterFn,
+     };
+     use std::collections::BTreeMap;
+-    use std::collections::Bound::Included;
++    use std::collections::Bound::{Excluded, Included};
+     use std::sync::atomic::{AtomicBool, Ordering};
+     use std::time::Duration;
+     use tokio::runtime::Runtime;
+@@ -2600,6 +2600,86 @@ mod tests {
+         kv_store.close().await.unwrap();
+     }
+ 
++    async fn assert_no_rows_between_adjacent_keys<R: DbReadOps + Sync>(reader: &R) {
++        // No key lies between "k" and "k\0".
++        let range = (Excluded(b"k".as_slice()), Excluded(b"k\0".as_slice()));
++        let subrange = (Excluded(b"".as_slice()), Excluded(b"\0".as_slice()));
++        for order in [IterationOrder::Ascending, IterationOrder::Descending] {
++            let options = ScanOptions::default().with_order(order);
++            let mut iter = reader.scan_with_options(range, &options).await.unwrap();
++            assert_eq!(iter.next().await.unwrap(), None);
++
++            let mut iter = reader
++                .scan_prefix_with_options(b"k", subrange, &options)
++                .await
++                .unwrap();
++            assert_eq!(iter.next().await.unwrap(), None);
++        }
++    }
++
++    #[tokio::test]
++    async fn test_scan_between_adjacent_keys_returns_no_rows() {
++        let path = "/tmp/test_scan_between_adjacent_keys";
++        let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
++        let db = Db::builder(path, object_store.clone())
++            .with_settings(test_db_options(0, 1024, None))
++            .build()
++            .await
++            .unwrap();
++
++        // Put both keys in an L0 SST, in the memtable, and in the write batch of a transaction.
++        db.put(b"k", b"v0").await.unwrap();
++        db.put(b"k\0", b"v0").await.unwrap();
++        db.flush_with_options(FlushOptions {
++            flush_type: FlushType::MemTable,
++        })
++        .await
++        .unwrap();
++        db.put(b"k", b"v1").await.unwrap();
++        db.put(b"k\0", b"v1").await.unwrap();
++        let txn = db.begin(IsolationLevel::SerializableSnapshot).unwrap();
++        txn.put(b"k", b"v2").unwrap();
++        txn.put(b"k\0", b"v2").unwrap();
++
++        assert_no_rows_between_adjacent_keys(&db).await;
++        assert_no_rows_between_adjacent_keys(db.snapshot().unwrap().as_ref()).await;
++        assert_no_rows_between_adjacent_keys(&txn).await;
++        let reader = DbReaderBuilder::new(path, object_store)
++            .build()
++            .await
++            .unwrap();
++        assert_no_rows_between_adjacent_keys(&reader).await;
++
++        db.close().await.unwrap();
++    }
++
++    #[tokio::test]
++    async fn test_scan_between_adjacent_keys_of_a_sorted_run_returns_no_rows() {
++        let db = open_db_with_one_run_per_l0_sst(
++            "/tmp/test_scan_between_adjacent_keys_of_a_sorted_run",
++            vec![],
++            Arc::new(DefaultMetricsRecorder::new()),
++            Some(4 * 1024),
++        )
++        .await;
++        // The value of "a" fills an SST, so the run starts a new SST after "k".
++        db.put(b"a", [b'v'; 5 * 1024]).await.unwrap();
++        db.put(b"k", b"v").await.unwrap();
++        db.put(b"k\0", b"v").await.unwrap();
++        flush_and_compact(&db, 1).await;
++        let run = db.inner.state.read().state().core().tree.compacted[0].clone();
++        let start_keys: Vec<_> = run
++            .sst_views()
++            .iter()
++            .map(|view| view.compacted_effective_start_key().as_ref())
++            .collect();
++        assert_eq!(start_keys, [b"a".as_slice(), b"k\0"]);
++
++        assert_no_rows_between_adjacent_keys(&db).await;
++
++        db.close().await.unwrap();
++    }
++
+     #[tokio::test]
+     async fn test_scan_descending_returns_records_in_reverse_order() {
+         let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
+```
+
+**File**: `slatedb/src/db_state.rs` (modified, +22/-1)
+```diff
+@@ -810,7 +810,7 @@ impl SortedRun {
+             bound_as_slice(range.start_bound()),
+             bound_as_slice(range.end_bound()),
+         );
+-        assert!(slice_range.non_empty(), "Range must be non-empty");
++        assert!(slice_range.is_ordered(), "Range must be non-empty");
+         let matching_range = self.table_idx_covering_range(&slice_range);
+         self.sst_views[matching_range].iter().collect()
+     }
+@@ -1410,6 +1410,27 @@ mod tests {
+         });
+     }
+ 
++    #[test]
++    fn test_sorted_run_collect_tables_between_adjacent_keys() {
++        // No key lies between "k" and "k\0".
++        let range = BytesRange::new(
++            Excluded(Bytes::from_static(b"k")),
++            Excluded(Bytes::from_static(b"k\0")),
++        );
++        let view = create_compacted_sst_view_with_bounds;
++        for views in [
++            vec![view(b"a", None)],
++            // "k" ends one SST and starts the next SST.
++            vec![view(b"a", Some(b"k")), view(b"k", Some(b"k\0"))],
++            // The SST boundary lies between "k" and "k\0".
++            vec![view(b"a", Some(b"k")), view(b"k\0", Some(b"z"))],
++        ] {
++            let sorted_run = SortedRun::new(0, views);
++            assert!(sorted_run.tables_covering_range(range.clone()).is_empty());
++            assert!(sorted_run.into_tables_covering_range(&range).is_empty());
++        }
++    }
++
+     #[test]
+     fn test_sorted_run_collect_tables_for_point_key() {
+         let sorted_run = SortedRun::new(
 ```
 
 ---
 
-### Incident Patch 2: `00da3d95` (2026-12-29)
-**Commit Message**: Fix compactor startup when the first .compactions write conflicts (#2376)
+### Incident Patch 2: `6097b74b` (2026-12-31)
+**Commit Message**: fix: give ErrorKind::Data for a manifest that fails verification (#2442)
 
-**File**: `slatedb/src/compactions_store.rs` (modified, +0/-1)
+**File**: `slatedb/src/db.rs` (modified, +25/-1)
 ```diff
-@@ -76,7 +76,6 @@ impl StoredCompactions {
-     /// Load the current compactions state from the supplied compactions store. If successful,
-     /// this method returns a [`Result`] with an instance of [`StoredCompactions`].
-     /// If no compactions could be found, the error [`LatestTransactionalObjectVersionMissing`] is returned.
--    #[cfg(test)]
-     pub(crate) async fn load(store: Arc<CompactionsStore>) -> Result<Self, SlateDBError> {
-         Self::try_load(store)
-             .await?
-```
-
-**File**: `slatedb/src/compactor_state_protocols.rs` (modified, +77/-5)
-```diff
-@@ -195,11 +195,18 @@ impl CompactorStateWriter {
-         )
-         .await?;
-         let stored_compactions =
--            match StoredCompactions::try_load(compactions_store.clone()).await? {
--                Some(compactions) => compactions,
--                None => {
--                    info!("creating new compactions file [compactor_epoch=0]");
--                    StoredCompactions::create(compactions_store.clone(), 0).await?
-+            if let Some(stored) = StoredCompactions::try_load(compactions_store.clone()).await? {
-+                stored
-+            } else {
-+                info!("creating new compactions file [compactor_epoch=0]");
-+                match StoredCompactions::create(compactions_store.clone(), 0).await {
-+                    Ok(stored) => stored,
-+                    Err(err) if err.is_sequenced_write_conflict() => {
-+                        // A retried create can land behind the GC boundary after
-+                        // an Admin submission. Fence the latest version instead.
-+                        StoredCompactions::load(compactions_store).await?
-+                    }
-+                    Err(err) => return Err(err),
-                 }
-             };
-         let fenceable_compactions = FenceableCompactions::init_with_epoch(
-@@ -420,6 +427,71 @@ mod tests {
-         assert!(matches!(compactions_result, Err(SlateDBError::Fenced)));
+@@ -2263,6 +2263,7 @@ mod tests {
+     };
+     use crate::db::builder::GarbageCollectorBuilder;
+     use crate::db_stats::IMMUTABLE_MEMTABLE_FLUSHES;
++    use crate::flatbuffer_types::FlatBufferManifestCodec;
+     use crate::format::sst::SsTableFormat;
+     use crate::instrumented_object_store::stats::{
+         REQUEST_COUNT as OBJECT_STORE_REQUEST_COUNT,
+@@ -2292,7 +2293,7 @@ mod tests {
+     use fail_parallel::FailPointRegistry;
+     use futures::{future, future::join_all, FutureExt, StreamExt};
+     use object_store::memory::InMemory;
+-    use object_store::ObjectStore;
++    use object_store::{ObjectStore, ObjectStoreExt};
+     use proptest::test_runner::{TestRng, TestRunner};
+     use slatedb_common::clock::DefaultSystemClock;
+     use slatedb_common::clock::MockSystemClock;
+@@ -8582,6 +8583,29 @@ mod tests {
+         reopened.close().await.unwrap();
      }
  
 +    #[rstest::rstest]
-+    #[case::already_exists(false)]
-+    #[case::behind_gc_boundary(true)]
++    #[case::v1(FlatBufferManifestCodec::create_from_manifest_v1)]
++    #[case::v2(FlatBufferManifestCodec::create_from_manifest)]
 +    #[tokio::test]
-+    async fn test_compactor_startup_survives_lost_create_response(#[case] gc_first_version: bool) {
-+        let path = Path::from(ROOT);
-+        let inner = Arc::new(InMemory::new());
-+        let manifest_store = Arc::new(ManifestStore::new(&path, inner.clone()));
-+        let system_clock = Arc::new(DefaultSystemClock::new());
-+        StoredManifest::create_new_db(
-+            manifest_store.clone(),
-+            ManifestCore::new(),
-+            system_clock.clone(),
-+        )
-+        .await
-+        .unwrap();
-+
-+        // Hold the compactor's create after it has observed an empty store.
-+        let gated = Arc::new(GatedObjectStore::new(inner.clone()));
-+        let compactions_store = Arc::new(CompactionsStore::new(&path, gated.clone()));
-+        gated.put_opts_gate.close();
-+        let startup = tokio::spawn(async move {
-+            CompactorStateWriter::new(
-+                manifest_store,
-+                compactions_store,
-+                system_clock,
-+                &CompactorOptions::default(),
-+                Arc::new(DbRand::new(7)),
-+                None,
-+            )
-+            .await
-+        });
-+        tokio::time::timeout(
-+            Duration::from_secs(5),
-+            gated.put_opts_gate.wait_for_arrivals(1),
-+        )
-+        .await
-+        .expect("compactor did not attempt to create the first compactions file");
-+
-+        // Model the successful first PUT whose response was lost. Admin writes
-+        // version 2 before the blocked PUT retries version 1.
-+        let store = Arc::new(CompactionsStore::new(&path, inner.clone()));
-+        StoredCompactions::create(store.clone(), 0).await.unwrap();
-+        let admin = AdminBuilder::new(ROOT, inner).build();
-+        let submitted = admin
-+            .submit_compaction(CompactionSpec::new(vec![], 0))
++    async fn test_open_with_truncated_manifest_maps_to_data(
++        #[case] encode: fn(&Manifest) -> Bytes,
++    ) {
++        let bytes = encode(&Manifest::initial(ManifestCore::new()));
++        let object_store = Arc::new(InMemory::new());
++        let file = Path::from("db/manifest/00000000000000000001.manifest");
++        object_store
++            .put(&file, bytes.slice(..bytes.len() / 2).into())
 +            .await
 +            .unwrap();
-+        if gc_first_version {
-+            store.advance_boundary(1).await.unwrap();
-+            store.delete_compactions(1).await.unwrap();
-+        }
-+        gated.put_opts_gate.release();
 +
-+        let writer = startup.await.unwrap().unwrap();
-+        let latest = store.read_latest_compactions().await.unwrap();
-+        assert_eq!(writer.manifest.local_epoch(), 1);
-+        assert_eq!(
-+            latest.compactions.compactor_epoch,
-+            writer.manifest.local_epoch()
-+        );
-+        assert_eq!(latest.compactions.get(&submitted.id()), Some(&submitted));
-+        assert_eq!(writer.state.compactions().value, latest.compactions);
++        let err = match Db::open("db", object_store).await {
++            Ok(_) => panic!("expected open to fail"),
++            Err(err) => err,
++        };
++
++        assert_eq!(err.kind(), crate::ErrorKind::Data);
 +    }
 +
-     #[test]
-     fn test_compactor_state_to_view() {
-         let mut manifest = Manifest::initial(ManifestCore::new());
+     #[tokio::test]
+     #[cfg(feature = "zstd")]
+     async fn test_compression_overflow_bug() {
+```
+
+**File**: `slatedb/src/flatbuffer_types.rs` (modified, +4/-2)
+```diff
+@@ -160,14 +160,16 @@ impl ObjectCodec<Manifest> for FlatBufferManifestCodec {
+                 let manifest = flatbuffers::root_with_opts::<ManifestV1>(
+                     &verifier_options(),
+                     unversioned_bytes.as_ref(),
+-                )?;
++                )
++                .map_err(SlateDBError::from)?;
+                 Self::manifest_v1(&manifest)
+             }
+             2 => {
+                 let manifest = flatbuffers::root_with_opts::<ManifestV2>(
+                     &verifier_options(),
+                     unversioned_bytes.as_ref(),
+-                )?;
++                )
++                .map_err(SlateDBError::from)?;
+                 Self::manifest_v2(&manifest)
+             }
+             _ => Err(Box::new(SlateDBError::InvalidVersion {
+```
+
+---
+
+### Incident Patch 3: `0e54c495` (2026-12-30)
+**Commit Message**: fix(compactor): stop stale compaction runs before they hit the destination assert (#2440)
+
+**File**: `slatedb/src/compaction_worker.rs` (modified, +254/-55)
+```diff
+@@ -52,7 +52,7 @@
+ //! The coordinator emits complementary metrics (`jobs_claimed`, `jobs_reclaimed`,
+ //! `worker_last_heartbeat_ms`) on its own recorder.
+ 
+-use std::collections::BTreeMap;
++use std::collections::{BTreeMap, BTreeSet};
+ use std::sync::Arc;
+ 
+ use async_trait::async_trait;
+@@ -193,7 +193,13 @@ pub(crate) struct CompactionWorkerHandler {
+     /// to `.compactions` with the next heartbeat tick (see
+     /// [`Self::heartbeat_owned_jobs`]); progress reports themselves never
+     /// write.
+-    job_progress: BTreeMap<Ulid, Option<CompactionContext>>,
++    job_progress: BTreeMap<Ulid, ActiveJob>,
++}
++
++struct ActiveJob {
++    /// New for each claim, so messages from an earlier run do not match.
++    job_id: Ulid,
++    ctx: Option<CompactionContext>,
+ }
+ 
+ impl CompactionWorkerHandler {
+@@ -300,18 +306,14 @@ impl CompactionWorkerHandler {
+         }
+     }
+ 
+-    fn capacity(&self) -> usize {
+-        self.options
+-            .max_concurrent_compactions
+-            .saturating_sub(self.job_progress.len())
+-    }
+-
+     /// Scans `.compactions` for `Scheduled` entries without a worker, claims up
+     /// to remaining capacity via CAS, then validates each claim against a
+     /// manifest read *after* the claim and dispatches it to the executor.
+     /// Claims that fail validation are released back to `Scheduled`.
+     async fn poll_and_claim(&mut self) -> Result<(), SlateDBError> {
+-        let capacity = self.capacity();
++        // Jobs stopped by this poll. None of them is claimed again until the
++        // next poll, also when the CAS write below retries.
++        let mut lost: BTreeSet<Ulid> = BTreeSet::new();
+ 
+         // CAS loop: read latest, identify candidates, attempt write.
+         // Candidates are filtered on their spec alone here; validating the
+@@ -324,6 +326,33 @@ impl CompactionWorkerHandler {
+             let mut dirty_compactions = stored.prepare_dirty()?;
+             let compactor_epoch = dirty_compactions.value.compactor_epoch;
+ 
++            // Stop every local job this worker no longer owns before it claims
++            // more. A stale job keeps its destination in the executor, so a new
++            // job with the same destination would hit the executor's assert.
++            let newly_lost: Vec<Ulid> = self
++                .job_progress
++                .keys()
++                .copied()
++                .filter(|id| {
++                    dirty_compactions
++                        .value
++                        .get(id)
++                        .is_none_or(|c| !c.is_running_on(&self.worker_id))
++                })
++                .collect();
++            for id in newly_lost {
++                info!(
++                    "poll: lost ownership [worker_id={}, compaction_id={}]; stopping execution",
++                    self.worker_id, id
++                );
++                Self::stop_compaction_job(&self.executor, &mut self.job_progress, id);
++                lost.insert(id);
++            }
++            let capacity = self
++                .options
++                .max_concurrent_compactions
++                .saturating_sub(self.job_progress.len());
++
+             let mut to_claim: Vec<Compaction> = Vec::new();
+             for c in dirty_compactions
+                 .value
+@@ -335,19 +364,18 @@ impl CompactionWorkerHandler {
+                     // a destination can never be executed; neither can become
+                     // valid later, so skip them rather than claim and release.
+                     warn!("skipping unrunnable compaction spec [id={}]", c.id());
+-                } else if self.job_progress.contains_key(&c.id()) {
+-                    // It's possible this worker tries to claim a job that it's already running.
+-                    // This can happen if coordinator hasn't seen this worker's heartbeat yet,
+-                    // and transitions the job back to `Scheduled`. We don't attempt to reclaim
+-                    // the job since its context might have diverged or this worker might be
+-                    // misbehaving. Instead, stop the local execution so a subsequent poll can
+-                    // claim only after local bookkeeping has been cleared.
++                } else if lost.contains(&c.id()) {
++                    // This worker was running this job until this poll. This can happen if
++                    // the coordinator hasn't seen this worker's heartbeat yet, and transitions
++                    // the job back to `Scheduled`. We don't attempt to reclaim the job since
++                    // its context might have diverged or this worker might be misbehaving.
++                    // The local execution was stopped above, so a subsequent poll can claim
++                    // it after local bookkeeping has been cleared.
+                     debug!(
+-                        "skipping; this compaction is already running [worker_id={}, id={}]",
++                        "skipping; this compaction was running until this pol
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2447** (2026-12-30): Return WalTruncated when a pinned checkpoint open misses a WAL file (@Lushenwar)
 - **PR #2445** (2026-12-30): Fix panic when WalFileIterator::next is called after an error (@Lushenwar)
 - **PR #2443** (2026-12-30): Simplify DbCache layers and API (@nomiero)
+- **PR #2442** (2026-12-31): fix: give ErrorKind::Data for a manifest that fails verification (@jrandolf)
 - **PR #2441** (2026-12-28): Retry body errors for GETs without a range (@dzakat)
-- **PR #2436** (2026-12-27): Clarify that clone projections filter inherited SST views only (@mdelriolanse)
-- **PR #2431** (2026-12-28): fix: prevent stale compaction workers from reopening finished compactions (@hev)
-- **PR #2429** (2026-12-23): Fix swapped error log arguments in compaction validation (@criccomini)
+- **PR #2440** (2026-12-30): fix(compactor): stop stale compaction runs before they hit the destination assert (@bit2swaz)
 
 ---
 
@@ -2696,61 +2904,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. panic when WalFileIterator::next is called after an error
+## X. panic in scans between two adjacent keys
 
 **RULE**:
-When implementing operations in `slatedb/src/wal/slatedb/sst_iterator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `slatedb/src/bytes_range.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc69cc9a`: panic when WalFileIterator::next is called after an error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `631ed59a`: panic in scans between two adjacent keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/wal/slatedb/sst_iterator.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/bytes_range.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// The first error from `next`. Each later call returns it again, because the
-    /// iterator would otherwise skip the rows of the failed fetch.
-    invalidated_error: Option<SlateDBError>,
-            invalidated_error: None,
-    /// Returns the next WAL row in ascending sequence order. After an error, each
-    /// later call returns the same error.
-        if let Some(error) = &self.invalidated_error {
-            return Err(error.clone());
-        }
-        let result = self.next_inner().await;
-        if let Err(error) = &result {
-            self.invalidated_error = Some(error.clone());
-        }
-        result
+    /// Build a `BytesRange`. Panics when the start key is after the end key, or when the keys are
+    /// equal and a bound is `Excluded`.
+    ///
+    /// Ordered bounds that hold no key, such as `(Excluded("k"), Excluded("k\0"))`, do not
+    /// panic. A scan over them returns no rows.
+        assert!(inner.is_ordered(), "Range must be non-empty");
+    #[test]
+    fn test_new_accepts_excluded_bounds_with_no_key_between() {
+        let range = BytesRange::new(
+            Excluded(Bytes::from_static(b"k")),
+            Excluded(Bytes::from_static(b"k\0")),
+        );
+        assert!(!range.non_empty());
+        assert!(!range.intersects(&BytesRange::unbounded()));
+        assert_eq!(range.intersect(&BytesRange::unbounded()), None);
     }
 
-    async fn next_inner(&mut self) -> Result<Option<RowEntry>, SlateDBError> {
-            // Await a mutable reference so cancellation leaves the task in the queue.
-            let fetch_result = match self.fetch_tasks.front_mut() {
-                Some(FetchTask::InFlight { join_handle, .. }) => Some(join_handle.await),
-            if let Some(result) = fetch_result {
-                // Remove the finished task before returning its error. A `JoinHandle`
-                // panics if it is polled again after it completes.
-                let blocks = result
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// Returns the next WAL row in ascending sequence order.
-            let fetched_blocks = match self.fetch_tasks.front_mut() {
-                Some(FetchTask::InFlight { join_handle, .. }) => Some(
-                    join_handle
-                        .await
-                        .map_err(|error| block_fetch_join_error(error, self.table.id.value()))??,
-                ),
-            if let Some(blocks) = fetched_blocks {
+        assert!(inner.non_empty(), "Range must be non-empty");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc69cc9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `631ed59a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
