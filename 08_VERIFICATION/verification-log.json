@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-KFP3",
-    "timestamp": "2026-12-29T19:54:37.047Z",
-    "repository": "parcel-bundler/parcel",
-    "learningId": "learn-github-parcel-bundler-parcel",
-    "contentHash": "4493a6c8d4fcbccce2c6aaf68dcf7d539d075d5b9b7c27dc76d3abb610b2452e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-KLLX",
-    "timestamp": "2026-12-29T19:54:44.709Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "942fd32aeb50e2e390d6ef7cdc2ec785f9947c8c1f3760ad6bf619246debdebb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-KMGG",
     "timestamp": "2026-12-29T19:54:45.808Z",
     "repository": "dosco/deeporg",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "b366ce44303cfe20f009d9beb2edfb8290f283471d919d4fcbaa12703d915375",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-9QTR",
+    "timestamp": "2026-12-31T20:45:37.935Z",
+    "repository": "inworld/voice-isolator",
+    "learningId": "learn-huggingface-inworld-voice-isolator",
+    "contentHash": "ee6142e2fd26263f9f9ec57c0dc87820f66cabdb1d702fcbe4bee724b7e3ed2e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-9Y4E",
+    "timestamp": "2026-12-31T20:45:47.390Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "c66a64e1a892cc155de10984b6158de0d5e2ab78ae145bb9cebee6bc9e37054b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

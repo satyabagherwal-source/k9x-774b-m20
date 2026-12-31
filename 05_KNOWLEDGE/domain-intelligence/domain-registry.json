@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T20:26:45.296Z",
+  "last_updated": "2026-12-31T20:45:58.152Z",
   "total_records": 5124,
   "domains": {
     "A": {
@@ -13870,8 +13870,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "3448072ea31bb7268878e0f73d916f50029de789c549e8b0e4d84fbd84bf9276",
-      "created_at": "2026-12-30T11:47:44.550Z"
+      "content_hash": "a79f2992b62feb8b0a40f677c293ee69901df17f09c8dac07106cd1875ce2cbd",
+      "created_at": "2026-12-31T20:45:48.513Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -27187,8 +27187,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "15c307df530b73b12f6474fcf1ffe7c8b26b042c43d3309f42326274ca324df7",
-      "created_at": "2026-12-27T19:45:42.121Z"
+      "content_hash": "0e3955189e43c4fa9968d899588b3a116ab4eddfa7d593d294e35716bb3fa866",
+      "created_at": "2026-12-31T20:45:54.974Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -35687,8 +35687,8 @@
       "title": "Research & Knowledge Intelligence: inworld/voice-isolator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inworld-voice-isolator-research-knowledge-intelligence-inworld-voice-isolator.md",
       "repository": "inworld/voice-isolator",
-      "content_hash": "9e0d66a231cb47b874899ff00efbc062b9631986082ede4e47179da016798720",
-      "created_at": "2026-12-23T14:58:02.203Z"
+      "content_hash": "d7690bf2f492919043bd885642dbe84ee9ad692f6d2452d1b2e95e129ea8b872",
+      "created_at": "2026-12-31T20:45:38.600Z"
     },
     "DOM-E-DB6AB3E1": {
       "record_id": "DOM-E-DB6AB3E1",
@@ -35744,8 +35744,8 @@
       "title": "Research & Knowledge Intelligence: hf-inworld-voice-isolator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inworld-voice-isolator-learnings-research-knowledge-intelligence-hf-inworld-v.md",
       "repository": "hf-inworld-voice-isolator-learnings",
-      "content_hash": "4bdc09fe9eb34474497c0e2519490ec2ea4a44e9479b016fa078d34665c53eb3",
-      "created_at": "2026-12-23T14:58:27.873Z"
+      "content_hash": "92b5a48723d0ecf097e46aacfa1535389e2fbbcc580ee02d60d435df3723f094",
+      "created_at": "2026-12-31T20:45:53.019Z"
     },
     "DOM-D-7AF79394": {
       "record_id": "DOM-D-7AF79394",
@@ -86220,8 +86220,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0f0068c751497aec143184db6d54d286a82f064aeb9fdee5d77dabed5f1f4b56",
-      "created_at": "2026-12-31T18:57:51.748Z"
+      "content_hash": "37adf84922cb6e0daff0e36164b146faaed8f94343e2f1971df9b287e4acd570",
+      "created_at": "2026-12-31T20:45:58.152Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

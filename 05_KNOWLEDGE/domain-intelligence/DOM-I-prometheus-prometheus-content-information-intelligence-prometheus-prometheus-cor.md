@@ -4,24 +4,24 @@
 {
   "source_repository": "prometheus/prometheus",
   "source_url": "https://github.com/prometheus/prometheus",
-  "source_version": "6aea7b8f",
+  "source_version": "cd2d6af3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T11:47:44.076Z",
+  "timestamp": "2026-12-31T20:45:47.990Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prometheus-prometheus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `6aea7b8f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T11:47:44.076Z`  
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `cd2d6af3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T20:45:47.990Z`  
 > **Learning ID**: `learn-github-prometheus-prometheus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prometheus/prometheus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T11:47:41.671Z  
+> **Harvest Timestamp**: 2026-12-31T20:45:45.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68535 stars
+- **Stars / Engagement**: 68591 stars
 
 ---
 
@@ -1794,11 +1794,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21082** (2026-12-29): **scrape: use "non-reserved labels" in Target comments**
-  *Symptoms*: As discussed in [#19710](https://github.com/prometheus/prometheus/pull/19710#discussion_r5076949670), "non-reserved labels" is clearer than "public labels" here.  #### Which issue(s) does the PR fix: N/A  #### Release notes for end users (**ALL** commits must be considered). ```release-notes NONE ```
+- **Issue #21114** (2026-12-31): **tsdb: fix file descriptor leak in writeMetaFile on early return**
+  *Symptoms*: Fixes #18170  ## Summary  In `tsdb/block.go`, the `writeMetaFile` function has an early return path after `os.Create(tmp)` that returns an error without closing the file. While `os.Create` returns `nil` file on error (so there's nothing to close), this change adds a nil check to follow the consistent error handling pattern used in other error paths in the same function.  ```release-notes [BUGFIX] tsdb: fix file descriptor leak in writeMetaFile on early return path ```  ## Testing  - All existing tests in `./tsdb/` pass - `go build ./tsdb/` succeeds - The change is a no-op for the actual bug scenario (since `os.Create` returns `nil` on error) but makes the code consistent with other error paths
 
-- **Issue #21044** (2026-12-26): **docs: outline exemplar storage in TSDB blocks**
-  *Symptoms*: ## Summary  Adds a design proposal for storing exemplars in TSDB blocks and making them available after a database is reopened.  The proposal follows the current OpenMetrics parser, appender, head storage, block writer, compactor, and query paths. It explains why adding exemplar ingestion to promtool alone would not make exemplars available from a flushed block.  ## Topics for review  - Optional, versioned exemplar data in each block. - Reading exemplars from blocks and merging them with head results. - Compaction, series references, tombstones, retention, and deletion. - OpenMetrics backfill through AppenderV2. - Compatibility, corruption handling, bounded reads, and tests.  ## Scope  This is a design-only proposal. It does not add exemplar persistence or change runtime behavior.  Feedback is requested on block ownership, series references, duplicate handling, and compatibility before implementation.  Related issue: #11964  ## Release notes  ```release-notes NONE ```
+- **Issue #21111** (2026-12-30): **docs: remove the Gitpod link from CONTRIBUTING.md**
+  *Symptoms*: #18514 removed the Gitpod config files and the README badge, because the old Gitpod links no longer open the repository in a ready-made environment. `CONTRIBUTING.md` still pointed new contributors to that link. This removes the sentence, which was the last Gitpod reference in the repository.  #### Which issue(s) does the PR fix:  None. Follow-up to #18514.  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes NONE ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1815,176 +1815,378 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1589810e` (2026-12-29)
-**Commit Message**: chore: fix depguard rules for gzip and zlib (#20968)
+### Incident Patch 1: `cd2d6af3` (2026-12-31)
+**Commit Message**: fix(deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.48.0 [security] (#21096)
 
-The depguard rules used the package names (gzip, zlib) instead of the Go import paths (compress/gzip, compress/zlib), so they never matched stdlib imports and the linter silently allowed them.
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-This updates the depguard rules to use the full import paths and migrates the remaining stdlib compress/gzip imports to github.com/klauspost/compress/gzip so lint passes.
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -85,7 +85,7 @@ require (
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
+ 	go.opentelemetry.io/otel v1.48.0
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0
+-	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
++	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0
+ 	go.opentelemetry.io/otel/metric v1.48.0
+ 	go.opentelemetry.io/otel/sdk v1.48.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -595,8 +595,8 @@ go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
+ go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 h1:CuXLX0J8TrokZ6C1XmBYlJgQzVl2GTtMcY5jE23t/hg=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0/go.mod h1:OyW2/YjD4TPITIypYuWhLzJ7ko8A9NBPWfxUp36FPr8=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 h1:UFpxOpYPmMNUtOWhdb+nC1WELIgVf8z9higURrbzYU4=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0/go.mod h1:YBGjxe3lt0jtXoEXxGrGhv/jM7oUBUDVK7zhAvNyEjc=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0 h1:/OfvskqWS/gpFk8Uoj9uY1eUS3Ib39LR7CXOxp1RS5E=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0/go.mod h1:Az3TuNq1sgPO6CMdWq0jyHloxQmWuou1gHr/JV8ieJU=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0 h1:VU+LgQ5ZCS4JUr8xFjkSDRHVGgtbP8uKDG1XiQvwFFg=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0/go.mod h1:/XhwmD+kqbGuJZrNYKdkuP6ysLv9FBVfps7XEb4hPCc=
+ go.opentelemetry.io/otel/log v1.48.0 h1:End7kfHjTOT7m2aQxasIeXyk03VkGja8OLy/z11DzOw=
+```
 
 ---
+
+### Incident Patch 2: `b541432b` (2026-12-31)
+**Commit Message**: fix(deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to v1.48.0 [security] (#21097)
+
+* Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to v1.48.0 [SECURITY]
+* tracing: bump semconv to v1.45.0 to match OTel SDK schema
+
+---------
 
 Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: Arve Knudsen <[REDACTED_EMAIL]>
 
-**File**: `.golangci.yml` (modified, +4/-4)
+**File**: `documentation/examples/remote_storage/go.mod` (modified, +6/-6)
 ```diff
-@@ -97,10 +97,10 @@ linters:
-               desc: "Use github.com/grafana/regexp instead of regexp"
-             - pkg: "github.com/pkg/errors"
-               desc: "Use 'errors' or 'fmt' instead of github.com/pkg/errors"
--            - pkg: "gzip"
--              desc: "Use github.com/klauspost/compress instead of gzip"
--            - pkg: "zlib"
--              desc: "Use github.com/klauspost/compress instead of zlib"
-+            - pkg: "compress/gzip"
-+              desc: "Use github.com/klauspost/compress/gzip instead of compress/gzip"
-+            - pkg: "compress/zlib"
-+              desc: "Use github.com/klauspost/compress/zlib instead of compress/zlib"
-             - pkg: "golang.org/x/exp/slices"
-               desc: "Use 'slices' instead."
-             - pkg: "gopkg.in/yaml.v2"
+@@ -82,7 +82,7 @@ require (
+ 	github.com/prometheus/sigv4 v0.5.0 // indirect
+ 	github.com/puzpuzpuz/xsync/v4 v4.5.0 // indirect
+ 	github.com/xhit/go-str2duration/v2 v2.1.0 // indirect
+-	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
++	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
+ 	go.opentelemetry.io/collector/component v1.72.0 // indirect
+ 	go.opentelemetry.io/collector/confmap v1.72.0 // indirect
+ 	go.opentelemetry.io/collector/consumer v1.72.0 // indirect
+@@ -97,10 +97,10 @@ require (
+ 	go.opentelemetry.io/collector/processor/xprocessor v0.166.0 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 // indirect
+-	go.opentelemetry.io/otel v1.47.0 // indirect
+-	go.opentelemetry.io/otel/log v1.47.0 // indirect
+-	go.opentelemetry.io/otel/metric v1.47.0 // indirect
+-	go.opentelemetry.io/otel/trace v1.47.0 // indirect
++	go.opentelemetry.io/otel v1.48.0 // indirect
++	go.opentelemetry.io/otel/log v1.48.0 // indirect
++	go.opentelemetry.io/otel/metric v1.48.0 // indirect
++	go.opentelemetry.io/otel/trace v1.48.0 // indirect
+ 	go.uber.org/atomic v1.12.0 // indirect
+ 	go.uber.org/goleak v1.3.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+@@ -115,7 +115,7 @@ require (
+ 	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/api v0.317.0 // indirect
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
+ 	google.golang.org/grpc v1.85.0 // indirect
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ 	k8s.io/apimachinery v0.37.3 // indirect
 ```
 
-**File**: `cmd/prometheus/main_upgrade_test.go` (modified, +1/-1)
+**File**: `documentation/examples/remote_storage/go.sum` (modified, +14/-14)
 ```diff
-@@ -16,7 +16,6 @@ package main
- import (
- 	"archive/tar"
- 	"bufio"
--	"compress/gzip"
- 	"encoding/json"
- 	"flag"
- 	"fmt"
-@@ -31,6 +30,7 @@ import (
- 	"testing"
- 	"time"
- 
-+	"github.com/klauspost/compress/gzip"
- 	"github.com/prometheus/common/model"
- 	"github.com/stretchr/testify/require"
- 
+@@ -363,8 +363,8 @@ github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 h1:ilQV1hzziu+LLM3zU
+ github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78/go.mod h1:aL8wCCfTfSfmXjznFBSZNN13rSJjlIOI1fUNAtF7rmI=
+ github.com/yuin/goldmark v1.1.27/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9decYSb74=
+ github.com/yuin/goldmark v1.2.1/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9decYSb74=
+-go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+-go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
++go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
++go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
+ go.opentelemetry.io/collector/component v1.72.0 h1:bAD/qOQK0JVnk+RRJWznM3LPlD+WPSw0/YzFfCLtu8I=
+ go.opentelemetry.io/collector/component v1.72.0/go.mod h1:YxS2wDBHMzI+I4NiPydER7phHkYk7eyiUt8yI+Ih8PE=
+ go.opentelemetry.io/collector/component/componentstatus v0.166.0 h1:F3agfZS6XjTKWQbxgKxwexhtKjlNlqk1s1TLeKr04xk=
+@@ -405,18 +405,18 @@ go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.
+ go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0/go.mod h1:3pjFS5EnOVfjvYO6/NMdtJFHFQR+8uiGtrZ965nZP4w=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 h1:LxwW/9ctSCv+QkE/cLR7M91ZIkXNMqJtEMi1vCw9U8s=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0/go.mod h1:tOsftB4SslBwwErVEPaenU2RpThXWPIU8DoJHEC4dyw=
+-go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
+-go.opentelemetry.io/otel v1.47.0/go.mod h1:8wS9O2qfXrYrzp6hIF/HOYJJf/wIhFPhR2xLuP+iXQU=
+-go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lqCcI=
+-go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
+-go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
+-go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
+-go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
+-go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
++go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
++go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
++go.opentelemetry.io/otel/log v1.48.0 h1:End7kfHjTOT7m2aQxasIeXyk03VkGja8OLy/z11DzOw=
++go.opentelemetry.io/otel/log v1.48.0/go.mod h1:J2AqJn5ckRJ/7/gAyI1tvhuy/kjMuKrbnDZ7mkkHPE8=
++go.opentelemetry.io/otel/metric v1.48.0 h1:cnE2xH39/AzZLwuCs5Z8f0y92kdskuAz25cSU+tCXiA=
++go.opentelemetry.io/otel/metric v1.48.0/go.mod h1:sgzQ/mqhJzbrA2xUtO3Bh7bqoDwZxtuE1tXBJfS9Lhw=
++go.opentelemetry.io/otel/sdk v1.48.0 h1:qlsDCB0xHG2Fp0MRlPAIoK/I7aMKKJJJCbLfY7U7uQI=
++go.opentelemetry.io/otel/sdk v1.48.0/go.mod h1:FrKDqW0po4chr9XJ48sR8borRbMZ/ym10xrMWQETzFM=
+ go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
+ go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
+-go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
+-go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
++go.opentelemetry.io/otel/trace v1.48.0 h1:iHfNaHEbGEuR+KbEI9A53POz65oqZN4Et+QcRma2iGk=
++go.opentelemetry.io/otel/trace v1.48.0/go.mod h1:bwi5DwkYvU0t4AhGnAkfZ4YJDQosiB0zKnba7+bxvTU=
+ go.opentelemetry.io/proto/slim/otlp v1.11.1 h1:qf2OA3kQcIDXh3q7b6kc0IzRe8BFXlVIlH5uaOACrVQ=
+ go.opentelemetry.io/proto/slim/otlp v1.11.1/go.mod h1:15pWfj6/rYjQzyrC3ZGQoZ0rNgLqI/Lk+jFgYgV4UIE=
+ go.opentelemetry.io/proto/slim/otlp/collector/profiles/v1development v0.4.1 h1:pgPIbi29ViNY/gE//bHlHuLyqHE+PDhhw7jAhItWIaM=
+@@ -489,8 +489,8 @@ google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941 h1:CXq2XEi5aEyLjjP
+ google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941/go.mod h1:3gK0ehnhP0V7/x3ypGoLyT3d0n6TSi/EcsphIjHrcz4=
+ google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 h1:gCcQH4NWwNzKNSZECKA7HFLmPqPzLjpi1wdn/9jHybE=
+ google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972/go.mod h1:T2EZt+uhefg9Jhmovc6NLhtwf6cJnFAk1UDcWG5zS9k=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 h1:FCWn4wv5of/ooWpbWDIeOXqI3+h2MGnV7SvvcJ8f+bQ=
+-google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 h1:+HvG6t+1Owr+0YLuHo6vnpgP1MvAqlpovMQ2QIMKNsg=
++google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
+ google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
+ google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANind
 ```
 
-**File**: `scrape/scrape_test.go` (modified, +1/-1)
+**File**: `go.mod` (modified, +10/-9)
 ```diff
-@@ -15,7 +15,6 @@ package scrape
+@@ -83,13 +83,13 @@ require (
+ 	go.opentelemetry.io/collector/processor v1.72.0
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
+-	go.opentelemetry.io/otel v1.47.0
+-	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0
++	go.opentelemetry.io/otel v1.48.0
++	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
+-	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0
+-	go.opentelemetry.io/otel/metric v1.47.0
+-	go.opentelemetry.io/otel/sdk v1.47.0
+-	go.opentelemetry.io/otel/trace v1.47.0
++	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0
++	go.opentelemetry.io/otel/metric v1.48.0
++	go.opentelemetry.io/otel/sdk v1.48.0
++	go.opentelemetry.io/otel/trace v1.48.0
+ 	go.uber.org/atomic v1.12.0
+ 	go.uber.org/automaxprocs v1.6.0
+ 	go.uber.org/goleak v1.3.0
+@@ -111,6 +111,7 @@ require (
+ )
  
- import (
- 	"bytes"
--	"compress/gzip"
- 	"context"
- 	"crypto/tls"
- 	"encoding/binary"
-@@ -48,6 +47,7 @@ import (
- 	"github.com/cespare/xxhash/v2"
- 	"github.com/gogo/protobuf/proto"
- 	"github.com/grafana/regexp"
-+	"github.com/klauspost/compress/gzip"
- 	"github.com/klauspost/compress/zstd"
- 	"github.com/prometheus/client_golang/prometheus"
- 	prom_testutil "github.com/prometheus/client_golang/prometheus/testutil"
+ require (
++	github.com/cenkalti/backoff/v7 v7.0.3 // indirect
+ 	github.com/go-openapi/swag/pools v0.29.2 // indirect
+ 	github.com/gofrs/flock v0.13.1 // indirect
+ 	github.com/hashicorp/go-metrics v0.6.0 // indirect
+@@ -123,7 +124,7 @@ require (
+ 	go.opentelemetry.io/collector/pdata/pprofile v0.166.0 // indirect
+ 	go.opentelemetry.io/collector/pdata/xpdata v0.166.0 // indirect
+ 	go.opentelemetry.io/collector/processor/xprocessor v0.166.0 // indirect
+-	go.opentelemetry.io/otel/log v1.47.0 // indirect
++	go.opentelemetry.io/otel/log v1.48.0 // indirect
+ 	gopkg.in/yaml.v3 v3.0.1 // indirect
+ )
+ 
+@@ -245,7 +246,7 @@ require (
+ 	github.com/stretchr/objx v0.5.3 // indirect
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	github.com/xhit/go-str2duration/v2 v2.1.0 // indirect
+-	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
++	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
+ 	go.opentelemetry.io/collector/confmap v1.72.0 // indirect
+ 	go.opentelemetry.io/collector/featuregate v1.72.0 // indirect
+ 	go.opentelemetry.io/collector/pipeline v1.72.0 // indirect
+@@ -256,7 +257,7 @@ require (
+ 	golang.org/x/net v0.65.0 // indirect
+ 	golang.org/x/term v0.49.0 // indirect
+ 	golang.org/x/time v0.16.0
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	gopkg.in/ini.v1 v1.67.2 // indirect
 ```
 
-**File**: `storage/remote/codec.go` (modified, +1/-1)
+**File**: `go.sum` (modified, +22/-20)
 ```diff
-@@ -14,7 +14,6 @@
- package remote
- 
- import (
--	"compress/gzip"
- 	"errors"
- 	"fmt"
- 	"io"
-@@ -26,6 +25,7 @@ import (
- 
- 	"github.com/gogo/protobuf/proto"
- 	"github.com/golang/snappy"
-+	"github.com/klauspost/compress/gzip"
- 	"github.com/prometheus/common/model"
- 	"go.opentelemetry.io/collector/pdata/pmetric/pmetricotlp"
- 
+@@ -103,6 +103,8 @@ github.com/buger/jsonparser v1.6.1 h1:I0phFv0PlbLHnM7TZAVjZ2MJ2/eWRTDyuO7GLR98IE
+ github.com/buger/jsonparser v1.6.1/go.mod h1:6RYKKt7H4d4+iWqouImQ9R2FZql3VbhNgx27UK13J/0=
+ github.com/cenkalti/backoff/v5 v5.0.3 h1:ZN+IMa753KfX5hd8vVaMixjnqRZ3y8CuJKRKj1xcsSM=
+ github.com/cenkalti/backoff/v5 v5.0.3/go.mod h1:rkhZdG3JZukswDf7f0cwqPNk4K0sa+F97BxZthm/crw=
++github.com/cenkalti/backoff/v7 v7.0.3 h1:oJlXCmDgfNcGYViwioz1cZ1kHebejP4OLfJ/gqMQVWA=
++github.com/cenkalti/backoff/v7 v7.0.3/go.mod h1:qcKBGwsu4hpxHtQ8tWYsQ+ifzx2+sS+Xx/3jfe30lI8=
+ github.com/cespare/xxhash/v2 v2.1.1/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+@@ -547,8 +549,8 @@ github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78/go.mod h1:aL8wCCfTfS
+ github.com/yuin/goldmark v1.1.27/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9decYSb74=
+ github.com/yuin/goldmark v1.2.1/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9decYSb74=
+ github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
+-go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+-go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
++go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
++go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
+ go.opentelemetry.io/collector/component v1.72.0 h1:bAD/qOQK0JVnk+RRJWznM3LPlD+WPSw0/YzFfCLtu8I=
+ go.opentelemetry.io/collector/component v1.72.0/go.mod h1:YxS2wDBHMzI+I4NiPydER7phHkYk7eyiUt8yI+Ih8PE=
+ go.opentelemetry.io/collector/component/componentstatus v0.166.0 h1:F3agfZS6XjTKWQbxgKxwexhtKjlNlqk1s1TLeKr04xk=
+@@ -589,24 +591,24 @@ go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.
+ go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0/go.mod h1:3pjFS5EnOVfjvYO6/NMdtJFHFQR+8uiGtrZ965nZP4w=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 h1:LxwW/9ctSCv+QkE/cLR7M91ZIkXNMqJtEMi1vCw9U8s=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0/go.mod h1:tOsftB4SslBwwErVEPaenU2RpThXWPIU8DoJHEC4dyw=
+-go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
+-go.opentelemetry.io/otel v1.47.0/go.mod h1:8wS9O2qfXrYrzp6hIF/HOYJJf/wIhFPhR2xLuP+iXQU=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 h1:julhjPeUH/q/7hinbSdDdqt5h7Zw9YWmRlWRhI0jd54=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0/go.mod h1:Ao2mz688LH/tFf0yMAenidq6k2YNSx6SIY2q6jDACck=
++go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
++go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 h1:CuXLX0J8TrokZ6C1XmBYlJgQzVl2GTtMcY5jE23t/hg=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0/go.mod h1:OyW2/YjD4TPITIypYuWhLzJ7ko8A9NBPWfxUp36FPr8=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 h1:UFpxOpYPmMNUtOWhdb+nC1WELIgVf8z9higURrbzYU4=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0/go.mod h1:YBGjxe3lt0jtXoEXxGrGhv/jM7oUBUDVK7zhAvNyEjc=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0 h1:aXZXsZ012wOgVkqaiQv+Z/d8V0xKjmg70F6m4CE94lc=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0/go.mod h1:ziu1gUIJhAaxM3EV1e3Ralk5AAyL1UOYz3lJJ4VSI38=
+-go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lqCcI=
+-go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
+-go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
+-go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
+-go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
+-go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
+-go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
+-go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
+-go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
+-go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0 h1:VU+LgQ5ZCS4JUr8xFjkSDRHVGgtbP8uKDG1XiQvwFFg=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0/go.mod h1:/XhwmD+kqbGuJZrNYKdkuP6ysLv9FBVfps7XEb4hPCc=
++go.opentelemetry.io/otel/log v1.48.0 h1:End7kfHjTOT7m2aQxasIeXyk03VkGja8OLy/z11DzOw=
++go.opentelemetry.io/otel/log v1.48.0/go.mod h1:J2AqJn5ckRJ/7/gAyI1tvhuy/kjMuKrbnDZ7mkkHPE8=
++go.opentelemetry.io/ot
 ```
 
-**File**: `storage/remote/codec_test.go` (modified, +1/-1)
+**File**: `tracing/tracing.go` (modified, +1/-1)
 ```diff
-@@ -15,7 +15,6 @@ package remote
- 
- import (
- 	"bytes"
--	"compress/gzip"
- 	"errors"
- 	"fmt"
- 	"io"
-@@ -26,6 +25,7 @@ import (
- 	"testing"
- 
- 	"github.com/gogo/protobuf/proto"
-+	"github.com/klauspost/compress/gzip"
- 	"github.com/prometheus/common/model"
- 	"github.com/stretchr/testify/require"
- 	"go.opentelemetry.io/collector/pdata/pmetric"
+@@ -29,7 +29,7 @@ import (
+ 	"go.opentelemetry.io/otel/propagation"
+ 	"go.opentelemetry.io/otel/sdk/resource"
+ 	tracesdk "go.opentelemetry.io/otel/sdk/trace"
+-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
++	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
+ 	"go.opentelemetry.io/otel/trace"
+ 	"go.opentelemetry.io/otel/trace/noop"
+ 	"google.golang.org/grpc/credentials"
 ```
 
 ---
 
-### Incident Patch 2: `1f7f7818` (2026-12-29)
-**Commit Message**: Merge pull request #20383 from lazerg/fix/issue-20382-copystate-duplicates
+### Incident Patch 3: `a25ab310` (2026-12-31)
+**Commit Message**: chore(deps): update dependency http-proxy-middleware to v4.2.2 [security] (#20667)
 
-rules: don't mark surviving duplicate rule series stale on reload
+* chore(deps): update dependency http-proxy-middleware to v4.2.2 [security]
+* chore(deps): update transitive http-proxy-middleware to 2.0.12 [security]
 
-**File**: `rules/group.go` (modified, +2/-1)
+---------
+
+Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: Arve Knudsen <[REDACTED_EMAIL]>
+
+**File**: `web/ui/react-app/pnpm-lock.yaml` (modified, +12/-12)
 ```diff
-@@ -499,10 +499,11 @@ func (g *Group) CopyState(from *Group) {
- 	for fi, fromRule := range from.rules {
- 		nameAndLabels := nameAndLabels(fromRule)
- 		l := ruleMap[nameAndLabels]
--		if len(l) != 0 {
-+		if len(l) != 0 && l[0] == fi {
- 			for _, series := range from.seriesInPreviousEval[fi] {
- 				g.staleSeries = append(g.staleSeries, series)
- 			}
-+			ruleMap[nameAndLabels] = l[1:]
- 		}
- 	}
- }
-```
-
-**File**: `rules/manager_test.go` (modified, +3/-1)
-```diff
-@@ -846,6 +846,7 @@ func TestCopyState(t *testing.T) {
- 			NewRecordingRule("rule3", nil, labels.FromStrings("l1", "v2")),
- 			NewRecordingRule("rule3", nil, labels.FromStrings("l1", "v3")),
- 			NewAlertingRule("alert2", nil, 0, 0, labels.FromStrings("l2", "v1"), labels.EmptyLabels(), labels.EmptyLabels(), "", true, nil),
-+			NewRecordingRule("rule3", nil, labels.FromStrings("l1", "v2")),
- 		},
- 		seriesInPreviousEval: []map[string]trackedSeries{
- 			{},
-@@ -855,6 +856,7 @@ func TestCopyState(t *testing.T) {
- 			{"r3b": {labels: labels.FromStrings("l1", "v2")}},
- 			{"r3c": {labels: labels.FromStrings("l1", "v3")}},
- 			{"a2": {labels: labels.FromStrings("l2", "v1")}},
-+			{"r3d": {labels: labels.FromStrings("l1", "v4")}},
- 		},
- 		evaluationTime: time.Second,
- 	}
-@@ -888,7 +890,7 @@ func TestCopyState(t *testing.T) {
- 	require.Equal(t, oldGroup.rules[0], newGroup.rules[3])
- 	require.Equal(t, oldGroup.evaluationTime, newGroup.evaluationTime)
- 	require.Equal(t, oldGroup.lastEvaluation, newGroup.lastEvaluation)
--	require.Equal(t, []trackedSeries{{labels: labels.FromStrings("l1", "v3")}}, newGroup.staleSeries)
-+	require.Equal(t, []trackedSeries{{labels: labels.FromStrings("l1", "v3")}, {labels: labels.FromStrings("l1", "v4")}}, newGroup.staleSeries)
- }
+@@ -73,7 +73,7 @@ importers:
+         version: 9.5.0(react@18.3.1)
+       http-proxy-middleware:
+         specifier: ^4.2.0
+-        version: 4.2.0(supports-color@8.1.1)
++        version: 4.2.2(supports-color@8.1.1)
+       jquery:
+         specifier: ^3.7.1
+         version: 3.8.0
+@@ -3570,17 +3570,17 @@ packages:
+     resolution: {integrity: sha512-k0zdNgqWTGA6aeIRVpvfVob4fL52dTfaehylg0Y4UvSySvOq/Y+BOyPrgpUrA7HylqvU8vIZGsRuXmspskV0Tg==}
+     engines: {node: '>= 6'}
  
- func TestDeletedRuleMarkedStale(t *testing.T) {
+-  http-proxy-middleware@2.0.9:
+-    resolution: {integrity: sha512-c1IyJYLYppU574+YI7R4QyX2ystMtVXZwIdzazUIPIJsHuWNd+mho2j+bKoHftndicGj9yh+xjd+l0yj7VeT1Q==}
++  http-proxy-middleware@2.0.12:
++    resolution: {integrity: sha512-XlshaD1JTph+1Itj2B+m+zrVaMKmdYkE+452U+scHCsQgL2eXpjGliTmHLZi8Ly5/w86IC9ZGrOYTuzTyUMxAg==}
+     engines: {node: '>=12.0.0'}
+     peerDependencies:
+       '@types/express': ^4.17.13
+     peerDependenciesMeta:
+       '@types/express':
+         optional: true
+ 
+-  http-proxy-middleware@4.2.0:
+-    resolution: {integrity: sha512-ZA+oNOoM+GLoFTIzhkJptVQov73Srep2LBqhF8hG8CIPKO3nam1jonXVQ/QUH8RbwsmaaVz2SOJdzBNBHNtKbw==}
++  http-proxy-middleware@4.2.2:
++    resolution: {integrity: sha512-GHP6tbjWsdSZbWSyqYvwPwoR76ozJ2IccVYoBR702N9vfqO0KBIwJ9vkDRErxwbb5Z6ej2Wn+9D/YitlUTseSQ==}
+     engines: {node: ^22.15.0 || ^24.0.0 || >=26.0.0}
+ 
+   http-proxy@1.18.1:
+@@ -3591,8 +3591,8 @@ packages:
+     resolution: {integrity: sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==}
+     engines: {node: '>= 6'}
+ 
+-  httpxy@0.5.5:
+-    resolution: {integrity: sha512-uDjmnPyp1q4Sgzf3w+J/Fc6UqcCEj0x4Wjp7OqK5dGhNeDgpyrAmnS6ey8QWrX3SWDon2DMKf9sBa5X9+CVyMA==}
++  httpxy@0.5.6:
++    resolution: {integrity: sha512-iqc3nOxvNb5FxbhJozt8wNmHgjlmk4zzba512jMEXVwHCEBCbGAj49eGfy5PI8ts3/LFSFq8siiSNqwfY1AlfQ==}
+ 
+   human-signals@2.1.0:
+     resolution: {integrity: sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==}
+@@ -10438,7 +10438,7 @@ snapshots:
+     transitivePeerDependencies:
+       - supports-color
+ 
+-  http-proxy-middleware@2.0.9(@types/express@4.17.25)(debug@4.4.3(supports-color@8.1.1)):
++  http-proxy-middleware@2.0.12(@types/express@4.17.25)(debug@4.4.3(supports-color@8.1.1)):
+     dependencies:
+       '@types/http-proxy': 1.17.17
+       http-proxy: 1.18.1(debug@4.4.3(supports-color@8.1.1))
+@@ -10450,10 +10450,10 @@ snapshots:
+     transitivePeerDependencies:
+       - debug
+ 
+-  http-proxy-middleware@4.2.0(supports-color@8.1.1):
++  http-proxy-middleware@4.2.2(supports-color@8.1.1):
+     dependencies:
+       debug: 4.4.3(supports-color@8.1.1)
+-      httpxy: 0.5.5
++      httpxy: 0.5.6
+       is-glob: 4.0.3
+       is-plain-obj: 4.1.0
+       micromatch: 4.0.8
+@@ -10475,7 +10475,7 @@ snapshots:
+     transitivePeerDependencies:
+       - supports-color
+ 
+-  httpxy@0.5.5: {}
++  httpxy@0.5.6: {}
+ 
+   human-signals@2.1.0: {}
+ 
+@@ -13452,7 +13452,7 @@ snapshots:
+       express: 4.22.2(supports-color@8.1.1)
+       graceful-fs: 4.2.11
+       html-entities: 2.6.0
+-      http-proxy-middleware: 2.0.9(@types/express@4.17.25)(debug@4.4.3(supports-color@8.1.1))
++      http-proxy-middleware: 2.0.12(@types/express@4.17.25)(debug@4.4.3(supports-color@8.1.1))
+       ipaddr.js: 2.4.0
+       launch-editor: 2.13.2
+       open: 8.4.2
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21082** (2026-12-29): scrape: use "non-reserved labels" in Target comments (@shilohlee98)
-- **PR #21044** (closed): docs: outline exemplar storage in TSDB blocks (@sharanyasharma8)
-- **PR #21038** (closed): discovery/consul: reset wait index when X-Consul-Index goes backwards (#20986) (@mohitrajdeo)
-- **PR #21021** (closed): rules: only mark unmatched duplicate rules stale in Group.CopyState (@ParthP511)
-- **PR #21016** (2026-12-24): model/histogram: reject NaN zero thresholds (@roidelapluie)
-- **PR #21015** (closed): discovery/kubernetes: attach node metadata to extra container port targets (@eraseredraw)
+- **PR #21114** (closed): tsdb: fix file descriptor leak in writeMetaFile on early return (@akhilamalakota)
+- **PR #21111** (2026-12-30): docs: remove the Gitpod link from CONTRIBUTING.md (@sudhi76)
+- **PR #21104** (2026-12-30): scripts: make check-go-mod-version.sh work with Bash 3.2 (@sudhi76)
+- **PR #21097** (2026-12-31): fix(deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to v1.48.0 [security] (@renovate[bot])
+- **PR #21096** (2026-12-31): fix(deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.48.0 [security] (@renovate[bot])
+- **PR #21095** (closed): fix(deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace to v1.48.0 [security] - autoclosed (@renovate[bot])
 
 ---
 
@@ -2004,37 +2206,31 @@ rules: don't mark surviving duplicate rule series stale on reload
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix depguard rules for gzip and zlib
+## X. deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptrace
 
 **RULE**:
-When implementing operations in `.golangci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1589810e`: fix depguard rules for gzip and zlib. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd2d6af3`: deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.48.0 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.golangci.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            - pkg: "compress/gzip"
-              desc: "Use github.com/klauspost/compress/gzip instead of compress/gzip"
-            - pkg: "compress/zlib"
-              desc: "Use github.com/klauspost/compress/zlib instead of compress/zlib"
+	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            - pkg: "gzip"
-              desc: "Use github.com/klauspost/compress instead of gzip"
-            - pkg: "zlib"
-              desc: "Use github.com/klauspost/compress instead of zlib"
+	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1589810e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd2d6af3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

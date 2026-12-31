@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "6aea7b8f",
+    "sourceVersion": "cd2d6af3",
     "license": "Apache-2.0",
-    "contentHash": "af709991a258474e7a3da09f5fa70ba1377817821905ebe7fcec87260a9f9598",
-    "lastHarvestedAt": "2026-12-30T11:47:43.642Z",
+    "contentHash": "c66a64e1a892cc155de10984b6158de0d5e2ab78ae145bb9cebee6bc9e37054b",
+    "lastHarvestedAt": "2026-12-31T20:45:47.398Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -12935,8 +12935,8 @@
     "sourceUrl": "https://huggingface.co/inworld/voice-isolator",
     "sourceVersion": "hf-inworld-voice-isolator",
     "license": "Open-Source",
-    "contentHash": "9fe67c0436b63d7458f0aff89df2f202df06af726bf92a1477c8bbc3fcb63d84",
-    "lastHarvestedAt": "2026-12-23T14:58:01.756Z",
+    "contentHash": "ee6142e2fd26263f9f9ec57c0dc87820f66cabdb1d702fcbe4bee724b7e3ed2e",
+    "lastHarvestedAt": "2026-12-31T20:45:37.943Z",
     "learningId": "learn-huggingface-inworld-voice-isolator"
   },
   "hf-reson8-rumble-2-flash": {

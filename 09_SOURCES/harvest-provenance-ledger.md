@@ -23212,3 +23212,5 @@ Every entry in this ledger must capture:
 | `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `c9de97db` | Multi-dimensional audit evidence | 2026-12-31T20:26:28.736Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `aacddff9` | Multi-dimensional audit evidence | 2026-12-31T20:26:33.724Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `720f9de9` | Multi-dimensional audit evidence | 2026-12-31T20:26:37.246Z |
+| `learn-huggingface-inworld-voice-isolator` | `https://huggingface.co/inworld/voice-isolator` | `hf-inworld` | Multi-dimensional audit evidence | 2026-12-31T20:45:37.943Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `cd2d6af3` | Multi-dimensional audit evidence | 2026-12-31T20:45:47.398Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T20:26:45.611Z",
+  "last_updated": "2026-12-31T20:45:58.618Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43496,
+  "total_items": 43498,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa2b2493a3e830553a2ad86f48d796658a34d36e4522310a5adf00e8dc05538a",
+      "content_hash": "a24290c60be993b85992fe724c336c12f8581166442adf2b4f1ad8c17f833469",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T18:57:52.324Z"
+      "persisted_at": "2026-12-31T20:45:58.618Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220110,8 +220110,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "6aea7b8f",
-      "content_hash": "af709991a258474e7a3da09f5fa70ba1377817821905ebe7fcec87260a9f9598",
+      "source_version": "cd2d6af3",
+      "content_hash": "c66a64e1a892cc155de10984b6158de0d5e2ab78ae145bb9cebee6bc9e37054b",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -220274,6 +220274,11 @@
           "number": 16616,
           "title": "fix depguard rules for gzip and zlib",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16648,
+          "title": "update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptrace",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220281,7 +220286,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T11:47:43.019Z",
+      "verified_at": "2026-12-31T20:45:46.862Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220323,10 +220328,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "6aea7b8f",
-      "content_hash": "3448072ea31bb7268878e0f73d916f50029de789c549e8b0e4d84fbd84bf9276",
+      "source_version": "cd2d6af3",
+      "content_hash": "a79f2992b62feb8b0a40f677c293ee69901df17f09c8dac07106cd1875ce2cbd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-30T11:47:44.550Z"
+      "persisted_at": "2026-12-31T20:45:48.513Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -220335,10 +220340,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "6aea7b8f",
-      "content_hash": "ba300857f4ce4fe30c76317ac88527aca08d5f56486d5665011e564e2312bbb2",
+      "source_version": "cd2d6af3",
+      "content_hash": "b7ee0ad3e8fd536737e8b4075761099ee1feab4bb46cda7ad4938077072955c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T11:47:44.963Z"
+      "persisted_at": "2026-12-31T20:45:49.000Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -283697,9 +283702,9 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "15c307df530b73b12f6474fcf1ffe7c8b26b042c43d3309f42326274ca324df7",
+      "content_hash": "0e3955189e43c4fa9968d899588b3a116ab4eddfa7d593d294e35716bb3fa866",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T19:45:42.121Z"
+      "persisted_at": "2026-12-31T20:45:54.974Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning",
@@ -283709,9 +283714,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "84bd0def4dbd7095e6a8b2f50311a4e67a43374c88cff6b8f9314bd97904b24a",
+      "content_hash": "ed2a02bd5858ec6ac1beb247c0a781579a682166cda44f818ebbe73aa66dfee7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T19:45:42.427Z"
+      "persisted_at": "2026-12-31T20:45:55.440Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -324044,7 +324049,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inworld/voice-isolator",
       "source_version": "hf-inworld-voice-isolator",
-      "content_hash": "9fe67c0436b63d7458f0aff89df2f202df06af726bf92a1477c8bbc3fcb63d84",
+      "content_hash": "ee6142e2fd26263f9f9ec57c0dc87820f66cabdb1d702fcbe4bee724b7e3ed2e",
       "dossier_path": "07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md",
       "promoted_rules": [],
@@ -324053,7 +324058,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T14:58:01.214Z",
+      "verified_at": "2026-12-31T20:45:37.380Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -324070,9 +324075,9 @@
       "title": "Research & Knowledge Intelligence: inworld/voice-isolator Core Invariants",
       "repository": "inworld/voice-isolator",
       "source_version": "hf-inworld-voice-isolator",
-      "content_hash": "9e0d66a231cb47b874899ff00efbc062b9631986082ede4e47179da016798720",
+      "content_hash": "d7690bf2f492919043bd885642dbe84ee9ad692f6d2452d1b2e95e129ea8b872",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T14:58:02.203Z"
+      "persisted_at": "2026-12-31T20:45:38.600Z"
     },
     "rule-9327": {
       "learning_id": "rule-9327",
@@ -324134,9 +324139,9 @@
       "title": "Research & Knowledge Intelligence: hf-inworld-voice-isolator-learnings Core Invariants",
       "repository": "hf-inworld-voice-isolator-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bdc09fe9eb34474497c0e2519490ec2ea4a44e9479b016fa078d34665c53eb3",
+      "content_hash": "92b5a48723d0ecf097e46aacfa1535389e2fbbcc580ee02d60d435df3723f094",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T14:58:27.873Z"
+      "persisted_at": "2026-12-31T20:45:53.019Z"
     },
     "candidate_directive-fix-typos": {
       "item_id": "candidate_directive-fix-typos",
@@ -573646,9 +573651,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f0068c751497aec143184db6d54d286a82f064aeb9fdee5d77dabed5f1f4b56",
+      "content_hash": "37adf84922cb6e0daff0e36164b146faaed8f94343e2f1971df9b287e4acd570",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T18:57:51.748Z"
+      "persisted_at": "2026-12-31T20:45:58.152Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -606287,13 +606292,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F502-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-A60L-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1cf0ccaebd384bf9f36e9585a7d9216070841860bc59379e5bd54aa70dcc6b39",
+      "content_hash": "a45265dd924e613fd0c9d87469f1dc8ced9aff382f286d9b0067bb397e9dc7ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T18:57:51.122Z"
+      "persisted_at": "2026-12-31T20:45:57.622Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -607092,15 +607097,15 @@
       "learning_id": "rule-16648",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 16648,
-      "title": "Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to",
-      "source_url": "https://github.com/gardener/gardener",
-      "source_version": "4b3d3aa8",
+      "title": "update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptrace",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "cd2d6af3",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-30T16:46:14.562Z"
+      "verified_at": "2026-12-31T20:45:46.862Z"
     },
     "candidate_directive-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptracegrpc-to": {
       "item_id": "candidate_directive-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptracegrpc-to",
@@ -614101,6 +614106,30 @@
       "content_hash": "640d93d02842af5afba1698c137a40afdccc9c070957907b19f1c77573384ff4",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T20:26:44.939Z"
+    },
+    "candidate_directive-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptrace": {
+      "item_id": "candidate_directive-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptrace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9YL2-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptrace.md",
+      "title": "update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptrace",
+      "repository": "prometheus/prometheus",
+      "source_version": "cd2d6af3",
+      "content_hash": "bcc3d70b1b8754f690f99e680ca64981244fd10584657fc9ebd854982041eb1b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T20:45:47.991Z"
+    },
+    "candidate_directive-deps-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptrace": {
+      "item_id": "candidate_directive-deps-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptrace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A3JN-deps-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptrace.md",
+      "title": "deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptrace",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "91680ef57a56ff03a6f9ecbd951950bce510cb5e5bc9f86b5fe94771075080c0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T20:45:54.419Z"
     }
   },
   "ai-builder-brain": {

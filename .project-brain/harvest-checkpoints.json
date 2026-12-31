@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T20:26:37.256Z",
+  "last_updated": "2026-12-31T20:45:47.412Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "af709991a258474e7a3da09f5fa70ba1377817821905ebe7fcec87260a9f9598",
-      "verified_at": "2026-12-30T11:47:43.652Z",
+      "content_hash": "c66a64e1a892cc155de10984b6158de0d5e2ab78ae145bb9cebee6bc9e37054b",
+      "verified_at": "2026-12-31T20:45:47.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T11:47:43.652Z"
+      "last_updated": "2026-12-31T20:45:47.411Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -19491,14 +19491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inworld-voice-isolator",
-      "content_hash": "9fe67c0436b63d7458f0aff89df2f202df06af726bf92a1477c8bbc3fcb63d84",
-      "verified_at": "2026-12-23T14:58:01.766Z",
+      "content_hash": "ee6142e2fd26263f9f9ec57c0dc87820f66cabdb1d702fcbe4bee724b7e3ed2e",
+      "verified_at": "2026-12-31T20:45:38.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T14:58:01.766Z"
+      "last_updated": "2026-12-31T20:45:38.029Z"
     },
     "Reson8/Rumble-2-Flash": {
       "repository": "Reson8/Rumble-2-Flash",

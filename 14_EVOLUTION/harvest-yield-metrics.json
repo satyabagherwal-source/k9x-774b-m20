@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T20:26:37.253Z",
-  "total_cycles_completed": 21726,
-  "total_learnings_persisted": 21726,
-  "total_rules_promoted": 18208,
+  "last_updated": "2026-12-31T20:45:47.407Z",
+  "total_cycles_completed": 21728,
+  "total_learnings_persisted": 21728,
+  "total_rules_promoted": 18209,
   "history": [
-    {
-      "timestamp": "2026-12-30T23:04:14.421Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T23:04:17.050Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T23:18:14.119Z",
       "repository": "xiaomi-research/Xiaomi-OCR-0",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T20:26:37.253Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T20:45:37.955Z",
+      "repository": "inworld/voice-isolator",
+      "learningId": "learn-huggingface-inworld-voice-isolator",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T20:45:47.407Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
