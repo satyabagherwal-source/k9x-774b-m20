@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T03:11:39.764Z",
+  "last_updated": "2026-12-31T03:26:39.560Z",
   "directives": [
     {
       "id": "CD-001",
@@ -208948,6 +208948,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-5JI1",
+      "directive_title": "Empirical Invariant Guard in config.rs",
+      "source_repo": "mufeedvh-code2prompt-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5JI1-empirical-invariant-guard-in-config-rs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-5M87",
+      "directive_title": "slow BigQuery source tests in CI and the broken nightly cleanup",
+      "source_repo": "peerdb-io-peerdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5M87-slow-bigquery-source-tests-in-ci-and-the-broken-nightly-cleanup.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-5F04",
+      "directive_title": "NUC 278 Lua-Style Inequality",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "375cfbc5",
+      "staged_file": "11_INBOX/candidate-directives/CD-5F04-nuc-278-lua-style-inequality.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-34C21D",
+      "directive_title": "Empirical Invariant Guard in config.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mufeedvh-code2prompt",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-34C21D-empirical-invariant-guard-in-config-rs.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-7A552D",
+      "directive_title": "slow BigQuery source tests in CI and the broken nightly cleanup",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "peerdb-io-peerdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7A552D-slow-bigquery-source-tests-in-ci-and-the.md",
+      "staged_date": "2026-12-31"
     }
   ]
 }

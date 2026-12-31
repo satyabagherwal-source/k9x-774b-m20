@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T03:11:29.746Z",
-  "total_cycles_completed": 21568,
-  "total_learnings_persisted": 21568,
-  "total_rules_promoted": 18083,
+  "last_updated": "2026-12-31T03:26:29.683Z",
+  "total_cycles_completed": 21572,
+  "total_learnings_persisted": 21572,
+  "total_rules_promoted": 18085,
   "history": [
-    {
-      "timestamp": "2026-12-30T07:45:04.339Z",
-      "repository": "NeuralNomadsAI/CodeNomad",
-      "learningId": "learn-github-neuralnomadsai-codenomad",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T07:45:12.309Z",
-      "repository": "juicedata/juicefs",
-      "learningId": "learn-github-juicedata-juicefs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T07:58:22.558Z",
-      "repository": "InternScience/Sage-A1.5",
-      "learningId": "learn-huggingface-internscience-sage-a1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T07:58:30.884Z",
-      "repository": "uzairansaruzi/hermex",
-      "learningId": "learn-github-uzairansaruzi-hermex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T08:26:23.935Z",
       "repository": "Qwen/Qwen3-14B",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-31T03:11:29.746Z",
       "repository": "weaviate/weaviate",
       "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T03:26:13.272Z",
+      "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+      "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T03:26:15.838Z",
+      "repository": "mufeedvh/code2prompt",
+      "learningId": "learn-github-mufeedvh-code2prompt",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T03:26:22.913Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T03:26:29.683Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

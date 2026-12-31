@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T03:11:40.502Z",
+  "last_updated": "2026-12-31T03:26:40.637Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43149,
+  "total_items": 43154,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240363,8 +240363,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "3e2acb75",
-      "content_hash": "7f00ab1dca7ad2e849947028a0bb078bc51955dd39f940880deb8d64e13de470",
+      "source_version": "375cfbc5",
+      "content_hash": "3456922d7b0866c0a8b17325d12f933e88b2b46cd18c4c91b5d7d22ab8c66336",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241639,7 +241639,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T02:14:02.339Z",
+      "verified_at": "2026-12-31T03:26:28.977Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241693,10 +241693,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3e2acb75",
-      "content_hash": "774e6531cca23b76f61c7745f247100f7cb7afa4018f47a64b0be21f64ac7eda",
+      "source_version": "375cfbc5",
+      "content_hash": "83074d4ee7acb2675c02d1e8d1bacb52189070d2975979ae2ff739ada99afb8a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T02:14:04.996Z"
+      "persisted_at": "2026-12-31T03:26:31.666Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242091,8 +242091,8 @@
       "slug": "peerdb-io-peerdb",
       "platform": "github",
       "source_url": "https://github.com/PeerDB-io/peerdb",
-      "source_version": "47667792",
-      "content_hash": "c5ab8fa9a8e2aa28e0add02a5637cdf69e29ae0e1986cff5e1af7b1dde3dcbef",
+      "source_version": "7ee12442",
+      "content_hash": "c666f38ae45795bf21cd1df0936420e5661f68a567fe52610806961c4066f48b",
       "dossier_path": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "promoted_rules": [
@@ -242280,6 +242280,11 @@
           "number": 16473,
           "title": "flaky TestCancelTableLevelResync on Postgres 19",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16724,
+          "title": "slow BigQuery source tests in CI and the broken nightly cleanup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242287,7 +242292,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T19:24:01.222Z",
+      "verified_at": "2026-12-31T03:26:22.236Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242341,10 +242346,10 @@
       "relative_path": "08_VERIFICATION/peerdb-io-peerdb-verification-protocol-empirical-defect-shield-for-peerdb-io-pee.md",
       "title": "Verification Protocol: Empirical Defect Shield for PeerDB-io/peerdb",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "47667792",
-      "content_hash": "3bb9fd3706c2a3c48bcfe69d6f3ad907ca998dd2f3e98b544284eeda7b0c7559",
+      "source_version": "7ee12442",
+      "content_hash": "a947c624ec5ec3714ba79d6d971c2f412033e1f9007c0d6b3c9570619771f751",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:24:03.352Z"
+      "persisted_at": "2026-12-31T03:26:24.431Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants",
@@ -244029,10 +244034,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3e2acb75",
-      "content_hash": "11f2d79c42079c16d32a42486d84ae587988023f9092a3fcb072b839b3ba92af",
+      "source_version": "375cfbc5",
+      "content_hash": "0babf870c1ab2b2adda735ccb9e1c6650cf7d5c8324b41e051fbb783e4920248",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T02:14:04.025Z"
+      "persisted_at": "2026-12-31T03:26:30.747Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -269005,7 +269010,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-glb-3d-coder",
-      "content_hash": "59c647aef4d07fbd373fa0962dbf9f2efb507796dc5d6f339683e3e1da469a1e",
+      "content_hash": "d8b5277dd06859da882e51cf11a9b8947ca21cccd287990c768b5fe4e6184cf3",
       "dossier_path": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md",
       "promoted_rules": [],
@@ -269014,7 +269019,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T22:57:03.966Z",
+      "verified_at": "2026-12-31T03:26:12.708Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269031,9 +269036,9 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-GLB-3D-Coder Core Invariants",
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-glb-3d-coder",
-      "content_hash": "52d470bb626ba8a503653513c1472fd3086258e38da2ab1955e83be943c5b571",
+      "content_hash": "050be4ed80ca86b883a00a7bb52c949c3d278476e4f1cb5aa8ccad1f62df0031",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T22:57:04.794Z"
+      "persisted_at": "2026-12-31T03:26:13.822Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-core-",
@@ -269043,9 +269048,9 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-glb-3d-coder-learnings Core Invariants",
       "repository": "hf-ccore-qwen3.5-4b-glb-3d-coder-learnings",
       "source_version": "HEAD",
-      "content_hash": "4eb5b0e4b3620372b2695adca0851047286cdef3b85c18db0e2a3ba06195b355",
+      "content_hash": "a1509af14362a1396c5b9db58fc9f4ddbc48aa2e0ede60291b37fb9fba2d91b7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T22:57:57.143Z"
+      "persisted_at": "2026-12-31T03:26:38.295Z"
     },
     "rule-8619": {
       "learning_id": "rule-8619",
@@ -311706,10 +311711,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "47667792",
-      "content_hash": "1f77925a4e4cbc5b2b2a5991e07d0bea5e15e0ae2e5adf438a80364773a75722",
+      "source_version": "7ee12442",
+      "content_hash": "7a3709ef088123436810d694b0678fa05fa1efc9665898a505f59bc8772d70aa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T19:24:02.900Z"
+      "persisted_at": "2026-12-31T03:26:23.906Z"
     },
     "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla": {
       "item_id": "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla",
@@ -311731,9 +311736,9 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ecaaa5988481c9bab5a7ab7b3ad6faa5e96781c8cc307be38e1eb035db39551",
+      "content_hash": "b1060150a9de22b8f054b6c77b45f33cbe8a91c9f35d3563cb7c545444640cac",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T19:24:56.897Z"
+      "persisted_at": "2026-12-31T03:26:40.149Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings",
@@ -311743,9 +311748,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for peerdb-io-peerdb-learnings",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "edd7a7eaac325738c46568cd12c3be229b46ba5cc7b4386d97a96ef2b2039240",
+      "content_hash": "06afeda10390b926f4d7a259f478eb0efca64104aa9262b2f01ebf77fe6098a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:24:57.398Z"
+      "persisted_at": "2026-12-31T03:26:40.637Z"
     },
     "learn-huggingface-comfy-org-wan-2-2": {
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
@@ -378671,10 +378676,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3e2acb75",
-      "content_hash": "b8580036adba5e91a521a4e85950eaf775d54bf39a6473dcf361f48444cec933",
+      "source_version": "375cfbc5",
+      "content_hash": "40f60727344aee086ab5464004747b2c95b9a4abd5c2c9b98772611a0dc6df32",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T02:14:04.589Z"
+      "persisted_at": "2026-12-31T03:26:31.266Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -569494,8 +569499,8 @@
       "slug": "mufeedvh-code2prompt",
       "platform": "github",
       "source_url": "https://github.com/mufeedvh/code2prompt",
-      "source_version": "c4773bb8",
-      "content_hash": "d17b5b4e473d98997cfb0ec2adf694b47ccb7b17e05c021af69b71b56d10fafe",
+      "source_version": "55e9ec31",
+      "content_hash": "e3e41a78d7cb42b057c9562dfffb389c68bacacc0872a4c4cbe0dfeedc275d2f",
       "dossier_path": "07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
       "promoted_rules": [
@@ -569518,6 +569523,11 @@
           "number": 16367,
           "title": "add code2prompt-mcp crate, a Rust MCP server built on rmcp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16723,
+          "title": "Empirical Invariant Guard in config.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -569525,7 +569535,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T03:46:58.746Z",
+      "verified_at": "2026-12-31T03:26:15.190Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -569567,10 +569577,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-content-information-intelligence-mufeedvh-code2prompt-core-.md",
       "title": "Content & Information Intelligence: mufeedvh/code2prompt Core Invariants",
       "repository": "mufeedvh/code2prompt",
-      "source_version": "c4773bb8",
-      "content_hash": "f221f871fc4934c11b3f3df2d13cdc9fe4d2f6367de7853d5264562deeaa0a30",
+      "source_version": "55e9ec31",
+      "content_hash": "0ee905d8da56923eaf201d960e503b4503ba0588d3caa5ba864a5abca84369f6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-29T03:47:00.599Z"
+      "persisted_at": "2026-12-31T03:26:16.912Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt",
@@ -569579,10 +569589,10 @@
       "relative_path": "08_VERIFICATION/mufeedvh-code2prompt-verification-protocol-empirical-defect-shield-for-mufeedvh-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mufeedvh/code2prompt",
       "repository": "mufeedvh/code2prompt",
-      "source_version": "c4773bb8",
-      "content_hash": "87d584062d1d067f430f90f154d7c81c2afeff8d53747fe8d73636596abc0ec5",
+      "source_version": "55e9ec31",
+      "content_hash": "e33995acfd65af1f21524ce3061db16086655f864fc5606870375e57de7ae564",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T03:47:01.178Z"
+      "persisted_at": "2026-12-31T03:26:17.422Z"
     },
     "rule-15635": {
       "learning_id": "rule-15635",
@@ -569682,9 +569692,9 @@
       "title": "Content & Information Intelligence: mufeedvh-code2prompt-learnings Core Invariants",
       "repository": "mufeedvh-code2prompt-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a30148a7eebab17cb2dd22edd785aeecaf1b6f28dd81b8b728d1f09538a0fb1",
+      "content_hash": "dd44418f527f72992dddf268a83adff954538eecf51d7fe29fef9c1a3fa8ac8b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-29T03:47:22.945Z"
+      "persisted_at": "2026-12-31T03:26:36.731Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt-learnings",
@@ -569694,9 +569704,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mufeedvh-code2prompt-learnings",
       "repository": "mufeedvh-code2prompt-learnings",
       "source_version": "HEAD",
-      "content_hash": "651198b321c5a0e444bda70fcc45b59eae56e43e349369ae88563470aa26be59",
+      "content_hash": "89ed4ee152e0c595b58fac671e55a4319ac023ff8a11f65e8fbe70dcdca46137",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T03:47:23.440Z"
+      "persisted_at": "2026-12-31T03:26:37.215Z"
     },
     "rule-15638": {
       "learning_id": "rule-15638",
@@ -609030,6 +609040,70 @@
       "content_hash": "13959a82c9ba315cdcec358181ef17ee25b3e58ab36b2ae133bd09f3cd3d7761",
       "domain_letter": "I",
       "persisted_at": "2026-12-31T03:11:39.764Z"
+    },
+    "rule-16723": {
+      "learning_id": "rule-16723",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16723,
+      "title": "Empirical Invariant Guard in config.rs",
+      "source_url": "https://github.com/mufeedvh/code2prompt",
+      "source_version": "55e9ec31",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T03:26:15.190Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-config-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-config-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5JI1-empirical-invariant-guard-in-config-rs.md",
+      "title": "Empirical Invariant Guard in config.rs",
+      "repository": "mufeedvh-code2prompt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "31bcb3ffab5760afb05b2c2c50960000effb4870239632d732f83d6e1c9dd6c6",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T03:26:36.027Z"
+    },
+    "rule-16724": {
+      "learning_id": "rule-16724",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16724,
+      "title": "slow BigQuery source tests in CI and the broken nightly cleanup",
+      "source_url": "https://github.com/PeerDB-io/peerdb",
+      "source_version": "7ee12442",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T03:26:22.236Z"
+    },
+    "candidate_directive-slow-bigquery-source-tests-in-ci-and-the-broken-nightly-cleanup": {
+      "item_id": "candidate_directive-slow-bigquery-source-tests-in-ci-and-the-broken-nightly-cleanup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5M87-slow-bigquery-source-tests-in-ci-and-the-broken-nightly-cleanup.md",
+      "title": "slow BigQuery source tests in CI and the broken nightly cleanup",
+      "repository": "peerdb-io-peerdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f510bd591dc697ce4fdc2cc6ecffa1631c839fef35ff2380e9f46960170980a3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T03:26:39.560Z"
+    },
+    "candidate_directive-nuc-278-lua-style-inequality": {
+      "item_id": "candidate_directive-nuc-278-lua-style-inequality",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5F04-nuc-278-lua-style-inequality.md",
+      "title": "NUC 278 Lua-Style Inequality",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "375cfbc5",
+      "content_hash": "69316f4f5cf7ae533b282ae2f8ea0d0b76fd5494ff5f30c5e8edbe369d27137a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T03:26:30.197Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T03:11:40.159Z",
+  "last_updated": "2026-12-31T03:26:40.149Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -18831,8 +18831,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "11f2d79c42079c16d32a42486d84ae587988023f9092a3fcb072b839b3ba92af",
-      "created_at": "2026-12-31T02:14:04.025Z"
+      "content_hash": "0babf870c1ab2b2adda735ccb9e1c6650cf7d5c8324b41e051fbb783e4920248",
+      "created_at": "2026-12-31T03:26:30.747Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -24238,8 +24238,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-GLB-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-glb-3d-coder-research-knowledge-intelligence-ccore-qwen3-5-4.md",
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
-      "content_hash": "52d470bb626ba8a503653513c1472fd3086258e38da2ab1955e83be943c5b571",
-      "created_at": "2026-12-22T22:57:04.794Z"
+      "content_hash": "050be4ed80ca86b883a00a7bb52c949c3d278476e4f1cb5aa8ccad1f62df0031",
+      "created_at": "2026-12-31T03:26:13.822Z"
     },
     "DOM-D-55AF5812": {
       "record_id": "DOM-D-55AF5812",
@@ -24289,8 +24289,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-glb-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
       "repository": "hf-ccore-qwen3.5-4b-glb-3d-coder-learnings",
-      "content_hash": "4eb5b0e4b3620372b2695adca0851047286cdef3b85c18db0e2a3ba06195b355",
-      "created_at": "2026-12-22T22:57:57.143Z"
+      "content_hash": "a1509af14362a1396c5b9db58fc9f4ddbc48aa2e0ede60291b37fb9fba2d91b7",
+      "created_at": "2026-12-31T03:26:38.295Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-loopforge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-loopforge-core-invariants",
@@ -32606,8 +32606,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "1f77925a4e4cbc5b2b2a5991e07d0bea5e15e0ae2e5adf438a80364773a75722",
-      "created_at": "2026-12-29T19:24:02.900Z"
+      "content_hash": "7a3709ef088123436810d694b0678fa05fa1efc9665898a505f59bc8772d70aa",
+      "created_at": "2026-12-31T03:26:23.906Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -32615,8 +32615,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "2ecaaa5988481c9bab5a7ab7b3ad6faa5e96781c8cc307be38e1eb035db39551",
-      "created_at": "2026-12-29T19:24:56.897Z"
+      "content_hash": "b1060150a9de22b8f054b6c77b45f33cbe8a91c9f35d3563cb7c545444640cac",
+      "created_at": "2026-12-31T03:26:40.149Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -85305,8 +85305,8 @@
       "title": "Content & Information Intelligence: mufeedvh/code2prompt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-content-information-intelligence-mufeedvh-code2prompt-core-.md",
       "repository": "mufeedvh/code2prompt",
-      "content_hash": "f221f871fc4934c11b3f3df2d13cdc9fe4d2f6367de7853d5264562deeaa0a30",
-      "created_at": "2026-12-29T03:47:00.599Z"
+      "content_hash": "0ee905d8da56923eaf201d960e503b4503ba0588d3caa5ba864a5abca84369f6",
+      "created_at": "2026-12-31T03:26:16.912Z"
     },
     "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants",
@@ -85314,8 +85314,8 @@
       "title": "Content & Information Intelligence: mufeedvh-code2prompt-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-learnings-content-information-intelligence-mufeedvh-code2pr.md",
       "repository": "mufeedvh-code2prompt-learnings",
-      "content_hash": "7a30148a7eebab17cb2dd22edd785aeecaf1b6f28dd81b8b728d1f09538a0fb1",
-      "created_at": "2026-12-29T03:47:22.945Z"
+      "content_hash": "dd44418f527f72992dddf268a83adff954538eecf51d7fe29fef9c1a3fa8ac8b",
+      "created_at": "2026-12-31T03:26:36.731Z"
     },
     "DOM-H-21156534": {
       "record_id": "DOM-H-21156534",

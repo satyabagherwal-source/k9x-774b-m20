@@ -23036,3 +23036,7 @@ Every entry in this ledger must capture:
 | `learn-github-aws-amplify-amplify-js` | `https://github.com/aws-amplify/amplify-js` | `182c4c59` | Multi-dimensional audit evidence | 2026-12-31T03:11:24.727Z |
 | `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `530b8d90` | Multi-dimensional audit evidence | 2026-12-31T03:11:26.452Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `4c7c2a8c` | Multi-dimensional audit evidence | 2026-12-31T03:11:29.739Z |
+| `learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-31T03:26:13.264Z |
+| `learn-github-mufeedvh-code2prompt` | `https://github.com/mufeedvh/code2prompt` | `55e9ec31` | Multi-dimensional audit evidence | 2026-12-31T03:26:15.828Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `7ee12442` | Multi-dimensional audit evidence | 2026-12-31T03:26:22.905Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `375cfbc5` | Multi-dimensional audit evidence | 2026-12-31T03:26:29.491Z |

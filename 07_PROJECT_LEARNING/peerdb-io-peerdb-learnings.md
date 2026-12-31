@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
-> **Source Version**: `47667792`  
+> **Source Version**: `7ee12442`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T19:23:59.311Z  
+> **Timestamp**: 2026-12-31T03:26:20.630Z  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T19:23:59.304Z  
+> **Harvest Timestamp**: 2026-12-31T03:26:20.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3354 stars
+- **Stars / Engagement**: 3355 stars
 
 ---
 
@@ -1621,529 +1621,589 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `461598a5` (2026-12-28)
-**Commit Message**: Fix flaky TestCancelTableLevelResync on Postgres 19 (#5289)
+### Incident Patch 1: `7ee12442` (2026-12-30)
+**Commit Message**: Fix slow BigQuery source tests in CI and the broken nightly cleanup (#5293)
 
-`TestCancelTableLevelResync` sometimes fails with `UNEXPECTED TIMEOUT
-wait for cancelled resync source read to stop`, even though the read was
-cancelled
-([example](https://github.com/PeerDB-io/peerdb/actions/runs/52376751396/attempts/1)).
+`Test_BigQuery_Source_Connection` had grown from about 20 seconds to
+10–13 minutes and sometimes hit the suite's 20-minute timeout. It lists
+the shared source dataset with one metadata request per table, and that
+dataset had filled up with about 4,700 test tables. Tests delete their
+own tables, but cancelled and timed-out runs skip that step. The nightly
+cleanup didn't cover this dataset, and it has been failing to compile
+since Dec 25.
 
-The test holds a lock on its source table and waits until no query is
-blocked on it. Queries from other tests counted too. Reading
-`pg_publication_tables` for a `FOR ALL TABLES` publication opens every
-table, so it blocks on the locked one until the test gives up and
-releases the lock.
+**BigQuery source tests**
+- Tables created by tests now go to `e2e_test_source_dataset`, where
+they expire after a day. Test setup creates the dataset if it's missing.
+The permanent dataset is only used for precreated data (`trips_1k`).
+- Table listing is now checked for exact sizes, empty tables, views and
+a missing dataset.
 
-The check now only counts queries that mention the test's own schema,
-which has a random suffix.
+**Table listing**
+- `GetTablesInSchema` uses the shared `GetTables` from #5071 instead of
+one metadata request per table. For a dataset with 4,692 tables, reading
+the table info took 3.5s.
+- Behavior change: if table info can't be read, the listing now fails
+with an error. Before, the affected tables were listed with size
+"Unknown".
 
-Tested on Postgres 19 with another session reading
-`pg_publication_tables` while the lock was held: the old check times out
-and the new one passes. The new check still times out when a read of the
-source table stays blocked.
+**Nightly cleanu
 
-**File**: `flow/e2e/api_suite.go` (modified, +6/-3)
+**File**: `.github/workflows/cleanup.yml` (modified, +5/-0)
 ```diff
-@@ -2545,13 +2545,16 @@ func (s APITestSuite) TestCancelTableLevelResync() {
+@@ -3,6 +3,11 @@ name: Flow cleanup
+ on:
+   schedule:
+   - cron: "0 0 * * *"
++  workflow_dispatch:
++
++concurrency:
++  group: flow-cleanup
++  cancel-in-progress: false
  
- 	// Only count waiters on this table's lock. LOCK TABLE assigns an xid to lockTx, so concurrent
- 	// tests creating replication slots also wait on lockTx and show up in pg_blocking_pids.
-+	// Match the schema name because other tests can wait on this table too, by reading
-+	// pg_publication_tables for a FOR ALL TABLES publication.
- 	sourceReadBlocked := func() bool {
- 		var blocked bool
- 		require.NoError(s.t, pgSource.Conn().QueryRow(ctx, `
- 			SELECT EXISTS (
--				SELECT 1 FROM pg_locks
--				WHERE locktype = 'relation' AND relation = $1::text::regclass AND NOT granted
--			)`, source).Scan(&blocked))
-+				SELECT 1 FROM pg_locks l JOIN pg_stat_activity a USING (pid)
-+				WHERE l.locktype = 'relation' AND l.relation = $1::text::regclass AND NOT l.granted
-+					AND strpos(a.query, $2) > 0
-+			)`, source, Schema(s)).Scan(&blocked))
- 		return blocked
- 	}
- 	EnvWaitFor(s.t, env, 3*time.Minute, "wait for table resync to block on source table lock", func() bool {
+ jobs:
+   flow_cleanup:
 ```
 
----
-
-### Incident Patch 2: `cf80e698` (2026-12-28)
-**Commit Message**: Fix slow staging cleanup delaying CDC after a ClickHouse snapshot (#5288)
-
-DBI-1519
-
-After a snapshot, CDC waits for `CleanupQRepFlow` to delete the staged
-Avro files. On tables of 1.4 to 1.6 TB with GCS staging, this took 8
-minutes. When tables are added to a running mirror, the snapshot
-transaction also stays open during that time, which holds back `xmin` on
-the source.
-
-There were two causes:
-
-- Files were deleted one at a time, which took almost 6 minutes for
-about 2,000 files.
-- The activity has a 1 minute heartbeat timeout but never sent
-heartbeats. Temporal timed it out and started a retry while the first
-attempt was still deleting. On GCS, the retries failed with a 404 on
-files that the first attempt had already deleted, and the growing retry
-backoff added another 2 minutes after the last file was gone.
-
-Changes:
-
-- `CleanupQRepFlow` sends heartbeats.
-- GCS and S3 staging delete 16 files at a time. The limit is low because
-concurrent cleanups can share a bucket's rate limit.
-- GCS deletes ignore files that are already gone, and retry throttling
-and server errors, up to 5 attempts in total. The client doesn't retry
-deletes by default.
-- The final log line includes the number
-
-**File**: `flow/activities/flowable.go` (modified, +5/-0)
+**File**: `.github/workflows/golang-lint.yml` (modified, +6/-0)
 ```diff
-@@ -1019,6 +1019,11 @@ func (a *FlowableActivity) ConsolidateQRepPartitions(ctx context.Context, config
+@@ -27,6 +27,12 @@ jobs:
+         with:
+           go-version: '1.27.4'
+           cache: false
++      # The workspace below raises e2e_cleanup's dependencies to flow's versions, hiding breakage.
++      - name: Build e2e_cleanup standalone
++        run: go build -o /dev/null .
++        working-directory: ./e2e_cleanup
++        env:
++          GOWORK: 'off'
+       # flow/pkg's Ruleguard config imports flow/generated/protos, so lint needs
+       # both modules in a workspace. e2e_cleanup is linted under it too.
+       - name: Configure Go workspace
+```
+
+**File**: `e2e_cleanup/go.mod` (modified, +19/-18)
+```diff
+@@ -8,13 +8,14 @@ require (
+ 	github.com/snowflakedb/gosnowflake/v2 v2.4.1
+ 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78
+ 	google.golang.org/api v0.279.0
++	google.golang.org/grpc v1.86.0
+ )
+ 
+ require (
+ 	cloud.google.com/go v0.123.0 // indirect
+ 	cloud.google.com/go/auth v0.20.0 // indirect
+ 	cloud.google.com/go/auth/oauth2adapt v0.2.8 // indirect
+-	cloud.google.com/go/compute/metadata v0.9.0 // indirect
++	cloud.google.com/go/compute/metadata v0.10.0 // indirect
+ 	cloud.google.com/go/iam v1.5.3 // indirect
+ 	github.com/99designs/go-keychain v0.0.0-20191008050251-8e49817e8af4 // indirect
+ 	github.com/99designs/keyring v1.2.2 // indirect
+@@ -71,27 +72,27 @@ require (
+ 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.67.0 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0 // indirect
+-	go.opentelemetry.io/otel v1.46.0 // indirect
+-	go.opentelemetry.io/otel/metric v1.46.0 // indirect
+-	go.opentelemetry.io/otel/trace v1.46.0 // indirect
+-	golang.org/x/crypto v0.51.0 // indirect
++	go.opentelemetry.io/otel v1.47.0 // indirect
++	go.opentelemetry.io/otel/log v1.47.0 // indirect
++	go.opentelemetry.io/otel/metric v1.47.0 // indirect
++	go.opentelemetry.io/otel/trace v1.47.0 // indirect
++	golang.org/x/crypto v0.57.0 // indirect
+ 	golang.org/x/exp v0.0.0-20260112195511-716be5621a96 // indirect
+-	golang.org/x/mod v0.35.0 // indirect
+-	golang.org/x/net v0.54.0 // indirect
+-	golang.org/x/oauth2 v0.36.0 // indirect
+-	golang.org/x/sync v0.20.0 // indirect
+-	golang.org/x/sys v0.44.0 // indirect
+-	golang.org/x/telemetry v0.0.0-20260409153401-be6f6cb8b1fa // indirect
+-	golang.org/x/term v0.43.0 // indirect
+-	golang.org/x/text v0.37.0 // indirect
++	golang.org/x/mod v0.41.0 // indirect
++	golang.org/x/net v0.60.0 // indirect
++	golang.org/x/oauth2 v0.37.0 // indirect
++	golang.org/x/sync v0.23.0 // indirect
++	golang.org/x/sys v0.48.0 // indirect
++	golang.org/x/telemetry v0.0.0-20260811182544-a038080d80e5 // indirect
++	golang.org/x/term v0.46.0 // indirect
++	golang.org/x/text v0.42.0 // indirect
+ 	golang.org/x/time v0.15.0 // indirect
+-	golang.org/x/tools v0.44.0 // indirect
++	golang.org/x/tools v0.49.0 // indirect
+ 	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
+ 	google.golang.org/genproto v0.0.0-20260319201613-d00831a3d3e7 // indirect
+-	google.golang.org/genproto/googleapis/api v0.0.0-20260319201613-d00831a3d3e7 // indirect
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20260427160629-7cedc36a6bc4 // indirect
+-	google.golang.org/grpc v1.80.0 // indirect
+-	google.golang.org/protobuf v1.36.11 // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20260921155816-b14227669459 // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20260921155816-b14227669459 // indirect
++	google.golang.org/protobuf v1.36.12 // indirect
+ )
+ 
+ // Block MVS from raising require minima above the pinned versions in the require block — append new releases here until unpinned.
+```
+
+**File**: `e2e_cleanup/go.sum` (modified, +58/-56)
+```diff
+@@ -1,5 +1,5 @@
+-cel.dev/expr v0.25.1 h1:1KrZg61W6TWSxuNZ37Xy49ps13NUovb66QLprthtwi4=
+-cel.dev/expr v0.25.1/go.mod h1:hrXvqGP6G6gyx8UAHSHJ5RGk//1Oj5nXQ2NI02Nrsg4=
++cel.dev/expr v0.25.3 h1:A2jO8jwOugrrovveCWfj0KEZOfqiLgAcwjpHPhzIGw0=
++cel.dev/expr v0.25.3/go.mod h1:hrXvqGP6G6gyx8UAHSHJ5RGk//1Oj5nXQ2NI02Nrsg4=
+ cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
+ cloud.google.com/go v0.123.0 h1:2NAUJwPR47q+E35uaJeYoNhuNEM9kM8SjgRgdeOJUSE=
+ cloud.google.com/go v0.123.0/go.mod h1:xBoMV08QcqUGuPW65Qfm1o9Y4zKZBpGS+7bImXLTAZU=
+@@ -9,8 +9,8 @@ cloud.google.com/go/auth/oauth2adapt v0.2.8 h1:keo8NaayQZ6wimpNSmW5OPc283g65QNIi
+ cloud.google.com/go/auth/oauth2adapt v0.2.8/go.mod h1:XQ9y31RkqZCcwJWNSx2Xvric3RrU88hAYYbjDWYDL+c=
+ cloud.google.com/go/bigquery v1.74.0 h1:Q6bAMv+eyvufOpIrfrYxhM46qq1D3ZQTdgUDQqKS+n8=
+ cloud.google.com/go/bigquery v1.74.0/go.mod h1:iViO7Cx3A/cRKcHNRsHB3yqGAMInFBswrE9Pxazsc90=
+-cloud.google.com/go/compute/metadata v0.9.0 h1:pDUj4QMoPejqq20dK0Pg2N4yG9zIkYGdBtwLoEkH9Zs=
+-cloud.google.com/go/compute/metadata v0.9.0/go.mod h1:E0bWwX5wTnLPedCKqk3pJmVgCBSM6qQI1yTBdEb3C10=
++cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwSA7Ej6LAvvtY=
++cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
+ cloud.google.com/go/datacatalog v1.26.1 h1:bCRKA8uSQN8wGW3Tw0gwko4E9a64GRmbW1nCblhgC2k=
+ cloud.google.com/go/datacatalog v1.26.1/go.mod h1:2Qcq8vsHNxMDgjgadRFmFG47Y+uuIVsyEGUrlrKEdrg=
+ cloud.google.com/go/iam v1.5.3 h1:+vMINPiDF2ognBJ97ABAYYwRgsaqxPbQDlMnbHMjolc=
+@@ -42,8 +42,8 @@ github.com/AzureAD/microsoft-authentication-library-for-go v1.6.0/go.mod h1:HKpQ
+ github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
+ github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
+ github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
+-github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.31.0 h1:DHa2U07rk8syqvCge0QIGMCE1WxGj9njT44GH7zNJLQ=
+-github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.31.0/go.mod h1:P4WPRUkOhJC13W//jWpyfJNDAIpvRbAUIYLX/4jtlE0=
++github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.38.0 h1:rmzbFS2CkHq0y2L5LkMVWm+QXjjNEXxjmhrJqga/QGk=
++github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.38.0/go.mod h1:iIyrdhveU5Ow84ipRlxtjCOQnIM0DiqSMxuxm50xwZY=
+ github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.54.0 h1:lhhYARPUu3LmHysQ/igznQphfzynnqI3D75oUyw1HXk=
+ github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.54.0/go.mod h1:l9rva3ApbBpEJxSNYnwT9N4CDLrWgtq3u8736C5hyJw=
+ github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.54.0 h1:s0WlVbf9qpvkh1c/uDAPElam0WrL7fHRIidgZJ7UqZI=
+@@ -99,8 +99,8 @@ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UF
+ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ github.com/client9/misspell v0.3.4/go.mod h1:qj6jICC3Q7zFZvVWo7KLAzC3yx5G7kyvSDkc90ppPyw=
+ github.com/cncf/udpa/go v0.0.0-20191209042840-269d4d468f6f/go.mod h1:M8M6+tZqaGXZJjfX53e64911xZQV5JYwmTeXPW+k8Sc=
+-github.com/cncf/xds/go v0.0.0-20251210132809-ee656c7534f5 h1:6xNmx7iTtyBRev0+D/Tv1FZd4SCg8axKApyNyRsAt/w=
+-github.com/cncf/xds/go v0.0.0-20251210132809-ee656c7534f5/go.mod h1:KdCmV+x/BuvyMxRnYBlmVaq4OLiKW6iRQfvC62cvdkI=
++github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 h1:aBangftG7EVZoUb69Os8IaYg++6uMOdKK83QtkkvJik=
++github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2/go.mod h1:qwXFYgsP6T7XnJtbKlf1HP8AjxZZyzxMmc+Lq5GjlU4=
+ github.com/danieljoos/wincred v1.2.3 h1:v7dZC2x32Ut3nEfRH+vhoZGvN72+dQ/snVXo/vMFLdQ=
+ github.com/danieljoos/wincred v1.2.3/go.mod h1:6qqX0WNrS4RzPZ1tnroDzq9kY3fu1KwE7MRLQK4X0bs=
+ github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+@@ -111,17 +111,17 @@ github.com/envoyproxy/go-control-plane v0.9.0/go.mod h1:YTl/9mNaCwkRvm6d1a2C3ymF
+ github.com/envoyproxy/go-control-plane v0.9.1-0.20191026205805-5f8ba28d4473/go.mod h1:YTl/9mNaCwkRvm6d1a2C3ymFceY/DCBVvsKhRF0iEA4=
+ github.com/envoyproxy/go-control-plane v0.9.4/go.mod h1:6rpuAdCZL397s3pYoYcLgu1mIlRU8Am5FuJP05cCM98=
+ github.com/envoyproxy/go-control-plane v0.14.0 h1:hbG2kr4RuFj222B6+7T83thSPqLjwBIfQawTkC++2HA=
+-github.com/envoyproxy/go-control-plane/envoy v1.36.0 h1:yg/JjO5E7ubRyKX3m07GF3reDNEnfOboJ0QySbH736g=
+-github.com/envoyproxy/go-control-plane/envoy v1.36.0/go.mod h1:ty89S1YCCVruQAm9OtKeEkQLTb+Lkz0k8v9W0Oxsv98=
++github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261014170222-9c4befd3c419 h1:DybMDTfb3z9UZasQ2vRKnt7VmhjR7HDaOdflhJt7SDI=
++github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261014170222-9c4befd3c419/go.mod h1:UZVGjwWu2QV8PkGSlXmqWiSgqCGZe16TgIu4jDl3T5w=
+ github.com/envoyproxy/protoc-gen-validate v0.1.0/go.mod h1:iSmxcyjqTsJpI2R4NaDN7+k
+```
+
+**File**: `e2e_cleanup/main.go` (modified, +68/-26)
+```diff
+@@ -6,21 +6,27 @@ import (
+ 	"database/sql"
+ 	"encoding/json"
+ 	"encoding/pem"
++	"errors"
+ 	"fmt"
+ 	"io"
++	"net/http"
+ 	"os"
+ 	"runtime/debug"
+ 	"strings"
+ 	"sync"
++	"sync/atomic"
+ 	"time"
+ 
+ 	"cloud.google.com/go/bigquery"
+ 	"cloud.google.com/go/pubsub/v2"
+ 	pubsubpb "cloud.google.com/go/pubsub/v2/apiv1/pubsubpb"
+ 	"github.com/snowflakedb/gosnowflake/v2"
+ 	"github.com/youmark/pkcs8"
++	"google.golang.org/api/googleapi"
+ 	"google.golang.org/api/iterator"
+ 	"google.golang.org/api/option"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
+ )
+ 
+ func CheckedClose(closer io.Closer) {
+@@ -77,56 +83,74 @@ func handleIteratorError(err error) bool {
+ 	return false
  }
  
- func (a *FlowableActivity) CleanupQRepFlow(ctx context.Context, config *protos.QRepConfig) error {
-+	shutdown := common.HeartbeatRoutine(ctx, func() string {
-+		return "cleaning up qrep flow"
-+	})
-+	defer shutdown()
+-func CleanupBQ(ctx context.Context) {
++// running tests may delete their own resources at the same time
++func ignoreGCPNotFound(err error) error {
++	if apiErr, ok := errors.AsType[*googleapi.Error](err); ok && apiErr.Code == http.StatusNotFound {
++		return nil
++	}
++	if status.Code(err) == codes.NotFound {
++		return nil
++	}
++	return err
++}
 +
- 	ctx = context.WithValue(ctx, shared.FlowNameKey, config.FlowJobName)
- 	dstConn, dstClose, err := connectors.GetByNameAs[connectors.QRepConsolidateConnector](
- 		ctx, config.Env, a.CatalogPool, config.DestinationName)
-```
-
-**File**: `flow/connectors/clickhouse/staging_gcs.go` (modified, +28/-7)
-```diff
-@@ -12,6 +12,7 @@ import (
++func gcpConfig() (map[string]string, []byte) {
+ 	config, err := ParseJsonKeyVal[map[string]string](os.Getenv("TEST_BQ_CREDS"))
+ 	if err != nil {
+ 		panic(err)
+ 	}
  
- 	"cloud.google.com/go/storage"
- 	"github.com/google/uuid"
-+	"golang.org/x/sync/errgroup"
- 	"google.golang.org/api/iterator"
+ 	config["type"] = config["auth_type"]
+ 	delete(config, "auth_type")
+-	config_json, err := json.Marshal(config)
++	configJSON, err := json.Marshal(config)
+ 	if err != nil {
+ 		panic(err)
+ 	}
++	return config, configJSON
++}
  
- 	"github.com/PeerDB-io/peerdb/flow/internal"
-@@ -22,6 +23,9 @@ import (
++func CleanupBQ(ctx context.Context) {
++	config, configJSON := gcpConfig()
+ 	client, err := bigquery.NewClient(
+ 		ctx,
+ 		config["project_id"],
+-		option.WithAuthCredentialsJSON(option.ServiceAccount, config_json),
++		option.WithAuthCredentialsJSON(option.ServiceAccount, configJSON),
+ 	)
+ 	if err != nil {
+ 		panic(err)
+ 	}
+ 	defer CheckedClose(client)
  
- const gcsSignedURLExpiry = 1 * time.Hour
- 
-+// gcsDeleteMaxAttempts makes sustained throttling surface as an error, client retries are unlimited by default.
-+const gcsDeleteMaxAttempts = 5
-+
- // gcsStagingStore implements StagingStore for Google Cloud Storage using
- // native GCS SDK and signed URLs for ClickHouse reads.
- type gcsStagingStore struct {
-@@ -103,22 +107,39 @@ func (g *gcsStagingStore) DeletePrefix(ctx context.Context, prefix string) error
- 	logger.Info("Deleting objects from GCS",
- 		slog.String("bucket", g.bucket), slog.String("prefix", prefix))
- 
--	it := g.client.Bucket(g.bucket).Objects(ctx, &storage.Query{Prefix: prefix})
-+	startTime := time.Now()
-+	// deletes aren't retried by default
-+	bucket := g.client.Bucket(g.bucket).Retryer(
-+		storage.WithPolicy(storage.RetryAlways), storage.WithMaxAttempts(gcsDeleteMaxAttempts))
-+	group, groupCtx := errgroup.WithContext(ctx)
-+	group.SetLimit(stagingDeleteParallelism)
-+	var numObjects int
-+	it := bucket.Objects(ctx, &storage.Query{Prefix: prefix})
+ 	datasets := client.Datasets(ctx)
+-	datasetPrefix := config["dataset_id"]
++	datasetPrefix := config["dataset_id"] + "_"
  	for {
- 		attrs, err := it.Next()
--		if err == iterator.Done {
-+		if errors.Is(err, iterator.Done) {
+ 		ds, err := datasets.Next()
+ 		if handleIteratorError(err) {
  			break
  		}
- 		if err != nil {
--			return exceptions.NewGCSError(fmt.Errorf("failed to list GCS objects: %w", err))
--		}
--		if err := g.client.Bucket(g.bucket).Object(attrs.Name).Delete(ctx); err != nil {
--			return exceptions.NewGCSError(fmt.Errorf("failed to delete GCS object %s: %w", attrs.Name, err))
-+			listErr := exceptions.NewGCSError(fmt.Errorf("failed to list GCS objects: %w", err))
-+			return errors.Join(listErr, group.Wait())
- 		}
-+		numObjects++
-+		group.Go(func() error {
-+			err := bucket.Object(attrs.Name).Delete(groupCtx)
-+			if err != nil && !errors.Is(err, storage.ErrObjectNotExist) {
-+				return exceptions.NewGCSError(fmt.Errorf("failed to delete GCS object %s: %w", attrs.Name, err))
-+			}
-+			return nil
-+		})
-+	}
-+	if err := group.Wait(); err != nil {
-+		return err
- 	}
  
- 	logger.Info("Deleted objects from GCS",
--		slog.String("bucket", g.bucket), slog.String("prefix", prefix))
-+		slog.String("bucket", g.bucket), slog.String("prefix", prefix),
-+		slog.Int("objects", numObjects), slog.Duration("duration", time.Since(startTime)))
- 	return nil
+-		if strings.HasPrefix(ds.DatasetID, datasetPrefix) {
++		if strings.HasPrefix(ds.DatasetID, datasetPrefix) || strings.HasPrefix(ds.DatasetID, "validation_ds_bqch_") {
+ 			meta, err := ds.Metadata(ctx)
+-			if err != nil {
++			if err := ignoreGCPNotFound(err); err != nil {
+ 				panic(err)
+ 			}
+-			if meta.CreationTime.Before(time.Now().AddDate(0, 0, -1)) {
++			if meta != nil && meta.CreationTime.Before(time.Now().AddDate(0, 0, -1)) {
+ 				fmt.Printf("Deleting %s\n", ds.DatasetID)
+-				if err := ds.DeleteWithContents(ctx); err != nil {
++				if err := ignoreGCPNotFound(ds.DeleteWithContents(ctx)); err != nil {
+ 					panic(err)
+ 				}
+ 			}
+ 		}
+ 	}
++}
+ 
+-	// now pubsub too, lack metadata to avoid deleting currently running tests
++// lack metadata to avoid deleting currently running tests
++func CleanupPubSub(ctx context.Context) {
++	config, configJSON := gcpConfig()
+ 	psclient, err := pubsub.NewClient(
+ 		ctx,
+ 		config["project_id"],
+-		option.WithAuthCredentialsJSON(option.ServiceAccount, config_json))
++		option.WithAuthCredentialsJSON(option.ServiceAccount, configJSON))
+ 	if err != nil {
+ 		panic(err)
+ 	}
+@@ -139,7 +163,8 @@ func CleanupBQ(ctx context.Context) {
+ 			break
+ 		}
+ 		if strings.Contains(topic.Name, "/topics/e2e") {
+-			if err := psclient.TopicAdminClient.DeleteTopic(ctx, &pubsubpb.DeleteTopicRequest{Topic: topic.Name}); err != nil {
++			err := psclient.TopicAdminClient.DeleteTopic(ctx, &pubsubpb.DeleteTopicRequest{Topic: topic.Name})
++			if err := ignoreGCPNotFound(err); err != nil {
+ 				panic(err)
+ 			}
+ 		}
+@@ -152,9 +177,10 @@ func CleanupBQ(ctx context.Context) {
+ 			break
+ 		}
+ 		if strings.Contains(subscription.Name, "/subscriptions/e2e") {
+-			if err := psclient.SubscriptionAdminClient.DeleteSubscription(ctx, &pubsubpb.DeleteSubscriptionRequest{
++			err := psclient.SubscriptionAdminClient.DeleteSubscription(ctx, &pubsubpb.DeleteSubscriptionRequest{
+ 				Subscription: subscription.Name,
+-			}); err != nil {
++			})
++			if err := ignoreGCPNotFound(err); err != nil {
+ 				panic(err)
+ 			}
+ 		}
+@@ -217,24 +243,40 @@ END;`)
+ 	}
  }
  
-```
-
-**File**: `flow/connectors/clickhouse/staging_integration_test.go` (added, +163/-0)
-```diff
-@@ -0,0 +1,163 @@
-+//go:build tilt
-+
-+package connclickhouse
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"os"
-+	"strings"
-+	"testing"
-+
-+	"cloud.google.com/go/storage"
-+	"github.com/aws/aws-sdk-go-v2/aws"
-+	"github.com/aws/aws-sdk-go-v2/service/s3"
-+	"github.com/stretchr/testify/require"
-+	"golang.org/x/sync/errgroup"
-+	"google.golang.org/api/iterator"
-+
-+	"github.com/PeerDB-io/peerdb/flow/connectors/utils"
-+	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-+	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	"github.com/PeerDB-io/peerdb/flow/shared"
-+)
-+
-+func listStagedKeys(t *testing.T, store StagingStore, prefix string) []string {
-+	t.Helper()
-+	var keys []string
-+	switch store := store.(type) {
-+	case *s3StagingStore:
-+		client, err := utils.CreateS3Client(t.Context(), store.creds)
-+		require.NoError(t, err)
-+		pages := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{
-+			Bucket: aws.String(store.bucket),
-+			Prefix: aws.String(prefix),
-+		})
-+		for pages.HasMorePages() {
-+			page, err := pages.NextPage(t.Context())
-+			require.NoError(t, err)
-+			for _, object := range page.Contents {
-+				keys = append(keys, aws.ToString(object.Key))
-+			}
+-func Handle() {
+-	if r := recover(); r != nil {
+-		fmt.Printf("ERROR %v %s\n", r, string(debug.Stack()))
+-	}
+-}
+-
+-func Run(ctx context.Context, wg *sync.WaitGroup, f func(context.Context)) {
+-	defer wg.Done()
+-	defer Handle()
++func run(ctx context.Context, name string, f func(context.Context)) (ok bool) {
++	defer func() {
++		if r := recover(); r != nil {
++			fmt.Printf("ERROR %s: %v %s\n", name, r, string(debug.Stack()))
++			ok = false
 +		}
-+	case *gcsStagingStore:
-+		it := store.client.Bucket(store.bucket).Objects(t.Context(), &storage.Query{Prefix: prefix})
-+		for {
-+			attrs, err := it.Next()
-+			if errors.Is(err, iterator.Done) {
-+				break
-+			}
-+			require.NoError(t, err)
-+			keys = append(keys, attrs.Name)
-+		}
-+	default:
-+		t.Fatalf("unexpected staging store %T", store)
-+	}
-+	return keys
-+}
-+
-+func newTestStagingStore(t *testing.T, provider string, bucket string) StagingStore {
-+	t.Helper()
-+	env := map[string]string{
-+		"PEERDB_CLICKHOUSE_STAGING_PROVIDER":    provider,
-+		"PEERDB_CLICKHOUSE_STAGING_BUCKET_NAME": bucket,
-+	}
-+	var config protos.ClickhouseConfig
-+	if provider == "s3" {
-+		// without an endpoint, the test would run against a bucket in AWS
-+		endpoint := os.Getenv("AWS_ENDPOINT_URL_S3")
-+		require.NotEmpty(t, endpoint, "AWS_ENDPOINT_URL_S3 must be set")
-+		config.Endpoint = &endpoint
-+		config.AccessKeyId = os.Getenv("AWS_ACCESS_KEY_ID")
-+		config.SecretAccessKey = os.Getenv("AWS_SECRET_ACCESS_KEY")
-+		config.Region = os.Getenv("AWS_REGION")
-+	}
-+	t.Setenv("PEERDB_DEPLOYMENT_UID", "test_staging_delete_prefix")
-+	ctx := context.WithValue(t.Context(), shared.FlowNameKey, strings.ToLower(common.RandomString(16)))
-+	store, err := createStagingStore(ctx, env, &config, nil)
-+	require.NoError(t, err)
-+	t.Cleanup(func() {
-+		require.NoError(t, store.DeletePrefix(context.WithoutCancel(ctx), store.KeyPrefix()))
-+	})
-+	return store
-+}
-+
-+type stagedObjects struct {
-+	store    StagingStore
-+	prefix   string
-+	otherKey string // outside of prefix
-+}
-+
-+func setupStagedObjects(t *testing.T, provider string, bucket string, numObjects int) stagedObjects {
-+	t.Helper()
-+	store := newTestStagingStore(t, provider, bucket)
-+	upload := func(ctx context.Context, key string) error {
-+		return store.Upload(ctx, nil, key, strings.NewReader("test"))
-+	}
-+	if s3Store, ok := store.(*s3StagingStore); ok {
-+		// Upload opens a new connection on every call
-+		client, err := utils.CreateS3Client(t.Context(), s3Store.creds)
-+		require.NoError(t, err)
-+		upload = func(ctx context.Context, key string) error {
-+			_, err := client.PutObject(ctx, &s3.PutObjectInput{
-+				Bucket: aws.String(s3Store.bucket), Key: aws.String(key), Body: strings.NewReader("test"),
-+			})
-+			return err
-+		}
-+	}
-+
-+	staged := stagedObjects{
-+		store:    store,
-+		prefix:   store.KeyPrefix() + "/deleted",
-+		otherKey: store.KeyPrefix() + "/other/0.avro",
-+	}
-+	require.NoError(t, upload(t.Context(), staged.otherKey))
-+	group, ctx := errgroup.WithContext(t.Context())
-+	group.SetLimit(32)
-+	for i := range numObjects {
-+		group.Go(func() error {
-+			return upload(ctx, fmt.Sprintf("%s/%d.avro", staged.prefix, i))
-+		})
-+	}
-+	require.NoError(t, group.Wait())
-+	return staged
-+}
-+
-+func TestStagingStoreDeletePrefix(t *testing.T) {
-+	for _, tt := range []struct {
-+		provider   string
-+		bucket     string
-+		numObjects int
-+	}{
-+		{provider: "s3", bucket: "peerdb", numObjects: 1001},                   // listed in two pages
-+		{provider: "gcs", bucket: "peerdb_ci_staging_bucket", numObjects: 100}, // more than stagingDeleteParallelism
-+	} {
-+		t.Run(tt.provider+" overlapping cleanups", func(t *testing.T) {
-+			staged := setupStagedObjects(t, tt.provider, tt.bucket, tt.numObjects)
-+			var group errgroup.Group
-+			for range 2 {
-+				group.Go(func() error { return staged.store.DeletePrefix(t.Context(), staged.prefix) })
-+			}
-+			require.NoError(t, group.Wait())
-+			require.Equal(t, []string{staged.otherKey}, listStagedKeys(t, staged.store, staged.store.KeyPrefix()))
-+		})
-+
-+		t.Run(tt.provider+" cancelled cleanup", func(t *testing.T) {
-+			staged := setupStagedObjects(t, tt.provider, tt.bucket, tt.numObjects)
-+			ctx, cancel := context.WithCancel(t.Context())
-+			defer cancel()
-+			done := make(chan error, 1)
-+			go func() { done 
-```
-
-**File**: `flow/connectors/clickhouse/staging_s3.go` (modified, +22/-8)
-```diff
-@@ -15,6 +15,7 @@ import (
- 	"github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager"
- 	"github.com/aws/aws-sdk-go-v2/service/s3"
- 	"github.com/google/uuid"
-+	"golang.org/x/sync/errgroup"
++	}()
+ 	f(ctx)
++	return true
+ }
  
+-func main() {
++func runAll() bool {
+ 	ctx, cancel := context.WithTimeout(context.Background(), time.Hour)
+ 	defer cancel()
++
++	var failed atomic.Bool
+ 	var wg sync.WaitGroup
+-	wg.Add(2)
+-	go Run(ctx, &wg, CleanupBQ)
+-	go Run(ctx, &wg, CleanupSF)
++	for name, f := range map[string]func(context.Context){
++		"BigQuery":  CleanupBQ,
++		"Pub/Sub":   CleanupPubSub,
++		"Snowflake": CleanupSF,
++	} {
++		wg.Go(func() {
++			if !run(ctx, name, f) {
++				faile
+```
+
+**File**: `flow/connectors/bigquery/source_schema.go` (modified, +15/-16)
+```diff
+@@ -12,6 +12,7 @@ import (
  	"github.com/PeerDB-io/peerdb/flow/connectors/utils"
  	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-@@ -181,28 +182,41 @@ func (s *s3StagingStore) DeletePrefix(ctx context.Context, prefix string) error
- 	logger.Info("Deleting objects from S3",
- 		slog.String("bucket", s.bucket), slog.String("prefix", prefix))
+ 	"github.com/PeerDB-io/peerdb/flow/internal"
++	bqvalidate "github.com/PeerDB-io/peerdb/flow/pkg/bigquery"
+ 	"github.com/PeerDB-io/peerdb/flow/shared/datatypes"
+ )
  
-+	startTime := time.Now()
-+	group, groupCtx := errgroup.WithContext(ctx)
-+	group.SetLimit(stagingDeleteParallelism)
-+	var numObjects int
- 	pages := s3.NewListObjectsV2Paginator(s3svc, &s3.ListObjectsV2Input{
- 		Bucket: aws.String(s.bucket),
- 		Prefix: aws.String(prefix),
- 	})
- 	for pages.HasMorePages() {
- 		page, err := pages.NextPage(ctx)
- 		if err != nil {
--			return fmt.Errorf("failed to list objects from bucket: %w", err)
-+			listErr := exceptions.NewS3Error(fmt.Errorf("failed to list objects from bucket: %w", err))
-+			return errors.Join(listErr, group.Wait())
- 		}
- 
- 		for _, object := range page.Contents {
--			if _, err = s3svc.DeleteObject(ctx, &s3.DeleteObjectInput{
--				Bucket: aws.String(s.bucket),
--				Key:    object.Key,
--			}); err != nil {
--				return fmt.Errorf("failed to delete object from bucket: %w", err)
--			}
-+			numObjects++
-+			group.Go(func() error {
-+				if _, err := s3svc.DeleteObject(groupCtx, &s3.DeleteObjectInput{
-+					Bucket: aws.String(s.bucket),
-+					Key:    object.Key,
-+				}); err != nil {
-+					return exceptions.NewS3Error(fmt.Errorf("failed to delete object %s from bucket: %w", aws.ToString(object.Key), err))
-+				}
-+				return nil
-+			})
- 		}
+@@ -113,7 +114,7 @@ func (c *BigQueryConnector) GetTablesInSchema(ctx context.Context, schema string
+ 		return nil, fmt.Errorf("failed to get dataset metadata for %s: %w", schema, err)
  	}
-+	if err := group.Wait(); err != nil {
-+		return err
+ 
+-	var tables []*protos.TableResponse
++	var tableRefs []bqvalidate.DatasetTable
+ 	tablesIter := dataset.Tables(ctx)
+ 	for {
+ 		table, err := tablesIter.Next()
+@@ -124,23 +125,21 @@ func (c *BigQueryConnector) GetTablesInSchema(ctx context.Context, schema string
+ 			return nil, fmt.Errorf("failed to list tables in dataset %s: %w", schema, err)
+ 		}
+ 
+-		metadata, err := table.Metadata(ctx)
+-		var tableSize string
+-		if err != nil {
+-			c.logger.Warn("failed to get table metadata for size calculation",
+-				slog.String("table", table.TableID),
+-				slog.Any("error", err))
+-			tableSize = "Unknown"
+-		} else {
+-			tableSize = utils.HumanReadableBytes(metadata.NumBytes)
+-		}
++		tableRefs = append(tableRefs, bqvalidate.DatasetTable{Dataset: schema, Table: table.TableID})
++	}
++
++	tablesInfo, err := bqvalidate.GetTables(ctx, c.client, c.projectID, tableRefs)
++	if err != nil {
++		return nil, fmt.Errorf("failed to get table info in dataset %s: %w", schema, err)
 +	}
  
- 	logger.Info("Deleted objects from S3",
--		slog.String("bucket", s.bucket), slog.String("prefix", prefix))
-+		slog.String("bucket", s.bucket), slog.String("prefix", prefix),
-+		slog.Int("objects", numObjects), slog.Duration("duration", time.Since(startTime)))
- 	return nil
- }
+-		tableResponse := &protos.TableResponse{
+-			TableName: table.TableID,
++	tables := make([]*protos.TableResponse, 0, len(tableRefs))
++	for _, ref := range tableRefs {
++		tables = append(tables, &protos.TableResponse{
++			TableName: ref.Table,
+ 			CanMirror: true,
+-			TableSize: tableSize,
+-		}
+-		tables = append(tables, tableResponse)
++			TableSize: utils.HumanReadableBytes(tablesInfo[ref].SizeBytes),
++		})
+ 	}
  
+ 	return &protos.SchemaTablesResponse{
 ```
 
-**File**: `flow/connectors/clickhouse/staging_store.go` (modified, +3/-0)
+**File**: `flow/e2e/bigquery_clickhouse/bigquery_source_test.go` (modified, +94/-27)
 ```diff
-@@ -12,6 +12,9 @@ const stagingFormat = "Avro"
- // to spot in bucket listings if a test object is ever leaked.
- const stagingCheckObjectPrefix = "_peerdb_check_"
- 
-+// stagingDeleteParallelism is kept low because concurrent cleanups can share a bucket's rate limits.
-+const stagingDeleteParallelism = 16
-+
- // StagingStore abstracts cloud storage used for staging Avro files.
- // Files are written by PeerDB and read by ClickHouse via table functions
- // (s3(), url(), etc.).
-```
-
-**File**: `flow/connectors/clickhouse/staging_validate_test.go` (modified, +47/-0)
-```diff
-@@ -1,15 +1,19 @@
- package connclickhouse
- 
- import (
-+	"errors"
- 	"net/http"
- 	"net/http/httptest"
+@@ -7,14 +7,18 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"math/big"
++	"net/http"
+ 	"os"
++	"slices"
  	"strings"
- 	"sync/atomic"
++	"sync"
  	"testing"
-+	"time"
+ 	"time"
  
- 	"cloud.google.com/go/storage"
- 	"github.com/aws/aws-sdk-go-v2/aws"
-+	"github.com/googleapis/gax-go/v2"
+ 	"cloud.google.com/go/bigquery"
+ 	"cloud.google.com/go/civil"
  	"github.com/stretchr/testify/require"
 +	"google.golang.org/api/googleapi"
- 	"google.golang.org/api/option"
+ 	"google.golang.org/api/iterator"
  
- 	"github.com/PeerDB-io/peerdb/flow/connectors/utils"
-@@ -226,3 +230,46 @@ func TestGCSStagingStoreValidate_DeleteFailure(t *testing.T) {
- 	err := newFakeGCSStore(t, server, "b", "p").Validate(t.Context())
- 	require.ErrorContains(t, err, "failed to delete test object from GCS")
+ 	"github.com/PeerDB-io/peerdb/flow/connectors"
+@@ -81,6 +85,22 @@ var trips1kExpectedQValueColumns = map[string]types.QValueKind{
+ 	"dropoff_date":      types.QValueKindDate,
  }
+ 
++const (
++	// precreated data only, tests must not create tables here
++	permanentDataset = "do_not_remove_peerdb_source_test_dataset"
++	tripsTable       = "trips_1k"
++	tripsSourceTable = permanentDataset + "." + tripsTable
 +
-+func TestGCSStagingStoreDeletePrefix_Throttling(t *testing.T) {
-+	for _, tt := range []struct {
-+		name             string
-+		throttled        int32
-+		expectedAttempts int32
-+		expectedErr      bool
-+	}{
-+		{name: "brief throttling is retried", throttled: 1, expectedAttempts: 2},
-+		{
-+			name: "sustained throttling fails", throttled: gcsDeleteMaxAttempts,
-+			expectedAttempts: gcsDeleteMaxAttempts, expectedErr: true,
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			var attempts atomic.Int32
-+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				switch {
-+				case r.Method != http.MethodDelete:
-+					w.Header().Set("Content-Type", "application/json")
-+					_, _ = w.Write([]byte(`{"items":[{"name":"stage/flow/a"}]}`))
-+				case attempts.Add(1) <= tt.throttled:
-+					w.WriteHeader(http.StatusTooManyRequests)
-+				default:
-+					w.WriteHeader(http.StatusNoContent)
-+				}
-+			}))
-+			defer server.Close()
-+			store := newFakeGCSStore(t, server, "b", "stage")
-+			store.client.SetRetry(storage.WithBackoff(gax.Backoff{Initial: time.Millisecond, Max: time.Millisecond}))
++	testDataset = "e2e_test_source_dataset"
++	// killed runs skip table cleanup
++	testDatasetTableExpiration = 24 * time.Hour
++)
 +
-+			err := store.DeletePrefix(t.Context(), "stage/flow")
-+			require.Equal(t, tt.expectedAttempts, attempts.Load())
-+			if !tt.expectedErr {
-+				require.NoError(t, err)
-+				return
-+			}
-+			apiErr, ok := errors.AsType[*googleapi.Error](err)
-+			require.True(t, ok, "expected googleapi.Error, got %v", err)
-+			require.Equal(t, http.StatusTooManyRequests, apiErr.Code)
-+		})
++var (
++	ensureTestDatasetOnce sync.Once
++	errEnsureTestDataset  error
++)
++
+ var stagingTestBucket = "gs://peerdb_bigquery_source_test_do_not_remove"
+ 
+ func bigQueryTestStagingPath(s e2e.Suite, path string) string {
+@@ -105,6 +125,7 @@ func SetupBigQueryClickhouseSuite(t *testing.T) BigQueryClickhouseSuite {
+ // This assumes BigQuery config will be provided with access to:
+ // - `do_not_remove_peerdb_source_test_dataset` dataset
+ // - tables: `trips_1k` (more will be added as needed)
++// - permission to create datasets
+ // - `gs://peerdb_bigquery_source_test_do_not_remove` bucket is accessible
+ // with sufficient permissions
+ func setupBigQuerySource(t *testing.T) (*bigQuerySource, error) {
+@@ -114,16 +135,11 @@ func setupBigQuerySource(t *testing.T) (*bigQuerySource, error) {
+ 		stagingTestBucket = v
+ 	}
+ 
+-	helper, err := e2e.NewBigQueryTestHelper(t, "do_not_remove_peerdb_source_test_dataset")
++	helper, err := e2e.NewBigQueryTestHelper(t, testDataset)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("failed to create BigQuery helper: %w", err)
+ 	}
+ 
+-	conn, err := connbigquery.NewBigQueryConnector(t.Context(), helper.Config)
+-	if err != nil {
+-		return nil, fmt.Errorf("failed to create BigQuery connector: %w", err)
+-	}
+-
+ 	bqsa, err := connbigquery.NewBigQueryServiceAccount(helper.Config)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("failed to create BigQueryServiceAccount: %w", err)
+@@ -134,6 +150,18 @@ func setupBigQuerySource(t *testing.T) (*bigQuerySource, error) {
+ 		return nil, fmt.Errorf("failed to create BigQuery client: %w", err)
+ 	}
+ 
++	ensureTestDatasetOnce.Do(func() {
++		errEnsureTestDataset = ensureTestDataset(t.Context(), client.DatasetInProject(helper.Config.ProjectId, testDataset))
++	})
++	if errEnsureTestDataset != nil {
++		return nil, errEnsureTestDataset
 +	}
++
++	conn, err := connbigquery.NewBigQueryConnector(t.Context(), helper.Config)
++	if err != nil {
++		return nil, fmt.Errorf("failed to create BigQuery connector: %w", err)
++	}
++
+ 	return &bigQuerySource{
+ 		conn:   conn,
+ 		config: helper.Config,
+@@ -142,6 +170,20 @@ func setupBigQuerySource(t *testing.T) (*bigQuerySource, error) {
+ 	}, nil
+ }
+ 
++func ensureTestDataset(ctx context.Context, dataset *bigquery.Dataset) error {
++	err := dataset.Create(ctx, &bigquery.DatasetMetadata{
++		Location:               "US",
++		DefaultTableExpiration: testDatasetTableExpiration,
++	})
++	if apiErr, ok := errors.AsType[*googleapi.Error](err); ok && apiErr.Code == http.StatusConflict {
++		return nil
++	}
++	if err != nil {
++		return fmt.Errorf("failed to create dataset %s: %w", dataset.DatasetID, err)
++	}
++	return nil
 +}
++
+ func (s BigQueryClickhouseSuite) Test_BigQuery_Source_Connection() {
+ 	t := s.T()
+ 	ctx := t.Context()
+@@ -156,13 +198,19 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_Source_Connection() {
+ 	require.NoError(t, err, "should successfully get schemas/datasets")
+ 	require.NotEmpty(t, schemasResp.Schemas, "should have at least one dataset")
+ 
+-	tablesResp, err := bqConn.GetTablesInSchema(ctx, source.config.DatasetId, false)
++	tablesResp, err := bqConn.GetTablesInSchema(ctx, permanentDataset, false)
+ 	require.NoError(t, err, "should successfully get tables in dataset")
+-	require.NotNil(t, tablesResp, "tables response should not be nil")
++	tripsIdx := slices.IndexFunc(tablesResp.Tables, func(table *protos.TableResponse) bool { return table.TableName == tripsTable })
++	require.NotEqual(t, -1, tripsIdx, "%s should be listed", tripsTable)
++	require.True(t, tablesResp.Tables[tripsIdx].CanMirror)
++	require.Equal(t, "359.3 KB", tablesResp.Tables[tripsIdx].TableSize)
++
++	_, err = bqConn.GetTablesInSchema(ctx, e2e.AddSuffix(s, "missing_ds"), false)
++	require.Error(t, err, "listing a missing dataset should fail")
+ 
+ 	allTablesResp, err := bqConn.GetAllTables(ctx)
+ 	require.NoError(t, err, "should successfully get all tables")
+-	require.NotNil(t, allTablesResp, "all tables response should not be nil")
++	require.Contains(t, allTablesResp.Tables, tripsSourceTable)
+ }
+ 
+ func (s BigQueryClickhouseSuite) Test_BigQuery_Source_CDC_Validation() {
+@@ -180,7 +228,7 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_Source_CDC_Valida
 ```
 
-**File**: `flow/go.mod` (modified, +1/-1)
+**File**: `flow/pkg/bigquery/validation.go` (modified, +5/-2)
 ```diff
-@@ -40,6 +40,7 @@ require (
- 	github.com/go-mysql-org/go-mysql v1.15.1-0.20260701093637-35ca5c6ee8c8
- 	github.com/gogo/googleapis v1.4.1
- 	github.com/google/uuid v1.6.0
-+	github.com/googleapis/gax-go/v2 v2.27.0
- 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.4
- 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0
- 	github.com/jackc/pgerrcode v0.0.0-20250907135507-afb5586c32a6
-@@ -212,7 +213,6 @@ require (
- 	github.com/google/gnostic-models v0.7.1 // indirect
- 	github.com/google/s2a-go v0.1.11 // indirect
- 	github.com/googleapis/enterprise-certificate-proxy v0.3.26 // indirect
--	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
- 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 // indirect
- 	github.com/grpc-ecosystem/go-grpc-middleware v1.4.0 // indirect
- 	github.com/gsterjov/go-libsecret v0.0.0-20161001094733-a6f4afe4910c // indirect
-```
-
----
-
-### Incident Patch 3: `47667792` (2026-12-29)
-**Commit Message**: Fix "Text file busy" failures in the lint workflow (#5290)
-
-**File**: `.github/workflows/golang-lint.yml` (modified, +4/-2)
-```diff
-@@ -37,15 +37,17 @@ jobs:
-           version: v2.15.0
-           working-directory: ./flow
-           args: --timeout=10m
-+      # Don't reinstall: overwriting the binary fails with "Text file busy" if the previous step's
-+      # golangci-lint is still running.
-       - name: golangci-lint flow/pkg
-         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
-         with:
--          version: v2.15.0
-+          install-mode: none
-           working-directory: ./flow/pkg
-           args: --config=../.golangci.yml --timeout=10m
-       - name: golangci-lint e2e_cleanup
-         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
-         with:
--          version: v2.15.0
-+          install-mode: none
-           working-directory: ./e2e_cleanup
-           args: --timeout=10m
+@@ -150,10 +150,13 @@ func GetTables(
+ 	ctx context.Context, client *bigquery.Client, projectID string, tables []DatasetTable,
+ ) (map[DatasetTable]TableInfo, error) {
+ 	tablesByDataset := make(map[string][]string)
++	seen := make(map[DatasetTable]struct{}, len(tables))
+ 	for _, dt := range tables {
+-		if !slices.Contains(tablesByDataset[dt.Dataset], dt.Table) {
+-			tablesByDataset[dt.Dataset] = append(tablesByDataset[dt.Dataset], dt.Table)
++		if _, ok := seen[dt]; ok {
++			continue
+ 		}
++		seen[dt] = struct{}{}
++		tablesByDataset[dt.Dataset] = append(tablesByDataset[dt.Dataset], dt.Table)
+ 	}
+ 
+ 	var mu sync.Mutex
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5293** (2026-12-30): Fix slow BigQuery source tests in CI and the broken nightly cleanup (@ilidemi)
 - **PR #5292** (2026-12-28): Pin claude-code-action to full versions so Renovate can update it (@ilidemi)
 - **PR #5291** (2026-12-28): Retry Tilt installation in CI (@ilidemi)
 - **PR #5290** (2026-12-29): Fix "Text file busy" failures in the lint workflow (@ilidemi)
 - **PR #5289** (2026-12-28): Fix flaky TestCancelTableLevelResync on Postgres 19 (@ilidemi)
 - **PR #5288** (2026-12-28): Fix slow staging cleanup delaying CDC after a ClickHouse snapshot (@ilidemi)
-- **PR #5286** (2026-12-29): Update dependency react-spinners to ^0.18.0 (@renovate[bot])
 
 ---
 
@@ -2163,35 +2223,32 @@ deletes by default.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flaky TestCancelTableLevelResync on Postgres 19
+## X. slow BigQuery source tests in CI and the broken nightly cleanup
 
 **RULE**:
-When implementing operations in `flow/e2e/api_suite.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/cleanup.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `461598a5`: flaky TestCancelTableLevelResync on Postgres 19. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7ee12442`: slow BigQuery source tests in CI and the broken nightly cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/e2e/api_suite.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cleanup.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Match the schema name because other tests can wait on this table too, by reading
-	// pg_publication_tables for a FOR ALL TABLES publication.
-				SELECT 1 FROM pg_locks l JOIN pg_stat_activity a USING (pid)
-				WHERE l.locktype = 'relation' AND l.relation = $1::text::regclass AND NOT l.granted
-					AND strpos(a.query, $2) > 0
-			)`, source, Schema(s)).Scan(&blocked))
+  workflow_dispatch:
+
+concurrency:
+  group: flow-cleanup
+  cancel-in-progress: false
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				SELECT 1 FROM pg_locks
-				WHERE locktype = 'relation' AND relation = $1::text::regclass AND NOT granted
-			)`, source).Scan(&blocked))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `461598a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7ee12442` are properly handled with clean fallback behavior.

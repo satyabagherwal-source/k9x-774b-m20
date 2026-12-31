@@ -4,24 +4,24 @@
 {
   "source_repository": "mufeedvh/code2prompt",
   "source_url": "https://github.com/mufeedvh/code2prompt",
-  "source_version": "c4773bb8",
+  "source_version": "55e9ec31",
   "license": "MIT",
-  "timestamp": "2026-12-29T03:46:59.991Z",
+  "timestamp": "2026-12-31T03:26:16.366Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mufeedvh-code2prompt",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt) (Revision: `c4773bb8`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T03:46:59.991Z`  
+> **Provenance**: Harvested from [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt) (Revision: `55e9ec31`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T03:26:16.366Z`  
 > **Learning ID**: `learn-github-mufeedvh-code2prompt`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mufeedvh/code2prompt:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T03:46:56.642Z  
+> **Harvest Timestamp**: 2026-12-31T03:26:13.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A CLI tool to convert your codebase into a single LLM prompt with source tree, prompt templating, and token counting.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7805 stars
+- **Stars / Engagement**: 7803 stars
 
 ---
 
@@ -1476,6 +1476,18 @@ impl JupyterNotebookProcessor {
         }
     }
 
+    fn code_language(notebook: &Value) -> String {
+        [
+            "/metadata/language_info/name",
+            "/metadata/kernelspec/language",
+        ]
+        .iter()
+        .filter_map(|pointer| notebook.pointer(pointer)?.as_str())
+        .find_map(|name| name.split_whitespace().next())
+        .unwrap_or("python")
+        .to_lowercase()
+    }
+
     fn append_outputs(output: &mut String, cell: &Value) {
         let Some(outputs) = cell.get("outputs").and_then(|v| v.as_array()) else {
             return;
@@ -1590,6 +1602,7 @@ impl FileProcessor for JupyterNotebookProcessor {
             return Ok(output);
         }
 
+        let language = Self::code_language(&notebook);
         let max_cells_to_show = self.config.max_code_cells.min(code_cells.len());
 
         for (idx, cell) in code_cells.iter().take(max_cells_to_show).enumerate() {
@@ -1599,7 +1612,7 @@ impl FileProcessor for JupyterNotebookProcessor {
             if let Some(source) = cell.get("source") {
                 let code = Self::extract_source(source);
 
-                output.push_str("```python\n");
+                output.push_str(&format!("```{}\n", language));
                 output.push_str(&code);
                 if !code.ends_with('\n') {
                     output.push('\n');
@@ -1868,912 +1881,333 @@ pub fn get_processor_for_extension(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e9485c06` (2026-12-28)
-**Commit Message**: feat(mcp): add code2prompt-mcp crate, a Rust MCP server built on rmcp
+### Incident Patch 1: `67f0da72` (2026-12-29)
+**Commit Message**: Merge pull request #398 from omarmohelal/fix/cli-braces-comma-patterns
 
-Expose code2prompt as MCP tools over stdio using the official Rust SDK
-(rmcp 3.x) instead of the Python SDK:
+fix(cli): split comma-separated patterns outside braces
 
-- tool 'code2prompt': render an LLM-ready prompt (path, include/exclude
-  globs, output format, sort, encoding, custom template, git diff, ...)
-  with structured metadata (token_count, files, directory_name)
-- tool 'list_files': file inventory + source tree without full rendering
-- all processing delegates to code2prompt-core; blocking work runs on the
-  tokio blocking pool; logs go to stderr, stdout stays protocol-only
-
-Tests: 23 unit tests (args->config mapping, prompt generation, tool error
-vs protocol error) and 12 end-to-end MCP tests driving the compiled binary
-over stdio with an rmcp client (handshake, tools/list schema, tools/call
-success and error paths).
-
-Generated by Mistral Vibe.
-Co-Authored-By: Mistral Vibe <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +478/-5)
+**File**: `crates/code2prompt/src/config.rs` (modified, +42/-10)
 ```diff
-@@ -431,6 +431,22 @@ dependencies = [
-  "winapi",
- ]
+@@ -266,19 +266,51 @@ fn expand_comma_separated_patterns(patterns: &[String]) -> Vec<String> {
+     let mut expanded = Vec::new();
  
-+[[package]]
-+name = "code2prompt-mcp"
-+version = "4.4.0"
-+dependencies = [
-+ "anyhow",
-+ "code2prompt_core",
-+ "rmcp",
-+ "rstest",
-+ "serde",
-+ "serde_json",
-+ "tempfile",
-+ "tokio",
-+ "tracing",
-+ "tracing-subscriber",
-+]
-+
- [[package]]
- name = "code2prompt-python"
- version = "4.4.0"
-@@ -1084,12 +1100,71 @@ dependencies = [
-  "percent-encoding",
- ]
+     for pattern in patterns {
+-        // If the pattern contains braces, don't split on commas (preserve brace expansion)
+-        if pattern.contains('{') && pattern.contains('}') {
+-            expanded.push(pattern.clone());
+-        } else {
+-            // Split on commas for regular patterns
+-            for part in pattern.split(',') {
+-                let trimmed = part.trim();
+-                if !trimmed.is_empty() {
+-                    expanded.push(trimmed.to_string());
+-                }
++        let mut start = 0;
++        for end in pattern_separators(pattern)
++            .into_iter()
++            .chain([pattern.len()])
++        {
++            let trimmed = pattern[start..end].trim();
++            if !trimmed.is_empty() {
++                expanded.push(trimmed.to_string());
+             }
++            start = end + 1;
+         }
+     }
  
-+[[package]]
-+name = "futures"
-+version = "0.3.34"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3"
-+dependencies = [
-+ "futures-channel",
-+ "futures-core",
-+ "futures-executor",
-+ "futures-io",
-+ "futures-sink",
-+ "futures-task",
-+ "futures-util",
-+]
-+
-+[[package]]
-+name = "futures-channel"
-+version = "0.3.34"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4"
-+dependencies = [
-+ "futures-core",
-+ "futures-sink",
-+]
-+
- [[package]]
- name = "futures-core"
- version = "0.3.34"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
- 
-+[[package]]
-+name = "futures-executor"
-+version = "0.3.34"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "031b47cf1a3c6cc8bc2fc76cd437f521619387907d469316e7c0bc278f1f5432"
-+dependencies = [
-+ "futures-core",
-+ "futures-task",
-+ "futures-util",
-+]
-+
-+[[package]]
-+name = "futures-io"
-+version = "0.3.34"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed"
-+
-+[[package]]
-+name = "futures-macro"
-+version = "0.3.34"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn 3.0.11",
-+]
-+
-+[[package]]
-+name = "futures-sink"
-+version = "0.3.34"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
-+
- [[package]]
- name = "futures-task"
- version = "0.3.34"
-@@ -1108,8 +1183,13 @@ version = "0.3.34"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
- dependencies = [
-+ "futures-channel",
-  "futures-core",
-+ "futures-io",
-+ "futures-macro",
-+ "futures-sink",
-  "futures-task",
-+ "memchr",
-  "pin-project-lite",
-  "slab",
- ]
-@@ -1271,7 +1351,7 @@ dependencies = [
-  "js-sys",
-  "log",
-  "wasm-bindgen",
-- "windows-core",
-+ "windows-core 0.62.2",
- ]
- 
- [[package]]
-@@ -1431,6 +1511,8 @@ checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
- dependencies = [
-  "equivalent",
-  "hashbrown 0.17.2",
-+ "serde",
-+ "serde_core",
- ]
- 
- [[package]]
-@@ -1690,6 +1772,15 @@ dependencies = [
-  "windows-sys 0.61.2",
- ]
- 
-+[[package]]
-+name = "matchers"
-+version = "0.2.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d1525a2a28c7f4fa0fc98bb91ae755d1e2d1505079e05539e35bc876b5d65ae9"
-+dependencies = [
-+ "regex-automata",
-+]
-+
- [[package]]
- name = "memchr"
- version = "2.8.4"
-@@ -1824,6 +1915,15 @@ version = "0.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "61807f77802ff30975e01f4f071c8ba10c022052f98b3294119f3e615d13e5be"
- 
-+[[package]]
-+name = "nu-ansi-term"
-+version = "0.50.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
-+dependencies = [
-+ "windows-sys 0.61.2",
-+]
-+
- [[package]]
- name = "num-conv"
- version = "0.2.2"
-@@ -2077,6 +2177,12 @@ dependencies = [
-  "windows-link 0.2.1",
- ]
- 
-+[[package]]
-+name = "pastey"
-+version = "0.2.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7a28d003a040eac4d70a6c40185593e79451f27a6e870dcdfb90b53fa7b2083b"
-+
- [[package]]
- name = "percent-encoding"
- version = "2.3.2"
-@@ -2302,6 +2408,19 @@ dependencies = [
-  "unicode-ident",
- ]
- 
-+[[package]]
-+name = "process-wrap"
-+version = "11.1.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4a09c5e166b18572c1a5a18ba88b6626bb6c869fb63f1f20da7246b173e9e140"
-+dependencies = [
-+ "futures",
-+ "indexmap",
-+ "nix 0.32.0",
-+ "tokio",
-+ "windows",
-+]
-+
- [[package]]
- name = "psm"
- version = "0.1.32"
-@@ -2579,6 +2698,26 @@ dependencies = [
-  "thiserror 2.0.24",
- ]
- 
-+[[package]]
-+name = "ref-cast"
-+version = "1.0.27"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7e440fb4e4b4147295338efb76001ab9e4efc0e5839df2c47fc5ac2381d365c3"
-+dependencies = [
-+ "ref-cast-impl",
-+]
-+
-+[[package]]
-+name = "ref-cast-impl"
-+version = "1.0.27"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "92ecd8964f8453721699a1ed72037b0db49ce2f5a5138486e
-```
-
-**File**: `Cargo.toml` (modified, +13/-1)
-```diff
-@@ -3,9 +3,14 @@ resolver = "2"
- members = [
-     "crates/code2prompt-core",
-     "crates/code2prompt",
-+    "crates/code2prompt-mcp",
-     "crates/code2prompt-python",
- ]
--default-members = ["crates/code2prompt-core", "crates/code2prompt"]
-+default-members = [
-+    "crates/code2prompt-core",
-+    "crates/code2prompt",
-+    "crates/code2prompt-mcp",
-+]
- 
- [profile.release]
- lto = "thin"
-@@ -42,6 +47,13 @@ pyo3 = { version = "0.30", features = ["extension-module", "abi3-py311"] }
- ratatui = "0.30.2"
- regex = "1.13.2"
- rayon = "1.12.0"
-+# Official Rust SDK for the Model Context Protocol. Server side by default;
-+# tests enable the client features to drive the server over stdio.
-+rmcp = { version = "3.17", default-features = false, features = [
-+    "macros",
-+    "server",
-+    "transport-io",
-+] }
- serde = { version = "1.0", features = ["derive"] }
- serde_json = "1.0.157"
- termtree = "1.0.0"
-```
-
-**File**: `crates/code2prompt-mcp/Cargo.toml` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+[package]
-+name = "code2prompt-mcp"
-+version = "4.4.0"
-+edition = "2024"
-+description = "MCP (Model Context Protocol) server for code2prompt, built on the official Rust SDK (rmcp)"
-+license = "MIT"
-+repository = "https://github.com/mufeedvh/code2prompt"
-+homepage = "https://code2prompt.dev"
-+documentation = "https://code2prompt.dev/docs/welcome"
-+readme = "README.md"
-+authors = [
-+    "Olivier D'Ancona <olivier_dancona@hotmail.com>",
-+    "Mufeed VH <mufeed@lyminal.space>",
-+]
-+keywords = ["mcp", "llm", "prompt", "code", "agent"]
-+categories = ["command-line-utilities", "development-tools"]
-+
-+[dependencies]
-+code2prompt_core = { path = "../code2prompt-core", version = "4.4.0" }
-+rmcp = { workspace = true }
-+anyhow = { workspace = true }
-+serde = { workspace = true }
-+serde_json = { workspace = true }
-+tokio = { workspace = true }
-+tracing = "0.1"
-+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-+
-+[dev-dependencies]
-+rmcp = { workspace = true, features = ["client", "transport-child-process"] }
-+tempfile = "3.27"
-+rstest = "0.29"
-+
-+[lib]
-+name = "code2prompt_mcp"
-+path = "src/lib.rs"
-+
-+[[bin]]
-+name = "code2prompt-mcp"
-+path = "src/main.rs"
-```
-
-**File**: `crates/code2prompt-mcp/README.md` (added, +68/-0)
-```diff
-@@ -0,0 +1,68 @@
-+# code2prompt-mcp
-+
-+An MCP (Model Context Protocol) server for [Code2Prompt](https://code2prompt.dev), written in Rust on top of the official [`rmcp`](https://crates.io/crates/rmcp) SDK. It exposes code2prompt as tools for LLM assistants (Claude Desktop, Cursor, Cline, ...) and delegates all codebase processing to `code2prompt-core`, so generated prompts are identical to the CLI.
-+
-+This replaces the Python MCP server (`code2prompt-mcp` on PyPI) with a single native binary.
-+
-+## Tools
-+
-+| Tool | Description |
-+| --- | --- |
-+| `code2prompt` | Render an LLM-ready prompt for a file or directory. Returns the prompt as text plus structured metadata (`token_count`, `files`, `directory_name`, `model_info`). |
-+| `list_files` | List the files a path would select (with the source tree), without rendering a full prompt. |
-+
-+### `code2prompt` arguments
-+
-+| Argument | Type | Default | Description |
-+| --- | --- | --- | --- |
-+| `path` | string | **required** | File or directory to analyze. |
-+| `include` | string[] | all files | Glob patterns to include, e.g. `["**/*.rs"]`. |
-+| `exclude` | string[] | none | Glob patterns to exclude, e.g. `["tests/**"]`. |
-+| `output_format` | `markdown` \| `xml` \| `json` | `markdown` | Output format of the prompt. |
-+| `line_numbers` | bool | `false` | Number the code lines. |
-+| `absolute_path` | bool | `false` | Use absolute paths in the output. |
-+| `no_codeblock` | bool | `false` | Do not wrap code in Markdown fences. |
-+| `full_directory_tree` | bool | `false` | Show the full tree, ignoring include/exclude. |
-+| `hidden` | bool | `false` | Include hidden files and directories. |
-+| `follow_symlinks` | bool | `false` | Follow symbolic links. |
-+| `diff` | bool | `false` | Include the git diff (HEAD vs index). |
-+| `sort` | `name_asc` \| `name_desc` \| `date_asc` \| `date_desc` | `name_asc` | File sort order. |
-+| `encoding` | `o200k_base` \| `cl100k_base` \| `p50k_base` \| `p50k_edit` \| `r50k_base` | `cl100k_base` | Tokenizer used for the token count. |
-+| `template` | string | default template | Custom Handlebars template overriding the default. |
-+
-+`list_files` accepts the selection arguments (`path`, `include`, `exclude`, `hidden`, `follow_symlinks`, `full_directory_tree`).
-+
-+## Running
-+
-+```sh
-+cargo run -p code2prompt-mcp --release
-+```
-+
-+The server speaks MCP over stdio. Logs go to stderr; stdout is reserved for the protocol.
-+
-+## Configuration example
-+
-+```json
-+{
-+  "mcpServers": {
-+    "code2prompt": {
-+      "command": "code2prompt-mcp"
-+    }
-+  }
-+}
-+```
-+
-+## Example
-+
-+> "Use the code2prompt tool on `/path/to/project`, include only `**/*.py`, exclude `tests/**`, and give me the prompt."
-+
-+```json
-+{
-+  "name": "code2prompt",
-+  "arguments": {
-+    "path": "/path/to/project",
-+    "include": ["**/*.py"],
-+    "exclude": ["tests/**"]
-+  }
-+}
-+```
-```
-
-**File**: `crates/code2prompt-mcp/src/args.rs` (added, +355/-0)
-```diff
-@@ -0,0 +1,355 @@
-+//! Tool argument types and their conversion into [`Code2PromptConfig`].
-+//!
-+//! Every field maps 1:1 onto an option of the code2prompt CLI so that an MCP
-+//! client can drive the same behavior programmatically. Optional fields left
-+//! unset fall back to the code2prompt defaults.
-+
-+use std::path::PathBuf;
-+
-+use anyhow::{Context, Result, bail};
-+use code2prompt_core::configuration::Code2PromptConfig;
-+use code2prompt_core::sort::FileSortMethod;
-+use code2prompt_core::template::OutputFormat;
-+use code2prompt_core::tokenizer::TokenizerType;
-+use rmcp::schemars;
-+use serde::Deserialize;
-+
-+/// File/directory selection shared by every tool.
-+#[derive(Debug, Clone, Deserialize, schemars::JsonSchema)]
-+pub struct SelectionArgs {
-+    #[schemars(description = "Path to the file or directory to analyze.")]
-+    pub path: String,
-+    #[schemars(
-+        description = "Glob patterns for files to include, e.g. [\"**/*.rs\", \"**/*.toml\"]. \
-+                       When omitted, every non-ignored file is included."
-+    )]
-+    pub include: Option<Vec<String>>,
-+    #[schemars(
-+        description = "Glob patterns for files to exclude, e.g. [\"tests/**\", \"**/*.md\"]."
-+    )]
-+    pub exclude: Option<Vec<String>>,
-+    #[schemars(description = "Include hidden files and directories. Default: false.")]
-+    pub hidden: Option<bool>,
-+    #[schemars(description = "Follow symbolic links during traversal. Default: false.")]
-+    pub follow_symlinks: Option<bool>,
-+    #[schemars(
-+        description = "Generate a full directory tree in the output, ignoring include/exclude rules. Default: false."
-+    )]
-+    pub full_directory_tree: Option<bool>,
-+}
-+
-+/// Arguments of the `code2prompt` tool: selection plus output options.
-+#[derive(Debug, Clone, Deserialize, schemars::JsonSchema)]
-+pub struct Code2PromptArgs {
-+    #[serde(flatten)]
-+    pub selection: SelectionArgs,
-+    #[schemars(description = "Output format of the generated prompt. Default: \"markdown\".")]
-+    pub output_format: Option<OutputFormatArg>,
-+    #[schemars(description = "Number the code lines in the output. Default: false.")]
-+    pub line_numbers: Option<bool>,
-+    #[schemars(description = "Use absolute paths in the output instead of relative ones. Default: false.")]
-+    pub absolute_path: Option<bool>,
-+    #[schemars(
-+        description = "Do not wrap code blocks in Markdown fences. Default: false."
-+    )]
-+    pub no_codeblock: Option<bool>,
-+    #[schemars(
-+        description = "Include the git diff (HEAD vs index) in the prompt. Default: false."
-+    )]
-+    pub diff: Option<bool>,
-+    #[schemars(description = "Sort order of files in the output. Default: \"name_asc\".")]
-+    pub sort: Option<SortArg>,
-+    #[schemars(description = "Tokenizer encoding used for the token count. Default: \"cl100k_base\".")]
-+    pub encoding: Option<EncodingArg>,
-+    #[schemars(
-+        description = "Custom Handlebars template used to render the prompt, overriding the default template."
-+    )]
-+    pub template: Option<String>,
-+}
-+
-+/// Output format requested by the MCP client.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, schemars::JsonSchema)]
-+#[serde(rename_all = "snake_case")]
-+pub enum OutputFormatArg {
-+    Markdown,
-+    Xml,
-+    Json,
-+}
-+
-+/// File sort order requested by the MCP client.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, schemars::JsonSchema)]
-+#[serde(rename_all = "snake_case")]
-+pub enum SortArg {
-+    NameAsc,
-+    NameDesc,
-+    DateAsc,
-+    DateDesc,
-+}
-+
-+/// Tokenizer encoding requested by the MCP client.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, schemars::JsonSchema)]
-+#[serde(rename_all = "snake_case")]
-+pub enum EncodingArg {
-+    O200kBase,
-+    Cl100kBase,
-+    P50kBase,
-+    P50kEdit,
-+    R50kBase,
-+}
-+
-+impl From<OutputFormatArg> for OutputFormat {
-+    fn from(value: OutputFormatArg) -> Self {
-+        match value {
-+            OutputFormatArg::Markdown => OutputFormat::Markdown,
-+            OutputFormatArg::Xml => OutputFormat::Xml,
-+            OutputFormatArg::Json => OutputFormat::Json,
-+        }
-+    }
-+}
-+
-+impl From<SortArg> for FileSortMethod {
-+    fn from(value: SortArg) -> Self {
-+        match value {
-+            SortArg::NameAsc => FileSortMethod::NameAsc,
-+            SortArg::NameDesc => FileSortMethod::NameDesc,
-+            SortArg::DateAsc => FileSortMethod::DateAsc,
-+            SortArg::DateDesc => FileSortMethod::DateDesc,
-+        }
-+    }
-+}
-+
-+impl From<EncodingArg> for TokenizerType {
-+    fn from(value: EncodingArg) -> Self {
-+        match value {
-+            EncodingArg::O200kBase => TokenizerType::O200kBase,
-+            EncodingArg::Cl100kBase => TokenizerType::Cl100kBase,
-+            EncodingArg::P50kBase => TokenizerType::P50kBase,
-+            EncodingArg::P50kEdit => TokenizerType::P50kEdit,
-+            EncodingArg::R50kBase => TokenizerType::R50kBase,
-+        }
-+    }
-+}
-+
-+impl SelectionArgs {
-+    //
-```
-
-**File**: `crates/code2prompt-mcp/src/lib.rs` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+//! # Code2Prompt MCP Server
-+//!
-+//! An MCP (Model Context Protocol) server, written in Rust on top of the
-+//! official [`rmcp`](https://crates.io/crates/rmcp) SDK, that exposes
-+//! [code2prompt](https://code2prompt.dev) as tools for LLM assistants.
-+//!
-+//! It speaks MCP over stdio and delegates all codebase processing to
-+//! `code2prompt-core`, so the generated prompts are identical to the CLI.
-+//!
-+//! ## Tools
-+//!
-+//! - `code2prompt` — render an LLM-ready prompt for a file or directory
-+//!   (with include/exclude globs, output format, template, sorting, ...).
-+//! - `list_files` — list the files a path would select, with the source tree
-+//!   and statistics, without rendering a full prompt.
-+//!
-+//! ## Running
-+//!
-+//! ```sh
-+//! cargo run -p code2prompt-mcp
-+//! ```
-+//!
-+//! Logs go to stderr; stdout is reserved for the MCP protocol.
-+
-+pub mod args;
-+pub mod server;
-+
-+pub use args::{Code2PromptArgs, EncodingArg, OutputFormatArg, SelectionArgs, SortArg};
-+pub use server::{Code2PromptMcpServer, FileListOutput, generate_prompt, list_selected_files};
-```
-
-**File**: `crates/code2prompt-mcp/src/main.rs` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+//! Binary entry point: serve the code2prompt MCP server over stdio.
-+
-+use anyhow::Result;
-+use code2prompt_mcp::Code2PromptMcpServer;
-+use rmcp::{ServiceExt, transport::stdio};
-+
-+#[tokio::main]
-+async fn main() -> Result<()> {
-+    // stdout carries the MCP protocol; logs must go to stderr only.
-+    let filter = tracing_subscriber::EnvFilter::try_from_default_env()
-+        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info"));
-+    tracing_subscriber::fmt()
-+        .with_writer(std::io::stderr)
-+        .with_env_filter(filter)
-+        .init();
-+
-+    tracing::info!("starting code2prompt-mcp server on stdio");
-+    let server = Code2PromptMcpServer::new().serve(stdio()).await?;
-+    server.waiting().await?;
-+    Ok(())
-+}
-```
-
-**File**: `crates/code2prompt-mcp/src/server.rs` (added, +352/-0)
-```diff
-@@ -0,0 +1,352 @@
-+//! MCP server exposing code2prompt as tools over the Model Context Protocol.
-+//!
-+//! The server is stateless: every tool call builds a fresh
-+//! [`Code2PromptSession`] from its arguments, so concurrent calls never share
-+//! mutable state. Blocking code2prompt work runs on the tokio blocking pool to
-+//! keep the async runtime responsive.
-+
-+use anyhow::{Context, Result};
-+use code2prompt_core::session::{Code2PromptSession, RenderedPrompt};
-+use rmcp::handler::server::wrapper::Parameters;
-+use rmcp::model::{
-+    CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig,
-+};
-+use rmcp::{ErrorData as McpError, ServerHandler, tool, tool_handler, tool_router};
-+use serde::Serialize;
-+
-+use crate::args::{Code2PromptArgs, SelectionArgs};
-+
-+/// The code2prompt MCP server.
-+///
-+/// Stateless: the tool router is rebuilt from `Self::tool_router()` by the
-+/// generated handler on each use.
-+#[derive(Debug, Clone, Default)]
-+pub struct Code2PromptMcpServer;
-+
-+/// File inventory of a codebase, as returned by the `list_files` tool.
-+#[derive(Debug, Clone, Serialize)]
-+pub struct FileListOutput {
-+    pub absolute_code_path: String,
-+    pub source_tree: Option<String>,
-+    /// Relative paths of every file selected by the include/exclude rules.
-+    pub files: Vec<String>,
-+}
-+
-+/// Generate a full prompt from the tool arguments (blocking).
-+pub fn generate_prompt(args: Code2PromptArgs) -> Result<RenderedPrompt> {
-+    let config = args.build_config()?;
-+    let mut session = Code2PromptSession::new(config);
-+    session.generate_prompt().context("failed to generate prompt")
-+}
-+
-+/// Load a codebase and return its file inventory without rendering a prompt (blocking).
-+pub fn list_selected_files(args: SelectionArgs) -> Result<FileListOutput> {
-+    let config = args.build_config()?;
-+    let mut session = Code2PromptSession::new(config);
-+    session.load_codebase().context("failed to load codebase")?;
-+    let data = &session.data;
-+    Ok(FileListOutput {
-+        absolute_code_path: data.absolute_code_path.clone().unwrap_or_default(),
-+        source_tree: data.source_tree.clone(),
-+        files: data
-+            .files
-+            .as_ref()
-+            .map(|files| files.iter().map(|file| file.path.clone()).collect())
-+            .unwrap_or_default(),
-+    })
-+}
-+
-+impl Code2PromptMcpServer {
-+    pub fn new() -> Self {
-+        Self
-+    }
-+}
-+
-+#[tool_router]
-+impl Code2PromptMcpServer {
-+    #[tool(
-+        description = "Generate an LLM-ready prompt from a codebase. Returns the rendered prompt \
-+                       as text plus structured metadata (token count, file list, directory name). \
-+                       Use `list_files` first to inspect what a path would select."
-+    )]
-+    async fn code2prompt(
-+        &self,
-+        Parameters(args): Parameters<Code2PromptArgs>,
-+    ) -> Result<CallToolResult, McpError> {
-+        match tokio::task::spawn_blocking(move || generate_prompt(args)).await {
-+            Ok(Ok(rendered)) => {
-+                let structured = serde_json::json!({
-+                    "prompt": rendered.prompt,
-+                    "directory_name": rendered.directory_name,
-+                    "token_count": rendered.token_count,
-+                    "model_info": rendered.model_info,
-+                    "files": rendered.files,
-+                });
-+                let mut result =
-+                    CallToolResult::success(vec![ContentBlock::text(rendered.prompt.clone())]);
-+                result.structured_content = Some(structured);
-+                Ok(result)
-+            }
-+            Ok(Err(e)) => Ok(CallToolResult::error(vec![ContentBlock::text(format!(
-+                "code2prompt failed: {e:#}"
-+            ))])),
-+            Err(e) => Err(McpError::internal_error(
-+                format!("code2prompt task failed: {e}"),
-+                None,
-+            )),
-+        }
-+    }
-+
-+    #[tool(
-+        description = "List the files that code2prompt would include for a path, together with \
-+                       the source tree and statistics, without rendering a full prompt."
-+    )]
-+    async fn list_files(
-+        &self,
-+        Parameters(args): Parameters<SelectionArgs>,
-+    ) -> Result<CallToolResult, McpError> {
-+        match tokio::task::spawn_blocking(move || list_selected_files(args)).await {
-+            Ok(Ok(list)) => {
-+                let text = serde_json::to_string_pretty(&list)
-+                    .context("failed to serialize file list")
-+                    .map_err(|e| McpError::internal_error(format!("{e:#}"), None))?;
-+                let mut result = CallToolResult::success(vec![ContentBlock::text(text)]);
-+                result.structured_content = serde_json::to_value(&list).ok();
-+                Ok(result)
-+            }
-+            Ok(Err(e)) => Ok(CallToolResult::error(vec![ContentBlock::text(format!(
-+                "list_files failed: {e:#}"
-+            ))])),
-+       
-```
-
----
-
-### Incident Patch 2: `bdfc741c` (2026-12-28)
-**Commit Message**: fix(core): use globset's own path matching
-
-drop globset_matches() and call GlobSet::is_match() directly again,
-globset already handles windows path separators. existing separator
-normalization before brace expansion is unchanged.
-
-also document CRLF normalization in handlebars_setup and add a
-combined `.\lowercase\{foo,bar}.py` test.
-
-**File**: `crates/code2prompt-core/src/filter.rs` (modified, +3/-19)
-```diff
-@@ -24,22 +24,6 @@ fn normalize_pattern_separators(pattern: &str) -> Cow<'_, str> {
-     Cow::Borrowed(pattern)
+     expanded
  }
- 
--/// Match a path against a globset using platform-appropriate separators.
--fn globset_matches(globset: &GlobSet, path: &Path) -> bool {
--    #[cfg(windows)]
--    {
--        let path = path.to_string_lossy();
--        if path.contains('\\') {
--            return globset.is_match(path.replace('\\', "/"));
--        }
--        globset.is_match(path.as_ref())
--    }
--    #[cfg(not(windows))]
--    {
--        globset.is_match(path)
--    }
--}
--
- /// FilterEngine encapsulates pattern-based file filtering logic.
- /// This handles the base patterns (A, B in the A,A',B,B' system).
- #[derive(Debug, Clone)]
-@@ -79,7 +63,7 @@ impl FilterEngine {
- 
-     /// Check if a file is excluded by exclude patterns
-     pub fn is_excluded(&self, path: &Path) -> bool {
--        globset_matches(&self.exclude_globset, path)
-+        self.exclude_globset.is_match(path)
++
++fn pattern_separators(pattern: &str) -> Vec<usize> {
++    let chars: Vec<_> = pattern.char_indices().collect();
++    let mut open = Vec::new();
++    let mut commas = Vec::new();
++    let mut i = 0;
++    while i < chars.len() {
++        let (pos, c) = chars[i];
++        match c {
++            // A path separator on Windows, an escape everywhere else
++            '\\' if !std::path::is_separator('\\') => i += 1,
++            '[' => {
++                // The first member may be `]`, so look for the end after it
++                let negated = matches!(chars.get(i + 1), Some((_, '!' | '^')));
++                let from = i + 2 + usize::from(negated);
++                if let Some(len) = chars.iter().skip(from).position(|&(_, c)| c == ']') {
++                    i = from + len;
++                }
++            }
++            ',' => commas.push(pos),
++            // Only discard candidate separators once the brace is matched.
++            '{' => open.push(commas.len()),
++            '}' => {
++                if let Some(start) = open.pop() {
++                    commas.truncate(start);
++                }
++            }
++            _ => {}
++        }
++        i += 1;
++    }
++    commas
++}
+```
+
+**File**: `crates/code2prompt/tests/integration_test.rs` (modified, +36/-1)
+```diff
+@@ -22,7 +22,12 @@ fn test_file_filtering(
+         ("include_files", vec!["--include=**/foo.py,**/bar.py"], vec!["foo.py", "content foo.py", "bar.py", "content bar.py"], vec!["lowercase/baz.py", "content baz.py"]),
+         ("include_folders", vec!["--include=**/lowercase/**"], vec!["foo.py", "content foo.py", "baz.py", "content baz.py"], vec!["uppercase/FOO"]),
+         ("exclude_files", vec!["--exclude=**/foo.py,**/bar.py"], vec!["baz.py", "content baz.py"], vec!["lowercase/foo.py", "content foo.py", "lowercase/bar.py", "content bar.py"]),
+-        ("exclude_folders", vec!["--exclude=**/uppercase/**"], vec!["foo.py", "content foo.py", "baz.py", "content baz.py"], vec!["CONTENT FOO.py"])
++        ("exclude_folders", vec!["--exclude=**/uppercase/**"], vec!["foo.py", "content foo.py", "baz.py", "content baz.py"], vec!["CONTENT FOO.py"]),
++        ("include_braces_in_list", vec!["--include=**/{foo,bar}.py,**/baz.py"], vec!["content foo.py", "content bar.py", "content baz.py"], vec!["content qux.txt"]),
++        ("exclude_braces_in_list", vec!["--exclude=**/{foo,bar}.py,**/*.txt"], vec!["content baz.py"], vec!["content foo.py", "content bar.py", "content qux.txt"]),
++        ("exclude_after_brace_in_class", vec!["--exclude=*[{].js,**/*.txt"], vec!["content foo.py"], vec!["content qux.txt"]),
++        ("exclude_after_unclosed_brace", vec!["--exclude=*{a,**/*.txt"], vec!["content foo.py"], vec!["content qux.txt"]),
++        ("exclude_after_escaped_brace", vec!["--exclude=*\\{.js,**/*.txt"], vec!["content foo.py"], vec!["content qux.txt"])
+     )]
+     test_case: (&str, Vec<&str>, Vec<&str>, Vec<&str>),
+ ) {
+@@ -58,6 +63,36 @@ fn test_file_filtering(
      }
  }
  
-@@ -178,8 +162,8 @@ pub fn should_include_file(
-     exclude_globset: &GlobSet,
- ) -> bool {
-     // ~~~ Matching ~~~
--    let included = globset_matches(include_globset, path);
--    let excluded = globset_matches(exclude_globset, path);
-+    let included = include_globset.is_match(path);
-+    let excluded = exclude_globset.is_match(path);
- 
-     // ~~~ Decision ~~~
-     let result = match (included, excluded) {
-```
-
-**File**: `crates/code2prompt-core/src/template.rs` (modified, +3/-0)
-```diff
-@@ -52,6 +52,9 @@ handlebars_helper!(code_fence: |content: str| {
- /// and registers the provided template string under the specified name. This is
- /// the primary setup function for template rendering in the code2prompt system.
- ///
-+/// CRLF and bare CR line endings in the template are normalized to LF (including
-+/// in custom templates); `{{code}}` file contents are not modified.
-+///
- /// # Arguments
- ///
- /// * `template_str` - The Handlebars template string containing template syntax
-```
-
-**File**: `crates/code2prompt-core/tests/filter/separators.rs` (modified, +22/-0)
-```diff
-@@ -72,6 +72,28 @@ fn backslash_brace_patterns_expand() {
-     ));
- }
- 
-+#[cfg(windows)]
-+#[test]
-+fn leading_dot_backslash_brace_patterns_expand() {
-+    let included = build_globset(&[r".\lowercase\{foo,bar}.py".to_string()]);
-+    let excluded = build_globset(&[]);
-+    assert!(should_include_file(
-+        Path::new(r"lowercase\foo.py"),
-+        &included,
-+        &excluded
-+    ));
-+    assert!(should_include_file(
-+        Path::new("lowercase/bar.py"),
-+        &included,
-+        &excluded
-+    ));
-+    assert!(!should_include_file(
-+        Path::new("lowercase/baz.py"),
-+        &included,
-+        &excluded
-+    ));
++#[cfg(not(windows))]
++#[rstest]
++#[case::exclude(r"--exclude=foo\,bar.{js,ts},*.txt", false)]
++#[case::include(r"--include=foo\,bar.{js,ts},*.txt", true)]
++fn escaped_comma_in_pattern_list(#[case] pattern: &str, #[case] selected: bool) {
++    let env = BasicTestEnv::new();
++    let dir = env.dir.path();
++    for name in ["foo,bar.js", "foo,bar.ts", "notes.txt", "bar.js", "keep.md"] {
++        create_temp_file(dir, name, &format!("content {name}"));
++    }
++    env.command()
++        .current_dir(dir)
++        .env("HOME", dir)
++        .env("XDG_CONFIG_HOME", dir)
++        .arg(pattern)
++        .assert()
++        .success();
++
++    let output = env.read_output();
++    for name in ["foo,bar.js", "foo,bar.ts", "notes.txt"] {
++        assert_eq!(
++            output.contains(&format!("content {name}")),
++            selected,
++            "{name}"
++        );
++    }
++    assert_eq!(output.contains("content bar.js"), !selected);
++    assert_eq!(output.contains("content keep.md"), !selected);
 +}
 +
- #[cfg(windows)]
- #[test]
- fn filter_engine_is_excluded_handles_backslash_paths() {
+ /// Test include/exclude combination with exclude priority
+ #[rstest]
+ fn test_include_exclude_with_exclude_priority(basic_test_env: BasicTestEnv) {
 ```
 
 ---
 
-### Incident Patch 3: `6da5f929` (2026-12-28)
-**Commit Message**: docs(website): align translated guide overviews
+### Incident Patch 2: `c8905e8e` (2026-12-29)
+**Commit Message**: fix(cli): preserve escaped commas when splitting glob lists
 
-**File**: `website/src/content/docs/de/docs/how_to/graphs.mdx` (modified, +1/-1)
+Track candidate separators while scanning glob syntax and discard them only when a brace group closes. Exercise include and exclude with literal commas, brace alternatives and a separate pattern.
+
+**File**: `crates/code2prompt/src/config.rs` (modified, +12/-15)
 ```diff
-@@ -5,7 +5,7 @@ description: "Finde heraus, wer eine Funktion aufruft, prüfe Abhängigkeiten zw
+@@ -262,14 +262,11 @@ fn expand_comma_separated_patterns(patterns: &[String]) -> Vec<String> {
+     let mut expanded = Vec::new();
  
- import { Card } from "@astrojs/starlight/components";
+     for pattern in patterns {
+-        // Split on commas, except those inside braces (`*.{js,ts}`)
+-        let braces = matched_braces(pattern);
+-        let commas = pattern
+-            .match_indices(',')
+-            .map(|(i, _)| i)
+-            .filter(|&i| !braces.iter().any(|&(open, close)| open < i && i < close));
+         let mut start = 0;
+-        for end in commas.chain([pattern.len()]) {
++        for end in pattern_separators(pattern)
++            .into_iter()
++            .chain([pattern.len()])
++        {
+             let trimmed = pattern[start..end].trim();
+             if !trimmed.is_empty() {
+                 expanded.push(trimmed.to_string());
+@@ -281,12 +278,10 @@ fn expand_comma_separated_patterns(patterns: &[String]) -> Vec<String> {
+     expanded
+ }
  
--<Card title="Bevor du eine Funktion änderst">
-+<Card title="Überblick zum Guide">
-   Welche Dateien hängen von ihr ab? Welche Abläufe führen indirekt zu einem Aufruf?
-   Beginne mit dem Importgraphen, verfolge die Aufrufe bis zu den Einstiegspunkten
-   zurück und gib deinem Coding-Agenten nur die relevanten Dateien.
+-/// Positions of each `{` and its closing `}`. Unmatched braces, escaped ones
+-/// and ones inside a `[...]` class do not group anything.
+-fn matched_braces(pattern: &str) -> Vec<(usize, usize)> {
+-    let chars: Vec<(usize, char)> = pattern.char_indices().collect();
++fn pattern_separators(pattern: &str) -> Vec<usize> {
++    let chars: Vec<_> = pattern.char_indices().collect();
+     let mut open = Vec::new();
+-    let mut pairs = Vec::new();
++    let mut commas = Vec::new();
+     let mut i = 0;
+     while i < chars.len() {
+         let (pos, c) = chars[i];
+@@ -301,15 +296,17 @@ fn matched_braces(pattern: &str) -> Vec<(usize, usize)> {
+                     i = from + len;
+                 }
+             }
+-            '{' => open.push(pos),
++            ',' => commas.push(pos),
++            // Only discard candidate separators once the brace is matched.
++            '{' => open.push(commas.len()),
+             '}' => {
+                 if let Some(start) = open.pop() {
+-                    pairs.push((start, pos));
++                    commas.truncate(start);
+                 }
+             }
+             _ => {}
+         }
+         i += 1;
+     }
+-    pairs
++    commas
+ }
 ```
 
-**File**: `website/src/content/docs/es/docs/how_to/graphs.mdx` (modified, +1/-1)
+**File**: `crates/code2prompt/tests/integration_test.rs` (modified, +30/-0)
 ```diff
-@@ -5,7 +5,7 @@ description: "Identifica qué funciones llaman a otra, consulta las dependencias
+@@ -63,6 +63,36 @@ fn test_file_filtering(
+     }
+ }
  
- import { Card } from "@astrojs/starlight/components";
- 
--<Card title="Antes de modificar una función">
-+<Card title="Resumen de la guía">
-   ¿Qué archivos dependen de ella? ¿Qué operaciones terminan llamándola indirectamente?
-   Empieza con el grafo de importaciones, sigue las llamadas hasta los puntos de
-   entrada y comparte solo los archivos relevantes con tu agente de programación.
++#[cfg(not(windows))]
++#[rstest]
++#[case::exclude(r"--exclude=foo\,bar.{js,ts},*.txt", false)]
++#[case::include(r"--include=foo\,bar.{js,ts},*.txt", true)]
++fn escaped_comma_in_pattern_list(#[case] pattern: &str, #[case] selected: bool) {
++    let env = BasicTestEnv::new();
++    let dir = env.dir.path();
++    for name in ["foo,bar.js", "foo,bar.ts", "notes.txt", "bar.js", "keep.md"] {
++        create_temp_file(dir, name, &format!("content {name}"));
++    }
++    env.command()
++        .current_dir(dir)
++        .env("HOME", dir)
++        .env("XDG_CONFIG_HOME", dir)
++        .arg(pattern)
++        .assert()
++        .success();
++
++    let output = env.read_output();
++    for name in ["foo,bar.js", "foo,bar.ts", "notes.txt"] {
++        assert_eq!(
++            output.contains(&format!("content {name}")),
++            selected,
++            "{name}"
++        );
++    }
++    assert_eq!(output.contains("content bar.js"), !selected);
++    assert_eq!(output.contains("content keep.md"), !selected);
++}
++
+ /// Test include/exclude combination with exclude priority
+ #[rstest]
+ fn test_include_exclude_with_exclude_priority(basic_test_env: BasicTestEnv) {
 ```
 
-**File**: `website/src/content/docs/fr/docs/how_to/graphs.mdx` (modified, +1/-1)
+---
+
+### Incident Patch 3: `17c5b8b1` (2026-12-29)
+**Commit Message**: Merge pull request #403 from PettingFishV/fix/ipynb-code-language
+
+fix(core): label notebook code cells with the notebook's language
+
+**File**: `crates/code2prompt-core/src/file_processor/ipynb.rs` (modified, +14/-1)
 ```diff
-@@ -5,7 +5,7 @@ description: "Retrouvez les appelants d’une fonction, repérez les dépendance
+@@ -36,6 +36,18 @@ impl JupyterNotebookProcessor {
+         }
+     }
  
- import { Card } from "@astrojs/starlight/components";
++    fn code_language(notebook: &Value) -> String {
++        [
++            "/metadata/language_info/name",
++            "/metadata/kernelspec/language",
++        ]
++        .iter()
++        .filter_map(|pointer| notebook.pointer(pointer)?.as_str())
++        .find_map(|name| name.split_whitespace().next())
++        .unwrap_or("python")
++        .to_lowercase()
++    }
++
+     fn append_outputs(output: &mut String, cell: &Value) {
+         let Some(outputs) = cell.get("outputs").and_then(|v| v.as_array()) else {
+             return;
+@@ -150,6 +162,7 @@ impl FileProcessor for JupyterNotebookProcessor {
+             return Ok(output);
+         }
  
--<Card title="Avant de modifier une fonction">
-+<Card title="Vue d’ensemble du guide">
-   Quels fichiers en dépendent ? Quelles opérations finissent par l’appeler ?
-   Partez du graphe des imports, remontez les appels jusqu’aux points d’entrée
-   et partagez uniquement les fichiers utiles avec un agent de développement.
++        let language = Self::code_language(&notebook);
+         let max_cells_to_show = self.config.max_code_cells.min(code_cells.len());
+ 
+         for (idx, cell) in code_cells.iter().take(max_cells_to_show).enumerate() {
+@@ -159,7 +172,7 @@ impl FileProcessor for JupyterNotebookProcessor {
+             if let Some(source) = cell.get("source") {
+                 let code = Self::extract_source(source);
+ 
+-                output.push_str("```python\n");
++                output.push_str(&format!("```{}\n", language));
+                 output.push_str(&code);
+                 if !code.ends_with('\n') {
+                     output.push('\n');
 ```
 
-**File**: `website/src/content/docs/ja/docs/how_to/graphs.mdx` (modified, +1/-1)
+**File**: `crates/code2prompt-core/tests/file_processor/ipynb.rs` (modified, +26/-0)
 ```diff
-@@ -5,7 +5,7 @@ description: "関数の呼び出し元とファイル間の依存関係を調べ
+@@ -1,4 +1,5 @@
+ use code2prompt_core::file_processor::*;
++use rstest::rstest;
+ use std::path::PathBuf;
  
- import { Card } from "@astrojs/starlight/components";
- 
--<Card title="関数を変更する前に">
-+<Card title="ガイドの概要">
-   どのファイルがこの関数に依存しているのでしょうか。どの処理から間接的に呼ばれるのでしょうか。
-   インポートグラフでファイルを特定し、呼び出し元をエントリーポイントまでさかのぼって、
-   必要なファイルだけをコーディングエージェントに渡しましょう。
-```
-
-**File**: `website/src/content/docs/ru/docs/how_to/graphs.mdx` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ description: "Выясните, кто вызывает функцию, изуч
- 
- import { Card } from "@astrojs/starlight/components";
- 
--<Card title="Перед изменением функции">
-+<Card title="Обзор руководства">
-   Какие файлы от неё зависят? Какие операции приводят к косвенному вызову?
-   Начните с графа импортов, проследите цепочки вызовов до точек входа
-   и передайте агенту только нужные файлы.
-```
-
-**File**: `website/src/content/docs/zh/docs/how_to/graphs.mdx` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ description: "找出调用某个函数的代码，查看文件之间的依赖关
- 
- import { Card } from "@astrojs/starlight/components";
- 
--<Card title="修改函数之前">
-+<Card title="指南概览">
-   哪些文件依赖这个函数？哪些操作会间接调用它？先用导入图定位文件，
-   再沿调用图回溯到入口，最后只把相关文件交给编程智能体。
- </Card>
+ #[test]
+@@ -170,3 +171,28 @@ fn with_fallback() {
+     // Should fallback to raw text
+     assert!(result.contains("invalid notebook content"));
+ }
++
++#[rstest]
++#[case::language_info(r#"{"language_info": {"name": "R"}}"#, "r")]
++#[case::kernelspec(
++    r#"{"kernelspec": {"name": "julia-1.11", "language": "julia"}}"#,
++    "julia"
++)]
++#[case::language_info_wins(
++    r#"{"kernelspec": {"language": "python"}, "language_info": {"name": "scala"}}"#,
++    "scala"
++)]
++#[case::no_language("{}", "python")]
++fn code_fence_uses_notebook_language(#[case] metadata: &str, #[case] language: &str) {
++    let content =
++        format!(r#"{{"cells": [{{"cell_type": "code", "source": "x"}}], "metadata": {metadata}}}"#);
++
++    let result = JupyterNotebookProcessor::default()
++        .process(content.as_bytes(), &PathBuf::from("test.ipynb"))
++        .unwrap();
++
++    assert!(
++        result.contains(&format!("```{language}\nx\n```")),
++        "{result}"
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #403** (2026-12-29): fix(core): label notebook code cells with the notebook's language (@PettingFishV)
+- **PR #402** (2026-12-29): fix(cli): honor token_map_enabled from .c2pconfig (@SanderYaz)
 - **PR #401** (2026-12-28): Redesign the Code2Prompt homepage and document the v5 TUI and graphs (@ODAncona)
 - **PR #400** (2026-12-28): feat(mcp): Rust MCP server (code2prompt-mcp) on rmcp + crates.io publish (@ODAncona)
 - **PR #399** (2026-12-28): fix(cli): report a config file that cannot be parsed (@omarmohelal)
-- **PR #397** (2026-12-28): feat(tui): introduce a four-step prompt workflow with graph exploration (@ODAncona)
-- **PR #396** (2026-12-27): Feat/graph analysis (@ODAncona)
-- **PR #395** (2026-12-27): fix(core): decode non-UTF-8 JSONL and create parent directories in write_to_file (@Fourfire-lee)
+- **PR #398** (2026-12-29): fix(cli): split comma-separated patterns outside braces (@omarmohelal)
 
 ---
 
@@ -2793,87 +2227,69 @@ combined `.\lowercase\{foo,bar}.py` test.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): add code2prompt-mcp crate, a Rust MCP server built on rmcp
+## X. Empirical Invariant Guard in config.rs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/code2prompt/src/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e9485c06`: mcp): add code2prompt-mcp crate, a Rust MCP server built on rmcp. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `67f0da72`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/code2prompt/src/config.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[[package]]
-name = "code2prompt-mcp"
-version = "4.4.0"
-dependencies = [
- "anyhow",
- "code2prompt_core",
- "rmcp",
- "rstest",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "tracing",
- "tracing-subscriber",
-]
+        let mut start = 0;
+        for end in pattern_separators(pattern)
+            .into_iter()
+            .chain([pattern.len()])
+        {
+            let trimmed = pattern[start..end].trim();
+            if !trimmed.is_empty() {
+                expanded.push(trimmed.to_string());
+            start = end + 1;
 
-[[package]]
-name = "futures"
-version = "0.3.34"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3"
-dependencies = [
- "futures-channel",
- "futures-core",
- "futures-executor",
- "futures-io",
- "futures-sink",
- "futures-task",
- "futures-util",
-]
-
-[[package]]
-name = "futures-channel"
-version = "0.3.34"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4"
-dependencies = [
- "futures-core",
- "futures-sink",
-]
-
-[[package]]
-name = "futures-executor"
-version = "0.3.34"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "031b47cf1a3c6cc8bc2fc76cd437f521619387907d469316e7c0bc278f1f5432"
-dependencies = [
- "futures-core",
- "futures-task",
- "futures-util",
-]
-
-[[package]]
-name = "futures-io"
-version = "0.3.34"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53c
+fn pattern_separators(pattern: &str) -> Vec<usize> {
+    let chars: Vec<_> = pattern.char_indices().collect();
+    let mut open = Vec::new();
+    let mut commas = Vec::new();
+    let mut i = 0;
+    while i < chars.len() {
+        let (pos, c) = chars[i];
+        match c {
+            // A path separator on Windows, an escape everywhere else
+            '\\' if !std::path::is_separator('\\') => i += 1,
+            '[' => {
+                // The first member may be `]`, so look for the end after it
+                let negated = matches!(chars.get(i + 1), Some((_, '!' | '^')));
+                let from = i + 2 + usize::from(negated);
+                if let Some(len) = chars.iter().skip(from).position(|&(_, c)| c == ']') {
+                    i = from + len;
+                }
+            }
+            ',' => commas.push(pos),
+            // Only discard candidate separator
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "windows-core",
+        // If the pattern contains braces, don't split on commas (preserve brace expansion)
+        if pattern.contains('{') && pattern.contains('}') {
+            expanded.push(pattern.clone());
+        } else {
+            // Split on commas for regular patterns
+            for part in pattern.split(',') {
+                let trimmed = part.trim();
+                if !trimmed.is_empty() {
+                    expanded.push(trimmed.to_string());
+                }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e9485c06` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `67f0da72` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

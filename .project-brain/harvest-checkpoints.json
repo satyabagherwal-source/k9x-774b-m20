@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T03:11:29.749Z",
+  "last_updated": "2026-12-31T03:26:29.689Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "7f00ab1dca7ad2e849947028a0bb078bc51955dd39f940880deb8d64e13de470",
-      "verified_at": "2026-12-31T02:14:02.912Z",
+      "content_hash": "3456922d7b0866c0a8b17325d12f933e88b2b46cd18c4c91b5d7d22ab8c66336",
+      "verified_at": "2026-12-31T03:26:29.688Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T02:14:02.912Z"
+      "last_updated": "2026-12-31T03:26:29.688Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "c5ab8fa9a8e2aa28e0add02a5637cdf69e29ae0e1986cff5e1af7b1dde3dcbef",
-      "verified_at": "2026-12-29T19:24:01.845Z",
+      "content_hash": "c666f38ae45795bf21cd1df0936420e5661f68a567fe52610806961c4066f48b",
+      "verified_at": "2026-12-31T03:26:22.918Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T19:24:01.845Z"
+      "last_updated": "2026-12-31T03:26:22.918Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -7011,14 +7011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mufeedvh-code2prompt",
-      "content_hash": "d17b5b4e473d98997cfb0ec2adf694b47ccb7b17e05c021af69b71b56d10fafe",
-      "verified_at": "2026-12-29T03:46:59.427Z",
+      "content_hash": "e3e41a78d7cb42b057c9562dfffb389c68bacacc0872a4c4cbe0dfeedc275d2f",
+      "verified_at": "2026-12-31T03:26:15.841Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T03:46:59.427Z"
+      "last_updated": "2026-12-31T03:26:15.841Z"
     },
     "react-native-image-picker/react-native-image-picker": {
       "repository": "react-native-image-picker/react-native-image-picker",
@@ -18081,14 +18081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
-      "content_hash": "59c647aef4d07fbd373fa0962dbf9f2efb507796dc5d6f339683e3e1da469a1e",
-      "verified_at": "2026-12-22T22:57:04.422Z",
+      "content_hash": "d8b5277dd06859da882e51cf11a9b8947ca21cccd287990c768b5fe4e6184cf3",
+      "verified_at": "2026-12-31T03:26:13.276Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T22:57:04.422Z"
+      "last_updated": "2026-12-31T03:26:13.276Z"
     },
     "davila7/claude-code-templates": {
       "repository": "davila7/claude-code-templates",

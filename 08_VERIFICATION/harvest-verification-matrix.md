@@ -23003,3 +23003,7 @@
 | `CYCLE-20261231-M0C0` | `2026-12-31T03:11:24.720Z` | `aws-amplify/amplify-js` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16721` | Yes (`70397425...`) |
 | `CYCLE-20261231-M1NW` | `2026-12-31T03:11:26.444Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16722` | Yes (`57ccd185...`) |
 | `CYCLE-20261231-M478` | `2026-12-31T03:11:29.732Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md` | Yes (`b4510b43...`) |
+| `CYCLE-20261231-51XL` | `2026-12-31T03:26:13.257Z` | `ccore/Qwen3.5-4B-GLB-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md` | Yes (`d8b5277d...`) |
+| `CYCLE-20261231-53WU` | `2026-12-31T03:26:15.822Z` | `mufeedvh/code2prompt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16723` | Yes (`e3e41a78...`) |
+| `CYCLE-20261231-59DF` | `2026-12-31T03:26:22.899Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16724` | Yes (`c666f38a...`) |
+| `CYCLE-20261231-5EGC` | `2026-12-31T03:26:29.484Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`3456922d...`) |
