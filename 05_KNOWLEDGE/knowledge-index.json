@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T15:49:11.077Z",
+  "last_updated": "2026-12-31T16:10:27.472Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43419,
+  "total_items": 43423,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112610,10 +112610,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "aea06609",
-      "content_hash": "4e03ff7197522ceb6afc5f3be0c2a5345df1513718cd3f55449203eb7dcf2399",
+      "source_version": "abf5ac41",
+      "content_hash": "1aba5bf6bf4067bda1920ec6a8caf9d60fa59230d8b9c7a04328528408d95c31",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T19:41:59.682Z"
+      "persisted_at": "2026-12-31T16:10:11.399Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy",
@@ -112634,10 +112634,10 @@
       "relative_path": "08_VERIFICATION/mitmproxy-mitmproxy-verification-protocol-empirical-defect-shield-for-mitmproxy-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy/mitmproxy",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "aea06609",
-      "content_hash": "a7a19095cc714125618ce07e68db433caf1dde97d88d1326abd276f123b652e1",
+      "source_version": "abf5ac41",
+      "content_hash": "2321853a3024e55805744f69fa507c33664ce6f8ef909b2b7426bcadf09becf9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:42:00.136Z"
+      "persisted_at": "2026-12-31T16:10:11.886Z"
     },
     "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default": {
       "item_id": "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default",
@@ -112719,9 +112719,9 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee12776925dc882321be7b005998a1bfffb23309970dc6edd7d886c77bd026fd",
+      "content_hash": "079f8ee77b3df7b99312a47d41fbce5eb79a9c08bf98cbeeb69d582c8cf6da46",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T19:42:11.958Z"
+      "persisted_at": "2026-12-31T16:10:22.989Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings",
@@ -112743,9 +112743,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy-mitmproxy-learnings",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "a468beba30a696bc466d1b76c244d86525369034b9e433115e3e2c8718e6f307",
+      "content_hash": "748b30a954eaab732f87429650d131e3eea3391f3716073fe2995d14a51606f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T19:42:12.419Z"
+      "persisted_at": "2026-12-31T16:10:23.477Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -232227,8 +232227,8 @@
       "slug": "mitmproxy-mitmproxy",
       "platform": "github",
       "source_url": "https://github.com/mitmproxy/mitmproxy",
-      "source_version": "aea06609",
-      "content_hash": "6367f782177907d5def9960e46d6828ce58df234e389ee020ca68537278e41fc",
+      "source_version": "abf5ac41",
+      "content_hash": "a7360c6cc1a96e921ab43578e92c2a3693a83c2440ed0b6db459619c7b645d09",
       "dossier_path": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "promoted_rules": [
@@ -232321,6 +232321,11 @@
           "number": 16477,
           "title": "console crashes on empty command results and flows without messages",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16812,
+          "title": "Reject hostname labels that end in a newline",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232328,7 +232333,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T19:41:57.970Z",
+      "verified_at": "2026-12-31T16:10:09.675Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240529,8 +240534,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "7afbd175",
-      "content_hash": "760628bbfe82023edcc28a2bbfc5fc7e65cb155e013f64d23e38a0e0ab61988a",
+      "source_version": "5667b05e",
+      "content_hash": "8fc0800f35b7ef1132f3cae23923b90660df22c0975e41cc70ae1f43bcca8a8f",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241823,6 +241828,11 @@
           "number": 16794,
           "title": "Add ARC dataset for puzzle 75b8110e",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16813,
+          "title": "Add ARC dataset for puzzle 3428a4f5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241830,7 +241840,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T13:47:43.753Z",
+      "verified_at": "2026-12-31T16:10:13.935Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241884,10 +241894,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7afbd175",
-      "content_hash": "2ba965b46e22bfab18a4c1cd72ea4344aa5ae92ed77792c440594c1c6aa951e7",
+      "source_version": "5667b05e",
+      "content_hash": "2e565733b377b8c2f775e27d57d91b0d7a1554aa861910a29498959ab2cb3d37",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T13:47:45.599Z"
+      "persisted_at": "2026-12-31T16:10:16.524Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243648,9 +243658,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "e79267edfa233af5d794c745f6ae3e033fd4f0cfb04733f4c2de9f092d3088bc",
+      "content_hash": "b0603a826b7d2a4b3478e8eed98f68123f564edb057ba81cc3a07e403a820107",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T13:49:32.028Z"
+      "persisted_at": "2026-12-31T16:10:27.472Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244245,10 +244255,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7afbd175",
-      "content_hash": "892d38d602e88ececf1d3e7cab9485a9c24bc1edf9e7785100003975edc62ff1",
+      "source_version": "5667b05e",
+      "content_hash": "834a5a13ea63748b9177c58a29526652e4caa02c1af44e2b249950311e488957",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T13:47:44.988Z"
+      "persisted_at": "2026-12-31T16:10:15.482Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244270,9 +244280,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0eb3e91fa8e6dcf31ea6b279d02de703bf1459a9daabd172fa164de7daba767",
+      "content_hash": "19482080c30abb3f1c53c13e5471f351fa8f2255da0f3ec61a50fa952835c729",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T13:49:31.295Z"
+      "persisted_at": "2026-12-31T16:10:26.595Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -283740,7 +283750,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "fa23db24e3dbddb11af527a4d450878df52bdce9784b21d65b485342ce948695",
+      "content_hash": "29c05168ea96583c4f3861806c244efbfb57716fb9f3870d3d08b2991251384f",
       "dossier_path": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "promoted_rules": [
@@ -283765,7 +283775,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T09:33:24.242Z",
+      "verified_at": "2026-12-31T16:09:56.910Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283782,9 +283792,9 @@
       "title": "Research & Knowledge Intelligence: HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF Core Invariants",
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "a748f3eb72076a29e08a16211d71ec77af2b3bdf832193c544a6b7ace1195756",
+      "content_hash": "5beaca55063e35b96c489dad73eba01eca3a81b6cda790c59b273efc7af6b855",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T09:33:25.328Z"
+      "persisted_at": "2026-12-31T16:09:58.031Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr",
@@ -283794,9 +283804,9 @@
       "title": "Research & Knowledge Intelligence: hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings Core Invariants",
       "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "61326d140beea14f022b043a176066a5c110595254f0c15399c1fd75ed5df5db",
+      "content_hash": "f64de2fb31ba3bdc84137f53950ddcd35c6890e9276d9d2d911d5ecc63b987db",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T09:33:45.595Z"
+      "persisted_at": "2026-12-31T16:10:20.432Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants",
@@ -379039,10 +379049,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7afbd175",
-      "content_hash": "d38e12554589625eb8bd0d4ad8f16c24736ea934f09a7d3c1238f921a54f35d7",
+      "source_version": "5667b05e",
+      "content_hash": "a5850dc9501578c56748a3fdcc7ca20c49f8e8204f900137beb99c06efc32827",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T13:47:45.321Z"
+      "persisted_at": "2026-12-31T16:10:16.053Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -549758,9 +549768,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a35889683dd32235bc91166b32bd26e22123e28377b9b4ac5d2b858697f5fcf1",
+      "content_hash": "f8b73369be635d19d7ee9c2d5f74a71620b490473ef25e87444b80d631e7794b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T13:49:31.686Z"
+      "persisted_at": "2026-12-31T16:10:27.062Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -612988,6 +612998,58 @@
       "content_hash": "bdb51dedaea70c6559631d66cd5caa2c3c492dafdf37f903fee182e1a24fe3ee",
       "domain_letter": "K",
       "persisted_at": "2026-12-31T15:49:07.002Z"
+    },
+    "rule-16812": {
+      "learning_id": "rule-16812",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16812,
+      "title": "Reject hostname labels that end in a newline",
+      "source_url": "https://github.com/mitmproxy/mitmproxy",
+      "source_version": "abf5ac41",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T16:10:09.675Z"
+    },
+    "candidate_directive-reject-hostname-labels-that-end-in-a-newline": {
+      "item_id": "candidate_directive-reject-hostname-labels-that-end-in-a-newline",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FRF1-reject-hostname-labels-that-end-in-a-newline.md",
+      "title": "Reject hostname labels that end in a newline",
+      "repository": "mitmproxy-mitmproxy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1a122db2c649772a3dda1325330e53940adc967657577a8ec882c73628e3fa77",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T16:10:22.477Z"
+    },
+    "rule-16813": {
+      "learning_id": "rule-16813",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16813,
+      "title": "Add ARC dataset for puzzle 3428a4f5",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "5667b05e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T16:10:13.935Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-3428a4f5": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-3428a4f5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FU74-add-arc-dataset-for-puzzle-3428a4f5.md",
+      "title": "Add ARC dataset for puzzle 3428a4f5",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "09f6c8ad22c4fc46739ce7a6ebe9a4ad734e651a7391c381a5e8f6cae040afa8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T16:10:26.081Z"
     }
   },
   "ai-builder-brain": {

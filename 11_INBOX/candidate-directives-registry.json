@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T15:49:10.094Z",
+  "last_updated": "2026-12-31T16:10:26.081Z",
   "directives": [
     {
       "id": "CD-001",
@@ -210722,6 +210722,55 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-22D845-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-FRF1",
+      "directive_title": "Reject hostname labels that end in a newline",
+      "source_repo": "mitmproxy-mitmproxy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FRF1-reject-hostname-labels-that-end-in-a-newline.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FU74",
+      "directive_title": "Add ARC dataset for puzzle 3428a4f5",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FU74-add-arc-dataset-for-puzzle-3428a4f5.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-46760E",
+      "directive_title": "Forensic Learning Record (Deep Inspection): HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-46760E-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-685E09",
+      "directive_title": "Reject hostname labels that end in a newline",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mitmproxy-mitmproxy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-685E09-reject-hostname-labels-that-end-in-a-new.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-1596FB",
+      "directive_title": "Add ARC dataset for puzzle 3428a4f5",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1596FB-add-arc-dataset-for-puzzle-3428a4f5.md",
       "staged_date": "2026-12-31"
     }
   ]

@@ -23164,3 +23164,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `db77dec4` | Multi-dimensional audit evidence | 2026-12-31T15:29:32.028Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `eb77eb6a` | Multi-dimensional audit evidence | 2026-12-31T15:47:11.689Z |
 | `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-12-31T15:48:57.360Z |
+| `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-12-31T16:09:57.531Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `abf5ac41` | Multi-dimensional audit evidence | 2026-12-31T16:10:10.324Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5667b05e` | Multi-dimensional audit evidence | 2026-12-31T16:10:14.510Z |

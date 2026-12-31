@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T15:49:11.497Z",
+  "last_updated": "2026-12-31T16:10:27.851Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T12:47:50.532Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-31T13:49:28.744Z",
+      "processed_at": "2026-12-31T16:10:24.014Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1928,7 +1928,7 @@
       "staged_for_review": 1
     },
     "mitmproxy-mitmproxy-learnings.md": {
-      "processed_at": "2026-12-29T19:42:09.750Z",
+      "processed_at": "2026-12-31T16:10:21.008Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3188,7 +3188,7 @@
       "staged_for_review": 1
     },
     "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md": {
-      "processed_at": "2026-12-23T09:33:44.964Z",
+      "processed_at": "2026-12-31T16:10:19.816Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5563,7 +5563,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15093,
+  "total_dossiers_evaluated": 15096,
   "total_canonical_promoted": 1314,
-  "total_staged_for_review": 11192
+  "total_staged_for_review": 11195
 }

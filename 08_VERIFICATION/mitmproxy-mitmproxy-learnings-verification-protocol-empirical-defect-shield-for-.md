@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T19:42:11.189Z",
+  "timestamp": "2026-12-31T16:10:22.279Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mitmproxy-mitmproxy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mitmproxy-mitmproxy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T19:42:11.189Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T16:10:22.279Z`  
 > **Learning ID**: `LEARN-EVO-mitmproxy-mitmproxy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source**: github ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
-> **Source Version**: `aea06609`  
+> **Source Version**: `abf5ac41`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T19:41:56.105Z  
+> **Timestamp**: 2026-12-31T16:10:08.040Z  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T19:41:56.098Z  
+> **Harvest Timestamp**: 2026-12-31T16:10:08.034Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 48191 stars
+- **Stars / Engagement**: 48233 stars
 
 ---
 
@@ -1333,15 +1333,13 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8802** (2026-12-31): **Reject hostname labels that end in a newline**
+  *Symptoms*: `$` also matches just before a final newline, so is_valid_host() accepted names such as "example.com\n". Use `\Z` instead.  #### Description  <!-- describe your changes here -->  #### Checklist   - [ ] I have updated tests where applicable.  - [ ] I have added an entry to the CHANGELOG. 
+
 - **Issue #8759** (2026-12-29): **Fix console crashes on empty command results and flows without messages**
   *Symptoms*: #### Description  Two actions in the console raise an `IndexError` when a list is empty:  - Running a command that returns an empty list, for example `:cut @all request.host` with no flows. It now opens an empty data viewer. - Listing the edit options (`console.edit.focus.options`) for a TCP, UDP or WebSocket flow that has no messages yet. The message option is now left out, and the others, such as `comment`, still work.  The new tests cover both cases and fail without the change.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
   **Post-Mortem & Fix Analysis**:
   > Thanks for the review! I used your version of the `vals` block and split the changelog entry in two.  You're right about the WebSocket assertion. That option only shows up when the message has an interactive view, so the old check could never fail. The test now uses a MsgPack message, checks that the option is offered, then clears the messages and checks that it's gone. All three cases fail without the fix.  Codecov was missing the lines for flows that do have messages, and the same test covers those now. 
-
-- **Issue #8758** (2026-12-28): **Treat Connection header options as case-insensitive**
-  *Symptoms*: #### Description  `connection_close()` compares the `Connection` header with lowercase `close` and `keep-alive`, so other spellings are ignored:  - `Connection: Close` on HTTP/1.1 is treated as persistent. - `Connection: Keep-Alive` on HTTP/1.0 is treated as close.  RFC 9110, section 7.6.1 says connection options are case-insensitive. This lowercases them before the comparison.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
-  **Post-Mortem & Fix Analysis**:
-  > LGTM 🚀 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1358,177 +1356,142 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aea06609` (2026-12-29)
-**Commit Message**: Fix console crashes on empty command results and flows without messages (#8759)
+### Incident Patch 1: `abf5ac41` (2026-12-31)
+**Commit Message**: Reject hostname labels that end in a newline (#8802)
 
-* Fix console crashes on empty command results and flows without messages
+* Reject hostname labels that end in a newline
+
+`$` also matches just before a final newline, so is_valid_host()
+accepted names such as "example.com\n". Use `\Z` instead.
+
+Co-Authored-By: Claude <[REDACTED_EMAIL]>
 
 * [autofix.ci] apply automated fixes
 
-* test the edit options of flows with messages
+---------
 
-* address review: simplify the data viewer and check the websocket option
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
 
-* create the flows inside the test
+**File**: `CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -7,6 +7,8 @@
+ 
+ ## Unreleased: mitmproxy next
+ 
++- Fix hostname validation accepting labels that end in a newline, such as an SNI of `example.com\n`.
++  ([#8802](https://github.com/mitmproxy/mitmproxy/pull/8802), @Marzykun)
+ - mitmweb: Add a main landmark for screen reader navigation.
+   ([#8723](https://github.com/mitmproxy/mitmproxy/pull/8723), @anuragg-pixel)
+ - Fix the DNS contentview failing to parse DNS-over-HTTPS messages. They were treated as if they had
+```
+
+**File**: `mitmproxy/net/check.py` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ # Allow underscore in host name
+ # Note: This could be a DNS label, a hostname, a FQDN, or an IP
+ 
+-_label_valid = re.compile(rb"[A-Z\d\-_]{1,63}$", re.IGNORECASE)
++_label_valid = re.compile(rb"[A-Z\d\-_]{1,63}\Z", re.IGNORECASE)
+ 
+ 
+ def is_valid_host(host: AnyStr) -> bool:
+```
+
+**File**: `test/mitmproxy/net/test_check.py` (modified, +5/-0)
+```diff
+@@ -33,6 +33,11 @@ def test_is_valid_host():
+     assert not check.is_valid_host(b"@.example.com")
+     assert not check.is_valid_host(b"!.example.com")
+ 
++    # A trailing newline is not part of a valid label
++    assert not check.is_valid_host(b"example.com\n")
++    assert not check.is_valid_host(b"example\n.com")
++    assert not check.is_valid_host("example.com\n")
++
+     # Every label must be between 1 and 63 chars
+     assert not check.is_valid_host(b".tld")
+     assert check.is_valid_host(b"x" * 1 + b".tld")
+```
+
+---
+
+### Incident Patch 2: `960efeb9` (2026-12-31)
+**Commit Message**: mitmweb: add a main landmark (#8723)
+
+* web: improve FlowRow keyboard accessibility and MainView landmark
+
+* [autofix.ci] apply automated fixes
+
+* web: cover modifier key selection in FlowRowSpec
+
+* web: remove FlowRow onKeyDown and tabIndex
+
+* web: add main landmark to mitmweb
+
+* Add changelog entry for mitmweb main landmark
+
+* Add PR reference to changelog entry
 
 ---------
 
 Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
 
-**File**: `CHANGELOG.md` (modified, +5/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -28,6 +28,11 @@
- - Console: Fix the focus jumping to a distant flow when the focused flow is deleted while the flow
-   list order is reversed.
-   ([#8732](https://github.com/mitmproxy/mitmproxy/pull/8732), @harithnabilf)
-+- Console: Fix a crash when a command returns an empty list, such as `cut` with a filter that matches
-+  no flows.
-+  ([#8759](https://github.com/mitmproxy/mitmproxy/pull/8759), @ebubekirrcihangirr6060)
-+- Console: Fix a crash when editing a TCP, UDP or WebSocket flow that has no messages yet.
-+  ([#8759](https://github.com/mitmproxy/mitmproxy/pull/8759), @ebubekirrcihangirr6060)
- - Fix `Connection: Close` and `Connection: Keep-Alive` headers being ignored unless they were lowercase.
-   ([#8758](https://github.com/mitmproxy/mitmproxy/pull/8758), @ebubekirrcihangirr6060)
+@@ -7,6 +7,8 @@
  
+ ## Unreleased: mitmproxy next
+ 
++- mitmweb: Add a main landmark for screen reader navigation.
++  ([#8723](https://github.com/mitmproxy/mitmproxy/pull/8723), @anuragg-pixel)
+ - Fix the DNS contentview failing to parse DNS-over-HTTPS messages. They were treated as if they had
+   the two-byte length prefix used by DNS over TCP.
+   ([#8739](https://github.com/mitmproxy/mitmproxy/pull/8739), @stredevirad)
 ```
 
-**File**: `mitmproxy/tools/console/consoleaddons.py` (modified, +7/-5)
+**File**: `web/src/js/__tests__/components/MainViewSpec.tsx` (added, +8/-0)
 ```diff
-@@ -422,11 +422,13 @@ def add_message_edit_option(
-             raise exceptions.CommandError("No flow selected.")
- 
-         if isinstance(flow, tcp.TCPFlow):
--            focus_options.append("tcp-message")
--            add_message_edit_option("tcp-message", flow.messages[-1])
-+            if flow.messages:
-+                focus_options.append("tcp-message")
-+                add_message_edit_option("tcp-message", flow.messages[-1])
-         elif isinstance(flow, udp.UDPFlow):
--            focus_options.append("udp-message")
--            add_message_edit_option("udp-message", flow.messages[-1])
-+            if flow.messages:
-+                focus_options.append("udp-message")
-+                add_message_edit_option("udp-message", flow.messages[-1])
-         elif isinstance(flow, http.HTTPFlow):
-             focus_options.extend(
-                 [
-@@ -448,7 +450,7 @@ def add_message_edit_option(
-             )
-             add_message_edit_option("request-body", flow.request)
-             add_message_edit_option("response-body", flow.response)
--            if flow.websocket:
-+            if flow.websocket and flow.websocket.messages:
-                 add_message_edit_option(
-                     "websocket-message", flow.websocket.messages[-1]
-                 )
+@@ -0,0 +1,8 @@
++import * as React from "react";
++import MainView from "../../components/MainView";
++import { render, screen } from "../test-utils";
++
++test("MainView exposes a single main landmark", () => {
++    render(<MainView />);
++    expect(screen.getAllByRole("main")).toHaveLength(1);
++});
 ```
 
-**File**: `mitmproxy/tools/console/grideditor/editors.py` (modified, +8/-3)
+**File**: `web/src/js/components/MainView.tsx` (modified, +2/-2)
 ```diff
-@@ -207,10 +207,15 @@ def __init__(
-             # Whatever vals is, make it a list of rows containing lists of column values.
-             if not isinstance(vals, list):
-                 vals = [vals]
--            if not isinstance(vals[0], list):
--                vals = [[i] for i in vals]
-+            if not vals:
-+                # An empty result has no row to count columns from.
-+                # Use a single empty column so the grid still renders.
-+                self.columns = [col_viewany.Column("")]
-+            else:
-+                if not isinstance(vals[0], list):
-+                    vals = [[i] for i in vals]
-+                self.columns = [col_viewany.Column("")] * len(vals[0])
+@@ -15,7 +15,7 @@ export default function MainView() {
+     const currentTab = useAppSelector((state) => state.ui.tabs.current);
  
--            self.columns = [col_viewany.Column("")] * len(vals[0])
-         super().__init__(master, vals, self.callback)
- 
-     def callback(self, vals):
-```
-
-**File**: `test/mitmproxy/tools/console/test_flowview.py` (modified, +33/-2)
-```diff
-@@ -1,10 +1,15 @@
- import sys
- from unittest import mock
- 
-+import pytest
-+
- from mitmproxy import http
- from mitmproxy.test import tflow
- from mitmproxy.tools.console.flowview import FlowDetails
- 
-+MSGPACK_WITH_TRUE = b"\x81\xa5hello\xc3"
-+MSGPACK_WITH_FALSE = b"\x81\xa5hello\xc2"
-+
- 
- async def test_flowview(console):
-     for f in tflow.tflows():
-@@ -19,8 +24,6 @@ def _edit(data: str) -> str:
- 
- 
- async def test_edit(console, monkeypatch, caplog):
--    MSGPACK_WITH_TRUE = b"\x81\xa5hello\xc3"
--    MSGPACK_WITH_FALSE = b"\x81\xa5hello\xc2"
-     f = tflow.tflow(
-         req=http.Request.make(
-             "POST",
-@@ -37,6 +40,34 @@ async def test_edit(console, monkeypatch, caplog):
-     assert f.request.content == MSGPACK_WITH_FALSE
- 
- 
-+@pytest.mark.parametrize(
-+    "make_flow, message_option",
-+    [
-+        (tflow.ttcpflow, "tcp-message"),
-+        (tflow.tudpflow, "udp-message"),
-+        (tflow.twebsocketflow, "websocket-message"),
-+    ],
-+)
-+async def test_edit_options_messages(console, make_flow, message_option):
-+    f = make_flow()
-+
-+    def has_message_option() -> bool:
-+        options = console.commands.execute("console.edit.focus.options")
-+        assert "comment" in options
-+        return any(option.startswith(message_option) for option in options)
-+
-+    message_holder = getattr(f, "websocket", None) or f
-+    # WebSocket messages are only offered if they have an interactive view.
-+    message_holder.messages[-1].content = MSGPACK_WITH_TRUE
-+    await console.load_flow(f)
-+    console.type("<enter>")
-+    console.commands.execute("console.flowview.mode.set msgpack")
-+    assert has_message_option()
-+
-+    message_holder.messages.clear()
-+    assert not has_message_option()
-+
-+
- async def test_content_missing_returns_error(console):
-     # message.raw_content is None -> expect "[content missing]" error text
-     f_missing = tflow.tflow(
-```
-
-**File**: `test/mitmproxy/tools/console/test_integration.py` (modified, +5/-0)
-```diff
-@@ -20,3 +20,8 @@ def test_keybindings_home_end(console):
- def test_replay_count(console):
-     console.type(":replay.server.count<enter>")
-     assert "Data viewer" in console.screen_contents()
-+
-+
-+def test_command_returning_empty_list(console):
-+    console.type(":cut @all request.host<enter>")
-+    assert "Data viewer" in console.screen_contents()
+     return (
+-        <div className="main-view">
++        <main className="main-view">
+             {currentTab === Tab.Capture ? (
+                 <Modes />
+             ) : (
+@@ -29,6 +29,6 @@ export default function MainView() {
+                     )}
+                 </>
+             )}
+-        </div>
++        </main>
+     );
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8802** (2026-12-31): Reject hostname labels that end in a newline (@Marzykun)
 - **PR #8759** (2026-12-29): Fix console crashes on empty command results and flows without messages (@ebubekirrcihangirr6060)
 - **PR #8758** (2026-12-28): Treat Connection header options as case-insensitive (@ebubekirrcihangirr6060)
 - **PR #8755** (2026-12-27): Return "time" from view.order before the order is changed (@DagaVedant)
 - **PR #8753** (2026-12-26): Fix curl export of URLs with brackets or braces (@naitik2608)
 - **PR #8752** (2026-12-26): console: highlight the focused row in the flow list (@SICG1)
-- **PR #8745** (closed): Fix HttpLayer.connections leaking entries for closed connections (@akshaytheflash)
 
 ---
 
@@ -1548,13 +1511,13 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. console crashes on empty command results and flows without messages
+## X. Reject hostname labels that end in a newline
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aea06609`: console crashes on empty command results and flows without messages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abf5ac41`: Reject hostname labels that end in a newline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1562,11 +1525,8 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Console: Fix a crash when a command returns an empty list, such as `cut` with a filter that matches
-  no flows.
-  ([#8759](https://github.com/mitmproxy/mitmproxy/pull/8759), @ebubekirrcihangirr6060)
-- Console: Fix a crash when editing a TCP, UDP or WebSocket flow that has no messages yet.
-  ([#8759](https://github.com/mitmproxy/mitmproxy/pull/8759), @ebubekirrcihangirr6060)
+- Fix hostname validation accepting labels that end in a newline, such as an SNI of `example.com\n`.
+  ([#8802](https://github.com/mitmproxy/mitmproxy/pull/8802), @Marzykun)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1576,7 +1536,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aea06609` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abf5ac41` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

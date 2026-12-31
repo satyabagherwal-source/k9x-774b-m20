@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T15:49:02.230Z",
-    "lastVerified": "2026-12-31T15:49:02.230Z",
+    "lastChecked": "2026-12-31T16:10:19.474Z",
+    "lastVerified": "2026-12-31T16:10:19.474Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -337,22 +337,21 @@
     "lastVerified": "2026-12-31T01:02:34.023Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T14:54:56.170Z",
-    "lastVerified": "2026-12-31T14:54:56.170Z",
+    "lastChecked": "2026-12-31T16:10:12.355Z",
+    "lastVerified": "2026-12-31T16:10:12.355Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "760628bbfe82023edcc28a2bbfc5fc7e65cb155e013f64d23e38a0e0ab61988a",
+    "contentHash": "8fc0800f35b7ef1132f3cae23923b90660df22c0975e41cc70ae1f43bcca8a8f",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "7afbd175"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -2161,22 +2160,21 @@
     "revisionIdentifier": "394db87f"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy",
+    "name": "mitmproxy/mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-31T06:25:57.736Z",
-    "lastVerified": "2026-12-31T06:25:57.736Z",
+    "lastChecked": "2026-12-31T16:10:08.034Z",
+    "lastVerified": "2026-12-31T16:10:08.034Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "6367f782177907d5def9960e46d6828ce58df234e389ee020ca68537278e41fc",
+    "contentHash": "a7360c6cc1a96e921ab43578e92c2a3693a83c2440ed0b6db459619c7b645d09",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "aea06609"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -3729,9 +3727,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-30T02:42:34.732Z",
+    "lastChecked": "2026-12-31T16:10:06.118Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-30T02:42:34.732Z"
+    "lastVerified": "2026-12-31T16:10:06.118Z"
   },
   "vi-websocat": {
     "name": "websocat",
@@ -5885,9 +5883,9 @@
   "gkd-kit-gkd": {
     "name": "gkd",
     "officialUrl": "https://github.com/gkd-kit/gkd",
-    "lastChecked": "2026-12-27T11:22:55.148Z",
+    "lastChecked": "2026-12-31T16:09:59.074Z",
     "revisionIdentifier": "301e7e0a",
-    "lastVerified": "2026-12-27T11:22:55.148Z"
+    "lastVerified": "2026-12-31T16:09:59.074Z"
   },
   "snyk-driftctl": {
     "name": "driftctl",
@@ -5957,9 +5955,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-30T05:57:41.975Z",
+    "lastChecked": "2026-12-31T16:10:01.271Z",
     "revisionIdentifier": "a2f53ff0",
-    "lastVerified": "2026-12-30T05:57:41.975Z"
+    "lastVerified": "2026-12-31T16:10:01.271Z"
   },
   "yugabyte-yugabyte-db": {
     "name": "yugabyte/yugabyte-db",
@@ -6222,9 +6220,9 @@
   "graykode-abtop": {
     "name": "abtop",
     "officialUrl": "https://github.com/graykode/abtop",
-    "lastChecked": "2026-12-29T14:57:53.665Z",
+    "lastChecked": "2026-12-31T16:09:53.633Z",
     "revisionIdentifier": "4b965686",
-    "lastVerified": "2026-12-29T14:57:53.665Z"
+    "lastVerified": "2026-12-31T16:09:53.633Z"
   },
   "hf-intfloat-multilingual-e5-small": {
     "name": "intfloat/multilingual-e5-small",
@@ -14635,6 +14633,23 @@
     "learningId": "learn-huggingface-ifm-pan2",
     "contentHash": "edd95b3488690d680deafcc332ff2dbd6b73b6617e35377c01976a8a7bbc2607",
     "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf": {
+    "name": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+    "officialUrl": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T16:09:56.218Z",
+    "lastVerified": "2026-12-31T16:09:56.218Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+    "contentHash": "29c05168ea96583c4f3861806c244efbfb57716fb9f3870d3d08b2991251384f",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

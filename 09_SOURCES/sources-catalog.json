@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "7afbd175",
+    "sourceVersion": "5667b05e",
     "license": "Apache-2.0",
-    "contentHash": "760628bbfe82023edcc28a2bbfc5fc7e65cb155e013f64d23e38a0e0ab61988a",
-    "lastHarvestedAt": "2026-12-31T13:47:44.219Z",
+    "contentHash": "8fc0800f35b7ef1132f3cae23923b90660df22c0975e41cc70ae1f43bcca8a8f",
+    "lastHarvestedAt": "2026-12-31T16:10:14.510Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "aea06609",
+    "sourceVersion": "abf5ac41",
     "license": "MIT",
-    "contentHash": "6367f782177907d5def9960e46d6828ce58df234e389ee020ca68537278e41fc",
-    "lastHarvestedAt": "2026-12-29T19:41:58.599Z",
+    "contentHash": "a7360c6cc1a96e921ab43578e92c2a3693a83c2440ed0b6db459619c7b645d09",
+    "lastHarvestedAt": "2026-12-31T16:10:10.324Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -12705,8 +12705,8 @@
     "sourceUrl": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
     "sourceVersion": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "fa23db24e3dbddb11af527a4d450878df52bdce9784b21d65b485342ce948695",
-    "lastHarvestedAt": "2026-12-23T09:33:24.768Z",
+    "contentHash": "29c05168ea96583c4f3861806c244efbfb57716fb9f3870d3d08b2991251384f",
+    "lastHarvestedAt": "2026-12-31T16:09:57.531Z",
     "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf"
   },
   "hf-n4ze3m-tiny-voca": {

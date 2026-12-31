@@ -23131,3 +23131,6 @@
 | `CYCLE-20261231-Z8MS` | `2026-12-31T15:29:32.020Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16809` | Yes (`bd5933e2...`) |
 | `CYCLE-20261231-LY9U` | `2026-12-31T15:47:11.682Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`23fb5214...`) |
 | `CYCLE-20261231-O7T5` | `2026-12-31T15:48:57.353Z` | `IFM/PAN2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16810, Rule 16811` | Yes (`edd95b34...`) |
+| `CYCLE-20261231-F85W` | `2026-12-31T16:09:57.524Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md` | Yes (`29c05168...`) |
+| `CYCLE-20261231-FI19` | `2026-12-31T16:10:10.317Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16812` | Yes (`a7360c6c...`) |
+| `CYCLE-20261231-FL9K` | `2026-12-31T16:10:14.504Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16813` | Yes (`8fc0800f...`) |
