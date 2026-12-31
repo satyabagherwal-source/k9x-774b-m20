@@ -23187,3 +23187,6 @@
 | `CYCLE-20261231-CV85` | `2026-12-31T21:16:03.221Z` | `RadixArk/DaisyRose-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md` | Yes (`db729bca...`) |
 | `CYCLE-20261231-CX35` | `2026-12-31T21:16:05.633Z` | `ouch-org/ouch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16840` | Yes (`fda89ca0...`) |
 | `CYCLE-20261231-D1HJ` | `2026-12-31T21:16:11.335Z` | `hasaneyldrm/exercises-dataset` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16841` | Yes (`db3abaf9...`) |
+| `CYCLE-20261231-VKMC` | `2026-12-31T21:30:35.940Z` | `thejagstudio/tessera-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md` | Yes (`c9a2be38...`) |
+| `CYCLE-20261231-VSN6` | `2026-12-31T21:30:46.338Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16842` | Yes (`9f3b8a69...`) |
+| `CYCLE-20261231-VYL2` | `2026-12-31T21:30:54.038Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16843` | Yes (`0f9a872b...`) |

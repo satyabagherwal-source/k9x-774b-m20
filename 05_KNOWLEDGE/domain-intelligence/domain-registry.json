@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T21:16:30.000Z",
+  "last_updated": "2026-12-31T21:31:03.488Z",
   "total_records": 5126,
   "domains": {
     "A": {
@@ -18889,8 +18889,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "9f09ed94aab7091634ef064577d90035ac5180a46b4934651a55cb2af1353fac",
-      "created_at": "2026-12-31T20:26:38.013Z"
+      "content_hash": "54966592837d42e33972925a6169d59e63c3261df61c985fe2c0202d918ea26b",
+      "created_at": "2026-12-31T21:30:54.851Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18949,8 +18949,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "e366e01a724dca471cfefa26c3c2ce0d5313ac2f1816f43fc72f1cda08bc1425",
-      "created_at": "2026-12-31T18:25:47.380Z"
+      "content_hash": "180d4110a8c42f8b5e8208fd58b4a1cdb7f09017e378cb249a311c8681dd1f25",
+      "created_at": "2026-12-31T21:31:03.488Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -38256,8 +38256,8 @@
       "title": "Research & Knowledge Intelligence: thejagstudio/tessera-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thejagstudio-tessera-small-research-knowledge-intelligence-thejagstudio-tesse.md",
       "repository": "thejagstudio/tessera-small",
-      "content_hash": "b2f7c70fba7b22f4346b0788cb5f2c69b983026a0b56b0d7d01a450c81251598",
-      "created_at": "2026-12-23T15:40:54.618Z"
+      "content_hash": "fa9e266a1a42e644681ee97d2a01b24cdb13586547f3a57b184212188c7ce9a8",
+      "created_at": "2026-12-31T21:30:36.382Z"
     },
     "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -38316,8 +38316,8 @@
       "title": "Research & Knowledge Intelligence: hf-thejagstudio-tessera-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thejagstudio-tessera-small-learnings-research-knowledge-intelligence-hf-theja.md",
       "repository": "hf-thejagstudio-tessera-small-learnings",
-      "content_hash": "4d49c5465900763f3854862b555433b8d23ba910ccf3135f65724343e4dfed2a",
-      "created_at": "2026-12-23T15:41:42.544Z"
+      "content_hash": "7d3312325b70a2440274200e4a0adcc7a547a45927b3fe5eeef3d7ff0f499a84",
+      "created_at": "2026-12-31T21:30:59.128Z"
     },
     "domain_intelligence-research-knowledge-intelligence-yshrsmz-buildkonfig-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-yshrsmz-buildkonfig-core-invariants",
@@ -41828,10 +41828,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "85b28c19111fe7f2c534791b66473a3dd75afe53d0841a46e547d4c33331e961",
-      "created_at": "2026-12-31T04:03:20.123Z"
+      "content_hash": "d7101c85e99d9c0e1bb984b2c8d9e534ed8418101c19ab2062b75b5a67fb2d4a",
+      "created_at": "2026-12-31T21:30:47.176Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -42056,8 +42056,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "c670a71446c0a8e61d6bbd42ccf3414a07d09915505770c7cd98a786ccd384b5",
-      "created_at": "2026-12-30T13:08:16.432Z"
+      "content_hash": "28f946ae3d1a625ac5160072bb4322253bb88fe40a82a844d06da287d613131f",
+      "created_at": "2026-12-31T21:31:00.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T21:16:11.350Z",
-  "total_cycles_completed": 21734,
-  "total_learnings_persisted": 21734,
-  "total_rules_promoted": 18213,
+  "last_updated": "2026-12-31T21:30:54.052Z",
+  "total_cycles_completed": 21737,
+  "total_learnings_persisted": 21737,
+  "total_rules_promoted": 18215,
   "history": [
-    {
-      "timestamp": "2026-12-30T23:48:53.623Z",
-      "repository": "rerun-io/rerun",
-      "learningId": "learn-github-rerun-io-rerun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T00:03:37.054Z",
-      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T00:03:48.302Z",
-      "repository": "kgateway-dev/kgateway",
-      "learningId": "learn-github-kgateway-dev-kgateway",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T00:03:53.676Z",
       "repository": "ShayanAbbas1/dbdelve",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-31T21:16:11.350Z",
       "repository": "hasaneyldrm/exercises-dataset",
       "learningId": "learn-github-hasaneyldrm-exercises-dataset",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T21:30:35.956Z",
+      "repository": "thejagstudio/tessera-small",
+      "learningId": "learn-huggingface-thejagstudio-tessera-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T21:30:46.353Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T21:30:54.052Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T21:16:16.400Z",
-    "lastVerified": "2026-12-31T21:16:16.400Z",
+    "lastChecked": "2026-12-31T21:30:58.377Z",
+    "lastVerified": "2026-12-31T21:30:58.377Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -342,14 +342,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T20:26:35.910Z",
-    "lastVerified": "2026-12-31T20:26:35.910Z",
+    "lastChecked": "2026-12-31T21:30:52.072Z",
+    "lastVerified": "2026-12-31T21:30:52.072Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "b366ce44303cfe20f009d9beb2edfb8290f283471d919d4fcbaa12703d915375",
+    "contentHash": "0f9a872b823323cef03ecbe19398ae6f13b76bfd8ff133f1e98907fdf8f2aa6d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1490,9 +1490,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-31T13:23:52.354Z",
+    "lastChecked": "2026-12-31T21:30:42.006Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-31T13:23:52.354Z"
+    "lastVerified": "2026-12-31T21:30:42.006Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -4955,9 +4955,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-12-30T07:58:31.545Z",
+    "lastChecked": "2026-12-31T21:30:44.522Z",
     "revisionIdentifier": "ea9e2423",
-    "lastVerified": "2026-12-30T07:58:31.545Z"
+    "lastVerified": "2026-12-31T21:30:44.522Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc",
@@ -7181,9 +7181,9 @@
   "necolas-react-native-web": {
     "name": "react-native-web",
     "officialUrl": "https://github.com/necolas/react-native-web",
-    "lastChecked": "2026-12-27T20:17:47.380Z",
+    "lastChecked": "2026-12-31T21:30:37.424Z",
     "revisionIdentifier": "711aeea6",
-    "lastVerified": "2026-12-27T20:17:47.380Z"
+    "lastVerified": "2026-12-31T21:30:37.424Z"
   },
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
@@ -7245,14 +7245,14 @@
     "officialUrl": "https://github.com/dosco/deeporg",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T13:08:02.031Z",
-    "lastVerified": "2026-12-30T13:08:02.031Z",
+    "lastChecked": "2026-12-31T21:30:44.303Z",
+    "lastVerified": "2026-12-31T21:30:44.303Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "db0b93ec9b903e5ec82b6d73c876c4640b72e8bb916f89472760ba867255b592",
+    "contentHash": "9f3b8a69313482dbce62a2591ed30a1bf56f395dcbb282cc1cb74f7da79d087a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7501,9 +7501,9 @@
   "bgreenwell-doxx": {
     "name": "doxx",
     "officialUrl": "https://github.com/bgreenwell/doxx",
-    "lastChecked": "2026-12-29T22:05:14.170Z",
+    "lastChecked": "2026-12-31T21:30:32.071Z",
     "revisionIdentifier": "062819a1",
-    "lastVerified": "2026-12-29T22:05:14.170Z"
+    "lastVerified": "2026-12-31T21:30:32.071Z"
   },
   "hf-cactus-compute-whistle": {
     "name": "Cactus-Compute/whistle",
@@ -14995,6 +14995,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-radixark-daisyrose-27b",
     "contentHash": "db729bca55664de6e87ff35e1db5f426d6829533b5dffdb1c21ee4d3728347ad",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-thejagstudio-tessera-small": {
+    "name": "thejagstudio/tessera-small",
+    "officialUrl": "https://huggingface.co/thejagstudio/tessera-small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T21:30:34.806Z",
+    "lastVerified": "2026-12-31T21:30:34.806Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-thejagstudio-tessera-small",
+    "contentHash": "c9a2be38c1d8a32d5e5ae2a4b660c6c00a6fc2c2a2f9727114866d4d37fbc612",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

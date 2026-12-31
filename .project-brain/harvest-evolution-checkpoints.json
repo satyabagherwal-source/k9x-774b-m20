@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T21:16:31.346Z",
+  "last_updated": "2026-12-31T21:31:04.417Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T12:47:50.532Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-31T19:25:19.922Z",
+      "processed_at": "2026-12-31T21:31:01.280Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3543,7 +3543,7 @@
       "staged_for_review": 1
     },
     "hf-thejagstudio-tessera-small-learnings.md": {
-      "processed_at": "2026-12-23T15:41:42.033Z",
+      "processed_at": "2026-12-31T21:30:58.614Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3648,7 +3648,7 @@
       "staged_for_review": 1
     },
     "dosco-deeporg-learnings.md": {
-      "processed_at": "2026-12-30T13:08:15.147Z",
+      "processed_at": "2026-12-31T21:30:59.546Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5568,7 +5568,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15153,
+  "total_dossiers_evaluated": 15156,
   "total_canonical_promoted": 1317,
-  "total_staged_for_review": 11234
+  "total_staged_for_review": 11236
 }

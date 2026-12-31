@@ -23220,3 +23220,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-radixark-daisyrose-27b` | `https://huggingface.co/RadixArk/DaisyRose-27B` | `hf-radixar` | Multi-dimensional audit evidence | 2026-12-31T21:16:03.228Z |
 | `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `60284cfa` | Multi-dimensional audit evidence | 2026-12-31T21:16:05.639Z |
 | `learn-github-hasaneyldrm-exercises-dataset` | `https://github.com/hasaneyldrm/exercises-dataset` | `c461d622` | Multi-dimensional audit evidence | 2026-12-31T21:16:11.341Z |
+| `learn-huggingface-thejagstudio-tessera-small` | `https://huggingface.co/thejagstudio/tessera-small` | `hf-thejags` | Multi-dimensional audit evidence | 2026-12-31T21:30:35.948Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `818114de` | Multi-dimensional audit evidence | 2026-12-31T21:30:46.345Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `49f6259e` | Multi-dimensional audit evidence | 2026-12-31T21:30:54.045Z |

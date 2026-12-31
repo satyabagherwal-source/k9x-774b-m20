@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T21:16:11.355Z",
+  "last_updated": "2026-12-31T21:30:54.056Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "b366ce44303cfe20f009d9beb2edfb8290f283471d919d4fcbaa12703d915375",
-      "verified_at": "2026-12-31T20:26:37.255Z",
+      "content_hash": "0f9a872b823323cef03ecbe19398ae6f13b76bfd8ff133f1e98907fdf8f2aa6d",
+      "verified_at": "2026-12-31T21:30:54.055Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T20:26:37.255Z"
+      "last_updated": "2026-12-31T21:30:54.056Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -19567,14 +19567,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-thejagstudio-tessera-small",
-      "content_hash": "c9ed1143bc1b8751d68f8bf8a21ae8d9eeedb05e1d27fd4237aba03e8d97a37d",
-      "verified_at": "2026-12-23T15:40:54.248Z",
+      "content_hash": "c9a2be38c1d8a32d5e5ae2a4b660c6c00a6fc2c2a2f9727114866d4d37fbc612",
+      "verified_at": "2026-12-31T21:30:35.959Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T15:40:54.248Z"
+      "last_updated": "2026-12-31T21:30:35.959Z"
     },
     "rocketride-org/rocketride-server": {
       "repository": "rocketride-org/rocketride-server",
@@ -19777,14 +19777,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "16fc14c713786d6698007fd8bb3db9f7d8e2f78f4986d73792c4cde869371354",
-      "verified_at": "2026-12-31T04:03:19.329Z",
+      "content_hash": "9f3b8a69313482dbce62a2591ed30a1bf56f395dcbb282cc1cb74f7da79d087a",
+      "verified_at": "2026-12-31T21:30:46.356Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T04:03:19.329Z"
+      "last_updated": "2026-12-31T21:30:46.356Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

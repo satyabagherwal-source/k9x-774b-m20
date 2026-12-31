@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "720f9de9",
+    "sourceVersion": "49f6259e",
     "license": "Apache-2.0",
-    "contentHash": "b366ce44303cfe20f009d9beb2edfb8290f283471d919d4fcbaa12703d915375",
-    "lastHarvestedAt": "2026-12-31T20:26:37.246Z",
+    "contentHash": "0f9a872b823323cef03ecbe19398ae6f13b76bfd8ff133f1e98907fdf8f2aa6d",
+    "lastHarvestedAt": "2026-12-31T21:30:54.045Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -12985,8 +12985,8 @@
     "sourceUrl": "https://huggingface.co/thejagstudio/tessera-small",
     "sourceVersion": "hf-thejagstudio-tessera-small",
     "license": "Open-Source",
-    "contentHash": "c9ed1143bc1b8751d68f8bf8a21ae8d9eeedb05e1d27fd4237aba03e8d97a37d",
-    "lastHarvestedAt": "2026-12-23T15:40:54.239Z",
+    "contentHash": "c9a2be38c1d8a32d5e5ae2a4b660c6c00a6fc2c2a2f9727114866d4d37fbc612",
+    "lastHarvestedAt": "2026-12-31T21:30:35.948Z",
     "learningId": "learn-huggingface-thejagstudio-tessera-small"
   },
   "rocketride-org-rocketride-server": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "69814355",
+    "sourceVersion": "818114de",
     "license": "Apache-2.0",
-    "contentHash": "db0b93ec9b903e5ec82b6d73c876c4640b72e8bb916f89472760ba867255b592",
-    "lastHarvestedAt": "2026-12-30T13:08:03.909Z",
+    "contentHash": "9f3b8a69313482dbce62a2591ed30a1bf56f395dcbb282cc1cb74f7da79d087a",
+    "lastHarvestedAt": "2026-12-31T21:30:46.345Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T21:16:30.943Z",
+  "last_updated": "2026-12-31T21:31:04.124Z",
   "total_verified_learnings": 9462,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43512,
+  "total_items": 43516,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240589,8 +240589,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "720f9de9",
-      "content_hash": "b366ce44303cfe20f009d9beb2edfb8290f283471d919d4fcbaa12703d915375",
+      "source_version": "49f6259e",
+      "content_hash": "0f9a872b823323cef03ecbe19398ae6f13b76bfd8ff133f1e98907fdf8f2aa6d",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241903,6 +241903,11 @@
           "number": 16831,
           "title": "Add ARC dataset for puzzle 54d9e175",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16843,
+          "title": "Add ARC dataset for puzzle 4522001f",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241910,7 +241915,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T20:26:36.843Z",
+      "verified_at": "2026-12-31T21:30:53.617Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241964,10 +241969,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "720f9de9",
-      "content_hash": "44f9c8e5aa1f70a1bd1fd27abd59e4bd6c037634fe5b8d37bb92127ceb7d6885",
+      "source_version": "49f6259e",
+      "content_hash": "2edbc637c708419d9237ac49d3b712544a58b10d748fa695703cb74d8088b77c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T20:26:38.626Z"
+      "persisted_at": "2026-12-31T21:30:55.540Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243728,9 +243733,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "926220612f8cb5db56b1ccfe4751fa96b4939a630982023703ad9e3d7b323205",
+      "content_hash": "929a629fb8b770f9d2527b8b08f80cc8f9ccb1dc92859b5ed0273f14389c5df2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T19:25:22.678Z"
+      "persisted_at": "2026-12-31T21:31:04.124Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244325,10 +244330,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "720f9de9",
-      "content_hash": "9f09ed94aab7091634ef064577d90035ac5180a46b4934651a55cb2af1353fac",
+      "source_version": "49f6259e",
+      "content_hash": "54966592837d42e33972925a6169d59e63c3261df61c985fe2c0202d918ea26b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T20:26:38.013Z"
+      "persisted_at": "2026-12-31T21:30:54.851Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244350,9 +244355,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "e366e01a724dca471cfefa26c3c2ce0d5313ac2f1816f43fc72f1cda08bc1425",
+      "content_hash": "180d4110a8c42f8b5e8208fd58b4a1cdb7f09017e378cb249a311c8681dd1f25",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T18:25:47.380Z"
+      "persisted_at": "2026-12-31T21:31:03.488Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -333009,7 +333014,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thejagstudio/tessera-small",
       "source_version": "hf-thejagstudio-tessera-small",
-      "content_hash": "c9ed1143bc1b8751d68f8bf8a21ae8d9eeedb05e1d27fd4237aba03e8d97a37d",
+      "content_hash": "c9a2be38c1d8a32d5e5ae2a4b660c6c00a6fc2c2a2f9727114866d4d37fbc612",
       "dossier_path": "07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md",
       "promoted_rules": [
@@ -333034,7 +333039,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T15:40:53.896Z",
+      "verified_at": "2026-12-31T21:30:35.481Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -333051,9 +333056,9 @@
       "title": "Research & Knowledge Intelligence: thejagstudio/tessera-small Core Invariants",
       "repository": "thejagstudio/tessera-small",
       "source_version": "hf-thejagstudio-tessera-small",
-      "content_hash": "b2f7c70fba7b22f4346b0788cb5f2c69b983026a0b56b0d7d01a450c81251598",
+      "content_hash": "fa9e266a1a42e644681ee97d2a01b24cdb13586547f3a57b184212188c7ce9a8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T15:40:54.618Z"
+      "persisted_at": "2026-12-31T21:30:36.382Z"
     },
     "candidate_directive-sign-local-android-release-builds-with-secrets-from-1password": {
       "item_id": "candidate_directive-sign-local-android-release-builds-with-secrets-from-1password",
@@ -333139,9 +333144,9 @@
       "title": "Research & Knowledge Intelligence: hf-thejagstudio-tessera-small-learnings Core Invariants",
       "repository": "hf-thejagstudio-tessera-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d49c5465900763f3854862b555433b8d23ba910ccf3135f65724343e4dfed2a",
+      "content_hash": "7d3312325b70a2440274200e4a0adcc7a547a45927b3fe5eeef3d7ff0f499a84",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T15:41:42.544Z"
+      "persisted_at": "2026-12-31T21:30:59.128Z"
     },
     "candidate_directive-controller-do-not-change-the-workflow-defaults-in-mergeto-fixes-17384": {
       "item_id": "candidate_directive-controller-do-not-change-the-workflow-defaults-in-mergeto-fixes-17384",
@@ -340800,13 +340805,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
+      "source_url": "https://github.com/dosco/deeporg",
       "source_version": "818114de",
-      "content_hash": "16fc14c713786d6698007fd8bb3db9f7d8e2f78f4986d73792c4cde869371354",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "content_hash": "9f3b8a69313482dbce62a2591ed30a1bf56f395dcbb282cc1cb74f7da79d087a",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -341012,6 +341017,11 @@
           "number": 16624,
           "title": "data cache invalidation and cache stored settings",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 16842,
+          "title": "bump version to v4.0.20 [skip-release] [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -341019,7 +341029,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T04:03:18.895Z",
+      "verified_at": "2026-12-31T21:30:45.848Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -341044,13 +341054,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
       "source_version": "818114de",
-      "content_hash": "99634e69c30614f3408ee43e97cb557979f9f06421c493f60b32b4337d1a7dc0",
+      "content_hash": "2416b791857fcd8acb6a22e36b0c39cb1850345a8e40a044d66af0e2a4de8aa5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T04:03:20.477Z"
+      "persisted_at": "2026-12-31T21:30:47.526Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -341124,9 +341134,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f4345a7bd84177a9e62b94a58207ac832b451f0f68bfcb8dd642d38959b573e",
+      "content_hash": "fc3b253697d13c5a954a88684833bc2a43a59e81df604bcf16bdfdc19198f835",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T13:08:16.816Z"
+      "persisted_at": "2026-12-31T21:31:00.888Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -349070,13 +349080,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
       "source_version": "818114de",
-      "content_hash": "85b28c19111fe7f2c534791b66473a3dd75afe53d0841a46e547d4c33331e961",
+      "content_hash": "d7101c85e99d9c0e1bb984b2c8d9e534ed8418101c19ab2062b75b5a67fb2d4a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T04:03:20.123Z"
+      "persisted_at": "2026-12-31T21:30:47.176Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -349865,9 +349875,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "c670a71446c0a8e61d6bbd42ccf3414a07d09915505770c7cd98a786ccd384b5",
+      "content_hash": "28f946ae3d1a625ac5160072bb4322253bb88fe40a82a844d06da287d613131f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T13:08:16.432Z"
+      "persisted_at": "2026-12-31T21:31:00.544Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -379176,10 +379186,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "720f9de9",
-      "content_hash": "8ecae3275e54e93c800193aa82d56e18318afe9fbd9bc80cf9978a1c2f7e6358",
+      "source_version": "49f6259e",
+      "content_hash": "2058db1f69033f0472aa398ff16d3cc0a5332a9915db78ace3d8c39596dab198",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T20:26:38.341Z"
+      "persisted_at": "2026-12-31T21:30:55.248Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -549905,9 +549915,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "13db0d33b3fea0f6416626b304292ae7d19dc99feca59e3dc7fa7b9a7376d2c8",
-      "domain_letter": "F",
-      "persisted_at": "2026-12-31T19:25:22.393Z"
+      "content_hash": "b7fe6a12785be92bfa78cba08f20c9be343cd7481bbaac6c8dfa16562325a040",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T21:31:03.831Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -614335,6 +614345,58 @@
       "content_hash": "9aad5311650529ccfaf18185e8d1aa289e2644e27d16226b521ad6629371f1f5",
       "domain_letter": "K",
       "persisted_at": "2026-12-31T21:16:30.943Z"
+    },
+    "rule-16842": {
+      "learning_id": "rule-16842",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16842,
+      "title": "bump version to v4.0.20 [skip-release] [skip ci]",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "818114de",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T21:30:45.848Z"
+    },
+    "candidate_directive-bump-version-to-v4-0-20-skip-release-skip-ci": {
+      "item_id": "candidate_directive-bump-version-to-v4-0-20-skip-release-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W3AS-bump-version-to-v4-0-20-skip-release-skip-ci.md",
+      "title": "bump version to v4.0.20 [skip-release] [skip ci]",
+      "repository": "dosco-deeporg-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ad4fce67409b8cad06395b8e7b01390508e68bc2a324840249dd3ff538c4bec",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T21:31:00.148Z"
+    },
+    "rule-16843": {
+      "learning_id": "rule-16843",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16843,
+      "title": "Add ARC dataset for puzzle 4522001f",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "49f6259e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T21:30:53.617Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-4522001f": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-4522001f",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W5KT-add-arc-dataset-for-puzzle-4522001f.md",
+      "title": "Add ARC dataset for puzzle 4522001f",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f36127ded761d6f23e8230359823b069641c2717cce89cf8d451b293f095c184",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T21:31:03.102Z"
     }
   },
   "ai-builder-brain": {
