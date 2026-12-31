@@ -22979,3 +22979,5 @@
 | `CYCLE-20261231-W8F2` | `2026-12-31T00:31:24.062Z` | `divagr1925/Qwen3.5-4B-Qwenputer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md` | Yes (`d4f9d736...`) |
 | `CYCLE-20261231-WGNB` | `2026-12-31T00:31:34.727Z` | `openkruise/kruise` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16709` | Yes (`756c92eb...`) |
 | `CYCLE-20261231-WKS3` | `2026-12-31T00:31:40.083Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16710` | Yes (`c846290b...`) |
+| `CYCLE-20261231-EQ6C` | `2026-12-31T00:45:46.884Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md` | Yes (`7bda7ffd...`) |
+| `CYCLE-20261231-EXV3` | `2026-12-31T00:45:56.847Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16711` | Yes (`5e8dbe22...`) |

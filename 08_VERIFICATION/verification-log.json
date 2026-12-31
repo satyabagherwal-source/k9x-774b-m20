@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-1RAH",
-    "timestamp": "2026-12-28T21:16:24.041Z",
-    "repository": "goss-org/goss",
-    "learningId": "learn-github-goss-org-goss",
-    "contentHash": "17e6a7f35180a8b4900683bea0bb86dc773c8d389b9c79c9aa81576cfb65ee78",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-1X0B",
-    "timestamp": "2026-12-28T21:16:31.451Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "c4b103c4deb7b2c9013715955a3453069c1b1932acb39fa89e4140f0e54e82f0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-NTX7",
     "timestamp": "2026-12-28T21:33:33.883Z",
     "repository": "slatedb/slatedb",
@@ -7490,6 +7460,36 @@
     "repository": "meilisearch/meilisearch",
     "learningId": "learn-github-meilisearch-meilisearch",
     "contentHash": "c846290b140e2e84768ead8e6d2e121ec3d85669c01bdedf27b91260dbeed752",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-EQ6C",
+    "timestamp": "2026-12-31T00:45:46.884Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+    "contentHash": "7bda7ffdb95d75f85ca93c775c02fd77304d65514e3e9a154c3173a16383a946",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-EXV3",
+    "timestamp": "2026-12-31T00:45:56.847Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "5e8dbe2236dc6e0b313e0b371def39e559b1817472374cf13b82336633651606",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

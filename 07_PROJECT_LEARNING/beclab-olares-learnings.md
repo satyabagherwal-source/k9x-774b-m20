@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source**: github ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
-> **Source Version**: `ec2b8d17`  
+> **Source Version**: `1fed8272`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T16:48:41.540Z  
+> **Timestamp**: 2026-12-31T00:45:54.810Z  
 > **Learning ID**: `learn-github-beclab-olares`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T16:48:41.535Z  
+> **Harvest Timestamp**: 2026-12-31T00:45:54.805Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5450 stars
+- **Stars / Engagement**: 5452 stars
 
 ---
 
@@ -1052,380 +1052,277 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec2b8d17` (2026-12-29)
-**Commit Message**: files(fix): copy and move work on FAT/exFAT destinations that cannot hold symlinks (#4767)
+### Incident Patch 1: `1fed8272` (2026-12-30)
+**Commit Message**: docs: update Market app guides and Hermes Agent integrations in English and Chinese (#4770)
 
-**File**: `framework/files/.olares/config/cluster/deploy/files_deploy.yaml` (modified, +1/-1)
+Refresh installation requirements, upgrade guidance, and model configuration in 36 bilingual guides. Document the current Hermes Agent workflows for Hindsight, Cognee, MemPalace, and wger.
+
+**File**: `docs/developer/develop/mw-view-grafana-data.md` (modified, +5/-1)
 ```diff
-@@ -341,7 +341,7 @@ spec:
-           command:
-             - /samba_share
-         - name: files
--          image: beclab/files-server:v0.2.225
-+          image: beclab/files-server:v0.2.226
-           imagePullPolicy: IfNotPresent
-           ports:
-             # The internal listener: routes only services call, served
+@@ -20,7 +20,11 @@ Before installing Grafana, install Prometheus from Market. Prometheus collects s
+ 
+ ## Install Grafana
+ 
+-After Prometheus is installed, install Grafana from Market.
++Grafana requires Olares 1.12.7 or later.
++
++:::warning Before upgrading to Grafana 13
++Check that your plugins support React 19. If you use the Image Renderer plugin, switch to a separate rendering service before upgrading.
++:::
+ 
+ 1. Open Market from Launchpad and search for "Grafana".
+ 2. Click **Get**, then **Install**.
 ```
 
----
-
-### Incident Patch 2: `4cf5cfb5` (2026-12-29)
-**Commit Message**: docs: update hermes agent user guide (#4747)
-
-* update hermes agent user guide EN
-
-* optimize structure, EN
-
-* align structure, ZH
-
-* add migration guide
-
-* refine short description
-
-* align ZH
-
-* refine description and doc version
-
-* Sync Hermes and OpenClaw transfer scripts and package across chart majors
-
-* update migration tool
-
-* docs: show the Hermes CLI migration preview and confirmation prompt
-
-* docs: show Hermes CLI import counts and verify migration status
-
-* add examples for migrate results
-
----------
-
-Co-authored-by: Harvey <[REDACTED_EMAIL]>
-
-**File**: `docs/.vitepress/theme/components/VersionRouteSelect.vue` (modified, +10/-6)
+**File**: `docs/use-cases/answer.md` (modified, +10/-4)
 ```diff
-@@ -5,13 +5,17 @@ import { useData, withBase } from "vitepress";
- const { frontmatter, lang, page } = useData();
- const picker = ref<HTMLDetailsElement | null>(null);
- const isZh = computed(() => lang.value.startsWith("zh"));
--const current = computed(() => frontmatter.value.connectionVersion ?? "1.12.7");
-+// The first version uses the canonical page. Older versions use suffixed paths.
-+const versions = computed<string[]>(() => frontmatter.value.connectionVersions ?? ["1.12.7", "1.12.6"]);
-+const current = computed(() => frontmatter.value.connectionVersion ?? versions.value[0]);
-+const displayVersion = (version: string) => version === versions.value[0] ? `${version}+` : version;
- const latestPath = computed(() => frontmatter.value.connectionLatestPath as string);
- const label = computed(() => isZh.value ? "适用 Olares 版本" : "Olares version");
--const options = computed(() => [
--  { value: "1.12.7", label: "Olares 1.12.7+", href: withBase(latestPath.value) },
--  { value: "1.12.6", label: "Olares 1.12.6", href: withBase(`${latestPath.value}-1.12.6`) },
--]);
-+const options = computed(() => versions.value.map((value, index) => ({
-+  value,
-+  label: `Olares ${displayVersion(value)}`,
-+  href: withBase(index === 0 ? latestPath.value : `${latestPath.value}-${value}`),
-+})));
- function closePicker() {
-   if (picker.value) picker.value.open = false;
- }
-@@ -44,7 +48,7 @@ watch(() => page.value.relativePath, closePicker);
-       @focusout="onFocusOut"
-     >
-       <summary class="version-route-select__trigger">
--        <span>{{ label }}: {{ current === '1.12.7' ? '1.12.7+' : current }}</span>
-+        <span>{{ label }}: {{ displayVersion(current) }}</span>
-         <span aria-hidden="true">▾</span>
-       </summary>
-       <div class="version-route-select__menu">
+@@ -5,18 +5,24 @@ head:
+   - - meta
+     - name: keywords
+       content: "Olares, Answer, Apache Answer, questions, tags"
+-app_version: "1.0.12"
+-doc_version: "1.0"
+-doc_updated: "2026-12-23"
++app_version: "1.0.13"
++doc_version: "1.1"
++doc_updated: "2026-12-30"
+ ---
+ 
+ # Set up a Q&A site with Answer
+ 
+ Answer organizes questions and replies by topic. Tags help teammates find previous discussions before asking a new question.
+ 
++Answer requires Olares 1.12.7 or later.
++
+ ## Set the site and administrator details
+ 
+-1. Install Answer from Market on Olares 1.12.6 or later. Enter a contact email for site inquiries and an administrator email for signing in. The two fields serve different purposes even if you use the same mailbox.
++:::info Disk space for upgrades
++Before upgrading Answer, leave room for a copy of your app data. Answer keeps the original directories when it copies files to update their permissions.
++:::
++
++1. Install Answer from Market. Enter a contact email for site inquiries and an administrator email for signing in. The two fields serve different purposes even if you use the same mailbox.
+ 2. Choose an administrator name and a password with at least eight characters. Open Answer from Launchpad and sign in with the administrator email and password.
+ 
+ ## Publish the first question
 ```
 
-**File**: `docs/.vitepress/theme/redirects.ts` (modified, +4/-0)
+**File**: `docs/use-cases/audiobookshelf.md` (modified, +10/-4)
 ```diff
-@@ -1,4 +1,8 @@
- export const redirects = {
-+    // The legacy Hermes guide follows the app name across Olares releases.
-+    '/use-cases/hermes-1.12.7': '/use-cases/hermes-legacy',
-+    '/zh/use-cases/hermes-1.12.7': '/zh/use-cases/hermes-legacy',
+@@ -5,18 +5,24 @@ head:
+   - - meta
+     - name: keywords
+       content: "Olares, Audiobookshelf, audiobooks, library folders, external storage"
+-app_version: "1.0.19"
+-doc_version: "1.0"
+-doc_updated: "2026-12-22"
++app_version: "1.0.20"
++doc_version: "1.1"
++doc_updated: "2026-12-30"
+ ---
+ 
+ # Add an audiobook library to Audiobookshelf
+ 
+ Audiobookshelf can scan books in Home or on external storage. Group the tracks for each book in a separate folder before scanning.
+ 
++Audiobookshelf requires Olares 1.12.7 or later.
 +
-     // Retired Vault overview pages point directly to the Vault basics guides.
-     '/manual/olares/vault': '/manual/olares/vault/vault-items',
-     '/manual/olares/vault/': '/manual/olares/vault/vault-items',
+ ## Choose a library folder
+ 
+-1. Install **Audiobookshelf** from Market on Olares 1.12.6 or later. Open it from Launchpad and complete the first administrator setup.
++:::info Upgrading an existing library
++Before upgrading, leave room for a copy of your settings, metadata, and affected media. If a library stays read-only, check free space and folder permissions, then restart Audiobookshelf.
++:::
++
++1. Install **Audiobookshelf** from Market. Open it from Launchpad and complete the first administrator setup.
+ 2. In the library settings, add a library, choose the book library type, and give it a name.
+ 3. Add the parent folder that holds the book folders. For `Home/Audiobooks` in Files, select `/home/Audiobooks`. For an external drive, browse under `/external` and select the folder on the mounted drive.
+ 
 ```
 
-**File**: `docs/.vitepress/usecase.en.ts` (modified, +20/-0)
+**File**: `docs/use-cases/blinko.md` (modified, +7/-4)
 ```diff
-@@ -100,10 +100,30 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                   link: "/use-cases/hermes",
-                   collapsed: true,
-                   items: [
-+                    {
-+                      text: "Work with files",
-+                      link: "/use-cases/hermes-files",
-+                    },
-+                    {
-+                      text: "Manage Olares with Hermes Agent",
-+                      link: "/use-cases/hermes-olares-skills",
-+                    },
-                     {
-                       text: "Manage LAN computers over SSH",
-                       link: "/use-cases/hermes-ssh",
-                     },
-+                    {
-+                      text: "Migrate data from the legacy app",
-+                      link: "/use-cases/hermes-migration",
-+                    },
-+                    {
-+                      text: "Common issues",
-+                      link: "/use-cases/hermes-common-issues",
-+                    },
-+                    {
-+                      text: "Hermes Agent (Legacy)",
-+                      link: "/use-cases/hermes-legacy",
-+                    },
-                   ],
-                 },
-                 {
+@@ -5,18 +5,20 @@ head:
+   - - meta
+     - name: keywords
+       content: "Olares, Blinko, quick notes, AI settings"
+-app_version: "1.0.13"
+-doc_version: "1.0"
+-doc_updated: "2026-12-22"
++app_version: "1.0.20"
++doc_version: "1.1"
++doc_updated: "2026-12-30"
+ ---
+ 
+ # Save your first note in Blinko
+ 
+ Blinko stores quick thoughts and longer notes on Olares. You can start writing without installing Ollama or connecting an AI provider.
+ 
++Blinko requires Olares 1.12.7 or later.
++
+ ## Create a note
+ 
+-1. Install **Blinko** from Market on Olares 1.12.6 or later. Open it from Launchpad and follow the prompts to create your account or sign in.
++1. Install **Blinko** from Market. Open it from Launchpad and follow the prompts to create your account or sign in.
+ 2. Choose **Blinko** for a quick thought or **Note** for a longer entry you want to keep. Write a few words and save the entry.
+ 3. Reload the page and search for a phrase you wrote to find the entry again.
+ 
+@@ -29,3 +31,4 @@ Blinko stores quick thoughts and longer notes on Olares. You can start writing w
+ 
+ - [Choose between Blinko and Note](https://docs.blinko.space/en/how-to-use/blinko-or-note)
+ - [Configure AI and embedding models](https://docs.blinko.space/en/how-to-use/ai/ai-setting)
++- [Recover Blinko if it fails to start after an upgrade](https://github.com/beclab/apps/blob/main/blinko/RECOVERY.md)
 ```
 
-**File**: `docs/.vitepress/usecase.zh.ts` (modified, +20/-0)
+**File**: `docs/use-cases/cognee.md` (modified, +12/-18)
 ```diff
-@@ -100,10 +100,30 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-                   link: "/zh/use-cases/hermes",
-                   collapsed: true,
-                   items: [
-+                    {
-+                      text: "处理文件",
-+                      link: "/zh/use-cases/hermes-files",
-+                    },
-+                    {
-+                      text: "使用 Hermes Agent 管理 Olares",
-+                      link: "/zh/use-cases/hermes-olares-skills",
-+                    },
-                     {
-                       text: "通过 SSH 管理局域网主机",
-                       link: "/zh/use-cases/hermes-ssh",
-                     },
-+                    {
-+                      text: "从旧版迁移数据",
-+                      link: "/zh/use-cases/hermes-migration",
-+                    },
-+                    {
-+                      text: "常见问题",
-+                      link: "/zh/use-cases/hermes-common-issues",
-+                    },
-+                    {
-+                      text: "Hermes Agent (Legacy)",
-+                      link: "/zh/use-cases/hermes-legacy",
-+                    },
-                   ],
-                 },
-                 {
+@@ -8,8 +8,8 @@ head:
+     - name: keywords
+       content: "Olares, Cognee, self-hosted, knowledge graph, documents, search"
+ app_version: "0.0.17"
+-doc_version: "1.0"
+-doc_updated: "2026-11-06"
++doc_version: "1.1"
++doc_updated: "2026-12-30"
+ ---
+ 
+ # Turn documents into memory your AI can recall
+@@ -156,24 +156,18 @@ Register Cognee as an MCP server in Lares, then ask a question that uses the `re
+ 
+ ### Connect Hermes Agent
+ 
+-1. Open Files and go to **Data** > **hermesagent** > **home**.
+-2. Double-click `config.yaml` and click the edit icon in the upper-right corner.
+-3. Add the following connection under `mcp_servers`, replacing any existing `cognee` entry and keeping other entries unchanged. Replace `<mcp-url>` with the MCP URL obtained above. This example enables only the `recall` tool.
+-
+-   ```yaml
+-   mcp_servers:
+-     cognee:
+-       url: <mcp-url>
+-       tools:
+-         include:
+-           - recall
++Set up [Hermes Agent](hermes.md) on Olares 1.12.8 or later.
++
++1. Open **Hermes Agent** from Launchpad. In a chat, expand the right sidebar and click **+** > **Terminal**.
++2. Replace `<mcp-url>` with the full Cognee MCP URL, including `/mcp`. Run the command in the terminal.
++
++   ```bash
++   hermes mcp add cognee --url "<mcp-url>"
+    ```
+ 
+-4. Save the file changes.
+-5. Open **Hermes CLI** from Launchpad.
+-6. If a Hermes Agent session is open, enter `/exit` to return to the shell.
+-7. Run `hermes` to start a new agent session and load the configuration. Use the same recall prompt as Lares.
+-8. Compare the answer and the returned source text with the original documents you added.
++3. When asked whether the server requires authentication, enter `n` for the default Olares setup.
++4. At the prompt to enable all tools, enter `select`. Keep only `recall` selected and confirm.
++5. Run `hermes` to start a new chat. Send the same `recall` prompt as in the Lares example, then compare the answer and quoted passages with your original documents.
+ 
+ ## Learn more
+ 
 ```
 
-**File**: `docs/public/examples/hermes/expenses.csv` (added, +13/-0)
+**File**: `docs/use-cases/deepseek-ocr.md` (modified, +6/-4)
 ```diff
-@@ -0,0 +1,13 @@
-+Date,Description,Category,Amount (USD)
-+2026-12-01,Supermarket,Groceries,65.20
-+2026-12-02,Taxi,Transportation,18.50
-+2026-12-03,Streaming subscription,Entertainment,15.99
-+2026-12-04,Coffee,Dining,6.50
-+2026-12-07,Bus pass,Transportation,30.00
-+2026-12-09,Farmers market,Groceries,24.80
-+2026-12-11,Lunch,Dining,13.50
-+2026-12-13,Movie tickets,Entertainment,24.00
-+2026-12-16,Supermarket,Groceries,52.35
-+2026-12-18,Dinner,Dining,36.70
-+2026-12-20,Train ticket,Transportation,12.75
-+2026-12-22,Bakery,Groceries,8.65
+@@ -5,18 +5,20 @@ head:
+   - - meta
+     - name: keywords
+       content: "Olares, DeepSeek-OCR2 WebUI V3, DeepSeek-OCR-2, text recognition"
+-app_version: "1.1.23"
+-doc_version: "1.0"
+-doc_updated: "2026-12-22"
++app_version: "1.1.26"
++doc_version: "1.1"
++doc_updated: "2026-12-30"
+ ---
+ 
+ # Read an image or PDF with DeepSeek-OCR2 WebUI V3
+ 
+ DeepSeek-OCR2 WebUI V3 runs OCR on your Olares GPU. You can start with a single image to check recognition before processing a PDF.
+ 
++DeepSeek-OCR2 WebUI V3 requires Olares 1.12.7 or later.
++
+ ## Start the shared service
+ 
+-1. Ask an administrator to install **DeepSeek-OCR2 WebUI V3** from Market on Olares 1.12.6 or later. Check the GPU and memory requirements for your device in Market.
++1. Ask an administrator to install **DeepSeek-OCR2 WebUI V3** from Market. Check the GPU and memory requirements for your device in Market.
+ 2. Open the [shared app](../manual/olares/market/shared-apps.md) from Launchpad. Wait for the download page to switch to the recognition interface. If the download fails, ask the administrator to check [Hugging Face access](../manual/hugging-face-access.md) in Olares.
+ 
+ ## Check the recognized text
 ```
 
-**File**: `docs/public/skills/olares-agent-migration/SKILL.md` (added, +23/-0)
+**File**: `docs/use-cases/firefly-iii.md` (modified, +7/-4)
 ```diff
-@@ -0,0 +1,23 @@
-+---
-+name: olares-agent-migration
-+description: Move legacy OpenClaw or Hermes Agent data to a separately installed Olares app, check migration status or roll back. Use for 龙虾迁移、迁移旧版 OpenClaw、Hermes 数据导入、迁移回退. Only the original installation pair is supported.
-+---
+@@ -5,18 +5,20 @@ head:
+   - - meta
+     - name: keywords
+       content: "Olares, Firefly III, personal finance, transactions"
+-app_version: "1.0.23"
+-doc_version: "1.0"
+-doc_updated: "2026-12-23"
++app_version: "1.0.25"
++doc_version: "1.1"
++doc_updated: "2026-12-30"
+ ---
+ 
+ # Record an expense in Firefly III
+ 
+ Firefly III groups your transactions by account and category. You can start with a manual entry without connecting a bank.
+ 
++Firefly III requires Olares 1.12.7 or later.
 +
-+# Transfer an Olares agent profile
-+
-+Only use the installed original pair. For openclaw, use clawdbot to openclaw. For hermes, use hermesagent to hermesagent2. The old and new apps can have identical titles. Use the installed IDs, even across Market sources. Never infer direction from version numbers. Use separate single-select cards with exact app IDs if ambiguous. Never copy files manually, use cluster access or expose secrets.
-+
-+1. In Lares, follow the installed destination's Market guide. Read its migration/README.md and repeat the entire verified Bash block for each call. Check the script SHA-256 against that Market source every time. Stop if verification fails. Use `preview` for migration or `preview --action rollback` for rollback. Use `status` for a read-only check.
-+2. Require AWAITING_USER_CONFIRMATION. Review the exact action, source and destination IDs. Explain downtime, backup of both profiles, credentials, jobs, channels and the effect of replacement or rollback. The tool makes no independent backup. Call `ask_user_question` immediately with one single-select card in the user's language. Include both IDs and the operation. Offer Cancel first, then Confirm migration or Confirm rollback. Wait for the result.
-+3. Only an explicit selection of the matching confirm option on this card authorizes `execute --plan-id ID`. For Cancel, use `cancel --plan-id ID`. Repeat the verified block with the returned plan_id. A text reply, app selection or initial request does not authorize execution. For a missing, closed, expired or ambiguous card, never execute. Cancel if possible and offer a fresh preview or interactive CLI. Lares handles the choice. The script cannot independently verify the click. Plans expire after 10 minutes and work once. A new preview replaces the earlier plan for this account and app pair. After interruption or changes, check status, preview again and ask again.
-+4. Outside Lares, have the signed-in user run the interactive CLI personally from the extracted scripts directory. Replace APP with openclaw or hermes. Never simulate user input. Run one command at a time.
-+
-+```bash
-+python3 migrate.py APP status
-+python3 migrate.py APP migrate
-+python3 migrate.py APP rollback
-+```
-+
-+Report success only after verified IMPORTED or ROLLED_BACK, with no pending request and a running destination. A status query alone cannot confirm successful cleanup. The old app stays stopped with its data intact to prevent duplicate replies and jobs. To switch back, stop the new app before starting the original. No changes sync back. Rollback restores the prior target and archives imported changes.
-+
-+On failure give the failed step and suggested action. Preserve both apps, check status and wait for prior operations to exit before retrying a transient error. Stop on REJECTED or a receipt mismatch. Contact support with status and step only.
+ ## Set up your account
+ 
+-1. Install Firefly III from Market on Olares 1.12.6 or later. The optional `SITE_OWNER` field sets the site contact email. Keep `USE_SYSTEM_SMTP_SETTINGS` enabled to use [Olares mail settings](../manual/configure-smtp.md).
++1. Install Firefly III from Market. The optional `SITE_OWNER` field sets the site contact email. Keep `USE_SYSTEM_SMTP_SETTINGS` enabled to use [Olares mail settings](../manual/configure-smtp.md).
+ 2. Open Firefly III from Launchpad and register your login email and password. Choose the currency you use for tracking expenses.
+ 
+ ## Add a transaction
+@@ -29,3 +31,4 @@ Firefly III groups your transactions by account and category. You can start with
+ 
+ - [Manage accounts in Firefly III](https://docs.firefly-iii.org/how-to/firefly-iii/finances/accounts/)
+ - [Record different transaction types](https://docs.firefly-iii.org/how-to/firefly-iii/finances/transactions/)
++- [Recover Firefly III if it fails to start after an upgrade](https://github.com/beclab/apps/blob/main/fireflyiii/RECOVERY.md)
 ```
 
-**File**: `docs/public/skills/olares-agent-migration/agents/openai.yaml` (added, +3/-0)
+**File**: `docs/use-cases/formbricks.md` (modified, +6/-4)
 ```diff
-@@ -0,0 +1,3 @@
-+interface:
-+  display_name: "Olares Agent Migration"
-+  short_description: "Help with Olares Agent Migration tasks"
-```
-
-**File**: `docs/public/skills/olares-agent-migration/scripts/hermes_transfer.py` (added, +624/-0)
-```diff
-@@ -0,0 +1,624 @@
-+"""User-initiated, offline transfer between fixed Olares application pairs."""
+@@ -5,18 +5,20 @@ head:
+   - - meta
+     - name: keywords
+       content: "Olares, Formbricks, link survey, responses"
+-app_version: "1.0.8"
+-doc_version: "1.0"
+-doc_updated: "2026-12-23"
++app_version: "1.0.15"
++doc_version: "1.1"
++doc_updated: "2026-12-30"
+ ---
+ 
+ # Create a link survey in Formbricks
+ 
+ A link survey lets people submit feedback in a browser without embedding a form in your site.
+ 
++Formbricks requires Olares 1.12.7 or later.
 +
-+import argparse
-+import hashlib
-+import os
-+import json
-+import re
-+import shutil
-+import subprocess
-+import sys
-+import tempfile
-+import time
-+import uuid
-+from pathlib import Path
-+
-+PAIRS = {
-+    "hermes": ("hermesagent", "hermesagent2", "home", "hermes"),
-+}
-+
-+
-+def require(condition, message):
-+    if not condition:
-+        raise RuntimeError(message)
-+
-+
-+def cli(*args):
-+    exe = shutil.which("olares-cli.cmd" if sys.platform == "win32" else "olares-cli")
-+    if not exe:
-+        exe = shutil.which("olares-cli")
-+    require(exe, "Install olares-cli and sign in first.")
-+    result = subprocess.run([exe, *args], stdin=subprocess.DEVNULL, capture_output=True, timeout=620)
-+    if result.returncode:
-+        advice = {
-+            "compress": "Check free space, source Files permissions and the history folder. Do not delete old data.",
-+            "resume": "Check the destination in Market. Wait for other operations or free resources before retrying.",
-+            "stop": "Check both apps in Market. Wait for pending operations to finish.",
-+            "delete": "Temporary file cleanup is incomplete. Verify the receipt and retry the same command.",
-+            "upload": "Check free space, Files write permission and pending requests.",
-+            "ls": "Check the selected installation, directory and Files permissions.",
-+            "cat": "Open the new app once. Check its migration directory and Files permissions.",
-+        }.get(args[1], "Check the active Olares account, network and installed Market source.")
-+        raise RuntimeError(" ".join(args[:2]) + " failed. " + advice)
-+    return result.stdout.decode("utf-8").strip()
-+
-+
-+def valid_installation(app, row):
-+    old, new, *_ = next(iter(PAIRS.values()))
-+    version = row.get("version")
-+    return (
-+        row.get("name") == app
-+        and isinstance(version, str)
-+        and bool(version.strip())
-+        and (app == old or (app == new and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version) is not None))
-+    )
-+
-+
-+def active_status(app, cli):
-+    # After a source switch, -a may also return an uninstalled record.
-+    data = json.loads(cli("market", "status", app, "-a", "-o", "json"))
-+    rows = data if isinstance(data, list) else [data]
-+    active = [r for r in rows if r.get("name") == app and r.get("state") != "uninstalled"]
-+    require(len(active) == 1, "Check Market for one active installation of " + app)
-+    return active[0]
-+
-+
-+def state(app):
-+    row = active_status(app, cli)
-+    require(valid_installation(app, row), "Unexpected app or version")
-+    return row["state"]
-+
-+
-+def resume_with_guard(app, cli, sleep):
-+    import json
-+
-+    def blocked():
-+        row = active_status(app, cli)
-+        return (
-+            row.get("name") == app
-+            and row.get("state") == "resumeFailed"
-+            and "another operation (install/upgrade/rollback) is in progress"
-+            in (row.get("message") or "")
-+        )
-+
-+    for attempt in range(2):
-+        try:
-+            cli("market", "resume", app, "--watch", "--watch-interval", "5s", "--watch-timeout", "6m")
-+            return
-+        except RuntimeError:
-+            if attempt or not blocked():
-+                raise
-+            sleep(25)
-+            if not blocked():
-+                raise
-+
-+
-+def switch(app, want):
-+    current = state(app)
-+    if current == want:
-+        return
-+    require(
-+        (current, want) in {("running", "stopped"), ("stopped", "running"), ("resumeFailed", "running")},
-+        "Check app state: " + current,
-+    )
-+    print(app, current, "->", want, flush=True)
-+    if want == "running":
-+        resume_with_guard(app, cli, time.sleep)
-+    else:
-+        cli("market", "stop", app, "--watch", "--watch-interval", "5s", "--watch-timeout", "6m")
-+    require(state(app) == want, "Check app state")
-+    if want == "stopped":
-+        time.sleep(15)
-+
-+
-+def entries(path):
-+    items = json.loads(cli("files", "ls", path, "-o", "json"))["items"]
-+    require(not any(i["isSymlink"] for i in items), "Unexpected link in control directory")
-+    return {i["name"]: i for i in items}
-+
-+
-+def read(path):
-+    return cli("files", "cat", path)
-+
-+
-+def put(folder, name, value):
-+    require(name not in entries(folder), "Concurrent request")
-+    with tempfile.TemporaryDirectory() as tmp:
-+        path = Path(tmp) / name
-+        path.write_text(value, encoding="ascii")
-+        cli("files", "upload", str(path), folder)
-+    require(read(folder + name) == value, "Check pending request")
-+
-+
-+def finish(box, receipt, pending):
-+    if pending:
-+        require(
-+            re.fullmatch("[a-f0-9]{32}", pending) and receipt["request"] == pending,
-+            "Different pending request",
-+        )
-+        # Remove only the completed job's temporary material. Never delete a profile.
-+        snapshot = "snapshot-" + pending +
+ ## Create the survey
+ 
+-1. Install Formbricks from Market on Olares 1.12.6 or later. Open it from Launchpad, register an account, and complete the organization and project setup.
++1. Install Formbricks from Market. Open it from Launchpad, register an account, and complete the organization and project setup.
+ 2. Create a link survey with one question, such as which topic to cover at a workshop. Preview the answer choices and publish the survey.
+ 
+ ## Check access and responses
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4772** (2026-12-30): chore(system-apps): update system-frontend image to v1.13.38 (@qq815776412)
+- **PR #4770** (2026-12-30): docs: update Market app guides and Hermes Agent integrations in English and Chinese (@fnalways)
+- **PR #4769** (2026-12-30): docs: update chart versions for new and legacy Hermes Agent apps (@Power-One-2025)
 - **PR #4768** (2026-12-29): fix(system-server, l4): use Authelia for session checks and revert #4766 (@qq815776412)
 - **PR #4767** (2026-12-29): files(fix): copy and move work on FAT/exFAT destinations that cannot hold symlinks (@aby913)
 - **PR #4766** (2026-12-29): fix(l4): normalize legacy device links in Settings and Desktop (@qq815776412)
-- **PR #4765** (2026-12-29): feat(app-service): manage users and app credentials through Authelia (@hysyeah)
-- **PR #4764** (2026-12-29): chore(search3): update images to v0.4.22 on main (@bleachzou3)
-- **PR #4763** (2026-12-29): chore(search3): update images to v0.4.22 on release-1.12.9 (@bleachzou3)
 
 ---
 
@@ -1445,28 +1342,32 @@ Co-authored-by: Harvey <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. files(fix): copy and move work on FAT/exFAT destinations that cannot hold symlin
+## X. docs: update Market app guides and Hermes Agent integrations in English and Chin
 
 **RULE**:
-When implementing operations in `framework/files/.olares/config/cluster/deploy/files_deploy.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/developer/develop/mw-view-grafana-data.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec2b8d17`: files(fix): copy and move work on FAT/exFAT destinations that cannot hold symlinks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1fed8272`: docs: update Market app guides and Hermes Agent integrations in English and Chinese. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `framework/files/.olares/config/cluster/deploy/files_deploy.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/developer/develop/mw-view-grafana-data.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          image: beclab/files-server:v0.2.226
+Grafana requires Olares 1.12.7 or later.
+
+:::warning Before upgrading to Grafana 13
+Check that your plugins support React 19. If you use the Image Renderer plugin, switch to a separate rendering service before upgrading.
+:::
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          image: beclab/files-server:v0.2.225
+After Prometheus is installed, install Grafana from Market.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec2b8d17` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1fed8272` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T00:31:49.894Z",
+  "last_updated": "2026-12-31T00:46:07.051Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43119,
+  "total_items": 43122,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fead0e6d9f5458c1858e04927302bd8d0f2fc4605cd1b2e2390c65a7bfd98c12",
+      "content_hash": "084be5201036a80c90f8340556457566d28ad7c6f038aa1f76ae481e47ab4c64",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T19:26:13.893Z"
+      "persisted_at": "2026-12-31T00:46:07.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -237695,8 +237695,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "ec2b8d17",
-      "content_hash": "0c9fca8672444e855393faee55182e78b2c136bfec6c0662901687d0f5bd853c",
+      "source_version": "1fed8272",
+      "content_hash": "5e8dbe2236dc6e0b313e0b371def39e559b1817472374cf13b82336633651606",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -237864,6 +237864,11 @@
           "number": 16452,
           "title": "files(fix): copy and move work on FAT/exFAT destinations that cannot hold symlin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16711,
+          "title": "update Market app guides and Hermes Agent integrations in English and Chin",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237871,7 +237876,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T16:48:42.739Z",
+      "verified_at": "2026-12-31T00:45:56.339Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237899,10 +237904,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "ec2b8d17",
-      "content_hash": "d30a78e6c7f904109050b6440651db1e526d812e1423160f0ab89b299ec4d340",
+      "source_version": "1fed8272",
+      "content_hash": "4805aa0de4e1411de0cacf2e1bcada430864a9c6056d0b45a7dc6e2d69d74dd6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T16:48:43.994Z"
+      "persisted_at": "2026-12-31T00:45:57.657Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares",
@@ -237911,10 +237916,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "ec2b8d17",
-      "content_hash": "a4838e7a75aff8f722898a19150f24bf222b425ade0b517a7a03c63595fb0a17",
+      "source_version": "1fed8272",
+      "content_hash": "fae7f02b27fa685004b8c1a03bd3115b3753d3e6f6a2aa16b9679179341afb9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T16:48:44.447Z"
+      "persisted_at": "2026-12-31T00:45:58.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -237948,9 +237953,9 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "38c20144f1d4f94dc12d928428f991aa9af7259cc9c9c93fc0223514d5e76bbd",
+      "content_hash": "dc61396bd5c3ccfe24495074bb26caebb3dce62fa7909c9f1041eaa3f0e7ae0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T16:48:57.408Z"
+      "persisted_at": "2026-12-31T00:46:04.402Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings",
@@ -237960,9 +237965,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "55c4075d10c50df1c7aa4835b8ec1f1f625485abf9329d964c20d925d6a1ed3a",
+      "content_hash": "35fb7e37468b27257b907e72c0984f8033e29366b521b83cc82ca2cc88c32ad3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T16:48:57.779Z"
+      "persisted_at": "2026-12-31T00:46:04.747Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -258016,13 +258021,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
-      "content_hash": "17ec2dfc323923fa3353de0b4bddfd3050a9fbae3300331edaa34d407641c313",
+      "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
+      "content_hash": "5f195d939bf196fc538446d4baf7ea944091ea5c3d4b13bb29510bd762f386ca",
       "domain_letter": "D",
-      "persisted_at": "2026-12-28T01:46:09.700Z"
+      "persisted_at": "2026-12-31T00:45:47.326Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -287778,7 +287783,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
-      "content_hash": "df2e621e51e267e1be1d54299819da64cd5d676e44c06356858c46182b281be3",
+      "content_hash": "7bda7ffdb95d75f85ca93c775c02fd77304d65514e3e9a154c3173a16383a946",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md",
       "promoted_rules": [],
@@ -287787,7 +287792,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T20:43:44.726Z",
+      "verified_at": "2026-12-31T00:45:46.445Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287996,9 +288001,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "66cca88efaba6d72ed30269304afa7b4fe4f0304ac689d269cfd73ca34dba754",
+      "content_hash": "3383752f4c3e45c3a79d430b0ee42c28cb6663af117cd7af53518ad310ef7055",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T20:44:00.569Z"
+      "persisted_at": "2026-12-31T00:46:01.589Z"
     },
     "candidate_directive-queue-make-native-up-next-injection-work-in-localized-uis-and-with-stale-queue": {
       "item_id": "candidate_directive-queue-make-native-up-next-injection-work-in-localized-uis-and-with-stale-queue",
@@ -573076,9 +573081,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff6dc04a789d98ff3c93ce23bd5a349f5a9a47313e101f34cb1fad2a447517e5",
+      "content_hash": "4ae04cf95d3493517cee50b0b2c82a7904646b58e91f10fdd2e5157c2f91098d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T19:26:13.455Z"
+      "persisted_at": "2026-12-31T00:46:06.720Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -587483,13 +587488,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZRH8-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-F56V-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "03ed9b8c07c31685e25f67410a10fb01bba075f5f421892c54b53306790d92f2",
+      "content_hash": "c8c15dc68e92375b784ea49bf81b2199a6e8ec2617eb1e41dc3d5fd16ae8f542",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T19:26:12.956Z"
+      "persisted_at": "2026-12-31T00:46:06.344Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -608593,6 +608598,44 @@
       "content_hash": "630fcbf5c4eb392485ab0a23b028946224e17bb33127929377a1c51dacdc006f",
       "domain_letter": "B",
       "persisted_at": "2026-12-31T00:31:46.323Z"
+    },
+    "rule-16711": {
+      "learning_id": "rule-16711",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16711,
+      "title": "update Market app guides and Hermes Agent integrations in English and Chin",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "1fed8272",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T00:45:56.339Z"
+    },
+    "candidate_directive-update-market-app-guides-and-hermes-agent-integrations-in-english-and-chin": {
+      "item_id": "candidate_directive-update-market-app-guides-and-hermes-agent-integrations-in-english-and-chin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EY6T-update-market-app-guides-and-hermes-agent-integrations-in-english-and-chin.md",
+      "title": "update Market app guides and Hermes Agent integrations in English and Chin",
+      "repository": "beclab/Olares",
+      "source_version": "1fed8272",
+      "content_hash": "f15680960ceaa0c356e536d9063313b42c78ff02f7274e4bd644ce37f257457c",
+      "domain_letter": "C",
+      "persisted_at": "2026-12-31T00:45:57.270Z"
+    },
+    "candidate_directive-docs-update-market-app-guides-and-hermes-agent-integrations-in-english-and-chin": {
+      "item_id": "candidate_directive-docs-update-market-app-guides-and-hermes-agent-integrations-in-english-and-chin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F3DX-docs-update-market-app-guides-and-hermes-agent-integrations-in-english-and-chin.md",
+      "title": "docs: update Market app guides and Hermes Agent integrations in English and Chin",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "564016f32a917bf3d07a12655c374e9e7b224cd44cd252a7a2c101d19d2df368",
+      "domain_letter": "C",
+      "persisted_at": "2026-12-31T00:46:04.006Z"
     }
   },
   "ai-builder-brain": {

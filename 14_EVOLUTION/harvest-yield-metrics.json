@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T00:31:40.099Z",
-  "total_cycles_completed": 21544,
-  "total_learnings_persisted": 21544,
-  "total_rules_promoted": 18070,
+  "last_updated": "2026-12-31T00:45:56.862Z",
+  "total_cycles_completed": 21546,
+  "total_learnings_persisted": 21546,
+  "total_rules_promoted": 18071,
   "history": [
-    {
-      "timestamp": "2026-12-30T05:57:38.603Z",
-      "repository": "reflection/Beam-1.0-501B-A23B",
-      "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T05:57:43.254Z",
-      "repository": "tuist/tuist",
-      "learningId": "learn-github-tuist-tuist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T05:57:46.200Z",
       "repository": "abue-ammar/tinycast",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T00:31:40.099Z",
       "repository": "meilisearch/meilisearch",
       "learningId": "learn-github-meilisearch-meilisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T00:45:46.899Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T00:45:56.862Z",
+      "repository": "beclab/Olares",
+      "learningId": "learn-github-beclab-olares",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

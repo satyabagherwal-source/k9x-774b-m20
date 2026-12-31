@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "ec2b8d17",
+    "sourceVersion": "1fed8272",
     "license": "AGPL-3.0",
-    "contentHash": "0c9fca8672444e855393faee55182e78b2c136bfec6c0662901687d0f5bd853c",
-    "lastHarvestedAt": "2026-12-29T16:48:43.178Z",
+    "contentHash": "5e8dbe2236dc6e0b313e0b371def39e559b1817472374cf13b82336633651606",
+    "lastHarvestedAt": "2026-12-31T00:45:56.855Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -11835,8 +11835,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
     "license": "Open-Source",
-    "contentHash": "df2e621e51e267e1be1d54299819da64cd5d676e44c06356858c46182b281be3",
-    "lastHarvestedAt": "2026-12-22T20:43:45.275Z",
+    "contentHash": "7bda7ffdb95d75f85ca93c775c02fd77304d65514e3e9a154c3173a16383a946",
+    "lastHarvestedAt": "2026-12-31T00:45:46.892Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized"
   },
   "agentlas-ai-agentlas-os": {

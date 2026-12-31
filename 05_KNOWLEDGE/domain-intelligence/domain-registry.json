@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T00:31:49.450Z",
+  "last_updated": "2026-12-31T00:46:06.720Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -17452,8 +17452,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "d30a78e6c7f904109050b6440651db1e526d812e1423160f0ab89b299ec4d340",
-      "created_at": "2026-12-29T16:48:43.994Z"
+      "content_hash": "4805aa0de4e1411de0cacf2e1bcada430864a9c6056d0b45a7dc6e2d69d74dd6",
+      "created_at": "2026-12-31T00:45:57.657Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -17512,8 +17512,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "38c20144f1d4f94dc12d928428f991aa9af7259cc9c9c93fc0223514d5e76bbd",
-      "created_at": "2026-12-29T16:48:57.408Z"
+      "content_hash": "dc61396bd5c3ccfe24495074bb26caebb3dce62fa7909c9f1041eaa3f0e7ae0d",
+      "created_at": "2026-12-31T00:46:04.402Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -21467,10 +21467,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "17ec2dfc323923fa3353de0b4bddfd3050a9fbae3300331edaa34d407641c313",
-      "created_at": "2026-12-28T01:46:09.700Z"
+      "content_hash": "5f195d939bf196fc538446d4baf7ea944091ea5c3d4b13bb29510bd762f386ca",
+      "created_at": "2026-12-31T00:45:47.326Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -27827,8 +27827,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
-      "content_hash": "66cca88efaba6d72ed30269304afa7b4fe4f0304ac689d269cfd73ca34dba754",
-      "created_at": "2026-12-22T20:44:00.569Z"
+      "content_hash": "3383752f4c3e45c3a79d430b0ee42c28cb6663af117cd7af53518ad310ef7055",
+      "created_at": "2026-12-31T00:46:01.589Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants",
@@ -86164,8 +86164,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ff6dc04a789d98ff3c93ce23bd5a349f5a9a47313e101f34cb1fad2a447517e5",
-      "created_at": "2026-12-30T19:26:13.455Z"
+      "content_hash": "4ae04cf95d3493517cee50b0b2c82a7904646b58e91f10fdd2e5157c2f91098d",
+      "created_at": "2026-12-31T00:46:06.720Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
