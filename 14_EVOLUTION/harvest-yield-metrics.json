@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T17:48:08.605Z",
-  "total_cycles_completed": 21698,
-  "total_learnings_persisted": 21698,
-  "total_rules_promoted": 18190,
+  "last_updated": "2026-12-31T18:12:45.034Z",
+  "total_cycles_completed": 21700,
+  "total_learnings_persisted": 21700,
+  "total_rules_promoted": 18191,
   "history": [
-    {
-      "timestamp": "2026-12-30T20:48:50.579Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T20:48:50.800Z",
-      "repository": "tursodatabase/libsql",
-      "learningId": "learn-github-tursodatabase-libsql",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T21:04:07.638Z",
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T17:48:08.605Z",
       "repository": "argoproj/argo-workflows",
       "learningId": "learn-github-argoproj-argo-workflows",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T18:12:34.245Z",
+      "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+      "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T18:12:45.034Z",
+      "repository": "juicedata/juicefs",
+      "learningId": "learn-github-juicedata-juicefs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

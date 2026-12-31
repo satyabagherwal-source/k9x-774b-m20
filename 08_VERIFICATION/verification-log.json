@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-YG5F",
-    "timestamp": "2026-12-29T17:17:33.123Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "6766e2fce30d2f8a87b1069dfc34b752e047b4562a732514c0cc2dac27f5603a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-M7G1",
-    "timestamp": "2026-12-29T17:36:01.585Z",
-    "repository": "scrapinghub/dateparser",
-    "learningId": "learn-github-scrapinghub-dateparser",
-    "contentHash": "e315094a127da81f2751badfc9954b61ca10cb115ddb9460556532ac4c4b8add",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-MD5C",
     "timestamp": "2026-12-29T17:36:08.976Z",
     "repository": "zama-ai/tfhe-rs",
@@ -7490,6 +7460,36 @@
     "repository": "argoproj/argo-workflows",
     "learningId": "learn-github-argoproj-argo-workflows",
     "contentHash": "1834c80c176cda3c6e3b38eba001c65396d5362b1bca22d686c04a50fb1cb098",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-SWMU",
+    "timestamp": "2026-12-31T18:12:34.230Z",
+    "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
+    "contentHash": "8830d5f1c038eb389b6ec1abc898fd3e6f9bbeeb4ab2bbd4daa2160124a218f0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-T4YK",
+    "timestamp": "2026-12-31T18:12:45.020Z",
+    "repository": "juicedata/juicefs",
+    "learningId": "learn-github-juicedata-juicefs",
+    "contentHash": "7ef62eb511663732c42be40f93c23b27bf8d418e1352db5088446238a57c8c39",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T17:48:19.014Z",
+  "last_updated": "2026-12-31T18:12:55.803Z",
   "total_records": 5119,
   "domains": {
     "A": {
@@ -12887,8 +12887,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "1382b9f1bfd96e810eab60737cbb9a3b701e51fd0960581445ee946cac371bda",
-      "created_at": "2026-12-30T07:45:13.413Z"
+      "content_hash": "046d8b7b2404d6a53dff6e94611d898fd72facaa043fc97e7319c8725937bae5",
+      "created_at": "2026-12-31T18:12:45.834Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -26854,8 +26854,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "8a74e8a5e087e036fa2d95741b50d9cd552eba9df5265c8ec2d71ac018267360",
-      "created_at": "2026-12-30T07:45:22.661Z"
+      "content_hash": "38c54211b325b221f8c28f404a7b7cb96b2393a071cb23a61d94c187800fd863",
+      "created_at": "2026-12-31T18:12:53.088Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -30625,8 +30625,8 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic-research-knowledge-in.md",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
-      "content_hash": "e44f9639579899b7da3fa5fa70bf4eed31f823c07cadcc0d5618d11c94d3f0b6",
-      "created_at": "2026-12-17T12:17:13.921Z"
+      "content_hash": "c4fc8966731b72aeb124cfd291086361ee51a3aa3be57e8ca6e9449f4b6f5b03",
+      "created_at": "2026-12-31T18:12:34.637Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensor",
@@ -30634,8 +30634,8 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic-learnings-research-kn.md",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings",
-      "content_hash": "577abaf6756577bdbceb8114f170342a9fe82003b669e0ab0f11c39652e3487b",
-      "created_at": "2026-12-17T12:17:35.487Z"
+      "content_hash": "80a30f0b657f8869351a2eb8fcf48e6dfba2b3d8f53e7376d8bfccf8c3d638e4",
+      "created_at": "2026-12-31T18:12:50.126Z"
     },
     "domain_intelligence-technical-construction-intelligence-meta-docusaurus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meta-docusaurus-core-invariants",
@@ -92161,8 +92161,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "b9d6687f9d5a535757c8c61890d046655092a119ce3d63e259f1c63a72f4197e",
-      "created_at": "2026-12-31T11:45:32.416Z"
+      "content_hash": "b83a7f406ecad44a3e47c49d94a79a6dbca53a810b392ed47f0845f4ab80e4e9",
+      "created_at": "2026-12-31T18:12:55.803Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",

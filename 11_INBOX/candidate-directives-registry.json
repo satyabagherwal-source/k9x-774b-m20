@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T17:48:18.486Z",
+  "last_updated": "2026-12-31T18:12:55.403Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206782,11 +206782,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-RJ7L",
+      "id": "CD-TCYY",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "source_repo": "zseven-w-openpencil-learnings",
+      "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RJ7L-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TCYY-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
@@ -210984,6 +210984,46 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-05F993-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-T5AB",
+      "directive_title": "add issue/PR triage, stale cleanup, and contribution guidelines",
+      "source_repo": "juicedata/juicefs",
+      "source_commit": "8118e01a",
+      "staged_file": "11_INBOX/candidate-directives/CD-T5AB-add-issue-pr-triage-stale-cleanup-and-contribution-guidelines.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-EAF71E",
+      "directive_title": "Forensic Learning Record (Deep Inspection): xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EAF71E-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-TAVJ",
+      "directive_title": "ci: add issue/PR triage, stale cleanup, and contribution guidelines",
+      "source_repo": "juicedata-juicefs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TAVJ-ci-add-issue-pr-triage-stale-cleanup-and-contribution-guidelines.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-511B81",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-511B81-desktop-move-linux-d-bus-consumers-to-pa.md",
       "staged_date": "2026-12-31"
     }
   ]

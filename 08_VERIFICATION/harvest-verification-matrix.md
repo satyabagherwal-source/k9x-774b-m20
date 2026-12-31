@@ -23150,3 +23150,5 @@
 | `CYCLE-20261231-D6JD` | `2026-12-31T17:32:20.953Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16821` | Yes (`41eecfb8...`) |
 | `CYCLE-20261231-X9V1` | `2026-12-31T17:47:58.381Z` | `internlm/Sage-S2.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md` | Yes (`5b52be73...`) |
 | `CYCLE-20261231-XHQN` | `2026-12-31T17:48:08.591Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16822` | Yes (`1834c80c...`) |
+| `CYCLE-20261231-SWMU` | `2026-12-31T18:12:34.230Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md` | Yes (`8830d5f1...`) |
+| `CYCLE-20261231-T4YK` | `2026-12-31T18:12:45.020Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16823` | Yes (`7ef62eb5...`) |

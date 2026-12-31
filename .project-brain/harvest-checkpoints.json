@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T17:48:08.609Z",
+  "last_updated": "2026-12-31T18:12:45.037Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "42164ba113a5d587a27b6dad412191bf9a5e8b9d5be99cd77d5ed8d08ae493e9",
-      "verified_at": "2026-12-30T07:45:12.314Z",
+      "content_hash": "7ef62eb511663732c42be40f93c23b27bf8d418e1352db5088446238a57c8c39",
+      "verified_at": "2026-12-31T18:12:45.037Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T07:45:12.314Z"
+      "last_updated": "2026-12-31T18:12:45.037Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -19281,14 +19281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
-      "content_hash": "321778d383e6f7b4d6331f33f541d09e819ef82ce5bacb510f38b2c1644dd5c9",
-      "verified_at": "2026-12-23T11:59:26.261Z",
+      "content_hash": "8830d5f1c038eb389b6ec1abc898fd3e6f9bbeeb4ab2bbd4daa2160124a218f0",
+      "verified_at": "2026-12-31T18:12:34.248Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T11:59:26.261Z"
+      "last_updated": "2026-12-31T18:12:34.248Z"
     },
     "sensenova/SenseNova-Loop-9B": {
       "repository": "sensenova/SenseNova-Loop-9B",

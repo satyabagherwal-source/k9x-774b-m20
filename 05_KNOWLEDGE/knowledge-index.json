@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T17:48:19.893Z",
+  "last_updated": "2026-12-31T18:12:56.151Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43449,
+  "total_items": 43452,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213133,8 +213133,8 @@
       "slug": "juicedata-juicefs",
       "platform": "github",
       "source_url": "https://github.com/juicedata/juicefs",
-      "source_version": "77532970",
-      "content_hash": "42164ba113a5d587a27b6dad412191bf9a5e8b9d5be99cd77d5ed8d08ae493e9",
+      "source_version": "8118e01a",
+      "content_hash": "7ef62eb511663732c42be40f93c23b27bf8d418e1352db5088446238a57c8c39",
       "dossier_path": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "promoted_rules": [
@@ -213282,6 +213282,11 @@
           "number": 16582,
           "title": "call WaitMount in in-process FUSE tests to avoid epoll deadlock",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16823,
+          "title": "add issue/PR triage, stale cleanup, and contribution guidelines",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213289,7 +213294,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T07:45:11.648Z",
+      "verified_at": "2026-12-31T18:12:44.480Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213317,10 +213322,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "repository": "juicedata/juicefs",
-      "source_version": "77532970",
-      "content_hash": "1382b9f1bfd96e810eab60737cbb9a3b701e51fd0960581445ee946cac371bda",
+      "source_version": "8118e01a",
+      "content_hash": "046d8b7b2404d6a53dff6e94611d898fd72facaa043fc97e7319c8725937bae5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T07:45:13.413Z"
+      "persisted_at": "2026-12-31T18:12:45.834Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs",
@@ -213329,10 +213334,10 @@
       "relative_path": "12_DECISIONS/ADR-juicedata-juicefs-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in juicedata/juicefs",
       "repository": "juicedata/juicefs",
-      "source_version": "6118713b",
-      "content_hash": "df07f7e0dd5149cbc5824720ae6d32af0cc29883ba65438fa07de211f7078dcd",
+      "source_version": "8118e01a",
+      "content_hash": "55dc93b387c953170280ecdcbaad34fcdf227495a125b783e5a51d98eec1bc59",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T16:11:50.270Z"
+      "persisted_at": "2026-12-31T18:12:46.190Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-juicedata-juicefs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-juicedata-juicefs",
@@ -213341,10 +213346,10 @@
       "relative_path": "08_VERIFICATION/juicedata-juicefs-verification-protocol-empirical-defect-shield-for-juicedata-ju.md",
       "title": "Verification Protocol: Empirical Defect Shield for juicedata/juicefs",
       "repository": "juicedata/juicefs",
-      "source_version": "77532970",
-      "content_hash": "55af8338302b91575277503f61472aa63fac2a16a5aec2a8751ba57d5ad3ff4c",
+      "source_version": "8118e01a",
+      "content_hash": "170546c156c41cb2c29dd002122bd1c6810ad29b6c59b08183d243f56ce47a59",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T07:45:13.873Z"
+      "persisted_at": "2026-12-31T18:12:46.491Z"
     },
     "learn-github-clockworklabs-spacetimedb": {
       "learning_id": "learn-github-clockworklabs-spacetimedb",
@@ -281252,9 +281257,9 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a74e8a5e087e036fa2d95741b50d9cd552eba9df5265c8ec2d71ac018267360",
+      "content_hash": "38c54211b325b221f8c28f404a7b7cb96b2393a071cb23a61d94c187800fd863",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T07:45:22.661Z"
+      "persisted_at": "2026-12-31T18:12:53.088Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings",
@@ -281264,9 +281269,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in juicedata-juicefs-learnings",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "8068d40cfa9e78bd3b24d9458ef02568d28027186b635601ef2e73d81a44b77f",
+      "content_hash": "e7eb373c2f907af472f38f8076c1737109cef4e207aec14067069b292d19fcbb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T16:11:54.883Z"
+      "persisted_at": "2026-12-31T18:12:53.444Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-juicedata-juicefs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-juicedata-juicefs-learnings",
@@ -281276,9 +281281,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juicedata-juicefs-learnings",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "724c11a6771694eeecce6c990344b3c783192b1c06ad83655a52717a31bed7ac",
+      "content_hash": "e57dcefd6933fc7280b4078a802eea289d1ff1f2cfe5ee862d6ff6a733bf71f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T07:45:23.126Z"
+      "persisted_at": "2026-12-31T18:12:53.766Z"
     },
     "learn-huggingface-pika-labs-pika-h3-flex": {
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
@@ -302214,7 +302219,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
       "source_version": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
-      "content_hash": "321778d383e6f7b4d6331f33f541d09e819ef82ce5bacb510f38b2c1644dd5c9",
+      "content_hash": "8830d5f1c038eb389b6ec1abc898fd3e6f9bbeeb4ab2bbd4daa2160124a218f0",
       "dossier_path": "07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md",
       "promoted_rules": [
@@ -302239,7 +302244,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T11:59:25.565Z",
+      "verified_at": "2026-12-31T18:12:33.751Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302256,9 +302261,9 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic Core Invariants",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
       "source_version": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
-      "content_hash": "e44f9639579899b7da3fa5fa70bf4eed31f823c07cadcc0d5618d11c94d3f0b6",
+      "content_hash": "c4fc8966731b72aeb124cfd291086361ee51a3aa3be57e8ca6e9449f4b6f5b03",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T12:17:13.921Z"
+      "persisted_at": "2026-12-31T18:12:34.637Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensor",
@@ -302268,9 +302273,9 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings Core Invariants",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings",
       "source_version": "HEAD",
-      "content_hash": "577abaf6756577bdbceb8114f170342a9fe82003b669e0ab0f11c39652e3487b",
+      "content_hash": "80a30f0b657f8869351a2eb8fcf48e6dfba2b3d8f53e7376d8bfccf8c3d638e4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T12:17:35.487Z"
+      "persisted_at": "2026-12-31T18:12:50.126Z"
     },
     "learn-github-meta-docusaurus": {
       "learning_id": "learn-github-meta-docusaurus",
@@ -549969,9 +549974,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f23282eb2a0c8ebd3b526a100b276b550ab9d62f6200d1174cf96219a574e41",
+      "content_hash": "990779c5bc07ef0de06c10c6ed8b25c54cb01bb347d56bbb844f256cf50f4ecc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T11:45:32.745Z"
+      "persisted_at": "2026-12-31T18:12:56.151Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -606206,13 +606211,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RJ7L-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TCYY-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5305202f25899c5a2a449f67eec4adff1698f9d6fe9152c143ce82e725dbe476",
+      "content_hash": "dec157c8dc135ec0c567c28a5de536a928d891eb84fed9b30f3414a1c9460678",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T17:15:30.946Z"
+      "persisted_at": "2026-12-31T18:12:55.403Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -606222,9 +606227,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9d6687f9d5a535757c8c61890d046655092a119ce3d63e259f1c63a72f4197e",
+      "content_hash": "b83a7f406ecad44a3e47c49d94a79a6dbca53a810b392ed47f0845f4ab80e4e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T11:45:32.416Z"
+      "persisted_at": "2026-12-31T18:12:55.803Z"
     },
     "rule-16621": {
       "learning_id": "rule-16621",
@@ -613426,6 +613431,44 @@
       "content_hash": "814ccfed2d9156a95cb2dbb9ae14810ac496803b55cf99b5136151f396fd9a18",
       "domain_letter": "G",
       "persisted_at": "2026-12-31T17:48:15.439Z"
+    },
+    "rule-16823": {
+      "learning_id": "rule-16823",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16823,
+      "title": "add issue/PR triage, stale cleanup, and contribution guidelines",
+      "source_url": "https://github.com/juicedata/juicefs",
+      "source_version": "8118e01a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T18:12:44.480Z"
+    },
+    "candidate_directive-add-issue-pr-triage-stale-cleanup-and-contribution-guidelines": {
+      "item_id": "candidate_directive-add-issue-pr-triage-stale-cleanup-and-contribution-guidelines",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T5AB-add-issue-pr-triage-stale-cleanup-and-contribution-guidelines.md",
+      "title": "add issue/PR triage, stale cleanup, and contribution guidelines",
+      "repository": "juicedata/juicefs",
+      "source_version": "8118e01a",
+      "content_hash": "443e4ca143c30d55012ca58280c4ed4d8fb55b71cb21db069f0030511507cbf6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T18:12:45.445Z"
+    },
+    "candidate_directive-ci-add-issue-pr-triage-stale-cleanup-and-contribution-guidelines": {
+      "item_id": "candidate_directive-ci-add-issue-pr-triage-stale-cleanup-and-contribution-guidelines",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TAVJ-ci-add-issue-pr-triage-stale-cleanup-and-contribution-guidelines.md",
+      "title": "ci: add issue/PR triage, stale cleanup, and contribution guidelines",
+      "repository": "juicedata-juicefs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e727feaf6419f186fc596a217bc0e5ae45c1c7c55d2f55c9c1126732621d20bc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T18:12:52.687Z"
     }
   },
   "ai-builder-brain": {

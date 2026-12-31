@@ -23183,3 +23183,5 @@ Every entry in this ledger must capture:
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `412bd795` | Multi-dimensional audit evidence | 2026-12-31T17:32:20.962Z |
 | `learn-huggingface-internlm-sage-s2-1-flash` | `https://huggingface.co/internlm/Sage-S2.1-Flash` | `hf-internl` | Multi-dimensional audit evidence | 2026-12-31T17:47:58.387Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `f36a86d1` | Multi-dimensional audit evidence | 2026-12-31T17:48:08.597Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-31T18:12:34.238Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `8118e01a` | Multi-dimensional audit evidence | 2026-12-31T18:12:45.027Z |

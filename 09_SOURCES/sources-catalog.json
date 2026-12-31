@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "77532970",
+    "sourceVersion": "8118e01a",
     "license": "Apache-2.0",
-    "contentHash": "42164ba113a5d587a27b6dad412191bf9a5e8b9d5be99cd77d5ed8d08ae493e9",
-    "lastHarvestedAt": "2026-12-30T07:45:12.300Z",
+    "contentHash": "7ef62eb511663732c42be40f93c23b27bf8d418e1352db5088446238a57c8c39",
+    "lastHarvestedAt": "2026-12-31T18:12:45.027Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -12795,8 +12795,8 @@
     "sourceUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
     "sourceVersion": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
     "license": "Open-Source",
-    "contentHash": "321778d383e6f7b4d6331f33f541d09e819ef82ce5bacb510f38b2c1644dd5c9",
-    "lastHarvestedAt": "2026-12-23T11:59:26.250Z",
+    "contentHash": "8830d5f1c038eb389b6ec1abc898fd3e6f9bbeeb4ab2bbd4daa2160124a218f0",
+    "lastHarvestedAt": "2026-12-31T18:12:34.238Z",
     "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic"
   },
   "hf-sensenova-sensenova-loop-9b": {
