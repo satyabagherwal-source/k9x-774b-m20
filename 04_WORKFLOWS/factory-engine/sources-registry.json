@@ -76,12 +76,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-31T02:34:01.239Z",
-    "lastVerified": "2026-12-31T02:34:01.239Z",
+    "lastChecked": "2026-12-31T03:48:43.804Z",
+    "lastVerified": "2026-12-31T03:48:43.804Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -90,15 +90,16 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b513277f"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T03:26:34.830Z",
-    "lastVerified": "2026-12-31T03:26:34.830Z",
+    "lastChecked": "2026-12-31T03:48:47.882Z",
+    "lastVerified": "2026-12-31T03:48:47.882Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1022,9 +1023,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-29T16:09:14.304Z",
+    "lastChecked": "2026-12-31T03:48:41.164Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-29T16:09:14.304Z"
+    "lastVerified": "2026-12-31T03:48:41.164Z"
   },
   "burntsushi-ripgrep": {
     "name": "ripgrep",
@@ -1437,9 +1438,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-30T19:41:25.791Z",
+    "lastChecked": "2026-12-31T03:48:38.583Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-30T19:41:25.791Z"
+    "lastVerified": "2026-12-31T03:48:38.583Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -3525,23 +3526,23 @@
   "keybase-client": {
     "name": "client",
     "officialUrl": "https://github.com/keybase/client",
-    "lastChecked": "2026-12-27T00:05:01.409Z",
+    "lastChecked": "2026-12-31T03:48:33.953Z",
     "revisionIdentifier": "5004df86",
-    "lastVerified": "2026-12-27T00:05:01.409Z"
+    "lastVerified": "2026-12-31T03:48:33.953Z"
   },
   "koderover-zadig": {
     "name": "koderover/zadig",
     "officialUrl": "https://github.com/koderover/zadig",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T19:41:49.769Z",
-    "lastVerified": "2026-12-29T19:41:49.769Z",
+    "lastChecked": "2026-12-31T03:48:41.134Z",
+    "lastVerified": "2026-12-31T03:48:41.134Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-koderover-zadig",
-    "contentHash": "4d4ab654056d791f675b00c991b12757c3160d2aeff7d2f24b00887fe51db9dd",
+    "contentHash": "527f1afbc19d50bdd8fd7b429a5ae111b8127e91f0e310d3739d9086b549ced5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4030,9 +4031,9 @@
   "timvisee-ffsend": {
     "name": "ffsend",
     "officialUrl": "https://github.com/timvisee/ffsend",
-    "lastChecked": "2026-12-29T04:03:23.784Z",
+    "lastChecked": "2026-12-31T03:48:28.561Z",
     "revisionIdentifier": "a6d489e4",
-    "lastVerified": "2026-12-29T04:03:23.784Z"
+    "lastVerified": "2026-12-31T03:48:28.561Z"
   },
   "hf-compvis-stable-diffusion-v1-4": {
     "name": "CompVis/stable-diffusion-v1-4",
@@ -13848,6 +13849,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
     "contentHash": "d8b5277dd06859da882e51cf11a9b8947ca21cccd287990c768b5fe4e6184cf3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-microsoft-florence-2-base": {
+    "name": "microsoft/Florence-2-base",
+    "officialUrl": "https://huggingface.co/microsoft/Florence-2-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T03:48:31.522Z",
+    "lastVerified": "2026-12-31T03:48:31.522Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-microsoft-florence-2-base",
+    "contentHash": "6cd0e528f0d0957e1eafc41c9a2e159876afb9ebc16469bf7cc9f36497451d64",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-A3TO",
-    "timestamp": "2026-12-29T00:38:50.844Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "a1b59cf5c04cf538087a8e823f394cb39ccf6eb312457830fc54167524a7f066",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-A4XL",
-    "timestamp": "2026-12-29T00:38:52.281Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "287ffada66f332474768288aca863ab0732ff1258f971f5507518474deece88b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-A84W",
     "timestamp": "2026-12-29T00:38:56.432Z",
     "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -7492,6 +7462,36 @@
     "contentHash": "3456922d7b0866c0a8b17325d12f933e88b2b46cd18c4c91b5d7d22ab8c66336",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-XRJN",
+    "timestamp": "2026-12-31T03:48:32.819Z",
+    "repository": "microsoft/Florence-2-base",
+    "learningId": "learn-huggingface-microsoft-florence-2-base",
+    "contentHash": "6cd0e528f0d0957e1eafc41c9a2e159876afb9ebc16469bf7cc9f36497451d64",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-XZPQ",
+    "timestamp": "2026-12-31T03:48:43.406Z",
+    "repository": "koderover/zadig",
+    "learningId": "learn-github-koderover-zadig",
+    "contentHash": "527f1afbc19d50bdd8fd7b429a5ae111b8127e91f0e310d3739d9086b549ced5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

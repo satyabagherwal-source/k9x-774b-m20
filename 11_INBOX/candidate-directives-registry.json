@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T03:26:39.560Z",
+  "last_updated": "2026-12-31T03:48:53.274Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-MHKX",
+      "id": "CD-Y7BT",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-MHKX-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y7BT-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
@@ -208998,6 +208998,37 @@
       "source_repo": "peerdb-io-peerdb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7A552D-slow-bigquery-source-tests-in-ci-and-the.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-Y03B",
+      "directive_title": "preserve host project scopes during agent updates and filter labels by proj",
+      "source_repo": "koderover/zadig",
+      "source_commit": "97a7e106",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y03B-preserve-host-project-scopes-during-agent-updates-and-filter-labels-by-proj.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Y50G",
+      "directive_title": "vm): preserve host project scopes during agent updates and filter labels by proj",
+      "source_repo": "koderover-zadig-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y50G-vm-preserve-host-project-scopes-during-agent-updates-and-filter-labels-by-proj.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EA5A4C",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EA5A4C-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2026-12-31"
     }
   ]

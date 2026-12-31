@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T03:26:29.683Z",
-  "total_cycles_completed": 21572,
-  "total_learnings_persisted": 21572,
-  "total_rules_promoted": 18085,
+  "last_updated": "2026-12-31T03:48:43.423Z",
+  "total_cycles_completed": 21574,
+  "total_learnings_persisted": 21574,
+  "total_rules_promoted": 18086,
   "history": [
-    {
-      "timestamp": "2026-12-30T08:26:23.935Z",
-      "repository": "Qwen/Qwen3-14B",
-      "learningId": "learn-huggingface-qwen-qwen3-14b",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T08:44:31.463Z",
-      "repository": "Comfy-Org/Z-Image-Turbo",
-      "learningId": "learn-huggingface-comfy-org-z-image-turbo",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T08:44:42.381Z",
       "repository": "beautifulrem/tdl-next",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T03:48:32.837Z",
+      "repository": "microsoft/Florence-2-base",
+      "learningId": "learn-huggingface-microsoft-florence-2-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T03:48:43.423Z",
+      "repository": "koderover/zadig",
+      "learningId": "learn-github-koderover-zadig",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

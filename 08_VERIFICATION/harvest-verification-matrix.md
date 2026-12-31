@@ -23007,3 +23007,5 @@
 | `CYCLE-20261231-53WU` | `2026-12-31T03:26:15.822Z` | `mufeedvh/code2prompt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16723` | Yes (`e3e41a78...`) |
 | `CYCLE-20261231-59DF` | `2026-12-31T03:26:22.899Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16724` | Yes (`c666f38a...`) |
 | `CYCLE-20261231-5EGC` | `2026-12-31T03:26:29.484Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`3456922d...`) |
+| `CYCLE-20261231-XRJN` | `2026-12-31T03:48:32.819Z` | `microsoft/Florence-2-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md` | Yes (`6cd0e528...`) |
+| `CYCLE-20261231-XZPQ` | `2026-12-31T03:48:43.406Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16725` | Yes (`527f1afb...`) |

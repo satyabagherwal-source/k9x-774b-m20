@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T03:26:29.689Z",
+  "last_updated": "2026-12-31T03:48:43.428Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5571,14 +5571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-koderover-zadig",
-      "content_hash": "4d4ab654056d791f675b00c991b12757c3160d2aeff7d2f24b00887fe51db9dd",
-      "verified_at": "2026-12-29T19:41:52.281Z",
+      "content_hash": "527f1afbc19d50bdd8fd7b429a5ae111b8127e91f0e310d3739d9086b549ced5",
+      "verified_at": "2026-12-31T03:48:43.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T19:41:52.281Z"
+      "last_updated": "2026-12-31T03:48:43.427Z"
     },
     "trufflesecurity/trufflehog": {
       "repository": "trufflesecurity/trufflehog",
@@ -18141,14 +18141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-florence-2-base",
-      "content_hash": "0734af5f4aef5ca99e4b865e94b553f503182db5cf72b8fc7885ef2bd499cafd",
-      "verified_at": "2026-12-22T23:09:04.860Z",
+      "content_hash": "6cd0e528f0d0957e1eafc41c9a2e159876afb9ebc16469bf7cc9f36497451d64",
+      "verified_at": "2026-12-31T03:48:32.840Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T23:09:04.860Z"
+      "last_updated": "2026-12-31T03:48:32.840Z"
     },
     "webAI-Official/TwIL-8B": {
       "repository": "webAI-Official/TwIL-8B",

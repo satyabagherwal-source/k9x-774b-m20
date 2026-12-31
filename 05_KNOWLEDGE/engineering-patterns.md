@@ -1338577,3 +1338577,87 @@ concurrency:
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `7ee12442` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16725. preserve host project scopes during agent updates and filter labels by proj (Harvested from koderover/zadig)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "preserve host project scopes during agent updates and filter labels by proj",
+  "source": "koderover/zadig",
+  "source_url": "https://github.com/koderover/zadig",
+  "source_version": "97a7e106",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-31T03:48:42.232Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-koderover-zadig",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [koderover/zadig](https://github.com/koderover/zadig) (Revision: `97a7e106`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/cli/upgradeassistant/cmd/migrate/510.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `97a7e106`: vm): preserve host project scopes during agent updates and filter labels by project. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cli/upgradeassistant/cmd/migrate/510.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	err = migrateHostProjects510(migrationInfo)
+func migrateHostProjects510(migrationInfo *internalmodels.Migration) error {
+	// A rollback can introduce more unscoped hosts, so the marker records completion only.
+	if err := backfillHostProjects510(); err != nil {
+		return err
+	}
+	return internalmongodb.NewMigrationColl().UpdateMigrationStatus(migrationInfo.ID, map[string]interface{}{
+		getMigrationFieldBsonTag(migrationInfo, &migrationInfo.Migration510HostProjects): true,
+	})
+}
+
+// backfillHostProjects510 fills the project scope of legacy system hosts with the projects
+func backfillHostProjects510() error {
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	err = migrateHostProjects510()
+// migrateHostProjects510 fills the project scope of legacy system hosts with the projects
+func migrateHostProjects510() error {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `97a7e106` are properly handled with clean fallback behavior.

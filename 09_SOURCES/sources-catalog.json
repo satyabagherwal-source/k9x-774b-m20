@@ -3633,10 +3633,10 @@
     "repository": "koderover/zadig",
     "platform": "github",
     "sourceUrl": "https://github.com/koderover/zadig",
-    "sourceVersion": "18842098",
+    "sourceVersion": "97a7e106",
     "license": "NOASSERTION",
-    "contentHash": "4d4ab654056d791f675b00c991b12757c3160d2aeff7d2f24b00887fe51db9dd",
-    "lastHarvestedAt": "2026-12-29T19:41:52.266Z",
+    "contentHash": "527f1afbc19d50bdd8fd7b429a5ae111b8127e91f0e310d3739d9086b549ced5",
+    "lastHarvestedAt": "2026-12-31T03:48:43.415Z",
     "learningId": "learn-github-koderover-zadig"
   },
   "trufflesecurity-trufflehog": {
@@ -12055,8 +12055,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Florence-2-base",
     "sourceVersion": "hf-microsoft-florence-2-base",
     "license": "Open-Source",
-    "contentHash": "0734af5f4aef5ca99e4b865e94b553f503182db5cf72b8fc7885ef2bd499cafd",
-    "lastHarvestedAt": "2026-12-22T23:09:04.852Z",
+    "contentHash": "6cd0e528f0d0957e1eafc41c9a2e159876afb9ebc16469bf7cc9f36497451d64",
+    "lastHarvestedAt": "2026-12-31T03:48:32.828Z",
     "learningId": "learn-huggingface-microsoft-florence-2-base"
   },
   "hf-webai-official-twil-8b": {

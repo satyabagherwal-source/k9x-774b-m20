@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T19:42:08.058Z",
+  "timestamp": "2026-12-31T03:48:50.038Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-koderover-zadig-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [koderover-zadig-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T19:42:08.058Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T03:48:50.038Z`  
 > **Learning ID**: `LEARN-EVO-koderover-zadig-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from koderover-zadig-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source**: github ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
-> **Source Version**: `18842098`  
+> **Source Version**: `97a7e106`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T19:41:49.776Z  
+> **Timestamp**: 2026-12-31T03:48:41.139Z  
 > **Learning ID**: `learn-github-koderover-zadig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T19:41:49.769Z  
+> **Harvest Timestamp**: 2026-12-31T03:48:41.134Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zadig: An AI-powered, cloud-native, distributed DevOps platform designed for developers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3309 stars
+- **Stars / Engagement**: 3310 stars
 
 ---
 
@@ -1230,249 +1230,272 @@ func isSubdirectory(rootDir, subDir string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18842098` (2026-12-29)
-**Commit Message**: fix(workflow): optimize MongoDB indexes and dequeue completed skipped workflows (#5177)
+### Incident Patch 1: `97a7e106` (2026-12-30)
+**Commit Message**: fix(vm): preserve host project scopes during agent updates and filter labels by project (#5171)
 
-* fix(workflow): optimize MongoDB indexes and queue cleanup
+Record successful host scope migration without skipping legacy hosts added after a rollback.
 
-Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
 
-* fix(workflow): drop redundant task indexes after index creation
-
-Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
-
-**File**: `pkg/microservice/aslan/core/common/repository/mongodb/job_info.go` (modified, +8/-0)
+**File**: `pkg/cli/upgradeassistant/cmd/migrate/510.go` (modified, +13/-3)
 ```diff
-@@ -52,6 +52,14 @@ func (c *JobInfoColl) EnsureIndex(ctx context.Context) error {
- 			},
- 			Options: options.Index().SetUnique(false),
- 		},
-+		{
-+			Keys: bson.D{
-+				bson.E{Key: "workflow_name", Value: 1},
-+				bson.E{Key: "type", Value: 1},
-+				bson.E{Key: "task_id", Value: -1},
-+			},
-+			Options: options.Index().SetUnique(false),
-+		},
+@@ -64,7 +64,7 @@ func V500ToV510() error {
+ 		return err
  	}
  
- 	_, err := c.Indexes().CreateMany(ctx, mod, mongotool.CreateIndexOptions(ctx))
-```
-
-**File**: `pkg/microservice/aslan/core/common/repository/mongodb/vm/vm_job.go` (modified, +8/-0)
-```diff
-@@ -63,6 +63,14 @@ func (c *VMJobColl) EnsureIndex(ctx context.Context) error {
- 			},
- 			Options: options.Index().SetUnique(false),
- 		},
-+		{
-+			Keys: bson.D{
-+				bson.E{Key: "workflow_name", Value: 1},
-+				bson.E{Key: "task_id", Value: 1},
-+				bson.E{Key: "job_name", Value: 1},
-+			},
-+			Options: options.Index().SetUnique(false),
-+		},
+-	err = migrateHostProjects510()
++	err = migrateHostProjects510(migrationInfo)
+ 	if err != nil {
+ 		return err
  	}
+@@ -441,10 +441,20 @@ func migrateClusterWorkflowProjects510() error {
  
- 	_, err := c.Indexes().CreateMany(ctx, indexes, mongotool.CreateIndexOptions(ctx))
-```
-
-**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_queue.go` (modified, +10/-7)
-```diff
-@@ -50,16 +50,19 @@ func (c *WorkflowQueueColl) GetCollectionName() string {
- }
+ const hostProjectsBatchSize510 = 500
  
- func (c *WorkflowQueueColl) EnsureIndex(ctx context.Context) error {
--	mod := mongo.IndexModel{
--		Keys: bson.D{
--			bson.E{Key: "task_id", Value: 1},
--			bson.E{Key: "workflow_name", Value: 1},
--			bson.E{Key: "create_time", Value: 1},
-+	mod := []mongo.IndexModel{
-+		{
-+			Keys: bson.D{
-+				bson.E{Key: "task_id", Value: 1},
-+				bson.E{Key: "workflow_name", Value: 1},
-+				bson.E{Key: "create_time", Value: 1},
-+			},
-+			Options: options.Index().SetUnique(true),
- 		},
--		Options: options.Index().SetUnique(true),
-+		{Keys: bson.M{"create_time": 1}},
- 	}
- 
--	_, err := c.Indexes().CreateOne(ctx, mod, mongotool.CreateIndexOptions(ctx))
-+	_, err := c.Indexes().CreateMany(ctx, mod, mongotool.CreateIndexOptions(ctx))
- 
- 	return err
- }
-```
-
-**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_task_v4.go` (modified, +19/-2)
-```diff
-@@ -29,6 +29,7 @@ import (
- 
- 	"github.com/koderover/zadig/v2/pkg/microservice/aslan/config"
- 	"github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/repository/models"
-+	"github.com/koderover/zadig/v2/pkg/tool/log"
- 	mongotool "github.com/koderover/zadig/v2/pkg/tool/mongo"
- )
- 
-@@ -97,6 +98,7 @@ func (c *WorkflowTaskv4Coll) EnsureIndex(ctx context.Context) error {
- 				bson.E{Key: "is_archived", Value: 1},
- 				bson.E{Key: "is_deleted", Value: 1},
- 				bson.E{Key: "create_time", Value: 1},
-+				bson.E{Key: "project_name", Value: 1},
- 			},
- 			Options: options.Index().SetUnique(false),
- 		},
-@@ -112,9 +114,24 @@ func (c *WorkflowTaskv4Coll) EnsureIndex(ctx context.Context) error {
- 		},
- 	}
- 
--	_, err := c.Indexes().CreateMany(ctx, mod, mongotool.CreateIndexOptions(ctx))
-+	if _, err := c.Indexes().CreateMany(ctx, mod, mongotool.CreateIndexOptions(ctx)); err != nil {
+-// migrateHostProjects510 fills the project scope of legacy system hosts with the projects
++func migrateHostProjects510(migrationInfo *internalmodels.Migration) error {
++	// A rollback can introduce more unscoped hosts, so the marker records completion only.
++	if err := backfillHostProjects510(); err != nil {
 +		return err
 +	}
- 
--	return err
-+	for _, name := range []string{
-+		"workflow_name_1_is_archived_1_is_deleted_1",
-+		"workflow_name_1_is_archived_1_is_deleted_1_create_time_1",
-+	} {
-+		if _, err := c.Indexes().DropOne(ctx, name); err != nil && !isIndexNotFound(err) {
-+			log.Warnf("failed to drop workflow_task index %s: %v", name, err)
-+		}
-+	}
-+	return nil
++	return internalmongodb.NewMigrationColl().UpdateMigrationStatus(migrationInfo.ID, map[string]interface{}{
++		getMigrationFieldBsonTag(migrationInfo, &migrationInfo.Migration510HostProjects): true,
++	})
 +}
 +
-+func isIndexNotFound(err error) bool {
-+	var cmdErr mongo.CommandError
-+	return errors.As(err, &cmdErr) && cmdErr.Code == 27
- }
- 
- func (c *WorkflowTaskv4Coll) Create(obj *models.WorkflowTask) (string, error) {
++// backfillHostProjects510 fills the project scope of legacy system hosts with the projects
+ // that reference them by host ID or label. Hosts no project references keep the pre-5.1.0
+ // behavior and are stored as available to all projects.
+-func migrateHostProjects510() error {
++func backfillHostProjects510() error {
+ 	ctx := context.Background()
+ 	hostColl := commonrepo.NewPrivateKeyColl().Collection
+ 	hostFilter := bson.M{
 ```
 
-**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_task_v4_test.go` (added, +17/-0)
+**File**: `pkg/cli/upgradeassistant/internal/repository/models/migration.go` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,17 @@
-+package mongodb
-+
-+import (
-+	"context"
-+	"testing"
-+
-+	"go.mongodb.org/mongo-driver/mongo"
-+)
-+
-+func TestIsIndexNotFound(t *testing.T) {
-+	if !isIndexNotFound(mongo.CommandError{Code: 27}) {
-+		t.Fatal("missing index should be ignored")
-+	}
-+	if isIndexNotFound(mongo.CommandError{Code: 13}) || isIndexNotFound(context.DeadlineExceeded) {
-+		t.Fatal("permission errors and timeouts must be logged")
-+	}
-+}
-```
-
-**File**: `pkg/microservice/aslan/core/common/service/workflowcontroller/queue_test.go` (modified, +15/-0)
-```diff
-@@ -45,3 +45,18 @@ func TestDispatchSlotsWithDynamicConcurrency(t *testing.T) {
- 		t.Fatalf("dispatchSlots(50, %d) = %d; want %d", globalUsed, got, workflowTaskSenderBatchSize)
- 	}
- }
-+
-+func TestShouldDequeueSkippedWorkflow(t *testing.T) {
-+	task := &commonmodels.WorkflowTask{Status: config.StatusSkipped}
-+	if shouldDequeueWorkflow(task) {
-+		t.Fatal("skipped workflow must remain queued until the final update")
-+	}
-+	task.EndTime = 1
-+	if !shouldDequeueWorkflow(task) {
-+		t.Fatal("completed skipped workflow must leave the queue")
-+	}
-+	task.Status = config.StatusRunning
-+	if shouldDequeueWorkflow(task) {
-+		t.Fatal("running workflow must remain queued")
-+	}
-+}
-```
-
-**File**: `pkg/microservice/aslan/core/common/service/workflowcontroller/workflow.go` (modified, +23/-5)
-```diff
-@@ -559,6 +559,16 @@ func updateworkflowStatus(workflow *commonmodels.WorkflowTask) {
- 	workflow.Status = workflowStatus
+@@ -53,6 +53,7 @@ type Migration struct {
+ 	Migration510LarkPreferredUsernameClaim      bool               `bson:"migration_510_lark_preferred_username_claim"`
+ 	Migration510DockerBuildProxy                bool               `bson:"migration_510_docker_build_proxy"`
+ 	Migration510WorkflowJobPolicies             bool               `bson:"migration_510_workflow_job_policies"`
++	Migration510HostProjects                    bool               `bson:"migration_510_host_projects"`
+ 	Error                                       string             `bson:"error"`
  }
  
-+func shouldDequeueWorkflow(task *commonmodels.WorkflowTask) bool {
-+	switch task.Status {
-+	case config.StatusPassed, config.StatusFailed, config.StatusTimeout, config.StatusCancelled, config.StatusReject, config.StatusPause:
-+		return true
-+	case config.StatusSkipped:
-+		return task.EndTime > 0
-+	}
-+	return false
+```
+
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/private_key.go` (modified, +6/-0)
+```diff
+@@ -188,6 +188,12 @@ func (c *PrivateKeyColl) Update(id string, args *models.PrivateKey) error {
+ 	return err
+ }
+ 
++// Agent updates must leave project scopes untouched, including missing and explicitly empty scopes.
++func (c *PrivateKeyColl) UpdateAgentFields(id primitive.ObjectID, fields bson.M) error {
++	_, err := c.UpdateOne(context.TODO(), bson.M{"_id": id}, bson.M{"$set": fields})
++	return err
 +}
 +
- func (c *workflowCtl) updateWorkflowTask() {
- 	taskInColl, err := commonrepo.NewworkflowTaskv4Coll().Find(c.workflowTask.WorkflowName, c.workflowTask.TaskID)
+ func (c *PrivateKeyColl) Delete(id string) error {
+ 	oid, err := primitive.ObjectIDFromHex(id)
  	if err != nil {
-@@ -600,7 +610,11 @@ func (c *workflowCtl) updateWorkflowTask() {
- 	}
- 	c.workflowTaskMutex.Unlock()
+```
+
+**File**: `pkg/microservice/aslan/core/vm/service/vm.go` (modified, +43/-35)
+```diff
+@@ -24,6 +24,7 @@ import (
+ 	"time"
  
--	if c.workflowTask.Status == config.StatusPassed || c.workflowTask.Status == config.StatusFailed || c.workflowTask.Status == config.StatusTimeout || c.workflowTask.Status == config.StatusCancelled || c.workflowTask.Status == config.StatusReject || c.workflowTask.Status == config.StatusPause {
-+	if shouldDequeueWorkflow(c.workflowTask) {
-+		if c.workflowTask.Status == config.StatusSkipped {
-+			c.removeFromQueue()
-+			return
+ 	"github.com/gin-gonic/gin"
++	"go.mongodb.org/mongo-driver/bson"
+ 	"go.mongodb.org/mongo-driver/bson/primitive"
+ 	"go.mongodb.org/mongo-driver/mongo"
+ 	"go.uber.org/zap"
+@@ -56,11 +57,11 @@ func GetAgentAccessCmd(vmID string, logger *zap.SugaredLogger) (*AgentAccessCmds
+ 	}
+ 	if vm.Agent.Token == "" {
+ 		vm.Agent.Token = GenerateAgentToken()
+-	}
+-	err = commonrepo.NewPrivateKeyColl().Update(vm.ID.Hex(), vm)
+-	if err != nil {
+-		logger.Errorf("failed to update vm %s, error: %s", vmID, err)
+-		return nil, fmt.Errorf("failed to update vm %s, error: %s", vmID, err)
++		err = commonrepo.NewPrivateKeyColl().UpdateAgentFields(vm.ID, bson.M{"agent.token": vm.Agent.Token})
++		if err != nil {
++			logger.Errorf("failed to update vm %s, error: %s", vmID, err)
++			return nil, fmt.Errorf("failed to update vm %s, error: %s", vmID, err)
 +		}
- 		c.logger.Infof("%s:%d:%v task done", c.workflowTask.WorkflowName, c.workflowTask.TaskID, c.workflowTask.Status)
- 		if shouldSendStatusNotification {
- 			if err := instantmessage.NewWeChatClient().SendWorkflowTaskNotifications(c.workflowTask); err != nil {
-@@ -616,10 +630,7 @@ func (c *workflowCtl) updateWorkflowTask() {
- 			updateJiraFieldsForWorkflowTask(c.workflowTask, c.logger)
- 			addJiraCommentForWorkflowTask(c.workflowTask, c.logger)
- 		}
--		q := ConvertTaskToQueue(c.workflowTask)
--		if err := Remove(q); err != nil {
--			c.logger.Errorf("remove queue task: %s:%d error: %v", c.workflowTask.WorkflowName, c.workflowTask.TaskID, err)
--		}
-+		c.removeFromQueue()
- 		// Updating the comment in the git repository, this will not cause the function to return error if this function call fails
- 		if err := scmnotify.NewService().UpdateWebhookCommentForWorkflowV4(c.workflowTask, c.logger); err != nil {
- 			log.Warnf("Failed to update comment for custom workflow %s, taskID: %d the error is: %s", c.workflowTask.WorkflowName, c.workflowTask.TaskID, err)
-@@ -633,6 +644,13 @@ func (c *workflowCtl) updateWorkflowTask() {
  	}
- }
  
-+func (c *workflowCtl) removeFromQueue() {
-+	q := ConvertTaskToQueue(c.workflowTask)
-+	if err := Remove(q); err != nil {
-+		c.logger.Errorf("remove queue task: %s:%d error: %v", c.workflowTask.WorkflowName, c.workflowTask.TaskID, err)
-+	}
-+}
-+
- func (c *workflowCtl) CleanShareStorage() {
- 	for clusterID := range c.workflowTask.ClusterIDMap {
- 		cleanJobName := fmt.Sprintf("clean-%s", rand.String(8))
+ 	return GenerateAgentAccessCmds(vm)
+@@ -77,10 +78,9 @@ func OfflineVM(idString, user string, logger *zap.SugaredLogger) error {
+ 		return e.ErrOfflineZadigVM.AddErr(fmt.Errorf("vm %s not exists", idString))
+ 	}
+ 
+-	vm.Status = setting.VMOffline
+-	vm.UpdateBy = user
+-	vm.UpdateTime = time.Now().Unix()
+-	err = commonrepo.NewPrivateKeyColl().Update(idString, vm)
++	err = commonrepo.NewPrivateKeyColl().UpdateAgentFields(vm.ID, bson.M{
++		"status": setting.VMOffline, "update_by": user, "update_time": time.Now().Unix(),
++	})
+ 	if err != nil {
+ 		logger.Errorf("failed to offline vm %s, error: %s", idString, err)
+ 		return e.ErrOfflineZadigVM.AddErr(fmt.Errorf("failed to offline vm %s, error: %s", idString, err))
+@@ -104,10 +104,9 @@ func RecoveryVM(idString, user string, logger *zap.SugaredLogger) (*RecoveryAgen
+ 		return nil, e.ErrRecoveryZadigVM.AddErr(fmt.Errorf("vm %s not exists", idString))
+ 	}
+ 
+-	vm.Status = setting.VMAbnormal
+-	vm.UpdateBy = user
+-	vm.UpdateTime = time.Now().Unix()
+-	err = commonrepo.NewPrivateKeyColl().Update(idString, vm)
++	err = commonrepo.NewPrivateKeyColl().UpdateAgentFields(vm.ID, bson.M{
++		"status": setting.VMAbnormal, "update_by": user, "update_time": time.Now().Unix(),
++	})
+ 	if err != nil {
+ 		logger.Errorf("failed to recovery vm %s, error: %s", idString, err)
+ 		return nil, e.ErrRecoveryZadigVM.AddErr(fmt.Errorf("failed to recovery vm %s, error: %s", idString, err))
+@@ -311,10 +310,9 @@ func generateAgentUpgradeCmd(vm *commonmodels.PrivateKey, logger *zap.SugaredLog
+ 		}
+ 	}
+ 
+-	if vm.Agent != nil {
+-		vm.Agent.AgentVersion = version
+-	}
+-	err = commonrepo.NewPrivateKeyColl().Update(vm.ID.Hex(), vm)
++	err = commonrepo.NewPrivateKeyColl().UpdateAgentFields(vm.ID, bson.M{
++		"agent.agent_version": version, "update_by": vm.UpdateBy, "update_time": vm.UpdateTime,
++	})
+ 	if err != nil {
+ 		logger.Errorf("failed to upgrade vm agent %s, error: %s", vm.ID.Hex(), err)
+ 		return nil, e.ErrUpgradeZadigVMAgent.AddErr(fmt.Errorf("failed to upgrade vm agent %s, error: %s", vm.ID.Hex(), err))
+@@ -362,7 +360,10 @@ func ListVMLabels(projectKey string, logger *zap.SugaredLogger) ([]string, error
+ 
+ 	labelSet := sets.NewString()
+ 	for _, vm := range vms {
+-		if vm.ProjectName != "" && vm.ProjectName != projectKey {
++		if projectKey == "" && vm.ProjectName != "" {
++			continue
++		}
++		if projectKey != "" && !vm.IsAvailableToProject(projectKey) {
+ 			continue
+ 		}
+ 
+@@ -390,9 +391,9 @@ func RegisterAgent(args *RegisterAgentRequest, logger *zap.SugaredLogger) (*Regi
+ 		return nil, err
+ 	}
+ 
+-	vm.Status = setting.VMRegistered
++	fields := bson.M{"status": setting.VMRegistered}
+ 	if args.Parameters != nil {
+-		vm.VMInfo = &commonmodels.VMInfo{
++		fields["vm_info"] = &commonmodels.VMInfo{
+ 			Platform:      args.Parameters.OS,
+ 			Architecture:  args.Parameters.Arch,
+ 			MemeryTotal:   args.Parameters.MemTotal,
+@@ -404,7 +405,7 @@ func RegisterAgent(args *RegisterAgentRequest, logger *zap.SugaredLogger) (*Regi
+ 		}
+ 
+ 		if vm.IP == "" && args.Parameters.IP != "" {
+-			vm.IP = args.Parameters.IP
++			fields["ip"] = args.Parameters.IP
+ 		}
+ 
+ 		if vm.Agent == nil {
+@@ -413,8 +414,11 @@ func RegisterAgent(args *RegisterAgentRequest, logger *zap.SugaredLogger) (*Regi
+ 		}
+ 		vm.Agent.AgentVersion = args.Parameters.AgentVersion
+ 		updateAgentVersionStatus(vm.Agent, logger)
++		fields["agent.agent_version"] = vm.Agent.AgentVersion
++		fields["agent.zadig_version"] = vm.Agent.ZadigVersion
++		fields["agent.need_update"] = vm.Agent.NeedUpdate
+ 	}
+-	err = commonrepo.NewPrivateKeyColl().Update(vm.ID.Hex(), vm)
++	err = commonrepo.NewPrivateKeyColl().UpdateAgentFields(vm.ID, fields)
+ 	if err != nil {
+ 		logger.Errorf("failed to update vm %s, error: %s", args.Token, err)
+ 		return nil, err
+@@ -480,28 +484,32 @@ func Heartbeat(args *HeartbeatRequest, logger *zap.SugaredLogger) (*HeartbeatRes
+ 		return resp, nil
+ 	}
+ 
+-	vm.Status = setting.VMNormal
+-	if args.Parameters != nil && vm.VMInfo != nil {
+-		vm.VMInfo.MemeryTotal = args.Parameters.MemTotal
+-		vm.VMInfo.UsedMemery = args.Parameters.UsedMem
+-		vm.VMInfo.DiskSpace = args.Parameters.DiskSpace
+-		vm.VMI
+```
+
+---
+
+### Incident Patch 2: `356a372b` (2026-12-30)
+**Commit Message**: fix(workflow): preserve newlines and indentation in job output variables (#5170)
+
+**File**: `pkg/cli/zadig-agent/internal/agent/job/job_executor.go` (modified, +1/-1)
+```diff
+@@ -427,7 +427,7 @@ func (e *JobExecutor) getJobOutputVars() ([]*job.JobOutput, error) {
+ 			return outputs, err
+ 		}
+ 
+-		value := strings.TrimSpace(string(fileContents))
++		value := strings.Trim(string(fileContents), "\r\n")
+ 		outputs = append(outputs, &job.JobOutput{Name: outputName, Value: value})
+ 	}
+ 	return outputs, nil
+```
+
+**File**: `pkg/cli/zadig-agent/internal/agent/step/script/step_batch_file.go` (modified, +1/-1)
+```diff
+@@ -148,7 +148,7 @@ func generateBatchFile(spec *StepBatchFileSpec, dirs *types.AgentWorkDirs, jobOu
+ func outputBatchFile(outputsDir string, outputs []string) []string {
+ 	resp := []string{"@echo off"}
+ 	for _, output := range outputs {
+-		resp = append(resp, fmt.Sprintf("echo %%%s%% > %s", output, filepath.Join(outputsDir, output)))
++		resp = append(resp, fmt.Sprintf("> \"%s\" echo(%%%s%%", filepath.Join(outputsDir, output), output))
+ 	}
+ 	resp = append(resp, "@echo on")
+ 	return resp
+```
+
+**File**: `pkg/cli/zadig-agent/internal/agent/step/script/step_shell.go` (modified, +2/-2)
+```diff
+@@ -169,9 +169,9 @@ func outputScript(outputsDir string, outputs []string) []string {
+ 
+ 		if runtime.GOOS == "windows" {
+ 			scriptPath := filepath.FromSlash(filepath.ToSlash(filepath.Join(outputsDir, output)))
+-			resp = append(resp, fmt.Sprintf("echo $%s > %s", output, scriptPath))
++			resp = append(resp, fmt.Sprintf("printf '%%s' \"$%s\" > '%s'", output, scriptPath))
+ 		} else {
+-			resp = append(resp, fmt.Sprintf("echo $%s > %s", output, filepath.Join(outputsDir, output)))
++			resp = append(resp, fmt.Sprintf("printf '%%s' \"$%s\" > %s", output, filepath.Join(outputsDir, output)))
+ 		}
+ 	}
+ 	return resp
+```
+
+**File**: `pkg/microservice/aslan/core/workflow/service/workflow/controller/job/utils.go` (modified, +1/-1)
+```diff
+@@ -515,7 +515,7 @@ func outputScript(outputs []*commonmodels.Output, infrastructure string) []strin
+ 	if infrastructure == "" || infrastructure == setting.JobK8sInfrastructure {
+ 		resp = []string{"set +ex"}
+ 		for _, output := range outputs {
+-			resp = append(resp, fmt.Sprintf("echo $%s > %s", output.Name, path.Join(job.JobOutputDir, output.Name)))
++			resp = append(resp, fmt.Sprintf("printf '%%s' \"$%s\" > %s", output.Name, path.Join(job.JobOutputDir, output.Name)))
+ 		}
+ 	}
+ 	return resp
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5177** (2026-12-29): fix(workflow): optimize MongoDB indexes and dequeue completed skipped workflows (@PetrusZ)
+- **PR #5171** (2026-12-30): fix(vm): preserve host project scopes during agent updates and filter labels by project (@huanghongbo-hhb)
+- **PR #5170** (2026-12-30): fix(workflow): preserve newlines and indentation in job output variables (@Cynthia-0203)
+- **PR #5169** (2026-12-30): feat(apollo): support creating app when creating namespace (@Cynthia-0203)
 - **PR #5166** (2026-12-25): fix(helm): resolve recorded images with chart defaults (@huanghongbo-hhb)
 - **PR #5163** (2026-12-23): fix: archive Helm charts when reparsing image rules (@huanghongbo-hhb)
-- **PR #5161** (2026-12-23): fix(kube): preserve resources across API version changes (@PetrusZ)
-- **PR #5160** (2026-12-23): feat(registry): support anonymous image pulls (@Cynthia-0203)
-- **PR #5157** (2026-12-23): perf: batch scanning task statistics for scan lists (@PetrusZ)
 
 ---
 
@@ -1492,38 +1515,45 @@ Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. workflow): optimize MongoDB indexes and dequeue completed skipped workflows
+## X. vm): preserve host project scopes during agent updates and filter labels by proj
 
 **RULE**:
-When implementing operations in `pkg/microservice/aslan/core/common/repository/mongodb/job_info.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/cli/upgradeassistant/cmd/migrate/510.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18842098`: workflow): optimize MongoDB indexes and dequeue completed skipped workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `97a7e106`: vm): preserve host project scopes during agent updates and filter labels by project. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/common/repository/mongodb/job_info.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cli/upgradeassistant/cmd/migrate/510.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		{
-			Keys: bson.D{
-				bson.E{Key: "workflow_name", Value: 1},
-				bson.E{Key: "type", Value: 1},
-				bson.E{Key: "task_id", Value: -1},
-			},
-			Options: options.Index().SetUnique(false),
-		},
+	err = migrateHostProjects510(migrationInfo)
+func migrateHostProjects510(migrationInfo *internalmodels.Migration) error {
+	// A rollback can introduce more unscoped hosts, so the marker records completion only.
+	if err := backfillHostProjects510(); err != nil {
+		return err
+	}
+	return internalmongodb.NewMigrationColl().UpdateMigrationStatus(migrationInfo.ID, map[string]interface{}{
+		getMigrationFieldBsonTag(migrationInfo, &migrationInfo.Migration510HostProjects): true,
+	})
+}
+
+// backfillHostProjects510 fills the project scope of legacy system hosts with the projects
+func backfillHostProjects510() error {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	err = migrateHostProjects510()
+// migrateHostProjects510 fills the project scope of legacy system hosts with the projects
+func migrateHostProjects510() error {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18842098` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `97a7e106` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

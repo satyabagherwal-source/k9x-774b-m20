@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T03:26:41.066Z",
+  "last_updated": "2026-12-31T03:48:55.176Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T01:53:26.390Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-31T01:19:46.847Z",
+      "processed_at": "2026-12-31T03:48:51.748Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -783,7 +783,7 @@
       "staged_for_review": 1
     },
     "koderover-zadig-learnings.md": {
-      "processed_at": "2026-12-29T19:42:07.064Z",
+      "processed_at": "2026-12-31T03:48:49.248Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3078,7 +3078,7 @@
       "staged_for_review": 1
     },
     "hf-microsoft-florence-2-base-learnings.md": {
-      "processed_at": "2026-12-22T23:09:28.806Z",
+      "processed_at": "2026-12-31T03:48:48.158Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5528,7 +5528,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14976,
+  "total_dossiers_evaluated": 14979,
   "total_canonical_promoted": 1299,
-  "total_staged_for_review": 11110
+  "total_staged_for_review": 11112
 }
