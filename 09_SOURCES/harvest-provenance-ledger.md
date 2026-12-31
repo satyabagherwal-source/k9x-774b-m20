@@ -23172,3 +23172,5 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `c439c1d1` | Multi-dimensional audit evidence | 2026-12-31T16:26:16.144Z |
 | `learn-github-llphant-llphant` | `https://github.com/LLPhant/LLPhant` | `dabc75ca` | Multi-dimensional audit evidence | 2026-12-31T16:26:20.571Z |
 | `learn-dom-d-e00dff79` | `project://aleo-labs-protocol-snarkos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | 2026-12-31T16:27:05.693Z |
+| `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-31T16:43:23.101Z |
+| `learn-github-komi-store-komi-store` | `https://github.com/komi-store/komi-store` | `4f690640` | Multi-dimensional audit evidence | 2026-12-31T16:43:31.908Z |

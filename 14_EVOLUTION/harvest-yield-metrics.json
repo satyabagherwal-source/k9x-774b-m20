@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T16:26:20.579Z",
-  "total_cycles_completed": 21688,
-  "total_learnings_persisted": 21688,
-  "total_rules_promoted": 18183,
+  "last_updated": "2026-12-31T16:43:31.916Z",
+  "total_cycles_completed": 21690,
+  "total_learnings_persisted": 21690,
+  "total_rules_promoted": 18184,
   "history": [
-    {
-      "timestamp": "2026-12-30T20:15:07.157Z",
-      "repository": "infinitered/reactotron",
-      "learningId": "learn-github-infinitered-reactotron",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T20:15:16.521Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T20:15:18.082Z",
       "repository": "dathere/qsv",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-31T16:26:20.579Z",
       "repository": "LLPhant/LLPhant",
       "learningId": "learn-github-llphant-llphant",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T16:43:23.108Z",
+      "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
+      "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T16:43:31.916Z",
+      "repository": "komi-store/komi-store",
+      "learningId": "learn-github-komi-store-komi-store",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

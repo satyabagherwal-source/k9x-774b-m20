@@ -6353,10 +6353,10 @@
     "repository": "komi-store/komi-store",
     "platform": "github",
     "sourceUrl": "https://github.com/komi-store/komi-store",
-    "sourceVersion": "cadc0bf2",
+    "sourceVersion": "4f690640",
     "license": "Apache-2.0",
-    "contentHash": "91652ac144cf8c9d772a7bf108c18cb3e1fcc9e804f138661acd423a3e779a64",
-    "lastHarvestedAt": "2026-12-27T12:13:08.533Z",
+    "contentHash": "b686cf48448d574b22acf026c4a713ac2bd72dcfb3475015df4c52443df7af31",
+    "lastHarvestedAt": "2026-12-31T16:43:31.908Z",
     "learningId": "learn-github-komi-store-komi-store"
   },
   "opentofu-opentofu": {
@@ -12745,8 +12745,8 @@
     "sourceUrl": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
     "sourceVersion": "hf-meituan-longcat-longcat-video-avatar-1.6",
     "license": "Open-Source",
-    "contentHash": "6996d7265ff4a13854e4e2367dbad8730d8295abf0eebcb495fae7a4813230b3",
-    "lastHarvestedAt": "2026-12-23T10:15:18.495Z",
+    "contentHash": "69bff271c61daaa571cb9e905949f5a5f355d5294b039a84156cf7a6ed304fe4",
+    "lastHarvestedAt": "2026-12-31T16:43:23.101Z",
     "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6"
   },
   "hf-nex-agi-nex-n2.6": {

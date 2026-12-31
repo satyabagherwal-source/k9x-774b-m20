@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T16:27:06.958Z",
+  "last_updated": "2026-12-31T16:43:41.286Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43427,
+  "total_items": 43432,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ddd5c8d69080839d804600c69f76a44102fe1154c0ce81c048895fde4b145aa",
+      "content_hash": "158b4474a522a4981b2286c17b49f9646e7527bfc931d3d468b79d53548fdd07",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T14:55:06.292Z"
+      "persisted_at": "2026-12-31T16:43:40.989Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2dd8f2e255119189f600d9085518cc5f42788b855b05c03ea35ed9a56e040734",
+      "content_hash": "9fac78473367ad51c613aff5f12097922949645d575975550dc40cd1770c7eca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T14:55:06.661Z"
+      "persisted_at": "2026-12-31T16:43:41.286Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -277910,9 +277910,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae46d3212efd9ca0d00a2c7d393a47a53b02c0c2131c79a4eac48c003d720028",
+      "content_hash": "383ee66f6b5c51bda5b07ebe990847626a31e609cf7422e7997017c9512b8e28",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T14:55:05.875Z"
+      "persisted_at": "2026-12-31T16:43:40.643Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -300839,7 +300839,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
       "source_version": "hf-meituan-longcat-longcat-video-avatar-1.6",
-      "content_hash": "6996d7265ff4a13854e4e2367dbad8730d8295abf0eebcb495fae7a4813230b3",
+      "content_hash": "69bff271c61daaa571cb9e905949f5a5f355d5294b039a84156cf7a6ed304fe4",
       "dossier_path": "07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md",
       "promoted_rules": [],
@@ -300848,7 +300848,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T10:15:18.000Z",
+      "verified_at": "2026-12-31T16:43:22.593Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300865,9 +300865,9 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-Video-Avatar-1.6 Core Invariants",
       "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
       "source_version": "hf-meituan-longcat-longcat-video-avatar-1.6",
-      "content_hash": "5f97a5f3ee6fc64f4f578b8f52baf8149238bfb0352d21b3c1ef375fdf2286d7",
+      "content_hash": "9d9596d3027bc46ba637ebfdd6c50d2b40f1404fe28d5eeecbf764a9d8222a38",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T10:15:18.888Z"
+      "persisted_at": "2026-12-31T16:43:23.502Z"
     },
     "learn-huggingface-nex-agi-nex-n2-6": {
       "learning_id": "learn-huggingface-nex-agi-nex-n2-6",
@@ -301010,9 +301010,9 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-video-avatar-1.6-learnings Core Invariants",
       "repository": "hf-meituan-longcat-longcat-video-avatar-1.6-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc5931338a0063d60e83b7623afdc8a0bf747d4ef8f520f4b6758fd5839ccc63",
+      "content_hash": "f73a6df154969835549d6213d180e4141d10fd7f44e033dd516b46f0d059d175",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T10:15:37.725Z"
+      "persisted_at": "2026-12-31T16:43:36.705Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nex-agi-nex-n2-6-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nex-agi-nex-n2-6-learnings-core-invariants",
@@ -530452,8 +530452,8 @@
       "slug": "komi-store-komi-store",
       "platform": "github",
       "source_url": "https://github.com/komi-store/komi-store",
-      "source_version": "cadc0bf2",
-      "content_hash": "91652ac144cf8c9d772a7bf108c18cb3e1fcc9e804f138661acd423a3e779a64",
+      "source_version": "4f690640",
+      "content_hash": "b686cf48448d574b22acf026c4a713ac2bd72dcfb3475015df4c52443df7af31",
       "dossier_path": "07_PROJECT_LEARNING/komi-store-komi-store-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/komi-store-komi-store-learnings.md",
       "promoted_rules": [
@@ -530476,6 +530476,11 @@
           "number": 16157,
           "title": "hold requests until the saved proxy has loaded",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16816,
+          "title": "show a readable message when loading fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -530483,7 +530488,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T12:13:07.975Z",
+      "verified_at": "2026-12-31T16:43:31.465Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -530589,10 +530594,10 @@
       "relative_path": "08_VERIFICATION/komi-store-komi-store-verification-protocol-empirical-defect-shield-for-komi-sto.md",
       "title": "Verification Protocol: Empirical Defect Shield for komi-store/komi-store",
       "repository": "komi-store/komi-store",
-      "source_version": "cadc0bf2",
-      "content_hash": "dedd23dedf3ce71b43d0e41a5553a9e084c18d9a556f735f79b03a48657907a4",
+      "source_version": "4f690640",
+      "content_hash": "3755c8242f955ba311b7b51a72a7b724816d6c4ccf1278f6b6f0f059797df606",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T12:13:10.086Z"
+      "persisted_at": "2026-12-31T16:43:33.129Z"
     },
     "candidate_directive-single-hop-quantization-derivation-invariant": {
       "item_id": "candidate_directive-single-hop-quantization-derivation-invariant",
@@ -530662,9 +530667,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for komi-store-komi-store-learnings",
       "repository": "komi-store-komi-store-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7adaa00a70d1084a6425a40f334240fb40c94bc01c68e2197b261079c585d57",
+      "content_hash": "6b3910ef8d83874271d5969d9bc6137e3c12a1018e906c24f6e9ee876e840363",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T12:18:12.345Z"
+      "persisted_at": "2026-12-31T16:43:38.563Z"
     },
     "rule-14570": {
       "learning_id": "rule-14570",
@@ -602091,13 +602096,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QY1P-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MKWU-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8df201a37a0aefcfb9f3e801b67cfff8bf72331294a394e8f15d7f8552729864",
+      "content_hash": "4eee18e46c68665a90c0fac39678194266e9ec901088688311b3f8e5964d0c93",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T14:55:05.437Z"
+      "persisted_at": "2026-12-31T16:43:40.255Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -613112,6 +613117,68 @@
       "content_hash": "d2638594e5bc3c1104a61947af2bcd731c945285cbc0f02f5ef128f6028bdee1",
       "domain_letter": "K",
       "persisted_at": "2026-12-31T16:26:27.902Z"
+    },
+    "rule-16816": {
+      "learning_id": "rule-16816",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16816,
+      "title": "show a readable message when loading fails",
+      "source_url": "https://github.com/komi-store/komi-store",
+      "source_version": "4f690640",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T16:43:31.465Z"
+    },
+    "candidate_directive-show-a-readable-message-when-loading-fails": {
+      "item_id": "candidate_directive-show-a-readable-message-when-loading-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MESQ-show-a-readable-message-when-loading-fails.md",
+      "title": "show a readable message when loading fails",
+      "repository": "komi-store/komi-store",
+      "source_version": "4f690640",
+      "content_hash": "89def2ba840d359e27e07a371a1b56ac6f33c603e98c44ad8ad1ea1f662bd669",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-31T16:43:32.331Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-komi-store-komi-store-search-distribution-intelligence-komi-store-komi-store-cor.md",
+      "title": "Search & Distribution Intelligence: komi-store/komi-store Core Invariants",
+      "repository": "komi-store/komi-store",
+      "source_version": "4f690640",
+      "content_hash": "e08b46e83262d9d5b1a352e210381fff30412e7c19e96aa80185ed3f6f29e386",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-31T16:43:32.723Z"
+    },
+    "candidate_directive-errors-show-a-readable-message-when-loading-fails": {
+      "item_id": "candidate_directive-errors-show-a-readable-message-when-loading-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MJ1Q-errors-show-a-readable-message-when-loading-fails.md",
+      "title": "errors): show a readable message when loading fails",
+      "repository": "komi-store-komi-store-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5c4d551f0bdb4b87e2cf9c3fc7046371ff7a82ba8979567e279fe0fefd8feecb",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-31T16:43:37.839Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-learnings-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-komi-store-komi-store-learnings-search-distribution-intelligence-komi-store-komi.md",
+      "title": "Search & Distribution Intelligence: komi-store-komi-store-learnings Core Invariants",
+      "repository": "komi-store-komi-store-learnings",
+      "source_version": "HEAD",
+      "content_hash": "629d16a74bbcee07867aeaa726533e466d75a5034982034ef4cf0af6323a8fd4",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-31T16:43:38.218Z"
     }
   },
   "ai-builder-brain": {

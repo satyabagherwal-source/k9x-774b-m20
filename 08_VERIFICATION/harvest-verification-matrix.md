@@ -23139,3 +23139,5 @@
 | `CYCLE-20261231-079M` | `2026-12-31T16:26:16.138Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | Yes (`1fa41912...`) |
 | `CYCLE-20261231-0AOL` | `2026-12-31T16:26:20.565Z` | `LLPhant/LLPhant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16815` | Yes (`4aa88980...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T16:27:05.693Z` | `aleo-labs-protocol-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E00DFF79` [Domain D] | Yes (`d4231b13...`) |
+| `CYCLE-20261231-M7O5` | `2026-12-31T16:43:23.093Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`69bff271...`) |
+| `CYCLE-20261231-MEGT` | `2026-12-31T16:43:31.901Z` | `komi-store/komi-store` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16816` | Yes (`b686cf48...`) |

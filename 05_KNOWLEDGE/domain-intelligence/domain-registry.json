@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T16:27:06.958Z",
-  "total_records": 5114,
+  "last_updated": "2026-12-31T16:43:40.643Z",
+  "total_records": 5116,
   "domains": {
     "A": {
       "total": 66,
@@ -4520,7 +4520,7 @@
       ]
     },
     "J": {
-      "total": 112,
+      "total": 114,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4633,7 +4633,9 @@
         "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-core-invariants",
         "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-learnings-core-invariants",
         "DOM-J-2FEA93A3",
-        "DOM-J-E85E7523"
+        "DOM-J-E85E7523",
+        "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-learnings-core-invariants"
       ]
     },
     "K": {
@@ -26285,8 +26287,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ae46d3212efd9ca0d00a2c7d393a47a53b02c0c2131c79a4eac48c003d720028",
-      "created_at": "2026-12-31T14:55:05.875Z"
+      "content_hash": "383ee66f6b5c51bda5b07ebe990847626a31e609cf7422e7997017c9512b8e28",
+      "created_at": "2026-12-31T16:43:40.643Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -30119,8 +30121,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-Video-Avatar-1.6 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-research-knowledge-intelligence-meit.md",
       "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "content_hash": "5f97a5f3ee6fc64f4f578b8f52baf8149238bfb0352d21b3c1ef375fdf2286d7",
-      "created_at": "2026-12-23T10:15:18.888Z"
+      "content_hash": "9d9596d3027bc46ba637ebfdd6c50d2b40f1404fe28d5eeecbf764a9d8222a38",
+      "created_at": "2026-12-31T16:43:23.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants",
@@ -30188,8 +30190,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-video-avatar-1.6-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-learnings-research-knowledge-intelli.md",
       "repository": "hf-meituan-longcat-longcat-video-avatar-1.6-learnings",
-      "content_hash": "cc5931338a0063d60e83b7623afdc8a0bf747d4ef8f520f4b6758fd5839ccc63",
-      "created_at": "2026-12-23T10:15:37.725Z"
+      "content_hash": "f73a6df154969835549d6213d180e4141d10fd7f44e033dd516b46f0d059d175",
+      "created_at": "2026-12-31T16:43:36.705Z"
     },
     "DOM-D-1453C5CA": {
       "record_id": "DOM-D-1453C5CA",
@@ -93488,6 +93490,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-31T16:27:05.593Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: komi-store/komi-store Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-komi-store-komi-store-search-distribution-intelligence-komi-store-komi-store-cor.md",
+      "repository": "komi-store/komi-store",
+      "content_hash": "e08b46e83262d9d5b1a352e210381fff30412e7c19e96aa80185ed3f6f29e386",
+      "created_at": "2026-12-31T16:43:32.723Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-learnings-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-komi-store-komi-store-learnings-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: komi-store-komi-store-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-komi-store-komi-store-learnings-search-distribution-intelligence-komi-store-komi.md",
+      "repository": "komi-store-komi-store-learnings",
+      "content_hash": "629d16a74bbcee07867aeaa726533e466d75a5034982034ef4cf0af6323a8fd4",
+      "created_at": "2026-12-31T16:43:38.218Z"
     }
   }
 }
