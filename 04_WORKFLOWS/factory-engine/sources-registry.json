@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T02:34:07.492Z",
-    "lastVerified": "2026-12-31T02:34:07.492Z",
+    "lastChecked": "2026-12-31T02:49:07.391Z",
+    "lastVerified": "2026-12-31T02:49:07.391Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -182,8 +182,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T01:39:11.820Z",
-    "lastVerified": "2026-12-31T01:39:11.820Z",
+    "lastChecked": "2026-12-31T02:49:02.262Z",
+    "lastVerified": "2026-12-31T02:49:02.262Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -784,9 +784,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-29T15:13:28.561Z",
+    "lastChecked": "2026-12-31T02:48:58.486Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-29T15:13:28.561Z"
+    "lastVerified": "2026-12-31T02:48:58.486Z"
   },
   "max-sixty-worktrunk": {
     "name": "max-sixty/worktrunk",
@@ -1171,14 +1171,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T18:47:06.600Z",
-    "lastVerified": "2026-12-30T18:47:06.600Z",
+    "lastChecked": "2026-12-31T02:49:01.404Z",
+    "lastVerified": "2026-12-31T02:49:01.404Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "6e014d4bad80070bf3f5731993f2f25cbae638b2c200406e09edf51c82c47f22",
+    "contentHash": "2d9e07d5366b6ddc8cc39deb7b017566e7615b550ffc710034147ca83e881fd1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3340,23 +3340,23 @@
   "margelo-react-native-vision-camera": {
     "name": "react-native-vision-camera",
     "officialUrl": "https://github.com/margelo/react-native-vision-camera",
-    "lastChecked": "2026-12-26T23:19:36.543Z",
+    "lastChecked": "2026-12-31T02:48:51.589Z",
     "revisionIdentifier": "d54fc486",
-    "lastVerified": "2026-12-26T23:19:36.543Z"
+    "lastVerified": "2026-12-31T02:48:51.589Z"
   },
   "okteto-okteto": {
     "name": "okteto/okteto",
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T18:48:28.926Z",
-    "lastVerified": "2026-12-29T18:48:28.926Z",
+    "lastChecked": "2026-12-31T02:48:58.890Z",
+    "lastVerified": "2026-12-31T02:48:58.890Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
-    "contentHash": "ae605d4deb4cf32d2775065b4110ae44d87d034fcc7f79530536548b288730e0",
+    "contentHash": "53efed4393c772f306c934f44e40467eeb7108bd2646c187760056637627d29a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3824,9 +3824,9 @@
   "fujiapple852-trippy": {
     "name": "trippy",
     "officialUrl": "https://github.com/fujiapple852/trippy",
-    "lastChecked": "2026-12-29T03:12:17.730Z",
+    "lastChecked": "2026-12-31T02:48:46.111Z",
     "revisionIdentifier": "0a164711",
-    "lastVerified": "2026-12-29T03:12:17.730Z"
+    "lastVerified": "2026-12-31T02:48:46.111Z"
   },
   "hf-amazon-chronos-2": {
     "name": "amazon/chronos-2",
@@ -13777,6 +13777,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
     "contentHash": "e08d7ada129e4f2be830d8135e1909d6044211e89dab6216d1d39a201368901f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-nvidia-nemotronlabs-re-use": {
+    "name": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+    "officialUrl": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T02:48:48.842Z",
+    "lastVerified": "2026-12-31T02:48:48.842Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
+    "contentHash": "336a0a3edf813e8617e74d986159586d8772a829ddec30be1dea8b696f861e85",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

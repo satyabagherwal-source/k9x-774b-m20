@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T02:34:15.011Z",
+  "last_updated": "2026-12-31T02:49:13.563Z",
   "total_verified_learnings": 9454,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43139,
+  "total_items": 43144,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "35432478",
-      "content_hash": "6b0383b94d39e3d51b8cccf1c971f0cacadd535af1451adb9fd21b1ff474dcb1",
+      "source_version": "30ee721a",
+      "content_hash": "41192ee6cd35d3e54408697b5f1d76b3cd055b526992f02333af4e34dab02b77",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T18:47:10.125Z"
+      "persisted_at": "2026-12-31T02:49:04.223Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "7a1453fe",
-      "content_hash": "b6a56d2e0b40c58390fa522a5718572d0f69935db4420b69210610283583d612",
+      "source_version": "30ee721a",
+      "content_hash": "b51f302b3d8118cf672d1f93b070eb6f4a984a93faa6d1f45be33cead5a70daf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T23:46:54.576Z"
+      "persisted_at": "2026-12-31T02:49:04.563Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "281c6393d07207a2956cb7b9c1557dd680164e67ea33619b4447ac1f19e1dfff",
+      "content_hash": "12184d1387bd6eb09d63fa3b6f52e497e0406a910f9c8ca9cab9df3404f0ca3c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T15:48:42.569Z"
+      "persisted_at": "2026-12-31T02:49:13.241Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "36fcb360c6c10c68613ceb8afa2d6edf2f6e92600e3a71768a4c90b29d7ecf8b",
+      "content_hash": "5eb19f6642b646a1feee181bf4703a1b50bbfec76a5ebd29d3e0ce1f411f7aee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T15:48:43.036Z"
+      "persisted_at": "2026-12-31T02:49:13.563Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -220719,7 +220719,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
       "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "9f5d0d38b55c17843d11fa56ae0b8d3f054d317719065d2f95b90e102152616f",
+      "content_hash": "336a0a3edf813e8617e74d986159586d8772a829ddec30be1dea8b696f861e85",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md",
       "promoted_rules": [
@@ -220744,7 +220744,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T22:28:05.542Z",
+      "verified_at": "2026-12-31T02:48:49.455Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220761,9 +220761,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-NemotronLabs-RE-USE Core Invariants",
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
       "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "335573bffec0f7a7108db9fd46ce8806142e42ccedd4b4ed4b7507d2dbd56eca",
+      "content_hash": "3620beb56b775e4badc14121cf57efd34724d01d3be240b2021ec8ce3e8bf388",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T22:28:06.564Z"
+      "persisted_at": "2026-12-31T02:48:50.338Z"
     },
     "learn-github-streetwriters-notesnook": {
       "learning_id": "learn-github-streetwriters-notesnook",
@@ -221035,9 +221035,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotronlabs-re-use-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0a8fee7bf9aeade36116414436c57cd49cd87706df62a88f0f0d59b3f681c7d",
+      "content_hash": "7a4a476cf431ece1b35ec80e784458e506aa11f66e348723c05275cb1d353ca7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T22:28:29.113Z"
+      "persisted_at": "2026-12-31T02:49:08.125Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants",
@@ -226220,8 +226220,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "9b259641",
-      "content_hash": "d20608fc04d50672e4b54153fccdce4407033ecef636e046814f6ebb2f5992e7",
+      "source_version": "30ee721a",
+      "content_hash": "2d9e07d5366b6ddc8cc39deb7b017566e7615b550ffc710034147ca83e881fd1",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226899,6 +226899,11 @@
           "number": 16578,
           "title": "test(quic): fail a test for lack of progress, not for being slow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16720,
+          "title": "keep busy neighbours protected when shedding connections",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226906,7 +226911,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T07:28:03.383Z",
+      "verified_at": "2026-12-31T02:49:02.968Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239977,8 +239982,8 @@
       "slug": "okteto-okteto",
       "platform": "github",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "1c74ba3c",
-      "content_hash": "ae605d4deb4cf32d2775065b4110ae44d87d034fcc7f79530536548b288730e0",
+      "source_version": "97bb2885",
+      "content_hash": "53efed4393c772f306c934f44e40467eeb7108bd2646c187760056637627d29a",
       "dossier_path": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "promoted_rules": [
@@ -240081,6 +240086,11 @@
           "number": 16469,
           "title": "expand okteto.dev in every Dockerfile image reference",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16719,
+          "title": "update vulnerable dependencies (glibc)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240088,7 +240098,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T18:48:30.872Z",
+      "verified_at": "2026-12-31T02:49:00.419Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240130,10 +240140,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "repository": "okteto/okteto",
-      "source_version": "1c74ba3c",
-      "content_hash": "c375aa0513a3ded3cc012adc93303f442abb617138a21a559c7e1b168c5dfd1a",
+      "source_version": "97bb2885",
+      "content_hash": "53637ad0c4bde68c24853aaab02e733b015871321c550f976f413f2e55148531",
       "domain_letter": "I",
-      "persisted_at": "2026-12-29T18:48:32.732Z"
+      "persisted_at": "2026-12-31T02:49:01.704Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto",
@@ -240142,10 +240152,10 @@
       "relative_path": "08_VERIFICATION/okteto-okteto-verification-protocol-empirical-defect-shield-for-okteto-okteto.md",
       "title": "Verification Protocol: Empirical Defect Shield for okteto/okteto",
       "repository": "okteto/okteto",
-      "source_version": "1c74ba3c",
-      "content_hash": "650ad2272f0aab8099a7170d45d3971d2a704969d71653cd12cdb3c2ff945cd2",
+      "source_version": "97bb2885",
+      "content_hash": "e99e0b84cd3e066ed74319feb1977dd9a8e920430c30b79e058f5551603559ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T18:48:33.266Z"
+      "persisted_at": "2026-12-31T02:49:02.056Z"
     },
     "learn-github-slatedb-slatedb": {
       "learning_id": "learn-github-slatedb-slatedb",
@@ -241727,9 +241737,9 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "81998016f62c12ccfa53f36613f8d99043dc3d42596c3b26dd6fb828cabcca1e",
+      "content_hash": "87a6fef61a43de8b6500442226d9a12176d93c70971ab9c21caec9a5bf8b1b99",
       "domain_letter": "I",
-      "persisted_at": "2026-12-29T18:49:32.481Z"
+      "persisted_at": "2026-12-31T02:49:11.730Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings",
@@ -241739,9 +241749,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c0bd69ab1806773673156dd43a9b8571d4144f61a3d56e2f062a38f61f8862c",
+      "content_hash": "990e1ab6f43eebadd01f441771e24c62af8556081ba97da04ecf06d0759de146",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T18:49:33.013Z"
+      "persisted_at": "2026-12-31T02:49:12.054Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -608889,6 +608899,70 @@
       "content_hash": "0f8fdcdcd1f4db3e6c13c68302ff38f41764a1d5bd628f95b32acce3e6076b63",
       "domain_letter": "G",
       "persisted_at": "2026-12-31T02:34:10.277Z"
+    },
+    "rule-16719": {
+      "learning_id": "rule-16719",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16719,
+      "title": "update vulnerable dependencies (glibc)",
+      "source_url": "https://github.com/okteto/okteto",
+      "source_version": "97bb2885",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T02:49:00.419Z"
+    },
+    "candidate_directive-update-vulnerable-dependencies-glibc": {
+      "item_id": "candidate_directive-update-vulnerable-dependencies-glibc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TFI2-update-vulnerable-dependencies-glibc.md",
+      "title": "update vulnerable dependencies (glibc)",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e6fccd0c89e326e22720b656d492cbb48054ea4f6e528d01047e2863a0d4afaf",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-31T02:49:11.357Z"
+    },
+    "rule-16720": {
+      "learning_id": "rule-16720",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16720,
+      "title": "keep busy neighbours protected when shedding connections",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "30ee721a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T02:49:02.968Z"
+    },
+    "candidate_directive-keep-busy-neighbours-protected-when-shedding-connections": {
+      "item_id": "candidate_directive-keep-busy-neighbours-protected-when-shedding-connections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T9PQ-keep-busy-neighbours-protected-when-shedding-connections.md",
+      "title": "keep busy neighbours protected when shedding connections",
+      "repository": "freenet/freenet-core",
+      "source_version": "30ee721a",
+      "content_hash": "f5142c4fd388e3cb916b71938f4387fb33c129083cc7b8757afee7d04c24165e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T02:49:03.855Z"
+    },
+    "candidate_directive-ring-keep-busy-neighbours-protected-when-shedding-connections": {
+      "item_id": "candidate_directive-ring-keep-busy-neighbours-protected-when-shedding-connections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TGOO-ring-keep-busy-neighbours-protected-when-shedding-connections.md",
+      "title": "ring): keep busy neighbours protected when shedding connections",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "be495e7b1ef095f70383f46382aec53c195f4ab26cada3deed3b03f52658c3fb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T02:49:12.889Z"
     }
   },
   "ai-builder-brain": {

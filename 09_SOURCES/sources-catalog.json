@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "35432478",
+    "sourceVersion": "30ee721a",
     "license": "NOASSERTION",
-    "contentHash": "6e014d4bad80070bf3f5731993f2f25cbae638b2c200406e09edf51c82c47f22",
-    "lastHarvestedAt": "2026-12-30T18:47:09.071Z",
+    "contentHash": "2d9e07d5366b6ddc8cc39deb7b017566e7615b550ffc710034147ca83e881fd1",
+    "lastHarvestedAt": "2026-12-31T02:49:03.448Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -3463,10 +3463,10 @@
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "1c74ba3c",
+    "sourceVersion": "97bb2885",
     "license": "Apache-2.0",
-    "contentHash": "ae605d4deb4cf32d2775065b4110ae44d87d034fcc7f79530536548b288730e0",
-    "lastHarvestedAt": "2026-12-29T18:48:31.550Z",
+    "contentHash": "53efed4393c772f306c934f44e40467eeb7108bd2646c187760056637627d29a",
+    "lastHarvestedAt": "2026-12-31T02:49:00.922Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {
@@ -11945,8 +11945,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
     "sourceVersion": "hf-nvidia-nvidia-nemotronlabs-re-use",
     "license": "Open-Source",
-    "contentHash": "9f5d0d38b55c17843d11fa56ae0b8d3f054d317719065d2f95b90e102152616f",
-    "lastHarvestedAt": "2026-12-22T22:28:06.020Z",
+    "contentHash": "336a0a3edf813e8617e74d986159586d8772a829ddec30be1dea8b696f861e85",
+    "lastHarvestedAt": "2026-12-31T02:48:49.884Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use"
   },
   "hf-ricursiveai-ripple-65b-preview": {

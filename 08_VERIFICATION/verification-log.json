@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261228-V0HM",
-    "timestamp": "2026-12-28T23:31:07.450Z",
-    "repository": "CrawlCove/robots-txt-tester",
-    "learningId": "learn-github-crawlcove-robots-txt-tester",
-    "contentHash": "78f8bcf7ec6931dddbe3355feaf5647dfdf7fc1458c6b94f70b9662ac5047146",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-V8AZ",
-    "timestamp": "2026-12-28T23:31:17.579Z",
-    "repository": "etcd-io/etcd",
-    "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "cc4a1e1afebf8c43022edd90edfdb56333146e5b06933b92484bceabf312f6fb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261228-VAAL",
-    "timestamp": "2026-12-28T23:31:20.157Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "c8081249eb01e2c5a8263afa52b0667cc0ebdadf1fb06d30df4b2a07647f10c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261228-GFNN",
     "timestamp": "2026-12-28T23:47:46.883Z",
     "repository": "CrawlCove/xml-sitemap-validator",
@@ -7492,6 +7447,51 @@
     "contentHash": "4c9d086ca155b38934cee11c9672e74a05bd2129242a1f5b1c683ac2934ba9c2",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-SYXH",
+    "timestamp": "2026-12-31T02:48:49.877Z",
+    "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
+    "contentHash": "336a0a3edf813e8617e74d986159586d8772a829ddec30be1dea8b696f861e85",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-T7G3",
+    "timestamp": "2026-12-31T02:49:00.915Z",
+    "repository": "okteto/okteto",
+    "learningId": "learn-github-okteto-okteto",
+    "contentHash": "53efed4393c772f306c934f44e40467eeb7108bd2646c187760056637627d29a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-T9E8",
+    "timestamp": "2026-12-31T02:49:03.440Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "2d9e07d5366b6ddc8cc39deb7b017566e7615b550ffc710034147ca83e881fd1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

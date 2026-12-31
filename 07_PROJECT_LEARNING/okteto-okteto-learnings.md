@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source**: github ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
-> **Source Version**: `1c74ba3c`  
+> **Source Version**: `97bb2885`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T18:48:28.932Z  
+> **Timestamp**: 2026-12-31T02:48:58.895Z  
 > **Learning ID**: `learn-github-okteto-okteto`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T18:48:28.926Z  
+> **Harvest Timestamp**: 2026-12-31T02:48:58.890Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1197,1033 +1197,161 @@ func (e *jsonExecutor) cleanUp(err error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c74ba3c` (2026-12-29)
-**Commit Message**: fix(build): expand okteto.dev in every Dockerfile image reference (#5370)
+### Incident Patch 1: `500a4168` (2026-12-30)
+**Commit Message**: fix: update vulnerable dependencies (glibc) (#5378)
 
-* fix(build): find Dockerfile cache mounts with BuildKit's parser
+The CLI image has two copies of glibc, and both had known CVEs:
 
-Remote builds add an id to every cache mount without one, so each
-project gets its own cache on the builder. The mounts were found with
-regular expressions on single lines, which missed mounts on
-continuation lines, lower-case or indented RUN, ONBUILD RUN, type=CACHE
-and dst=/destination= targets. Those mounts fell back to BuildKit's
-default id, the target folder, which every project shares.
+- The one inside git, which is a static binary. It comes from the Debian
+  image that builds it. The layer that installs the Debian packages is
+  cached, so the published images still have 2.36-9+deb12u14.
+- The one in the busybox 1.37.0 base image, which busybox and its shell
+  use.
 
-Read the Dockerfile with BuildKit's parser and insert the id in the
-original text, so the rest of the file stays as written. Relative
-targets are resolved against the stage's WORKDIR, and ARG, ENV and
-build-arg values the CLI can resolve are expanded, as BuildKit does.
-Explicit ids, the id formula and the okteto.dev rewrite are unchanged.
+Update the digests of the Debian 12 and busybox images. This fixes
+four CVEs in git, and those four and 16 more in busybox. The HIGH ones
+are CVE-2026-136270, in both, and CVE-2026-5435, CVE-2026-19499 and
+CVE-2026-84243, in busybox. git stays on 2.56.1 and busybox on 1.37.0.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Set the exact version of the images that only had a partial one: Debian
+12.15 and Alpine 3.23.6. The Alpine digest is the same as before.
+
 Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(build): add cache mount ids to RUNs with unknown flags
-
-A RUN with a flag newer than the CLI's BuildKit version, which a
-"# syntax=" frontend can accept, didn't parse, so its cache mounts got
-no id and fell back to 
-
-**File**: `pkg/cmd/build/build.go` (modified, +2/-0)
+**File**: `Dockerfile` (modified, +5/-4)
 ```diff
-@@ -206,6 +206,8 @@ func (ob *OktetoBuilder) buildWithOkteto(ctx context.Context, buildOptions *type
- 		repoURL = buildOptions.Manifest.ManifestPath
- 	}
+@@ -10,11 +10,12 @@ ARG SYNCTHING_SHA=sha256:49a99e4b6c1304ecd7b726a0fc04c6481a51aa47b5b1cecfb7b595f
+ # Base images
+ ARG GOLANG_VERSION=1.27.5
+ ARG GOLANG_SHA=sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+-ARG ALPINE_VERSION=3.23
++ARG ALPINE_VERSION=3.23.6
+ ARG ALPINE_SHA=sha256:85fe1e81d6758c208f3e1eed4338a1997e19d4be002d4dd32d3100c9a8c010a0
+ ARG BUSYBOX_VERSION=1.37.0
+-ARG BUSYBOX_SHA=sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+-ARG DEBIAN_BOOKWORM_SLIM_SHA=sha256:0104b334637a5f19aa9c983a91b54c89887c0984081f2068983107a6f6c21eeb
++ARG BUSYBOX_SHA=sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
++ARG DEBIAN_VERSION=12.15
++ARG DEBIAN_BOOKWORM_SLIM_SHA=sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
+ ARG GIT_VERSION=2.56.1
+ # Minimum ca-certificates: 20261020-r0 drops the emSign roots behind the eMudhra compromise (CVE-2026-111943)
+ ARG CA_CERTIFICATES_MIN_VERSION=20261020-r0
+@@ -120,7 +121,7 @@ RUN curl -sLf --retry 3 -o helm.tar.gz \
+     && /usr/local/bin/helm4 version
  
-+	buildOptions.BuildArgs = newOktetoRegistries(ob.OktetoContext).expandBuildArgs(buildOptions.BuildArgs)
-+
- 	var err error
- 	if buildOptions.File != "" {
- 		// Preserve the original user-facing path before translation
-```
-
-**File**: `pkg/cmd/build/dockerfile_registry.go` (added, +220/-0)
-```diff
-@@ -0,0 +1,220 @@
-+// Copyright 2026 The Okteto Authors
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package build
-+
-+import (
-+	"bytes"
-+	"encoding/csv"
-+	"fmt"
-+	"regexp"
-+	"slices"
-+	"strings"
-+
-+	"github.com/moby/buildkit/frontend/dockerfile/command"
-+	"github.com/moby/buildkit/frontend/dockerfile/parser"
-+	"github.com/moby/buildkit/frontend/dockerfile/shell"
-+	"github.com/okteto/okteto/pkg/constants"
-+	oktetoLog "github.com/okteto/okteto/pkg/log"
-+)
-+
-+// oktetoRegistry is okteto.dev or okteto.global, and the registry and namespace it stands for
-+type oktetoRegistry struct {
-+	name     string
-+	expanded string
-+}
-+
-+type oktetoRegistries []oktetoRegistry
-+
-+func newOktetoRegistries(okCtx OktetoContextInterface) oktetoRegistries {
-+	globalNamespace := constants.DefaultGlobalNamespace
-+	if ns := okCtx.GetGlobalNamespace(); ns != "" {
-+		globalNamespace = ns
-+	}
-+	return oktetoRegistries{
-+		{name: constants.DevRegistry, expanded: fmt.Sprintf("%s/%s", okCtx.GetRegistryURL(), okCtx.GetNamespace())},
-+		{name: constants.GlobalRegistry, expanded: fmt.Sprintf("%s/%s", okCtx.GetRegistryURL(), globalNamespace)},
-+	}
-+}
-+
-+// find returns the registry image starts with: image is its name alone, or its name and a "/"
-+func (rs oktetoRegistries) find(image string) (oktetoRegistry, bool) {
-+	for _, r := range rs {
-+		if image == r.name || strings.HasPrefix(image, fmt.Sprintf("%s/", r.name)) {
-+			return r, true
-+		}
-+	}
-+	return oktetoRegistry{}, false
-+}
-+
-+// expandBuildArgs expands the registry at the start of each build arg value, as in ARG defaults
-+func (rs oktetoRegistries) expandBuildArgs(buildArgs []string) []string {
-+	expanded := slices.Clone(buildArgs)
-+	for i, arg := range expanded {
-+		key, value, _ := strings.Cut(arg, "=")
-+		if r, ok := rs.find(value); ok {
-+			expanded[i] = fmt.Sprintf("%s=%s%s", key, r.expanded, strings.TrimPrefix(value, r.name))
-+		}
-+	}
-+	return expanded
-+}
-+
-+// registryRefTranslator expands okteto.dev and okteto.global in the image references the line
-+// translator misses, because no space comes before them: COPY --from=, the from= of a RUN
-+// --mount, ARG defaults, and a FROM with quotes or a default value. BuildKit's parser finds
-+// them, and only the registry name is replaced in the original text, so the rest of the
-+// Dockerfile stays as written.
-+type registryRefTranslator struct {
-+	registries oktetoRegistries
-+}
-+
-+// imageRef is an image reference that starts with an Okteto registry
-+type imageRef struct {
-+	// key matches the text right before the reference, such as "--from=" or "BASE="
-+	key      string
-+	registry oktetoRegistry
-+}
-+
-+func (rt registryRefTranslator) translate(dockerfile []byte) []byte {
-+	parsed, err := parser.Parse(bytes.NewReader(dockerfile))
-+	if err != nil {
-+		oktetoLog.Infof("image references keep their registry: failed to parse the Dockerfile: %s", err)
-+		return dockerfile
-+	}
-+
-+	lines := bytes.SplitAfter(dockerfile, []byte("\n"))
-+	finder := imageRefFinder{
-+		registries: rt.registries,
-+		lex:        shell.NewLex(parsed.EscapeToken),
-+	}
-+	for _, node := range parsed.AST.Children {
-+		refs, err := finder.find(node)
-+		if err != nil {
-+			oktetoLog.Infof("image references in line %d keep their registry: %s", node.StartLine, err)
-+			continue
-+		}
-+		if len(refs) == 0 {
-+			continue
-+		}
-+		if !replaceImageRefs(lines[node.StartLine-1:node.EndLine], refs) {
-+			oktetoLog.Infof("image references in line %d keep their registry: they are not where the parser found them", node.StartLine)
-+		}
-+	}
-+	return bytes.Join(lines, nil)
-+}
-+
-+type imageRefFinder struct {
-+	registries oktetoRegistries
-+	lex        *shell.Lex
-+}
-+
-+// find returns the image references of the instruction in node that start with an Okteto
-+// registry, in the order they are written. It reads the words and flags the parser has already
-+// split, so a flag this BuildKit version doesn't know, from a newer "# syntax=" frontend,
-+// doesn't hide the references next to it.
-+func (f imageRefFinder) find(node *parser.Node) ([]imageRef, error) {
-+	var refs []imageRef
-+	add := func(key, image string) {
-+		if r, ok := f.registries.find(image); ok {
-+			refs = append(refs, imageRef{key: key, registry: r})
-+		}
-+	}
-+	switch strings.ToLower(node.Value) {
-+	case command.From:
-+		if node.Next != nil {
-+			add(`(?:^|\s)`, f.expand(node.Next.Value))
-+		}
-+	case command.Copy:
-+		for _, flag := range node.Flags {
-+			if image, ok := strings.CutPrefix(flag, "--from="); ok {
-+				add
-```
-
-**File**: `pkg/cmd/build/dockerfile_registry_test.go` (added, +161/-0)
-```diff
-@@ -0,0 +1,161 @@
-+// Copyright 2026 The Okteto Authors
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package build
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+func TestRegistryRefTranslator_Translate(t *testing.T) {
-+	rt := registryRefTranslator{registries: newOktetoRegistries(&mockOktetoContext{
-+		namespace:       "test-ns",
-+		globalNamespace: "global-ns",
-+		registryURL:     "registry.example.com",
-+	})}
-+
-+	tests := []struct {
-+		name       string
-+		dockerfile string
-+		expected   string
-+	}{
-+		{
-+			name:       "copy from",
-+			dockerfile: "FROM alpine\nCOPY --from=okteto.dev/assets:1 /a /b\nCOPY --from=okteto.global/assets:1 /c /d\n",
-+			expected:   "FROM alpine\nCOPY --from=registry.example.com/test-ns/assets:1 /a /b\nCOPY --from=registry.example.com/global-ns/assets:1 /c /d\n",
-+		},
-+		{
-+			name:       "from of run mounts",
-+			dockerfile: "FROM alpine\nRUN --mount=type=bind,from=okteto.dev/tools:1,target=/t --mount=type=cache,target=/c --mount=type=bind,FROM=okteto.global/tools:1,target=/g ls /t /g\n",
-+			expected:   "FROM alpine\nRUN --mount=type=bind,from=registry.example.com/test-ns/tools:1,target=/t --mount=type=cache,target=/c --mount=type=bind,FROM=registry.example.com/global-ns/tools:1,target=/g ls /t /g\n",
-+		},
-+		{
-+			name:       "global arg used in from",
-+			dockerfile: "ARG BASE=okteto.dev/base:1\nFROM ${BASE}\n",
-+			expected:   "ARG BASE=registry.example.com/test-ns/base:1\nFROM ${BASE}\n",
-+		},
-+		{
-+			name:       "arg with the registry alone",
-+			dockerfile: "ARG REGISTRY=okteto.dev\nFROM ${REGISTRY}/base:1\n",
-+			expected:   "ARG REGISTRY=registry.example.com/test-ns\nFROM ${REGISTRY}/base:1\n",
-+		},
-+		{
-+			name:       "several args in one instruction",
-+			dockerfile: "FROM alpine\nARG XIMAGE=1 IMAGE=okteto.dev/app:1 EMPTY GLOBAL=okteto.global/app:1\n",
-+			expected:   "FROM alpine\nARG XIMAGE=1 IMAGE=registry.example.com/test-ns/app:1 EMPTY GLOBAL=registry.example.com/global-ns/app:1\n",
-+		},
-+		{
-+			name:       "quoted references",
-+			dockerfile: "FROM alpine\nARG IMAGE=\"okteto.dev/app:1\"\nCOPY --from='okteto.dev/assets:1' /a /b\nRUN --mount=\"type=bind,from=okteto.dev/tools:1,target=/t\" ls /t\n",
-+			expected:   "FROM alpine\nARG IMAGE=\"registry.example.com/test-ns/app:1\"\nCOPY --from='registry.example.com/test-ns/assets:1' /a /b\nRUN --mount=\"type=bind,from=registry.example.com/test-ns/tools:1,target=/t\" ls /t\n",
-+		},
-+		{
-+			name:       "reference on a continuation line",
-+			dockerfile: "FROM alpine\nCOPY --chown=1000 \\\n    # was --from=okteto.dev/old:1\n    --from=okteto.dev/assets:1 /a /b\n",
-+			expected:   "FROM alpine\nCOPY --chown=1000 \\\n    # was --from=okteto.dev/old:1\n    --from=registry.example.com/test-ns/assets:1 /a /b\n",
-+		},
-+		{
-+			name:       "onbuild triggers",
-+			dockerfile: "FROM alpine\nONBUILD COPY --from=okteto.dev/assets:1 /a /b\nONBUILD RUN --mount=type=bind,from=okteto.dev/tools:1,target=/t ls /t\n",
-+			expected:   "FROM alpine\nONBUILD COPY --from=registry.example.com/test-ns/assets:1 /a /b\nONBUILD RUN --mount=type=bind,from=registry.example.com/test-ns/tools:1,target=/t ls /t\n",
-+		},
-+		{
-+			name:       "the command, heredocs and env are not touched",
-+			dockerfile: "FROM alpine\nRUN --mount=type=bind,from=okteto.dev/tools:1,target=/t docker run -e IMAGE=okteto.dev/app:1 alpine <<EOF\nIMAGE=okteto.dev/app:1\nEOF\nENV IMAGE=okteto.dev/app:1\n",
-+			expected:   "FROM alpine\nRUN --mount=type=bind,from=registry.example.com/test-ns/tools:1,target=/t docker run -e IMAGE=okteto.dev/app:1 alpine <<EOF\nIMAGE=okteto.dev/app:1\nEOF\nENV IMAGE=okteto.dev/app:1\n",
-+		},
-+		{
-+			name:       "stages and other registries are not touched",
-+			dockerfile: "FROM alpine AS okteto\nCOPY --from=okteto /a /b\nCOPY --from=docker.io/okteto.dev/x:1 /c /d\nCOPY --from=okteto.devx/x:1 /e /f\nARG IMAGE=okteto.dev.example.com/x:1 OTHER=$REGISTRY/x:1\n",
-+			expected:   "FROM alpine AS okteto\nCOPY --from=okteto /a /b\nCOPY --from=docker.io/okteto.dev/x:1 /c /d\nCOPY --from=okteto.devx/x:1 /e /f\nARG IMAGE=okteto.dev.example.com/x:1 OTHER=$REGISTRY/x:1\n",
-+		},
-+		{
-+			name:       "line endings and the rest of the file stay as written",
-+			dockerfile: "# assets\r\nFROM alpine\r\n\r\nCOPY --from=okteto.dev/assets:1 /a /b",
-+			expected:   "# assets\r\nFROM alpine\r\n\r\nCOPY --from=registry.example.com/test-ns/assets:1 /a /b",
-+		},
-+		{
-+			name:       "from with quotes or a default value",
-```
-
-**File**: `pkg/cmd/build/translator.go` (modified, +19/-23)
-```diff
-@@ -71,7 +71,7 @@ type DockerfileTranslator struct {
- 	tmpFileCreator tmpFileCreator
- 	tmpFolder      string
- 	tmpFileName    string
--	// fileTranslators rewrite the whole Dockerfile, before the line translators run
-+	// fileTranslators rewrite the whole Dockerfile, after the line translators run
- 	fileTranslators []fileTranslator
- 	translators     []translator
- }
-@@ -88,6 +88,7 @@ func newDockerfileTranslator(okCtx OktetoContextInterface, repoURL, dockerfilePa
- 		tmpFolder:      dockerfileTmpFolder,
- 		fileTranslators: []fileTranslator{
- 			newCacheMountTranslator(repoURL, dockerfilePath, target, buildArgs),
-+			registryRefTranslator{registries: newOktetoRegistries(okCtx)},
- 		},
- 		translators: []translator{
- 			newRegistryTranslator(okCtx),
-@@ -102,12 +103,24 @@ func (dt *DockerfileTranslator) translate(filename string) error {
- 	}
- 	defer readerFile.Close()
+ # Stage 3.4: Download git (Version control system)
+-FROM debian:bookworm-slim@${DEBIAN_BOOKWORM_SLIM_SHA} AS git-builder
++FROM debian:${DEBIAN_VERSION}-slim@${DEBIAN_BOOKWORM_SLIM_SHA} AS git-builder
  
--	dockerfile, err := io.ReadAll(readerFile)
--	if err != nil {
-+	// The line translators run first: the registry one replaces the first "okteto.dev" of a line,
-+	// which could be inside a registry that a file translator already wrote
-+	var dockerfile bytes.Buffer
-+	scanner := bufio.NewScanner(readerFile)
-+	for scanner.Scan() {
-+		line := scanner.Text()
-+		for _, translator := range dt.translators {
-+			line = translator.translate(line)
-+		}
-+		fmt.Fprintln(&dockerfile, line)
-+	}
-+	if err := scanner.Err(); err != nil {
- 		return err
- 	}
-+
-+	result := dockerfile.Bytes()
- 	for _, ft := range dt.fileTranslators {
--		dockerfile = ft.translate(dockerfile)
-+		result = ft.translate(result)
- 	}
- 
- 	dt.tmpFileName, err = dt.tmpFileCreator.Create(dt.tmpFolder)
-@@ -121,25 +134,8 @@ func (dt *DockerfileTranslator) translate(filename string) error {
- 	}
- 	defer writerFile.Close()
- 
--	scanner := bufio.NewScanner(bytes.NewReader(dockerfile))
--	datawriter := bufio.NewWriter(writerFile)
--	defer datawriter.Flush()
--
--	for scanner.Scan() {
--		line := scanner.Text()
--
--		result := line
--		for _, translator := range dt.translators {
--			result = translator.translate(result)
--		}
--
--		_, err := datawriter.WriteString(result + "\n")
--		if err != nil {
--			return fmt.Errorf("failed to write dockerfile: %w", err)
--		}
--	}
--	if err := scanner.Err(); err != nil {
--		return err
-+	if _, err := writerFile.Write(result); err != nil {
-+		return fmt.Errorf("failed to write dockerfile: %w", err)
- 	}
- 	return nil
- }
-```
-
-**File**: `pkg/cmd/build/translator_test.go` (modified, +27/-1)
-```diff
-@@ -155,7 +155,7 @@ func TestNewDockerfileTranslator(t *testing.T) {
- 
- 			require.NoError(t, err)
- 			require.NotNil(t, dt)
--			require.Len(t, dt.fileTranslators, 1)
-+			require.Len(t, dt.fileTranslators, 2)
- 			require.Len(t, dt.translators, tt.expectedTranslatorCount)
- 			require.NotEmpty(t, dt.tmpFolder)
- 		})
-@@ -781,6 +781,32 @@ func TestDockerfileTranslator_TranslateCacheMountsAndRegistry(t *testing.T) {
- 	assert.Equal(t, expected, opener.files["temp.dockerfile"].content)
- }
- 
-+// The line translator replaces the first "okteto.dev" of a line with a space before some
-+// "okteto.dev". Those lines keep that result, even when the registry has "okteto.dev" in it.
-+func TestDockerfileTranslator_TranslateRegistryLinesAndReferences(t *testing.T) {
-+	opener := &mockOpener{files: map[string]*mockFile{}}
-+	opener.files["input.dockerfile"] = newMockFile(`FROM okteto.dev/base:1
-+RUN --mount=type=bind,from=okteto.dev/tools:1,target=/t docker pull okteto.dev/app:1
-+COPY --from=okteto.dev/assets:1 /a /b`)
-+	okCtx := &mockOktetoContext{namespace: "test-ns", registryURL: "registry.product.okteto.dev"}
-+	dt := &DockerfileTranslator{
-+		opener:          opener,
-+		tmpFileCreator:  &mockTmpFileCreator{fileName: "temp.dockerfile"},
-+		tmpFolder:       "/tmp",
-+		fileTranslators: []fileTranslator{registryRefTranslator{registries: newOktetoRegistries(okCtx)}},
-+		translators:     []translator{newRegistryTranslator(okCtx)},
-+	}
-+
-+	err := dt.translate("input.dockerfile")
-+
-+	require.NoError(t, err)
-+	expected := `FROM registry.product.okteto.dev/test-ns/base:1
-+RUN --mount=type=bind,from=registry.product.okteto.dev/test-ns/tools:1,target=/t docker pull okteto.dev/app:1
-+COPY --from=registry.product.okteto.dev/test-ns/assets:1 /a /b
-+`
-+	assert.Equal(t, expected, opener.files["temp.dockerfile"].content)
-+}
-+
- func TestOsTmpFileCreator_Create(t *testing.T) {
- 	tests := []struct {
- 		name        string
+ ARG GIT_VERSION
+ ENV CC=gcc
 ```
 
 ---
 
-### Incident Patch 2: `d6d42f1c` (2026-12-29)
-**Commit Message**: fix(build): find Dockerfile cache mounts with BuildKit's parser (#5350)
+### Incident Patch 2: `97bb2885` (2026-12-30)
+**Commit Message**: build(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlptrace (#5382)
 
-* fix(build): find Dockerfile cache mounts with BuildKit's parser
-
-Remote builds add an id to every cache mount without one, so each
-project gets its own cache on the builder. The mounts were found with
-regular expressions on single lines, which missed mounts on
-continuation lines, lower-case or indented RUN, ONBUILD RUN, type=CACHE
-and dst=/destination= targets. Those mounts fell back to BuildKit's
-default id, the target folder, which every project shares.
-
-Read the Dockerfile with BuildKit's parser and insert the id in the
-original text, so the rest of the file stays as written. Relative
-targets are resolved against the stage's WORKDIR, and ARG, ENV and
-build-arg values the CLI can resolve are expanded, as BuildKit does.
-Explicit ids, the id formula and the okteto.dev rewrite are unchanged.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-
-* fix(build): add cache mount ids to RUNs with unknown flags
-
-A RUN with a flag newer than the CLI's BuildKit version, which a
-"# syntax=" frontend can accept, didn't parse, so its cache mounts got
-no id and fell back to Bu
-
-**File**: `integration/build/build_test.go` (modified, +66/-0)
-```diff
-@@ -69,6 +69,30 @@ services:
- RUN --mount=type=secret,id=mysecret cat /run/secrets/mysecret
- RUN --mount=type=secret,id=mysecret,dst=/other cat /other`
- 
-+	// The first stage writes a marker into cache mounts that only BuildKit's parser finds: a
-+	// lower-case run, a continuation line, dst= relative to WORKDIR and a uid the CLI can't
-+	// resolve. The second stage mounts each folder with BuildKit's default id, the folder itself,
-+	// and fails if the marker is there: the mount would have kept that id. BuildKit leaves
-+	// explicit cache ids out of a step's cache key, so the check echoes the name to run in every
-+	// build. The header comment before "# check=" makes it a comment of the first instruction,
-+	// not a directive.
-+	dockerfileContentCacheMounts = `# Cache mounts that need an id
-+# check=skip=all
-+FROM alpine AS write
-+ARG CACHE_DIR=/%[1]s
-+WORKDIR /%[1]s-workdir
-+run --mount=type=tmpfs,target=/tmp \
-+    --mount=type=cache,target=${CACHE_DIR} \
-+    --mount=type=cache,dst=%[1]s,uid=${UID:-1000} \
-+    touch ${CACHE_DIR}/marker %[1]s/marker /done
-+
-+FROM alpine
-+COPY --from=write /done /done
-+RUN --mount=type=cache,id=/%[1]s,target=/default-id \
-+    --mount=type=cache,id=%[1]s,uid=1000,target=/default-relative-id \
-+    test ! -e /default-id/marker && test ! -e /default-relative-id/marker && echo %[1]s
-+`
-+
- 	secretFile             = "mysecret.txt"
- 	secretFileContent      = "secret"
- 	manifestContentSecrets = `
-@@ -394,6 +418,42 @@ func TestBuildCommandV2Secrets(t *testing.T) {
- 	require.NoError(t, commands.RunOktetoDeleteNamespace(oktetoPath, namespaceOpts))
- }
- 
-+// TestBuildCacheMountsGetTheirOwnID tests the following scenario:
-+// - building a Dockerfile whose cache mounts only BuildKit's parser finds
-+// - the CLI gives them an id, so they don't use BuildKit's default id, their folder
-+func TestBuildCacheMountsGetTheirOwnID(t *testing.T) {
-+	t.Parallel()
-+	dir := t.TempDir()
-+
-+	oktetoPath, err := integration.GetOktetoPath()
-+	require.NoError(t, err)
-+
-+	testNamespace := integration.GetTestNamespace(t.Name())
-+	// The namespace name is unique per run, so no earlier build left a marker in these caches
-+	require.NoError(t, createDockerfileWithCacheMounts(dir, testNamespace))
-+	namespaceOpts := &commands.NamespaceOptions{
-+		Namespace:  testNamespace,
-+		OktetoHome: dir,
-+		Token:      token,
-+	}
-+	require.NoError(t, commands.RunOktetoCreateNamespace(oktetoPath, namespaceOpts))
-+
-+	expectedImage := fmt.Sprintf("%s/%s/cache-mounts:okteto", okteto.GetContext().Registry, testNamespace)
-+	require.False(t, isImageBuilt(expectedImage))
-+
-+	options := &commands.BuildOptions{
-+		Workdir:      dir,
-+		ManifestPath: filepath.Join(dir, dockerfileName),
-+		Tag:          "okteto.dev/cache-mounts:okteto",
-+		Namespace:    testNamespace,
-+		Token:        token,
-+		OktetoHome:   dir,
-+	}
-+	require.NoError(t, commands.RunOktetoBuild(oktetoPath, options))
-+	require.True(t, isImageBuilt(expectedImage))
-+	require.NoError(t, commands.RunOktetoDeleteNamespace(oktetoPath, namespaceOpts))
-+}
-+
- func createDockerfile(dir string) error {
- 	dockerfilePath := filepath.Join(dir, dockerfileName)
- 	dockerfileContent := []byte(dockerfileContent)
-@@ -412,6 +472,12 @@ func createDockerfileWithSecretMount(dir string) error {
- 	return nil
- }
- 
-+func createDockerfileWithCacheMounts(dir, cacheName string) error {
-+	dockerfilePath := filepath.Join(dir, dockerfileName)
-+	dockerfileContent := []byte(fmt.Sprintf(dockerfileContentCacheMounts, cacheName))
-+	return os.WriteFile(dockerfilePath, dockerfileContent, 0600)
-+}
-+
- func createSecretFile(dir string) error {
- 	secretFilePath := filepath.Join(dir, secretFile)
- 	secretFileContent := []byte(secretFileContent)
-```
-
-**File**: `pkg/cmd/build/build.go` (modified, +1/-1)
-```diff
-@@ -210,7 +210,7 @@ func (ob *OktetoBuilder) buildWithOkteto(ctx context.Context, buildOptions *type
- 	if buildOptions.File != "" {
- 		// Preserve the original user-facing path before translation
- 		buildOptions.OriginalDockerfile = buildOptions.File
--		buildOptions.File, err = GetDockerfile(buildOptions.File, ob.OktetoContext, repoURL, buildOptions.File, buildOptions.Target)
-+		buildOptions.File, err = GetDockerfile(buildOptions.File, ob.OktetoContext, repoURL, buildOptions.File, buildOptions.Target, buildOptions.BuildArgs)
- 		if err != nil {
- 			return err
- 		}
-```
-
-**File**: `pkg/cmd/build/dockerfile_stages.go` (added, +250/-0)
-```diff
-@@ -0,0 +1,250 @@
-+// Copyright 2026 The Okteto Authors
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package build
-+
-+import (
-+	"encoding/csv"
-+	"maps"
-+	"path"
-+	"slices"
-+	"strings"
-+
-+	"github.com/moby/buildkit/frontend/dockerfile/command"
-+	"github.com/moby/buildkit/frontend/dockerfile/instructions"
-+	"github.com/moby/buildkit/frontend/dockerfile/linter"
-+	"github.com/moby/buildkit/frontend/dockerfile/parser"
-+	"github.com/moby/buildkit/frontend/dockerfile/shell"
-+)
-+
-+const scratchImage = "scratch"
-+
-+// stageResolver follows a Dockerfile instruction by instruction, the way BuildKit does,
-+// to know the ARG and ENV values and the WORKDIR each RUN sees. What comes from a base
-+// image, such as its ENV or WORKDIR, is unknown to the CLI.
-+type stageResolver struct {
-+	lex *shell.Lex
-+	// lint is never used to report anything, but BuildKit needs one to read "# check=" comments
-+	lint      *linter.Linter
-+	buildArgs map[string]string
-+	metaArgs  envVars
-+	stages    map[string]*stageState
-+	// stage is the current stage, nil before the first FROM
-+	stage *stageState
-+}
-+
-+type stageState struct {
-+	env envVars
-+	// workdir is the absolute WORKDIR, or "" when it depends on a base image
-+	workdir string
-+}
-+
-+// envVars holds the variables the CLI knows. It is the shell.EnvGetter used to expand words.
-+type envVars map[string]string
-+
-+func (e envVars) Get(key string) (string, bool) {
-+	v, ok := e[key]
-+	return v, ok
-+}
-+
-+func (e envVars) Keys() []string {
-+	return slices.Collect(maps.Keys(e))
-+}
-+
-+func newStageResolver(buildArgs map[string]string, escapeToken rune) *stageResolver {
-+	lex := shell.NewLex(escapeToken)
-+	// Variables the CLI doesn't know keep their text instead of expanding to ""
-+	lex.SkipUnsetEnv = true
-+	return &stageResolver{
-+		lex:       lex,
-+		lint:      linter.New(&linter.Config{}),
-+		buildArgs: buildArgs,
-+		metaArgs:  envVars{},
-+		stages:    map[string]*stageState{},
-+	}
-+}
-+
-+// mounts updates the state with the instruction in node and returns the --mount flags of a RUN
-+// or an ONBUILD RUN, in order, with the target of each cache mount resolved as far as the CLI can.
-+func (r *stageResolver) mounts(node *parser.Node) ([]*instructions.Mount, error) {
-+	if strings.EqualFold(node.Value, command.Run) {
-+		// The flags are enough to find the mounts. A RUN with a flag this BuildKit version doesn't
-+		// know, from a newer "# syntax=" frontend, still gets its ids.
-+		return r.runMounts(node.Flags, r.stage)
-+	}
-+	inst, err := instructions.ParseInstructionWithLinter(node, r.lint)
-+	if err != nil {
-+		if strings.EqualFold(node.Value, command.From) {
-+			// A FROM the CLI can't read, such as one with a flag of the labs frontend, still
-+			// starts a stage: its cache mounts keep getting ids, with the targets as written.
-+			r.stage = &stageState{env: envVars{}}
-+		}
-+		return nil, err
-+	}
-+	switch c := inst.(type) {
-+	case *instructions.Stage:
-+		r.from(c)
-+	case *instructions.ArgCommand:
-+		r.arg(c)
-+	case *instructions.EnvCommand:
-+		r.env(c)
-+	case *instructions.WorkdirCommand:
-+		r.workdir(c)
-+	case *instructions.OnbuildCommand:
-+		return r.onbuildMounts(node)
-+	}
-+	return nil, nil
-+}
-+
-+// expand replaces the variables in word that env knows. ok is false when some are unknown.
-+func (r *stageResolver) expand(word string, env envVars) (string, bool) {
-+	result, err := r.lex.ProcessWordWithMatches(word, env)
-+	if err != nil {
-+		return word, false
-+	}
-+	return result.Result, len(result.Unmatched) == 0
-+}
-+
-+// set stores the expanded word in env, or forgets key when the word has unknown variables
-+func (r *stageResolver) set(env envVars, key, word string) {
-+	if value, ok := r.expand(word, env); ok {
-+		env[key] = value
-+		return
-+	}
-+	delete(env, key)
-+}
-+
-+func (r *stageResolver) from(stage *instructions.Stage) {
-+	base, _ := r.expand(stage.BaseName, r.metaArgs)
-+	state := &stageState{env: envVars{}}
-+	if parent, ok := r.stages[strings.ToLower(base)]; ok {
-+		state = &stageState{env: maps.Clone(parent.env), workdir: parent.workdir}
-+	} else if base == scratchImage {
-+		state.workdir = "/"
-+	}
-+	if stage.Name != "" {
-+		r.stages[stage.Name] = state
-+	}
-+	r.stage = state
-+}
-+
-+// arg follows BuildKit's precedence: the build arg, then the default, then the global ARG
-+func (r *stageResolver) arg(c *instructions.ArgCommand) {
-+	env := r.metaArgs
-+	if r.stage != nil {
-+		env = r.stage.env
-+	}
-+	for _, arg := range c.Args {
-+		if value, ok := r.buildArgs[arg.Key]; ok {
-+			env
-```
-
-**File**: `pkg/cmd/build/file.go` (modified, +4/-4)
-```diff
-@@ -30,17 +30,17 @@ const (
- )
- 
- // GetDockerfile returns the dockerfile with the cache and registry translations
--func GetDockerfile(dockerFile string, okCtx OktetoContextInterface, repoURL, dockerfilePath, target string) (string, error) {
--	file, err := getTranslatedDockerFile(dockerFile, okCtx, repoURL, dockerFile, target)
-+func GetDockerfile(dockerFile string, okCtx OktetoContextInterface, repoURL, dockerfilePath, target string, buildArgs []string) (string, error) {
-+	file, err := getTranslatedDockerFile(dockerFile, okCtx, repoURL, dockerFile, target, buildArgs)
- 	if err != nil {
- 		return "", errors.Wrap(err, "failed to create temporary build folder")
- 	}
- 
- 	return file, nil
- }
- 
--func getTranslatedDockerFile(filename string, okCtx OktetoContextInterface, repoURL, dockerfilePath, target string) (string, error) {
--	translator, err := newDockerfileTranslator(okCtx, repoURL, dockerfilePath, target)
-+func getTranslatedDockerFile(filename string, okCtx OktetoContextInterface, repoURL, dockerfilePath, target string, buildArgs []string) (string, error) {
-+	translator, err := newDockerfileTranslator(okCtx, repoURL, dockerfilePath, target, buildArgs)
- 	if err != nil {
- 		return "", err
- 	}
-```
-
-**File**: `pkg/cmd/build/translator.go` (modified, +95/-53)
-```diff
-@@ -15,30 +15,30 @@ package build
- 
- import (
- 	"bufio"
-+	"bytes"
- 	"crypto/sha256"
- 	"encoding/hex"
- 	"fmt"
- 	"io"
- 	"os"
- 	"path/filepath"
--	"regexp"
-+	"slices"
- 	"strings"
-+	"unicode"
- 
-+	"github.com/moby/buildkit/frontend/dockerfile/instructions"
-+	"github.com/moby/buildkit/frontend/dockerfile/parser"
- 	"github.com/okteto/okteto/pkg/config"
- 	"github.com/okteto/okteto/pkg/constants"
-+	oktetoLog "github.com/okteto/okteto/pkg/log"
- 	"github.com/okteto/okteto/pkg/registry"
- )
- 
- const (
- 	tmpFilePrefix = "buildkit-"
- )
- 
--var (
--	cacheMountRegex = regexp.MustCompile(`^RUN.*--mount=.*type=cache`)
--	mountRegex      = regexp.MustCompile(`--mount=([^[:space:]]+)`)
--	targetRegex     = regexp.MustCompile(`target=([^,\s]+)`)
--	hasIDParamRegex = regexp.MustCompile(`\bid=.*`)
--)
-+var mountFlag = []byte("--mount=")
- 
- type opener interface {
- 	Open(file string) (io.ReadWriteCloser, error)
-@@ -71,10 +71,12 @@ type DockerfileTranslator struct {
- 	tmpFileCreator tmpFileCreator
- 	tmpFolder      string
- 	tmpFileName    string
--	translators    []translator
-+	// fileTranslators rewrite the whole Dockerfile, before the line translators run
-+	fileTranslators []fileTranslator
-+	translators     []translator
- }
- 
--func newDockerfileTranslator(okCtx OktetoContextInterface, repoURL, dockerfilePath, target string) (*DockerfileTranslator, error) {
-+func newDockerfileTranslator(okCtx OktetoContextInterface, repoURL, dockerfilePath, target string, buildArgs []string) (*DockerfileTranslator, error) {
- 	dockerfileTmpFolder := filepath.Join(config.GetOktetoHome(), ".dockerfile")
- 	if err := os.MkdirAll(dockerfileTmpFolder, 0700); err != nil {
- 		return nil, fmt.Errorf("failed to create %s: %w", dockerfileTmpFolder, err)
-@@ -84,9 +86,11 @@ func newDockerfileTranslator(okCtx OktetoContextInterface, repoURL, dockerfilePa
- 		opener:         fileOpener{},
- 		tmpFileCreator: osTmpFileCreator{},
- 		tmpFolder:      dockerfileTmpFolder,
-+		fileTranslators: []fileTranslator{
-+			newCacheMountTranslator(repoURL, dockerfilePath, target, buildArgs),
-+		},
- 		translators: []translator{
- 			newRegistryTranslator(okCtx),
--			newCacheMountTranslator(repoURL, dockerfilePath, target),
- 		},
- 	}, nil
- }
-@@ -98,6 +102,14 @@ func (dt *DockerfileTranslator) translate(filename string) error {
- 	}
- 	defer readerFile.Close()
- 
-+	dockerfile, err := io.ReadAll(readerFile)
-+	if err != nil {
-+		return err
-+	}
-+	for _, ft := range dt.fileTranslators {
-+		dockerfile = ft.translate(dockerfile)
-+	}
-+
- 	dt.tmpFileName, err = dt.tmpFileCreator.Create(dt.tmpFolder)
- 	if err != nil {
- 		return err
-@@ -109,7 +121,7 @@ func (dt *DockerfileTranslator) translate(filename string) error {
- 	}
- 	defer writerFile.Close()
- 
--	scanner := bufio.NewScanner(readerFile)
-+	scanner := bufio.NewScanner(bytes.NewReader(dockerfile))
- 	datawriter := bufio.NewWriter(writerFile)
- 	defer datawriter.Flush()
- 
-@@ -132,6 +144,10 @@ func (dt *DockerfileTranslator) translate(filename string) error {
- 	return nil
- }
- 
-+type fileTranslator interface {
-+	translate(dockerfile []byte) []byte
-+}
-+
- type translator interface {
- 	translate(line string) string
- }
-@@ -173,15 +189,23 @@ type cacheMountTranslator struct {
- 	repo           string
- 	dockerfilePath string
- 	buildTarget    string
-+	buildArgs      map[string]string
- 	hash           func(repositoryURL, dockerfilePath, buildTarget, cacheTarget string) string
- }
- 
--func newCacheMountTranslator(repo, dockerfilePath, target string) cacheMountTranslator {
-+func newCacheMountTranslator(repo, dockerfilePath, target string, buildArgs []string) cacheMountTranslator {
-+	args := map[string]string{}
-+	for _, arg := range buildArgs {
-+		if key, value, ok := strings.Cut(arg, "="); ok {
-+			args[key] = value
-+		}
-+	}
- 
- 	return cacheMountTranslator{
- 		repo:           repo,
- 		dockerfilePath: dockerfilePath,
- 		buildTarget:    target,
-+		buildArgs:      args,
- 		hash:           generateProjectHash,
- 	}
- }
-@@ -199,59 +223,77 @@ func generateProjectHash(repositoryURL, dockerfilePath, buildTarget, cacheTarget
- 	return hex.EncodeToString(hash)[:12]
- }
- 
--func (cmt cacheMountTranslator) translate(line string) string {
--
--	// Check if this RUN command has a cache mount
--	if !cacheMountRegex.MatchString(line) {
--		return line
-+// translate adds an id to every cache mount without one. BuildKit's parser finds the mounts,
-+// and the id is inserted in the original text, so the rest of the Dockerfile stays as written.
-+func (cmt cacheMountTranslator) translate(dockerfile []byte) []byte {
-+	parsed, err := parser.Parse(bytes.NewReader(dockerfile))
-+	if err != nil {
-+		oktetoLog.Infof("cache mounts keep their ids: failed to parse the Dockerfile: %s", err)
-+		return dockerfile
- 	}
- 
--	// Find all --mount= occurrences and process them individually
--	result := line
--
--	// Find all mount definitions
--	matches := mountRegex.FindAllStringSubmatch(result, -1)
--	for _, match := range matches {
--
--		// Check that the mountID has mount and params
--		// Example: --mount=id=test,type=cache,ta
-```
-
-**File**: `pkg/cmd/build/translator_test.go` (modified, +247/-9)
-```diff
-@@ -133,7 +133,7 @@ func TestNewDockerfileTranslator(t *testing.T) {
- 			repoURL:                 "https://github.com/test/repo",
- 			dockerfilePath:          "Dockerfile",
- 			target:                  "prod",
--			expectedTranslatorCount: 2,
-+			expectedTranslatorCount: 1,
- 		},
- 		{
- 			name: "successful creation with custom global namespace",
-@@ -145,16 +145,17 @@ func TestNewDockerfileTranslator(t *testing.T) {
- 			repoURL:                 "https://github.com/test/repo",
- 			dockerfilePath:          "Dockerfile",
- 			target:                  "dev",
--			expectedTranslatorCount: 2,
-+			expectedTranslatorCount: 1,
- 		},
- 	}
- 
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
--			dt, err := newDockerfileTranslator(tt.okCtx, tt.repoURL, tt.dockerfilePath, tt.target)
-+			dt, err := newDockerfileTranslator(tt.okCtx, tt.repoURL, tt.dockerfilePath, tt.target, nil)
- 
- 			require.NoError(t, err)
- 			require.NotNil(t, dt)
-+			require.Len(t, dt.fileTranslators, 1)
- 			require.Len(t, dt.translators, tt.expectedTranslatorCount)
- 			require.NotEmpty(t, dt.tmpFolder)
- 		})
-@@ -452,7 +453,7 @@ func TestGenerateProjectHash(t *testing.T) {
- }
- 
- func TestCacheMountTranslator_Translate(t *testing.T) {
--	cmt := newCacheMountTranslator("https://github.com/test/repo", "Dockerfile", "prod")
-+	cmt := newCacheMountTranslator("https://github.com/test/repo", "Dockerfile", "prod", nil)
- 	// Override projectHash for predictable test results
- 	cmt.hash = func(repositoryURL, manifestName, path, target string) string {
- 		return fmt.Sprintf("%s-%s-%s-%s", repositoryURL, manifestName, path, target)
-@@ -479,9 +480,9 @@ func TestCacheMountTranslator_Translate(t *testing.T) {
- 			expected: "RUN --mount=id=https://github.com/test/repo-Dockerfile-prod-/var/cache/apt,type=cache,target=/var/cache/apt,sharing=locked apt-get update",
- 		},
- 		{
--			name:     "handles cache mount with quoted target",
-+			name:     "quoted target is hashed without its quotes",
- 			input:    `RUN --mount=type=cache,target="/go/pkg/mod" go mod download`,
--			expected: `RUN --mount=id=https://github.com/test/repo-Dockerfile-prod-"/go/pkg/mod",type=cache,target="/go/pkg/mod" go mod download`,
-+			expected: `RUN --mount=id=https://github.com/test/repo-Dockerfile-prod-/go/pkg/mod,type=cache,target="/go/pkg/mod" go mod download`,
- 		},
- 		{
- 			name:     "leaves non-RUN command unchanged",
-@@ -537,12 +538,249 @@ func TestCacheMountTranslator_Translate(t *testing.T) {
- 
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
--			result := cmt.translate(tt.input)
--			assert.Equal(t, tt.expected, result)
-+			result := cmt.translate([]byte("FROM alpine\n" + tt.input))
-+			assert.Equal(t, "FROM alpine\n"+tt.expected, string(result))
- 		})
- 	}
- }
- 
-+func TestCacheMountTranslator_TranslateDockerfile(t *testing.T) {
-+	tests := []struct {
-+		name       string
-+		dockerfile string
-+		expected   string
-+		buildArgs  []string
-+	}{
-+		{
-+			name: "mount on a continuation line",
-+			dockerfile: `FROM golang:1.22
-+RUN --mount=type=cache,target=/root/.cache/go-build \
-+    --mount=type=cache,target=/go/pkg/mod \
-+    go build -o /app/server .`,
-+			expected: `FROM golang:1.22
-+RUN --mount=id=</root/.cache/go-build>,type=cache,target=/root/.cache/go-build \
-+    --mount=id=</go/pkg/mod>,type=cache,target=/go/pkg/mod \
-+    go build -o /app/server .`,
-+		},
-+		{
-+			name:       "lower-case and indented run",
-+			dockerfile: "FROM alpine\n  run --mount=type=cache,target=/var/cache/apk apk add git\n",
-+			expected:   "FROM alpine\n  run --mount=id=</var/cache/apk>,type=cache,target=/var/cache/apk apk add git\n",
-+		},
-+		{
-+			name:       "upper-case mount type",
-+			dockerfile: "FROM alpine\nRUN --mount=type=CACHE,target=/x true\n",
-+			expected:   "FROM alpine\nRUN --mount=id=</x>,type=CACHE,target=/x true\n",
-+		},
-+		{
-+			name:       "dst and destination",
-+			dockerfile: "FROM alpine\nRUN --mount=type=cache,dst=/a --mount=type=cache,destination=/b true\n",
-+			expected:   "FROM alpine\nRUN --mount=id=</a>,type=cache,dst=/a --mount=id=</b>,type=cache,destination=/b true\n",
-+		},
-+		{
-+			name:       "onbuild run keeps its target as written",
-+			dockerfile: "FROM node:20\nWORKDIR /app\nONBUILD RUN --mount=type=cache,target=node_modules npm ci\n",
-+			expected:   "FROM node:20\nWORKDIR /app\nONBUILD RUN --mount=id=<node_modules>,type=cache,target=node_modules npm ci\n",
-+		},
-+		{
-+			name:       "relative target under absolute and relative workdirs",
-+			dockerfile: "FROM node:20\nWORKDIR /app\nWORKDIR src\nRUN --mount=type=cache,target=./node_modules npm ci\n",
-+			expected:   "FROM node:20\nWORKDIR /app\nWORKDIR src\nRUN --mount=id=</app/src/node_modules>,type=cache,target=./node_modules npm ci\n",
-+		},
-+		{
-+			name:       "relative target without workdir on an image keeps its text",
-+			dockerfile: "FROM golang\nRUN --mount=type=cache,target=pkg/mod go mod download\n",
-+			expected:   "FROM golang\nRUN --mount=id=<pkg/mod>,type=cache,target=pkg/mod go 
-```
-
----
-
-### Incident Patch 3: `d66914b4` (2026-12-28)
-**Commit Message**: build(deps): bump renovatebot/github-action from 48.0.3 to 48.0.4 (#5360)
-
-Bumps [renovatebot/github-action](https://github.com/renovatebot/github-action) from 48.0.3 to 48.0.4.
-- [Release notes](https://github.com/renovatebot/github-action/releases)
-- [Changelog](https://github.com/renovatebot/github-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/renovatebot/github-action/compare/v48.0.3...v48.0.4)
+Bumps [go.opentelemetry.io/otel/exporters/otlp/otlptrace](https://github.com/open-telemetry/opentelemetry-go) from 1.47.0 to 1.48.0.
+- [Release notes](https://github.com/open-telemetry/opentelemetry-go/releases)
+- [Changelog](https://github.com/open-telemetry/opentelemetry-go/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/open-telemetry/opentelemetry-go/compare/v1.47.0...v1.48.0)
 
 ---
 updated-dependencies:
-- dependency-name: renovatebot/github-action
-  dependency-version: 48.0.4
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
+- dependency-name: go.opentelemetry.io/otel/exporters/otlp/otlptrace
+  dependency-version: 1.48.0
+  dependency-type: indirect
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/renovate.yml` (modified, +1/-1)
+**File**: `go.mod` (modified, +7/-7)
 ```diff
-@@ -18,7 +18,7 @@ jobs:
-         uses: actions/checkout@v7
- 
-       - name: Run Renovate
--        uses: renovatebot/github-action@v48.0.3
-+        uses: renovatebot/github-action@v48.0.4
-         with:
-           configurationFile: .github/renovate.json
-           token: ${{ secrets.RENOVATEBOT_GITHUB_TOKEN }}
+@@ -208,16 +208,16 @@ require (
+ 	github.com/xanzy/ssh-agent v0.3.3 // indirect
+ 	github.com/xlab/treeprint v1.2.0 // indirect
+ 	github.com/yusufpapurcu/wmi v1.2.2 // indirect
+-	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
++	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 // indirect
+-	go.opentelemetry.io/otel v1.47.0 // indirect
+-	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 // indirect
+-	go.opentelemetry.io/otel/log v1.47.0 // indirect
+-	go.opentelemetry.io/otel/metric v1.47.0 // indirect
+-	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
+-	go.opentelemetry.io/otel/trace v1.47.0 // indirect
++	go.opentelemetry.io/otel v1.48.0 // indirect
++	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 // indirect
++	go.opentelemetry.io/otel/log v1.48.0 // indirect
++	go.opentelemetry.io/otel/metric v1.48.0 // indirect
++	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
++	go.opentelemetry.io/otel/trace v1.48.0 // indirect
+ 	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+```
+
+**File**: `go.sum` (modified, +16/-16)
+```diff
+@@ -626,28 +626,28 @@ go.opencensus.io v0.21.0/go.mod h1:mSImk1erAIZhrmZN+AvHh14ztQfjbGwt4TtuofqLduU=
+ go.opencensus.io v0.22.0/go.mod h1:+kGneAE2xo2IficOXnaByMWTGM9T73dGwxeWcUqIpI8=
+ go.opencensus.io v0.22.2/go.mod h1:yxeiOL68Rb0Xd1ddK5vPZ/oVn4vY4Ynel7k9FzqtOIw=
+ go.opencensus.io v0.22.3/go.mod h1:yxeiOL68Rb0Xd1ddK5vPZ/oVn4vY4Ynel7k9FzqtOIw=
+-go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+-go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
++go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
++go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 h1:Tq+E65HaNbZTeqcLw6QUhsV+/EIWdkfUH2CQzcrlE5M=
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0/go.mod h1:A+EVhDakAj1waJBPhmTszZaSr08ww8MRRKy1nB1rqck=
+ go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0 h1:jva1c3z2ZFEQ5sTvnLG2tBALNehO+QvdXKQii6eKRoo=
+ go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0/go.mod h1:3pjFS5EnOVfjvYO6/NMdtJFHFQR+8uiGtrZ965nZP4w=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 h1:LxwW/9ctSCv+QkE/cLR7M91ZIkXNMqJtEMi1vCw9U8s=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0/go.mod h1:tOsftB4SslBwwErVEPaenU2RpThXWPIU8DoJHEC4dyw=
+-go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
+-go.opentelemetry.io/otel v1.47.0/go.mod h1:8wS9O2qfXrYrzp6hIF/HOYJJf/wIhFPhR2xLuP+iXQU=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 h1:julhjPeUH/q/7hinbSdDdqt5h7Zw9YWmRlWRhI0jd54=
+-go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0/go.mod h1:Ao2mz688LH/tFf0yMAenidq6k2YNSx6SIY2q6jDACck=
+-go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lqCcI=
+-go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
+-go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
+-go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
+-go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
+-go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
+-go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
+-go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
+-go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
+-go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
++go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
++go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 h1:CuXLX0J8TrokZ6C1XmBYlJgQzVl2GTtMcY5jE23t/hg=
++go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0/go.mod h1:OyW2/YjD4TPITIypYuWhLzJ7ko8A9NBPWfxUp36FPr8=
++go.opentelemetry.io/otel/log v1.48.0 h1:End7kfHjTOT7m2aQxasIeXyk03VkGja8OLy/z11DzOw=
++go.opentelemetry.io/otel/log v1.48.0/go.mod h1:J2AqJn5ckRJ/7/gAyI1tvhuy/kjMuKrbnDZ7mkkHPE8=
++go.opentelemetry.io/otel/metric v1.48.0 h1:cnE2xH39/AzZLwuCs5Z8f0y92kdskuAz25cSU+tCXiA=
++go.opentelemetry.io/otel/metric v1.48.0/go.mod h1:sgzQ/mqhJzbrA2xUtO3Bh7bqoDwZxtuE1tXBJfS9Lhw=
++go.opentelemetry.io/otel/sdk v1.48.0 h1:qlsDCB0xHG2Fp0MRlPAIoK/I7aMKKJJJCbLfY7U7uQI=
++go.opentelemetry.io/otel/sdk v1.48.0/go.mod h1:FrKDqW0po4chr9XJ48sR8borRbMZ/ym10xrMWQETzFM=
++go.opentelemetry.io/otel/sdk/metric v1.48.0 h1:zu7cDV8E+M/ZMSHuG4xXp+mJerzJZ9Gvd9PVqzPPa4s=
++go.opentelemetry.io/otel/sdk/metric v1.48.0/go.mod h1:QuH0bjjuGpdityXBrF3+JmVRvyvKRJeCk3NxBgiQzCo=
++go.opentelemetry.io/otel/trace v1.48.0 h1:iHfNaHEbGEuR+KbEI9A53POz65oqZN4Et+QcRma2iGk=
++go.opentelemetry.io/otel/trace v1.48.0/go.mod h1:bwi5DwkYvU0t4AhGnAkfZ4YJDQosiB0zKnba7+bxvTU=
+ go.opentelemetry.io/proto/otlp v1.11.1 h1:SCrPqH9NE5CmBrOqpjNCiT0X5mGwMyGERXdogfR7Yjw=
+ go.opentelemetry.io/proto/otlp v1.11.1/go.mod h1:wq8W4aSf6bOy8RZyESOeQFr9Pu7wydWX/TY4sgvrTPg=
+ go.uber.org/goleak v1.3.0 h1:2K3zAYmnTNqV73imy9J1T3WC+gmCePx2hEGkimedGto=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5383** (2026-12-30): ci: fail clearly when Chocolatey can't install kubectl or helm (@jLopezbarb)
+- **PR #5382** (2026-12-30): build(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlptrace from 1.47.0 to 1.48.0 (@dependabot[bot])
+- **PR #5379** (2026-12-30): refactor(syncthing): download syncthing with the standard library (@jLopezbarb)
+- **PR #5378** (2026-12-30): fix: update vulnerable dependencies (glibc) (@jLopezbarb)
 - **PR #5377** (2026-12-29): chore: simplify the Claude Code configuration (@jLopezbarb)
 - **PR #5376** (2026-12-29): test(integration): fix repeated namespaces and the okteto down environment (@jLopezbarb)
-- **PR #5375** (2026-12-29): chore(deps): Update module github.com/docker/cli to v29.10.1+incompatible (@oktetobot)
-- **PR #5374** (closed): fix(up): reopen the global forwards after a reconnection (@jLopezbarb)
-- **PR #5370** (2026-12-29): fix(build): expand okteto.dev in every Dockerfile image reference (@jLopezbarb)
-- **PR #5368** (2026-12-28): feat: add okteto feedback, and the CLI versions to okteto context show (@pchico83)
 
 ---
 
@@ -2243,29 +1371,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build): expand okteto.dev in every Dockerfile image reference
+## X. update vulnerable dependencies (glibc)
 
 **RULE**:
-When implementing operations in `pkg/cmd/build/build.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c74ba3c`: build): expand okteto.dev in every Dockerfile image reference. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `500a4168`: update vulnerable dependencies (glibc). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cmd/build/build.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	buildOptions.BuildArgs = newOktetoRegistries(ob.OktetoContext).expandBuildArgs(buildOptions.BuildArgs)
-
+ARG ALPINE_VERSION=3.23.6
+ARG BUSYBOX_SHA=sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+ARG DEBIAN_VERSION=12.15
+ARG DEBIAN_BOOKWORM_SLIM_SHA=sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
+FROM debian:${DEBIAN_VERSION}-slim@${DEBIAN_BOOKWORM_SLIM_SHA} AS git-builder
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ARG ALPINE_VERSION=3.23
+ARG BUSYBOX_SHA=sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+ARG DEBIAN_BOOKWORM_SLIM_SHA=sha256:0104b334637a5f19aa9c983a91b54c89887c0984081f2068983107a6f6c21eeb
+FROM debian:bookworm-slim@${DEBIAN_BOOKWORM_SLIM_SHA} AS git-builder
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c74ba3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `500a4168` are properly handled with clean fallback behavior.

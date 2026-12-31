@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T15:48:41.928Z",
+  "timestamp": "2026-12-31T02:49:12.673Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T15:48:41.928Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T02:49:12.673Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `1b5d9793`  
+> **Source Version**: `30ee721a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T15:48:25.848Z  
+> **Timestamp**: 2026-12-31T02:49:01.410Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T15:48:25.843Z  
+> **Harvest Timestamp**: 2026-12-31T02:49:01.404Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3337 stars
+- **Stars / Engagement**: 3390 stars
 
 ---
 
@@ -1762,11 +1762,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7013** (2026-12-29): **fix(installer): no overriding advice beside a stopped packaged service**
-  *Symptoms*: ## Problem  When a user declines a service (answering `n`, or `FREENET_NO_SERVICE=1`), `install.sh` prints two `service install` commands for later. If systemd already knows a stopped `freenet` unit from outside `/etc/systemd/system`, such as one from a package, both commands are bad advice. `service install --system` overrides the packaged unit for the current user, so the node changes user and data directory. `service install` adds a second node beside it.  ## Solution  The installer still warns that nothing supervises the node. It then names the existing unit and says how to start or replace it, instead of printing those commands. This is the text it already printed when the user accepted a service, now shared as `explain_other_system_unit`.  That text named the binary just installed, but the re-run it recommends can install another copy (after `curl | sudo sh`, or with a custom `FREENET_INSTALL_DIR`), so it no longer names a path.  ## Testing  - `sh scripts/test-install-sh.sh` passes (514 checks), and `shellcheck -x` is clean on both scripts. - The new and tightened checks fail against the old `install.sh`. They cover `FREENET_NO_SERVICE=1`, the answer `n`, and a failed user service install. - Another check covers a stopped unit that this installer wrote, which still gets the usual commands. It fails if that condition is removed. - The tests stub `systemctl`. This was not tried on a real system with a packaged unit.  Existing tests missed this because they covered an exis
+- **Issue #7049** (2026-12-31): **fix(ring): keep busy neighbours protected when shedding connections**
+  *Symptoms*: ## Problem  When a node has to drop a connection, connection maintenance leaves out peers with recent traffic before it works out which neighbours matter. The meter still offers those peers as candidates, so a busy nearest or topology-critical neighbour has no known distance, loses its protection and can be the one dropped. Periodic gossip counts as recent traffic, so this happens in ordinary operation.  A connected peer also loses its bandwidth history whenever the bounded transport metrics table does not list it.  ## Solution  - `adjust_topology` takes two maps. Removal works from every ring connection, so who is busy no longer affects the choice. Swaps and new targets still use only idle neighbours, or all of them when every neighbour is busy, as before. - The bandwidth meter keeps the history of every current ring connection, not only of peers in the current metrics snapshot.  One consequence: a busy peer that matters little to the topology can now be dropped before an idle one.  `LiveTransactionTracker` keeps its current semantics, because tightening them broke `test_six_peer_contract_lifecycle` in #4164.  ## Testing  - Four new regression tests fail without the fix: a busy nearest neighbour, a busy topology-critical neighbour, a victim that does not depend on who is busy, and a connected peer missing from the snapshot. Existing tests passed the topology manager a complete neighbour map, so none covered the filtering in the maintenance loop. - Two more tests guard swaps 
 
-- **Issue #7012** (2026-12-29): **test(bench): time only the transfer in the warm-connection benchmark**
-  *Symptoms*: ## Problem  The `warm_connection` benchmark is meant to time a transfer on a connection that is already warm. Its timer started before the connection was made, so CI reported handshake + three warm-up messages + transfer as warm throughput.  Moving the timer alone would not work. The benchmark read a virtual clock that moves in 10 ms steps, at least about 1 ms of real time apart, while a whole iteration in CI takes roughly 0.5 ms. A short window would often read zero, and Criterion drops a benchmark that has a zero sample. `transport/connection/establish` was already missing from CI results for that reason: nothing advances its virtual clock.  ## Solution  - `warm_connection` times only the 16 KB transfer after the warm-up. - The cold-start, warm and connection-setup benchmarks report wall-clock time. They simulate no network delay, so this measures the cost of the transport code. The mock peers still run on virtual time. - The cold-start timer stops before the connections are torn down. - `ci-guide.md`, the benchmark comments and the CI summary text now say what is timed and on which clock.  **Ignore the first benchmark comparison.** The benchmark names are unchanged, so it sets wall-clock times against main's old virtual-time baseline. Cold and warm will probably show a large false improvement. This ends once main saves a new baseline.  ## Testing  - A short unoptimized run of `transport_ci` at da81f38c9 printed a time for all three benchmarks, including `establish`. The co
+- **Issue #7048** (2026-12-30): **fix(operations): align relay CONNECT and reply handling across ops**
+  *Symptoms*: ## Problem  The operation drivers handle the same situations in slightly different ways. Relay CONNECT keeps its own bookkeeping instead of the shared relay admission, and a reply that does not answer the request takes a different path from a reply for another key. A relay's CONNECT driver also cannot tell whether a `ConnectFailed` came from the joiner's side or from the hop it forwarded to, so its peer scores are less accurate than they could be.  ## Solution  - Relay CONNECT drivers hold a `RelayDriverAdmission` permit until they exit. They use a separate instance, so joins and contract requests are counted apart, with a higher per-source cap because a gateway relays all its joiners under one address. A refused request is answered `Rejected`, can be sent again, and is reported as a `connect_rejected` event. A driver runs for at most `OPERATION_TTL`. - The originator's GET, PUT and SUBSCRIBE drivers handle a reply that does not answer the request like a wrong-key reply: the attempt is labelled `WrongReply` and the next peer is asked. `RetryLoopOutcome::Unexpected` is no longer needed and is removed. - `waiter_for_message` passes a driver the messages of its own operation. `ConnectFailed` from the peer that sent the request arrives as the new `WaiterReply::UpstreamConnectFailed`, so the relay updates an acceptor's score on a report from the joiner's side about an answer it relayed, and reads a report from the hop as "could not re-route".  There is no wire format change.  ## T
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1783,652 +1783,1266 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b5d9793` (2026-12-29)
-**Commit Message**: fix(installer): no overriding advice beside a stopped packaged service (#7013)
+### Incident Patch 1: `30ee721a` (2026-12-31)
+**Commit Message**: fix(ring): keep busy neighbours protected when shedding connections (#7049)
 
-**File**: `scripts/install.sh` (modified, +37/-22)
+**File**: `crates/core/src/ring.rs` (modified, +328/-65)
 ```diff
-@@ -974,7 +974,8 @@ resolve_service_action() {
- }
- 
- # Loud warning printed whenever a node is left unsupervised. $2 = "warn-only"
--# skips the `service install` commands, for callers where they cannot work.
-+# skips the `service install` commands, for callers where they cannot work. Nor
-+# are they printed beside a stopped system service from elsewhere.
- # No command line carries a trailing `# ...` comment (see print_closing_hints).
- # If this run stopped a user service, the node need not end up unsupervised:
- # start that service again, first of all, instead of warning. Likewise a launchd
-@@ -1004,6 +1005,13 @@ warn_unsupervised() {
-     if [ "${2:-}" = "warn-only" ]; then
-         return 0
-     fi
-+    if ! has_system_unit; then
-+        idle_unit=$(other_system_unit)
-+        if [ -n "$idle_unit" ]; then
-+            explain_other_system_unit "$idle_unit" 0
-+            return 0
-+        fi
-+    fi
-     echo "To set up auto-updating supervision later, run ONE of these."
-     echo "A system service (best on servers):"
-     printf '  sudo %s service install --system\n' "$(shell_word "$bin")"
-@@ -1012,6 +1020,33 @@ warn_unsupervised() {
-     echo ""
- }
- 
-+# Say that the systemd system service with the unit file $1, which this installer
-+# did not set up (see other_system_unit), was left alone, and how to replace it.
-+#   $2 = was_active ("1"/"0")
-+# `service install --system` would write a unit that overrides that one, for the
-+# current user: the node would change user and data directory. A user service
-+# would be a second node beside it.
-+explain_other_system_unit() {
-+    warn "Freenet already has a system service that this installer did not set up:"
-+    warn "  $1"
-+    warn "It was left as it is, and this run set up no other service. If it came from"
-+    warn "a package, your package manager updates it."
-+    if [ "$2" = "1" ]; then
-+        warn "It still runs the version it was started with. To restart it:"
-+        warn "  sudo systemctl restart freenet"
-+    else
-+        warn "It is not running. To start it:"
-+        warn "  sudo systemctl start freenet"
-+    fi
-+    # No `service install --system` command here: it would skip the checks in the
-+    # system) branch of setup_service. A re-run goes through them.
-+    warn "To run the version from this installer as the service instead, first stop and"
-+    warn "remove that one (uninstall its package, if it has one). Then log in as the"
-+    warn "user the node should run as, and re-run the installer without sudo:"
-+    warn "  curl -fsSL https://freenet.org/install.sh | sh"
-+    warn "The new service may not use the old one's data and identity."
-+}
-+
- # Say how to move the existing systemd system service to the new version, when
- # this run installed the binary $1 but neither started nor restarted that service.
- #   $2 = was_active ("1"/"0", optional, defaults to "1")
-@@ -1652,27 +1687,7 @@ setup_service() {
-             fi
-             ;;
-         keep)
--            # `service install --system` would write a unit that overrides this
--            # one, for the current user: the node would change user and data
--            # directory. A user service would be a second node beside it.
--            warn "Freenet already has a system service that this installer did not set up:"
--            warn "  $(other_system_unit)"
--            warn "It was left as it is, and no other service was set up. If it came from a"
--            warn "package, your package manager updates it."
--            if [ "$system_was_active" = "1" ]; then
--                warn "It still runs the version it was started with. To restart it:"
--                warn "  sudo systemctl restart freenet"
--            else
--                warn "It is not running. To start it:"
--                warn "  sudo systemctl start freenet"
--            fi
--            # No `service install --system` command here: it would skip the checks
--            # of the system) branch above. A re-run goes through them.
--            warn "To run '$bin' as the service instead, first stop and"
--            warn "remove that one (uninstall its package, if it has one). Then log in as the"
--            warn "user the node should run as, and re-run the installer without sudo:"
--            warn "  curl -fsSL https://freenet.org/install.sh | sh"
--            warn "The new service may not use the old one's data and identity."
-+            explain_other_system_unit "$(other_system_unit)" "$system_was_active"
-             ;;
-         *)
-             # Unreachable by construction — but a `case` with no default arm
-```
-
-**File**: `scripts/test-install-sh.sh` (modified, +32/-1)
-```diff
-@@ -1535,6 +1535,7 @@ done
- # shellcheck disable=SC2016
- unsup=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -eu -c '
-     . "$INSTALL"
-+    other_system_unit() { :; }
-     warn_unsupervised "/opt/My Apps/freenet"
- ' 2>&1)
- case "$unsup" in
-@@ -2666,6 +2667,7 @@ run_main_service() {
-                 "--user start freenet")
-                     echo start >> "$SVC_DIR/calls"; echo active > "$SVC_DIR/state" ;;
-                 is-active*) return 3 ;;
-+                "show -p FragmentPath freenet") echo "FragmentPath=" ;;
-                 *) echo "unexpected: $*" >> "$SVC_DIR/calls"; return 1 ;;
-             esac
-         }
-@@ -3017,12 +3019,41 @@ for who in 'sudo() { [ "$1" != -n ] || return 0; shift; "$@"; }' 'sudo() { retur
-             # user can run and update this binary (under /root after `sudo sh`).
-             *"NOT running under a service manager"*|*"installed as a system service"*|*"Freenet service started."*|*"/freenet service install"*|*"/freenet' service install"*)
-                 fail "main: says so, and how to replace it (is-active: $sys_rc, $who)" "got: $svc_out" ;;
--            *"did not set up:"*"$OTHER_UNIT"*"sudo systemctl $verb freenet"*"remove that one"*"re-run the installer without sudo"*)
-+            *"did not set up:"*"$OTHER_UNIT"*"sudo systemctl $verb freenet"*"To run the version from this installer as the service instead"*"remove that one"*"re-run the installer without sudo"*)
-                 pass "main: says so, and how to replace it (is-active: $sys_rc, $who)" ;;
-             *) fail "main: says so, and how to replace it (is-active: $sys_rc, $who)" "got: $svc_out" ;;
-         esac
-     done
- done
-+# The same unit, stopped, when no service is set up: no command that would
-+# override it or add a user service beside it. Also when refreshing an existing
-+# user service fails.
-+for how in FREENET_NO_SERVICE=1 "answer n" "user service install fails"; do
-+    no_service=0 answer=n user_unit="" want_calls=""
-+    case "$how" in
-+        FREENET_NO_SERVICE=1) no_service=1 ;;
-+        "user service"*) answer=y user_unit='has_user_unit() { return 0; }' want_calls=bin-install ;;
-+    esac
-+    run_main_service "FAKE_BIN_FAIL=install; $REAL_SETUP; OTHER_UNIT='$OTHER_UNIT'; SYS_RC=3; $PACKAGED
-+        $user_unit" inactive "$no_service" "$answer"
-+    check_eq "main ($how): a stopped packaged system service is left alone" "$want_calls rc=0" "$svc_calls rc=$svc_rc"
-+    case "$svc_out" in
-+        *"/freenet service install"*|*"/freenet' service install"*)
-+            fail "main ($how): advises no command that overrides a packaged service" "got: $svc_out" ;;
-+        *"NOT running under a service manager"*"did not set up:"*"$OTHER_UNIT"*"this run set up no other service"*"sudo systemctl start freenet"*"To run the version from this installer as the service instead"*)
-+            pass "main ($how): advises no command that overrides a packaged service" ;;
-+        *) fail "main ($how): advises no command that overrides a packaged service" "got: $svc_out" ;;
-+    esac
-+done
-+# systemd also reports the file of a unit that this installer wrote, in
-+# /etc/systemd/system. That one is not from elsewhere: keep the usual commands.
-+run_main_service "FAKE_BIN_FAIL=none; $REAL_SETUP; OTHER_UNIT='$OTHER_UNIT'; SYS_RC=3; $PACKAGED
-+    has_system_unit() { return 0; }" inactive 0 n
-+case "$svc_out" in
-+    *"did not set up:"*) fail "main (answer n): a stopped service of ours is not called someone else's" "got: $svc_out" ;;
-+    *"service install --system"*) pass "main (answer n): a stopped service of ours is not called someone else's" ;;
-+    *) fail "main (answer n): a stopped service of ours is not called someone else's" "got: $svc_out" ;;
-+esac
- # shellcheck disable=SC2016
- run_main_service "FAKE_BIN_FAIL=none; $REAL_SETUP"'
-     has_user_unit() { return 1; }
-```
-
----
-
-### Incident Patch 2: `d032e50c` (2026-12-29)
-**Commit Message**: fix: make logging unconditional so builds without `trace` compile (#7011)
-
-**File**: `crates/core/Cargo.toml` (modified, +8/-5)
-```diff
-@@ -227,8 +227,8 @@ opentelemetry-jaeger = { workspace = true, features = ["collector_client", "isah
- tracing = { workspace = true, features = ["release_max_level_info"] }
- tracing-core = { workspace = true }
- tracing-opentelemetry = { workspace = true, optional = true }
--tracing-subscriber = { workspace = true, features = ["json"], optional = true }
--tracing-appender = { workspace = true, optional = true }
-+tracing-subscriber = { workspace = true, features = ["json"] }
-+tracing-appender = { workspace = true }
- # Non-optional: the SDK metrics pipeline (tracing::otel) ships in every build.
- # default-features = false + explicit list drops the logs exporter; only metrics
- # is a goal here (see docs/design/otel-metrics-exporter.md, non-goals). It does
-@@ -398,10 +398,13 @@ chrono = { workspace = true }
- winres = "0.1"
- 
- [features]
--default = ["redb", "trace", "websocket", "wasmtime-backend"]
-+default = ["redb", "websocket", "wasmtime-backend"]
- sqlite = ["sqlx"]
--trace = ["tracing-subscriber", "tracing-appender"]
--trace-ot = ["opentelemetry-jaeger", "opentelemetry/trace", "opentelemetry_sdk/trace", "trace", "tracing-opentelemetry"]
-+# Does nothing: logging is in every build. Kept so that commands and dependents
-+# naming it still work. Do not put code behind it
-+# (tests/trace_feature_gates_nothing.rs).
-+trace = []
-+trace-ot = ["opentelemetry-jaeger", "opentelemetry/trace", "opentelemetry_sdk/trace", "tracing-opentelemetry"]
- websocket = ["axum/ws"]
- testing = ["freenet-stdlib/testing", "parking_lot/deadlock_detection", "dep:turmoil", "tokio/test-util"]
- console-subscriber = ["dep:console-subscriber", "tokio/tracing"]
-```
-
-**File**: `crates/core/src/client_events/websocket.rs` (modified, +0/-1)
-```diff
-@@ -10058,7 +10058,6 @@ mod tests {
-         fbb.finished_data().to_vec()
+@@ -6350,6 +6350,50 @@ impl Ring {
      }
+ }
  
--    #[cfg(feature = "trace")]
-     #[tokio::test(start_paused = true)]
-     async fn flatbuffers_client_errors_use_error_union_tag_and_dedup_blocked_node_queries() {
-         let key_bytes = [0x42u8; 32];
-```
-
-**File**: `crates/core/src/config.rs` (modified, +29/-37)
-```diff
-@@ -9287,55 +9287,47 @@ impl GlobalTestMetrics {
- /// See `tracing::tracer::init_cli_stderr_tracer` for why stderr specifically
- /// (#5244).
- pub fn set_cli_logger(level: tracing::level_filters::LevelFilter) {
--    #[cfg(feature = "trace")]
-+    static CLI_LOGGER_SET: AtomicBool = AtomicBool::new(false);
-+    if CLI_LOGGER_SET
-+        .compare_exchange(
-+            false,
-+            true,
-+            std::sync::atomic::Ordering::Release,
-+            std::sync::atomic::Ordering::SeqCst,
-+        )
-+        .is_err()
-     {
--        static CLI_LOGGER_SET: AtomicBool = AtomicBool::new(false);
--        if CLI_LOGGER_SET
--            .compare_exchange(
--                false,
--                true,
--                std::sync::atomic::Ordering::Release,
--                std::sync::atomic::Ordering::SeqCst,
--            )
--            .is_err()
--        {
--            return;
--        }
-+        return;
++/// One topology decision for the maintenance tick, over the ring connections in
++/// `peers`.
++///
++/// Peers with a live transaction are kept out of swaps, which are optional and
++/// can wait, unless every peer has one. They still count as neighbours when a
++/// connection must go: `has_live_connection` is true after any recent message,
++/// periodic gossip included, so it says nothing about how much a peer matters
++/// to the topology.
++fn evaluate_topology(
++    connection_manager: &ConnectionManager,
++    live_tx_tracker: &LiveTransactionTracker,
++    peers: &BTreeMap<Location, Vec<Connection>>,
++    current_connections: usize,
++    at_time: Instant,
++) -> TopologyAdjustment {
++    let is_idle = |conn: &Connection| {
++        conn.location
++            .socket_addr()
++            .is_none_or(|addr| !live_tx_tracker.has_live_connection(addr))
++    };
++    let mut idle_peers = peers.clone();
++    idle_peers.retain(|_, conns| {
++        conns.retain(is_idle);
++        !conns.is_empty()
++    });
++    if idle_peers.is_empty() && !peers.is_empty() {
++        tracing::debug!(
++            current_connections,
++            live_tx_peers = live_tx_tracker.len(),
++            "Every neighbor has a live transaction; considering all of them for swaps"
++        );
++        idle_peers = peers.clone();
 +    }
- 
--        // Best-effort: a CLI subcommand that cannot install a subscriber must
--        // still do its job. Failing the update because logging could not start
--        // would turn a diagnostics problem into an outage.
--        if let Err(e) = crate::tracing::tracer::init_cli_stderr_tracer(level) {
--            eprintln!("Warning: could not initialize logging for this command: {e}");
--        }
-+    // Best-effort: a CLI subcommand that cannot install a subscriber must
-+    // still do its job. Failing the update because logging could not start
-+    // would turn a diagnostics problem into an outage.
-+    if let Err(e) = crate::tracing::tracer::init_cli_stderr_tracer(level) {
-+        eprintln!("Warning: could not initialize logging for this command: {e}");
-     }
--    #[cfg(not(feature = "trace"))]
--    let _ = level;
- }
- 
- pub fn set_logger(
-     level: Option<tracing::level_filters::LevelFilter>,
-     endpoint: Option<String>,
-     log_dir: Option<&Path>,
- ) {
--    #[cfg(feature = "trace")]
-+    static LOGGER_SET: AtomicBool = AtomicBool::new(false);
-+    if LOGGER_SET
-+        .compare_exchange(
-+            false,
-+            true,
-+            std::sync::atomic::Ordering::Release,
-+            std::sync::atomic::Ordering::SeqCst,
-+        )
-+        .is_err()
-     {
--        static LOGGER_SET: AtomicBool = AtomicBool::new(false);
--        if LOGGER_SET
--            .compare_exchange(
--                false,
--                true,
--                std::sync::atomic::Ordering::Release,
--                std::sync::atomic::Ordering::SeqCst,
--            )
--            .is_err()
--        {
--            return;
--        }
--
--        crate::tracing::tracer::init_tracer(level, endpoint, log_dir)
--            .expect("failed tracing initialization")
-+        return;
-     }
 +
-+    crate::tracing::tracer::init_tracer(level, endpoint, log_dir)
-+        .expect("failed tracing initialization")
- }
- 
- /// Parse the remote gateway index, dropping an entry that does not deserialize
-```
-
-**File**: `crates/core/src/contract/delegate_app_registry.rs` (modified, +0/-1)
-```diff
-@@ -1102,7 +1102,6 @@ mod tests {
-     /// refusal may write a line each time, whichever limit it met.
-     ///
-     /// FALSIFY by logging every refusal of any one reason: 50 lines.
--    #[cfg(feature = "trace")]
-     #[tokio::test(start_paused = true)]
-     #[serial_test::serial]
-     async fn repeated_refusals_do_not_repeat_the_log_line() {
-```
-
-**File**: `crates/core/src/contract/executor/pool_tests/subscriber_limit_tests.rs` (modified, +2/-16)
-```diff
-@@ -594,7 +594,6 @@ async fn test_reconnection_does_not_inflate_client_count() {
- /// process-global `tracing` `Interest` to `never`, and the event then never
- /// arrives (#4927). Every test in this file asserting on captured logs depends
- /// on that helper's fix — do not inline a bare `set_default` capture back here.
--#[cfg(feature = "trace")]
- fn install_log_capture() -> (
-     std::sync::Arc<std::sync::Mutex<Vec<String>>>,
-     tracing::subscriber::DefaultGuard,
-@@ -616,7 +615,6 @@ fn install_log_capture() -> (
++    let own_location = connection_manager.own_location().location();
++    connection_manager.topology_manager.write().adjust_topology(
++        peers,
++        &idle_peers,
++        &own_location,
++        at_time,
++        current_connections,
++    )
++}
++
+ /// Bridge the transport layer's per-peer wire-byte counters into the
+ /// topology meter so `TopologyManager::adjust_topology` can make load-aware
+ /// connection decisions in production (#3453).
+@@ -6384,12 +6428,15 @@ impl Ring {
  ///
- /// The mock executor has no shared storage, so this exercises the LOCAL-storage
- /// (`else`) branch — see the `_shared_*` tests below for the shared branch.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn send_update_notification_absent_local_snapshot_does_not_warn() {
-     let mut executor = create_executor().await;
-@@ -671,7 +669,6 @@ async fn send_update_notification_absent_local_snapshot_does_not_warn() {
- /// committed update must still emit a WARN — an empty snapshot is as silent a
- /// drop as a missing one, and is the MORE diagnostic case (a subscriber was
- /// registered and lost). LOCAL-storage branch.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn send_update_notification_empty_local_snapshot_emits_warn() {
-     let mut executor = create_executor().await;
-@@ -734,7 +731,6 @@ async fn send_update_notification_empty_local_snapshot_emits_warn() {
- /// produced the 22k/day storm (`shared_notifications.get(&instance_id) ==
- /// None` for a network-hosted contract with no local client). See the
- /// local-storage sibling above for the full rationale.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn send_update_notification_absent_shared_snapshot_does_not_warn() {
-     let mut executor = create_executor().await;
-@@ -786,7 +782,6 @@ async fn send_update_notification_absent_shared_snapshot_does_not_warn() {
- /// present-but-EMPTY shared subscriber vec (the state the in-place channel-
- /// closed `retain` leaves behind) must still emit a shared-storage WARN rather
- /// than snapshotting `Some([])` and returning silently.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn send_update_notification_empty_shared_snapshot_emits_warn() {
-     let mut executor = create_executor().await;
-@@ -859,7 +854,6 @@ async fn send_update_notification_empty_shared_snapshot_emits_warn() {
- /// at DEBUG, and counted, at the point of loss), so the entry is dropped when
- /// it goes empty and every subsequent update reads as ABSENT (DEBUG). Two
- /// committed updates must therefore produce ONE WARN, not two.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn empty_shared_snapshot_warns_once_not_on_every_update() {
-     let mut executor = create_executor().await;
-@@ -932,7 +926,6 @@ async fn empty_shared_snapshot_warns_once_not_on_every_update() {
- }
- 
- /// Captured lines at `level` reporting a subscriber lost to a closed channel.
--#[cfg(feature = "trace")]
- fn channel_closed_lines(logs: &[String], level: &str) -> usize {
-     logs.iter()
-         .filter(|l| {
-@@ -953,7 +946,6 @@ fn channel_closed_lines(logs: &[String], level: &str) -> usize {
- /// client normally leaves (every page reload, #6070), so it is reported once,
- /// at DEBUG, never as an ERROR. Dropping the entry there means no subsequent
- /// update warns about it at all.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn closed_subscriber_channel_drops_entry_at_point_of_loss() {
-     let mut executor = create_executor().await;
-@@ -1037,7 +1029,6 @@ async fn closed_subscriber_channel_drops_entry_at_point_of_loss() {
- /// ran `retain` — it never pruned `subscriber_summaries` and never dropped the
- /// emptied entry. The pooled executor is what production uses, but this branch
- /// is what the mock/simulation harness runs, so it was untested in both senses.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn closed_subscriber_channel_drops_entry_at_point_of_loss_local() {
-     let mut executor = create_executor().await;
-@@ -1117,7 +1108,6 @@ async fn closed_subscriber_channel_drops_entry_at_point_of_loss_local() {
- /// another update is handled BEFORE the client's Disconnect, which is the race
- /// that logged an ERROR per reload; in even cycles the Disconnect comes first.
- /// The Disconnect is the pool's own `remove_shared_client`.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn reconnecting_clients_leave_no_stale_subscriptions() {
-     use crate::contract::executor::runtime::remove_shared_client;
-@@ -1230,8 +1220,8 @@ async fn reconnecting_clients_leave_no_stale_subscriptions() {
- /// Also the only test asserting a live subscriber actually RECEIVES its
- /// notification, which pins that the fan-out path still works at all.
+ /// Three things are bounded as peers churn (#3453 review):
+ ///   - `prev` is pruned of peers absent from `snapshot`, so it stays bounded
+-///     by the transport metrics table size (`MAX_TRACKED_PEERS`).
++///     by the transport metrics table size (`MAX_TRACKED_PEERS`). That holds
++///     for connected peers too: a counter that comes back starts from zero.
+ ///   - The topology meter's per-source bandwidth meters AND
+-///     `source_creation_times` are pruned to the set of peers resolved this
+-///     tick via `retain_peer_sources`, so neither grows without bound (and
+-///     `adjust_topology`, which iterates `source_creation_times` every tick,
+-///     stays O(live peers)).
++///     `source_creation_times` are pruned to the current ring connections
++///     (plus any other peer resolved this tick) via `retain_peer_sources`, so
++///     neither grows without bound (and `adjust_topology`, which iterates
++///     `source_creation_times` every tick, stays O(live peers)). `snapshot`
++///     alone does not say who is connected: its table is bounded and shared
++///     with addresses that are not ring peers, so it can lack a connected peer.
  ///
--/// No `trace` gate: this asserts on map state and a delivered notification,
--//
-```
-
-**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ pub(in crate::contract::executor) use delegates::resolve_message_origin;
- #[cfg(test)]
- pub(in crate::contract::executor) use executor_impl::{LocalVerdict, fanout_warning_threshold};
- pub use pool::RuntimePool;
--#[cfg(all(test, feature = "trace"))]
-+#[cfg(test)]
- pub(in crate::contract::executor) use pool::remove_shared_client;
- pub(crate) use pool::{ExportAdmission, ExportDone, MAX_CONCURRENT_EXPORTS};
- #[cfg(test)]
-```
-
-**File**: `crates/core/src/generated.rs` (modified, +0/-1)
-```diff
-@@ -1,7 +1,6 @@
- #![allow(unused_imports, dead_code, clippy::all)]
- 
- // Generated FlatBuffers code — exempt from project-wide restriction lints.
--#[cfg(feature = "trace")]
- #[allow(clippy::undocumented_unsafe_blocks, clippy::let_underscore_must_use)]
- pub(crate) mod topology_generated;
- use freenet_stdlib::prelude::ContractKey;
-```
-
-**File**: `crates/core/src/operations/update.rs` (modified, +0/-1)
-```diff
-@@ -3341,7 +3341,6 @@ mod tests {
-             );
+ /// This takes the topology manager's write lock once per reported delta plus
+ /// once for the retain. It performs no channel sends and no `.await`, so it is
+@@ -6455,6 +6502,15 @@ fn feed_peer_bandwidth_to_meter(
          }
+     }
  
--        #[cfg(feature = "trace")]
-         #[test]
-         fn update_contract_failure_logs_debug_for_scheduler_timeout() {
-             let (messages, guard) = crate::util::test_log_capture::install();
++    // A ring connection is live whether or not the snapshot has it.
++    live_peers.extend(
++        connection_manager
++            .get_connections_by_location()
++            .into_values()
++            .flatten()
++            .map(|conn| conn.location),
++    );
++
+     // Bound the meter / source_creation_times to the live peer set so they
+     // don't accumulate departed peers forever (#3453 review). Non-Peer
+     // (Contract/Delegate) sources are retained by `retain_peer_sources`.
+@@ -7565,46 +7621,6 @@ impl Ring {
+             let current_connections = self.connection_manager.connection_count();
+             let pending_connection_targets = pending_conn_adds.len();
+             let peers = self.connection_manager.get_connections_by_location();
+-            let connections_considered: usize = peers.values().map(|c| c.len()).sum();
+-
+-            let mut neighbor_locations: BTreeMap<_, Vec<_>> = peers
+-                .iter()
+-                .map(|(loc, conns)| {
+-                    let conns: Vec<_> = conns
+-                        .iter()
+-                        .filter(|conn| {
+-                            conn.location
+-                                .socket_addr()
+-                                .map(|addr| !live_tx_tracker.has_live_connection(addr))
+-                                .unwrap_or(true)
+-                        })
+-                        .cloned()
+-                        .collect();
+-                    (*loc, conns)
+-                })
+-                .filter(|(_, conns)| !conns.is_empty())
+-                .collect();
+-
+-            if neighbor_locations.is_empty() && connections_considered > 0 {
+-                tracing::debug!(
+-                    current_connec
+```
+
+**File**: `crates/core/src/ring/lattice_degree_model.rs` (modified, +1/-0)
+```diff
+@@ -455,6 +455,7 @@ impl Model {
+         let current = self.nodes[i].cm.connection_count();
+         let neighbor_locations = self.nodes[i].cm.get_connections_by_location();
+         let adjustment = self.nodes[i].cm.topology_manager.write().adjust_topology(
++            &neighbor_locations,
+             &neighbor_locations,
+             &Some(self.nodes[i].loc),
+             Instant::now(),
+```
+
+**File**: `crates/core/src/ring/live_tx.rs` (modified, +12/-10)
+```diff
+@@ -292,15 +292,16 @@ impl LiveTransactionTracker {
+         // `tx` against multiple peers leaves stale entries in the older
+         // peers' `tx_per_peer` maps until `sweep_expired` drops them after
+         // `LIVE_TX_RETENTION` (#4565), so a peer with no registration in that
+-        // window drops out of `has_live_connection` and becomes a topology
++        // window drops out of `has_live_connection` and becomes a swap
+         // candidate again. Rebind-safe semantics were attempted
+         // in PR #4164 but interacted badly with topology maintenance:
+         // the "inflated" Vec entries acted as a soft signal that masked
+         // peers from neighbor consideration, and tightening that
+         // semantic caused `test_six_peer_contract_lifecycle` to diverge
+-        // (CRDT broadcast missed one peer). Until topology maintenance
+-        // is decoupled from `has_live_connection`, keep the loose
+-        // semantics here.
++        // (CRDT broadcast missed one peer). Choosing a connection to remove
++        // no longer depends on `has_live_connection`, but swaps and new
++        // connection targets still do (`evaluate_topology` in `ring.rs`).
++        // Until they are decoupled too, keep the loose semantics here.
+         let now = self.time_source.now();
+         self.peer_for_tx.insert(tx, (peer_addr, now));
+         self.tx_per_peer
+@@ -916,19 +917,20 @@ mod tests {
+         assert!(pruned.is_empty());
+     }
+ 
+-    /// Pins the load-bearing invariant for `Ring::connection_maintenance`'s
+-    /// `has_live_connection` neighbor filter (`crates/core/src/ring.rs:3110`):
++    /// Pins the load-bearing invariant for the `has_live_connection` filter
++    /// that `Ring::connection_maintenance` applies to swap candidates
++    /// (`evaluate_topology` in `crates/core/src/ring.rs`):
+     /// once a `tx` has been
+     /// registered against a peer, `has_live_connection(that_peer)` must
+     /// remain `true` until the tx is explicitly cleared, even after the
+     /// same `tx` is re-registered against another peer.
+     ///
+     /// Tightening this (`add_transaction` made rebind-safe in an earlier
+     /// commit of #4164) caused `test_six_peer_contract_lifecycle` to
+-    /// diverge: topology saw a wider candidate-neighbor set and made a
+-    /// different RemoveConnections decision, breaking a CRDT broadcast
+-    /// chain. See the topology-coupling note in
+-    /// `LiveTransactionTracker::add_transaction`'s rustdoc.
++    /// diverge: topology, which then used the filter for removals too, saw a
++    /// wider candidate-neighbor set and made a different RemoveConnections
++    /// decision, breaking a CRDT broadcast chain. See the topology-coupling
++    /// note in `LiveTransactionTracker::add_transaction`'s rustdoc.
+     #[test]
+     fn add_transaction_rebind_preserves_old_peer_has_live_connection() {
+         let tracker = LiveTransactionTracker::new();
+```
+
+**File**: `crates/core/src/topology.rs` (modified, +82/-28)
+```diff
+@@ -438,6 +438,15 @@ impl TopologyManager {
+         self.meter.report(attribution, resource, amount, at_time);
+     }
+ 
++    /// When `source` was first reported, if it is still tracked. Test-only.
++    #[cfg(test)]
++    pub(crate) fn source_creation_time_for_test(
++        &self,
++        source: &AttributionSource,
++    ) -> Option<Instant> {
++        self.source_creation_times.get(source).copied()
++    }
++
+     /// Outbound requests recorded for `peer` in the counter's window. Test-only.
+     #[cfg(test)]
+     pub(crate) fn outbound_request_count_for_test(&self, peer: &PeerKeyLocation) -> usize {
+@@ -561,9 +570,18 @@ impl TopologyManager {
+     /// below min_connections), bootstrap targets are used instead
+     /// (`bootstrap_target_locations`). When own location is unknown, random targets
+     /// are used as fallback.
++    ///
++    /// `neighbors` is every ring connection and `idle_neighbors` those that a
++    /// swap may replace (the caller leaves out peers with recent traffic,
++    /// unless every peer has some).
++    /// Removal always works from `neighbors`: a peer it cannot place on the
++    /// ring has no protection and only a default score, so leaving busy peers
++    /// out would make the nearest or a topology-critical one a likely victim.
++    /// Swaps and new targets look only at `idle_neighbors`.
+     pub(crate) fn adjust_topology(
+         &mut self,
+-        neighbor_locations: &BTreeMap<Location, Vec<Connection>>,
++        neighbors: &BTreeMap<Location, Vec<Connection>>,
++        idle_neighbors: &BTreeMap<Location, Vec<Connection>>,
+         my_location: &Option<Location>,
+         at_time: Instant,
+         current_connections: usize,
+@@ -575,7 +593,7 @@ impl TopologyManager {
+             // With 5+ connections, use gap-based targeting mixed with random
+             // Kleinberg samples (see sample_targets)
+             if current_connections >= DENSITY_SELECTION_THRESHOLD {
+-                let locations = Self::sample_targets(my_location, neighbor_locations, needed);
++                let locations = Self::sample_targets(my_location, idle_neighbors, needed);
+                 return TopologyAdjustment::AddConnections(locations);
+             }
+ 
+@@ -626,12 +644,7 @@ impl TopologyManager {
+                 "Above max connections, removing"
+             );
+             self.update_connection_acquisition_strategy(ConnectionAcquisitionStrategy::Slow);
+-            Ok(self.select_connections_to_remove(
+-                &resource_type,
+-                at_time,
+-                my_location,
+-                neighbor_locations,
+-            ))
++            Ok(self.select_connections_to_remove(&resource_type, at_time, my_location, neighbors))
+         } else if usage_proportion < increase_usage_if_below {
+             // Cap growth: low bandwidth above this threshold likely reflects low
+             // demand (few contract operations), not insufficient connections.
+@@ -654,7 +667,7 @@ impl TopologyManager {
+                     "Resource usage below threshold, adding connection"
+                 );
+                 self.update_connection_acquisition_strategy(ConnectionAcquisitionStrategy::Fast);
+-                let locations = Self::sample_targets(my_location, neighbor_locations, 1);
++                let locations = Self::sample_targets(my_location, idle_neighbors, 1);
+                 Ok(TopologyAdjustment::AddConnections(locations))
+             }
+         } else if usage_proportion > decrease_usage_if_above {
+@@ -676,7 +689,7 @@ impl TopologyManager {
+                     &resource_type,
+                     at_time,
+                     my_location,
+-                    neighbor_locations,
++                    neighbors,
+                 ))
+             }
+         } else {
+@@ -690,13 +703,13 @@ impl TopologyManager {
+             if matches!(adj, TopologyAdjustment::NoChange) {
+                 if let Some(peer) = select_fallback_peer_to_drop(
+                     self.nn_lattice_active(),
+-                    neighbor_locations,
++                    neighbors,
+                     my_location,
+                     &self.lossy_peers,
+                 ) {
+                     let unpreferred = select_fallback_peer_to_drop(
+                         self.nn_lattice_active(),
+-                        neighbor_locations,
++                        neighbors,
+                         my_location,
+                         &[],
+                     );
+@@ -729,8 +742,7 @@ impl TopologyManager {
+         // override it — the node already has min_connections so the swap's
+         // topology improvement is more valuable than growing beyond min.
+         if !suppress_swap && !matches!(adj, TopologyAdjustment::RemoveConnections(_)) {
+-            let swap =
+-                self.maybe_swap_connection(my_location, neighbor_locations, current_connections);
++            let swap = self.maybe_swap_connection(my_location, idle_neighbors, current_connections);
+             if !matches!(swap, TopologyAdj
 ```
 
 ---
 
-### Incident Patch 3: `315e824d` (2026-12-29)
-**Commit Message**: fix(installer): leave a packaged systemd system service alone (#7010)
+### Incident Patch 2: `2b4981b2` (2026-12-30)
+**Commit Message**: fix(update): share relayed states and track senders of rejected deltas (#7047)
 
-**File**: `scripts/install.sh` (modified, +47/-5)
+**File**: `crates/core/src/contract.rs` (modified, +24/-15)
 ```diff
-@@ -765,11 +765,26 @@ sudo_noninteractive_ok() {
-     has_cmd sudo && sudo -n true 2>/dev/null
- }
- 
--# True if a system-wide systemd unit already exists.
-+# True if a system-wide systemd unit already exists where `freenet service
-+# install --system` writes it.
- has_system_unit() {
-     [ -f /etc/systemd/system/freenet.service ]
- }
- 
-+# Echo the unit file of a freenet system service that systemd loads from
-+# anywhere else (a distribution package's in /usr/lib/systemd/system, say).
-+# Empty if there is none. Only meaningful when has_system_unit is false: a unit
-+# in /etc/systemd/system overrides the others. -s: a masked unit is a link to
-+# /dev/null or an empty file.
-+other_system_unit() {
-+    has_cmd systemctl || return 0
-+    other_unit=$(systemctl show -p FragmentPath freenet 2>/dev/null \
-+        | sed -n 's/^FragmentPath=//p' | head -n1)
-+    if [ -s "$other_unit" ]; then
-+        printf '%s\n' "$other_unit"
-+    fi
-+}
-+
- # True if a user systemd unit already exists for the invoking user.
- has_user_unit() {
-     [ -f "${HOME:-}/.config/systemd/user/freenet.service" ]
-@@ -907,7 +922,8 @@ restore_install_context() {
- # a re-run refreshes it instead of creating a duplicate of the other type.
- #   $1 = interactive ("1"/"0")
- #   $2 = install_dir (path to the install directory)
--# Echoes "system" or "user".
-+# Echoes "system", "user", or "keep" (a system service this installer did not set
-+# up exists: install nothing over or beside it).
- resolve_service_action() {
-     interactive=$1
-     install_dir=${2:-"$HOME/.local/bin"}
-@@ -929,6 +945,10 @@ resolve_service_action() {
-         echo "user"
-         return
-     fi
-+    if [ -n "$(other_system_unit)" ]; then
-+        echo "keep"
-+        return
-+    fi
- 
-     am_root=0
-     if is_root; then
-@@ -1227,9 +1247,8 @@ linux_service_is_active() {
- 
- # Decide whether to start, restart, or leave stopped a Linux systemd service
- # after `service install` succeeds. Pure function so it is unit-testable. An
--# active service is restarted even without an existing unit: its unit is then
--# somewhere we do not look (a distribution package's, say), and `start` would do
--# nothing to it.
-+# active service is restarted even without an existing unit (its file was deleted
-+# while it ran, say): `start` would do nothing to it.
- #   $1 = had_existing_unit ("1"/"0")
- #   $2 = was_active        ("1"/"0")
- # Echoes "start", "restart", or "none".
-@@ -1632,6 +1651,29 @@ setup_service() {
-                 warn_unsupervised "$bin"
-             fi
-             ;;
-+        keep)
-+            # `service install --system` would write a unit that overrides this
-+            # one, for the current user: the node would change user and data
-+            # directory. A user service would be a second node beside it.
-+            warn "Freenet already has a system service that this installer did not set up:"
-+            warn "  $(other_system_unit)"
-+            warn "It was left as it is, and no other service was set up. If it came from a"
-+            warn "package, your package manager updates it."
-+            if [ "$system_was_active" = "1" ]; then
-+                warn "It still runs the version it was started with. To restart it:"
-+                warn "  sudo systemctl restart freenet"
-+            else
-+                warn "It is not running. To start it:"
-+                warn "  sudo systemctl start freenet"
-+            fi
-+            # No `service install --system` command here: it would skip the checks
-+            # of the system) branch above. A re-run goes through them.
-+            warn "To run '$bin' as the service instead, first stop and"
-+            warn "remove that one (uninstall its package, if it has one). Then log in as the"
-+            warn "user the node should run as, and re-run the installer without sudo:"
-+            warn "  curl -fsSL https://freenet.org/install.sh | sh"
-+            warn "The new service may not use the old one's data and identity."
-+            ;;
-         *)
-             # Unreachable by construction — but a `case` with no default arm
-             # fails SILENTLY, installing no service and saying nothing, which is
+@@ -49,7 +49,7 @@ pub(crate) use handler::{
+     BundleKeyKind, ClientResponsesReceiver, ClientResponsesSender, ContractHandler,
+     ContractHandlerChannel, ContractHandlerEvent, ImportBundle, ImportTargetScope,
+     NetworkContractHandler, PutOrigin, RedactedToken, SenderHalve, SessionMessage,
+-    StashedResponder, StoreResponse, WaitingResolution, WaitingTransaction,
++    StashedResponder, StoreResponse, UpdateInput, WaitingResolution, WaitingTransaction,
+     client_responses_channel, contract_handler_channel,
+     in_memory::{
+         MemoryContractHandler, MockWasmContractHandler, MockWasmHandlerBuilder,
+@@ -8063,11 +8063,17 @@ where
+             mut related_contracts,
+         } => {
+             let update_value: Either<WrappedState, StateDelta<'static>> = match data {
+-                freenet_stdlib::prelude::UpdateData::State(state) => {
++                UpdateInput::State(state) => Either::Left(state),
++                UpdateInput::Other(freenet_stdlib::prelude::UpdateData::State(state)) => {
+                     Either::Left(WrappedState::from(state.into_bytes()))
+                 }
+-                freenet_stdlib::prelude::UpdateData::Delta(delta) => Either::Right(delta),
+-                freenet_stdlib::prelude::UpdateData::StateAndDelta { state, .. } => {
++                UpdateInput::Other(freenet_stdlib::prelude::UpdateData::Delta(delta)) => {
++                    Either::Right(delta)
++                }
++                UpdateInput::Other(freenet_stdlib::prelude::UpdateData::StateAndDelta {
++                    state,
++                    ..
++                }) => {
+                     // Prefer the full state — it's authoritative and avoids
+                     // an extra delta-merge round trip in the executor. The
+                     // delta is dropped because `upsert_contract_state` only
+@@ -8080,11 +8086,11 @@ where
+                     // `Delta` directly.
+                     Either::Left(WrappedState::from(state.into_bytes()))
+                 }
+-                freenet_stdlib::prelude::UpdateData::RelatedStateAndDelta {
++                UpdateInput::Other(freenet_stdlib::prelude::UpdateData::RelatedStateAndDelta {
+                     related_to,
+                     state,
+                     delta,
+-                } => {
++                }) => {
+                     // Bundle the related contract's state into
+                     // `related_contracts` so the executor's
+                     // related-state-injection bridge surfaces it to the
+@@ -8098,8 +8104,10 @@ where
+                     inject_related_state(&mut related_contracts, related_to, state);
+                     Either::Right(delta)
+                 }
+-                freenet_stdlib::prelude::UpdateData::RelatedState { .. }
+-                | freenet_stdlib::prelude::UpdateData::RelatedDelta { .. } => {
++                UpdateInput::Other(
++                    freenet_stdlib::prelude::UpdateData::RelatedState { .. }
++                    | freenet_stdlib::prelude::UpdateData::RelatedDelta { .. },
++                ) => {
+                     // These variants carry a payload only for a related
+                     // contract, with no main-contract state or delta. The
+                     // runtime's `RequestRelated → GET → re-update` flow
+@@ -8132,7 +8140,7 @@ where
+                 // Reject unknown future variants explicitly instead of
+                 // panicking the executor task; the producer at the edge
+                 // should validate variants before routing them here.
+-                _ => {
++                UpdateInput::Other(_) => {
+                     let err = ExecutorError::other(anyhow::anyhow!(
+                         "Unknown UpdateData variant reached \
+                          ContractHandlerEvent::UpdateQuery; add explicit \
+@@ -11146,7 +11154,7 @@ mod tests {
+             &mut rcv_halve,
+             ContractHandlerEvent::UpdateQuery {
+                 key,
+-                data: UpdateData::Delta(StateDelta::from(vec![1])),
++                data: UpdateData::Delta(StateDelta::from(vec![1])).into(),
+                 related_contracts: RelatedContracts::default(),
+             },
+         )
+@@ -11255,7 +11263,7 @@ mod tests {
+             &mut rcv_halve,
+             ContractHandlerEvent::UpdateQuery {
+                 key,
+-                data: UpdateData::Delta(StateDelta::from(vec![1])),
++                data: UpdateData::Delta(StateDelta::from(vec![1])).into(),
+                 related_contracts: RelatedContracts::default(),
+             },
+         )
+@@ -11366,7 +11374,7 @@ mod tests {
+     ) -> ContractHandlerEvent {
+         let event = ContractHandlerEvent::UpdateQuery {
+             key,
+-            data,
++            data: data.into(),
+             related_contracts,
+         };
+         // Run the sender concurrently with the handler-side dispatch via
+@@ -13517,7 +13525,7 @@ mod hol_4391_tests {
+             Duration::from_secs(5),
+             send.send_to_handler(Contr
 ```
 
-**File**: `scripts/test-install-sh.sh` (modified, +87/-3)
+**File**: `crates/core/src/contract/fair_queue.rs` (modified, +2/-1)
 ```diff
-@@ -230,6 +230,54 @@ check_eq "resolve: existing user unit -> user" "user" \
-         has_user_unit() { return 0; }
-     ' 0)"
+@@ -1829,7 +1829,8 @@ mod tests {
+                 "UpdateQuery",
+                 ContractHandlerEvent::UpdateQuery {
+                     key,
+-                    data: UpdateData::Delta(freenet_stdlib::prelude::StateDelta::from(vec![2])),
++                    data: UpdateData::Delta(freenet_stdlib::prelude::StateDelta::from(vec![2]))
++                        .into(),
+                     related_contracts: RelatedContracts::default(),
+                 },
+             ),
+```
+
+**File**: `crates/core/src/contract/handler.rs` (modified, +60/-3)
+```diff
+@@ -1635,6 +1635,63 @@ impl PutOrigin {
+     }
+ }
  
-+# ── other_system_unit: a unit outside /etc/systemd/system ──────────────────
-+
-+OTHER_UNIT="$TEST_TMP/packaged-freenet.service"
-+printf '[Service]\nUser=freenet\nExecStart=/usr/bin/freenet network\n' > "$OTHER_UNIT"
-+other_unit_with() {
-+    FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" OTHER_UNIT="$OTHER_UNIT" sh -eu -c '
-+        . "$INSTALL"
-+        eval "$1"
-+        other_system_unit || echo "failed: $?"
-+    ' _ "$1" 2>&1
++/// What a [`ContractHandlerEvent::UpdateQuery`] applies.
++///
++/// A full state travels as a [`WrappedState`], whose bytes are shared: the
++/// operation that sent it keeps a reference (telemetry, forwarding, fallback)
++/// without a second copy of a state that can be tens of MiB. Everything else
++/// stays an [`UpdateData`].
++pub(crate) enum UpdateInput {
++    State(WrappedState),
++    Other(UpdateData<'static>),
 +}
-+# shellcheck disable=SC2016
-+SHOW_UNIT='has_cmd() { [ "$1" = systemctl ]; }
-+    systemctl() { [ "$*" = "show -p FragmentPath freenet" ] && echo "FragmentPath=$FRAGMENT"; }'
-+check_eq "other_system_unit: echoes the file systemd loads" "$OTHER_UNIT" \
-+    "$(other_unit_with "$SHOW_UNIT; FRAGMENT=\$OTHER_UNIT")"
-+check_eq "other_system_unit: empty when systemd knows no unit" "" \
-+    "$(other_unit_with "$SHOW_UNIT; FRAGMENT=")"
-+# Masked: systemd names the link or the empty file itself.
-+ln -s /dev/null "$TEST_TMP/masked-link.service"
-+: > "$TEST_TMP/masked-empty.service"
-+for masked in masked-link masked-empty; do
-+    check_eq "other_system_unit: empty for a masked unit ($masked)" "" \
-+        "$(other_unit_with "$SHOW_UNIT; FRAGMENT='$TEST_TMP/$masked.service'")"
-+done
-+check_eq "other_system_unit: empty when systemctl fails" "" \
-+    "$(other_unit_with 'has_cmd() { return 0; }; systemctl() { return 1; }')"
-+# shellcheck disable=SC2016
-+check_eq "other_system_unit: empty without systemctl" "" \
-+    "$(other_unit_with 'has_cmd() { return 1; }; systemctl() { echo "FragmentPath=$OTHER_UNIT"; }')"
 +
-+# Neither overridden nor given a second service beside it, however much access
-+# this run has. An /etc unit or an existing user unit is still refreshed.
-+for resolve_case in 'keep|1|1|0' 'keep|1|1|1' 'system|0|1|0' 'user|1|0|0'; do
-+    IFS='|' read -r want sys_rc user_rc sudo_rc <<EOF
-+$resolve_case
-+EOF
-+    check_eq "resolve: packaged unit (/etc unit: $sys_rc, user unit: $user_rc, sudo: $sudo_rc; 0 = yes) -> $want" "$want" \
-+        "$(resolve_with "
-+            is_root() { return 1; }
-+            sudo_noninteractive_ok() { return $sudo_rc; }
-+            has_cmd() { return 1; }
-+            has_system_unit() { return $sys_rc; }
-+            has_user_unit() { return $user_rc; }
-+            other_system_unit() { echo /usr/lib/systemd/system/freenet.service; }
-+        " 0 /usr/local/bin)"
-+done
++impl UpdateInput {
++    /// The full state being applied, if this carries one. Shares the bytes.
++    pub(crate) fn full_state(&self) -> Option<WrappedState> {
++        match self {
++            Self::State(state) => Some(state.clone()),
++            Self::Other(_) => None,
++        }
++    }
++}
 +
- # ── resolve_service_action: fresh install, elevation detection ─────────────
++impl From<WrappedState> for UpdateInput {
++    fn from(state: WrappedState) -> Self {
++        Self::State(state)
++    }
++}
++
++impl From<UpdateData<'static>> for UpdateInput {
++    /// Moves the bytes, never copies them. `StateAndDelta` becomes its state:
++    /// the handler applies only that (see its `StateAndDelta` arm).
++    fn from(data: UpdateData<'static>) -> Self {
++        #[allow(
++            clippy::wildcard_enum_match_arm,
++            reason = "`UpdateData` is #[non_exhaustive], and every variant without a full state is passed on unchanged"
++        )]
++        match data {
++            UpdateData::State(state) | UpdateData::StateAndDelta { state, .. } => {
++                Self::State(WrappedState::from(state.into_bytes()))
++            }
++            other => Self::Other(other),
++        }
++    }
++}
++
++impl std::fmt::Debug for UpdateInput {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        use crate::util::bounded_debug::{BytesPreview, UpdateDataSummary};
++        match self {
++            Self::State(state) => f
++                .debug_tuple("State")
++                .field(&BytesPreview(state.as_ref()))
++                .finish(),
++            Self::Other(data) => UpdateDataSummary(data).fmt(f),
++        }
++    }
++}
++
+ pub(crate) enum ContractHandlerEvent {
+     DelegateRequest {
+         req: DelegateRequest<'static>,
+@@ -1738,7 +1795,7 @@ pub(crate) enum ContractHandlerEvent {
+     /// Updates a supposedly existing contract in this node
+     UpdateQuery {
+         key: ContractKey,
+-        data: UpdateData<'static>,
++        data: UpdateInput,
+         related_contracts: RelatedContracts<'static>,
+     },
+     /// The response to an update query
+@@ -1855,7 +1912,7 @@ impl std::fmt::Debug for ContractHandlerEvent {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+         use crate::util::bounded_debug::{
+             BytesPreview, DelegateRequestSummary, OptBytesPreview, OptContractContainerSummary,
+-            RelatedContractsSummary, SliceCount, UpdateDataSummary,
++            RelatedContractsSummary, SliceCount,
+         };
+         match self {
+             Self::DelegateRequest {
+@@ -1966,7 +2023,7 @@ impl std::fmt::Debug for ContractHandlerEvent {
+             } => f
+                 .debug_struct("UpdateQuery")
+                 .field("key", key)
+-                .field("data", &UpdateDataSummary(data))
++                .field("data", data)
+                 .field(
+                     "related_contracts",
+                     &RelatedContractsSummary(related_contracts),
+```
+
+**File**: `crates/core/src/node.rs` (modified, +1/-1)
+```diff
+@@ -6192,7 +6192,7 @@ async fn handle_interest_sync_message(
+             match op_manager
+                 .notify_contract_handler(ContractHandlerEvent::UpdateQuery {
+                     key,
+-                    data: update_data,
++                    data: update_data.into(),
+                     related_contracts: Default::default(),
+                 })
+                 .await
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_payload_mix.rs` (modified, +1/-1)
+```diff
+@@ -3280,7 +3280,7 @@ mod tests {
+             .find("record_apply(origin,false)")
+             .expect("no-change record not found");
+         let fallback_err_pos = collapsed
+-            .find("Cannotextractstatefromdelta-onlyUpdateData")
++            .find("UpdateNoChange:nostoredstate")
+             .expect("state-recovery fallback not found");
+         assert!(
+             no_change_pos < fallback_err_pos,
+```
+
+**File**: `crates/core/src/operations/route_attempt.rs` (modified, +1/-1)
+```diff
+@@ -1371,7 +1371,7 @@ pub(crate) mod driver_test_support {
+                     }
+                     ContractHandlerEvent::UpdateQuery {
+                         key,
+-                        data: UpdateData::Delta(delta),
++                        data: crate::contract::UpdateInput::Other(UpdateData::Delta(delta)),
+                         ..
+                     } if update_mergers().contains(&node_id) => {
+                         let merged = {
+```
+
+**File**: `crates/core/src/operations/update.rs` (modified, +114/-121)
+```diff
+@@ -24,7 +24,7 @@ pub(crate) use self::messages::{
+     BroadcastStreamingPayload, BroadcastStreamingPayloadRef, UpdateMsg, UpdateStreamingPayload,
+ };
+ use super::OpError;
+-use crate::contract::{ContractHandlerEvent, ExecutorError, StoreResponse};
++use crate::contract::{ContractHandlerEvent, ExecutorError, StoreResponse, UpdateInput};
+ use crate::message::{NodeEvent, Transaction};
+ use crate::node::OpManager;
+ use crate::ring::PeerKeyLocation;
+@@ -1208,7 +1208,7 @@ async fn contract_summary_or_empty(
+ pub(crate) async fn update_contract(
+     op_manager: &OpManager,
+     key: ContractKey,
+-    update_data: UpdateData<'static>,
++    update_data: impl Into<UpdateInput>,
+     related_contracts: RelatedContracts<'static>,
+     priority: crate::contract::Priority,
+     origin: crate::node::ApplyOrigin,
+@@ -1224,35 +1224,18 @@ pub(crate) async fn update_contract(
+         covered,
+     );
  
- check_eq "resolve: fresh + root + system dir -> system" "system" \
-@@ -1789,8 +1837,8 @@ calls=$(run_setup_scenario '
- expected=$(printf 'SUDO:-- %s service install --system\nBIN:service install --system\nSUDO:-- %s service restart --system\nBIN:service restart --system' "$FAKE_SVC_BIN" "$FAKE_SVC_BIN")
- check_eq "setup_service: upgrade active system service restarts" "$expected" "$calls"
+-    let previous_state = match notify_contract_handler_for_priority(
+-        op_manager,
+-        ContractHandlerEvent::GetQuery {
+-            instance_id: *key.id(),
+-            return_contract_code: false,
+-        },
+-        priority,
+-    )
+-    .await
+-    {
+-        Ok(ContractHandlerEvent::GetResponse {
+-            response: Ok(StoreResponse { state, .. }),
+-            ..
+-        }) => state,
+-        Ok(other) => {
+-            tracing::trace!(%other, %key, "Unexpected get response while preparing update summary");
+-            None
+-        }
+-        Err(err) => {
+-            tracing::debug!(%key, %err, "Failed to fetch existing contract state before update");
+-            None
+-        }
+-    };
++    // Kept only for the `UpdateNoChange` fallback below, and shared with the
++    // query, so this adds no copy of the state. Nothing is read from the store
++    // up front either: a relay driver can wait in the handler's queue, and
++    // would hold that state for as long as it waits.
++    let update_data = update_data.into();
++    let incoming_state = update_data.full_state();
  
--# 3b. ACTIVE system service whose unit is not in /etc/systemd/system (a
--# distribution package's, say): `start` would do nothing to it.
-+# 3b. ACTIVE system service without a unit file (deleted while it ran, say):
-+# `start` would do nothing to it.
- # shellcheck disable=SC2016
- calls=$(run_setup_scenario '
-     is_root() { return 1; }
-@@ -1799,7 +1847,7 @@ calls=$(run_setup_scenario '
-     has_user_unit() { return 1; }
-     has_cmd() { case "$1" in sudo) return 0 ;; *) return 1 ;; esac; }
- ' 1 0)
--check_eq "setup_service: active system service with a unit elsewhere restarts" "$expected" "$calls"
-+check_eq "setup_service: active system service without a unit file restarts" "$expected" "$calls"
+     match notify_contract_handler_for_priority(
+         op_manager,
+         ContractHandlerEvent::UpdateQuery {
+             key,
+-            data: update_data.clone(),
++            data: update_data,
+             related_contracts,
+         },
+         priority,
+@@ -1334,97 +1317,68 @@ pub(crate) async fn update_contract(
+             // apply happened, so an early error there must not silently drop
+             // this arm from the denominator.
+             op_manager.payload_mix.record_apply(origin, false);
+-            // Helper to extract state from UpdateData variants that contain state
+-            fn extract_state_from_update_data(
+-                update_data: &UpdateData<'static>,
+-            ) -> Option<WrappedState> {
+-                match update_data {
+-                    UpdateData::State(s) => Some(WrappedState::from(s.clone().into_bytes())),
+-                    UpdateData::StateAndDelta { state, .. }
+-                    | UpdateData::RelatedState { state, .. }
+-                    | UpdateData::RelatedStateAndDelta { state, .. } => {
+-                        Some(WrappedState::from(state.clone().into_bytes()))
+-                    }
+-                    UpdateData::Delta(_) | UpdateData::RelatedDelta { .. } => None,
+-                    // `UpdateData` is `#[non_exhaustive]` since stdlib
+-                    // 0.6.0. We can't materialize state from an unknown
+-                    // variant, so return None and let the caller treat
+-                    // it as "no state to extract."
+-                    _ => None,
+-                }
+-            }
++            // Try to fetch current state from store (same priority as
++            // the rest of this update — keep the ClientLocal lane for a
++            // client UPDATE that CRDT-merges to no change; #4534).
++            let fetched = notify_contract_handler_for_priority(
++                op_manager,
++                ContractHandlerEvent::GetQuery {
++                    instance_id: *key.id(),
++                    return_contract_code: false,
++                },
++                priority,
++            )
++            .await
++            .map_err(OpError::from)
++            .and_then(|event| match event {
++                ContractHandlerEvent::GetResponse {
++                    response: Ok(StoreResponse { state, .. }),
++                    ..
++                } => Ok(state),
++                ContractHandlerEvent::GetResponse {
++                    response: Err(err), ..
++                } => Err(err.into()),
++                ContractHandlerEvent::DelegateRequest { .. }
++                | ContractHandlerEvent::DelegateResponse(_)
++                | ContractHandlerEvent::ExportUserSecrets { .. }
++                | ContractHandlerEvent::ExportUserSecretsResponse(_)
++                | ContractHandlerEvent::ImportSecrets { .. }
++                | ContractHandlerEvent::ImportSecretsResponse(_)
++                | ContractHandlerEvent::PutQuery { .. }
++              
+```
+
+**File**: `crates/core/src/operations/update/op_ctx_task.rs` (modified, +413/-23)
+```diff
+@@ -24,7 +24,7 @@ use freenet_stdlib::prelude::*;
  
- # 4. Upgrade of STOPPED system service: refreshes unit and leaves stopped
- # shellcheck disable=SC2016
-@@ -2944,6 +2992,42 @@ EOF
-         esac
-     done
- done
-+# A system service whose unit is outside /etc/systemd/system (a distribution
-+# package's, say): neither override it nor add a user service, whether or not
-+# sudo works, as root too.
-+# shellcheck disable=SC2016
-+PACKAGED='has_user_unit() { return 1; }
-+    systemctl() {
-+        case "$*" in
-+            "show -p FragmentPath freenet") echo "FragmentPath=$OTHER_UNIT" ;;
-+            "is-active --quiet freenet") return "$SYS_RC" ;;
-+            "--user is-active"*) return 3 ;;
-+            *) echo "unexpected: $*" >> "$SVC_DIR/calls"; return 1 ;;
-+        esac
-+    }'
-+# shellcheck disable=SC2016
-+for who in 'sudo() { [ "$1" != -n ] || return 0; shift; "$@"; }' 'sudo() { return 1; }' \
-+    'SUDO_USER=alice; is_root() { return 0; }; sudo() { return 0; }'; do
-+    for sys_rc in 0 3; do
-+        run_main_service "FAKE_BIN_FAIL=none; $REAL_SETUP; OTHER_UNIT='$OTHER_UNIT'; SYS_RC=$sys_rc; $PACKAGED; $who" inactive 0 y
-+        check_eq "main: a packaged system service is left alone (is-active: $sys_rc, $who)" " rc=0" "$svc_calls rc=$svc_rc"
-+        if [ "$sys_rc" = 0 ]; then verb=restart; else verb=start; fi
-+        case "$svc_out" in
+ use crate::client_events::HostResult;
+ use crate::config::{GlobalExecutor, GlobalRng};
+-use crate::contract::{ContractHandlerEvent, StoreResponse};
++use crate::contract::{ContractHandlerEvent, StoreResponse, UpdateInput};
+ use crate::message::{DeltaOrFullState, InterestMessage, NetMessage, NodeEvent, Transaction};
+ use crate::node::OpManager;
+ use crate::operations::OpError;
+@@ -1466,7 +1466,7 @@ async fn drive_relay_request_update(
+             } = match super::update_contract(
+                 op_manager,
+                 key,
+-                UpdateData::State(State::from(value.clone())),
++                value.clone(),
+                 // A related-contract map received from a peer is forwarded onward
+                 // unchanged but not applied here.
+                 RelatedContracts::default(),
+@@ -1653,6 +1653,9 @@ pub(crate) enum DroppedBroadcastReason {
+     /// Refused by the relay driver admission (`relay_admission`,
+     /// ANT-2026-K0YQ8CG4) before any driver ran.
+     RelayAdmission,
++    /// The transport refused the broadcast's stream, for example because the
++    /// sender's streams already waiting here fill its inbound allowance.
++    StreamRefused,
+ }
+ 
+ impl DroppedBroadcastReason {
+@@ -1664,6 +1667,7 @@ impl DroppedBroadcastReason {
+             DroppedBroadcastReason::RateLimited => "rate_limited",
+             DroppedBroadcastReason::MergeBudget => "merge_budget",
+             DroppedBroadcastReason::RelayAdmission => "relay_admission",
++            DroppedBroadcastReason::StreamRefused => "stream_refused",
+         }
+     }
+ }
+@@ -1672,7 +1676,7 @@ impl DroppedBroadcastReason {
+ /// sender so it clears its poisoned summary cache of us and re-sends the change
+ /// it believes we already have (#4857, #5510).
+ ///
+-/// Three distinct drops land here, and the reason they need the SAME repair is
++/// Several distinct drops land here, and the reason they need the SAME repair is
+ /// the reason they are handled by one helper:
+ ///
+ /// - `ContractQueueFull` at the executor (#4857) — the delta / full state
+@@ -1681,6 +1685,9 @@ impl DroppedBroadcastReason {
+ ///   never even reached a driver.
+ /// - Refusal by the per-contract merge budget in `node.rs` (#6190), likewise
+ ///   before any driver ran.
++/// - Refusal of the broadcast's stream by the transport. The stream stays
++///   charged to the sender until its merge ends, so a slow handler shows up
++///   here as well as in its own queue.
+ ///
+ /// `reason` distinguishes them in telemetry; see `DroppedBroadcastReason`.
+ ///
+@@ -2258,6 +2265,46 @@ fn seed_sender_summary_from_broadcast(
+     )
+ }
+ 
++/// `sender_summary_bytes` as the rest of a streamed broadcast may use it:
++/// emptied when it is longer than any summary of `key` the interest table
++/// would store for a neighbour (`contract_summary_cap`).
++///
++/// Empty already means "no usable summary" (see
++/// [`seed_sender_summary_from_broadcast`]), so the update itself still
++/// applies; only its oversized summary is not held through the merge. The
++/// interest table still sees the summary first, because refusing it there also
++/// clears the sender's previous one, which no longer describes what it holds.
++fn usable_sender_summary(
++    op_manager: &OpManager,
++    key: &ContractKey,
++    sender_summary_bytes: Vec<u8>,
++    sender_addr: SocketAddr,
++) -> Vec<u8> {
++    let cap = op_manager.interest_manager.neighbour_summary_len_cap(key);
++    if sender_summary_bytes.len() as u64 <= cap {
++        return sender_summary_bytes;
++    }
++    tracing::debug!(
++        contract = %key,
++        summary_bytes = sender_summary_bytes.len(),
++        cap,
++        "Streamed broadcast carried an oversized sender summary; ignoring the summary"
++    );
++    if let Some(sender) = op_manager
++        .ring
++        .connection_manager
++        .get_peer_by_addr(sender_addr)
++    {
++        op_manager.interest_manager.upsert_peer_summary_from(
++            key,
++            &crate::ring::PeerKey::from(sender.pub_key().clone()),
++            StateSummary::from(sender_summary_bytes),
++            crate::ring::interest::SummaryPopulationSource::InboundBroadcast,
++        );
++    }
++    Vec::new()
++}
++
+ /// Count a receiver-side skip of an inbound broadcast (dedup, already
+ /// applied, merge backoff) in the per-contract propagation summary (#6143),
+ /// which tracks the contract only if this node hosts it.
+@@ -2542,7 +2589,7 @@ async fn drive_relay_broadcast_to(
+     }
+ 
+     // ── Step 3c: telemetry (broadcast received, only after skip gates) ────
+-    let state_for_telemetry = WrappedState::from(payload_bytes.clone());
++    let state_for_telemetry = WrappedState::from(payload_bytes);
+     if let Some(requester_pkl) = op_manager
+         .ring
+         .connection_manager
+@@ -2559,10 +2606,13 @@ async fn drive_relay_broadcast_to(
+         }
+     }
+ 
++    // A full state is shared with the merge, not copied.
+     let update_data = if is_delta {
+-  
+```
+
+---
+
+### Incident Patch 3: `2a2601af` (2026-12-30)
+**Commit Message**: fix(operations): align relay CONNECT and reply handling across ops (#7048)
+
+**File**: `.claude/rules/operations.md` (modified, +21/-3)
+```diff
+@@ -114,8 +114,13 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
+     read it from the per-attempt `AttemptHopRegistry` slot (the loopback relay
+     fills it). No recorded hop → no event, success or failure. The driver's
+     `current_target` is a guess.
+-  → A local callback drop (`NotificationError`), a disconnect of some other
+-    peer, and an unexpected reply blame nobody — on originators AND relays.
++  → A local callback drop (`NotificationError`) and a disconnect of some other
++    peer blame nobody, on originators AND relays. An unexpected reply (no
++    answer to the request, e.g. a `Found` without state) counts as a failed
++    attempt: the originator labels the recorded hop `WrongReply` and tries
++    the next peer. It can blame the hop because `dispatch::waiter_for_message`
++    passes a driver only messages of its own operation from peers this node
++    asked. A relay and a `FetchCode` wait still blame nobody for one.
+   → SUBSCRIBE renewals: the originator labels neither its timeouts (its
+     clamped renewal budget, not the peer) nor NotFounds (structural: the
+     renewer hosts the contract and sits in the visited bloom). A RELAY
+@@ -350,6 +355,14 @@ relay and 64 background events, so a client event reaches the
+ picks the lane: a node-originated burst tagged `NetworkRelay` competes with
+ peers' requests for relay-lane room.
+ 
++Relay CONNECT drivers take a permit from a second instance of the same bound,
++`OpManager::relay_connect_admission`, and hold it until the driver exits (a
++refusal is answered `Rejected`). It is separate because a CONNECT driver waits
++up to `OPERATION_TTL` on its downstream hop and never uses the relay lane, and
++its per-source cap is higher (`CONNECT_PER_SOURCE_CAP`) because a gateway
++relays all its joiners under one address. The driver ends when its transaction
++times out or when it has run for `OPERATION_TTL`, whichever is first.
++
+ Relay drivers bound the relay lane per peer. `start_relay_get`,
+ `start_relay_put`, `start_relay_put_streaming`, `start_relay_probe`,
+ `start_relay_probe_reconcile`, `start_relay_subscribe`,
+@@ -812,7 +825,12 @@ Pins (source-scrape, fail the build on regression):
+ 
+ A message for a waiting transaction reaches the waiter only if it comes from
+ a peer this node sent a request awaiting a reply for that transaction to
+-(`dispatch::waiter_for_message`, `EventListenerState::reply_sources`). The
++(`dispatch::waiter_for_message`, `EventListenerState::reply_sources`), and only
++if it is a message of the transaction's own operation. One exception: a relay's
++CONNECT driver also takes a `ConnectFailed` from the peer that sent it the
++request, as `WaiterReply::UpstreamConnectFailed`. Only that one may count
++against an acceptor; the same message from a downstream hop is that hop's own
++failure to re-route. The
+ peers are recorded in the `OutboundMessageWithTarget` arm, which every
+ outbound message passes, and kept per transaction rather than per waiter, so a
+ retry that reuses the transaction for another peer still accepts a late reply
+```
+
+**File**: `crates/core/CLAUDE.md` (modified, +2/-1)
+```diff
+@@ -63,7 +63,8 @@ All five relay drivers share the per-node dedup gate pattern
+ (`active_relay_{get,update,put,subscribe,connect}_txs`) and the
+ `Relay*InflightGuard` RAII. CONNECT relay's admission RAII guard is
+ scoped to the initial-actions block (NOT held across the recv loop)
+-to avoid admission slot starvation under load. UPDATE is
++to avoid admission slot starvation under load; its per-source
++`relay_connect_admission` permit IS held until the driver exits. UPDATE is
+ fire-and-forget end-to-end (except that a client UPDATE on a node missing
+ the contract waits for the originator auto-fetch and re-applies, #5809);
+ the others share `op_ctx.rs::drive_retry_loop`.
+```
+
+**File**: `crates/core/src/node.rs` (modified, +84/-4)
+```diff
+@@ -1666,6 +1666,26 @@ where
+                     | connect::ConnectMsg::ObservedAddress { .. }
+                     | connect::ConnectMsg::ConnectFailed { .. }
+             ) {
++                if let connect::ConnectMsg::ConnectFailed {
++                    id,
++                    failed_acceptor_addr,
++                } = op
++                    && source_addr.is_some()
++                    && source_addr == op_manager.relay_connect_upstream(id)
++                    && let Some(driver) = pending_op_result.as_ref()
++                {
++                    let report = crate::node::WaiterReply::UpstreamConnectFailed {
++                        failed_acceptor: *failed_acceptor_addr,
++                    };
++                    if let Err(err) = driver.try_send(report) {
++                        tracing::debug!(
++                            %err,
++                            tx_id = %id,
++                            "CONNECT relay: failed-acceptor report dropped (driver gone or channel full)"
++                        );
++                    }
++                    return Ok(());
++                }
+                 let forwarded_op = fill_connect_response_acceptor_addr(op.clone(), source_addr);
+                 if try_forward_driver_reply(
+                     pending_op_result.as_ref(),
+@@ -11096,7 +11116,10 @@ mod tests {
+                 .expect("helper should forward the reply to the callback");
+             match received {
+                 crate::node::WaiterReply::Reply(msg) => assert_eq!(*msg.id(), expected_id),
+-                other => panic!("expected WaiterReply::Reply, got: {other:?}"),
++                other @ (crate::node::WaiterReply::PeerDisconnected { .. }
++                | crate::node::WaiterReply::UpstreamConnectFailed { .. }) => {
++                    panic!("expected WaiterReply::Reply, got: {other:?}")
++                }
+             }
+         }
+ 
+@@ -11449,7 +11472,10 @@ mod tests {
+ 
+             match rx.try_recv().expect("Response should be in channel") {
+                 crate::node::WaiterReply::Reply(msg) => assert_eq!(*msg.id(), sub_tx),
+-                other => panic!("expected WaiterReply::Reply, got: {other:?}"),
++                other @ (crate::node::WaiterReply::PeerDisconnected { .. }
++                | crate::node::WaiterReply::UpstreamConnectFailed { .. }) => {
++                    panic!("expected WaiterReply::Reply, got: {other:?}")
++                }
+             }
+         }
+ 
+@@ -11631,7 +11657,10 @@ mod tests {
+ 
+             match rx.try_recv().expect("Response should be in channel") {
+                 crate::node::WaiterReply::Reply(msg) => assert_eq!(*msg.id(), put_tx),
+-                other => panic!("expected WaiterReply::Reply, got: {other:?}"),
++                other @ (crate::node::WaiterReply::PeerDisconnected { .. }
++                | crate::node::WaiterReply::UpstreamConnectFailed { .. }) => {
++                    panic!("expected WaiterReply::Reply, got: {other:?}")
++                }
+             }
+         }
+ 
+@@ -11655,7 +11684,10 @@ mod tests {
+                 .expect("ResponseStreaming should be in channel")
+             {
+                 crate::node::WaiterReply::Reply(msg) => assert_eq!(*msg.id(), put_tx),
+-                other => panic!("expected WaiterReply::Reply, got: {other:?}"),
++                other @ (crate::node::WaiterReply::PeerDisconnected { .. }
++                | crate::node::WaiterReply::UpstreamConnectFailed { .. }) => {
++                    panic!("expected WaiterReply::Reply, got: {other:?}")
++                }
+             }
+         }
+ 
+@@ -12242,6 +12274,54 @@ mod tests {
+             drop(held);
+         }
+ 
++        /// A relay's driver is told which side a `ConnectFailed` came from: the
++        /// peer that sent the request, or the hop it was forwarded to.
++        #[tokio::test(flavor = "current_thread", start_paused = true)]
++        async fn a_connect_failed_reaches_the_relay_driver_with_its_side() {
++            use crate::message::NetMessageV1;
++            use crate::node::WaiterReply;
++            use crate::operations::connect::ConnectMsg;
++            use crate::operations::route_attempt::driver_test_support::op_manager_with_peers;
++            use crate::operations::test_utils::MockNetworkBridge;
++            use crate::tracing::NetEventRegister;
++
++            let (op_manager, _rx, peers, _guards) =
++                op_manager_with_peers("connect-failed-side", 2).await;
++            let addr = |i: usize| peers[i].socket_addr().expect("peer addr");
++            let (upstream, hop) = (addr(0), addr(1));
++            let failed: std::net::SocketAddr = "203.0.113.60:5001".parse().unwrap();
++            let tx = Transaction::new::<ConnectMsg>();
++            op_manager.active_relay_connect_txs.insert(tx, upstream);
++
++            for (source, from_upstream) in [(upstream, true), (hop, false)] {
++                let (sender, mut driver) = tokio::sync::mpsc::channel(1);
++                let mut listener: Box<d
+```
+
+**File**: `crates/core/src/node/network_bridge.rs` (modified, +6/-0)
+```diff
+@@ -276,6 +276,12 @@ pub(crate) enum WaiterReply {
+     /// The peer this op was awaiting was pruned before it replied; the
+     /// driver should advance to another route.
+     PeerDisconnected { peer: SocketAddr },
++    /// Relay CONNECT only: the peer that sent this node the request reports
++    /// that the joiner could not reach `failed_acceptor`. The same message
++    /// from the hop the request was forwarded to arrives as a `Reply`: only
++    /// the joiner's side learns that an acceptor failed, so only this one
++    /// counts against the acceptor.
++    UpstreamConnectFailed { failed_acceptor: SocketAddr },
+ }
+ 
+ pub(crate) type OpExecutionPayload = (Sender<WaiterReply>, NetMessage, Option<SocketAddr>);
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +103/-10)
+```diff
+@@ -9500,7 +9500,7 @@ pub(crate) mod tests {
+         record_request_target(&mut state, &rejected, upstream, now);
+ 
+         for source in [upstream, other] {
+-            let cb = waiter_for_message(&state, &rejected, Some(source));
++            let cb = waiter_for_message(&state, &rejected, Some(source), None);
+             assert!(cb.is_none(), "{source}: no request went there");
+             assert!(!crate::node::try_forward_driver_reply(
+                 cb.as_ref(),
+@@ -9510,11 +9510,11 @@ pub(crate) mod tests {
+         }
+         assert!(rx.try_recv().is_err(), "nothing reached the waiter");
+         assert!(
+-            waiter_for_message(&state, &rejected, None).is_some(),
++            waiter_for_message(&state, &rejected, None, None).is_some(),
+             "local"
+         );
+ 
+-        let cb = waiter_for_message(&state, &rejected, Some(downstream));
++        let cb = waiter_for_message(&state, &rejected, Some(downstream), None);
+         assert!(crate::node::try_forward_driver_reply(
+             cb.as_ref(),
+             rejected.clone(),
+@@ -9525,15 +9525,105 @@ pub(crate) mod tests {
+             "the reply from the peer the request went to reached the waiter"
+         );
+ 
+-        // A joiner reports a failed acceptor upstream, from the side the
+-        // request came from, so it is passed on from a peer no request went to.
++        // A joiner reports a failed acceptor along the path the request came,
++        // so it is passed on from the peer that sent this node the request, and
++        // from a peer this node asked, but from no other.
+         let failed = crate::message::NetMessage::V1(crate::message::NetMessageV1::Connect(
+             crate::operations::connect::ConnectMsg::ConnectFailed {
+                 id: tx,
+                 failed_acceptor_addr: other,
+             },
+         ));
+-        assert!(waiter_for_message(&state, &failed, Some(upstream)).is_some());
++        let passed = |source, connect_upstream| {
++            waiter_for_message(&state, &failed, Some(source), connect_upstream).is_some()
++        };
++        assert!(passed(upstream, Some(upstream)));
++        assert!(passed(downstream, Some(upstream)));
++        assert!(!passed(other, Some(upstream)), "not on the request's path");
++        assert!(!passed(other, None), "this node relays no such CONNECT");
++        assert!(
++            waiter_for_message(&state, &rejected, Some(upstream), Some(upstream)).is_none(),
++            "only a ConnectFailed comes from upstream"
++        );
++    }
++
++    /// A waiting driver is passed the messages of its transaction's operation.
++    #[tokio::test]
++    async fn a_waiter_takes_only_messages_of_its_own_operation() {
++        use super::dispatch::{
++            install_pending_op_callback, record_request_target, waiter_for_message,
++        };
++        use crate::dev_tool::Transaction;
++        use crate::message::{NetMessage, NetMessageV1, TransactionType};
++        use crate::operations::connect::ConnectMsg;
++        use crate::operations::get::{GetMsg, GetMsgResult};
++        use crate::operations::put::PutMsg;
++        use crate::operations::subscribe::{SubscribeMsg, SubscribeMsgResult};
++
++        let peer: std::net::SocketAddr = "203.0.113.53:5001".parse().unwrap();
++        let instance_id = freenet_stdlib::prelude::ContractInstanceId::new([7u8; 32]);
++        let replies = |id: Transaction| {
++            [
++                (
++                    TransactionType::Get,
++                    NetMessage::from(GetMsg::Response {
++                        id,
++                        instance_id,
++                        result: GetMsgResult::NotFound,
++                        hop_count: 1,
++                    }),
++                ),
++                (
++                    TransactionType::Put,
++                    NetMessage::from(PutMsg::Error {
++                        id,
++                        cause: "no".to_string(),
++                    }),
++                ),
++                (
++                    TransactionType::Subscribe,
++                    NetMessage::from(SubscribeMsg::Response {
++                        id,
++                        instance_id,
++                        result: SubscribeMsgResult::NotFound,
++                        hop_count: 1,
++                    }),
++                ),
++                (
++                    TransactionType::Connect,
++                    connect_request_and_rejection(id).1,
++                ),
++                (
++                    TransactionType::Connect,
++                    NetMessage::V1(NetMessageV1::Connect(ConnectMsg::ConnectFailed {
++                        id,
++                        failed_acceptor_addr: peer,
++                    })),
++                ),
++            ]
++        };
++        for tx in [
++            Transaction::new::<GetMsg>(),
++            Transaction::new::<PutMsg>(),
++            Transaction::new::<SubscribeMsg>(),
++            Transaction::new::<ConnectMsg>(),
++        ] {
 +  
 ```
 
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/dispatch.rs` (modified, +48/-15)
+```diff
+@@ -144,7 +144,8 @@ impl P2pConnManager {
+             tx_type = %msg.id().transaction_type()
+         );
+ 
+-        let pending_op_result = waiter_for_message(state, &msg, source_addr);
++        let connect_upstream = op_manager.relay_connect_upstream(msg.id());
++        let pending_op_result = waiter_for_message(state, &msg, source_addr, connect_upstream);
+ 
+         GlobalExecutor::spawn(
+             process_message_decoupled(
+@@ -538,23 +539,39 @@ pub(super) fn sweep_client_waiters(state: &mut EventListenerState, now: Instant)
+ /// The waiting driver `msg` from `source` is passed to, if any.
+ ///
+ /// A reply from a remote peer reaches the driver only if this node sent a
+-/// request for the transaction to that peer ([`ReplySources`]). Anything else
+-/// for the transaction is handled as if no driver were waiting. A message with
+-/// no source was produced by this node; a transaction no request was recorded
+-/// for is not checked; nor is a message that does not answer a request this
+-/// node sent (see [`answers_a_sent_request`]).
++/// request for the transaction to that peer ([`ReplySources`]). One message also
++/// comes from the other side: a joiner reports an acceptor it could not reach
++/// (`ConnectMsg::ConnectFailed`) along the path its request came, so a relay's
++/// driver takes that from `connect_upstream`, the peer that sent this node the
++/// CONNECT request (`None`: this node is not relaying the transaction).
++/// Anything else for the transaction is handled as if no driver were waiting. A
++/// message with no source was produced by this node; a transaction no request
++/// was recorded for is not checked.
++///
++/// Every driver waits on a transaction of its own operation, so only messages of
++/// that operation are passed on.
+ pub(super) fn waiter_for_message(
+     state: &EventListenerState,
+     msg: &NetMessage,
+     source: Option<SocketAddr>,
++    connect_upstream: Option<SocketAddr>,
+ ) -> Option<Sender<WaiterReply>> {
+     let tx = msg.id();
+     let sender = state.pending_op_results.get(tx)?;
+-    if !answers_a_sent_request(msg) {
+-        return Some(sender.clone());
++    if !operation_matches_transaction(msg) {
++        tracing::debug!(
++            %tx,
++            ?source,
++            tx_type = ?tx.transaction_type(),
++            %msg,
++            "Message for a waiting transaction of another operation; not passed \
++             to the waiting driver"
++        );
++        return None;
+     }
+     if let (Some(source), Some(sources)) = (source, state.reply_sources.get(tx)) {
+-        if !sources.contains(&source) {
++        let from_upstream = is_connect_failed(msg) && connect_upstream == Some(source);
++        if !from_upstream && !sources.contains(&source) {
+             tracing::debug!(
+                 %tx,
+                 %source,
+@@ -567,12 +584,28 @@ pub(super) fn waiter_for_message(
+     Some(sender.clone())
+ }
+ 
+-/// Whether `msg` comes back from a peer this node sent a request to. A
+-/// `ConnectMsg::ConnectFailed` does not: a joiner sends it upstream, along the
+-/// path its request came, to report an acceptor it could not reach, so it
+-/// reaches a relay's waiter from the peer that sent the relay the request.
+-fn answers_a_sent_request(msg: &NetMessage) -> bool {
+-    !matches!(
++/// Whether `msg` belongs to the operation its transaction id was made for.
++fn operation_matches_transaction(msg: &NetMessage) -> bool {
++    let NetMessage::V1(v1) = msg;
++    let operation = match v1 {
++        NetMessageV1::Connect(_) => TransactionType::Connect,
++        NetMessageV1::Put(_) => TransactionType::Put,
++        NetMessageV1::Get(_) => TransactionType::Get,
++        NetMessageV1::Subscribe(_) => TransactionType::Subscribe,
++        NetMessageV1::Update(_) => TransactionType::Update,
++        // Carries nothing but the transaction.
++        NetMessageV1::Aborted(_) => return true,
++        // Belong to no transaction.
++        NetMessageV1::NeighborHosting { .. }
++        | NetMessageV1::InterestSync { .. }
++        | NetMessageV1::ReadyState { .. }
++        | NetMessageV1::SubscribeHint(_) => return false,
++    };
++    msg.id().transaction_type() == operation
++}
++
++fn is_connect_failed(msg: &NetMessage) -> bool {
++    matches!(
+         msg,
+         NetMessage::V1(NetMessageV1::Connect(
+             crate::operations::connect::ConnectMsg::ConnectFailed { .. }
+```
+
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +19/-0)
+```diff
+@@ -429,6 +429,13 @@ pub(crate) struct OpManager {
+     /// [`crate::operations::relay_admission`].
+     pub(crate) relay_driver_admission:
+         Arc<crate::operations::relay_admission::RelayDriverAdmission>,
++    /// The bound on relay CONNECT drivers (`CONNECT_PER_SOURCE_CAP` per
++    /// source), counted apart from [`Self::relay_driver_admission`]: one lives up
++    /// to `OPERATION_TTL` waiting on its downstream hop and submits nothing to
++    /// the contract handler, so joins and contract requests must not use up
++    /// each other's share.
++    pub(crate) relay_connect_admission:
++        Arc<crate::operations::relay_admission::RelayDriverAdmission>,
+     /// Same role as `active_relay_get_txs` but for PUT relay. PUT
+     /// relay has req/response semantics like GET (but forwards once
+     /// — no per-hop retry), so amplification risk is comparable.
+@@ -557,6 +564,7 @@ impl Clone for OpManager {
+             recent_relay_update_requests: self.recent_relay_update_requests.clone(),
+             relay_put_stream_admission: self.relay_put_stream_admission.clone(),
+             relay_driver_admission: self.relay_driver_admission.clone(),
++            relay_connect_admission: self.relay_connect_admission.clone(),
+             active_relay_put_txs: self.active_relay_put_txs.clone(),
+             related_fetches: self.related_fetches.clone(),
+             active_relay_subscribe_txs: self.active_relay_subscribe_txs.clone(),
+@@ -572,6 +580,14 @@ impl Clone for OpManager {
+     }
+ }
+ 
++impl OpManager {
++    /// The peer that sent this node the CONNECT request `tx`, while a relay
++    /// driver runs for it.
++    pub(crate) fn relay_connect_upstream(&self, tx: &Transaction) -> Option<SocketAddr> {
++        self.active_relay_connect_txs.get(tx).map(|addr| *addr)
++    }
++}
++
+ /// RAII guard counting client-originated drivers in flight.
+ ///
+ /// Construct via [`OpManager::client_op_guard`] at the start of each
+@@ -1154,6 +1170,9 @@ impl OpManager {
+             relay_driver_admission: Arc::new(
+                 crate::operations::relay_admission::RelayDriverAdmission::new(),
+             ),
++            relay_connect_admission: Arc::new(
++                crate::operations::relay_admission::RelayDriverAdmission::for_connect(),
++            ),
+             active_relay_put_txs,
+             related_fetches: Arc::new(crate::contract::related_fetch::RelatedFetches::default()),
+             active_relay_subscribe_txs,
+```
+
+**File**: `crates/core/src/operations/connect.rs` (modified, +3/-0)
+```diff
+@@ -1729,6 +1729,9 @@ impl<'a> RelayEnv<'a> {
+ /// itself. What this cannot stop is a joiner that lies about a punch to an
+ /// acceptor that really answered, or a downstream peer that invents answers;
+ /// the admission's own limits bound both.
++///
++/// Only a report from the joiner's side uses an answer up
++/// (`WaiterReply::UpstreamConnectFailed`), since that side made the punch.
+ #[derive(Debug, Default)]
+ pub(crate) struct RelayedAcceptors {
+     addrs: Vec<SocketAddr>,
+```
+
 #### Recent Merged Pull Requests:
-- **PR #7013** (2026-12-29): fix(installer): no overriding advice beside a stopped packaged service (@sanity)
-- **PR #7012** (2026-12-29): test(bench): time only the transfer in the warm-connection benchmark (@sanity)
-- **PR #7011** (2026-12-29): fix: make logging unconditional so builds without `trace` compile (@sanity)
-- **PR #7010** (2026-12-29): fix(installer): leave a packaged systemd system service alone (@sanity)
-- **PR #7008** (2026-12-29): docs(bench): name benchmark targets, features and groups that exist (@sanity)
-- **PR #7007** (2026-12-29): docs: run targeted tests per commit, one full local run per branch (@sanity)
+- **PR #7049** (2026-12-31): fix(ring): keep busy neighbours protected when shedding connections (@sanity)
+- **PR #7048** (2026-12-30): fix(operations): align relay CONNECT and reply handling across ops (@sanity)
+- **PR #7047** (2026-12-31): fix(update): share relayed states and track senders of rejected deltas (@sanity)
+- **PR #7046** (2026-12-30): fix(ring): give peer-requested hosting its own admission policy (@sanity)
+- **PR #7045** (2026-12-30): fix: check neighbour summary and interest limits on arrival (@sanity)
+- **PR #7044** (2026-12-30): fix(ring): keep downstream-only hosts subscribed to their upstream (@sanity)
 
 ---
 
@@ -2448,73 +3062,85 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. installer): no overriding advice beside a stopped packaged service
+## X. ring): keep busy neighbours protected when shedding connections
 
 **RULE**:
-When implementing operations in `scripts/install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/ring.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b5d9793`: installer): no overriding advice beside a stopped packaged service. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `30ee721a`: ring): keep busy neighbours protected when shedding connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/install.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/ring.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# skips the `service install` commands, for callers where they cannot work. Nor
-# are they printed beside a stopped system service from elsewhere.
-    if ! has_system_unit; then
-        idle_unit=$(other_system_unit)
-        if [ -n "$idle_unit" ]; then
-            explain_other_system_unit "$idle_unit" 0
-            return 0
-        fi
-    fi
-# Say that the systemd system service with the unit file $1, which this installer
-# did not set up (see other_system_unit), was left alone, and how to replace it.
-#   $2 = was_active ("1"/"0")
-# `service install --system` would write a unit that overrides that one, for the
-# current user: the node would change user and data directory. A user service
-# would be a second node beside it.
-explain_other_system_unit() {
-    warn "Freenet already has a system service that this installer did not set up:"
-    warn "  $1"
-    warn "It was left as it is, and this run set up no other service. If it came from"
-    warn "a package, your package manager updates it."
-    if [ "$2" = "1" ]; then
-        warn "It still runs the version it was started with. To restart it:"
-        warn "  sudo systemctl restart freenet"
-    else
-        warn "It is not running.
+/// One topology decision for the maintenance tick, over the ring connections in
+/// `peers`.
+///
+/// Peers with a live transaction are kept out of swaps, which are optional and
+/// can wait, unless every peer has one. They still count as neighbours when a
+/// connection must go: `has_live_connection` is true after any recent message,
+/// periodic gossip included, so it says nothing about how much a peer matters
+/// to the topology.
+fn evaluate_topology(
+    connection_manager: &ConnectionManager,
+    live_tx_tracker: &LiveTransactionTracker,
+    peers: &BTreeMap<Location, Vec<Connection>>,
+    current_connections: usize,
+    at_time: Instant,
+) -> TopologyAdjustment {
+    let is_idle = |conn: &Connection| {
+        conn.location
+            .socket_addr()
+            .is_none_or(|addr| !live_tx_tracker.has_live_connection(addr))
+    };
+    let mut idle_peers = peers.clone();
+    idle_peers.retain(|_, conns| {
+        conns.retain(is_idle);
+        !conns.is_empty()
+    });
+    if idle_peers.is_empty() && !peers.is_empty() {
+        tracing::debug!(
+            current_connections,
+            live_tx_peers = live_tx_tracker.len(),
+            "Every neighbor has a live transaction
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# skips the `service install` commands, for callers where they cannot work.
-            # `service install --system` would write a unit that overrides this
-            # one, for the current user: the node would change user and data
-            # directory. A user service would be a second node beside it.
-            warn "Freenet already has a system service that this installer did not set up:"
-            warn "  $(other_system_unit)"
-            warn "It was left as it is, and no other service was set up. If it came from a"
-            warn "package, your package manager updates it."
-            if [ "$system_was_active" = "1" ]; then
-                warn "It still runs the version it was started with. To restart it:"
-                warn "  sudo systemctl restart freenet"
-            else
-                warn "It is not running. To start it:"
-                warn "  sudo systemctl start freenet"
-            fi
-            # No `service install --system` command here: it would skip the checks
-            # of the system) branch above. A re-run goes through them.
-            warn "To run '$bin' as the service instead, first stop and"
-            warn "remove that one (uninstall i
+///     by the transport metrics table size (`MAX_TRACKED_PEERS`).
+///     `source_creation_times` are pruned to the set of peers resolved this
+///     tick via `retain_peer_sources`, so neither grows without bound (and
+///     `adjust_topology`, which iterates `source_creation_times` every tick,
+///     stays O(live peers)).
+            let connections_considered: usize = peers.values().map(|c| c.len()).sum();
+
+            let mut neighbor_locations: BTreeMap<_, Vec<_>> = peers
+                .iter()
+                .map(|(loc, conns)| {
+                    let conns: Vec<_> = conns
+                        .iter()
+                        .filter(|conn| {
+                            conn.location
+                                .socket_addr()
+                                .map(|addr| !live_tx_tracker.has_live_connection(addr))
+                                .unwrap_or(true)
+                        })
+                        .cloned()
+                        .collect();
+                    (*loc, conns)
+                })
+                .filter(|(_, conns)| !conns.is_empty())
+                .collect();
+
+            if neighbor_locations.is_empty() && connections_considered > 0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b5d9793` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `30ee721a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

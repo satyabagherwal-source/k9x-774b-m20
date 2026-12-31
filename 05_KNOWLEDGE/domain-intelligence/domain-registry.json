@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T02:34:14.142Z",
+  "last_updated": "2026-12-31T02:49:13.241Z",
   "total_records": 5068,
   "domains": {
     "A": {
@@ -12434,8 +12434,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "6b0383b94d39e3d51b8cccf1c971f0cacadd535af1451adb9fd21b1ff474dcb1",
-      "created_at": "2026-12-30T18:47:10.125Z"
+      "content_hash": "41192ee6cd35d3e54408697b5f1d76b3cd055b526992f02333af4e34dab02b77",
+      "created_at": "2026-12-31T02:49:04.223Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12512,8 +12512,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "281c6393d07207a2956cb7b9c1557dd680164e67ea33619b4447ac1f19e1dfff",
-      "created_at": "2026-12-29T15:48:42.569Z"
+      "content_hash": "12184d1387bd6eb09d63fa3b6f52e497e0406a910f9c8ca9cab9df3404f0ca3c",
+      "created_at": "2026-12-31T02:49:13.241Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -13961,8 +13961,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-NemotronLabs-RE-USE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotronlabs-re-use-research-knowledge-intelligence-nvidia-nvid.md",
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
-      "content_hash": "335573bffec0f7a7108db9fd46ce8806142e42ccedd4b4ed4b7507d2dbd56eca",
-      "created_at": "2026-12-22T22:28:06.564Z"
+      "content_hash": "3620beb56b775e4badc14121cf57efd34724d01d3be240b2021ec8ce3e8bf388",
+      "created_at": "2026-12-31T02:48:50.338Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-core-invariants",
@@ -14021,8 +14021,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotronlabs-re-use-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
-      "content_hash": "f0a8fee7bf9aeade36116414436c57cd49cd87706df62a88f0f0d59b3f681c7d",
-      "created_at": "2026-12-22T22:28:29.113Z"
+      "content_hash": "7a4a476cf431ece1b35ec80e784458e506aa11f66e348723c05275cb1d353ca7",
+      "created_at": "2026-12-31T02:49:08.125Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants",
@@ -18129,8 +18129,8 @@
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "c375aa0513a3ded3cc012adc93303f442abb617138a21a559c7e1b168c5dfd1a",
-      "created_at": "2026-12-29T18:48:32.732Z"
+      "content_hash": "53637ad0c4bde68c24853aaab02e733b015871321c550f976f413f2e55148531",
+      "created_at": "2026-12-31T02:49:01.704Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants",
@@ -18216,8 +18216,8 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-learnings-content-information-intelligence-okteto-okteto-learnings.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "81998016f62c12ccfa53f36613f8d99043dc3d42596c3b26dd6fb828cabcca1e",
-      "created_at": "2026-12-29T18:49:32.481Z"
+      "content_hash": "87a6fef61a43de8b6500442226d9a12176d93c70971ab9c21caec9a5bf8b1b99",
+      "created_at": "2026-12-31T02:49:11.730Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",

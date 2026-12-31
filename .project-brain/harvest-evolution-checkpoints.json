@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T02:34:15.394Z",
+  "last_updated": "2026-12-31T02:49:13.850Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T01:53:26.390Z",
@@ -603,7 +603,7 @@
       "staged_for_review": 1
     },
     "freenet-freenet-core-learnings.md": {
-      "processed_at": "2026-12-29T15:48:41.247Z",
+      "processed_at": "2026-12-31T02:49:12.405Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -738,7 +738,7 @@
       "staged_for_review": 1
     },
     "okteto-okteto-learnings.md": {
-      "processed_at": "2026-12-29T18:49:27.819Z",
+      "processed_at": "2026-12-31T02:49:08.530Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2193,7 +2193,7 @@
       "staged_for_review": 0
     },
     "hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md": {
-      "processed_at": "2026-12-22T22:28:28.493Z",
+      "processed_at": "2026-12-31T02:49:07.619Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5528,7 +5528,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14967,
+  "total_dossiers_evaluated": 14970,
   "total_canonical_promoted": 1299,
-  "total_staged_for_review": 11104
+  "total_staged_for_review": 11106
 }

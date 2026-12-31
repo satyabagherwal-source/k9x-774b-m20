@@ -23029,3 +23029,6 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `f22f025d` | Multi-dimensional audit evidence | 2026-12-31T02:33:59.174Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `ca5ac073` | Multi-dimensional audit evidence | 2026-12-31T02:33:59.502Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b513277f` | Multi-dimensional audit evidence | 2026-12-31T02:34:02.725Z |
+| `learn-huggingface-nvidia-nvidia-nemotronlabs-re-use` | `https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-31T02:48:49.884Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `97bb2885` | Multi-dimensional audit evidence | 2026-12-31T02:49:00.922Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `30ee721a` | Multi-dimensional audit evidence | 2026-12-31T02:49:03.448Z |
