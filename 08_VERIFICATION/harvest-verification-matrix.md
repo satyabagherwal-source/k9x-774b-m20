@@ -23018,3 +23018,7 @@
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T04:16:37.132Z` | `hf-vllm-sr-mobius-1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F2E8851A` [Domain D] | Yes (`6bb1027b...`) |
 | `CYCLE-20261231-GW5I` | `2026-12-31T04:31:24.870Z` | `baidu/ERNIE-5.5-Flash-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md` | Yes (`3c31c1ae...`) |
 | `CYCLE-20261231-H9KK` | `2026-12-31T04:31:42.260Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16728` | Yes (`36b68b5a...`) |
+| `CYCLE-20261231-XDXQ` | `2026-12-31T04:44:14.414Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md` | Yes (`bad877b3...`) |
+| `CYCLE-20261231-XFSW` | `2026-12-31T04:44:16.832Z` | `ejbills/DockDoor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16729` | Yes (`b6536c1e...`) |
+| `CYCLE-20261231-XPOI` | `2026-12-31T04:44:29.634Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16730` | Yes (`eb9a2499...`) |
+| `CYCLE-20261231-XRNO` | `2026-12-31T04:44:32.196Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16731` | Yes (`76f93594...`) |

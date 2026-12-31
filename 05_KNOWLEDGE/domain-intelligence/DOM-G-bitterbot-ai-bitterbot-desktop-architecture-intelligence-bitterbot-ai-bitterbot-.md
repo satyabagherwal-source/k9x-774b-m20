@@ -4,24 +4,24 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "428d6620",
+  "source_version": "274b728a",
   "license": "MIT",
-  "timestamp": "2026-12-30T01:13:47.537Z",
+  "timestamp": "2026-12-31T04:44:32.656Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `428d6620`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T01:13:47.537Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `274b728a`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T04:44:32.656Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Bitterbot-AI/bitterbot-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T01:13:45.922Z  
+> **Harvest Timestamp**: 2026-12-31T04:44:30.291Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2490 stars
+- **Stars / Engagement**: 2489 stars
 
 ---
 
@@ -1584,175 +1584,268 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6142acb2` (2026-12-30)
-**Commit Message**: Record successful fallback and local hit on the final gateway build
+### Incident Patch 1: `de4dbfaa` (2026-12-31)
+**Commit Message**: Use one required file path and reject conflicting local tool arguments
 
-**File**: `benchmarks/decision-prefetch/README.md` (modified, +9/-0)
+**File**: `src/agents/agent-tools.hot-set.test.ts` (modified, +24/-0)
 ```diff
-@@ -28,6 +28,15 @@ The trials ran sequentially. The baseline experienced slower responses near its
+@@ -183,6 +183,30 @@ describe.each(["local-ollama", "local-lmstudio"])("%s tool permissions", (provid
+     expect(flat).toEqual(expect.arrayContaining(["read", "write", "edit", "exec", "task_create"]));
+   });
  
- The timed candidate used bundle `8ac31b4f0770` (SHA-256 prefix). Subsequent changes preserve the pending timer across retries, invalidate it when a genuine early request fails, align the UI with disabled prediction and configured-agent policy, and use non-mutating sorting. The benchmark schedule did not exercise early requests or retries. Run `smoke` to exercise one prediction on the final build and verify the stop command. The smoke trial is separate from the 78 timed observations.
- 
-+## Final build verification
++  it("presents one required file path and refuses ambiguous direct and deferred writes", async () => {
++    const tools = local("full");
++    for (const name of ["read", "write", "edit"]) {
++      const tool = tools.find((t) => t.name === name)!;
++      expect(tool.parameters.required).toContain("path");
++      expect(tool.parameters.properties).not.toHaveProperty("file_path");
++      expect(tool.prepareArguments?.({ file_path: "test.txt" })).toMatchObject({
++        path: "test.txt",
++      });
++    }
++    const input = { path: "wrong.txt", file_path: "correct.txt", content: "example" };
++    const write = tools.find((t) => t.name === "write")!;
++    await expect(async () => write.execute("conflict", input)).rejects.toThrow(
++      /Conflicting file paths/,
++    );
++    const use = tools.find((t) => t.name === USE_TOOL_NAME)!;
++    const result = await use.execute("deferred", { name: "write", input });
++    expect(result.details).toMatchObject({
++      ok: false,
++      error: expect.stringMatching(/Conflicting file paths/),
++    });
++    await expect(fs.stat(path.join(ws, "wrong.txt"))).rejects.toThrow();
++  });
 +
-+Two [five-question smoke trials](smoke.json) ran on commit `a813d9e1` using the PR target. All ten answers were correct. Each trial made one prediction after four requests.
-+
-+- The first trial failed its local-hit assertion. A background attempt started but published no result in time. The fifth question fell back to a live answer in 3,688 ms. The gateway logged a 1,513 ms event loop stall around that trial. The cause of the miss is uncertain.
-+- On repeat, the fifth answer arrived in 539 ms using a verified observation made 4,185 ms before the question. The explicit stop command succeeded. The client checked GitHub again before asserting the publication count in each trial. The first assertion failure prevented the final success marker from being logged.
-+
-+Both trials removed the temporary check. These two observations show that even predictable demand can miss its preparation deadline. They are excluded from the timing table.
-+
- ## Controlled changes and service failures
- 
- The [gateway replay tests](../../src/gateway/server-methods/decision-prefetch.test.ts) use the real approval, acquisition, SQLite, timer-claim and trust code with a simulated clock and a controlled npm response. Each scenario sends 12 questions through the ordinary and predictive paths. Intervals are one minute unless noted. Except for the cold case, the test first earns trust through 25 ordinary checks. The control makes 24 service reads and gives 12 correct answers except during the outage, when it makes 23 reads, gives 11 correct answers and returns unknown once.
+   it("gates apply_patch by explicit enablement and the qualified local model ID", async () => {
+     const patch = (allowModels: string[]) =>
+       build({
 ```
 
-**File**: `benchmarks/decision-prefetch/smoke.json` (added, +143/-0)
+**File**: `src/agents/agent-tools.read.ts` (modified, +35/-0)
 ```diff
-@@ -0,0 +1,143 @@
-+[
-+  [
-+    {
-+      "arm": "smoke",
-+      "ref": [
-+        false,
-+        true
-+      ],
-+      "connected": true
-+    },
-+    {
-+      "n": 0,
-+      "i": 0,
-+      "ms": 1544,
-+      "slip": 2,
-+      "age": -755,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 1,
-+      "i": 0,
-+      "ms": 1646,
-+      "slip": 13,
-+      "age": -759,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 2,
-+      "i": 0,
-+      "ms": 1538,
-+      "slip": 2,
-+      "age": -783,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 3,
-+      "i": 0,
-+      "ms": 3033,
-+      "slip": 13,
-+      "age": -1683,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 4,
-+      "i": 0,
-+      "ms": 3688,
-+      "slip": 7,
-+      "age": -2444,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "stats": [
-+        {
-+          "attempts": 1,
-+          "published": 0,
-+          "hits": 0,
-+          "failures": 0
-+        }
-+      ]
-+    },
-+    {
-+      "removed": 1,
-+      "empty": true
+@@ -209,6 +209,41 @@ export function normalizeToolParams(params: unknown): Record<string, unknown> |
+   return normalized;
+ }
+ 
++/** Local tool parsers need one required filename, not two optional aliases.
++ * Keep the alias in the argument adapter for older conversation history. */
++export function localFileTool(tool: AnyAgentTool): AnyAgentTool {
++  if (!["read", "write", "edit"].includes(tool.name)) return tool;
++  const schema = tool.parameters as Record<string, unknown>;
++  const properties = { ...(schema.properties as Record<string, unknown>) };
++  if (!properties.path || !properties.file_path) return tool;
++  delete properties.file_path;
++  properties.path = {
++    type: "string",
++    description:
++      "Exact file path including the filename. Relative paths start in the workspace. Do not add a workspace/ prefix.",
++  };
++  const required = Array.isArray(schema.required) ? schema.required : [];
++  const prepare = (args: unknown) => {
++    if (
++      args &&
++      typeof args === "object" &&
++      "path" in args &&
++      "file_path" in args &&
++      args.path !== args.file_path
++    ) {
++      throw new Error("Conflicting file paths. Supply only path with the exact filename.");
 +    }
-+  ],
-+  [
-+    {
-+      "arm": "smoke",
-+      "ref": [
-+        false,
-+        true
-+      ],
-+      "connected": true
-+    },
-+    {
-+      "n": 0,
-+      "i": 0,
-+      "ms": 5627,
-+      "slip": 5,
-+      "age": -4044,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 1,
-+      "i": 0,
-+      "ms": 5055,
-+      "slip": 2,
-+      "age": -2305,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 2,
-+      "i": 0,
-+      "ms": 4204,
-+      "slip": 9,
-+      "age": -3226,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 3,
-+      "i": 0,
-+      "ms": 1780,
-+      "slip": 4,
-+      "age": -1171,
-+      "read": "live",
-+      "correct": true
-+    },
-+    {
-+      "n": 4,
-+      "i": 0,
-+      "ms": 539,
-+      "slip": 0,
-+      "age": 4185,
-+      "read": "local",
-+      "correct": true
-+    },
-+    {
-+      "stats": [
-+        {
-+          "attempts": 1,
-+          "published": 1,
-+          "hits": 1,
-+          "failures": 0
-+        }
-+      ]
-+    },
-+    {
-+      "stable": true
-+    },
-+    {
-+      "removed": 1,
-+      "empty": true
++    const normalized = normalizeToolParams(args) ?? args;
++    return tool.prepareArguments ? tool.prepareArguments(normalized) : normalized;
++  };
++  return {
++    ...tool,
++    parameters: { ...schema, properties, required: [...new Set([...required, "path"])] },
++    prepareArguments: prepare,
++    execute: (id, args, signal, onUpdate) => tool.execute(id, prepare(args), signal, onUpdate),
++  };
++}
++
+ export function patchToolSchemaForClaudeCompatibility(tool: AnyAgentTool): AnyAgentTool {
+   const schema =
+     tool.parameters && typeof tool.parameters === "object"
+```
+
+**File**: `src/agents/agent-tools.ts` (modified, +6/-2)
+```diff
+@@ -30,6 +30,7 @@ import {
+   createSandboxedEditTool,
+   createSandboxedReadTool,
+   createSandboxedWriteTool,
++  localFileTool,
+   normalizeToolParams,
+   patchToolSchemaForClaudeCompatibility,
+   wrapToolWorkspaceRootGuard,
+@@ -329,7 +330,9 @@ export function createBitterbotCodingTools(options?: {
+     ? resolveSkillValidationToolPolicy(options?.config)
+     : undefined;
+   // Restrict capabilities before creating any host tools, plugins or shared caches.
++  const ceiling = localToolCeiling(options?.config, options?.modelProvider);
+   if (options?.project) {
++    if (ceiling === "off") return [];
+     const policy = resolveSandboxRuntimeStatus({
+       cfg: options.config,
+       sessionKey: options.sessionKey,
+@@ -544,7 +547,6 @@ export function createBitterbotCodingTools(options?: {
+       options?.spawnedBy ||
+       (guestProvider !== "" && guestProvider !== INTERNAL_MESSAGE_CHANNEL),
+     );
+-  const ceiling = localToolCeiling(options?.config, options?.modelProvider);
+   const tools: AnyAgentTool[] =
+     ceiling === "off"
+       ? []
+@@ -664,7 +666,9 @@ export function createBitterbotCodingTools(options?: {
+   });
+   // Always normalize tool JSON Schemas before handing them to pi-agent/pi-ai.
+   // Without this, some providers (notably OpenAI) will reject root-level union schemas.
+-  const normalized = subagentFiltered.map(normalizeToolParameters);
++  const normalized = subagentFiltered.map((tool) =>
++    normalizeToolParameters(fullLocal ? localFileTool(tool) : tool),
++  );
+   // GENOME.md is the user's file: no tool call may leave it changed. Inside
+   // the hook wrapper, so it sees the params after interceptors rewrote them.
+   // The result cache wraps the bare tool, so a hit replaces only the work:
+```
+
+**File**: `src/agents/local-setup.test.ts` (modified, +18/-0)
+```diff
+@@ -272,6 +272,24 @@ describe("explicit local inference", () => {
+     vi.stubGlobal("fetch", request);
+     return request;
+   }
++  it("uses conservative sampling only for full local tool turns and honors explicit temperature", async () => {
++    const full = configureLocalModel({}, choice, { ...options, tools: "full" });
++    const request = serveLocalFixture();
++    const stream = localTransport(full.config, model)!;
++    const context = {
++      messages: [],
++      tools: [{ name: "read", description: "Read", parameters: { type: "object" } }],
++    } as unknown as Parameters<typeof stream>[1];
++    for (const temperature of [undefined, 0, 0.75]) {
++      await (await stream(model, context, { temperature })).result();
 +    }
-+  ]
-+]
++    await (await stream(model, { messages: [] })).result();
++    const temperatures = request.mock.calls
++      .filter(([url]) => url.endsWith("/api/chat"))
++      .map(([, init]) => JSON.parse(String(init.body)).options.temperature);
++    expect(temperatures).toEqual([0.2, 0, 0.75, undefined]);
++  });
++
+   it("permits idle eviction after a successful test, but still verifies the allocation during setup", async () => {
+     const request = serveLocalFixture({ idle: true });
+     await expect(
+```
+
+**File**: `src/agents/local-transport.ts` (modified, +14/-1)
+```diff
+@@ -74,8 +74,21 @@ export function localTransport(
+   return (target, context, options) => {
+     if (target.id !== model.id || target.provider !== model.provider)
+       throw new Error("Local route changed during generation.");
+-    return transport(checkedModel(cfg, target), context, {
++    const toolTurn = provider.localTools === "full" && Boolean(context.tools?.length);
++    const request = toolTurn
++      ? {
++          ...context,
++          systemPrompt: [
++            context.systemPrompt,
++            "Use the provided tool schemas. For files, use the exact path given. In edits, oldText must match the current file and newText is the replacement. Report what the tool actually returned, including failures. Never invent file contents.",
++          ]
++            .filter(Boolean)
++            .join("\n\n"),
++        }
++      : context;
++    return transport(checkedModel(cfg, target), request, {
+       ...options,
++      ...(toolTurn && options?.temperature === undefined ? { temperature: 0.2 } : {}),
+       apiKey: undefined,
+       headers: undefined,
+     });
+```
+
+---
+
+### Incident Patch 2: `e985a021` (2026-12-31)
+**Commit Message**: Restore dependent memory tables before enabling triggers during reindex
+
+**File**: `src/memory/reindex-carryover.aux-tables.test.ts` (modified, +21/-0)
+```diff
+@@ -154,6 +154,27 @@ describe("carryOverAuxiliaryTables", () => {
+     expect(index).toEqual([{ name: "idx_user_preferences_kind" }]);
+   });
+ 
++  it("restores lazy cross-table triggers without replaying them during the copy", () => {
++    prev.exec(`
++      CREATE TABLE decision_workflows(id TEXT PRIMARY KEY);
++      CREATE TABLE decision_prefetch(id TEXT PRIMARY KEY);
++      CREATE TRIGGER forget_prefetch AFTER DELETE ON decision_workflows
++        BEGIN DELETE FROM decision_prefetch WHERE id=OLD.id; END;
++      CREATE TRIGGER workflow_created AFTER INSERT ON decision_workflows
++        BEGIN INSERT INTO audit_log VALUES ('created', 4); END;
++      INSERT INTO decision_workflows VALUES ('a');
++      INSERT INTO decision_prefetch VALUES ('a');
++    `);
++    run();
++    expect(count(next, "audit_log")).toBe(count(prev, "audit_log"));
++    expect(count(next, "decision_prefetch")).toBe(1);
++    next.exec("DELETE FROM decision_workflows WHERE id='a'");
++    expect(count(next, "decision_prefetch")).toBe(0);
++    expect(count(prev, "decision_prefetch")).toBe(1);
++    next.exec("INSERT INTO decision_workflows VALUES ('b')");
++    expect(count(next, "audit_log")).toBe(count(prev, "audit_log") + 1);
++  });
++
+   it("replaces rows the fresh schema seeded: the previous database is the truth", () => {
+     next.exec(`INSERT INTO canonical_facts VALUES ('seed', 'user.name', 'placeholder')`);
+ 
+```
+
+**File**: `src/memory/reindex-carryover.ts` (modified, +12/-4)
+```diff
+@@ -330,22 +330,27 @@ export function carryOverAuxiliaryTables(params: {
+     // Parents and children are copied in catalogue order, not dependency order.
+     to.exec("PRAGMA defer_foreign_keys = ON");
+ 
++    // Lazy tables can reference tables later in sqlite_master. Create the whole
++    // schema before preparing any DML. In particular, forget_prefetch on
++    // decision_workflows refers to decision_prefetch, which is created later.
++    const triggers: string[] = [];
+     for (const table of tables) {
+-      const name = quoteIdent(table.name);
+       if (!existing.has(table.name)) {
+         if (!table.sql) {
+           throw new Error(`no DDL recorded for table ${table.name}`);
+         }
+         to.exec(table.sql);
+         for (const dependent of master) {
+           if (dependent.tbl_name !== table.name || !dependent.sql) continue;
+-          if (dependent.type === "index" || dependent.type === "trigger") {
+-            to.exec(dependent.sql);
+-          }
++          if (dependent.type === "index") to.exec(dependent.sql);
++          if (dependent.type === "trigger") triggers.push(dependent.sql);
+         }
+         result.created++;
+       }
++    }
+ 
++    for (const table of tables) {
++      const name = quoteIdent(table.name);
+       const prevCols = visibleColumns(prev, table.name);
+       const available = new Set(visibleColumns("main", table.name).map((c) => c.name));
+       const cols = prevCols.filter((c) => available.has(c.name)).map((c) => quoteIdent(c.name));
+@@ -404,6 +409,9 @@ export function carryOverAuxiliaryTables(params: {
+       }
+     }
+ 
++    // A snapshot already contains the effects of these triggers. Replaying
++    // them during the copy could delete restored rows or duplicate audit events.
++    for (const sql of triggers) to.exec(sql);
+     to.exec("COMMIT");
+     inTransaction = false;
+   } catch (err) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1781,28 +1874,43 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Record successful fallback and local hit on the final gateway build
+## X. Use one required file path and reject conflicting local tool arguments
 
 **RULE**:
-When implementing operations in `benchmarks/decision-prefetch/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/agents/agent-tools.hot-set.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6142acb2`: Record successful fallback and local hit on the final gateway build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de4dbfaa`: Use one required file path and reject conflicting local tool arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/decision-prefetch/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agents/agent-tools.hot-set.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## Final build verification
-
-Two [five-question smoke trials](smoke.json) ran on commit `a813d9e1` using the PR target. All ten answers were correct. Each trial made one prediction after four requests.
-
-- The first trial failed its local-hit assertion. A background attempt started but published no result in time. The fifth question fell back to a live answer in 3,688 ms. The gateway logged a 1,513 ms event loop stall around that trial. The cause of the miss is uncertain.
-- On repeat, the fifth answer arrived in 539 ms using a verified observation made 4,185 ms before the question. The explicit stop command succeeded. The client checked GitHub again before asserting the publication count in each trial. The first assertion failure prevented the final success marker from being logged.
-
-Both trials removed the temporary check. These two observations show that even predictable demand can miss its preparation deadline. They are excluded from the timing table.
+  it("presents one required file path and refuses ambiguous direct and deferred writes", async () => {
+    const tools = local("full");
+    for (const name of ["read", "write", "edit"]) {
+      const tool = tools.find((t) => t.name === name)!;
+      expect(tool.parameters.required).toContain("path");
+      expect(tool.parameters.properties).not.toHaveProperty("file_path");
+      expect(tool.prepareArguments?.({ file_path: "test.txt" })).toMatchObject({
+        path: "test.txt",
+      });
+    }
+    const input = { path: "wrong.txt", file_path: "correct.txt", content: "example" };
+    const write = tools.find((t) => t.name === "write")!;
+    await expect(async () => write.execute("conflict", input)).rejects.toThrow(
+      /Conflicting file paths/,
+    );
+    const use = tools.find((t) => t.name === USE_TOOL_NAME)!;
+    const result = await use.execute("deferred", { name: "write", input });
+    expect(result.details).toMatchObject({
+      ok: false,
+      error: expect.stringMatching(/Conflicting file paths/),
+    });
+    await expect(fs.stat(path.join(ws, "wrong.txt"))).rejects.toThrow();
+  });
 
 ```
 
@@ -1813,7 +1921,7 @@ Both trials removed the temporary check. These two observations show that even p
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6142acb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de4dbfaa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

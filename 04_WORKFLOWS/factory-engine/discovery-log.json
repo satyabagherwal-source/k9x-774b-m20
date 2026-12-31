@@ -25438,5 +25438,20 @@
     "downloads": 828,
     "qualityScore": 3278,
     "discoveredAt": "2026-12-31T04:13:32.081Z"
+  },
+  {
+    "name": "DockDoor",
+    "fullName": "ejbills/DockDoor",
+    "url": "https://github.com/ejbills/DockDoor",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "Window peeking, alt-tab and other enhancements for macOS",
+    "stars": 6751,
+    "forks": 272,
+    "openIssues": 74,
+    "language": "Swift",
+    "qualityScore": 3855,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-31T04:42:01.252Z"
   }
 ]

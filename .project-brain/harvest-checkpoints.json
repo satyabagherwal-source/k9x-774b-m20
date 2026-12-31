@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T04:31:42.390Z",
+  "last_updated": "2026-12-31T04:44:32.211Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "4c9d086ca155b38934cee11c9672e74a05bd2129242a1f5b1c683ac2934ba9c2",
-      "verified_at": "2026-12-31T02:34:02.931Z",
+      "content_hash": "76f93594f35ea2aa352955a560fa48eb21447b516975a52f741c9db4ad92803e",
+      "verified_at": "2026-12-31T04:44:32.210Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T02:34:02.931Z"
+      "last_updated": "2026-12-31T04:44:32.210Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "6766e2fce30d2f8a87b1069dfc34b752e047b4562a732514c0cc2dac27f5603a",
-      "verified_at": "2026-12-29T17:17:33.139Z",
+      "content_hash": "eb9a24997deeaf17b1b8348bb9ebce8e2a68d23bd2a632630a8c812c3343952d",
+      "verified_at": "2026-12-31T04:44:29.647Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T17:17:33.139Z"
+      "last_updated": "2026-12-31T04:44:29.647Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -18231,14 +18231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
-      "content_hash": "b014b94a2a5fe71e658b3e93f161c2a384b4ca51fb34e4e8d3460ea0329c6ea0",
-      "verified_at": "2026-12-23T00:12:50.318Z",
+      "content_hash": "bad877b3242c4604784d22be8703b7b7c0e797d4fb32ca152ecca764110c3183",
+      "verified_at": "2026-12-31T04:44:14.504Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T00:12:50.318Z"
+      "last_updated": "2026-12-31T04:44:14.504Z"
     },
     "PrunaAI/P-H3-Image": {
       "repository": "PrunaAI/P-H3-Image",
@@ -23939,6 +23939,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-31T04:15:46.740Z"
+    },
+    "ejbills/DockDoor": {
+      "repository": "ejbills/DockDoor",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-ejbills-dockdoor",
+      "content_hash": "b6536c1e8fb8a29575a5389a195f1b16dbf18b65783fcac5fbb3f4c989acef6f",
+      "verified_at": "2026-12-31T04:44:16.846Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-31T04:44:16.846Z"
     }
   },
   "repos": {

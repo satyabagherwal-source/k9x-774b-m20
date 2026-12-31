@@ -23051,3 +23051,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-f2e8851a` | `project://hf-vllm-sr-mobius-1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-vllm-sr-mobius-1-flash-learnings.md` | 2026-12-31T04:16:37.132Z |
 | `learn-huggingface-baidu-ernie-5-5-flash-base` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Base` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-31T04:31:24.876Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `74f2ed95` | Multi-dimensional audit evidence | 2026-12-31T04:31:42.324Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-31T04:44:14.420Z |
+| `learn-github-ejbills-dockdoor` | `https://github.com/ejbills/DockDoor` | `cd8274c3` | Multi-dimensional audit evidence | 2026-12-31T04:44:16.837Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `a4709fd3` | Multi-dimensional audit evidence | 2026-12-31T04:44:29.638Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `274b728a` | Multi-dimensional audit evidence | 2026-12-31T04:44:32.201Z |

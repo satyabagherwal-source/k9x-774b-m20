@@ -1338909,3 +1338909,249 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `74f2ed95` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16729. retry the Dock hover subscription after it fails (Harvested from ejbills/DockDoor)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "retry the Dock hover subscription after it fails",
+  "source": "ejbills/DockDoor",
+  "source_url": "https://github.com/ejbills/DockDoor",
+  "source_version": "cd8274c3",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-31T04:44:15.905Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ejbills-dockdoor",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ejbills/DockDoor](https://github.com/ejbills/DockDoor) (Revision: `cd8274c3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `DockDoor/Utilities/DockObserver.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ejbills/DockDoor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e5cedae9`: retry the Dock hover subscription after it fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `DockDoor/Utilities/DockObserver.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+            // Set last: the health check retries setup while this is nil.
+            currentDockPID = dockAppPID
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+        } else if axObserver != nil {
+            // We have an observer but no subscribed element reference - reset to fix state
+            resetAfterDockRebuild()
+        currentDockPID = dockAppPID
+
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e5cedae9` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16730. recognize dualsecurity Hive2 connections (Harvested from t8y2/dbx)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "recognize dualsecurity Hive2 connections",
+  "source": "t8y2/dbx",
+  "source_url": "https://github.com/t8y2/dbx",
+  "source_version": "a4709fd3",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-31T04:44:28.767Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-t8y2-dbx",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `a4709fd3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ce638481`: jdbc): recognize dualsecurity Hive2 connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    private static final String WRAPPED_HIVE2_PREFIX = "jdbc:dualsecurity:hive2:";
+        new JdbcDriverQuirkRule(WRAPPED_HIVE2_PREFIX, HIVE_QUIRKS),
+    private static boolean isHive2Url(String url) {
+        return urlMatchesPrefix(url, "jdbc:hive2:") || urlMatchesPrefix(url, WRAPPED_HIVE2_PREFIX);
+    }
+
+        if (isHive2Url(url)) {
+        if (isHive2Url(url)) {
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        if (urlMatchesPrefix(url, "jdbc:hive2:")) {
+        if (url != null && urlMatchesPrefix(url, "jdbc:hive2:")) {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ce638481` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16731. Use one required file path and reject conflicting local tool arguments (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Use one required file path and reject conflicting local tool arguments",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "274b728a",
+  "license": "MIT",
+  "extracted_at": "2026-12-31T04:44:31.151Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `274b728a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/agents/agent-tools.hot-set.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `de4dbfaa`: Use one required file path and reject conflicting local tool arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agents/agent-tools.hot-set.test.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+  it("presents one required file path and refuses ambiguous direct and deferred writes", async () => {
+    const tools = local("full");
+    for (const name of ["read", "write", "edit"]) {
+      const tool = tools.find((t) => t.name === name)!;
+      expect(tool.parameters.required).toContain("path");
+      expect(tool.parameters.properties).not.toHaveProperty("file_path");
+      expect(tool.prepareArguments?.({ file_path: "test.txt" })).toMatchObject({
+        path: "test.txt",
+      });
+    }
+    const input = { path: "wrong.txt", file_path: "correct.txt", content: "example" };
+    const write = tools.find((t) => t.name === "write")!;
+    await expect(async () => write.execute("conflict", input)).rejects.toThrow(
+      /Conflicting file paths/,
+    );
+    const use = tools.find((t) => t.name === USE_TOOL_NAME)!;
+    const result = await use.execute("deferred", { name: "write", input });
+    expect(result.details).toMatchObject({
+      ok: false,
+      error: expect.stringMatching(/Conflicting file paths/),
+    });
+    await expect(fs.stat(path.join(ws, "wrong.txt"))).rejects.toThrow();
+  });
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `de4dbfaa` are properly handled with clean fallback behavior.

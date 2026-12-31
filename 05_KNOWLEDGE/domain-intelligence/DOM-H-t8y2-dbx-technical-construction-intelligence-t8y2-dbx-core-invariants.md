@@ -4,24 +4,24 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "6cf620d4",
+  "source_version": "a4709fd3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T17:17:33.628Z",
+  "timestamp": "2026-12-31T04:44:30.028Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `6cf620d4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T17:17:33.628Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `a4709fd3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T04:44:30.028Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2/dbx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T17:17:31.007Z  
+> **Harvest Timestamp**: 2026-12-31T04:44:27.920Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 35003 stars
+- **Stars / Engagement**: 35390 stars
 
 ---
 
@@ -1633,82 +1633,89 @@ func sqlMayChangeSessionState(sqlText string) bool {
 }
 
 func sanitizeSessionStateSQL(sqlText string) string {
-	var sanitized strings.Builder
-	sanitized.Grow(len(sqlText))
+	return maskSQLText(sqlText, true)
+}
+
+// maskSQLText blanks comments and quotes while retaining the bytes that
+// separate SQL tokens. Session tracking keeps its permissive dialect rules.
+// Statement routing leaves ambiguous syntax visible or declines to classify it.
+func maskSQLText(sqlText string, sessionState bool) string {
+	var masked strings.Builder
+	masked.Grow(len(sqlText))
 	for index := 0; index < len(sqlText); {
+		end := index
 		switch {
-		case index+1 < len(sqlText) && sqlText[index] == '-' && sqlText[index+1] == '-':
-			index = sanitizeSQLLine(sqlText, &sanitized, index, index+2)
-		case sqlText[index] == '#':
-			index = sanitizeSQLLine(sqlText, &sanitized, index, index+1)
-		case index+1 < len(sqlText) && sqlText[index] == '/' && sqlText[index+1] == '*':
-			index = sanitizeSQLBlock(sqlText, &sanitized, index+2)
-		case sqlText[index] == '\'' || sqlText[index] == '"' || sqlText[index] == '`':
-			index = sanitizeSQLQuoted(sqlText, &sanitized, index, sqlText[index])
-		case sqlText[index] == '[':
-			index = sanitizeSQLQuoted(sqlText, &sanitized, index, ']')
-		case sqlText[index] == '$':
+		case strings.HasPrefix(sqlText[index:], "--"), sessionState && sqlText[index] == '#':
+			end = len(sqlText)
+			if newline := strings.IndexAny(sqlText[index:], "\r\n"); newline >= 0 {
+				end = index + newline
+			}
+		case strings.HasPrefix(sqlText[index:], "/*"):
+			end = len(sqlText)
+			body := sqlText[index+2:]
+			closing := strings.Index(body, "*/")
+			if !sessionState && (closing < 0 || strings.Contains(body[:closing], "/*")) {
+				return ""
+			}
+			if closing >= 0 {
+				end = index + 2 + closing + 2
+			}
+		case sqlText[index] == '\'' || sqlText[index] == '"' || sqlText[index] == '`' || sessionState && sqlText[index] == '[':
+			closing := sqlText[index]
+			if closing == '[' {
+				closing = ']'
+			}
+			end = sqlQuotedEnd(sqlText, index, closing, true)
+			// A backslash adjacent to a quote can change the token boundary
+			// depending on the server's compatibility and string settings.
+			if !sessionState && (end < 0 || end != sqlQuotedEnd(sqlText, index, closing, false)) {
+				return ""
+			}
+			if end < 0 {
+				end = len(sqlText)
+			}
+		case sqlText[index] == '$' && (sessionState || index == 0 || !sqlIdentifierByte(sqlText[index-1])):
 			delimiter := sqlDollarQuoteDelimiter(sqlText, index)
-			if delimiter == "" {
-				sanitized.WriteByte(sqlText[index])
-				index++
-				continue
+			if delimiter != "" {
+				body := index + len(delimiter)
+				if closing := strings.Index(sqlText[body:], delimiter); closing >= 0 {
+					end = body + closing + len(delimiter)
+				} else if !sessionState {
+					return ""
+				}
 			}
-			closing := strings.Index(sqlText[index+len(delimiter):], delimiter)
-			if closing < 0 {
-				sanitized.WriteByte(sqlText[index])
-				index++
-				continue
-			}
-			end := index + len(delimiter) + closing + len(delimiter)
-			appendSanitizedSQL(sqlText, &sanitized, index, end)
-			index = end
-		default:
-			sanitized.WriteByte(sqlText[index])
-			index++
 		}
-	}
-	return sanitized.String()
-}
-
-func sanitizeSQLLine(sqlText string, sanitized *strings.Builder, start, index int) int {
-	for index < len(sqlText) && sqlText[index] != '\n' && sqlText[index] != '\r' {
-		index++
-	}
-	appendSanitizedSQL(sqlText, sanitized, start, index)
-	return index
-}
-
-func sanitizeSQLBlock(sqlText string, sanitized *strings.Builder, index int) int {
-	start := index - 2
-	closing := strings.Index(sqlText[index:], "*/")
-	end := len(sqlText)
-	if closing >= 0 {
-		end = index + closing + 2
-	}
-	appendSanitizedSQL(sqlText, sanitized, start, end)
-	return end
-}
-
-func sanitizeSQLQuoted(sqlText string, sanitized *strings.Builder, start int, closing byte) int {
-	index := start + 1
-	for index < len(sqlText) {
-		if sqlText[index] == closing {
-			if index+1 < len(sqlText) && sqlText[index+1] == closing {
-				index += 2
-				continue
-			}
+		if end == index {
+			masked.WriteByte(sqlText[index])
 			index++
-			break
-		}
-		if sqlText[index] == '\\' && index+1 < len(sqlText) {
-			index += 2
 			continue
 		}
-		index++
+		for ; index < end; index++ {
+			char := sqlText[index]
+			if char == '\n' || char == '\r' || sessionState && char == ';' {
+				masked.WriteByte(char)
+			} else {
+				masked.WriteByte(' ')
+			}
+		}
 	}
-	appendSanitizedSQL(sqlText, sanitized, start, index)
-	return index
+	return masked.String()
+}
+
+func sqlQuotedEnd(sqlText string, start int, closing byte, backslashEscapes bool) int {
+	for index := start + 1; index < len(sqlText); index++ {
+		if sqlText[index] == closing {
+			if index+1 < len(sqlText) && sqlText[index+1] == closing {
+				index++
+				continue
+			}
+			return index + 1
+		}
+		if backslashEscapes && sqlText[index] == '\\' {
+			index++
+		}
+	}
+	return -1
 }
 
 func sqlDollarQuoteDelimiter(sqlText string, start int) string {
@@ -1722,16 +1729,6 @@ func sqlDollarQuoteDelimiter(sqlText string, start int) string {
 		}
 	}
 	return ""
-}
-
-func appendSanitizedSQL(sqlText string, sanitized *strings.Builder, start, end int) {
-	for index := start; index < end; index++ {
-		if sqlText[index] == '\n' || sqlText[index] == '\r' || sqlText[index] == ';' {
-			sanitized.WriteByte(sqlText[index])
-		} else {
-			sanitized.WriteByte(' ')
-		}
-	}
 }
 
 ```
@@ -2039,11 +2036,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #18280** (2026-12-31): **[Bug] 同时执行两个独立sql语句中的表若有相同字段且没有唯一主键时，会导致结果只读**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  oracle 0.1.86  ### 问题描述 / Problem description  同时执行两个独立sql语句中的表若有相同字段且没有唯一主键时，会导致结果只读，无法修改  示例： create table TEMP_IDS_A (   ID_A VARCHAR2(10),   ID_B VARCHAR2(10),   V_1  VARCHAR2(10) ); create table TEMP_IDS_B (   ID_B VARCHAR2(10),   V_2  VARCHAR2(10) );  SELECT * FROM TEMP_IDS_A T WHERE 1=1; SELECT * FROM TEMP_IDS_B T WHERE 1=1;  单独执行没有问题； <img width="1241" height="536" alt="image" src="https://github.com/user-attachments/assets/cc900277-e715-4f77-8147-0e481ad55459" />  两个一起执行就会只读，按理说两个独立的sql的结果页不应该互相影响的； <img width="1245" height="252" alt="image" src="https://github.com/user-attachments/assets/0d94ce11-a0e0-43a7-bd33-48cda98863dc" />  ### 支持信息 / Support information  DBX 版本: v0.6.81-beta.20261214.1 运行环境: 桌面端 操作系统: Windows 10 (10.0.18363.592) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0 数据库类型: mongodb, mysql, oracle, redis, sqlserver, sqlserver/sqlserver-legacy 本地驱动版本: access 0.1.96, argo 0.1.8, bigquery 0.1.100, cache 0.1.45, cassandra 0.1.57, cnosdb 0.1.0, dameng 0.1.110, databend 0.1.87, databricks 0.1.94, db2 0.1.100, duckdb 0.1.46, etcd 0.1.50, etcd2 0.1.6, exasol 0.1.95, firebird 0.1.98, gbase8a 0.1.94, gbase8c 0.1.17, gbase8s 0.1.90, goldendb 0.1.100, h2 0.1.100, highgo 0.1.97, hive 0.1.64, ignite 0.1.52, ignite3 0.1.52, informix 0.1.100, iotdb 0.1.50, iris 0.1.93, kafka 0.1.29, kingbase 0.1.76, kylin 0.1.99, mongodb 0.1.
+  **Post-Mortem & Fix Analysis**:
+  > /claim
+  > ✅ @CN-Scars 已认领 #18280，开始处理吧！
+
 - **Issue #18169** (2026-12-29): **[Bug] 点击字段右键查看DDL，报错 relation "public"."xxx" was not found or is not a table/partition/foreign table**
   *Symptoms*: ### 数据库类型和版本 / Database type and version  通用  ### 问题描述 / Problem description  1. 复现步骤：例如 SELECT id FROM test  选中id右键，查看ddl会报错 2. 期望结果，能展示该字段的DDL语句，包含增加字段语句和该字段的注释信息     ```sql     alter table test    add id integer;     comment on column test.id is '主键';     ```  4. 报错：relation "public"."id" is a SEQUENCE, not a table/partition/foreign table  <img width="974" height="580" alt="image" src="https://github.com/user-attachments/assets/1a7fb4a4-c805-4180-87bf-fc2a77c60f66" />  <img width="974" height="713" alt="image" src="https://github.com/user-attachments/assets/0cc2cdb1-cc73-47d3-8a15-95fb4b96f9c3" />  ### 支持信息 / Support information  BDX 版本 / Version: v0.6.85  操作系统： Windows 11 专业版 25H2 处理器:	AMD Ryzen 5 3600 6-Core Processor (3.59 GHz)     ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
-
-- **Issue #18125** (2026-12-29): **[Bug] 关闭分组内链接不生效**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  mysql oracle sqlserver  ### 问题描述 / Problem description  1.新建分组 2.在分组内新建一个数据库链接（oracle、mysql、sqlserver都行） 3.新建查询窗口，随便写一个查询sql 4.关闭分组内连接，会提示是否保存查询结果，选择不保存 5.链接实际没有关闭。如果没有查询窗口就可以正常关闭  ### 支持信息 / Support information  DBX：0.6.85 windows11系统  ### 优先级（是否紧急） / Priority (urgency)  🟢 P3 低优 · 有空再修 / Low · Fix when possible  ### 补充信息 / Additional information  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2060,1551 +2060,616 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f5ef8ed` (2026-12-29)
-**Commit Message**: fix(sundb): stop quoting simple identifiers in structure editor DDL (#18160)
+### Incident Patch 1: `ce638481` (2026-12-30)
+**Commit Message**: fix(jdbc): recognize dualsecurity Hive2 connections
 
-* fix(sundb): stop quoting simple identifiers in structure editor DDL
-
-SUNDB folds unquoted identifiers to uppercase (storesUpperCaseIdentifiers=
-true / supportsMixedCaseIdentifiers=false), so editing a column comment on a
-table created without quotes generated COMMENT ON COLUMN "t_demo"."STATUS"
-— the delimited form preserved the lowercase spelling and the statement
-failed with "object does not exist" (#18156).
-
-The data layer already emits simple Sundb names unquoted (#12002), but the
-structure editor goes through its own quote_ident, where only Informix had
-the bare-simple-identifier arm and Sundb fell into the ANSI double-quote
-fall-through. Extend that Informix arm to Sundb so every editor statement
-(renames, ALTER COLUMN type/default/nullability, add/drop column, COMMENT
-ON TABLE/COLUMN, indexes) benefits; names that genuinely need delimiting
-keep the quoted, escaped form.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-
-* fix(sundb): keep reserved words quoted in structure editor DDL
-
-Review on #18160 flagged that the bare-simple-identifier arm let reserved
-words through (baring ORDER/COMMENT is a 
-
-**File**: `crates/dbx-sql-dialect/src/sql_dialect.rs` (modified, +1/-1)
+**File**: `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java` (modified, +8/-2)
 ```diff
-@@ -38,7 +38,7 @@ pub use descriptor::{
- };
- pub use identifiers::{
-     is_postgres_reserved_identifier, is_safe_unquoted_saphana_identifier, is_saphana_reserved_identifier,
--    is_simple_lower_identifier, is_tdengine_jdbc, parse_sqlserver_linked_schema_ref,
-+    is_simple_lower_identifier, is_sundb_reserved_identifier, is_tdengine_jdbc, parse_sqlserver_linked_schema_ref,
-     qualified_saphana_insert_table_name, qualified_transfer_table, quote_gaussdb_jdbc_identifier,
-     quote_iris_identifier, quote_saphana_insert_identifier, quote_transfer_identifier, tdengine_table_database,
-     transfer_column_identifier, unquote_optional_saphana_qualified_name,
-```
-
-**File**: `crates/dbx-sql-dialect/src/sql_dialect/identifiers.rs` (modified, +137/-3)
-```diff
-@@ -212,9 +212,13 @@ pub fn quote_table_identifier(database_type: Option<DatabaseType>, name: &str) -
-         // storesUpperCaseIdentifiers=true / supportsMixedCaseIdentifiers=false), so
-         // `select * from rs_salest_budget` resolves to RS_SALEST_BUDGET. Quoting the
-         // name preserves its case instead, and the generated UPDATE then finds no such
--        // table (#11986). Emit simple names unquoted, as Informix does; a name that
--        // needs quoting keeps the generic double-quote form.
--        Some(DatabaseType::Sundb) if is_simple_informix_identifier(name) => name.to_string(),
-+        // table (#11986). Emit simple non-reserved names unquoted, as Informix does; a
-+        // name that needs quoting keeps the generic double-quote form. The reserved-word
-+        // gate is shared with the structure editor's `quote_ident` so both Sundb arms
-+        // never drift apart (#18160).
-+        Some(DatabaseType::Sundb) if is_simple_informix_identifier(name) && !is_sundb_reserved_identifier(name) => {
-+            name.to_string()
-+        }
-         Some(DatabaseType::SqlServer) => format!("[{}]", name.replace(']', "]]")),
-         _ => format!("\"{}\"", name.replace('"', "\"\"")),
+@@ -135,6 +135,7 @@ public final class DbxJdbcPlugin {
+         StatementMaxRowsMode.READ_LOOP_ONLY
+     );
+     private static final JdbcDriverQuirks USE_CATALOG_QUIRKS = DEFAULT_QUIRKS.withUseCatalogFallbackSql(true);
++    private static final String WRAPPED_HIVE2_PREFIX = "jdbc:dualsecurity:hive2:";
+     private static final JdbcDriverQuirks HIVE_QUIRKS = USE_CATALOG_QUIRKS.withSchemasAsDatabasesFallback(true);
+     private static final JdbcDriverQuirks KINGBASE_QUIRKS = DEFAULT_QUIRKS.withIgnoreCatalogForSchemaMetadata(true);
+     private static final JdbcDriverQuirks SQLSERVER_QUIRKS = DEFAULT_QUIRKS.withMergeEmptyCatalogSchemas(true);
+@@ -183,6 +184,7 @@ public final class DbxJdbcPlugin {
+         new JdbcDriverQuirkRule("jdbc:starrocks:", USE_CATALOG_QUIRKS),
+         new JdbcDriverQuirkRule("jdbc:doris:", USE_CATALOG_QUIRKS),
+         new JdbcDriverQuirkRule("jdbc:hive2:", HIVE_QUIRKS),
++        new JdbcDriverQuirkRule(WRAPPED_HIVE2_PREFIX, HIVE_QUIRKS),
+         new JdbcDriverQuirkRule("jdbc:kingbase", KINGBASE_QUIRKS),
+         new JdbcDriverQuirkRule("jdbc:sqlserver:", SQLSERVER_QUIRKS),
+         new JdbcDriverQuirkRule("jdbc:jtds:sqlserver:", SQLSERVER_QUIRKS),
+@@ -1561,9 +1563,13 @@ private static void applyConnectTimeout(JsonNode connection, Properties properti
+         }
      }
-@@ -262,6 +266,136 @@ fn is_explicitly_quoted_identifier(name: &str) -> bool {
-             || (name.starts_with('[') && name.ends_with(']')))
- }
  
-+/// SUNDB keeps its reserved-word list server-side (the driver's `getSQLKeywords()` reads
-+/// `DICTIONARY_SCHEMA.IMPLEMENTATION_INFO@LOCAL`), so it cannot be enumerated offline. This
-+/// subset follows the Oracle reserved words SUNDB's DDL surface is patterned on (`DUAL`,
-+/// `COMMENT ON`, `SET SCHEMA`, sequence DDL) and covers the words generated statements can
-+/// actually emit as bare identifiers. Quoting a non-reserved name is always safe (a quoted
-+/// name exact-matches its stored spelling), so the list errs toward inclusion; baring a
-+/// missed word only risks the pre-#18156 quoted form, which was the previous behavior.
-+/// Notably *excluded* are names the editor legitimately meets that sqlparser would flag:
-+/// `STATUS` (#18156's own column), `YEAR` (#12002), `NAME`, `TYPE`, `DATA`, `COUNT`. The
-+/// classic Oracle list also reserves `LEVEL` (`FOR UPDATE` / `LEVEL` in hierarchical
-+/// queries), so it stays in the subset — quoting it costs nothing and baring it risks a
-+/// syntax error.
-+const SUNDB_RESERVED_IDENTIFIERS: &[&str] = &[
-+    "ACCESS",
-+    "ADD",
-+    "ALL",
-+    "ALTER",
-+    "AND",
-+    "ANY",
-+    "AS",
-+    "ASC",
-+    "AUDIT",
-+    "BETWEEN",
-+    "BY",
-+    "CHAR",
-+    "CHECK",
-+    "CLUSTER",
-+    "COLUMN",
-+    "COMMENT",
-+    "COMPRESS",
-+    "CONNECT",
-+    "CREATE",
-+    "CURRENT",
-+    "DATE",
-+    "DECIMAL",
-+    "DEFAULT",
-+    "DELETE",
-+    "DESC",
-+    "DISTINCT",
-+    "DROP",
-+    "ELSE",
-+    "EXCLUSIVE",
-+    "EXISTS",
-+    "FILE",
-+    "FLOAT",
-+    "FOR",
-+    "FROM",
-+    "GRANT",
-+    "GROUP",
-+    "HAVING",
-+    "IDENTIFIED",
-+    "IMMEDIATE",
-+    "IN",
-+    "INCREMENT",
-+    "INDEX",
-+    "INITIAL",
-+    "INSERT",
-+    "INTEGER",
-+    "INTERSECT",
-+    "INTO",
-+    "IS",
-+    "LEVEL",
-+    "LIKE",
-+    "LOCK",
-+    "LONG",
-+    "MAXEXTENTS",
-+    "MINUS",
-+    "MLSLABEL",
-+    "MODE",
-+    "MODIFY",
-+    "NOAUDIT",
-+    "NOCOMPRESS",
-+    "NOT",
-+    "NOWAIT",
-+    "NULL",
-+    "NUMBER",
-+    "OF",
-+    "OFFLINE",
-+    "ON",
-+    "ONLINE",
-+    "OPTION",
-+    "OR",
-+    "ORDER",
-+    "PCTFREE",
-+    "PRIOR",
-+    "PUBLIC",
-+    "RAW",
-+    "RENAME",
-+    "RESOURCE",
-+    "REVOKE",
-+    "ROW",
-+    "ROWID",
-+    "ROWNUM",
-+    "ROWS",
-+    "SELECT",
-+    "SESSION",
-+    "SET",
-+    "SHARE",
-+    "SIZE",
-+    "SMALLINT",
-+    "START",
-+    "SUCCESSFUL",
-+    "SYNONYM",
-+    "SYSDATE",
-+    "TABLE",
-+    "THEN",
-+    "TO",
-+    "TRIGGER",
-+    "UID",
-+    "UNION",
-+    "UNIQUE",
-+    "UPDATE",
-+    "USER",
-+    "VALIDATE",
-+    "VALUES",
-+    "VARCHAR",
-+    "VARCHAR2",
-+    "VIEW",
-+    "WHENEVER",
-+    "WHERE",
-+    "WITH",
-+];
-+
-+/// Whether `name` spells a SUNDB reserved word in the conservative subset above. Shared by
-+/// the data layer's `quote_table_identifier` and the structure editor's `quote_ident`
-+/// (dbx-sql-schema) so the two Sundb arms cannot drift apart (#18160).
-+pub fn is_sundb_reserved_identifier(name: &str) -> bool {
-+    SUNDB_RESERVED_IDENTIFIERS.iter().any(|keyword| keyword.eq_ignore_ascii_case(name))
-+}
-+
- pub fn is_simple_lower_identifier(name: &str) -> bool {
-     let mut chars = name.chars();
-     let Some(first) = chars.next() else {
-```
-
-**File**: `crates/dbx-sql-dialect/src/sql_dialect/tests.rs` (modified, +4/-0)
-```diff
-@@ -64,8 +64,12 @@ fn quotes_identifiers_by_database_type() {
-     assert_eq!(quote_table_identifier(Some(DatabaseType::Informix), "users_1"), "users_1");
-     // SUNDB folds unquoted names to uppercase, so a simple lowercase name must stay
-     // unquoted; quoting it preserved the case and the statement found no such table (#11986).
-+    // Reserved spellings stay quoted (shared with the structure editor's Sundb arm, #18160),
-+    // while STATUS (#18156) and YEAR (#12002) are not reserved and stay bare.
-     assert_eq!(quote_table_identifier(Some(DatabaseType::Sundb), "rs_salest_budget"), "rs_salest_budget");
-     assert_eq!(quote_table_identifier(Some(DatabaseType::Sundb), "YEAR"), "YEAR");
-+    assert_eq!(quote_table_identifier(Some(DatabaseType::Sundb), "ORDER"), "\"ORDER\"");
-+    assert_eq!(quote_table_identifier(Some(DatabaseType::Sundb), "comment"), "\"comment\"");
-     assert_eq!(quote_table_identifier(Some(DatabaseType::Sundb), "user name"), "\"user name\"");
-     assert_eq!(quote_table_identifier(Some(DatabaseType::Sundb), "user\"name"), "\"user\"\"name\"");
-     assert_eq!(quote_table_identifier(Some(DatabaseType::Jdbc), "users_1"), "users_1");
-```
-
-**File**: `crates/dbx-sql-schema/src/table_structure_sql/tests.rs` (modified, +153/-8)
-```diff
-@@ -7125,12 +7125,14 @@ fn sundb_create_table_preserves_table_and_column_comments() {
-     options.table_comment = Some("客户订单".into());
-     let result = build_create_table_sql(options);
-     assert!(result.warnings.is_empty(), "{:?}", result.warnings);
-+    // The simple table name goes out bare (SUNDB folds it to ORDERS, matching how the
-+    // statement itself creates it), while names that need delimiters stay quoted.
-     assert_eq!(
-         result.statements,
-         [
--            "CREATE TABLE \"Sales Team\".\"Orders\" (\n  \"Order\"\"Code\" VARCHAR(20)\n);",
--            "COMMENT ON TABLE \"Sales Team\".\"Orders\" IS '客户订单';",
--            "COMMENT ON COLUMN \"Sales Team\".\"Orders\".\"Order\"\"Code\" IS '客户的 ''代码''';",
-+            "CREATE TABLE \"Sales Team\".Orders (\n  \"Order\"\"Code\" VARCHAR(20)\n);",
-+            "COMMENT ON TABLE \"Sales Team\".Orders IS '客户订单';",
-+            "COMMENT ON COLUMN \"Sales Team\".Orders.\"Order\"\"Code\" IS '客户的 ''代码''';",
-         ]
-     );
- }
-@@ -7149,15 +7151,18 @@ fn sundb_comment_edits_preserve_renamed_columns_and_support_clearing() {
-     options.table_comment = Some(String::new());
-     let result = build_table_structure_change_sql(options);
-     assert!(result.warnings.is_empty(), "{:?}", result.warnings);
--    let rename = "ALTER TABLE \"APP\".\"ORDERS\" RENAME COLUMN \"OLD_CODE\" TO \"NEW_CODE\";";
--    let clear = "COMMENT ON COLUMN \"APP\".\"ORDERS\".\"NEW_CODE\" IS '';";
-+    // Simple schema/table/column names go out bare: quoting them preserves their case
-+    // while SUNDB folds unquoted names to uppercase, so `"APP"."ORDERS"` could miss the
-+    // stored APP.ORDERS and report the object missing (#18156).
-+    let rename = "ALTER TABLE APP.ORDERS RENAME COLUMN OLD_CODE TO NEW_CODE;";
-+    let clear = "COMMENT ON COLUMN APP.ORDERS.NEW_CODE IS '';";
-     assert_eq!(&result.statements[..2], [rename, clear]);
-     assert_eq!(
-         &result.statements[2..],
-         [
--            "ALTER TABLE \"APP\".\"ORDERS\" ADD COLUMN \"Added\" INTEGER;",
--            "COMMENT ON COLUMN \"APP\".\"ORDERS\".\"Added\" IS '新增列';",
--            "COMMENT ON TABLE \"APP\".\"ORDERS\" IS '';",
-+            "ALTER TABLE APP.ORDERS ADD COLUMN Added INTEGER;",
-+            "COMMENT ON COLUMN APP.ORDERS.Added IS '新增列';",
-+            "COMMENT ON TABLE APP.ORDERS IS '';",
-         ]
-     );
- 
-@@ -7173,6 +7178,146 @@ fn sundb_comment_edits_preserve_renamed_columns_and_support_clearing() {
-     assert_eq!(preview.statements, [rename, clear]);
- }
- 
-+#[test]
-+fn sundb_quoted_metadata_names_keep_their_delimiters() {
-+    // Delimited names (spaces, embedded quotes, or reserved-word spellings) must stay
-+    // quoted so the statement still resolves to the exact stored name instead of erroring.
-+    let mut dropped = existing_pk_column("Old\"Code", "VARCHAR(30)", false, false);
-+    dropped.marked_for_drop = true;
-+    let batch = build_table_structure_change_sql(structure_change_options(
-+        DatabaseType::Sundb,
-+        Some("Sales Team"),
-+        "Sales Data",
-+        vec![dropped.clone()],
-+    ));
-+    let single = build_single_column_alter_sql(SingleColumnAlterSqlOptions {
-+        database_type: Some(DatabaseType::Sundb),
-+        driver_profile: None,
-+        identifier_quote: None,
-+        schema: Some("Sales Team".into()),
-+        table_name: "Sales Data".into(),
-+        column: dropped,
-+    });
-+    for result in [batch, single] {
-+        assert!(result.warnings.is_empty(), "{:?}", result.warnings);
-+        assert_eq!(result.statements, ["ALTER TABLE \"Sales Team\".\"Sales Data\" SET UNUSED \"Old\"\"Code\";"]);
++    private static boolean isHive2Url(String url) {
++        return urlMatchesPrefix(url, "jdbc:hive2:") || urlMatchesPrefix(url, WRAPPED_HIVE2_PREFIX);
 +    }
-+}
 +
-+/// Reserved words keep their quotes in editor SQL (baring one is a syntax error), while
-+/// the #18156 scenario (`t_demo`, `STATUS`) stays bare. The reserved set follows the
-+/// Oracle words SUNDB's DDL surface is patterned on — the vendor driver keeps the real
-+/// list server-side, so this errs toward quoting.
-+#[test]
-+fn sundb_reserved_word_names_keep_their_quotes() {
-+    let mut order_col = existing_pk_column("ORDER", "VARCHAR(20)", false, false);
-+    order_col.original.as_mut().unwrap().comment = Some("旧注释".into());
-+    order_col.comment = "新注释".into();
-+    let mut comment_col = existing_pk_column("COMMENT", "VARCHAR(20)", false, false);
-+    comment_col.original.as_mut().unwrap().comment = Some("旧注释".into());
-+    comment_col.comment = "新注释".into();
-+    let result = build_table_structure_change_sql(structure_change_options(
-+        DatabaseType::Sundb,
-+        Some("USER"),
-+        "SESSION",
-+        vec![order_col, comment_col],
-+    ));
-+    assert!(result.warnings.is_empty(), "{:?}", result.warnings);
-+    assert_eq!(
-+        result.statements,
-+        [
-+            "COMMENT ON COLUMN \"USER\".\"SESSION\".\"ORDER\" IS '新注释';",
-+            "COMMENT ON COLUMN \"USER\".\"SESSION\".\"COMMENT\" IS '新注释';",
-+        ]
+     private static boolean isHive2Connection(JsonNode connection) {
+         String url = jdbcUrl(connection);
+-        if (urlMatchesPrefix(url, "jdbc:hive2:")) {
++        if (isHive2Url(url)) {
+             return true;
+         }
+         String driverClass = optionalText(connection, "jdbc_driver_class");
+@@ -3619,7 +3625,7 @@ private static JsonNode listObjects(
+ 
+     private static boolean isHive2RoutinesConnection(JsonNode connection) {
+         String url = optionalText(connection, "connection_string");
+-        if (url != null && urlMatchesPrefix(url, "jdbc:hive2:")) {
++        if (isHive2Url(url)) {
+             return true;
+         }
+         String driverClass = optionalText(connection, "jdbc_driver_class");
+```
+
+**File**: `plugins/jdbc/src/test/java/app/dbx/jdbc/DbxJdbcPluginTest.java` (modified, +113/-0)
+```diff
+@@ -2929,6 +2929,119 @@ void listDatabasesIncludesConfiguredDatabaseWhenDriverDoesNotReturnIt() throws E
+         assertEquals(true, found);
+     }
+ 
++    @Test
++    void wrappedHive2OmitsUnsupportedTimeoutProperties() throws Exception {
++        RecordingConnectDriver driver = new RecordingConnectDriver("jdbc:dualsecurity:hive2:");
++        String connection = """
++            { "connection_string": "jdbc:dualsecurity:hive2://example.test/default", "connect_timeout_secs": 45 }
++            """;
++        int previousTimeout = DriverManager.getLoginTimeout();
++        DriverManager.registerDriver(driver);
++        try {
++            JsonNode response = request("testConnection", """
++                { "connection": %s }
++                """.formatted(connection));
++            assertFalse(response.has("error"), response.toString());
++            assertEquals(45, DriverManager.getLoginTimeout());
++            assertFalse(driver.properties.get(0).containsKey("loginTimeout"));
++            assertFalse(driver.properties.get(0).containsKey("connectTimeout"));
++        } finally {
++            DriverManager.setLoginTimeout(previousTimeout);
++            closeAndDeregister(connection, driver);
++        }
++    }
++
++    @Test
++    void wrappedHive2ReadsViewSourceFromSelectedDatabase() throws Exception {
++        List<String> sql = new ArrayList<>();
++        Connection conn = new Hive2ViewDdlDriver(sql).connect("jdbc:hive2://hive2-view-ddl-test:10000", new Properties());
++        Driver driver = testDriver("jdbc:dualsecurity:hive2:", conn);
++        String connection = """
++            { "connection_string": "jdbc:dualsecurity:hive2://example.test/default" }
++            """;
++        DriverManager.registerDriver(driver);
++        try {
++            JsonNode response = request("getObjectSource", """
++                { "connection": %s, "database": "ods", "name": "active_users", "object_type": "VIEW" }
++                """.formatted(connection));
++            assertFalse(response.has("error"), response.toString());
++            assertEquals(List.of("SHOW CREATE TABLE `ods`.`active_users`"), sql);
++            assertEquals("CREATE VIEW `ods`.`active_users` AS SELECT 1\n", response.path("result").path("source").asText());
++        } finally {
++            closeAndDeregister(connection, driver);
++        }
++    }
++
++    @Test
++    void wrappedHive2ListsSchemaDatabasesAndAppliesSelectedDatabase() throws Exception {
++        List<String> calls = new ArrayList<>();
++        Connection base = hiveMetadataConnection(calls);
++        Connection conn = (Connection) Proxy.newProxyInstance(
++            getClass().getClassLoader(), new Class<?>[] { Connection.class },
++            (proxy, method, args) -> {
++                if (method.getName().equals("createStatement")) {
++                    return Proxy.newProxyInstance(getClass().getClassLoader(), new Class<?>[] { Statement.class },
++                        (statement, action, values) -> {
++                            if (action.getName().equals("execute")) {
++                                calls.add((String) values[0]);
++                                return false;
++                            }
++                            return action.invoke(emptyQueryResultStatement(), values);
++                        });
++                }
++                return method.invoke(base, args);
++            }
++        );
++        Driver driver = testDriver("jdbc:dualsecurity:hive2:", conn);
++        DriverManager.registerDriver(driver);
++        String connection = """
++            { "connection_string": "jdbc:dualsecurity:hive2://example.test/default" }
++            """;
++        try {
++            JsonNode response = request("listDatabases", """
++                { "connection": %s }
++                """.formatted(connection));
++            assertFalse(response.has("error"), response.toString());
++            assertEquals(2, response.path("result").size());
++            assertEquals("warehouse", response.path("result").get(1).path("name").asText());
++            JsonNode query = request("executeQuery", """
++                { "connection": %s, "database": "warehouse", "sql": "SELECT 1" }
++                """.formatted(connection));
++            assertFalse(query.has("error"), query.toString());
++            assertEquals(List.of("getCatalogs", "getSchemas", "USE warehouse", "SELECT 1"), calls);
++        } finally {
++            closeAndDeregister(connection, driver);
++        }
++    }
++
++    @Test
++    void wrappedHive2FallsBackToShowDatabasesWhenCatalogsAreUnsupported() throws Exception {
++        String url = "jdbc:dualsecurity:hive2://example.test/default";
++        Driver driver = new HiveCatalogsUnsupportedDriver(url);
++        DriverManager.registerDriver(driver);
++        String connection = """
++            { "connection_string": "%s" }
++            """.formatted(url);
++        try {
++            JsonNode response = request("listDatabases", """
++                { "connection": %s }
+
+```
+
+---
+
+### Incident Patch 2: `af619d16` (2026-12-30)
+**Commit Message**: fix(jdbc): read Oracle implicit results from anonymous blocks
+
+**File**: `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java` (modified, +44/-1)
+```diff
+@@ -88,6 +88,9 @@ public final class DbxJdbcPlugin {
+             + "(?:FUNCTION|PROCEDURE|TRIGGER|PACKAGE(?:\\s+BODY)?|TYPE(?:\\s+BODY)?))\\b",
+         Pattern.CASE_INSENSITIVE | Pattern.DOTALL
+     );
++    private static final Pattern ORACLE_RETURN_RESULT = Pattern.compile(
++        "(?<![\\w$#])DBMS_SQL\\s*\\.\\s*RETURN_RESULT\\s*\\(", Pattern.CASE_INSENSITIVE
 +    );
-+}
-+
-+/// A mixed-case name that was created quoted stays bare here too: the editor 
-```
-
-**File**: `crates/dbx-sql-schema/src/table_structure_sql/util.rs` (modified, +44/-0)
-```diff
-@@ -2,6 +2,7 @@ use super::column_format::mysql_temporal_precision;
- use super::dialect::StructureDialect;
- use super::types::EditableStructureColumn;
- use crate::models::connection::DatabaseType;
-+use dbx_sql_dialect::sql_dialect::is_sundb_reserved_identifier;
- 
- /// Dialects whose qualified names use `schema.table` when a non-empty schema is present.
- fn is_schema_qualifying_dialect(dialect: StructureDialect) -> bool {
-@@ -84,6 +85,16 @@ pub(super) fn quote_ident(dialect: StructureDialect, name: &str) -> String {
-         }
-         StructureDialect::SqlServer => format!("[{}]", name.replace(']', "]]")),
-         StructureDialect::Informix if is_simple_informix_identifier(name) => name.to_string(),
-+        // SUNDB folds unquoted identifiers to uppercase (storesUpperCaseIdentifiers=true /
-+        // supportsMixedCaseIdentifiers=false), so quoting a simple lowercase name preserves
-+        // its spelling and the statement finds no such object (#18156). Mirror the Informix
-+        // arm and the data-layer `quote_table_identifier` Sundb branch (#12002): simple
-+        // non-reserved names go out bare, names needing a delimiter keep the quoted form.
-+        // Reserved words stay quoted — baring one is a syntax error, while a quoted
-+        // reserved word still exact-matches the stored name.
-+        StructureDialect::Sundb if is_simple_informix_identifier(name) && !is_sundb_reserved_identifier(name) => {
-+            name.to_string()
-+        }
-         _ => quote_ansi_ident(name),
+     private static final Pattern ORACLE_PLSQL_BLOCK_END = Pattern.compile("\\bEND\\s*;\\s*$", Pattern.CASE_INSENSITIVE);
+     private static final Pattern ORACLE_NAMED_PLSQL_BLOCK_END = Pattern.compile(
+         "\\bEND\\s+([A-Z0-9_$#]+)\\s*;\\s*$",
+@@ -1741,6 +1744,17 @@ private static ExecutedStatement executeStatementForResultWithAdhocRetry(
+         JdbcDriverQuirks quirks
+     ) throws SQLException {
+         try {
++            if (isOracleConnection(connection) && isAnonymousOracleBlock(sql)
++                && ORACLE_RETURN_RESULT.matcher(stripCommentsAndLiterals(sql, true)).find()) {
++                // 匿名块可能先返回更新计数，沿用原语句读取第一个隐式游标，避免重复执行过程。
++                boolean hasResult = statement.execute(sql);
++                int count = hasResult ? -1 : statement.getUpdateCount();
++                while (!hasResult) {
++                    hasResult = statement.getMoreResults();
++                    if (!hasResult && statement.getUpdateCount() == -1) return new ExecutedStatement(null, count);
++                }
++                return new ExecutedStatement(statement.getResultSet(), -1);
++            }
+             return executeStatementForResult(statement, sql, quirks);
+         } catch (SQLException error) {
+             if (isHive2RoutinesConnection(connection)
+@@ -2960,6 +2974,11 @@ private static String stripTrailingOracleSlashDelimiter(String sql) {
+         return isOraclePlSqlBlock(beforeSlash) ? beforeSlash : sql;
      }
- }
-@@ -108,6 +119,39 @@ fn is_simple_informix_identifier(name: &str) -> bool {
-         && chars.all(|ch| ch.is_ascii_alphanumeric() || ch == '_' || ch == '$')
- }
  
-+#[cfg(test)]
-+mod quoting_tests {
-+    use super::*;
-+
-+    #[test]
-+    fn sundb_simple_identifiers_stay_bare_in_structure_editor_sql() {
-+        // SUNDB folds unquoted identifiers to uppercase (storesUpperCaseIdentifiers=true /
-+        // supportsMixedCaseIdentifiers=false), so a quoted `"t_demo"` keeps its lowercase
-+        // spelling and the generated COMMENT ON COLUMN finds no such table (#18156). Mirror
-+        // the Informix arm and the data-layer `quote_table_identifier` Sundb branch (#12002).
-+        assert_eq!(quote_ident(StructureDialect::Sundb, "t_demo"), "t_demo");
-+        assert_eq!(quote_ident(StructureDialect::Sundb, "STATUS"), "STATUS");
-+        assert_eq!(quote_ident(StructureDialect::Sundb, "_seq$1"), "_seq$1");
-+        // Names that genuinely need a delimiter keep the quoted, escaped form.
-+        assert_eq!(quote_ident(StructureDialect::Sundb, "user name"), "\"user name\"");
-+        assert_eq!(quote_ident(StructureDialect::Sundb, "user\"name"), "\"user\"\"name\"");
-+        assert_eq!(quote_ident(StructureDialect::Sundb, "Order\"Code"), "\"Order\"\"Code\"");
-+        assert_eq!(quote_ident(StructureDialect::Sundb, ""), "\"\"");
-+        // Reserved words stay quoted: baring one is a syntax error, while a quoted reserved
-+        // word still exact-matches the stored name. `STATUS`/`YEAR` stay bare — they are not
-+        // in the reserved subset, matching #18156's own report and #12002's assertion.
-+        assert_eq!(quote_ident(StructureDialect::Sundb, "ORDER"), "\"ORDER\"");
-+        assert_eq!(quote_ident(StructureDialect::Sundb, "comment"), "\"comment\"");
-+        assert_eq!(quote_ident(StructureDialect::Sundb, "User"), "\"User\"");
-+        // The Informix arm keeps its original behavior (no keyword gate, as before).
-+        assert_eq!(quote_ident(StructureDialect::Informix, "t_demo"), "t_demo");
-+        assert_eq!(quote_ident(StructureDialect::Informix, "ORDER"), "ORDER");
-+        assert_eq!(quote_ident(StructureDialect::Informix, "user\"name"), "\"user\"\"name\"");
-+        // Other ANSI-quote dialects are unchanged.
-+        assert_eq!(quote_ident(StructureDialect::Postgres, "t_demo"), "\"t_demo\"");
++    private static boolean isAnonymousOracleBlock(String sql) {
++        String keyword = firstSqlKeyword(sql);
++        return "BEGIN".equals(keyword) || "DECLARE".equals(keyword);
 +    }
-+}
 +
- /// Format an identifier that will be created by a CREATE/ADD statement.
- ///
- /// This is deliberately separate from `quote_ident`: metadata-backed DDL must preserve the
-```
-
----
-
-### Incident Patch 2: `07c06422` (2026-12-29)
-**Commit Message**: fix(mysql): scope reconnect blocks to temporary credential owners
-
-**File**: `apps/desktop/src/components/etcd/EtcdKeyBrowser.vue` (modified, +1/-1)
-```diff
-@@ -440,7 +440,7 @@ function startTtlCapabilityRefresh() {
-   stopTtlCapabilityRefresh();
-   const refreshAccessAndTtl = async () => {
-     try {
--      await connectionStore.ensureEtcdAccessCapabilities(props.connectionId, { force: true, verifyHealth: false });
-+      await connectionStore.ensureEtcdAccessCapabilities(props.connectionId, { force: true, verifyHealth: false, passive: true });
-     } catch {
-       // The Key browser surfaces connection failures through its own requests.
+     private static boolean isOraclePlSqlBlock(String sql) {
+         if (!ORACLE_PLSQL_BLOCK_START.matcher(stripLeadingSqlComments(sql)).find()) {
+             return false;
+@@ -3029,6 +3048,10 @@ private static boolean isIdentifierChar(char ch) {
      }
-```
-
-**File**: `apps/desktop/src/components/etcd/__tests__/EtcdKeyBrowser.spec.ts` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+// @vitest-environment happy-dom
-+
-+import { expect, it, vi } from "vitest";
-+import { createApp } from "vue";
-+import EtcdKeyBrowser from "@/components/etcd/EtcdKeyBrowser.vue";
-+
-+const ensureEtcdAccessCapabilities = vi.hoisted(() => vi.fn());
-+vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
-+vi.mock("@/components/kv/KvKeyBrowser.vue", () => ({ default: { render: () => null } }));
-+vi.mock("@/components/etcd/EtcdAdminConsole.vue", () => ({ default: { render: () => null } }));
-+vi.mock("@/stores/connectionStore", () => ({
-+  useConnectionStore: () => ({
-+    connections: [],
-+    getConfig: () => ({ id: "etcd-1", db_type: "etcd" }),
-+    getEtcdAccessCapabilities: () => ({ admin: false, writable: false }),
-+    ensureEtcdAccessCapabilities,
-+  }),
-+}));
-+
-+it("checks access passively on restored tabs and on subsequent TTL refreshes", async () => {
-+  vi.useFakeTimers();
-+  const app = createApp(EtcdKeyBrowser, { connectionId: "etcd-1" });
-+  try {
-+    app.mount(document.createElement("div"));
-+    const options = { force: true, verifyHealth: false, passive: true };
-+    expect(ensureEtcdAccessCapabilities).toHaveBeenNthCalledWith(1, "etcd-1", options);
-+    await vi.advanceTimersByTimeAsync(5000);
-+    expect(ensureEtcdAccessCapabilities).toHaveBeenNthCalledWith(2, "etcd-1", options);
-+  } finally {
-+    app.unmount();
-+    vi.useRealTimers();
-+  }
-+});
-```
-
-**File**: `apps/desktop/src/components/nacos/NacosDashboard.vue` (modified, +1/-1)
-```diff
-@@ -289,7 +289,7 @@ async function fetchSnapshot(options: { silent?: boolean } = {}) {
-   if (!options.silent) loading.value = true;
-   error.value = "";
-   try {
--    await connectionStore.ensureConnected(connectionId, { skipIfClosedByUser: true });
-+    await connectionStore.ensureConnected(connectionId, { skipIfClosedByUser: true, ...(options.silent === true ? { passive: true } : {}) });
-     const value = await api.nacosGetDashboard(connectionId, { namespace });
-     if (requestId !== latestRequestId) return;
-     samples.value = appendDashboardSample(samples.value, { at: Date.now(), snapshot: value });
-```
-
-**File**: `apps/desktop/src/composables/useDataGridActions.ts` (modified, +7/-5)
-```diff
-@@ -208,7 +208,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>,
-     return queryStore.tabs.find((entry) => entry.id === tab.id)?.result;
-   }
  
--  async function refreshDataTabTableMeta(tab: QueryTab, options: { force?: boolean; columnsOnly?: boolean; trace?: { traceId: string; elapsed: () => string } } = {}): Promise<boolean> {
-+  async function refreshDataTabTableMeta(tab: QueryTab, options: { force?: boolean; columnsOnly?: boolean; passive?: boolean; trace?: { traceId: string; elapsed: () => string } } = {}): Promise<boolean> {
-     if (tab.mode !== "data" || !tab.connectionId || !tab.database) return false;
-     const tableMeta = tableMetaForDataTab(tab);
-     if (!tableMeta?.tableName) return false;
-@@ -229,7 +229,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>,
-     const trace = options.trace;
- 
-     console.info("[DBX][reloadData:metadata:ensure-connected:start]", { traceId: trace?.traceId, elapsed: trace?.elapsed() });
--    await connectionStore.ensureConnected(target.connectionId, { skipIfClosedByUser: true });
-+    await connectionStore.ensureConnected(target.connectionId, { skipIfClosedByUser: true, ...(options.passive ? { passive: true } : {}) });
-     console.info("[DBX][reloadData:metadata:ensure-connected:done]", { traceId: trace?.traceId, elapsed: trace?.elapsed() });
-     if (metadataRequests.get(tab) !== requestToken || connectionStore.metadataGenerationFor(target.connectionId, target.database) !== metadataGenerationAtStart) {
-       console.info("[DBX][reloadData:metadata:superseded-by-connection-generation]", { traceId: trace?.traceId, elapsed: trace?.elapsed(), table: target.tableName });
-@@ -420,11 +420,12 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>,
-         // 判断元数据是否真实存在必须用原始 tab.tableMeta：tableMetaForDataTab 会在
-         // 真实列缺失时用查询结果列合成 columns（包括失败结果的 ["Error"] 列），
-         // 不能据此跳过刷新，否则恢复/失败后的重试会被 TTL 卡住
-+        const passiveReconnect = intent === "auto-refresh";
-         const hasRealTableMetaColumns = !!tab.tableMeta?.columns.length;
-         if (hasRealTableMetaColumns) {
-           try {
-             console.info("[DBX][reloadData:ensure-connected:start]", { traceId, elapsed: elapsed() });
--            await connectionStore.ensureConnected(tab.connectionId);
-+            await connectionStore.ensureConnected(tab.connectionId, passiveReconnect ? { skipIfClosedByUser: true, passive: true } : undefined);
-             console.info("[DBX][reloadData:ensure-connected:done]", { traceId, elapsed: elapsed() });
-           } catch (e: any) {
-             console.warn("[DBX][reloadData:ensure-connected:error]", { traceId, elapsed: elapsed(), error: e });
-@@ -447,7 +448,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>,
-         const deferMetadataRefresh = intent !== "refresh" && !lifecycleStale && effectiveDbType === "dameng";
-         const startMetadataRefresh = () => {
-           console.info("[DBX][reloadData:metadata:background:start]", { traceId, elapsed: elapsed(), reason: hasRealTableMetaColumns ? "stale" : "missing", metadataAgeMs });
--          void refreshDataTabTableMeta(tab, { force: lifecycleStale, trace: { traceId, elapsed } })
-+          void refreshDataTabTableMeta(tab, { force: lifecycleStale, passive: passiveReconnect, trace: { traceId, elapsed } })
-             .then(() => {
-               console.info("[DBX][reloadData:metadata:background:done]", { traceId, elapsed: elapsed() });
-             })
-@@ -485,7 +486,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>,
-             // 手动刷新等待段只拉列（getColumns），不等 listIndexes：列投影决定
-             // 本次 SELECT 的正确性；主键/索引用旧值与新列求交，PK 名不进 SQL
-             // 文本（仅作大值预览保护集合），查询本身不受索引元数据延迟影响。
--            const rebuilt = await refreshDataTabTableMeta(tab, { force: intent === "refresh" || lifecycleStale, columnsOnly: intent === "refresh" && !lifecycleStale && hasRealTableMetaColumns, trace: { traceId, elapsed } });
-+            const rebuilt = await refreshDataTabTableMeta(tab, { force: intent === "refresh" || lifecycleStale, columnsOnly: intent === "refresh" && !lifecycleStale && hasRealTableMetaColumns, passive: passiveReconnect, trace: { traceId, elapsed } });
-             console.info("[DBX][reloadData:metadata:await:done]", { traceId, elapsed: elapsed(), rebuilt });
-             if (!rebuilt) {
-               stopPreparing();
-@@ -590,6 +591,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>,
-     const refreshOptions = {
-       ...refreshActiveResultRunOptions(tab),
-       ...(tab.mode === "query" && (intent === "refresh" || intent === "auto-refresh") ? { publicationOrigin: "refresh" as const } : {}),
-+      ...(intent === "auto-refresh" ? { passiveReconnect: true } : {}),
-     };
-     if ((intent === "refresh" || intent === "auto-refresh" || intent === "row-identifier-change") && tab.mode === "query" && (tab.resul
-```
-
-**File**: `apps/desktop/src/lib/connection/__tests__/connectionHealth.spec.ts` (modified, +34/-1)
-```diff
-@@ -1,5 +1,5 @@
- import { describe, expect, it } from "vitest";
--import { isQueryConnectionInterruption, shouldMarkDisconnected } from "@/lib/connection/connectionHealth";
-+import { isNonRetryableAuthOrAccessError, isQueryConnectionInterruption, reconnectFailureKind, shouldMarkDisconnected } from "@/lib/connection/connectionHealth";
- 
- describe("connectionHealth", () => {
-   it.each(["duckdb_worker_exited", "duckdb_worker_killed", "DuckDB worker process exited", "DuckDB worker process was killed", "Lost connection to MySQL server during query", "MySQL server has gone away"])("recognizes a lost query response without changing connection policy: %s", (detail) => {
-@@ -48,4 +48,37 @@ describe("connectionHealth", () => {
-     expect(shouldMarkDisconnected("io.grpc.StatusRuntimeException: DEADLINE_EXCEEDED")).toBe(true);
-     expect(shouldMarkDisconnected("ETCD_PERMISSION_DENIED: not authorized")).toBe(false);
-   });
-+
-+  it("classifies MySQL/cross-DB auth, host-blocked, limit, and TLS cert errors as non-retryable", () => {
-+    for (const error of [
-+      "MySQL connection failed: Server error: ERROR 1045 (28000): Access denied for user 'root'@'10.0.0.1' (using password: YES)",
-+      "MySQL connection failed: Server error: ERROR 1044 (42000): Access denied for user 'app'@'%' to database 'prod'",
-+      "MySQL connection failed: Server error: ERROR 1129 (HY000): Host '10.0.0.1' is blocked because of many connection errors",
-+      "MySQL connection failed: Server error: ERROR 1040 (08004): Too many connections",
-+      "MySQL connection failed: Server error: ERROR 1698 (28000): Access denied for user 'root'@'localhost'",
-+      "MySQL connection failed: Server error: ERROR 1862 (HY000): Your password has expired",
-+      "MySQL connection failed: Server error: ERROR 3118 (HY000): Account is locked",
-+      "MySQL connection failed: invalid peer certificate: UnknownIssuer",
-+      "PostgreSQL connection failed: password authentication failed for user app",
-+      "ORA-01017: invalid username/password; logon denied",
-+    ]) {
-+      expect(isNonRetryableAuthOrAccessError(error), error).toBe(true);
+     private static String stripCommentsAndLiterals(String sql) {
++        return stripCommentsAndLiterals(sql, false);
 +    }
 +
-+    for (const transient of ["MySQL connection failed: Connection refused (os error 61)", "Connection timed out after 5s", "Agent RPC error: ORA-12541: TNS:no listener", "MySQL connection failed: Server error: ERROR 10450 (HY000): synthetic code sharing 1045 prefix"]) {
-+      expect(isNonRetryableAuthOrAccessError(transient), transient).toBe(false);
-+    }
-+  });
-+
-+  it("separates the scope of immediate MySQL rejections from the reconnect duration", () => {
-+    for (const error of ["ERROR 1044 (42000)", "Access denied for user 'app'@'%' to database 'prod'"]) {
-+      expect(reconnectFailureKind(error)).toBe("database");
-+    }
-+    for (const error of ["ERROR 1040 (08004)", "errno 1203", "ERROR HY000 (1226)", "Too many connections", "too many clients already"]) {
-+      expect(reconnectFailureKind(error)).toBe("capacity");
-+    }
-+    expect(reconnectFailureKind("ERROR 1045 (28000): Access denied for user")).toBe("auth");
-+    expect(reconnectFailureKind("ERROR 10440 (42000)")).toBe("transient");
-+    expect(reconnectFailureKind("ERROR 10400 (08004)")).toBe("transient");
-+  });
- });
-```
-
-**File**: `apps/desktop/src/lib/connection/connectionHealth.ts` (modified, +63/-0)
-```diff
-@@ -47,6 +47,69 @@ export function staleConnectionMessage(error: unknown): string {
-   return String(error);
- }
- 
-+const NON_RETRYABLE_MYSQL_AUTH_ACCESS_CODES = [1043, 1045, 1129, 1130, 1251, 1524, 1698, 1820, 1862, 3118, 3159] as const;
-+const CONNECTION_CAPACITY_PATTERNS = ["too many connections", "more than 'max_user_connections' active connections", "has exceeded the 'max_connections_per_hour'", "has exceeded the 'max_user_connections'", "too many clients already"];
-+
-+const NON_RETRYABLE_AUTH_ACCESS_PATTERNS = [
-+  "access denied for user",
-+  "access denied",
-+  "is blocked because of many connection errors",
-+  "is not allowed to connect to this mysql server",
-+  "host is blocked",
-+  "client does not support authentication protocol",
-+  "your password has expired",
-+  "you must reset your password using alter user",
-+  "you must set password before executing this statement",
-+  "account is locked",
-+  "connections using insecure transport are prohibited",
-+  "bad handshake",
-+  "password authentication failed",
-+  "28p01",
-+  "no pg_hba.conf entry",
-+  "ora-01017",
-+  "ora-28000",
-+  "ora-28001",
-+  "invalid username/password",
-+  "login failed for user",
-+  "authentication failed",
-+  "invalid credentials",
-+  "wrongpass",
-+  "certificate verify failed",
-+  "invalid peer certificate",
-+  "self signed certificate",
-+  "self-signed certificate",
-+  "unknown ca",
-+  "bad certificate",
-+  "certificate has expired",
-+  "unknown issuer",
-+];
-+
-+function hasMysqlErrorCode(message: string, code: number): boolean {
-+  return new RegExp(`(?:error\\s+|errno\\s+|\\()${code}(?!\\d)`, "i").test(message);
-+}
-+
-+export function reconnectFailureKind(error: unknown): "database" | "capacity" | "auth" | "transient" {
-+  const backendError = normalizeBackendError(error);
-+  const message = (backendError?.detail ?? staleConnectionMessage(error)).toLowerCase();
-+  const matches = (code: number) => backendError?.diagnostics?.vendorCode === code || hasMysqlErrorCode(message, code);
-+  if (matches(1044) || (message.includes("access denied for user") && message.includes(" to database "))) return "database";
-+  if ([1040, 1203, 1226].some(matches) || CONNECTION_CAPACITY_PATTERNS.some((pattern) => message.includes(pattern))) return "capacity";
-+  if (NON_RETRYABLE_MYSQL_AUTH_ACCESS_CODES.some(matches)) return "auth";
-+  if (message.includes("plugin") && message.includes("is not loaded")) return "auth";
-+  if (message.includes("role ") && message.includes("is not permitted to log in")) return "auth";
-+  return NON_RETRYABLE_AUTH_ACCESS_PATTERNS.some((pattern) => message.includes(pattern)) ? "auth" : "transient";
-+}
-+
-+/**
-+ * Returns true when an error reports an authentication, account, access-denied,
-+ * host-blocked, connection-limit, or TLS certificate rejection that must trip
-+ * the background reconnect circuit breaker immediately instead of auto-retrying
-+ * (to avoid IDS/IPS brute-force false positives and MySQL host blocking, #14824).
-+ */
-+export function isNonRetryableAuthOrAccessError(error: unknown): boolean {
-+  return reconnectFailureKind(error) !== "transient";
-+}
-+
- export function shouldMarkDisconnected(error: unknown, { includeTimeoutSignals = true }: { includeTimeoutSignals?: boolean } = {}): boolean {
-   const backendError = normalizeBackendError(error);
-   const category = backendError?.diagnostics?.category;
-```
-
-**File**: `apps/desktop/src/stores/__tests__/connectionStore.automaticReconnectCooldown.spec.ts` (added, +296/-0)
-```diff
-@@ -0,0 +1,296 @@
-+import { createPinia, setActivePinia } from "pinia";
-+import { beforeEach, describe, expect, it, vi } from "vitest";
-+import type { ConnectionConfig } from "@/types/database";
-+
-+function installLocalStorage() {
-+  const data = new Map<string, string>();
-+  vi.stubGlobal("localStorage", {
-+    getItem: vi.fn((key: string) => data.get(key) ?? null),
-+    setItem: vi.fn((key: string, value: string) => data.set(key, value)),
-+    removeItem: vi.fn((key: string) => data.delete(key)),
-+  });
-+}
-+
-+function pgConnection(id: string): ConnectionConfig {
-+  return { id, name: id, db_type: "postgres", host: "127.0.0.1", port: 5432, username: "postgres", password: "", database: "app", read_only: false } as ConnectionConfig;
-+}
-+
-+const ORA_NO_LISTENER = "Agent RPC error: ORA-12541: TNS:no listener";
-+
-+async function setup() {
-+  const checkConnectionHealth = vi.fn().mockResolvedValue(undefined);
-+  const connectDb = vi
-+    .fn()
-+    .mockRejectedValueOnce(new Error(ORA_NO_LISTENER))
-+    .mockImplementation(async (config: ConnectionConfig) => config.id);
-+  const disconnectDb = vi.fn().mockResolvedValue(undefined);
-+
-+  vi.doMock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: () => false }));
-+  vi.doMock("@/lib/backend/api", () => ({
-+    checkConnectionHealth,
-+    connectDb,
-+    disconnectDb,
-+    deleteSchemaCachePrefix: vi.fn().mockResolvedValue(undefined),
-+    deleteTableVGroupsForConnection: vi.fn().mockResolvedValue(undefined),
-+    listInstalledAgents: vi.fn().mockResolvedValue([]),
-+    listInstalledAgentsLocal: vi.fn().mockResolvedValue([]),
-+    loadSchemaCache: vi.fn().mockResolvedValue(null),
-+    saveConnections: vi.fn().mockResolvedValue(undefined),
-+    saveSchemaCache: vi.fn().mockResolvedValue(undefined),
-+    saveSidebarLayout: vi.fn().mockResolvedValue(undefined),
-+  }));
-+
-+  const { useConnectionStore } = await import("@/stores/connectionStore");
-+  const store = useConnectionStore();
-+  store.connections = [pgConnection("conn-a")];
-+  return { store, connectDb, disconnectDb };
-+}
-+
-+describe("connectionStore: passive reconnect backoff", () => {
-+  beforeEach(() => {
-+    vi.resetModules();
-+    vi.unstubAllGlobals();
-+    vi.useRealTimers();
-+    installLocalStorage();
-+    setActivePinia(createPinia());
-+  });
-+
-+  it("does not open a second connection for passive callers inside the backoff window", async () => {
-+    const { store, connectDb } = await setup();
-+
-+    await expect(store.ensureConnected("conn-a", { passive: true })).rejects.toThrow("ORA-12541");
-+    expect(connectDb).toHaveBeenCalledTimes(1);
-+    expect(store.connectionErrors["conn-a"]).toContain("ORA-12541");
-+
-+    // 面板轮询/自动刷新/页签恢复在退避窗口内必须复用同一次失败，不能再发起连接——
-+    // 否则第三方安全/零信任客户端会为每次连接各弹一个框。
-+    await expect(store.ensureConnected("conn-a", { passive: true })).rejects.toThrow("ORA-12541");
-+    expect(connectDb).toHaveBeenCalledTimes(1);
-+  }, 20_000);
-+
-+  it("never blocks a user-triggered ensureConnected", async () => {
-+    const { store, connectDb } = await setup();
-+    await expect(store.ensureConnected("conn-a", { passive: true })).rejects.toThrow("ORA-12541");
-+    expect(connectDb).toHaveBeenCalledTimes(1);
-+
-+    // 用户点侧栏连接/打开表等走非 passive 路径：必须真的再连一次，不能被后台退避拦住。
-+    await expect(store.ensureConnected("conn-a")).resolves.toBeUndefined();
-+    expect(connectDb).toHaveBeenCalledTimes(2);
-+    expect(store.connectedIds.has("conn-a")).toBe(true);
-+  }, 20_000);
-+
-+  it("lets an explicit connect() through and clears the backoff on success", async () => {
-+    const { store, connectDb } = await setup();
-+    await expect(store.ensureConnected("conn-a", { passive: true })).rejects.toThrow("ORA-12541");
-+    expect(connectDb).toHaveBeenCalledTimes(1);
-+
-+    await store.connect(pgConnection("conn-a"));
-+    expect(connectDb).toHaveBeenCalledTimes(2);
-+    expect(store.connectedIds.has("conn-a")).toBe(true);
-+
-+    // 成功后退避清空，被动路径恢复正常且不再被拦。
-+    await store.ensureConnected("conn-a", { passive: true, verifyHealth: false });
-+    expect(connectDb).toHaveBeenCalledTimes(2);
-+  }, 20_000);
-+
-+  it("forceReconnect bypasses the backoff", async () => {
-+    const { store, connectDb } = await setup();
-+    await expect(store.ensureConnected("conn-a", { passive: true })).rejects.toThrow("ORA-12541");
-+    expect(connectDb).toHaveBeenCalledTimes(1);
-+
-+    await expect(store.ensureConnected("conn-a", { passive: true, forceReconnect: true })).resolves.toBeUndefined();
-+    expect(connectDb).toHaveBeenCalledTimes(2);
-+    expect(store.connectedIds.has("conn-a")).toBe(true);
-+  }, 20_000);
-+
-+  it("stops passive reconnects after repeated failures until an explicit connect", async () => {
-+    const { store, connectDb } = await setup();
-+    connectDb.mockReset();
-+    connectDb.mockRejectedValue(new Error(ORA_NO_LISTENER));
-+
-+    const start = Date.now();
-+    const nowSpy = vi.spyOn(Date, "now").mockImplementation(() => start);
-+    try {
-+      // 退避序列 15s → 60s → 5min；每次都要等窗口过去才会再试一次。
-+      const pas
-```
-
-**File**: `apps/desktop/src/stores/connection/connectionLifecycle.ts` (modified, +57/-14)
-```diff
-@@ -1,3 +1,4 @@
-+import { reconnectFailureKind } from "@/lib/connection/connectionHealth";
- import { createPoolWarmup } from "./poolWarmup";
- import { type createConnectionStatus, CONNECTION_ATTEMPT_CANCELLED_MESSAGE, SUPERSEDED_CONNECTION_ATTEMPT_MESSAGE, connectionErrorMessage, isSupersededConnectionAttempt, isCancelledConnectionAttempt } from "./connectionStatus";
- import { cancelSchemaDiffTasksForConnection } from "@/lib/schema/schemaDiffCancellation";
-@@ -135,11 +136,11 @@ export function createConnectionLifecycle({
-   const connectionHealthChecks = new Map<string, { revision: number; promise: Promise<boolean> }>();
-   const { warmConnection, pendingConnectionWarmup, clearPoolWarmup } = createPoolWarmup((id) => connectedIds.value.has(id));
-   const connectingIds = ref<Set<string>>(new Set());
--  const connectInFlight = new Map<string, Promise<void>>();
-+  const connectInFlight = new Map<string, Promise<unknown>>();
-   // 自动重连冷却：连接 id -> 冷却截止时间（Unix 毫秒）与最近一次失败。
-   // 只拦「自动/被动」重连；connect() 与 forceReconnect 会清掉它。
-   const automaticReconnectBlockedUntil = new Map<string, number>();
--  const automaticReconnectBlockedError = new Map<string, unknown>();
-+  const automaticReconnectBlockedError = new Map<string, { error: unknown; database?: string }>();
-   const automaticReconnectFailureCount = new Map<string, number>();
-   const disconnectInFlight = new Map<string, Promise<void>>();
-   const credentialCloseInFlight = new Map<string, Promise<void>>();
-@@ -430,8 +431,10 @@ export function createConnectionLifecycle({
-   }
- 
-   /** 自动重连退避中？（只用于非用户显式触发的重连，见 ensureConnected） */
--  function automaticReconnectCooldownRemainingMs(connectionId: string): number {
--    return Math.max(0, (automaticReconnectBlockedUntil.get(connectionId) ?? 0) - Date.now());
-+  function automaticReconnectCooldownRemainingMs(config: ConnectionConfig): number {
-+    const database = automaticReconnectBlockedError.get(config.id)?.database;
-+    if (database !== undefined && database !== (config.database ?? "")) return 0;
-+    return Math.max(0, (automaticReconnectBlockedUntil.get(config.id) ?? 0) - Date.now());
-   }
- 
-   function clearAutomaticReconnectCooldown(connectionId: string) {
-@@ -440,10 +443,32 @@ export function createConnectionLifecycle({
-     automaticReconnectFailureCount.delete(connectionId);
-   }
- 
--  function noteAutomaticReconnectFailure(connectionId: string, error: unknown) {
-+  function resetConnectionAttemptsForConfigChange(connectionId: string) {
-+    // 保存新配置后不能再等待旧握手，迟到的结果沿用本地取消流程处理。
-+    cancelLocalConnectionAttempt(connectionId);
-+    clearAutomaticReconnectCooldown(connectionId);
-+    bumpConnectionStateRevision(connectionId);
-+  }
-+
-+  function noteAutomaticReconnectFailure(config: ConnectionConfig, error: unknown) {
-+    const connectionId = config.id;
-+    const kind = reconnectFailureKind(error);
-+    automaticReconnectBlockedError.set(connectionId, { error, database: kind === "database" ? (config.database ?? "") : undefined });
-+    if (kind === "capacity") {
-+      // 连接上限会随其他会话释放而恢复，连续满载也只等待一个冷却窗口。
-+      automaticReconnectFailureCount.delete(connectionId);
-+      automaticReconnectBlockedUntil.set(connectionId, Date.now() + AUTOMATIC_RECONNECT_BACKOFF_MS[0]);
-+      return;
-+    }
-+    if (kind === "auth" || kind === "database") {
-+      // 鉴权/账号/主机封禁/TLS 证书错误立即熔断，库权限拒绝只拦同库的后台自动重试
-+      // （避免触发内网 IDS/IPS 爆破误报或 MySQL max_connect_errors 封禁，#14824）。
-+      automaticReconnectFailureCount.delete(connectionId);
-+      automaticReconnectBlockedUntil.set(connectionId, Number.POSITIVE_INFINITY);
-+      return;
-+    }
-     const failures = (automaticReconnectFailureCount.get(connectionId) ?? 0) + 1;
-     automaticReconnectFailureCount.set(connectionId, failures);
--    automaticReconnectBlockedError.set(connectionId, error);
-     if (failures > AUTOMATIC_RECONNECT_BACKOFF_MS.length) {
-       // 连续多次失败：停止自动重连，等用户显式重试（避免第三方安全客户端被无限触发）。
-       automaticReconnectBlockedUntil.set(connectionId, Number.POSITIVE_INFINITY);
-@@ -453,7 +478,7 @@ export function createConnectionLifecycle({
-   }
- 
-   function automaticReconnectCooldownError(connectionId: string): Error {
--    const lastError = automaticReconnectBlockedError.get(connectionId);
-+    const lastError = automaticReconnectBlockedError.get(connectionId)?.error;
-     return lastError instanceof Error ? lastError : new Error(connectionErrorMessage(lastError));
-   }
- 
-@@ -659,7 +684,7 @@ export function createConnectionLifecycle({
-     clearAutomaticReconnectCooldown(config.id);
-     const localAttempt = beginLocalConnectionAttempt(config.id);
-     const metadataRevision = connectionStateRevision(config.id);
--    try {
-+    const connectPromise = (async () => {
-       let rememberPassword = false;
-       if (passwordChangeState === "ready") {
-         const prompted = await ensureConnectionPassword({ ...config, password: "", save_password: false }, true);
-@@ -741,17 +766,28 @@ export function createConnectionLifecycle({
-       ensureLocalConnectionAttemptActive(config.id, l
-```
-
----
-
-### Incident Patch 3: `a3775aaa` (2026-12-29)
-**Commit Message**: fix(tunnel): drain half-closed streams and isolate legacy SQL Server dials
-
-**File**: `agents/drivers/sqlserver-legacy/src/main/java/com/dbx/agent/sqlserverlegacy/SqlServerLegacyAgent.java` (modified, +131/-21)
-```diff
-@@ -13,18 +13,23 @@
- import com.dbx.agent.MultiSessionJsonRpcServer;
- import com.dbx.agent.ObjectSource;
- 
-+import javax.net.ssl.SSLException;
-+import java.net.SocketTimeoutException;
- import java.security.Security;
- import java.sql.Connection;
- import java.sql.Driver;
- import java.sql.DriverManager;
- import java.sql.PreparedStatement;
- import java.sql.ResultSet;
- import java.sql.SQLException;
-+import java.sql.SQLTimeoutException;
- import java.sql.Statement;
- import java.sql.Types;
-+import java.util.ArrayDeque;
- import java.util.ArrayList;
- import java.util.Arrays;
- import java.util.Collections;
-+import java.util.IdentityHashMap;
- import java.util.LinkedHashMap;
- import java.util.List;
- import java.util.Locale;
-@@ -226,16 +231,15 @@ protected Connection openConnection(ConnectParams params) throws Exception {
-                 } catch (SQLException fallbackError) {
-                     sqlServer2000Mode = false;
-                     logConnectionEvent("jTDS 1.3.1 failed", params, fallbackError);
--                    fallbackError.addSuppressed(error);
--                    throw withLegacyTlsDiagnostics(fallbackError, "jTDS 1.3.1");
-+                    throw combineFallbackFailure(error, fallbackError, params);
-                 } catch (Exception fallbackError) {
-                     sqlServer2000Mode = false;
-                     logConnectionEvent("jTDS 1.3.1 failed", params, fallbackError);
-                     fallbackError.addSuppressed(error);
-                     throw fallbackError;
-                 }
++    private static String stripCommentsAndLiterals(String sql, boolean oracle) {
+         StringBuilder output = new StringBuilder(sql.length());
+         boolean inLineComment = false;
+         boolean inBlockComment = false;
+@@ -3078,7 +3101,27 @@ private static String stripCommentsAndLiterals(String sql) {
+                 inLineComment = true;
+                 continue;
              }
--            throw withLegacyTlsDiagnostics(error, jdbcDriverVersion(), requestedTlsProtocol(params));
-+            throw withLegacyTlsDiagnostics(error, jdbcDriverVersion(), diagnosticTlsProtocol(params));
-         }
-     }
- 
-@@ -362,8 +366,25 @@ private static String sanitizeDiagnostic(String value) {
-     }
- 
-     static boolean shouldFallbackToJtds(Throwable error) {
--        Throwable current = error;
--        while (current != null) {
-+        if (error == null) {
-+            return false;
-+        }
-+        Set<Throwable> visited = Collections.newSetFromMap(new IdentityHashMap<>());
-+        ArrayDeque<Throwable> queue = new ArrayDeque<>();
-+        queue.add(error);
-+        boolean sawSocketReset = false;
-+        boolean sawNonPreloginFailure = false;
-+
-+        while (!queue.isEmpty()) {
-+            Throwable current = queue.poll();
-+            if (current == null || !visited.add(current)) {
+-            if (ch == '#') {
++            if (oracle && (ch == 'q' || ch == 'Q')) {
++                int end = skipOracleAlternativeQuotedSql(sql, i);
++                if (end != i) {
++                    i = end;
++                    output.append(' ');
++                    continue;
++                }
++            }
++            if (oracle && ch == '"') {
++                // 仅保留完整匹配的系统标识符，不能把其他引号名称里的文本当成调用。
++                int end = skipDoubleQuotedSql(sql, i);
++                String name = sql.substring(i, end + 1);
++                switch (name) {
++                    case "\"DBMS_SQL\"" -> output.append("DBMS_SQL");
++                    case "\"RETURN_RESULT\"" -> output.append("RETURN_RESULT");
++                    default -> output.append(' ');
++                }
++                i = end;
 +                continue;
 +            }
-+            if (current instanceof SSLException
-+                || current instanceof SocketTimeoutException
-+                || current instanceof SQLTimeoutException) {
-+                sawNonPreloginFailure = true;
++            if (!oracle && ch == '#') {
+                 inLineComment = true;
+                 continue;
+             }
+```
+
+**File**: `plugins/jdbc/src/test/java/app/dbx/jdbc/DbxJdbcPluginTest.java` (modified, +119/-0)
+```diff
+@@ -1320,6 +1320,125 @@ void executeQueryPreservesOracleDateTimeComponent() throws Exception {
+         }
+     }
+ 
++    @Test
++    void implicitOracleResultFeedsDirectAndPagedReadersWithoutReplayingTheBlock() throws Exception {
++        for (String method : List.of("executeQuery", "executeQueryPage")) {
++            List<String> calls = new ArrayList<>();
++            JsonNode response = implicitOracleQuery(method,
++                "/* demo */ DECLARE c SYS_REFCURSOR; BEGIN OPEN c FOR SELECT 1 FROM dual; dbms_sql.return_result(c); END;", calls, true);
++            assertFalse(response.has("error"), response.toString());
++            assertEquals("one", response.path("result").path("rows").path(0).path(0).asText());
++            assertEquals(List.of("execute", "getMoreResults", "getResultSet"), calls);
++            if (method.equals("executeQueryPage")) {
++                assertEquals("two", response.path("next").path("rows").path(0).path(0).asText());
++                assertFalse(response.path("next").path("has_more").asBoolean());
++            } else {
++                assertEquals("two", response.path("result").path("rows").path(1).path(0).asText());
 +            }
-             String message = current.getMessage();
-             if (message != null) {
-                 String normalized = message.toLowerCase(Locale.ROOT);
-@@ -382,33 +403,122 @@ static boolean shouldFallbackToJtds(Throwable error) {
-                 // English while translating the "or later" suffix.
-                 boolean floor2005Rejection = normalized.contains("sql server 2005 or later")
-                     || (normalized.contains("sql server 2005") && normalized.contains("更高版本"));
--                // Some SQL Server 2000 installations close the TDS 7.4
--                // prelogin socket before mssql-jdbc can report the server
--                // version. In legacy mode, retry that handshake once with
--                // jTDS, which speaks the older protocol.
--                boolean preloginRejection = normalized.contains("connection reset")
--                    || normalized.contains("connection was reset")
--                    || normalized.contains("forcibly closed")
--                    || normalized.contains("意外的登录前响应")
-+                boolean explicitPreloginRejection = normalized.contains("意外的登录前响应")
-+                    || normalized.contains("意外的登入前回應")
-                     || (normalized.contains("unexpected")
-                         && (normalized.contains("prelogin") || normalized.contains("pre-login")));
--                if (version8Rejection || floor2005Rejection || preloginRejection) {
-+                if (version8Rejection || floor2005Rejection || explicitPreloginRejection) {
-                     return true;
-                 }
-+                if (isNonPreloginFailureMessage(normalized)) {
-+                    sawNonPreloginFailure = true;
-+                }
-+                // Some SQL Server 2000 installations close the TDS 7.4
-+                // prelogin socket before mssql-jdbc can report the server
-+                // version. Only treat a generic reset as a prelogin drop when
-+                // the exception chain does not identify a TLS/SSL, timeout,
-+                // login, or HTTP tunnel failure.
-+                if (normalized.contains("connection reset")
-+                    || normalized.contains("connection was reset")
-+                    || normalized.contains("forci
-```
-
-**File**: `agents/drivers/sqlserver-legacy/src/test/java/com/dbx/agent/sqlserverlegacy/SqlServerLegacyAgentTest.java` (modified, +83/-0)
-```diff
-@@ -8,11 +8,13 @@
- import org.junit.jupiter.api.Assertions;
- import org.junit.jupiter.api.Test;
- 
-+import javax.net.ssl.SSLException;
- import java.lang.reflect.Field;
- import java.lang.reflect.InvocationHandler;
- import java.lang.reflect.Method;
- import java.lang.reflect.Proxy;
- import java.net.SocketException;
-+import java.net.SocketTimeoutException;
- import java.security.Security;
- import java.sql.Connection;
- import java.sql.DatabaseMetaData;
-@@ -289,6 +291,87 @@ void traditionalChineseSqlServer8RejectionsTriggerTheOldDriverFallback() {
-         ));
-     }
- 
-+    @Test
-+    void tlsTimeoutLoginAndTunnelResetsDoNotTriggerJtdsFallback() {
-+        Assertions.assertFalse(SqlServerLegacyAgent.shouldFallbackToJtds(
-+            new SQLException(
-+                "The driver could not establish a secure connection to SQL Server by using Secure Sockets Layer (SSL) encryption. Error: \"Connection reset\".",
-+                new SSLException("Connection reset", new SocketException("Connection reset"))
-+            )
-+        ));
-+        Assertions.assertFalse(SqlServerLegacyAgent.shouldFallbackToJtds(
-+            new SQLException(
-+                "The driver could not establish a secure connection to SQL Server by using Secure Sockets Layer (SSL) encryption. Error: \"An existing connection was forcibly closed by the remote host\"."
-+            )
-+        ));
-+        Assertions.assertFalse(SqlServerLegacyAgent.shouldFallbackToJtds(
-+            new SQLException(
-+                "驱动程序无法通过使用安全套接字层(SSL)加密与 SQL Server 建立安全连接。错误:“Connection reset”。",
-+                new SocketException("Connection reset")
-+            )
-+        ));
-+        Assertions.assertFalse(SqlServerLegacyAgent.shouldFallbackToJtds(
-+            new SQLException(
-+                "驅動程式無法使用安全通訊端層 (SSL) 加密與 SQL Server 建立安全連線。錯誤: \"Connection reset\"。"
-+            )
-+        ));
-+        Assertions.assertFalse(SqlServerLegacyAgent.shouldFallbackToJtds(
-+            new SQLException("Connection reset while waiting for server", new SocketTimeoutException("Read timed out"))
-+        ));
-+        Assertions.assertFalse(SqlServerLegacyAgent.shouldFallbackToJtds(
-+            new SQLException("Login failed for user 'sa'", new SocketException("Connection reset"))
-+        ));
-+        Assertions.assertFalse(SqlServerLegacyAgent.shouldFallbackToJtds(
-+            new SQLException("Failed to open HTTP tunnel script session: HTTP 502 Bad Gateway", new SocketException("Connection reset"))
-+        ));
-+        // Words merely containing "ssl" as an internal substring must not block a genuine prelogin reset.
-+        Assertions.assertTrue(SqlServerLegacyAgent.shouldFallbackToJtds(
-+            new SQLException("classloader initialized; Connection reset")
-+        ));
-+        // Cyclic nextException chains terminate cleanly.
-+        SQLException a = new SQLException("outer error");
-+        SQLException b = new SQLException("inner error");
-+        a.setNextException(b);
-+        b.setNextException(a);
-+        Assertions.assertFalse(SqlServerLegacyAgent.shouldFallbackToJtds(a));
-+    }
-+
-+    @Test
-+    void combineFallbackFailurePreservesPrimaryErrorAndConfiguredTlsProtocol() {
-+        SQLException primary = new SQLException("The TCP/IP connection to 127.0.0.1 failed: Connection reset", "08S01", 0);
-+        SQLException fallback = new SQLException("Network error IOException: Connection reset", "08S01", 0);
-+        ConnectParams disabledEncrypt = new ConnectParams(
-+            "127.0.0.1",
-+            14330,
-+            "appdb",
-+            "sa",
-+            "secret",
-+            "encrypt=false",
-+            "",
-+            false
-+        );
-+
-+        SQLException combined = SqlServerLegacyAgent.combineFallbackFailure(primary, fallback, disabledEncrypt);
-+
-+        Assertions.assertTrue(combined.getMessage().contains("The TCP/IP connection to 127.0.0.1 failed: Connection reset"));
-+        Assertions.assertTrue(combined.getMessage().contains("SQL Server 2000 fallback (jTDS 1.3.1) also failed: Network error IOException: Connection reset"));
-+        Assertions.assertTrue(combined.getMessage().contains("sslProtocol=disabled"));
-+        Assertions.assertSame(primary, combined.getCause().getCause());
-+
-+        ConnectParams tls12 = new ConnectParams(
-+            "db.example.com",
-+            1433,
-+            "appdb",
-+            "sa",
-+            "secret",
-+            "sslProtocol=TLSv1.2",
-+            "",
-+            false
-+        );
-+        SQLException combinedTls12 = SqlServerLegacyAgent.combineFallbackFailure(primary, fallback, tls12);
-+        Assertions.assertTrue(combinedTls12.getMessage().contains("sslProtocol=TLSv1.2"));
-+    }
-+
-     @Test
-     void jtdsUrlUsesLegacySqlServerSyntax() {
-         ConnectParams params = new ConnectParams(
-```
-
-**File**: `crates/dbx-core/src/connection/mod.rs` (modified, +60/-24)
-```diff
-@@ -2999,21 +2999,34 @@ impl AppState {
-         self.validate_sqlserver_runtime_authentication(config)?;
-         if sqlserver_uses_legacy_driver(config) {
-             let legacy_config = sqlserver_legacy_agent_config(config);
--            let connect_params =
--                agent_connect_params(&legacy_config, host, port, legacy_config.effective_database().unwrap_or(""))?;
-             let mut client = self
-                 .agent_manager
-                 .spawn(&legacy_config.db_type, legacy_config.driver_profile.as_deref())
-                 .await
-                 .map_err(|err| sqlserver_legacy_driver_error(&err))?;
--            let response = client
--                .call_method_with_timeout::<serde_json::Value>(
--                    AgentMethod::TestConnection,
--                    connect_params,
--                    Some(agent_connect_timeout(&legacy_config)),
--                )
--                .await
--                .map_err(|err| sqlserver_legacy_driver_error(&err))?;
-+            let response = self
-+                .http_tunnels
-+                .with_connection_errors(host, port, |attempt_port| {
-+                    let legacy_config = &legacy_config;
-+                    let client = &mut client;
-+                    async move {
-+                        let connect_params = agent_connect_params(
-+                            legacy_config,
-+                            host,
-+                            attempt_port,
-+                            legacy_config.effective_database().unwrap_or(""),
-+                        )?;
-+                        client
-+                            .call_method_with_timeout::<serde_json::Value>(
-+                                AgentMethod::TestConnection,
-+                                connect_params,
-+                                Some(agent_connect_timeout(legacy_config)),
-+                            )
-+                            .await
-+                            .map_err(|err| sqlserver_legacy_driver_error(&err))
-+                    }
-+                })
-+                .await?;
-             client.disconnect().await.ok();
-             return Ok(ConnectionTestResult::success(
-                 "Connection successful (via SQL Server legacy compatibility driver)",
-@@ -3053,22 +3066,35 @@ impl AppState {
-         self.validate_sqlserver_runtime_authentication(config)?;
-         if sqlserver_uses_legacy_driver(config) {
-             let legacy_config = sqlserver_legacy_agent_config(config);
--            let connect_params =
--                agent_connect_params(&legacy_config, host, port, legacy_config.effective_database().unwrap_or(""))?;
-             let mut client = self
-                 .agent_manager
-                 .spawn(&legacy_config.db_type, legacy_config.driver_profile.as_deref())
-                 .await
-                 .map_err(|err| sqlserver_legacy_driver_error(&err))?;
--            client
--                .call_method_with_timeout::<serde_json::Value>(
--                    AgentMethod::Connect,
--                    connect_params,
--                    Some(agent_connect_timeout(&legacy_config)),
--                )
--                .await
--                .map_err(|err| sqlserver_legacy_driver_error(&err))?;
--            return Ok(PoolKind::agent(client));
-+            // Keep the persistent tunnel port in the agent's saved ConnectParams so automatic
-+            // reconnects keep reaching the tunnel listener while still surfacing HTTP tunnel errors.
-+            let (client, listener) = self
-+                .http_tunnels
-+                .with_persistent_connection_errors(host, port, |attempt_port| async move {
-+                    let connect_params = agent_connect_params(
-+                        &legacy_config,
-+                        host,
-+                        attempt_port,
-+                        legacy_config.effective_database().unwrap_or(""),
-+                    )?;
-+                    client
-+                        .call_method_with_timeout::<serde_json::Value>(
-+                            AgentMethod::Connect,
-+                            connect_params,
-+                            Some(agent_connect_timeout(&legacy_config)),
-+                        )
-+                        .await
-+                        .map_err(|err| sqlserver_legacy_driver_error(&err))?;
-+                    Ok(client)
-+                })
-+                .await?;
-+            let pool = db::agent_driver::PooledAgentClient::new(client).with_tunnel_listener(listener);
-+            return Ok(PoolKind::Agent(Arc::new(pool)));
-         }
- 
-         let client = self
-@@ -16628,7 +16654,7 @@ for line in sys.stdin:
-     }
- 
-     #[tokio::test]
--    async fn legacy_sqlserver_metadata_close_finds_role_isolated_pool() {
-+    async fn legacy_sqlserver_metadata_close_finds_role_isolated_pool_and_releases_only_its_listener() {
-         let (state, dir) = test_app_state().await;
-         let mut config = mysql_config(Some("master"));
-         co
-```
-
-**File**: `crates/dbx-driver-agent/src/agent_driver.rs` (modified, +8/-0)
-```diff
-@@ -1279,6 +1279,7 @@ pub struct AgentDriverClient {
- /// shared Agent runtime after the pool has been removed from routing.
- pub struct PooledAgentClient {
-     client: tokio::sync::Mutex<AgentDriverClient>,
-+    _tunnel_listener: Option<tokio_util::sync::DropGuard>,
-     shared_runtime: Option<Arc<AgentRuntimeClient>>,
-     agent_session_id: Option<String>,
-     identifier_quote: Option<String>,
-@@ -1292,13 +1293,20 @@ impl PooledAgentClient {
-         let identifier_quote = client.identifier_quote.clone();
-         Self {
-             client: tokio::sync::Mutex::new(client),
-+            _tunnel_listener: None,
-             shared_runtime,
-             agent_session_id,
-             identifier_quote,
-             compatibility_mode: None,
-         }
-     }
- 
-+    #[doc(hidden)]
-+    pub fn with_tunnel_listener(mut self, listener: Option<tokio_util::sync::DropGuard>) -> Self {
-+        self._tunnel_listener = listener;
-+        self
-+    }
-+
-     pub fn with_compatibility_mode(mut self, mode: Option<String>) -> Self {
-         self.compatibility_mode = mode.filter(|value| !value.trim().is_empty());
-         self
-```
-
-**File**: `crates/dbx-driver-support/src/http_tunnel.rs` (modified, +688/-58)
-```diff
-@@ -4,20 +4,23 @@ use reqwest::{Client, StatusCode, Url};
- use std::collections::HashMap;
- use std::future::Future;
- use std::net::Ipv4Addr;
-+use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::Arc;
- use tokio::io::{AsyncReadExt, AsyncWriteExt};
- use tokio::net::{TcpListener, TcpStream};
- use tokio::sync::{mpsc, Mutex};
- use tokio::task::JoinHandle;
--use tokio::time::{timeout, Duration};
--use tokio_util::task::AbortOnDropHandle;
-+use tokio::time::{timeout, Duration, Instant};
-+use tokio_util::sync::{CancellationToken, DropGuard};
- use uuid::Uuid;
- 
- const DEFAULT_CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
- const TCP_READ_BUFFER_SIZE: usize = 16 * 1024;
- const HTTP_READ_WAIT_MS: u64 = 1_000;
- const HTTP_REQUEST_TIMEOUT: Duration = Duration::from_secs(15);
- const MAX_ERROR_BODY_BYTES: usize = 1024;
-+const MAX_SUCCESS_BODY_BYTES: usize = 16 * 1024;
-+const LOCAL_CLOSE_DRAIN_TIMEOUT: Duration = Duration::from_millis(250);
- 
- #[derive(Default)]
- pub struct HttpTunnelManager {
-@@ -30,6 +33,14 @@ struct HttpTunnel {
-     script_endpoint: Option<Arc<HttpTunnelEndpoint>>,
- }
- 
-+impl Drop for HttpTunnel {
-+    fn drop(&mut self) {
-+        if let Some(endpoint) = &self.script_endpoint {
-+            endpoint.stopped.cancel();
 +        }
 +    }
-+}
 +
- impl HttpTunnelManager {
-     pub fn new() -> Self {
-         Self { tunnels: Mutex::new(HashMap::new()) }
-@@ -65,7 +76,7 @@ impl HttpTunnelManager {
-         );
-         let endpoint =
-             Arc::new(HttpTunnelEndpoint::new(tunnel_url, token, connect_timeout_secs, remote_host, remote_port)?);
--        let handle = tokio::spawn(http_tunnel_forward_loop(listener, endpoint.clone(), None));
-+        let handle = tokio::spawn(http_tunnel_forward_loop(listener, endpoint.clone(), None, endpoint.stopped.clone()));
- 
-         let mut tunnels = self.tunnels.lock().await;
-         if let Some(existing) = tunnels.get(connection_id) {
-@@ -178,11 +189,29 @@ impl HttpTunnelManager {
-         port: u16,
-         connect: impl FnOnce(u16) -> F,
-     ) -> Result<T, String>
-+    where
-+        F: Future<Output = Result<T, String>>,
-+    {
-+        let (value, _listener) = self.with_persistent_connection_errors(host, port, connect).await?;
-+        Ok(value)
++    @Test
++    void implicitOracleResultRecognizesQuotedCallsAndHashInIdentifiers() throws Exception {
++        for (String sql : List.of(
++            "BEGIN \"SYS\".\"DBMS_SQL\".\"RETURN_RESULT\"(c); END;",
++            "BEGIN v# := 1; DBMS_SQL /* cursor */ . \"RETURN_RESULT\"(c); END;",
++            "DECLARE v# NUMBER; BEGIN \"DBMS_SQL\".return_result(c); END;"
++        )) {
++            List<String> calls = new ArrayList<>();
++            JsonNode response = implicitOracleQuery("executeQuery", sql, calls, true);
++            assertFalse(response.has("error"), response.toString());
++            assertEquals("one", response.path("result").path("rows").path(0).path(0).asText(), sql);
++            assertEquals(List.of("execute", "getMoreResults", "getResultSet"), calls);
++        }
 +    }
 +
-+    /// Report the first HTTP script failure observed on an existing persistent tunnel port.
-+    ///
-+    /// Use this instead of [`Self::with_connection_errors`] when the client caches the dialed port
-+    /// for later automatic reconnects and therefore must stay on the persistent listener.
-+    #[doc(hidden)]
-+    pub async fn with_persistent_connection_errors<T, F>(
-+        &self,
-+        host: &str,
-+        port: u16,
-+        connect: impl FnOnce(u16) -> F,
-+    ) -> Result<(T, Option<DropGuard>), String>
-     where
-         F: Future<Output = Result<T, String>>,
++    @Test
++    void implicitOracleResultDoesNotMatchQuotedTextOrPartOfAName() throws Exception {
++        for (String sql : List.of(
++            "BEGIN v := q'[it's DBMS_SQL.RETURN_RESULT(c)]'; END;",
++            "BEGIN v := \"DBMS_SQL.RETURN_RESULT(c)\"; END;",
++            "BEGIN custom#DBMS_SQL.RETURN_RESULT(c); END;",
++            "BEGIN \"dbms_sql\".\"RETURN_RESULT\"(c); END;"
++        )) {
++            List<String> calls = new ArrayList<>();
++            JsonNode response = implicitOracleQuery("executeQuery", sql, calls, false);
++            assertFalse(response.has("error"), response.toString());
++            assertEquals(List.of("execute"), calls, sql);
++        }
++    }
++
++    @Test
++    void implicitOracleResultIgnoresCommentsStringsAndDml() throws Exception {
++        for (String sql : List.of("BEGIN NULL; -- DBMS_SQL.RETURN_RESULT(c);\nEND;",
++                "BEGIN v := 'dbms_sql.return_result(c)'; END;", "UPDATE t SET n = 2")) {
++            List<String> calls = new ArrayList<>();
++            JsonNode response = implicitOracleQuery("executeQuery", sql, calls, false);
++            assertFalse(response.has("error"), response.toString());
++            assertEquals(List.of("execute"), calls);
++            assertEquals(1, response.path("result").path("affected_rows").asInt());
++        }
++    }
++
++    @Test
++    void implicitOracleResultPreservesCountWhenThereIsNoCursor() throws Exception {
++        List<String> calls = new ArrayList<>();
++        JsonNode response = implicitOracleQuery("executeQuery", "BEGIN IF FALSE THEN DBMS_SQL.RETURN_RESULT(c); END IF; END;", calls, false);
++        assertFalse(response.has("error"), response.toString());
++        assertEquals(List.of("execute", "getMoreResults"), calls);
++        assertEquals(1, response.path("result").path("affected_rows").asInt());
++    }
++
++    private JsonNode implicitOracleQuery(String method, String sql, List<String> calls, boolean hasCursor) throws Exception {
++        Statement statement = (Statement) Proxy.newProxyInstance(
++            getClass().getClassLoader(), new Class<?>[] { Statement.class },
++            (proxy, action, args) -> switch (action.getName()) {
++                case "execute" -> {
++                    calls.add("execute");
++                    yield false;
++                }
++                case "executeQuery" -> throw new SQLException("unexpected replay");
++                case "getUpdateCount" -> calls.contains("getMoreResults") ? -1 : 1;
++                case "getMoreResults" -> {
++                    calls.add("getMoreResults");
++                    yield hasCursor;
++                }
++                case "getResultSet" -> {
++                    calls.add("getResultSet");
++                    yield rowsResultSet(new String[] { "VALUE" }, new Object[][] { { "one" }, { "two" } });
++                }
++                default -> defaultValue(action.getReturnType());
++            }
++        );
++        Connection conn = (Connection) Proxy
+```
+
+---
+
+### Incident Patch 3: `e140ebaa` (2026-12-31)
+**Commit Message**: fix(query): reduce stack use and stabilize query regression tests
+
+**File**: `apps/desktop/src/components/editor/__tests__/EditorSettingsDialog.dataGridDefaults.component.spec.ts` (modified, +4/-0)
+```diff
+@@ -5,6 +5,10 @@ import { createI18n } from "vue-i18n";
+ import { expect, it, vi } from "vitest";
+ import EditorSettingsDialog from "../EditorSettingsDialog.vue";
+ 
++// 重置设置草稿无需加载连接和查询会话。
++vi.mock("@/stores/connectionStore", () => ({ useConnectionStore: () => ({ connections: [] }) }));
++vi.mock("@/stores/queryStore", () => ({ useQueryStore: () => ({ tabs: [] }) }));
++
+ vi.mock("@/lib/backend/api", async (load) => ({
+   ...(await load<typeof import("@/lib/backend/api")>()),
+   listPlugins: async () => [],
+```
+
+**File**: `apps/desktop/src/components/sidebar/__tests__/ConnectionTree.procedureExecution.spec.ts` (modified, +2/-0)
+```diff
+@@ -34,6 +34,8 @@ it.each(["openInSqlEditor", "executeProcedure"])("keeps the default database thr
+   const root = document.createElement("div");
+   document.body.append(root);
+   try {
++    // 弹窗按需加载，先完成模块导入，避免冷启动占用等待界面渲染的时间。
++    await import("@/components/objects/ProcedureExecutionDialog.vue");
+     app.mount(root);
+     const dialog = await vi.waitFor(() => {
+       const element = document.querySelector<HTMLElement>("[role=dialog]");
+```
+
+**File**: `apps/desktop/src/lib/__tests__/editor/codemirrorSqlParameters.spec.ts` (modified, +4/-3)
+```diff
+@@ -1,7 +1,7 @@
+ import { describe, expect, it } from "vitest";
+ import * as langSql from "@codemirror/lang-sql";
+ import { EditorState } from "@codemirror/state";
+-import { ensureSyntaxTree, syntaxTree } from "@codemirror/language";
++import { ensureSyntaxTree } from "@codemirror/language";
+ import { highlightTree, tagHighlighter, tags } from "@lezer/highlight";
+ import { createDbxCodeMirrorSqlDialect } from "@/lib/editor/codemirrorSqlDialect";
+ 
+@@ -56,8 +56,9 @@ describe("MyBatis parameter SQL highlighting", () => {
+     const state = EditorState.create({ doc: sql, extensions: [dialect.extension] });
+     ensureSyntaxTree(state, sql.length, 1000);
+     const changed = state.update({ changes: { from: sql.indexOf("{"), to: sql.indexOf("{") + 1, insert: " " } }).state;
+-    ensureSyntaxTree(changed, changed.doc.length, 1000);
+-    expect(syntaxTree(changed).resolveInner(changed.doc.toString().indexOf("AND"), 1).name).toBe("LineComment");
++    // 编辑时限内可能只生成部分语法树，使用补全解析后返回的树验证注释。
++    const tree = ensureSyntaxTree(changed, changed.doc.length, 1000);
++    expect(tree?.resolveInner(changed.doc.toString().indexOf("AND"), 1).name).toBe("LineComment");
+   });
+   it("handles many placeholders on one line without recursive nesting", () => {
+     const sql = `SELECT 1 WHERE ${Array.from({ length: 1000 }, (_, index) => `c${index} = #{p${index}}`).join(" AND ")}`;
+```
+
+**File**: `crates/dbx-core/src/ai/agent_tools.rs` (modified, +5/-4)
+```diff
+@@ -1150,7 +1150,7 @@ async fn execute_execute_query_with_result(
+     db_type: &DatabaseType,
+     sql_permissions: AgentSqlPermissions,
+ ) -> Result<(String, Option<QueryResult>), String> {
+-    execute_execute_query_with_result_inner(
++    Box::pin(execute_execute_query_with_result_inner(
+         tool_call,
+         state,
+         connection_id,
+@@ -1159,7 +1159,7 @@ async fn execute_execute_query_with_result(
+         db_type,
+         sql_permissions,
+         None,
+-    )
++    ))
+     .await
+ }
+ 
+@@ -1384,7 +1384,8 @@ async fn execute_query_tool_with_snapshot_limit_inner(
+     // Same database-tool lock as `execute_tool_scoped`: agent loops may share
+     // one physical connection, so only one database tool future runs at a time.
+     let _connection_guard = connection_tool_lock(connection_id).lock_owned().await;
+-    match execute_execute_query_with_result_inner(
++    // 由快照查询持有执行状态，避免工具路由和取消分支在小线程栈上重复保留大对象。
++    match Box::pin(execute_execute_query_with_result_inner(
+         tool_call,
+         state,
+         connection_id,
+@@ -1393,7 +1394,7 @@ async fn execute_query_tool_with_snapshot_limit_inner(
+         db_type,
+         sql_permissions,
+         snapshot_row_limit,
+-    )
++    ))
+     .await
      {
-         if host != "127.0.0.1" {
--            return connect(port).await;
-+            return connect(port).await.map(|value| (value, None));
-         }
-         let endpoint = self
-             .tunnels
-@@ -192,26 +221,25 @@ impl HttpTunnelManager {
-             .find(|tunnel| tunnel.local_port == port)
-             .and_then(|tunnel| tunnel.script_endpoint.clone());
-         let Some(endpoint) = endpoint else {
--            return connect(port).await;
-+            return connect(port).await.map(|value| (value, None));
+         Ok((content, result)) => (
+```
+
+**File**: `crates/dbx-core/src/query/mod.rs` (modified, +2/-2)
+```diff
+@@ -4592,7 +4592,7 @@ pub async fn execute_multi_core_with_options_for_client_and_progress_typed(
+     // reconnection for a cold pool happens outside the statement dispatcher and
+     // would otherwise be invisible while the loading indicator counts it.
+     let request_start = std::time::Instant::now();
+-    let result = execute_multi_core_with_options_for_client_and_progress_typed_inner(
++    let result = Box::pin(execute_multi_core_with_options_for_client_and_progress_typed_inner(
+         state,
+         connection_id,
+         database,
+@@ -4601,7 +4601,7 @@ pub async fn execute_multi_core_with_options_for_client_and_progress_typed(
+         cancel_token,
+         options,
+         progress,
+-    )
++    ))
+     .await;
+     if invalidate {
+         crate::object_cache::invalidate_connection_object_cache(&state.storage, connection_id).await;
+```
+
+**File**: `crates/dbx-mcp/src/server.rs` (modified, +2/-2)
+```diff
+@@ -3275,11 +3275,11 @@ impl DbxMcpServer {
+             max_rows: request.max_rows,
+             timeout_secs: request.timeout_secs,
          };
+-        self.execute_query_impl(request, true).await
++        Box::pin(self.execute_query_impl(request, true)).await
+     }
  
-         // A shared listener cannot tell which caller owns an accepted TCP stream.
-         // Use an attempt-local listener so failures cannot cross connection attempts.
--        let listener = TcpListener::bind(("127.0.0.1", 0))
-+        let (listener, attempt_port) = crate::bind_ipv4_tunnel_listener(Ipv4Addr::LOCALHOST, 0)
+     async fn execute_query(&self, Parameters(request): Parameters<ExecuteQueryRequest>) -> CallToolResult {
+-        self.execute_query_impl(request, false).await
++        Box::pin(self.execute_query_impl(request, false)).await
+     }
+ 
+     async fn initial_cursor_page(
+```
+
+**File**: `crates/dbx-mcp/tests/local.rs` (modified, +56/-53)
+```diff
+@@ -1712,88 +1712,91 @@ async fn execute_query_server_cursor_reports_cursor_unsupported_at_snapshot_cap_
+ 
+     let backend = Arc::new(LocalBackend::open(&db_path).await.expect("open local backend"));
+     // Snapshot row cap = 6 (smaller than table's 12 rows), cursor cap = 2, short TTL = 80ms for real expiry test.
+-    let cursors = dbx_mcp::QueryCursorStore::with_limits(
+-        std::time::Duration::from_millis(80),
+-        2,
+-        6,
+-        1024 * 1024,
+-        4 * 1024 * 1024,
+-    );
+-    let server = DbxMcpServer::with_runtime_options(backend, McpScope::default(), false).with_cursor_store(cursors);
+-    let (server_transport, client_transport) = tokio::io::duplex(64 * 1024);
+-    let server_task = tokio::spawn(async move { server.serve(server_transport).await });
+-    let client = ().serve(client_transport).await.expect("initialize client");
++    let start_server = async |idle_ttl| {
++        let cursors = dbx_mcp::QueryCursorStore::with_limits(idle_ttl, 2, 6, 1024 * 1024, 4 * 1024 * 1024);
++        let server =
++            DbxMcpServer::with_runtime_options(backend.clone(), McpScope::default(), false).with_cursor_store(cursors);
++        let (server_transport, client_transport) = tokio::io::duplex(64 * 1024);
++        let server_task = tokio::spawn(async move { server.serve(server_transport).await });
++        let client = ().serve(client_transport).await.expect("initialize client");
++        (client, server_task)
++    };
+ 
+-    let call = |args: Value| {
+-        let peer = client.peer().clone();
+-        async move {
+-            peer.call_tool(
++    type Client = rmcp::service::RunningService<rmcp::RoleClient, ()>;
++    let call = async |client: &Client, args: Value| {
++        client
++            .peer()
++            .call_tool(
+                 CallToolRequestParams::new("dbx_execute_query")
+                     .with_arguments(args.as_object().cloned().unwrap_or_else(Map::new)),
+             )
              .await
-             .map_err(|error| format!("Failed to bind HTTP tunnel connection listener: {error}"))?;
--        let attempt_port = listener
--            .local_addr()
--            .map_err(|error| format!("Failed to read HTTP tunnel connection listener address: {error}"))?
--            .port();
-         let (errors, mut first_error) = mpsc::channel(1);
--        let _listener =
--            AbortOnDropHandle::new(tokio::spawn(http_tunnel_forward_loop(listener, endpoint, Some(errors))));
-+        // 每个池独占监听端口。拨号失败、池释放或父隧道停止时，自动停止接受重连。
-+        let stop = endpoint.stopped.child_token();
-+        let guard = stop.clone().drop_guard();
-+        tokio::spawn(http_tunnel_forward_loop(listener, endpoint, Some(errors), stop));
- 
--        connect(attempt_port).await.map_err(|driver_error| match first_error.try_recv() {
-+        let value = connect(attempt_port).await.map_err(|driver_error| match first_error.try_recv() {
-             Ok(tunnel_error) => format!("{tunnel_error}\n{driver_error}"),
-             Err(_) => driver_error,
--        })
-+        })?;
-+        Ok((value, Some(guard)))
-     }
- 
-     pub async fn stop_tunnel(&self, connection_id: &str) {
-@@ -257,6 +285,7 @@ struct HttpTunnelEndpoint {
-     target_host: String,
-     target_port: u16,
-     client:
-```
-
-**File**: `deploy/dbx_tunnel.php` (modified, +162/-34)
-```diff
-@@ -124,6 +124,9 @@ function handle_write(): void
- {
-     $dir = existing_session_dir(request_session());
-     ensure_session_alive($dir);
-+    if (is_file($dir . DIRECTORY_SEPARATOR . 'write.eof')) {
-+        respond_error(410, 'Tunnel write side closed');
-+    }
-     $data = file_get_contents('php://input');
-     if ($data !== false && $data !== '') {
-         append_chunk($dir, 'in', $data);
-@@ -134,29 +137,58 @@ function handle_write(): void
- function handle_read(): void
- {
-     $dir = existing_session_dir(request_session());
-+    // 客户端收到最后一次写入确认后，借下一次读取通知工作进程关闭写端。
-+    if (request_param('dbx_write_eof') === '1' && function_exists('stream_socket_shutdown')) {
-+        if (!touch($dir . DIRECTORY_SEPARATOR . 'write.eof')) {
-+            throw new RuntimeException('Failed to signal tunnel write shutdown');
-+        }
-+        header('X-DBX-Tunnel-Write-EOF: 1');
-+    }
-     $waitMs = max(0, min(5000, (int) (request_param('dbx_wait_ms', '1000'))));
-     $deadline = microtime(true) + ($waitMs / 1000);
- 
-     do {
--        $data = drain_chunks($dir, 'out');
--        if ($data !== '') {
-+        $event = read_next_session_event($dir);
-+        if ($event['status'] === 200) {
-             header('Content-Type: application/octet-stream');
-             header('Cache-Control: no-store');
--            echo $data;
-+            echo $event['body'];
-             return;
-         }
--        if (is_file($dir . DIRECTORY_SEPARATOR . 'error.txt')) {
--            respond_error(502, trim((string) file_get_contents($dir . DIRECTORY_SEPARATOR . 'error.txt')));
+             .expect("call dbx_execute_query")
 -        }
--        if (is_file($dir . DIRECTORY_SEPARATOR . 'closed')) {
--            respond_error(410, 'Tunnel session closed');
-+        if ($event['status'] === 502 || $event['status'] === 410) {
-+            respond_error($event['status'], $event['body']);
-         }
-         usleep(20000);
-     } while (microtime(true) < $deadline);
- 
-     http_response_code(204);
- }
- 
-+function read_next_session_event(string $dir): array
-+{
-+    $data = drain_chunks($dir, 'out');
-+    if ($data !== '') {
-+        return ['status' => 200, 'body' => $data];
-+    }
-+    $isClosed = is_file($dir . DIRECTORY_SEPARATOR . 'closed');
-+    $hasError = is_file($dir . DIRECTORY_SEPARATOR . 'error.txt');
-+    if ($hasError || $isClosed) {
-+        // Re-drain after observing worker termination so final response bytes
-+        // appended right before mark_closed()/write_error() are never dropped.
-+        $data = drain_chunks($dir, 'out');
-+        if ($data !== '') {
-+            return ['status' => 200, 'body' => $data];
-+        }
-+        // Re-check error.txt after observing closed because run_worker() writes
-+        // error.txt before mark_closed().
-+        if ($hasError || is_file($dir . DIRECTORY_SEPARATOR . 'error.txt')) {
-+            return ['status' => 502, 'body' => trim((string) file_get_contents($dir . DIRECTORY_SEPARATOR . 'error.txt'))];
-+        }
-+        return ['status' => 410, 'body' => 'Tunnel session closed'];
-+    }
-+    return ['status' => 204, 'body' => ''];
-+}
+     };
++    let open_cursor = async |client: &Client| {
++        let page =
++            call(client, json!({ "connection_name": "capped-db", "sql": "SELECT n FROM nums", "max_rows": 2 })).await;
++        assert_ne!(page.is_error, Some(true), "{:?}", page.content);
++        page.structured_content.unwrap()["next_cursor"].as_str().unwrap().to_string()
++    };
 +
- function handle_close(): void
- {
-     $dir = existing_session_dir(request_session());
-@@ -204,6 +236,7 @@ function run_worker(string $dir, string $host, int $port, int $connectTimeout, b
-     $expiresAt = time() + $DBX_TUNNEL_MAX_SESSION_SECONDS;
-     $lastActivity = time();
-     $idlePolls = 0;
-+    $writeClosed = false;
++    // 创建游标时先清理过期项再按容量淘汰，分页和淘汰不应受过期测试的短时限影响。
++    let (client, server_task) = start_server(dbx_mcp::cursor::CURSOR_IDLE_TTL).await;
  
-     try {
-         while (time() < $expiresAt) {
-@@ -212,11 +245,21 @@ function run_worker(string $dir, string $host, int $port, int $connectTimeout, b
-             }
+     // 1. Snapshot row cap hit (6 of 12 rows buffered): Page 1 yields cursor, Page 2 exhausts buffer and reports cursor_unsupported=true.
+-    let p1 = call(json!({
+-        "connection_name": "capped-db",
+-        "sql": "SELECT n FROM nums ORDER BY n",
+-        "max_rows": 4
+-    }))
++    let p1 = call(
++        &client,
++        json!({
++            "connection_name": "capped-db",
++            "sql": "SELECT n FROM nums ORDER BY n",
++            "max_rows": 4
++        }),
++    )
+     .await;
++    assert_ne!(p1.is_error, Some(true), "{:?}", p1.content);
+     let s1 = p1.structured_content.as_ref().unwrap();
+     assert_eq!(s1["rows_scanned"], json!(6));
+     assert_eq!(s1["has_more"], json!(true));
+     assert!(s1.get("cursor_unsupported").is_none());
+     let c1 = s1["next_cursor"].as_str().unwrap().to_string();
  
-             $activity = false;
--            $inbound = drain_chunks($dir, 'in');
--            if ($inbound !== '') {
--                write_all($socket, $inbound);
--                $lastActivity = time();
--                $activity = true;
-+            if (!$writeClosed) {
-+                // 先检查标记再取队列，避免最后一批数据在取队列和发送 FIN 之间入队。
-+                $finishWriting = is_file($dir . DIRECTORY_SEPARATOR . 'write.eof');
-+                $inbound = drain_chunks($dir, 'in');
-+                if ($inbound !== '') {
-+                    write_all($socket, $inbound);
-+                    $lastActivity = time();
-+                    $activity = true;
-+                }
-+                if ($finishWriting) {
-+                    if (!stream_socket_shutdown($socket, STREAM_SHUT_WR)) {
-+                        throw new RuntimeException('Failed to shut down target database write side');
-+                    }
-+                    $writeClosed = true;
-+                }
-             }
+-    let p2 = call(json!({
+-        "connection_name": "capped-db",
+-        "cursor": c1,
+-        "max_rows": 4
+-    }))
++    let p2 = call(
++        &client,
++        json!({
++            "connection_name": "capped-db",
++            "cursor": c1,
++            "max_rows": 4
++        }),
++    )
+     .await;
++    assert_ne!(p2.is_error, Some(true), "{:?}", p2.content);
+     let s2 = p2.structured_content.as_ref().unwrap();
+     assert_eq!(s2["result"]["rows"], json!([[5], [6]]));
+     assert_eq!(s2["has_more"], json!(true));
+     assert_eq!(s2["cursor_unsupported"], json!(true));
+     assert!(s2.get("next_cursor").is_none());
  
-             $read = [$socket];
-@@ -251,13 +294,36 @@ function run_worker(string $dir, string $host, int $port, int $connectTimeout, b
-             }
-         }
-     } catch (Throwable $e) {
-+        try {
-+            drain_socket_to_out($socket, $dir);
-+        } catch (Throwable $ignored) {
-+            // Preserve the original socket error if final draining fails.
-+        }
-         write_error($dir, $e->getMessage());
-     }
- 
-     fclose($so
-```
-
-**File**: `deploy/tests/http_tunnel_worker_test.php` (modified, +56/-0)
-```diff
-@@ -15,6 +15,17 @@
- assert_same(0, next_worker_idle_poll_count(120, true), 'activity resets the idle counter');
- assert_same(10000, worker_poll_timeout_us(next_worker_idle_poll_count(120, true)), 'activity resets polling to 10ms');
- assert_same(120, next_worker_idle_poll_count(120, false), 'the idle counter remains capped');
-+assert_same(
-+    true,
-+    str_ends_with(worker_spawn_command('/usr/bin/php', '/srv/dbx_tunnel.php', '/tmp/s1', '127.0.0.1', 1433, 10, 'Linux'), ' > /dev/null 2>&1 &'),
-+    'Unix worker spawn backgrounds with /dev/null'
-+);
-+assert_same(
-+    true,
-+    str_starts_with(worker_spawn_command('C:\\php\\php.exe', 'C:\\srv\\dbx_tunnel.php', 'C:\\tmp\\s1', '127.0.0.1', 1433, 10, 'Windows'), 'start "" /B ')
-+        && str_ends_with(worker_spawn_command('C:\\php\\php.exe', 'C:\\srv\\dbx_tunnel.php', 'C:\\tmp\\s1', '127.0.0.1', 1433, 10, 'Windows'), ' > NUL 2>&1'),
-+    'Windows worker spawn uses start /B and NUL'
-+);
- 
- $baseDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'dbx-tunnel-test-' . bin2hex(random_bytes(6));
- $sessionDir = $baseDir . DIRECTORY_SEPARATOR . 'session123';
-@@ -30,6 +41,20 @@
-     touch($sessionDir . DIRECTORY_SEPARATOR . 'in.queue');
-     touch($sessionDir . DIRECTORY_SEPARATOR . 'out.queue');
- 
-+    // Verify queued output is drained before 410/502 termination status is reported.
-+    $drainDir = $baseDir . DIRECTORY_SEPARATOR . 'drain-before-close';
-+    if (!mkdir($drainDir, 0700, true) && !is_dir($drainDir)) {
-+        throw new RuntimeException('Failed to create drain test directory');
-+    }
-+    touch($drainDir . DIRECTORY_SEPARATOR . 'out.queue');
-+    append_chunk($drainDir, 'out', 'FINAL_TDS_ERROR');
-+    write_error($drainDir, 'Failed to write target database socket');
-+    mark_closed($drainDir);
-+    assert_same(['status' => 200, 'body' => 'FINAL_TDS_ERROR'], read_next_session_event($drainDir), 'final queued bytes are delivered before error/closed');
-+    assert_same(['status' => 502, 'body' => 'Failed to write target database socket'], read_next_session_event($drainDir), 'worker error is surfaced once queue is empty');
-+    unlink($drainDir . DIRECTORY_SEPARATOR . 'error.txt');
-+    assert_same(['status' => 410, 'body' => 'Tunnel session closed'], read_next_session_event($drainDir), 'closed session returns 410 once queue is empty');
-+
-     $server = stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr);
-     if ($server === false) {
-         throw new RuntimeException('Failed to start echo target: ' . $errstr);
-@@ -182,6 +207,37 @@ function assert_http_open_waits_for_target(string $baseDir, $target, int $target
-             fclose($peer);
-             file_get_contents($script . 'dbx_action=close&dbx_session=ready123', false, $context);
-             wait_for_path($stateDir . '/ready123/closed', 2);
-+
-+            $body = file_get_contents($script . $open . $targetPort . '&dbx_session=halfclose123', false, $context);
-+            assert_same('{"ok":true}', $body, 'half-close session opens');
-+            $peer = stream_socket_accept($target, 1);
-+            assert_same(true, is_resource($peer), 'half-close worker connects to the target');
-+            stream_set_timeout($peer, 2);
-+            $write = stream_context_create(['http' => [
-+                'method' => 'POST',
-+                'header' => "X-DBX-Tunnel-Token: $token\r\nContent-Type: application/octet-stream\r\n",
-+                'content' => 'TDS-PRELOGIN',
-+                'timeout' => 4,
-+            ]]);
-+            $body = file_get_contents($script . 'dbx_action=write&dbx_session=halfclose123', false, $write);
-+            assert_same('{"ok":true}', $body, 'last write is queued');
-+            $read = $script . 'dbx_action=read&dbx_session=halfclose123';
-+            file_get_contents($read . '&dbx_wait_ms=0&dbx_write_eof=1', false, $context);
-+            assert_same(true, str_contains($http_response_header[0] ?? '', ' 204 '), 'empty poll keeps the read side open');
-+            assert_same(true, in_array('X-DBX-Tunnel-Write-EOF: 1', $http_response_header, true), 'worker supports write EOF');
-+            assert_same('TDS-PRELOGIN', stream_get_contents($peer), 'target receives the entire request before FIN');
-+            assert_same(true, feof($peer), 'target receives FIN without a full close');
-+            write_all($peer, 'TDS-');
-+            assert_same('TDS-', file_get_contents($read, false, $context), 'target can reply after FIN');
-+            file_get_contents($read . '&dbx_wait_ms=50', false, $context);
-+            assert_same(true, str_contains($http_response_header[0] ?? '', ' 204 '), 'reply can pause between chunks');
-+            write_all($peer, 'ACK');
-+            fclose($peer);
-+            wait_for_path($stateDir . '/halfclose123/closed', 2);
-+            assert_same('ACK', file_get_contents($read, false, $context), 'final bytes precede target EOF');
-+            file_get_contents($read, false, $context);
-+            assert_same(true, str_contains($http_re
+     // 2. Cursor-count cap (max=2) evicts oldest cleanly on live SQLite.
+-    let cur_a = call(json!({ "connection_name": "capped-db", "sql": "SELECT n FROM nums", "max_rows": 2 }))
+-        .await
+-        .structured_content
+-        .unwrap()["next_cursor"]
+-        .as_str()
+-        .unwrap()
+-        .to_string();
+-    let _cur_b = call(json!({ "connection_name": "capped-db", "sql": "SELECT n FROM nums", "max_rows": 2 }))
+-        .await
+-        .structured_content
+-        .unwrap()["next_cursor"]
+-        .as_str()
+-        .unwrap()
+-        .to_string();
+-    let cur_c = call(json!({ "connection_name": "capped-db", "sql": "SELECT n FROM nums", "max_rows": 2 }))
+-        .await
+-        .structured_content
+-        .unwrap()["next_cursor"]
+-        .as_str()
+-        .unwrap()
+-        .to_string();
+-    let evicted = call(json!({ "connection_name": "capped-db", "cursor": cur_a })).await;
++    let cur_a = open_cursor(&client).await;
++    let cur_b = open_cursor(&client).await;
++   
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #18196** (2026-12-29): fix(dameng): 修复未收集统计信息时浏览对象页表行数为空的问题 (@zipg)
-- **PR #18189** (2026-12-29): fix(editor): preview column DDL for SQL column references (@ThugKd)
-- **PR #18187** (2026-12-29): fix(query): 修复 ByteHouse 通过 MySQL 连接时 SELECT * 表头注释错位 (@zipg)
-- **PR #18186** (2026-12-29): feat(data-grid): optionally load full text for table pages (@ThugKd)
-- **PR #18185** (2026-12-29): feat(table-structure): arrange MySQL table properties horizontally (@ThugKd)
-- **PR #18170** (2026-12-29): fix(kingbase): 在 MySQL 兼容模式下支持整数主键自增 (@HandSonic)
+- **PR #18471** (2026-12-31): feat(goldendb): support cluster URLs and custom official JDBC drivers (@xddcode)
+- **PR #18418** (2026-12-31): fix(jdbc): 避免分页失败时重复关闭语句和回滚事务 (@HandSonic)
+- **PR #18369** (2026-12-30): fix(vastbase): 保留 UPDATE FROM 的受影响行数并提示未知计数 (@HandSonic)
+- **PR #18368** (2026-12-31): fix(postgres): avoid injecting tuple locators into foreign table queries (@CN-Scars)
+- **PR #18367** (2026-12-31): fix(ddl): normalize and align multiline CREATE TABLE columns sharing paren lines (@DeanCen)
+- **PR #18360** (2026-12-31): fix(query): keep keyless Oracle results editable across batched SELECTs (@CN-Scars)
 
 ---
 
@@ -3624,31 +2689,39 @@ words through (baring ORDER/COMMENT is a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sundb): stop quoting simple identifiers in structure editor DDL
+## X. jdbc): recognize dualsecurity Hive2 connections
 
 **RULE**:
-When implementing operations in `crates/dbx-sql-dialect/src/sql_dialect.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f5ef8ed`: sundb): stop quoting simple identifiers in structure editor DDL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ce638481`: jdbc): recognize dualsecurity Hive2 connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/dbx-sql-dialect/src/sql_dialect.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    is_simple_lower_identifier, is_sundb_reserved_identifier, is_tdengine_jdbc, parse_sqlserver_linked_schema_ref,
+    private static final String WRAPPED_HIVE2_PREFIX = "jdbc:dualsecurity:hive2:";
+        new JdbcDriverQuirkRule(WRAPPED_HIVE2_PREFIX, HIVE_QUIRKS),
+    private static boolean isHive2Url(String url) {
+        return urlMatchesPrefix(url, "jdbc:hive2:") || urlMatchesPrefix(url, WRAPPED_HIVE2_PREFIX);
+    }
+
+        if (isHive2Url(url)) {
+        if (isHive2Url(url)) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    is_simple_lower_identifier, is_tdengine_jdbc, parse_sqlserver_linked_schema_ref,
+        if (urlMatchesPrefix(url, "jdbc:hive2:")) {
+        if (url != null && urlMatchesPrefix(url, "jdbc:hive2:")) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f5ef8ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ce638481` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

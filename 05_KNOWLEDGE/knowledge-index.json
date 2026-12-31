@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T04:31:55.001Z",
-  "total_verified_learnings": 9455,
+  "last_updated": "2026-12-31T04:44:46.170Z",
+  "total_verified_learnings": 9456,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43166,
+  "total_items": 43178,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216168,8 +216168,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "6cf620d4",
-      "content_hash": "6766e2fce30d2f8a87b1069dfc34b752e047b4562a732514c0cc2dac27f5603a",
+      "source_version": "a4709fd3",
+      "content_hash": "eb9a24997deeaf17b1b8348bb9ebce8e2a68d23bd2a632630a8c812c3343952d",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -216397,6 +216397,11 @@
           "number": 16456,
           "title": "stop quoting simple identifiers in structure editor DDL",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16730,
+          "title": "recognize dualsecurity Hive2 connections",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216404,7 +216409,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T17:17:32.576Z",
+      "verified_at": "2026-12-31T04:44:29.212Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216446,10 +216451,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "6cf620d4",
-      "content_hash": "a51c6e46f59d8c89cb13fd1b2b5ef0075d99871517c9fba9d74e0a822a664f10",
+      "source_version": "a4709fd3",
+      "content_hash": "de3365ef4ac4a94d89c488c8c462f74e9484088aa5b410af0e6c5b3e083441ad",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T17:17:34.102Z"
+      "persisted_at": "2026-12-31T04:44:30.423Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -216458,10 +216463,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "6cf620d4",
-      "content_hash": "5fea9429fc563bd69ef9db140c533060982f9e995b9e1cd23412a35d8491f994",
+      "source_version": "a4709fd3",
+      "content_hash": "b8e0cbc21257a5d4a51d538d7574bd060965040754bd6cefd702cd5ba65456f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T17:17:34.645Z"
+      "persisted_at": "2026-12-31T04:44:30.924Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -223111,8 +223116,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "b513277f",
-      "content_hash": "4c9d086ca155b38934cee11c9672e74a05bd2129242a1f5b1c683ac2934ba9c2",
+      "source_version": "274b728a",
+      "content_hash": "76f93594f35ea2aa352955a560fa48eb21447b516975a52f741c9db4ad92803e",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223330,6 +223335,11 @@
           "number": 16494,
           "title": "Verify default-on workflow discovery and verified evidence reuse without setup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16731,
+          "title": "Use one required file path and reject conflicting local tool arguments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223337,7 +223347,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T02:34:02.111Z",
+      "verified_at": "2026-12-31T04:44:31.654Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223391,10 +223401,10 @@
       "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
       "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "b513277f",
-      "content_hash": "c1c27c213103157447a34fa45a028df1fb24c4081759adfbde25948250f51751",
+      "source_version": "274b728a",
+      "content_hash": "843ce6b89ed15de6d2400e27b405b74d9b9753a6a69dad31087ab78ce76e9c9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T02:34:04.562Z"
+      "persisted_at": "2026-12-31T04:44:33.413Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -257687,10 +257697,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "428d6620",
-      "content_hash": "fde2a45eec597508d439fdd973492a59e9cd8b90ce80dd3c7457f254641f579c",
+      "source_version": "274b728a",
+      "content_hash": "fd61acab9d14a548af904140afda94e40283f13c67227489aadf35919e31a7f3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T01:13:47.903Z"
+      "persisted_at": "2026-12-31T04:44:33.013Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -265017,9 +265027,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b05eaa71f989088fa121151ce606e5640343ba84b9bbaef8f55dc29ae686a50",
+      "content_hash": "19a2a8350c2b84721dd6641c016094d523ac718ceca7d5a0b85c5fbdffbeda97",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T17:17:45.887Z"
+      "persisted_at": "2026-12-31T04:44:45.767Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -265029,9 +265039,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "143716bbfbd7aadf651943913b9f82419112b0e4e57a3d7ff0e6741e5899dd3f",
+      "content_hash": "d24e596fe32e31ea201e0e62547e68ce4e583a1efd83164e5216498d87df60cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T17:17:46.359Z"
+      "persisted_at": "2026-12-31T04:44:46.170Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -289594,7 +289604,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
       "source_version": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
-      "content_hash": "b014b94a2a5fe71e658b3e93f161c2a384b4ca51fb34e4e8d3460ea0329c6ea0",
+      "content_hash": "bad877b3242c4604784d22be8703b7b7c0e797d4fb32ca152ecca764110c3183",
       "dossier_path": "07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md",
       "promoted_rules": [],
@@ -289603,7 +289613,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T00:12:49.760Z",
+      "verified_at": "2026-12-31T04:44:13.923Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289620,9 +289630,9 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic Core Invariants",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
       "source_version": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
-      "content_hash": "3c8cbfbff3cfff575c4090d8f3978e78b1b39a33c89d3823a44932d91e5d73e4",
+      "content_hash": "420c105b3fadd42ee7f4b8684b70a4148a8a1bf35298bb5f911a92719ebd6db3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T00:12:50.935Z"
+      "persisted_at": "2026-12-31T04:44:14.892Z"
     },
     "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants",
@@ -289644,9 +289654,9 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings Core Invariants",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings",
       "source_version": "HEAD",
-      "content_hash": "02521d6064bc0a0cf40aed193e87c909ed012a657f62c4d06f7141be3d8d5113",
+      "content_hash": "e9e10892dc7e3a1dcdcfc15e54687596f7118ab9e3d44740f3697927976a69c9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T00:13:15.380Z"
+      "persisted_at": "2026-12-31T04:44:43.599Z"
     },
     "candidate_directive-cmd-add-grpc-max-conn-age-grace": {
       "item_id": "candidate_directive-cmd-add-grpc-max-conn-age-grace",
@@ -609291,6 +609301,177 @@
       "content_hash": "30b9bb54c35212ed7f51d196d31e1395a87407fe1eec5fa77857e57f8f9ee8ab",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T04:31:50.726Z"
+    },
+    "learn-github-ejbills-dockdoor": {
+      "learning_id": "learn-github-ejbills-dockdoor",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ejbills/DockDoor",
+      "repository": "ejbills/DockDoor",
+      "slug": "ejbills-dockdoor",
+      "platform": "github",
+      "source_url": "https://github.com/ejbills/DockDoor",
+      "source_version": "cd8274c3",
+      "content_hash": "b6536c1e8fb8a29575a5389a195f1b16dbf18b65783fcac5fbb3f4c989acef6f",
+      "dossier_path": "07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16729,
+          "title": "retry the Dock hover subscription after it fails",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-31T04:44:16.345Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16729": {
+      "learning_id": "rule-16729",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16729,
+      "title": "retry the Dock hover subscription after it fails",
+      "source_url": "https://github.com/ejbills/DockDoor",
+      "source_version": "cd8274c3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T04:44:16.345Z"
+    },
+    "candidate_directive-retry-the-dock-hover-subscription-after-it-fails": {
+      "item_id": "candidate_directive-retry-the-dock-hover-subscription-after-it-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XZ2Y-retry-the-dock-hover-subscription-after-it-fails.md",
+      "title": "retry the Dock hover subscription after it fails",
+      "repository": "ejbills-dockdoor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "144ccfd8cb175fe3e93efa82a0c43348606f996a448cf98d5663ee96a2a23e6d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T04:44:41.819Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ejbills-dockdoor-technical-construction-intelligence-ejbills-dockdoor-core-invar.md",
+      "title": "Technical Construction Intelligence: ejbills/DockDoor Core Invariants",
+      "repository": "ejbills/DockDoor",
+      "source_version": "cd8274c3",
+      "content_hash": "2a6cb7387da375e2131e6e4b61edf2edb53ac264d1ec5fab83d8fe0966901d03",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T04:44:17.637Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ejbills-dockdoor": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ejbills-dockdoor",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/ejbills-dockdoor-verification-protocol-empirical-defect-shield-for-ejbills-dockd.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ejbills/DockDoor",
+      "repository": "ejbills/DockDoor",
+      "source_version": "cd8274c3",
+      "content_hash": "b0c31dae548c9f632521e9ddeefe6e2e42cb8ce8fe0b9d13ca3d9e1aa36c939c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T04:44:18.044Z"
+    },
+    "rule-16730": {
+      "learning_id": "rule-16730",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16730,
+      "title": "recognize dualsecurity Hive2 connections",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "a4709fd3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T04:44:29.212Z"
+    },
+    "candidate_directive-recognize-dualsecurity-hive2-connections": {
+      "item_id": "candidate_directive-recognize-dualsecurity-hive2-connections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XPZG-recognize-dualsecurity-hive2-connections.md",
+      "title": "recognize dualsecurity Hive2 connections",
+      "repository": "t8y2/dbx",
+      "source_version": "a4709fd3",
+      "content_hash": "91124901719d319274961984cbb534eed1bf382b1cdc1b3ae37f93d20ec19f47",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T04:44:30.029Z"
+    },
+    "rule-16731": {
+      "learning_id": "rule-16731",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16731,
+      "title": "Use one required file path and reject conflicting local tool arguments",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "274b728a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T04:44:31.654Z"
+    },
+    "candidate_directive-use-one-required-file-path-and-reject-conflicting-local-tool-arguments": {
+      "item_id": "candidate_directive-use-one-required-file-path-and-reject-conflicting-local-tool-arguments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XS0F-use-one-required-file-path-and-reject-conflicting-local-tool-arguments.md",
+      "title": "Use one required file path and reject conflicting local tool arguments",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "274b728a",
+      "content_hash": "278a76f8241917c437c520a158117382cb01957e765fc5b1b83e6fe4e9101839",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T04:44:32.657Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ejbills-dockdoor-learnings-technical-construction-intelligence-ejbills-dockdoor-.md",
+      "title": "Technical Construction Intelligence: ejbills-dockdoor-learnings Core Invariants",
+      "repository": "ejbills-dockdoor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43673c64a55728ee6e706b13e255078a93d701064cf4606680b5887e3553923b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T04:44:42.236Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ejbills-dockdoor-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ejbills-dockdoor-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/ejbills-dockdoor-learnings-verification-protocol-empirical-defect-shield-for-ejb.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ejbills-dockdoor-learnings",
+      "repository": "ejbills-dockdoor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8e9d2ddd639ef6ea8289322871652b79853f9a44db30682ea318311910563de0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T04:44:42.654Z"
+    },
+    "candidate_directive-jdbc-recognize-dualsecurity-hive2-connections": {
+      "item_id": "candidate_directive-jdbc-recognize-dualsecurity-hive2-connections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y1RP-jdbc-recognize-dualsecurity-hive2-connections.md",
+      "title": "jdbc): recognize dualsecurity Hive2 connections",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5700a83afefda16dec6a2f8839ab4ef939ed39b00c071d3603426715a5c71648",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T04:44:45.301Z"
     }
   },
   "ai-builder-brain": {

@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T04:31:42.386Z",
-  "total_cycles_completed": 21582,
-  "total_learnings_persisted": 21582,
-  "total_rules_promoted": 18090,
+  "last_updated": "2026-12-31T04:44:32.207Z",
+  "total_cycles_completed": 21586,
+  "total_learnings_persisted": 21586,
+  "total_rules_promoted": 18093,
   "history": [
-    {
-      "timestamp": "2026-12-30T10:05:19.813Z",
-      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T10:05:24.022Z",
-      "repository": "anshpay/simbox",
-      "learningId": "learn-github-anshpay-simbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T10:27:03.788Z",
-      "repository": "Comfy-Org/Fibo-2.0",
-      "learningId": "learn-huggingface-comfy-org-fibo-2-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T10:27:06.273Z",
-      "repository": "sheprd-labs/sheprd",
-      "learningId": "learn-github-sheprd-labs-sheprd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T10:27:11.068Z",
       "repository": "pierridotite/mobile-agent-testers",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-31T04:31:42.386Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T04:44:14.501Z",
+      "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+      "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T04:44:16.843Z",
+      "repository": "ejbills/DockDoor",
+      "learningId": "learn-github-ejbills-dockdoor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T04:44:29.644Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T04:44:32.207Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

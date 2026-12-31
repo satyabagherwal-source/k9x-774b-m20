@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T04:31:55.412Z",
+  "last_updated": "2026-12-31T04:44:46.559Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T01:53:26.390Z",
@@ -893,7 +893,7 @@
       "staged_for_review": 1
     },
     "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md": {
-      "processed_at": "2026-12-23T00:13:14.662Z",
+      "processed_at": "2026-12-31T04:44:43.090Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1213,7 +1213,7 @@
       "staged_for_review": 1
     },
     "t8y2-dbx-learnings.md": {
-      "processed_at": "2026-12-29T17:17:43.957Z",
+      "processed_at": "2026-12-31T04:44:44.066Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5531,9 +5531,14 @@
       "processed_at": "2026-12-31T04:16:37.133Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "ejbills-dockdoor-learnings.md": {
+      "processed_at": "2026-12-31T04:44:36.623Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14988,
+  "total_dossiers_evaluated": 14991,
   "total_canonical_promoted": 1300,
-  "total_staged_for_review": 11117
+  "total_staged_for_review": 11120
 }

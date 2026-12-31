@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "b513277f",
+    "sourceVersion": "274b728a",
     "license": "MIT",
-    "contentHash": "4c9d086ca155b38934cee11c9672e74a05bd2129242a1f5b1c683ac2934ba9c2",
-    "lastHarvestedAt": "2026-12-31T02:34:02.725Z",
+    "contentHash": "76f93594f35ea2aa352955a560fa48eb21447b516975a52f741c9db4ad92803e",
+    "lastHarvestedAt": "2026-12-31T04:44:32.201Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "6cf620d4",
+    "sourceVersion": "a4709fd3",
     "license": "Apache-2.0",
-    "contentHash": "6766e2fce30d2f8a87b1069dfc34b752e047b4562a732514c0cc2dac27f5603a",
-    "lastHarvestedAt": "2026-12-29T17:17:33.128Z",
+    "contentHash": "eb9a24997deeaf17b1b8348bb9ebce8e2a68d23bd2a632630a8c812c3343952d",
+    "lastHarvestedAt": "2026-12-31T04:44:29.638Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -12115,8 +12115,8 @@
     "sourceUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
     "sourceVersion": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
     "license": "Open-Source",
-    "contentHash": "b014b94a2a5fe71e658b3e93f161c2a384b4ca51fb34e4e8d3460ea0329c6ea0",
-    "lastHarvestedAt": "2026-12-23T00:12:50.304Z",
+    "contentHash": "bad877b3242c4604784d22be8703b7b7c0e797d4fb32ca152ecca764110c3183",
+    "lastHarvestedAt": "2026-12-31T04:44:14.420Z",
     "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic"
   },
   "hf-prunaai-p-h3-image": {
@@ -15818,5 +15818,15 @@
     "contentHash": "59b9f470cbe53f54bfda286e4f8c4506507259b010846ea07d664b0288e6dc25",
     "lastHarvestedAt": "2026-12-31T04:15:46.731Z",
     "learningId": "learn-huggingface-vllm-sr-mobius-1-flash"
+  },
+  "ejbills-dockdoor": {
+    "repository": "ejbills/DockDoor",
+    "platform": "github",
+    "sourceUrl": "https://github.com/ejbills/DockDoor",
+    "sourceVersion": "cd8274c3",
+    "license": "NOASSERTION",
+    "contentHash": "b6536c1e8fb8a29575a5389a195f1b16dbf18b65783fcac5fbb3f4c989acef6f",
+    "lastHarvestedAt": "2026-12-31T04:44:16.837Z",
+    "learningId": "learn-github-ejbills-dockdoor"
   }
 }

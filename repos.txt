@@ -6338,3 +6338,7 @@ https://github.com/wiltodelta/remove-ai-watermarks
 # --- Automatically Discovered by AI Scout Engine [2026-12-31T04:15:39.988Z] ---
 # [HUGGINGFACE-AI-MODELS] vllm-sr/mobius-1-flash (3278 score) - Verified Hugging Face Model: vllm-sr/mobius-1-flash (245 likes, 828 downloads)
 https://huggingface.co/vllm-sr/mobius-1-flash
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-31T04:44:05.127Z] ---
+# [MOBILE-CROSS-PLATFORM] ejbills/DockDoor (3855 score) - Window peeking, alt-tab and other enhancements for macOS
+https://github.com/ejbills/DockDoor

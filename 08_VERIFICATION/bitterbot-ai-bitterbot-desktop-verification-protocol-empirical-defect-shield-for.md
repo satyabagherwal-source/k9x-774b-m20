@@ -4,22 +4,22 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "b513277f",
+  "source_version": "274b728a",
   "license": "MIT",
-  "timestamp": "2026-12-31T02:34:03.501Z",
+  "timestamp": "2026-12-31T04:44:32.656Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `b513277f`).  
-> **License**: MIT | **Timestamp**: `2026-12-31T02:34:03.501Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `274b728a`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T04:44:32.656Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `b513277f`)
+- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `274b728a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T02:34:01.239Z  
+> **Harvest Timestamp**: 2026-12-31T04:44:30.291Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1581,601 +1581,268 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5eb91d1b` (2026-12-31)
-**Commit Message**: Reach Windows Ollama and LM Studio from WSL on guided local model connections
+### Incident Patch 1: `de4dbfaa` (2026-12-31)
+**Commit Message**: Use one required file path and reject conflicting local tool arguments
 
-**File**: `docs/gateway/local-models.md` (modified, +22/-2)
+**File**: `src/agents/agent-tools.hot-set.test.ts` (modified, +24/-0)
 ```diff
-@@ -44,6 +44,26 @@ on the computer that runs the gateway.
-    in setup was measured before any service handoff. In restricted mode, use
-    **Test chat** in **Models & Keys** to check the saved model from the running gateway.
- 
-+## Run the gateway in WSL and the model on Windows
-+
-+Install the model once in Ollama or LM Studio on Windows. Keep the server
-+on its default loopback address and run `bitterbot onboard` inside WSL.
-+Choose **Run a local model**. Models reached through Windows have a **Windows**
-+label. You can use one app in Linux and the other in Windows.
-+
-+Bitterbot checks each Linux port first. If the connection is refused, it
-+uses Windows' built-in `curl.exe` through WSL interoperability to check
-+the same port on Windows. Leave Windows interoperability and the Windows
-+drive mount enabled. You can keep the firewall and WSL networking defaults.
-+No forwarding service, host IP or second model download is needed.
-+
-+Existing guided connections work after upgrading and restarting the gateway.
-+Bitterbot verifies the saved model before sending chat and keeps the same
-+connection through loading and generation. A Linux server that responds,
-+even with a key error, takes precedence. If the wrong model appears, check
-+for a Linux server or older forwarding helper on that port. For a server
-+with authentication or a custom address, use manual setup.
-+
- ## Start again after a Windows reboot
- 
- Select **Keep Bitterbot running in the background** during setup, or run
-@@ -186,8 +206,8 @@ The context value is an operator budget for compatible servers.
- ```
- 
- Keyless connections accept loopback or private IPv4 addresses, with no
--credentials, custom headers, query strings or redirects. In Docker, WSL or
--a VM, loopback may be a different machine. Use a reachable private address
-+credentials, custom headers, query strings or redirects. With manual endpoints
-+in Docker, WSL or a VM, loopback may be a different machine. Use a reachable private address
- or an authenticated proxy. Keep unauthenticated inference ports off public
- networks.
- 
-```
-
-**File**: `docs/platforms/windows.md` (modified, +8/-0)
-```diff
-@@ -20,6 +20,14 @@ WSL2 registers a Windows logon task that starts a crash supervisor in the
- distro, with `bitterbot gateway status` and `bitterbot doctor` reporting on it.
- See [running in the background](/gateway/background-process#wsl2-without-systemd).
- 
-+## Use a local Windows model
-+
-+Start Ollama or the LM Studio server on Windows and keep its default port.
-+In WSL, run `bitterbot onboard` and choose **Run a local model**. The gateway
-+checks Linux first, then Windows if that port is closed. See
-+[local models in WSL](/gateway/local-models#run-the-gateway-in-wsl-and-the-model-on-windows)
-+for setup and troubleshooting.
-+
- ## Install with install.ps1 (WSL2)
- 
- Open **PowerShell** (not Ubuntu/WSL) and run this (no administrator needed):
-```
-
-**File**: `src/agents/local-inventory-startup.test.ts` (modified, +6/-8)
-```diff
-@@ -1,6 +1,8 @@
- import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
- import { listLocalModels } from "./local-inventory.js";
- 
-+vi.mock("../infra/wsl.js", () => ({ isWSLSync: () => false }));
-+
- const refused = new TypeError("fetch failed", { cause: { code: "ECONNREFUSED" } });
- 
- describe("sign-in model server readiness", () => {
-@@ -20,7 +22,7 @@ describe("sign-in model server readiness", () => {
-         .spyOn(globalThis, "fetch")
-         .mockRejectedValueOnce(refused)
-         .mockResolvedValueOnce(Response.json({ models: [] }));
--      expect(await listLocalModels(runtime, undefined, "dispatch")).toMatchObject({
-+      expect(await listLocalModels(runtime, { starting: true })).toMatchObject({
-         problem: "No eligible local models found.",
-       });
-       expect(fetch).toHaveBeenCalledTimes(2);
-@@ -36,20 +38,16 @@ describe("sign-in model server readiness", () => {
-       .mockResolvedValueOnce(new Response(null, { status: 401 }))
-       .mockRejectedValueOnce(refused);
-     expect((await listLocalModels("ollama")).problem).toContain("Open Ollama");
--    expect((await listLocalModels("ollama", undefined, "dispatch")).problem).toContain(
--      "needs a key",
--    );
-+    expect((await listLocalModels("ollama", { starting: true })).problem).toContain("needs a key");
-     vi.spyOn(process, "uptime").mockReturnValue(181);
--    expect((await listLocalModels("lmstudio", undefined, "dispatch")).problem).toContain(
--      "Developer",
--    );
-+    expect((await listLocalModels("lmstudio", { starting: true })).problem).toContain("Developer");
-     expect(fetch).toHaveBeenCalledTimes(3);
+@@ -183,6 +183,30 @@ describe.each(["local-ollama", "local-lmstudio"])("%s tool permissions", (provid
+     expect(flat).toEqual(expect.arrayContaining(["read", "write", "edit", "exec", "task_create"]));
    });
  
-   it("cancels a pending retry without sending a second request", async () => {
-     const abort = new AbortController();
-     const fetch = vi.spyOn(globalThis, "fetch").mockRejectedValue(refused);
--    const pending = listLocalModels("lmstudio", abort.signal, "dispatch");
-+    const pending = listLocalModels("lmstudio", { signal: abort.signal, starting: true });
-     await new Promise((resolve) => setTimeout(resolve, 20));
-     abort.abort();
-     await pending;
-```
-
-**File**: `src/agents/local-inventory.ts` (modified, +101/-49)
-```diff
-@@ -2,6 +2,12 @@ import { setTimeout as delay } from "node:timers/promises";
- import { z } from "zod";
- import type { ModelDefinitionConfig } from "../config/types.models.js";
- import { isHostedTag, LOCAL_RUNTIMES, type LocalRuntime } from "./local-route.js";
-+import {
-+  connectionRefused,
-+  fetchLocalMetadata,
-+  interopHelp,
-+  type ModelConnection,
-+} from "./local-wsl.js";
- 
- const id = z
-   .string()
-@@ -63,6 +69,8 @@ const loaded = z.object({
- 
- export type LocalCandidate = {
-   runtime: LocalRuntime;
-+  /** Held for the whole verification, never a global routing decision. */
-+  connection?: ModelConnection;
-   id: string;
-   digest?: string;
-   studio?: ModelDefinitionConfig["localStudio"];
-@@ -77,13 +85,24 @@ export type LocalInventory = {
-   problem?: string;
- };
- 
-+type InventoryOptions = {
-+  signal?: AbortSignal;
-+  starting?: boolean;
-+  connection?: ModelConnection;
-+};
-+
- async function request(
-   runtime: LocalRuntime,
-   path: string,
--  signal?: AbortSignal,
--  payload?: { model: string; context_length?: number },
--  starting = false,
--): Promise<unknown> {
-+  {
-+    signal,
-+    payload,
-+    starting,
-+    connection,
-+  }: InventoryOptions & {
-+    payload?: { model: string; context_length?: number };
-+  },
-+) {
-   const url = new URL(path, LOCAL_RUNTIMES[runtime].baseUrl);
-   // Ollama may refresh GPU availability here after idle eviction. Keep
-   // discovery fast, but give the post-test allocation check more time.
-@@ -103,22 +122,25 @@ async function request(
-       const timeout = AbortSignal.timeout(
-         path === "/api/v1/models/load" ? 120_000 : path === "/api/ps" ? 10000 : 4000,
-       );
--      const res = await fetch(url.href, {
--        redirect: "error",
--        credentials: "omit",
--        signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
--        ...(payload
--          ? {
--              method: "POST",
--              headers: { "content-type": "application/json" },
--              body: JSON.stringify(payload),
--            }
--          : {}),
--      });
--      return await readResponse(res);
-+      const result = await fetchLocalMetadata(
-+        url.href,
-+        {
-+          redirect: "error",
-+          credentials: "omit",
-+          signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
-+          ...(payload
-+            ? {
-+                method: "POST",
-+                headers: { "content-type": "application/json" },
-+                body: JSON.stringify(payload),
-+              }
-+            : {}),
-+        },
-+        connection,
-+      );
-+      return { data: await readResponse(result.response), connection: result.connection };
-     } catch (err) {
--      const code = (err as { cause?: { code?: string } })?.cause?.code;
--      if (code !== "ECONNREFUSED" || attempt >= attempts) throw err;
-+      if (!connectionRefused(err) || attempt >= attempts) throw err;
-       await delay(1000, undefined, { signal });
-     }
-   }
-@@ -151,30 +173,37 @@ async function readResponse(res: Response): Promise<unknown> {
- 
- export async function listLocalModels(
-   runtime: LocalRuntime,
--  signal?: AbortSignal,
--  mode?: "dispatch",
-+  options: InventoryOptions = {},
- ): Promise<LocalInventory> {
-   try {
-     const candidates: LocalCandidate[] = [];
-+    const result = await request(
-+      runtime,
-+      runtime === "ollama" ? "/api/tags" : "/api/v1/models",
-+      options,
-+    );
-     if (runtime === "ollama") {
--      const data = tags.parse(
--        await request(runtime, "/api/tags", signal, undefined, mode === "dispatch"),
--      );
-+      const data = tags.parse(result.data);
-       for (const m of data.models) {
-         if (!m || isHostedTag(m.name) || m.remote_host || m.remote_model) continue;
--        candidates.push({ runtime, id: m.name, digest: m.digest, bytes: m.size });
-+        candidates.push({
-+          runtime,
-+          connection: result.connection,
-+          id: m.name,
-+          digest: m.digest,
-+          bytes: m.size,
-+        });
-       }
-     } else {
--      const data = studio.parse(
--        await request(runtime, "/api/v1/models", signal, undefined, mode === "dispatch"),
--      );
-+      const data = studio.parse(result.data);
-       for (const m of data.models) {
-         if (!m || isHostedTag(m.key)) continue;
-         const instances = m.loaded_instances.length ? m.loaded_instances : [undefined];
-         for (const instance of instances) {
-           if (instance && isHostedTag(instance.id)) continue;
-           candidates.push({
-             runtime,
-+            connection: result.connection,
-             id: instance?.id ?? m.key,
-             studio: { key: m.key, variant: m.selected_variant, sizeBytes: m.size_bytes },
-             loaded: Boolean(instance),
-@@ -210,7 +239,8 @@ export async function listLocalModels(
-       runtime,
-       candidates: [],
-       problem:
--        err instanceof Error && err.message.startsWith("This server")
-+        err instanceof Error &&
-+        (err.message.st
-```
-
-**File**: `src/agents/local-setup.ts` (modified, +2/-2)
-```diff
-@@ -127,7 +127,7 @@ export async function recheckLocalTest(test: LocalTest) {
-   const { candidate, window } = test;
-   if (candidate.runtime === "lmstudio")
-     return confirmLocalModel(candidate, window, undefined, { allowIdle: true });
--  const inventory = await listLocalModels(candidate.runtime);
-+  const inventory = await listLocalModels(candidate.runtime, { connection: candidate.connection });
-   const match = inventory.candidates.find(
-     (c) => c.id === candidate.id && c.digest === candidate.digest,
-   );
-@@ -194,7 +194,7 @@ async function probeLocalModel(
-     if (!model) throw new Error(error);
-     const window = model.contextWindow;
-     if ((candidate.window ?? 0) < window) throw new Error("The loaded context is too small.");
--    const stream = localTransport(config, model);
-+    const stream = localTransport(config, model, candidate.connection);
-     if (!stream) throw new Error("Missing local transport.");
-     const run = async (prompt: string, tools: AgentTool[], timeout: number) => {
-       const systemPrompt = buildEmbeddedSystemPrompt({
-```
-
-**File**: `src/agents/local-transport.ts` (modified, +13/-2)
-```diff
-@@ -2,12 +2,14 @@ import type { StreamFn } from "@mariozechner/pi-agent-core";
- import type { Api, Model } from "@mariozechner/pi-ai";
- import type { BitterbotConfig } from "../config/types.js";
- import { checkedModel, LOCAL_RUNTIMES, type LocalRuntime } from "./local-route.js";
-+import type { ModelConnection } from "./local-wsl.js";
- import { createOllamaStreamFn, OLLAMA_NATIVE_BASE_URL } from "./ollama-stream.js";
- 
- /** The same adapter serves chat, compaction, Doctor and attributed jobs. */
- export function localTransport(
-   cfg: BitterbotConfig | undefined,
-   model: Model<Api>,
-+  connection?: ModelConnection,
- ): StreamFn | undefined {
-   const provider = cfg?.models?.providers?.[model.provider];
-   if (provider?.auth !== "none") {
-@@ -39,14 +41,22 @@ export function localTransport(
-       if (!guided) return;
-       const { listLocalModels, inspectLocalModel, verifyStudioModel } =
-         await import("./local-inventory.js");
-+      // Only a guided, identity-checked route may move across the WSL boundary.
-+      const route = (runtime === "lmstudio" ? studio : digest || pin?.digest)
-+        ? connection
-+        : "direct";
-       if (runtime === "lmstudio")
-         return verifyStudioModel(
--          { id: selected.id, studio },
-+          { id: selected.id, studio, connection: route },
-           selected.contextWindow,
-           "dispatch",
-           signal,
-         );
--      const { candidates, problem } = await listLocalModels(runtime, signal, "dispatch");
-+      const { candidates, problem } = await listLocalModels(runtime, {
-+        signal,
-+        starting: true,
-+        connection: route,
++  it("presents one required file path and refuses ambiguous direct and deferred writes", async () => {
++    const tools = local("full");
++    for (const name of ["read", "write", "edit"]) {
++      const tool = tools.find((t) => t.name === name)!;
++      expect(tool.parameters.required).toContain("path");
++      expect(tool.parameters.properties).not.toHaveProperty("file_path");
++      expect(tool.prepareArguments?.({ file_path: "test.txt" })).toMatchObject({
++        path: "test.txt",
 +      });
-       const match = candidates.find((c) => c.id === selected.id);
-       if (
-         !match ||
-@@ -58,6 +68,7 @@ export function localTransport(
-           problem ?? "The local model changed or was removed. Test it again in Models & Keys.",
-         );
-       }
-+      return match.connection;
-     },
++    }
++    const input = { path: "wrong.txt", file_path: "correct.txt", content: "example" };
++    const write = tools.find((t) => t.name === "write")!;
++    await expect(async () => write.execute("conflict", input)).rejects.toThrow(
++      /Conflicting file paths/,
++    );
++    const use = tools.find((t) => t.name === USE_TOOL_NAME)!;
++    const result = await use.execute("deferred", { name: "write", input });
++    expect(result.details).toMatchObject({
++      ok: false,
++      error: expect.stringMatching(/Conflicting file paths/),
++    });
++    await expect(fs.stat(path.join(ws, "wrong.txt"))).rejects.toThrow();
++  });
++
+   it("gates apply_patch by explicit enablement and the qualified local model ID", async () => {
+     const patch = (allowModels: string[]) =>
+       build({
+```
+
+**File**: `src/agents/agent-tools.read.ts` (modified, +35/-0)
+```diff
+@@ -209,6 +209,41 @@ export function normalizeToolParams(params: unknown): Record<string, unknown> |
+   return normalized;
+ }
+ 
++/** Local tool parsers need one required filename, not two optional aliases.
++ * Keep the alias in the argument adapter for older conversation history. */
++export function localFileTool(tool: AnyAgentTool): AnyAgentTool {
++  if (!["read", "write", "edit"].includes(tool.name)) return tool;
++  const schema = tool.parameters as Record<string, unknown>;
++  const properties = { ...(schema.properties as Record<string, unknown>) };
++  if (!properties.path || !properties.file_path) return tool;
++  delete properties.file_path;
++  properties.path = {
++    type: "string",
++    description:
++      "Exact file path including the filename. Relative paths start in the workspace. Do not add a workspace/ prefix.",
++  };
++  const required = Array.isArray(schema.required) ? schema.required : [];
++  const prepare = (args: unknown) => {
++    if (
++      args &&
++      typeof args === "object" &&
++      "path" in args &&
++      "file_path" in args &&
++      args.path !== args.file_path
++    ) {
++      throw new Error("Conflicting file paths. Supply only path with the exact filename.");
++    }
++    const normalized = normalizeToolParams(args) ?? args;
++    return tool.prepareArguments ? tool.prepareArguments(normalized) : normalized;
++  };
++  return {
++    ...tool,
++    parameters: { ...schema, properties, required: [...new Set([...required, "path"])] },
++    prepareArguments: prepare,
++    execute: (id, args, signal, onUpdate) => tool.execute(id, prepare(args), signal, onUpdate),
++  };
++}
++
+ export function patchToolSchemaForClaudeCompatibility(tool: AnyAgentTool): AnyAgentTool {
+   const schema =
+     tool.parameters && typeof tool.parameters === "object"
+```
+
+**File**: `src/agents/agent-tools.ts` (modified, +6/-2)
+```diff
+@@ -30,6 +30,7 @@ import {
+   createSandboxedEditTool,
+   createSandboxedReadTool,
+   createSandboxedWriteTool,
++  localFileTool,
+   normalizeToolParams,
+   patchToolSchemaForClaudeCompatibility,
+   wrapToolWorkspaceRootGuard,
+@@ -329,7 +330,9 @@ export function createBitterbotCodingTools(options?: {
+     ? resolveSkillValidationToolPolicy(options?.config)
+     : undefined;
+   // Restrict capabilities before creating any host tools, plugins or shared caches.
++  const ceiling = localToolCeiling(options?.config, options?.modelProvider);
+   if (options?.project) {
++    if (ceiling === "off") return [];
+     const policy = resolveSandboxRuntimeStatus({
+       cfg: options.config,
+       sessionKey: options.sessionKey,
+@@ -544,7 +547,6 @@ export function createBitterbotCodingTools(options?: {
+       options?.spawnedBy ||
+       (guestProvider !== "" && guestProvider !== INTERNAL_MESSAGE_CHANNEL),
+     );
+-  const ceiling = localToolCeiling(options?.config, options?.modelProvider);
+   const tools: AnyAgentTool[] =
+     ceiling === "off"
+       ? []
+@@ -664,7 +666,9 @@ export function createBitterbotCodingTools(options?: {
    });
+   // Always normalize tool JSON Schemas before handing them to pi-agent/pi-ai.
+   // Without this, some providers (notably OpenAI) will reject root-level union schemas.
+-  const normalized = subagentFiltered.map(normalizeToolParameters);
++  const normalized = subagentFiltered.map((tool) =>
++    normalizeToolParameters(fullLocal ? localFileTool(tool) : tool),
++  );
+   // GENOME.md is the user's file: no tool call may leave it changed. Inside
+   // the hook wrapper, so it sees the params after interceptors rewrote them.
+   // The result cache wraps the bare tool, so a hit replaces only the work:
+```
+
+**File**: `src/agents/local-setup.test.ts` (modified, +18/-0)
+```diff
+@@ -272,6 +272,24 @@ describe("explicit local inference", () => {
+     vi.stubGlobal("fetch", request);
+     return request;
+   }
++  it("uses conservative sampling only for full local tool turns and honors explicit temperature", async () => {
++    const full = configureLocalModel({}, choice, { ...options, tools: "full" });
++    const request = serveLocalFixture();
++    const stream = localTransport(full.config, model)!;
++    const context = {
++      messages: [],
++      tools: [{ name: "read", description: "Read", parameters: { type: "object" } }],
++    } as unknown as Parameters<typeof stream>[1];
++    for (const temperature of [undefined, 0, 0.75]) {
++      await (await stream(model, context, { temperature })).result();
++    }
++    await (await stream(model, { messages: [] })).result();
++    const temperatures = request.mock.calls
++      .filter(([url]) => url.endsWith("/api/chat"))
++      .map(([, init]) => JSON.parse(String(init.body)).options.temperature);
++    expect(temperatures).toEqual([0.2, 0, 0.75, undefined]);
++  });
++
+   it("permits idle eviction after a successful test, but still verifies the allocation during setup", async () => {
+     const request = serveLocalFixture({ idle: true });
+     await expect(
+```
+
+**File**: `src/agents/local-transport.ts` (modified, +14/-1)
+```diff
+@@ -74,8 +74,21 @@ export function localTransport(
    return (target, context, options) => {
+     if (target.id !== model.id || target.provider !== model.provider)
+       throw new Error("Local route changed during generation.");
+-    return transport(checkedModel(cfg, target), context, {
++    const toolTurn = provider.localTools === "full" && Boolean(context.tools?.length);
++    const request = toolTurn
++      ? {
++          ...context,
++          systemPrompt: [
++            context.systemPrompt,
++            "Use the provided tool schemas. For files, use the exact path given. In edits, oldText must match the current file and newText is the replacement. Report what the tool actually returned, including failures. Never invent file contents.",
++          ]
++            .filter(Boolean)
++            .join("\n\n"),
++        }
++      : context;
++    return transport(checkedModel(cfg, target), request, {
+       ...options,
++      ...(toolTurn && options?.temperature === undefined ? { temperature: 0.2 } : {}),
+       apiKey: undefined,
+       headers: undefined,
+     });
 ```
 
-**File**: `src/agents/local-wsl.test.ts` (added, +248/-0)
+---
+
+### Incident Patch 2: `e985a021` (2026-12-31)
+**Commit Message**: Restore dependent memory tables before enabling triggers during reindex
+
+**File**: `src/memory/reindex-carryover.aux-tables.test.ts` (modified, +21/-0)
 ```diff
-@@ -0,0 +1,248 @@
-+import { EventEmitter } from "node:events";
-+import { PassThrough } from "node:stream";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+import { listLocalModels } from "./local-inventory.js";
-+import { checkSavedLocalChat, configureLocalModel } from "./local-setup.js";
-+import { fetchLocalMetadata, fetchWindowsModel, interopHelp } from "./local-wsl.js";
+@@ -154,6 +154,27 @@ describe("carryOverAuxiliaryTables", () => {
+     expect(index).toEqual([{ name: "idx_user_preferences_kind" }]);
+   });
+ 
++  it("restores lazy cross-table triggers without replaying them during the copy", () => {
++    prev.exec(`
++      CREATE TABLE decision_workflows(id TEXT PRIMARY KEY);
++      CREATE TABLE decision_prefetch(id TEXT PRIMARY KEY);
++      CREATE TRIGGER forget_prefetch AFTER DELETE ON decision_workflows
++        BEGIN DELETE FROM decision_prefetch WHERE id=OLD.id; END;
++      CREATE TRIGGER workflow_created AFTER INSERT ON decision_workflows
++        BEGIN INSERT INTO audit_log VALUES ('created', 4); END;
++      INSERT INTO decision_workflows VALUES ('a');
++      INSERT INTO decision_prefetch VALUES ('a');
++    `);
++    run();
++    expect(count(next, "audit_log")).toBe(count(prev, "audit_log"));
++    expect(count(next, "decision_prefetch")).toBe(1);
++    next.exec("DELETE FROM decision_workflows WHERE id='a'");
++    expect(count(next, "decision_prefetch")).toBe(0);
++    expect(count(prev, "decision_prefetch")).toBe(1);
++    next.exec("INSERT INTO decision_workflows VALUES ('b')");
++    expect(count(next, "audit_log")).toBe(count(prev, "audit_log") + 1);
++  });
 +
-+const { spawn, wsl } = vi.hoisted(() => ({ spawn: vi.fn(), wsl: vi.fn() }));
-+vi.mock("node:child_process", async (original) => ({
-+  ...(await original<typeof import("node:child_process")>()),
-+  spawn,
-+}));
-+vi.mock("../infra/wsl.js", async (original) => ({
-+  ...(await original<typeof import("../infra/wsl.js")>()),
-+  isWSLSync: wsl,
-+}));
-+
-+const tags = "http://127.0.0.1:11434/api/tags";
-+const chat = "http://127.0.0.1:11434/api/chat";
-+const refused = new TypeError("fetch failed", { cause: { code: "ECONNREFUSED" } });
-+const ok = "HTTP/1.1 200 OK\r\n\r\n";
-+const direct = vi.fn();
-+function child() {
-+  const proc = Object.assign(new EventEmitter(), {
-+    stdin: new PassThrough(),
-+    stdout: new PassThrough(),
-+    exitCode: null as number | null,
-+    kill: vi.fn(),
-+  });
-+  function end(code = 0) {
-+    proc.exitCode = code;
-+    proc.stdout.end();
-+    // Fixtures may be queued before spawn. Deliver close only after the request begins.
-+    if (proc.stdin.writableEnded) proc.emit("close", code);
-+    else proc.stdin.once("finish", () => proc.emit("close", code));
-+  }
-+  proc.kill.mockImplementation(() => end(1));
-+  spawn.mockReturnValueOnce(proc);
-+  return { proc, end };
-+}
-+function reply(data: unknown) {
-+  const { proc, end } = child();
-+  proc.stdout.write(ok + (typeof data === "string" ? data : JSON.stringify(data)));
-+  end();
-+  return proc;
-+}
-+beforeEach(() => {
-+  wsl.mockReturnValue(true);
-+  vi.stubEnv("BITTERBOT_SERVICE_KIND", "");
-+  vi.stubEnv("BITTERBOT_WSL_SYSTEM32", "/mnt/c/Windows/System32");
-+  vi.stubGlobal("fetch", direct.mockRejectedValue(refused));
-+});
-+afterEach(() => {
-+  vi.resetAllMocks();
-+  vi.unstubAllGlobals();
-+  vi.unstubAllEnvs();
-+});
-+describe("WSL model transport", () => {
-+  it("uses only the Windows loopback, streams before exit and passes text through stdin", async () => {
-+    const { proc, end } = child();
-+    const body = JSON.stringify({ input: "private 🐝 $HOME" });
-+    const pending = fetchWindowsModel(chat, { method: "POST", body });
-+    proc.stdout.write("HTTP/1.1 20");
-+    await new Promise<void>((resolve) => setImmediate(resolve));
-+    proc.stdout.write("0 OK\r\nTest: a\r\n\r\nfirst");
-+    const reader = (await pending).body!.getReader();
-+    expect(new TextDecoder().decode((await reader.read()).value)).toBe("first");
-+    const [bin, args, options] = spawn.mock.calls[0];
-+    expect(bin).toBe("/mnt/c/Windows/System32/curl.exe");
-+    expect(args[0]).toBe("--disable");
-+    expect(args).toEqual(
-+      expect.arrayContaining([
-+        "--noproxy",
-+        "*",
-+        "--no-buffer",
-+        "--proto",
-+        "=http",
-+        "--data-binary",
-+        "@-",
-+        chat,
-+      ]),
-+    );
-+    expect(args.join(" ")).not.toMatch(/private|--location/);
-+    expect(options.shell).toBe(false);
-+    expect(proc.stdin.read().toString()).toBe(body);
-+    proc.stdout.write("last");
-+    end();
-+    expect(new TextDecoder().decode((await reader.read()).value)).toBe("last");
-+    expect((await reader.read()).done).toBe(true);
-+  });
-+  it("only switches on refused inventory reads inside WSL", async () => {
-+    wsl.mockReturnValueOnce(false);
-+    await expect(fetchLocalMetadata(tags, {})).rejects.toBe(refused);
-+    await expect(fetchLocalMetadata(tags, {}, "direct")).rejects.toBe(refused);
-+    await expect(fetchLocalMetadata(chat, { method: "POST", body: "{}" })).rejects.toBe(refused);
-+    direct.mockRejectedValueOnce(new Error("timeout"));
-+    await expect(fetchLocalMetadata(tags, {})).rejects.toThrow("timeout");
-+    for (const response of [
-+      new Response(null, { status: 401 }),
-+      new Response("bad JSON"),
-+      Response.json({ models: [] }),
-+    ]) {
-+      direct.mockResolvedValueOnce(response);
-+      expect((await listLocalModels("ollama")).candidates).toHaveLength(0);
-+    }
-+    expect(spawn).not.toHaveBeenCalled();
-+  });
-+  it.each([
-+    tags + "?token=bad",
-+    tags + "/other",
-+    tags.replace("127.0.0.1", "localhost"),
-+    tags.replace("11434", "1234"),
-+    chat,
-+  ])("rejects unsupported Windows reads at %s", async (url) => {
-+    await expect(fetchWindowsModel(url, {})).rejects.toThrow("Invalid");
-+    expect(spawn).not.toHaveBeenCalled();
-+  });
-+  it("does not pass credentials or allow writes to inventory", async () => {
-+    await expect(fetchWindowsModel(tags, { headers: { authorization: "secret" } })).rejects.toThrow(
-+      "Invalid",
-+    );
-+    await expect(fetchWindowsModel(tags, { method: "POST", body: "{}" })).rejects.toThrow(
-+      "Invalid",
-+    );
-+    expect(spawn).not.toHaveBeenC
+   it("replaces rows the fresh schema seeded: the previous database is the truth", () => {
+     next.exec(`INSERT INTO canonical_facts VALUES ('seed', 'user.name', 'placeholder')`);
+ 
 ```
 
-**File**: `src/agents/local-wsl.ts` (added, +163/-0)
+**File**: `src/memory/reindex-carryover.ts` (modified, +12/-4)
 ```diff
-@@ -0,0 +1,163 @@
-+import { spawn } from "node:child_process";
-+import { DEFAULT_WSL_SYSTEM32 } from "../daemon/wsl-interop.js";
-+import { isWSLSync } from "../infra/wsl.js";
-+import { LOCAL_RUNTIMES } from "./local-route.js";
-+
-+export type ModelConnection = "direct" | "windows";
-+
-+const ollama = LOCAL_RUNTIMES.ollama.baseUrl;
-+const studio = new URL(LOCAL_RUNTIMES.lmstudio.baseUrl).origin;
-+const inventory = new Set([ollama + "/api/tags", studio + "/api/v1/models"]);
-+const reads = new Set([...inventory, ollama + "/api/ps"]);
-+const writes = new Set([
-+  ollama + "/api/show",
-+  ollama + "/api/chat",
-+  studio + "/api/v1/models/load",
-+  studio + "/v1/chat/completions",
-+]);
-+
-+export function connectionRefused(error: unknown) {
-+  return (error as { cause?: { code?: unknown } } | null)?.cause?.code === "ECONNREFUSED";
-+}
-+
-+export const interopHelp =
-+  "Windows model access unavailable. Enable WSL interoperability and check Windows System32 curl.exe, or run the model server in Linux.";
-+
-+// Only the first, read-only inventory request may choose the Windows path.
-+// A Linux response (even a 401, a redirect or malformed data) owns its port.
-+export async function fetchLocalMetadata(
-+  url: string,
-+  init: RequestInit,
-+  connection?: ModelConnection,
-+): Promise<{ response: Response; connection: ModelConnection }> {
-+  if (connection !== "windows") {
-+    try {
-+      return { response: await fetch(url, init), connection: "direct" };
-+    } catch (error) {
-+      if (
-+        init.signal?.aborted ||
-+        connection ||
-+        !inventory.has(url) ||
-+        init.body != null ||
-+        (init.method ?? "GET") !== "GET" ||
-+        !connectionRefused(error) ||
-+        !isWSLSync()
-+      )
-+        throw error;
+@@ -330,22 +330,27 @@ export function carryOverAuxiliaryTables(params: {
+     // Parents and children are copied in catalogue order, not dependency order.
+     to.exec("PRAGMA defer_foreign_keys = ON");
+ 
++    // Lazy tables can reference tables later in sqlite_master. Create the whole
++    // schema before preparing any DML. In particular, forget_prefetch on
++    // decision_workflows refers to decision_prefetch, which is created later.
++    const triggers: string[] = [];
+     for (const table of tables) {
+-      const name = quoteIdent(table.name);
+       if (!existing.has(table.name)) {
+         if (!table.sql) {
+           throw new Error(`no DDL recorded for table ${table.name}`);
+         }
+         to.exec(table.sql);
+         for (const dependent of master) {
+           if (dependent.tbl_name !== table.name || !dependent.sql) continue;
+-          if (dependent.type === "index" || dependent.type === "trigger") {
+-            to.exec(dependent.sql);
+-          }
++          if (dependent.type === "index") to.exec(dependent.sql);
++          if (dependent.type === "trigger") triggers.push(dependent.sql);
+         }
+         result.created++;
+       }
 +    }
-+  }
-+  return { response: await fetchWindowsModel(url, init), connection: "windows" };
-+}
-+
-+// Windows' own loopback, even under WSL2 NAT. No host IP, listening port,
-+// shell, user curl config, redirects, proxy, credentials or prompt in argv.
-+// curl decodes HTTP transfer framing; Bitterbot's existing parsers continue
-+// to own model validation, response limits, SSE and NDJSON.
-+export async function fetchWindowsModel(url: string, init: RequestInit): Promise<Response> {
-+  const signal = init.signal;
-+  signal?.throwIfAborted();
-+  const post = init.method === "POST";
-+  const valid = post
-+    ? writes.has(url) && typeof init.body === "string"
-+    : reads.has(url) && (init.method ?? "GET") === "GET" && init.body == null;
-+  if (!valid || !isWSLSync() || new Headers(init.headers).has("authorization"))
-+    throw new Error("Invalid Windows model route.");
-+  const dir = process.env.BITTERBOT_WSL_SYSTEM32?.trim() || DEFAULT_WSL_SYSTEM32;
-+  if (!dir.startsWith("/")) throw new Error(interopHelp);
-+  const args = [
-+    "--disable",
-+    "--silent",
-+    "--no-buffer",
-+    "--include",
-+    "--http1.1",
-+    "--noproxy",
-+    "*",
-+    "--proto",
-+    "=http",
-+    "--connect-timeout",
-+    "2",
-+    ...(post
-+      ? ["--header", "Content-Type: application/json", "--header", "Expect:", "--data-binary", "@-"]
-+      : []),
-+    "--url",
-+    url,
-+  ];
-+  const child = spawn(dir + "/curl.exe", args, {
-+    cwd: dir,
-+    shell: false,
-+    windowsHide: true,
-+    stdio: ["pipe", "pipe", "ignore"],
-+    env: { WSL_INTEROP: process.env.WSL_INTEROP, WSL_DISTRO_NAME: process.env.WSL_DISTRO_NAME },
-+  });
-+  const exit = new Promise<number | null>((resolve) => {
-+    child.once("error", () => resolve(null));
-+    child.once("close", resolve);
-+  });
-+  // An early rejection can close stdin before the upload is complete.
-+  child.stdin.on("error", () => child.stdin.destroy());
-+  const stop = () => {
-+    signal?.removeEventListener("abort", stop);
-+    child.stdin.destroy();
-+    child.stdout.destroy();
-+    if (child.exitCode === null && !child.killed) child.kill();
-+  };
-+  signal?.addEventListener("abort", stop, { once: true });
-+  child.stdin.end(typeof init.body === "string" ? init.body : undefined);
-+  const source = child.stdout[Symbol.asyncIterator]();
-+  const read = async (): Promise<Buffer | undefined> => {
-+    const next = await source.next();
-+    signal?.throwIfAborted();
-+    if (!next.done) return next.value as Buffer;
-+    const code = await exit;
-+    signal?.throwIfAborted();
-+    if (code === 7)
-+      throw new TypeError("Windows model server unavailable.", { cause: { code: "ECONNREFUSED" } });
-+    if (code === null || code === 126 || code === 127) throw new Error(interopHelp);
-+    if (code !== 0) throw new Error("Windows model connection interrupted.");
-+  };
-+  try {
-+    let header = Buffer.alloc(0);
-+    let end = -1;
-+    while (end === -1) {
-+      const chunk = await read();
-+      if (!chunk) throw new Error("Missing Windows model response.");
-+      header = Buffer.concat([header, chunk]);
-+      end = header.indexOf("\r\n\r\n");
-+      if ((end === -1 ? header.length : end) > 32768)
-+        throw new Error("Oversized model response headers.");
-+  
+ 
++    for (const table of tables) {
++      const name = quoteIdent(table.name);
+       const prevCols = visibleColumns(prev, table.name);
+       const available = new Set(visibleColumns("main", table.name).map((c) => c.name));
+       const cols = prevCols.filter((c) => available.has(c.name)).map((c) => quoteIdent(c.name));
+@@ -404,6 +409,9 @@ export function carryOverAuxiliaryTables(params: {
+       }
+     }
+ 
++    // A snapshot already contains the effects of these triggers. Replaying
++    // them during the copy could delete restored rows or duplicate audit events.
++    for (const sql of triggers) to.exec(sql);
+     to.exec("COMMIT");
+     inTransaction = false;
+   } catch (err) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -2204,52 +1871,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Reach Windows Ollama and LM Studio from WSL on guided local model connections
+## X. Use one required file path and reject conflicting local tool arguments
 
 **RULE**:
-When implementing operations in `docs/gateway/local-models.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/agents/agent-tools.hot-set.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5eb91d1b`: Reach Windows Ollama and LM Studio from WSL on guided local model connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de4dbfaa`: Use one required file path and reject conflicting local tool arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/gateway/local-models.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agents/agent-tools.hot-set.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## Run the gateway in WSL and the model on Windows
+  it("presents one required file path and refuses ambiguous direct and deferred writes", async () => {
+    const tools = local("full");
+    for (const name of ["read", "write", "edit"]) {
+      const tool = tools.find((t) => t.name === name)!;
+      expect(tool.parameters.required).toContain("path");
+      expect(tool.parameters.properties).not.toHaveProperty("file_path");
+      expect(tool.prepareArguments?.({ file_path: "test.txt" })).toMatchObject({
+        path: "test.txt",
+      });
+    }
+    const input = { path: "wrong.txt", file_path: "correct.txt", content: "example" };
+    const write = tools.find((t) => t.name === "write")!;
+    await expect(async () => write.execute("conflict", input)).rejects.toThrow(
+      /Conflicting file paths/,
+    );
+    const use = tools.find((t) => t.name === USE_TOOL_NAME)!;
+    const result = await use.execute("deferred", { name: "write", input });
+    expect(result.details).toMatchObject({
+      ok: false,
+      error: expect.stringMatching(/Conflicting file paths/),
+    });
+    await expect(fs.stat(path.join(ws, "wrong.txt"))).rejects.toThrow();
+  });
 
-Install the model once in Ollama or LM Studio on Windows. Keep the server
-on its default loopback address and run `bitterbot onboard` inside WSL.
-Choose **Run a local model**. Models reached through Windows have a **Windows**
-label. You can use one app in Linux and the other in Windows.
-
-Bitterbot checks each Linux port first. If the connection is refused, it
-uses Windows' built-in `curl.exe` through WSL interoperability to check
-the same port on Windows. Leave Windows interoperability and the Windows
-drive mount enabled. You can keep the firewall and WSL networking defaults.
-No forwarding service, host IP or second model download is needed.
-
-Existing guided connections work after upgrading and restarting the gateway.
-Bitterbot verifies the saved model before sending chat and keeps the same
-connection through loading and generation. A Linux server that responds,
-even with a key error, takes precedence. If the wrong model appears, check
-for a Linux server or older forwarding helper on that port. For a server
-with authentication or a custom address, use manual setup.
-
-credentials, custom headers, query strings or redirects. With man
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-credentials, custom headers, query strings or redirects. In Docker, WSL or
-a VM, loopback may be a different machine. Use a reachable private address
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5eb91d1b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de4dbfaa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

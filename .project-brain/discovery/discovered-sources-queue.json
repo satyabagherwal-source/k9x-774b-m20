@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T04:16:40.229Z",
+  "updated_at": "2026-12-31T04:44:44.553Z",
   "stats": {
-    "total_discovered": 24919,
-    "approved_pending_harvest": 23713,
+    "total_discovered": 24942,
+    "approved_pending_harvest": 23736,
     "harvested_count": 0,
     "rejected_count": 1206,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23673,
+      "COMMUNITY_AND_EXPERT": 23696,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -539811,6 +539811,512 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
         "fileName": "tursodatabase-turso-learnings.md"
+      }
+    },
+    "SRC-9D9568B0187C": {
+      "id": "SRC-9D9568B0187C",
+      "url": "https://github.com/ejbills/DockDoor",
+      "title": "https://github.com/ejbills/DockDoor",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:36.716Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-99127615D1CE": {
+      "id": "SRC-99127615D1CE",
+      "url": "https://dockdoor.kepler.cafe/appcast.xml",
+      "title": "https://dockdoor.kepler.cafe/appcast.xml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:36.970Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-AC7A558768C8": {
+      "id": "SRC-AC7A558768C8",
+      "url": "https://github.com/user-attachments/assets/d802fd99-e584-41bb-a2c4-8c0a5eb045af",
+      "title": "https://github.com/user-attachments/assets/d802fd99-e584-41bb-a2c4-8c0a5eb045af",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:37.181Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-4D029E17823A": {
+      "id": "SRC-4D029E17823A",
+      "url": "https://fonts.googleapis.com/css2?family=Nunito%3Awght%40700%3B800&display=swap",
+      "title": "https://fonts.googleapis.com/css2?family=Nunito%3Awght%40700%3B800&display=swap",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:37.562Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-08E9CE78E019": {
+      "id": "SRC-08E9CE78E019",
+      "url": "https://dockdoor.net/",
+      "title": "https://dockdoor.net/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:37.867Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-D87672AEB846": {
+      "id": "SRC-D87672AEB846",
+      "url": "https://github.com/ejbills/DockDoor/releases/latest/download/DockDoor.dmg",
+      "title": "https://github.com/ejbills/DockDoor/releases/latest/download/DockDoor.dmg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:38.095Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-02B41B102EF4": {
+      "id": "SRC-02B41B102EF4",
+      "url": "https://github.com/ejbills/DockDoor/releases",
+      "title": "https://github.com/ejbills/DockDoor/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:38.296Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-14A068A6BE59": {
+      "id": "SRC-14A068A6BE59",
+      "url": "https://dockdoor.net/alt-tab-for-mac",
+      "title": "https://dockdoor.net/alt-tab-for-mac",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:38.531Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-0213FBC97280": {
+      "id": "SRC-0213FBC97280",
+      "url": "https://dockdoor.net/resources/web/og.jpg",
+      "title": "https://dockdoor.net/resources/web/og.jpg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:38.733Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-8608DEC99D36": {
+      "id": "SRC-8608DEC99D36",
+      "url": "https://dockdoor.net/dock-replacement",
+      "title": "https://dockdoor.net/dock-replacement",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:38.937Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-C2D1BA820B81": {
+      "id": "SRC-C2D1BA820B81",
+      "url": "https://pro.dockdoor.net/",
+      "title": "https://pro.dockdoor.net/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:39.174Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-0B1A2D6F33DB": {
+      "id": "SRC-0B1A2D6F33DB",
+      "url": "https://github.com/ejbills",
+      "title": "https://github.com/ejbills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:39.382Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-FA2E764F09CF": {
+      "id": "SRC-FA2E764F09CF",
+      "url": "https://kepler.cafe/",
+      "title": "https://kepler.cafe/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:39.606Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-BCDA9EB74109": {
+      "id": "SRC-BCDA9EB74109",
+      "url": "https://lookielooapp.org/",
+      "title": "https://lookielooapp.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:39.838Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-9DDFFB6BAE44": {
+      "id": "SRC-9DDFFB6BAE44",
+      "url": "https://github.com/sponsors/ejbills",
+      "title": "https://github.com/sponsors/ejbills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:40.042Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-89EE589A6896": {
+      "id": "SRC-89EE589A6896",
+      "url": "https://www.buymeacoffee.com/keplercafe",
+      "title": "https://www.buymeacoffee.com/keplercafe",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:40.246Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-731B832C5CA1": {
+      "id": "SRC-731B832C5CA1",
+      "url": "https://dockdoor.net/permissions",
+      "title": "https://dockdoor.net/permissions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:40.474Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-D2D8EEA28500": {
+      "id": "SRC-D2D8EEA28500",
+      "url": "https://dockdoor.net/docs",
+      "title": "https://dockdoor.net/docs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:40.670Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-05D367E3A3F1": {
+      "id": "SRC-05D367E3A3F1",
+      "url": "https://pro.dockdoor.net/dock-replacement-for-mac",
+      "title": "https://pro.dockdoor.net/dock-replacement-for-mac",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:40.870Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-7E51DD4DCC90": {
+      "id": "SRC-7E51DD4DCC90",
+      "url": "https://www.apple.com/feedback/macos",
+      "title": "https://www.apple.com/feedback/macos",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:41.095Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-516CE6D68489": {
+      "id": "SRC-516CE6D68489",
+      "url": "https://schema.org/FAQPage",
+      "title": "https://schema.org/FAQPage",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:41.294Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ejbills-dockdoor-learnings.md",
+        "fileName": "ejbills-dockdoor-learnings.md"
+      }
+    },
+    "SRC-5E50E354001D": {
+      "id": "SRC-5E50E354001D",
+      "url": "https://github.com/user-attachments/assets/cc900277-e715-4f77-8147-0e481ad55459",
+      "title": "https://github.com/user-attachments/assets/cc900277-e715-4f77-8147-0e481ad55459",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:44.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
+        "fileName": "t8y2-dbx-learnings.md"
+      }
+    },
+    "SRC-E36E0730E068": {
+      "id": "SRC-E36E0730E068",
+      "url": "https://github.com/user-attachments/assets/0d94ce11-a0e0-43a7-bd33-48cda98863dc",
+      "title": "https://github.com/user-attachments/assets/0d94ce11-a0e0-43a7-bd33-48cda98863dc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:44:44.553Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
+        "fileName": "t8y2-dbx-learnings.md"
       }
     }
   }

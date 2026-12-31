@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T04:31:54.537Z",
-  "total_records": 5071,
+  "last_updated": "2026-12-31T04:44:45.767Z",
+  "total_records": 5073,
   "domains": {
     "A": {
       "total": 66,
@@ -2783,7 +2783,7 @@
       ]
     },
     "H": {
-      "total": 1381,
+      "total": 1383,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4165,7 +4165,9 @@
         "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria",
         "DOM-H-3F98EEF4",
         "DOM-H-8B28748F",
-        "DOM-H-80E73D8A"
+        "DOM-H-80E73D8A",
+        "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-learnings-core-invariants"
       ]
     },
     "I": {
@@ -13112,8 +13114,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "a51c6e46f59d8c89cb13fd1b2b5ef0075d99871517c9fba9d74e0a822a664f10",
-      "created_at": "2026-12-29T17:17:34.102Z"
+      "content_hash": "de3365ef4ac4a94d89c488c8c462f74e9484088aa5b410af0e6c5b3e083441ad",
+      "created_at": "2026-12-31T04:44:30.423Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -21349,8 +21351,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "fde2a45eec597508d439fdd973492a59e9cd8b90ce80dd3c7457f254641f579c",
-      "created_at": "2026-12-30T01:13:47.903Z"
+      "content_hash": "fd61acab9d14a548af904140afda94e40283f13c67227489aadf35919e31a7f3",
+      "created_at": "2026-12-31T04:44:33.013Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -23158,8 +23160,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "7b05eaa71f989088fa121151ce606e5640343ba84b9bbaef8f55dc29ae686a50",
-      "created_at": "2026-12-29T17:17:45.887Z"
+      "content_hash": "19a2a8350c2b84721dd6641c016094d523ac718ceca7d5a0b85c5fbdffbeda97",
+      "created_at": "2026-12-31T04:44:45.767Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -27992,8 +27994,8 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-research-knowledge-in.md",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
-      "content_hash": "3c8cbfbff3cfff575c4090d8f3978e78b1b39a33c89d3823a44932d91e5d73e4",
-      "created_at": "2026-12-23T00:12:50.935Z"
+      "content_hash": "420c105b3fadd42ee7f4b8684b70a4148a8a1bf35298bb5f911a92719ebd6db3",
+      "created_at": "2026-12-31T04:44:14.892Z"
     },
     "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants",
@@ -28010,8 +28012,8 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-learnings-research-kn.md",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings",
-      "content_hash": "02521d6064bc0a0cf40aed193e87c909ed012a657f62c4d06f7141be3d8d5113",
-      "created_at": "2026-12-23T00:13:15.380Z"
+      "content_hash": "e9e10892dc7e3a1dcdcfc15e54687596f7118ab9e3d44740f3697927976a69c9",
+      "created_at": "2026-12-31T04:44:43.599Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-learnings-core-invariants",
@@ -92621,6 +92623,24 @@
       "repository": "hf-vllm-sr-mobius-1-flash-learnings",
       "content_hash": "7a55483ced5838f136acabf24e5c6dc40ada43f2f2cc99e05f1fda97637e13c6",
       "created_at": "2026-12-31T04:16:37.886Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ejbills/DockDoor Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ejbills-dockdoor-technical-construction-intelligence-ejbills-dockdoor-core-invar.md",
+      "repository": "ejbills/DockDoor",
+      "content_hash": "2a6cb7387da375e2131e6e4b61edf2edb53ac264d1ec5fab83d8fe0966901d03",
+      "created_at": "2026-12-31T04:44:17.637Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ejbills-dockdoor-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ejbills-dockdoor-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ejbills-dockdoor-learnings-technical-construction-intelligence-ejbills-dockdoor-.md",
+      "repository": "ejbills-dockdoor-learnings",
+      "content_hash": "43673c64a55728ee6e706b13e255078a93d701064cf4606680b5887e3553923b",
+      "created_at": "2026-12-31T04:44:42.236Z"
     }
   }
 }
