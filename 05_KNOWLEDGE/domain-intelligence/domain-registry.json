@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T16:10:26.595Z",
-  "total_records": 5113,
+  "last_updated": "2026-12-31T16:27:06.958Z",
+  "total_records": 5114,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1611,
+      "total": 1612,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1769,7 +1769,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-vllm-sr-mobius-1-flash-learnings-core-invaria",
         "DOM-D-B8541A94",
         "DOM-D-66B871E3",
-        "DOM-D-778C628A"
+        "DOM-D-778C628A",
+        "DOM-D-E00DFF79"
       ]
     },
     "E": {
@@ -11219,8 +11220,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "6abacb5c138d343473305ee17680a0e8609c80a23d8dff0823c1c8ff18c8bd1d",
-      "created_at": "2026-12-31T06:40:29.497Z"
+      "content_hash": "904aef1c2908d1dd9d2aabbc1811342ddd2b4280c2ee3731ee11ec26093ed103",
+      "created_at": "2026-12-31T16:26:16.641Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -24884,8 +24885,8 @@
       "title": "Architecture Intelligence: LLPhant/LLPhant Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-llphant-llphant-architecture-intelligence-llphant-llphant-core-invariants.md",
       "repository": "LLPhant/LLPhant",
-      "content_hash": "5eb274ec66bfeba4178b8ec1e77206a5a38e67f6363afaf599aa98212207b188",
-      "created_at": "2026-12-27T01:04:54.654Z"
+      "content_hash": "73a8aff7e31e0cbd0801629751208aac8cdb1086b6d1a639beabe0b5d84c7452",
+      "created_at": "2026-12-31T16:26:21.595Z"
     },
     "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants",
@@ -26635,8 +26636,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "88adb7309cbcadb9e2ee9cf4c41c346a12556e4dd5dd604ceec0dd5e3651284e",
-      "created_at": "2026-12-31T06:40:39.648Z"
+      "content_hash": "4008d86ce5a8903cf94b81c0882a7b714a92252067147ca8ab1b92f62e5ec31b",
+      "created_at": "2026-12-31T16:27:06.958Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -27284,8 +27285,8 @@
       "title": "Research & Knowledge Intelligence: n4ze3m/tiny-voca Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-n4ze3m-tiny-voca-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invari.md",
       "repository": "n4ze3m/tiny-voca",
-      "content_hash": "ec8d065e9d4ade55a456750fef7bac2a381af39cfb897dcd6dcea758c0768db9",
-      "created_at": "2026-12-23T09:57:31.312Z"
+      "content_hash": "e2483ae38215cc6143b32a3660d1dbce3f0f0668192d1a43687b2f9c4d6efa6c",
+      "created_at": "2026-12-31T16:26:04.391Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-yazinsai-openoats-core-invariants",
@@ -27344,8 +27345,8 @@
       "title": "Research & Knowledge Intelligence: hf-n4ze3m-tiny-voca-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-n4ze3m-tiny-voca-learnings-research-knowledge-intelligence-hf-n4ze3m-tiny-voc.md",
       "repository": "hf-n4ze3m-tiny-voca-learnings",
-      "content_hash": "75ee146b9395aac5ea5badad23c04daa784118bf8eb239500f4b1e526bf1dbd8",
-      "created_at": "2026-12-23T10:01:10.392Z"
+      "content_hash": "def20fb3c8818c033d584ad2b47f882fd345745a9bd4bae543bb2c88a32df048",
+      "created_at": "2026-12-31T16:26:25.968Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants",
@@ -69520,8 +69521,8 @@
       "title": "Quality & Verification Intelligence: open-ani/animeko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-ani-animeko-quality-verification-intelligence-open-ani-animeko-core-invaria.md",
       "repository": "open-ani/animeko",
-      "content_hash": "8d5cb11cb16ca0f9512091eabe22b4e615a8e5af6555b7b81be6a0908195e03d",
-      "created_at": "2026-12-12T05:57:34.406Z"
+      "content_hash": "d72ba369e41f81da0368c6fd5bfb572f618c2161a5bf5ba02a787832076c1003",
+      "created_at": "2026-12-31T16:26:14.399Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-ani-animeko-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-open-ani-animeko-learnings-core-invariants",
@@ -69529,8 +69530,8 @@
       "title": "Quality & Verification Intelligence: open-ani-animeko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-ani-animeko-learnings-quality-verification-intelligence-open-ani-animeko-le.md",
       "repository": "open-ani-animeko-learnings",
-      "content_hash": "388ff12cee1d93790a118aec46c07fbc7a09793011fc511d1ffc7ad8bc9cd2fd",
-      "created_at": "2026-12-12T05:57:46.025Z"
+      "content_hash": "3874fc78c7540d0d0770a5555066596f0f309963762e8c6c91c4287e6b66653f",
+      "created_at": "2026-12-31T16:26:28.436Z"
     },
     "DOM-D-74E62D08": {
       "record_id": "DOM-D-74E62D08",
@@ -93445,6 +93446,48 @@
       "repository": "babysor-universalthroat-learnings",
       "content_hash": "ea527a2420d2900815820293b0ca67b781b91114eb1c4ae013ada4cbcb84b04d",
       "created_at": "2026-12-31T15:09:53.865Z"
+    },
+    "DOM-D-E00DFF79": {
+      "record_id": "DOM-D-E00DFF79",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): aleo-labs-protocol/snarkOS",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  \n> **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  \n> **Source Version**: `c439c1d1`  \n> **License**: Apache-2.0  \n> **Synthesized By",
+      "content_hash": "d4231b13ff0df1e7f815f3e7ad0683c4d6ec8b2d9e606a4a23f3fe7dbdf59854",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  \n> **Source**: github ([https://github.com -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  \n> **Source**: github ([https://github.com",
+      "provenance": {
+        "source_uri": "project://aleo-labs-protocol-snarkos/aleo-labs-protocol-snarkos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T16:26:29.345Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aleo-labs-protocol-snarkos)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of aleo-labs-protocol-snarkos"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T16:27:05.593Z"
     }
   }
 }

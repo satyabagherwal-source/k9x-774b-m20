@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T16:10:14.523Z",
+  "last_updated": "2026-12-31T16:26:20.583Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "229d95ad9db7c3fa50cb1b69aac44d625efad346da6725d156684213dda7fb6b",
-      "verified_at": "2026-12-31T06:40:28.726Z",
+      "content_hash": "1fa41912e48f3171583264d85993b13aeafecf581a24fdb976ef517a0cced5a0",
+      "verified_at": "2026-12-31T16:26:16.155Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T06:40:28.726Z"
+      "last_updated": "2026-12-31T16:26:16.155Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -5421,14 +5421,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-llphant-llphant",
-      "content_hash": "c4012d1e4589d3990ec04ba6a3d07d0c0976ffbc50708c3097b61953976e2e75",
-      "verified_at": "2026-12-27T01:04:53.939Z",
+      "content_hash": "4aa88980f9daad2f2063d6b33e7e6f787f533b69846c55d8952c1cb79492b4d6",
+      "verified_at": "2026-12-31T16:26:20.583Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T01:04:53.939Z"
+      "last_updated": "2026-12-31T16:26:20.583Z"
     },
     "ant-design/pro-components": {
       "repository": "ant-design/pro-components",
@@ -9576,14 +9576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-ani-animeko",
-      "content_hash": "52a7cfacefef1184da0fe56fdff8259349772aa16318f57787c51a4e96a59762",
-      "verified_at": "2026-12-27T11:39:26.218Z",
+      "content_hash": "9ff2280f599090565a67b8f65ddd79692349e25ec6ca17c54be4368e7573e710",
+      "verified_at": "2026-12-31T16:26:13.381Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T11:39:26.218Z"
+      "last_updated": "2026-12-31T16:26:13.381Z"
     },
     "k3s-io/k3s": {
       "repository": "k3s-io/k3s",
@@ -19161,14 +19161,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
-      "content_hash": "13edf4251ff0fd61fe5241b6b964b0c1ba90f04b420886c9680be267879141d8",
-      "verified_at": "2026-12-23T09:57:30.868Z",
+      "content_hash": "ef9aae723a07836a7e1ff937500b0acf023fb6b1d82784a2ba056916ed442544",
+      "verified_at": "2026-12-31T16:26:03.878Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T09:57:30.868Z"
+      "last_updated": "2026-12-31T16:26:03.878Z"
     },
     "yazinsai/OpenOats": {
       "repository": "yazinsai/OpenOats",

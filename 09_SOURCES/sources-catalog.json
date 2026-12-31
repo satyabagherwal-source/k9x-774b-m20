@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "f22f025d",
+    "sourceVersion": "c439c1d1",
     "license": "Apache-2.0",
-    "contentHash": "229d95ad9db7c3fa50cb1b69aac44d625efad346da6725d156684213dda7fb6b",
-    "lastHarvestedAt": "2026-12-31T06:40:28.717Z",
+    "contentHash": "1fa41912e48f3171583264d85993b13aeafecf581a24fdb976ef517a0cced5a0",
+    "lastHarvestedAt": "2026-12-31T16:26:16.144Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -3533,10 +3533,10 @@
     "repository": "LLPhant/LLPhant",
     "platform": "github",
     "sourceUrl": "https://github.com/LLPhant/LLPhant",
-    "sourceVersion": "6ef54781",
+    "sourceVersion": "dabc75ca",
     "license": "MIT",
-    "contentHash": "c4012d1e4589d3990ec04ba6a3d07d0c0976ffbc50708c3097b61953976e2e75",
-    "lastHarvestedAt": "2026-12-27T01:04:53.930Z",
+    "contentHash": "4aa88980f9daad2f2063d6b33e7e6f787f533b69846c55d8952c1cb79492b4d6",
+    "lastHarvestedAt": "2026-12-31T16:26:20.571Z",
     "learningId": "learn-github-llphant-llphant"
   },
   "ant-design-pro-components": {
@@ -6303,10 +6303,10 @@
     "repository": "open-ani/animeko",
     "platform": "github",
     "sourceUrl": "https://github.com/open-ani/animeko",
-    "sourceVersion": "4b2573c5",
+    "sourceVersion": "097f6906",
     "license": "AGPL-3.0",
-    "contentHash": "52a7cfacefef1184da0fe56fdff8259349772aa16318f57787c51a4e96a59762",
-    "lastHarvestedAt": "2026-12-27T11:39:26.209Z",
+    "contentHash": "9ff2280f599090565a67b8f65ddd79692349e25ec6ca17c54be4368e7573e710",
+    "lastHarvestedAt": "2026-12-31T16:26:13.369Z",
     "learningId": "learn-github-open-ani-animeko"
   },
   "k3s-io-k3s": {
@@ -12715,8 +12715,8 @@
     "sourceUrl": "https://huggingface.co/n4ze3m/tiny-voca",
     "sourceVersion": "hf-n4ze3m-tiny-voca",
     "license": "Open-Source",
-    "contentHash": "13edf4251ff0fd61fe5241b6b964b0c1ba90f04b420886c9680be267879141d8",
-    "lastHarvestedAt": "2026-12-23T09:57:30.857Z",
+    "contentHash": "ef9aae723a07836a7e1ff937500b0acf023fb6b1d82784a2ba056916ed442544",
+    "lastHarvestedAt": "2026-12-31T16:26:03.867Z",
     "learningId": "learn-huggingface-n4ze3m-tiny-voca"
   },
   "yazinsai-openoats": {

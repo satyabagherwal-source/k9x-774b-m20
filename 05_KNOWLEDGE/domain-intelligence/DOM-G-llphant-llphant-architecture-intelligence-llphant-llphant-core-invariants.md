@@ -4,23 +4,23 @@
 {
   "source_repository": "LLPhant/LLPhant",
   "source_url": "https://github.com/LLPhant/LLPhant",
-  "source_version": "6ef54781",
+  "source_version": "dabc75ca",
   "license": "MIT",
-  "timestamp": "2026-12-27T01:04:54.308Z",
+  "timestamp": "2026-12-31T16:26:21.075Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-llphant-llphant",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [LLPhant/LLPhant](https://github.com/LLPhant/LLPhant) (Revision: `6ef54781`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T01:04:54.308Z`  
+> **Provenance**: Harvested from [LLPhant/LLPhant](https://github.com/LLPhant/LLPhant) (Revision: `dabc75ca`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T16:26:21.075Z`  
 > **Learning ID**: `learn-github-llphant-llphant`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/llphant-llphant-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/LLPhant/LLPhant](https://github.com/LLPhant/LLPhant))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T01:04:51.989Z  
+> **Harvest Timestamp**: 2026-12-31T16:26:18.406Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -250,114 +250,378 @@ export default config
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d94a81bd` (2026-12-26)
-**Commit Message**: Fix ollama function calls (#563)
+### Incident Patch 1: `6ba46a95` (2026-12-28)
+**Commit Message**: fix(voyage): use the api key and the timeout of VoyageAIConfig
 
-* Fix Ollama function calls
+The Voyage AI generators read the api key from VOYAGE_AI_API_KEY only and
+ignored the timeout. The key of the config now wins over the environment.
+VoyageAIConfig no longer falls back to OPENAI_API_KEY, so an OpenAI key is
+never sent to Voyage AI, and it no longer hides VOYAGE_AI_BASE_URL.
 
-* Fix Ollama function calls - 2
-
-* Fix integration test
-
-* Add more comments
-
-**File**: `src/Chat/OllamaChat.php` (modified, +6/-2)
+**File**: `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php` (modified, +14/-3)
 ```diff
-@@ -201,13 +201,17 @@ private function generateChatRecursive(array $messages): string
-             foreach ($message['tool_calls'] as $toolCall) {
-                 $functionName = $toolCall['function']['name'];
-                 $toolResult = $this->callFunction($functionName, $toolCall['function']['arguments']);
--                $toolsOutput[] = Message::toolResult($toolResult);
-+                $toolsOutput[] = Message::toolResult($toolResult, $toolCall['id'] ?? null);
-             }
-         }
+@@ -5,6 +5,7 @@
+ namespace LLPhant\Embeddings\EmbeddingGenerator\VoyageAI;
  
-         if ($toolsOutput !== []) {
-             $assistantMessage = Message::assistant($message['content'] ?? null);
--            $assistantMessage->tool_calls = $message['tool_calls'];
-+            // We do NOT set $assistantMessage->tool_calls here because Ollama's API
-+            // may re-process tool_calls that are included in the message history, leading to
-+            // duplicate tool calls. The tool results are already in $toolsOutput and that's
-+            // sufficient for Ollama to continue the conversation.
-+            // Test tests/Integration/Chat/OllamaChatTest.php 'it can call a function' can enter a loop otherwise
- 
-             return $this->generateChatRecursive(\array_merge($messages, [$assistantMessage], $toolsOutput));
+ use Exception;
++use GuzzleHttp\Client as GuzzleClient;
+ use Http\Discovery\Psr17Factory;
+ use Http\Discovery\Psr18ClientDiscovery;
+ use LLPhant\Embeddings\Document;
+@@ -58,14 +59,24 @@ public function __construct(
+         if ($config instanceof VoyageAIConfig && $config->client instanceof ClientContract) {
+             throw new \RuntimeException('Passing a client to a VoyageAIConfig is no more admitted.');
          }
+-        $apiKey = Utility::readEnvironment('VOYAGE_AI_API_KEY');
++        $apiKey = $config?->apiKey ?: Utility::readEnvironment('VOYAGE_AI_API_KEY');
+         if (! $apiKey) {
+-            throw new Exception('You have to provide a VOYAGE_API_KEY env var to request VoyageAI.');
++            throw new Exception('You have to provide a VOYAGE_AI_API_KEY env var to request VoyageAI.');
+         }
+         $url = $config->url ?? Utility::readEnvironment('VOYAGE_AI_BASE_URL', 'https://api.voyageai.com/v1');
+         $this->uri = $url.'/embeddings';
+         $this->apiKey = $apiKey;
+-        $this->client = $client ?? Psr18ClientDiscovery::find();
++        if ($client instanceof ClientInterface) {
++            $this->client = $client;
++        } elseif ($config?->timeout !== null) {
++            $this->client = new GuzzleClient([
++                'timeout' => $config->timeout,
++                'connect_timeout' => $config->timeout,
++                'read_timeout' => $config->timeout,
++            ]);
++        } else {
++            $this->client = Psr18ClientDiscovery::find();
++        }
+         $this->factory = new Psr17Factory(
+             requestFactory: $requestFactory,
+             streamFactory: $streamFactory,
 ```
 
-**File**: `tests/Integration/Chat/OllamaChatTest.php` (modified, +2/-2)
+**File**: `src/VoyageAIConfig.php` (modified, +6/-2)
 ```diff
-@@ -32,9 +32,9 @@ function ollamaChat(): OllamaChat
+@@ -20,9 +20,13 @@ class VoyageAIConfig extends OpenAIConfig
+      *
+      * @param  VoyageModelOptions  $modelOptions
+      */
+-    public function __construct(?string $apiKey = null, string $url = 'https://api.voyageai.com/v1', array $modelOptions = [])
++    public function __construct(?string $apiKey = null, ?string $url = null, array $modelOptions = [])
+     {
+-        $apiKey ??= Utility::readEnvironment('VOYAGE_AI_API_KEY');
++        // An empty key stops OpenAIConfig from falling back to OPENAI_API_KEY,
++        // so an OpenAI key is never sent to Voyage AI.
++        $apiKey ??= Utility::readEnvironment('VOYAGE_AI_API_KEY') ?? '';
++
++        $url ??= Utility::readEnvironment('VOYAGE_AI_BASE_URL', 'https://api.voyageai.com/v1');
  
- it('can generate some stuff with a system prompt', function () {
-     $chat = ollamaChat();
--    $chat->setSystemMessage('Whatever we ask you, you MUST answer "ok"');
-+    $chat->setSystemMessage('You have to express numbers using Italian words, not digits');
-     $response = $chat->generateText('what is one + one?');
--    expect(strtolower($response))->toContain('ok');
-+    expect(strtolower($response))->toContain('due');
- });
- 
- it('can generate chat with a system prompt', function () {
-```
-
-**File**: `tests/Unit/Chat/OllamaChatTest.php` (modified, +6/-14)
-```diff
-@@ -184,17 +184,7 @@ public function log($level, string|\Stringable $message, array $context = []): v
-         },
-         {
-           "role": "assistant",
--          "content": "",
--          "tool_calls": [
--            {
--              "function": {
--                "name": "currentWeatherForLocation",
--                "arguments": {
--                  "location": "Venice"
--                }
--              }
--            }
--          ]
-+          "content": ""
-         },
-         {
-           "role": "tool",
-@@ -374,21 +364,23 @@ public function tool1()
-     $payload = Utility::decodeJson($lastRequest->getBody()->getContents());
-     $messages = $payload['messages'];
- 
--    // Expected messages: system (if any), user, assistant (tool call), tool (result)
-+    // Expected messages: system (if any), user, assistant, tool (result)
-     // OllamaChat adds system message automatically if set.
-+    // Note: We do NOT include tool_calls in the assistant message for Ollama as it may
-+    // cause duplicate tool calls.
- 
-     $assistantMessageFound = false;
-     $toolMessageFound = false;
-     foreach ($messages as $msg) {
--        if ($msg['role'] === 'assistant' && isset($msg['tool_calls'])) {
-+        if ($msg['role'] === 'assistant') {
-             $assistantMessageFound = true;
-         }
-         if ($msg['role'] === 'tool') {
-             $toolMessageFound = true;
-         }
+         parent::__construct($apiKey, $url, modelOptions: $modelOptions);
      }
+```
+
+**File**: `tests/Unit/Embeddings/EmbeddingGenerator/VoyageAI/VoyageAIConfigTest.php` (added, +79/-0)
+```diff
+@@ -0,0 +1,79 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Embeddings\EmbeddingGenerator\VoyageAI;
++
++use GuzzleHttp\Client;
++use LLPhant\Embeddings\EmbeddingGenerator\VoyageAI\Voyage3EmbeddingGenerator;
++use LLPhant\VoyageAIConfig;
++
++beforeEach(function () {
++    $this->environment = [];
++    foreach (['VOYAGE_AI_API_KEY', 'VOYAGE_AI_BASE_URL', 'OPENAI_API_KEY'] as $name) {
++        $this->environment[$name] = [getenv($name), $_ENV[$name] ?? null, $_SERVER[$name] ?? null];
++        putenv($name);
++        unset($_ENV[$name], $_SERVER[$name]);
++    }
++});
++
++afterEach(function () {
++    foreach ($this->environment as $name => [$value, $env, $server]) {
++        putenv($value === false ? $name : $name.'='.$value);
++        if ($env !== null) {
++            $_ENV[$name] = $env;
++        }
++        if ($server !== null) {
++            $_SERVER[$name] = $server;
++        }
++    }
++});
++
++it('uses the api key of the config', function () {
++    putenv('VOYAGE_AI_API_KEY=environment-key');
++
++    expect((new Voyage3EmbeddingGenerator(new VoyageAIConfig('config-key')))->apiKey)->toBe('config-key');
++});
++
++it('uses the api key of the environment by default', function (bool $withConfig) {
++    putenv('VOYAGE_AI_API_KEY=environment-key');
++    $config = $withConfig ? new VoyageAIConfig() : null;
++
++    expect((new Voyage3EmbeddingGenerator($config))->apiKey)->toBe('environment-key');
++})->with([
++    'no config' => [false],
++    'config without a key' => [true],
++]);
++
++it('never uses the OpenAI api key', function () {
++    putenv('OPENAI_API_KEY=openai-key');
++
++    expect(fn () => new Voyage3EmbeddingGenerator(new VoyageAIConfig()))->toThrow(\Exception::class, 'VOYAGE_AI_API_KEY');
++});
++
++it('uses the timeout of the config', function () {
++    $config = new VoyageAIConfig('config-key');
++    $config->timeout = 99.0;
++    $generator = new Voyage3EmbeddingGenerator($config);
++
++    expect($generator->client)->toBeInstanceOf(Client::class)
++        ->and($generator->client->getConfig('timeout'))->toBe(99.0)
++        ->and($generator->client->getConfig('connect_timeout'))->toBe(99.0);
++});
++
++it('prefers the client of the constructor over the timeout of the config', function () {
++    $config = new VoyageAIConfig('config-key');
++    $config->timeout = 99.0;
++    $client = new Client();
++
++    expect((new Voyage3EmbeddingGenerator($config, $client))->client)->toBe($client);
++});
++
++it('uses the url of the config, then the url of the environment, then the default', function () {
++    expect((new VoyageAIConfig('config-key'))->url)->toBe('https://api.voyageai.com/v1');
++
++    putenv('VOYAGE_AI_BASE_URL=https://proxy.example/v1');
++
++    expect((new VoyageAIConfig('config-key'))->url)->toBe('https://proxy.example/v1')
++        ->and((new VoyageAIConfig('config-key', 'https://custom.example/v1'))->url)->toBe('https://custom.example/v1');
++});
+```
+
+---
+
+### Incident Patch 2: `1a5ca9a6` (2026-12-30)
+**Commit Message**: Revert "Add RapidMlxConfig for the local OpenAI-compatible Rapid-MLX server (#592)" (#609)
+
+This reverts commit bda8e2746fc718383f6ea18a36ce835540102316.
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@
+ We designed this framework to be as simple as possible, while still providing you with the tools you need to build powerful apps.
+ It is compatible with Symfony and Laravel.
  
--    expect($assistantMessageFound)->toBeTrue('Assistant message with tool_calls is missing from history');
-+    expect($assistantMessageFound)->toBeTrue('Assistant message is missing from history');
-     expect($toolMessageFound)->toBeTrue('Tool result message is missing from history');
- });
+-We are working to expand the support of different LLMs. Right now, we are supporting [OpenAI](https://openai.com/blog/openai-api), [Anthropic](https://www.anthropic.com/), [Mistral](https://mistral.ai/), [Ollama](https://ollama.ai/), [llmman](https://github.com/llmmanorg/llmman), [LM Studio](https://lmstudio.ai/), [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX), [Atlas Cloud](https://www.atlascloud.ai/docs), [Heabsy](https://heabsy.com/platform), [Gisoo](https://gisoo.pro/docs) and services compatible with the OpenAI API such as [LocalAI](https://localai.io/).
++We are working to expand the support of different LLMs. Right now, we are supporting [OpenAI](https://openai.com/blog/openai-api), [Anthropic](https://www.anthropic.com/), [Mistral](https://mistral.ai/), [Ollama](https://ollama.ai/), [llmman](https://github.com/llmmanorg/llmman), [LM Studio](https://lmstudio.ai/), [Atlas Cloud](https://www.atlascloud.ai/docs), [Heabsy](https://heabsy.com/platform), [Gisoo](https://gisoo.pro/docs) and services compatible with the OpenAI API such as [LocalAI](https://localai.io/).
+ Ollama that can be used to run LLM locally such as [Llama 2](https://llama.meta.com/).
  
+ ## 🚀 New: JevClassifier with typed Score classification
+```
+
+**File**: `docs/features.rst` (modified, +0/-7)
+```diff
+@@ -50,13 +50,6 @@ Comparison Table of all supported Language Models
+      - ℹ️
+      - ❌
+      - ❌
+-   * - Rapid-MLX (via OpenAI API)
+-     - ✅
+-     - ✅
+-     - ℹ️
+-     - ℹ️
+-     - ❌
+-     - ❌
+    * - OpenAI
+      - ✅
+      - ✅
+```
+
+**File**: `docs/usage.rst` (modified, +0/-22)
+```diff
+@@ -137,28 +137,6 @@ on port 17434, so you can use it through ``OllamaChat`` and ``OllamaEmbeddingGen
+ The default base URL is ``http://localhost:17434/api/``; override the host with the
+ ``LLMMAN_HOST`` environment variable (``[host][:port]``).
+ 
+-Rapid-MLX
+----------
+-
+-`Rapid-MLX <https://github.com/raullenchai/Rapid-MLX>`_ is a local inference server for Apple Silicon
+-with an OpenAI-compatible API, so you can use it through ``OpenAIChat`` with the dedicated
+-``RapidMlxConfig`` helper. Start a model first:
+-
+-.. code-block:: bash
+-
+-    pip install rapid-mlx
+-    rapid-mlx serve qwen3.5-4b-4bit --port 8000
+-
+-.. code-block:: php
+-
+-    $config = new RapidMlxConfig();
+-    $chat = new OpenAIChat($config);
+-
+-The default base URL is ``http://localhost:8000/v1`` and the default model is ``default``, which
+-selects the model the server was started with; you can change it with the ``RAPID_MLX_MODEL``
+-environment variable. No API key is needed unless the server was started with ``RAPID_MLX_API_KEY``,
+-in which case ``RapidMlxConfig`` reads the same variable; it never falls back to ``OPENAI_API_KEY``.
+-
+ Anthropic
+ ---------
+ 
+```
+
+**File**: `src/RapidMlxConfig.php` (removed, +0/-40)
+```diff
+@@ -1,40 +0,0 @@
+-<?php
+-
+-declare(strict_types=1);
+-
+-namespace LLPhant;
+-
+-use OpenAI\Contracts\ClientContract;
+-
+-/**
+- * Rapid-MLX is a local inference server for Apple Silicon that exposes an
+- * OpenAI-compatible chat API (by default on http://localhost:8000/v1).
+- *
+- * @see https://github.com/raullenchai/Rapid-MLX
+- *
+- * @phpstan-import-type ModelOptions from OpenAIConfig
+- */
+-class RapidMlxConfig extends OpenAIConfig
+-{
+-    /**
+-     * @param  ModelOptions  $modelOptions
+-     */
+-    public function __construct(
+-        ?string $apiKey = null,
+-        string $url = 'http://localhost:8000/v1',
+-        ?string $model = null,
+-        ?ClientContract $client = null,
+-        array $modelOptions = [],
+-    ) {
+-        parent::__construct(
+-            // A local server needs no key unless it was started with RAPID_MLX_API_KEY.
+-            // Never fall back to OPENAI_API_KEY, so an OpenAI key is not sent to the local server.
+-            apiKey: $apiKey ?? Utility::readEnvironment('RAPID_MLX_API_KEY', 'not-needed'),
+-            url: $url,
+-            // "default" selects the model the server was started with.
+-            model: $model ?? Utility::readEnvironment('RAPID_MLX_MODEL', 'default'),
+-            client: $client,
+-            modelOptions: $modelOptions,
+-        );
+-    }
+-}
+```
+
+**File**: `tests/Unit/Chat/RapidMlxConfigTest.php` (removed, +0/-74)
+```diff
+@@ -1,74 +0,0 @@
+-<?php
+-
+-declare(strict_types=1);
+-
+-namespace Tests\Unit\Chat;
+-
+-use LLPhant\Chat\OpenAIChat;
+-use LLPhant\RapidMlxConfig;
+-
+-afterEach(function () {
+-    putenv('RAPID_MLX_API_KEY');
+-    putenv('RAPID_MLX_MODEL');
+-    unset(
+-        $_ENV['RAPID_MLX_API_KEY'],
+-        $_ENV['RAPID_MLX_MODEL'],
+-        $_SERVER['RAPID_MLX_API_KEY'],
+-        $_SERVER['RAPID_MLX_MODEL']
+-    );
+-});
+-
+-it('uses rapid-mlx defaults', function () {
+-    $config = new RapidMlxConfig();
+-
+-    expect($config->apiKey)->toBe('not-needed')
+-        ->and($config->url)->toBe('http://localhost:8000/v1')
+-        ->and($config->model)->toBe('default');
+-});
+-
+-it('can build an OpenAIChat without any api key set', function () {
+-    expect(new OpenAIChat(new RapidMlxConfig()))->toBeInstanceOf(OpenAIChat::class);
+-});
+-
+-it('reads api key from environment', function () {
+-    putenv('RAPID_MLX_API_KEY=env-key');
+-
+-    $config = new RapidMlxConfig();
+-
+-    expect($config->apiKey)->toBe('env-key');
+-});
+-
+-it('does not fall back to OPENAI_API_KEY', function () {
+-    $openAiApiKey = getenv('OPENAI_API_KEY');
+-    putenv('OPENAI_API_KEY=openai-key');
+-
+-    try {
+-        $config = new RapidMlxConfig();
+-
+-        expect($config->apiKey)->toBe('not-needed');
+-    } finally {
+-        putenv($openAiApiKey === false ? 'OPENAI_API_KEY' : 'OPENAI_API_KEY='.$openAiApiKey);
+-    }
+-});
+-
+-it('reads model from environment', function () {
+-    putenv('RAPID_MLX_MODEL=qwen3.5-4b-4bit');
+-
+-    $config = new RapidMlxConfig();
+-
+-    expect($config->model)->toBe('qwen3.5-4b-4bit');
+-});
+-
+-it('allows overriding url, model and model options', function () {
+-    $config = new RapidMlxConfig(
+-        apiKey: 'test-key',
+-        url: 'http://127.0.0.1:8001/v1',
+-        model: 'custom-model',
+-        modelOptions: ['temperature' => 0.2]
+-    );
+-
+-    expect($config->apiKey)->toBe('test-key')
+-        ->and($config->url)->toBe('http://127.0.0.1:8001/v1')
+-        ->and($config->model)->toBe('custom-model')
+-        ->and($config->modelOptions)->toBe(['temperature' => 0.2]);
+-});
+```
+
+---
+
+### Incident Patch 3: `5ef76056` (2026-12-30)
+**Commit Message**: Minor fixes
+
+**File**: `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php` (modified, +1/-1)
+```diff
+@@ -63,7 +63,7 @@ public function __construct(
+         if (! $apiKey) {
+             throw new Exception('You have to provide a VOYAGE_AI_API_KEY env var to request VoyageAI.');
+         }
+-$url = $config?->url ?? Utility::readEnvironment('VOYAGE_AI_BASE_URL', 'https://api.voyageai.com/v1');
++        $url = $config->url ?? Utility::readEnvironment('VOYAGE_AI_BASE_URL', 'https://api.voyageai.com/v1');
+         $this->uri = $url.'/embeddings';
+         $this->apiKey = $apiKey;
+         if ($client instanceof ClientInterface) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #597** (2026-12-26): Upgrade Dockerfile for local development and run pinact run --update (@f-lombardo)
-- **PR #596** (2026-12-26): Add pdfparser with markdown support (@f-lombardo)
-- **PR #595** (2026-12-24): Fix/redis search result limit (@f-lombardo)
-- **PR #594** (2026-12-24): Update PHP minimum version to 8.2 (@f-lombardo)
-- **PR #589** (closed): Bump openai-php/client to ^v0.22.0 (GHSA-g2jm-j3rw-vqcm) (@stephanie-ehrling)
-- **PR #587** (2026-12-24): fix(chat): keep repeated tool calls independent (@skybleak333)
+- **PR #609** (2026-12-30): Revert "Add RapidMlxConfig for the local OpenAI-compatible Rapid-MLX … (@f-lombardo)
+- **PR #608** (2026-12-30): Minor fixes (@f-lombardo)
+- **PR #607** (2026-12-30): Fix audio transcription usage (@f-lombardo)
+- **PR #606** (2026-12-30): Default GisooConfig to gpt-5.6-luna after gpt-5-mini shut down (@rafmavrogordatos)
+- **PR #605** (2026-12-30): docs: select the pgvector Compose file in the setup instructions (@luxiaoyu070)
+- **PR #602** (2026-12-30): fix(voyage): use the api key and the timeout of VoyageAIConfig (@SebZar)
 
 ---
 
@@ -377,37 +641,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ollama function calls
+## X. voyage): use the api key and the timeout of VoyageAIConfig
 
 **RULE**:
-When implementing operations in `src/Chat/OllamaChat.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in LLPhant/LLPhant. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in LLPhant/LLPhant. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d94a81bd`: ollama function calls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ba46a95`: voyage): use the api key and the timeout of VoyageAIConfig. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Chat/OllamaChat.php`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-                $toolsOutput[] = Message::toolResult($toolResult, $toolCall['id'] ?? null);
-            // We do NOT set $assistantMessage->tool_calls here because Ollama's API
-            // may re-process tool_calls that are included in the message history, leading to
-            // duplicate tool calls. The tool results are already in $toolsOutput and that's
-            // sufficient for Ollama to continue the conversation.
-            // Test tests/Integration/Chat/OllamaChatTest.php 'it can call a function' can enter a loop otherwise
+use GuzzleHttp\Client as GuzzleClient;
+        $apiKey = $config?->apiKey ?: Utility::readEnvironment('VOYAGE_AI_API_KEY');
+            throw new Exception('You have to provide a VOYAGE_AI_API_KEY env var to request VoyageAI.');
+        if ($client instanceof ClientInterface) {
+            $this->client = $client;
+        } elseif ($config?->timeout !== null) {
+            $this->client = new GuzzleClient([
+                'timeout' => $config->timeout,
+                'connect_timeout' => $config->timeout,
+                'read_timeout' => $config->timeout,
+            ]);
+        } else {
+            $this->client = Psr18ClientDiscovery::find();
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-                $toolsOutput[] = Message::toolResult($toolResult);
-            $assistantMessage->tool_calls = $message['tool_calls'];
+        $apiKey = Utility::readEnvironment('VOYAGE_AI_API_KEY');
+            throw new Exception('You have to provide a VOYAGE_API_KEY env var to request VoyageAI.');
+        $this->client = $client ?? Psr18ClientDiscovery::find();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d94a81bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ba46a95` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

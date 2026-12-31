@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-4BOM",
-    "timestamp": "2026-12-29T15:30:08.806Z",
-    "repository": "karmada-io/karmada",
-    "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "9e0f5ee9bb0935a594b35350e687f30c06faa903f70ad13e8494f6bba4a184fe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-RQ34",
-    "timestamp": "2026-12-29T15:48:20.560Z",
-    "repository": "digitalbazaar/pyld",
-    "learningId": "learn-github-digitalbazaar-pyld",
-    "contentHash": "b9804ade91ffabafa7c0c4deb6cfd4610865098218bd8781b6844d2ea7a8a46b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-RVSG",
-    "timestamp": "2026-12-29T15:48:27.952Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "3d210e6a1cef096d4d1c327011e020c1cfbc5a1386ebd62bd1ef3a225a87b2da",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-IKF9",
-    "timestamp": "2026-12-29T16:09:12.933Z",
-    "repository": "jtrivedi/Wave",
-    "learningId": "learn-github-jtrivedi-wave",
-    "contentHash": "2cc4a6f833044936561ecafac6e8b0772bc4606874aadb5a5f59cf94ce49c1ef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-APOD",
     "timestamp": "2026-12-29T16:31:06.109Z",
     "repository": "clockworklabs/SpacetimeDB",
@@ -7490,6 +7430,66 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "8fc0800f35b7ef1132f3cae23923b90660df22c0975e41cc70ae1f43bcca8a8f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-ZXSK",
+    "timestamp": "2026-12-31T16:26:03.860Z",
+    "repository": "n4ze3m/tiny-voca",
+    "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+    "contentHash": "ef9aae723a07836a7e1ff937500b0acf023fb6b1d82784a2ba056916ed442544",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-054J",
+    "timestamp": "2026-12-31T16:26:13.363Z",
+    "repository": "open-ani/animeko",
+    "learningId": "learn-github-open-ani-animeko",
+    "contentHash": "9ff2280f599090565a67b8f65ddd79692349e25ec6ca17c54be4368e7573e710",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-079M",
+    "timestamp": "2026-12-31T16:26:16.138Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "1fa41912e48f3171583264d85993b13aeafecf581a24fdb976ef517a0cced5a0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-0AOL",
+    "timestamp": "2026-12-31T16:26:20.565Z",
+    "repository": "LLPhant/LLPhant",
+    "learningId": "learn-github-llphant-llphant",
+    "contentHash": "4aa88980f9daad2f2063d6b33e7e6f787f533b69846c55d8952c1cb79492b4d6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

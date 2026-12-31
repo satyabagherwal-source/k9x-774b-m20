@@ -23167,3 +23167,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-12-31T16:09:57.531Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `abf5ac41` | Multi-dimensional audit evidence | 2026-12-31T16:10:10.324Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5667b05e` | Multi-dimensional audit evidence | 2026-12-31T16:10:14.510Z |
+| `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-12-31T16:26:03.867Z |
+| `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `097f6906` | Multi-dimensional audit evidence | 2026-12-31T16:26:13.369Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `c439c1d1` | Multi-dimensional audit evidence | 2026-12-31T16:26:16.144Z |
+| `learn-github-llphant-llphant` | `https://github.com/LLPhant/LLPhant` | `dabc75ca` | Multi-dimensional audit evidence | 2026-12-31T16:26:20.571Z |
+| `learn-dom-d-e00dff79` | `project://aleo-labs-protocol-snarkos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | 2026-12-31T16:27:05.693Z |

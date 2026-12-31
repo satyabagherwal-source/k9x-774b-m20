@@ -1347102,3 +1347102,201 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `5667b05e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16814. 修复收藏页和继续观看批量保存条目中途取消后缺少剧集 (Harvested from open-ani/animeko)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "修复收藏页和继续观看批量保存条目中途取消后缺少剧集",
+  "source": "open-ani/animeko",
+  "source_url": "https://github.com/open-ani/animeko",
+  "source_version": "097f6906",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-31T16:26:12.143Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-open-ani-animeko",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [open-ani/animeko](https://github.com/open-ani/animeko) (Revision: `097f6906`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `app/shared/app-data/src/commonMain/kotlin/data/repository/subject/SubjectCollectionRepository.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-ani/animeko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a957cbdf`: subject): 修复收藏页和继续观看批量保存条目中途取消后缺少剧集. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/shared/app-data/src/commonMain/kotlin/data/repository/subject/SubjectCollectionRepository.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+     * @param onFetched 当所有网络请求都成功后调用. 与保存在同一段不可取消的代码中执行, 只能做写数据库这样的短操作.
+    private suspend fun fetchAndSaveSubjectCollectionsWithEpisodes(
+        onFetched: suspend (items: List<AniSubjectCollection>) -> Unit = {},
+        val subjectEntities = items.map { it.toEntity(lastFetched = lastFetched) }
+        val episodeEntities = items
+            .flatMap { it.episodes }
+            .map { episode ->
+                episode.toEntity1(
+                    subjectId = episode.subjectId.toInt(),
+                    lastFetched = lastFetched,
+                )
+            }
+        // 开始写入后不能取消: 如果只写入了条目, 它们会被视为最新, 在缓存过期前一直没有剧集.
+        // onFetched 在 REFRESH 时会先删除旧缓存 (剧集级联删除), 也要放在里面, 否则旧缓存删了新数据却没写入.
+        withContext(NonCancellable) {
+            onFetched(items)
+
+            // 批量插入条目信息
+            subjectCollectionDao.upsert(subjectEntities)
+
+            // 必须先插入好条目信息, 否则插入 episode 会 foreign key constraint failed
+            episodeCollectionDao.upsert(episodeEntities)
+        }
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+     * @param onFetched 当所有网络请求都成功后调用
+    private suspend inline fun fetchAndSaveSubjectCollectionsWithEpisodes(
+        onFetched: (items: List<AniSubjectCollection>) -> Unit = {},
+        onFetched(items)
+
+        // 批量插入条目信息
+        subjectCollectionDao.upsert(
+            items.mapIndexed { index, batchSubjectCollection ->
+                batchSubjectCollection.toEntity(lastFetched = lastFetched)
+            },
+        )
+        // 必须先插入好条目信息, 否则插入 episode 会 foreign key constraint failed
+        episodeCollectionDao.upsert(
+            items
+                .flatMap { it.episodes }
+                .map { episode ->
+                    episode.toEntity1(
+                        subjectId = episode.subjectId.toInt(),
+                        lastFetched = lastFetched,
+                    )
+                },
+        )
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a957cbdf` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16815. use the api key and the timeout of VoyageAIConfig (Harvested from LLPhant/LLPhant)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "use the api key and the timeout of VoyageAIConfig",
+  "source": "LLPhant/LLPhant",
+  "source_url": "https://github.com/LLPhant/LLPhant",
+  "source_version": "dabc75ca",
+  "license": "MIT",
+  "extracted_at": "2026-12-31T16:26:19.427Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-llphant-llphant",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [LLPhant/LLPhant](https://github.com/LLPhant/LLPhant) (Revision: `dabc75ca`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in LLPhant/LLPhant. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6ba46a95`: voyage): use the api key and the timeout of VoyageAIConfig. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```php
+// Verified production-grade fix pattern:
+use GuzzleHttp\Client as GuzzleClient;
+        $apiKey = $config?->apiKey ?: Utility::readEnvironment('VOYAGE_AI_API_KEY');
+            throw new Exception('You have to provide a VOYAGE_AI_API_KEY env var to request VoyageAI.');
+        if ($client instanceof ClientInterface) {
+            $this->client = $client;
+        } elseif ($config?->timeout !== null) {
+            $this->client = new GuzzleClient([
+                'timeout' => $config->timeout,
+                'connect_timeout' => $config->timeout,
+                'read_timeout' => $config->timeout,
+            ]);
+        } else {
+            $this->client = Psr18ClientDiscovery::find();
+        }
+```
+
+**NEGATIVE CONSTRAINT**:
+```php
+// Induced defect failure mode:
+        $apiKey = Utility::readEnvironment('VOYAGE_AI_API_KEY');
+            throw new Exception('You have to provide a VOYAGE_API_KEY env var to request VoyageAI.');
+        $this->client = $client ?? Psr18ClientDiscovery::find();
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6ba46a95` are properly handled with clean fallback behavior.

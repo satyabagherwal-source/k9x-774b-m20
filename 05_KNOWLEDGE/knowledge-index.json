@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T16:10:27.472Z",
+  "last_updated": "2026-12-31T16:27:06.958Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43423,
+  "total_items": 43427,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112826,10 +112826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "f22f025d",
-      "content_hash": "6abacb5c138d343473305ee17680a0e8609c80a23d8dff0823c1c8ff18c8bd1d",
+      "source_version": "c439c1d1",
+      "content_hash": "904aef1c2908d1dd9d2aabbc1811342ddd2b4280c2ee3731ee11ec26093ed103",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T06:40:29.497Z"
+      "persisted_at": "2026-12-31T16:26:16.641Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -218703,8 +218703,8 @@
       "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "f22f025d",
-      "content_hash": "229d95ad9db7c3fa50cb1b69aac44d625efad346da6725d156684213dda7fb6b",
+      "source_version": "c439c1d1",
+      "content_hash": "1fa41912e48f3171583264d85993b13aeafecf581a24fdb976ef517a0cced5a0",
       "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
@@ -218974,7 +218974,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T06:40:28.295Z",
+      "verified_at": "2026-12-31T16:26:15.564Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251720,8 +251720,8 @@
       "slug": "open-ani-animeko",
       "platform": "github",
       "source_url": "https://github.com/open-ani/animeko",
-      "source_version": "4b2573c5",
-      "content_hash": "52a7cfacefef1184da0fe56fdff8259349772aa16318f57787c51a4e96a59762",
+      "source_version": "097f6906",
+      "content_hash": "9ff2280f599090565a67b8f65ddd79692349e25ec6ca17c54be4368e7573e710",
       "dossier_path": "07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
       "promoted_rules": [
@@ -251774,6 +251774,11 @@
           "number": 16152,
           "title": "支持 DLNA 投屏到局域网内的电视",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16814,
+          "title": "修复收藏页和继续观看批量保存条目中途取消后缺少剧集",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251781,7 +251786,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T11:39:25.766Z",
+      "verified_at": "2026-12-31T16:26:12.718Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251835,10 +251840,10 @@
       "relative_path": "08_VERIFICATION/open-ani-animeko-verification-protocol-empirical-defect-shield-for-open-ani-anim.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-ani/animeko",
       "repository": "open-ani/animeko",
-      "source_version": "4b2573c5",
-      "content_hash": "a7afe1d6810f3a9be839fc44f87972ae531ef9495fdb09b8374e70cf65b00e35",
+      "source_version": "097f6906",
+      "content_hash": "ca6b1c2d39f8775be586aa672f0edaddb4832ba52370eb048b899333e971cfd7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T11:39:27.407Z"
+      "persisted_at": "2026-12-31T16:26:14.861Z"
     },
     "candidate_directive-redundant_clone": {
       "item_id": "candidate_directive-redundant_clone",
@@ -251920,9 +251925,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-ani-animeko-learnings",
       "repository": "open-ani-animeko-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8f90cacda15a44f6c8817efe766153fb624e83a87511c026c88e7d78fae92df",
+      "content_hash": "b9d0466be168729521e5cdf12804d7f7c6f9d626b9ab871bd128c71410440d57",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T11:41:26.854Z"
+      "persisted_at": "2026-12-31T16:26:28.909Z"
     },
     "learn-huggingface-cactus-compute-whistle": {
       "learning_id": "learn-huggingface-cactus-compute-whistle",
@@ -272015,8 +272020,8 @@
       "slug": "llphant-llphant",
       "platform": "github",
       "source_url": "https://github.com/LLPhant/LLPhant",
-      "source_version": "6ef54781",
-      "content_hash": "c4012d1e4589d3990ec04ba6a3d07d0c0976ffbc50708c3097b61953976e2e75",
+      "source_version": "dabc75ca",
+      "content_hash": "4aa88980f9daad2f2063d6b33e7e6f787f533b69846c55d8952c1cb79492b4d6",
       "dossier_path": "07_PROJECT_LEARNING/llphant-llphant-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/llphant-llphant-learnings.md",
       "promoted_rules": [
@@ -272039,6 +272044,11 @@
           "number": 16097,
           "title": "ollama function calls",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16815,
+          "title": "use the api key and the timeout of VoyageAIConfig",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272046,7 +272056,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T01:04:53.461Z",
+      "verified_at": "2026-12-31T16:26:19.987Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272088,10 +272098,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-llphant-llphant-architecture-intelligence-llphant-llphant-core-invariants.md",
       "title": "Architecture Intelligence: LLPhant/LLPhant Core Invariants",
       "repository": "LLPhant/LLPhant",
-      "source_version": "6ef54781",
-      "content_hash": "5eb274ec66bfeba4178b8ec1e77206a5a38e67f6363afaf599aa98212207b188",
+      "source_version": "dabc75ca",
+      "content_hash": "73a8aff7e31e0cbd0801629751208aac8cdb1086b6d1a639beabe0b5d84c7452",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T01:04:54.654Z"
+      "persisted_at": "2026-12-31T16:26:21.595Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant",
@@ -272100,10 +272110,10 @@
       "relative_path": "08_VERIFICATION/llphant-llphant-verification-protocol-empirical-defect-shield-for-llphant-llphan.md",
       "title": "Verification Protocol: Empirical Defect Shield for LLPhant/LLPhant",
       "repository": "LLPhant/LLPhant",
-      "source_version": "6ef54781",
-      "content_hash": "776492d45b8de0bda219c033a098dbfa84e4c3f99cbe76e75a4362dfc22b35e3",
+      "source_version": "dabc75ca",
+      "content_hash": "0609df14e9ec55bcde9d672599db23fc767dc9f3efd59418213fdf9a3625a7a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T01:04:54.963Z"
+      "persisted_at": "2026-12-31T16:26:22.084Z"
     },
     "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants",
@@ -279691,9 +279701,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "88adb7309cbcadb9e2ee9cf4c41c346a12556e4dd5dd604ceec0dd5e3651284e",
+      "content_hash": "4008d86ce5a8903cf94b81c0882a7b714a92252067147ca8ab1b92f62e5ec31b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T06:40:39.648Z"
+      "persisted_at": "2026-12-31T16:27:06.958Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -284366,7 +284376,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/n4ze3m/tiny-voca",
       "source_version": "hf-n4ze3m-tiny-voca",
-      "content_hash": "13edf4251ff0fd61fe5241b6b964b0c1ba90f04b420886c9680be267879141d8",
+      "content_hash": "ef9aae723a07836a7e1ff937500b0acf023fb6b1d82784a2ba056916ed442544",
       "dossier_path": "07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md",
       "promoted_rules": [],
@@ -284375,7 +284385,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T09:57:30.345Z",
+      "verified_at": "2026-12-31T16:26:03.292Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284392,9 +284402,9 @@
       "title": "Research & Knowledge Intelligence: n4ze3m/tiny-voca Core Invariants",
       "repository": "n4ze3m/tiny-voca",
       "source_version": "hf-n4ze3m-tiny-voca",
-      "content_hash": "ec8d065e9d4ade55a456750fef7bac2a381af39cfb897dcd6dcea758c0768db9",
+      "content_hash": "e2483ae38215cc6143b32a3660d1dbce3f0f0668192d1a43687b2f9c4d6efa6c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T09:57:31.312Z"
+      "persisted_at": "2026-12-31T16:26:04.391Z"
     },
     "learn-github-yazinsai-openoats": {
       "learning_id": "learn-github-yazinsai-openoats",
@@ -284563,9 +284573,9 @@
       "title": "Research & Knowledge Intelligence: hf-n4ze3m-tiny-voca-learnings Core Invariants",
       "repository": "hf-n4ze3m-tiny-voca-learnings",
       "source_version": "HEAD",
-      "content_hash": "75ee146b9395aac5ea5badad23c04daa784118bf8eb239500f4b1e526bf1dbd8",
+      "content_hash": "def20fb3c8818c033d584ad2b47f882fd345745a9bd4bae543bb2c88a32df048",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T10:01:10.392Z"
+      "persisted_at": "2026-12-31T16:26:25.968Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants",
@@ -308576,13 +308586,13 @@
       "item_id": "candidate_directive-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UW86-.md",
-      "title": "修复部分手机输入框文字显示不全",
-      "repository": "maotoumao/MusicFree",
-      "source_version": "9d06b914",
-      "content_hash": "995e3982a3c4c29b73d494de71be8b552d4cda50e5146c5448964c74aba9f548",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-26T13:11:49.927Z"
+      "relative_path": "11_INBOX/candidate-directives/CD-05IU-.md",
+      "title": "修复收藏页和继续观看批量保存条目中途取消后缺少剧集",
+      "repository": "open-ani/animeko",
+      "source_version": "097f6906",
+      "content_hash": "31d3ad7687a28e416967e9087f5a5dd1608803b9a84d73da475c889c9cdc2dc6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T16:26:13.880Z"
     },
     "rule-9059": {
       "learning_id": "rule-9059",
@@ -494549,10 +494559,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-ani-animeko-quality-verification-intelligence-open-ani-animeko-core-invaria.md",
       "title": "Quality & Verification Intelligence: open-ani/animeko Core Invariants",
       "repository": "open-ani/animeko",
-      "source_version": "61d79bcb",
-      "content_hash": "8d5cb11cb16ca0f9512091eabe22b4e615a8e5af6555b7b81be6a0908195e03d",
+      "source_version": "097f6906",
+      "content_hash": "d72ba369e41f81da0368c6fd5bfb572f618c2161a5bf5ba02a787832076c1003",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:57:34.406Z"
+      "persisted_at": "2026-12-31T16:26:14.399Z"
     },
     "candidate_directive-subject-k": {
       "item_id": "candidate_directive-subject-k",
@@ -494574,9 +494584,9 @@
       "title": "Quality & Verification Intelligence: open-ani-animeko-learnings Core Invariants",
       "repository": "open-ani-animeko-learnings",
       "source_version": "HEAD",
-      "content_hash": "388ff12cee1d93790a118aec46c07fbc7a09793011fc511d1ffc7ad8bc9cd2fd",
+      "content_hash": "3874fc78c7540d0d0770a5555066596f0f309963762e8c6c91c4287e6b66653f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:57:46.025Z"
+      "persisted_at": "2026-12-31T16:26:28.436Z"
     },
     "rule-13620": {
       "learning_id": "rule-13620",
@@ -613050,6 +613060,58 @@
       "content_hash": "09f6c8ad22c4fc46739ce7a6ebe9a4ad734e651a7391c381a5e8f6cae040afa8",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T16:10:26.081Z"
+    },
+    "rule-16814": {
+      "learning_id": "rule-16814",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16814,
+      "title": "修复收藏页和继续观看批量保存条目中途取消后缺少剧集",
+      "source_url": "https://github.com/open-ani/animeko",
+      "source_version": "097f6906",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T16:26:12.718Z"
+    },
+    "rule-16815": {
+      "learning_id": "rule-16815",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16815,
+      "title": "use the api key and the timeout of VoyageAIConfig",
+      "source_url": "https://github.com/LLPhant/LLPhant",
+      "source_version": "dabc75ca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T16:26:19.987Z"
+    },
+    "candidate_directive-use-the-api-key-and-the-timeout-of-voyageaiconfig": {
+      "item_id": "candidate_directive-use-the-api-key-and-the-timeout-of-voyageaiconfig",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0B2R-use-the-api-key-and-the-timeout-of-voyageaiconfig.md",
+      "title": "use the api key and the timeout of VoyageAIConfig",
+      "repository": "LLPhant/LLPhant",
+      "source_version": "dabc75ca",
+      "content_hash": "afa1605ce4f21a7566bd413fa0bf72ae25f525453ed2da8ca495ce95729ddb63",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T16:26:21.076Z"
+    },
+    "candidate_directive-subject": {
+      "item_id": "candidate_directive-subject",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0GCE-subject.md",
+      "title": "subject): 修复收藏页和继续观看批量保存条目中途取消后缺少剧集",
+      "repository": "open-ani-animeko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d2638594e5bc3c1104a61947af2bcd731c945285cbc0f02f5ef128f6028bdee1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T16:26:27.902Z"
     }
   },
   "ai-builder-brain": {

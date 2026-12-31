@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T16:10:21.711Z",
+  "updated_at": "2026-12-31T16:26:27.240Z",
   "stats": {
-    "total_discovered": 25096,
-    "approved_pending_harvest": 23880,
+    "total_discovered": 25097,
+    "approved_pending_harvest": 23881,
     "harvested_count": 0,
     "rejected_count": 1216,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23849,
+      "COMMUNITY_AND_EXPERT": 23850,
       "OFFICIAL_DOCUMENTATION": 721,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -543635,6 +543635,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
         "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-9336163B07CA": {
+      "id": "SRC-9336163B07CA",
+      "url": "https://example.com/a.torrent",
+      "title": "https://example.com/a.torrent",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T16:26:27.240Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
+        "fileName": "open-ani-animeko-learnings.md"
       }
     }
   }

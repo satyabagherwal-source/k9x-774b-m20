@@ -23134,3 +23134,8 @@
 | `CYCLE-20261231-F85W` | `2026-12-31T16:09:57.524Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md` | Yes (`29c05168...`) |
 | `CYCLE-20261231-FI19` | `2026-12-31T16:10:10.317Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16812` | Yes (`a7360c6c...`) |
 | `CYCLE-20261231-FL9K` | `2026-12-31T16:10:14.504Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16813` | Yes (`8fc0800f...`) |
+| `CYCLE-20261231-ZXSK` | `2026-12-31T16:26:03.860Z` | `n4ze3m/tiny-voca` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md` | Yes (`ef9aae72...`) |
+| `CYCLE-20261231-054J` | `2026-12-31T16:26:13.363Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16814` | Yes (`9ff2280f...`) |
+| `CYCLE-20261231-079M` | `2026-12-31T16:26:16.138Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | Yes (`1fa41912...`) |
+| `CYCLE-20261231-0AOL` | `2026-12-31T16:26:20.565Z` | `LLPhant/LLPhant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16815` | Yes (`4aa88980...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T16:27:05.693Z` | `aleo-labs-protocol-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E00DFF79` [Domain D] | Yes (`d4231b13...`) |
