@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-024S",
-    "timestamp": "2026-12-29T03:46:59.404Z",
-    "repository": "mufeedvh/code2prompt",
-    "learningId": "learn-github-mufeedvh-code2prompt",
-    "contentHash": "d17b5b4e473d98997cfb0ec2adf694b47ccb7b17e05c021af69b71b56d10fafe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-0DXB",
-    "timestamp": "2026-12-29T03:47:14.687Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "0cb0ef758aecd52b6a91c9b9c190a2c19e01e9d646a9631fa95f23d78bbf112f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-6GNS",
-    "timestamp": "2026-12-29T04:19:57.784Z",
-    "repository": "fabio-rovai/open-ontologies",
-    "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "a19227084f353c4c82b3c0baccefb77b4d7bad4f403c3e3b875ec8cb3017f28b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-6LZ6",
     "timestamp": "2026-12-29T04:20:04.674Z",
     "repository": "ytsaurus/ytsaurus",
@@ -7490,6 +7445,51 @@
     "repository": "langchain4j/langchain4j",
     "learningId": "learn-github-langchain4j-langchain4j",
     "contentHash": "a76af871e3afef465d41ab3643d3742e63a25b98c1f628bb80f3f6e3f811734f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-K26R",
+    "timestamp": "2026-12-31T06:25:51.123Z",
+    "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
+    "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
+    "contentHash": "7597b866733d7b9f6136dc12c0673c051dd89c5ad3a1a461ff1aca899113573f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-K436",
+    "timestamp": "2026-12-31T06:25:53.586Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "4f70267a8e9f0e1239c6164ea4ea763e89e851f2c1da368e8287e10efc43f335",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-K8MM",
+    "timestamp": "2026-12-31T06:25:59.470Z",
+    "repository": "midudev/preguntas-entrevista-react",
+    "learningId": "learn-github-midudev-preguntas-entrevista-react",
+    "contentHash": "341c2f48dd0c79b802d708ac8f69365d803c86799fe6c2427b30e0c05bfaf74e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

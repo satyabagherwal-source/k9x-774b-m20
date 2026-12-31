@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T06:10:50.222Z",
+  "last_updated": "2026-12-31T06:26:09.537Z",
   "directives": [
     {
       "id": "CD-001",
@@ -209376,6 +209376,57 @@
       "source_repo": "langchain4j-langchain4j-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-0R1P-mcp-ignore-invalid-sse-retry-values-in-streamablehttpmcptransport.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KDMF",
+      "directive_title": "test(files): support Unix permissions in temporary directory fixtures",
+      "source_repo": "actix-actix-web-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KDMF-test-files-support-unix-permissions-in-temporary-directory-fixtures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-K8YY",
+      "directive_title": "resalta la sintaxis de los ejemplos completos",
+      "source_repo": "midudev/preguntas-entrevista-react",
+      "source_commit": "45abf2b0",
+      "staged_file": "11_INBOX/candidate-directives/CD-K8YY-resalta-la-sintaxis-de-los-ejemplos-completos.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-591947",
+      "directive_title": "test(files): support Unix permissions in temporary directory fixtures",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "actix-actix-web",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-591947-test-files-support-unix-permissions-in-t.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-1EBE8C",
+      "directive_title": "Forensic Learning Record (Deep Inspection): mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1EBE8C-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-KGE8",
+      "directive_title": "posts): resalta la sintaxis de los ejemplos completos",
+      "source_repo": "midudev-preguntas-entrevista-react-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KGE8-posts-resalta-la-sintaxis-de-los-ejemplos-completos.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",

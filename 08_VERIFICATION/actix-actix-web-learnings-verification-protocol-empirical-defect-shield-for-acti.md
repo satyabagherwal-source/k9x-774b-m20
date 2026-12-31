@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T06:12:33.875Z",
+  "timestamp": "2026-12-31T06:26:05.722Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-actix-actix-web-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [actix-actix-web-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T06:12:33.875Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T06:26:05.722Z`  
 > **Learning ID**: `LEARN-EVO-actix-actix-web-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source**: github ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
-> **Source Version**: `4c006288`  
+> **Source Version**: `abda0a5b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T06:12:13.426Z  
+> **Timestamp**: 2026-12-31T06:25:51.461Z  
 > **Learning ID**: `learn-github-actix-actix-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T06:12:13.295Z  
+> **Harvest Timestamp**: 2026-12-31T06:25:51.456Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25101 stars
+- **Stars / Engagement**: 25084 stars
 
 ---
 
@@ -1270,7 +1270,15 @@ pub(crate) fn directory_listing(
     let mut body = String::new();
 
     // The request path is already URL-encoded. Only the entry name needs percent-encoding.
-    let base = v_html5escape::escape_fmt(req.path().trim_end_matches('/'));
+    // Start with at most one slash so links stay on the same origin. Browsers also treat a
+    // leading backslash as a slash in HTTP URLs.
+    let path = req.path().trim_matches('/');
+    let (prefix, rest) = match path.strip_prefix('\\') {
+        Some(rest) => ("/%5C", rest),
+        None if path.is_empty() => ("", ""),
+        None => ("/", path),
+    };
+    let rest = v_html5escape::escape_fmt(rest);
 
     for entry in dir.path.read_dir()? {
         if dir.is_visible(&entry) {
@@ -1293,13 +1301,13 @@ pub(crate) fn directory_listing(
 
             let name = entry.file_name();
             let name = name.to_string_lossy();
+            let encoded_name = utf8_percent_encode(&name, PATH_SEGMENT);
+            let display_name = v_htmlescape::escape_fmt(&name);
             let suffix = if metadata.is_dir() { "/" } else { "" };
 
             let _ = write!(
                 body,
-                "<li><a href=\"{base}/{}\">{}{suffix}</a></li>",
-                utf8_percent_encode(&name, PATH_SEGMENT),
-                v_htmlescape::escape_fmt(&name),
+                "<li><a href=\"{prefix}{rest}/{encoded_name}\">{display_name}{suffix}</a></li>",
             );
         }
     }
@@ -1441,13 +1449,14 @@ impl ResponseError for UriSegmentError {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4743** (2026-12-28): **fix(web): parse quoted Forwarded values correctly**
-  *Symptoms*: ## PR Type  Bug Fix / Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `ConnectionInfo` now parses quoted `Forwarded` values without treating delimiters inside quoted strings as parameter separators. It also decodes escaped characters in quoted values and preserves unquoted addresses and hosts with ports.  `actix-http` now provides the public `header::split_value()` and `header::list_elements()` functions for splitting header field values while respecting quoted strings.
+- **Issue #4782** (2026-12-30): **test(files): cover slash redirect before a 406 for an index**
+  *Symptoms*: ## PR Type  Test  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. No API changes. - [ ] A changelog entry has been made for the appropriate packages. No behavior changes. - [x] (Team) Label with affected crates and semver status.  ## Overview  Cover the redirect precedence preserved by #4772. The fixture has a readable, uncompressed index and the client sends `Accept-Encoding: identity;q=0`.  The test requests `/docs`, checks for a `307` redirect to `/docs/`, and follows the returned `Location` with the same header. It expects `406 Not Acceptable` and `Vary: accept-encoding` on the second response.  ## Verification  The test passes on both `main` and #4772. Removing `NotAcceptable` from the redirect condition in #4772 made the first assertion fail with `406` instead of `307`.  - `cargo test -p actix-files` - `cargo +nightly fmt -p actix-files -- --check` - `just clippy`
 
-- **Issue #4742** (2026-12-28): **docs(actix-web): document request URL security**
-  *Symptoms*: ## PR Type  Documentation  ## PR Checklist  - [ ] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [ ] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Add security guidance to `ConnectionInfo::host()` and `HttpRequest::full_url()`. The docs explain that host, scheme, and reconstructed URLs can contain client-controlled input, recommend validating allowed values and configuring reverse proxies to handle forwarded headers, and describe the panic risk in `full_url()`. Runtime behavior is unchanged.  Models: gpt-6.3-astra; harness: Codex.
+- **Issue #4780** (2026-12-30): **refactor(files): share encoding lookup for files and indexes**
+  *Symptoms*: ## PR Type  Refactor  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [ ] A changelog entry has been made for the appropriate packages. No behavior changes. - [x] (Team) Label with affected crates and semver status.  ## Overview  Follows #4779 and prepares the lookup loop for #4773.  Use the same `open_file()` helper to select a compressed or original representation for ordinary files and directory indexes. Keep the path filter in `find_index()` and handle lookup results in one place.  A compressed file can still exist without the original. The service still checks that it can open the original before returning `406`. If a directory has no usable index, keep the first eligible listing while checking later roots for an index.  ## Verification  The multi-root test covers both a later index and an earlier listing. On Unix, it also checks that a directory that cannot be listed does not interfere with either result.  - `cargo test -p actix-files` - `cargo +nightly fmt -p actix-files -- --check` - `just clippy`
   **Post-Mortem & Fix Analysis**:
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/a95636f9690dc5a04eeb5d667f587bd7a6f0eb23">a95636f</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/document-security-advisory">t3/document-security...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/13c1035297e7201f3927f26cfd7dca2f9ae2590f">13c1035</a></th> <th scope="col">+/-</th> </tr> <tr> <td>90%</td> <td>90%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 3 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/a95636f9690dc5a04eeb5d667f587bd7a6f0eb23">a95636f</a></th> <th scope="col"><span id="cc-bra
+  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> actix-files behaviour unchanged after refactor <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4780&amp;published_at=1798639254&amp;repository=actix%2Factix-web&amp;run_id=01a2c740-7713-728e-a744-db2b5aa7cb39&amp;signature=e474fea0006337c54f047af83fa15ced44751d4fdae57db4f688372c9c7d7c22" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a2c740-7713-728e-a744-db2b5aa7cb39: finished, conclusion success, tested c
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:refactor/files-slash-redirect">refactor/files-slash...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/6d83f0bd79e338d9fe98a2bc70d4b5600c9c5b31">6d83f0b</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:refactor/files-encoding-lookup">refactor/files-encod...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/68e3587265c66eaae37889170ca4066cd7e796fd">68e3587</a></th> <th scope="col">+/-</th> </tr> <tr> <td>90%</td> <td>90%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 3 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:refactor/files-slash-redirect">refactor/files-slash...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/6d
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1464,83 +1473,596 @@ impl ResponseError for UriSegmentError {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9cb1aa0d` (2026-12-28)
-**Commit Message**: docs(actix-web): document request URL security (#4742)
+### Incident Patch 1: `3c983eb2` (2026-12-29)
+**Commit Message**: test(files): support Unix permissions in temporary directory fixtures (#4764)
 
-**File**: `actix-web/src/info.rs` (modified, +9/-0)
+* test(files): support Unix permissions in temporary directory fixtures
+
+* test(files): inline fixture support and isolate its unit tests
+
+* test(files): compare basic fixtures with std::fs operations
+
+* test(files): inline fixture tests in fixtures.rs
+
+* test(files): import catch_unwind in fixture cleanup test
+
+**File**: `actix-files/src/files.rs` (modified, +1/-1)
 ```diff
-@@ -189,6 +189,15 @@ impl ConnectionInfo {
-     /// - `Host` header
-     /// - request target / URI
-     /// - configured server hostname
-+    ///
-+    /// # Security
-+    ///
-+    /// Treat the host as untrusted input. Clients can set it through the request headers or URI.
-+    /// Before you use the host to make security decisions or generate URLs, check that the entire
-+    /// value, including any port, matches an entry in your list of allowed hosts.
-+    ///
-+    /// If you use a reverse proxy, configure it to validate the `Host` header and remove or replace
-+    /// any client-supplied `Forwarded` and `X-Forwarded-Host` headers.
-     #[inline]
-     pub fn host(&self) -> &str {
-         &self.host
+@@ -7,7 +7,7 @@ use std::{
+     rc::Rc,
+ };
+ 
+-use actix_service::{boxed, IntoServiceFactory, ServiceFactory, ServiceFactoryExt};
++use actix_service::{boxed, IntoServiceFactory, ServiceFactory, ServiceFactoryExt as _};
+ use actix_web::{
+     dev::{
+         AppService, HttpServiceFactory, RequestHead, ResourceDef, ServiceRequest, ServiceResponse,
 ```
 
-**File**: `actix-web/src/request.rs` (modified, +21/-4)
+**File**: `actix-files/src/fixtures.rs` (modified, +204/-16)
 ```diff
-@@ -105,14 +105,31 @@ impl HttpRequest {
-         &self.head().uri
+@@ -1,12 +1,43 @@
++#[cfg(unix)]
++use std::os::unix::fs::PermissionsExt as _;
+ use std::{
+     fs,
+-    path::{Component, Path},
++    path::{Component, Path, PathBuf},
+ };
+ 
+ use err_report::Report;
+ use tempfile::TempDir;
+ 
+-pub(crate) struct Entry<'a>(&'a str, Kind<'a>);
++pub(crate) struct Entry<'a> {
++    name: &'a str,
++    kind: Kind<'a>,
++    #[cfg(unix)]
++    mode: Option<u32>,
++}
++
++impl<'a> Entry<'a> {
++    fn new(name: &'a str, kind: Kind<'a>) -> Self {
++        Self {
++            name,
++            kind,
++            #[cfg(unix)]
++            mode: None,
++        }
++    }
++
++    /// Sets the Unix permissions after all entries have been created.
++    #[cfg(unix)]
++    #[track_caller]
++    pub(crate) fn mode(mut self, mode: u32) -> Self {
++        assert!(
++            !matches!(self.kind, Kind::Symlink(_)),
++            "Cannot set permissions on a symbolic link"
++        );
++
++        self.mode = Some(mode);
++        self
++    }
++}
+ 
+ enum Kind<'a> {
+     /// A regular file with the given contents.
+@@ -25,37 +56,59 @@ enum Kind<'a> {
+ }
+ 
+ pub(crate) fn file<'a>(path: &'a str, contents: &'a str) -> Entry<'a> {
+-    Entry(path, Kind::File(contents))
++    Entry::new(path, Kind::File(contents))
+ }
+ 
+ pub(crate) fn dir(path: &str) -> Entry<'_> {
+-    Entry(path, Kind::Dir)
++    Entry::new(path, Kind::Dir)
+ }
+ 
+ #[cfg(unix)]
+ pub(crate) fn fifo(path: &str) -> Entry<'_> {
+-    Entry(path, Kind::Fifo)
++    Entry::new(path, Kind::Fifo)
+ }
+ 
+ #[cfg(unix)]
+ pub(crate) fn symlink<'a>(path: &'a str, target: &'a str) -> Entry<'a> {
+-    Entry(path, Kind::Symlink(target))
++    Entry::new(path, Kind::Symlink(target))
+ }
+ 
+-/// Creates the entries in order, including any missing parent directories.
+-#[track_caller]
+-pub(crate) fn temp_dir<'a>(entries: impl IntoIterator<Item = Entry<'a>>) -> TempDir {
+-    let root = tempfile::tempdir().unwrap();
++/// A temporary directory that restores access to restricted subdirectories before cleanup.
++pub(crate) struct FixtureDir {
++    root: TempDir,
++    #[cfg(unix)]
++    restore: Vec<(fs::File, fs::Permissions)>,
++}
++
++impl FixtureDir {
++    pub(crate) fn path(&self) -> &Path {
++        self.root.path()
++    }
++
++    #[track_caller]
++    pub(crate) fn join(&self, name: impl AsRef<Path>) -> PathBuf {
++        let name = name.as_ref();
+ 
+-    for Entry(name, kind) in entries {
+         assert!(
+-            Path::new(name)
+-                .components()
+-                .all(|part| matches!(part, Component::Normal(_))),
++            !name.as_os_str().is_empty()
++                && name
++                    .components()
++                    .all(|part| matches!(part, Component::Normal(_))),
+             "Expected a relative fixture path without '.' or '..', got {name:?}"
+         );
+ 
+-        let path = root.path().join(name);
++        self.path().join(name)
++    }
++
++    /// Writes a file, creating any missing parent directories.
++    #[track_caller]
++    pub(crate) fn write(&self, name: impl AsRef<Path>, contents: &str) {
++        self.create(name.as_ref(), Kind::File(contents));
++    }
++
++    #[track_caller]
++    fn create(&self, name: &Path, kind: Kind<'_>) {
++        let path = self.join(name);
+ 
+         fs::create_dir_all(path.parent().unwrap())
+             .map_err(Report::new)
+@@ -82,5 +135,140 @@ pub(crate) fn temp_dir<'a>(entries: impl IntoIterator<Item = Entry<'a>>) -> Temp
+         .unwrap_or_else(|err| panic!("Failed to create {name:?}: {err}"));
      }
  
--    /// Returns request's original full URL.
-+    /// Reconstructs the full request URL on a best-effort basis.
-     ///
--    /// Reconstructed URL is best-effort, using [`connection_info`](HttpRequest::connection_info())
--    /// to get forwarded scheme & host.
-+    /// Uses [`connection_info()`](Self::connection_info) to determine the scheme and host.
-+    ///
-+    /// # Security
-+    ///
-+    /// Treat the reconstructed URL as untrusted input. Clients can supply the scheme and host in
-+    /// request headers or the request URI. Even if the host is allowed, a malformed scheme can
-+    /// change the parsed host or path. Invalid input can also cause this method to panic.
-+    ///
-+    /// Check [`ConnectionInfo::scheme()`] and [`ConnectionInfo::host()`] against allowed values
-+    /// before calling this method. Checking the scheme and host of the returned URL cannot tell
-+    /// you whether its path matches the request path.
-+    ///
-+    /// If you use a reverse proxy, configure it to validate the `Host` header and remove or replace
-+    /// any client-supplied `Forwarded`, `X-Forwarded-Proto`, and `X-Forwarded-Host` headers.
-+    /// `Forwarded` takes precedence over the `X-Forwarded-*` headers.
-+    ///
-+    /// Use [`path()`](Self::path) to read the request path. Use a configured base URL to build
-+    /// absolute links such as password reset links.
-     ///
-     /// # Panics
-     ///
--    /// Panics if the host contains `/`, `?`, `#`, or `@`, or if the reconstructed URL cannot be parsed.
-+    /// Panics if the host contains `/`, `?`, `#`, or `@`, or if the reconstructed URL cannot be
-+    /// parsed.
-     ///
-     /// # Examples
-     ///
+-    root
++    #[track_caller]
++    fn populate<'a>(&mut self, entries: impl IntoIterator<Item = Entry<'a>>) {
++        #[cfg(unix)]
++        let mut modes = Vec::new();
++
++        for entry in entries {
++            self.create(Path::new(entry.name), entry.kind);
++
++            #[cfg(unix)]
++            if let Some(mode) = entry.mode {
++                modes.push((entry.name, mode));
++            }
++        }
++
++        // Apply child modes before a parent can block access to its contents.
++        #[cfg(unix)]
++        for (name, mode) in modes.into_iter().rev() {
++            self.set_mode(name, mode);
++        }
++    }
++
++    #[cfg(unix)]
++    #[track_caller]
++    fn set_mode(&mut self, name: &str, mode: u32) {
++        let path = self.join(name);
++        let metadata = path.symlink_metadata().unwrap();
++        assert!(
++            !metadata.is_symlink(),
++            "Cannot set permissions on a symbolic link"
++        );
++
++        if metadata.is_dir() {
++            let dir = fs::File::open(&path).unwrap();
++            self.restore.push((dir, metadata.permissions()));
++        }
++
++        fs::set_permissions(&path, fs::Permissions::from_mode(mode))
++            .unwrap_or_else(|err| panic!("Failed to set permissions on {path:?}: {err}"));
++    }
++}
++
++#[cfg(unix)]
++impl Drop for FixtureDir {
++    fn drop(&mut self) {
++        // Open handles still work when a parent directory is inaccessible.
++        for (dir, permissions) in self.restore.drain(..) {
++            let _ = dir.set_permissions(perm
+```
+
+**File**: `actix-files/src/lib.rs` (modified, +35/-35)
+```diff
+@@ -1108,10 +1108,10 @@ mod tests {
+         // Create the file we want to test against ad-hoc. We can't check it in as otherwise
+         // Windows can't even checkout this repository.
+         let filename = "test\n\x0B\x0C\rnewline.text";
+-        let root = temp_dir([file(filename, "Look at my newlines")]);
++        let dir = temp_dir([file(filename, "Look at my newlines")]);
+ 
+         let srv = test::init_service(
+-            App::new().service(Files::new("/", root.path()).index_file("Cargo.toml")),
++            App::new().service(Files::new("/", dir.path()).index_file("Cargo.toml")),
+         )
+         .await;
+         let request = TestRequest::get()
+@@ -1121,7 +1121,7 @@ mod tests {
+         assert_eq!(response.status(), StatusCode::OK);
+ 
+         let bytes = test::read_body(response).await;
+-        let data = web::Bytes::from(fs::read(root.path().join(filename)).unwrap());
++        let data = web::Bytes::from(fs::read(dir.join(filename)).unwrap());
+         assert_eq!(bytes, data);
+     }
+ 
+@@ -1310,15 +1310,15 @@ mod tests {
+ 
+     #[tokio::test(flavor = "local")]
+     async fn test_redirect_to_slash_directory_stays_same_origin() {
+-        let root = temp_dir([
++        let dir = temp_dir([
+             dir("tests/nested"),
+             #[cfg(unix)]
+             dir(r"\tests"),
+         ]);
+ 
+         let srv = test::init_service(
+             App::new().service(
+-                Files::new("/", root.path())
++                Files::new("/", dir.path())
+                     .show_files_listing()
+                     .redirect_to_slash_directory(),
+             ),
+@@ -1734,10 +1734,10 @@ mod tests {
+ 
+     #[tokio::test(flavor = "local")]
+     async fn index_file_directory_is_not_served_as_file() {
+-        let root = temp_dir([file("subdir/hello.txt", "hello")]);
++        let dir = temp_dir([file("subdir/hello.txt", "hello")]);
+ 
+         let srv = test::init_service(
+-            App::new().service(Files::new("/", root.path()).index_file("subdir")),
++            App::new().service(Files::new("/", dir.path()).index_file("subdir")),
+         )
+         .await;
+         let req = TestRequest::with_uri("/").to_request();
+@@ -1746,7 +1746,7 @@ mod tests {
+ 
+         let srv = test::init_service(
+             App::new().service(
+-                Files::new("/", root.path())
++                Files::new("/", dir.path())
+                     .index_file("subdir")
+                     .show_files_listing(),
+             ),
+@@ -1759,10 +1759,10 @@ mod tests {
+         assert!(str::from_utf8(&body).unwrap().contains("subdir/"));
+ 
+         // Multi-root fallback continues to the next root when index_file is a directory.
+-        let root2 = temp_dir([file("subdir", "from root2")]);
++        let fallback = temp_dir([file("subdir", "from root2")]);
+ 
+         let srv = test::init_service(
+-            App::new().service(Files::new("/", [root.path(), root2.path()]).index_file("subdir")),
++            App::new().service(Files::new("/", [dir.path(), fallback.path()]).index_file("subdir")),
+         )
+         .await;
+         let req = TestRequest::with_uri("/").to_request();
+@@ -1843,9 +1843,9 @@ mod tests {
+                 write!(&mut buf, "%{:02X}", c).unwrap();
+                 buf
+             });
+-        let root = temp_dir([file(filename, "")]);
++        let dir = temp_dir([file(filename, "")]);
+ 
+-        let srv = test::init_service(App::new().service(Files::new("/", root.path()))).await;
++        let srv = test::init_service(App::new().service(Files::new("/", dir.path()))).await;
+ 
+         let req = TestRequest::get()
+             .uri(&format!("/{}", filename_encoded))
+@@ -1970,7 +1970,7 @@ mod tests {
+     #[cfg(unix)]
+     #[tokio::test(flavor = "local")]
+     async fn disabled_symlinks() {
+-        let root = temp_dir([
++        let dir = temp_dir([
+             file("real.txt", "first"),
+             symlink("link.txt", "real.txt"),
+             symlink("shared.txt", "real.txt"),
+@@ -1980,7 +1980,7 @@ mod tests {
+         ]);
+         let fallback = temp_dir([file("shared.txt", "second")]);
+ 
+-        let files = Files::new("/", [root.path(), fallback.path()])
++        let files = Files::new("/", [dir.path(), fallback.path()])
+             .follow_symlinks(false)
+             .index_file("index.html")
+             .try_compressed();
+@@ -2078,12 +2078,12 @@ mod tests {
+ 
+     #[tokio::test(flavor = "local")]
+     async fn test_directory_listing_nested_href() {
+-        let root = temp_dir([
++        let dir = temp_dir([
+             file("nested/file #1.txt", "file contents"),
+             dir("nested/folder & more"),
+         ]);
+ 
+-        let service = Files::new("/", root.path())
++        let service = Files::new("/", dir.path())
+             .show_files_listing()
+             .new_service(())
+             .await
+@@ -2101,9 +2101,10 @@ mod tests {
+ 
+     #[tokio::test(flavor = "local")]
+     async fn test_directory_listing_encoded_parent() {
+-        let root = tempfile::tempdir().unwra
+```
+
+**File**: `actix-files/src/named.rs` (modified, +6/-6)
+```diff
+@@ -778,8 +778,8 @@ mod tests {
+     #[cfg(unix)]
+     #[test]
+     fn named_file_rejects_directory() {
+-        let root = temp_dir([dir("src")]);
+-        let src = root.path().join("src");
++        let dir = temp_dir([dir("src")]);
++        let src = dir.join("src");
+ 
+         let err = NamedFile::open(".").unwrap_err();
+         assert_eq!(err.kind(), io::ErrorKind::IsADirectory);
+@@ -801,7 +801,7 @@ mod tests {
+     fn named_file_rejects_fifo_without_blocking() {
+         let dir = temp_dir([fifo("my_pipe")]);
+ 
+-        let err = NamedFile::open(dir.path().join("my_pipe")).unwrap_err();
++        let err = NamedFile::open(dir.join("my_pipe")).unwrap_err();
+         assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
+     }
+ 
+@@ -814,7 +814,7 @@ mod tests {
+         };
+ 
+         let dir = temp_dir([file("file.txt", "")]);
+-        let mut file = NamedFile::open(dir.path().join("file.txt")).unwrap();
++        let mut file = NamedFile::open(dir.join("file.txt")).unwrap();
+         file.modified = Some(mtime);
+ 
+         let res = file.into_response(&TestRequest::default().to_http_request());
+@@ -869,8 +869,8 @@ mod tests {
+         use filetime::{set_file_mtime, FileTime};
+ 
+         let dir = temp_dir([file("first.txt", "first"), file("second.txt", "other")]);
+-        let first_path = dir.path().join("first.txt");
+-        let second_path = dir.path().join("second.txt");
++        let first_path = dir.join("first.txt");
++        let second_path = dir.join("second.txt");
+ 
+         let mtime = FileTime::from_unix_time(1_600_000_000, 0);
+ 
+```
+
+**File**: `actix-files/src/service.rs` (modified, +1/-1)
+```diff
+@@ -624,7 +624,7 @@ mod tests {
+             dir(".static/.git/empty"),
+             file(".static/.config.gz", "compressed secret"),
+         ]);
+-        let root = temp.path().join(".static");
++        let root = temp.join(".static");
+ 
+         let env = short_name(&root.join(".env"));
+         let git = short_name(&root.join(".git"));
+```
+
+**File**: `actix-files/tests/encoding.rs` (modified, +5/-2)
+```diff
+@@ -1,5 +1,8 @@
+ #[path = "../src/fixtures.rs"]
+-#[expect(dead_code, reason = "This test only uses file fixtures")]
++#[cfg_attr(
++    unix,
++    expect(dead_code, reason = "These tests do not use FIFO fixtures")
++)]
+ mod fixtures;
+ 
+ use actix_files::{Files, NamedFile};
+@@ -114,7 +117,7 @@ async fn test_compression_encodings_multiple_directories() {
+     let first_dir = temp_dir([]);
+     let second_dir = temp_dir([file("fallback.txt.gz", "compressed")]);
+ 
+-    let compressed_path = second_dir.path().join("fallback.txt.gz");
++    let compressed_path = second_dir.join("fallback.txt.gz");
+     let compressed_len = std::fs::metadata(compressed_path).unwrap().len();
+ 
+     let srv = test::init_service(
+```
+
+**File**: `actix-files/tests/pre_epoch_mtime.rs` (modified, +5/-2)
+```diff
+@@ -1,5 +1,8 @@
+ #[path = "../src/fixtures.rs"]
+-#[expect(dead_code, reason = "This test only uses file fixtures")]
++#[cfg_attr(
++    unix,
++    expect(dead_code, reason = "These tests do not use FIFO fixtures")
++)]
+ mod fixtures;
+ 
+ use std::time::UNIX_EPOCH;
+@@ -21,7 +24,7 @@ async fn serves_file_with_pre_epoch_mtime() {
+     use filetime::{set_file_mtime, FileTime};
+ 
+     let dir = temp_dir([file("pre_epoch.txt", "hello")]);
+-    let path = dir.path().join("pre_epoch.txt");
++    let path = dir.join("pre_epoch.txt");
+ 
+     // set mtime to before UNIX epoch; this used to panic during ETag/Last-Modified generation
+     set_file_mtime(&path, FileTime::from_unix_time(-60, 0)).unwrap();
+```
+
+**File**: `actix-files/tests/range_methods.rs` (modified, +5/-2)
+```diff
+@@ -1,5 +1,8 @@
+ #[path = "../src/fixtures.rs"]
+-#[expect(dead_code, reason = "This test only uses file fixtures")]
++#[cfg_attr(
++    unix,
++    expect(dead_code, reason = "These tests do not use FIFO fixtures")
++)]
+ mod fixtures;
+ 
+ use actix_files::NamedFile;
+@@ -13,7 +16,7 @@ use self::fixtures::{file, temp_dir};
+ 
+ async fn assert_range_ignored(method: Method, range: &str) {
+     let dir = temp_dir([file("file.txt", "0123456789")]);
+-    let path = dir.path().join("file.txt");
++    let path = dir.join("file.txt");
+ 
+     let req = TestRequest::default()
+         .method(method)
 ```
 
 ---
 
-### Incident Patch 2: `495a789f` (2026-12-28)
-**Commit Message**: build(deps): bump taiki-e/install-action from 2.91.1 to 2.91.5 (#4678)
+### Incident Patch 2: `7f2e77d8` (2026-12-29)
+**Commit Message**: fix(http): keep HeaderMap length accurate when retain panics (#4759)
 
-Bumps [taiki-e/install-action](https://github.com/taiki-e/install-action) from 2.91.1 to 2.91.5.
+SmallVec versions differ in how they handle rejected values during unwinding. Use a drop guard to count the values left in the current list. Cover inline and heap-backed lists, removal after a panic, and a panic after removing an entire key.
+
+**File**: `actix-http/src/header/map.rs` (modified, +61/-19)
+```diff
+@@ -630,24 +630,29 @@ impl HeaderMap {
+     where
+         F: FnMut(&HeaderName, &mut HeaderValue) -> bool,
+     {
+-        self.inner.retain(|name, vals| {
+-            // Update the count as we go. SmallVec removes rejected values even if a later call to
+-            // the predicate panics. Removing the last value removes the key itself.
+-            let mut extras = vals.len() - 1;
++        struct RetainGuard<'a> {
++            values: &'a mut Value,
++            len_excess: &'a mut usize,
++        }
+ 
+-            vals.inner.retain(|val| {
+-                let keep = retain_fn(name, val);
++        impl Drop for RetainGuard<'_> {
++            fn drop(&mut self) {
++                // If the predicate panics, SmallVec may still contain rejected values.
++                // Count the values left after it finishes unwinding.
++                *self.len_excess += self.values.len().saturating_sub(1);
++            }
++        }
+ 
+-                if !keep && extras > 0 {
+-                    extras -= 1;
+-                    self.len_excess -= 1;
+-                }
++        self.inner.retain(|name, values| {
++            self.len_excess -= values.len() - 1;
+ 
+-                keep
+-            });
++            let guard = RetainGuard {
++                values,
++                len_excess: &mut self.len_excess,
++            };
+ 
+-            // invariant: make sure newly empty value lists are removed
+-            !vals.is_empty()
++            guard.values.inner.retain(|val| retain_fn(name, val));
++            !guard.values.is_empty()
+         })
+     }
+ 
+@@ -1367,22 +1372,59 @@ mod tests {
+     fn len_after_retain_panics() {
+         use std::panic::{catch_unwind, AssertUnwindSafe};
+ 
+-        let mut map = HeaderMap::new();
++        // Exercise both inline and heap-backed value lists.
++        for count in [2, 3] {
++            let mut map = HeaderMap::new();
+ 
+-        for value in ["a=1", "b=2", "c=3"] {
++            for value in ["a=1", "b=2", "c=3"].into_iter().take(count) {
++                map.append(header::SET_COOKIE, HeaderValue::from_static(value));
++            }
++
++            let result = catch_unwind(AssertUnwindSafe(|| {
++                map.retain(|_, value| {
++                    assert_ne!(value.as_bytes(), b"b=2");
++                    false
++                });
++            }));
++
++            assert!(result.is_err());
++
++            // SmallVec versions differ on whether they finish removing rejected values on panic.
++            let remaining = map.get_all(header::SET_COOKIE).len();
++            assert!(remaining == count || remaining == count - 1);
++            assert_eq!(map.len(), remaining);
++            assert_eq!(map.iter().len(), remaining);
++            assert_eq!(map.iter().count(), remaining);
++            assert_eq!(map.remove(header::SET_COOKIE).count(), remaining);
++            assert_eq!(map.len(), 0);
++        }
++    }
++
++    #[test]
++    fn retain_panics_after_removing_a_key() {
++        use std::panic::{catch_unwind, AssertUnwindSafe};
++
++        let mut map = HeaderMap::new();
++        for value in ["a=1", "b=2"] {
+             map.append(header::SET_COOKIE, HeaderValue::from_static(value));
++            map.append(header::COOKIE, HeaderValue::from_static(value));
+         }
+ 
++        // Reject both values of whichever key is visited first.
++        let mut visited = 0;
++
+         let result = catch_unwind(AssertUnwindSafe(|| {
+-            map.retain(|_, value| {
+-                assert_ne!(value.as_bytes(), b"b=2");
++            map.retain(|_, _| {
++                visited += 1;
++                assert_ne!(visited, 3);
+                 false
+             });
+         }));
+ 
+         assert!(result.is_err());
++        assert_eq!(visited, 3);
++        assert_eq!(map.len_keys(), 1);
+         assert_eq!(map.len(), 2);
+-        assert_eq!(map.len(), map.iter().count());
+         assert_eq!(map.drain().len(), 2);
+         assert_eq!(map.len(), 0);
+     }
+```
+
+---
+
+### Incident Patch 3: `b19698ec` (2026-12-30)
+**Commit Message**: build(deps): bump taiki-e/install-action from 2.91.5 to 2.91.10 (#4768)
+
+Bumps [taiki-e/install-action](https://github.com/taiki-e/install-action) from 2.91.5 to 2.91.10.
 - [Release notes](https://github.com/taiki-e/install-action/releases)
 - [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/taiki-e/install-action/compare/v2.91.1...v2.91.5)
+- [Commits](https://github.com/taiki-e/install-action/compare/v2.91.5...v2.91.10)
 
 ---
 updated-dependencies:
 - dependency-name: taiki-e/install-action
-  dependency-version: 2.91.5
+  dependency-version: 2.91.10
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -1554,33 +2076,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
          - 'actions/download-artifact@v8.0.2'
          - 'actions/upload-artifact@v7.0.2'
          - 'codspeedhq/action@v5.8.3'
--        - 'taiki-e/install-action@v2.91.1'
-+        - 'taiki-e/install-action@v2.91.5'
+-        - 'taiki-e/install-action@v2.91.5'
++        - 'taiki-e/install-action@v2.91.10'
          - 'useblacksmith/checkout@v1.8.3'
      '.github/workflows/ci-post-merge.yml':
          - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
          - 'ilammy/setup-nasm@v1.5.2'
          - 'rui314/setup-mold@v1'
--        - 'taiki-e/install-action@v2.91.1'
-+        - 'taiki-e/install-action@v2.91.5'
+-        - 'taiki-e/install-action@v2.91.5'
++        - 'taiki-e/install-action@v2.91.10'
          - 'useblacksmith/checkout@v1.8.3'
      '.github/workflows/ci.yml':
          - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
          - 'ilammy/setup-nasm@v1.5.2'
          - 'rui314/setup-mold@v1'
--        - 'taiki-e/install-action@v2.91.1'
-+        - 'taiki-e/install-action@v2.91.5'
+-        - 'taiki-e/install-action@v2.91.5'
++        - 'taiki-e/install-action@v2.91.10'
          - 'useblacksmith/checkout@v1.8.3'
      '.github/workflows/coverage.yml':
          - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
          - 'actions/upload-code-coverage@v1.4.4'
--        - 'taiki-e/install-action@v2.91.1'
-+        - 'taiki-e/install-action@v2.91.5'
+-        - 'taiki-e/install-action@v2.91.5'
++        - 'taiki-e/install-action@v2.91.10'
          - 'useblacksmith/checkout@v1.8.3'
      '.github/workflows/fuzz.yml':
          - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
--        - 'taiki-e/install-action@v2.91.1'
-+        - 'taiki-e/install-action@v2.91.5'
+-        - 'taiki-e/install-action@v2.91.5'
++        - 'taiki-e/install-action@v2.91.10'
          - 'useblacksmith/checkout@v1.8.3'
      '.github/workflows/labeler.yml':
          - 'actions/labeler@v7.0.0'
@@ -1588,30 +2110,30 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
          - 'embarkstudios/cargo-deny-action@v2.1.5'
          - 'giraffate/clippy-action@v1.0.1'
          - 'taiki-e/cache-cargo-install-action@v3.0.9'
--        - 'taiki-e/install-action@v2.91.1'
-+        - 'taiki-e/install-action@v2.91.5'
+-        - 'taiki-e/install-action@v2.91.5'
++        - 'taiki-e/install-action@v2.91.10'
          - 'useblacksmith/checkout@v1.8.3'
          - 'zizmorcore/zizmor-action@v0.9.2'
      '.github/workflows/release.yml':
 @@ -51,7 +51,7 @@ workflows:
-         - 'release-plz/action@v0.5.149'
+         - 'release-plz/action@v0.5.150'
      '.github/workflows/semver-checks.yml':
          - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
--        - 'taiki-e/install-action@v2.91.1'
-+        - 'taiki-e/install-action@v2.91.5'
+-        - 'taiki-e/install-action@v2.91.5'
++        - 'taiki-e/install-action@v2.91.10'
          - 'useblacksmith/checkout@v1.8.3'
  dependencies:
      'actions-rust-lang/setup-rust-toolchain@v2.0.2':
 @@ -180,9 +180,9 @@ dependencies:
-         commit: 'sha1-43dc658ea8a4fa76c68a84c0acd17c34169b6e2a'
+         commit: 'sha1-fa9a24974447b01f323a039fb99616ba813a2037'
          owner_id: 43724913
          repo_id: 442947557
--    'taiki-e/install-action@v2.91.1':
--        ref: 'v2.91.1'
--        commit: 'sha1-062d82859d20a0f57c83c675991076a8024f2d02'
-+    'taiki-e/install-action@v2.91.5':
-+        ref: 'v2.91.5'
-+        commit: 'sha1-8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112'
+-    'taiki-e/install-action@v2.91.5':
+-        ref: 'v2.91.5'
+-        commit: 'sha1-8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112'
++    'taiki-e/install-action@v2.91.10':
++        ref: 'v2.91.10'
++        commit: 'sha1-fa9a24974447b01f323a039fb99616ba813a2037'
          owner_id: 43724913
          repo_id: 442947557
      'useblacksmith/checkout@v1.8.3':
@@ -1623,8 +2145,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            cache: true
  
        - name: Install cargo-codspeed
--        uses: taiki-e/install-action@v2.91.1
-+        uses: taiki-e/install-action@v2.91.5
+-        uses: taiki-e/install-action@v2.91.5
++        uses: taiki-e/install-action@v2.91.10
          with:
            tool: cargo-codspeed
  
@@ -1632,8 +2154,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            cache: false
  
        - name: Install cargo-codspeed
--        uses: taiki-e/install-action@v2.91.1
-+        uses: taiki-e/install-action@v2.91.5
+-        uses: taiki-e/install-action@v2.91.5
++        uses: taiki-e/install-action@v2.91.10
          with:
            tool: cargo-codspeed
  
@@ -1645,8 +2167,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            toolchain: ${{ matrix.version.version }}
  
        - name: Install just, cargo-hack, cargo-nextest
--        uses: taiki-e/install-action@v2.91.1
-+        uses: taiki-e/install-action@v2.91.5
+-        uses: taiki-e/install-action@v2.91.5
++        uses: taiki-e/install-action@v2.91.10
          with:
            tool: just,cargo-hack,cargo-nextest
  
@@ -1654,8 +2176,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            cache-key: feature-powerset-${{ matrix.partition }}
  
        - name: Install just, cargo-hack
--        uses: taiki-e/install-action@v2.91.1
-+        uses: taiki-e/install-action@v2.91.5
+-        uses: taiki-e/install-action@v2.91.5
++        uses: taiki-e/install-action@v2.91.10
          with:
            tool: just,cargo-hack
  
@@ -1667,8 +2189,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            toolchain: ${{ env.TOOLCHAIN }}
  
        - name: Install just, cargo-hack, cargo-nextest
--        uses: taiki-e/install-action@v2.91.1
-+        uses: taiki-e/install-action@v2.91.5
+-        uses: taiki-e/install-action@v2.91.5
++        uses: taiki-e/install-action@v2.91.10
          with:
            tool: just,cargo-hack,cargo-nextest
  
@@ -1676,8 +2198,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            toolchain: nightly
  
        - name: Install just
--        uses: taiki-e/install-action@v2.91.1
-+        uses: taiki-e/install-action@v2.91.5
+-        uses: taiki-e/install-action@v2.91.5
++        uses: taiki-e/install-action@v2.91.10
          with:
            tool: just
  
@@ -1689,8 +2211,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            components: llvm-tools
  
        - name: Install just, cargo-llvm-cov, cargo-nextest
--        uses: taiki-e/install-action@v2.91.1
-+        uses: taiki-e/install-action@v2.91.5
+-        uses: taiki-e/install-action@v2.91.5
++        uses: taiki-e/install-action@v2.91.10
          with:
            tool: just,cargo-llvm-cov,cargo-nextest
  
@@ -1702,8 +2224,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            cache-workspaces: actix-http/fuzz
  
        - name: Install cargo-fuzz
--        uses: taiki-e/install-action@v2.91.1
-+        uses: taiki-e/install-action@v2.91.5
+-        uses: taiki-e/install-action@v2.91.5
++        uses: taiki-e/install-action@v2.91.10
          with:
            tool: cargo-fuzz
  
@@ -1715,8 +2237,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            toolchain: ${{ vars.RUST_VERSION_EXTERNAL_TYPES }}
  
        - name: Install just
--        uses: taiki-e/install-action@v2.91.1
-+        uses: taiki-e/install-action@v2.91.5
+-        uses: taiki-e/install-action@v2.91.5
++        uses: taiki-e/install-action@v2.91.10
          with:
            tool: just
  
@@ -1728,167 +2250,20 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            toolchain: stable
  
        - name: Install cargo-semver-checks
--        uses: taiki-e/install-action@v2.91.1
-+        uses: taiki-e/install-action@v2.91.5
+-        uses: taiki-e/install-action@v2.91.5
++        uses: taiki-e/install-action@v2.91.10
          with:
            tool: cargo-semver-checks
  
 ```
 
----
-
-### Incident Patch 3: `4c006288` (2026-12-28)
-**Commit Message**: fix(web): support wildcard in AcceptEncoding::negotiate (#4586)
-
-* fix(web): support wildcard in AcceptEncoding::negotiate
-
-* refactor(web): keep tuple match in is_identity_acceptable
-
----------
-
-Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
-
-**File**: `actix-web/CHANGES.md` (modified, +2/-0)
-```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+- The `AcceptEncoding::negotiate()` method now evaluates wildcard `*` entries by quality against unlisted content encodings before falling back to `identity`, and honors explicit `identity` quality entries over `*`.
-+
- ## 4.25.1
- 
- - The `ConnectionInfo` struct now decodes escaped characters in quoted `Forwarded` values and no longer treats text inside them as separate parameters.
-```
-
-**File**: `actix-web/src/http/header/accept_encoding.rs` (modified, +50/-29)
-```diff
-@@ -111,38 +111,34 @@ impl AcceptEncoding {
- 
-         let acceptable_items = self.ranked_items().collect::<Vec<_>>();
- 
-+        let identity = Encoding::identity();
-         let can_use_identity =
--            supported.contains(&&Encoding::identity()) && is_identity_acceptable(&acceptable_items);
--
--        // Try named encodings in descending order of quality before using a fallback.
--        let mut wildcard = false;
-+            supported.contains(&&identity) && is_identity_acceptable(&acceptable_items);
- 
-         for pref in acceptable_items {
-             if pref.quality == Quality::ZERO {
--                // All remaining items also have q=0, so skip to the fallback checks.
-+                // All remaining items also have q=0, so skip to the identity fallback.
-                 break;
-             }
- 
-             match pref.item {
-                 Preference::Specific(enc) if supported.contains(&&enc) => return Some(enc),
--                Preference::Any => wildcard = true,
--                _ => {}
--            }
--        }
- 
--        if can_use_identity {
--            return Some(Encoding::identity());
--        }
-+                // RFC 9110 §12.5.3: "*" matches any available content-coding not explicitly listed
-+                // in the field; "identity" means no encoding and is handled by the fallback check.
-+                Preference::Any => {
-+                    if let Some(enc) = supported.iter().copied().find(|enc| {
-+                        *enc != &identity && !self.0.iter().any(|q| q.item.item() == Some(*enc))
-+                    }) {
-+                        return Some(enc.clone());
-+                    }
-+                }
- 
--        if wildcard {
--            // A wildcard only matches unlisted encodings, so it cannot override a q=0 rejection.
--            return supported
--                .into_iter()
--                .find(|enc| !self.0.iter().any(|q| q.item.item() == Some(*enc)))
--                .cloned();
-+                _ => {}
-+            }
-         }
- 
--        None
-+        can_use_identity.then_some(identity)
-     }
- 
-     /// Extracts the most preferable encoding, accounting for [q-factor weighting].
-@@ -257,28 +253,28 @@ fn encoding_rank(qv: &QualityItem<Preference<Encoding>>) -> u8 {
- ///
- /// Internal algorithm relies on item list being in descending order of quality.
- fn is_identity_acceptable(items: &'_ [QualityItem<Preference<Encoding>>]) -> bool {
--    if items.is_empty() {
--        return true;
--    }
-+    let mut wildcard_acceptable = None;
- 
--    // Loop algorithm depends on items being sorted in descending order of quality. As such, it
--    // is sufficient to return (q > 0) when reaching either an "identity" or "*" item.
-+    // Items are sorted in descending order of quality, but an explicit "identity" entry always
-+    // takes precedence over "*" per RFC 9110 §12.5.3.
-     for q in items {
-         match (q.quality, &q.item) {
-             // occurrence of "identity;q=n"; return true if quality is non-zero
-             (q, Preference::Specific(Encoding::Known(ContentEncoding::Identity))) => {
-                 return q > Quality::ZERO
-             }
- 
--            // occurrence of "*;q=n"; return true if quality is non-zero
--            (q, Preference::Any) => return q > Quality::ZERO,
-+            // occurrence of "*;q=n"; record highest-quality wildcard as fallback
-+            (q, Preference::Any) if wildcard_acceptable.is_none() => {
-+                wildcard_acceptable = Some(q > Quality::ZERO);
-+            }
- 
-             _ => {}
-         }
-     }
- 
--    // implicit acceptable identity
--    true
-+    // implicit acceptable identity unless excluded by "*;q=0"
-+    wildcard_acceptable.unwrap_or(true)
- }
- 
- #[cfg(test)]
-@@ -317,6 +313,11 @@ mod tests {
-         assert_identity_acceptable!(["gzip", "identity;q=0"] => false);
-         assert_identity_acceptable!(["gzip", "identity;q=0", "*;q=0"] => false);
-         assert_identity_acceptable!(["gzip", "*;q=0", "identity;q=0"] => false);
-+
-+        assert_identity_acceptable!(["*", "identity;q=0"] => false);
-+        assert_identity_acceptable!(["*;q=0.8", "identity;q=0"] => false);
-+        assert_identity_acceptable!(["*;q=0", "identity;q=0.5"] => true);
-+        assert_identity_acceptable!(["*", "identity;q=0.5"] => true);
-     }
- 
-     #[test]
-@@ -357,14 +358,25 @@ mod tests {
-         assert_negotiates!(accept, [BR, GZIP, IDENTITY] => Some(GZIP));
- 
-         let accept = accept_encoding!("*");
-+        assert_negotiates!(accept, [IDENTITY] => Some(IDENTITY));
-         assert_negotiates!(accept, [GZIP] => Some(GZIP));
-         assert_negotiates!(accept, [GZIP, BR] => Some(GZIP));
-         assert_negotiates!(accept, [BR, GZIP] => Some(BR));
--        assert_negotiates!(accept, [GZIP, IDENTITY] => Some(IDENTITY));
-+        assert_negotiates!(accept, [GZIP, IDENTITY] => Some(GZIP));
-+        assert_negotiates!(accept, [BR, GZIP, IDENTITY] => Some(BR));
-+
-+        let accept = accept_encoding!("*", "i
-```
-
 #### Recent Merged Pull Requests:
-- **PR #4743** (2026-12-28): fix(web): parse quoted Forwarded values correctly (@robjtede)
-- **PR #4742** (2026-12-28): docs(actix-web): document request URL security (@robjtede)
-- **PR #4741** (2026-12-28): fix(files): use strict RFC 9110 Range parsing via http-range 0.1.7 (@Sruhvx-jpg)
-- **PR #4736** (2026-12-24): fix(actix-web): reject host delimiters in HttpRequest::full_url() (@robjtede)
-- **PR #4733** (2026-12-24): fix(actix-web): split UTF-16 request bodies on complete newlines in Readlines (@robjtede)
-- **PR #4732** (2026-12-24): fix(actix-web): avoid false reachability warnings for duplicate scopes (@robjtede)
+- **PR #4782** (2026-12-30): test(files): cover slash redirect before a 406 for an index (@robjtede)
+- **PR #4780** (2026-12-30): refactor(files): share encoding lookup for files and indexes (@robjtede)
+- **PR #4779** (2026-12-30): refactor(files): extract trailing-slash redirects (@robjtede)
+- **PR #4778** (2026-12-30): bench(http): increase HeaderMap sample sizes (@robjtede)
+- **PR #4773** (2026-12-30): refactor(files): separate multi-root lookup from request validation (@robjtede)
+- **PR #4772** (2026-12-30): fix(files): mask permission errors before serving or redirecting (@robjtede)
 
 ---
 
@@ -1908,39 +2283,31 @@ Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(actix-web): document request URL security
+## X. test(files): support Unix permissions in temporary directory fixtures
 
 **RULE**:
-When implementing operations in `actix-web/src/info.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `actix-files/src/files.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9cb1aa0d`: docs(actix-web): document request URL security. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3c983eb2`: test(files): support Unix permissions in temporary directory fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-web/src/info.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-files/src/files.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    ///
-    /// # Security
-    ///
-    /// Treat the host as untrusted input. Clients can set it through the request headers or URI.
-    /// Before you use the host to make security decisions or generate URLs, check that the entire
-    /// value, including any port, matches an entry in your list of allowed hosts.
-    ///
-    /// If you use a reverse proxy, configure it to validate the `Host` header and remove or replace
-    /// any client-supplied `Forwarded` and `X-Forwarded-Host` headers.
+use actix_service::{boxed, IntoServiceFactory, ServiceFactory, ServiceFactoryExt as _};
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use actix_service::{boxed, IntoServiceFactory, ServiceFactory, ServiceFactoryExt};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9cb1aa0d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3c983eb2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

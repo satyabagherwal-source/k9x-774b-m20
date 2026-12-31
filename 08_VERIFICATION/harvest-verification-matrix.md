@@ -23036,3 +23036,6 @@
 | `CYCLE-20261231-04Z5` | `2026-12-31T06:10:21.617Z` | `audio-cpp/audio.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md` | Yes (`57ead09e...`) |
 | `CYCLE-20261231-06ZY` | `2026-12-31T06:10:24.238Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16739` | Yes (`9e3bdf3e...`) |
 | `CYCLE-20261231-0G3I` | `2026-12-31T06:10:36.030Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16740` | Yes (`a76af871...`) |
+| `CYCLE-20261231-K26R` | `2026-12-31T06:25:51.123Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`7597b866...`) |
+| `CYCLE-20261231-K436` | `2026-12-31T06:25:53.586Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16741` | Yes (`4f70267a...`) |
+| `CYCLE-20261231-K8MM` | `2026-12-31T06:25:59.470Z` | `midudev/preguntas-entrevista-react` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16742` | Yes (`341c2f48...`) |

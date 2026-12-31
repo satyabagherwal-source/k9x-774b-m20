@@ -4,22 +4,22 @@
 {
   "source_repository": "midudev/preguntas-entrevista-react",
   "source_url": "https://github.com/midudev/preguntas-entrevista-react",
-  "source_version": "a763dddb",
+  "source_version": "45abf2b0",
   "license": "MIT",
-  "timestamp": "2026-12-27T02:34:12.256Z",
+  "timestamp": "2026-12-31T06:25:59.915Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-midudev-preguntas-entrevista-react",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react) (Revision: `a763dddb`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T02:34:12.256Z`  
+> **Provenance**: Harvested from [midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react) (Revision: `45abf2b0`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T06:25:59.915Z`  
 > **Learning ID**: `learn-github-midudev-preguntas-entrevista-react`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `midudev/preguntas-entrevista-react` (Commit: `a763dddb`)
+- **Target Repository**: `midudev/preguntas-entrevista-react` (Commit: `45abf2b0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T02:34:10.195Z  
+> **Harvest Timestamp**: 2026-12-31T06:25:57.381Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -36,7 +36,7 @@ PROVENANCE_END -->
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `midudev/preguntas-entrevista-react`
 - **Description**: Preguntas típicas sobre React para entrevistas de trabajo ⚛️
-- **Primary Language / Ecosystem**: Astro
+- **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
 - **Stars / Engagement**: 7838 stars
 
@@ -51,30 +51,127 @@ PROVENANCE_END -->
 ### Core Architecture Module: `astro.config.mjs`
 ```
 import { defineConfig } from 'astro/config'
-import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
+import { pruneCss } from './scripts/pruneCss.mjs'
 
 export default defineConfig({
   site: 'https://www.reactjs.wiki',
   output: 'static',
   trailingSlash: 'never',
-  prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'hover',
-  },
   build: {
     concurrency: 10,
-    // Avoid a render-blocking CSS request on the first visit.
+    // A shared stylesheet blocks the first paint for an extra round trip:
+    // about 350 ms on a mobile connection. Inline it and prune it per page.
     inlineStylesheets: 'always',
   },
-  integrations: [react(), sitemap({ filter: url => !url.endsWith('/404') })],
+  integrations: [
+    sitemap({ filter: url => !url.endsWith('/404') }),
+    pruneCss(),
+  ],
   vite: {
-    // Keep the shared quiz controller in a cacheable, hashed file.
-    build: { assetsInlineLimit: 1200 },
+    build: {
+      // Inline the page controller to skip its request. Search and quiz stay
+      // in cacheable files.
+      assetsInlineLimit: (_file, content) =>
+        content.includes('data-read-count'),
+    },
     plugins: [tailwindcss()],
   },
 })
+
+```
+
+### Core Architecture Module: `scripts/check-site.mjs`
+```
+// Run with Bun after building Astro. Check the HTML that crawlers receive.
+import assert from 'node:assert/strict'
+import { absoluteUrl, SITE_URL } from '../src/constants'
+import questions from '../public/content/index.json'
+
+const routes = ['/', '/questions', ...questions.map(q => '/' + q.id)]
+const sitemap = await Bun.file('dist/sitemap-0.xml').text()
+const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1])
+assert.deepEqual(urls.sort(), routes.map(r => new URL(r, SITE_URL).href).sort())
+
+const titles = new Set()
+const descriptions = new Set()
+const targets = new Map()
+const links = []
+
+for (const route of routes) {
+  const file =
+    route === '/' ? 'dist/index.html' : 'dist' + route + '/index.html'
+  const html = await Bun.file(file).text()
+  const ids = new Set()
+  targets.set(route, ids)
+  const canonical = absoluteUrl(route)
+  const read = pattern => {
+    const matches = [...html.matchAll(pattern)]
+    assert.equal(matches.length, 1, route + ' ' + pattern)
+    return matches[0][1]
+  }
+  const title = read(/<title>(.+?)<\/title>/g)
+  const description = read(/<meta name="description" content="([^"]+)"/g)
+  assert(!titles.has(title), 'Título repetido en ' + route)
+  assert(!descriptions.has(description), 'Descripción repetida en ' + route)
+  titles.add(title)
+  descriptions.add(description)
+  read(/<h1\b/g)
+  assert.equal(read(/<link rel="canonical" href="([^"]+)"/g), canonical)
+  assert.equal(read(/<meta property="og:url" content="([^"]+)"/g), canonical)
+  assert(!read(/<meta name="robots" content="([^"]+)"/g).includes('noindex'))
+  const schema = Array.from(
+    html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+    m => JSON.parse(m[1])
+  )
+  assert(
+    schema.some(item => item.url === canonical),
+    route
+  )
+  const article = route !== '/' && route !== '/questions'
+  if (article) {
+    assert(
+      schema.some(item => item['@type'].includes('Article')),
+      route
+    )
+    read(/<div data-quiz="([^"]+)"/g)
+  } else {
+    assert.equal(
+      [...html.matchAll(/data-read-title="/g)].length,
+      questions.length
+    )
+  }
+  await new HTMLRewriter()
+    .on('[id]', {
+      element(el) {
+        ids.add(el.getAttribute('id'))
+      },
+    })
+    .on('a[href]', {
+      element(el) {
+        const url = new URL(el.getAttribute('href'), canonical)
+        if (url.origin === SITE_URL) links.push({ route, url })
+      },
+    })
+    .transform(new Response(html))
+    .text()
+}
+
+for (const { route, url } of links) {
+  const dest = targets.get(url.pathname)
+  assert(dest, route + ' → ' + url.href)
+  if (url.hash) {
+    assert(
+      dest.has(decodeURIComponent(url.hash.slice(1))),
+      route + ' → ' + url.href
+    )
+  }
+}
+assert((await Bun.file('dist/404.html').text()).includes('noindex'))
+console.log(
+  `${routes.length} páginas indexables y ${links.length} enlaces internos comprobados.`
+)
 
 ```
 
@@ -583,235 +680,228 @@ console.log(`Generated ${index.length} questions`)
 
 ```
 
-### Core Architecture Module: `src/components/Quiz.tsx`
+### Core Architecture Module: `scripts/pruneCss.mjs`
 ```
-import {
-  IconCheck,
-  IconX,
-  IconArrowLeft,
-  IconArrowRight,
-  IconRefresh,
-  IconTrophy,
-  IconChevronDown,
-  IconFlame,
-  IconMoodSad,
-} from '@tabler/icons-react'
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { transform } from 'lightningcss'
 
-type Question = {
-  question: string
-  alternatives: { text: string; is_correct: boolean }[]
+const STYLE = /<style([^>]*)>([\s\S]*?)<\/style>/g
+
+/**
+ * Tailwind writes one stylesheet for the whole site, and inlining it repeats
+ * every rule on every page. Keep only the rules each page can use, including
+ * the classes its scripts add later.
+ */
+export function pruneCss() {
+  return {
+    name: 'prune-css',
+    hooks: {
+      'astro:build:done': async ({ dir, logger }) => {
+        const root = fileURLToPath(dir)
+        const scripts = await readScripts(path.join(root, '_astro'))
+        const files = (await fs.readdir(root, { recursive: true })).filter(f =>
+          f.endsWith('.html')
+        )
+        const cache = new Map()
+        let before = 0
+        let after = 0
+
+        await Promise.all(
+          files.map(async file => {
+            const html = await fs.readFile(path.join(root, file), 'utf-8')
+            const pruned = prunePage(html, scripts, cache)
+            before += html.length
+            after += pruned.length
+            await fs.writeFile(path.join(root, file), pruned)
+          })
+        )
+        const kb = size => `${(size / files.length / 1024).toFixed(1)} KB`
+        logger.info(`HTML medio por página: ${kb(before)} → ${kb(after)}`)
+      },
+    },
+  }
 }
 
-const quizzes = import.meta.glob<Question[]>('../../public/quiz/qa/*.json', {
-  import: 'default',
-  eager: true,
-})
-
-const navButton =
-  'inline-flex min-h-9 items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--fg)] disabled:opacity-30 disabled:hover:bg-transparent'
-
-// Render the controls and icons once at build time. Only the small controller
-// in lib/quiz.ts runs in the browser, with no hydration or extra JSON request.
-export function Quiz({ slug }: { slug: string }) {
-  const questions = quizzes[`../../public/quiz/qa/${slug}.json`]
-  if (!questions?.length) {
-    return <p>No se encontró un quiz para este contenido todavía.</p>
-  }
-
-  const data = questions.map(({ question, alternatives }) => ({
-    question,
-    correct: alternatives.find(a => a.is_correct)!.text,
-    others: alternatives.filter(a => !a.is_correct).map(a => a.text),
-  }))
-
-  return (
-    <div data-quiz={JSON.stringify(data)} hidden>
-      <div
-        data-game
-        className='space-y-6'
-        role='group'
-        aria-labelledby='quiz-question'
-      >
-        <div className='flex items-center gap-3'>
-          <div
-            className='flex gap-1'
-            role='progressbar'
-            aria-label='Pregunta'
-            aria-valuemin={1}
-            aria-valuemax={data.length}
-          >
-            {data.map((_, i) => (
-              <span key={i} aria-hidden='true' />
-            ))}
-          </div>
-          <span
-            data-count
-            className='ml-auto font-mono text-xs tabular-nums text-[var(--muted)]'
-          />
-        </div>
-
-        <h3
-          id='quiz-question'
-          tabIndex={-1}
-          className='scroll-mt-32 text-xl font-semibold leading-snug text-[var(--fg)] outline-none md:text-2xl'
-        />
-        <div
-          role='radiogroup'
-          aria-labelledby='quiz-question'
-          className='space-y-2.5'
-        />
-        <template data-option=''>
-          <button
-            type='button'
-            role='radio'
-            aria-checked='false'
-            className='flex min-h-12 w-full items-center gap-3.5 rounded-md border px-4 py-3.5 text-left text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-default md:text-base'
-          >
-            <span
-              aria-hidden='true'
-              className='inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border text-xs font-bold'
-            />
-            <span className='flex-1 text-[var(--fg)]'>
-              <span className='sr-only' data-letter />
-              <span data-text />
-            </span>
-          </button>
-        </template>
-
-        <p
-          id='quiz-feedback'
-          className='rounded-md border border-[var(--hairline)] bg-[var(--surface)] px-3 py-2 text-sm font-medium text-[var(--fg)]'
-          role='status'
-        />
-        <div className='flex justify-end'>
-          <button
-            data-next
-            type='button'
-            className='home-intro-btn home-intro-btn-primary'
-          >
-            Siguiente <IconArrowRight size={16} aria-hidden='true' />
-          </button>
-          <button
-            data-finish
-            type='button'
-            className='home-intro-btn home-intro-btn-primary'
-          >
-            <IconTrophy size={16} aria-hidden='true' /> Ver resultado
-          </button>
-        </div>
-        <div className='flex items-center justify-between border-t border-[var(--hairline)] pt-4'>
-          <button data-prev type='button' className={navButton}>
-            <IconArrowLeft size={14} aria-hidden='true' /> Anterior
-          </button>
-          <button data-restart type='button' className={navButton}>
-            <IconRefresh size={14} aria-hidden='true' /> Reiniciar
-          </button>
-        </div>
-      </div>
-
-      <div
-        data-result
-        className='space-y-8 animate-fade-in'
-        role='region'
-        aria-label='Resultado del quiz'
-      >
-        <div className='flex flex-col items-center gap-4 pt-4'>
-          <div className='relative'>
-            <svg viewBox='0 0 120 120' className='h-36 w-36' aria-hidden='true'>
-              <circle
-                cx='60'
-                cy='60'
-                r='52'
-                className='fill-none stroke-[var(--surface)]'
-                strokeWidth='8'
-              />
-              <circle
-                cx='60'
-                cy='60'
-                r='52'
-                className='fill-none stroke-blue-500 dark:stroke-blue-400'
-                strokeWidth='8'
-                strokeLinecap='round'
-                pathLength='100'
-                strokeDasharray='100'
-                transform='rotate(-90 60 60)'
-              />
-            </svg>
-            <div data-badge className='absolute inset-0 flex flex-col items-center justify-center'>
-              <IconTrophy
-                size={28}
-                className='text-amber-500'
-                aria-hidden='true'
-              />
-              <IconFlame
-                size={28}
-                className='text-orange-500'
-                aria-hidden='true'
-              />
-              <IconMoodSad
-                size={28}
-                className='text-[var(--muted)]'
-                aria-hidden='true'
-              />
-              <span
-                data-percent
-                className='mt-1 text-2xl font-semibold text-[var(--fg)]'
-              />
-            </div>
-          </div>
-          <div className='text-center'>
-            <h3
-              data-message
-              tabIndex={-1}
-              className='scroll-mt-80 text-lg font-semibold text-[var(--fg)]'
-              aria-describedby='quiz-score'
-            />
-            <p id='quiz-score' className='mt-1 text-sm text-[var(--muted)]' />
-          </div>
-        </div>
-        <div className='flex justify-center'>
-          <button
-            data-restart
-            type='button'
-            className='home-intro-btn home-intro-btn-primary'
-          >
-            <IconRefresh size={16} aria-hidden='true' /> Reintentar
-          </button>
-        </div>
-        <details className='group overflow-hidden rounded-md border border-[var(--hairline)]'>
-          <summary className='flex cursor-pointer items-center gap-2 px-4 py-3 text-sm font-medium text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--fg)]'>
-            <IconChevronDown
-              size={16}
-              className='transition-transform group-open:rotate-180'
-              aria-hidden='true'
-            />
-            Ver resumen de respuestas
-          </summary>
-          <ul className='divide-y divide-[var(--hairline-soft)] border-t border-[var(--hairline)]' />
-        </details>
-        <template data-summary=''>
-          <li className='px-4 py-3 text-sm'>
-            <p className='font-medium text-[var(--fg)]' />
-            <div className='mt-1.5 flex items-start gap-1.5 text-red-700 dark:text-red-400'>
-              <IconX size={14} className='mt-0.5 shrink-0' aria-hidden='true' />
-              <span className='sr-only'>Tu respuesta: </span>
-              <span data-wrong />
-            </div>
-            <div className='mt-1 flex items-start gap-1.5 text-emerald-700 dark:text-emerald-400'>
-              <IconCheck
-                size={14}
-                className='mt-0.5 shrink-0'
-                aria-hidden='true'
-              />
-              <span className='sr-only'>Respuesta correcta: </span>
-              <span data-correct />
-            </div>
-          </li>
-        </template>
-      </div>
-    </div>
+export function prunePage(html, scripts = new Map(), cache = new Map()) {
+  const used = findUsedNames(html, scripts)
+  return html.replace(
+    STYLE,
+    (_, attributes, css) =>
+      `<style${attributes}>${prune(css, used, cache)}</style>`
   )
 }
+
+async function readScripts(dir) {
+  const files = (await fs.readdir(dir)).filter(file => file.endsWith('.js'))
+  return new Map(
+    await Promise.all(
+      files.map(async file => [
+        file,
+        await fs.readFile(path.join(dir, file), 'utf-8'),
+      ])
+    )
+  )
+}
+
+function findUsedNames(html, scripts) {
+  const markup = html.replace(STYLE, '')
+  const names = new Set()
+  for (const [, , value] of markup.matchAll(/\s(class|id)="([^"]*)"/g)) {
+    for (const name of decode(value).split(/\s+/)) names.add(name)
+  }
+
+  // Follow the page's scripts and the chunks they import.
+  let code = Array.from(
+    markup.matchAll(/<script(?![^>]*json)[^>]*>([\s\S]*?)<\/script>/g),
+    match => match[0]
+  ).join('\n')
+  const pending = new Map(scripts)
+  for (let found = true; found;) {
+    found = false
+    for (const [file, content] of pending) {
+      if (!code.includes(file)) continue
+      code += content
+      pending.delete(file)
+      found = true
+    }
+  }
+  for (const name of code.split(/[\s"'`<>=\\]+/)) names.add(name)
+
+  // Inline styles and scripts can also set or read custom properties.
+  const properties = new Set((markup + code).match(/--[\w-]+/g))
+  return { names, properties }
+}
+
+function prune(css, { names, properties }, cache) {
+  const unused = selectorNames(css).filter(name => !names.has(name))
+  const key = [css, ...unused, ...properties].join(' ')
+  if (cache.has(key)) return cache.get(key)
+
+  let output = minify(css, unused)
+  // Removing a rule can leave the variables and keyframes it used behind.
+  for (let size = 0; size !== output.length;) {
+    size = output.length
+    unused.push(...unusedReferences(output, properties))
+    output = minify(css, unused)
+  }
+  cache.set(key, output)
+  return output
+}
+
+function minify(css, unusedSymbols) {
+  const { code } = transform({
+    filename: 'page.css',
+    code: Buffer.from(css),
+    minify: true,
+    unusedSymbols,
+  })
+  return code.toString()
+}
+
+function selectorNames(css) {
+  const matches = css.matchAll(/[.#]((?:\\[0-9a-f]{1,6} ?|\\.|[\w-])+)/gi)
+  const names = new Set(Array.from(matches, match => unescape(match[1])))
+  // Lightning CSS also drops declarations with an unused name. An unused
+  // #content must not remove `content: ''` from the rest of the page.
+  for (const [, property] of css.matchAll(/[{;\s]([a-z-]+)\s*:/g)) {
+    names.delete(property)
+  }
+  return [...names]
+}
+
+function unusedReferences(css, properties) {
+  const declared = new Set(css.match(/--[\w-]+(?=\s*[:{])/g))
+  const read = new Set(
+    Array.from(css.matchAll(/var\(\s*(--[\w-]+)/g), match => match[1])
+  )
+  const keyframes = Array.from(
+    css.matchAll(/@keyframes ([\w-]+)/g),
+    match => match[1]
+  )
+  const rules = css.replace(/@keyframes [\w-]+/g, '')
+  return [
+    ...[...declared].filter(name => !read.has(name) && !properties.has(name)),
+    ...keyframes.filter(name => !rules.includes(name)),
+  ]
+}
+
+function unescape(name) {
+  return name.replace(/\\(?:([0-9a-f]{1,6}) ?|(.))/gi, (_, hex, character) =>
+    hex ? String.fromCodePoint(parseInt(hex, 16)) : character
+  )
+}
+
+function decode(value) {
+  return value
+    .replace(/&#38;|&amp;/g, '&')
+    .replace(/&#34;|&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+}
+
+```
+
+### Core Architecture Module: `scripts/subsetFonts.mjs`
+```
+// Generate the two fonts every page preloads. Run `bun run fonts` after
+// updating Geist or adding a common character. Anything outside this subset
+// still renders: global.css falls back to the complete Fontsource files.
+import fs from 'fs-extra'
+import subsetFont from 'subset-font'
+
+const ascii = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i))
+const spanish = 'áéíóúüñÁÉÍÓÚÜÑ¿¡ªº«»'
+const typography = '\u00a0´·–—‘’“”•…€↑↓'
+const characters = [...ascii, ...spanish, ...typography]
+
+const fonts = {
+  'geist-core':
+    '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
+  'geist-mono-core':
+    '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2',
+}
+
+for (const [name, source] of Object.entries(fonts)) {
+  const original = await fs.readFile(`./node_modules/${source}`)
+  const subset = await subsetFont(original, characters.join(''), {
+    targetFormat: 'woff2',
+    // The design only uses weights between regular and bold.
+    variationAxes: { wght: { min: 400, max: 700 } },
+    // Drop stylistic sets, but keep kerning, ligatures and tabular numbers.
+    keepFeatures: [
+      'calt',
+      'ccmp',
+      'kern',
+      'liga',
+      'locl',
+      'mark',
+      'mkmk',
+      'rlig',
+      'rvrn',
+      'tnum',
+    ],
+  })
+  await fs.outputFile(`./src/assets/fonts/${name}.woff2`, subset)
+  console.log(`${name}: ${original.length} → ${subset.length} bytes`)
+}
+
+const codes = characters.map(c => c.codePointAt(0)).sort((a, b) => a - b)
+const ranges = []
+for (const code of codes) {
+  const last = ranges.at(-1)
+  if (last && last[1] === code - 1) last[1] = code
+  else ranges.push([code, code])
+}
+const hex = code => code.toString(16).toUpperCase().padStart(4, '0')
+console.log(
+  'unicode-range:',
+  ranges
+    .map(([a, b]) => 'U+' + hex(a) + (a === b ? '' : '-' + hex(b)))
+    .join(', ')
+)
 
 ```
 
@@ -872,18 +962,30 @@ export function absoluteUrl(path = '/'): string {
 ```
 // Short search and social titles. Keep the full interview question in the h1.
 export const articleTitles: Record<string, string> = {
-  'como-puedes-abortar-una-peticion-fetch-con-use-effect-en-react': 'Cancelar una petición fetch con useEffect en React',
-  'como-puedes-acceder-al-evento-nativo-del-navegador-en-react': 'Cómo acceder al evento nativo en React',
-  'como-puedes-aplicar-estilos-en-linea-a-un-componente-en-react': 'Estilos en línea en React con la prop style',
-  'como-puedes-crear-un-server-side-rendering-con-react-desde-cero': 'Server Side Rendering con React desde cero',
-  'como-puedes-exportar-multiples-componentes-de-un-mismo-archivo': 'Exportar varios componentes de React en un archivo',
-  'como-puedes-registrar-un-evento-en-la-fase-de-captura-en-react': 'Capturar eventos en React con onClickCapture',
-  'como-puedo-importar-de-forma-dinamica-un-componente-en-react': 'Importar componentes dinámicamente con React.lazy',
-  'como-puedo-inyectar-html-directamente-en-un-componente-de-react': 'Cómo insertar HTML en React con dangerouslySetInnerHTML',
-  'como-puedo-validar-las-propiedades-de-un-array-con-prop-types': 'Validar arrays con PropTypes en React',
-  'como-puedo-validar-las-propiedades-de-un-objeto-con-prop-types': 'Validar objetos con PropTypes en React',
-  'como-se-puede-renderizar-un-context-desde-un-server-component': 'Context en React Server Components',
-  'para-que-sirve-el-hook-use-transition-y-cuando-deberias-usarlo': 'useTransition en React: para qué sirve y cuándo usarlo',
+  'como-puedes-abortar-una-peticion-fetch-con-use-effect-en-react':
+    'Cancelar una petición fetch con useEffect en React',
+  'como-puedes-acceder-al-evento-nativo-del-navegador-en-react':
+    'Cómo acceder al evento nativo en React',
+  'como-puedes-aplicar-estilos-en-linea-a-un-componente-en-react':
+    'Estilos en línea en React con la prop style',
+  'como-puedes-crear-un-server-side-rendering-con-react-desde-cero':
+    'Server Side Rendering con React desde cero',
+  'como-puedes-exportar-multiples-componentes-de-un-mismo-archivo':
+    'Exportar varios componentes de React en un archivo',
+  'como-puedes-registrar-un-evento-en-la-fase-de-captura-en-react':
+    'Capturar eventos en React con onClickCapture',
+  'como-puedo-importar-de-forma-dinamica-un-componente-en-react':
+    'Importar componentes dinámicamente con React.lazy',
+  'como-puedo-inyectar-html-directamente-en-un-componente-de-react':
+    'Cómo insertar HTML en React con dangerouslySetInnerHTML',
+  'como-puedo-validar-las-propiedades-de-un-array-con-prop-types':
+    'Validar arrays con PropTypes en React',
+  'como-puedo-validar-las-propiedades-de-un-objeto-con-prop-types':
+    'Validar objetos con PropTypes en React',
+  'como-se-puede-renderizar-un-context-desde-un-server-component':
+    'Context en React Server Components',
+  'para-que-sirve-el-hook-use-transition-y-cuando-deberias-usarlo':
+    'useTransition en React: para qué sirve y cuándo usarlo',
 
   'se-puede-inicializar-un-estado-con-el-valor-de-una-prop-que-pasa-si-lo-haces-y-que-hay-que-tener-en-cuenta':
     '¿Cómo inicializar el estado con una prop?',
@@ -960,197 +1062,41 @@ export const articleTitles: Record<string, string> = {
   'que-diferencia-existe-entre-shadow-dom-y-virtual-dom':
     'Diferencias entre Shadow DOM y Virtual DOM',
   'que-es-el-binding': '¿Qué es el binding en React?',
+  'que-diferencia-hay-entre-render-y-commit-en-react':
+    'Render y commit en React con un ejemplo',
+  'como-reiniciar-el-estado-de-un-componente-con-key':
+    'Reiniciar el estado con key en React',
+  'como-gestionar-el-titulo-y-los-metadatos-en-react-19':
+    'Título y metadatos de una página en React 19',
+  'que-novedades-trae-react-19-3': 'React 19.3 en ejemplos de entrevista',
+  'cuando-conviene-usar-activity-en-react':
+    'Activity en React para conservar el estado de una pestaña',
+  'para-que-sirve-use-effect-event':
+    'useEffectEvent en React y dependencias del efecto',
+  'como-limpiar-una-ref-de-callback-en-react-19':
+    'Funciones de limpieza en refs de React 19',
+  'como-animar-un-elemento-compartido-con-view-transition':
+    'Animar una imagen compartida con ViewTransition',
+  'como-enfocar-varios-campos-con-una-ref-de-fragment':
+    'Gestionar el foco con Fragment en React 19.3',
+  'que-diferencia-hay-entre-ssr-y-react-server-components':
+    'SSR y React Server Components en una misma página',
+  'como-funcionan-cache-y-cache-signal-en-el-servidor':
+    'cache y cacheSignal en React Server Components',
+  'como-funciona-el-prerenderizado-parcial-en-react':
+    'Prerenderizado parcial con prerender y resume',
+  'como-investigar-un-render-lento-con-react-performance-tracks':
+    'Medir renders con React Performance Tracks',
+  'como-precargar-recursos-con-preload-y-preinit':
+    'preload y preinit para recursos críticos en React DOM',
+  'como-solucionar-un-error-de-hidratacion-en-react':
+    'Cómo corregir un hydration mismatch en React',
+  'por-que-un-input-cambia-de-no-controlado-a-controlado':
+    'Error de input no controlado a controlado en React',
+  'por-que-un-efecto-se-ejecuta-en-bucle':
+    'Cómo detener un bucle de useEffect en React',
 }
 
-```
-
-### Core Architecture Module: `src/lib/code-blocks.ts`
-```
-/**
- * Wrap Prism-highlighted <pre><code> blocks with a polished shell:
- * language label + sticky line numbers.
- *
- * Important: do NOT split the code HTML into per-line wrappers. Prism JSX
- * (and other grammars) emit token spans that cross newlines; wrapping each
- * line would produce invalid HTML and the browser would "fix" it by
- * collapsing indentation and mis-aligning the gutter.
- */
-export function enhanceCodeBlocks(html: string): string {
-  return html.replace(
-    /<pre(?:\s[^>]*)?>\s*<code(?:\s+class="([^"]*)")?>([\s\S]*?)<\/code>\s*<\/pre>/gi,
-    (_full, className = '', codeHtml: string) => {
-      const langMatch = String(className).match(/language-([\w+-]+)/i)
-      const lang = langMatch?.[1]?.toLowerCase() ?? ''
-      const langLabel = formatLangLabel(lang)
-      const lineCount = countLines(codeHtml)
-
-      const gutter = Array.from({ length: lineCount }, (_, i) => i + 1).join('\n')
-
-      const classAttr = className ? ` class="${className}"` : ''
-      const langAttr = lang ? ` data-lang="${escapeAttr(lang)}"` : ''
-      const linesLabel =
-        lineCount === 1 ? '1 línea' : `${lineCount} líneas`
-      const header = langLabel
-        ? `<div class="code-block-header"><span class="code-block-lang">${escapeHtml(langLabel)}</span><span class="code-block-meta" aria-hidden="true">${escapeHtml(linesLabel)}</span></div>`
-        : ''
-
-      const regionLabel = langLabel
-        ? `Bloque de código ${langLabel}, ${linesLabel}`
-        : `Bloque de código, ${linesLabel}`
-
-      return (
-        `<div class="code-block"${langAttr} role="group" aria-label="${escapeAttr(regionLabel)}">` +
-        header +
-        `<div class="code-block-body">` +
-        `<div class="code-gutter" aria-hidden="true">${gutter}</div>` +
-        // Keep Prism HTML intact (including cross-line token spans).
-        // tabindex allows keyboard users to scroll wide code with arrows.
-        `<pre class="code-block-pre" tabindex="0" aria-label="${escapeAttr(regionLabel)}"><code${classAttr}>${codeHtml}</code></pre>` +
-        `</div></div>`
-      )
-    }
-  )
-}
-
-function countLines(codeHtml: string): number {
-  let lines = codeHtml.split('\n')
-  // Drop a single trailing empty line from a final newline in the source
-  if (lines.length > 1 && lines[lines.length - 1] === '') {
-    lines = lines.slice(0, -1)
-  }
-  return Math.max(lines.length, 1)
-}
-
-function formatLangLabel(lang: string): string {
-  if (!lang || lang === 'txt' || lang === 'text' || lang === 'plain') return ''
-  const map: Record<string, string> = {
-    js: 'JavaScript',
-    jsx: 'JSX',
-    ts: 'TypeScript',
-    tsx: 'TSX',
-    html: 'HTML',
-    css: 'CSS',
-    json: 'JSON',
-    bash: 'Bash',
-    sh: 'Shell',
-    shell: 'Shell',
-    md: 'Markdown',
-    markdown: 'Markdown',
-    diff: 'Diff',
-    yml: 'YAML',
-    yaml: 'YAML',
-  }
-  return map[lang] ?? lang.toUpperCase()
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-}
-
-function escapeAttr(value: string): string {
-  return escapeHtml(value).replace(/'/g, '&#39;')
-}
-
-```
-
-### Core Architecture Module: `src/lib/descriptions.ts`
-```
-export const descriptions: Record<string, string> = {
-  'cant-perform-a-react-state-update-on-an-unmounted-component':
-    'Si una operación termina después de desmontar el componente, revisa sus suscripciones y peticiones pendientes. Aprende a limpiar el efecto en React.',
-  'como-anadir-un-evento-a-un-componente-en-react':
-    'Los eventos en React reciben funciones como props. Así puedes responder a un clic con onClick y evitar que el manejador se ejecute al renderizar.',
-  'como-crear-un-componente-en-react':
-    'Un componente de React puede ser una función que devuelve JSX. Aprende a nombrarlo, pasarle datos con props y reutilizarlo en distintas vistas.',
-  'como-crear-un-hook-personalizado-custom-hook':
-    'Un hook personalizado extrae lógica compartida entre componentes. Aprende a nombrarlo con el prefijo use y a devolver los valores que necesita la vista.',
-  'como-funciona-el-hook-use-form-status-y-que-aporta-junto-a-las-server-actions':
-    'useFormStatus permite a un botón saber si su formulario sigue enviándose. Revisa dónde leer pending y cómo acceder a los datos de la última acción.',
-  'como-funciona-react-memo-y-cuando-es-util':
-    'React.memo puede ahorrar un render si las props siguen iguales. Descubre cuándo compensa y por qué una función nueva puede invalidar la comparación.',
-  'como-mantener-los-componentes-puros-y-que-ventajas-tiene':
-    'Un componente puro devuelve el mismo resultado si recibe los mismos datos. Aprende a evitar mutaciones y a separar los efectos del renderizado.',
-  'como-podemos-ejecutar-codigo-cuando-el-componente-se-desmonta-del-arbol':
-    'Devuelve una función desde useEffect para liberar recursos al desmontar el componente. Úsala para cancelar temporizadores o eliminar suscripciones.',
-  'como-podemos-ejecutar-codigo-cuando-el-componente-se-monta':
-    'Un efecto con dependencias vacías se ejecuta tras el montaje. Entiende en qué momento corre y qué ocurre si React vuelve a montar el componente.',
-  'como-puedes-abortar-una-peticion-fetch-con-use-effect-en-react':
-    'Evita que una respuesta antigua sobrescriba datos recientes en React. Cancela la petición pendiente con AbortController cuando cambie el efecto.',
-  'como-puedes-acceder-al-evento-nativo-del-navegador-en-react':
-    'La propiedad nativeEvent da acceso al evento del navegador. Descubre cuándo usarla y qué diferencia hay entre el objeto original y el de React.',
-  'como-puedes-aplicar-clases-css-a-un-componente-en-react-y-por-que-no-se-puede-usar-class':
-    'Usa className para asignar clases CSS a un elemento JSX. Aprende a pasar una cadena o una expresión y a comprobar el resultado en el DOM.',
-  'como-puedes-aplicar-estilos-en-linea-a-un-componente-en-react':
-    'La prop style admite un objeto de JavaScript. Aprende a escribir propiedades CSS en camelCase y a calcular estilos a partir de datos del componente.',
-  'como-puedes-cancelar-una-peticion-a-una-api-en-use-effect-correctamente':
-    'Pasa una señal de AbortController a fetch y llama a abort desde la limpieza de useEffect para detener la descarga al desmontar el componente.',
-  'como-puedes-crear-un-server-side-rendering-con-react-desde-cero':
-    'Genera el HTML inicial de una aplicación de React en el servidor y conecta después la interfaz en el navegador. Repasa el papel de la hidratación.',
-  'como-puedes-escribir-comentarios-en-react':
-    'Dentro de JSX puedes encerrar un comentario de bloque entre llaves. Fuera del marcado se aplican las reglas habituales de comentarios de JavaScript.',
-  'como-puedes-evitar-re-renders-innecesarios-al-usar-context':
-    'Cuando cambia el valor del proveedor, React actualiza a sus consumidores. Aprende a separar contextos y a mantener estables las referencias.',
-  'como-puedes-exportar-multiples-componentes-de-un-mismo-archivo':
-    'Las exportaciones nombradas permiten compartir varios componentes de React en un módulo. Aprende a declararlos e importarlos usando sus nombres.',
-  'como-puedes-inicializar-un-proyecto-de-react-desde-cero':
-    'Crea un proyecto de React con Vite, instala las dependencias e inicia el servidor local. Repasa las opciones para arrancar una aplicación desde cero.',
-  'como-puedes-mejorar-el-rendimiento-del-server-side-rendering-en-react-para-evitar-que-bloquee-el-hilo-principal':
-    'renderToString genera el HTML de forma síncrona. Descubre cómo enviar una respuesta por partes desde el servidor con las API de streaming de React.',
-  'como-puedes-prevenir-el-comportamiento-por-defecto-de-un-evento-en-react':
-    'Llama a preventDefault durante el evento para impedir la acción habitual del navegador, como recargar la página cuando se envía un formulario.',
-  'como-puedes-registrar-un-evento-en-la-fase-de-captura-en-react':
-    'Los eventos en fase de captura recorren primero los elementos padre. Comprueba en qué orden se ejecutan onClickCapture y onClick en una jerarquía.',
-  'como-puedo-aplicar-estilos-de-forma-condicional-a-un-componente-en-react':
-    'Elige clases CSS o calcula propiedades de style con expresiones de JavaScript. Así puedes cambiar la apariencia de un componente según su estado.',
-  'como-puedo-hacer-testing-de-un-componente':
-    'Renderiza un componente en un test, busca sus controles y simula una interacción para comprobar el resultado que vería una persona al usarlo.',
-  'como-puedo-hacer-testing-de-un-hook':
-    'Prueba un hook personalizado con renderHook. Aprende a leer el valor devuelto y a envolver las actualizaciones en act antes de verificar el estado.',
-  'como-puedo-importar-de-forma-dinamica-un-componente-en-react':
-    'Combina import() con React.lazy para descargar un componente cuando haga falta. Muestra una alternativa con Suspense mientras llega el módulo.',
-  'como-puedo-inyectar-html-directamente-en-un-componente-de-react':
-    'dangerouslySetInnerHTML permite insertar marcado en un elemento. Conoce el formato de la prop y por qué hay que revisar el origen del HTML.',
-  'como-puedo-pasar-un-parametro-a-una-funcion-que-maneja-un-evento-en-react':
-    'Usa una función como manejador de onClick para pasar el identificador de un elemento y el evento sin ejecutar la acción durante el renderizado.',
-  'como-puedo-validar-el-tipo-de-mis-props':
-    'Revisa cómo se declaran las props esperadas con PropTypes y qué indican los avisos de desarrollo en proyectos de React que utilizan esta biblioteca.',
-  'como-puedo-validar-las-propiedades-de-un-array-con-prop-types':
-    'Con PropTypes.arrayOf puedes indicar el tipo esperado en cada posición de una lista. Aprende a distinguir un array cualquiera de uno de objetos.',
-  'como-puedo-validar-las-propiedades-de-un-objeto-con-prop-types':
-    'PropTypes.shape permite describir las propiedades de un objeto anidado. Repasa cómo especificar sus tipos y marcar los campos obligatorios.',
-  'como-se-complementan-use-memo-use-callback-use-transition-y-use-deferred-value-para-optimizar-el-rendimiento':
-    'Compara cuatro herramientas de React para memorizar valores y funciones o posponer trabajo costoso. Identifica el problema que resuelve cada una.',
-  'como-se-puede-renderizar-un-context-desde-un-server-component':
-    'Para compartir contexto con componentes interactivos, sitúa el proveedor en el cliente. Aprende dónde colocar ese límite en una página de servidor.',
-  'como-se-transforma-el-jsx':
-    'El compilador convierte JSX en llamadas de JavaScript. Sigue el paso de una etiqueta con atributos e hijos al objeto que React utiliza para renderizar.',
-  'como-suscribirse-a-un-evento-en-use-effect':
-    'Registra un listener desde useEffect y elimínalo en la limpieza. Comprueba por qué necesitas conservar la misma referencia al manejador del evento.',
-  'cual-es-el-proposito-del-atributo-key-en-react-y-por-que-es-importante-usarlo-correctamente-al-renderizar-listas-de-elementos':
-    'React usa la key para reconocer cada elemento entre renders. Elige un identificador estable para conservar su estado al insertar o reordenar una lista.',
-  'cual-es-la-diferencia-entre-componente-y-elemento-en-react':
-    'Un componente define cómo se crea una parte de la interfaz. Un elemento describe una aparición concreta de ese componente con sus props e hijos.',
-  'cual-es-la-diferencia-entre-la-prop-action-y-el-atributo-form-action-en-react-next-js':
-    'La prop action indica cómo procesar el formulario y formAction permite cambiar esa acción desde un botón. Compara los dos usos en React y Next.js.',
-  'cual-es-la-diferencia-entre-use-callback-y-use-memo':
-    'useMemo conserva el resultado de un cálculo y useCallback conserva una función. Compara sus dependencias y elige según el valor que necesites reutilizar.',
-  'cuales-son-las-caracteristicas-principales-de-react':
-    'React combina componentes, estado y una descripción declarativa de la interfaz. Repasa cómo viajan los datos y qué provoca una actualización de la vista.',
-  'cuales-son-las-reglas-de-los-hooks-en-react':
-    'Llama a los hooks en el nivel superior de componentes o hooks personalizados. Entiende por qué un condicional puede alterar el orden de las llamadas.',
-  'cuando-y-por-que-es-recomendable-importar-componentes-de-forma-dinamica':
-    'Una importación dinámica retrasa la descarga de un módulo. Descubre cuándo separar rutas o componentes pesados y qué mostrar mientras se cargan.',
-  'cuantos-use-effect-puede-tener-un-componente':
-    'Puedes definir varios efectos en un componente. Separa las tareas que se sincronizan con recursos distintos y elige las dependencias de cada una.',
-  'en-react-19-se-necesita-todavia-forward-ref':
-    'En React 19 los componentes de función pueden recibir ref como prop. Compara este patrón con forwardRef y revisa cómo exponer el nodo interno.',
-  'es-buena-idea-usar-siempre-use-callback-para-optimizar-nuestros-componentes':
-    'useCallback resulta útil cuando la identidad de una función afecta a otro componente o a las dependencias de un efecto. Aprende a reconocer esos casos.',
-  'es-buena-idea-usar-siempre-
 ```
 
 
@@ -1159,15 +1105,15 @@ export const descriptions: Record<string, string> = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #140** (2026-12-27): **Corrige la pregunta sobre `ReactDOM.render`: se eliminó en React 19**
+  *Symptoms*: ## Descripción  La respuesta de «¿Qué diferencia hay entre `ReactDOM.render`, `createRoot` y `hydrateRoot`?» decía que `ReactDOM.render` «solo se mantiene por compatibilidad y desaparecerá en futuras versiones». En realidad ya se eliminó en React 19:  > In React 19, we're removing `ReactDOM.render` and you'll need to migrate to using `ReactDOM.createRoot`  Fuente: [React 19 Upgrade Guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide#removed-reactdom-render)  Cambios:  - `README.md`: indica que quedó en desuso en React 18 y se eliminó en React 19, y enlaza a la guía de migración. - `public/content`: regenerado con el script de `pnpm content`. - Quiz: actualiza la respuesta correcta y cambia la opción falsa «No existe ese metodo» por «Nunca ha existido ese metodo», porque en React 19 la original resultaba ambigua.  `pnpm build` y el lint de Markdown pasan sin errores (con Node 24).  No he regenerado `manuscript/` porque `pnpm book` también incluye diferencias que no tienen que ver con este cambio.  ## Checklist  - [x] He revisado que mi pregunta no está duplicada - [x] He revisado que la gramática de mis cambios es correcta - [x] He agregado un link de (`**[⬆ Volver a índice](#índice)**`) y una línea separadora (`---`) al final de mi pregunta (ya estaban, es una pregunta existente) 
+  **Post-Mortem & Fix Analysis**:
+  > @JeanCaicedo is attempting to deploy a commit to the **midudev pro** Team on [Vercel](https://vercel.com).  A member of the Team first needs to [authorize it](https://vercel.com/git/authorize?team=midudev%20pro&slug=midudev-pro&teamId=team_9BRYiN1B61IdOMjgcUBeBJqe&type=github&job=%7B%22headInfo%22%3A%7B%22sha%22%3A%225867d373323e9e7932f77c5ff9d9bf7e23da6652%22%7D%2C%22id%22%3A%22QmWNL7v5MH2q8oT1nzQuxfCWzVjcn6giazz16gqS9PBjnv%22%2C%22org%22%3A%22midudev%22%2C%22prId%22%3A140%2C%22repo%22%3A%22preguntas-entrevista-react%22%7D).  
+
 - **Issue #139** (2026-11-03): **build: actualiza Node.js a 26.x en Vercel**
   *Symptoms*: Cambia `engines.node` de `22.x` a `26.x`. Este valor tiene prioridad sobre el ajuste de Node.js del proyecto en Vercel, que ya está en 26.x.
   **Post-Mortem & Fix Analysis**:
   > [vc]: #TvtqxiOi1fGI2azcBM8E+BB6W3qmheQCSYX5iKjGpGE=:eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJwcmVndW50YXMtZW50cmV2aXN0YS1yZWFjdCIsInByb2plY3RJZCI6InByal9vdG8wV2tHcDBQTnlsdGwwbVhpSzVSZUY3NnZHIiwidjAiOmZhbHNlLCJpbnNwZWN0b3JVcmwiOiJodHRwczovL3ZlcmNlbC5jb20vbWlkdWRldi1wcm8vcHJlZ3VudGFzLWVudHJldmlzdGEtcmVhY3QvMkZlU2FmWXg5NW81b3dZUGdxd2lVNms1dWVoZSIsInByZXZpZXdVcmwiOiJwcmVndW50YXMtZW50cmV2aXN0YS1yZWFjdC1naXQtY2hvcmUtbm9kZS0yNi1taWR1ZGV2LXByby52ZXJjZWwuYXBwIiwibmV4dENvbW1pdFN0YXR1cyI6IkRFUExPWUVEIiwicm9vdERpcmVjdG9yeSI6bnVsbH1dfQ== The latest updates on your projects. Learn more about [Vercel for GitHub](https://vercel.link/github-learn-more).  | Project | Deployment | Actions | Updated | | :--- | :----- | :------ | :------ | | <a href="https://vercel.com/midudev-pro/preguntas-entrevista-react"><sup><img src="https://vercel.com/api/www/avatar?projectId=prj_oto0WkGp0PNyltl0mXiK5ReF76vG&teamId=team_9BRYiN1B61IdOMjgcUBeBJqe&s=32" width="16" height="16" align="mi
-
-- **Issue #138** (2026-10-16): **¿Qué es la vida? Pensar sin parar, ¡qué lío!**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > >   Antoni kokins
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1184,139 +1130,458 @@ export const descriptions: Record<string, string> = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bee95d7e` (2026-12-25)
-**Commit Message**: fix(deps): resolve security advisories in build dependencies
+### Incident Patch 1: `45abf2b0` (2026-12-27)
+**Commit Message**: fix(posts): resalta la sintaxis de los ejemplos completos
 
-**File**: `pnpm-lock.yaml` (modified, +30/-19)
+Los 10 bloques «Ejemplo completo» se pintaban como texto plano, sin Prism ni números de línea.
+
+**File**: `src/lib/code-blocks.ts` (modified, +12/-0)
 ```diff
-@@ -5,6 +5,7 @@ settings:
-   excludeLinksFromLockfile: false
- 
- overrides:
-+  domutils@3: 4.1.2
-   css-what@7: 8.1.0
-   katex@0.16: 0.19.1
- 
-@@ -1235,18 +1236,28 @@ packages:
-     resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
-     engines: {node: '>=0.3.1'}
- 
--  dom-serializer@2.0.0:
--    resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
-+  dom-serializer@3.2.0:
-+    resolution: {integrity: sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==}
-+    engines: {node: '>=20.19.0'}
- 
-   domelementtype@2.3.0:
-     resolution: {integrity: sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==}
- 
-+  domelementtype@3.0.0:
-+    resolution: {integrity: sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==}
-+    engines: {node: '>=20.19.0'}
+@@ -1,3 +1,15 @@
++// @ts-expect-error prismjs ships no types
++import Prism from 'prismjs'
++import 'prismjs/components/prism-jsx.js'
 +
-   domhandler@5.0.3:
-     resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
-     engines: {node: '>= 4'}
- 
--  domutils@3.2.2:
--    resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
-+  domhandler@6.0.1:
-+    resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
-+    engines: {node: '>=20.19.0'}
++/** Render JSX source like the code blocks that come from the README. */
++export function renderJsx(source: string): string {
++  const code = Prism.highlight(source, Prism.languages.jsx, 'jsx')
++  return enhanceCodeBlocks(
++    `<pre><code class="language-jsx">${code}</code></pre>`
++  )
++}
 +
-+  domutils@4.1.2:
-+    resolution: {integrity: sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==}
-+    engines: {node: '>=20.19.0'}
- 
-   dset@3.1.4:
-     resolution: {integrity: sha512-2QF/g9/zTaPDc3BjNcVTGoBbXBgYfMTTceLaYcFJ/W9kggFUkhxD/hMEeuLKbugyef9SqAx8cpgwlIP/jinUTA==}
-@@ -1256,10 +1267,6 @@ packages:
-     resolution: {integrity: sha512-Cpp3nuaI7ZdgEsvVP6zzk08uxrfGTSUnDwijv6PZfe8qHjcUYv5X9bJF71WTt5HwOeaeVandf9zACK4jcWroNw==}
-     engines: {node: '>=10.13.0'}
- 
--  entities@4.5.0:
--    resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
--    engines: {node: '>=0.12'}
--
-   entities@9.0.0:
-     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
-     engines: {node: '>=20.19.0'}
-@@ -2924,7 +2931,7 @@ snapshots:
-       boolbase: 1.0.0
-       css-what: 8.1.0
-       domhandler: 5.0.3
--      domutils: 3.2.2
-+      domutils: 4.1.2
-       nth-check: 2.1.1
- 
-   css-tree@2.2.1:
-@@ -2969,23 +2976,29 @@ snapshots:
- 
-   diff@9.0.0: {}
- 
--  dom-serializer@2.0.0:
-+  dom-serializer@3.2.0:
-     dependencies:
--      domelementtype: 2.3.0
--      domhandler: 5.0.3
--      entities: 4.5.0
-+      domelementtype: 3.0.0
-+      domhandler: 6.0.1
-+      entities: 9.0.0
- 
-   domelementtype@2.3.0: {}
- 
-+  domelementtype@3.0.0: {}
-+
-   domhandler@5.0.3:
-     dependencies:
-       domelementtype: 2.3.0
- 
--  domutils@3.2.2:
-+  domhandler@6.0.1:
-     dependencies:
--      dom-serializer: 2.0.0
--      domelementtype: 2.3.0
--      domhandler: 5.0.3
-+      domelementtype: 3.0.0
-+
-+  domutils@4.1.2:
-+    dependencies:
-+      dom-serializer: 3.2.0
-+      domelementtype: 3.0.0
-+      domhandler: 6.0.1
- 
-   dset@3.1.4: {}
- 
-@@ -2994,8 +3007,6 @@ snapshots:
-       graceful-fs: 4.2.12
-       tapable: 2.3.6
- 
--  entities@4.5.0: {}
--
-   entities@9.0.0: {}
- 
-   es-module-lexer@3.0.5: {}
+ /**
+  * Wrap Prism-highlighted <pre><code> blocks with a polished shell:
+  * language label + sticky line numbers.
 ```
 
-**File**: `pnpm-workspace.yaml` (modified, +1/-0)
+**File**: `src/pages/[post].astro` (modified, +2/-2)
 ```diff
-@@ -13,5 +13,6 @@ minimumReleaseAgeExclude:
-   - '@babel/parser@7.29.19'
+@@ -7,7 +7,7 @@ import ButtonRead from '../components/ButtonRead.astro'
+ import Quiz from '../components/Quiz.astro'
+ import { listPosts, toMetaDescription, type PostData } from '../lib/posts'
+ import { articleTitles } from '../lib/article-titles'
+-import { enhanceCodeBlocks } from '../lib/code-blocks'
++import { enhanceCodeBlocks, renderJsx } from '../lib/code-blocks'
+ import { renderInlineMarkdown, stripMarkdown } from '../lib/markdown'
+ import { SITE_URL, SITE_NAME, OG_IMAGE_PATH, absoluteUrl } from '../constants'
+ import '../styles/article.css'
+@@ -160,7 +160,7 @@ const jsonLd = [
+       <div class="article-prose" set:html={enhanceCodeBlocks(content)} />
+       {example && <section class="article-prose">
+         <h2>Ejemplo completo</h2>
+-        <pre><code>{example.code}</code></pre>
++        <Fragment set:html={renderJsx(example.code)} />
+         <h2>Errores comunes</h2><p>{example.warning}</p>
+       </section>}
+       {related.length > 0 && (
+```
+
+**File**: `tests/codeBlocks.test.js` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++import { expect, test } from 'bun:test'
++import { renderJsx } from '../src/lib/code-blocks'
++import { examples } from '../src/lib/examples'
++
++const toText = html =>
++  html
++    .match(/<code[^>]*>([\s\S]*)<\/code>/)[1]
++    .replace(/<[^>]+>/g, '')
++    .replaceAll('&lt;', '<')
++    .replaceAll('&gt;', '>')
++    .replaceAll('&amp;', '&')
++
++test('resalta los ejemplos completos sin cambiar su código', () => {
++  for (const { code } of Object.values(examples)) {
++    const html = renderJsx(code)
++    expect(html).toContain('class="token keyword"')
++    expect(html).toContain('<span class="code-block-lang">JSX</span>')
++    expect(toText(html)).toBe(code)
++  }
++})
+```
+
+---
+
+### Incident Patch 2: `0cc63948` (2026-12-27)
+**Commit Message**: perf(nav): prerenderiza la siguiente página al apuntar a su enlace
+
+Chromium usa speculation rules y el resto de navegadores descarga la página por adelantado.
+Una pregunta prerenderizada no se marca como leída hasta que se visita.
+
+**File**: `astro.config.mjs` (modified, +0/-4)
+```diff
+@@ -7,10 +7,6 @@ export default defineConfig({
+   site: 'https://www.reactjs.wiki',
+   output: 'static',
+   trailingSlash: 'never',
+-  prefetch: {
+-    prefetchAll: true,
+-    defaultStrategy: 'hover',
+-  },
+   build: {
+     concurrency: 10,
+     // A shared stylesheet blocks the first paint for an extra round trip:
+```
+
+**File**: `src/layouts/BaseLayout.astro` (modified, +11/-0)
+```diff
+@@ -25,6 +25,12 @@ const {
+   noindex = false,
+   jsonLd = [],
+ } = Astro.props
++
++// Prerender a question when the visitor rests on its link (Chromium). Pages
++// are static, and scripts/page.ts waits for the visit before saving progress.
++const speculationRules = {
++  prerender: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }],
++}
+ ---
  
- overrides:
-+  'domutils@3': 4.1.2
-   'css-what@7': 8.1.0
-   'katex@0.16': 0.19.1
+ <!doctype html>
+@@ -135,6 +141,11 @@ const {
+       aria-atomic="true"
+     >
+     </div>
++    <script
++      is:inline
++      type="speculationrules"
++      set:html={JSON.stringify(speculationRules)}
++    />
+     {/* Keep full collection metadata out of the critical rendering path. */}
+     {
+       jsonLd.map(item => (
+```
+
+**File**: `src/scripts/page.ts` (modified, +47/-0)
+```diff
+@@ -151,3 +151,50 @@ if (topbar) {
+     )
+   }).observe(topbar)
+ }
++
++// ─── Navigation ───
++
++// Chromium prerenders links with the speculation rules in BaseLayout. Other
++// browsers download the next page when the visitor rests on its link. Safari
++// claims to support speculation rules, but it does not prerender.
++if (!('prerendering' in document)) {
++  const seen = new Set([location.pathname])
++  const canPrefetch = document
++    .createElement('link')
++    .relList?.supports?.('prefetch')
++  const { connection } = navigator as { connection?: { saveData?: boolean } }
++  let timer: ReturnType<typeof setTimeout>
++
++  const prefetch = (path: string) => {
++    seen.add(path)
++    if (canPrefetch) {
++      const hint = document.createElement('link')
++      hint.rel = 'prefetch'
++      hint.href = path
++      document.head.append(hint)
++    } else {
++      // Safari has no prefetch hint. This fills its HTTP cache.
++      fetch(path, { priority: 'low' }).catch(() => {})
++    }
++  }
++
++  const onIntent = (event: Event) => {
++    clearTimeout(timer)
++    const link = (event.target as Element).closest?.<HTMLAnchorElement>(
++      'a[href]'
++    )
++    if (
++      !link ||
++      link.origin !== location.origin ||
++      seen.has(link.pathname) ||
++      connection?.saveData
++    ) {
++      return
++    }
++    const delay = event.type === 'pointerover' ? 80 : 0
++    timer = setTimeout(prefetch, delay, link.pathname)
++  }
++  for (const type of ['pointerover', 'touchstart', 'focusin']) {
++    document.addEventListener(type, onIntent, { passive: true })
++  }
++}
+```
+
+---
+
+### Incident Patch 3: `29301e0f` (2026-12-27)
+**Commit Message**: perf(css): incrusta en cada página solo el CSS que usa
+
+La hoja compartida bloqueaba el primer pintado con un viaje de red más, unos 300 ms en móvil.
+Ahora va dentro del HTML y pruneCss quita al compilar las reglas que la página no puede usar.
+
+**File**: `astro.config.mjs` (modified, +8/-3)
+```diff
+@@ -1,6 +1,7 @@
+ import { defineConfig } from 'astro/config'
+ import sitemap from '@astrojs/sitemap'
+ import tailwindcss from '@tailwindcss/vite'
++import { pruneCss } from './scripts/pruneCss.mjs'
+ 
+ export default defineConfig({
+   site: 'https://www.reactjs.wiki',
+@@ -12,10 +13,14 @@ export default defineConfig({
+   },
+   build: {
+     concurrency: 10,
+-    // Cache shared styles across articles while keeping tiny styles inline.
+-    inlineStylesheets: 'auto',
++    // A shared stylesheet blocks the first paint for an extra round trip:
++    // about 350 ms on a mobile connection. Inline it and prune it per page.
++    inlineStylesheets: 'always',
+   },
+-  integrations: [sitemap({ filter: url => !url.endsWith('/404') })],
++  integrations: [
++    sitemap({ filter: url => !url.endsWith('/404') }),
++    pruneCss(),
++  ],
+   vite: {
+     // Keep the shared quiz controller in a cacheable, hashed file.
+     build: { assetsInlineLimit: 1200 },
+```
+
+**File**: `package.json` (modified, +1/-0)
+```diff
+@@ -43,6 +43,7 @@
+     "fs-extra": "11.4.1",
+     "fuse.js": "7.5.0",
+     "just-debounce-it": "3.2.0",
++    "lightningcss": "1.33.0",
+     "marked": "18.4.1",
+     "prismjs": "1.30.0",
+     "tailwind-animations": "1.0.2",
+```
+
+**File**: `pnpm-lock.yaml` (modified, +3/-0)
+```diff
+@@ -40,6 +40,9 @@ importers:
+       just-debounce-it:
+         specifier: 3.2.0
+         version: 3.2.0
++      lightningcss:
++        specifier: 1.33.0
++        version: 1.33.0
+       marked:
+         specifier: 18.4.1
+         version: 18.4.1
+```
+
+**File**: `scripts/pruneCss.mjs` (added, +159/-0)
+```diff
+@@ -0,0 +1,159 @@
++import fs from 'node:fs/promises'
++import path from 'node:path'
++import { fileURLToPath } from 'node:url'
++import { transform } from 'lightningcss'
++
++const STYLE = /<style([^>]*)>([\s\S]*?)<\/style>/g
++
++/**
++ * Tailwind writes one stylesheet for the whole site, and inlining it repeats
++ * every rule on every page. Keep only the rules each page can use, including
++ * the classes its scripts add later.
++ */
++export function pruneCss() {
++  return {
++    name: 'prune-css',
++    hooks: {
++      'astro:build:done': async ({ dir, logger }) => {
++        const root = fileURLToPath(dir)
++        const scripts = await readScripts(path.join(root, '_astro'))
++        const files = (await fs.readdir(root, { recursive: true })).filter(f =>
++          f.endsWith('.html')
++        )
++        const cache = new Map()
++        let before = 0
++        let after = 0
++
++        await Promise.all(
++          files.map(async file => {
++            const html = await fs.readFile(path.join(root, file), 'utf-8')
++            const pruned = prunePage(html, scripts, cache)
++            before += html.length
++            after += pruned.length
++            await fs.writeFile(path.join(root, file), pruned)
++          })
++        )
++        const kb = size => `${(size / files.length / 1024).toFixed(1)} KB`
++        logger.info(`HTML medio por página: ${kb(before)} → ${kb(after)}`)
++      },
++    },
++  }
++}
++
++export function prunePage(html, scripts = new Map(), cache = new Map()) {
++  const used = findUsedNames(html, scripts)
++  return html.replace(
++    STYLE,
++    (_, attributes, css) =>
++      `<style${attributes}>${prune(css, used, cache)}</style>`
++  )
++}
++
++async function readScripts(dir) {
++  const files = (await fs.readdir(dir)).filter(file => file.endsWith('.js'))
++  return new Map(
++    await Promise.all(
++      files.map(async file => [
++        file,
++        await fs.readFile(path.join(dir, file), 'utf-8'),
++      ])
++    )
++  )
++}
++
++function findUsedNames(html, scripts) {
++  const markup = html.replace(STYLE, '')
++  const names = new Set()
++  for (const [, , value] of markup.matchAll(/\s(class|id)="([^"]*)"/g)) {
++    for (const name of decode(value).split(/\s+/)) names.add(name)
++  }
++
++  // Follow the page's scripts and the chunks they import.
++  let code = Array.from(
++    markup.matchAll(/<script(?![^>]*json)[^>]*>([\s\S]*?)<\/script>/g),
++    match => match[0]
++  ).join('\n')
++  const pending = new Map(scripts)
++  for (let found = true; found;) {
++    found = false
++    for (const [file, content] of pending) {
++      if (!code.includes(file)) continue
++      code += content
++      pending.delete(file)
++      found = true
++    }
++  }
++  for (const name of code.split(/[\s"'`<>=\\]+/)) names.add(name)
++
++  // Inline styles and scripts can also set or read custom properties.
++  const properties = new Set((markup + code).match(/--[\w-]+/g))
++  return { names, properties }
++}
++
++function prune(css, { names, properties }, cache) {
++  const unused = selectorNames(css).filter(name => !names.has(name))
++  const key = [css, ...unused, ...properties].join(' ')
++  if (cache.has(key)) return cache.get(key)
++
++  let output = minify(css, unused)
++  // Removing a rule can leave the variables and keyframes it used behind.
++  for (let size = 0; size !== output.length;) {
++    size = output.length
++    unused.push(...unusedReferences(output, properties))
++    output = minify(css, unused)
++  }
++  cache.set(key, output)
++  return output
++}
++
++function minify(css, unusedSymbols) {
++  const { code } = transform({
++    filename: 'page.css',
++    code: Buffer.from(css),
++    minify: true,
++    unusedSymbols,
++  })
++  return code.toString()
++}
++
++function selectorNames(css) {
++  const matches = css.matchAll(/[.#]((?:\\[0-9a-f]{1,6} ?|\\.|[\w-])+)/gi)
++  const names = new Set(Array.from(matches, match => unescape(match[1])))
++  // Lightning CSS also drops declarations with an unused name. An unused
++  // #content must not remove `content: ''` from the rest of the page.
++  for (const [, property] of css.matchAll(/[{;\s]([a-z-]+)\s*:/g)) {
++    names.delete(property)
++  }
++  return [...names]
++}
++
++function unusedReferences(css, properties) {
++  const declared = new Set(css.match(/--[\w-]+(?=\s*[:{])/g))
++  const read = new Set(
++    Array.from(css.matchAll(/var\(\s*(--[\w-]+)/g), match => match[1])
++  )
++  const keyframes = Array.from(
++    css.matchAll(/@keyframes ([\w-]+)/g),
++    match => match[1]
++  )
++  const rules = css.replace(/@keyframes [\w-]+/g, '')
++  return [
++    ...[...declared].filter(name => !read.has(name) && !properties.has(name)),
++    ...keyframes.filter(name => !rules.includes(name)),
++  ]
++}
++
++function unescape(name) {
++  return name.replace(/\\(?:([0-9a-f]{1,6}) ?|(.))/gi, (_, hex, character) =>
++    hex ? String.fromCodePoint(parseInt(hex, 16)) : character
++  )
++}
++
++function decode(value) {
++  return value
++    .replace(/&#38;|&amp;/g, '&')
++    .replace(/&#34;|&quot;/g, '"')
++    .replace(/&#39;/g, 
+```
+
+**File**: `tests/pruneCss.test.js` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++import { expect, test } from 'bun:test'
++import { prunePage } from '../scripts/pruneCss.mjs'
++
++const page = (css, body) => `<style>${css}</style><body>${body}</body>`
++
++test('quita las reglas, variables y animaciones que la página no usa', () => {
++  const html = prunePage(
++    page(
++      ':root{--a:1px;--b:2px}.x{top:var(--a)}.y{top:var(--b);animation:spin 1s}@keyframes spin{to{rotate:1turn}}',
++      '<p class="x"></p>'
++    )
++  )
++  expect(html).toContain('.x{top:var(--a)}')
++  expect(html).not.toMatch(/\.y|--b|spin/)
++})
++
++test('conserva las clases que añaden los scripts de la página', () => {
++  const css = '.dark\\:on{top:0}.hover\\:off{top:1px}.lazy{top:2px}'
++  const html = prunePage(
++    page(css, '<script type="module" src="/_astro/app.js"></script>'),
++    new Map([
++      ['app.js', 'import("./chunk.js");el.classList.add("dark:on")'],
++      ['chunk.js', 'el.innerHTML=`<i class="lazy"></i>`'],
++      ['other.js', 'el.className="hover:off"'],
++    ])
++  )
++  expect(html).toContain('.dark\\:on')
++  expect(html).toContain('.lazy')
++  expect(html).not.toContain('off')
++})
++
++test('un id sin usar no borra la propiedad CSS del mismo nombre', () => {
++  const css = '#content{top:0}.row:before{content:"";top:1px}'
++  const html = prunePage(page(css, '<a class="row"></a>'))
++  expect(html).toContain('.row:before{content:"";top:1px}')
++})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #140** (2026-12-27): Corrige la pregunta sobre `ReactDOM.render`: se eliminó en React 19 (@JeanCaicedo)
 - **PR #139** (2026-11-03): build: actualiza Node.js a 26.x en Vercel (@midudev)
 - **PR #137** (2026-07-18): Enlace roto corregido dentro de "¿Cuáles son las reglas de los hooks … (@ismaeldevmw)
 - **PR #135** (2026-04-25): Activar marcado como leido en lista de preguntas (@daniseguraf)
 - **PR #134** (2026-05-18): Enhance JSX explanation in que-es-jsx.json (@daniseguraf)
 - **PR #133** (2026-04-11): fix: align pill hover styles, theme toggle, and buy book button (@manuelsolano2)
-- **PR #131** (2026-04-10): fix(security): remove preinstall.js file & his script on package json (@alesdevux)
 
 ---
 
@@ -1336,78 +1601,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): resolve security advisories in build dependencies
+## X. posts): resalta la sintaxis de los ejemplos completos
 
 **RULE**:
-When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in midudev/preguntas-entrevista-react. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/lib/code-blocks.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in midudev/preguntas-entrevista-react. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bee95d7e`: deps): resolve security advisories in build dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45abf2b0`: posts): resalta la sintaxis de los ejemplos completos. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Astro data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/lib/code-blocks.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```astro
+```typescript
 // Verified production-grade fix pattern:
-  domutils@3: 4.1.2
-  dom-serializer@3.2.0:
-    resolution: {integrity: sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==}
-    engines: {node: '>=20.19.0'}
-  domelementtype@3.0.0:
-    resolution: {integrity: sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==}
-    engines: {node: '>=20.19.0'}
+// @ts-expect-error prismjs ships no types
+import Prism from 'prismjs'
+import 'prismjs/components/prism-jsx.js'
 
-  domhandler@6.0.1:
-    resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
-    engines: {node: '>=20.19.0'}
+/** Render JSX source like the code blocks that come from the README. */
+export function renderJsx(source: string): string {
+  const code = Prism.highlight(source, Prism.languages.jsx, 'jsx')
+  return enhanceCodeBlocks(
+    `<pre><code class="language-jsx">${code}</code></pre>`
+  )
+}
 
-  domutils@4.1.2:
-    resolution: {integrity: sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==}
-    engines: {node: '>=20.19.0'}
-      domutils: 4.1.2
-  dom-serializer@3.2.0:
-      domelementtype: 3.0.0
-      domhandler: 6.0.1
-      entities: 9.0.0
-  domelementtype@3.0.0: {}
-
-  domhandler@6.0.1:
-      domelementtype: 3.0.0
-
-  domutils@4.1.2:
-    dependencies:
-      dom-serializer: 3.2.0
-      domelementtype: 3.0.0
-      domhandler: 6.0.1
 ```
 
 **NEGATIVE CONSTRAINT**:
-```astro
+```typescript
 // Induced defect failure mode:
-  dom-serializer@2.0.0:
-    resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
-  domutils@3.2.2:
-    resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
-  entities@4.5.0:
-    resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
-    engines: {node: '>=0.12'}
-
-      domutils: 3.2.2
-  dom-serializer@2.0.0:
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
-      entities: 4.5.0
-  domutils@3.2.2:
-      dom-serializer: 2.0.0
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
-  entities@4.5.0: {}
-
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bee95d7e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45abf2b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

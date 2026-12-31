@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T06:10:49.504Z",
+  "updated_at": "2026-12-31T06:26:08.684Z",
   "stats": {
-    "total_discovered": 24962,
-    "approved_pending_harvest": 23756,
+    "total_discovered": 24966,
+    "approved_pending_harvest": 23760,
     "harvested_count": 0,
     "rejected_count": 1206,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23716,
+      "COMMUNITY_AND_EXPERT": 23720,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -540757,6 +540757,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
         "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-52087D029C02": {
+      "id": "SRC-52087D029C02",
+      "url": "https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp%3Bpr_number=4780&amp%3Bpublished_at=1798639254&amp%3Brepository=actix%2Factix-web&amp%3Brun_id=01a2c740-7713-728e-a744-db2b5aa7cb39&amp%3Bsignature=e474fea0006337c54f047af83fa15ced44751d4fdae57db4f688372c9c7d7c22",
+      "title": "https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp%3Bpr_number=4780&amp%3Bpublished_at=1798639254&amp%3Brepository=actix%2Factix-web&amp%3Brun_id=01a2c740-7713-728e-a744-db2b5aa7cb39&amp%3Bsignature=e474fea0006337c54f047af83fa15ced44751d4fdae57db4f688372c9c7d7c22",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:26:04.608Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-72F7C70F7B7D": {
+      "id": "SRC-72F7C70F7B7D",
+      "url": "https://github.com/taiki-e/install-action/compare/v2.91.5...v2.91.10",
+      "title": "https://github.com/taiki-e/install-action/compare/v2.91.5...v2.91.10",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:26:05.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-7B644DB758CB": {
+      "id": "SRC-7B644DB758CB",
+      "url": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide",
+      "title": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:26:08.365Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-69E96BEA45AD": {
+      "id": "SRC-69E96BEA45AD",
+      "url": "https://vercel.com/git/authorize?team=midudev+pro&slug=midudev-pro&teamId=team_9BRYiN1B61IdOMjgcUBeBJqe&type=github&job=%7B%22headInfo%22%3A%7B%22sha%22%3A%225867d373323e9e7932f77c5ff9d9bf7e23da6652%22%7D%2C%22id%22%3A%22QmWNL7v5MH2q8oT1nzQuxfCWzVjcn6giazz16gqS9PBjnv%22%2C%22org%22%3A%22midudev%22%2C%22prId%22%3A140%2C%22repo%22%3A%22preguntas-entrevista-react%22%7D",
+      "title": "https://vercel.com/git/authorize?team=midudev+pro&slug=midudev-pro&teamId=team_9BRYiN1B61IdOMjgcUBeBJqe&type=github&job=%7B%22headInfo%22%3A%7B%22sha%22%3A%225867d373323e9e7932f77c5ff9d9bf7e23da6652%22%7D%2C%22id%22%3A%22QmWNL7v5MH2q8oT1nzQuxfCWzVjcn6giazz16gqS9PBjnv%22%2C%22org%22%3A%22midudev%22%2C%22prId%22%3A140%2C%22repo%22%3A%22preguntas-entrevista-react%22%7D",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T06:26:08.684Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
       }
     }
   }
