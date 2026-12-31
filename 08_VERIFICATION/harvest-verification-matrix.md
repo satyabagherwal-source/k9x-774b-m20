@@ -23172,3 +23172,6 @@
 | `CYCLE-20261231-GSFJ` | `2026-12-31T19:55:07.375Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16833` | Yes (`acc35775...`) |
 | `CYCLE-20261231-GWTQ` | `2026-12-31T19:55:13.070Z` | `onejs/one` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/onejs-one-learnings.md` | Yes (`1af02965...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T19:55:51.365Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-DA4D570D` [Domain F] | Yes (`50502a72...`) |
+| `CYCLE-20261231-0LQQ` | `2026-12-31T20:10:31.826Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16834` | Yes (`2fb1f9a9...`) |
+| `CYCLE-20261231-0N2R` | `2026-12-31T20:10:33.555Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`9d18ad20...`) |
+| `CYCLE-20261231-2MFZ` | `2026-12-31T20:12:06.047Z` | `HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16835, Rule 16836` | Yes (`6f1e4ca0...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T19:55:13.219Z",
+  "last_updated": "2026-12-31T20:12:06.067Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "1fa41912e48f3171583264d85993b13aeafecf581a24fdb976ef517a0cced5a0",
-      "verified_at": "2026-12-31T16:26:16.155Z",
+      "content_hash": "9d18ad2046ac019ca6794db3b03e3ff2b04e787a35b189b6c0e84d49b76d87c9",
+      "verified_at": "2026-12-31T20:10:33.573Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T16:26:16.155Z"
+      "last_updated": "2026-12-31T20:10:33.573Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "0c2f2bbaa0d89eb22673a6c97169cc5e233ab74a72f5c5a295a46cdb55591377",
-      "verified_at": "2026-12-30T10:48:20.035Z",
+      "content_hash": "2fb1f9a985deeb7ed3ada2cc55b43c9f998d1065b5e9b4a66ca9f4bf4fe9a0b8",
+      "verified_at": "2026-12-31T20:10:31.846Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T10:48:20.035Z"
+      "last_updated": "2026-12-31T20:10:31.846Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -19446,14 +19446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "de9a96851b8839a4e856785f5ddf3375757f01d20728a7d6048f186c9422dbc4",
-      "verified_at": "2026-12-23T14:26:19.635Z",
+      "content_hash": "6f1e4ca057fbb9bcf0b9f06ec15c4cb126c7a73de6e59268a88d49023b0cc2e0",
+      "verified_at": "2026-12-31T20:12:06.067Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T14:26:19.635Z"
+      "last_updated": "2026-12-31T20:12:06.067Z"
     },
     "erkamyaman/rust-anything": {
       "repository": "erkamyaman/rust-anything",

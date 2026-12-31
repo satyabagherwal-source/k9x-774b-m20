@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-19T05:47:17.575Z",
+  "timestamp": "2026-12-31T20:12:14.406Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-19T05:47:17.575Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T20:12:14.406Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `6d870913`  
+> **Source Version**: `abdde6a5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-19T05:42:21.805Z  
+> **Timestamp**: 2026-12-31T20:10:29.577Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T05:42:21.661Z  
+> **Harvest Timestamp**: 2026-12-31T20:10:29.457Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29260 stars
+- **Stars / Engagement**: 29485 stars
 
 ---
 
@@ -487,8 +487,9 @@ public:
   }
   bool isProcessingHeader() { return filterState() == FilterState::ProcessingHeader; }
 
+  // Only safe on the worker thread: this dereferences the filter callbacks, which are owned by the
+  // stream. Code that may run on a Go thread must use Filter::isThreadSafe() instead.
   bool isThreadSafe() { return getFilterCallbacks()->dispatcher().isThreadSafe(); };
-  Event::Dispatcher& getDispatcher() { return getFilterCallbacks()->dispatcher(); }
 
   /* data buffer */
   // add data to state buffer
@@ -1050,13 +1051,11 @@ public:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #49165** (2026-11-12): **compat/openssl: prefixer fails to link on aarch64 hosts (x86_64 libstdc++.a)**
-  *Symptoms*: *Title*: *compat/openssl: prefixer fails to link on aarch64 hosts (x86_64 libstdc++.a)*  *Description*:  `bazel build --config=openssl` cannot build the `compat/openssl` `prefixer` tool on a Linux aarch64 host. The tool is compiled for aarch64 but linked against the **x86_64** `libstdc++.a`:  ``` ld.lld: error: external/envoy_toolshed++gcc_extension+gcc_runtime_linux_x86_64/lib64/libstdc++.a(compatibility.o) is incompatible with elf64-littleaarch64 ld.lld: error: external/envoy_toolshed++gcc_extension+gcc_runtime_linux_x86_64/lib64/libstdc++.a(compatibility-debug_list.o) is incompatible with elf64-littleaarch64 ... (repeated for every object) ld.lld: error: too many errors emitted, stopping now (use --error-limit=0 to see all errors) Target //compat/openssl/prefixer:prefixer failed to build ```  `//compat/openssl:prefixed_ossl_source` runs the `prefixer`, so this blocks every `--config=openssl` build (including `//source/exe:envoy-static`) on aarch64, although `bazel/SSL.md` lists "Supported architectures: Linux x86_64, aarch64, ppc64le" for OpenSSL.  *Repro steps*:  * Host: Linux aarch64 (I used an NVIDIA BlueField-3 DPU). Build container: the  `docker.io/envoyproxy/envoy-build` image pinned in `.github/config.yml`. Bazel 9.3.2. * Source: `main` at 93aab937d9074b05c1b1d86dcfa85367a4cebf20 (`VERSION.txt` = 1.41.0-dev).  ``` bazel build -c opt --config=openssl //compat/openssl/prefixer:prefixer ```  I only reproduced this on the host above. The cause below is independent of th
+- **Issue #50465** (2026-12-29): **dynamic_modules: Rust SDK listener filter hooks can be re-entered while `&mut self` is held**
+  *Symptoms*: *Title*: *dynamic_modules: Rust SDK listener filter hooks can be re-entered while `&mut self` is held*  *Description*: Every `ListenerFilter` hook takes `&mut self`, and each FFI entry point builds a fresh `&mut` from the raw filter pointer (`sdk/rust/src/listener.rs` lines 1777, 1790, 1802, 1814, 1835 and 1869). `EnvoyListenerFilter::max_read_bytes` makes Envoy run another hook on the same filter before it returns, so the nested hook holds a second mutable reference to a filter the outer hook still borrows mutably. **A module needs no `unsafe` of its own to reach this.**  The path on main (0c4db5f), all synchronous:  `EnvoyListenerFilter::max_read_bytes` (`listener.rs:1183`) -> `envoy_dynamic_module_callback_listener_filter_max_read_bytes` (`filters/listener/dynamic_modules/abi_impl.cc:1086`) -> `DynamicModuleListenerFilter::maxReadBytes()` (`filter.cc:136`) -> `config_->on_listener_filter_get_max_read_bytes_` (`filter.cc:140`) -> `envoy_dynamic_module_on_listener_filter_get_max_read_bytes` (`listener.rs:1800`) -> `ListenerFilter::max_read_bytes` on the same filter.  Any hook can make that call. `on_accept` and `on_data` are the ones which run while Envoy is deciding how much to read. `BufferReadFilter` in `test/extensions/dynamic_modules/test_data/rust/listener_integration_test.rs` already calls it from `on_data`, though it is a unit struct, so its two `&mut` cover no bytes and the aliasing is not observable there.  The C++ side treats the call as non-mutating. `maxReadByte
 
-- **Issue #49003** (2026-11-07): **`connect_grpc_bridge`: update unary HTTP status code mappings to match current Connect spec**
-  *Symptoms*: The `connect_grpc_bridge` filter currently maps gRPC status codes to HTTP status codes using the original Connect protocol specification from when the filter was introduced in #24836  In March 2024, the Connect specification updated the HTTP status mappings for four error codes (https://github.com/connectrpc/connectrpc.com/pull/130):  | Connect Error Code | Current Envoy Mapping | Current Connect Spec | | :--- | :--- | :--- | | `canceled` (1) | `408 Request Timeout` | `499 Client Closed Request` | | `deadline_exceeded` (4) | `408 Request Timeout` | `504 Gateway Timeout` | | `failed_precondition` (9) | `412 Precondition Failed` | `400 Bad Request` | | `unimplemented` (12) | `404 Not Found` | `501 Not Implemented` |  While Connect clients parse the `"code"` field directly from the JSON response body and aren't broken by this, infrastructure and observability tools that rely on raw HTTP status codes (such as access logs, metrics, 5xx alerting rules), and middleware misclassify these responses. Envoy's `connect_grpc_bridge` filter should be updated to match the current specification.  *Repro steps*: 1. Configure an Envoy listener with the `envoy.filters.http.connect_grpc_bridge` HTTP filter enabled in front of an upstream gRPC service. 2. Send a unary Connect request (with header `Connect-Protocol-Version: 1` and `Content-Type: application/proto`). 3. Have the upstream gRPC server respond with `grpc-status: 4` (`DEADLINE_EXCEEDED`), `grpc-status: 1` (`CANCELED`), `grpc-status: 9`
-  **Post-Mortem & Fix Analysis**:
-  > cc: @jchadwick-buf @mattklein123
+- **Issue #50283** (2026-12-23): **api_key_auth: per-route config without forwarding silently drops filter-level forwarding (hide_credentials + identity header)**
+  *Symptoms*: Reporter: stars (s-tar-s). AI assistance was used to find/write up this report (disclosed). Filing as a public bug, not a security advisory, since api_key_auth is a WIP filter. Duplicate check: no exact duplicate found.  *Title*: api_key_auth: per-route config without forwarding silently drops filter-level forwarding (hide_credentials + identity header)  *Description*: With filter-level forwarding configured (header `x-client-id`, `hide_credentials: true`), adding any per-route config that only sets `allowed_clients` (no forwarding) silently discards the filter-level forwarding, despite the proto documenting that per-route forwarding should override only if non-empty.  Result: a client-supplied `x-client-id: admin` passes through to the upstream unstripped/unoverwritten, and the API key is forwarded upstream instead of being hidden.  *Repro steps* (local PoC, Envoy 1.40): 1. Configure api_key_auth at filter level with forwarding header `x-client-id` and `hide_credentials: true`. 2. Add a per-route api_key_auth config that sets only `allowed_clients`, with no forwarding section. 3. Send a request with a valid API key and a client-supplied `x-client-id: admin` header. 4. Observe at the upstream: `x-client-id: admin` (client value, not the authenticated identity) and the API key credential forwarded.  Expected: filter-level forwarding (identity header + hide_credentials) still applies unless the per-route config explicitly sets forwarding.  Root cause (from code reading): `ApiKe
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1073,419 +1072,658 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `85f81a08` (2026-11-18)
-**Commit Message**: deps/ci: Fix release dates when a module is updated (#49408)
+### Incident Patch 1: `abdde6a5` (2026-12-31)
+**Commit Message**: eds: avoid spurious LB rebuilds and dead CLA copies on no-op EDS (#50258)
 
-The dependency bot (`ci/dependency/update.sh`) bumps a `bazel_dep` and
-leaves the `release_date` of the dependency in `deps.yaml` as it was.
-The hook that updated it for the WORKSPACE updater went with WORKSPACE
-(#47217), so every bump since has had a stale date (#49388 needed six
-fixed by hand), and now that the release dates check is back (#48705)
-the `deps` precheck of a bump fails on it.
+Commit Message: eds: avoid spurious LB rebuilds and dead CLA copies on
+no-op EDS
 
-This adds `//tools/dependency:release_dates` (`release_date_updater`,
-envoyproxy/toolshed#5626 and envoyproxy/toolshed#5630), which fixes the
-dates in `bazel/deps.yaml` and `api/bazel/deps.yaml` with the ones that
-the checker (`//tools/dependency:check`) looks up:
+Additional Description:
+Unchanged state-of-the-world (SOTW) EDS pushes currently trigger
+unnecessary work on the main thread:
+- `PrioritySetImpl::batchHostUpdate()` unconditionally fires
+`member_update_cb_` (with empty added/removed host vectors) even when
+`callback.batchUpdate(scope)` made zero `updateHosts()` calls, causing
+`ThreadAwareLoadBalancerBase` (RingHash and Maglev) to rebuild its full
+lookup table on every no-op batch when `defer_refresh_during_batch` is
+active.
+- `EdsClusterImpl::update()` deep-copies `ClusterLoadAssignment` into
+`cluster_load_assignment_` whenever `eds_resources_cache_` is
+configured, even though `cluster_load_assignment_` is only read by LEDS
+callbacks (`!cla_leds_configs.empty()`).
 
-```console
-$ bazel run //tools/dependency:release_dates -- gperftools
-Checking the release dates of: gperftools
-bazel/deps.yaml: gperftools 2026-03-06 -> 2026-10-21
+This change:
+- Adds `BatchUpdateScope::hasUpdates()` in `PrioritySetImpl` and returns
+early from `batchHostUpdate()` when no priorities were updated, guarded
+by default-true runtime flag
+`envoy.reloadable_features.skip_empty_batch_host_update_callbacks`
+(since skipping empty batch callbacks stops
+`close_connections_o
+
+**File**: `changelogs/current/minor_behavior_changes/upstream__skip-empty-batch-host-update-callbacks.rst` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++``PrioritySetImpl::batchHostUpdate()`` now skips firing member update callbacks when no
++per-priority host updates occur during the batch, avoiding spurious thread-aware load balancer
++rebuilds (such as RingHash and Maglev) on unchanged EDS pushes. Clusters configured with
++``close_connections_on_host_set_change`` will no longer drain connections on unchanged EDS pushes.
++This behavior can be reverted by setting the runtime guard
++``envoy.reloadable_features.skip_empty_batch_host_update_callbacks`` to ``false``.
 ```
 
-`deps.update` (the bot's `bazel` task) and `registry` with named modules
-(its `registry` task) now run it for the modules they update. Only those
-are looked up, as each is a request to GitHub, a module can be named as
-the module (`msgpack-c`) where its metadata key differs (`msgpack-cxx`),
-and a module wi
-
-**File**: `ci/README.md` (modified, +1/-1)
+**File**: `source/common/runtime/runtime_features.cc` (modified, +4/-0)
 ```diff
-@@ -223,7 +223,7 @@ The `./ci/run_envoy_docker.sh './ci/do_ci.sh <TARGET>'` targets are:
- * `modules.version` &mdash; set the `module()` version, and the `bazel_dep` versions of in-repo modules (`envoy`, `envoy_api`, `envoy-docs`, `envoy_mobile`, `envoy_build_config`), in all `MODULE.bazel` files to match `VERSION.txt`, then regenerate the lockfiles as `lockfiles` does.
- * `deps` &mdash; validate dependency metadata ordering, reachability, graph structure, the pinned bazel-registry commit, lockfile sync, release dates/releases (requires `GITHUB_TOKEN`), and dependabot configuration.
- * `deps.report` &mdash; run the per-workspace bzlmod dependency report targets and print the current/latest version status for each workspace.
--* `deps.update <name[=version]>` &mdash; run the per-workspace bzlmod dependency updater for the requested module, skipping workspaces where that dependency is not declared, then regenerate the lockfiles as `lockfiles` does.
-+* `deps.update <name[=version]>` &mdash; run the per-workspace bzlmod dependency updater for the requested module, skipping workspaces where that dependency is not declared, then regenerate the lockfiles as `lockfiles` does, and fix the release date of the module in the dependency metadata (requires `GITHUB_TOKEN`).
- * `registry` &mdash; run the per-workspace Bazel registry updater targets for `.bazelrc`, `api/.bazelrc`, and `bazel/tests/external/.bazelrc`, then regenerate the lockfiles as `lockfiles` does. Set `ENVOY_REGISTRY_HASH` to request a specific hash, and set `ENVOY_REGISTRY_ALLOW_UNSAFE` to allow non-ancestor pins for testing.
- * `registry.check` &mdash; run the per-workspace Bazel registry status targets, verify they all report the same pinned hash, and require a tagged registry pin for non-`-dev` releases.
- * `docs`&mdash; build documentation tree in `generated/docs`.
+@@ -285,6 +285,10 @@ RUNTIME_GUARD(envoy_reloadable_features_sanitize_html_stats_names);
+ RUNTIME_GUARD(envoy_reloadable_features_sanitize_upstream_stream_duration_header);
+ RUNTIME_GUARD(envoy_reloadable_features_scope_upstream_tls_session_cache_by_sni);
+ RUNTIME_GUARD(envoy_reloadable_features_shadow_policy_inherit_dynamic_metadata);
++// Skip firing PrioritySetImpl member update callbacks when batchHostUpdate() performs no
++// per-priority host updates. Disable to restore unconditional end-of-batch callbacks (for
++// example, connection draining on unchanged EDS pushes with close_connections_on_host_set_change).
++RUNTIME_GUARD(envoy_reloadable_features_skip_empty_batch_host_update_callbacks);
+ RUNTIME_GUARD(envoy_reloadable_features_skip_partition_original_dst_hosts);
+ RUNTIME_GUARD(envoy_reloadable_features_spiffe_validator_disable_resumption_for_dynamic_trust);
+ RUNTIME_GUARD(envoy_reloadable_features_spiffe_validator_reject_empty_trust_bundle);
 ```
 
-**File**: `ci/bazel_fun.sh` (modified, +14/-0)
+**File**: `source/common/upstream/upstream_impl.cc` (modified, +6/-0)
 ```diff
-@@ -331,6 +331,16 @@ deps_update() {
-         run_in_nested_mods _deps_update_mod "$dep"
-     done
-     lockfiles_generate
-+    deps_release_dates "$@"
+@@ -1106,6 +1106,12 @@ void PrioritySetImpl::batchHostUpdate(BatchUpdateCb& callback) {
+   // We wrap the update call with a lambda that tracks all the hosts that have been added/removed.
+   callback.batchUpdate(scope);
+ 
++  if (!scope.hasUpdates() &&
++      Runtime::runtimeFeatureEnabled(
++          "envoy.reloadable_features.skip_empty_batch_host_update_callbacks")) {
++    return;
++  }
++
+   // Now that all the updates have been complete, we can compute the diff.
+   HostVector net_hosts_added = filterHosts(scope.all_hosts_added_, scope.all_hosts_removed_);
+   HostVector net_hosts_removed = filterHosts(scope.all_hosts_removed_, scope.all_hosts_added_);
+```
+
+**File**: `source/common/upstream/upstream_impl.h` (modified, +2/-0)
+```diff
+@@ -877,6 +877,8 @@ class PrioritySetImpl : public PrioritySet {
+                      std::optional<uint32_t> overprovisioning_factor,
+                      HostLookupMapConstSharedPtr cross_priority_host_map = nullptr) override;
+ 
++    bool hasUpdates() const { return !priorities_.empty(); }
++
+     absl::node_hash_set<HostSharedPtr> all_hosts_added_;
+     absl::node_hash_set<HostSharedPtr> all_hosts_removed_;
+ 
+```
+
+**File**: `source/extensions/clusters/eds/eds.cc` (modified, +1/-1)
+```diff
+@@ -465,7 +465,7 @@ void EdsClusterImpl::update(
+   });
+ 
+   const envoy::config::endpoint::v3::ClusterLoadAssignment* used_load_assignment;
+-  if (!cla_leds_configs.empty() || eds_resources_cache_.has_value()) {
++  if (!cla_leds_configs.empty()) {
+     cluster_load_assignment_ =
+         ArenaWrappedProto<envoy::config::endpoint::v3::ClusterLoadAssignment>(
+             cluster_load_assignment);
+```
+
+**File**: `test/common/upstream/upstream_impl_test.cc` (modified, +36/-0)
+```diff
+@@ -5338,6 +5338,42 @@ TEST(PrioritySet, BatchUpdateMemberCallbackFiresOnce) {
+   EXPECT_EQ(50, priority_set.hostSetsPerPriority()[1]->hosts().size());
+ }
+ 
++// Verify that batchHostUpdate() skips member update callbacks when no priorities were updated,
++// and restores legacy unconditional callbacks when the runtime guard is disabled.
++TEST(PrioritySet, NoOpBatchUpdateRuntimeGuard) {
++  PrioritySetImpl priority_set;
++  int priority_cb_count = 0;
++  int member_cb_count = 0;
++
++  auto priority_update_cb =
++      priority_set.addPriorityUpdateCb([&](uint32_t, const HostVector&, const HostVector&) {
++        priority_cb_count++;
++        return absl::OkStatus();
++      });
++  auto member_update_cb = priority_set.addMemberUpdateCb(
++      [&](const HostVector&, const HostVector&) { member_cb_count++; });
++
++  class NoOpBatchUpdateCb : public PrioritySet::BatchUpdateCb {
++  public:
++    void batchUpdate(PrioritySet::HostUpdateCb&) override {}
++  };
++
++  NoOpBatchUpdateCb noop_batch;
++
++  // With the guard enabled (default), an empty batch does not fire member update callbacks.
++  priority_set.batchHostUpdate(noop_batch);
++  EXPECT_EQ(0, priority_cb_count);
++  EXPECT_EQ(0, member_cb_count);
++
++  // With the guard disabled, legacy behavior fires member update callbacks unconditionally.
++  TestScopedRuntime scoped_runtime;
++  scoped_runtime.mergeValues(
++      {{"envoy.reloadable_features.skip_empty_batch_host_update_callbacks", "false"}});
++  priority_set.batchHostUpdate(noop_batch);
++  EXPECT_EQ(0, priority_cb_count);
++  EXPECT_EQ(1, member_cb_count);
 +}
 +
-+# Fix the release dates in the dependency metadata (`deps.yaml`) of the given `name[=version]`
-+# modules, which the module updater does not touch. Only these are looked up (it is a request to
-+# GitHub for each), and a module with no metadata is skipped.
-+deps_release_dates() {
-+    echo "Update release dates ..."
-+    bazel run "${BAZEL_BUILD_OPTIONS[@]}" //tools/dependency:release_dates \
-+          -- --skip-unknown "${@%%=*}"
- }
- 
- _deps_update_mod() {
-@@ -388,6 +398,10 @@ registry_update() {
-         registry_modules_update "${updates[@]}"
-     fi
-     lockfiles_generate
-+    # With `all` the updated modules are not known here: their dates are left to the `deps` check.
-+    if (( ${#updates[@]} )) && [[ "${updates[0]}" != "all" && "${updates[0]}" != "*" ]]; then
-+        deps_release_dates "${updates[@]}"
-+    fi
- }
- 
- registry_modules_update() {
+ // Helper class used to test MainPrioritySetImpl.
+ class TestMainPrioritySetImpl : public MainPrioritySetImpl {
+ public:
 ```
 
-**File**: `tools/dependency/BUILD` (modified, +14/-0)
+**File**: `test/extensions/load_balancing_policies/ring_hash/ring_hash_lb_test.cc` (modified, +42/-0)
 ```diff
-@@ -2,6 +2,7 @@ load("@base_pip3//:requirements.bzl", "requirement")
- load("@bazel_skylib//rules:build_test.bzl", "build_test")
- load("@envoy_repo//:path.bzl", "PATH")
- load("@envoy_toolshed//:utils.bzl", "json_merge")
-+load("@envoy_toolshed//dependency:macros.bzl", "release_date_updater")
- load("@envoy_toolshed//dependency:reachability.bzl", "dependency_reachability")
- load("@envoy_toolshed//dependency/cve:macros.bzl", "cve_scan")
- load("@rules_python//python:defs.bzl", "py_test")
-@@ -98,6 +99,19 @@ py_console_script_binary(
-     deps = [requirement("orjson")],
- )
+@@ -1448,6 +1448,48 @@ TEST(ThreadAwareLbBatchRefreshTest, IndividualUpdateRefreshesFactoryWhenBothFlag
+   EXPECT_EQ(2, lb.create_count_);
+ }
  
-+# Fix the release dates of dependencies in the metadata (`bazel/deps.yaml`, `api/bazel/deps.yaml`),
-+# with the dates that `:check` looks up for them. Requires `GITHUB_TOKEN`.
-+#   bazel run //tools/dependency:release_dates -- <name>...
-+release_date_updater(
-+    name = "release_dates",
-+    check = ":check",
-+    dependencies = ":check-dependencies",
-+    metadata = [
-+        "//bazel:deps.yaml",
-+        "@envoy_api//bazel:deps.yaml",
-+    ],
-+)
++// A no-op batchHostUpdate() (such as an unchanged SOTW EDS push where
++// EdsClusterImpl::BatchUpdateHelper makes zero updateHosts() calls) must not
++// trigger a ThreadAwareLoadBalancerBase::refresh() rebuild.
++TEST(ThreadAwareLbBatchRefreshTest, NoOpBatchUpdateDoesNotRefreshFactory) {
++  TestScopedRuntime scoped_runtime;
++  scoped_runtime.mergeValues(
++      {{"envoy.reloadable_features.coalesce_lb_rebuilds_on_batch_update", "true"},
++       {"envoy.reloadable_features.enable_batch_aware_update", "true"}});
 +
- py_console_script_binary(
-     name = "dependatool",
-     args = ["--path=%s" % PATH],
++  Stats::IsolatedStoreImpl stats_store;
++  ClusterLbStatNames stat_names(stats_store.symbolTable());
++  ClusterLbStats stats(stat_names, *stats_store.rootScope());
++  NiceMock<Server::Configuration::MockServerFactoryContext> context;
++  auto info = std::make_shared<NiceMock<MockClusterInfo>>();
++
++  PrioritySetImpl priority_set;
++  setHostsForPriority(priority_set, info, 0, "tcp://127.0.0.1:80");
++  setHostsForPriority(priority_set, info, 1, "tcp://127.0.0.2:80");
++
++  RefreshCountingLoadBalancer lb(priority_set, stats, context.runtime_loader_,
++                                 context.api_.random_);
++  EXPECT_OK(lb.initialize());
++  EXPECT_EQ(2, lb.create_count_);
++
++  class NoOpBatchUpdateCb : public PrioritySet::BatchUpdateCb {
++  public:
++    void batchUpdate(PrioritySet::HostUpdateCb&) override {}
++  };
++
++  lb.create_count_ = 0;
++  NoOpBatchUpdateCb noop_batch;
++  priority_set.batchHostUpdate(noop_batch);
++  EXPECT_EQ(0, lb.create_count_);
++
++  // Disabling the runtime guard restores the legacy behavior where an empty batch still triggers
++  // member_update_cb_ and refreshes the factory.
++  scoped_runtime.mergeValues(
++      {{"envoy.reloadable_features.skip_empty_batch_host_update_callbacks", "false"}});
++  priority_set.batchHostUpdate(noop_batch);
++  EXPECT_EQ(2, lb.create_count_);
++}
++
+ // Regression test for https://github.com/envoyproxy/envoy/issues/44349.
+ // Null entries in PriorityState (from non-contiguous priority levels) must not segfault.
+ TEST_P(RingHashLoadBalancerTest, ValidateEndpointsSkipsNullPriorityEntries) {
 ```
 
 ---
 
-### Incident Patch 2: `0403b537` (2026-11-19)
-**Commit Message**: windows: fix compile failure in stderr_writer (#49340)
+### Incident Patch 2: `5c9134cb` (2026-12-30)
+**Commit Message**: tracing: parse UUID sampling prefixes directly from string views (#50335)
 
-#49207 introduced a unix write to stderr_writer. This adds a win32
-branch to fix compilation on it
+**Commit Message**
 
-Example failure:
-https://github.com/curioswitch/py-envoy-server/actions/runs/43867024431/job/133298099621
+Parse the first eight hexadecimal digits of request and stream IDs
+directly from string views. The default UUID request ID extension and
+the stream ID provider now share one bounded conversion for sampling.
 
-@yanavlasov BTW will you add daily sync / builds to envoy-windows repo?
+**Additional Description**
 
-Risk Level: low
-Testing: none
-Docs Changes: 
-Release Notes:
-Platform Specific Features:
-[Optional Runtime guard:]
-[Optional Fixes #Issue]
-[Optional Fixes commit #PR or SHA]
-[Optional Deprecated:]
-[Optional [API
-Considerations](https://github.com/envoyproxy/envoy/blob/main/api/review_checklist.md):]
+Both callers copied the prefix into a temporary string for
+`StringUtil::atoull`. The request ID extension also copied the entire
+header. Using `std::from_chars` lets us require all eight characters to
+be hexadecimal digits while continuing to ignore the suffix.
 
-Signed-off-by: Anuraag Agrawal <[REDACTED_EMAIL]>
+This follows #50255 and addresses the UUID conversion in #6580.
 
-**File**: `source/common/common/stderr_writer.h` (modified, +19/-1)
+**Risk Level**
+
+Low. Prefixes containing leading whitespace, a `0x` marker or an
+embedded NUL now return no sampling value. Valid IDs retain their
+existing sampling values. No runtime guard was added.
+
+**Testing**
+
+Extended the existing UUID extension and stream ID provider tests. An
+isolated Clang harness reproduced the three malformed-prefix cases
+before the change and passed both groups of assertions afterward. It
+compiled the stream ID provider and the UUID conversion methods with a
+stand-in HTTP header map. Format, changelog and r
+
+**File**: `changelogs/current/minor_behavior_changes/tracing__uuid-sampling-prefix.rst` (added, +3/-0)
 ```diff
-@@ -1,6 +1,10 @@
- #pragma once
+@@ -0,0 +1,3 @@
++The default UUID request ID extension and stream ID provider now require eight hexadecimal digits
++at the start of an ID for sampling. Prefixes containing whitespace, a ``0x`` marker, or an embedded
++NUL byte no longer produce a sampling value.
+```
+
+**File**: `docs/root/intro/arch_overview/observability/tracing.rst` (modified, +2/-0)
+```diff
+@@ -104,6 +104,8 @@ to be correlated.
+ .. attention::
  
-+#ifdef WIN32
-+#include <io.h>
-+#else
- #include <unistd.h>
-+#endif
+   The sampling policy for Envoy is determined by the value of :ref:`x-request-id <config_http_conn_man_headers_x-request-id>` by default.
++  The default UUID extension uses the first eight hexadecimal digits of the request ID for sampling.
++  If the ID is shorter or any of those characters is not a hexadecimal digit, Envoy skips tracing.
+   However, such a sampling policy is only valid for a fleet of Envoys. If a service proxy
+   that is not Envoy is present in the fleet, sampling is performed without considering the policy of that proxy.
+   For meshes consisting of multiple service proxies such as this, it is more effective to
+```
+
+**File**: `envoy/stream_info/BUILD` (modified, +4/-0)
+```diff
+@@ -59,6 +59,10 @@ envoy_cc_library(
+ envoy_cc_library(
+     name = "stream_id_provider_interface",
+     hdrs = ["stream_id_provider.h"],
++    deps = [
++        "//envoy/common:pure_lib",
++        "@abseil-cpp//absl/strings:string_view",
++    ],
+ )
  
- #include <algorithm>
- #include <cerrno>
-@@ -10,6 +14,20 @@
+ envoy_cc_library(
+```
+
+**File**: `source/common/stream_info/BUILD` (modified, +0/-1)
+```diff
+@@ -91,7 +91,6 @@ envoy_cc_library(
+     hdrs = ["stream_id_provider_impl.h"],
+     deps = [
+         "//envoy/stream_info:stream_id_provider_interface",
+-        "//source/common/common:utility_lib",
+     ],
+ )
+ 
+```
+
+**File**: `source/common/stream_info/stream_id_provider_impl.cc` (modified, +8/-5)
+```diff
+@@ -1,17 +1,20 @@
+ #include "source/common/stream_info/stream_id_provider_impl.h"
+ 
+-#include "source/common/common/utility.h"
++#include <charconv>
  
  namespace Envoy {
+ namespace StreamInfo {
  
-+namespace StderrWriterInternal {
+-std::optional<uint64_t> StreamIdProviderImpl::toInteger() const {
+-  if (id_.length() < 8) {
++std::optional<uint64_t> parseUuidPrefix(absl::string_view id) {
++  constexpr size_t PrefixLength = 8;
++  if (id.size() < PrefixLength) {
+     return std::nullopt;
+   }
+ 
+-  uint64_t value;
+-  if (!StringUtil::atoull(id_.substr(0, 8).c_str(), value, 16)) {
++  const char* end = id.data() + PrefixLength;
++  uint32_t value;
++  const auto [ptr, ec] = std::from_chars(id.data(), end, value, 16);
++  if (ec != std::errc{} || ptr != end) {
+     return std::nullopt;
+   }
+ 
+```
+
+**File**: `source/common/stream_info/stream_id_provider_impl.h` (modified, +4/-1)
+```diff
+@@ -8,6 +8,9 @@
+ namespace Envoy {
+ namespace StreamInfo {
+ 
++// Parse the first eight hexadecimal digits used for stable sampling. Ignore the rest of the ID.
++std::optional<uint64_t> parseUuidPrefix(absl::string_view id);
 +
-+// Raw write to the stderr file descriptor, bypassing stdio buffering.
-+inline ptrdiff_t writeRaw(const char* data, size_t size) {
-+#ifdef WIN32
-+  // `size` never exceeds the stack buffer in `writeStderr()`, so it fits in an unsigned int.
-+  return ::_write(2, data, static_cast<unsigned int>(size));
-+#else
-+  return ::write(STDERR_FILENO, data, size);
-+#endif
-+}
-+
-+} // namespace StderrWriterInternal
-+
- /**
-  * Format into a buffer on the stack and write it to stderr with write(2), for use where
-  * neither the logger nor C++ streams can be relied on, in particular in a fatal signal handler.
-@@ -24,7 +42,7 @@ void writeStderr(const absl::FormatSpec<Args...>& format, const Args&... args) {
-   size_t remaining = size > 0 ? std::min<size_t>(size, sizeof(buffer) - 1) : 0;
-   // Short and interrupted writes are continued. There is nowhere to report any other failure.
-   while (remaining > 0) {
--    const ssize_t rc = ::write(STDERR_FILENO, data, remaining);
-+    const ptrdiff_t rc = StderrWriterInternal::writeRaw(data, remaining);
-     if (rc > 0) {
-       data += rc;
-       remaining -= static_cast<size_t>(rc);
+ // Simple implementation of StreamIdProvider that returns the unique
+ // stream ID.
+ class StreamIdProviderImpl : public StreamIdProvider {
+@@ -20,7 +23,7 @@ class StreamIdProviderImpl : public StreamIdProvider {
+   }
+ 
+   // This is only supported for UUID format ids.
+-  std::optional<uint64_t> toInteger() const override;
++  std::optional<uint64_t> toInteger() const override { return parseUuidPrefix(id_); }
+ 
+ private:
+   const std::string id_;
+```
+
+**File**: `source/extensions/request_id/uuid/config.cc` (modified, +1/-15)
+```diff
+@@ -4,7 +4,6 @@
+ #include "envoy/tracing/tracer.h"
+ 
+ #include "source/common/common/random_generator.h"
+-#include "source/common/common/utility.h"
+ #include "source/common/stream_info/stream_id_provider_impl.h"
+ 
+ namespace Envoy {
+@@ -60,20 +59,7 @@ UUIDRequestIDExtension::get(const Http::RequestHeaderMap& request_headers) const
+ 
+ std::optional<uint64_t>
+ UUIDRequestIDExtension::getInteger(const Http::RequestHeaderMap& request_headers) const {
+-  if (request_headers.RequestId() == nullptr) {
+-    return std::nullopt;
+-  }
+-  const std::string uuid(request_headers.getRequestIdValue());
+-  if (uuid.length() < 8) {
+-    return std::nullopt;
+-  }
+-
+-  uint64_t value;
+-  if (!StringUtil::atoull(uuid.substr(0, 8).c_str(), value, 16)) {
+-    return std::nullopt;
+-  }
+-
+-  return value;
++  return StreamInfo::parseUuidPrefix(request_headers.getRequestIdValue());
+ }
+ 
+ Tracing::Reason
+```
+
+**File**: `test/common/stream_info/stream_info_impl_test.cc` (modified, +4/-1)
+```diff
+@@ -623,7 +623,10 @@ TEST_F(StreamInfoImplTest, StreamIdProvider) {
+   EXPECT_EQ(true, stream_info.getStreamIdProvider().has_value());
+   EXPECT_EQ("a121e9e1-feae-4136-9e0e-6fac343d56c9",
+             stream_info.getStreamIdProvider().value().get().toStringView().value());
+-  EXPECT_EQ(true, stream_info.getStreamIdProvider().value().get().toInteger().has_value());
++  EXPECT_EQ(0xa121e9e1u, stream_info.getStreamIdProvider().value().get().toInteger());
++  EXPECT_EQ(UINT32_MAX, StreamIdProviderImpl("FFFFFFFF0").toInteger());
++  EXPECT_FALSE(StreamIdProviderImpl("1234567").toInteger().has_value());
++  EXPECT_FALSE(StreamIdProviderImpl(std::string("12\0abcde", 8)).toInteger().has_value());
+ }
+ 
+ TEST_F(StreamInfoImplTest, Details) {
 ```
 
 ---
 
-### Incident Patch 3: `1375fe7a` (2026-11-18)
-**Commit Message**: release/ci: Remove the Docker and signing builds the release build replaced (#49356)
+### Incident Patch 3: `b55e95bd` (2026-12-31)
+**Commit Message**: config: add <prefix>/* glob subscription support for Delta xDS (#49951)
 
-The release container images and packages are built with Bazel, and the
-release is signed, in the release build
-(`release.publish`/`release.multiarch`, #49259, #49331). The builds that
-did those before only run for the release branches without
-`release-publish`, with those branches' own `ci/do_ci.sh`, so the
-workflows are unchanged.
-
-Removed:
-
-- `distribution/docker/Dockerfile-envoy` and
-`distribution/docker/build.sh`, and the `docker` and `distribution`
-targets of `ci/do_ci.sh` (the Docker OCI and Packages jobs)
-- `ENVOY_OCI_DIR`, `ENVOY_DOCKER_SAVE_IMAGE` and `ENVOY_TARBALL_DIR`
-from the environment `ci/docker-compose.yml` passes through, which only
-those targets read
-- the `release.signed` target (the Sign packages job), and the signing
-of the packages tarballs it did: the `x64-packages`/`arm64-packages` and
-`signing-inputs` flags of `//distribution`, `multi_arch_debs_tarballs`,
-the extraction of the `.changes` from the tarballs
-(`distribution/changes.bzl`), and the `distribution/custom` files the
-job staged. `release.multiarch` signs the `.deb`s and `.changes` built
-in the same invocation, whi
-
-**File**: `.agents/threat_model/THREAT_MODEL.md` (modified, +2/-2)
+**File**: `changelogs/current/minor_behavior_changes/config__xds-prefix-glob-subscription.rst` (added, +14/-0)
 ```diff
-@@ -56,7 +56,7 @@ The codebase is ~3k C++ source files plus ~113 vendored dependencies (BoringSSL,
- | Envoy Mobile upstream ingest | Envoy Mobile (iOS/Android client library) parses responses from arbitrary servers; trust model inverted — server is the attacker (`mobile/library/common/`) | malicious origin server → mobile app process | Mobile app process & on-device user data, Proxied request/response data |
- | Bazel dependency fetch | ~113 deps resolved via the Envoy Bazel registry, integrity-pinned in `MODULE.bazel.lock` (registry pinned at `.bazelrc`) | upstream maintainer / mirror → compiled binary | Release artifact integrity, Process & host integrity |
- | GitHub Actions CI pipeline | `pull_request_target` → `workflow_run` chain executes PR code; `trusted` flag computed in `_load.yml` gates secrets (`.github/workflows/_run.yml`) | external contributor → CI runner with org secrets | CI/release secrets, Release artifact integrity |
--| Release artifact publish | Docker push (no cosign, `--provenance=false`), GPG-signed tarballs, Sonatype/PyPI upload; PyPI action branch-pinned (`distribution/docker/build.sh`, `.github/workflows/mobile-release.yml`) | CI runner → public registries | Release artifact integrity |
-+| Release artifact publish | OCI images built with rules_oci (`//distribution/docker:images`) and pushed from CI; release and `.changes` GPG-signed in the release build (`ci/do_ci.sh release.multiarch`, `//distribution:signed`); Sonatype/PyPI upload; PyPI action branch-pinned (`.github/workflows/mobile-release.yml`) | CI runner → public registries | Release artifact integrity |
+@@ -0,0 +1,14 @@
++In Delta xDS, a non-``xdstp://`` resource name ending in ``/*`` is now a single-level glob
++collection rather than a plain resource name. A configured name like ``foo/*`` now subscribes to
++every resource named ``foo/<id>`` instead of a single resource, and a response with a resource
++whose name ends in ``/*``, which was accepted before, is now rejected. The empty-prefix glob ``/*``
++is never subscribed to, and an on-demand VHDS or ODCDS lookup of a name ending in ``/*`` (e.g. a
++``Host: *`` request) is answered as not found. This adds support for ``<prefix>/*`` glob collection
++subscriptions, following the xRFC TP4 proposal: a subscription to ``<prefix>/*`` receives every
++resource named ``<prefix>/<id>`` (but not ``<prefix>/<sub>/<id>`` or ``<prefix>/``), and Envoy
++tracks the versions of these resources for reconnects, heartbeats and TTLs. A management server
++lists ``<prefix>/*`` in ``removed_resources`` to tell that the collection is empty, which also
++removes every resource held under it that is not subscribed to by its exact name. See
++:ref:`glob collection subscriptions <xds_protocol_delta_prefix_glob>`. This behavior can be
++reverted by setting the runtime guard ``envoy.restart_features.xds_prefix_glob_subscription`` to
++``false`` at startup.
+```
+
+**File**: `docs/root/api-docs/xds_protocol.rst` (modified, +40/-0)
+```diff
+@@ -973,6 +973,46 @@ waiting for a timeout, as would be done in the SotW protocol variants. However,
+ encouraged to use a timeout to protect against the case where the management server fails to send
+ a response in a timely manner.
  
- ## 4. Threats
++.. _xds_protocol_delta_prefix_glob:
++
++Glob collection subscriptions
++^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++Envoy supports single-level glob collection subscriptions for resource names that are not
++``xdstp://`` URIs, following the
++`xRFC TP4 proposal <https://github.com/cncf/xds/blob/main/proposals/TP4-plain-name-glob-collections.md>`_.
++They are only supported by the incremental xDS protocol variants.
++
++A client subscribes to the collection ``<prefix>/*`` by listing it in
++:ref:`resource_names_subscribe <envoy_v3_api_field_service.discovery.v3.DeltaDiscoveryRequest.resource_names_subscribe>`.
++The server then sends every resource whose name is ``<prefix>/<id>``, where ``<id>`` is non-empty
++and contains no ``/``. For example, ``foo/*`` covers ``foo/bar``, but not ``foo/bar/baz`` (which
++``foo/bar/*`` covers) or ``foo/``. The prefix must be non-empty, so Envoy never subscribes to
++``/*``. Since a name ending in ``/*`` always refers to a collection, Envoy rejects a response that
++contains a resource with such a name.
++
++The resources received via a glob are tracked like any other resource: their versions are sent in
++:ref:`initial_resource_versions <envoy_v3_api_field_service.discovery.v3.DeltaDiscoveryRequest.initial_resource_versions>`
++when the stream reconnects, and :ref:`heartbeats <xds_protocol_TTL>` and TTLs apply to them. A
++server removes a single member of the collection by listing its name in
++:ref:`removed_resources <envoy_v3_api_field_service.discovery.v3.DeltaDiscoveryResponse.removed_resources>`.
++
++When no resource matches a glob, the server lists ``<prefix>/*`` itself in
++:ref:`removed_resources <envoy_v3_api_field_service.discovery.v3.DeltaDiscoveryResponse.removed_resources>`.
++This tells the client that the collection is empty: Envoy removes every resource it holds under
++the glob, except the resources it also subscribes to by their exact names. The glob itself stays
++subscribed, and the server sends new members as they appear.
++
++Unlike the wildcard (``*``), a glob covers a resource by its name alone, so there is no ambiguity
++to resolve when the client unsubscribes from a specific resource that a subscribed glob also
++covers: Envoy keeps the resource as a member of the glob, and the server does not need to send it
++again. When the client unsubscribes from a glob, Envoy drops the resources it received via the
++glob, except those still covered by the wildcard or subscribed to by their exact names.
++
++This behavior can be disabled by setting the runtime guard
++``envoy.restart_features.xds_prefix_glob_subscription`` to ``false`` at startup, in which case a
++name ending in ``/*`` is a plain resource name.
++
+ .. _extension_envoy.config_subscription.rest:
  
-@@ -81,7 +81,7 @@ The codebase is ~3k C++ source files plus ~113 vendored dependencies (BoringSSL,
- | T18 | Request/response tampering and auth-verdict forgery via untrusted ext_proc / ext_authz side-call | adjacent_network | ext_proc / ext_authz responses | Proxied request/response data, AuthN/AuthZ verdicts, Internal trust headers | high | likely | partially_mitigated | `mutation_rules` allowlist (opt-in); `allowed_headers`/`disallowed_headers` on ext_authz (opt-in) | |
- | T27 | Resource exhaustion via unbounded ext_proc body mutation, header-set size, or stream hold-open | adjacent_network | ext_proc / ext_authz responses | Service availability | high | likely | partially_mitigated | `message_timeout`; per-message size limits (partial) | |
- | T16 | Fleet-wide crash or resource exhaustion via malformed / pathological xDS configuration | insider | xDS control-plane ingestion, Route matching & regex | Service availability, xDS configuration integrity | high | likely | partially_mitigated | PGV proto validation; config-rejection stats; RE2 (linear-time) for regex | a20c0ab8dd, 2bcebccc0d, CVE-2019-15225, CVE-2019-15226 |
--| T17 | Downstream consumer compromise via tampered OCI image (no signature / no SLSA provenance) | supply_chain | Release artifact publish | Release artifact integrity | high | possible | unmitigated | GPG on tarballs only; `--sbom=false --provenance=false` set; no cosign | |
-+| T17 | Downstream consumer compromise via tampered OCI image (no signature / no SLSA provenance) | supply_chain | Release artifact publish | Release artifact integrity | high | possible | unmitigated | GPG on tarballs only; images pushed with no signature or provenance attestation (no cosign) | |
- | T19 | Traffic redirection or filter-chain injection via compromised xDS management server | insider | xDS control-plane ingestion | xDS configuration integrity, Proxied request/response data, Internal upstream services | high | possible | risk_accepted | upstream threat model declares xDS transport trusted; mTLS to control plane | |
- | T20 | Build-time code injection via compromised upstream dependency tarball | supply_chain | Bazel dependency fetch | Release artifact integrity, Process & host integrity | high | rare | mitigated | all 113 deps SHA256-pinned; `tools/dependency/` validators; CPE tracking | |
- | T21 | Log injection / SIEM poisoning via unescaped attacker-controlled fields in access-log output | remote_unauth | Access-log formatter | Access logs & telemetry | medium | likely | partially_mitigated | `json_format` escaping; `JsonEscaper` (itself patched for OOB) | CVE-2024-45808, CVE-2026-26309 |
+ REST-JSON polling subscriptions
 ```
 
-**File**: `.github/dependabot.yml` (modified, +0/-7)
+**File**: `source/common/config/utility.h` (modified, +33/-0)
 ```diff
-@@ -47,13 +47,6 @@ updates:
-     interval: daily
-     time: "06:00"
+@@ -29,13 +29,17 @@
+ #include "source/common/version/api_version_struct.h"
  
--- package-ecosystem: "docker"
--  directory: "/distribution/docker"
--  assignees: ["phlax"]
--  schedule:
--    interval: daily
--    time: "06:00"
--
- - package-ecosystem: "github-actions"
-   directory: "/"
-   assignees: ["phlax"]
-```
-
-**File**: `.gitignore` (modified, +0/-1)
-```diff
-@@ -113,7 +113,6 @@ yarn-error.log*
- /devcontainer/devcontainer.env
- /docs/landing_source/.bundle
- /linux
--distribution/custom
- examples/single-page-app/xds/lds.yml
- examples/websocket/certs
- tools/dev/src
-```
-
-**File**: `MODULE.bazel` (modified, +4/-1)
-```diff
-@@ -638,10 +638,12 @@ use_repo(envoy_build_config_ext, "envoy_build_config")
- envoy_module_graph_ext = use_extension("//bazel:extensions.bzl", "envoy_module_graph_extension")
- use_repo(envoy_module_graph_ext, "envoy_mod_graph")
+ #include "absl/container/flat_hash_set.h"
++#include "absl/strings/match.h"
++#include "absl/strings/string_view.h"
+ #include "udpa/type/v1/typed_struct.pb.h"
+ #include "xds/type/v3/typed_struct.pb.h"
  
--# Base images for the container images (`//distribution/docker`).
-+# Base images for the container images (`//distribution/docker`). Each digest is that of the tag in
-+# its `# tag:` comment, and is updated from it by `ci/dependency/release_images.sh`.
- oci = use_extension("@rules_oci//oci:extensions.bzl", "oci")
- oci.pull(
-     name = "distroless_base_nossl",
-+    # tag: nonroot
-     digest = "sha256:e6b0f82595aa1edde72c8054de7a9dca30f0f8f54820c37a167c0ddfc21c5c67",
-     image = "gcr.io/distroless/base-nossl-debian13",
-     platforms = [
-@@ -651,6 +653,7 @@ oci.pull(
- )
- oci.pull(
-     name = "ubuntu_base",
-+    # tag: 22.04
-     digest = "sha256:076e7bf82319619f28dd0aa9c02ab34b055ad37100395b4f49a2ffba04fb5e11",
-     image = "mirror.gcr.io/library/ubuntu",
-     platforms = [
-```
-
-**File**: `MODULE.bazel.lock` (modified, +3/-3)
-```diff
-@@ -931,7 +931,7 @@
-   "moduleExtensions": {
-     "//bazel:extensions.bzl%envoy_build_config_ext": {
-       "general": {
--        "bzlTransitiveDigest": "2XdlVYW4iVbE67c2twWypMnbFXZDnhIPDyPK2Yu2yh4=",
-+        "bzlTransitiveDigest": "ILMXVVE7rJWGX1XhB3/MzibNqJJGUEi2Y2M911zZk7c=",
-         "usagesDigest": "eA9F7Sp3VWzMPr64I4OqdYTS7aJ/vD1NCUzz0/uIPRU=",
-         "recordedInputs": [
-           "REPO_MAPPING:,bazel_skylib bazel_skylib+",
-@@ -951,7 +951,7 @@
-     },
-     "//bazel:extensions.bzl%envoy_module_graph_extension": {
-       "general": {
--        "bzlTransitiveDigest": "2XdlVYW4iVbE67c2twWypMnbFXZDnhIPDyPK2Yu2yh4=",
-+        "bzlTransitiveDigest": "ILMXVVE7rJWGX1XhB3/MzibNqJJGUEi2Y2M911zZk7c=",
-         "usagesDigest": "a20U+l72r//DsxddmI97juCc5OVovDKHTOodwyV6/14=",
-         "recordedInputs": [
-           "REPO_MAPPING:,bazel_skylib bazel_skylib+",
-@@ -973,7 +973,7 @@
-     },
-     "//bazel:extensions.bzl%envoy_repo_extension": {
-       "general": {
--        "bzlTransitiveDigest": "2XdlVYW4iVbE67c2twWypMnbFXZDnhIPDyPK2Yu2yh4=",
-+        "bzlTransitiveDigest": "ILMXVVE7rJWGX1XhB3/MzibNqJJGUEi2Y2M911zZk7c=",
-         "usagesDigest": "qNXh2UFb6L5FDqCDmXlJCEwkQwnTEu3pouMvLd9F+7c=",
-         "recordedInputs": [
-           "REPO_MAPPING:,bazel_skylib bazel_skylib+",
-```
-
-**File**: `bazel/repo.bzl` (modified, +0/-11)
-```diff
-@@ -265,17 +265,6 @@ py_console_script_binary(
-     data = [":envoy_repo.py"],
- )
+ namespace Envoy {
+ namespace Config {
  
--py_console_script_binary(
--    name = "trigger",
--    args = [
--        "trigger",
--        PATH,
--    ],
--    pkg = "@base_pip3//envoy_base_utils",
--    script = "envoy.project",
--    data = [":envoy_repo.py"],
--)
--
- ''' % local_sysroot)
+ constexpr absl::string_view Wildcard = "*";
++// A "<prefix>/*" glob with an empty prefix, which is invalid in a non-xdstp subscription.
++constexpr absl::string_view EmptyPrefixGlob = "/*";
  
- _envoy_repo = repository_rule(
+ /**
+  * Constant Api Type Values, used by envoy::config::core::v3::ApiConfigSource.
+@@ -544,6 +548,35 @@ class Utility {
+                                                    default_max_interval_ms);
+   }
+ 
++  // Returns true if `name` is a non-xdstp name ending in "/*", including the invalid empty-prefix
++  // glob "/*". Such a name never refers to an individual resource.
++  static bool hasPrefixGlobSuffix(absl::string_view name) {
++    return !absl::StartsWith(name, "xdstp:") && absl::EndsWith(name, "/*");
++  }
++
++  // Returns true if `name` is a non-xdstp "<prefix>/*" single-level glob with a non-empty prefix.
++  static bool isPrefixGlob(absl::string_view name) {
++    return name.size() > 2 && hasPrefixGlobSuffix(name);
++  }
++
++  // Returns the "<prefix>" of a "<prefix>/*" glob, or empty if `name` is not a prefix glob.
++  static absl::string_view prefixGlobNamespace(absl::string_view name) {
++    return isPrefixGlob(name) ? name.substr(0, name.size() - 2) : absl::string_view();
++  }
++
++  // Returns the non-empty part before the last '/' of a non-xdstp resource name whose last segment
++  // is non-empty, or empty if there is none (e.g. "foo", "/foo", "foo/" or an xdstp URI).
++  static absl::string_view resourceNamespace(absl::string_view resource_name) {
++    if (absl::StartsWith(resource_name, "xdstp:")) {
++      return {};
++    }
++    const auto pos = resource_name.find_last_of('/');
++    if (pos == absl::string_view::npos || pos == 0 || pos == resource_name.size() - 1) {
++      return {};
++    }
++    return resource_name.substr(0, pos);
++  }
++
+ private:
+   /**
+    * Returns Jittered Exponential BackOff Strategy from BackoffStrategy config or default
 ```
 
-**File**: `bazel/tests/codeql/MODULE.bazel.lock` (modified, +3/-3)
+**File**: `source/common/router/BUILD` (modified, +1/-0)
 ```diff
-@@ -1268,7 +1268,7 @@
-     },
-     "@@envoy+//bazel:extensions.bzl%envoy_build_config_ext": {
-       "general": {
--        "bzlTransitiveDigest": "2XdlVYW4iVbE67c2twWypMnbFXZDnhIPDyPK2Yu2yh4=",
-+        "bzlTransitiveDigest": "ILMXVVE7rJWGX1XhB3/MzibNqJJGUEi2Y2M911zZk7c=",
-         "usagesDigest": "Er3syu+vTabKf6QNCuq+iOq29PoF5QEwbaOozyFkqt8=",
-         "recordedInputs": [
-           "REPO_MAPPING:envoy+,bazel_skylib bazel_skylib+",
-@@ -1288,7 +1288,7 @@
-     },
-     "@@envoy+//bazel:extensions.bzl%envoy_module_graph_extension": {
-       "general": {
--        "bzlTransitiveDigest": "2XdlVYW4iVbE67c2twWypMnbFXZDnhIPDyPK2Yu2yh4=",
-+        "bzlTransitiveDigest": "ILMXVVE7rJWGX1XhB3/MzibNqJJGUEi2Y2M911zZk7c=",
-         "usagesDigest": "ymD/bnZhvue8QBxkA+Ac/m/a7viCmw83gRqefjG+JBc=",
-         "recordedInputs": [
-           "REPO_MAPPING:envoy+,bazel_skylib bazel_skylib+",
-@@ -1310,7 +1310,7 @@
-     },
-     "@@envoy+//bazel:extensions.bzl%envoy_repo_extension": {
-       "general": {
--        "bzlTransitiveDigest": "2XdlVYW4iVbE67c2twWypMnbFXZDnhIPDyPK2Yu2yh4=",
-+        "bzlTransitiveDigest": "ILMXVVE7rJWGX1XhB3/MzibNqJJGUEi2Y2M911zZk7c=",
-         "usagesDigest": "FAw8Y3mQshR9sd1RHlAiDwpIEJGM2+PMZQFujBl5IUQ=",
-         "recordedInputs": [
-           "REPO_MAPPING:envoy+,bazel_skylib bazel_skylib+",
+@@ -229,6 +229,7 @@ envoy_cc_library(
+         "//envoy/server:factory_context_interface",
+         "//source/common/common:assert_lib",
+         "//source/common/common:minimal_logger_lib",
++        "//source/common/config:utility_lib",
+         "//source/common/protobuf:utility_lib",
+         "//source/common/rds:rds_lib",
+         "//source/common/runtime:runtime_features_lib",
 ```
 
-**File**: `bazel/tests/external/MODULE.bazel.lock` (modified, +4/-4)
+**File**: `source/common/router/route_config_update_receiver_impl.cc` (modified, +14/-0)
 ```diff
-@@ -1281,7 +1281,7 @@
-     },
-     "@@envoy+//bazel:extensions.bzl%envoy_build_config_ext": {
-       "general": {
--        "bzlTransitiveDigest": "2XdlVYW4iVbE67c2twWypMnbFXZDnhIPDyPK2Yu2yh4=",
-+        "bzlTransitiveDigest": "ILMXVVE7rJWGX1XhB3/MzibNqJJGUEi2Y2M911zZk7c=",
-         "usagesDigest": "iA1seCCxL1JoTeQEGHUPSEc93vO3JA4pM8sK4sMMan4=",
-         "recordedInputs": [
-           "REPO_MAPPING:envoy+,bazel_skylib bazel_skylib+",
-@@ -1301,7 +1301,7 @@
-     },
-     "@@envoy+//bazel:extensions.bzl%envoy_module_graph_extension": {
-       "general": {
--        "bzlTransitiveDigest": "2XdlVYW4iVbE67c2twWypMnbFXZDnhIPDyPK2Yu2yh4=",
-+        "bzlTransitiveDigest": "ILMXVVE7rJWGX1XhB3/MzibNqJJGUEi2Y2M911zZk7c=",
-         "usagesDigest": "ymD/bnZhvue8QBxkA+Ac/m/a7viCmw83gRqefjG+JBc=",
-         "recordedInputs": [
-           "REPO_MAPPING:envoy+,bazel_skylib bazel_skylib+",
-@@ -1323,7 +1323,7 @@
-     },
-     "@@envoy+//bazel:extensions.bzl%envoy_repo_extension": {
-       "general": {
--        "bzlTransitiveDigest": "2XdlVYW4iVbE67c2twWypMnbFXZDnhIPDyPK2Yu2yh4=",
-+        "bzlTransitiveDigest": "ILMXVVE7rJWGX1XhB3/MzibNqJJGUEi2Y2M911zZk7c=",
-         "usagesDigest": "FAw8Y3mQshR9sd1RHlAiDwpIEJGM2+PMZQFujBl5IUQ=",
-         "recordedInputs": [
-           "REPO_MAPPING:envoy+,bazel_skylib bazel_skylib+",
-@@ -1343,7 +1343,7 @@
-     },
-     "@@envoy+//bazel:extensions.bzl%envoy_toolchains_extension": {
-       "general": {
--        "bzlTransitiveDigest": "2XdlVYW4iVbE67c2twWypMnbFXZDnhIPDyPK2Yu2yh4=",
-+        "bzlTransitiveDigest": "ILMXVVE7rJWGX1XhB3/MzibNqJJGUEi2Y2M911zZk7c=",
-         "usagesDigest": "PAKPVvO8cX+q6rOc94CBj2PuUR0CHcNuCfqfSSrj7Vs=",
-         "recordedInputs": [
-           "REPO_MAPPING:envoy+,bazel_skylib bazel_skylib+",
+@@ -12,6 +12,7 @@
+ #include "source/common/common/logger.h"
+ #include "source/common/common/thread.h"
+ #include "source/common/config/resource_name.h"
++#include "source/common/config/utility.h"
+ #include "source/common/protobuf/utility.h"
+ #include "source/common/router/config_impl.h"
+ #include "source/common/runtime/runtime_features.h"
+@@ -369,6 +370,19 @@ void RouteConfigUpdateReceiverImpl::requestVirtualHostsUpdate(
+                                                    : base_.route_config_name_;
+         const std::string alias =
+             VhdsSubscription::domainNameToAlias(route_config_name, for_domain);
++        // Checked before the initial wildcard latch below, which would otherwise queue the alias
++        // and subscribe to it once the wildcard response arrives.
++        if (Runtime::runtimeFeatureEnabled("envoy.restart_features.xds_prefix_glob_subscription") &&
++            Envoy::Config::Utility::hasPrefixGlobSuffix(alias)) {
++          // A host of "*" would make the alias the "<route_config_name>/*" glob, which subscribes
++          // to every virtual host of the route configuration. Answer it as not found instead.
++          thread_local_dispatcher.post([route_config_updated_cb] {
++            if (auto callback = route_config_updated_cb.lock()) {
++              (*callback)(false);
++            }
++          });
++          return;
++        }
+         if (const auto wildcard_it = requested_vhds_resource_ids_.find(WildcardResourceId);
+             wildcard_it != requested_vhds_resource_ids_.end()) {
+           if (!wildcard_it->second) {
+```
+
+**File**: `source/common/runtime/runtime_features.cc` (modified, +3/-0)
+```diff
+@@ -376,6 +376,9 @@ RUNTIME_GUARD(envoy_restart_features_worker_threads_watchdog_fix);
+ // The unified xDS mux tracks a subscription to every resource of a type as the "*" wildcard
+ // instead of an empty interest. Read when each unified xDS mux is created.
+ RUNTIME_GUARD(envoy_restart_features_xds_explicit_wildcard_interest);
++// Delta xDS treats a non-xdstp "<prefix>/*" resource name as a single-level glob collection
++// subscription. Read when each WatchMap and delta subscription state is created.
++RUNTIME_GUARD(envoy_restart_features_xds_prefix_glob_subscription);
+ // Begin false flags. Most of them should come with a TODO to flip true.
+ 
+ // Opt in to reverse-tunnel listener drain handling and responder exclusion of draining nodes.
+```
+
+**File**: `source/common/upstream/cluster_manager_impl.cc` (modified, +11/-0)
+```diff
+@@ -1871,6 +1871,17 @@ ClusterManagerImpl::requestOnDemandClusterDiscovery(uint64_t config_source_key,
+       return;
+     }
+ 
++    if (Runtime::runtimeFeatureEnabled("envoy.restart_features.xds_prefix_glob_subscription") &&
++        Config::Utility::hasPrefixGlobSuffix(name)) {
++      // A name ending in "/*" is a glob that would subscribe to a whole collection of clusters,
++      // not a single cluster, so it is answered as missing without asking the server.
++      ENVOY_LOG(debug, "cm odcds: the requested cluster name {} is a glob, posting missing to {}",
++                name, worker_dispatcher.name());
++      worker_dispatcher.post([invoker = std::move(invoker)] {
++        invoker.invokeAllCallbacks(ClusterDiscoveryStatus::Missing);
++      });
++      return;
++    }
+     if (pending_cluster_creations_.contains(name)) {
+       ENVOY_LOG(debug, "cm odcds: on-demand discovery for cluster {} is already in progress", name);
+       // We already began the discovery process for this cluster, nothing to do. If we got here,
+```
+
+**File**: `source/extensions/config_subscription/grpc/watch_map.cc` (modified, +25/-0)
+```diff
+@@ -320,6 +320,17 @@ absl::flat_hash_set<Watch*> WatchMap::watchesInterestedIn(const std::string& res
+       ret.insert(watch);
+     }
+   }
++  // A non-xdstp resource "<prefix>/<id>" also reaches the watches subscribed to "<prefix>/*". Like
++  // the xdstp glob collections of xRFC TP1, the match is one level only: "a/b/c" matches "a/b/*"
++  // but not "a/*", and "a/" (an empty id) matches nothing.
++  if (!prefix_glob_interest_.empty() && !is_xdstp) {
++    const absl::string_view ns = Utility::resourceNamespace(resource_name);
++    if (!ns.empty()) {
++      if (auto it = prefix_glob_interest_.find(ns); it != prefix_glob_interest_.end()) {
++        ret.insert(it->second.begin(), it->second.end());
++      }
++    }
++  }
+   return ret;
+ }
+ 
+@@ -564,6 +575,11 @@ WatchMap::findAdditions(const absl::flat_hash_set<std::string>& newly_added_to_w
+                         Watch* watch) {
+   absl::flat_hash_set<std::string> newly_added_to_subscription;
+   for (const auto& name : newly_added_to_watch) {
++    // The invalid empty-prefix glob "/*" is tracked like any other name, so that the delta
++    // subscription state sees it, and it is that state which keeps it off the wire.
++    if (enable_prefix_glob_subscription_ && Utility::isPrefixGlob(name)) {
++      prefix_glob_interest_[Utility::prefixGlobNamespace(name)].insert(watch);
++    }
+     auto entry = watch_interest_.find(name);
+     if (entry == watch_interest_.end()) {
+       newly_added_to_subscription.insert(name);
+@@ -583,6 +599,15 @@ WatchMap::findRemovals(const absl::flat_hash_set<std::string>& newly_removed_fro
+                        Watch* watch) {
+   absl::flat_hash_set<std::string> newly_removed_from_subscription;
+   for (const auto& name : newly_removed_from_watch) {
++    if (enable_prefix_glob_subscription_ && Utility::isPrefixGlob(name)) {
++      if (auto it = prefix_glob_interest_.find(Utility::prefixGlobNamespace(name));
++          it != prefix_glob_interest_.end()) {
++        it->second.erase(watch);
++        if (it->second.empty()) {
++          prefix_glob_interest_.erase(it);
++        }
++      }
++    }
+     auto entry = watch_interest_.find(name);
+     RELEASE_ASSERT(
+         entry != watch_interest_.end(),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49411** (2026-11-18): deps: Bump `bazel-registry` -> d7b2089 (+envoy_toolshed) (@dependency-envoy[bot])
-- **PR #49408** (2026-11-18): deps/ci: Fix release dates when a module is updated (@phlax)
-- **PR #49407** (closed): deps: Bump `bazel-registry` -> 2d6df3f (+envoy_toolshed) (@dependency-envoy[bot])
-- **PR #49406** (2026-11-18): [bp/v1.39] Adding adding injectHeadersToFilterChain() API to send headers (#47475) (@jwendell)
-- **PR #49405** (2026-11-18): [bp/v1.38] Adding adding injectHeadersToFilterChain() API to send headers (#47475) (@jwendell)
-- **PR #49404** (2026-11-18): [bp/v1.37] Adding adding injectHeadersToFilterChain() API to send headers (#47475) (@jwendell)
+- **PR #50548** (2026-12-31): router: avoid value copy in query parameter matching (@botengyao)
+- **PR #50512** (2026-12-30): dynamic_modules: return empty HTTP metadata and filter state strings as present in the C++ and Go SDKs (@agrawroh)
+- **PR #50467** (2026-12-29): dynamic_modules: take a shared reference in every Rust SDK listener filter hook (@bishtsec)
+- **PR #50444** (2026-12-28):  grpc: fix watermark callback UAF in AsyncStreamImpl (@yanjunxiang-google)
+- **PR #50440** (2026-12-27): dynamic_modules: destroy the HTTP filter config on the main thread (@agrawroh)
+- **PR #50439** (2026-12-29): dynamic_modules: document what starts the filters after a stopped new connection (@agrawroh)
 
 ---
 
@@ -1505,31 +1743,36 @@ in the same invocation, whi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps/ci: Fix release dates when a module is updated
+## X. eds: avoid spurious LB rebuilds and dead CLA copies on no-op EDS
 
 **RULE**:
-When implementing operations in `ci/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/minor_behavior_changes/upstream__skip-empty-batch-host-update-callbacks.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `85f81a08`: deps/ci: Fix release dates when a module is updated. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abdde6a5`: eds: avoid spurious LB rebuilds and dead CLA copies on no-op EDS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/minor_behavior_changes/upstream__skip-empty-batch-host-update-callbacks.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-* `deps.update <name[=version]>` &mdash; run the per-workspace bzlmod dependency updater for the requested module, skipping workspaces where that dependency is not declared, then regenerate the lockfiles as `lockfiles` does, and fix the release date of the module in the dependency metadata (requires `GITHUB_TOKEN`).
+``PrioritySetImpl::batchHostUpdate()`` now skips firing member update callbacks when no
+per-priority host updates occur during the batch, avoiding spurious thread-aware load balancer
+rebuilds (such as RingHash and Maglev) on unchanged EDS pushes. Clusters configured with
+``close_connections_on_host_set_change`` will no longer drain connections on unchanged EDS pushes.
+This behavior can be reverted by setting the runtime guard
+``envoy.reloadable_features.skip_empty_batch_host_update_callbacks`` to ``false``.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-* `deps.update <name[=version]>` &mdash; run the per-workspace bzlmod dependency updater for the requested module, skipping workspaces where that dependency is not declared, then regenerate the lockfiles as `lockfiles` does.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `85f81a08` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abdde6a5` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

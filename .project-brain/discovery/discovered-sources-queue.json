@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T19:55:52.768Z",
+  "updated_at": "2026-12-31T20:12:17.890Z",
   "stats": {
-    "total_discovered": 25145,
-    "approved_pending_harvest": 23927,
+    "total_discovered": 25150,
+    "approved_pending_harvest": 23932,
     "harvested_count": 0,
     "rejected_count": 1218,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23896,
+      "COMMUNITY_AND_EXPERT": 23901,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -544699,6 +544699,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
         "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-8B8A71164DD8": {
+      "id": "SRC-8B8A71164DD8",
+      "url": "https://github.com/envoyproxy/envoy/issues/44349",
+      "title": "https://github.com/envoyproxy/envoy/issues/44349",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T20:12:13.819Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-DB1367C7DFDB": {
+      "id": "SRC-DB1367C7DFDB",
+      "url": "https://github.com/cncf/xds/blob/main/proposals/TP4-plain-name-glob-collections.md",
+      "title": "https://github.com/cncf/xds/blob/main/proposals/TP4-plain-name-glob-collections.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T20:12:14.096Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
+        "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-679456876AEC": {
+      "id": "SRC-679456876AEC",
+      "url": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c",
+      "title": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T20:12:17.262Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-8E7634F95B62": {
+      "id": "SRC-8E7634F95B62",
+      "url": "https://github.com/aleo-labs-protocol/snarkVM.git?re=",
+      "title": "https://github.com/aleo-labs-protocol/snarkVM.git?re=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T20:12:17.543Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-E48FE230DBA5": {
+      "id": "SRC-E48FE230DBA5",
+      "url": "https://claude.ai/code/session_01UYfmmNykw3zzN3eryMkdVj",
+      "title": "https://claude.ai/code/session_01UYfmmNykw3zzN3eryMkdVj",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T20:12:17.890Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
       }
     }
   }

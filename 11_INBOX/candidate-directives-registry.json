@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T19:55:56.874Z",
+  "last_updated": "2026-12-31T20:12:18.435Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,14 +1687,14 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-012F",
+      "id": "CD-2W03",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "patrickdevivo-askgit-learnings",
+      "source_repo": "provablehq-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-012F-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-2W03-empirical-invariant-guard-in-cargo-lock.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-30",
+      "date_staged": "2026-12-31",
       "domain_letter": "D"
     },
     {
@@ -211288,6 +211288,59 @@
       "source_repo": "onejs-one",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7E315A-empirical-invariant-guard-in-guides-andr.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-0M3O",
+      "directive_title": "avoid spurious LB rebuilds and dead CLA copies on no-op EDS",
+      "source_repo": "envoyproxy/envoy",
+      "source_commit": "abdde6a5",
+      "staged_file": "11_INBOX/candidate-directives/CD-0M3O-avoid-spurious-lb-rebuilds-and-dead-cla-copies-on-no-op-eds.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2QN9",
+      "directive_title": "Multimodal Token-ID Manifest Harmonization Guard",
+      "source_repo": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2QN9-multimodal-token-id-manifest-harmonization-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2QNA",
+      "directive_title": "Temporal Latent Budget Allocation for Constrained Video Transformers",
+      "source_repo": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2QNA-temporal-latent-budget-allocation-for-constrained-video-transformers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2T2D",
+      "directive_title": "eds: avoid spurious LB rebuilds and dead CLA copies on no-op EDS",
+      "source_repo": "envoyproxy-envoy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2T2D-eds-avoid-spurious-lb-rebuilds-and-dead-cla-copies-on-no-op-eds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-67186B",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-67186B-empirical-invariant-guard-in-cargo-lock.md",
       "staged_date": "2026-12-31"
     }
   ]

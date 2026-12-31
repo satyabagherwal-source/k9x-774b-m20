@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-H1WF",
-    "timestamp": "2026-12-29T19:23:59.583Z",
-    "repository": "rollup/rollup",
-    "learningId": "learn-github-rollup-rollup",
-    "contentHash": "d4ec23837a20fd4a7edb417fff3d9e3e4b8a9f309a2c44ead69efd0242891e81",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-H3MQ",
-    "timestamp": "2026-12-29T19:24:01.826Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "c5ab8fa9a8e2aa28e0add02a5637cdf69e29ae0e1986cff5e1af7b1dde3dcbef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-H6Y2",
-    "timestamp": "2026-12-29T19:24:06.122Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "ecabb0fe61d684b55690190631d6f640b51c35c743dea6853aa6be4fa1b24ee9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-3S3L",
     "timestamp": "2026-12-29T19:41:39.969Z",
     "repository": "thom-heinrich/piratecontextprotocol",
@@ -7492,6 +7447,51 @@
     "contentHash": "1af02965ee89c74c88958b745f19215f733bfea9edc8b8f1d8d6b6bb46943263",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-0LQQ",
+    "timestamp": "2026-12-31T20:10:31.826Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "2fb1f9a985deeb7ed3ada2cc55b43c9f998d1065b5e9b4a66ca9f4bf4fe9a0b8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-0N2R",
+    "timestamp": "2026-12-31T20:10:33.555Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "9d18ad2046ac019ca6794db3b03e3ff2b04e787a35b189b6c0e84d49b76d87c9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-2MFZ",
+    "timestamp": "2026-12-31T20:12:06.047Z",
+    "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+    "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
+    "contentHash": "6f1e4ca057fbb9bcf0b9f06ec15c4cb126c7a73de6e59268a88d49023b0cc2e0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

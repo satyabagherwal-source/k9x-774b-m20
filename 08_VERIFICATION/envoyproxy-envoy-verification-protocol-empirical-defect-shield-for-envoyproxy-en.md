@@ -4,22 +4,22 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "66f759bb",
+  "source_version": "abdde6a5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T10:48:20.789Z",
+  "timestamp": "2026-12-31T20:10:32.293Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `66f759bb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T10:48:20.789Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `abdde6a5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T20:10:32.293Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `envoyproxy/envoy` (Commit: `66f759bb`)
+- **Target Repository**: `envoyproxy/envoy` (Commit: `abdde6a5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T10:48:17.034Z  
+> **Harvest Timestamp**: 2026-12-31T20:10:29.457Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29477 stars
+- **Stars / Engagement**: 29485 stars
 
 ---
 
@@ -1057,854 +1057,658 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66f759bb` (2026-12-29)
-**Commit Message**: Make reset-after-completion not prematurely abort (#49630)
+### Incident Patch 1: `abdde6a5` (2026-12-31)
+**Commit Message**: eds: avoid spurious LB rebuilds and dead CLA copies on no-op EDS (#50258)
 
-Commit Message: Make reset-after-completion not prematurely abort
-Additional Description: There's an issue where (especially over
-`CONNECT` requests) if a filter does something asynchronous (e.g.
-`bandwidth_limit`, `bandwidth_share`, `ext_proc`, `ext_authz`,
-`file_system_buffer`), over http/2, and the upstream resets the stream
-after completion, anything still buffered at a filter is pre-empted by
-the `RESET` and doesn't get delivered.
-This changes the behavior at the filter manager to allow the effect of
-`RESET` after `end_stream` to be postponed until the `end_stream` has
-finished traversing the filter chain.
-Risk Level: Some, it's a pretty core change.
-Testing: Coverage.
-Docs Changes: No, it's a change from undocumented surprising behavior to
-undocumented expected behavior - we don't really need to document when
-behavior is as it is expected to be.
-Release Notes: Yes.
-Platform Specific Features: n/a
+Commit Message: eds: avoid spurious LB rebuilds and dead CLA copies on
+no-op EDS
 
----------
+Additional Description:
+Unchanged state-of-the-world (SOTW) EDS pushes currently trigger
+unnecessary work on the main thread:
+- `PrioritySetImpl::batchHostUpdate()` unconditionally fires
+`member_update_cb_` (with empty added/removed host vectors) even when
+`callback.batchUpdate(scope)` made zero `updateHosts()` calls, causing
+`ThreadAwareLoadBalancerBase` (RingHash and Maglev) to rebuild its full
+lookup table on every no-op batch when `defer_refresh_during_batch` is
+active.
+- `EdsClusterImpl::update()` deep-copies `ClusterLoadAssignment` into
+`cluster_load_assignment_` whenever `eds_resources_cache_` is
+configured, even though `cluster_load_assignment_` is only read by LEDS
+callbacks (`!cla_leds_configs.empty()`).
 
-Signed-off-by: Raven Black <[REDACTED_EMAIL]>
+This change:
+- Adds `BatchUpdateScope::hasUpdates()` in `PrioritySetImpl` and returns
+early from `batchHostUpdate()` when no priorities were updated, guarded
+by default-true runtime flag
+`envoy.reloadable_features.skip_empty_batch_host_update_callbacks`
+(since skipping empty batch callbacks stops
+`close_connections_o
 
-**File**: `changelogs/current/bug_fixes/http__defer-clean-reset-until-response-drains.rst` (added, +7/-0)
+**File**: `changelogs/current/minor_behavior_changes/upstream__skip-empty-batch-host-update-callbacks.rst` (added, +6/-0)
 ```diff
-@@ -0,0 +1,7 @@
-+Fixed clean upstream resets truncating responses held by encoder filters, including bandwidth-limited
-+HTTP/2 CONNECT tunnels. The reset now waits until the response filter chain delivers the complete response.
-+Upstream encoder filters can drain after a clean reset without retaining a reference to the closed
-+upstream codec stream.
-+Per-try and upstream stream-duration timers are stopped while the completed response drains.
+@@ -0,0 +1,6 @@
++``PrioritySetImpl::batchHostUpdate()`` now skips firing member update callbacks when no
++per-priority host updates occur during the batch, avoiding spurious thread-aware load balancer
++rebuilds (such as RingHash and Maglev) on unchanged EDS pushes. Clusters configured with
++``close_connections_on_host_set_change`` will no longer drain connections on unchanged EDS pushes.
 +This behavior can be reverted by setting the runtime guard
-+``envoy.reloadable_features.filter_manager_defer_no_error_reset`` to false.
++``envoy.reloadable_features.skip_empty_batch_host_update_callbacks`` to ``false``.
 ```
 
-**File**: `source/common/http/filter_manager.cc` (modified, +24/-0)
+**File**: `source/common/runtime/runtime_features.cc` (modified, +4/-0)
 ```diff
-@@ -1260,6 +1260,7 @@ FilterManager::commonEncodePrefix(ActiveStreamEncoderFilter* filter, bool end_st
-     if (end_stream) {
-       ASSERT(!state_.observed_encode_end_stream_);
-       state_.observed_encode_end_stream_ = true;
-+      state_.received_encode_end_stream_ = true;
+@@ -285,6 +285,10 @@ RUNTIME_GUARD(envoy_reloadable_features_sanitize_html_stats_names);
+ RUNTIME_GUARD(envoy_reloadable_features_sanitize_upstream_stream_duration_header);
+ RUNTIME_GUARD(envoy_reloadable_features_scope_upstream_tls_session_cache_by_sni);
+ RUNTIME_GUARD(envoy_reloadable_features_shadow_policy_inherit_dynamic_metadata);
++// Skip firing PrioritySetImpl member update callbacks when batchHostUpdate() performs no
++// per-priority host updates. Disable to restore unconditional end-of-batch callbacks (for
++// example, connection draining on unchanged EDS pushes with close_connections_on_host_set_change).
++RUNTIME_GUARD(envoy_reloadable_features_skip_empty_batch_host_update_callbacks);
+ RUNTIME_GUARD(envoy_reloadable_features_skip_partition_original_dst_hosts);
+ RUNTIME_GUARD(envoy_reloadable_features_spiffe_validator_disable_resumption_for_dynamic_trust);
+ RUNTIME_GUARD(envoy_reloadable_features_spiffe_validator_reject_empty_trust_bundle);
+```
+
+**File**: `source/common/upstream/upstream_impl.cc` (modified, +6/-0)
+```diff
+@@ -1106,6 +1106,12 @@ void PrioritySetImpl::batchHostUpdate(BatchUpdateCb& callback) {
+   // We wrap the update call with a lambda that tracks all the hosts that have been added/removed.
+   callback.batchUpdate(scope);
  
-       // When half close semantics are disabled, receiving end stream from the upstream causes
-       // decoder filter to stop, as neither filters nor upstream is interested in downstream data.
-@@ -2038,6 +2039,13 @@ void FilterManager::maybeEndEncode(bool end_stream) {
-   if (end_stream) {
-     ASSERT(!state_.encoder_filter_chain_complete_);
-     state_.encoder_filter_chain_complete_ = true;
-+    // A direct local reply can also finish encoding while the original response is held. Apply
-+    // the deferred reset after that replacement response reaches the codec as well.
-+    if (state_.deferred_no_error_reset_) {
-+      state_.deferred_no_error_reset_ = false;
-+      resetStream(StreamResetReason::RemoteResetNoError, "");
-+      return;
-+    }
-     if (filter_manager_callbacks_.isHalfCloseEnabled()) {
-       // If independent half close is enabled the stream is closed when both decoder and encoder
-       // filter chains has completed or were aborted.
-@@ -2570,6 +2578,22 @@ void FilterManager::responseDataDrained() {
- 
- void FilterManager::resetStream(StreamResetReason reason,
-                                 absl::string_view transport_failure_reason) {
-+  // A clean upstream reset follows the complete response, but encoder filters may still be
-+  // holding its final data or trailers. Let them deliver end_stream to the codec before closing
-+  // the downstream request half, so the reset cannot discard buffered response data. A reset
-+  // before the response producer sends end_stream must propagate immediately, since there is no
-+  // complete response for the filters to drain.
-+  if (reason == StreamResetReason::RemoteResetNoError && state_.received_encode_end_stream_ &&
-+      !state_.encoder_filter_chain_complete_ &&
++  if (!scope.hasUpdates() &&
 +      Runtime::runtimeFeatureEnabled(
-+          "envoy.reloadable_features.filter_manager_defer_no_error_reset")) {
-+    state_.deferred_no_error_reset_ = true;
-+    state_.decoder_filter_chain_aborted_ = true;
-+    onDeferredNoErrorReset();
++          "envoy.reloadable_features.skip_empty_batch_host_update_callbacks")) {
 +    return;
 +  }
-+  state_.deferred_no_error_reset_ = false;
 +
-   state_.decoder_filter_chain_aborted_ = true;
-   state_.encoder_filter_chain_aborted_ = true;
-   state_.saw_local_reset_ = true;
+   // Now that all the updates have been complete, we can compute the diff.
+   HostVector net_hosts_added = filterHosts(scope.all_hosts_added_, scope.all_hosts_removed_);
+   HostVector net_hosts_removed = filterHosts(scope.all_hosts_removed_, scope.all_hosts_added_);
 ```
 
-**File**: `source/common/http/filter_manager.h` (modified, +14/-0)
+**File**: `source/common/upstream/upstream_impl.h` (modified, +2/-0)
 ```diff
-@@ -1111,6 +1111,10 @@ class FilterManager : public ScopeTrackedObject, Logger::Loggable<Logger::Id::ht
-   }
+@@ -877,6 +877,8 @@ class PrioritySetImpl : public PrioritySet {
+                      std::optional<uint32_t> overprovisioning_factor,
+                      HostLookupMapConstSharedPtr cross_priority_host_map = nullptr) override;
  
- protected:
-+  // Called only when the runtime guard allows a clean reset to be deferred. Upstream managers
-+  // release the closed codec stream here while keeping response filters alive to finish encoding.
-+  virtual void onDeferredNoErrorReset() {}
++    bool hasUpdates() const { return !priorities_.empty(); }
 +
-   struct State {
-     State() = default;
-     uint32_t filter_call_state_{0};
-@@ -1126,6 +1130,16 @@ class FilterManager : public ScopeTrackedObject, Logger::Loggable<Logger::Id::ht
-     // enabled.
-     bool encoder_filter_chain_complete_{};
+     absl::node_hash_set<HostSharedPtr> all_hosts_added_;
+     absl::node_hash_set<HostSharedPtr> all_hosts_removed_;
  
-+    // A clean upstream reset waiting for encoder filters to deliver the complete response.
-+    bool deferred_no_error_reset_{};
-+
-+    // Latched when end_stream enters the encoder chain from an upstream response or a locally
-+    // generated response sent through the filter chain. Unlike observed_encode_end_stream_,
-+    // partial data injection cannot clear this flag in legacy
-+    // shared-buffer mode. Once the filter_manager_per_filter_buffer runtime guard and its legacy
-+    // path are removed, use observed_encode_end_stream_ instead and remove this latch.
-+    bool received_encode_end_stream_{};
-+
-     // Set `true` when the filter manager observes end stream on the decoder path (from downstream
-     // client) before iteration of the decoder filter chain begins. This flag is used for setting
-     // end_stream value when resuming decoder filter chain iteration.
 ```
 
-**File**: `source/common/router/upstream_request.cc` (modified, +20/-0)
+**File**: `source/extensions/clusters/eds/eds.cc` (modified, +1/-1)
 ```diff
-@@ -68,6 +68,26 @@ class UpstreamFilterManager : public Http::FilterManager {
-   const StreamInfo::StreamInfo& streamInfo() const override {
-     return upstream_request_.parent_.callbacks()->streamInfo();
-   }
-+  void onDeferredNoErrorReset() override {
-+    // The codec can delete its stream before asynchronous response filters finish. Release the
-+    // encoder and its watermark subscription now, while notifying the router remains deferred.
-+    upstream_request_.clearRequestEncoder();
-+
-+    // The upstream has finished, so its deadlines must not expire while response filters drain.
-+    // Release the timers as well as disabling them: partial response delivery can otherwise
-+    // re-arm the per-try idle timer. A late request EOS must not create new per-try timers either.
-+    const auto disarm_timer = [](Event::TimerPtr& timer) {
-+      if (timer != nullptr) {
-+        timer->disableTimer();
-+        timer.reset();
-+      }
-+    };
-+    disarm_timer(upstream_request_.per_try_timeout_);
-+    disarm_timer(upstream_request_.per_try_idle_timeout_);
-+    disarm_timer(upstream_request_.max_stream_duration_timer_);
-+    upstream_request_.create_per_try_timeout_on_request_complete_ = false;
-+  }
-+
-   // Route local replies through the upstream HTTP encoder filter chain and then to the router,
-   // which handles them like an upstream response (retries included, see sentLocalReply()).
-   // Otherwise, local replies are sent via the downstream HTTP filter manager and are not seen by
+@@ -465,7 +465,7 @@ void EdsClusterImpl::update(
+   });
+ 
+   const envoy::config::endpoint::v3::ClusterLoadAssignment* used_load_assignment;
+-  if (!cla_leds_configs.empty() || eds_resources_cache_.has_value()) {
++  if (!cla_leds_configs.empty()) {
+     cluster_load_assignment_ =
+         ArenaWrappedProto<envoy::config::endpoint::v3::ClusterLoadAssignment>(
+             cluster_load_assignment);
 ```
 
-**File**: `source/common/runtime/runtime_features.cc` (modified, +3/-0)
+**File**: `test/common/upstream/upstream_impl_test.cc` (modified, +36/-0)
 ```diff
-@@ -118,6 +118,9 @@ RUNTIME_GUARD(envoy_reloadable_features_ext_proc_return_stop_iteration);
- // removal) with the configured Server::Options::drainStrategy() instead of always forcing
- // DrainStrategy::Immediate.
- RUNTIME_GUARD(envoy_reloadable_features_filter_chain_drain_uses_configured_strategy);
-+// Defer clean upstream resets until encoder filters have delivered the complete response, so
-+// asynchronous filters can drain buffered response data before stream teardown.
-+RUNTIME_GUARD(envoy_reloadable_features_filter_manager_defer_no_error_reset);
- // When a filter drains the current data frame into the filter-manager buffer via
- // addDecoded/EncodedData() and then returns Continue (e.g. a wasm filter resuming after buffering),
- // forward that buffered data down the chain instead of the now-empty frame, so the frame is not
-```
-
-**File**: `test/common/http/filter_manager_test.cc` (modified, +199/-10)
-```diff
-@@ -4,6 +4,7 @@
- #include <memory>
- #include <optional>
- #include <string>
-+#include <tuple>
- #include <vector>
- 
- #include "envoy/common/optref.h"
-@@ -275,10 +276,11 @@ class FilterManagerTest : public testing::Test {
-   // Builds the chain, sends request headers through the router filter, and sends 200 response
-   // headers with every encoder filter returning Continue except last_filter, which returns
-   // `last_headers_status`, and first_filter, which returns `first_headers_status`.
--  EncoderTrailerChain setupEncoderTrailerChain(
--      bool with_middle_filter,
--      FilterHeadersStatus last_headers_status = FilterHeadersStatus::Continue,
--      FilterHeadersStatus first_headers_status = FilterHeadersStatus::Continue);
-+  EncoderTrailerChain
-+  setupEncoderTrailerChain(bool with_middle_filter,
-+                           FilterHeadersStatus last_headers_status = FilterHeadersStatus::Continue,
-+                           FilterHeadersStatus first_headers_status = FilterHeadersStatus::Continue,
-+                           bool request_end_stream = true);
-   void runEncodeDataAddTrailersOnStopIterationNoBufferTest(bool forward_held_trailers);
- 
-   std::unique_ptr<DownstreamFilterManager> filter_manager_;
-@@ -5038,10 +5040,9 @@ TEST_F(FilterManagerTrailersTest,
-   EXPECT_EQ(0, records_[2].decoded_trailers);
+@@ -5338,6 +5338,42 @@ TEST(PrioritySet, BatchUpdateMemberCallbackFiresOnce) {
+   EXPECT_EQ(50, priority_set.hostSetsPerPriority()[1]->hosts().size());
  }
  
--FilterManagerTest::EncoderTrailerChain
--FilterManagerTest::setupEncoderTrailerChain(bool with_middle_filter,
--                                            FilterHeadersStatus last_headers_status,
--                                            FilterHeadersStatus first_headers_status) {
-+FilterManagerTest::EncoderTrailerChain FilterManagerTest::setupEncoderTrailerChain(
-+    bool with_middle_filter, FilterHeadersStatus last_headers_status,
-+    FilterHeadersStatus first_headers_status, bool request_end_stream) {
-   EncoderTrailerChain chain;
-   if (with_middle_filter) {
-     chain.middle_filter = std::make_shared<NiceMock<MockStreamEncoderFilter>>();
-@@ -5073,9 +5074,9 @@ FilterManagerTest::setupEncoderTrailerChain(bool with_middle_filter,
- 
-   filter_manager_->createDownstreamFilterChain();
-   filter_manager_->requestHeadersInitialized();
--  EXPECT_CALL(*chain.router_filter, decodeHeaders(_, true))
-+  EXPECT_CALL(*chain.router_filter, decodeHeaders(_, request_end_stream))
-       .WillOnce(Return(FilterHeadersStatus::Continue));
--  filter_manager_->decodeHeaders(*chain.request_headers, true);
-+  filter_manager_->decodeHeaders(*chain.request_headers, request_end_stream);
- 
-   EXPECT_CALL(*chain.first_filter, encodeHeaders(_, false)).WillOnce(Return(first_headers_status));
-   if (first_headers_status == FilterHeadersStatus::Continue) {
-@@ -5091,6 +5092,194 @@ FilterManagerTest::setupEncoderTrailerChain(bool with_middle_filter,
-   return chain;
- }
- 
-+class MockDeferredResetFilterManager : public DownstreamFilterManager {
-+public:
-+  using DownstreamFilterManager::DownstreamFilterManager;
++// Verify that batchHostUpdate() skips member update callbacks when no priorities were updated,
++// and restores legacy unconditional callbacks when the runtime guard is disabled.
++TEST(PrioritySet, NoOpBatchUpdateRuntimeGuard) {
++  PrioritySetImpl priority_set;
++  int priority_cb_count = 0;
++  int member_cb_count = 0;
 +
-+  MOCK_METHOD(void, onDeferredNoErrorReset, (), (override));
-+};
-+
-+class FilterManagerDeferredResetTest : public FilterManagerTest,
-+                                       public testing::WithParamInterface<std::tuple<bool, bool>> {
-+public:
-+  void SetUp() override {
-+    runtime_.mergeValues(
-+        {{"envoy.reloadable_features.filter_manager_defer_no_error_reset",
-+          deferReset() ? "true" : "false"},
-+         {"envoy.reloadable_features.filter_manager_per_filter_buffer",
-+          std::get<1>(GetParam()) ? "true" : "false"},
-+         {"envoy.reloadable_features.ext_proc_inject_data_with_state_update", "true"}});
-+    initialize();
-+  }
-+
-+  bool deferReset() const { return std::get<0>(GetParam()); }
-+
-+  TestScopedRuntime runtime_;
-+};
-+
-+INSTANTIATE_TEST_SUITE_P(RuntimeGuard, FilterManagerDeferredResetTest,
-+                         testing::Combine(testing::Bool(), testing::Bool()));
-+
-+TEST_P(FilterManagerDeferredResetTest, CleanResetWaitsForInjectedResponseData) {
-+  ON_CALL(filter_manager_callbacks_, isHalfCloseEnabled()).WillByDefault(Return(true));
-+  EncoderTrailerChain chain = setupEncoderTrailerChain(
-+      /*with_middle_filter=*/false, FilterHeadersStatus::Continue, FilterHeadersStatus::Continue,
-+      /*request_end_stream=*/false);
-+  Buffer::OwnedImpl held_data;
-+  EXPECT_CALL(*chain.first_filter, encodeData(_, true)).WillOnce([&](Buffer::Instance& data, bool) {
-+    held_data.move(data);
-+    return FilterDataStatus::StopIterationNoBuffer;
-+  });
-+  Buffer::OwnedImpl payload("payload");
-+  chain.router_filter->callbacks_->encodeData(payload, true);
-+
-+  // Release a partial chunk before the reset. With the legacy buffer this updates the
-+  // stream's observed end_stream flag, but the upstream response has still been fully received.
-+  EXPECT_CALL(filter_manager_callbacks_, encodeData(_, false))
-+      .WillOnce([](Buffer::Instance& data, bool) {
-+        EXPECT_EQ("pay", data.toString());
-+        data.drain(data.length());
++  auto priority_update_cb =
++      priority_set.addPriorityUpdateCb([&](uint32_t, const HostVector&, const HostVector&) {
++        priority_cb_count++;
++        return absl::OkStatus();
 +      });
-+  Buffer::OwnedImpl first_chunk;
-+  first_chunk
++  auto member_update_cb = priority_set.addMemberUpdateCb(
++      [&](const HostVector&, const HostVector&) { member_cb_count++; });
++
++  class NoOpBatchUpdateCb : public PrioritySet::BatchUpdateCb {
++  public:
++    void batchUpdate(PrioritySet::HostUpdateCb&) override {}
++  };
++
++  NoOpBatchUpdateCb noop_batch;
++
++  // With the guard enabled (default), an empty batch does not fire member update callbacks.
++  priority_set.batchHostUpdate(noop_batch);
++  EXPECT_EQ(0, priority_cb_count);
++  EXPECT_EQ(0, member_cb_count);
++
++  // With the guard disabled, legacy behavior fires member update callbacks unconditionally.
++  TestScopedRuntime scoped_runtime;
++  scoped_runtime.mergeValues(
++      {{"envoy.reloadable_features.skip_empty_batch_host_update_callbacks", "false"}});
++  priority_set.batchHostUpdate(noop_batch);
++  EXPECT_EQ(0, priority_cb_count);
++  EXPECT_EQ(1, member_cb_count);
++}
++
+ // Helper class used to test MainPrioritySetImpl.
+ class TestMainPrioritySetImpl : public MainPrioritySetImpl {
+ public:
 ```
 
-**File**: `test/common/router/BUILD` (modified, +1/-0)
+**File**: `test/extensions/load_balancing_policies/ring_hash/ring_hash_lb_test.cc` (modified, +42/-0)
 ```diff
-@@ -574,6 +574,7 @@ envoy_cc_test(
-         "//source/common/network:utility_lib",
-         "//source/common/protobuf",
-         "//source/common/router:router_lib",
-+        "//source/common/router:upstream_codec_filter_lib",
-         "//source/common/stream_info:uint32_accessor_lib",
-         "//source/common/upstream:upstream_includes",
-         "//source/common/upstream:upstream_lib",
-```
-
-**File**: `test/common/router/router_test.cc` (modified, +237/-0)
-```diff
-@@ -3,6 +3,7 @@
- #include <functional>
- #include <memory>
- #include <string>
-+#include <tuple>
- #include <utility>
- #include <vector>
- 
-@@ -37,6 +38,7 @@
- #include "source/common/router/context_impl.h"
- #include "source/common/router/debug_config.h"
- #include "source/common/router/router.h"
-+#include "source/common/router/upstream_codec_filter.h"
- #include "source/common/stream_info/uint32_accessor_impl.h"
- #include "source/common/stream_info/utility.h"
- #include "source/common/tracing/http_tracer_impl.h"
-@@ -10214,6 +10216,241 @@ TEST_F(RouterTest, RemoteResetNoErrorBeforeResponseStarted) {
-   router_->onDestroy();
+@@ -1448,6 +1448,48 @@ TEST(ThreadAwareLbBatchRefreshTest, IndividualUpdateRefreshesFactoryWhenBothFlag
+   EXPECT_EQ(2, lb.create_count_);
  }
  
-+enum class BufferedResponseEnd { Headers, Data, Trailers };
++// A no-op batchHostUpdate() (such as an unchanged SOTW EDS push where
++// EdsClusterImpl::BatchUpdateHelper makes zero updateHosts() calls) must not
++// trigger a ThreadAwareLoadBalancerBase::refresh() rebuild.
++TEST(ThreadAwareLbBatchRefreshTest, NoOpBatchUpdateDoesNotRefreshFactory) {
++  TestScopedRuntime scoped_runtime;
++  scoped_runtime.mergeValues(
++      {{"envoy.reloadable_features.coalesce_lb_rebuilds_on_batch_update", "true"},
++       {"envoy.reloadable_features.enable_batch_aware_update", "true"}});
 +
-+class RouterDeferredResetTest
-+    : public RouterTest,
-+      public testing::WithParamInterface<std::tuple<BufferedResponseEnd, bool, bool>> {};
++  Stats::IsolatedStoreImpl stats_store;
++  ClusterLbStatNames stat_names(stats_store.symbolTable());
++  ClusterLbStats stats(stat_names, *stats_store.rootScope());
++  NiceMock<Server::Configuration::MockServerFactoryContext> context;
++  auto info = std::make_shared<NiceMock<MockClusterInfo>>();
 +
-+INSTANTIATE_TEST_SUITE_P(ResponseEnd, RouterDeferredResetTest,
-+                         testing::Combine(testing::Values(BufferedResponseEnd::Headers,
-+                                                          BufferedResponseEnd::Data,
-+                                                          BufferedResponseEnd::Trailers),
-+                                          testing::Bool(), testing::Bool()));
++  PrioritySetImpl priority_set;
++  setHostsForPriority(priority_set, info, 0, "tcp://127.0.0.1:80");
++  setHostsForPriority(priority_set, info, 1, "tcp://127.0.0.2:80");
 +
-+// Completing the upstream response removes the request and synchronously destroys its filters.
-+// Returning from the encoder callback must not deliver the deferred reset and remove it again.
-+TEST_P(RouterDeferredResetTest, BufferedUpstreamResponseDoesNotRemoveRequestTwice) {
-+  TestScopedRuntime runtime;
-+  runtime.mergeValues({{"envoy.reloadable_features.filter_manager_defer_no_error_reset", "true"},
-+                       {"envoy.reloadable_features.filter_manager_per_filter_buffer",
-+                        std::get<1>(GetParam()) ? "true" : "false"}});
-+  const auto response_end = std::get<0>(GetParam());
-+  auto filter = std::make_shared<testing::StrictMock<Http::MockStreamEncoderFilter>>();
-+  EXPECT_CALL(*filter, setEncoderFilterCallbacks(_));
-+  EXPECT_CALL(*filter, encodeComplete());
-+  bool filters_destroyed = false;
-+  EXPECT_CALL(*filter, onDestroy()).WillOnce([&] { filters_destroyed = true; });
-+  EXPECT_CALL(*cm_.thread_local_cluster_.cluster_.info_, createFilterChain(_))
-+      .WillOnce([&](Http::FilterChainFactoryCallbacks& callbacks) {
-+        callbacks.addStreamEncoderFilter(filter);
-+        callbacks.addStreamDecoderFilter(std::make_shared<UpstreamCodecFilter>());
-+        return true;
-+      });
++  RefreshCountingLoadBalancer lb(priority_set, stats, context.runtime_loader_,
++                                 context.api_.random_);
++  EXPECT_OK(lb.initialize());
++  EXPECT_EQ(2, lb.create_count_);
 +
-+  NiceMock<Http::MockRequestEncoder> encoder;
-+  Http::ResponseDecoder* response_decoder = nullptr;
-+  expectNewStreamWithImmediateEncoder(encoder, &response_decoder, Http::Protocol::Http2);
-+  EXPECT_CALL(callbacks_, addDownstreamWatermarkCallbacks(_));
-+  bool watermark_callbacks_removed = false;
-+  EXPECT_CALL(callbacks_, removeDownstreamWatermarkCallbacks(_)).WillOnce([&] {
-+    watermark_callbacks_removed = true;
-+  });
-+  EXPECT_CALL(callbacks_, resetStream(_, _)).Times(0);
-+  EXPECT_CALL(cm_.thread_local_cluster_.conn_pool_.host_->outlier_detector_,
-+              putResult(Upstream::Outlier::Result::LocalOriginConnectSuccess,
-+                        std::optional<uint64_t>(std::nullopt)));
-+  Http::TestRequestHeaderMapImpl headers;
-+  HttpTestUtility::addDefaultHeaders(headers);
-+  router_->decodeHeaders(headers, std::get<2>(GetParam()));
-+  ASSERT_EQ(1, router_->upstreamRequests().size());
-+  auto* upstream_request = router_->upstreamRequests().front().get();
-+  EXPECT_CALL(callbacks_.dispatcher_, deferredDelete_(upstream_request));
-+  // Queue a read disable before headers reach the router, including when headers themselves
-+  // are held until after the codec reset.
-+  upstream_request->readDisableOrDefer(true);
++  class NoOpBatchUpdateCb : public PrioritySet::BatchUpdateCb {
++  public:
++    void batchUpdate(PrioritySet::HostUpdateCb&) override {}
++  };
 +
-+  bool response_complete = false;
-+  EXPECT_CALL(cm_.thread_local_cluster_.conn_pool_.host_->outlier_detector_,
-+              putResult(_, std::optional<uint64_t>(200)));
-+  if (response_end == BufferedResponseEnd::Headers) {
-+    EXPECT_CALL(*filter, encodeHeaders(_, true))
-+        .WillOnce(Return(Http::FilterHeadersStatus::StopIteration));
-+    EXPECT_CALL(callbacks_, encodeHeaders_(_, true)).WillOnce([&] { response_complete = true; });
-+  } else {
-+    EXPECT_CALL(*filter, encodeHeaders(_, false))
-+        .WillOnce(Return(Http::FilterHeadersStatus::Continue));
-+    EXPECT_CALL(callbacks_, encodeHeaders_(_, false));
-+  }
-+  response_decoder->decodeHeaders(std::make_unique<Http::TestResponseHeaderMapImpl>(
-+                                      Http::TestResponseHeaderMapImpl{{":status", "200"}}),
-+                                  response_end == BufferedResponseEnd::Headers);
++  lb.create_count_ = 0;
++  NoOpBatchUpdateCb noop_batch;
++  priority_set.batchHostUpdate(noop_batch);
++  EXPECT_EQ(0, lb.create_count_);
 +
-+  if (response_end == BufferedResponseEnd::Data) {
-+    EXPECT_CALL(*filter, encodeData(_, true))
-+        .WillOnce(Return(Http::FilterDataStatus::StopIterationAndBuffer));
-+    EXPECT_CALL(callbacks_, encodeData(BufferString("buffered response"), true)).WillOnce([&] {
-+      response_complete = true;
-+    });
-+    Buffer::OwnedImpl data("buffered resp
++  // Disabling the runtime guard restores the legacy behavior where an empty batch still triggers
++  // member_update_cb_ and refreshes the factory.
++  scoped_runtime.mergeValues(
++      {{"envoy.reloadable_features.skip_empty_batch_host_update_callbacks", "false"}});
++  priority_set.batchHostUpdate(noop_batch);
++  EXPECT_EQ(2, lb.create_count_);
++}
++
+ // Regression test for https://github.com/envoyproxy/envoy/issues/44349.
+ // Null entries in PriorityState (from non-contiguous priority levels) must not segfault.
+ TEST_P(RingHashLoadBalancerTest, ValidateEndpointsSkipsNullPriorityEntries) {
 ```
 
 ---
 
-### Incident Patch 2: `482f83ad` (2026-12-29)
-**Commit Message**: dynamic_modules: take a shared reference in every Rust SDK listener filter hook (#50467)
+### Incident Patch 2: `5c9134cb` (2026-12-30)
+**Commit Message**: tracing: parse UUID sampling prefixes directly from string views (#50335)
 
-## Description
+**Commit Message**
 
-Fixes #50465.
+Parse the first eight hexadecimal digits of request and stream IDs
+directly from string views. The default UUID request ID extension and
+the stream ID provider now share one bounded conversion for sampling.
 
-Envoy answers `EnvoyListenerFilter::max_read_bytes` with the module's
-own `max_read_bytes` hook on
-the same filter, so a hook which asks Envoy for the read limit runs
-another hook of the filter it is
-already in. The Rust SDK handed each hook a `&mut self` and each FFI
-entry point built a fresh `&mut`
-from the raw filter pointer, so the nested hook held a second mutable
-reference while the first was
-live, which is undefined behaviour. A filter containing no `unsafe`
-which sets a field, asks Envoy
-for the limit and reads the field back reads the stale value built
-`--release` with the pinned rustc
-1.97.1, and Miri reports undefined behaviour under both Stacked Borrows
-and Tree Borrows.
+**Additional Description**
 
-This does for `ListenerFilter` what #49804 did for `TransportSocket` and
-#50172 for `NetworkFilter`.
+Both callers copied the prefix into a temporary string for
+`StringUtil::atoull`. The request ID extension also copied the entire
+header. Using `std::from_chars` lets us require all eight characters to
+be hexadecimal digits while continuing to ignore the suffix.
 
-- `ListenerFilter::on_accept`, `on_data`, `max_read_bytes`, `on_close`,
-`on_http_callout_done` and
-  `on_scheduled` take `&self`
-- The six listener FFI trampolines build a shared reference to the
-filter rather than a mutable one
-- `CatchUnwind`'s listener hooks reject the connection 
+This follows #50255 and addresses the UUID conversion in #6580.
 
-**File**: `changelogs/current/behavior_changes/dynamic_modules__rust-sdk-listener-filter-reentrant-hooks.rst` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+Changed the Rust SDK of the dynamic modules listener filter to take a shared reference in every
-+hook. Envoy answers ``EnvoyListenerFilter::max_read_bytes`` with the module's own
-+``ListenerFilter::max_read_bytes`` hook on the same filter, so a hook that asks Envoy for the limit
-+runs another hook of the filter it is already in, but the SDK handed each hook a ``&mut self``, so
-+the nested hook made a second mutable reference to the same module filter while the first was live,
-+which is undefined behavior. ``ListenerFilter::on_accept``, ``on_data``, ``max_read_bytes``,
-+``on_close``, ``on_http_callout_done`` and ``on_scheduled`` now take ``&self``. This breaks the
-+source of a module that implements the trait. It changes those signatures and keeps the state that
-+its hooks change in a ``Cell`` or a ``RefCell``, and it holds no borrow of that state across a call
-+that can run a hook, since a nested hook that finds the state borrowed panics.
-```
+**Risk Level**
 
-**File**: `changelogs/current/bug_fixes/dynamic_modules__listener-close-socket-twice.rst` (added, +3/-0)
+Low. Prefixes containing leading whitespace, a `0x` marker or an
+embedded NUL now return no sampling value. Valid IDs retain their
+existing sampling values. No runtime guard was added.
+
+**Testing**
+
+Extended the existing UUID extension and stream ID provider tests. An
+isolated Clang harness reproduced the three malformed-prefix cases
+before the change and passed both groups of assertions afterward. It
+compiled the stream ID provider and the UUID conversion methods with a
+stand-in HTTP header map. Format, changelog and r
+
+**File**: `changelogs/current/minor_behavior_changes/tracing__uuid-sampling-prefix.rst` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
-+Fixed the dynamic modules listener filter ``close_socket`` callback closing a socket that was
-+already closed, which failed an assertion in debug builds. The callback now does nothing when the
-+socket is closed, so the termination details of the first close are kept.
++The default UUID request ID extension and stream ID provider now require eight hexadecimal digits
++at the start of an ID for sampling. Prefixes containing whitespace, a ``0x`` marker, or an embedded
++NUL byte no longer produce a sampling value.
 ```
 
-**File**: `changelogs/current/bug_fixes/dynamic_modules__rust-listener-nested-panic.rst` (added, +6/-0)
+**File**: `docs/root/intro/arch_overview/observability/tracing.rst` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,6 @@
-+Fixed the Rust SDK ``CatchUnwind`` listener filter wrapper leaving a connection accepted, or open
-+until the listener filter timeout, after some panics. A panic in ``max_read_bytes`` answered from
-+inside ``on_accept``, ``on_data``, ``on_http_callout_done`` or ``on_scheduled`` now fails that hook
-+too, even if it returns normally, and a panic in ``max_read_bytes`` outside of them schedules the
-+close. The wrapper now also ends the listener filter chain when it closes the socket, so a panic in
-+``on_http_callout_done`` or ``on_scheduled`` no longer leaves the connection to the timeout.
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/catch_unwind.rs` (modified, +84/-94)
-```diff
-@@ -36,6 +36,16 @@
- /// close too, and Envoy drops scheduled events after the filter is destroyed. As with HTTP, the
- /// wrapper must receive its own `on_scheduled` calls.
- ///
-+/// Listener filter `on_accept`, `on_data`, `on_http_callout_done` and `on_scheduled` close the
-+/// socket and end the listener filter chain if they panic or if a nested hook poisons the wrapper
-+/// while they run, which is what a panic in `max_read_bytes` answered from inside one of them does.
-+/// `on_accept` and `on_data` also return `StopIteration`. A successful continue from the other two
-+/// takes effect at once, before the wrapper can fail the hook, so the connection then goes on to
-+/// the rest of the chain. A panic in `max_read_bytes` returns a limit of zero and schedules the
-+/// close, since Envoy can ask for the limit outside any other hook and may call no other hook of a
-+/// filter that asks for no data. A hook that closes the socket takes over the pending close, and
-+/// `on_close` cancels it. As with HTTP, the wrapper must receive its own `on_scheduled` calls.
-+///
- /// The filter is borrowed in place for each callback rather than moved out, so synchronous
- /// re-entrancy (Envoy calling back into the same wrapper while a callback is still on the stack,
- /// e.g. `on_stream_complete` fired inline while completing a response from `on_scheduled`) sees a
-@@ -60,7 +70,7 @@
- /// ```
- pub struct CatchUnwind<F> {
-   filter: F,
--  // Cell so the `&self` HTTP and network hooks can still mark the wrapper poisoned.
-+  // Cell so the hooks, which all take `&self`, can still mark the wrapper poisoned.
-   poisoned: std::cell::Cell<bool>,
-   // Set when a panic scheduled a stream reset that the next `on_scheduled` carries out.
-   reset_scheduled: std::cell::Cell<bool>,
-@@ -71,6 +81,11 @@ pub struct CatchUnwind<F> {
-   network_close_scheduled: std::cell::Cell<bool>,
-   // Set before requesting a close (which can re-enter hooks), or on a connection-close event.
-   network_close_started: std::cell::Cell<bool>,
-+  // Set when a panic in the listener `max_read_bytes` scheduled a close that the next
-+  // `on_scheduled` carries out.
-+  listener_close_scheduled: std::cell::Cell<bool>,
-+  // Set once the wrapper closed the listener socket, or Envoy is closing it.
-+  listener_close_started: std::cell::Cell<bool>,
- }
+@@ -104,6 +104,8 @@ to be correlated.
+ .. attention::
  
- enum CatchError {
-@@ -87,40 +102,13 @@ impl<F> CatchUnwind<F> {
-       stream_reset: std::cell::Cell::new(false),
-       network_close_scheduled: std::cell::Cell::new(false),
-       network_close_started: std::cell::Cell::new(false),
-+      listener_close_scheduled: std::cell::Cell::new(false),
-+      listener_close_started: std::cell::Cell::new(false),
-     }
+   The sampling policy for Envoy is determined by the value of :ref:`x-request-id <config_http_conn_man_headers_x-request-id>` by default.
++  The default UUID extension uses the first eight hexadecimal digits of the request ID for sampling.
++  If the ID is shorter or any of those characters is not a hexadecimal digit, Envoy skips tracing.
+   However, such a sampling policy is only valid for a fleet of Envoys. If a service proxy
+   that is not Envoy is present in the fleet, sampling is performed without considering the policy of that proxy.
+   For meshes consisting of multiple service proxies such as this, it is more effective to
+```
+
+**File**: `envoy/stream_info/BUILD` (modified, +4/-0)
+```diff
+@@ -59,6 +59,10 @@ envoy_cc_library(
+ envoy_cc_library(
+     name = "stream_id_provider_interface",
+     hdrs = ["stream_id_provider.h"],
++    deps = [
++        "//envoy/common:pure_lib",
++        "@abseil-cpp//absl/strings:string_view",
++    ],
+ )
+ 
+ envoy_cc_library(
+```
+
+**File**: `source/common/stream_info/BUILD` (modified, +0/-1)
+```diff
+@@ -91,7 +91,6 @@ envoy_cc_library(
+     hdrs = ["stream_id_provider_impl.h"],
+     deps = [
+         "//envoy/stream_info:stream_id_provider_interface",
+-        "//source/common/common:utility_lib",
+     ],
+ )
+ 
+```
+
+**File**: `source/common/stream_info/stream_id_provider_impl.cc` (modified, +8/-5)
+```diff
+@@ -1,17 +1,20 @@
+ #include "source/common/stream_info/stream_id_provider_impl.h"
+ 
+-#include "source/common/common/utility.h"
++#include <charconv>
+ 
+ namespace Envoy {
+ namespace StreamInfo {
+ 
+-std::optional<uint64_t> StreamIdProviderImpl::toInteger() const {
+-  if (id_.length() < 8) {
++std::optional<uint64_t> parseUuidPrefix(absl::string_view id) {
++  constexpr size_t PrefixLength = 8;
++  if (id.size() < PrefixLength) {
+     return std::nullopt;
    }
  
--  /// Run `f` on the inner filter, catching any panic.
--  ///
--  /// If the filter was already poisoned by a prior panic, fails closed immediately (returns
--  /// `Err(())`) rather than calling into the inconsistent filter.
--  ///
--  /// `&mut self` variant for the listener hooks. HTTP hooks use [`catch_ref`](Self::catch_ref)
--  /// and [`catch_or_skip_ref`](Self::catch_or_skip_ref). Network hooks that close the connection
--  /// use [`catch_network`](Self::catch_network); their notification and cleanup hooks use
--  /// [`catch_or_skip_ref`](Self::catch_or_skip_ref).
--  fn catch<R>(&mut self, name: &str, f: impl FnOnce(&mut F) -> R) -> Result<R, ()> {
--    if self.poisoned.get() {
--      return Err(());
--    }
--    // AssertUnwindSafe is sound here: if `f` panics, `poisoned` is set so no later callback ever
--    // observes the potentially inconsistent filter. The filter is dropped only when the wrapper is.
--    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(&mut self.filter))) {
--      Ok(val) => Ok(val),
--      Err(panic) => {
--        crate::envoy_log_error!(
--          "{}: caught panic: {}",
--          name,
--          crate::panic_payload_to_string(panic)
--        );
--        self.poisoned.set(true);
--        Err(())
--      },
--    }
+-  uint64_t value;
+-  if (!StringUtil::atoull(id_.substr(0, 8).c_str(), value, 16)) {
++  const char* end = id.data() + PrefixLength;
++  uint32_t value;
++  const auto [ptr, ec] = std::from_chars(id.data(), end, value, 16);
++  if (ec != std::errc{} || ptr != end) {
+     return std::nullopt;
+   }
+ 
+```
+
+**File**: `source/common/stream_info/stream_id_provider_impl.h` (modified, +4/-1)
+```diff
+@@ -8,6 +8,9 @@
+ namespace Envoy {
+ namespace StreamInfo {
+ 
++// Parse the first eight hexadecimal digits used for stable sampling. Ignore the rest of the ID.
++std::optional<uint64_t> parseUuidPrefix(absl::string_view id);
++
+ // Simple implementation of StreamIdProvider that returns the unique
+ // stream ID.
+ class StreamIdProviderImpl : public StreamIdProvider {
+@@ -20,7 +23,7 @@ class StreamIdProviderImpl : public StreamIdProvider {
+   }
+ 
+   // This is only supported for UUID format ids.
+-  std::optional<uint64_t> toInteger() const override;
++  std::optional<uint64_t> toInteger() const override { return parseUuidPrefix(id_); }
+ 
+ private:
+   const std::string id_;
+```
+
+**File**: `source/extensions/request_id/uuid/config.cc` (modified, +1/-15)
+```diff
+@@ -4,7 +4,6 @@
+ #include "envoy/tracing/tracer.h"
+ 
+ #include "source/common/common/random_generator.h"
+-#include "source/common/common/utility.h"
+ #include "source/common/stream_info/stream_id_provider_impl.h"
+ 
+ namespace Envoy {
+@@ -60,20 +59,7 @@ UUIDRequestIDExtension::get(const Http::RequestHeaderMap& request_headers) const
+ 
+ std::optional<uint64_t>
+ UUIDRequestIDExtension::getInteger(const Http::RequestHeaderMap& request_headers) const {
+-  if (request_headers.RequestId() == nullptr) {
+-    return std::nullopt;
+-  }
+-  const std::string uuid(request_headers.getRequestIdValue());
+-  if (uuid.length() < 8) {
+-    return std::nullopt;
 -  }
 -
--  /// `&self` counterpart to [`catch`](Self::catch), used by the request and response headers, body
--  /// and trailers hooks, each of which applies its fail-closed action on `Err`.
-+  /// Runs `f` on the inner filter, catching any panic, for the request and response headers,
-+  /// body and trailers hooks, each of which applies its fail-closed action on `Err`.
-   ///
-   /// A call that returns normally after a nested hook of the same wrapper reset the stream or
-   /// scheduled a reset fails closed too, so the status hook ends the stream itself rather than
-@@ -153,8 +141,8 @@ impl<F> CatchUnwind<F> {
-     result
-   }
- 
--  /// `&self` counterpart to [`catch_or_skip`](Self::catch_or_skip), used by HTTP hooks and network
--  /// notification and cleanup hooks.
-+  /// Runs `f` on the inner filter, reporting skip and panic separately, for the asynchronous,
-+  /// event and cleanup hooks that Envoy may still call after a prior fail-closed.
-   fn catch_or_skip_ref<R>(&self, name: &str, f: impl FnOnce(&F
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +286/-7)
-```diff
-@@ -1568,27 +1568,27 @@ fn test_envoy_dynamic_module_on_listener_filter_callbacks() {
-   struct TestListenerFilter;
-   impl<ELF: EnvoyListenerFilter> ListenerFilter<ELF> for TestListenerFilter {
-     fn on_accept(
--      &mut self,
-+      &self,
-       _envoy_filter: &mut ELF,
-     ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
-       ON_ACCEPT_CALLED.store(true, std::sync::atomic::Ordering::SeqCst);
-       abi::envoy_dynamic_module_type_on_listener_filter_status::Continue
-     }
- 
-     fn on_data(
--      &mut self,
-+      &self,
-       _envoy_filter: &mut ELF,
-       _data_length: usize,
-     ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
-       ON_DATA_CALLED.store(true, std::sync::atomic::Ordering::SeqCst);
-       abi::envoy_dynamic_module_type_on_listener_filter_status::Continue
-     }
- 
--    fn max_read_bytes(&mut self, _envoy_filter: &mut ELF) -> usize {
-+    fn max_read_bytes(&self, _envoy_filter: &mut ELF) -> usize {
-       128
-     }
- 
--    fn on_close(&mut self, _envoy_filter: &mut ELF) {
-+    fn on_close(&self, _envoy_filter: &mut ELF) {
-       ON_CLOSE_CALLED.store(true, std::sync::atomic::Ordering::SeqCst);
-     }
-   }
-@@ -1621,6 +1621,73 @@ fn test_envoy_dynamic_module_on_listener_filter_callbacks() {
-   assert!(ON_CLOSE_CALLED.load(std::sync::atomic::Ordering::SeqCst));
+-  uint64_t value;
+-  if (!StringUtil::atoull(uuid.substr(0, 8).c_str(), value, 16)) {
+-    return std::nullopt;
+-  }
+-
+-  return value;
++  return StreamInfo::parseUuidPrefix(request_headers.getRequestIdValue());
  }
  
-+// Envoy answers `EnvoyListenerFilter::max_read_bytes` with the module's own `max_read_bytes` hook
-+// on the same filter, so a hook that asks Envoy for the limit runs another hook of the filter it is
-+// already in. The hooks take a shared reference, so the nested hook does not make a second mutable
-+// reference to the filter, and the outer hook reads what the nested one wrote. Run under Miri this
-+// test also checks that no hook aliases another's reference to the filter.
-+#[test]
-+fn test_listener_reentrant_max_read_bytes_is_observed_by_the_outer_hook() {
-+  thread_local! {
-+    static FILTER_PTR: std::cell::Cell<abi::envoy_dynamic_module_type_listener_filter_module_ptr> =
-+      const { std::cell::Cell::new(std::ptr::null()) };
-+    static OUTER_SAW: std::cell::Cell<usize> = const { std::cell::Cell::new(usize::MAX) };
+ Tracing::Reason
+```
+
+**File**: `test/common/stream_info/stream_info_impl_test.cc` (modified, +4/-1)
+```diff
+@@ -623,7 +623,10 @@ TEST_F(StreamInfoImplTest, StreamIdProvider) {
+   EXPECT_EQ(true, stream_info.getStreamIdProvider().has_value());
+   EXPECT_EQ("a121e9e1-feae-4136-9e0e-6fac343d56c9",
+             stream_info.getStreamIdProvider().value().get().toStringView().value());
+-  EXPECT_EQ(true, stream_info.getStreamIdProvider().value().get().toInteger().has_value());
++  EXPECT_EQ(0xa121e9e1u, stream_info.getStreamIdProvider().value().get().toInteger());
++  EXPECT_EQ(UINT32_MAX, StreamIdProviderImpl("FFFFFFFF0").toInteger());
++  EXPECT_FALSE(StreamIdProviderImpl("1234567").toInteger().has_value());
++  EXPECT_FALSE(StreamIdProviderImpl(std::string("12\0abcde", 8)).toInteger().has_value());
+ }
+ 
+ TEST_F(StreamInfoImplTest, Details) {
+```
+
+---
+
+### Incident Patch 3: `b55e95bd` (2026-12-31)
+**Commit Message**: config: add <prefix>/* glob subscription support for Delta xDS (#49951)
+
+**File**: `changelogs/current/minor_behavior_changes/config__xds-prefix-glob-subscription.rst` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++In Delta xDS, a non-``xdstp://`` resource name ending in ``/*`` is now a single-level glob
++collection rather than a plain resource name. A configured name like ``foo/*`` now subscribes to
++every resource named ``foo/<id>`` instead of a single resource, and a response with a resource
++whose name ends in ``/*``, which was accepted before, is now rejected. The empty-prefix glob ``/*``
++is never subscribed to, and an on-demand VHDS or ODCDS lookup of a name ending in ``/*`` (e.g. a
++``Host: *`` request) is answered as not found. This adds support for ``<prefix>/*`` glob collection
++subscriptions, following the xRFC TP4 proposal: a subscription to ``<prefix>/*`` receives every
++resource named ``<prefix>/<id>`` (but not ``<prefix>/<sub>/<id>`` or ``<prefix>/``), and Envoy
++tracks the versions of these resources for reconnects, heartbeats and TTLs. A management server
++lists ``<prefix>/*`` in ``removed_resources`` to tell that the collection is empty, which also
++removes every resource held under it that is not subscribed to by its exact name. See
++:ref:`glob collection subscriptions <xds_protocol_delta_prefix_glob>`. This behavior can be
++reverted by setting the runtime guard ``envoy.restart_features.xds_prefix_glob_subscription`` to
++``false`` at startup.
+```
+
+**File**: `docs/root/api-docs/xds_protocol.rst` (modified, +40/-0)
+```diff
+@@ -973,6 +973,46 @@ waiting for a timeout, as would be done in the SotW protocol variants. However,
+ encouraged to use a timeout to protect against the case where the management server fails to send
+ a response in a timely manner.
+ 
++.. _xds_protocol_delta_prefix_glob:
++
++Glob collection subscriptions
++^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++Envoy supports single-level glob collection subscriptions for resource names that are not
++``xdstp://`` URIs, following the
++`xRFC TP4 proposal <https://github.com/cncf/xds/blob/main/proposals/TP4-plain-name-glob-collections.md>`_.
++They are only supported by the incremental xDS protocol variants.
++
++A client subscribes to the collection ``<prefix>/*`` by listing it in
++:ref:`resource_names_subscribe <envoy_v3_api_field_service.discovery.v3.DeltaDiscoveryRequest.resource_names_subscribe>`.
++The server then sends every resource whose name is ``<prefix>/<id>``, where ``<id>`` is non-empty
++and contains no ``/``. For example, ``foo/*`` covers ``foo/bar``, but not ``foo/bar/baz`` (which
++``foo/bar/*`` covers) or ``foo/``. The prefix must be non-empty, so Envoy never subscribes to
++``/*``. Since a name ending in ``/*`` always refers to a collection, Envoy rejects a response that
++contains a resource with such a name.
++
++The resources received via a glob are tracked like any other resource: their versions are sent in
++:ref:`initial_resource_versions <envoy_v3_api_field_service.discovery.v3.DeltaDiscoveryRequest.initial_resource_versions>`
++when the stream reconnects, and :ref:`heartbeats <xds_protocol_TTL>` and TTLs apply to them. A
++server removes a single member of the collection by listing its name in
++:ref:`removed_resources <envoy_v3_api_field_service.discovery.v3.DeltaDiscoveryResponse.removed_resources>`.
++
++When no resource matches a glob, the server lists ``<prefix>/*`` itself in
++:ref:`removed_resources <envoy_v3_api_field_service.discovery.v3.DeltaDiscoveryResponse.removed_resources>`.
++This tells the client that the collection is empty: Envoy removes every resource it holds under
++the glob, except the resources it also subscribes to by their exact names. The glob itself stays
++subscribed, and the server sends new members as they appear.
++
++Unlike the wildcard (``*``), a glob covers a resource by its name alone, so there is no ambiguity
++to resolve when the client unsubscribes from a specific resource that a subscribed glob also
++covers: Envoy keeps the resource as a member of the glob, and the server does not need to send it
++again. When the client unsubscribes from a glob, Envoy drops the resources it received via the
++glob, except those still covered by the wildcard or subscribed to by their exact names.
++
++This behavior can be disabled by setting the runtime guard
++``envoy.restart_features.xds_prefix_glob_subscription`` to ``false`` at startup, in which case a
++name ending in ``/*`` is a plain resource name.
++
+ .. _extension_envoy.config_subscription.rest:
+ 
+ REST-JSON polling subscriptions
+```
+
+**File**: `source/common/config/utility.h` (modified, +33/-0)
+```diff
+@@ -29,13 +29,17 @@
+ #include "source/common/version/api_version_struct.h"
+ 
+ #include "absl/container/flat_hash_set.h"
++#include "absl/strings/match.h"
++#include "absl/strings/string_view.h"
+ #include "udpa/type/v1/typed_struct.pb.h"
+ #include "xds/type/v3/typed_struct.pb.h"
+ 
+ namespace Envoy {
+ namespace Config {
+ 
+ constexpr absl::string_view Wildcard = "*";
++// A "<prefix>/*" glob with an empty prefix, which is invalid in a non-xdstp subscription.
++constexpr absl::string_view EmptyPrefixGlob = "/*";
+ 
+ /**
+  * Constant Api Type Values, used by envoy::config::core::v3::ApiConfigSource.
+@@ -544,6 +548,35 @@ class Utility {
+                                                    default_max_interval_ms);
+   }
+ 
++  // Returns true if `name` is a non-xdstp name ending in "/*", including the invalid empty-prefix
++  // glob "/*". Such a name never refers to an individual resource.
++  static bool hasPrefixGlobSuffix(absl::string_view name) {
++    return !absl::StartsWith(name, "xdstp:") && absl::EndsWith(name, "/*");
 +  }
 +
-+  struct ReentrantFilter {
-+    limit: std::cell::Cell<usize>,
++  // Returns true if `name` is a non-xdstp "<prefix>/*" single-level glob with a non-empty prefix.
++  static bool isPrefixGlob(absl::string_view name) {
++    return name.size() > 2 && hasPrefixGlobSuffix(name);
 +  }
-+  impl<ELF: EnvoyListenerFilter> ListenerFilter<ELF> for ReentrantFilter {
-+    fn on_data(
-+      &self,
-+      _envoy_filter: &mut ELF,
-+      _data_length: usize,
-+    ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
-+      self.limit.set(0);
-+      // Re-enter through the FFI trampoline, as Envoy does for `max_read_bytes`.
-+      let from_envoy = envoy_dynamic_module_on_listener_filter_get_max_read_bytes(
-+        std::ptr::null_mut(),
-+        FILTER_PTR.with(std::cell::Cell::get),
-+      );
-+      assert_eq!(from_envoy, 1);
-+      OUTER_SAW.set(self.limit.get());
-+      abi::envoy_dynamic_module_type_on_listener_filter_status::Continue
++
++  // Returns the "<prefix>" of a "<prefix>/*" glob, or empty if `name` is not a prefix glob.
++  static absl::string_view prefixGlobNamespace(absl::string_view name) {
++    return isPrefixGlob(name) ? name.substr(0, name.size() - 2) : absl::string_view();
++  }
++
++  // Returns the non-empty part before the last '/' of a non-xdstp resource name whose last segment
++  // is non-empty, or empty if there is none (e.g. "foo", "/foo", "foo/" or an xdstp URI).
++  static absl::string_view resourceNamespace(absl::string_view resource_name) {
++    if (absl::StartsWith(resource_name, "xdstp:")) {
++      return {};
 +    }
++    const auto pos = resource_name.find_last_of('/');
++    if (pos == absl::string_view::npos || pos == 0 || pos == resource_name.size() - 1) {
++      return {};
++    }
++    return resource_name.substr(0, pos);
++  }
 +
-+    fn max_read_bytes(&self, _envoy_filter: &mut ELF) -> usize {
-+      self.limit.set(self.limit.get() + 1);
-+      self.limit.get()
+ private:
+   /**
+    * Returns Jittered Exponential BackOff Strategy from BackoffStrategy config or default
+```
+
+**File**: `source/common/router/BUILD` (modified, +1/-0)
+```diff
+@@ -229,6 +229,7 @@ envoy_cc_library(
+         "//envoy/server:factory_context_interface",
+         "//source/common/common:assert_lib",
+         "//source/common/common:minimal_logger_lib",
++        "//source/common/config:utility_lib",
+         "//source/common/protobuf:utility_lib",
+         "//source/common/rds:rds_lib",
+         "//source/common/runtime:runtime_features_lib",
+```
+
+**File**: `source/common/router/route_config_update_receiver_impl.cc` (modified, +14/-0)
+```diff
+@@ -12,6 +12,7 @@
+ #include "source/common/common/logger.h"
+ #include "source/common/common/thread.h"
+ #include "source/common/config/resource_name.h"
++#include "source/common/config/utility.h"
+ #include "source/common/protobuf/utility.h"
+ #include "source/common/router/config_impl.h"
+ #include "source/common/runtime/runtime_features.h"
+@@ -369,6 +370,19 @@ void RouteConfigUpdateReceiverImpl::requestVirtualHostsUpdate(
+                                                    : base_.route_config_name_;
+         const std::string alias =
+             VhdsSubscription::domainNameToAlias(route_config_name, for_domain);
++        // Checked before the initial wildcard latch below, which would otherwise queue the alias
++        // and subscribe to it once the wildcard response arrives.
++        if (Runtime::runtimeFeatureEnabled("envoy.restart_features.xds_prefix_glob_subscription") &&
++            Envoy::Config::Utility::hasPrefixGlobSuffix(alias)) {
++          // A host of "*" would make the alias the "<route_config_name>/*" glob, which subscribes
++          // to every virtual host of the route configuration. Answer it as not found instead.
++          thread_local_dispatcher.post([route_config_updated_cb] {
++            if (auto callback = route_config_updated_cb.lock()) {
++              (*callback)(false);
++            }
++          });
++          return;
++        }
+         if (const auto wildcard_it = requested_vhds_resource_ids_.find(WildcardResourceId);
+             wildcard_it != requested_vhds_resource_ids_.end()) {
+           if (!wildcard_it->second) {
+```
+
+**File**: `source/common/runtime/runtime_features.cc` (modified, +3/-0)
+```diff
+@@ -376,6 +376,9 @@ RUNTIME_GUARD(envoy_restart_features_worker_threads_watchdog_fix);
+ // The unified xDS mux tracks a subscription to every resource of a type as the "*" wildcard
+ // instead of an empty interest. Read when each unified xDS mux is created.
+ RUNTIME_GUARD(envoy_restart_features_xds_explicit_wildcard_interest);
++// Delta xDS treats a non-xdstp "<prefix>/*" resource name as a single-level glob collection
++// subscription. Read when each WatchMap and delta subscription state is created.
++RUNTIME_GUARD(envoy_restart_features_xds_prefix_glob_subscription);
+ // Begin false flags. Most of them should come with a TODO to flip true.
+ 
+ // Opt in to reverse-tunnel listener drain handling and responder exclusion of draining nodes.
+```
+
+**File**: `source/common/upstream/cluster_manager_impl.cc` (modified, +11/-0)
+```diff
+@@ -1871,6 +1871,17 @@ ClusterManagerImpl::requestOnDemandClusterDiscovery(uint64_t config_source_key,
+       return;
+     }
+ 
++    if (Runtime::runtimeFeatureEnabled("envoy.restart_features.xds_prefix_glob_subscription") &&
++        Config::Utility::hasPrefixGlobSuffix(name)) {
++      // A name ending in "/*" is a glob that would subscribe to a whole collection of clusters,
++      // not a single cluster, so it is answered as missing without asking the server.
++      ENVOY_LOG(debug, "cm odcds: the requested cluster name {} is a glob, posting missing to {}",
++                name, worker_dispatcher.name());
++      worker_dispatcher.post([invoker = std::move(invoker)] {
++        invoker.invokeAllCallbacks(ClusterDiscoveryStatus::Missing);
++      });
++      return;
++    }
+     if (pending_cluster_creations_.contains(name)) {
+       ENVOY_LOG(debug, "cm odcds: on-demand discovery for cluster {} is already in progress", name);
+       // We already began the discovery process for this cluster, nothing to do. If we got here,
+```
+
+**File**: `source/extensions/config_subscription/grpc/watch_map.cc` (modified, +25/-0)
+```diff
+@@ -320,6 +320,17 @@ absl::flat_hash_set<Watch*> WatchMap::watchesInterestedIn(const std::string& res
+       ret.insert(watch);
+     }
+   }
++  // A non-xdstp resource "<prefix>/<id>" also reaches the watches subscribed to "<prefix>/*". Like
++  // the xdstp glob collections of xRFC TP1, the match is one level only: "a/b/c" matches "a/b/*"
++  // but not "a/*", and "a/" (an empty id) matches nothing.
++  if (!prefix_glob_interest_.empty() && !is_xdstp) {
++    const absl::string_view ns = Utility::resourceNamespace(resource_name);
++    if (!ns.empty()) {
++      if (auto it = prefix_glob_interest_.find(ns); it != prefix_glob_interest_.end()) {
++        ret.insert(it->second.begin(), it->second.end());
++      }
 +    }
 +  }
-+
-+  struct ReentrantFilterConfig;
-+  impl<ELF: EnvoyListenerFilter> ListenerFilterConfig<ELF> for ReentrantFilterConfig {
-+    fn new_listener_filter(&self, _envoy: &mut ELF) -> Box<dyn ListenerFilter<ELF>> {
-+      Box::new(ReentrantFilter {
-+        limit: std::cell::Cell::new(usize::MAX),
-+      })
+   return ret;
+ }
+ 
+@@ -564,6 +575,11 @@ WatchMap::findAdditions(const absl::flat_hash_set<std::string>& newly_added_to_w
+                         Watch* watch) {
+   absl::flat_hash_set<std::string> newly_added_to_subscription;
+   for (const auto& name : newly_added_to_watch) {
++    // The invalid empty-prefix glob "/*" is tracked like any other name, so that the delta
++    // subscription state sees it, and it is that state which keeps it off the wire.
++    if (enable_prefix_glob_subscription_ && Utility::isPrefixGlob(name)) {
++      prefix_glob_interest_[Utility::prefixGlobNamespace(name)].insert(watch);
 +    }
-+  }
-+
-+  let mut filter_config = ReentrantFilterConfig;
-+  let filter = listener::envoy_dynamic_module_on_listener_filter_new_impl(
-+    &mut EnvoyListenerFilterImpl {
-+      raw: std::ptr::null_mut(),
-+    },
-+    &mut filter_config,
-+  );
-+  FILTER_PTR.set(filter);
-+
-+  assert_eq!(
-+    envoy_dynamic_module_on_listener_filter_on_data(std::ptr::null_mut(), filter, 4),
-+    abi::envoy_dynamic_module_type_on_listener_filter_status::Continue
-+  );
-+  envoy_dynamic_module_on_listener_filter_destroy(filter);
-+
-+  // The nested hook's write, not the zero the outer hook stored before the call.
-+  assert_eq!(OUTER_SAW.with(std::cell::Cell::get), 1);
-+}
-+
- // =============================================================================
- // Listener Filter Metrics FFI stubs for testing.
- // =============================================================================
-@@ -8353,6 +8420,13 @@ pub extern "C" fn envoy_dynamic_module_callback_listener_filter_close_socket(
-   LISTENER_CLOSE_SOCKET_CALLED.set(true);
- }
- 
-+#[no_mangle]
-+pub extern "C" fn envoy_dynamic_module_callback_listener_filter_continue_filter_chain(
-+  _filter_envoy_ptr: abi::envoy_dynamic_module_type_listener_filter_envoy_ptr,
-+  _success: bool,
-+) {
-+}
-+
- #[test]
- fn test_catch_unwind_http_filter_panic() {
-   struct PanicFilter;
-@@ -8413,7 +8487,7 @@ fn test_catch_unwind_listener_filter_panic() {
-   struct PanicFilter;
-   impl<ELF: EnvoyListenerFilter> ListenerFilter<ELF> for PanicFilter {
-     fn on_accept(
--      &mut self,
-+      &self,
-       _envoy_filter: &mut ELF,
-     ) -> abi::envoy_dynamic_module_type_on_listener_fi
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/listener.rs` (modified, +46/-20)
-```diff
-@@ -119,13 +119,27 @@ pub trait ListenerFilterConfig<ELF: EnvoyListenerFilter>: Sync {
- ///
- /// All the event hooks are called on the same thread as the one that the [`ListenerFilter`] is
- /// created via the [`ListenerFilterConfig::new_listener_filter`] method.
-+///
-+/// Every hook takes a shared reference, because Envoy can run a hook of the same filter while an
-+/// earlier hook is still running. [`EnvoyListenerFilter::max_read_bytes`] is answered by
-+/// [`ListenerFilter::max_read_bytes`] on the same filter, so a hook that asks Envoy for the limit
-+/// reaches the module's own hook from inside the calling hook. A module keeps the state that its
-+/// hooks change in a [`Cell`](std::cell::Cell) or a [`RefCell`](std::cell::RefCell), and holds no
-+/// borrow of that state across a call that can re-enter the filter, so a nested hook does not find
-+/// it borrowed. A conflicting `RefCell` borrow panics. The default FFI trampolines log panics and
-+/// return `StopIteration` for status hooks; they do not close the socket. The opt-in
-+/// [`CatchUnwind`](crate::CatchUnwind) wrapper also poisons the filter and closes the socket for
-+/// panics during [`ListenerFilter::on_accept`], [`ListenerFilter::on_data`],
-+/// [`ListenerFilter::on_http_callout_done`] and [`ListenerFilter::on_scheduled`], including panics
-+/// caught by a nested hook while any of these callbacks runs. It schedules the close for a panic in
-+/// [`ListenerFilter::max_read_bytes`] outside of them.
- pub trait ListenerFilter<ELF: EnvoyListenerFilter> {
-   /// This is called when a new connection is accepted on the listener.
-   ///
-   /// This must return [`abi::envoy_dynamic_module_type_on_listener_filter_status`] to
-   /// indicate the status of the connection acceptance processing.
-   fn on_accept(
--    &mut self,
-+    &self,
-     _envoy_filter: &mut ELF,
-   ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
-     abi::envoy_dynamic_module_type_on_listener_filter_status::Continue
-@@ -138,7 +152,7 @@ pub trait ListenerFilter<ELF: EnvoyListenerFilter> {
-   /// This must return [`abi::envoy_dynamic_module_type_on_listener_filter_status`] to
-   /// indicate the status of the data processing.
-   fn on_data(
--    &mut self,
-+    &self,
-     _envoy_filter: &mut ELF,
-     _data_length: usize,
-   ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
-@@ -150,12 +164,12 @@ pub trait ListenerFilter<ELF: EnvoyListenerFilter> {
-   /// [`ListenerFilter::on_data`] will not be called.
-   ///
-   /// This is called frequently and should be a fast operation.
--  fn max_read_bytes(&mut self, _envoy_filter: &mut ELF) -> usize {
-+  fn max_read_bytes(&self, _envoy_filter: &mut ELF) -> usize {
-     0
-   }
- 
-   /// This is called when the listener filter is destroyed for each accepted connection.
--  fn on_close(&mut self, _envoy_filter: &mut ELF) {}
-+  fn on_close(&self, _envoy_filter: &mut ELF) {}
- 
-   /// This is called when the HTTP callout response is received initiated by a listener filter.
-   /// Envoy reports a failure of a callout in flight from a later callback on the same thread.
-@@ -166,7 +180,7 @@ pub trait ListenerFilter<ELF: EnvoyListenerFilter> {
-   /// * `response_headers` is a list of key-value pairs of the response headers. This is optional.
-   /// * `response_body` is the response body. This is optional.
-   fn on_http_callout_done(
--    &mut self,
-+    &self,
-     _envoy_filter: &mut ELF,
-     _callout_id: u64,
-     _result: abi::envoy_dynamic_module_type_http_callout_result,
-@@ -183,7 +197,7 @@ pub trait ListenerFilter<ELF: EnvoyListenerFilter> {
-   ///   [`EnvoyListenerFilterScheduler::commit`] to distinguish multiple scheduled events.
-   ///
-   /// See [`EnvoyListenerFilter::new_scheduler`] for more details on how to use this.
--  fn on_scheduled(&mut self, _envoy_filter: &mut ELF, _event_id: u64) {}
-+  fn on_scheduled(&self, _envoy_filter: &mut ELF, _event_id: u64) {}
- }
- 
- /// The trait that represents the Envoy listener filter.
-@@ -502,7 +516,7 @@ pub trait EnvoyListenerFilter {
-   /// struct TestFilter;
-   /// impl<ELF: EnvoyListenerFilter> ListenerFilter<ELF> for TestFilter {
-   ///   fn on_accept(
--  ///     &mut self,
-+  ///     &self,
-   ///     envoy_filter: &mut ELF,
-   ///   ) -> abi::envoy_dynamic_module_type_on_listener_filter_status {
-   ///     let scheduler = envoy_filter.new_scheduler();
-@@ -515,7 +529,7 @@ pub trait EnvoyListenerFilter {
-   ///     abi::envoy_dynamic_module_type_on_listener_filter_status::StopIteration
-   ///   }
-   ///
--  ///   fn on_scheduled(&mut self, _envoy_filter: &mut ELF, event_id: u64) {
-+  ///   fn on_scheduled(&self, _envoy_filter: &mut ELF, event_id: u64) {
-   ///     // Handle the scheduled event.
-   ///     assert_eq!(event_id, 123);
-   ///   }
-@@ -1773,8 +1787,10 @@ ffi_export! {
-     envoy_ptr: abi::envoy_dynamic_module_type_listener_filter_envoy_ptr,
-     filter_ptr: abi::envoy_dynamic_module_type_listener_filter_module_ptr,
-   ) -> abi::envoy_dynamic_module_type_on_listener_fil
-```
-
-**File**: `source/extensions/filters/listener/dynamic_modules/abi_impl.cc` (modified, +8/-1)
-```diff
-@@ -655,11 +655,18 @@ void envoy_dynamic_module_callback_listener_filter_close_socket(
-   if (callbacks == nullptr) {
-     return;
-   }
-+  auto& io_handle = callbacks->socket().ioHandle();
-+  // Closing a closed socket is an error, and a module can ask for it twice. The Rust SDK panic
-+  // wrapper, for one, closes the socket of a filter that had closed it before it failed. The first
-+  // close keeps its termination details.
-+  if (!io_handle.isOpen()) {
-+    return;
-+  }
-   if (details.ptr != nullptr && details.length > 0) {
-     callbacks->streamInfo().setConnectionTerminationDetails(
-         absl::string_view(details.ptr, details.length));
-   }
--  callbacks->socket().ioHandle().close();
-+  io_handle.close();
- }
- 
- int64_t envoy_dynamic_module_callback_listener_filter_write_to_socket(
-```
-
-**File**: `test/extensions/dynamic_modules/listener/abi_impl_test.cc` (modified, +15/-0)
-```diff
-@@ -1466,6 +1466,7 @@ TEST_F(DynamicModuleListenerFilterAbiCallbackTest, UseOriginalDstNullCallbacks)
- TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketWithDetails) {
-   NiceMock<Network::MockIoHandle> io_handle;
-   EXPECT_CALL(callbacks_.socket_, ioHandle()).WillOnce(testing::ReturnRef(io_handle));
-+  EXPECT_CALL(io_handle, isOpen()).WillOnce(testing::Return(true));
-   EXPECT_CALL(io_handle, close())
-       .WillOnce(testing::Return(testing::ByMove(Api::IoCallUint64Result(0, Api::IoError::none()))));
-   EXPECT_CALL(callbacks_.stream_info_,
-@@ -1479,6 +1480,7 @@ TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketWithDetails) {
- TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketEmptyDetails) {
-   NiceMock<Network::MockIoHandle> io_handle;
-   EXPECT_CALL(callbacks_.socket_, ioHandle()).WillOnce(testing::ReturnRef(io_handle));
-+  EXPECT_CALL(io_handle, isOpen()).WillOnce(testing::Return(true));
-   EXPECT_CALL(io_handle, close())
-       .WillOnce(testing::Return(testing::ByMove(Api::IoCallUint64Result(0, Api::IoError::none()))));
-   // Empty details should not call setConnectionTerminationDetails.
-@@ -1488,6 +1490,19 @@ TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketEmptyDetails) {
-   envoy_dynamic_module_callback_listener_filter_close_socket(filterPtr(), details_buf);
- }
- 
-+TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketAlreadyClosed) {
-+  NiceMock<Network::MockIoHandle> io_handle;
-+  EXPECT_CALL(callbacks_.socket_, ioHandle()).WillOnce(testing::ReturnRef(io_handle));
-+  EXPECT_CALL(io_handle, isOpen()).WillOnce(testing::Return(false));
-+  // A closed socket is not closed again, and the details of its first close are kept.
-+  EXPECT_CALL(io_handle, close()).Times(0);
-+  EXPECT_CALL(callbacks_.stream_info_, setConnectionTerminationDetails(testing::_)).Times(0);
-+
-+  char details[] = "filter panic";
-+  envoy_dynamic_module_type_module_buffer details_buf = {details, 12};
-+  envoy_dynamic_module_callback_listener_filter_close_socket(filterPtr(), details_buf);
-+}
-+
- TEST_F(DynamicModuleListenerFilterAbiCallbackTest, CloseSocketNullCallbacks) {
-   auto filter = std::make_shared<DynamicModuleListenerFilter>(filter_config_);
-   filter->onAccept(callbacks_);
+     auto entry = watch_interest_.find(name);
+     if (entry == watch_interest_.end()) {
+       newly_added_to_subscription.insert(name);
+@@ -583,6 +599,15 @@ WatchMap::findRemovals(const absl::flat_hash_set<std::string>& newly_removed_fro
+                        Watch* watch) {
+   absl::flat_hash_set<std::string> newly_removed_from_subscription;
+   for (const auto& name : newly_removed_from_watch) {
++    if (enable_prefix_glob_subscription_ && Utility::isPrefixGlob(name)) {
++      if (auto it = prefix_glob_interest_.find(Utility::prefixGlobNamespace(name));
++          it != prefix_glob_interest_.end()) {
++        it->second.erase(watch);
++        if (it->second.empty()) {
++          prefix_glob_interest_.erase(it);
++        }
++      }
++    }
+     auto entry = watch_interest_.find(name);
+     RELEASE_ASSERT(
+         entry != watch_interest_.end(),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50548** (2026-12-31): router: avoid value copy in query parameter matching (@botengyao)
+- **PR #50512** (2026-12-30): dynamic_modules: return empty HTTP metadata and filter state strings as present in the C++ and Go SDKs (@agrawroh)
 - **PR #50467** (2026-12-29): dynamic_modules: take a shared reference in every Rust SDK listener filter hook (@bishtsec)
 - **PR #50444** (2026-12-28):  grpc: fix watermark callback UAF in AsyncStreamImpl (@yanjunxiang-google)
 - **PR #50440** (2026-12-27): dynamic_modules: destroy the HTTP filter config on the main thread (@agrawroh)
 - **PR #50439** (2026-12-29): dynamic_modules: document what starts the filters after a stopped new connection (@agrawroh)
-- **PR #50437** (2026-12-27): ratelimit: make default token bucket optional in per-route local ratelimit config (@rudrakhp)
-- **PR #50434** (2026-12-28): matcher: add MatchTree and custom matcher benchmarks (@wbpcode)
 
 ---
 
@@ -1924,27 +1728,26 @@ filter rather than a mutable one
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Make reset-after-completion not prematurely abort
+## X. eds: avoid spurious LB rebuilds and dead CLA copies on no-op EDS
 
 **RULE**:
-When implementing operations in `changelogs/current/bug_fixes/http__defer-clean-reset-until-response-drains.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/minor_behavior_changes/upstream__skip-empty-batch-host-update-callbacks.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66f759bb`: Make reset-after-completion not prematurely abort. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abdde6a5`: eds: avoid spurious LB rebuilds and dead CLA copies on no-op EDS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/http__defer-clean-reset-until-response-drains.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/minor_behavior_changes/upstream__skip-empty-batch-host-update-callbacks.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-Fixed clean upstream resets truncating responses held by encoder filters, including bandwidth-limited
-HTTP/2 CONNECT tunnels. The reset now waits until the response filter chain delivers the complete response.
-Upstream encoder filters can drain after a clean reset without retaining a reference to the closed
-upstream codec stream.
-Per-try and upstream stream-duration timers are stopped while the completed response drains.
+``PrioritySetImpl::batchHostUpdate()`` now skips firing member update callbacks when no
+per-priority host updates occur during the batch, avoiding spurious thread-aware load balancer
+rebuilds (such as RingHash and Maglev) on unchanged EDS pushes. Clusters configured with
+``close_connections_on_host_set_change`` will no longer drain connections on unchanged EDS pushes.
 This behavior can be reverted by setting the runtime guard
-``envoy.reloadable_features.filter_manager_defer_no_error_reset`` to false.
+``envoy.reloadable_features.skip_empty_batch_host_update_callbacks`` to ``false``.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1954,7 +1757,7 @@ This behavior can be reverted by setting the runtime guard
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66f759bb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abdde6a5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

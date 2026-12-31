@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T19:55:17.497Z",
-    "lastVerified": "2026-12-31T19:55:17.497Z",
+    "lastChecked": "2026-12-31T20:12:10.693Z",
+    "lastVerified": "2026-12-31T20:12:10.693Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,9 +280,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-31T19:10:35.238Z",
+    "lastChecked": "2026-12-31T20:10:31.258Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-31T19:10:35.238Z"
+    "lastVerified": "2026-12-31T20:10:31.258Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1065,22 +1065,21 @@
     "lastVerified": "2026-12-30T18:12:24.192Z"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T11:44:06.134Z",
-    "lastVerified": "2026-12-31T11:44:06.134Z",
+    "lastChecked": "2026-12-31T20:10:31.941Z",
+    "lastVerified": "2026-12-31T20:10:31.941Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "41f8d0f8431d813fde66eb5dbb06c5da96d3232e06070353e7ec2d78a056e7b6",
+    "contentHash": "9d18ad2046ac019ca6794db3b03e3ff2b04e787a35b189b6c0e84d49b76d87c9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "f22f025d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "clockworklabs/SpacetimeDB",
@@ -4628,9 +4627,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-30T06:40:49.902Z",
+    "lastChecked": "2026-12-31T20:10:28.756Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-30T06:40:49.902Z"
+    "lastVerified": "2026-12-31T20:10:28.756Z"
   },
   "gitui-org-gitui": {
     "name": "gitui",
@@ -6826,9 +6825,9 @@
   "tangshimin-mujing": {
     "name": "MuJing",
     "officialUrl": "https://github.com/tangshimin/MuJing",
-    "lastChecked": "2026-12-27T18:57:13.541Z",
+    "lastChecked": "2026-12-31T20:10:21.298Z",
     "revisionIdentifier": "9ca8c14e",
-    "lastVerified": "2026-12-27T18:57:13.541Z"
+    "lastVerified": "2026-12-31T20:10:21.298Z"
   },
   "temporalio-temporal": {
     "name": "temporal",
@@ -6900,14 +6899,14 @@
     "officialUrl": "https://github.com/envoyproxy/envoy",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-30T10:48:17.034Z",
-    "lastVerified": "2026-12-30T10:48:17.034Z",
+    "lastChecked": "2026-12-31T20:10:29.457Z",
+    "lastVerified": "2026-12-31T20:10:29.457Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "0c2f2bbaa0d89eb22673a6c97169cc5e233ab74a72f5c5a295a46cdb55591377",
+    "contentHash": "2fb1f9a985deeb7ed3ada2cc55b43c9f998d1065b5e9b4a66ca9f4bf4fe9a0b8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7202,9 +7201,9 @@
   "jhspetersson-fselect": {
     "name": "fselect",
     "officialUrl": "https://github.com/jhspetersson/fselect",
-    "lastChecked": "2026-12-29T20:07:25.925Z",
+    "lastChecked": "2026-12-31T20:10:16.243Z",
     "revisionIdentifier": "633018cd",
-    "lastVerified": "2026-12-29T20:07:25.925Z"
+    "lastVerified": "2026-12-31T20:10:16.243Z"
   },
   "hf-google-embeddinggemma-2": {
     "name": "google/embeddinggemma-2",
@@ -14900,6 +14899,23 @@
     "learningId": "learn-huggingface-briaai-rmbg-3-0",
     "contentHash": "68a72e5d1ccbce28176fb8b6f4f950ba1debab40428e2807be4ee3f35ca8c639",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-huggingfacetb-smolvlm2-256m-video-instruct": {
+    "name": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+    "officialUrl": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T20:10:18.890Z",
+    "lastVerified": "2026-12-31T20:10:18.890Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
+    "contentHash": "6f1e4ca057fbb9bcf0b9f06ec15c4cb126c7a73de6e59268a88d49023b0cc2e0",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

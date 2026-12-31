@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T19:55:58.046Z",
+  "last_updated": "2026-12-31T20:12:19.323Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43478,
+  "total_items": 43489,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "c439c1d1",
-      "content_hash": "904aef1c2908d1dd9d2aabbc1811342ddd2b4280c2ee3731ee11ec26093ed103",
+      "source_version": "c8672f5a",
+      "content_hash": "e05cf5fa3100ea2610ff5bb0fb8c4c3fe35f58f895094db15c72bf5c5ac0c492",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T16:26:16.641Z"
+      "persisted_at": "2026-12-31T20:10:34.430Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "f22f025d",
-      "content_hash": "da8ff2e0a881300bfd7b739f098c5838595345cb6e2d21e80bab6a52daa2eb3c",
+      "source_version": "c8672f5a",
+      "content_hash": "569124a5eb8c421f1b21b925e2ca4f3f7084daf8fab6c9de95a659d493d489ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T06:40:30.109Z"
+      "persisted_at": "2026-12-31T20:10:34.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "6353079a9aadd6bc01589d776b003487be691f77ae77459b0b0414a6959f17f6",
+      "content_hash": "87a872b44c84c0f2ff184d2df529a720fa452cce9e2a9bad813d799f9bb782f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T02:34:14.142Z"
+      "persisted_at": "2026-12-31T20:12:18.873Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -218440,8 +218440,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "66f759bb",
-      "content_hash": "0c2f2bbaa0d89eb22673a6c97169cc5e233ab74a72f5c5a295a46cdb55591377",
+      "source_version": "abdde6a5",
+      "content_hash": "2fb1f9a985deeb7ed3ada2cc55b43c9f998d1065b5e9b4a66ca9f4bf4fe9a0b8",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -218639,6 +218639,11 @@
           "number": 16609,
           "title": "Make reset-after-completion not prematurely abort",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16834,
+          "title": "avoid spurious LB rebuilds and dead CLA copies on no-op EDS",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218646,7 +218651,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T10:48:19.292Z",
+      "verified_at": "2026-12-31T20:10:31.179Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218688,10 +218693,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "66f759bb",
-      "content_hash": "dc6550ee199fc7df808a271540de8622885a99ea37c43ddfab4506dc68e6e71d",
+      "source_version": "abdde6a5",
+      "content_hash": "bc0260eb38fe25f28acce4580992efd8565de67ef66126f1d493b83eea4fe14b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T10:48:21.333Z"
+      "persisted_at": "2026-12-31T20:10:32.809Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -219011,13 +219016,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-012F-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2W03-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "patrickdevivo-askgit-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "c59e64e0915ae47c8b21209bb2eaa5d9bbea6e86c246f70a6d5e21b264a64681",
+      "content_hash": "e02dc1dee4ab8bfdbc680d3e85efdfbef3f4ed48748bdb5c952efe6f7cbc2b91",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T09:10:33.832Z"
+      "persisted_at": "2026-12-31T20:12:18.435Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -219284,9 +219289,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "38f9842a29049938a35fbfcf486a78a4466a9a65799c8104834dc5d2cdd6fac9",
+      "content_hash": "65ea78dba868f4a4427cf97dcf92d3985f831502ac9d1e5bbbfd65acefe613a8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T10:48:38.279Z"
+      "persisted_at": "2026-12-31T20:12:15.126Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -219296,9 +219301,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "594e5502e9506158d0d2565773b5657978c522f08899d0b2f8486c5ff92261a7",
+      "content_hash": "0deb59c2f11535faf6783e807e70b0fb8a28da8e817354ef003036ef0381d759",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T10:48:38.744Z"
+      "persisted_at": "2026-12-31T20:12:15.992Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -226011,9 +226016,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c2263e8379bc9426c4ed1b3f90c3c9b4bff73eb0b358956066eec988fd035ca",
+      "content_hash": "87b107404d4ab7cce4e7ff24efc8f4ce1efcee8c48ba1bf697c7eae07dfe4994",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T02:34:15.011Z"
+      "persisted_at": "2026-12-31T20:12:19.323Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -320487,16 +320492,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
       "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "de9a96851b8839a4e856785f5ddf3375757f01d20728a7d6048f186c9422dbc4",
+      "content_hash": "6f1e4ca057fbb9bcf0b9f06ec15c4cb126c7a73de6e59268a88d49023b0cc2e0",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 16835,
+          "title": "Multimodal Token-ID Manifest Harmonization Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16836,
+          "title": "Temporal Latent Budget Allocation for Constrained Video Transformers",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T14:26:19.112Z",
+      "verified_at": "2026-12-31T20:12:05.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -324444,10 +324460,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/envoyproxy-envoy-agent-contract-envoyproxy-envoy-autonomous-specialist-persona.md",
       "title": "Agent Contract: envoyproxy/envoy Autonomous Specialist Persona",
       "repository": "envoyproxy/envoy",
-      "source_version": "6d870913",
-      "content_hash": "39956aa294fdb499341ef240a560e650e018439fc999c711bc129148846e2a75",
+      "source_version": "abdde6a5",
+      "content_hash": "f5f462c9b4e140fb1a0fc5ce377b18de910030f8d1eafa50dff175318667d07d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T05:42:23.921Z"
+      "persisted_at": "2026-12-31T20:10:33.296Z"
     },
     "rule-9338": {
       "learning_id": "rule-9338",
@@ -324483,9 +324499,9 @@
       "title": "Agent Contract: envoyproxy-envoy-learnings Autonomous Specialist Persona",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4442b216f5aff9130ba27261c49b894ad2ca9203c63a5e4aa72f49c445fc7e2",
+      "content_hash": "b14818b449e839ae2a6eeb00f082574128e2ba6f5e9a4893e71a6d6425e2cd26",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T05:47:17.985Z"
+      "persisted_at": "2026-12-31T20:12:15.594Z"
     },
     "rule-9339": {
       "learning_id": "rule-9339",
@@ -613844,6 +613860,144 @@
       "content_hash": "892f5c33b43db021e3b37add82e0c23e2e7828c4494e51fd2d1473d334e8f4f8",
       "domain_letter": "D",
       "persisted_at": "2026-12-31T19:55:56.874Z"
+    },
+    "rule-16834": {
+      "learning_id": "rule-16834",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16834,
+      "title": "avoid spurious LB rebuilds and dead CLA copies on no-op EDS",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "abdde6a5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T20:10:31.179Z"
+    },
+    "candidate_directive-avoid-spurious-lb-rebuilds-and-dead-cla-copies-on-no-op-eds": {
+      "item_id": "candidate_directive-avoid-spurious-lb-rebuilds-and-dead-cla-copies-on-no-op-eds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0M3O-avoid-spurious-lb-rebuilds-and-dead-cla-copies-on-no-op-eds.md",
+      "title": "avoid spurious LB rebuilds and dead CLA copies on no-op EDS",
+      "repository": "envoyproxy/envoy",
+      "source_version": "abdde6a5",
+      "content_hash": "ce7f8593cbff3972a5e5bdcb732a9f51a8eede92e46358b0a212a9cb21a541e8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T20:10:32.293Z"
+    },
+    "rule-16835": {
+      "learning_id": "rule-16835",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16835,
+      "title": "Multimodal Token-ID Manifest Harmonization Guard",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+      "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T20:12:05.484Z"
+    },
+    "rule-16836": {
+      "learning_id": "rule-16836",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16836,
+      "title": "Temporal Latent Budget Allocation for Constrained Video Transformers",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+      "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T20:12:05.484Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-c": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-c",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-huggingfacetb-smolvlm2-256m-video-instruct-technical-construction-intelligenc.md",
+      "title": "Technical Construction Intelligence: HuggingFaceTB/SmolVLM2-256M-Video-Instruct Core Invariants",
+      "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+      "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
+      "content_hash": "320597af82a304426f11594730d9e99e9e4661370f5358b86e4e9136c4db2b05",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T20:12:06.848Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-huggingfacetb-smolvlm2-256m-vi": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-huggingfacetb-smolvlm2-256m-vi",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-huggingfacetb-smolvlm2-256m-video-instruct-verification-protocol-empirical-de.md",
+      "title": "Verification Protocol: Empirical Defect Shield for HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+      "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+      "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
+      "content_hash": "eebe1be0c43b84da95f2d8daaf1d8f54f9e49fde0e8ddf05ade2634df347e65e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T20:12:07.385Z"
+    },
+    "candidate_directive-multimodal-token-id-manifest-harmonization-guard": {
+      "item_id": "candidate_directive-multimodal-token-id-manifest-harmonization-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2QN9-multimodal-token-id-manifest-harmonization-guard.md",
+      "title": "Multimodal Token-ID Manifest Harmonization Guard",
+      "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
+      "source_version": "HEAD",
+      "content_hash": "05e477c43dccc7b28ef8a38696a6f42d12e5926493eb5452580da6b92c1ebc5d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T20:12:11.495Z"
+    },
+    "candidate_directive-temporal-latent-budget-allocation-for-constrained-video-transformers": {
+      "item_id": "candidate_directive-temporal-latent-budget-allocation-for-constrained-video-transformers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2QNA-temporal-latent-budget-allocation-for-constrained-video-transformers.md",
+      "title": "Temporal Latent Budget Allocation for Constrained Video Transformers",
+      "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a5e7612bd403d632a14a4b3c1f6edf8c76d468f0b976a840cc8a564dad68c0fa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T20:12:12.034Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-huggingfacetb-smolvlm2-256m-video-instruc": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-huggingfacetb-smolvlm2-256m-video-instruc",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings-technical-construction-i.md",
+      "title": "Technical Construction Intelligence: hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings Core Invariants",
+      "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8b41145d75db2392f1de0eeb305ed9c0f1954401671fd2cc37c3d00a2faff84",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T20:12:12.506Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-huggingfacetb-smolvlm2-256m": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-huggingfacetb-smolvlm2-256m",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings-verification-protocol-em.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
+      "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a5ef99cf406f4f2c1c0d16fe60edd7f75e2e12247729571a303f83358601886d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T20:12:12.987Z"
+    },
+    "candidate_directive-eds-avoid-spurious-lb-rebuilds-and-dead-cla-copies-on-no-op-eds": {
+      "item_id": "candidate_directive-eds-avoid-spurious-lb-rebuilds-and-dead-cla-copies-on-no-op-eds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2T2D-eds-avoid-spurious-lb-rebuilds-and-dead-cla-copies-on-no-op-eds.md",
+      "title": "eds: avoid spurious LB rebuilds and dead CLA copies on no-op EDS",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90c781bac8a534c7c6e173f78f810a6085e158002e300071e72c307c76b8cc58",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T20:12:14.629Z"
     }
   },
   "ai-builder-brain": {

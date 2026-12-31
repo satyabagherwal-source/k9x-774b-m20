@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T19:55:57.307Z",
-  "total_records": 5122,
+  "last_updated": "2026-12-31T20:12:18.873Z",
+  "total_records": 5124,
   "domains": {
     "A": {
       "total": 66,
@@ -2796,7 +2796,7 @@
       ]
     },
     "H": {
-      "total": 1412,
+      "total": 1414,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4209,7 +4209,9 @@
         "domain_intelligence-technical-construction-intelligence-laion-clap-htsat-fused-core-invariants",
         "DOM-H-AA712CAA",
         "domain_intelligence-technical-construction-intelligence-hf-laion-clap-htsat-fused-learnings-core-inv",
-        "DOM-H-39B8E695"
+        "DOM-H-39B8E695",
+        "domain_intelligence-technical-construction-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-c",
+        "domain_intelligence-technical-construction-intelligence-hf-huggingfacetb-smolvlm2-256m-video-instruc"
       ]
     },
     "I": {
@@ -11226,10 +11228,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "904aef1c2908d1dd9d2aabbc1811342ddd2b4280c2ee3731ee11ec26093ed103",
-      "created_at": "2026-12-31T16:26:16.641Z"
+      "content_hash": "e05cf5fa3100ea2610ff5bb0fb8c4c3fe35f58f895094db15c72bf5c5ac0c492",
+      "created_at": "2026-12-31T20:10:34.430Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -12461,8 +12463,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "6353079a9aadd6bc01589d776b003487be691f77ae77459b0b0414a6959f17f6",
-      "created_at": "2026-12-31T02:34:14.142Z"
+      "content_hash": "87a872b44c84c0f2ff184d2df529a720fa452cce9e2a9bad813d799f9bb782f0",
+      "created_at": "2026-12-31T20:12:18.873Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -13574,8 +13576,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "dc6550ee199fc7df808a271540de8622885a99ea37c43ddfab4506dc68e6e71d",
-      "created_at": "2026-12-30T10:48:21.333Z"
+      "content_hash": "bc0260eb38fe25f28acce4580992efd8565de67ef66126f1d493b83eea4fe14b",
+      "created_at": "2026-12-31T20:10:32.809Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -13694,8 +13696,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "38f9842a29049938a35fbfcf486a78a4466a9a65799c8104834dc5d2cdd6fac9",
-      "created_at": "2026-12-30T10:48:38.279Z"
+      "content_hash": "65ea78dba868f4a4427cf97dcf92d3985f831502ac9d1e5bbbfd65acefe613a8",
+      "created_at": "2026-12-31T20:12:15.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -93626,6 +93628,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-31T19:55:51.287Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-c": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-c",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: HuggingFaceTB/SmolVLM2-256M-Video-Instruct Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-huggingfacetb-smolvlm2-256m-video-instruct-technical-construction-intelligenc.md",
+      "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+      "content_hash": "320597af82a304426f11594730d9e99e9e4661370f5358b86e4e9136c4db2b05",
+      "created_at": "2026-12-31T20:12:06.848Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-huggingfacetb-smolvlm2-256m-video-instruc": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-huggingfacetb-smolvlm2-256m-video-instruc",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings-technical-construction-i.md",
+      "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
+      "content_hash": "a8b41145d75db2392f1de0eeb305ed9c0f1954401671fd2cc37c3d00a2faff84",
+      "created_at": "2026-12-31T20:12:12.506Z"
     }
   }
 }

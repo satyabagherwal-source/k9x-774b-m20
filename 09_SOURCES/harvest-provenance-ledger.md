@@ -23205,3 +23205,6 @@ Every entry in this ledger must capture:
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `04914aed` | Multi-dimensional audit evidence | 2026-12-31T19:55:07.381Z |
 | `learn-github-onejs-one` | `https://github.com/onejs/one` | `d4c412ab` | Multi-dimensional audit evidence | 2026-12-31T19:55:13.077Z |
 | `learn-dom-f-da4d570d` | `project://restatedev-restate` | `04914aed` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-31T19:55:51.365Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `abdde6a5` | Multi-dimensional audit evidence | 2026-12-31T20:10:31.835Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `c8672f5a` | Multi-dimensional audit evidence | 2026-12-31T20:10:33.563Z |
+| `learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct` | `https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-31T20:12:06.055Z |
