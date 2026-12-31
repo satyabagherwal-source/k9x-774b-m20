@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-EX6L",
-    "timestamp": "2026-12-29T01:10:35.133Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "eb2fc5eb9d08da3471540e3968f285f213d2636c3191a21ac8cd2a845fa28d77",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-F1VH",
-    "timestamp": "2026-12-29T01:10:41.213Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "ef791860d7dcfd3bbdde2ed8ae603082ba3e0abde2c4b8327c3ffe785c80ab2b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-5M7V",
-    "timestamp": "2026-12-29T01:31:20.635Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "0d6baaf3dca1671c9d7a0f19f8458868412ca980eec273ac2852d7f259f4b0c1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-5R4F",
     "timestamp": "2026-12-29T01:31:26.991Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7445,51 @@
     "repository": "clockworklabs/SpacetimeDB",
     "learningId": "learn-github-clockworklabs-spacetimedb",
     "contentHash": "4bcefec7083d37520fc5fa0883d127034f3daa1da66a36a996690b6316045cf6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-WS9Y",
+    "timestamp": "2026-12-31T04:15:46.726Z",
+    "repository": "vllm-sr/mobius-1-flash",
+    "learningId": "learn-huggingface-vllm-sr-mobius-1-flash",
+    "contentHash": "59b9f470cbe53f54bfda286e4f8c4506507259b010846ea07d664b0288e6dc25",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-WU7J",
+    "timestamp": "2026-12-31T04:15:49.231Z",
+    "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
+    "contentHash": "cbbda01712c97c0d88bc10236d57b121535c93b1c0c53f2b111bc7e472ed138f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-X69R",
+    "timestamp": "2026-12-31T04:16:04.863Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "30e75074cf6ee2f07135cf6d19476d7e73916e2c10f2f9d10a0a7aa4d711682b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

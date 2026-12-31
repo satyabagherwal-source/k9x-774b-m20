@@ -25426,5 +25426,17 @@
     "qualityScore": 3923,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-30T19:01:10.745Z"
+  },
+  {
+    "name": "vllm-sr/mobius-1-flash",
+    "fullName": "vllm-sr/mobius-1-flash",
+    "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: vllm-sr/mobius-1-flash (245 likes, 828 downloads)",
+    "likes": 245,
+    "downloads": 828,
+    "qualityScore": 3278,
+    "discoveredAt": "2026-12-31T04:13:32.081Z"
   }
 ]

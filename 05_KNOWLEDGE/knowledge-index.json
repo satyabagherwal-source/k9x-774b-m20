@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T04:03:32.356Z",
-  "total_verified_learnings": 9454,
+  "last_updated": "2026-12-31T04:16:43.174Z",
+  "total_verified_learnings": 9455,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43159,
+  "total_items": 43164,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "8c8e6e1a",
-      "content_hash": "df67a4cbfe1cda03e74ca9aa48af3b589763bf7ef9eaef3402ed94d99abb5eee",
+      "source_version": "5b9db482",
+      "content_hash": "7f2dcdaf383fe78d3dd6955037c7f2e449a02fb7a3811442d970f8941ff7dfa1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T21:04:25.985Z"
+      "persisted_at": "2026-12-31T04:16:05.733Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "8c8e6e1a",
-      "content_hash": "9229fa2868fd528c17d947c06c3cc0eb45a4fe6de4563ec53454c924b5559c9e",
+      "source_version": "5b9db482",
+      "content_hash": "00598532ca2bb1e604ca35f7996dc24918c7697179779d42683923fde7897c28",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T21:04:26.523Z"
+      "persisted_at": "2026-12-31T04:16:06.156Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214657,13 +214657,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-limbo",
+      "slug": "tursodatabase-turso",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/limbo",
-      "source_version": "8c8e6e1a",
-      "content_hash": "89cfd25cab8e798d3b6f67209deaf2c8ac097933fd685dab5bd98c4cb7876e80",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "5b9db482",
+      "content_hash": "30e75074cf6ee2f07135cf6d19476d7e73916e2c10f2f9d10a0a7aa4d711682b",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214954,6 +214954,11 @@
           "number": 16684,
           "title": "Merge 'Automated CPU Optimization: less memory for large transactions, large row",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16727,
+          "title": "Merge 'core/translate: build the backing table of a new sequence without SQL tex",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214961,7 +214966,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T21:04:24.380Z",
+      "verified_at": "2026-12-31T04:16:04.321Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275729,7 +275734,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
       "source_version": "hf-unsloth-qwen3.8-flash-next-gguf",
-      "content_hash": "831797dde399ed77e4524d883ecc4a657920b46e433ab41b32ae7cb05dc9a524",
+      "content_hash": "cbbda01712c97c0d88bc10236d57b121535c93b1c0c53f2b111bc7e472ed138f",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md",
       "promoted_rules": [
@@ -275749,7 +275754,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T23:40:33.463Z",
+      "verified_at": "2026-12-31T04:15:48.703Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275766,9 +275771,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-Flash-Next-GGUF Core Invariants",
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
       "source_version": "hf-unsloth-qwen3.8-flash-next-gguf",
-      "content_hash": "67f540b8379bb53f53ca372e0e4cde16c36cc40ee2d0b1e2b9f9e8cd87d61ff8",
+      "content_hash": "6ecc3f2758b3d36cad9d9e24f6052a922c716d266f835daa01a62e3c06e81e75",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T23:40:34.554Z"
+      "persisted_at": "2026-12-31T04:15:49.621Z"
     },
     "rule-8675": {
       "learning_id": "rule-8675",
@@ -275830,9 +275835,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-flash-next-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "4227151d02e17d5f5c54326bfe18ce928a6beb1c15d7226f803e41f2db13cb1a",
+      "content_hash": "2a9d6e7b0a60202371cda59c5659b96617724c40a78fff11ede6cb49e52274ce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T23:40:57.068Z"
+      "persisted_at": "2026-12-31T04:16:38.889Z"
     },
     "learn-github-rainbow-me-rainbow": {
       "learning_id": "learn-github-rainbow-me-rainbow",
@@ -284038,9 +284043,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "8da72a267c75fc004830c24b1c645dcd53bf096e429a5a7e3a8eaf13eb440b9d",
+      "content_hash": "914e28b7c9cc501f9aa36f4f73079d3ad461403091a86b94a3300f73f8ccfee9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T16:48:59.254Z"
+      "persisted_at": "2026-12-31T04:16:41.257Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings",
@@ -284050,9 +284055,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-turso-learnings",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "1372cbaf425f46016ff359c3a0bd5d87fa450a9f8f173d2a5ebfe7c9f689c533",
+      "content_hash": "89d942e32a4febbf6ae2f879717ebfa80e9ad04d467d1ada03c5169146645a50",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T16:48:59.620Z"
+      "persisted_at": "2026-12-31T04:16:43.174Z"
     },
     "learn-huggingface-n4ze3m-tiny-voca": {
       "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
@@ -609178,6 +609183,83 @@
       "content_hash": "cebc9975687bac9843505ad5e353cd19683df86ec51fc162bc952084f3588540",
       "domain_letter": "K",
       "persisted_at": "2026-12-31T04:03:31.641Z"
+    },
+    "learn-huggingface-vllm-sr-mobius-1-flash": {
+      "learning_id": "learn-huggingface-vllm-sr-mobius-1-flash",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "vllm-sr/mobius-1-flash",
+      "repository": "vllm-sr/mobius-1-flash",
+      "slug": "hf-vllm-sr-mobius-1-flash",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+      "source_version": "hf-vllm-sr-mobius-1-flash",
+      "content_hash": "59b9f470cbe53f54bfda286e4f8c4506507259b010846ea07d664b0288e6dc25",
+      "dossier_path": "07_PROJECT_LEARNING/hf-vllm-sr-mobius-1-flash-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-vllm-sr-mobius-1-flash-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-31T04:15:46.222Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-vllm-sr-mobius-1-flash-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-vllm-sr-mobius-1-flash-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-mobius-1-flash-research-knowledge-intelligence-vllm-sr-mobius-1-flash.md",
+      "title": "Research & Knowledge Intelligence: vllm-sr/mobius-1-flash Core Invariants",
+      "repository": "vllm-sr/mobius-1-flash",
+      "source_version": "hf-vllm-sr-mobius-1-flash",
+      "content_hash": "17f77ea8926fd76a54d36f4370a7f37cbe6d18c36f756b449c0dac35cec69fe8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T04:15:47.161Z"
+    },
+    "rule-16727": {
+      "learning_id": "rule-16727",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16727,
+      "title": "Merge 'core/translate: build the backing table of a new sequence without SQL tex",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "5b9db482",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T04:16:04.321Z"
+    },
+    "candidate_directive-merge-core-translate-build-the-backing-table-of-a-new-sequence-without-sql-tex": {
+      "item_id": "candidate_directive-merge-core-translate-build-the-backing-table-of-a-new-sequence-without-sql-tex",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XY09-merge-core-translate-build-the-backing-table-of-a-new-sequence-without-sql-tex.md",
+      "title": "Merge 'core/translate: build the backing table of a new sequence without SQL tex",
+      "repository": "tursodatabase-turso-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e759b1f87d4b8bb166efcbae26e9436ef04a67f3fe8a88c9036f4542b920b61f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T04:16:40.809Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-vllm-sr-mobius-1-flash-learnings-core-invaria": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-vllm-sr-mobius-1-flash-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-mobius-1-flash-learnings-research-knowledge-intelligence-hf-vllm-sr-m.md",
+      "title": "Research & Knowledge Intelligence: hf-vllm-sr-mobius-1-flash-learnings Core Invariants",
+      "repository": "hf-vllm-sr-mobius-1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7a55483ced5838f136acabf24e5c6dc40ada43f2f2cc99e05f1fda97637e13c6",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-31T04:16:37.886Z"
     }
   },
   "ai-builder-brain": {

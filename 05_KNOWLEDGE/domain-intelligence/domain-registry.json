@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T04:03:32.024Z",
-  "total_records": 5068,
+  "last_updated": "2026-12-31T04:16:41.257Z",
+  "total_records": 5071,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1605,
+      "total": 1608,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1763,7 +1763,10 @@
         "DOM-D-E69EC980",
         "domain_intelligence-research-knowledge-intelligence-hf-facebook-stem-fission-learnings-core-invarian",
         "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-learnings-core-i"
+        "domain_intelligence-research-knowledge-intelligence-wiltodelta-remove-ai-watermarks-learnings-core-i",
+        "domain_intelligence-research-knowledge-intelligence-vllm-sr-mobius-1-flash-core-invariants",
+        "DOM-D-F2E8851A",
+        "domain_intelligence-research-knowledge-intelligence-hf-vllm-sr-mobius-1-flash-learnings-core-invaria"
       ]
     },
     "E": {
@@ -11277,10 +11280,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "df67a4cbfe1cda03e74ca9aa48af3b589763bf7ef9eaef3402ed94d99abb5eee",
-      "created_at": "2026-12-30T21:04:25.985Z"
+      "content_hash": "7f2dcdaf383fe78d3dd6955037c7f2e449a02fb7a3811442d970f8941ff7dfa1",
+      "created_at": "2026-12-31T04:16:05.733Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -25954,8 +25957,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-Flash-Next-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-flash-next-gguf-research-knowledge-intelligence-unsloth-qwen3.md",
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
-      "content_hash": "67f540b8379bb53f53ca372e0e4cde16c36cc40ee2d0b1e2b9f9e8cd87d61ff8",
-      "created_at": "2026-12-22T23:40:34.554Z"
+      "content_hash": "6ecc3f2758b3d36cad9d9e24f6052a922c716d266f835daa01a62e3c06e81e75",
+      "created_at": "2026-12-31T04:15:49.621Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings-cor",
@@ -25963,8 +25966,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-flash-next-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-flash-next-gguf-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
-      "content_hash": "4227151d02e17d5f5c54326bfe18ce928a6beb1c15d7226f803e41f2db13cb1a",
-      "created_at": "2026-12-22T23:40:57.068Z"
+      "content_hash": "2a9d6e7b0a60202371cda59c5659b96617724c40a78fff11ede6cb49e52274ce",
+      "created_at": "2026-12-31T04:16:38.889Z"
     },
     "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-core-invariants",
@@ -27230,8 +27233,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "8da72a267c75fc004830c24b1c645dcd53bf096e429a5a7e3a8eaf13eb440b9d",
-      "created_at": "2026-12-29T16:48:59.254Z"
+      "content_hash": "914e28b7c9cc501f9aa36f4f73079d3ad461403091a86b94a3300f73f8ccfee9",
+      "created_at": "2026-12-31T04:16:41.257Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -92558,6 +92561,66 @@
       "repository": "karmada-io-karmada-learnings",
       "content_hash": "350916fdbcb1747e789296b694692ee472f25a4e42df5bced3c15da195e368c1",
       "created_at": "2026-12-30T23:48:59.840Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-vllm-sr-mobius-1-flash-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-vllm-sr-mobius-1-flash-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: vllm-sr/mobius-1-flash Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-mobius-1-flash-research-knowledge-intelligence-vllm-sr-mobius-1-flash.md",
+      "repository": "vllm-sr/mobius-1-flash",
+      "content_hash": "17f77ea8926fd76a54d36f4370a7f37cbe6d18c36f756b449c0dac35cec69fe8",
+      "created_at": "2026-12-31T04:15:47.161Z"
+    },
+    "DOM-D-F2E8851A": {
+      "record_id": "DOM-D-F2E8851A",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): vllm-sr/mobius-1-flash",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-vllm-sr-mobius-1-flash-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/vllm-sr/mobius-1-flash](https://huggingface.co/vllm-sr/mobius-1-flash))  \n> **Source Version**: `hf-vllm-sr-m`  \n> **License**: Open-Source  \n> **Synth",
+      "content_hash": "6bb1027b6b069c599008c6698de4d7abd888f2e003248278e8aeabb723993257",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-vllm-sr-mobius-1-flash-learnings.md`  \n> **Source**: huggingface ([https://huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-vllm-sr-mobius-1-flash-learnings.md`  \n> **Source**: huggingface ([https://huggin",
+      "provenance": {
+        "source_uri": "project://hf-vllm-sr-mobius-1-flash/hf-vllm-sr-mobius-1-flash-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T04:16:09.262Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-vllm-sr-mobius-1-flash)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-vllm-sr-mobius-1-flash"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T04:16:37.056Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-vllm-sr-mobius-1-flash-learnings-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-vllm-sr-mobius-1-flash-learnings-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-vllm-sr-mobius-1-flash-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-mobius-1-flash-learnings-research-knowledge-intelligence-hf-vllm-sr-m.md",
+      "repository": "hf-vllm-sr-mobius-1-flash-learnings",
+      "content_hash": "7a55483ced5838f136acabf24e5c6dc40ada43f2f2cc99e05f1fda97637e13c6",
+      "created_at": "2026-12-31T04:16:37.886Z"
     }
   }
 }

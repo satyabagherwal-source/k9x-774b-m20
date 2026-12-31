@@ -23045,3 +23045,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-webai-official-twil-8b` | `https://huggingface.co/webAI-Official/TwIL-8B` | `hf-webai-o` | Multi-dimensional audit evidence | 2026-12-31T04:03:09.085Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `818114de` | Multi-dimensional audit evidence | 2026-12-31T04:03:19.318Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `20337f55` | Multi-dimensional audit evidence | 2026-12-31T04:03:23.928Z |
+| `learn-huggingface-vllm-sr-mobius-1-flash` | `https://huggingface.co/vllm-sr/mobius-1-flash` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-31T04:15:46.731Z |
+| `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-31T04:15:49.235Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `5b9db482` | Multi-dimensional audit evidence | 2026-12-31T04:16:04.868Z |
+| `learn-dom-d-f2e8851a` | `project://hf-vllm-sr-mobius-1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-vllm-sr-mobius-1-flash-learnings.md` | 2026-12-31T04:16:37.132Z |

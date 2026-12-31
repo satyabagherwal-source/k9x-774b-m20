@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T04:03:23.938Z",
+  "last_updated": "2026-12-31T04:16:04.878Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "89cfd25cab8e798d3b6f67209deaf2c8ac097933fd685dab5bd98c4cb7876e80",
-      "verified_at": "2026-12-30T21:04:24.965Z",
+      "content_hash": "30e75074cf6ee2f07135cf6d19476d7e73916e2c10f2f9d10a0a7aa4d711682b",
+      "verified_at": "2026-12-31T04:16:04.877Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T21:04:24.965Z"
+      "last_updated": "2026-12-31T04:16:04.877Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -18171,14 +18171,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-      "content_hash": "831797dde399ed77e4524d883ecc4a657920b46e433ab41b32ae7cb05dc9a524",
-      "verified_at": "2026-12-22T23:40:33.984Z",
+      "content_hash": "cbbda01712c97c0d88bc10236d57b121535c93b1c0c53f2b111bc7e472ed138f",
+      "verified_at": "2026-12-31T04:15:49.244Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T23:40:33.984Z"
+      "last_updated": "2026-12-31T04:15:49.244Z"
     },
     "baidu/ERNIE-5.5-Flash-Base": {
       "repository": "baidu/ERNIE-5.5-Flash-Base",
@@ -23924,6 +23924,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-30T19:05:03.594Z"
+    },
+    "vllm-sr/mobius-1-flash": {
+      "repository": "vllm-sr/mobius-1-flash",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-vllm-sr-mobius-1-flash",
+      "content_hash": "59b9f470cbe53f54bfda286e4f8c4506507259b010846ea07d664b0288e6dc25",
+      "verified_at": "2026-12-31T04:15:46.740Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-31T04:15:46.740Z"
     }
   },
   "repos": {

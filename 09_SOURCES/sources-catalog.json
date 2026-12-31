@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "de71ab99",
+    "sourceVersion": "5b9db482",
     "license": "MIT",
-    "contentHash": "6b3981a373edc7d0f7a95a3d1814a03b4483f60e96ef2df71803e08e6a0e10ac",
-    "lastHarvestedAt": "2026-12-29T16:48:48.716Z",
+    "contentHash": "30e75074cf6ee2f07135cf6d19476d7e73916e2c10f2f9d10a0a7aa4d711682b",
+    "lastHarvestedAt": "2026-12-31T04:16:04.868Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -12075,8 +12075,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-flash-next-gguf",
     "license": "Open-Source",
-    "contentHash": "831797dde399ed77e4524d883ecc4a657920b46e433ab41b32ae7cb05dc9a524",
-    "lastHarvestedAt": "2026-12-22T23:40:33.971Z",
+    "contentHash": "cbbda01712c97c0d88bc10236d57b121535c93b1c0c53f2b111bc7e472ed138f",
+    "lastHarvestedAt": "2026-12-31T04:15:49.235Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf"
   },
   "hf-baidu-ernie-5.5-flash-base": {
@@ -15808,5 +15808,15 @@
     "contentHash": "e6509b97cbb8c1e619fec7868a30f2c5d7aa6ff463e1b21ff52bc86f327fee93",
     "lastHarvestedAt": "2026-12-30T19:05:03.583Z",
     "learningId": "learn-github-wiltodelta-remove-ai-watermarks"
+  },
+  "hf-vllm-sr-mobius-1-flash": {
+    "repository": "vllm-sr/mobius-1-flash",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/vllm-sr/mobius-1-flash",
+    "sourceVersion": "hf-vllm-sr-mobius-1-flash",
+    "license": "Open-Source",
+    "contentHash": "59b9f470cbe53f54bfda286e4f8c4506507259b010846ea07d664b0288e6dc25",
+    "lastHarvestedAt": "2026-12-31T04:15:46.731Z",
+    "learningId": "learn-huggingface-vllm-sr-mobius-1-flash"
   }
 }

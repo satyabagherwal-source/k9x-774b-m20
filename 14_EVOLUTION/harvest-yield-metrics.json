@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T04:03:23.935Z",
-  "total_cycles_completed": 21577,
-  "total_learnings_persisted": 21577,
-  "total_rules_promoted": 18088,
+  "last_updated": "2026-12-31T04:16:04.874Z",
+  "total_cycles_completed": 21580,
+  "total_learnings_persisted": 21580,
+  "total_rules_promoted": 18089,
   "history": [
-    {
-      "timestamp": "2026-12-30T09:07:26.143Z",
-      "repository": "sfu-db/connector-x",
-      "learningId": "learn-github-sfu-db-connector-x",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T09:10:27.068Z",
-      "repository": "unsloth/flint-GGUF",
-      "learningId": "learn-huggingface-unsloth-flint-gguf",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T09:39:52.010Z",
-      "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
-      "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T09:39:55.564Z",
       "repository": "stencil-hq/tern",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-31T04:03:23.935Z",
       "repository": "clockworklabs/SpacetimeDB",
       "learningId": "learn-github-clockworklabs-spacetimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T04:15:46.737Z",
+      "repository": "vllm-sr/mobius-1-flash",
+      "learningId": "learn-huggingface-vllm-sr-mobius-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T04:15:49.242Z",
+      "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T04:16:04.874Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

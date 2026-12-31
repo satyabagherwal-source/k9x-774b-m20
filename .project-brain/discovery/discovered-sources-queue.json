@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T03:11:39.270Z",
+  "updated_at": "2026-12-31T04:16:40.229Z",
   "stats": {
-    "total_discovered": 24916,
-    "approved_pending_harvest": 23710,
+    "total_discovered": 24919,
+    "approved_pending_harvest": 23713,
     "harvested_count": 0,
     "rejected_count": 1206,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23670,
+      "COMMUNITY_AND_EXPERT": 23673,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -539745,6 +539745,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
         "fileName": "dragonflyoss-dragonfly-learnings.md"
+      }
+    },
+    "SRC-69D51C305EA1": {
+      "id": "SRC-69D51C305EA1",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+      "title": "https://huggingface.co/vllm-sr/mobius-1-flash",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:16:37.260Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-vllm-sr-mobius-1-flash-learnings.md",
+        "fileName": "hf-vllm-sr-mobius-1-flash-learnings.md"
+      }
+    },
+    "SRC-23046C22DEEB": {
+      "id": "SRC-23046C22DEEB",
+      "url": "https://claude.ai/code/session_019cgs5bcxXisbrVRSraHd2g",
+      "title": "https://claude.ai/code/session_019cgs5bcxXisbrVRSraHd2g",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:16:39.833Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+        "fileName": "tursodatabase-turso-learnings.md"
+      }
+    },
+    "SRC-A0743D10D742": {
+      "id": "SRC-A0743D10D742",
+      "url": "https://claude.ai/code/session_019cgs5XjhUj2fyZVZArcDrx",
+      "title": "https://claude.ai/code/session_019cgs5XjhUj2fyZVZArcDrx",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T04:16:40.228Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+        "fileName": "tursodatabase-turso-learnings.md"
       }
     }
   }

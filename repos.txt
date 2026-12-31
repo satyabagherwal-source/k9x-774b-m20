@@ -6334,3 +6334,7 @@ https://huggingface.co/facebook/stem-fission
 # --- Automatically Discovered by AI Scout Engine [2026-12-30T19:04:57.116Z] ---
 # [AI-AGENTS] wiltodelta/remove-ai-watermarks (3923 score) - Remove visible and invisible AI watermarks from images, video, audio, text, and 
 https://github.com/wiltodelta/remove-ai-watermarks
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-31T04:15:39.988Z] ---
+# [HUGGINGFACE-AI-MODELS] vllm-sr/mobius-1-flash (3278 score) - Verified Hugging Face Model: vllm-sr/mobius-1-flash (245 likes, 828 downloads)
+https://huggingface.co/vllm-sr/mobius-1-flash

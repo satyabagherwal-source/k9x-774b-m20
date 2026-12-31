@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T04:03:27.871Z",
-    "lastVerified": "2026-12-31T04:03:27.871Z",
+    "lastChecked": "2026-12-31T04:16:09.080Z",
+    "lastVerified": "2026-12-31T04:16:09.080Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-31T03:11:27.253Z",
+    "lastChecked": "2026-12-31T04:16:00.600Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-31T03:11:27.253Z"
+    "lastVerified": "2026-12-31T04:16:00.600Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1189,14 +1189,14 @@
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T16:48:47.107Z",
-    "lastVerified": "2026-12-29T16:48:47.107Z",
+    "lastChecked": "2026-12-31T04:16:02.995Z",
+    "lastVerified": "2026-12-31T04:16:02.995Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "6b3981a373edc7d0f7a95a3d1814a03b4483f60e96ef2df71803e08e6a0e10ac",
+    "contentHash": "30e75074cf6ee2f07135cf6d19476d7e73916e2c10f2f9d10a0a7aa4d711682b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1572,9 +1572,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-30T20:15:06.880Z",
+    "lastChecked": "2026-12-31T04:15:55.566Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-30T20:15:06.880Z"
+    "lastVerified": "2026-12-31T04:15:55.566Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3667,16 +3667,16 @@
   "gorhom-react-native-bottom-sheet": {
     "name": "react-native-bottom-sheet",
     "officialUrl": "https://github.com/gorhom/react-native-bottom-sheet",
-    "lastChecked": "2026-12-27T00:37:11.606Z",
+    "lastChecked": "2026-12-31T04:15:50.787Z",
     "revisionIdentifier": "9bfbeb52",
-    "lastVerified": "2026-12-27T00:37:11.606Z"
+    "lastVerified": "2026-12-31T04:15:50.787Z"
   },
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-29T20:07:33.343Z",
+    "lastChecked": "2026-12-31T04:15:53.062Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-29T20:07:33.343Z"
+    "lastVerified": "2026-12-31T04:15:53.062Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -13883,6 +13883,40 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-webai-official-twil-8b",
     "contentHash": "db67e4e5101a4f073083c4b4deaefc263948ded29338e981cb5ba4befa9307d5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-vllm-sr-mobius-1-flash": {
+    "name": "vllm-sr/mobius-1-flash",
+    "officialUrl": "https://huggingface.co/vllm-sr/mobius-1-flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T04:15:45.578Z",
+    "lastVerified": "2026-12-31T04:15:45.578Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-vllm-sr-mobius-1-flash",
+    "contentHash": "59b9f470cbe53f54bfda286e4f8c4506507259b010846ea07d664b0288e6dc25",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-unsloth-qwen3.8-flash-next-gguf": {
+    "name": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T04:15:48.258Z",
+    "lastVerified": "2026-12-31T04:15:48.258Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
+    "contentHash": "cbbda01712c97c0d88bc10236d57b121535c93b1c0c53f2b111bc7e472ed138f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

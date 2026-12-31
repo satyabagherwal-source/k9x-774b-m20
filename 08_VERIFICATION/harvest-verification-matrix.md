@@ -23012,3 +23012,7 @@
 | `CYCLE-20261231-GJO6` | `2026-12-31T04:03:09.078Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`db67e4e5...`) |
 | `CYCLE-20261231-GRKF` | `2026-12-31T04:03:19.311Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16624` | Yes (`16fc14c7...`) |
 | `CYCLE-20261231-GV4H` | `2026-12-31T04:03:23.921Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16726` | Yes (`4bcefec7...`) |
+| `CYCLE-20261231-WS9Y` | `2026-12-31T04:15:46.726Z` | `vllm-sr/mobius-1-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-mobius-1-flash-learnings.md` | Yes (`59b9f470...`) |
+| `CYCLE-20261231-WU7J` | `2026-12-31T04:15:49.231Z` | `unsloth/Qwen3.8-Flash-Next-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md` | Yes (`cbbda017...`) |
+| `CYCLE-20261231-X69R` | `2026-12-31T04:16:04.863Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16727` | Yes (`30e75074...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T04:16:37.132Z` | `hf-vllm-sr-mobius-1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F2E8851A` [Domain D] | Yes (`6bb1027b...`) |
