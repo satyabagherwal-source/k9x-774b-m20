@@ -23110,3 +23110,5 @@
 | `CYCLE-20261231-CBTH` | `2026-12-31T13:47:44.213Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16794` | Yes (`760628bb...`) |
 | `CYCLE-20261231-DKHF` | `2026-12-31T13:48:42.099Z` | `laion/clap-htsat-fused` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16795, Rule 16796, Rule 16797` | Yes (`8b673336...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T13:49:20.884Z` | `hf-laion-clap-htsat-fused` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-AA712CAA` [Domain H] | Yes (`c8000386...`) |
+| `CYCLE-20261231-XK3G` | `2026-12-31T14:04:14.716Z` | `adventists-ai/Sophon-Realtime-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md` | Yes (`eaf999be...`) |
+| `CYCLE-20261231-XMNU` | `2026-12-31T14:04:18.042Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16798` | Yes (`ec3864a9...`) |

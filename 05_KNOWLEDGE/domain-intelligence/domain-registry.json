@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T13:49:31.295Z",
+  "last_updated": "2026-12-31T14:04:31.232Z",
   "total_records": 5110,
   "domains": {
     "A": {
@@ -17919,8 +17919,8 @@
       "title": "Research & Knowledge Intelligence: adventists-ai/Sophon-Realtime-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-adventists-ai-sophon-realtime-v1-research-knowledge-intelligence-adventists-a.md",
       "repository": "adventists-ai/Sophon-Realtime-v1",
-      "content_hash": "935d008b9a373c3c5e54d82b3128a4c815122927b2fadba4590b16975ecbb1c0",
-      "created_at": "2026-12-23T06:57:51.503Z"
+      "content_hash": "abf7f6f43e5831a1e4b5243e68d430e37ed23b4bb1d101c5fb07dc072def2c7e",
+      "created_at": "2026-12-31T14:04:15.152Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-core-inv": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-core-inv",
@@ -17997,8 +17997,8 @@
       "title": "Research & Knowledge Intelligence: hf-adventists-ai-sophon-realtime-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-adventists-ai-sophon-realtime-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-adventists-ai-sophon-realtime-v1-learnings",
-      "content_hash": "11f7c5b8b145669ff23d960a376ccef9cbbea98f14e679adbb6b95645d8a1c29",
-      "created_at": "2026-12-23T06:58:06.539Z"
+      "content_hash": "4bf3cb29407f72e1985ca4ee74f1ea6592e510303e3cabd3dab1f49737c8ef75",
+      "created_at": "2026-12-31T14:04:29.303Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning",
@@ -35517,8 +35517,8 @@
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "repository": "nezhahq/nezha",
-      "content_hash": "0fc8939e54a7a5e83378665fa8d1d62f95b124f98814d1f1f970b5bee409f72a",
-      "created_at": "2026-12-24T16:40:50.429Z"
+      "content_hash": "892c49ea6f3fcbd68f31927a512658a4656e69ae57ec98db04230820bc7c7366",
+      "created_at": "2026-12-31T14:04:18.883Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants",
@@ -35526,8 +35526,8 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-learnings-architecture-intelligence-nezhahq-nezha-learnings-core-i.md",
       "repository": "nezhahq-nezha-learnings",
-      "content_hash": "384b36929a6cb534784cfc86d4334728824556c2654e4f4ddcc6d8a242fffdd3",
-      "created_at": "2026-12-24T16:41:03.435Z"
+      "content_hash": "5760352dfc3ba3c292c1d1be9a9ea63c5ab2dd0aa09f94f07f9a695ff3cde0eb",
+      "created_at": "2026-12-31T14:04:28.147Z"
     },
     "DOM-L-03EC8831": {
       "record_id": "DOM-L-03EC8831",
@@ -86206,8 +86206,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "600d9e2ea968076c6b059300534584b8118b8b52d45dfadf7c267d14fde6bc63",
-      "created_at": "2026-12-31T12:27:20.348Z"
+      "content_hash": "31c396d52394d00a0876e835faf4fb685565971a357c74cff6f3eebf28bda56a",
+      "created_at": "2026-12-31T14:04:31.232Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

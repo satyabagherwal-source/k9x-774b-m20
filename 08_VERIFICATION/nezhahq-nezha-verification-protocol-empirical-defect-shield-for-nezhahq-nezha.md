@@ -4,22 +4,22 @@
 {
   "source_repository": "nezhahq/nezha",
   "source_url": "https://github.com/nezhahq/nezha",
-  "source_version": "1ca064a6",
+  "source_version": "84a466cd",
   "license": "WTFPL",
-  "timestamp": "2026-12-27T11:22:58.823Z",
+  "timestamp": "2026-12-31T14:04:18.502Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nezhahq-nezha",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `1ca064a6`).  
-> **License**: WTFPL | **Timestamp**: `2026-12-27T11:22:58.823Z`  
+> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `84a466cd`).  
+> **License**: WTFPL | **Timestamp**: `2026-12-31T14:04:18.502Z`  
 > **Learning ID**: `learn-github-nezhahq-nezha`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nezhahq/nezha` (Commit: `1ca064a6`)
+- **Target Repository**: `nezhahq/nezha` (Commit: `84a466cd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T11:22:53.338Z  
+> **Harvest Timestamp**: 2026-12-31T14:04:16.011Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :trollface: Self-hosted, lightweight server and website monitoring and O&M tool
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10469 stars
+- **Stars / Engagement**: 10474 stars
 
 ---
 
@@ -1078,779 +1078,539 @@ func RestrictFileToOwner(path string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b3bb1ebd` (2026-12-26)
-**Commit Message**: fix(tsdb): adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMetrics v1.159.0 的查询接口 (#1276)
+### Incident Patch 1: `0d4c4847` (2026-12-29)
+**Commit Message**: fix(model): distinguish clock corrections from server restarts / 区分系统校时和服务器重启 (#1283)
 
-Share the 30-second deadline across index lookup and block reads in all three metric queries. Cover timeout boundaries and retry with real TSDB data.
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-Update the latency tests for go-json v0.12 and select the Go toolchain from go.mod for tests and release builds.
+**File**: `model/server.go` (modified, +117/-8)
+```diff
+@@ -133,13 +133,87 @@ type serverRuntimeHolder struct {
+ 	prevOut        uint64
+ 	// revision changes whenever host, state or the transfer snapshots change,
+ 	// so a persisted snapshot taken earlier never overwrites a later one.
+-	revision uint64
++	revision         uint64
++	pendingLowerBoot *lowerBootCandidate
+ 	// countryCode is the country of the Agent's address. It is kept here, not
+ 	// only in Server.GeoIP, so that a snapshot reads it consistently with its
+ 	// revision.
+ 	countryCode string
+ }
+ 
++type lowerBootCandidate struct {
++	bootTime       uint64
++	received       time.Time
++	reportSequence uint64
++}
++
++const (
++	// Allow the next periodic Host report (every ten minutes) plus collection delay.
++	hostBootTimeConfirmationWindow   = 15 * time.Minute
++	hostBootTimeFutureTolerance      = 5 * time.Minute
++	hostBootTimeClockStepJitter      = 2
++	hostBootTimeUptimeMatchTolerance = 30
++	hostBootTimeActiveReportWindow   = 2 * time.Minute
++	hostBootTimeWallClockEpoch       = 946684800 // 2000-01-01T00:00:00Z
++)
++
++func absDiffUint64(a, b uint64) uint64 {
++	if a >= b {
++		return a - b
++	}
++	return b - a
++}
++
++func isPlausibleForwardClockAdjustment(holder *serverRuntimeHolder, host *Host, createdAt time.Time) bool {
++	if createdAt.Unix() < hostBootTimeWallClockEpoch {
++		return false
++	}
++	if !holder.reporting || holder.state == nil || holder.state.Uptime == 0 || holder.lastActive.IsZero() {
++		return false
++	}
++	if createdAt.Before(holder.lastActive) || createdAt.Sub(holder.lastActive) > hostBootTimeActiveReportWindow {
++		return false
++	}
++	maxPlausible := uint64(createdAt.Add(hostBootTimeFutureTolerance).Unix())
++	if host.BootTime > maxPlausible {
++		return false
++	}
++	if host.BootTime-holder.host.BootTime <= hostBootTimeClockStepJitter {
++		return true
++	}
++	lastActiveUnix := holder.lastActive.Unix()
++	if lastActiveUnix <= 0 || holder.state.Uptime >= uint64(lastActiveUnix) {
++		return false
++	}
++	estimatedBoot := uint64(lastActiveUnix) - holder.state.Uptime
++	if absDiffUint64(holder.host.BootTime, estimatedBoot) > hostBootTimeUptimeMatchTolerance {
++		return absDiffUint64(host.BootTime, estimatedBoot) <= hostBootTimeUptimeMatchTolerance
++	}
++	// The Agent sends State before refreshing its cached boot time in Host.
++	// Even if uptime still points to the old boot, a boot well before the
++	// last live State cannot be a reboot since that report.
++	return host.BootTime+hostBootTimeUptimeMatchTolerance < uint64(lastActiveUnix)
++}
++
++func (holder *serverRuntimeHolder) confirmsLowerBoot(bootTime uint64, now time.Time) bool {
++	candidate := holder.pendingLowerBoot
++	if candidate == nil || bootTime == 0 || candidate.bootTime == 0 ||
++		now.Before(candidate.received) || now.Sub(candidate.received) > hostBootTimeConfirmationWindow ||
++		absDiffUint64(bootTime, candidate.bootTime) > hostBootTimeClockStepJitter {
++		return false
++	}
++	// Only a State received after the first Host can reflect the new cache.
++	if holder.reportSequence == candidate.reportSequence {
++		return true
++	}
++	if !holder.reporting || holder.state == nil || holder.state.Uptime == 0 ||
++		holder.lastActive.Unix() <= 0 || holder.state.Uptime >= uint64(holder.lastActive.Unix()) {
++		return false
++	}
++	estimatedBoot := uint64(holder.lastActive.Unix()) - holder.state.Uptime
++	return absDiffUint64(bootTime, estimatedBoot) <= hostBootTimeUptimeMatchTolerance
++}
++
+ type StateStreamLease struct {
+ 	holder     *serverRuntimeHolder
+ 	generation uint64
+@@ -154,13 +228,14 @@ type RuntimeHandle struct {
+ }
+ 
+ type HostReportResult struct {
+-	ServerID uint64
+-	UUID     string
+-	Applied  bool
+-	Initial  bool
+-	Equal    bool
+-	Stale    bool
+-	Restart  bool
++	ServerID      uint64
++	UUID          string
++	Applied       bool
++	Initial       bool
++	Equal         bool
++	Stale         bool
++	ClockAdjusted bool
++	Restart       bool
+ 	// HostChanged reports whether the stored host information changed, so
+ 	// that it has to be persisted again.
+ 	HostChanged bool
+@@ -202,6 +277,7 @@ func (handle RuntimeHandle) ApplyHostReportWithRuntime(host *Host, createdAt tim
+ 	}
+ 	result := HostReportResult{ServerID: canonical.ID, UUID: canonical.UUID}
+ 	if holder.host == nil {
++		holder.pendingLowerBoot = nil
+ 		holder.host = cloneHost(host)
+ 		canonical.Host = cloneHost(host)
+ 		holder.revision = NextServerSnapshotRevision()
+@@ -211,10 +287,29 @@ func (handle RuntimeHandle) ApplyHostReportWithRuntime(host *Host, createdAt tim
+ 		return result, nil
+ 	}
+ 	if host.BootTime < holder.host.BootTime {
++		futurePoisoned := false
++		if createdAt.Unix() >= hostBootTimeWallClockEpoch {
++			maxPlausible := uint64(createdAt.Add(hostBootTimeFutureTolerance).Unix())
++			futurePoisoned = holder.host.BootTime > maxPlausible && host.BootTime <= maxPlausible
++		}
++		if futurePoisoned || holder.confirmsLowerBoot(host.BootTime, createdAt) {
++			holder.pendingLowerBoot = nil
++			holder.host = cloneHost(host)
++			canonical.Host = cloneHost(host)
++			holder.revision = NextServerSnapshotRevision()
++			res
+```
+
+**File**: `model/server_runtime_ownership_test.go` (modified, +254/-0)
+```diff
+@@ -272,6 +272,153 @@ func TestServerRuntimeOwnership_hostReportClassifiesLowerAndEqualWithoutRestart(
+ 	require.Equal(t, uint64(12), snapshot.PrevTransferInSnapshot)
+ }
+ 
++func TestServerRuntimeOwnership_hostReportRecoversFuturePoisonedBootTime(t *testing.T) {
++	now := time.Unix(1700000000, 0).UTC()
++	futureBoot := uint64(now.Add(8 * time.Hour).Unix())
++	realBoot := uint64(now.Add(-1 * time.Hour).Unix())
++
++	server := &Server{Common: Common{ID: 61}, UUID: "server-61"}
++	InitServer(server)
++	require.True(t, server.SetHost(&Host{BootTime: futureBoot, Version: "1.0.0"}))
++	lease := server.AttachStateStream(runtimeOwnershipStream{})
++	require.True(t, lease.UpdateState(&HostState{Uptime: 3600, NetInTransfer: 120, NetOutTransfer: 80}, now.Add(-10*time.Second)))
++	require.True(t, server.SetTransferSnapshots(100, 50))
++	persistCalls := 0
++	persist := func(Transfer) error { persistCalls++; return nil }
++
++	result, err := server.RuntimeHandle().ApplyHostReport(&Host{BootTime: realBoot, Version: "2.0.0"}, now, persist)
++	require.NoError(t, err)
++	require.True(t, result.Applied)
++	require.True(t, result.ClockAdjusted)
++	require.True(t, result.HostChanged)
++	require.False(t, result.Restart)
++	require.False(t, result.Stale)
++	require.Zero(t, persistCalls)
++
++	snapshot := server.RuntimeSnapshot()
++	require.Equal(t, realBoot, snapshot.Host.BootTime)
++	require.Equal(t, "2.0.0", snapshot.Host.Version)
++	require.Equal(t, uint64(100), snapshot.PrevTransferInSnapshot)
++	require.Equal(t, uint64(50), snapshot.PrevTransferOutSnapshot)
++	require.Equal(t, uint64(3600), snapshot.State.Uptime)
++}
++
++func TestServerRuntimeOwnership_hostReportConfirmsConsecutiveLowerBootTime(t *testing.T) {
++	now := time.Unix(1700000000, 0).UTC()
++	initialBoot := uint64(now.Add(-10 * time.Minute).Unix())
++	adjustedBoot := uint64(now.Add(-8 * time.Hour).Unix())
++
++	server := &Server{Common: Common{ID: 62}, UUID: "server-62"}
++	InitServer(server)
++	require.True(t, server.SetHost(&Host{BootTime: initialBoot, Version: "1.0.0"}))
++	lease := server.AttachStateStream(runtimeOwnershipStream{})
++	require.True(t, lease.UpdateState(&HostState{Uptime: 600, NetInTransfer: 90, NetOutTransfer: 45}, now.Add(-5*time.Second)))
++	require.True(t, server.SetTransferSnapshots(30, 15))
++	persistCalls := 0
++	persist := func(Transfer) error { persistCalls++; return nil }
++	handle := server.RuntimeHandle()
++
++	first, err := handle.ApplyHostReport(&Host{BootTime: adjustedBoot, Version: "2.0.0"}, now, persist)
++	require.NoError(t, err)
++	require.True(t, first.Stale)
++	require.False(t, first.Applied)
++	require.Equal(t, "1.0.0", server.RuntimeSnapshot().Host.Version)
++
++	second, err := handle.ApplyHostReport(&Host{BootTime: adjustedBoot + 1, Version: "2.0.0"}, now.Add(time.Minute), persist)
++	require.NoError(t, err)
++	require.True(t, second.Applied)
++	require.True(t, second.ClockAdjusted)
++	require.True(t, second.HostChanged)
++	require.False(t, second.Restart)
++	require.False(t, second.Stale)
++	require.Zero(t, persistCalls)
++
++	snapshot := server.RuntimeSnapshot()
++	require.Equal(t, adjustedBoot+1, snapshot.Host.BootTime)
++	require.Equal(t, "2.0.0", snapshot.Host.Version)
++	require.Equal(t, uint64(30), snapshot.PrevTransferInSnapshot)
++	require.Equal(t, uint64(15), snapshot.PrevTransferOutSnapshot)
++}
++
++func TestServerRuntimeOwnership_hostReportClearsPendingLowerBootTimeOnEqual(t *testing.T) {
++	now := time.Unix(1700000000, 0).UTC()
++	initialBoot := uint64(now.Add(-10 * time.Minute).Unix())
++	staleBoot := uint64(now.Add(-20 * time.Minute).Unix())
++
++	server := &Server{Common: Common{ID: 63}, UUID: "server-63"}
++	InitServer(server)
++	require.True(t, server.SetHost(&Host{BootTime: initialBoot, Version: "1.0.0"}))
++	handle := server.RuntimeHandle()
++
++	first, err := handle.ApplyHostReport(&Host{BootTime: staleBoot, Version: "old"}, now, nil)
++	require.NoError(t, err)
++	require.True(t, first.Stale)
++
++	equal, err := handle.ApplyHostReport(&Host{BootTime: initialBoot, Version: "1.0.0"}, now.Add(time.Second), nil)
++	require.NoError(t, err)
++	require.True(t, equal.Equal)
++
++	secondStale, err := handle.ApplyHostReport(&Host{BootTime: staleBoot, Version: "old"}, now.Add(2*time.Second), nil)
++	require.NoError(t, err)
++	require.True(t, secondStale.Stale)
++	require.Equal(t, initialBoot, server.RuntimeSnapshot().Host.BootTime)
++}
++
++func TestServerRuntimeOwnership_hostReportAdjustsForwardClockStepWithoutRestart(t *testing.T) {
++	now := time.Unix(1700000000, 0).UTC()
++	skewedPastBoot := uint64(now.Add(-8*time.Hour - 10*time.Minute).Unix())
++	correctedBoot := uint64(now.Add(-10 * time.Minute).Unix())
++
++	server := &Server{Common: Common{ID: 64}, UUID: "server-64"}
++	InitServer(server)
++	require.True(t, server.SetHost(&Host{BootTime: skewedPastBoot, Version: "1.0.0"}))
++	lease := server.AttachStateStream(runtimeOwnershipStream{})
++	require.True(t, lease.UpdateState(&HostState{Uptime: 600, NetInTransfer: 200, NetOutTransfer: 100}, now.Add(-5*time.Second)))
++	require.True(t, server.SetTransferSnaps
+```
+
+**File**: `service/singleton/server_snapshot_test.go` (modified, +31/-0)
+```diff
+@@ -508,3 +508,34 @@ func TestServerSnapshotSettledLargeTotalsRoundTrip(t *testing.T) {
+ 	in, out = recordedTransfer(t)
+ 	require.Equal(t, [2]uint64{5, 2}, [2]uint64{in, out}, "a small growth")
+ }
++
++func TestServerSnapshotRecoversFuturePoisonedBootTime(t *testing.T) {
++	setupServerSnapshotTest(t)
++	s := restartDashboard(t)
++	now := time.Now().UTC().Truncate(time.Second)
++	futureBoot := uint64(now.Add(8 * time.Hour).Unix())
++	realBoot := uint64(now.Add(-1 * time.Hour).Unix())
++
++	reportHost(t, s, model.Host{BootTime: futureBoot, Version: "1.0.0"})
++	ServerSnapshotShared.Flush(false)
++
++	restored := restartDashboard(t)
++	require.Equal(t, futureBoot, restored.RuntimeSnapshot().Host.BootTime)
++	require.Equal(t, "1.0.0", restored.RuntimeSnapshot().Host.Version)
++
++	result := reportHost(t, restored, model.Host{BootTime: realBoot, Version: "2.0.0"})
++	require.True(t, result.Applied)
++	require.True(t, result.ClockAdjusted)
++	require.True(t, result.HostChanged)
++	require.False(t, result.Restart)
++	require.False(t, result.Stale)
++	ServerSnapshotShared.Flush(false)
++
++	var row model.ServerSnapshot
++	require.NoError(t, DB.First(&row, "server_id = ?", 1).Error)
++	require.Contains(t, row.Host, `"version":"2.0.0"`)
++
++	again := restartDashboard(t)
++	require.Equal(t, realBoot, again.RuntimeSnapshot().Host.BootTime)
++	require.Equal(t, "2.0.0", again.RuntimeSnapshot().Host.Version)
++}
+```
+
+---
+
+### Incident Patch 2: `6fcf0a34` (2026-12-29)
+**Commit Message**: build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 in the github-actions group (#1287)
 
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
 **File**: `.github/workflows/release.yml` (modified, +1/-1)
 ```diff
-@@ -57,7 +57,7 @@ jobs:
-       - name: Set up Go
-         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+@@ -157,7 +157,7 @@ jobs:
+           done
+ 
+       - name: Release
+-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
++        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
          with:
--          go-version: "^1.26.6"
-+          go-version-file: go.mod
- 
-       - name: generate swagger docs
-         run: |
-```
-
-**File**: `.github/workflows/test.yml` (modified, +3/-3)
-```diff
-@@ -31,7 +31,7 @@ jobs:
-           persist-credentials: false
-       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
--          go-version: "^1.26.6"
-+          go-version-file: go.mod
-           cache: false
- 
-       - name: Generate Swagger docs
-@@ -57,7 +57,7 @@ jobs:
-           persist-credentials: false
-       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
--          go-version: "^1.26.6"
-+          go-version-file: go.mod
-           cache: false
- 
-       - name: Generate Swagger docs
-@@ -130,7 +130,7 @@ jobs:
-       - name: Set up Go
-         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
--          go-version: "^1.26.6"
-+          go-version-file: nezha/go.mod
-           cache: false
-       - name: Prepare Dashboard build inputs
-         working-directory: nezha
-```
-
-**File**: `cmd/dashboard/controller/service_latency_security_test.go` (modified, +1/-3)
-```diff
-@@ -13,9 +13,7 @@ import (
- 	"github.com/nezhahq/nezha/service/singleton"
- )
- 
--// A number beyond the float32 range is refused by encoding/json while binding
--// and binds as an infinity under the go_json build tag; neither build may
--// persist it, or the service list stops being valid JSON for every admin.
-+// Neither JSON decoder may let an overflowing latency reach persistence.
- func TestServiceRejectsOutOfRangeLatency(t *testing.T) {
- 	setupCoverPATFixture(t)
- 	r := serviceTypeSecurityRouter()
-```
-
-**File**: `integration/agentcompat/internal/workflowpolicy/quality_workflow_test.go` (modified, +3/-1)
-```diff
-@@ -144,6 +144,7 @@ type qualityEnv struct {
- type qualityWith struct {
- 	PersistCredentials *bool  `yaml:"persist-credentials"`
- 	GoVersion          string `yaml:"go-version"`
-+	GoVersionFile      string `yaml:"go-version-file"`
- 	Cache              *bool  `yaml:"cache"`
- 	Repository         string `yaml:"repository"`
- 	Ref                string `yaml:"ref"`
-@@ -170,7 +171,8 @@ func requireCheckoutAndSetupGo(t *testing.T, steps []qualityStep) {
- 	require.False(t, *checkout.With.PersistCredentials)
- 	setupGo := steps[1]
- 	requirePinnedActionRepository(t, setupGo.Uses, "actions/setup-go")
--	require.Equal(t, "^1.26.6", setupGo.With.GoVersion)
-+	require.Empty(t, setupGo.With.GoVersion)
-+	require.Equal(t, "go.mod", setupGo.With.GoVersionFile)
- 	require.NotNil(t, setupGo.With.Cache)
- 	require.False(t, *setupGo.With.Cache)
- }
-```
-
-**File**: `integration/agentcompat/internal/workflowpolicy/stress_workflow_test.go` (modified, +2/-1)
-```diff
-@@ -57,7 +57,8 @@ func TestPolicy_NezhaStressWorkflowRunsCrossRepositoryTest(t *testing.T) {
- 
- 	setupGo := stressJob.stepNamed(t, "Set up Go")
- 	requirePinnedActionRepository(t, setupGo.Uses, "actions/setup-go")
--	require.Equal(t, "^1.26.6", setupGo.With.GoVersion)
-+	require.Empty(t, setupGo.With.GoVersion)
-+	require.Equal(t, "nezha/go.mod", setupGo.With.GoVersionFile)
- 	require.False(t, *setupGo.With.Cache)
- 
- 	prepareDashboardInputs := stressJob.stepNamed(t, "Prepare Dashboard build inputs")
-```
-
-**File**: `model/service.go` (modified, +1/-2)
-```diff
-@@ -358,8 +358,7 @@ func (m *Service) CronSpec() string {
- const MaxServiceDuration uint64 = 30 * 24 * 60 * 60
- 
- // ValidateServiceLatency rejects thresholds that cannot be rendered as JSON.
--// With the go_json build tag a request number beyond the float32 range binds
--// as an infinity, which would poison the service list for every viewer.
-+// Older go_json decoders converted out-of-range numbers to infinity.
- func ValidateServiceLatency(minLatency, maxLatency float32) error {
- 	for _, latency := range [...]float32{minLatency, maxLatency} {
- 		if math.IsNaN(float64(latency)) || math.IsInf(float64(latency), 0) {
-```
-
-**File**: `model/service_latency_test.go` (modified, +17/-8)
-```diff
-@@ -8,19 +8,28 @@ import (
- 	"github.com/stretchr/testify/require"
- )
- 
--func TestServicePersistenceRejectsNonFiniteLatency(t *testing.T) {
--	// go_json builds bind requests with goccy/go-json, which narrows a number
--	// beyond the float32 range to an infinity instead of refusing it.
--	var form ServiceForm
--	require.NoError(t, json.Unmarshal([]byte(`{"min_latency":-1e39,"max_latency":1e39}`), &form))
--	require.True(t, math.IsInf(float64(form.MinLatency), -1))
--	require.True(t, math.IsInf(float64(form.MaxLatency), 1))
--	require.Error(t, ValidateServiceLatency(form.MinLatency, form.MaxLatency))
-+func TestServiceFormRejectsOutOfRangeLatency(t *testing.T) {
-+	for field, body := range map[string]string{
-+		"min_latency": `{"min_latency":-1e39}`,
-+		"max_latency": `{"max_latency":1e39}`,
-+	} {
-+		form := ServiceForm{MinLatency: 1, MaxLatency: 2}
-+		var typeErr *json.UnmarshalTypeError
-+		require.ErrorAs(t, json.Unmarshal([]byte(body), &form), &typeErr)
-+		require.Equal(t, field, typeErr.Field)
-+		require.Equal(t, float32(1), form.MinLatency)
-+		require.Equal(t, float32(2), form.MaxLatency)
-+	}
-+}
- 
-+func TestServicePersistenceRejectsNonFiniteLatency(t *testing.T) {
- 	for _, latency := range []float32{float32(math.Inf(1)), float32(math.Inf(-1)), float32(math.NaN())} {
-+		require.Error(t, ValidateServiceLatency(latency, 0))
-+		require.Error(t, ValidateServiceLatency(0, latency))
- 		require.Error(t, (&Service{Type: TaskTypeHTTPGet, MinLatency: latency}).BeforeSave(nil), "min_latency %v must not be persisted", latency)
- 		require.Error(t, (&Service{Type: TaskTypeHTTPGet, MaxLatency: latency}).BeforeSave(nil), "max_latency %v must not be persisted", latency)
- 	}
- 
-+	require.NoError(t, (&Service{Type: TaskTypeHTTPGet}).BeforeSave(nil))
- 	require.NoError(t, (&Service{Type: TaskTypeHTTPGet, MinLatency: 1, MaxLatency: math.MaxFloat32}).BeforeSave(nil))
- }
-```
-
-**File**: `pkg/tsdb/query.go` (modified, +33/-18)
-```diff
-@@ -1,6 +1,7 @@
- package tsdb
- 
- import (
-+	"context"
- 	"fmt"
- 	"log"
- 	"sort"
-@@ -228,6 +229,29 @@ type metricPoint struct {
- 	value     float64
- }
- 
-+// A metric search shares one deadline across index lookup and block iteration.
-+type metricSearch struct {
-+	storage.Search
-+	ctx    context.Context
-+	cancel context.CancelFunc
-+}
-+
-+func (db *TSDB) startMetricSearch(parent context.Context, tfs *storage.TagFilters, tr storage.TimeRange) *metricSearch {
-+	ctx, cancel := context.WithTimeout(parent, 30*time.Second)
-+	search := &metricSearch{ctx: ctx, cancel: cancel}
-+	search.Init(ctx, nil, db.storage, []*storage.TagFilters{tfs}, tr, 100000)
-+	return search
-+}
-+
-+func (s *metricSearch) next() bool {
-+	return s.NextMetricBlock(s.ctx)
-+}
-+
-+func (s *metricSearch) close() {
-+	s.MustClose()
-+	s.cancel()
-+}
-+
- func (db *TSDB) queryMetricByServiceID(metric MetricType, serviceID string, tr storage.TimeRange) (map[uint64][]metricPoint, error) {
- 	tfs := storage.NewTagFilters()
- 	if err := tfs.Add(nil, []byte(metric), false, false); err != nil {
-@@ -237,17 +261,14 @@ func (db *TSDB) queryMetricByServiceID(metric MetricType, serviceID string, tr s
- 		return nil, err
- 	}
- 
--	deadline := uint64(time.Now().Add(30 * time.Second).Unix())
--
--	var search storage.Search
--	search.Init(nil, db.storage, []*storage.TagFilters{tfs}, tr, 100000, deadline)
--	defer search.MustClose()
-+	search := db.startMetricSearch(context.Background(), tfs, tr)
-+	defer search.close()
- 
- 	result := make(map[uint64][]metricPoint)
- 	var timestamps []int64
- 	var values []float64
- 
--	for search.NextMetricBlock() {
-+	for search.next() {
- 		mbr := search.MetricBlockRef
- 		var block storage.Block
- 		mbr.BlockRef.MustReadBlock(&block)
-@@ -483,17 +504,14 @@ func (db *TSDB) QueryServerMetrics(serverID uint64, metric MetricType, period Qu
- 		return nil, err
- 	}
- 
--	deadline := uint64(time.Now().Add(30 * time.Second).Unix())
--
--	var search storage.Search
--	search.Init(nil, db.storage, []*storage.TagFilters{tfs}, tr, 100000, deadline)
--	defer search.MustClose()
-+	search := db.startMetricSearch(context.Background(), tfs, tr)
-+	defer search.close()
- 
- 	var points []rawDataPoint
- 	var timestamps []int64
- 	var values []float64
- 
--	for search.NextMetricBlock() {
-+	for search.next() {
- 		mbr := search.MetricBlockRef
- 		var block storage.Block
- 		mbr.BlockRef.MustReadBlock(&block)
-@@ -610,17 +628,14 @@ func (db *TSDB) queryMetricByServerID(metric MetricType, serverID string, tr sto
- 		return nil, err
- 	}
- 
--	deadline := uint64(time.Now().Add(30 * time.Second).Unix())
--
--	var search storage.Search
--	search.Init(nil, db.storage, []*storage.TagFilters{tfs}, tr, 100000, deadline)
--	defer search.MustClose()
-+	search := db.startMetricSearch(context.Background(), tfs, tr)
-+	defer search.close()
- 
- 	result := make(map[uint64][]metricPoint)
- 	var timestamps []int64
- 	var values []float64
- 
--	for search.NextMetricBlock() {
-+	for search.next() {
- 		mbr := search.MetricBlockRef
- 		var block storage.Block
- 		mbr.BlockRef.MustReadBlock(&block)
+           files: "assets/*/*/*.zip"
+           generate_release_notes: true
 ```
 
 ---
 
-### Incident Patch 2: `86bdb17b` (2026-12-26)
-**Commit Message**: fix(auth): enforce resource scopes and session revocation across server operations / 统一服务器操作的资源权限和会话撤销检查
+### Incident Patch 3: `d344ae23` (2026-12-29)
+**Commit Message**: fix(oauth2): protect active bindings and clean up deleted accounts / 保护有效绑定并清理已删除账号的绑定 (#1284)
 
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `cmd/dashboard/controller/agent_update.go` (modified, +1/-1)
+**File**: `cmd/dashboard/controller/oauth2.go` (modified, +26/-14)
 ```diff
-@@ -208,7 +208,7 @@ func startAgentUpdates(c *gin.Context, serverIDs []uint64) <-chan agentUpdateOut
- 	outcomes := make(chan agentUpdateOutcome, len(serverIDs))
- 	userID := getUid(c)
- 	ctx, cancel := context.WithCancel(context.Background())
--	deregister := registerPATConnection(c, cancel)
-+	deregister := registerStreamConnection(c, cancel)
- 	go func() {
- 		defer cancel()
- 		defer deregister()
+@@ -3,6 +3,7 @@ package controller
+ import (
+ 	"context"
+ 	"encoding/json"
++	"errors"
+ 	"fmt"
+ 	"io"
+ 	"net/http"
+@@ -228,21 +229,32 @@ func oauth2callback(jwtConfig *jwt.GinJWTMiddleware) func(c *gin.Context) (any,
+ 					return singleton.Localizer.ErrorT("unauthorized")
+ 				}
+ 
+-				result := tx.Where("provider = ? AND open_id = ?", state.Provider, openId).Limit(1).Find(&bind)
+-				if result.Error != nil && result.Error != gorm.ErrRecordNotFound {
+-					return newGormError("%v", result.Error)
++				// Older dashboards left bindings behind on user deletion. Reclaim
++				// only this verified identity, without displacing a live owner.
++				owners := tx.Model(&model.User{}).Select("id")
++				if err := tx.Where("provider = ? AND open_id = ? AND user_id NOT IN (?)", state.Provider, openId, owners).
++					Delete(&model.Oauth2Bind{}).Error; err != nil {
++					return newGormError("%v", err)
+ 				}
+-				bind.UserID = user.ID
+-				bind.Provider = state.Provider
+-				bind.OpenID = openId
+-
+-				if result.Error == gorm.ErrRecordNotFound {
+-					result = tx.Create(&bind)
+-				} else {
+-					result = tx.Save(&bind)
+-				}
+-				if result.Error != nil {
+-					return newGormError("%v", result.Error)
++				err := tx.Where("provider = ? AND open_id = ?", state.Provider, openId).First(&bind).Error
++				switch {
++				case errors.Is(err, gorm.ErrRecordNotFound):
++					bind = model.Oauth2Bind{UserID: user.ID, Provider: state.Provider, OpenID: openId}
++					result := tx.Create(&bind)
++					if result.Error != nil {
++						return newGormError("%v", result.Error)
++					}
++				case err != nil:
++					return newGormError("%v", err)
++				case bind.UserID != user.ID:
++					return singleton.Localizer.ErrorT("this account is already bound to another user")
++				default:
++					bind.Provider = state.Provider
++					bind.OpenID = openId
++					result := tx.Save(&bind)
++					if result.Error != nil {
++						return newGormError("%v", result.Error)
++					}
+ 				}
+ 				return nil
+ 			})
 ```
 
-**File**: `cmd/dashboard/controller/agent_update_test.go` (modified, +1/-1)
+**File**: `cmd/dashboard/controller/oauth_bind_guard_test.go` (added, +174/-0)
 ```diff
-@@ -343,7 +343,7 @@ func TestDashboardUpdateStopsWhenTokenIsRevoked(t *testing.T) {
- 	token := &model.APIToken{ID: 990_001, UserID: 100}
- 	response, _ := runDashboardUpdate(t, 100, model.RoleMember, token, 1)
- 	require.Equal(t, []uint64{1}, response.Pending)
--	patConnectionRegistryShared.revokeToken(token.ID)
-+	streamConnections.revokeToken(token.ID)
- 	select {
- 	case <-disconnected:
- 	case <-time.After(5 * time.Second):
+@@ -0,0 +1,174 @@
++package controller
++
++import (
++	"encoding/json"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"net/url"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/nezhahq/nezha/model"
++	"github.com/nezhahq/nezha/service/singleton"
++	"github.com/patrickmn/go-cache"
++	"github.com/stretchr/testify/require"
++)
++
++func startOAuthBindFlow(t *testing.T, session *mcpOAuthTestSession) (string, *http.Cookie) {
++	t.Helper()
++	start := session.request(t, http.MethodGet, "/api/v1/oauth2/github?type=2", nil, true)
++	var body struct {
++		Success bool                      `json:"success"`
++		Data    model.Oauth2LoginResponse `json:"data"`
++	}
++	require.NoError(t, json.Unmarshal(start.Body.Bytes(), &body), start.Body.String())
++	require.True(t, body.Success, start.Body.String())
++	redirect, err := url.Parse(body.Data.Redirect)
++	require.NoError(t, err)
++	var stateCookie *http.Cookie
++	for _, cookie := range start.Result().Cookies() {
++		if cookie.Name == "nz-o2s" {
++			stateCookie = cookie
++		}
++	}
++	require.NotNil(t, stateCookie)
++	return redirect.Query().Get("state"), stateCookie
++}
++
++func TestOAuth2BindCallbackIdentityOwnership(t *testing.T) {
++	for _, tc := range []struct {
++		name          string
++		existingOwner string
++		openID        string
++		wantStatus    int
++		wantError     string
++		wantOwner     string
++		wantBinds     int64
++	}{
++		{name: "new identity creates binding", openID: "new-open-id", wantStatus: http.StatusFound, wantOwner: "self", wantBinds: 1},
++		{name: "deleted user releases identity", existingOwner: "deleted", openID: "released-open-id", wantStatus: http.StatusFound, wantOwner: "self", wantBinds: 1},
++		{name: "historical orphan is reclaimed", existingOwner: "orphan", openID: "orphan-open-id", wantStatus: http.StatusFound, wantOwner: "self", wantBinds: 1},
++		{name: "same user re-binds own identity", existingOwner: "self", openID: "own-open-id", wantStatus: http.StatusFound, wantOwner: "self", wantBinds: 1},
++		{name: "identity owned by another user is rejected", existingOwner: "other", openID: "taken-open-id", wantStatus: http.StatusOK, wantError: `"error":"this account is already bound to another user"`, wantOwner: "other", wantBinds: 1},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			session := setupMCPOAuthSession(t)
++			previousCache := singleton.Cache
++			singleton.Cache = cache.New(time.Minute, time.Minute)
++			t.Cleanup(func() { singleton.Cache = previousCache })
++			previousUsers, previousSecrets := singleton.UserInfoMap, singleton.AgentSecretToUserId
++			singleton.UserInfoMap, singleton.AgentSecretToUserId = map[uint64]model.UserInfo{}, map[string]uint64{}
++			t.Cleanup(func() { singleton.UserInfoMap, singleton.AgentSecretToUserId = previousUsers, previousSecrets })
++			require.NoError(t, singleton.DB.AutoMigrate(&model.Oauth2Bind{}))
++
++			other := model.User{Username: "other-oauth-owner", Role: model.RoleMember}
++			require.NoError(t, singleton.DB.Create(&other).Error)
++			require.NotEqual(t, session.userID, other.ID)
++
++			ownerID := session.userID
++			if tc.existingOwner != "" {
++				if tc.existingOwner != "self" {
++					ownerID = other.ID
++				}
++				require.NoError(t, singleton.DB.Create(&model.Oauth2Bind{
++					UserID: ownerID, Provider: "github", OpenID: tc.openID,
++				}).Error)
++			}
++
++			switch tc.existingOwner {
++			case "deleted":
++				require.NoError(t, singleton.DB.AutoMigrate(&model.Server{}, &model.Cron{}, &model.ServerTransfer{}))
++				deleted, err := singleton.DeleteUsers([]uint64{other.ID}, newGormError)
++				require.NoError(t, err)
++				require.Equal(t, []uint64{other.ID}, deleted)
++				var count int64
++				require.NoError(t, singleton.DB.Model(&model.Oauth2Bind{}).Where("user_id = ?", other.ID).Count(&count).Error)
++				require.Zero(t, count)
++			case "orphan":
++				// Simulate a database created before user deletion removed bindings.
++				require.NoError(t, singleton.DB.Delete(&other).Error)
++			}
++
++			singleton.Conf.Oauth2 = map[string]*model.Oauth2Config{"github": {
++				ClientID: "dashboard", ClientSecret: "secret",
++				Endpoint:    model.Oauth2Endpoint{AuthURL: "https://provider.example.invalid/authorize", TokenURL: "https://provider.example.invalid/token"},
++				UserInfoURL: "https://provider.example.invalid/userinfo", UserIDPath: "id",
++			}}
++
++			state, stateCookie := startOAuthBindFlow(t, session)
++
++			originalTransport := http.DefaultTransport
++			t.Cleanup(func() { http.DefaultTransport = originalTransport })
++			http.DefaultTransport = oauthUserInfoTransport(func(request *http.Request) (*http.Response, error) {
++				body := `{"access_token":"synthetic-provider-token","token_type":"Bearer"}`
++				if request.URL.Path == "/userinfo" {
++					body = `{"id":"` + tc.openID + `"}`
++				}
++				return &http.Response{StatusCode: http.StatusOK, Header: http.Header{"Content-Type": {"application/json"}}, Body: io.NopCloser(strings.NewReader(body)), Request: request}, nil
++			})
++
++			callback := httptest.NewRequest(http.MethodGet, "https://example.co
 ```
 
-**File**: `cmd/dashboard/controller/alertrule.go` (modified, +2/-2)
+**File**: `service/singleton/user.go` (modified, +6/-0)
 ```diff
-@@ -173,7 +173,7 @@ func batchDeleteAlertRule(c *gin.Context) (any, error) {
- 		return tx.Unscoped().Delete(&model.AlertRule{}, "id in (?)", deleted).Error
+@@ -172,6 +172,12 @@ func DeleteUsers(ids []uint64, errorFunc func(string, ...any) error) ([]uint64,
+ 		if err := tx.Model(&model.User{}).Where("id IN ?", ids).Pluck("id", &deleted).Error; err != nil {
+ 			return err
+ 		}
++		if len(deleted) == 0 {
++			return nil
++		}
++		if err := tx.Where("user_id IN ?", deleted).Delete(&model.Oauth2Bind{}).Error; err != nil {
++			return err
++		}
+ 		return tx.Where("id IN ?", deleted).Delete(&model.User{}).Error
  	})
  	if err != nil {
--		return nil, newGormError("%v", err)
-+		return nil, batchDeleteError(err)
- 	}
- 
- 	singleton.OnDeleteAlert(deleted)
-@@ -185,7 +185,7 @@ func validateRule(c *gin.Context, r *model.AlertRule) error {
- 		return singleton.Localizer.ErrorT("permission denied")
- 	}
- 	// 规范化必须先于 trigger task 权限校验（GHSA-8fgr-wx8p-v6q7）。
--	if err := normalizeAlertRuleReferences(r); err != nil {
-+	if err := normalizeAlertRuleReferences(c, r); err != nil {
- 		return err
- 	}
- 	if len(r.Rules) > 0 {
 ```
 
-**File**: `cmd/dashboard/controller/api_token.go` (modified, +1/-1)
+**File**: `service/singleton/user_test.go` (modified, +1/-1)
 ```diff
-@@ -211,7 +211,7 @@ func deleteAPIToken(c *gin.Context) (any, error) {
- 	// carries this PAT — ws/server, ws/transfer, terminal, FM. Without
- 	// this hook a deleted PAT keeps streaming until the underlying
- 	// connection naturally drops.
--	patConnectionRegistryShared.revokeToken(id)
-+	streamConnections.revokeToken(id)
- 	return nil, nil
- }
+@@ -18,7 +18,7 @@ func setupOnUserDeleteFixture(t *testing.T) (*ServerTransferClass, func()) {
  
-```
-
-**File**: `cmd/dashboard/controller/api_token_revoke_registry.go` (modified, +144/-107)
-```diff
-@@ -1,148 +1,185 @@
- package controller
- 
- import (
-+	"maps"
- 	"sync"
- 	"time"
- 
-+	jwt "github.com/appleboy/gin-jwt/v2"
-+	"github.com/gin-gonic/gin"
-+
- 	"github.com/nezhahq/nezha/model"
- )
- 
--// revokeTombstoneTTL bounds how long a revoked token id is remembered to
--// close the revoke->register race. The race window is a single request's
--// auth-to-register gap (sub-second); minutes of slack is ample. Without a
--// TTL the tombstone set grows unbounded over the process lifetime as PATs
--// are created and deleted.
-+// Remember revocations across the gap between authentication and registration.
- const revokeTombstoneTTL = 10 * time.Minute
- 
--// patConnectionRegistry tracks active long-lived connections (terminal,
--// FM, ws/server, ws/transfer, etc.) per PAT id so that deleteAPIToken can
--// cancel them immediately on revocation. Without this, a deleted PAT
--// keeps streaming until the underlying connection naturally drops.
--//
--// The registry deliberately holds no goroutines — it only stores cancel
--// hooks the connection setup already owns. Handlers register on entry
--// and deregister on exit; revokeToken walks the per-token slice and
--// invokes every hook under the lock.
--type patConnectionRegistry struct {
--	mu      sync.Mutex
--	byToken map[uint64]map[uint64]func()
--	// revoked is a tombstone set closing the revoke->register race: a
--	// connection can pass apiTokenAuthMiddleware (token cached in ctx) and
--	// only register its cancel hook AFTER deleteAPIToken already walked the
--	// registry. Without the tombstone that late registration would survive
--	// revocation. register consults revoked under the same lock and cancels
--	// immediately when the id is already gone.
--	revoked map[uint64]time.Time
--	nextID  uint64
--}
--
--func newPATConnectionRegistry() *patConnectionRegistry {
--	return &patConnectionRegistry{
--		byToken: make(map[uint64]map[uint64]func()),
--		revoked: make(map[uint64]time.Time),
--	}
-+type streamCredential struct {
-+	tokenID   uint64
-+	sessionID string
- }
- 
--// pruneRevokedLocked drops tombstones older than revokeTombstoneTTL. Caller
--// must hold r.mu. Bounds the tombstone set to recently-revoked ids.
--func (r *patConnectionRegistry) pruneRevokedLocked(now time.Time) {
--	for id, at := range r.revoked {
--		if now.Sub(at) > revokeTombstoneTTL {
--			delete(r.revoked, id)
--		}
-+type streamOwner struct {
-+	userID  uint64
-+	version uint64
-+	ip      string
-+}
-+
-+type activeStream struct {
-+	streamOwner
-+	cancel func()
-+}
-+
-+type userRevocation struct {
-+	throughVersion uint64
-+	at             time.Time
-+}
-+
-+type connectionRegistry struct {
-+	mu           sync.Mutex
-+	active       map[streamCredential]map[*activeStream]struct{}
-+	revoked      map[streamCredential]time.Time
-+	revokedUsers map[uint64]userRevocation
-+}
-+
-+func newConnectionRegistry() *connectionRegistry {
-+	return &connectionRegistry{
-+		active:       make(map[streamCredential]map[*activeStream]struct{}),
-+		revoked:      make(map[streamCredential]time.Time),
-+		revokedUsers: make(map[uint64]userRevocation),
- 	}
- }
- 
--// register stores cancel under tokenID and returns a deregister hook the
--// caller MUST invoke when the connection ends. Returning a closure
--// (rather than exposing an id) prevents callers from forgetting to clean
--// up and avoids leaking entries past connection lifetime.
--//
--// If tokenID was already revoked, register does NOT store the hook; it
--// cancels immediately and returns a no-op deregister, so a connection that
--// raced past revocation is torn down at once.
--func (r *patConnectionRegistry) register(tokenID uint64, cancel func()) func() {
-+var streamConnections = newConnectionRegistry()
-+
-+func (r *connectionRegistry) pruneLocked(now time.Time) {
-+	maps.DeleteFunc(r.revoked, func(_ streamCredential, at time.Time) bool {
-+		return now.Sub(at) > revokeTombstoneTTL
-+	})
-+	maps.DeleteFunc(r.revokedUsers, func(_ uint64, revocation userRevocation) bool {
-+		return now.Sub(revocation.at) > revokeTombstoneTTL
-+	})
-+}
-+
-+func (r *connectionRegistry) register(key streamCredential, owner streamOwner, cancel func()) func() {
- 	r.mu.Lock()
--	now := time.Now()
--	r.pruneRevokedLocked(now)
--	if at, dead := r.revoked[tokenID]; dead && now.Sub(at) <= revokeTombstoneTTL {
-+	r.pruneLocked(time.Now())
-+	_, revoked := r.revoked[key]
-+	user, changed := r.revokedUsers[owner.userID]
-+	if revoked || (changed && owner.version <= user.throughVersion) {
- 		r.mu.Unlock()
- 		cancel()
- 		return func() {}
- 	}
--	r.nextID++
--	id := r.nextID
--	conns, ok := r.byToken[tokenID]
--	if !ok {
--		conns = make(map[uint64]func())
--		r.byToken[tokenID] = conns
-+	stream := &activeStream{owner, cancel}
-+	if r.active[key] == nil {
-+		r.active[key] = make(map[*activeStream]struct{})
- 	}
--	conns[id] = cancel
-+	r.active[key][stream] = struct{}{}
- 	r.mu.Unlock()
--
--	var once sync.Once
- 	return func() {
--		once.Do(func() {
--			r.mu.Lock()
--			defer r.mu.Unlock()
--			if m, ok := r.byToken[tokenID]; ok {
--				delete(m, id)
--				if len(m) == 0 {
--	
-```
-
-**File**: `cmd/dashboard/controller/api_token_revoke_registry_race_test.go` (modified, +29/-4)
-```diff
-@@ -10,11 +10,11 @@ import (
- 
- // 撤销发生在 register 之前时，迟到的连接必须被立即取消，而不是存活下来。
- func TestRegisterAfterRevokeCancelsImmediately(t *testing.T) {
--	r := newPATConnectionRegistry()
-+	r := newConnectionRegistry()
- 	r.revokeToken(42)
- 
- 	var cancelled atomic.Bool
--	dereg := r.register(42, func() { cancelled.Store(true) })
-+	dereg := r.register(streamCredential{tokenID: 42}, streamOwner{}, func() { cancelled.Store(true) })
- 
- 	require.True(t, cancelled.Load(), "late registration on a revoked token must cancel at once")
- 	require.Equal(t, 0, r.countForToken(42), "revoked token must not retain connections")
-@@ -24,13 +24,13 @@ func TestRegisterAfterRevokeCancelsImmediately(t *testing.T) {
- // 并发 revoke/register 下不得有连接逃过撤销。
- func TestRevokeRegisterNoSurvivor(t *testing.T) {
- 	for iter := 0; iter < 200; iter++ {
--		r := newPATConnectionRegistry()
-+		r := newConnectionRegistry()
- 		var cancelled atomic.Bool
- 		var wg sync.WaitGroup
- 		wg.Add(2)
- 		go func() {
- 			defer wg.Done()
--			r.register(7, func() { cancelled.Store(true) })
-+			r.register(streamCredential{tokenID: 7}, streamOwner{}, func() { cancelled.Store(true) })
- 		}()
- 		go func() {
- 			defer wg.Done()
-@@ -44,3 +44,28 @@ func TestRevokeRegisterNoSurvivor(t *testing.T) {
- 		require.Equal(t, 0, r.countForToken(7), "iter %d: registry must be empty after revoke", iter)
- 	}
- }
-+
-+func TestConcurrentLogoutAndProfileChangeCloseStreamOnce(t *testing.T) {
-+	for range 100 {
-+		registry := newConnectionRegistry()
-+		login := streamCredential{sessionID: "before"}
-+		owner := streamOwner{userID: 17}
-+		var closed, freshClosed atomic.Int32
-+		var wg sync.WaitGroup
-+		var remove func()
-+		wg.Go(func() { remove = registry.register(login, owner, func() { closed.Add(1) }) })
-+		wg.Go(func() { registry.revokeCredential(login) })
-+		wg.Go(func() { registry.revokeUsers([]uint64{owner.userID}, 0) })
-+		wg.Go(func() {
-+			registry.register(streamCredential{sessionID: "after"}, streamOwner{userID: owner.userID, version: 1}, func() { freshClosed.Add(1) })
-+		})
-+		wg.Wait()
-+		remove()
-+		remove()
-+		require.EqualValues(t, 1, closed.Load())
-+		require.Zero(t, freshClosed.Load())
-+		registry.revokeUsers([]uint64{owner.userID}, 1)
-+		require.EqualValues(t, 1, freshClosed.Load())
-+		require.Empty(t, registry.active)
-+	}
-+}
-```
-
-**File**: `cmd/dashboard/controller/api_token_revoke_registry_test.go` (modified, +11/-11)
-```diff
-@@ -11,11 +11,11 @@ import (
- // deleteAPIToken can close active connections immediately. Without this,
- // a revoked PAT keeps streaming until the connection naturally drops.
- func TestPATConnectionRegistry_CancelsOnRevoke(t *testing.T) {
--	registry := newPATConnectionRegistry()
-+	registry := newConnectionRegistry()
- 	ctx, cancel := context.WithCancel(context.Background())
- 	defer cancel()
- 
--	deregister := registry.register(42, cancel)
-+	deregister := registry.register(streamCredential{tokenID: 42}, streamOwner{}, cancel)
- 	defer deregister()
- 
- 	registry.revokeToken(42)
-@@ -28,14 +28,14 @@ func TestPATConnectionRegistry_CancelsOnRevoke(t *testing.T) {
- }
- 
- func TestPATConnectionRegistry_DoesNotCancelOtherTokens(t *testing.T) {
--	registry := newPATConnectionRegistry()
-+	registry := newConnectionRegistry()
- 	ctxA, cancelA := context.WithCancel(context.Background())
- 	ctxB, cancelB := context.WithCancel(context.Background())
- 	defer cancelA()
- 	defer cancelB()
- 
--	deregisterA := registry.register(1, cancelA)
--	deregisterB := registry.register(2, cancelB)
-+	deregisterA := registry.register(streamCredential{tokenID: 1}, streamOwner{}, cancelA)
-+	deregisterB := registry.register(streamCredential{tokenID: 2}, streamOwner{}, cancelB)
- 	defer deregisterA()
- 	defer deregisterB()
- 
-@@ -55,9 +55,9 @@ func TestPATConnectionRegistry_DoesNotCancelOtherTokens(t *testing.T) {
- }
- 
- func TestPATConnectionRegistry_DeregisterClearsEntry(t *testing.T) {
--	registry := newPATConnectionRegistry()
-+	registry := newConnectionRegistry()
- 	_, cancel := context.WithCancel(context.Background())
--	deregister := registry.register(1, cancel)
-+	deregister := registry.register(streamCredential{tokenID: 1}, streamOwner{}, cancel)
- 
- 	deregister()
- 
-@@ -67,14 +67,14 @@ func TestPATConnectionRegistry_DeregisterClearsEntry(t *testing.T) {
- }
- 
- func TestPATConnectionRegistry_MultipleConnsPerToken(t *testing.T) {
--	registry := newPATConnectionRegistry()
-+	registry := newConnectionRegistry()
- 	ctx1, c1 := context.WithCancel(context.Background())
- 	ctx2, c2 := context.WithCancel(context.Background())
- 	defer c1()
- 	defer c2()
- 
--	d1 := registry.register(7, c1)
--	d2 := registry.register(7, c2)
-+	d1 := registry.register(streamCredential{tokenID: 7}, streamOwner{}, c1)
-+	d2 := registry.register(streamCredential{tokenID: 7}, streamOwner{}, c2)
- 	defer d1()
- 	defer d2()
- 
-@@ -94,6 +94,6 @@ func TestPATConnectionRegistry_MultipleConnsPerToken(t *testing.T) {
- }
- 
- func TestPATConnectionRegistry_RevokeUnknownTokenIsNoOp(t *testing.T) {
--	registry := newPATConnectionRegistry()
-+	registry := newConnectionRegistry()
- 	registry.revokeToken(999) // must not panic
- }
-```
-
-**File**: `cmd/dashboard/controller/api_token_scope.go` (modified, +5/-0)
-```diff
-@@ -116,6 +116,11 @@ func restScopeAllOf(scopes ...string) gin.HandlerFunc {
- // 个维护者把它当成普通 read scope 还原成 ScopeServerRead 重新打开提权链。
- func serverConfigSensitiveScope() string { return model.ScopeServerWrite }
- 
-+// An arbitrary file can contain agent credentials, regardless of its path.
-+func fileContentScopes() []string {
-+	return []string{model.ScopeServerRead, serverConfigSensitiveScope()}
-+}
-+
- // restPATForbiddenMiddleware 在「自我管理」类端点上显式拒绝 PAT。
- //
- // 这些端点（profile / api-tokens / oauth2 绑定 / refresh-token）一旦允许 PAT
-```
-
----
-
-### Incident Patch 3: `0e4b96f8` (2026-12-26)
-**Commit Message**: fix(backup): quote SQLite identifiers and compare origin fingerprints safely / 安全引用 SQLite 表名并校验备份来源指纹
-
-Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
-
-**File**: `pkg/backup/backup_test.go` (modified, +42/-0)
-```diff
-@@ -700,6 +700,28 @@ func TestOwnBackupWithBadOriginIsRejected(t *testing.T) {
- 	assert.NotContains(t, warningCodes(res), WarnOriginUnverified)
- }
- 
-+func TestForeignBackupClaimingLocalAuthKeyRequiresValidMAC(t *testing.T) {
-+	src := newTestEnv(t)
-+	recovery := src.configure()
-+	b := src.backup(TriggerManual)
-+	dst := newTestEnv(t)
-+	dst.configure()
-+	require.NotEqual(t, src.m.settings.Encryption.KeyID, dst.m.settings.Encryption.KeyID)
-+	localID := authKeyID(dst.m.settings.authKey())
-+	require.NotEmpty(t, localID)
-+	data := repack(t, src, b, recovery, func(m *Manifest, mac *string) {
-+		m.AuthKeyID = localID
-+		*mac = ""
-+	})
-+	res, err := dst.prepareUpload(data)
-+	require.NoError(t, err)
-+	require.NotEmpty(t, res.Checks)
-+	assert.False(t, res.CanApply)
-+	assert.Empty(t, res.RestoreToken)
-+	assert.Equal(t, CheckOrigin, lastCheck(res).Code)
-+	assert.False(t, lastCheck(res).OK)
-+}
-+
- // A backup from another dashboard (whose key this dashboard does not hold)
- // can be restored after an explicit acknowledgement, also when this
- // dashboard is configured itself.
-@@ -785,6 +807,26 @@ func TestBackupSizeLimitMatchesRestore(t *testing.T) {
- 	assert.Equal(t, CheckPayload, lastCheck(res).Code)
- }
- 
-+func TestInspectDatabaseCountsQuotedTableNames(t *testing.T) {
-+	e := newTestEnv(t)
-+	for _, stmt := range []string{
-+		`CREATE TABLE "select" (id INTEGER)`,
-+		`CREATE TABLE "disk.""usage"" %w" (id INTEGER)`,
-+		`INSERT INTO "disk.""usage"" %w" VALUES (1), (2), (3)`,
-+	} {
-+		_, err := e.db.Exec(stmt)
-+		require.NoError(t, err)
-+	}
-+	insp, err := inspectDatabase(e.dbPath)
-+	require.NoError(t, err)
-+	assert.True(t, insp.integrityOK)
-+	assert.True(t, insp.hasAdmin)
-+	assert.Equal(t, map[string]int64{
-+		"users": 1, "servers": 2, "jwt_sessions": 1,
-+		"select": 0, `disk."usage" %w`: 3,
-+	}, insp.tables)
-+}
-+
- func TestSQLiteURI(t *testing.T) {
- 	assert.Equal(t, "file:///C:/nezha/data/sqlite.db?mode=ro", sqliteURIFromSlash("C:/nezha/data/sqlite.db", "ro"))
- 	assert.Equal(t, "file:///dashboard/data/sqlite.db?mode=rw", sqliteURIFromSlash("/dashboard/data/sqlite.db", "rw"))
-```
-
-**File**: `pkg/backup/restore.go` (modified, +2/-1)
-```diff
-@@ -353,7 +353,8 @@ func (m *Manager) prepare(ctx context.Context, req PrepareRequest) (*PrepareResu
- 	// administrator explicitly acknowledges that its origin is unverifiable.
- 	authKey := s.authKey()
- 	macOK := len(authKey) > 0 && ex.MAC != "" && hmac.Equal([]byte(manifestMAC(authKey, ex.RawManifest)), []byte(ex.MAC))
--	ours := len(authKey) > 0 && (ex.Manifest.AuthKeyID == authKeyID(authKey) || slices.Contains(s.ownKeyIDs(), header.KeyID))
-+	ours := len(authKey) > 0 && (hmac.Equal([]byte(ex.Manifest.AuthKeyID), []byte(authKeyID(authKey))) ||
-+		slices.Contains(s.ownKeyIDs(), header.KeyID))
- 	originVerified := macOK
- 	if ours && !macOK {
- 		return fail(CheckOrigin, errors.New("the backup claims to come from this dashboard but its authentication code does not match"))
-```
-
-**File**: `pkg/backup/sqlite.go` (modified, +14/-8)
-```diff
-@@ -74,29 +74,35 @@ func inspectDatabase(path string) (*dbInspection, error) {
- 	if !out.integrityOK {
- 		return out, nil
- 	}
--	rows, err := db.Query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")
-+	// SQLite cannot bind identifiers. Its %w formatter doubles embedded
-+	// double quotes so each name stays inside one quoted identifier.
-+	rows, err := db.Query(`SELECT name, printf('SELECT COUNT(*) FROM main."%w"', name)
-+		FROM main.sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'`)
- 	if err != nil {
- 		return nil, err
- 	}
--	var names []string
-+	type tableCountQuery struct {
-+		name, query string
-+	}
-+	var tables []tableCountQuery
- 	for rows.Next() {
--		var n string
--		if err := rows.Scan(&n); err != nil {
-+		var table tableCountQuery
-+		if err := rows.Scan(&table.name, &table.query); err != nil {
- 			rows.Close()
- 			return nil, err
- 		}
--		names = append(names, n)
-+		tables = append(tables, table)
- 	}
- 	rows.Close()
- 	if err := rows.Err(); err != nil {
- 		return nil, err
- 	}
--	for _, n := range names {
-+	for _, table := range tables {
- 		var count int64
--		if err := db.QueryRow(`SELECT COUNT(*) FROM "` + strings.ReplaceAll(n, `"`, `""`) + `"`).Scan(&count); err != nil {
-+		if err := db.QueryRow(table.query).Scan(&count); err != nil {
- 			return nil, err
- 		}
--		out.tables[n] = count
-+		out.tables[table.name] = count
- 	}
- 	if _, ok := out.tables["users"]; ok {
- 		var admins int64
+ 	originalSecretMap := AgentSecretToUserId
+ 	AgentSecretToUserId = make(map[string]uint64)
+-	require.NoError(t, DB.AutoMigrate(&model.User{}, &model.Cron{}, &model.Transfer{}, &model.ServerGroupServer{}))
++	require.NoError(t, DB.AutoMigrate(&model.User{}, &model.Oauth2Bind{}, &model.Cron{}, &model.Transfer{}, &model.ServerGroupServer{}))
+ 	originalCronShared := CronShared
+ 	CronShared = &CronClass{
+ 		class: class[uint64, *model.Cron]{list: map[uint64]*model.Cron{}},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1279** (2026-12-27): feat(notification): improve notification readability and fix formatting bugs / 优化通知消息可读性并修复格式问题 (@iilemon)
-- **PR #1278** (closed): feat(notification): improve notification readability and fix formatting bugs / 优化通知消息可读性并修复格式问题 (@iilemon)
-- **PR #1277** (2026-12-26): feat(agent): deliver agent updates from the dashboard / 支持由面板下载并下发 Agent 更新 (@Zuoqiu-Yingyi)
-- **PR #1276** (2026-12-26): fix(tsdb): adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMetrics v1.159.0 的查询接口 (@Zuoqiu-Yingyi)
-- **PR #1275** (2026-12-22): build(deps): bump the go-dependencies group with 19 updates (@dependabot[bot])
-- **PR #1273** (2026-12-21): feat: add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 支持动态分组监控、流量校准和证书热更新 (@naiba)
+- **PR #1287** (2026-12-29): build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 in the github-actions group (@dependabot[bot])
+- **PR #1286** (2026-12-29): build(deps): bump github.com/gin-contrib/pprof from 1.5.9 to 1.5.10 in the go-dependencies group (@dependabot[bot])
+- **PR #1285** (2026-12-29): fix(dashboard): read client frames on the server stream WebSocket / 读取实时数据连接的客户端帧，避免内存持续增长 (@milkman-wang)
+- **PR #1284** (2026-12-29): fix(oauth2): guard existing bindings and create missing ones (@Beehtrix)
+- **PR #1283** (2026-12-29): fix(model): handle clock skew and future-poisoned boot_time in host reports / 修复时钟偏移及未来 boot_time 导致的 Host 锁死与误判重启 (@iilemon)
+- **PR #1282** (2026-12-29): fix(service): allow admin and legacy user_id=0 services to bind admin server groups / 允许管理员及历史迁移服务绑定管理员服务器分组 (@iilemon)
 
 ---
 
@@ -1870,31 +1630,75 @@ Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tsdb): adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMet
+## X. model): distinguish clock corrections from server restarts / 区分系统校时和服务器重启
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `model/server.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b3bb1ebd`: tsdb): adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMetrics v1.159.0 的查询接口. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d4c4847`: model): distinguish clock corrections from server restarts / 区分系统校时和服务器重启. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `model/server.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          go-version-file: go.mod
+	revision         uint64
+	pendingLowerBoot *lowerBootCandidate
+type lowerBootCandidate struct {
+	bootTime       uint64
+	received       time.Time
+	reportSequence uint64
+}
+
+const (
+	// Allow the next periodic Host report (every ten minutes) plus collection delay.
+	hostBootTimeConfirmationWindow   = 15 * time.Minute
+	hostBootTimeFutureTolerance      = 5 * time.Minute
+	hostBootTimeClockStepJitter      = 2
+	hostBootTimeUptimeMatchTolerance = 30
+	hostBootTimeActiveReportWindow   = 2 * time.Minute
+	hostBootTimeWallClockEpoch       = 946684800 // 2000-01-01T00:00:00Z
+)
+
+func absDiffUint64(a, b uint64) uint64 {
+	if a >= b {
+		return a - b
+	}
+	return b - a
+}
+
+func isPlausibleForwardClockAdjustment(holder *serverRuntimeHolder, host *Host, createdAt time.Time) bool {
+	if createdAt.Unix() < hostBootTimeWallClockEpoch {
+		return false
+	}
+	if !holder.reporting || holder.state == nil || holder.state.Uptime == 0 || holder.lastActive.IsZero() {
+		return false
+	}
+	if createdAt.Before(holder.lastActive) || createdAt.Sub(holder.lastActive) > hostBootTimeActiveReportWindow {
+		return false
+	}
+	maxPlausible := uint64(createdAt.Add(hostBootTimeFutureTolerance).Unix())
+	if host.BootTime > maxPlausible {
+		
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          go-version: "^1.26.6"
+	revision uint64
+	ServerID uint64
+	UUID     string
+	Applied  bool
+	Initial  bool
+	Equal    bool
+	Stale    bool
+	Restart  bool
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b3bb1ebd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d4c4847` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

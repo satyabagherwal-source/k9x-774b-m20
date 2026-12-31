@@ -4,24 +4,24 @@
 {
   "source_repository": "nezhahq/nezha",
   "source_url": "https://github.com/nezhahq/nezha",
-  "source_version": "696aa83e",
+  "source_version": "84a466cd",
   "license": "WTFPL",
-  "timestamp": "2026-12-24T16:40:50.003Z",
+  "timestamp": "2026-12-31T14:04:18.502Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nezhahq-nezha",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `696aa83e`).  
-> **License**: WTFPL | **Timestamp**: `2026-12-24T16:40:50.003Z`  
+> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `84a466cd`).  
+> **License**: WTFPL | **Timestamp**: `2026-12-31T14:04:18.502Z`  
 > **Learning ID**: `learn-github-nezhahq-nezha`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nezhahq/nezha:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T16:40:47.353Z  
+> **Harvest Timestamp**: 2026-12-31T14:04:16.011Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :trollface: Self-hosted, lightweight server and website monitoring and O&M tool
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10469 stars
+- **Stars / Engagement**: 10474 stars
 
 ---
 
@@ -60,10 +60,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"sync"
-	"time"
-
-	"github.com/hashicorp/go-uuid"
 
 	"github.com/nezhahq/nezha/model"
 	pb "github.com/nezhahq/nezha/proto"
@@ -74,76 +70,29 @@ import (
 // openFsTransferStream owns the task-to-agent IOStream lifecycle. The returned
 // cleanup is safe for concurrent callers and shares ownership with cancellation.
 func openFsTransferStream(ctx context.Context, serverID uint64, req *model.FsTransferRequest) (io.ReadWriteCloser, func(), error) {
-	if singleton.Conf == nil || !singleton.Conf.MCPEnabled() {
-		return nil, func() {}, errors.New("MCP is disabled by the dashboard administrator")
-	}
-	server, _ := singleton.ServerShared.Get(serverID)
-	if server == nil || server.GetTaskStream() == nil {
-		return nil, func() {}, errors.New("server offline")
-	}
-	releaseControl, controlErr := singleton.BeginServerControlFromContext(ctx, serverID)
-	if controlErr != nil {
-		return nil, func() {}, controlErr
-	}
-	var controlOnce sync.Once
-	releaseAdmission := func() { controlOnce.Do(releaseControl) }
-	defer releaseAdmission()
-	handler := rpc.NezhaHandlerSingleton
-
-	streamID, err := uuid.GenerateUUID()
-	if err != nil {
-		return nil, func() {}, err
-	}
-	req.StreamID = streamID
-	if err := handler.CreateStreamWithPurpose(streamID, 0, serverID, rpc.PurposeMCPTransfer); err != nil {
-		return nil, func() {}, err
-	}
-	var cleanupOnce sync.Once
-	cleanup := func() { cleanupOnce.Do(func() { _ = handler.CloseStream(streamID) }) }
-
-	body, err := json.Marshal(req)
-	if err != nil {
-		cleanup()
-		return nil, func() {}, err
-	}
-	// The stream is owned by cleanup until the caller receives it; every failure path releases it.
-	if singleton.Conf == nil || !singleton.Conf.MCPEnabled() {
-		cleanup()
-		return nil, func() {}, errors.New("MCP is disabled by the dashboard administrator")
-	}
-	if err := ctx.Err(); err != nil {
-		cleanup()
-		return nil, func() {}, err
-	}
-	if err := server.SendTask(&pb.Task{Type: model.TaskTypeFsTransfer, Data: string(body)}); err != nil {
-		cleanup()
-		if errors.Is(err, model.ErrTaskStreamOffline) {
-			return nil, func() {}, errors.New("server offline")
+	requireMCP := func() error {
+		if singleton.Conf == nil || !singleton.Conf.MCPEnabled() {
+			return errors.New("MCP is disabled by the dashboard administrator")
 		}
-		return nil, func() {}, err
+		return nil
 	}
-
-	releaseAdmission() // Registered streams are now covered by ownership revocation.
-	agentStream, ok := handler.WaitForAgent(ctx, streamID, 30*time.Second)
-	if !ok {
-		cleanup()
-		return nil, func() {}, errors.New("agent did not attach within 30s")
+	if err := requireMCP(); err != nil {
+		return nil, noopStreamCleanup, err
 	}
-
-	watcherDone := make(chan struct{})
-	var watcherOnce sync.Once
-	go func() {
-		select {
-		case <-ctx.Done():
-			cleanup()
-		case <-watcherDone:
+	admit := func() (func(), error) { return singleton.BeginServerControlFromContext(ctx, serverID) }
+	return openAgentStream(ctx, serverID, rpc.PurposeMCPTransfer, admit, func(streamID string) (*pb.Task, error) {
+		req.StreamID = streamID
+		body, err := json.Marshal(req)
+		if err != nil {
+			return nil, err
 		}
-	}()
-	wrappedCleanup := func() {
-		watcherOnce.Do(func() { close(watcherDone) })
-		cleanup()
-	}
-	return agentStream, wrappedCleanup, nil
+		// Disabling MCP revokes the registered streams, so a switch flipped
+		// before this one was registered has to be noticed here.
+		if err := requireMCP(); err != nil {
+			return nil, err
+		}
+		return &pb.Task{Type: model.TaskTypeFsTransfer, Data: string(body)}, nil
+	})
 }
 
 ```
@@ -528,6 +477,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 )
 
 func (dashboard *Dashboard) MCPReceiptCursor() MCPReceiptCursor {
@@ -549,6 +499,26 @@ func (dashboard *Dashboard) MCPReceiptEventsAfter(cursor MCPReceiptCursor) []MCP
 }
 
 func (dashboard *Dashboard) WaitForMCPReceiptPairs(ctx context.Context, cursor MCPReceiptCursor, expectations []MCPReceiptExpectation) ([]MCPReceiptPair, error) {
+	return dashboard.waitForMCPReceiptPairs(ctx, cursor, expectations, nil)
+}
+
+// WaitForMCPTaskPair isolates one operation when other Agents can still
+// deliver receipts after the cursor. Duplicate matching tasks are errors.
+func (dashboard *Dashboard) WaitForMCPTaskPair(ctx context.Context, cursor MCPReceiptCursor, serverID, taskType uint64) (MCPReceiptPair, error) {
+	if serverID == 0 || taskType == 0 {
+		return MCPReceiptPair{}, errors.New("MCP receipt requires a server and task type")
+	}
+	want := MCPReceiptExpectation{ServerID: serverID, TaskType: taskType}
+	pairs, err := dashboard.waitForMCPReceiptPairs(ctx, cursor, []MCPReceiptExpectation{want}, func(event MCPReceiptEvent) bool {
+		return event.ServerID != serverID || event.TaskType != taskType
+	})
+	if err != nil {
+		return MCPReceiptPair{}, err
+	}
+	return pairs[0], nil
+}
+
+func (dashboard *Dashboard) waitForMCPReceiptPairs(ctx context.Context, cursor MCPReceiptCursor, expectations []MCPReceiptExpectation, unrelated func(MCPReceiptEvent) bool) ([]MCPReceiptPair, error) {
 	if len(expectations) == 0 {
 		return nil, errors.New("MCP receipt expectations are empty")
 	}
@@ -557,6 +527,9 @@ func (dashboard *Dashboard) WaitForMCPReceiptPairs(ctx context.Context, cursor M
 		notify, closed := dashboard.eventNotify, dashboard.eventClosed
 		events := append([]MCPReceiptEvent(nil), dashboard.mcpReceiptEvents...)
 		dashboard.eventMu.RUnlock()
+		if unrelated != nil {
+			events = slices.DeleteFunc(events, unrelated)
+		}
 		pairs, complete, err := matchMCPReceiptPairs(events, cursor, expectations)
 		if err != nil {
 			return nil, err
@@ -1108,219 +1081,539 @@ func RestrictFileToOwner(path string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d479f00e` (2026-12-22)
-**Commit Message**: build(deps): bump the go-dependencies group with 19 updates
+### Incident Patch 1: `0d4c4847` (2026-12-29)
+**Commit Message**: fix(model): distinguish clock corrections from server restarts / 区分系统校时和服务器重启 (#1283)
 
-Bumps the go-dependencies group with 19 updates:
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-| Package | From | To |
-| --- | --- | --- |
-| [filippo.io/age](https://github.com/FiloSottile/age) | `1.3.2` | `1.4.0` |
-| [github.com/VictoriaMetrics/VictoriaMetrics](https://github.com/VictoriaMetrics/VictoriaMetrics) | `1.151.0` | `1.159.0` |
-| [github.com/gin-contrib/pprof](https://github.com/gin-contrib/pprof) | `1.5.4` | `1.5.9` |
-| [github.com/goccy/go-json](https://github.com/goccy/go-json) | `0.10.6` | `0.12.0` |
-| [github.com/hashicorp/go-uuid](https://github.com/hashicorp/go-uuid) | `1.0.3` | `1.0.4` |
-| [github.com/knadh/koanf/v2](https://github.com/knadh/koanf) | `2.3.6` | `2.4.1` |
-| [github.com/leonelquinteros/gotext](https://github.com/leonelquinteros/gotext) | `1.7.2` | `1.8.0` |
-| [github.com/mattn/go-sqlite3](https://github.com/mattn/go-sqlite3) | `1.14.50` | `1.14.55` |
-| [github.com/miekg/dns](https://github.com/miekg/dns) | `1.1.73` | `1.1.74` |
-| [github.com/modelcontextprotocol/go-sdk](https://github.com/modelcontextprotocol/go-sdk) | `1.7.0` | `1.9.1` |
-| [github.com/tidwall/gjson](https://github.com/tidwall/gjson) | `1.19.0` | `1.21.3` |
-| [golang
-
-**File**: `go.mod` (modified, +38/-38)
+**File**: `model/server.go` (modified, +117/-8)
 ```diff
-@@ -1,32 +1,32 @@
- module github.com/nezhahq/nezha
+@@ -133,13 +133,87 @@ type serverRuntimeHolder struct {
+ 	prevOut        uint64
+ 	// revision changes whenever host, state or the transfer snapshots change,
+ 	// so a persisted snapshot taken earlier never overwrites a later one.
+-	revision uint64
++	revision         uint64
++	pendingLowerBoot *lowerBootCandidate
+ 	// countryCode is the country of the Agent's address. It is kept here, not
+ 	// only in Server.GeoIP, so that a snapshot reads it consistently with its
+ 	// revision.
+ 	countryCode string
+ }
  
--go 1.26.6
-+go 1.27.5
++type lowerBootCandidate struct {
++	bootTime       uint64
++	received       time.Time
++	reportSequence uint64
++}
++
++const (
++	// Allow the next periodic Host report (every ten minutes) plus collection delay.
++	hostBootTimeConfirmationWindow   = 15 * time.Minute
++	hostBootTimeFutureTolerance      = 5 * time.Minute
++	hostBootTimeClockStepJitter      = 2
++	hostBootTimeUptimeMatchTolerance = 30
++	hostBootTimeActiveReportWindow   = 2 * time.Minute
++	hostBootTimeWallClockEpoch       = 946684800 // 2000-01-01T00:00:00Z
++)
++
++func absDiffUint64(a, b uint64) uint64 {
++	if a >= b {
++		return a - b
++	}
++	return b - a
++}
++
++func isPlausibleForwardClockAdjustment(holder *serverRuntimeHolder, host *Host, createdAt time.Time) bool {
++	if createdAt.Unix() < hostBootTimeWallClockEpoch {
++		return false
++	}
++	if !holder.reporting || holder.state == nil || holder.state.Uptime == 0 || holder.lastActive.IsZero() {
++		return false
++	}
++	if createdAt.Before(holder.lastActive) || createdAt.Sub(holder.lastActive) > hostBootTimeActiveReportWindow {
++		return false
++	}
++	maxPlausible := uint64(createdAt.Add(hostBootTimeFutureTolerance).Unix())
++	if host.BootTime > maxPlausible {
++		return false
++	}
++	if host.BootTime-holder.host.BootTime <= hostBootTimeClockStepJitter {
++		return true
++	}
++	lastActiveUnix := holder.lastActive.Unix()
++	if lastActiveUnix <= 0 || holder.state.Uptime >= uint64(lastActiveUnix) {
++		return false
++	}
++	estimatedBoot := uint64(lastActiveUnix) - holder.state.Uptime
++	if absDiffUint64(holder.host.BootTime, estimatedBoot) > hostBootTimeUptimeMatchTolerance {
++		return absDiffUint64(host.BootTime, estimatedBoot) <= hostBootTimeUptimeMatchTolerance
++	}
++	// The Agent sends State before refreshing its cached boot time in Host.
++	// Even if uptime still points to the old boot, a boot well before the
++	// last live State cannot be a reboot since that report.
++	return host.BootTime+hostBootTimeUptimeMatchTolerance < uint64(lastActiveUnix)
++}
++
++func (holder *serverRuntimeHolder) confirmsLowerBoot(bootTime uint64, now time.Time) bool {
++	candidate := holder.pendingLowerBoot
++	if candidate == nil || bootTime == 0 || candidate.bootTime == 0 ||
++		now.Before(candidate.received) || now.Sub(candidate.received) > hostBootTimeConfirmationWindow ||
++		absDiffUint64(bootTime, candidate.bootTime) > hostBootTimeClockStepJitter {
++		return false
++	}
++	// Only a State received after the first Host can reflect the new cache.
++	if holder.reportSequence == candidate.reportSequence {
++		return true
++	}
++	if !holder.reporting || holder.state == nil || holder.state.Uptime == 0 ||
++		holder.lastActive.Unix() <= 0 || holder.state.Uptime >= uint64(holder.lastActive.Unix()) {
++		return false
++	}
++	estimatedBoot := uint64(holder.lastActive.Unix()) - holder.state.Uptime
++	return absDiffUint64(bootTime, estimatedBoot) <= hostBootTimeUptimeMatchTolerance
++}
++
+ type StateStreamLease struct {
+ 	holder     *serverRuntimeHolder
+ 	generation uint64
+@@ -154,13 +228,14 @@ type RuntimeHandle struct {
+ }
  
- require (
--	filippo.io/age v1.3.2
--	github.com/VictoriaMetrics/VictoriaMetrics v1.151.0
-+	filippo.io/age v1.4.0
-+	github.com/VictoriaMetrics/VictoriaMetrics v1.159.0
- 	github.com/appleboy/gin-jwt/v2 v2.10.3
- 	github.com/dustinkirkland/golang-petname v0.0.0-20260215035315-f0c533e9ce9b
--	github.com/gin-contrib/pprof v1.5.4
-+	github.com/gin-contrib/pprof v1.5.9
- 	github.com/gin-gonic/gin v1.12.0
- 	github.com/go-viper/mapstructure/v2 v2.5.0
--	github.com/goccy/go-json v0.10.6
-+	github.com/goccy/go-json v0.12.0
- 	github.com/golang-jwt/jwt/v4 v4.5.2
- 	github.com/gorilla/websocket v1.5.3
--	github.com/hashicorp/go-uuid v1.0.3
-+	github.com/hashicorp/go-uuid v1.0.4
- 	github.com/jinzhu/copier v0.4.0
- 	github.com/knadh/koanf/maps v0.1.3
- 	github.com/knadh/koanf/providers/env v1.1.0
- 	github.com/knadh/koanf/providers/file v1.2.1
--	github.com/knadh/koanf/v2 v2.3.6
--	github.com/leonelquinteros/gotext v1.7.2
-+	github.com/knadh/koanf/v2 v2.4.1
-+	github.com/leonelquinteros/gotext v1.8.0
- 	github.com/libdns/cloudflare v0.2.2
- 	github.com/libdns/he v1.2.2
- 	github.com/libdns/libdns v1.1.1
--	github.com/mattn/go-sqlite3 v1.14.50
--	github.com/miekg/dns v1.1.73
-+	github.com/mattn/go-sqlite3 v1.14.55
-+	github.com/miekg/dns v1.1.74
- 	github.com/minio/minio-go/v7 v7.4.1
--	github.com/modelcontextprotocol/go-sdk v1.7.0
-+	github.com/modelcontextprotocol/go-sdk v1.9.1
- 	github.com/nezhahq/libdns-tencentcloud v0.0.0-20260628095405-2ab294ec675b
- 	github.com/ory/graceful v0.2.0
- 	github.com/oschwald/maxminddb-golang v1.13.1
-@@ -37,15 +37,15 @@ require (
- 	github.com/swaggo/files v1.0.1
- 	github.com/swaggo/gin-swagger v1.6.1
- 	github.com/swaggo/swag v1.16.6
--	github.com/tidwall/gjson v1.19.0
--	golang.org/x/crypto v0.57.0
--	golang.org/x/exp v0.0.0-20260824195058-e88cd73687aa
--	golang.org/x/mod v0.41.0
--	golang.org/x/net v0.60.0
--	golang.org/x/oauth2 v0.36.0
--	golang.org/x/sync v0.23.0
--	golang.org/x/sys v0.48.0
--	google.golang.org/grpc v1.83.2
-+	github.com/tidwall/gjson v1.21.3
-+	golang.org/x/crypto v0.62.0
-+	golang.org/x/exp v0.0.0-20261216152054-b7a3c825e62f
-+	golang.org/x/mod v0.44.0
-+	golang.org/x/net v0.65.0
-+	golang.org/x/oauth2 v0.38.0
-+	golang.org/x/sync v0.25.0
-+	golang.org/x/sys v0.51.0
-+	google.golang.org/grpc v1.86.0
- 	google.golang.org/protobuf v1.36.12
- 	gopkg.in/yaml.v3 v3.0.1
- 	gorm.io/driver/sqlite v1.6.0
-@@ -58,10 +58,10 @@ require (
- 	github.com/KyleBanks/depth v1.2.1 // indirect
- 	github.com/VictoriaMetrics/easyproto v1.2.0 // indirect
- 	github.com/VictoriaMetrics/fastcache v1.13.3 // indirect
--	github.com/VictoriaMetrics/metrics v1.44.0 // indirect
--	github.com/VictoriaMetrics/metricsql v0.87.3 // indirect
-+	github.com/VictoriaMetrics/metrics v1.45.1 // indirect
-+	github.com/VictoriaMetrics/metricsql v0.87.6 // indirect
- 	github.com/bytedance/gopkg v0.1.4 // indirect
--	github.com/bytedance/sonic v1.15.1 // indirect
-+	github.com/bytedance/sonic v1.15.2 // indirect
- 	github.com/bytedance/sonic/loader v0.5.1 // indirect
- 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
- 	github.com/cloudwego/base64x v0.1.7 // indirect
-@@ -82,19 +82,19 @@ require (
- 	github.com/go-openapi/swag/yamlutils v0.27.1 // indirect
- 	github.com/go-playground/locales v0.14.1 // indirect
- 	github.com/go-playground/universal-translator v0.18.1 // indirect
--	github.com/go-playground/validator/v10 v10.30.2 // indirect
-+	github.com/go-playground/validator/v10 v10.30.3 // indirect
- 	github.com/goccy/go-yaml v1.19.2 // indirect
- 	github.com/golang/snappy v1.0.0 // indirect
- 	github.com/google/jsonschema-go v0.4.3 // indirect
- 	github.com/google/uuid v1.6.0 // indirect
- 	github.com/jinzhu/inflection v1.0.0 // indirect
- 	github.com/jinzhu/now v1.1.5 // indirect
- 	github.com/json-iterator/go v1.1.12 // indirect
--	github.com/klauspost/compress v1.20.2 // indirect
-+	github.com/klauspost/compress v1.21.0 // indirect
- 	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
- 	github.com/klauspost/crc32 v1.3.0 // indirect
- 	github.com/leodido/go-urn v1.4.0 // indirect
--	github.com/mattn/go-isatty v0.0.23 // indirect
-+	github.com/mattn/go-isatty v0.0.24 // indirect
- 	github.com/minio/crc64nvme v1.1.1 // indirect
- 	github.com/minio/md5-simd v1.1.2 // indirect
- 	github.com/mitchellh/copystructure v1.2.0 // indirect
-@@ -105,31 +105,31 @@ require (
- 	github.com/philhofer/fwd v1.2.0 // indirect
- 	github.com/pkg/errors v0.9.1 // indirect
- 	github.com/quic-go/qpack v0.6.0 // indirect
--	github.com/quic-go/quic-go v0.59.1 // indirect
-+	github.com/quic-go/quic-go v0.60.0 // indirect
- 	github.com/rs/xid v1.6.0 // indirect
- 	github.com/segmentio/asm v1.1.3 // indirect
- 	github.com/segmentio/encoding v0.5.4 // indirect
- 	github.com/tidwall/match v1.2.0 // indirect
--	github.com/tidwall/pretty v1.2.1 // indirect
-+	github.com/tidwall/pretty v1.3.1 // indirect
- 	github.com/tidwall/sjson v1.2.5 // indirect
- 	github.com/tinylib/msgp v1.6.4 // indirect
- 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
- 	githu
+ type HostReportResult struct {
+-	ServerID uint64
+-	UUID     string
+-	Applied  bool
+-	Initial  bool
+-	Equal    bool
+-	Stale    bool
+-	Restart  bool
++	ServerID      uint64
++	UUID          string
++	Applied       bool
++	Initial       bool
++	Equal         bool
++	Stale         bool
++	ClockAdjusted bool
++	Restart       bool
+ 	// HostChanged reports whether the stored host information changed, so
+ 	// that it has to be persisted again.
+ 	HostChanged bool
+@@ -202,6 +277,7 @@ func (handle RuntimeHandle) ApplyHostReportWithRuntime(host *Host, createdAt tim
+ 	}
+ 	result := HostReportResult{ServerID: canonical.ID, UUID: canonical.UUID}
+ 	if holder.host == nil {
++		holder.pendingLowerBoot = nil
+ 		holder.host = cloneHost(host)
+ 		canonical.Host = cloneHost(host)
+ 		holder.revision = NextServerSnapshotRevision()
+@@ -211,10 +287,29 @@ func (handle RuntimeHandle) ApplyHostReportWithRuntime(host *Host, createdAt tim
+ 		return result, nil
+ 	}
+ 	if host.BootTime < holder.host.BootTime {
++		futurePoisoned := false
++		if createdAt.Unix() >= hostBootTimeWallClockEpoch {
++			maxPlausible := uint64(createdAt.Add(hostBootTimeFutureTolerance).Unix())
++			futurePoisoned = holder.host.BootTime > maxPlausible && host.BootTime <= maxPlausible
++		}
++		if futurePoisoned || holder.confirmsLowerBoot(host.BootTime, createdAt) {
++			holder.pendingLowerBoot = nil
++			holder.host = cloneHost(host)
++			canonical.Host = cloneHost(host)
++			holder.revision = NextServerSnapshotRevision()
++			res
 ```
 
-**File**: `go.sum` (modified, +80/-96)
+**File**: `model/server_runtime_ownership_test.go` (modified, +254/-0)
 ```diff
-@@ -1,21 +1,21 @@
- c2sp.org/CCTV/age v0.0.0-20260829155415-4448f2097b2d h1:Blprhc2SbChNZtWcU+BLTM4YdoqYAS9V7cJgOwJKyAs=
- c2sp.org/CCTV/age v0.0.0-20260829155415-4448f2097b2d/go.mod h1:SrHC2C7r5GkDk8R+NFVzYy/sdj0Ypg9htaPXQq5Cqeo=
--filippo.io/age v1.3.2 h1:r6RSZLFSMm6rzKepZ7ZAYkKCu14f3/Me8c7uKYh7C8c=
--filippo.io/age v1.3.2/go.mod h1:TH/Yr2sSRhCKbaH4XPxpUV0Us8Gv6txYUpiZQWz8Evk=
-+filippo.io/age v1.4.0 h1:1WiolPTPrUqRHJEnqIBkUs31omwmDJTLFwVln7MHorI=
-+filippo.io/age v1.4.0/go.mod h1:TH/Yr2sSRhCKbaH4XPxpUV0Us8Gv6txYUpiZQWz8Evk=
- filippo.io/hpke v0.4.0 h1:p575VVQ6ted4pL+it6M00V/f2qTZITO0zgmdKCkd5+A=
- filippo.io/hpke v0.4.0/go.mod h1:EmAN849/P3qdeK+PCMkDpDm83vRHM5cDipBJ8xbQLVY=
- github.com/KyleBanks/depth v1.2.1 h1:5h8fQADFrWtarTdtDudMmGsC7GPbOAu6RVB3ffsVFHc=
- github.com/KyleBanks/depth v1.2.1/go.mod h1:jzSb9d0L43HxTQfT+oSA1EEp2q+ne2uh6XgeJcm8brE=
--github.com/VictoriaMetrics/VictoriaMetrics v1.151.0 h1:Svzb/7gPYbzmQnvLjab8h1Jl9olB76mokDE7ykvF/ro=
--github.com/VictoriaMetrics/VictoriaMetrics v1.151.0/go.mod h1:Mp7qEBDOXwP50gC93cF8wJmaGjTFSJP2WA6dRtMI7qU=
-+github.com/VictoriaMetrics/VictoriaMetrics v1.159.0 h1:XGE9bWfj4DYJdFrrWBbGwNqtgXPFDBe//Uo8qc/62Hc=
-+github.com/VictoriaMetrics/VictoriaMetrics v1.159.0/go.mod h1:cm+Foemjj8UByMPllebR2qB9kXyX+vtNDqrILfMjNYI=
- github.com/VictoriaMetrics/easyproto v1.2.0 h1:FJT9uNXA2isppFuJErbLqD306KoFlehl7Wn2dg/6oIE=
- github.com/VictoriaMetrics/easyproto v1.2.0/go.mod h1:QlGlzaJnDfFd8Lk6Ci/fuLxfTo3/GThPs2KH23mv710=
- github.com/VictoriaMetrics/fastcache v1.13.3 h1:rBabE0iIxcqKEMCwUmwHZ9dgEqXerg8FRbRDUvC7OVc=
- github.com/VictoriaMetrics/fastcache v1.13.3/go.mod h1:hHXhl4DA2fTL2HTZDJFXWgW0LNjo6B+4aj2Wmng3TjU=
--github.com/VictoriaMetrics/metrics v1.44.0 h1:Fr8yqQSV+ZfYaDD/anqk1E8e9YPgfleSleJmAI0M0Tw=
--github.com/VictoriaMetrics/metrics v1.44.0/go.mod h1:xDM82ULLYCYdFRgQ2JBxi8Uf1+8En1So9YUwlGTOqTc=
--github.com/VictoriaMetrics/metricsql v0.87.3 h1:JU4JnVKSC5Vp3b4AvogXyOAjkz1iFF9n1KBMphS4WO8=
--github.com/VictoriaMetrics/metricsql v0.87.3/go.mod h1:d4EisFO6ONP/HIGDYTAtwrejJBBeKGQYiRl095bS4QQ=
-+github.com/VictoriaMetrics/metrics v1.45.1 h1:zlvJwNG4P1IEHM0FafUzyVMC+lw/cl0lbfsjK0PAZ8s=
-+github.com/VictoriaMetrics/metrics v1.45.1/go.mod h1:xDM82ULLYCYdFRgQ2JBxi8Uf1+8En1So9YUwlGTOqTc=
-+github.com/VictoriaMetrics/metricsql v0.87.6 h1:ntNG1DIPuodX4K/PA/fHHOW3ZyfIQBi/vjTldKxjpW8=
-+github.com/VictoriaMetrics/metricsql v0.87.6/go.mod h1:d4EisFO6ONP/HIGDYTAtwrejJBBeKGQYiRl095bS4QQ=
- github.com/allegro/bigcache v1.2.1-0.20190218064605-e24eb225f156 h1:eMwmnE/GDgah4HI848JfFxHt+iPb26b4zyfspmqY0/8=
- github.com/allegro/bigcache v1.2.1-0.20190218064605-e24eb225f156/go.mod h1:Cb/ax3seSYIx7SuZdm2G2xzfwmv3TPSk2ucNfQESPXM=
- github.com/appleboy/gin-jwt/v2 v2.10.3 h1:KNcPC+XPRNpuoBh+j+rgs5bQxN+SwG/0tHbIqpRoBGc=
-@@ -24,8 +24,8 @@ github.com/appleboy/gofight/v2 v2.1.2 h1:VOy3jow4vIK8BRQJoC/I9muxyYlJ2yb9ht2hZoS
- github.com/appleboy/gofight/v2 v2.1.2/go.mod h1:frW+U1QZEdDgixycTj4CygQ48yLTUhplt43+Wczp3rw=
- github.com/bytedance/gopkg v0.1.4 h1:oZnQwnX82KAIWb7033bEwtxvTqXcYMxDBaQxo5JJHWM=
- github.com/bytedance/gopkg v0.1.4/go.mod h1:v1zWfPm21Fb+OsyXN2VAHdL6TBb2L88anLQgdyje6R4=
--github.com/bytedance/sonic v1.15.1 h1:nJD5PmM0vY7J8CT6MxoqbVAAMhkSmV2HgRAUrrpLoOw=
--github.com/bytedance/sonic v1.15.1/go.mod h1:mT2NbXunuaEbnZ+mRIX/vYqKISmgEuHFDI4UzmKx2SA=
-+github.com/bytedance/sonic v1.15.2 h1:90H+rcF/FwLXwfB1cudOLq/je83n683Utf4Cbp0xHCo=
-+github.com/bytedance/sonic v1.15.2/go.mod h1:mT2NbXunuaEbnZ+mRIX/vYqKISmgEuHFDI4UzmKx2SA=
- github.com/bytedance/sonic/loader v0.5.1 h1:Ygpfa9zwRCCKSlrp5bBP/b/Xzc3VxsAW+5NIYXrOOpI=
- github.com/bytedance/sonic/loader v0.5.1/go.mod h1:AR4NYCk5DdzZizZ5djGqQ92eEhCCcdf5x77udYiSJRo=
- github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
-@@ -46,16 +46,12 @@ github.com/gabriel-vasile/mimetype v1.4.13 h1:46nXokslUBsAJE/wMsp5gtO500a4F3Nkz9
- github.com/gabriel-vasile/mimetype v1.4.13/go.mod h1:d+9Oxyo1wTzWdyVUPMmXFvp4F9tea18J8ufA774AB3s=
- github.com/gin-contrib/gzip v0.0.6 h1:NjcunTcGAj5CO1gn4N8jHOSIeRFHIbn51z6K+xaN4d4=
- github.com/gin-contrib/gzip v0.0.6/go.mod h1:QOJlmV2xmayAjkNS2Y8NQsMneuRShOU/kjovCXNuzzk=
--github.com/gin-contrib/pprof v1.5.4 h1:daxf2UNZw5IEx6WBdcpnEzgeDfkp083KdjUAFuMEkK4=
--github.com/gin-contrib/pprof v1.5.4/go.mod h1:AUxwt9kgpJGWiytj6RorBqRMyFuOQk7dPNfM9nHEY9I=
-+github.com/gin-contrib/pprof v1.5.9 h1:0Lj+WmxQ4iLE26gKWP1fWeH48TCSJ0sEXC62XrNcvu8=
-+github.com/gin-contrib/pprof v1.5.9/go.mod h1:vB1fTG3OS16N+cbQWbkHc6IPoCQCItE7KUzGXauT3Sw=
- github.com/gin-contrib/sse v1.1.1 h1:uGYpNwTacv5R68bSGMapo62iLTRa9l5zxGCps4hK6ko=
- github.com/gin-contrib/sse v1.1.1/go.mod h1:QXzuVkA0YO7o/gun03UI1Q+FTI8ZV/n5t03kIQAI89s=
- github.com/gin-gonic/gin v1.12.0 h1:b3YAbrZtnf8N//yjKeU2+MQsh2mY5htkZidOM7O0wG8=
- github.com/gin-gonic/gin v1.12.0/go.mod h1:VxccKfsSllpKshkBWgVgRniFFAzFb9csfngsqANjnLc=
--github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
--github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
--github.com/go-logr/
+@@ -272,6 +272,153 @@ func TestServerRuntimeOwnership_hostReportClassifiesLowerAndEqualWithoutRestart(
+ 	require.Equal(t, uint64(12), snapshot.PrevTransferInSnapshot)
+ }
+ 
++func TestServerRuntimeOwnership_hostReportRecoversFuturePoisonedBootTime(t *testing.T) {
++	now := time.Unix(1700000000, 0).UTC()
++	futureBoot := uint64(now.Add(8 * time.Hour).Unix())
++	realBoot := uint64(now.Add(-1 * time.Hour).Unix())
++
++	server := &Server{Common: Common{ID: 61}, UUID: "server-61"}
++	InitServer(server)
++	require.True(t, server.SetHost(&Host{BootTime: futureBoot, Version: "1.0.0"}))
++	lease := server.AttachStateStream(runtimeOwnershipStream{})
++	require.True(t, lease.UpdateState(&HostState{Uptime: 3600, NetInTransfer: 120, NetOutTransfer: 80}, now.Add(-10*time.Second)))
++	require.True(t, server.SetTransferSnapshots(100, 50))
++	persistCalls := 0
++	persist := func(Transfer) error { persistCalls++; return nil }
++
++	result, err := server.RuntimeHandle().ApplyHostReport(&Host{BootTime: realBoot, Version: "2.0.0"}, now, persist)
++	require.NoError(t, err)
++	require.True(t, result.Applied)
++	require.True(t, result.ClockAdjusted)
++	require.True(t, result.HostChanged)
++	require.False(t, result.Restart)
++	require.False(t, result.Stale)
++	require.Zero(t, persistCalls)
++
++	snapshot := server.RuntimeSnapshot()
++	require.Equal(t, realBoot, snapshot.Host.BootTime)
++	require.Equal(t, "2.0.0", snapshot.Host.Version)
++	require.Equal(t, uint64(100), snapshot.PrevTransferInSnapshot)
++	require.Equal(t, uint64(50), snapshot.PrevTransferOutSnapshot)
++	require.Equal(t, uint64(3600), snapshot.State.Uptime)
++}
++
++func TestServerRuntimeOwnership_hostReportConfirmsConsecutiveLowerBootTime(t *testing.T) {
++	now := time.Unix(1700000000, 0).UTC()
++	initialBoot := uint64(now.Add(-10 * time.Minute).Unix())
++	adjustedBoot := uint64(now.Add(-8 * time.Hour).Unix())
++
++	server := &Server{Common: Common{ID: 62}, UUID: "server-62"}
++	InitServer(server)
++	require.True(t, server.SetHost(&Host{BootTime: initialBoot, Version: "1.0.0"}))
++	lease := server.AttachStateStream(runtimeOwnershipStream{})
++	require.True(t, lease.UpdateState(&HostState{Uptime: 600, NetInTransfer: 90, NetOutTransfer: 45}, now.Add(-5*time.Second)))
++	require.True(t, server.SetTransferSnapshots(30, 15))
++	persistCalls := 0
++	persist := func(Transfer) error { persistCalls++; return nil }
++	handle := server.RuntimeHandle()
++
++	first, err := handle.ApplyHostReport(&Host{BootTime: adjustedBoot, Version: "2.0.0"}, now, persist)
++	require.NoError(t, err)
++	require.True(t, first.Stale)
++	require.False(t, first.Applied)
++	require.Equal(t, "1.0.0", server.RuntimeSnapshot().Host.Version)
++
++	second, err := handle.ApplyHostReport(&Host{BootTime: adjustedBoot + 1, Version: "2.0.0"}, now.Add(time.Minute), persist)
++	require.NoError(t, err)
++	require.True(t, second.Applied)
++	require.True(t, second.ClockAdjusted)
++	require.True(t, second.HostChanged)
++	require.False(t, second.Restart)
++	require.False(t, second.Stale)
++	require.Zero(t, persistCalls)
++
++	snapshot := server.RuntimeSnapshot()
++	require.Equal(t, adjustedBoot+1, snapshot.Host.BootTime)
++	require.Equal(t, "2.0.0", snapshot.Host.Version)
++	require.Equal(t, uint64(30), snapshot.PrevTransferInSnapshot)
++	require.Equal(t, uint64(15), snapshot.PrevTransferOutSnapshot)
++}
++
++func TestServerRuntimeOwnership_hostReportClearsPendingLowerBootTimeOnEqual(t *testing.T) {
++	now := time.Unix(1700000000, 0).UTC()
++	initialBoot := uint64(now.Add(-10 * time.Minute).Unix())
++	staleBoot := uint64(now.Add(-20 * time.Minute).Unix())
++
++	server := &Server{Common: Common{ID: 63}, UUID: "server-63"}
++	InitServer(server)
++	require.True(t, server.SetHost(&Host{BootTime: initialBoot, Version: "1.0.0"}))
++	handle := server.RuntimeHandle()
++
++	first, err := handle.ApplyHostReport(&Host{BootTime: staleBoot, Version: "old"}, now, nil)
++	require.NoError(t, err)
++	require.True(t, first.Stale)
++
++	equal, err := handle.ApplyHostReport(&Host{BootTime: initialBoot, Version: "1.0.0"}, now.Add(time.Second), nil)
++	require.NoError(t, err)
++	require.True(t, equal.Equal)
++
++	secondStale, err := handle.ApplyHostReport(&Host{BootTime: staleBoot, Version: "old"}, now.Add(2*time.Second), nil)
++	require.NoError(t, err)
++	require.True(t, secondStale.Stale)
++	require.Equal(t, initialBoot, server.RuntimeSnapshot().Host.BootTime)
++}
++
++func TestServerRuntimeOwnership_hostReportAdjustsForwardClockStepWithoutRestart(t *testing.T) {
++	now := time.Unix(1700000000, 0).UTC()
++	skewedPastBoot := uint64(now.Add(-8*time.Hour - 10*time.Minute).Unix())
++	correctedBoot := uint64(now.Add(-10 * time.Minute).Unix())
++
++	server := &Server{Common: Common{ID: 64}, UUID: "server-64"}
++	InitServer(server)
++	require.True(t, server.SetHost(&Host{BootTime: skewedPastBoot, Version: "1.0.0"}))
++	lease := server.AttachStateStream(runtimeOwnershipStream{})
++	require.True(t, lease.UpdateState(&HostState{Uptime: 600, NetInTransfer: 200, NetOutTransfer: 100}, now.Add(-5*time.Second)))
++	require.True(t, server.SetTransferSnaps
+```
+
+**File**: `service/singleton/server_snapshot_test.go` (modified, +31/-0)
+```diff
+@@ -508,3 +508,34 @@ func TestServerSnapshotSettledLargeTotalsRoundTrip(t *testing.T) {
+ 	in, out = recordedTransfer(t)
+ 	require.Equal(t, [2]uint64{5, 2}, [2]uint64{in, out}, "a small growth")
+ }
++
++func TestServerSnapshotRecoversFuturePoisonedBootTime(t *testing.T) {
++	setupServerSnapshotTest(t)
++	s := restartDashboard(t)
++	now := time.Now().UTC().Truncate(time.Second)
++	futureBoot := uint64(now.Add(8 * time.Hour).Unix())
++	realBoot := uint64(now.Add(-1 * time.Hour).Unix())
++
++	reportHost(t, s, model.Host{BootTime: futureBoot, Version: "1.0.0"})
++	ServerSnapshotShared.Flush(false)
++
++	restored := restartDashboard(t)
++	require.Equal(t, futureBoot, restored.RuntimeSnapshot().Host.BootTime)
++	require.Equal(t, "1.0.0", restored.RuntimeSnapshot().Host.Version)
++
++	result := reportHost(t, restored, model.Host{BootTime: realBoot, Version: "2.0.0"})
++	require.True(t, result.Applied)
++	require.True(t, result.ClockAdjusted)
++	require.True(t, result.HostChanged)
++	require.False(t, result.Restart)
++	require.False(t, result.Stale)
++	ServerSnapshotShared.Flush(false)
++
++	var row model.ServerSnapshot
++	require.NoError(t, DB.First(&row, "server_id = ?", 1).Error)
++	require.Contains(t, row.Host, `"version":"2.0.0"`)
++
++	again := restartDashboard(t)
++	require.Equal(t, realBoot, again.RuntimeSnapshot().Host.BootTime)
++	require.Equal(t, "2.0.0", again.RuntimeSnapshot().Host.Version)
++}
+```
+
+---
+
+### Incident Patch 2: `6fcf0a34` (2026-12-29)
+**Commit Message**: build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 in the github-actions group (#1287)
+
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/release.yml` (modified, +1/-1)
+```diff
+@@ -157,7 +157,7 @@ jobs:
+           done
+ 
+       - name: Release
+-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
++        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+         with:
+           files: "assets/*/*/*.zip"
+           generate_release_notes: true
+```
+
+---
+
+### Incident Patch 3: `d344ae23` (2026-12-29)
+**Commit Message**: fix(oauth2): protect active bindings and clean up deleted accounts / 保护有效绑定并清理已删除账号的绑定 (#1284)
+
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
+
+**File**: `cmd/dashboard/controller/oauth2.go` (modified, +26/-14)
+```diff
+@@ -3,6 +3,7 @@ package controller
+ import (
+ 	"context"
+ 	"encoding/json"
++	"errors"
+ 	"fmt"
+ 	"io"
+ 	"net/http"
+@@ -228,21 +229,32 @@ func oauth2callback(jwtConfig *jwt.GinJWTMiddleware) func(c *gin.Context) (any,
+ 					return singleton.Localizer.ErrorT("unauthorized")
+ 				}
+ 
+-				result := tx.Where("provider = ? AND open_id = ?", state.Provider, openId).Limit(1).Find(&bind)
+-				if result.Error != nil && result.Error != gorm.ErrRecordNotFound {
+-					return newGormError("%v", result.Error)
++				// Older dashboards left bindings behind on user deletion. Reclaim
++				// only this verified identity, without displacing a live owner.
++				owners := tx.Model(&model.User{}).Select("id")
++				if err := tx.Where("provider = ? AND open_id = ? AND user_id NOT IN (?)", state.Provider, openId, owners).
++					Delete(&model.Oauth2Bind{}).Error; err != nil {
++					return newGormError("%v", err)
+ 				}
+-				bind.UserID = user.ID
+-				bind.Provider = state.Provider
+-				bind.OpenID = openId
+-
+-				if result.Error == gorm.ErrRecordNotFound {
+-					result = tx.Create(&bind)
+-				} else {
+-					result = tx.Save(&bind)
+-				}
+-				if result.Error != nil {
+-					return newGormError("%v", result.Error)
++				err := tx.Where("provider = ? AND open_id = ?", state.Provider, openId).First(&bind).Error
++				switch {
++				case errors.Is(err, gorm.ErrRecordNotFound):
++					bind = model.Oauth2Bind{UserID: user.ID, Provider: state.Provider, OpenID: openId}
++					result := tx.Create(&bind)
++					if result.Error != nil {
++						return newGormError("%v", result.Error)
++					}
++				case err != nil:
++					return newGormError("%v", err)
++				case bind.UserID != user.ID:
++					return singleton.Localizer.ErrorT("this account is already bound to another user")
++				default:
++					bind.Provider = state.Provider
++					bind.OpenID = openId
++					result := tx.Save(&bind)
++					if result.Error != nil {
++						return newGormError("%v", result.Error)
++					}
+ 				}
+ 				return nil
+ 			})
+```
+
+**File**: `cmd/dashboard/controller/oauth_bind_guard_test.go` (added, +174/-0)
+```diff
+@@ -0,0 +1,174 @@
++package controller
++
++import (
++	"encoding/json"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"net/url"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/nezhahq/nezha/model"
++	"github.com/nezhahq/nezha/service/singleton"
++	"github.com/patrickmn/go-cache"
++	"github.com/stretchr/testify/require"
++)
++
++func startOAuthBindFlow(t *testing.T, session *mcpOAuthTestSession) (string, *http.Cookie) {
++	t.Helper()
++	start := session.request(t, http.MethodGet, "/api/v1/oauth2/github?type=2", nil, true)
++	var body struct {
++		Success bool                      `json:"success"`
++		Data    model.Oauth2LoginResponse `json:"data"`
++	}
++	require.NoError(t, json.Unmarshal(start.Body.Bytes(), &body), start.Body.String())
++	require.True(t, body.Success, start.Body.String())
++	redirect, err := url.Parse(body.Data.Redirect)
++	require.NoError(t, err)
++	var stateCookie *http.Cookie
++	for _, cookie := range start.Result().Cookies() {
++		if cookie.Name == "nz-o2s" {
++			stateCookie = cookie
++		}
++	}
++	require.NotNil(t, stateCookie)
++	return redirect.Query().Get("state"), stateCookie
++}
++
++func TestOAuth2BindCallbackIdentityOwnership(t *testing.T) {
++	for _, tc := range []struct {
++		name          string
++		existingOwner string
++		openID        string
++		wantStatus    int
++		wantError     string
++		wantOwner     string
++		wantBinds     int64
++	}{
++		{name: "new identity creates binding", openID: "new-open-id", wantStatus: http.StatusFound, wantOwner: "self", wantBinds: 1},
++		{name: "deleted user releases identity", existingOwner: "deleted", openID: "released-open-id", wantStatus: http.StatusFound, wantOwner: "self", wantBinds: 1},
++		{name: "historical orphan is reclaimed", existingOwner: "orphan", openID: "orphan-open-id", wantStatus: http.StatusFound, wantOwner: "self", wantBinds: 1},
++		{name: "same user re-binds own identity", existingOwner: "self", openID: "own-open-id", wantStatus: http.StatusFound, wantOwner: "self", wantBinds: 1},
++		{name: "identity owned by another user is rejected", existingOwner: "other", openID: "taken-open-id", wantStatus: http.StatusOK, wantError: `"error":"this account is already bound to another user"`, wantOwner: "other", wantBinds: 1},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			session := setupMCPOAuthSession(t)
++			previousCache := singleton.Cache
++			singleton.Cache = cache.New(time.Minute, time.Minute)
++			t.Cleanup(func() { singleton.Cache = previousCache })
++			previousUsers, previousSecrets := singleton.UserInfoMap, singleton.AgentSecretToUserId
++			singleton.UserInfoMap, singleton.AgentSecretToUserId = map[uint64]model.UserInfo{}, map[string]uint64{}
++			t.Cleanup(func() { singleton.UserInfoMap, singleton.AgentSecretToUserId = previousUsers, previousSecrets })
++			require.NoError(t, singleton.DB.AutoMigrate(&model.Oauth2Bind{}))
++
++			other := model.User{Username: "other-oauth-owner", Role: model.RoleMember}
++			require.NoError(t, singleton.DB.Create(&other).Error)
++			require.NotEqual(t, session.userID, other.ID)
++
++			ownerID := session.userID
++			if tc.existingOwner != "" {
++				if tc.existingOwner != "self" {
++					ownerID = other.ID
++				}
++				require.NoError(t, singleton.DB.Create(&model.Oauth2Bind{
++					UserID: ownerID, Provider: "github", OpenID: tc.openID,
++				}).Error)
++			}
++
++			switch tc.existingOwner {
++			case "deleted":
++				require.NoError(t, singleton.DB.AutoMigrate(&model.Server{}, &model.Cron{}, &model.ServerTransfer{}))
++				deleted, err := singleton.DeleteUsers([]uint64{other.ID}, newGormError)
++				require.NoError(t, err)
++				require.Equal(t, []uint64{other.ID}, deleted)
++				var count int64
++				require.NoError(t, singleton.DB.Model(&model.Oauth2Bind{}).Where("user_id = ?", other.ID).Count(&count).Error)
++				require.Zero(t, count)
++			case "orphan":
++				// Simulate a database created before user deletion removed bindings.
++				require.NoError(t, singleton.DB.Delete(&other).Error)
++			}
++
++			singleton.Conf.Oauth2 = map[string]*model.Oauth2Config{"github": {
++				ClientID: "dashboard", ClientSecret: "secret",
++				Endpoint:    model.Oauth2Endpoint{AuthURL: "https://provider.example.invalid/authorize", TokenURL: "https://provider.example.invalid/token"},
++				UserInfoURL: "https://provider.example.invalid/userinfo", UserIDPath: "id",
++			}}
++
++			state, stateCookie := startOAuthBindFlow(t, session)
++
++			originalTransport := http.DefaultTransport
++			t.Cleanup(func() { http.DefaultTransport = originalTransport })
++			http.DefaultTransport = oauthUserInfoTransport(func(request *http.Request) (*http.Response, error) {
++				body := `{"access_token":"synthetic-provider-token","token_type":"Bearer"}`
++				if request.URL.Path == "/userinfo" {
++					body = `{"id":"` + tc.openID + `"}`
++				}
++				return &http.Response{StatusCode: http.StatusOK, Header: http.Header{"Content-Type": {"application/json"}}, Body: io.NopCloser(strings.NewReader(body)), Request: request}, nil
++			})
++
++			callback := httptest.NewRequest(http.MethodGet, "https://example.co
+```
+
+**File**: `service/singleton/user.go` (modified, +6/-0)
+```diff
+@@ -172,6 +172,12 @@ func DeleteUsers(ids []uint64, errorFunc func(string, ...any) error) ([]uint64,
+ 		if err := tx.Model(&model.User{}).Where("id IN ?", ids).Pluck("id", &deleted).Error; err != nil {
+ 			return err
+ 		}
++		if len(deleted) == 0 {
++			return nil
++		}
++		if err := tx.Where("user_id IN ?", deleted).Delete(&model.Oauth2Bind{}).Error; err != nil {
++			return err
++		}
+ 		return tx.Where("id IN ?", deleted).Delete(&model.User{}).Error
+ 	})
+ 	if err != nil {
+```
+
+**File**: `service/singleton/user_test.go` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ func setupOnUserDeleteFixture(t *testing.T) (*ServerTransferClass, func()) {
+ 
+ 	originalSecretMap := AgentSecretToUserId
+ 	AgentSecretToUserId = make(map[string]uint64)
+-	require.NoError(t, DB.AutoMigrate(&model.User{}, &model.Cron{}, &model.Transfer{}, &model.ServerGroupServer{}))
++	require.NoError(t, DB.AutoMigrate(&model.User{}, &model.Oauth2Bind{}, &model.Cron{}, &model.Transfer{}, &model.ServerGroupServer{}))
+ 	originalCronShared := CronShared
+ 	CronShared = &CronClass{
+ 		class: class[uint64, *model.Cron]{list: map[uint64]*model.Cron{}},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1275** (2026-12-22): build(deps): bump the go-dependencies group with 19 updates (@dependabot[bot])
-- **PR #1273** (2026-12-21): feat: add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 支持动态分组监控、流量校准和证书热更新 (@naiba)
-- **PR #1272** (2026-12-20): chore(frontend): bundle upstream Nezha Dash v2.7.1 / 恢复使用默认主题上游正式版 (@naiba)
-- **PR #1271** (2026-12-17): build(deps): bump github.com/klauspost/compress from 1.19.2 to 1.20.2 (@dependabot[bot])
-- **PR #1270** (2026-12-17): build(deps): bump github.com/go-openapi/swag/yamlutils from 0.26.0 to 0.27.1 (@dependabot[bot])
-- **PR #1269** (2026-12-17): Translations update from Hosted Weblate (@weblate)
+- **PR #1287** (2026-12-29): build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 in the github-actions group (@dependabot[bot])
+- **PR #1286** (2026-12-29): build(deps): bump github.com/gin-contrib/pprof from 1.5.9 to 1.5.10 in the go-dependencies group (@dependabot[bot])
+- **PR #1285** (2026-12-29): fix(dashboard): read client frames on the server stream WebSocket / 读取实时数据连接的客户端帧，避免内存持续增长 (@milkman-wang)
+- **PR #1284** (2026-12-29): fix(oauth2): guard existing bindings and create missing ones (@Beehtrix)
+- **PR #1283** (2026-12-29): fix(model): handle clock skew and future-poisoned boot_time in host reports / 修复时钟偏移及未来 boot_time 导致的 Host 锁死与误判重启 (@iilemon)
+- **PR #1282** (2026-12-29): fix(service): allow admin and legacy user_id=0 services to bind admin server groups / 允许管理员及历史迁移服务绑定管理员服务器分组 (@iilemon)
 
 ---
 
@@ -1340,85 +1633,75 @@ Bumps the go-dependencies group with 19 updates:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the go-dependencies group with 19 updates
+## X. model): distinguish clock corrections from server restarts / 区分系统校时和服务器重启
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `model/server.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d479f00e`: build(deps): bump the go-dependencies group with 19 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d4c4847`: model): distinguish clock corrections from server restarts / 区分系统校时和服务器重启. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `model/server.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-go 1.27.5
-	filippo.io/age v1.4.0
-	github.com/VictoriaMetrics/VictoriaMetrics v1.159.0
-	github.com/gin-contrib/pprof v1.5.9
-	github.com/goccy/go-json v0.12.0
-	github.com/hashicorp/go-uuid v1.0.4
-	github.com/knadh/koanf/v2 v2.4.1
-	github.com/leonelquinteros/gotext v1.8.0
-	github.com/mattn/go-sqlite3 v1.14.55
-	github.com/miekg/dns v1.1.74
-	github.com/modelcontextprotocol/go-sdk v1.9.1
-	github.com/tidwall/gjson v1.21.3
-	golang.org/x/crypto v0.62.0
-	golang.org/x/exp v0.0.0-20261216152054-b7a3c825e62f
-	golang.org/x/mod v0.44.0
-	golang.org/x/net v0.65.0
-	golang.org/x/oauth2 v0.38.0
-	golang.org/x/sync v0.25.0
-	golang.org/x/sys v0.51.0
-	google.golang.org/grpc v1.86.0
-	github.com/VictoriaMetrics/metrics v1.45.1 // indirect
-	github.com/VictoriaMetrics/metricsql v0.87.6 // indirect
-	github.com/bytedance/sonic v1.15.2 // indirect
-	github.com/go-playground/validator/v10 v10.30.3 // indirect
-	github.com/klauspost/compress v1.21.0 // indirect
-	github.com/mattn/go-isatty v0.0.24 // indirect
-	github.com/quic-go/quic-go v0.60.0 // indirect
-	github.com/tidwall/pretty v1.3.1 // indirect
+	revision         uint64
+	pendingLowerBoot *lowerBootCandidate
+type lowerBootCandidate struct {
+	bootTime       uint64
+	received       time.Time
+	reportSequence uint64
+}
+
+const (
+	// Allow the next periodic Host report (every ten minutes) plus collection delay.
+	hostBootTimeConfirmationWindow   = 15 * time.Minute
+	hostBootTimeFutureTolerance      = 5 * time.Minute
+	hostBootTimeClockStepJitter      = 2
+	hostBootTimeUptimeMatchTolerance = 30
+	hostBootTimeActiveReportWindow   = 2 * time.Minute
+	hostBootTimeWallClockEpoch       = 946684800 // 2000-01-01T00:00:00Z
+)
+
+func absDiffUint64(a, b uint64) uint64 {
+	if a >= b {
+		return a - b
+	}
+	return b - a
+}
+
+func isPlausibleForwardClockAdjustment(holder *serverRuntimeHolder, host *Host, createdAt time.Time) bool {
+	if createdAt.Unix() < hostBootTimeWallClockEpoch {
+		return false
+	}
+	if !holder.reporting || holder.state == nil || holder.state.Uptime == 0 || holder.lastActive.IsZero() {
+		return false
+	}
+	if createdAt.Before(holder.lastActive) || createdAt.Sub(holder.lastActive) > hostBootTimeActiveReportWindow {
+		return false
+	}
+	maxPlausible := uint64(createdAt.Add(hostBootTimeFutureTolerance).Unix())
+	if host.BootTime > maxPlausible {
+		
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-go 1.26.6
-	filippo.io/age v1.3.2
-	github.com/VictoriaMetrics/VictoriaMetrics v1.151.0
-	github.com/gin-contrib/pprof v1.5.4
-	github.com/goccy/go-json v0.10.6
-	github.com/hashicorp/go-uuid v1.0.3
-	github.com/knadh/koanf/v2 v2.3.6
-	github.com/leonelquinteros/gotext v1.7.2
-	github.com/mattn/go-sqlite3 v1.14.50
-	github.com/miekg/dns v1.1.73
-	github.com/modelcontextprotocol/go-sdk v1.7.0
-	github.com/tidwall/gjson v1.19.0
-	golang.org/x/crypto v0.57.0
-	golang.org/x/exp v0.0.0-20260824195058-e88cd73687aa
-	golang.org/x/mod v0.41.0
-	golang.org/x/net v0.60.0
-	golang.org/x/oauth2 v0.36.0
-	golang.org/x/sync v0.23.0
-	golang.org/x/sys v0.48.0
-	google.golang.org/grpc v1.83.2
-	github.com/VictoriaMetrics/metrics v1.44.0 // indirect
-	github.com/VictoriaMetrics/metricsql v0.87.3 // indirect
-	github.com/bytedance/sonic v1.15.1 // indirect
-	github.com/go-playground/validator/v10 v10.30.2 // indirect
-	github.com/klauspost/compress v1.20.2 // indirect
-	github.com/mattn/go-isatty v0.0.23 // indirect
-	github.com/quic-go/quic-go v0.59.1 // indirect
-	github.com/tidwall/pretty v1.2.1 // indirect
+	revision uint64
+	ServerID uint64
+	UUID     string
+	Applied  bool
+	Initial  bool
+	Equal    bool
+	Stale    bool
+	Restart  bool
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d479f00e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d4c4847` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

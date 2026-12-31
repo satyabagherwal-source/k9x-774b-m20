@@ -23143,3 +23143,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7afbd175` | Multi-dimensional audit evidence | 2026-12-31T13:47:44.219Z |
 | `learn-huggingface-laion-clap-htsat-fused` | `https://huggingface.co/laion/clap-htsat-fused` | `hf-laion-c` | Multi-dimensional audit evidence | 2026-12-31T13:48:42.107Z |
 | `learn-dom-h-aa712caa` | `project://hf-laion-clap-htsat-fused` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md` | 2026-12-31T13:49:20.884Z |
+| `learn-huggingface-adventists-ai-sophon-realtime-v1` | `https://huggingface.co/adventists-ai/Sophon-Realtime-v1` | `hf-adventi` | Multi-dimensional audit evidence | 2026-12-31T14:04:14.723Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `84a466cd` | Multi-dimensional audit evidence | 2026-12-31T14:04:18.049Z |

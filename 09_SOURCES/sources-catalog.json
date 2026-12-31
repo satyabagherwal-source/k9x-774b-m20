@@ -5993,10 +5993,10 @@
     "repository": "nezhahq/nezha",
     "platform": "github",
     "sourceUrl": "https://github.com/nezhahq/nezha",
-    "sourceVersion": "1ca064a6",
+    "sourceVersion": "84a466cd",
     "license": "WTFPL",
-    "contentHash": "f382de2c63e4b3b588e4993e148c6f7803179b33903c0479ea6ebb6f5e15d333",
-    "lastHarvestedAt": "2026-12-27T11:22:58.422Z",
+    "contentHash": "ec3864a90e1a195908a284b4f36b15fcb47928bfa6a2d27fe73269a6d7dbab3b",
+    "lastHarvestedAt": "2026-12-31T14:04:18.049Z",
     "learningId": "learn-github-nezhahq-nezha"
   },
   "tiajinsha-jkvideo": {
@@ -12555,8 +12555,8 @@
     "sourceUrl": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
     "sourceVersion": "hf-adventists-ai-sophon-realtime-v1",
     "license": "Open-Source",
-    "contentHash": "3ed3c7a9a17ba44dd1c6c3f23da1a9ca5f93f490bfb211e7b738602f5c85c57b",
-    "lastHarvestedAt": "2026-12-23T06:57:51.021Z",
+    "contentHash": "eaf999be5bc02c4e3feea30328c0dec3d510a534235d072610482a76e638f2a5",
+    "lastHarvestedAt": "2026-12-31T14:04:14.723Z",
     "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1"
   },
   "hf-deepseek-ai-deepseek-v3.2": {

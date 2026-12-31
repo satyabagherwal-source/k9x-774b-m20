@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T13:48:42.114Z",
-  "total_cycles_completed": 21661,
-  "total_learnings_persisted": 21661,
-  "total_rules_promoted": 18165,
+  "last_updated": "2026-12-31T14:04:18.057Z",
+  "total_cycles_completed": 21663,
+  "total_learnings_persisted": 21663,
+  "total_rules_promoted": 18166,
   "history": [
-    {
-      "timestamp": "2026-12-30T18:30:03.179Z",
-      "repository": "mistralai/Mistral-Large-4-1T-A52B",
-      "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T18:30:07.487Z",
-      "repository": "FalkorDB/FalkorDB",
-      "learningId": "learn-github-falkordb-falkordb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T18:30:12.956Z",
       "repository": "karakeep-app/karakeep",
@@ -1403,6 +1389,20 @@
       "repository": "laion/clap-htsat-fused",
       "learningId": "learn-huggingface-laion-clap-htsat-fused",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T14:04:14.731Z",
+      "repository": "adventists-ai/Sophon-Realtime-v1",
+      "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T14:04:18.057Z",
+      "repository": "nezhahq/nezha",
+      "learningId": "learn-github-nezhahq-nezha",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T13:49:32.369Z",
+  "last_updated": "2026-12-31T14:04:31.852Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T12:47:50.532Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-31T12:27:18.419Z",
+      "processed_at": "2026-12-31T14:04:29.710Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2533,7 +2533,7 @@
       "staged_for_review": 1
     },
     "hf-adventists-ai-sophon-realtime-v1-learnings.md": {
-      "processed_at": "2026-12-23T06:58:05.989Z",
+      "processed_at": "2026-12-31T14:04:28.829Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3473,7 +3473,7 @@
       "staged_for_review": 1
     },
     "nezhahq-nezha-learnings.md": {
-      "processed_at": "2026-12-27T11:23:09.851Z",
+      "processed_at": "2026-12-31T14:04:26.165Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5558,7 +5558,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15072,
+  "total_dossiers_evaluated": 15075,
   "total_canonical_promoted": 1313,
-  "total_staged_for_review": 11178
+  "total_staged_for_review": 11180
 }
