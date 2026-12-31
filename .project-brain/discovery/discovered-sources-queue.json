@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-31T08:16:41.534Z",
+  "updated_at": "2026-12-31T08:51:49.049Z",
   "stats": {
-    "total_discovered": 25011,
-    "approved_pending_harvest": 23805,
+    "total_discovered": 25012,
+    "approved_pending_harvest": 23806,
     "harvested_count": 0,
     "rejected_count": 1206,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23765,
+      "COMMUNITY_AND_EXPERT": 23766,
       "OFFICIAL_DOCUMENTATION": 720,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -541835,6 +541835,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
         "fileName": "paradedb-paradedb-learnings.md"
+      }
+    },
+    "SRC-7C5EBFB95CA2": {
+      "id": "SRC-7C5EBFB95CA2",
+      "url": "https://github.com/erkamyaman/sleepytoken",
+      "title": "https://github.com/erkamyaman/sleepytoken",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-31T08:51:49.049Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-sleepytoken-learnings.md",
+        "fileName": "erkamyaman-sleepytoken-learnings.md"
       }
     }
   }

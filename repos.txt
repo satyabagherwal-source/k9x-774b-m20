@@ -6348,3 +6348,7 @@ https://github.com/ejbills/DockDoor
 https://github.com/RunMaestro/Maestro
 # [HIGH-PERF-SYSTEMS] Aloxaf/silicon (2093 score) - Create beautiful image of your source code.
 https://github.com/Aloxaf/silicon
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-31T08:44:48.624Z] ---
+# [HIGH-PERF-SYSTEMS] erkamyaman/sleepytoken (1866 score) - Spends your leftover AI tokens while you sleep, turning the ideas in your notes 
+https://github.com/erkamyaman/sleepytoken

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T08:16:46.550Z",
+  "last_updated": "2026-12-31T08:51:55.506Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-IPJP",
+      "id": "CD-RWTT",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IPJP-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RWTT-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
@@ -209654,6 +209654,57 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0EBBAA-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-RSEG",
+      "directive_title": "Windows npm Wrapper Bypass for Multiline Argument Passing",
+      "source_repo": "erkamyaman-sleepytoken-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RSEG-windows-npm-wrapper-bypass-for-multiline-argument-passing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; DIRECTIVE_OPPOSITION: Contradicts canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant): Opposing directive on 'parse': candidate prescribes action ('always parse') while canonical Rule CANON-001 forbids it ('never parse'); CONTRADICTORY_CLAIM: Directly opposes canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant)",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RSEF",
+      "directive_title": "Atomic Symlink-Preserving Configuration Mutation Rule",
+      "source_repo": "erkamyaman-sleepytoken-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RSEF-atomic-symlink-preserving-configuration-mutation-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RSEH",
+      "directive_title": "Graceful Broken-Pipe Presentation Sink Invariant",
+      "source_repo": "erkamyaman-sleepytoken-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RSEH-graceful-broken-pipe-presentation-sink-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-DB3002",
+      "directive_title": "Grok Build Limit Misclassification and Session Directory Over-Harvesting (BUG-ST-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "erkamyaman-sleepytoken",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DB3002-grok-build-limit-misclassification-and-s.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-8C6C92",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8C6C92-panels-show-and-drag-the-layer-panel-s-s.md",
       "staged_date": "2026-12-31"
     }
   ]

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-EKN1",
-    "timestamp": "2026-12-29T06:46:14.269Z",
-    "repository": "transact-rs/sqlx",
-    "learningId": "learn-github-transact-rs-sqlx",
-    "contentHash": "db1de71dcaa57b196a369a8f1e815a4a89e1bd495edb6553ce537e183170f33e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-ETUX",
-    "timestamp": "2026-12-29T06:46:26.217Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "2315aff3be71936b17b8129fe7f5607b9ba074908f50606fe1bd853008c2fb94",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-1GJT",
     "timestamp": "2026-12-29T07:04:02.057Z",
     "repository": "grpc/grpc-rust",
@@ -7492,6 +7462,36 @@
     "contentHash": "1ab3b7f1db230c40c56619f479bd811a047f71297f5dbdace53c39ef0360b99e",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-JCI1",
+    "timestamp": "2026-12-31T08:45:15.913Z",
+    "repository": "Comfy-Org/MiniMax-H3-Image",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
+    "contentHash": "46293d6ee837ab172a8ec6fb0e875805cb4163789f6e424ecb7bf77fee938e0b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261231-QU9Z",
+    "timestamp": "2026-12-31T08:51:05.543Z",
+    "repository": "erkamyaman/sleepytoken",
+    "learningId": "learn-github-erkamyaman-sleepytoken",
+    "contentHash": "a149423d5c9e0f8b76bc23bbe751086426bb5c199a6395902ce15345169bb440",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

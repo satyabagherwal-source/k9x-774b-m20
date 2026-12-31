@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T08:16:01.154Z",
-  "total_cycles_completed": 21620,
-  "total_learnings_persisted": 21620,
-  "total_rules_promoted": 18118,
+  "last_updated": "2026-12-31T08:51:05.855Z",
+  "total_cycles_completed": 21622,
+  "total_learnings_persisted": 21622,
+  "total_rules_promoted": 18121,
   "history": [
-    {
-      "timestamp": "2026-12-30T14:15:51.586Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T14:15:51.633Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T14:42:50.275Z",
       "repository": "storybookjs/storybook",
@@ -1403,6 +1389,20 @@
       "repository": "MiniMaxAI/MiniMax-H3-Image",
       "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T08:45:15.927Z",
+      "repository": "Comfy-Org/MiniMax-H3-Image",
+      "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T08:51:05.855Z",
+      "repository": "erkamyaman/sleepytoken",
+      "learningId": "learn-github-erkamyaman-sleepytoken",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

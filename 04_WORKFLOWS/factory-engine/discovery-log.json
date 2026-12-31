@@ -25483,5 +25483,20 @@
     "qualityScore": 2093,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-31T06:55:25.550Z"
+  },
+  {
+    "name": "sleepytoken",
+    "fullName": "erkamyaman/sleepytoken",
+    "url": "https://github.com/erkamyaman/sleepytoken",
+    "type": "github",
+    "domain": "high-perf-systems",
+    "description": "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.",
+    "stars": 3001,
+    "forks": 277,
+    "openIssues": 16,
+    "language": "Rust",
+    "qualityScore": 1866,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-31T08:42:37.098Z"
   }
 ]

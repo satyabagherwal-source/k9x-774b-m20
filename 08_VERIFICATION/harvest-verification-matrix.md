@@ -23060,3 +23060,6 @@
 | `CYCLE-20261231-8MAA` | `2026-12-31T08:08:55.762Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16751` | Yes (`d903cc25...`) |
 | `CYCLE-20261231-HQIG` | `2026-12-31T08:16:01.144Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16752, Rule 16753` | Yes (`1ab3b7f1...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T08:16:36.378Z` | `hf-minimaxai-minimax-h3-image` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-63728AE0` [Domain F] | Yes (`e941c753...`) |
+| `CYCLE-20261231-JCI1` | `2026-12-31T08:45:15.913Z` | `Comfy-Org/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md` | Yes (`46293d6e...`) |
+| `CYCLE-20261231-QU9Z` | `2026-12-31T08:51:05.543Z` | `erkamyaman/sleepytoken` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16754, Rule null, Rule 16755` | Yes (`a149423d...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T08:51:48.788Z` | `erkamyaman-sleepytoken` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-B20F1360` [Domain K] | Yes (`606d4524...`) |

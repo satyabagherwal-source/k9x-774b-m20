@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-31T08:16:36.373Z",
+  "updated_at": "2026-12-31T08:51:48.782Z",
   "statistics": {
-    "total_nodes": 1321,
+    "total_nodes": 1322,
     "total_edges": 457,
     "domain_distribution": {
       "D": 614,
       "M": 1,
       "H": 358,
       "J": 45,
-      "K": 122,
+      "K": 123,
       "L": 40,
       "G": 1,
       "F": 85,
@@ -29438,6 +29438,28 @@
       ],
       "created_at": "2026-12-31T08:16:36.373Z",
       "updated_at": "2026-12-31T08:16:36.373Z"
+    },
+    "DOM-K-B20F1360": {
+      "id": "DOM-K-B20F1360",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Unhandled Clock Reset String Parsing Leads to Premature Agent Starvation (BUG-ST-01)",
+      "summary": "Negative lookahead / prefix omissions in the token alternation list of the `CLOCK` regular expression. `try again at` was supported, but `re -> Rate limit strings across external CLI tools undergo continuous conversational drift. Limit matchers must test both semantic variants (\"try ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://erkamyaman-sleepytoken/erkamyaman-sleepytoken-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T08:51:11.672Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (erkamyaman-sleepytoken)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-31T08:51:48.782Z",
+      "updated_at": "2026-12-31T08:51:48.782Z"
     }
   },
   "edges": [

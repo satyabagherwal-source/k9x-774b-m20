@@ -23093,3 +23093,6 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `1f83a976` | Multi-dimensional audit evidence | 2026-12-31T08:08:55.767Z |
 | `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-31T08:16:01.148Z |
 | `learn-dom-f-63728ae0` | `project://hf-minimaxai-minimax-h3-image` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | 2026-12-31T08:16:36.378Z |
+| `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-31T08:45:15.920Z |
+| `learn-github-erkamyaman-sleepytoken` | `https://github.com/erkamyaman/sleepytoken` | `ede4a956` | Multi-dimensional audit evidence | 2026-12-31T08:51:05.623Z |
+| `learn-dom-k-b20f1360` | `project://erkamyaman-sleepytoken` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-sleepytoken-learnings.md` | 2026-12-31T08:51:48.788Z |

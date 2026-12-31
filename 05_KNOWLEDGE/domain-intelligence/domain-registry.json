@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T08:16:47.048Z",
-  "total_records": 5085,
+  "last_updated": "2026-12-31T08:51:56.061Z",
+  "total_records": 5088,
   "domains": {
     "A": {
       "total": 66,
@@ -2787,7 +2787,7 @@
       ]
     },
     "H": {
-      "total": 1390,
+      "total": 1392,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4178,7 +4178,9 @@
         "DOM-H-CE69D061",
         "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-learnings-core-invariant",
         "domain_intelligence-technical-construction-intelligence-minimaxai-minimax-h3-image-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-image-learnings-core"
+        "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-image-learnings-core",
+        "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-learnings-core-invari"
       ]
     },
     "I": {
@@ -4609,7 +4611,7 @@
       ]
     },
     "K": {
-      "total": 439,
+      "total": 440,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5049,7 +5051,8 @@
         "DOM-K-510BD410",
         "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-core-invariants",
         "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-learnings-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-learnings-core-invariants",
+        "DOM-K-B20F1360"
       ]
     },
     "L": {
@@ -25282,8 +25285,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-image-research-knowledge-intelligence-comfy-org-minimax-.md",
       "repository": "Comfy-Org/MiniMax-H3-Image",
-      "content_hash": "a80bbfce63b2c1ab7fa73875460aed8c913fe2b6316f0f76c873029b9c3228d2",
-      "created_at": "2026-12-23T02:58:33.617Z"
+      "content_hash": "f08ce215b546beee0ff0c92130a1c63734d1f55fdeb0fafc562a9148432f66bb",
+      "created_at": "2026-12-31T08:45:16.417Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-image-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-image-learnings-core-inv",
@@ -25291,8 +25294,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-image-learnings-research-knowledge-intelligence-hf-comfy.md",
       "repository": "hf-comfy-org-minimax-h3-image-learnings",
-      "content_hash": "c2805b811cddda8a11d59909bb606c606e4dad966e27fc33d1d8a909d7bcf140",
-      "created_at": "2026-12-23T02:58:53.699Z"
+      "content_hash": "b246d5620ff9631da56599497f3ec3225a7028ec9ce3fd9f4715ab942434f276",
+      "created_at": "2026-12-31T08:51:53.196Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-gemma-4-31b-it-ara-heretic-gguf-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-gemma-4-31b-it-ara-heretic-gguf-cor",
@@ -86181,8 +86184,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "bde41a2ec2f85b5c4da080ee938bddf6252d0a5ccee3f394f568c9cfa464330d",
-      "created_at": "2026-12-31T08:16:47.048Z"
+      "content_hash": "9e24e29b36990bde11e6dbc2a512572f00cf18394130d52051e57934d9d4bfda",
+      "created_at": "2026-12-31T08:51:56.061Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -92891,6 +92894,58 @@
       "repository": "hf-minimaxai-minimax-h3-image-learnings",
       "content_hash": "177886757c68a2e9c8839e471734622edb6be017ac810cc04334a5f22c66dbd0",
       "created_at": "2026-12-31T08:16:38.926Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: erkamyaman/sleepytoken Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-sleepytoken-technical-construction-intelligence-erkamyaman-sleepytoke.md",
+      "repository": "erkamyaman/sleepytoken",
+      "content_hash": "7ee28fe174a74b829d1f8d0f897a9507668f43364107356cc831f1abeec02d60",
+      "created_at": "2026-12-31T08:51:07.990Z"
+    },
+    "DOM-K-B20F1360": {
+      "record_id": "DOM-K-B20F1360",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Unhandled Clock Reset String Parsing Leads to Premature Agent Starvation (BUG-ST-01)",
+      "content": "Rate limit strings across external CLI tools undergo continuous conversational drift. Limit matchers must test both semantic variants (\"try again at\", \"retry at\", \"resets at\") and have automated unit test fixtures covering every known provider output variant.",
+      "content_hash": "606d45248521181e6411a941725955991b7e0169f5dc335587079a0744bdf2a3",
+      "summary": "Negative lookahead / prefix omissions in the token alternation list of the `CLOCK` regular expression. `try again at` was supported, but `re -> Rate limit strings across external CLI tools undergo continuous conversational drift. Limit matchers must test both semantic variants (\"try ",
+      "provenance": {
+        "source_uri": "project://erkamyaman-sleepytoken/erkamyaman-sleepytoken-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T08:51:11.672Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (erkamyaman-sleepytoken)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `09abbcbe` / Merge `8d2ea957`. Files: `src/limits.rs`, `CHANGELOG.md`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T08:51:48.673Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-learnings-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-learnings-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: erkamyaman-sleepytoken-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-sleepytoken-learnings-technical-construction-intelligence-erkamyaman-.md",
+      "repository": "erkamyaman-sleepytoken-learnings",
+      "content_hash": "43c60beb3d82720f6e6954eb4bd02ec37df033d74606f0a341a8eb750eac551a",
+      "created_at": "2026-12-31T08:51:51.505Z"
     }
   }
 }

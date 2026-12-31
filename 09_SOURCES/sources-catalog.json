@@ -12285,8 +12285,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image",
     "sourceVersion": "hf-comfy-org-minimax-h3-image",
     "license": "Open-Source",
-    "contentHash": "4f332325bfe8d7305e52d1546334379eccc798a331815c5f771736572b4f9aa8",
-    "lastHarvestedAt": "2026-12-23T02:58:33.208Z",
+    "contentHash": "46293d6ee837ab172a8ec6fb0e875805cb4163789f6e424ecb7bf77fee938e0b",
+    "lastHarvestedAt": "2026-12-31T08:45:15.920Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3-image"
   },
   "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf": {
@@ -15848,5 +15848,15 @@
     "contentHash": "bb2e641c2eb727cc6419d30734574458cd01c2a8cc100ab543062cf3045b38ce",
     "lastHarvestedAt": "2026-12-31T06:58:12.657Z",
     "learningId": "learn-github-aloxaf-silicon"
+  },
+  "erkamyaman-sleepytoken": {
+    "repository": "erkamyaman/sleepytoken",
+    "platform": "github",
+    "sourceUrl": "https://github.com/erkamyaman/sleepytoken",
+    "sourceVersion": "ede4a956",
+    "license": "MIT",
+    "contentHash": "a149423d5c9e0f8b76bc23bbe751086426bb5c199a6395902ce15345169bb440",
+    "lastHarvestedAt": "2026-12-31T08:51:05.623Z",
+    "learningId": "learn-github-erkamyaman-sleepytoken"
   }
 }
