@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T20:12:06.067Z",
+  "last_updated": "2026-12-31T20:26:37.256Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "fe1f2eebae61f21bc0156eb0bc81d79d9dd618f231305e52f67cca9250ca701a",
-      "verified_at": "2026-12-31T19:25:10.923Z",
+      "content_hash": "b366ce44303cfe20f009d9beb2edfb8290f283471d919d4fcbaa12703d915375",
+      "verified_at": "2026-12-31T20:26:37.255Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T19:25:10.923Z"
+      "last_updated": "2026-12-31T20:26:37.255Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "a1574587528270bdc901e232fbd55878734bd529dda406408e7e2aef71e0b48d",
-      "verified_at": "2026-12-31T12:00:38.772Z",
+      "content_hash": "c68298d70749ba7ec152528e5a355b7edb30442615f603212746ef143e997ea0",
+      "verified_at": "2026-12-31T20:26:33.734Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T12:00:38.772Z"
+      "last_updated": "2026-12-31T20:26:33.734Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -10596,14 +10596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikepenz-aboutlibraries",
-      "content_hash": "22591a65eafda728f65d908115bda9dcb968a3a2a49804740f447b1a32e7348c",
-      "verified_at": "2026-12-27T19:11:31.446Z",
+      "content_hash": "ca4b273dc35fb22cd283f45c3e39261b4a4bbebeee6d2984c824cceadaadce8f",
+      "verified_at": "2026-12-31T20:26:28.746Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T19:11:31.446Z"
+      "last_updated": "2026-12-31T20:26:28.746Z"
     },
     "flux-iac/tofu-controller": {
       "repository": "flux-iac/tofu-controller",
@@ -19476,14 +19476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "173f7215d1efc124d505e4b71f77e2f9990c4672ae4c8cfdb2b2db8b941cbfcb",
-      "verified_at": "2026-12-17T15:10:08.779Z",
+      "content_hash": "ef94d214d17112954231925d36c536c07164d52363d6c980a4c53cc34e13906b",
+      "verified_at": "2026-12-31T20:26:20.234Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T15:10:08.779Z"
+      "last_updated": "2026-12-31T20:26:20.234Z"
     },
     "inworld/voice-isolator": {
       "repository": "inworld/voice-isolator",

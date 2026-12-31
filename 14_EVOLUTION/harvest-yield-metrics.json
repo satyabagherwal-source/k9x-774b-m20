@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T20:12:06.063Z",
-  "total_cycles_completed": 21722,
-  "total_learnings_persisted": 21722,
-  "total_rules_promoted": 18205,
+  "last_updated": "2026-12-31T20:26:37.253Z",
+  "total_cycles_completed": 21726,
+  "total_learnings_persisted": 21726,
+  "total_rules_promoted": 18208,
   "history": [
-    {
-      "timestamp": "2026-12-30T22:47:23.595Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T22:47:33.309Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T23:03:59.071Z",
-      "repository": "SulphurAI/Sulphur-3",
-      "learningId": "learn-huggingface-fusioncow-sulphur-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T23:04:09.882Z",
-      "repository": "goodrain/rainbond",
-      "learningId": "learn-github-goodrain-rainbond",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T23:04:14.421Z",
       "repository": "kividbio/kividb",
@@ -1403,6 +1375,34 @@
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
       "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T20:26:20.231Z",
+      "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
+      "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T20:26:28.743Z",
+      "repository": "mikepenz/AboutLibraries",
+      "learningId": "learn-github-mikepenz-aboutlibraries",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T20:26:33.731Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T20:26:37.253Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

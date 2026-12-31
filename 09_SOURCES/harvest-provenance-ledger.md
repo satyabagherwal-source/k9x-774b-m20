@@ -23208,3 +23208,7 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `abdde6a5` | Multi-dimensional audit evidence | 2026-12-31T20:10:31.835Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `c8672f5a` | Multi-dimensional audit evidence | 2026-12-31T20:10:33.563Z |
 | `learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct` | `https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-31T20:12:06.055Z |
+| `learn-huggingface-akhaliq-minimax-h3-image-character-swap` | `https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap` | `hf-akhaliq` | Multi-dimensional audit evidence | 2026-12-31T20:26:20.223Z |
+| `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `c9de97db` | Multi-dimensional audit evidence | 2026-12-31T20:26:28.736Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `aacddff9` | Multi-dimensional audit evidence | 2026-12-31T20:26:33.724Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `720f9de9` | Multi-dimensional audit evidence | 2026-12-31T20:26:37.246Z |

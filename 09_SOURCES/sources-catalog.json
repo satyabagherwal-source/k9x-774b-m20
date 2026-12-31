@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "85c26cb9",
+    "sourceVersion": "720f9de9",
     "license": "Apache-2.0",
-    "contentHash": "fe1f2eebae61f21bc0156eb0bc81d79d9dd618f231305e52f67cca9250ca701a",
-    "lastHarvestedAt": "2026-12-31T19:25:10.914Z",
+    "contentHash": "b366ce44303cfe20f009d9beb2edfb8290f283471d919d4fcbaa12703d915375",
+    "lastHarvestedAt": "2026-12-31T20:26:37.246Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "95336288",
+    "sourceVersion": "aacddff9",
     "license": "NOASSERTION",
-    "contentHash": "a1574587528270bdc901e232fbd55878734bd529dda406408e7e2aef71e0b48d",
-    "lastHarvestedAt": "2026-12-31T12:00:38.760Z",
+    "contentHash": "c68298d70749ba7ec152528e5a355b7edb30442615f603212746ef143e997ea0",
+    "lastHarvestedAt": "2026-12-31T20:26:33.724Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7023,10 +7023,10 @@
     "repository": "mikepenz/AboutLibraries",
     "platform": "github",
     "sourceUrl": "https://github.com/mikepenz/AboutLibraries",
-    "sourceVersion": "df29ff91",
+    "sourceVersion": "c9de97db",
     "license": "Apache-2.0",
-    "contentHash": "22591a65eafda728f65d908115bda9dcb968a3a2a49804740f447b1a32e7348c",
-    "lastHarvestedAt": "2026-12-27T19:11:31.436Z",
+    "contentHash": "ca4b273dc35fb22cd283f45c3e39261b4a4bbebeee6d2984c824cceadaadce8f",
+    "lastHarvestedAt": "2026-12-31T20:26:28.736Z",
     "learningId": "learn-github-mikepenz-aboutlibraries"
   },
   "tursodatabase-turso": {
@@ -12925,8 +12925,8 @@
     "sourceUrl": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
     "sourceVersion": "hf-akhaliq-minimax-h3-image-character-swap",
     "license": "Open-Source",
-    "contentHash": "173f7215d1efc124d505e4b71f77e2f9990c4672ae4c8cfdb2b2db8b941cbfcb",
-    "lastHarvestedAt": "2026-12-17T15:10:08.768Z",
+    "contentHash": "ef94d214d17112954231925d36c536c07164d52363d6c980a4c53cc34e13906b",
+    "lastHarvestedAt": "2026-12-31T20:26:20.223Z",
     "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap"
   },
   "hf-inworld-voice-isolator": {

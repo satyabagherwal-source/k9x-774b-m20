@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "95336288",
+  "source_version": "aacddff9",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-31T12:00:39.268Z",
+  "timestamp": "2026-12-31T20:26:34.139Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `95336288`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-31T12:00:39.268Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `aacddff9`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-31T20:26:34.139Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T12:00:36.553Z  
+> **Harvest Timestamp**: 2026-12-31T20:26:31.698Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3392 stars
+- **Stars / Engagement**: 3397 stars
 
 ---
 
@@ -1751,11 +1751,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7053** (2026-12-31): **fix(contract): refuse related fetches of banned contracts up front**
-  *Symptoms*: ## Problem  A node drops its own GET for a contract it has banned, without a reply. A client GET is refused before it reaches that point, but the two places that fetch a *related* contract for other work (a PUT or UPDATE whose validation needs it) did not check the ban list. Such a fetch could only wait for its timeouts, holding a limited fetch slot meanwhile.  This is preventive. Nothing outside tests adds a ban today: the governance reaper that did is gone, and the operator command (#4274) is not built. No running node is affected.  ## Solution  Check the ban list where a related fetch is admitted, as is already done for client requests:  - `join_or_start` (shared fetches) returns `Refused` before it takes a fetch slot or joins a GET that is already running. Every caller already handles `Refused`. - `fetch_related_via_network` (inline path) returns `MissingRelated`.  These refusals have their own counter, separate from refusals at the slot limits. A banned related contract that is already stored locally still resolves, because callers try the local store first.  `start_sub_op_get` stays ungated on purpose: its repair callers rely on that. The rules file now says so.  The second commit corrects comments, one rules line and one debug log text. The `contract_ban_list.rs` module docs described two ways that bans are added as if they existed; neither does today.  Not changed: a ban that begins while a GET is running does not cancel that GET, and a request that names both a banne
+- **Issue #7077** (2026-12-31): **fix(tracing): release the metrics socket when its server goes away**
+  *Symptoms*: ## Problem  When event logging is on and a local `fdev` metrics server is running, the node sends its events to that server over a WebSocket. If the server is then stopped, the node uses a full CPU core until it exits.  `EventRegister::record_logs` kept the socket after the connection had ended. An ended stream is always ready and yields `None`, so the `select` completed at once on every pass and the loop never waited.  This mainly affects developers: event logging is off by default for network nodes, and the metrics server is a local tool.  ## Solution  Drop the socket when the stream ends or returns an error. The loop then waits on the log channel alone, and events still reach the event log. Dropping on any error is safe: tokio-tungstenite 0.27 marks the stream ended after every read error, so no usable connection is discarded.  The loop moves into its own function, `record_until_closed`, which takes the socket as a parameter so that tests can play the metrics server.  As before, the node does not reconnect if the metrics server comes back. It connects once, at start-up.  ## Testing  No test covered this loop with a connected metrics server, which is why CI missed the bug. Three new unit tests run the real loop over a loopback socket:  - `metrics_socket_is_released_after_the_server_closes_it` - `metrics_socket_is_released_after_the_server_dies` - `metrics_socket_is_kept_while_the_server_is_connected`  **Falsification:** with the old `ws_msg` arm restored, or `ws = None` rem
 
-- **Issue #7052** (2026-12-31): **ci: run Simulation on our own machine when it has a free VM**
-  *Symptoms*: ## Problem  The heavy jobs of `ci.yml` run on paid machines, and Simulation is one of the most expensive. The project has its own server, Vega, which is idle most of the day.  This repo is public, so a job on our own server must not be able to reach anything else we run, code from forks must never run there, and a server that is down must not block merges.  ## Approach  This moves one job, Simulation, for pull requests from branches of this repo. Other jobs follow once results have been compared for a few days.  - **A fresh virtual machine per job.** It is thrown away afterwards. It can reach the public internet, but not the host, our private network or our other server. GitHub credentials stay outside it: it gets only a single-use runner config. - **Paid runner as the fallback.** The new `Pick Runner` job chooses Vega only if a machine there reported itself free in the last 5 minutes. If that job fails or is skipped, Simulation takes the paid runner. A run that has waited 20 minutes for Vega is started again, at most twice. - **Forks stay on hosted runners.** `Pick Runner` sends them there. As a fork can edit the workflow, the machine also checks the event before the first step and switches itself off for a fork. - **Build cache.** Jobs can read it. Only a nightly build of `main` writes it.  `scripts/vega-ci/README.md` explains the parts, what happens when something breaks, and how to turn it off.  Known limits: pull requests that arrive within about a minute can pick the sa
+- **Issue #7076** (2026-12-31): **fix(put): scale a relay's wait for its next hop with the payload**
+  *Symptoms*: ## Problem A relay forwarding a PUT gave its next hop a flat 60 s (`OPERATION_TTL`) to answer. Sending returns once the stream is queued, so that minute had to cover the transfer itself, the next hop's validation and storage, and every later hop's transfer. For a payload of several MiB over a slow link, a healthy next hop was given up on and recorded as a routing failure, and the relay answered upstream as if the PUT ended there. The originator already scales its own wait with the payload.  ## Solution - The three relay waits (the piped stream, a forward upgraded to a stream, and the code-hash-first request) now use the originator's payload-scaled formula. Payloads below the streaming threshold keep 60 s. - The wait is capped at 180 s. The originator stops listening 240 s after its last fragment, so a relay that waits longer answers nobody and gets the blame itself. - The piped relay sizes its wait from the bytes it assembled, not from the size the sender announced. - The assembled stream buffer is released before the wait.  **Cost:** a next hop that never answers is given up 30 to 120 s later than before.  **Not covered:** a transfer to the next hop that needs more than 180 s is still given up, relays on one path all wait equally long, and a relay still reports success upstream after its next hop times out. #5446 stays open for these.  ## Testing - New tests in `put/op_ctx_task.rs` drive the relay waits with a slow but healthy next hop and with a silent one. The six tests fo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1772,1134 +1772,351 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `95336288` (2026-12-31)
-**Commit Message**: fix(contract): refuse related fetches of banned contracts up front (#7053)
+### Incident Patch 1: `2818162a` (2026-12-31)
+**Commit Message**: fix(ring): keep the location of a peer that connects during cleanup (#7062)
 
-**File**: `.claude/rules/contracts.md` (modified, +5/-0)
+**File**: `crates/core/src/ring/connection_manager.rs` (modified, +134/-32)
 ```diff
-@@ -732,6 +732,11 @@ MUST:
-     use, one GET per related id shared by concurrent callers, and a slot
-     held until its GET ends. A deferral does not know which peer caused it,
-     so it counts as unattributed unless the event ran on the client lane.
-+    A related contract this node has banned is refused before it takes a
-+    fetch slot (`refuse_if_banned`, also on the inline path): the node does not
-+    serve its own GET for a banned contract, so the fetch could not succeed.
-+    Do not move that check into `start_sub_op_get`: its repair callers are
-+    not gated on purpose.
- ```
+@@ -3728,12 +3728,14 @@ impl ConnectionManager {
+             }
+             return RingAddOutcome::Rejected;
+         }
++        // Held from before the reservation goes until the ring entry is in
++        // place: a `cleanup_stale_reservations` that got in between would take
++        // the mapping for an orphan and remove it.
++        let mut lop = self.location_for_peer.write();
+         if was_reserved {
+             self.pending_reservations.write().remove(&addr);
+         }
+-        let mut lop = self.location_for_peer.write();
+         let previous_location = lop.insert(addr, loc);
+-        drop(lop);
  
- ### WHEN a contract's validate_state returns RequestRelated
+         // Enforce the global cap when adding a new peer (relocations reuse the existing slot).
+         // EXCEPTION (mechanism 3): admit a strictly-closer per-side
+@@ -3759,10 +3761,10 @@ impl ConnectionManager {
+         // a ceiling of 52). In production every add runs on the single p2p
+         // event-loop task so the race never fired, but holding the guard across
+         // the whole decision makes the bound hold regardless. Lock ordering is
+-        // preserved: `location_for_peer` (lock #1) is inserted above and rolled
+-        // back below OUTSIDE this guard (never acquired while it is held); the
+-        // over-cap admission check reads the already-held `connections_by_location`
+-        // map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
++        // preserved: `location_for_peer` (lock #1) is acquired above and held
++        // throughout, so the rollback below reuses that guard (locking it again
++        // would deadlock); the over-cap admission check reads the already-held
++        // `connections_by_location` map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
+         // speculative-count term — in the documented order (#2 before #3), never
+         // the reverse, so no ABBA (prune_connection nests #1→#2→#3 identically).
+         // The candidate's own reservation was already removed above (`was_reserved`
+@@ -3853,22 +3855,16 @@ impl ConnectionManager {
+                         "add_connection: admitting nearest-neighbor lattice edge over cap (a long link will be pruned)"
+                     );
+                 } else {
+-                    // Release the ring write lock BEFORE touching lock #1
+-                    // (`location_for_peer`): acquiring it while holding
+-                    // `connections_by_location` would reverse the documented lock
+-                    // ordering.
++                    // Roll back bookkeeping since we're refusing the connection.
+                     drop(cbl);
++                    lop.remove(&addr);
++                    drop(lop);
+                     tracing::warn!(
+                         addr = %addr,
+                         peer_location = %loc,
+                         max = self.max_connections,
+                         "add_connection: rejecting new connection to enforce cap"
+                     );
+-                    // Roll back bookkeeping since we're refusing the connection.
+-                    self.location_for_peer.write().remove(&addr);
+-                    if was_reserved {
+-                        self.pending_reservations.write().remove(&addr);
+-                    }
+                     return RingAddOutcome::Rejected;
+                 }
+             }
+@@ -3920,6 +3916,7 @@ impl ConnectionManager {
+             );
+             (count_after, outcome)
+         };
++        drop(lop);
+ 
+         // Verify the insertion actually persisted — detect silent state corruption.
+         let in_location_map = self.location_for_peer.read().contains_key(&addr);
+@@ -3980,10 +3977,10 @@ impl ConnectionManager {
+ 
+         let Some(loc) = locations_for_peer.remove(&addr) else {
+             if is_alive {
+-                // No mapping, but an established entry may still exist (its
+-                // mapping lost to a concurrent reservation cleanup between an
+-                // add's two locks). Remove it rather than leave a ghost
+-                // connection that blocks zero-connection recovery.
++                // No mapping. Adds and cleanups keep the two maps in step, but
++                // should an established entry exist anyway, remove it rather
++                // than leave a ghost connection that blocks zero-connection
++                // recovery.
+                 let cbl = &mut *self.connections_by_location.write();
+                 let ghost = cbl.iter().find_map(|(loc, conns)| {
+                     conns
+@@ -4169,11 +4166,11 @@ impl ConnectionManager {
+     ///
+     /// Returns the number of stale entries removed (reservations + orphaned locations).
+     pub(crate) fn cleanup_stale_reservations(&self) -> usize {
+-        // Phase 1: Clean expired pending reservations and snapshot surviving addresses.
++        // Phase 1: Clean expired pending reservations.
+         // We release the pending_reservations lock before phase 2 to avoid deadlock:
+         // prune_connection acquires locat
 ```
 
-**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +59/-0)
+---
+
+### Incident Patch 2: `c9ef0288` (2026-12-31)
+**Commit Message**: fix(ring): count only failures since last success as a burst (#7059)
+
+**File**: `crates/core/src/ring/connection_manager.rs` (modified, +54/-2)
 ```diff
-@@ -997,6 +997,9 @@ impl Executor<Runtime> {
- /// - `op_manager.is_none()` → return `MissingRelated`. This preserves the
- ///   legacy local-only outcome for mock executors and unit tests that
- ///   never wire up a real op_manager.
-+/// - `id` is banned on this node → return `MissingRelated` at once. The node
-+///   does not serve its own GET for a banned contract, so the fetch could not
-+///   succeed.
- /// - `op_manager.is_some()` → drive a sub-op GET via
- ///   `start_sub_op_get`. `Found` resolves to the fetched state;
- ///   `NotFound`/`Infra` map back to `MissingRelated`.
-@@ -1015,6 +1018,11 @@ async fn fetch_related_via_network(
-             key: *id,
-         }));
-     };
-+    if crate::contract::related_fetch::refuse_if_banned(op_manager, id).is_err() {
-+        return Err(ExecutorError::request(StdContractError::MissingRelated {
-+            key: *id,
-+        }));
+@@ -441,6 +441,8 @@ impl Drop for ConnectAdmissionGuard {
+ pub(crate) struct PeerHealthStats {
+     pub successes: u64,
+     pub failures: u64,
++    /// Failures recorded after `last_success` (all of them if there is none).
++    pub failures_since_success: u64,
+     pub last_success: Option<Instant>,
+     pub added_at: Instant,
+ }
+@@ -485,6 +487,7 @@ impl PeerHealthTracker {
+             PeerHealthStats {
+                 successes: 0,
+                 failures: 0,
++                failures_since_success: 0,
+                 last_success: None,
+                 added_at: Instant::now(),
+             },
+@@ -500,6 +503,7 @@ impl PeerHealthTracker {
+     pub fn record_success(&mut self, addr: SocketAddr) {
+         if let Some(stats) = self.stats.get_mut(&addr) {
+             stats.successes += 1;
++            stats.failures_since_success = 0;
+             stats.last_success = Some(Instant::now());
+         }
+     }
+@@ -508,6 +512,7 @@ impl PeerHealthTracker {
+     pub fn record_failure(&mut self, addr: SocketAddr) {
+         if let Some(stats) = self.stats.get_mut(&addr) {
+             stats.failures += 1;
++            stats.failures_since_success += 1;
+         }
+     }
+ 
+@@ -540,10 +545,11 @@ impl PeerHealthTracker {
+                     return true;
+                 }
+ 
+-                // Criterion 3: Last success was long ago and total failures exceed burst threshold.
++                // Criterion 3: Last success was long ago and the failures since then exceed
++                // the burst threshold. Lifetime failures would condemn any long-lived peer.
+                 if let Some(last_ok) = stats.last_success {
+                     if now.duration_since(last_ok) > HEALTH_LAST_SUCCESS_TIMEOUT
+-                        && stats.failures > HEALTH_BURST_MIN_FAILURES
++                        && stats.failures_since_success > HEALTH_BURST_MIN_FAILURES
+                     {
+                         return true;
+                     }
+@@ -11184,6 +11190,52 @@ mod tests {
+         );
+     }
+ 
++    /// Failures that a later success has answered must not count towards the
++    /// burst criterion: a long-lived peer collects more than
++    /// HEALTH_BURST_MIN_FAILURES of them over days, and was then evicted the
++    /// first time it went 10 minutes without a request from this node.
++    #[tokio::test(start_paused = true)]
++    async fn test_peer_health_tracker_burst_ignores_failures_before_last_success() {
++        let mut tracker = PeerHealthTracker::new();
++        let addr = make_addr(9015);
++        tracker.init_peer(addr);
++
++        for _ in 0..100 {
++            tracker.record_success(addr);
++        }
++        for _ in 0..=HEALTH_BURST_MIN_FAILURES {
++            tracker.record_failure(addr);
++        }
++        tracker.record_success(addr);
++
++        tokio::time::advance(HEALTH_LAST_SUCCESS_TIMEOUT + Duration::from_secs(60)).await;
++        assert!(
++            tracker.unhealthy_peers(1, 5).is_empty(),
++            "A quiet peer whose failures all precede its last success is healthy"
++        );
++
++        // At the threshold it is still spared; one more failure is a burst.
++        for _ in 0..HEALTH_BURST_MIN_FAILURES {
++            tracker.record_failure(addr);
++        }
++        assert!(
++            tracker.unhealthy_peers(1, 5).is_empty(),
++            "HEALTH_BURST_MIN_FAILURES failures since the last success are not yet a burst"
++        );
++        tracker.record_failure(addr);
++        assert_eq!(
++            tracker.unhealthy_peers(1, 5),
++            vec![addr],
++            "More than HEALTH_BURST_MIN_FAILURES failures since the last success are a burst"
++        );
++
++        // The lifetime totals keep every event.
++        assert_eq!(
++            tracker.counts(&addr),
++            Some((101, 2 * (HEALTH_BURST_MIN_FAILURES + 1)))
++        );
 +    }
-     // `_tx` is named for clarity; not a drop guard. `Transaction` is
-     // `Copy` so the binding has no lifetime effect today.
-     let (_tx, rx) = crate::operations::get::op_ctx_task::start_sub_op_get(
-@@ -1129,6 +1137,57 @@ pub(crate) fn set_test_sub_op_get_override(stub: Option<SubOpGetStub>) {
-     TEST_SUB_OP_GET_OVERRIDE.with(|cell| *cell.borrow_mut() = stub);
++
+     #[test]
+     fn test_peer_health_tracker_cleanup_on_prune() {
+         let mut tracker = PeerHealthTracker::new();
+```
+
+---
+
+### Incident Patch 3: `aacddff9` (2026-12-31)
+**Commit Message**: fix(tracing): release the metrics socket when its server goes away (#7077)
+
+**File**: `crates/core/src/tracing/register.rs` (modified, +174/-9)
+```diff
+@@ -4,7 +4,8 @@ use chrono::{DateTime, Utc};
+ use either::Either;
+ use futures::{FutureExt, future::BoxFuture};
+ use serde::{Deserialize, Serialize};
+-use tokio::sync::mpsc;
++use tokio::{net::TcpStream, sync::mpsc};
++use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
+ 
+ use crate::{
+     config::GlobalExecutor,
+@@ -1890,10 +1891,8 @@ impl EventRegister {
+         mut log_recv: mpsc::Receiver<EventLogCommand>,
+         event_log_path: Arc<PathBuf>,
+     ) {
+-        use futures::StreamExt;
+-
+         tokio::time::sleep(std::time::Duration::from_millis(200)).await; // wait for the node to start
+-        let mut event_log = match aof::LogFile::open(event_log_path.as_path()).await {
++        let event_log = match aof::LogFile::open(event_log_path.as_path()).await {
+             Ok(file) => file,
+             Err(err) => {
+                 tracing::error!("Failed opening event log file {:?}: {err}", event_log_path);
+@@ -1907,7 +1906,18 @@ impl EventRegister {
+             }
+         };
+ 
+-        let mut ws = connect_to_metrics_server().await;
++        let ws = connect_to_metrics_server().await;
++        Self::record_until_closed(log_recv, event_log, ws).await;
++    }
++
++    /// Write every logged event to `event_log`, and to the metrics server while
++    /// `ws` is connected, until the log channel closes.
++    async fn record_until_closed(
++        mut log_recv: mpsc::Receiver<EventLogCommand>,
++        mut event_log: aof::LogFile,
++        mut ws: Option<WebSocketStream<MaybeTlsStream<TcpStream>>>,
++    ) {
++        use futures::StreamExt;
+ 
+         loop {
+             let ws_recv = if let Some(ws) = &mut ws {
+@@ -1934,9 +1944,18 @@ impl EventRegister {
+                         }
+                     }
+                 },
+-                ws_msg = ws_recv => {
+-                    if let Some((ws, ws_msg)) = ws.as_mut().zip(ws_msg) {
+-                        received_from_metrics_server(ws, ws_msg).await;
++                ws_msg = ws_recv => match ws_msg {
++                    Some(msg @ Ok(_)) => {
++                        if let Some(ws) = ws.as_mut() {
++                            received_from_metrics_server(ws, msg).await;
++                        }
++                    }
++                    // The connection has ended. Drop the socket: an ended
++                    // stream is always ready, so polling it again would make
++                    // this loop spin.
++                    None | Some(Err(_)) => {
++                        tracing::info!("Disconnected from network metrics server");
++                        ws = None;
+                     }
+                 },
+             }
+@@ -2176,14 +2195,160 @@ impl NetEventRegister for EventRegister {
+     }
  }
  
 +#[cfg(test)]
-+mod banned_related_fetch_tests {
++mod metrics_server_socket_tests {
++    use std::io::Read;
++    use std::net::{Shutdown, TcpListener, TcpStream};
++    use std::time::Duration;
++
++    use tokio_tungstenite::tungstenite::{self, Message, WebSocket};
++
 +    use super::*;
 +
-+    /// The inline fetch of a related contract this node has banned reports it
-+    /// missing at once and starts no GET. The unbanned id shows that this
-+    /// harness does see a GET when one starts.
-+    /// FALSIFY: drop the `refuse_if_banned` check in
-+    /// `fetch_related_via_network`.
-+    #[tokio::test(flavor = "current_thread", start_paused = true)]
-+    async fn an_inline_fetch_of_a_banned_contract_is_missing_without_a_get() {
-+        let (op_manager, mut attempts, _peers, _guards) =
-+            crate::operations::route_attempt::driver_test_support::op_manager_with_peers(
-+                "inline-related-fetch-banned",
-+                1,
-+            )
-+            .await;
-+        let banned = ContractInstanceId::new([10u8; 32]);
-+        let allowed = ContractInstanceId::new([11u8; 32]);
-+        op_manager.ring.contract_ban_list.ban(
-+            banned,
-+            tokio::time::Instant::now() + Duration::from_secs(3600),
-+            crate::ring::contract_ban_list::BanReason::AutoMad,
-+        );
++    const TIMEOUT: Duration = Duration::from_secs(20);
 +
-+        let started = tokio::time::Instant::now();
-+        let err = tokio::time::timeout(
-+            RELATED_FETCH_TIMEOUT,
-+            fetch_related_via_network(Some(&op_manager), &banned),
-+        )
-+        .await
-+        .expect("answered before the fetch budget ran out")
-+        .expect_err("a banned contract is not fetched");
-+        assert_eq!(started.elapsed(), Duration::ZERO, "at once");
-+        assert_eq!(err.missing_related_id(), Some(banned));
-+        assert_eq!(op_manager.related_fetches.refused_banned(), 1, "counted");
-+        tokio::time::sleep(Duration::from_millis(10)).await;
-+        assert!(attempts.try_recv().is_err(), "no GET for the banned id");
-+
-+        let fetch = fetch_related_via_network(Some(&op_manager), &allowed);
-+        tokio::pin!(fetch);
-+        assert!(
-+            tokio::time::timeout(Duration::from_millis(10), &mut fetch)
-+                .await
-+                .is_err(),
-+            "waits for its GET"
-+        );
-+        assert!(attempts.try_recv().is_ok(), "a GET for the unbanned id");
-+    }
-+}
-+
- #[cfg(test)]
- mod executor_pin_tests {
-     /// Pin: `local_state_or_from_network` MUST use the sub-op GET
-```
-
-**File**: `crates/core/src/contract/related_fetch.rs` (modified, +139/-4)
-```diff
-@@ -124,6 +124,9 @@ pub(crate) struct RelatedFetches {
-     flights: DashMap<(ContractInstanceId, FetchDemand), tokio::sync::watch::Receiver<FlightState>>,
-     /// Refusals by class since process start (`Local`, `Remote`, `Unattributed`).
-     refused: [std::sync::atomic::AtomicU64; 3],
-+    /// Fetches refused because this node has banned the contract, since
-+    /// process start. Kept apart from `refused`: no limit was reached.
-+    refused_banned: std::sync::atomic::AtomicU64,
- }
- 
- /// `None` while the GET runs; then the fetched state, or `None` inside for a
-@@ -146,6 +149,7 @@ impl Default for RelatedFetches {
-             counts: parking_lot::Mutex::new(Counts::default()),
-             flights: crate::util::compact_dashmap(),
-             refused: Default::default(),
-+            refused_banned: Default::default(),
-         }
-     }
- }
-@@ -173,6 +177,13 @@ impl RelatedFetches {
-         self.refused[Self::class_index(class)].load(std::sync::atomic::Ordering::Relaxed)
-     }
- 
-+    /// Fetches of banned contracts refused since process start.
-+    #[cfg(test)]
-+    pub(crate) fn refused_banned(&self) -> u64 {
-+        self.refused_banned
-+            .load(std::sync::atomic::Ordering::Relaxed)
++    /// The real recording loop, connected to a metrics server that the test
++    /// plays. The loop has its own thread and runtime, and the test side is
++    /// blocking std I/O: a spinning loop never yields, so on a shared runtime
++    /// it could stall the timeouts that are meant to catch it.
++    struct Recorder {
++        commands: mpsc::Sender<EventLogCommand>,
++        thread: std::thread::JoinHandle<()>,
++        server: WebSocket<TcpStream>,
++        log_path: PathBuf,
++        _dir: tempfile::TempDir,
 +    }
 +
-     fn class_index(class: FetchClass) -> usize {
-         match class {
-             FetchClass::Local => 0,
-@@ -270,7 +281,8 @@ pub(crate) enum FetchOutcome {
-     /// The GET ended without the contract, or the caller's deadline passed
-     /// first (the GET, if still running, keeps its slot until it ends).
-     Failed,
--    /// No fetch was started: the class's limit is reached.
-+    /// No fetch was started: the class's limit is reached, or this node has
-+    /// banned the contract.
-     Refused,
- }
- 
-@@ -307,9 +319,34 @@ pub(crate) async fn fetch_single_flight(
-     }
- }
- 
--/// A fetch that was not started because the class's limit is reached.
-+/// A fetch that was not started because the class's limit is reached or this
-+/// node has banned the contract.
- pub(crate) struct Refused;
- 
-+/// Refuse to fetch `id` while this node has banned it, as the client entry
-+/// points do: the node does not serve its own GET for a banned contract, so
-+/// the fetch could not succeed. A refusal is counted.
-+///
-+/// The check belongs here and not in `start_sub_op_get`, whose repair callers
-+/// are not gated on purpose.
-+pub(crate) fn refuse_if_banned(
-+    op_manager: &crate::node::OpManager,
-+    id: &ContractInstanceId,
-+) -> Result<(), Refused> {
-+    crate::operations::reject_if_contract_banned(op_manager, id).map_err(|_| {
-+        count_decision(
-+            &op_manager.related_fetches.refused_banned,
-+            "related_fetch_refused_banned",
-+        );
-+        tracing::debug!(
-+            related = %id,
-+            phase = "related_fetch_refused",
-+            "related-contract fetch refused: contract is banned on this node"
-+        );
-+        Refused
-+    })
-+}
-+
- /// What [`join_or_start`] did.
- enum Joined {
-     /// This call started the GET.
-@@ -321,15 +358,17 @@ enum Joined {
- /// Share the running GET of `id` for `demand`, starting it when none runs. A
- /// peer's GET may be declined for room that this node's own demand would get,
- /// so the two are not shared with each other. The GET task owns a slot of
--/// `class` until it ends. `hosted_key`: when set, the task counts, as it ends,
--/// whether this node hosts that contract.
-+/// `class` until it ends. A banned contract is refused before any of that, even
-+/// when a GET of it is still running. `hosted_key`: when set, the task counts,
-+/// as it ends, whether this node hosts that contract.
- fn join_or_start(
-     op_manager: &Arc<crate::node::OpManager>,
-     id: ContractInstanceId,
-     class: FetchClass,
-     demand: FetchDemand,
-     hosted_key: Option<ContractKey>,
- ) -> Result<Joined, Refused> {
-+    refuse_if_banned(op_manager, &id)?;
-     let fetches = &op_manager.related_fetches;
-     match fetches.flights.entry((id, demand)) {
-         dashmap::mapref::entry::Entry::Occupied(entry) => Ok(Joined::Shared(entry.get().clone())),
-@@ -728,6 +767,102 @@ mod tests {
-         GET_HOOKS.remove(&id);
-     }
- 
-+    /// A related contract this node has banned is refused at once: no GET
-+    /// starts, no slot is taken and no flight is recorded, whichever entry
-+    /// point asks. A flight that was running when the ban began is not joined.
-+    /// Once the ban ends the contract is fetched again.
-+    /// FALSIFY: drop the `refuse_if_banned` call in `join_or_start`.
-+    #[tokio::test(flavor = "current_thread", start_paused = true)]
-+    async fn a_banned_contract_is_refused_without_a_get_or_a_slot() {
-+        let (op_manager, _rx, _peers, _guards) =
-+            crate::operations::route_attempt::driver_test_support::op_manager_with_peers(
-+                "related-fetch-banned",
-+                0,
-+            )
-+            .await;
-+        let id = ContractInstanceId::new([9u8; 32]);
-+        let calls = Arc::new(std::sync::atomic:
-```
-
-**File**: `crates/core/src/operations.rs` (modified, +1/-1)
-```diff
-@@ -308,7 +308,7 @@ pub(crate) fn reject_if_contract_banned_on(
-         tracing::debug!(
-             %instance_id,
-             phase = "egress_banned_reject",
--            "rejecting client-originated request for banned contract"
-+            "rejecting locally started request for banned contract"
-         );
-         return Err(OpError::ContractBanned {
-             instance_id: *instance_id,
-```
-
-**File**: `crates/core/src/ring/contract_ban_list.rs` (modified, +7/-1)
-```diff
-@@ -40,6 +40,9 @@
- //!   `_subscribe` / `_update` call `operations::reject_if_contract_banned`
- //!   before spawning the driver, returning `OpError::ContractBanned` to
- //!   the local client.
-+//! - **Related-contract fetches.** `related_fetch::refuse_if_banned`
-+//!   refuses to fetch a banned contract that a PUT or UPDATE of another
-+//!   contract names, before the GET starts.
- //! - **Delegate-driven UPDATE fan-out.** `handle_broadcast_state_change`
- //!   (p2p_protoc.rs) skips the broadcast for a banned contract.
- //! - **Proactive state egress for already-hosted contracts**
-@@ -51,7 +54,10 @@
- //!
- //! ## Two ways entries get added
- //!
--//! 1. **Automatic** (this PR): `GovernanceManager` transitions a
-+//! Neither exists today, so the list stays empty outside tests: the reaper
-+//! in 1 was removed and the command in 2 is not built.
-+//!
-+//! 1. **Automatic** (removed): `GovernanceManager` transitions a
- //!    contract into `Banned`. The reaper loop sees the decision and
- //!    pushes the id to this list with the configured `ban_ttl`. When
- //!    the matching `BanLifted` transition fires, the entry is removed.
-```
-
----
-
-### Incident Patch 2: `d783d124` (2026-12-31)
-**Commit Message**: fix(ring): apply the disk budget from startup and count compiled code (#7051)
-
-**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +87/-9)
-```diff
-@@ -37,7 +37,7 @@ use std::sync::Arc;
- use crate::config::ConfigArgs;
- use crate::contract::executor::{ContractExecutor, Executor, OperationMode};
- use crate::node::OpManager;
--use crate::ring::MIN_DEFAULT_HOSTING_BUDGET_BYTES;
-+use crate::ring::{MIN_DEFAULT_HOSTING_BUDGET_BYTES, new_code_charge};
- use crate::wasm_runtime::MockStateStorage;
- 
- use super::super::mock_runtime::test::create_test_contract as test_contract;
-@@ -159,12 +159,13 @@ async fn v1_put_over_budget_rejects_and_reverses_wasm_charge() {
- 
-     // Budget at the MIN floor (128 MiB — the recompute cannot install less).
-     // Sized so the wasm charge fits but wasm + state does not:
--    //   seed = B - blob_len - 1  → after wasm charge aggregate = B - 1 (admits)
-+    //   seed = B - charge(blob) - 1  → after wasm charge aggregate = B - 1 (admits)
-     //   then + state_len  → over B (state gate rejects).
-     let budget = MIN_DEFAULT_HOSTING_BUDGET_BYTES;
--    let state_seed = budget - blob_len - 1;
-+    let code_charge = new_code_charge(blob_len);
-+    let state_seed = budget - code_charge - 1;
-     assert!(
--        state_seed + blob_len + state_len > budget,
-+        state_seed + code_charge + state_len > budget,
-         "test math: wasm+state must exceed budget"
-     );
-     install_tight_budget(&op_manager, seed_key, state_seed, budget);
-@@ -349,9 +350,10 @@ async fn v1_put_second_instance_same_code_not_double_charged() {
-     // exactly; a SECOND blob charge (the double-count bug) would overshoot
-     // and reject the second PUT.
-     let budget = MIN_DEFAULT_HOSTING_BUDGET_BYTES;
--    let state_seed = budget - blob_len - state1_len - state2_len - params_len;
-+    let code_charge = new_code_charge(blob_len);
-+    let state_seed = budget - code_charge - state1_len - state2_len - params_len;
-     assert!(
--        state_seed + 2 * blob_len + state1_len + state2_len > budget,
-+        state_seed + 2 * code_charge + state1_len + state2_len > budget,
-         "test math: a second wasm charge must overshoot the budget"
-     );
-     install_tight_budget(&op_manager, seed_key, state_seed, budget);
-@@ -1475,8 +1477,8 @@ async fn verify_and_store_contract_rolls_back_on_budget_and_preserves_hosted_and
-     // 1. Tight budget: fits wasm blob, rejects 256 KiB state after validation.
-     let budget = MIN_DEFAULT_HOSTING_BUDGET_BYTES;
-     let state_over = 256 * 1024usize;
--    let headroom = blob_len + 64 * 1024;
--    let seed_size = budget - headroom as u64;
-+    let headroom = new_code_charge(blob_len) + 64 * 1024;
-+    let seed_size = budget - headroom;
-     let seed_key = test_contract(b"vas_budget_seed").key();
-     install_tight_budget(&op_manager, seed_key, seed_size, budget);
-     let wasm_before = op_manager
-@@ -1516,6 +1518,18 @@ async fn verify_and_store_contract_rolls_back_on_budget_and_preserves_hosted_and
-         "new-contract budget rejection must reverse wasm charge"
-     );
- 
-+    // The code compiled, so its module stays charged until a disk walk
-+    // measures the compile cache. The next attempts to store it reuse the
-+    // module, so they fit without charging it again.
-+    let admits = |compiled| {
-+        let verdict = op_manager
-+            .ring
-+            .admit_wasm_write(blob_len as usize, compiled);
-+        verdict.is_ok()
-+    };
-+    assert!(!admits(false));
-+    assert!(admits(true));
-+
-     // 2. Stale index without blob on disk (`is_new_contract && !code_already_stored
-     //    && instance_already_indexed`): over-budget failure must still remove the
-     //    newly written blob and reverse its wasm charge.
-@@ -1868,7 +1882,8 @@ async fn v1_growing_update_over_budget_is_refused_and_counted() {
-     let budget = MIN_DEFAULT_HOSTING_BUDGET_BYTES;
-     // Room for the code blob and a small state, not for a 64 KiB one.
-     let blob_len = blob_len_of(&contract);
--    install_tight_budget(&op_manager, seed_key, budget - blob_len - 4096, budget);
-+    let seed_size = budget - new_code_charge(blob_len) - 4096;
-+    install_tight_budget(&op_manager, seed_key, seed_size, budget);
- 
-     let mut executor =
-         Executor::new_mock_wasm("t", MockStateStorage::new(), None, Some(op_manager.clone()))
-@@ -1953,3 +1968,66 @@ async fn v1_growing_update_over_budget_is_refused_and_counted() {
-         2
-     );
- }
-+
-+/// Code that does not compile must not stay charged for a compiled module.
-+#[tokio::test]
-+async fn code_that_does_not_compile_leaves_no_charge() {
-+    let (op_manager, _guards) = build_op_manager("disk-budget-junk-code").await;
-+    let junk = test_contract(b"this is not a WASM module");
-+    let blob_len = blob_len_of(&junk);
-+    let budget = MIN_DEFAULT_HOSTING_BUDGET_BYTES;
-+    install_tight_budget(
-+        &op_manager,
-+        test_contract(b"disk_budget_junk_seed").key(),
-+        budget - new_code_charge(blob_len),
-+        budget,
-+    );
-+    let (mut executor, _contracts_dir, _temp) =
-+        build_real_runtime_executor(op_manager.clone()).await;
-+    assert!(
-+        op_manager
-+      
-```
-
-**File**: `crates/core/src/contract/executor/runtime/contract_ops.rs` (modified, +4/-2)
-```diff
-@@ -507,9 +507,11 @@ impl Executor<Runtime> {
-             .contract_store
-             .code_blob_stored(key.code_hash());
-         let blob_len = contract.data().len();
-+        let compiled =
-+            crate::wasm_runtime::ContractStoreBridge::code_compiled(&self.runtime, key.code_hash());
-         if !code_already_stored {
-             if let Some(op_manager) = &self.op_manager {
--                if let Err(over) = op_manager.ring.admit_wasm_write(blob_len) {
-+                if let Err(over) = op_manager.ring.admit_wasm_write(blob_len, compiled) {
-                     tracing::warn!(
-                         contract = %key,
-                         %over,
-@@ -549,7 +551,7 @@ impl Executor<Runtime> {
-         // newly stored (deduped away above).
-         let charged_wasm: Option<usize> = if !code_already_stored {
-             if let Some(op_manager) = &self.op_manager {
--                op_manager.ring.record_wasm_write(blob_len);
-+                op_manager.ring.record_wasm_write(blob_len, compiled);
-                 Some(blob_len)
-             } else {
-                 None
-```
-
-**File**: `crates/core/src/contract/executor/runtime/executor_impl.rs` (modified, +10/-2)
-```diff
-@@ -273,6 +273,13 @@ where
-         key: &ContractKey,
-         pending: PendingNewContractRollback,
-     ) {
-+        // Code that does not compile leaves nothing in the compile cache, so
-+        // its assumed compiled size must not stay charged.
-+        if let (Some(blob_len), Some(op_manager)) = (pending.charged_wasm, &self.op_manager)
-+            && !self.runtime.code_compiled(key.code_hash())
-+        {
-+            op_manager.ring.release_uncompiled_code(blob_len);
-+        }
-         if pending.remove_contract {
-             let removed_ok = match self.runtime.remove_contract(key) {
-                 Ok(()) => true,
-@@ -599,8 +606,9 @@ where
-                         // Reject before the store so nothing lands; no rollback of the
-                         // blob is needed since it was never written.
-                         let blob_len = contract_code.data().len();
-+                        let compiled = self.runtime.code_compiled(key.code_hash());
-                         if let Some(op_manager) = &self.op_manager {
--                            if let Err(over) = op_manager.ring.admit_wasm_write(blob_len) {
-+                            if let Err(over) = op_manager.ring.admit_wasm_write(blob_len, compiled) {
-                                 tracing::warn!(
-                                     contract = %key,
-                                     %over,
-@@ -627,7 +635,7 @@ where
-                         // truth. Rolled back via `pending` if a new-contract PUT
-                         // fails before initial state persistence.
-                         let charged = if let Some(op_manager) = &self.op_manager {
--                            op_manager.ring.record_wasm_write(blob_len);
-+                            op_manager.ring.record_wasm_write(blob_len, compiled);
-                             Some(blob_len)
-                         } else {
-                             None
-```
-
-**File**: `crates/core/src/contract/handler.rs` (modified, +5/-2)
-```diff
-@@ -226,8 +226,7 @@ impl ContractHandler for NetworkContractHandler {
-         // contracts dir (WASM blobs) and the relocated wasmtime compile-cache
-         // dir, which the disk budget counts, plus the database dir and the
-         // webapp cache, which are measured and reported only. This is the only
--        // place the tracker learns these paths. Seeded lazily on the first
--        // sweep tick. Pinned by
-+        // place the tracker learns these paths. Pinned by
-         // `hosting_disk_paths_are_installed_from_the_node_config`.
-         op_manager.ring.set_hosting_disk_paths(
-             crate::ring::HostingDiskPaths {
-@@ -272,6 +271,10 @@ impl ContractHandler for NetworkContractHandler {
-             }
-         }
- 
-+        // After the cache load, which writes the metadata of legacy contracts
-+        // that the disk measurement reads.
-+        op_manager.ring.bound_disk_writes_at_startup().await;
-+
-         // Populate neighbor hosting from hosted contracts so HostingStateResponse
-         // reports our full contract set when ring connections establish.
-         let hosted_keys = op_manager.ring.hosting_contract_keys();
-```
-
-**File**: `crates/core/src/ring.rs` (modified, +48/-6)
-```diff
-@@ -24,6 +24,8 @@ use freenet_stdlib::prelude::{ContractInstanceId, ContractKey};
- use parking_lot::{Mutex, RwLock};
- use tokio_util::sync::CancellationToken;
- 
-+#[cfg(test)]
-+pub(crate) use hosting::new_code_charge;
- pub use hosting::{
-     AddClientSubscriptionResult, AddSubscriberOutcome, ClientDisconnectResult,
-     ClientUnsubscribeResult, HostingReason, HostingReasonStats, SubscribeResult,
-@@ -4153,8 +4155,8 @@ impl Ring {
- 
-             // Disk-usage accounting maintenance (#4683). Runs OUTSIDE any
-             // hosting-cache write lock (the du-walks would stall cache readers).
--            // First tick lazily seeds the tracker from the true on-disk state
--            // total; every tick re-walks the four `du`-measured totals (WASM
-+            // Seeds the tracker if that failed at startup
-+            // (`bound_disk_writes_at_startup`); every tick re-walks the four `du`-measured totals (WASM
-             // blobs, compile cache, the storage backend's database directory and
-             // the webapp cache, #5007) so telemetry stays fresh. The WASM and
-             // compile-cache totals feed live decisions since #4702 (the eviction
-@@ -4642,7 +4644,7 @@ impl Ring {
-     /// once at startup with every directory the node's footprint lands in: the
-     /// mode-resolved contracts dir, the relocated wasmtime compile-cache dir,
-     /// the storage backend's database dir, and the unpacked-webapp cache. The
--    /// tracker is seeded lazily on the first sweep tick.
-+    /// tracker is seeded by [`Self::bound_disk_writes_at_startup`].
-     pub(crate) fn set_hosting_disk_paths(
-         &self,
-         paths: HostingDiskPaths,
-@@ -4656,6 +4658,26 @@ impl Ring {
-             .configure_disk_budget(hosting_disk_pct, max_hosting_disk);
-     }
- 
-+    /// Measure disk use and bound disk writes by it before the node takes
-+    /// requests, since the sweep that repeats it every minute starts later. Call
-+    /// it once the disk paths and the storage are installed.
-+    pub(crate) async fn bound_disk_writes_at_startup(self: &Arc<Self>) {
-+        // Read here, as in the sweep: on a blocking thread a simulated node
-+        // would not know that it is one.
-+        let available =
-+            Self::sweep_free_space_bytes(|| self.hosting_manager.disk_available_bytes());
-+        let ring = self.clone();
-+        let outcome = crate::util::blocking::offload_blocking(move || {
-+            #[cfg(feature = "redb")]
-+            ring.hosting_manager.seed_disk_tracker_if_absent();
-+            ring.hosting_manager.install_startup_write_gate(available);
-+        })
-+        .await;
-+        if let Err(err) = outcome {
-+            tracing::warn!(%err, "measuring disk use at startup failed, the sweep will retry");
-+        }
-+    }
-+
-     /// Install the operator-configurable share of the node's memory limit
-     /// that hosted contracts may hold in RAM (`--hosting-mem-share`, #5333,
-     /// #5647). Immediately recomputes the resident-overhead budget from the
-@@ -5630,17 +5652,31 @@ impl Ring {
-     /// (#4683, PR 3). Call this BEFORE `runtime.store_contract` for a blob that
-     /// is not already on disk. See [`Self::admit_state_write`] for the
-     /// deferred-delta / rollback discipline.
--    pub(crate) fn admit_wasm_write(&self, blob_len: usize) -> Result<(), DiskBudgetExceeded> {
--        self.hosting_manager.admit_wasm_write(blob_len as u64)
-+    ///
-+    /// `compiled`: whether the code was compiled here before, so that its module
-+    /// is in the compile cache already.
-+    pub(crate) fn admit_wasm_write(
-+        &self,
-+        blob_len: usize,
-+        compiled: bool,
-+    ) -> Result<(), DiskBudgetExceeded> {
-+        self.hosting_manager
-+            .admit_new_code(blob_len as u64, compiled)
-     }
- 
-     /// Charge a newly-stored (deduped) WASM code blob to the disk tracker on the
-     /// post-store success path (#4683). Call this AFTER a successful
-     /// `runtime.store_contract` for a blob that was not already on disk, so the
-     /// aggregate reflects it immediately (burst protection + so the state gate on
-     /// the same PUT sees it). See [`super::hosting::HostingManager::record_wasm_write`].
--    pub(crate) fn record_wasm_write(&self, blob_len: usize) {
-+    ///
-+    /// `compiled`: whether the code was compiled here before, so that its module
-+    /// is in the compile cache already.
-+    pub(crate) fn record_wasm_write(&self, blob_len: usize, compiled: bool) {
-         self.hosting_manager.record_wasm_write(blob_len as u64);
-+        if compiled {
-+            self.release_uncompiled_code(blob_len);
-+        }
-     }
- 
-     /// Subtract a WASM code blob's contribution from the disk tracker on contract
-@@ -5649,6 +5685,12 @@ impl Ring {
-         self.hosting_manager.record_wasm_removed(blob_len as u64);
-     }
- 
-+    /// See `HostingManager::release_uncompiled_code`.
-+    pub(crate) fn release_uncompiled_code(&self, blob_len: usize) {
-+        self.hosting_manager
-+            .re
-```
-
-**File**: `crates/core/src/ring/hosting.rs` (modified, +161/-32)
-```diff
-@@ -86,6 +86,8 @@ pub(crate) use subscriber_hold::SubscriberHold;
- // math.
- pub(crate) use cache::disk_budget_for_clamped;
- use dashmap::DashMap;
-+#[cfg(test)]
-+pub(crate) use disk_usage::new_code_charge;
- use disk_usage::{
-     COMPILE_CACHE_PRUNE_HEADROOM_BYTES, COMPILE_CACHE_PRUNE_MIN_AGE, DiskUsageTracker,
-     MIN_RUNTIME_COMPILE_CACHE_FLOOR_BYTES,
-@@ -215,6 +217,16 @@ pub(crate) fn short_disk_state_budget(target: u64, current_bytes: u64, available
-     target.max(current_bytes.saturating_sub(step))
- }
- 
-+/// The most that writes may bring disk use to: `base`, plus
-+/// [`WRITE_ADMISSION_HEADROOM_BYTES`] while the mount has room.
-+fn write_gate_bytes(base: u64, available: u64) -> u64 {
-+    if available >= SHRINK_PACE_MIN_FREE_DISK_BYTES {
-+        base.saturating_add(WRITE_ADMISSION_HEADROOM_BYTES)
-+    } else {
-+        base
-+    }
-+}
-+
- /// Whether a shrink of the state budget may be paced: only when a configured
- /// cap (`max-hosting-disk` or `max-hosting-storage`) is what binds, and the
- /// mount still has at least [`SHRINK_PACE_MIN_FREE_DISK_BYTES`] free. When the
-@@ -1628,8 +1640,8 @@ impl HostingManager {
- 
-     /// Install the aggregate disk-usage tracker with the node's real paths.
-     /// Called once at startup (alongside `set_storage`), since `with_time_source`
--    /// has no path access. The tracker starts unseeded; the first sweep tick
--    /// seeds it lazily off the hot path.
-+    /// has no path access. The tracker starts unseeded; see
-+    /// [`Self::seed_disk_tracker_if_absent`].
-     pub(crate) fn configure_disk_tracker(&self, paths: HostingDiskPaths) {
-         *self.disk_tracker.write() = Some(DiskUsageTracker::new(paths));
-     }
-@@ -1964,22 +1976,66 @@ impl HostingManager {
-         // sweep drops contracts to free them (`code_shed_due`). With
-         // free disk short the gate is the budget itself.
-         let shrinking = pace && held_bytes > effective;
--        let write_admission_budget = if available >= SHRINK_PACE_MIN_FREE_DISK_BYTES {
--            let base = if shrinking {
--                disk_budget.max(used)
--            } else {
--                disk_budget
--            };
--            base.saturating_add(WRITE_ADMISSION_HEADROOM_BYTES)
-+        let base = if shrinking {
-+            disk_budget.max(used)
-         } else {
-             disk_budget
-         };
-+        let write_admission_budget = write_gate_bytes(base, available);
-         self.disk_budget_bytes.store(disk_budget, Ordering::Relaxed);
-         self.write_admission_budget_bytes
-             .store(write_admission_budget, Ordering::Relaxed);
-         Some(installed)
-     }
- 
-+    /// Bound disk writes from startup on, once the tracker is seeded, instead of
-+    /// from the first sweep's [`Self::recompute_effective_budget`] over a minute
-+    /// later. Installs the write gate only: the state budget is left alone, so
-+    /// nothing is evicted before subscriptions had time to re-register.
-+    ///
-+    /// A node with free disk that already holds more than its budget gets the
-+    /// headroom on top of what it holds, as during a paced shrink.
-+    pub(crate) fn install_startup_write_gate(&self, available: u64) {
-+        let used = {
-+            let guard = self.disk_tracker.read();
-+            match guard.as_ref() {
-+                Some(tracker) if tracker.is_seeded() => tracker.total_bytes(),
-+                _ => return,
-+            }
-+        };
-+        let disk_budget = disk_budget_for_clamped(
-+            used,
-+            available,
-+            f64::from_bits(self.disk_pct_bits.load(Ordering::Relaxed)),
-+            MIN_DEFAULT_HOSTING_BUDGET_BYTES,
-+            self.max_hosting_disk_bytes.load(Ordering::Relaxed),
-+        );
-+        let base = if available >= SHRINK_PACE_MIN_FREE_DISK_BYTES {
-+            disk_budget.max(used)
-+        } else {
-+            disk_budget
-+        };
-+        self.disk_budget_bytes.store(disk_budget, Ordering::Relaxed);
-+        self.write_admission_budget_bytes
-+            .store(write_gate_bytes(base, available), Ordering::Relaxed);
-+    }
-+
-+    /// Whether this node does not know yet how much disk it uses, because
-+    /// reading its stored contracts failed at startup. The sweep retries. Until
-+    /// then no disk limit holds, so transit offers are declined. Everything else
-+    /// is still stored: this node's own clients' writes, and what peers ask this
-+    /// node itself to host.
-+    ///
-+    /// Never true without redb, where the tracker is never seeded.
-+    fn disk_usage_unknown(&self) -> bool {
-+        cfg!(feature = "redb")
-+            && self
-+                .disk_tracker
-+                .read()
-+                .as_ref()
-+                .is_some_and(|tracker| !tracker.is_seeded())
-+    }
-+
-     /// Deprecated no-op retained for 2 releases while `--hosting-mem-share` is
-     /// retired (#6636). Logs a one-time deprecation warning if a non-default
-     /// value was supplied; resident memory sizing always uses
-@@ -2073,10 +
-```
-
-**File**: `crates/core/src/ring/hosting/cache.rs` (modified, +226/-20)
-```diff
-@@ -786,6 +786,59 @@ fn eviction_tier(
-     }
- }
- 
-+/// Hosted contracts that evaluating transit offers may scan per second. On a full
-+/// node each evaluation ranks every hosted contract: about 7 ms for 8,192 of them
-+/// in an optimized build, so this is about a tenth of a core. Busy gateways at
-+/// that count evaluate less than one offer per second (December 2026); this
-+/// allows 16.
-+const OFFER_SCAN_PER_SEC: f64 = 131_072.0;
-+
-+/// Unused scan allowance a node can save up, in seconds.
-+const OFFER_SCAN_BURST_SECS: f64 = 4.0;
-+
-+/// What a transit offer was judged against. A PUT relay asks twice in a row.
-+#[derive(Clone, Copy, PartialEq)]
-+struct OfferQuestion {
-+    key: ContractKey,
-+    size_bytes: u64,
-+    contracts: usize,
-+    access_seq: u64,
-+    capacities: ResourceVec,
-+}
-+
-+/// Token bucket for [`OFFER_SCAN_PER_SEC`], and the last evaluation it paid for.
-+struct OfferScanAllowance {
-+    available: f64,
-+    updated: Instant,
-+    last: Option<(OfferQuestion, Instant, bool)>,
-+}
-+
-+impl OfferScanAllowance {
-+    const CAPACITY: f64 = OFFER_SCAN_PER_SEC * OFFER_SCAN_BURST_SECS;
-+
-+    /// The answer to the same question, asked within the last second.
-+    fn repeated(&self, question: &OfferQuestion, now: Instant) -> Option<bool> {
-+        self.last
-+            .filter(|(last, at, _)| {
-+                last == question && now.saturating_duration_since(*at) < Duration::from_secs(1)
-+            })
-+            .map(|(_, _, admitted)| admitted)
-+    }
-+
-+    fn try_take(&mut self, contracts: usize, now: Instant) -> bool {
-+        let elapsed = now.saturating_duration_since(self.updated).as_secs_f64();
-+        self.updated = now;
-+        self.available = (self.available + elapsed * OFFER_SCAN_PER_SEC).min(Self::CAPACITY);
-+        // A node hosting more than the capacity can still evaluate offers.
-+        let needed = (contracts as f64).min(Self::CAPACITY);
-+        let allowed = needed <= self.available;
-+        if allowed {
-+            self.available -= needed;
-+        }
-+        allowed
-+    }
-+}
-+
- /// Unified resource-aware hosting cache.
- pub struct HostingCache<T: TimeSource> {
-     /// Contracts a relayed SUBSCRIBE is still recording a subscriber for; see
-@@ -842,6 +895,7 @@ pub struct HostingCache<T: TimeSource> {
-     eviction_victim_bytes: [[u64; STATE_SIZE_BUCKET_COUNT]; 3],
-     /// Monotonic hosting-BEGIN counts attributed by [`HostingCause`].
-     hosting_begins: [u64; HostingCause::COUNT],
-+    offer_scans: parking_lot::Mutex<OfferScanAllowance>,
-     /// Injectable time source for deterministic testing.
-     time_source: T,
- }
-@@ -880,6 +934,11 @@ impl<T: TimeSource> HostingCache<T> {
-             eviction_victim_counts: [[0; STATE_SIZE_BUCKET_COUNT]; 3],
-             eviction_victim_bytes: [[0; STATE_SIZE_BUCKET_COUNT]; 3],
-             hosting_begins: [0; HostingCause::COUNT],
-+            offer_scans: parking_lot::Mutex::new(OfferScanAllowance {
-+                available: OfferScanAllowance::CAPACITY,
-+                updated: time_source.now(),
-+                last: None,
-+            }),
-             time_source,
-         }
-     }
-@@ -1366,6 +1425,8 @@ impl<T: TimeSource> HostingCache<T> {
-     ///
-     /// Uses an O(1) single-item ceiling guard and an O(1) aggregate slack fast
-     /// path so normal slack admissions never scan the hosted map or allocate.
-+    /// Without slack, at most [`OFFER_SCAN_PER_SEC`] goes into evaluating offers,
-+    /// and those beyond it are declined: they are optional copies.
-     pub fn would_admit_offer<G>(
-         &self,
-         key: &ContractKey,
-@@ -1376,25 +1437,72 @@ impl<T: TimeSource> HostingCache<T> {
-     where
-         G: Fn(&ContractKey) -> (usize, usize),
-     {
--        if self.contracts.contains_key(key) {
--            return true;
-+        if let Some(verdict) = self.offer_verdict_without_ranking(key, size_bytes) {
-+            return verdict;
-         }
-         let now = self.time_source.now();
--        let capacities = self.capacities_vec();
-+        let question = OfferQuestion {
-+            key: *key,
-+            size_bytes,
-+            contracts: self.contracts.len(),
-+            access_seq: self.access_seq,
-+            capacities: self.capacities_vec(),
-+        };
-+        {
-+            let mut scans = self.offer_scans.lock();
-+            if let Some(admitted) = scans.repeated(&question, now) {
-+                return admitted;
-+            }
-+            if !scans.try_take(self.contracts.len(), now) {
-+                return false;
++    impl Recorder {
++        fn start() -> Self {
++            NEW_RECORDS_TS.get_or_init(SystemTime::now);
++            let dir = tempfile::tempdir().unwrap();
++            let log_path = dir.path().join("event_log");
++            let listener = TcpListener::bind("127.0.0.1:0").unwrap();
++            let url = format!("ws://{}/", listener.local_addr().unwrap());
++            let (commands, log_recv) = mpsc::channel(10);
++            let thread = std::thread::spawn({
++                let log_path = log_path.clone();
++                move || {
++                    runtime().block_on(async move {
++                        let event_log = aof::LogFile::open(&log_path).await.unwrap();
++                        let (ws, _) = tokio_tungstenite::connect_async(url).await.unwrap();
++                        EventRegister::record_until_closed(log_recv, event_log, Some(ws)).await;
++                    })
++                }
++            });
++            let (stream, _) = listener.accept().unwrap();
++            stream.set_read_timeout(Some(TIMEOUT)).unwrap();
++            Self {
++                commands,
++                thread,
++                server: tungstenite::accept(stream).unwrap(),
++                log_path,
++                _dir: dir,
 +            }
 +        }
-+        let admitted = self.rank_offer(key, size_bytes, own_location, subscriber_counts);
-+        self.offer_scans.lock().last = Some((question, now, admitted));
-+        admitted
-+    }
 +
-+    /// [`Self::would_admit_offer`] for an offer whose state is stored already.
-+    /// Its evaluation is not limited (again), which would waste that work.
-+    fn still_admits_offer<G>(
-+        &self,
-+        key: &ContractKey,
-+        size_bytes:
-```
-
-**File**: `crates/core/src/ring/hosting/disk_usage.rs` (modified, +108/-22)
-```diff
-@@ -118,6 +118,22 @@ pub(crate) const COMPILE_CACHE_FUTURE_DRIFT_TOLERANCE: Duration = Duration::from
- /// at a time.
- pub(crate) const COMPILE_CACHE_PRUNE_HEADROOM_BYTES: u64 = 16 * 1024 * 1024;
- 
-+/// Compiled size assumed for new contract code, as a multiple of its WASM size,
-+/// until a walk of the compile cache measures it. On three production nodes
-+/// (December 2026, 750 to 875 cached modules each) the average cached module was
-+/// 1.2 to 1.5 times the average blob; rounded up.
-+const ASSUMED_COMPILED_SIZE_RATIO: u64 = 2;
-+
-+/// The disk use a new WASM blob of `blob_len` bytes is charged for: the blob and
-+/// the compiled module that validating the contract adds to the compile cache.
-+pub(crate) fn new_code_charge(blob_len: u64) -> u64 {
-+    blob_len.saturating_add(assumed_compiled_bytes(blob_len))
-+}
-+
-+fn assumed_compiled_bytes(blob_len: u64) -> u64 {
-+    blob_len.saturating_mul(ASSUMED_COMPILED_SIZE_RATIO)
-+}
-+
- /// Summary of one runtime compile-cache reclamation pass.
- #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
- pub(crate) struct CompileCachePruneOutcome {
-@@ -307,8 +323,8 @@ impl StateSizeIndex {
- ///
- /// Cheap to read (three `AtomicU64` loads for [`Self::total_bytes`]); the only
- /// expensive operations are [`Self::seed`] and the four `refresh_*` `du`-walks,
--/// which run off the hot path (lazy seed on the first sweep tick, refresh on the
--/// 60s telemetry cadence).
-+/// which run off the hot path (seed at startup, refresh on the 60s telemetry
-+/// cadence).
- pub(crate) struct DiskUsageTracker {
-     /// Persisted contract-state bytes. Maintained by signed deltas.
-     state_bytes: AtomicU64,
-@@ -319,6 +335,10 @@ pub(crate) struct DiskUsageTracker {
-     wasm_bytes: AtomicU64,
-     /// Wasmtime compile-cache bytes. Refreshed by `du`-walk.
-     compile_cache_bytes: AtomicU64,
-+    /// Assumed compiled size of the code stored since the last compile-cache
-+    /// walk, which measures it. Deleting the code does not release it, since
-+    /// the compiled module stays in the cache, unless it never compiled.
-+    unmeasured_compiled_bytes: AtomicU64,
-     /// One-time seed guard (like the secrets `seeded_user_total` flag).
-     seeded: AtomicBool,
-     /// Per-contract last-known state size, so a state-write delta is exact
-@@ -360,6 +380,7 @@ impl DiskUsageTracker {
-             params_bytes: AtomicU64::new(0),
-             wasm_bytes: AtomicU64::new(0),
-             compile_cache_bytes: AtomicU64::new(0),
-+            unmeasured_compiled_bytes: AtomicU64::new(0),
-             seeded: AtomicBool::new(false),
-             state_sizes: Mutex::new(StateSizeIndex::default()),
-             db_file_bytes: AtomicU64::new(UNMEASURED),
-@@ -375,8 +396,10 @@ impl DiskUsageTracker {
-         self.seeded.load(Ordering::Acquire)
-     }
- 
--    /// Aggregate on-disk bytes = state + params + wasm + compile-cache. The
--    /// value the disk budget bounds. Cheap (four atomic loads).
-+    /// Aggregate on-disk bytes = state + params + wasm + compile-cache, with an
-+    /// assumed size for modules compiled since the last walk (which
-+    /// [`Self::stats`] leaves out). The value the disk budget bounds. Cheap
-+    /// (five atomic loads).
-     ///
-     /// Read live by the eviction floor
-     /// ([`super::HostingManager::recompute_effective_budget`]) and the pre-write
-@@ -388,6 +411,7 @@ impl DiskUsageTracker {
-             .saturating_add(self.params_bytes.load(Ordering::Relaxed))
-             .saturating_add(self.wasm_bytes.load(Ordering::Relaxed))
-             .saturating_add(self.compile_cache_bytes.load(Ordering::Relaxed))
-+            .saturating_add(self.unmeasured_compiled_bytes.load(Ordering::Relaxed))
-     }
- 
-     /// Snapshot all gauges for telemetry.
-@@ -662,6 +686,8 @@ impl DiskUsageTracker {
-             return;
-         }
-         self.wasm_bytes.fetch_add(blob_len, Ordering::Relaxed);
-+        self.unmeasured_compiled_bytes
-+            .fetch_add(assumed_compiled_bytes(blob_len), Ordering::Relaxed);
-     }
- 
-     /// Remove a WASM code blob's contribution on contract removal: subtract
-@@ -804,18 +830,35 @@ impl DiskUsageTracker {
-     }
- 
-     /// Pre-write admission check for a WASM code-blob write (#4683, live since #4702).
--    /// Charges `blob_len` on top of current aggregate usage
--    /// (`projected = total + blob_len`) and rejects if it exceeds
-+    /// Charges the blob and its assumed compiled size ([`new_code_charge`]) on
-+    /// top of current aggregate usage and rejects if that exceeds
-     /// `budget_bytes`. Used only for a NEWLY-stored (deduped) code blob — a
-     /// re-PUT of already-stored code adds nothing on disk and the caller skips
-     /// the check for that case. Read-only, same inclusive-admit boundary as
-     /// [`Self::admit_state_write`].
-+    #[cfg(test)]
-     pub(crate) fn admit_wasm_write(
-         &self,
-         blob_len: u64,
-         budget_bytes: u64,
-     ) -> Result<(), DiskBudgetExceeded> {
--        let projected = self.total_bytes().sa
-```
-
----
-
-### Incident Patch 3: `3c19a037` (2026-12-31)
-**Commit Message**: fix(put): merge a holder's reverse delta on the relay lane (#7050)
-
-**File**: `.claude/rules/operations.md` (modified, +2/-1)
-```diff
-@@ -282,7 +282,8 @@ Rules for choosing the class at a send site:
-                    infer loopback from `upstream_addr == own_addr`.
- 
-   NetworkRelay → serving a remote peer's relayed op (the default). All
--                 drive_relay_* drivers, ResyncResponse apply, broadcast-path
-+                 drive_relay_* drivers, ResyncResponse apply, the reverse delta
-+                 a holder returns to a summary-first PUT, broadcast-path
-                  summaries/deltas that propagate a real UPDATE. This is also
-                  `Priority::DEFAULT`, so untagged callers fall here safely.
-                  EvictContract disk reclamation runs here too
-```
-
-**File**: `crates/core/src/node/network_bridge/broadcast_payload_mix.rs` (modified, +11/-15)
-```diff
-@@ -500,18 +500,15 @@ impl PayloadArm {
- ///
- /// [`Priority`](crate::contract::Priority) is defined on very nearly this axis
- /// (`ClientLocal` / `NetworkRelay`) and deriving from it would have been free.
--/// It is wrong to do so, and there is already a live counter-example:
--/// `put::op_ctx_task`'s summary-first reverse-delta merge tags
--/// `Priority::ClientLocal` while applying content the REMOTE HOLDER sent back
--/// — its own comment says the tag is chosen to match the originator-loopback
--/// store's scheduling lane. Deriving provenance there would have booked a
--/// relayed apply into the originated bucket and deflated both published
--/// ratios, in the flattering direction.
--///
--/// The general point outlasts that one site: scheduling class and data
--/// provenance are free to diverge, and a future re-tag for queue-fairness
--/// reasons must not silently move a measurement's denominator. Hence an
--/// explicit argument the compiler demands at every call site.
-+/// It is wrong to do so: scheduling class and data provenance are free to
-+/// diverge, and a re-tag for queue-fairness reasons must not silently move a
-+/// measurement's denominator. It has happened: `put::op_ctx_task`'s
-+/// summary-first reverse-delta merge applies content the REMOTE HOLDER sent
-+/// back, and ran at `Priority::ClientLocal` until it was moved to the relay
-+/// lane. Deriving provenance there would have booked a relayed apply into the
-+/// originated bucket and deflated both published ratios, in the flattering
-+/// direction. Hence an explicit argument the compiler demands at every call
-+/// site.
- ///
- /// ## Residuals, i.e. where `changed` and "a broadcast happened" come apart
- ///
-@@ -3213,9 +3210,8 @@ mod tests {
-             (client_total, relay_total),
-             (2, 6),
-             "8 production update_contract call sites: 2 client-originated, \
--             6 relayed. The put reverse-delta merge is deliberately RELAYED — \
--             it applies content the remote holder sent back, even though its \
--             `Priority` is ClientLocal for scheduling reasons."
-+             6 relayed. The put reverse-delta merge is RELAYED: it applies \
-+             content the remote holder sent back."
-         );
-     }
- 
-```
-
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +38/-16)
-```diff
-@@ -1652,20 +1652,19 @@ async fn try_summary_first_put(
-     // round-trip instead of only healing later via anti-entropy. Best-effort:
-     // a merge failure does NOT un-complete the PUT — our own client value is
-     // already stored locally (step (a)), and we converge on the next
--    // read/anti-entropy instead. `Priority::ClientLocal` matches step (a)'s
--    // originator-loopback store.
-+    // read/anti-entropy instead. Unlike step (a)'s store, this applies the
-+    // holder's content, not the client's, so it runs on the relay lane, as the
-+    // holder's merge of the forward `ProbeReconcile` does.
-     if let Some(reverse_delta) = reverse_delta {
-         match crate::operations::update::update_contract(
-             op_manager,
-             key,
-             UpdateData::Delta(reverse_delta),
-             RelatedContracts::default(),
--            crate::contract::Priority::ClientLocal,
--            // Provenance, deliberately NOT derived from the `Priority` above:
--            // this delta is what the REMOTE HOLDER sent back, so for #5062 it
--            // is relayed content this node re-broadcasts. The `ClientLocal`
--            // tag is a scheduling-lane choice (see the comment above), and
--            // the two are free to disagree.
-+            crate::contract::Priority::NetworkRelay,
-+            // Provenance, named separately from the `Priority` above: this
-+            // delta is what the REMOTE HOLDER sent back, so for #5062 it is
-+            // relayed content this node re-broadcasts.
-             crate::node::ApplyOrigin::NetworkRelay,
-             // #5147: a PUT-path apply names no broadcast delivery targets, so
-             // it attests to no coverage. Registering an EMPTY set rather than
-@@ -15431,12 +15430,14 @@ mod relay_probe_failure_tests {
-     /// merges by appending, summarizes a state as its own bytes, and computes
-     /// the whole state as every delta.
-     ///
--    /// Returns the outcome, the delta cached for the holder under the summary
--    /// of the state before the merge and after it, and the reconcile delta sent
--    /// to the holder.
-+    /// Asserts that the originator ends up storing `expected_state`. Returns the
-+    /// outcome, the delta cached for the holder under the summary of the state
-+    /// before the merge and after it, and the reconcile delta sent to the
-+    /// holder.
-     async fn originator_with_holder_ahead(
-         label: &str,
-         reverse_delta_len: usize,
-+        expected_state: Vec<u8>,
-     ) -> (
-         SummaryFirstOutcome,
-         Option<StateDelta<'static>>,
-@@ -15478,8 +15479,8 @@ mod relay_probe_failure_tests {
-                 .lock()
-                 .as_ref()
-                 .map(|(_, state)| state.as_ref().to_vec()),
--            Some(merged.clone()),
--            "the reverse delta must have been merged, or this test exercises nothing"
-+            Some(expected_state),
-+            "the originator's stored state after the holder's reply"
-         );
-         let cached = |our_summary: &[u8]| {
-             op_manager.interest_manager.get_cached_delta(
-@@ -15510,7 +15511,7 @@ mod relay_probe_failure_tests {
-     #[tokio::test(flavor = "current_thread", start_paused = true)]
-     async fn originator_caches_reconcile_delta_under_the_merged_summary() {
-         let (outcome, under_old, under_merged, reconcile) =
--            originator_with_holder_ahead("originator-merged-summary", 8).await;
-+            originator_with_holder_ahead("originator-merged-summary", 8, merged_state(8)).await;
-         assert!(matches!(
-             outcome,
-             SummaryFirstOutcome::ReconciledExisting { .. }
-@@ -15530,7 +15531,7 @@ mod relay_probe_failure_tests {
-     #[tokio::test(flavor = "current_thread", start_paused = true)]
-     async fn originator_weighs_reconcile_delta_against_the_merged_state() {
-         let (outcome, _, _, reconcile) =
--            originator_with_holder_ahead("originator-merged-size", 4096).await;
-+            originator_with_holder_ahead("originator-merged-size", 4096, merged_state(4096)).await;
-         assert!(matches!(
-             outcome,
-             SummaryFirstOutcome::ReconciledExisting { .. }
-@@ -15544,12 +15545,33 @@ mod relay_probe_failure_tests {
-     async fn originator_falls_through_when_the_merged_state_has_no_summary() {
-         let label = "originator-merged-no-summary";
-         crate::operations::route_attempt::driver_test_support::stop_summaries_after_update(label);
--        let (outcome, under_old, _, reconcile) = originator_with_holder_ahead(label, 8).await;
-+        let (outcome, under_old, _, reconcile) =
-+            originator_with_holder_ahead(label, 8, merged_state(8)).await;
-         assert!(matches!(outcome, SummaryFirstOutcome::FallThrough));
-         assert_eq!(reconcile, None);
-         assert_eq!(under_old, None);
-     }
- 
-+    /// The holder's reverse delta is a peer's content, so it is merged on the
-+    /// relay lane: when that lane is full the merge is 
-```
-
-**File**: `crates/core/src/operations/route_attempt.rs` (modified, +6/-4)
-```diff
-@@ -975,9 +975,10 @@ pub(crate) mod driver_test_support {
-     }
- 
-     /// Make the stub contract handler of the test node built with `id` answer
--    /// every `GetQuery` and `PutQuery` sent at `Priority::NetworkRelay` with
--    /// the typed `ContractQueueFull` refusal, as a full relay lane does
--    /// (ANT-2026-K0YQ8CG4). Other priorities are answered as usual.
-+    /// every `GetQuery`, `PutQuery` and `UpdateQuery` sent at
-+    /// `Priority::NetworkRelay` with the typed `ContractQueueFull` refusal, as
-+    /// a full relay lane does (ANT-2026-K0YQ8CG4). Other priorities are
-+    /// answered as usual.
-     pub(crate) fn overload_relay_lane(id: &str) {
-         lane_overloads().insert((id.to_string(), crate::contract::Priority::NetworkRelay));
-     }
-@@ -1244,10 +1245,11 @@ pub(crate) mod driver_test_support {
-                         event,
-                         ContractHandlerEvent::GetQuery { .. }
-                             | ContractHandlerEvent::PutQuery { .. }
-+                            | ContractHandlerEvent::UpdateQuery { .. }
-                     )
-                 {
-                     let refusal = crate::contract::queue_full_response_for(&event)
--                        .expect("GET and PUT queries have a typed refusal");
-+                        .expect("GET, PUT and UPDATE queries have a typed refusal");
-                     let _answered = ch_channel.send_to_sender(id, refusal).await;
-                     continue;
-                 }
-```
-
-**File**: `crates/core/src/operations/update.rs` (modified, +2/-2)
-```diff
-@@ -1254,8 +1254,8 @@ pub(crate) async fn update_contract(
-             );
-             // #5062: attribute this apply to where its CONTENT came from —
-             // `origin`, never the `priority` above. Those are free to diverge
--            // (a scheduling lane is not a provenance claim) and at one call
--            // site they already do; see `ApplyOrigin`. `state_changed` is what
-+            // (a scheduling lane is not a provenance claim); see
-+            // `ApplyOrigin`. `state_changed` is what
-             // causes the executor to emit a fan-out, modulo the residuals
-             // enumerated there.
-             op_manager.payload_mix.record_apply(origin, state_changed);
++        fn log_event(&self) {
++            let event = Either::Left(eventlog_backpressure_tests::dummy_event());
++            for msg in NetLogMessage::to_log
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7053** (2026-12-31): fix(contract): refuse related fetches of banned contracts up front (@sanity)
-- **PR #7052** (2026-12-31): ci: run Simulation on our own machine when it has a free VM (@sanity)
-- **PR #7051** (2026-12-31): fix(ring): apply the disk budget from startup and count compiled code (@sanity)
-- **PR #7050** (2026-12-31): fix(put): merge a holder's reverse delta on the relay lane (@sanity)
-- **PR #7049** (2026-12-31): fix(ring): keep busy neighbours protected when shedding connections (@sanity)
-- **PR #7048** (2026-12-30): fix(operations): align relay CONNECT and reply handling across ops (@sanity)
+- **PR #7077** (2026-12-31): fix(tracing): release the metrics socket when its server goes away (@sanity)
+- **PR #7076** (2026-12-31): fix(put): scale a relay's wait for its next hop with the payload (@sanity)
+- **PR #7075** (2026-12-31): fix(shell): going Back into an app no longer adds a history entry (@sanity)
+- **PR #7073** (2026-12-31): fix(put): treat a refused stream as a busy peer, not a rejection (@sanity)
+- **PR #7072** (2026-12-31): fix: register broadcast coverage for every state write (@sanity)
+- **PR #7071** (2026-12-31): fix(transport): let an outdated address answer a gateway's dial (@sanity)
 
 ---
 
@@ -2919,35 +2136,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. contract): refuse related fetches of banned contracts up front
+## X. ring): keep the location of a peer that connects during cleanup
 
 **RULE**:
-When implementing operations in `.claude/rules/contracts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/ring/connection_manager.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `95336288`: contract): refuse related fetches of banned contracts up front. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2818162a`: ring): keep the location of a peer that connects during cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/contracts.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/ring/connection_manager.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    A related contract this node has banned is refused before it takes a
-    fetch slot (`refuse_if_banned`, also on the inline path): the node does not
-    serve its own GET for a banned contract, so the fetch could not succeed.
-    Do not move that check into `start_sub_op_get`: its repair callers are
-    not gated on purpose.
+        // Held from before the reservation goes until the ring entry is in
+        // place: a `cleanup_stale_reservations` that got in between would take
+        // the mapping for an orphan and remove it.
+        let mut lop = self.location_for_peer.write();
+        // preserved: `location_for_peer` (lock #1) is acquired above and held
+        // throughout, so the rollback below reuses that guard (locking it again
+        // would deadlock); the over-cap admission check reads the already-held
+        // `connections_by_location` map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
+                    // Roll back bookkeeping since we're refusing the connection.
+                    lop.remove(&addr);
+                    drop(lop);
+        drop(lop);
+                // No mapping. Adds and cleanups keep the two maps in step, but
+                // should an established entry exist anyway, remove it rather
+                // than leave a ghost connection that blocks zero-connection
+                // recovery.
+        // Phase 1: Clean expired pending reservations.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let mut lop = self.location_for_peer.write();
+        drop(lop);
+        // preserved: `location_for_peer` (lock #1) is inserted above and rolled
+        // back below OUTSIDE this guard (never acquired while it is held); the
+        // over-cap admission check reads the already-held `connections_by_location`
+        // map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
+                    // Release the ring write lock BEFORE touching lock #1
+                    // (`location_for_peer`): acquiring it while holding
+                    // `connections_by_location` would reverse the documented lock
+                    // ordering.
+                    // Roll back bookkeeping since we're refusing the connection.
+                    self.location_for_peer.write().remove(&addr);
+                    if was_reserved {
+                        self.pending_reservations.write().remove(&addr);
+                    }
+                // No mapping, but an established entry may still exist (its
+                // mapping lost to a concurrent reservation cleanup between an
+                // add's two locks). Remove it rather than leave a ghost
+                // connection 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `95336288` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2818162a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

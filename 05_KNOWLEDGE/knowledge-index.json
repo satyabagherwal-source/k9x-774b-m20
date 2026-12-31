@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T20:12:19.323Z",
+  "last_updated": "2026-12-31T20:26:45.611Z",
   "total_verified_learnings": 9461,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43489,
+  "total_items": 43496,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -100745,13 +100745,13 @@
       "rule_number": 6467,
       "title": "NUC 1 NUC Purpose and Guidelines",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "ec8b1b9b",
+      "source_version": "720f9de9",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-02T17:12:23.404Z"
+      "verified_at": "2026-12-31T20:26:36.843Z"
     },
     "rule-6468": {
       "learning_id": "rule-6468",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "95336288",
-      "content_hash": "90f97c57e2b2b99d9af916061709f8959dcedaf05390e2dfe739a8b0690ffe56",
+      "source_version": "aacddff9",
+      "content_hash": "d85b523fe1555430cc1288464c52aef08c4d7c1a2052e7005967484ab2c0f4e7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T12:00:39.754Z"
+      "persisted_at": "2026-12-31T20:26:34.519Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "95336288",
-      "content_hash": "40d66bdfff91edbd7954b539ead020ae9d4b141def575dbc7216386627d2911b",
+      "source_version": "aacddff9",
+      "content_hash": "8fea0fed65be33bbfd54f051cb2b263e0d55e21614581121637c29899bef8c58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T12:00:40.223Z"
+      "persisted_at": "2026-12-31T20:26:34.862Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "12184d1387bd6eb09d63fa3b6f52e497e0406a910f9c8ca9cab9df3404f0ca3c",
+      "content_hash": "d48f48e7ecd5a5bcc3ddf84ecf4e2441acafbfda50df79415c9d46e3448a49e9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T02:49:13.241Z"
+      "persisted_at": "2026-12-31T20:26:45.296Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "5eb19f6642b646a1feee181bf4703a1b50bbfec76a5ebd29d3e0ce1f411f7aee",
+      "content_hash": "b8e76754f9cda99f443ec9a72125874ab027c6dd947596c1f8ba413c6b926d96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T02:49:13.563Z"
+      "persisted_at": "2026-12-31T20:26:45.611Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -226345,8 +226345,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "95336288",
-      "content_hash": "a1574587528270bdc901e232fbd55878734bd529dda406408e7e2aef71e0b48d",
+      "source_version": "aacddff9",
+      "content_hash": "c68298d70749ba7ec152528e5a355b7edb30442615f603212746ef143e997ea0",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -227034,6 +227034,11 @@
           "number": 16784,
           "title": "refuse related fetches of banned contracts up front",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16838,
+          "title": "keep the location of a peer that connects during cleanup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227041,7 +227046,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T12:00:38.150Z",
+      "verified_at": "2026-12-31T20:26:33.210Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240574,14 +240579,19 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "85c26cb9",
-      "content_hash": "fe1f2eebae61f21bc0156eb0bc81d79d9dd618f231305e52f67cca9250ca701a",
+      "source_version": "720f9de9",
+      "content_hash": "b366ce44303cfe20f009d9beb2edfb8290f283471d919d4fcbaa12703d915375",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
         {
           "number": 3556,
           "title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 6467,
+          "title": "NUC 1 NUC Purpose and Guidelines",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -241890,7 +241900,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T19:25:10.503Z",
+      "verified_at": "2026-12-31T20:26:36.843Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241944,10 +241954,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "85c26cb9",
-      "content_hash": "a46b6d89e71a3e54d9f0fc8e26b14d0ea2c3a1972274be82fd32be5b7364ce87",
+      "source_version": "720f9de9",
+      "content_hash": "44f9c8e5aa1f70a1bd1fd27abd59e4bd6c037634fe5b8d37bb92127ceb7d6885",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T19:25:12.357Z"
+      "persisted_at": "2026-12-31T20:26:38.626Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244305,10 +244315,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bb34cd1b",
-      "content_hash": "e9fb9a0e12d873e40907c741e373d5db39c5dbfdb6b23a6550832f83b95fe7a0",
+      "source_version": "720f9de9",
+      "content_hash": "9f09ed94aab7091634ef064577d90035ac5180a46b4934651a55cb2af1353fac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T18:25:37.210Z"
+      "persisted_at": "2026-12-31T20:26:38.013Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -257860,8 +257870,8 @@
       "slug": "mikepenz-aboutlibraries",
       "platform": "github",
       "source_url": "https://github.com/mikepenz/AboutLibraries",
-      "source_version": "df29ff91",
-      "content_hash": "22591a65eafda728f65d908115bda9dcb968a3a2a49804740f447b1a32e7348c",
+      "source_version": "c9de97db",
+      "content_hash": "ca4b273dc35fb22cd283f45c3e39261b4a4bbebeee6d2984c824cceadaadce8f",
       "dossier_path": "07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md",
       "promoted_rules": [
@@ -257899,6 +257909,11 @@
           "number": 15801,
           "title": "update dependency org.apache.maven:maven-model-builder to v3.10.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16837,
+          "title": "update dependency androidx.core:core-ktx to v1.20.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257906,7 +257921,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T19:11:31.009Z",
+      "verified_at": "2026-12-31T20:26:28.210Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257948,10 +257963,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikepenz-aboutlibraries-architecture-intelligence-mikepenz-aboutlibraries-core-i.md",
       "title": "Architecture Intelligence: mikepenz/AboutLibraries Core Invariants",
       "repository": "mikepenz/AboutLibraries",
-      "source_version": "df29ff91",
-      "content_hash": "9a467fd1bc352e7da06ace9794c898871fc460aa1e11f6ecd298bc3becc6be15",
+      "source_version": "c9de97db",
+      "content_hash": "e13be97ce16e14efb0be483fa4a0b9171e828a8f395163692e740b6261308e01",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T19:11:32.249Z"
+      "persisted_at": "2026-12-31T20:26:29.540Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries",
@@ -257960,10 +257975,10 @@
       "relative_path": "08_VERIFICATION/mikepenz-aboutlibraries-verification-protocol-empirical-defect-shield-for-mikepe.md",
       "title": "Verification Protocol: Empirical Defect Shield for mikepenz/AboutLibraries",
       "repository": "mikepenz/AboutLibraries",
-      "source_version": "df29ff91",
-      "content_hash": "4f6dc1b4f6a859bb4509cb02b7e4da002fa66c2fe29132549f1eddbff793b702",
+      "source_version": "c9de97db",
+      "content_hash": "83b1774a8fa3d001b30e41c07dba530b0fbb3341c265348f2375da0acc7da7cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T19:11:32.596Z"
+      "persisted_at": "2026-12-31T20:26:29.892Z"
     },
     "rule-8547": {
       "learning_id": "rule-8547",
@@ -258059,9 +258074,9 @@
       "title": "Architecture Intelligence: mikepenz-aboutlibraries-learnings Core Invariants",
       "repository": "mikepenz-aboutlibraries-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8a347e7367c86eb591e353ba27fcb9e8b34b05154963a31a6b2fd4a14d755e8",
+      "content_hash": "b552907cc7be125077ceb514ec6cd17160f5814e89eac50b7f37751096ebe8d2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T19:11:45.590Z"
+      "persisted_at": "2026-12-31T20:26:43.771Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries-learni",
@@ -258071,9 +258086,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mikepenz-aboutlibraries-learnings",
       "repository": "mikepenz-aboutlibraries-learnings",
       "source_version": "HEAD",
-      "content_hash": "adf2a8297b50aa209afbdf78ad1ddcd7e089fb7910f302a02a621fbf3203fe18",
+      "content_hash": "9739c5ff79286ab43588e50016aefb27528a0c4f4bacbbcaf77962c34560ae01",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T19:11:45.930Z"
+      "persisted_at": "2026-12-31T20:26:44.096Z"
     },
     "learn-huggingface-speridlabs-iris-3b": {
       "learning_id": "learn-huggingface-speridlabs-iris-3b",
@@ -323827,7 +323842,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
       "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "173f7215d1efc124d505e4b71f77e2f9990c4672ae4c8cfdb2b2db8b941cbfcb",
+      "content_hash": "ef94d214d17112954231925d36c536c07164d52363d6c980a4c53cc34e13906b",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md",
       "promoted_rules": [
@@ -323847,7 +323862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T15:10:08.294Z",
+      "verified_at": "2026-12-31T20:26:19.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -323864,9 +323879,9 @@
       "title": "Research & Knowledge Intelligence: akhaliq/MiniMax-H3-Image-Character-Swap Core Invariants",
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
       "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "c0057b47ba3ebc4b6ecbbf8142ef74615712298872a1d6c931b028a546f66427",
+      "content_hash": "2a54c98838d30cca1b4150ee5c6922b42c535bc8850228beac9feed0dcd1a59a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:35:06.777Z"
+      "persisted_at": "2026-12-31T20:26:20.631Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhaliq-minimax-h3-image-character-swap-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhaliq-minimax-h3-image-character-swap-learn",
@@ -323876,9 +323891,9 @@
       "title": "Research & Knowledge Intelligence: hf-akhaliq-minimax-h3-image-character-swap-learnings Core Invariants",
       "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
       "source_version": "HEAD",
-      "content_hash": "822449493f5c5c67b8bdcba6f39c3e209391a5a4a4d9cc0111e8fa274cac1b59",
+      "content_hash": "4d89bf499153b2a6ad2113408d64309d86ea6254e9b2df2849955b83bb4ae109",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:35:27.954Z"
+      "persisted_at": "2026-12-31T20:26:42.190Z"
     },
     "rule-9323": {
       "learning_id": "rule-9323",
@@ -379151,10 +379166,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "85c26cb9",
-      "content_hash": "45a7e6ecc4965721c6721095a81de382df852835774ac27ed16f7ae61704718b",
-      "domain_letter": "F",
-      "persisted_at": "2026-12-31T19:25:12.072Z"
+      "source_version": "720f9de9",
+      "content_hash": "8ecae3275e54e93c800193aa82d56e18318afe9fbd9bc80cf9978a1c2f7e6358",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T20:26:38.341Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -613998,6 +614013,94 @@
       "content_hash": "90c781bac8a534c7c6e173f78f810a6085e158002e300071e72c307c76b8cc58",
       "domain_letter": "H",
       "persisted_at": "2026-12-31T20:12:14.629Z"
+    },
+    "rule-16837": {
+      "learning_id": "rule-16837",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16837,
+      "title": "update dependency androidx.core:core-ktx to v1.20.0",
+      "source_url": "https://github.com/mikepenz/AboutLibraries",
+      "source_version": "c9de97db",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T20:26:28.210Z"
+    },
+    "candidate_directive-update-dependency-androidx-core-core-ktx-to-v1-20-0": {
+      "item_id": "candidate_directive-update-dependency-androidx-core-core-ktx-to-v1-20-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L4F6-update-dependency-androidx-core-core-ktx-to-v1-20-0.md",
+      "title": "update dependency androidx.core:core-ktx to v1.20.0",
+      "repository": "mikepenz/AboutLibraries",
+      "source_version": "c9de97db",
+      "content_hash": "b084f8603417a56f0d80db30973bd1eb623e117a53dfee2d740d4ffdfb34f7d6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T20:26:29.155Z"
+    },
+    "rule-16838": {
+      "learning_id": "rule-16838",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16838,
+      "title": "keep the location of a peer that connects during cleanup",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "aacddff9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T20:26:33.210Z"
+    },
+    "candidate_directive-keep-the-location-of-a-peer-that-connects-during-cleanup": {
+      "item_id": "candidate_directive-keep-the-location-of-a-peer-that-connects-during-cleanup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L89N-keep-the-location-of-a-peer-that-connects-during-cleanup.md",
+      "title": "keep the location of a peer that connects during cleanup",
+      "repository": "freenet/freenet-core",
+      "source_version": "aacddff9",
+      "content_hash": "bd571608bf1734d4c4ab081135b77b13a2cd6554533cc212d0c77dfef55959b6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T20:26:34.140Z"
+    },
+    "candidate_directive-nuc-1-nuc-purpose-and-guidelines": {
+      "item_id": "candidate_directive-nuc-1-nuc-purpose-and-guidelines",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LAZ5-nuc-1-nuc-purpose-and-guidelines.md",
+      "title": "NUC 1 NUC Purpose and Guidelines",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "720f9de9",
+      "content_hash": "04137b0290b27401a558366b71184521075890f7b2115216a9d0b9245122810c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T20:26:37.650Z"
+    },
+    "candidate_directive-deps-update-dependency-androidx-core-core-ktx-to-v1-20-0": {
+      "item_id": "candidate_directive-deps-update-dependency-androidx-core-core-ktx-to-v1-20-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LFFJ-deps-update-dependency-androidx-core-core-ktx-to-v1-20-0.md",
+      "title": "deps): update dependency androidx.core:core-ktx to v1.20.0",
+      "repository": "mikepenz-aboutlibraries-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e7b30a9fed85dbc56383b3940050157a4c1a5125e9e32657da2c62d3ec67366",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T20:26:43.424Z"
+    },
+    "candidate_directive-ring-keep-the-location-of-a-peer-that-connects-during-cleanup": {
+      "item_id": "candidate_directive-ring-keep-the-location-of-a-peer-that-connects-during-cleanup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LGLM-ring-keep-the-location-of-a-peer-that-connects-during-cleanup.md",
+      "title": "ring): keep the location of a peer that connects during cleanup",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "640d93d02842af5afba1698c137a40afdccc9c070957907b19f1c77573384ff4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T20:26:44.939Z"
     }
   },
   "ai-builder-brain": {

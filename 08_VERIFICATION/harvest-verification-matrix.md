@@ -23175,3 +23175,7 @@
 | `CYCLE-20261231-0LQQ` | `2026-12-31T20:10:31.826Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16834` | Yes (`2fb1f9a9...`) |
 | `CYCLE-20261231-0N2R` | `2026-12-31T20:10:33.555Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`9d18ad20...`) |
 | `CYCLE-20261231-2MFZ` | `2026-12-31T20:12:06.047Z` | `HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16835, Rule 16836` | Yes (`6f1e4ca0...`) |
+| `CYCLE-20261231-KXIW` | `2026-12-31T20:26:20.216Z` | `akhaliq/MiniMax-H3-Image-Character-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md` | Yes (`ef94d214...`) |
+| `CYCLE-20261231-L43C` | `2026-12-31T20:26:28.728Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16837` | Yes (`ca4b273d...`) |
+| `CYCLE-20261231-L7XX` | `2026-12-31T20:26:33.717Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16838` | Yes (`c68298d7...`) |
+| `CYCLE-20261231-LANS` | `2026-12-31T20:26:37.240Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6467` | Yes (`b366ce44...`) |
