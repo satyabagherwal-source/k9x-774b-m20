@@ -23068,3 +23068,9 @@
 | `CYCLE-20261231-I515` | `2026-12-31T09:12:19.193Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16756` | Yes (`5aa94060...`) |
 | `CYCLE-20261231-MBE6` | `2026-12-31T09:15:34.062Z` | `fish2018/pansou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16757, Rule 16758, Rule 16759` | Yes (`08ae64fa...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T09:16:18.273Z` | `fish2018-pansou` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B62B8053` [Domain H] | Yes (`09751284...`) |
+| `CYCLE-20261231-6X1J` | `2026-12-31T09:31:35.239Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`226cb0c2...`) |
+| `CYCLE-20261231-6ZDU` | `2026-12-31T09:31:38.274Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16760` | Yes (`c80dd768...`) |
+| `CYCLE-20261231-9YA1` | `2026-12-31T09:33:56.809Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16761, Rule 16762` | Yes (`edc7e033...`) |
+| `CYCLE-20261231-9ZW8` | `2026-12-31T09:33:58.904Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16763, Rule 16764` | Yes (`f26af376...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T09:34:36.899Z` | `hf-conwayresearch-underdog-woof` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5C7EA14A` [Domain H] | Yes (`db1b380f...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T09:35:25.746Z` | `czy0729-bangumi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-3C3E62FD` [Domain F] | Yes (`1de27d8b...`) |

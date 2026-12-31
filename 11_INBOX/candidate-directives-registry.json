@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T09:16:26.709Z",
+  "last_updated": "2026-12-31T09:35:29.354Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,14 +3678,14 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-0T8H",
+      "id": "CD-BXOP",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "erkamyaman-rust-anything-learnings",
+      "source_repo": "caviraoss-longmemory-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-0T8H-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BXOP-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-30",
+      "date_staged": "2026-12-31",
       "domain_letter": "D"
     },
     {
@@ -209758,6 +209758,88 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3DA6E3-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-6ZP6",
+      "directive_title": "Add ARC dataset for puzzle bda2d7a6",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "b4b64739",
+      "staged_file": "11_INBOX/candidate-directives/CD-6ZP6-add-arc-dataset-for-puzzle-bda2d7a6.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BVFZ",
+      "directive_title": "Guarded Layout Geometry Sanitization Before Transform Application",
+      "source_repo": "czy0729-bangumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BVFZ-guarded-layout-geometry-sanitization-before-transform-application.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-9YM9",
+      "directive_title": "Guarded Layout Geometry Sanitization Before Transform Application",
+      "source_repo": "czy0729/Bangumi",
+      "source_commit": "624b3eb7",
+      "staged_file": "11_INBOX/candidate-directives/CD-9YM9-guarded-layout-geometry-sanitization-before-transform-application.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-31",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-EB8851",
+      "directive_title": "Numerical Instability in High-Frequency Euler ODE Steps (BUG-WOOF-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-conwayresearch-underdog-woof",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EB8851-numerical-instability-in-high-frequency-.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-ATRV",
+      "directive_title": "Zero-Allocation Scratchpad Recycling for Edge Tensor Inference",
+      "source_repo": "hf-conwayresearch-underdog-woof-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ATRV-zero-allocation-scratchpad-recycling-for-edge-tensor-inference.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ATRW",
+      "directive_title": "Micro-Tokenized Context-Aware Text Normalization Pre-Processing",
+      "source_repo": "hf-conwayresearch-underdog-woof-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ATRW-micro-tokenized-context-aware-text-normalization-pre-processing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-31",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-AB80E2",
+      "directive_title": "AltStore Version Parity Failure Blocking Installation (BUG-ALTSTORE-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "czy0729-bangumi",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AB80E2-altstore-version-parity-failure-blocking.md",
+      "staged_date": "2026-12-31"
+    },
+    {
+      "id": "CD-REV-5E1ED0",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "caviraoss-longmemory",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5E1ED0-empirical-invariant-guard-in-changelog-m.md",
       "staged_date": "2026-12-31"
     }
   ]

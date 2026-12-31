@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T09:15:34.083Z",
+  "last_updated": "2026-12-31T09:33:58.922Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6b0542831369a21f8c4cfc50daacecb6e0dd5cc463fc255c834b487eda009d15",
-      "verified_at": "2026-12-31T07:52:54.394Z",
+      "content_hash": "c80dd768ac0a61742bd403ace85a1cbd170307632fac7d7d14e302747a03ae7c",
+      "verified_at": "2026-12-31T09:31:38.291Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T07:52:54.394Z"
+      "last_updated": "2026-12-31T09:31:38.291Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8076,14 +8076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-czy0729-bangumi",
-      "content_hash": "9ac70eaaf0804d5893fd799d8420da18f42207e97c7676383e36fc5f512de6e7",
-      "verified_at": "2026-12-27T04:49:51.368Z",
+      "content_hash": "edc7e0333d0faf13593a7c9d4f317b6d6b4b4ba57ccb73e87cebc71530a7ebf1",
+      "verified_at": "2026-12-31T09:33:56.828Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T04:49:51.368Z"
+      "last_updated": "2026-12-31T09:33:56.828Z"
     },
     "aquasecurity/tfsec": {
       "repository": "aquasecurity/tfsec",
@@ -18591,14 +18591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-caviraoss-longmemory",
-      "content_hash": "3da67ba53490ff790506fa208f6db6a88acd9f49f169147ac908483a5c170396",
-      "verified_at": "2026-12-29T21:37:34.897Z",
+      "content_hash": "226cb0c28b97d96264b885f65c377119b22307b3c2b5eb06e11b5a258d861e5f",
+      "verified_at": "2026-12-31T09:31:35.257Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T21:37:34.897Z"
+      "last_updated": "2026-12-31T09:31:35.257Z"
     },
     "Comfy-Org/RelayVSR": {
       "repository": "Comfy-Org/RelayVSR",
@@ -20646,14 +20646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conwayresearch-underdog-woof",
-      "content_hash": "2dc4d8b04e56b9679f8f838142723392ddbeca68412d92ddef1f7c17af368bae",
-      "verified_at": "2026-12-23T03:23:47.049Z",
+      "content_hash": "f26af37600d389131264308383bad263b457ca3f2c86ce33c605e3b0f11852c2",
+      "verified_at": "2026-12-31T09:33:58.921Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T03:23:47.049Z"
+      "last_updated": "2026-12-31T09:33:58.921Z"
     },
     "GeoPortApp/geoport-desktop": {
       "repository": "GeoPortApp/geoport-desktop",

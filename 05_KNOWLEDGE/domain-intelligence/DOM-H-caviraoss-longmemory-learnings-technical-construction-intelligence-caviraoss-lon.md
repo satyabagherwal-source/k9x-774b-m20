@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T07:52:33.832Z",
+  "timestamp": "2026-12-31T09:35:29.116Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-caviraoss-longmemory-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [caviraoss-longmemory-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T07:52:33.832Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-31T09:35:29.116Z`  
 > **Learning ID**: `LEARN-EVO-caviraoss-longmemory-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), E (Creative Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from caviraoss-longmemory-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source**: github ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
-> **Source Version**: `181a0ad0`  
+> **Source Version**: `4763e8f0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T07:52:10.273Z  
+> **Timestamp**: 2026-12-31T09:31:33.902Z  
 > **Learning ID**: `learn-github-caviraoss-longmemory`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T07:52:10.103Z  
+> **Harvest Timestamp**: 2026-12-31T09:31:33.801Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local persistent memory store for LLM applications including claude desktop, github copilot, codex, antigravity, etc.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 4659 stars
+- **Stars / Engagement**: 4664 stars
 
 ---
 
@@ -1065,377 +1065,28 @@ export function permission_contract(permission: connector_permission): Partial<C
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cbc04eb7` (2026-12-23)
-**Commit Message**: fix(connectors): sync later edits to GitHub issues, PRs and releases
+### Incident Patch 1: `4c84bfdc` (2026-12-31)
+**Commit Message**: Merge pull request #277 from AyushRajSinghParihar/fix/recall-plural-stems
 
-After the first GitHub sync, later changes to an issue, pull request, release or repository don't reach memory:
+fix(recall): match singular and plural forms such as cookie and cookies
 
-- An edited body is reported as `unchanged`, so the old text stays.
-- A new comment (or anything else that changes the listed metadata and the text) fails, and fails again on every later sync.
-
-An issue whose body is edited, then gets a comment, on `main`:
-
-```
-first          created 1
-body edited    updated 0, unchanged 1    -> memory still says "It crashes."
-comment added  failure: ingest: refusing identity or scope change for connector:github:...:I_kwDOJabcd86Xyz:...
-next sync      same failure
-```
-
-With this change:
-
-```
-first          created 1
-body edited    updated 1    -> "It crashes on Windows only."
-comment added  updated 1    -> the comment is stored
-next sync      unchanged 1
-```
-
-**Cause:** the GitHub transport used `node_id` as the item's `etag`. `node_id` names the record and never changes. Incremental sync compares that etag to decide whether an item changed, and the node id is built from the first 16 characters of it. So an edit looked like no change, and changed text was written to an
-
-**File**: `CHANGELOG.md` (modified, +7/-0)
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -32,6 +32,13 @@ the end of this file for historical context.
- - The Docker image builds again. The Dockerfile now copies `tsconfig.build.json`,
-   which `pnpm build` has needed since 2.1.5.
- 
-+### Fixes
-+
-+- GitHub sync stores later changes to an issue, pull request, release or
-+  repository. An edited body was reported as unchanged, and a new comment or
-+  a changed open issue count failed with "refusing identity or scope change"
-+  on every later sync.
-+
- ## [2.1.6] - 2026-12-24
- 
- ### Security
+@@ -38,6 +38,9 @@ the end of this file for historical context.
+   repository. An edited body was reported as unchanged, and a new comment or
+   a changed open issue count failed with "refusing identity or scope change"
+   on every later sync.
++- Associative recall matches the singular and plural of words such as
++  cookie/cookies, movie/movies, family/families and reply/replies. "apply" no
++  longer matches "app".
+ - Claim extraction keeps file names, domains and URLs such as `Node.js` or
+   `config.yaml` whole instead of splitting them at the period.
+ - HTML documents no longer store the source of `script`, `style` and
 ```
 
-**File**: `src/connectors/github/github_connector.test.ts` (added, +86/-0)
+**File**: `src/core/recall/recall_text.test.ts` (added, +58/-0)
 ```diff
-@@ -0,0 +1,86 @@
-+import assert from 'node:assert/strict';
-+import test from 'node:test';
-+import { sync_connector } from '../../core/connectors/connector_ingest.js';
-+import { createMemory } from '../../core/create_memory.js';
-+import { github_connector } from './github_connector.js';
-+
-+const slug = '/repos/acme/widgets';
-+const issue = { number: 7, node_id: 'I_kwDOJabcd86Xyz12', title: 'Crash on start', body: 'It crashes.', state: 'open', comments: 0, html_url: 'https://github.com/acme/widgets/issues/7', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z' };
-+const pull = { number: 8, node_id: 'PR_kwDOJabcd86Xyz12', title: 'Fix crash', body: 'First draft.', state: 'open', html_url: 'https://github.com/acme/widgets/pull/8', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z' };
-+const release = { id: 9, node_id: 'RE_kwDOJabcd86Xyz12', name: 'v1', tag_name: 'v1', body: 'Notes.', assets: [], html_url: 'https://github.com/acme/widgets/releases/v1', created_at: '2026-01-01T00:00:00Z', published_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z' };
-+
-+type repository_records = { issue: typeof issue; pull: typeof pull; release: typeof release; repository: { open_issues_count: number }; comments: Array<{ id: number; body: string; updated_at: string }> };
-+
-+const with_repository = async (action: (records: repository_records, sync: () => ReturnType<typeof sync_connector>, texts: () => Promise<string[]>) => Promise<void>) => {
-+    const records: repository_records = { issue: { ...issue }, pull: { ...pull }, release: { ...release }, repository: { open_issues_count: 1 }, comments: [] };
-+    const routes: Record<string, () => unknown> = {
-+        [slug]: () => ({ ...records.repository, id: 1, node_id: 'R_kgDOJabcd86Xyz12', full_name: 'acme/widgets', default_branch: 'main', html_url: 'https://github.com/acme/widgets' }),
-+        [`${slug}/git/trees/main`]: () => ({ truncated: false, tree: [] }),
-+        [`${slug}/issues`]: () => [records.issue],
-+        [`${slug}/issues/7`]: () => records.issue,
-+        [`${slug}/issues/7/comments`]: () => records.comments,
-+        [`${slug}/pulls`]: () => [records.pull],
-+        [`${slug}/pulls/8`]: () => records.pull,
-+        [`${slug}/releases`]: () => [records.release],
-+        [`${slug}/releases/9`]: () => records.release,
-+        [`${slug}/languages`]: () => ({}),
-+    };
-+    // A new connector per sync, as in a later run; the cursor lives in the memory store.
-+    const connector = () => new github_connector({
-+        owner: 'acme', repo: 'widgets', token: 'x', requests_per_second: 100_000,
-+        outbound: { resolve_hostname: async () => [{ address: '140.82.112.5', family: 4 }] },
-+        fetch: async (url) => Response.json(routes[new URL(String(url)).pathname]?.() ?? []),
-+    });
-+    const memory = createMemory({ store: 'memory' });
-+    let node_ids: string[] = [];
-+    try {
-+        await action(records, async () => {
-+            const report = await sync_connector(connector(), memory);
-+            node_ids = Object.values(report.cursor.items).flatMap((item) => item.node_ids);
-+            return report;
-+        }, async () => (await Promise.all(node_ids.map((id) => memory.explain(id)))).flatMap(({ node }) => node?.state.status === 'active' ? [node.content.raw] : []));
-+    } finally {
-+        await memory.close();
-+    }
-+};
-+
-+test('sync picks up an edited issue, pull request and release body', async () => {
-+    await with_repository(async (records, sync, texts) => {
-+        const first = await sync();
-+        assert.deepEqual([first.created, first.failures], [4, []]);
-+        const updated_at = '2026-01-02T00:00:00Z';
-+        Object.assign(records.issue, { body: 'It crashes on Windows only.', updated_at });
-+        Object.assign(records.pull, { body: 'Final version.', updated_at });
-+        Object.assign(records.release, { body: 'Notes with a warning.', updated_at });
-+        const second = await sync();
-+        assert.deepEqual([second.created, second.updated, second.failures], [0, 3, []]);
-+        const stored = (await texts()).join('\n');
-+        for (const text of ['It crashes on Windows only.', 'Final version.', 'Notes with a warning.']) assert.ok(stored.includes(text), `missing: ${text}`);
-+        for (const text of ['It crashes.', 'First draft.', 'Notes.']) assert.ok(!stored.includes(text), `still active: ${text}`);
-+    });
-+});
-+
-+test('sync stores a new issue comment and the new open issue count', async () => {
-+    await with_repository(async (records, sync, texts) => {
-+        await sync();
-+        const updated_at = '2026-01-02T00:00:00Z';
-+        records.comments.push({ id: 1, body: 'Same here.', updated_at });
-+        Object.assign(records.issue, { comments: 1, updated_at });
-+        records.repository.open_issues_count = 2;
-+        const second = await sync();
-+        assert.deepEqual([second.updated, second.unchanged, second.failures], [2, 2, []]);
-+        const
-```
-
-**File**: `src/connectors/transports/github.ts` (modified, +7/-4)
-```diff
-@@ -13,6 +13,7 @@
-  */
- 
- 
-+import { createHash } from 'node:crypto';
- import { connector_transport, type connector_transport_options, connector_transport_error } from './base.js';
- import { extract_text } from './extractors/file_analysis.js';
- import type { file_analysis, source_capability, source_context, source_document, source_item, source_item_kind, source_page, source_query } from './types.js';
-@@ -54,6 +55,8 @@ type cache_entry = { etag: string | null; data: unknown };
- 
- const encode_path = (value: string) => value.split('/').map(encodeURIComponent).join('/');
- const clean_text = (value: unknown) => typeof value === 'string' ? value : '';
-+/** An etag that changes with the record: node_id alone names the record and stays the same after every edit. */
-+const record_etag = (value: json, ...parts: unknown[]) => createHash('sha256').update(JSON.stringify([value.node_id, value.updated_at, ...parts])).digest('hex');
- 
- export class github_transport extends connector_transport {
-     readonly id = 'github';
-@@ -416,7 +419,7 @@ export class github_transport extends connector_transport {
-     }
- 
-     private repository_item(value: json): source_item {
--        return { id: this.make_id('repository', value.id?.toString() ?? value.full_name), source: this.id, kind: 'repository', name: value.full_name, uri: value.html_url, path: null, mime_type: null, size: Number(value.size ?? 0) * 1_024, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: value.node_id ?? null, metadata: this.repository_metadata(value) };
-+        return { id: this.make_id('repository', value.id?.toString() ?? value.full_name), source: this.id, kind: 'repository', name: value.full_name, uri: value.html_url, path: null, mime_type: null, size: Number(value.size ?? 0) * 1_024, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: record_etag(value, value.pushed_at, value.open_issues_count), metadata: this.repository_metadata(value) };
-     }
- 
-     private repository_metadata(value: json): Record<string, unknown> {
-@@ -432,11 +435,11 @@ export class github_transport extends connector_transport {
-     }
- 
-     private issue_item(value: json): source_item {
--        return { id: this.make_id('issue', String(value.number)), source: this.id, kind: 'issue', name: value.title, uri: value.html_url, path: null, mime_type: 'text/markdown', size: clean_text(value.body).length, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: value.node_id ?? null, metadata: { number: value.number, state: value.state, state_reason: value.state_reason, labels: value.labels ?? [], assignees: value.assignees ?? [], milestone: value.milestone, author: value.user, comments: value.comments, locked: value.locked, reactions: value.reactions } };
-+        return { id: this.make_id('issue', String(value.number)), source: this.id, kind: 'issue', name: value.title, uri: value.html_url, path: null, mime_type: 'text/markdown', size: clean_text(value.body).length, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: record_etag(value), metadata: { number: value.number, state: value.state, state_reason: value.state_reason, labels: value.labels ?? [], assignees: value.assignees ?? [], milestone: value.milestone, author: value.user, comments: value.comments, locked: value.locked, reactions: value.reactions } };
-     }
- 
-     private pull_item(value: json): source_item {
--        return { id: this.make_id('pull_request', String(value.number)), source: this.id, kind: 'pull_request', name: value.title, uri: value.html_url, path: null, mime_type: 'text/markdown', size: clean_text(value.body).length, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: value.node_id ?? null, metadata: { number: value.number, state: value.state, draft: value.draft, merged: value.merged, mergeable: value.mergeable, labels: value.labels ?? [], requested_reviewers: value.requested_reviewers ?? [], base: value.base, head: value.head, additions: value.additions, deletions: value.deletions, changed_files: value.changed_files, commits: value.commits, comments: value.comments, review_comments: value.review_comments } };
-+        return { id: this.make_id('pull_request', String(value.number)), source: this.id, kind: 'pull_request', name: value.title, uri: value.html_url, path: null, mime_type: 'text/markdown', size: clean_text(value.body).length, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: record_etag(value), metadata: { number: value.number, state: value.state, draft: value.draft, merged: value.merged, mergeable: value.mergeable, labels: value.labels ?? [], requested_reviewers: value.requested_reviewers ?? [], base: value.base, head: value.head, additions: value.additions, deletions: value.deletions, changed_files: value.changed_files, commits: value.commits, comments: value.comments, review_comments: value.review_comments } };
-     }
- 
-```
-
----
-
-### Incident Patch 2: `dd9ec221` (2026-12-24)
-**Commit Message**: fix: expose legacy migration with configured embeddings
-
-Rebase onto main and address review feedback:
-- Expose longmemory migrate CLI with configured LONGMEMORY_EMBEDDING_* settings and --overwrite support
-- Validate legacy source before replacing an existing destination (including -wal/-shm sidecars) and reject directory destinations
-- Preserve read-only post-migration verification and create project document worlds for migrated records
-- Distinguish unset vs explicit empty LONGMEMORY_EMBEDDING_FALLBACK (fail closed on blank/none) and forward embedding envs in docker-compose.yml
-- Add unit tests for migration, --overwrite, and fallback parsing, plus CHANGELOG and doc updates
-
-**File**: `.env.example` (modified, +2/-1)
-```diff
-@@ -58,7 +58,8 @@ LONGMEMORY_ENABLE_TRANSLITERATION=true
- #   deep        = selected semantic provider directly
- LONGMEMORY_EMBEDDING_PROVIDER=synthetic
- LONGMEMORY_EMBEDDING_TIER=hybrid
--# Fallback providers, in order, when the provider fails; none = fail the call instead.
-+# Fallback providers, in order, when the provider fails.
-+# Unset defaults to synthetic; `none` or a blank value (`LONGMEMORY_EMBEDDING_FALLBACK=`) fails closed instead.
- LONGMEMORY_EMBEDDING_FALLBACK=synthetic
- LONGMEMORY_EMBEDDING_DIMENSION=256
- LONGMEMORY_EMBEDDING_TIMEOUT_MS=30000
-```
-
-**File**: `CHANGELOG.md` (modified, +27/-0)
-```diff
-@@ -49,6 +49,33 @@ the end of this file for historical context.
-   `--include-vectors` is passed.
- - CLI hits include observation dates; CLI and MCP share vector stripping helpers.
- 
-+### Migration and embedding configuration
-+
-+- Registered the documented `longmemory migrate` CLI command (`--from`, `--to`,
-+  `--report`, `--overwrite`) and threaded configured embedding providers and
-+  dimensions into legacy migration instead of defaulting to deterministic
-+  vectors.
-+- Added `--overwrite` support to `longmemory migrate` and destination cleanup
-+  (removing the existing SQLite file plus `-wal`/`-shm` sidecars after source
-+  validation) so callers can explicitly replace an existing non-empty
-+  destination database; without `--overwrite`, existing destinations continue
-+  to be rejected with a clear message.
-+- Kept post-migration verification and Hydrograph backup inspection read-only
-+  so verification does not rewrite persisted sketch dimensions, and mapped
-+  legacy project/world identifiers into native LongMemory project document
-+  worlds for project-scoped MCP recall.
-+- Forwarded `LONGMEMORY_EMBEDDING_FALLBACK`, timeout/retry settings, and
-+  `LONGMEMORY_OPENAI_BASE_URL` / `LONGMEMORY_OPENAI_EMBEDDING_MODEL` through
-+  `docker-compose.yml`.
-+- **Breaking behavior change (`LONGMEMORY_EMBEDDING_FALLBACK`):** setting
-+  `LONGMEMORY_EMBEDDING_FALLBACK` (or `OM_EMBEDDING_FALLBACK`) to an explicit
-+  empty or whitespace-only value (for example `LONGMEMORY_EMBEDDING_FALLBACK=`)
-+  now disables fallback (`[]`) so provider outages fail closed instead of
-+  silently falling back to `synthetic`. Leaving the variable unset continues to
-+  default to `synthetic`. Existing `.env` or Compose deployments that leave
-+  `LONGMEMORY_EMBEDDING_FALLBACK=` blank while expecting synthetic fallback
-+  should unset it or set `LONGMEMORY_EMBEDDING_FALLBACK=synthetic`.
-+
- ## [2.1.6] - 2026-12-24
- 
- ### Security
-```
-
-**File**: `MIGRATION.md` (modified, +1/-1)
-```diff
-@@ -47,7 +47,7 @@ longmemory migrate \
-   --report ./migration-report.json
- ```
- 
--The migration command reads supported SQLite, JSON, and JSONL data, skips corrupt or duplicate records, maps records through the current immutable ingest pipeline, restores supported relations, and writes an audit report. It refuses to overwrite a destination or migrate a database onto itself.
-+The migration command reads supported SQLite, JSON, and JSONL data, skips corrupt or duplicate records, maps records through the current immutable ingest pipeline using your configured embedding settings, restores supported relations, and writes an audit report. It refuses to migrate a database onto itself and refuses to overwrite an existing destination unless `--overwrite` is passed.
- 
- ## Import agent sessions
- 
-```
-
-**File**: `docker-compose.yml` (modified, +6/-0)
-```diff
-@@ -29,7 +29,13 @@ services:
-             LONGMEMORY_RATE_LIMIT_MAX_REQUESTS: ${LONGMEMORY_RATE_LIMIT_MAX_REQUESTS:-100}
-             LONGMEMORY_EMBEDDING_PROVIDER: ${LONGMEMORY_EMBEDDING_PROVIDER:-}
-             LONGMEMORY_EMBEDDING_TIER: ${LONGMEMORY_EMBEDDING_TIER:-deep}
-+            LONGMEMORY_EMBEDDING_FALLBACK: ${LONGMEMORY_EMBEDDING_FALLBACK-synthetic}
-             LONGMEMORY_EMBEDDING_DIMENSION: ${LONGMEMORY_EMBEDDING_DIMENSION:-1536}
-+            LONGMEMORY_EMBEDDING_TIMEOUT_MS: ${LONGMEMORY_EMBEDDING_TIMEOUT_MS:-30000}
-+            LONGMEMORY_EMBEDDING_MAX_RETRIES: ${LONGMEMORY_EMBEDDING_MAX_RETRIES:-2}
-+            LONGMEMORY_EMBEDDING_RETRY_BASE_MS: ${LONGMEMORY_EMBEDDING_RETRY_BASE_MS:-250}
-+            LONGMEMORY_OPENAI_BASE_URL: ${LONGMEMORY_OPENAI_BASE_URL:-https://api.openai.com/v1}
-+            LONGMEMORY_OPENAI_EMBEDDING_MODEL: ${LONGMEMORY_OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
-             LONGMEMORY_OLLAMA_URL: ${LONGMEMORY_OLLAMA_URL:-http://host.docker.internal:11434}
-             LONGMEMORY_OLLAMA_EMBEDDING_MODEL: ${LONGMEMORY_OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
-             OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-```
-
-**File**: `docs/cli.md` (modified, +1/-1)
-```diff
-@@ -260,7 +260,7 @@ longmemory migrate \
-   --pretty
- ```
- 
--Migration reads legacy SQLite, JSON, or JSONL memory; skips corrupt and duplicate records; maps useful records through `createMemory`; restores supported relations; and runs an integrity/hydration benchmark against the destination. Current Hydrograph databases use SQLite online backup. The command refuses to overwrite a destination or migrate a database onto itself.
-+Migration reads legacy SQLite, JSON, or JSONL memory; skips corrupt and duplicate records; maps useful records through `createMemory` using your configured embedding settings; restores supported relations; and runs a read-only integrity/hydration benchmark against the destination. Current Hydrograph databases use SQLite online backup. The command refuses to migrate a database onto itself and refuses to overwrite an existing destination unless `--overwrite` is passed (which replaces the destination database and its `-wal`/`-shm` sidecars after validating the source).
- 
- The detailed audit is returned on stdout and written to `--report`, or `<destination>.migration-report.json` by default. See [migration.md](migration.md) for supported fields, mapping rules, and report semantics.
- 
-```
-
-**File**: `docs/embeddings.md` (modified, +14/-6)
-```diff
-@@ -53,9 +53,16 @@ LONGMEMORY_OPENAI_EMBEDDING_MODEL=text-embedding-3-small
- ```
- 
- `LONGMEMORY_EMBEDDING_FALLBACK` lists the providers tried, in order, when the
--primary one fails. It defaults to `synthetic`, which keeps ingest and recall
--working during an outage, but with hash vectors that do not match by meaning.
--Set it to `none` to make the call fail instead.
-+primary one fails. Leaving it **unset** defaults to `synthetic`, which keeps
-+ingest and recall working during an outage using hash vectors that do not match
-+by meaning. Setting it to `none` or an explicit empty/whitespace-only value
-+(`LONGMEMORY_EMBEDDING_FALLBACK=`) disables fallback so provider outages fail
-+closed instead of storing synthetic vectors.
-+
-+> **Behavior change:** earlier releases treated a blank
-+> `LONGMEMORY_EMBEDDING_FALLBACK=` as `synthetic`. Deployments with an empty
-+> entry in `.env` or Docker Compose that still want synthetic fallback should
-+> either remove the variable or set `LONGMEMORY_EMBEDDING_FALLBACK=synthetic`.
- 
- The archived `OM_*` names remain accepted. New deployments should prefer the
- `LONGMEMORY_*` names documented in `.env.example`.
-@@ -120,9 +127,10 @@ Semantic benchmark providers already use this direct, fail-fast path.
- - `smart`: blends deterministic and semantic vectors at the same dimension.
- - `deep`: uses the semantic provider directly.
- 
--Provider failure proceeds through the configured fallback chain. Synthetic is
--always appended as the final local fallback, so an unavailable external API
--does not make memory unusable.
-+Provider failure proceeds through the configured fallback chain. When
-+`LONGMEMORY_EMBEDDING_FALLBACK` is unset, `synthetic` is used as the default
-+local fallback; setting it to `none` or an empty value disables fallback so
-+outages fail instead of writing synthetic vectors.
- 
- ## Programmatic use
- 
-```
-
-**File**: `docs/migration.md` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ longmemory migrate \
- 
- `--report` is optional. The default report path is `<destination>.migration-report.json`.
- 
--Migration never overwrites an existing destination and never prompts. The report is written to disk and returned as JSON on stdout, which makes the command safe for CI, Codex, Claude Code, and shell pipelines.
-+Migration never prompts and refuses to overwrite an existing destination by default. Pass `--overwrite` to explicitly replace an existing destination database (including its SQLite `-wal`/`-shm` sidecars) after validating the source. The command uses your configured `LONGMEMORY_EMBEDDING_*` settings for ingest and keeps post-migration verification read-only. The report is written to disk and returned as JSON on stdout, which makes the command safe for CI, Codex, Claude Code, and shell pipelines.
- 
- ## Supported sources
- 
-```
-
-**File**: `src/cli/cli_app.ts` (modified, +2/-0)
-```diff
-@@ -28,6 +28,7 @@ const commands = new Map<string, cli_command_loader>([
-     ['doctor', async () => (await import('./commands/doctor.js')).doctor_command],
-     ['serve', async () => (await import('./commands/serve.js')).serve_command],
-     ['mcp', async () => (await import('./commands/mcp.js')).mcp_command],
-+    ['migrate', async () => (await import('./commands/migrate.js')).migrate_command],
-     ['ingest', async () => (await import('./commands/ingest.js')).ingest_command],
-     ['recall', async () => (await import('./commands/recall.js')).recall_command],
-     ['explain', async () => (await import('./commands/explain.js')).explain_command],
-@@ -98,6 +99,7 @@ const help = {
-     global_flags: ['--db <path>', '--project <id>', '--user <id>', '--control-db <path>', '--json', '--jsonl', '--pretty', '--compact', '--no-color', '--silent', '--interactive', '--dry-run', '--token-budget <number>', '--cwd <path>'],
-     commands: [
-         'status', 'init', 'doctor', 'serve [--host <host>] [--port <port>] [--mcp-http]', 'mcp [--read-only] [--server <url> --token-file <path>] [--space <space>]',
-+        'migrate --from <legacy.db> --to <longmemory.db> [--report <report.json>] [--overwrite]',
-         'ingest "memory" [--stdin] [--type <type>] [--source <source>]', 'recall "query" --mode <mode> [--k <n>] [--brief | --full] [--include-vectors]', 'explain <memory-id>',
-         'timeline <entity|project|memory>', 'memory list [--limit <n>] [--status <status>]',
-         'maintenance decay [--limit <n>] [--all]', 'maintenance reinforce <memory-id>',
-```
-
----
-
-### Incident Patch 3: `19e6e9cc` (2026-12-23)
-**Commit Message**: fix(connectors): decode HTML entities in the text of web pages
-
-## 📋 Description
-
-The text the website, sitemap and RSS connectors store for a page still contains most HTML entities. `extract_text` only decodes `&nbsp;`, `&amp;`, `&lt;` and `&gt;`, so ordinary punctuation and accented letters are stored as written, and a recall for the plain words doesn't match them.
-
-```
-page:    <p>Don&#39;t use &quot;latest&quot; &mdash; it isn&rsquo;t pinned&hellip; Caf&eacute;</p>
-before:  Don&#39;t use &quot;latest&quot; &mdash; it isn&rsquo;t pinned&hellip; Caf&eacute;
-after:   Don't use "latest" — it isn’t pinned… Café
-```
-
-The same function reads `.html` files from the filesystem and GitHub connectors and HTML responses in the REST connector, so they get the same fix.
-
-**Changes**
-
-- The entity decoder that feeds and sitemaps already use moves from `web.ts` to `extractors/entities.ts`, and `extract_text` uses it too. Feeds and sitemaps keep decoding only the five XML names.
-- For HTML it knows the Latin-1 names and the common punctuation, arrows and signs. Unknown names stay as they are.
-- Numeric references 128 to 159 are read as windows-1252, as HTML does, because older pages write `&#1
-
-**File**: `src/connectors/transports/extractors/entities.ts` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,58 @@
 +/*
 +*      __                      __  ___
 +*     / /   ____  ____  ____ _/  |/  /__  ____ ___  ____  _______  __
@@ -1446,154 +1097,309 @@ The same function reads `.html` files from the filesystem and GitHub connectors 
 + *
 + *  cavira oss (c) 2026  -  nullure (c) 2026
 + *  ----------------------------------------------------------
-+ *  file  : src/connectors/transports/extractors/entities.ts
-+ *  usage : implements the LongMemory entities component
++ *  file  : src/core/recall/recall_text.test.ts
++ *  usage : verifies that associative recall matches singular and plural forms of a word
++ */
++
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { createMemory } from '../create_memory.js';
++import type { AssociativeRecallResult } from './associative_recall.js';
++import { normalize_recall_token } from './recall_text.js';
++
++test('associative recall finds a plural by its singular and the reverse', async () => {
++    const memory = createMemory({ db_path: ':memory:' });
++    try {
++        const stored = {
++            cookie: 'We keep session cookies in Redis',
++            movies: 'The home screen suggests one movie per visit',
++            family: 'The seating plan groups families together',
++            replies: 'Support sends the first reply within a day',
++        };
++        for (const text of Object.values(stored)) await memory.ingest({ user_id: 'plural-check', text });
++        for (const [query, text] of Object.entries(stored)) {
++            const { items: [top] } = await memory.recall({ text: query, mode: 'associative' }) as AssociativeRecallResult;
++            assert.equal(top.node.content.raw, text, query);
++            assert.equal(top.breakdown.lexical, 1, query);
++        }
++    } finally {
++        await memory.close();
++    }
++});
++
++test('singular and plural forms share a recall stem', () => {
++    const pairs = [
++        ['cookie', 'cookies'], ['movie', 'movies'], ['calorie', 'calories'], ['family', 'families'], ['reply', 'replies'],
++        ['supply', 'supplies'], ['assembly', 'assemblies'], ['anomaly', 'anomalies'], ['query', 'queries'], ['policy', 'policies'],
++        ['tie', 'ties'], ['die', 'dies'], ['lie', 'lies'], ['fly', 'flies'], ['class', 'classes'], ['process', 'processes'], ['cache', 'caches'],
++    ];
++    for (const [singular, plural] of pairs) assert.equal(normalize_recall_token(plural), normalize_recall_token(singular), plural);
++});
++
++test('different words keep different recall stems', () => {
++    const pairs = [
++        ['app', 'applies'], ['app', 'apply'], ['movies', 'move'], ['cookies', 'cook'], ['marie', 'mary'], ['julie', 'july'], ['does', 'doe'],
++        ['series', 'serial'], ['species', 'special'], ['bus', 'business'], ['status', 'state'], ['analysis', 'analyst'],
++    ];
++    for (const [left, right] of pairs) assert.notEqual(normalize_recall_token(left), normalize_recall_token(right), `${left} / ${right}`);
++    assert.equal(normalize_recall_token('quickly'), 'quick');
++    assert.equal(normalize_recall_token('deeply'), 'deep');
++});
+```
+
+**File**: `src/core/recall/recall_text.ts` (modified, +9/-2)
+```diff
+@@ -44,6 +44,10 @@ const strict_document_cache = new WeakMap<HydroNode, StrictRecallDocument>();
+ const subject_document_cache = new WeakMap<HydroNode, SubjectRecallDocument>();
+ const vector_cache = new WeakMap<readonly number[], RecallVector>();
+ 
++// "-ies" is the plural of both "-y" and "-ie". A rule cannot tell them apart without merging
++// names such as Marie and Mary, so the common "-ie" nouns are listed.
++const ie_nouns = new Set(['auntie', 'beanie', 'birdie', 'bookie', 'brownie', 'calorie', 'cookie', 'foodie', 'freebie', 'genie', 'goalie', 'hippie', 'hoodie', 'junkie', 'magpie', 'movie', 'necktie', 'newbie', 'pixie', 'prairie', 'rookie', 'selfie', 'smoothie', 'sortie', 'veggie', 'zombie']);
++const ply_verb = /(?:ap|com|im|multi|re|sup)ply$/;
+ const doubled_consonant = /([bdfgmnprt])\1$/;
+ 
+ function undouble(stem: string): string {
+@@ -52,10 +56,13 @@ function undouble(stem: string): string {
+ 
+ export function normalize_recall_token(value: string): string {
+     if (!/^[a-z]+$/.test(value) || value.length <= 3 || stopwords.has(value)) return value;
+-    if (value.endsWith('ies')) return `${value.slice(0, -3)}y`;
++    if (value.endsWith('ies')) {
++        const singular = value.slice(0, -1);
++        return normalize_recall_token(value.length === 4 || ie_nouns.has(singular) ? singular : `${value.slice(0, -3)}y`);
++    }
+     if (value.length > 5 && value.endsWith('ing')) return undouble(value.slice(0, -3));
+     if (value.length > 4 && value.endsWith('ed')) return undouble(value.slice(0, -2));
+-    if (value.length > 4 && value.endsWith('ly')) return value.slice(0, -2);
++    if (value.length > 4 && value.endsWith('ly') && !ply_verb.test(value)) return value.slice(0, -2);
+     if (value.endsWith('s') && !/(?:ss|us|is)$/.test(value)) return normalize_recall_token(value.slice(0, -1));
+     if (value.endsWith('e') && stemmer(`${value}d`) === stemmer(value)) return value.slice(0, -1);
+     return value;
+```
+
+---
+
+### Incident Patch 2: `d7ca525c` (2026-12-31)
+**Commit Message**: Merge pull request #276 from AyushRajSinghParihar/fix/claude-code-subagent-transcripts
+
+fix(cli): leave subagent transcripts out of Claude Code imports
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -43,6 +43,10 @@ the end of this file for historical context.
+ - HTML documents no longer store the source of `script`, `style` and
+   `noscript` elements as text.
+ - Text from web pages and HTML files has its HTML entities decoded.
++- `longmemory port --from claude-code` leaves out subagent transcripts. They
++  carry the ID of the session that started them, so one replaced the user's
++  conversation in Chat Memory and later imports failed with "session is already
++  imported".
+ 
+ ### Recall response size
+ 
+```
+
+**File**: `src/cli/porter/adapters/claude_code.test.ts` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++/*
++*      __                      __  ___
++*     / /   ____  ____  ____ _/  |/  /__  ____ ___  ____  _______  __
++*    / /   / __ \/ __ \/ __ `/ /|_/ / _ \/ __ `__ \/ __ \/ ___/ / / /
++*   / /___/ /_/ / / / / /_/ / /  / /  __/ / / / / / /_/ / /  / /_/ /
++*  /_____/\____/_/ /_/\__, /_/  /_/\___/_/ /_/ /_/\____/_/   \__, /
++                     /____/                                 /____/
++ *
++ *  cavira oss (c) 2026  -  nullure (c) 2026
++ *  ----------------------------------------------------------
++ *  file  : src/cli/porter/adapters/claude_code.test.ts
++ *  usage : verifies the LongMemory Claude Code session adapter
 + */
 +
 +
-+export const xml_entities: Readonly<Record<string, string>> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
++import assert from 'node:assert/strict';
++import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import test from 'node:test';
++import { run_cli_app } from '../../cli_app.js';
++import { claude_code_adapter } from './claude_code.js';
 +
-+// The HTML names of U+00A0 to U+00FF, in code point order.
-+const latin_1_names = 'nbsp iexcl cent pound curren yen brvbar sect uml copy ordf laquo not shy reg macr deg plusmn sup2 sup3 acute micro para middot cedil sup1 ordm raquo frac14 frac12 frac34 iquest '
-+    + 'Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig '
-+    + 'agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml';
++const session_id = '11111111-2222-4333-8444-555555555555';
 +
-+/** The XML names, Latin-1, and the punctuation, arrows and signs common on web pages. */
-+export const html_entities: Readonly<Record<string, string>> = {
-+    ...xml_entities,
-+    ...Object.fromEntries(latin_1_names.split(' ').map((name, index) => [name, String.fromCharCode(0xa0 + index)])),
-+    OElig: '\u0152', oelig: '\u0153', Scaron: '\u0160', scaron: '\u0161', Yuml: '\u0178',
-+    ensp: '\u2002', emsp: '\u2003', thinsp: '\u2009', ndash: '\u2013', mdash: '\u2014',
-+    lsquo: '\u2018', rsquo: '\u2019', sbquo: '\u201a', ldquo: '\u201c', rdquo: '\u201d', bdquo: '\u201e', lsaquo: '\u2039', rsaquo: '\u203a',
-+    dagger: '\u2020', Dagger: '\u2021', bull: '\u2022', hellip: '\u2026', permil: '\u2030', euro: '\u20ac', trade: '\u2122',
-+    larr: '\u2190', uarr: '\u2191', rarr: '\u2192', darr: '\u2193', harr: '\u2194',
-+    minus: '\u2212', infin: '\u221e', asymp: '\u2248', ne: '\u2260', le: '\u2264', ge: '\u2265',
++const transcript = (turns: Array<[role: string, text: string, sidechain?: boolean]>) => turns.map(([role, text, sidechain], index) => JSON.stringify({
++    type: role, isSidechain: sidechain ?? false, sessionId: session_id, cwd: '/work/demo',
++    timestamp: new Date(Date.UTC(2026, 2, 1, 10, index)).toISOString(), message: { role, content: [{ type: 'text', text }] },
++})).join('\n');
++
++const with_projects = async (operation: (home: string, project: string) => Promise<void> | void) => {
++    const home = mkdtempSync(join(tmpdir(), 'longmemory-claude-code-'));
++    const project = join(home, '.claude', 'projects', '-work-demo');
++    mkdirSync(join(project, session_id, 'subagents'), { recursive: true });
++    try { await operation(home, project); }
++    finally { rmSync(home, { recursive: true, force: true }); }
 +};
 +
-+// Old pages write &#146; for a curly apostrophe; HTML reads 128 to 159 as windows-1252.
-+const windows_1252 = '\u20ac\u0081\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152\u008d\u017d\u008f\u0090\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153\u009d\u017e\u0178';
++test('port keeps the conversation when the session also ran a subagent', () => with_projects(async (home, project) => {
++    const main = join(project, `${session_id}.jsonl`);
++    writeFileSync(main, transcript([['user', 'Use Postgres for the billing service.'], ['assistant', 'Billing will use Postgres.']]));
++    writeFileSync(join(project, session_id, 'subagents', 'agent-a1b2c3.jsonl'), transcript([['user', 'List the retry helpers.', true], ['assistant', 'Found retry.ts.', true]]));
++    const run = async (args: string[]) => {
++        const output: string[] = [];
++        const io = { stdout: (value: string) => output.push(value), stderr: (value: string) => output.push(value), terminal: false };
++        const code = await run_cli_app([...args, '--db', join(home, 'memory.db'), '--project', 'demo', '--json'], { HOME: home, XDG_CONFIG_HOME: join(home, 'config') }, io);
++        assert.equal(code, 0, output.join('\n'));
++        return JSON.parse(output.join('\n'));
++    };
++    const port = ['port', '--from', 'claude-code', '--to', 'longmemory', '--all'];
++    assert.deepEqual((await run(port)).counts, { created: 1, updated: 0, skipped: 0, errors: 0 });
++    assert.deepEqual((await run(port)).counts, { created: 0, updated: 0, skipped: 1, errors: 0 });
++    const { assets } = await run(['asset', 'list']);
++    assert.deepEqual(assets.map((asset: { source_ref: string }) => asset.source_ref), [main]);
++}));
 +
-+/**
-+ * Decode character references and the given entity names in one left-to-right pass, so an escaped
-+ * reference such as &amp;lt; decodes once, to &lt;. Unknown names and invalid code points are kept.
++test('subagent turns inside a session transcript are not part of the conversation', () => with_projects(async (_home, project) => {
++    const path = join(project, `${session_id}.jsonl`);
++    writeFileSync(path, transcript([['user', 'Use Postgres.'], ['user', 'List the retry helpers.', true], ['assistant', 'Found retry.ts.', true], ['assistant', 'Billing will use Postgres.']]));
++    const session = await claude_code_adapter.parse({ harness: 'claude-code', source_session_id: session_id, source_path: path, title: '', cwd: '' });
++    assert.deepEqual(session.turns.map((turn) => turn.text), ['Use Postgres.', 'Billing will use Postgres.']);
++}));
+```
+
+**File**: `src/cli/porter/adapters/claude_code.ts` (modified, +2/-0)
+```diff
+@@ -59,6 +59,8 @@ const parse_file = (path: string): portable_session => {
+         let value: json;
+         try { value = JSON.parse(line) as json; }
+         catch (error) { skipped_lines.push({ line: index + 1, reason: error instanceof Error ? error.message : String(error) }); return; }
++        // A subagent's transcript carries its parent's sessionId, so it would import as another revision of that session.
++        if (value.isSidechain === true) return;
+         if (typeof value.sessionId === 'string') source_session_id = value.sessionId;
+         if (typeof value.cwd === 'string') cwd = value.cwd;
+         const message = value.message && typeof value.message === 'object' ? value.message as json : value;
+```
+
+---
+
+### Incident Patch 3: `4ad0fc30` (2026-12-30)
+**Commit Message**: fix(recall): match singular and plural forms such as cookie and cookies
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -38,6 +38,9 @@ the end of this file for historical context.
+   repository. An edited body was reported as unchanged, and a new comment or
+   a changed open issue count failed with "refusing identity or scope change"
+   on every later sync.
++- Associative recall matches the singular and plural of words such as
++  cookie/cookies, movie/movies, family/families and reply/replies. "apply" no
++  longer matches "app".
+ - Claim extraction keeps file names, domains and URLs such as `Node.js` or
+   `config.yaml` whole instead of splitting them at the period.
+ - HTML documents no longer store the source of `script`, `style` and
+```
+
+**File**: `src/core/recall/recall_text.test.ts` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++/*
++*      __                      __  ___
++*     / /   ____  ____  ____ _/  |/  /__  ____ ___  ____  _______  __
++*    / /   / __ \/ __ \/ __ `/ /|_/ / _ \/ __ `__ \/ __ \/ ___/ / / /
++*   / /___/ /_/ / / / / /_/ / /  / /  __/ / / / / / /_/ / /  / /_/ /
++*  /_____/\____/_/ /_/\__, /_/  /_/\___/_/ /_/ /_/\____/_/   \__, /
++                     /____/                                 /____/
++ *
++ *  cavira oss (c) 2026  -  nullure (c) 2026
++ *  ----------------------------------------------------------
++ *  file  : src/core/recall/recall_text.test.ts
++ *  usage : verifies that associative recall matches singular and plural forms of a word
 + */
-+export const decode_entities = (value: string, names: Readonly<Record<string, string>>): string =>
-+    value.replace(/&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);/g, (entity: string, name: string) => {
-+        if (name[0] !== '#') return Object.hasOwn(names, name) ? names[name] : entity;
-+        const code = name[1] === 'x' || name[1] === 'X' ? Number.parseInt(name.slice(2), 16) : Number.parseInt(name.slice(1), 10);
-+        if (code >= 0x80 && code <= 0x9f) return windows_1252[code - 0x80];
-+        return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : entity;
-+    });
-```
-
-**File**: `src/connectors/transports/extractors/file_analysis.ts` (modified, +6/-4)
-```diff
-@@ -16,6 +16,7 @@
- import { createHash } from 'node:crypto';
- import { extname } from 'node:path';
- import type { file_analysis, file_role, source_symbol } from '../types.js';
-+import { decode_entities, html_entities } from './entities.js';
- import { detect_language } from './language.js';
- 
- const unique = (values: string[]) => [...new Set(values.map((value) => value.trim()).filter(Boolean))];
-@@ -195,12 +196,13 @@ export function extract_text(path: string, data: Uint8Array, mime_type: string |
-             blocked.lastIndex = cursor;
-             if (end < 0) break;
-         }
--        text = (cleaned + text.slice(cursor))
-+        const plain = (cleaned + text.slice(cursor))
-             .replace(/<br\s*\/?>/gi, '\n')
-             .replace(/<\/p>|<\/div>|<\/h[1-6]>/gi, '\n')
--            .replace(/<[^<>]*>/g, ' ')
--            .replace(/&(nbsp|amp|lt|gt);/g, (entity) => ({ '&nbsp;': ' ', '&amp;': '&', '&lt;': '<', '&gt;': '>' })[entity] ?? entity)
--            .replace(/[ \t]+/g, ' ')
-+            .replace(/<[^<>]*>/g, ' ');
-+        // After the tags are gone, so an escaped &lt;p&gt; stays in the text.
-+        text = decode_entities(plain, html_entities)
-+            .replace(/[ \t\u00a0]+/g, ' ')
-             .replace(/\n{3,}/g, '\n\n')
-             .trim();
-     }
-```
-
-**File**: `src/connectors/transports/web.ts` (modified, +2/-9)
-```diff
-@@ -14,19 +14,12 @@
- 
- 
- import { connector_transport, type connector_transport_options } from './base.js';
-+import { decode_entities, xml_entities } from './extractors/entities.js';
- import { extract_text } from './extractors/file_analysis.js';
- import { without_sensitive_headers } from './outbound_guard.js';
- import type { source_capability, source_context, source_document, source_item, source_page, source_query } from './types.js';
- 
--const named_entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
--/** One XML character or entity reference, or the reference unchanged when it is unknown or out of range. */
--const decode_entity = (entity: string, name: string) => {
--    if (name[0] !== '#') return named_entities[name] ?? entity;
--    const code = name[1] === 'x' || name[1] === 'X' ? Number.parseInt(name.slice(2), 16) : Number.parseInt(name.slice(1), 10);
--    return Number.isInteger(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
--};
--// One left-to-right pass, so an escaped reference such as &amp;lt; decodes once, to &lt;.
--const decode = (value: string) => value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z]+);/g, decode_entity).trim();
-+const decode = (value: string) => decode_entities(value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'), xml_entities).trim();
- const tag = (xml: string, name: string) => decode(xml.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${name}>`, 'i'))?.[1] ?? '');
- 
- export type web_transport_options = connector_transport_options & { urls: string[]; id?: string; display_name?: string; headers?: Record<string, string> };
-```
-
-**File**: `src/connectors/transports/web_entities.test.ts` (modified, +30/-1)
-```diff
-@@ -1,6 +1,6 @@
- import test from 'node:test';
- import assert from 'node:assert/strict';
--import { rss_transport, sitemap_transport } from './web.js';
-+import { rss_transport, sitemap_transport, web_transport } from './web.js';
- 
- const resolve_hostname = async () => [{ address: '140.82.112.5', family: 4 }];
- 
-@@ -42,3 +42,32 @@ test('sitemap locations still decode &amp; in query strings', async () => {
-     const page = await sitemap.list({});
-     assert.equal(page.items[0].uri, 'https://docs.example.test/p?a=1&b=2');
- });
 +
-+const page_text = async (html: string) => {
-+    const url = 'https://docs.example.test/guide';
-+    const pages = new web_transport({
-+        urls: [url],
-+        requests_per_second: 1_000,
-+        fetch: async () => new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } }),
-+        outbound: { resolve_hostname },
-+    });
-+    return (await pages.fetch(url)).text;
-+};
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { createMemory } from '../create_memory.js';
++import type { AssociativeRecallResult } from './associative_recall.js';
++import { normalize_recall_token } from './recall_text.js';
 +
-+test('a web page decodes named and numeric references', async () => {
-+    assert.equal(
-+        await page_text('<p>Don&#39;t use &quot;latest&quot; &mdash; it isn&rsquo;t pinned&hellip; Caf&eacute; &#x2764; &#146;90s</p>'),
-+        'Don\'t use "latest" \u2014 it isn\u2019t pinned\u2026 Caf\u00e9 \u2764 \u201990s',
-+    );
++test('associative recall finds a plural by its singular and the reverse', async () => {
++    const memory = createMemory({ db_path: ':memory:' });
++    try {
++        const stored = {
++            cookie: 'We keep session cookies in Redis',
++            movies: 'The home screen suggests one movie per visit',
++            family: 'The seating plan groups families together',
++            replies: 'Support sends the first reply within a day',
++        };
++        for (const text of Object.values(stored)) await memory.ingest({ user_id: 'plural-check', text });
++        for (const [query, text] of Object.entries(stored)) {
++            const { items: [top] } = await memory.recall({ text: query, mode: 'associative' }) as AssociativeRecallResult;
++            assert.equal(top.node.content.raw, text, query);
++            assert.equal(top.breakdown.lexical, 1, query);
++        }
++    } finally {
++        await memory.close();
++    }
 +});
 +
-+test('a web page keeps escaped markup as text, and unknown or invalid references as they are', async () => {
-+    assert.equal(
-+        await page_text('<p>&lt;p&gt; is written &amp;lt;p&amp;gt; &unknown; &constructor; AT&T &#0; &#xD800; &#1114112;</p>'),
-+        '<p> is written &lt;p&gt; &unknown; &constructor; AT&T &#0; &#xD800; &#1114112;',
-+    );
++test('singular and plural forms share a recall stem', () => {
++    const pairs = [
++        ['cookie', 'cookies'], ['movie', 'movies'], ['calorie', 'calories'], ['family', 'families'], ['reply', 'replies'],
++        ['supply', 'supplies'], ['assembly', 'assemblies'], ['anomaly', 'anomalies'], ['query', 'queries'], ['policy', 'policies'],
++        ['tie', 'ties'], ['die', 'dies'], ['lie', 'lies'], ['fly', 'flies'], ['class', 'classes'], ['process', 'processes'], ['cache', 'caches'],
++    ];
++    for (const [singular, plural] of pairs) assert.equal(normalize_recall_token(plural), normalize_recall_token(singular), plural);
 +});
 +
-+test('no-break spaces collapse like other spaces, however they are written', async () => {
-+    assert.equal(await page_text('<p>a&nbsp;&#160; &#xA0;\u00a0b</p>'), 'a b');
++test('different words keep different recall stems', () => {
++    const pairs = [
++        ['app', 'applies'], ['app', 'apply'], ['movies', 'move'], ['cookies', 'cook'], ['marie', 'mary'], ['julie', 'july'], ['does', 'doe'],
++        ['series', 'serial'], ['species', 'special'], ['bus', 'business'], ['status', 'state'], ['analysis', 'analyst'],
++    ];
++    for (const [left, right] of pairs) assert.notEqual(normalize_recall_token(left), normalize_recall_token(right), `${left} / ${right}`);
++    assert.equal(normalize_recall_token('quickly'), 'quick');
++    assert.equal(normalize_recall_token('deeply'), 'deep');
 +});
+```
+
+**File**: `src/core/recall/recall_text.ts` (modified, +9/-2)
+```diff
+@@ -44,6 +44,10 @@ const strict_document_cache = new WeakMap<HydroNode, StrictRecallDocument>();
+ const subject_document_cache = new WeakMap<HydroNode, SubjectRecallDocument>();
+ const vector_cache = new WeakMap<readonly number[], RecallVector>();
+ 
++// "-ies" is the plural of both "-y" and "-ie". A rule cannot tell them apart without merging
++// names such as Marie and Mary, so the common "-ie" nouns are listed.
++const ie_nouns = new Set(['auntie', 'beanie', 'birdie', 'bookie', 'brownie', 'calorie', 'cookie', 'foodie', 'freebie', 'genie', 'goalie', 'hippie', 'hoodie', 'junkie', 'magpie', 'movie', 'necktie', 'newbie', 'pixie', 'prairie', 'rookie', 'selfie', 'smoothie', 'sortie', 'veggie', 'zombie']);
++const ply_verb = /(?:ap|com|im|multi|re|sup)ply$/;
+ const doubled_consonant = /([bdfgmnprt])\1$/;
+ 
+ function undouble(stem: string): string {
+@@ -52,10 +56,13 @@ function undouble(stem: string): string {
+ 
+ export function normalize_recall_token(value: string): string {
+     if (!/^[a-z]+$/.test(value) || value.length <= 3 || stopwords.has(value)) return value;
+-    if (value.endsWith('ies')) return `${value.slice(0, -3)}y`;
++    if (value.endsWith('ies')) {
++        const singular = value.slice(0, -1);
++        return normalize_recall_token(value.length === 4 || ie_nouns.has(singular) ? singular : `${value.slice(0, -3)}y`);
++    }
+     if (value.length > 5 && value.endsWith('ing')) return undouble(value.slice(0, -3));
+     if (value.length > 4 && value.endsWith('ed')) return undouble(value.slice(0, -2));
+-    if (value.length > 4 && value.endsWith('ly')) return value.slice(0, -2);
++    if (value.length > 4 && value.endsWith('ly') && !ply_verb.test(value)) return value.slice(0, -2);
+     if (value.endsWith('s') && !/(?:ss|us|is)$/.test(value)) return normalize_recall_token(value.slice(0, -1));
+     if (value.endsWith('e') && stemmer(`${value}d`) === stemmer(value)) return value.slice(0, -1);
+     return value;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #277** (2026-12-31): fix(recall): match singular and plural forms such as cookie and cookies (@AyushRajSinghParihar)
+- **PR #276** (2026-12-31): fix(cli): leave subagent transcripts out of Claude Code imports (@AyushRajSinghParihar)
+- **PR #275** (2026-12-29): fix(store): create the SQLite database directory on first open (@nullure)
 - **PR #273** (2026-12-26): fix: port seven contributor fixes onto the rewritten main (@nullure)
 - **PR #272** (2026-12-26): fix(ci): get main back to green (@nullure)
 - **PR #271** (2026-12-26): fix(cli): list project history from timeline without a target (@hunar2006)
-- **PR #270** (2026-12-26): fix(ci): restore the container build and the Node 22 test run (@gvdnikhil)
-- **PR #269** (2026-12-26): fix(core): ground a memory only to a fact that states its claims (@gvdnikhil)
-- **PR #268** (closed): fix(memory): keep file names, domains and URLs whole in claims (@abhiishek-sharma)
 
 ---
 
@@ -1613,13 +1419,13 @@ The same function reads `.html` files from the filesystem and GitHub connectors 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. connectors): sync later edits to GitHub issues, PRs and releases
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cbc04eb7`: connectors): sync later edits to GitHub issues, PRs and releases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c84bfdc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1627,13 +1433,9 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-### Fixes
-
-- GitHub sync stores later changes to an issue, pull request, release or
-  repository. An edited body was reported as unchanged, and a new comment or
-  a changed open issue count failed with "refusing identity or scope change"
-  on every later sync.
-
+- Associative recall matches the singular and plural of words such as
+  cookie/cookies, movie/movies, family/families and reply/replies. "apply" no
+  longer matches "app".
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1643,7 +1445,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cbc04eb7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c84bfdc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

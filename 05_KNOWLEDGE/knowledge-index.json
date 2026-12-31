@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T09:16:27.727Z",
+  "last_updated": "2026-12-31T09:35:30.236Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43278,
+  "total_items": 43292,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226095,13 +226095,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0T8H-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BXOP-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "erkamyaman-rust-anything-learnings",
+      "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e76b782036b82c9a387cf2578a459e59372fc52221ab6054329686529d68077",
+      "content_hash": "8a50601e6ff62ff4adf026bcf5a0220e7781cc9a958cc646c22ea0d7056847af",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T06:23:12.642Z"
+      "persisted_at": "2026-12-31T09:35:29.354Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -240433,8 +240433,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "1ee9b17f",
-      "content_hash": "f9884dd4771d395bc1ad50a98aedbd9788225dde6728e0efad6cceab49c4340c",
+      "source_version": "b4b64739",
+      "content_hash": "c80dd768ac0a61742bd403ace85a1cbd170307632fac7d7d14e302747a03ae7c",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241712,6 +241712,11 @@
           "number": 16736,
           "title": "Add ARC dataset for puzzle 54d82841",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16760,
+          "title": "Add ARC dataset for puzzle bda2d7a6",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241719,7 +241724,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T05:39:10.730Z",
+      "verified_at": "2026-12-31T09:31:37.783Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241773,10 +241778,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "59843775",
-      "content_hash": "bc0661ffc464e7ccb2afc3c10cb99c3ccd34530fadd472e16d4e826f00f780c3",
+      "source_version": "b4b64739",
+      "content_hash": "551a268e56c967c1d9dddc5c8c2905951864f345566dc5ed3e33791ad8cf7768",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T07:52:56.540Z"
+      "persisted_at": "2026-12-31T09:31:39.690Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242038,8 +242043,8 @@
       "slug": "czy0729-bangumi",
       "platform": "github",
       "source_url": "https://github.com/czy0729/Bangumi",
-      "source_version": "42bb49fe",
-      "content_hash": "9ac70eaaf0804d5893fd799d8420da18f42207e97c7676383e36fc5f512de6e7",
+      "source_version": "624b3eb7",
+      "content_hash": "edc7e0333d0faf13593a7c9d4f317b6d6b4b4ba57ccb73e87cebc71530a7ebf1",
       "dossier_path": "07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
       "promoted_rules": [
@@ -242097,6 +242102,16 @@
           "number": 16117,
           "title": "- [小圣杯/UI] 优化星之力日志抽屉、角色徽标与塔图展示，修复遮罩、配色及对齐问题",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16761,
+          "title": "Dual-Phase Worklet-to-JS Thread State Reconciliation",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16762,
+          "title": "Guarded Layout Geometry Sanitization Before Transform Application",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242104,7 +242119,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T04:49:50.942Z",
+      "verified_at": "2026-12-31T09:33:56.349Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242146,10 +242161,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-czy0729-bangumi-technical-construction-intelligence-czy0729-bangumi-core-invaria.md",
       "title": "Technical Construction Intelligence: czy0729/Bangumi Core Invariants",
       "repository": "czy0729/Bangumi",
-      "source_version": "91f0f9a7",
-      "content_hash": "c9283b2da58c31c869927348d960fca5b7e71a4e9e002a42d10ac0a91a2f811e",
+      "source_version": "624b3eb7",
+      "content_hash": "0602bb442bca5f0ad14dc99979778671a32b36cffd4de5fd30fe0ab02d36bfdb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T08:55:47.345Z"
+      "persisted_at": "2026-12-31T09:33:58.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi",
@@ -242158,10 +242173,10 @@
       "relative_path": "08_VERIFICATION/czy0729-bangumi-verification-protocol-empirical-defect-shield-for-czy0729-bangum.md",
       "title": "Verification Protocol: Empirical Defect Shield for czy0729/Bangumi",
       "repository": "czy0729/Bangumi",
-      "source_version": "42bb49fe",
-      "content_hash": "4b139aa8274c13155bf40428efde17d30a9118efd8097911bddb2c998b35c356",
+      "source_version": "624b3eb7",
+      "content_hash": "518acf6d9b93c27caf16ace5498d44bcecc90867686038eb5aafaaa8e940cb3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:49:52.645Z"
+      "persisted_at": "2026-12-31T09:33:58.768Z"
     },
     "learn-github-peerdb-io-peerdb": {
       "learning_id": "learn-github-peerdb-io-peerdb",
@@ -242487,9 +242502,9 @@
       "title": "Technical Construction Intelligence: czy0729-bangumi-learnings Core Invariants",
       "repository": "czy0729-bangumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "1123c61b181739bce4b660624c5a53df55952d9302c8e670c216dfa0474cfb86",
+      "content_hash": "e1be947b8d8d4bdac2fde1afd3e411cb446447fbeaffdff861f07f28a14ac250",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T08:55:54.704Z"
+      "persisted_at": "2026-12-31T09:35:27.408Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi-learnings",
@@ -242499,9 +242514,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for czy0729-bangumi-learnings",
       "repository": "czy0729-bangumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "49d15465653097fab4f8cf9c85ff83e070790aedb866ec5a1429cd41c00713c1",
+      "content_hash": "7eb84737875458683dd5347b3e25e5b5566b1e7c8e2359cbb9420fe1e087e67f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:49:58.786Z"
+      "persisted_at": "2026-12-31T09:35:28.196Z"
     },
     "learn-huggingface-intfloat-multilingual-e5-small": {
       "learning_id": "learn-huggingface-intfloat-multilingual-e5-small",
@@ -244119,10 +244134,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "59843775",
-      "content_hash": "3830e6aeab4253f242d97199a0123436f53a8e45edfc603c2dfbf7990e274337",
+      "source_version": "b4b64739",
+      "content_hash": "3177e7ce6c06efb957d9d124322e7c6c0fef411f425af714501c136e5de72ff9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T07:52:55.484Z"
+      "persisted_at": "2026-12-31T09:31:39.047Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -257573,14 +257588,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/erkamyaman/rust-anything",
-      "source_version": "26cadcd5",
+      "source_url": "https://github.com/CaviraOSS/LongMemory",
+      "source_version": "4763e8f0",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-30T06:22:51.745Z"
+      "verified_at": "2026-12-31T09:31:34.820Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -378797,10 +378812,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "59843775",
-      "content_hash": "f4de6fae6f71389022e3cef7e0dff34807ba8a121c0d9ee4d3e4e416308d49d2",
+      "source_version": "b4b64739",
+      "content_hash": "6f2c9637cb0f916b8c7b8e696614d595edcfb8e3c350de12e484feebd830a4f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T07:52:56.058Z"
+      "persisted_at": "2026-12-31T09:31:39.393Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -385799,8 +385814,8 @@
       "slug": "caviraoss-longmemory",
       "platform": "github",
       "source_url": "https://github.com/CaviraOSS/LongMemory",
-      "source_version": "8376f219",
-      "content_hash": "3da67ba53490ff790506fa208f6db6a88acd9f49f169147ac908483a5c170396",
+      "source_version": "4763e8f0",
+      "content_hash": "226cb0c28b97d96264b885f65c377119b22307b3c2b5eb06e11b5a258d861e5f",
       "dossier_path": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "promoted_rules": [
@@ -385845,7 +385860,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T21:37:34.179Z",
+      "verified_at": "2026-12-31T09:31:34.820Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -385887,10 +385902,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "8376f219",
-      "content_hash": "cdbedfd65008b1e427a069bf26c28e5bbbad191b266c3da106a949f2386221e1",
+      "source_version": "4763e8f0",
+      "content_hash": "782ce130a30a441f264a8e2f7017671afe28c94193f6fb0658fdc4ce69f07ac7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T21:37:35.868Z"
+      "persisted_at": "2026-12-31T09:31:36.047Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory",
@@ -385899,10 +385914,10 @@
       "relative_path": "08_VERIFICATION/caviraoss-longmemory-verification-protocol-empirical-defect-shield-for-caviraoss.md",
       "title": "Verification Protocol: Empirical Defect Shield for CaviraOSS/LongMemory",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "8376f219",
-      "content_hash": "5ab18f7e46edfe38decac1a175c29f6c6b39976742825b37e26159f4dd3a1a1d",
+      "source_version": "4763e8f0",
+      "content_hash": "b6f8ec0397aca1d0f5e37946fd83562df40df7c85f1943da255b60c1f233b555",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T21:37:36.364Z"
+      "persisted_at": "2026-12-31T09:31:36.406Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -385912,9 +385927,9 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4301615f0fe37a6522aafd6195f7aba9796165b59abcaddca9eb0f830bb1dd4",
+      "content_hash": "4b3525cfc47f38b4d611dcb68249fd1740351a81f16778b74fa1455eb150d108",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T07:52:34.600Z"
+      "persisted_at": "2026-12-31T09:35:29.812Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings",
@@ -385924,9 +385939,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for caviraoss-longmemory-learnings",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "18d10d563ef08f596e3a6126ddb73e8c7e4984f65d6a4602f8297a162e8a57d7",
+      "content_hash": "ab4376a04253ca1171ca3a0c99492a38f07461e00d9cc510b36d4df59c455105",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:52:35.017Z"
+      "persisted_at": "2026-12-31T09:35:30.236Z"
     },
     "rule-10770": {
       "learning_id": "rule-10770",
@@ -610928,6 +610943,180 @@
       "content_hash": "edb92ddc1fab30c47f9b4a7e3dd70e4135ac08833557f6507a24c11c6362332c",
       "domain_letter": "K",
       "persisted_at": "2026-12-31T09:16:23.205Z"
+    },
+    "rule-16760": {
+      "learning_id": "rule-16760",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16760,
+      "title": "Add ARC dataset for puzzle bda2d7a6",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "b4b64739",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T09:31:37.783Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-bda2d7a6": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-bda2d7a6",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6ZP6-add-arc-dataset-for-puzzle-bda2d7a6.md",
+      "title": "Add ARC dataset for puzzle bda2d7a6",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "b4b64739",
+      "content_hash": "9be6adb337743dd61be7ed5afbbf1dbb2567541ab1ed8fda72ea2583ddc96647",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:31:38.683Z"
+    },
+    "rule-16761": {
+      "learning_id": "rule-16761",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16761,
+      "title": "Dual-Phase Worklet-to-JS Thread State Reconciliation",
+      "source_url": "https://github.com/czy0729/Bangumi",
+      "source_version": "624b3eb7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T09:33:56.349Z"
+    },
+    "rule-16762": {
+      "learning_id": "rule-16762",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16762,
+      "title": "Guarded Layout Geometry Sanitization Before Transform Application",
+      "source_url": "https://github.com/czy0729/Bangumi",
+      "source_version": "624b3eb7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T09:33:56.349Z"
+    },
+    "candidate_directive-dual-phase-worklet-to-js-thread-state-reconciliation": {
+      "item_id": "candidate_directive-dual-phase-worklet-to-js-thread-state-reconciliation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BVFZ-dual-phase-worklet-to-js-thread-state-reconciliation.md",
+      "title": "Dual-Phase Worklet-to-JS Thread State Reconciliation",
+      "repository": "czy0729-bangumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "91be39c6a6a912531d43fc30732465767f668989ceb3f9bb15e0dba8ec15464a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T09:35:26.448Z"
+    },
+    "candidate_directive-guarded-layout-geometry-sanitization-before-transform-application": {
+      "item_id": "candidate_directive-guarded-layout-geometry-sanitization-before-transform-application",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BVFZ-guarded-layout-geometry-sanitization-before-transform-application.md",
+      "title": "Guarded Layout Geometry Sanitization Before Transform Application",
+      "repository": "czy0729-bangumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0307e5a75580c270cc3d4593cd93329eeacca86f29162bbcbe76d974b151feec",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-31T09:35:26.922Z"
+    },
+    "agent_contract-agent-contract-czy0729-bangumi-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-czy0729-bangumi-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/czy0729-bangumi-agent-contract-czy0729-bangumi-autonomous-specialist-persona.md",
+      "title": "Agent Contract: czy0729/Bangumi Autonomous Specialist Persona",
+      "repository": "czy0729/Bangumi",
+      "source_version": "624b3eb7",
+      "content_hash": "cfeed4ac392a868b8a5231b5a40dd7ebd76e90a9a1dd7530f46df236fe3f2a56",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:33:58.447Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-loyalai-underdog-woof-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-loyalai-underdog-woof-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-conwayresearch-underdog-woof-technical-construction-intelligence-loyalai-unde.md",
+      "title": "Technical Construction Intelligence: LoyalAI/Underdog-Woof Core Invariants",
+      "repository": "LoyalAI/Underdog-Woof",
+      "source_version": "hf-conwayresearch-underdog-woof",
+      "content_hash": "318cc6c886b9f0964c068d6bc8939552b629eb7b6b91d0369dd4e734e5277ec4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:33:59.669Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-loyalai-underdog-woof": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loyalai-underdog-woof",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-conwayresearch-underdog-woof-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for LoyalAI/Underdog-Woof",
+      "repository": "LoyalAI/Underdog-Woof",
+      "source_version": "hf-conwayresearch-underdog-woof",
+      "content_hash": "ad0d3eab5b5ec086a46779d229d258f631ef864d355c99e7f46918c12be3aa11",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T09:34:00.070Z"
+    },
+    "candidate_directive-zero-allocation-scratchpad-recycling-for-edge-tensor-inference": {
+      "item_id": "candidate_directive-zero-allocation-scratchpad-recycling-for-edge-tensor-inference",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ATRV-zero-allocation-scratchpad-recycling-for-edge-tensor-inference.md",
+      "title": "Zero-Allocation Scratchpad Recycling for Edge Tensor Inference",
+      "repository": "hf-conwayresearch-underdog-woof-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d5ccd6875d726c29d081efc01f8c3aaaa20b30d488d147ed1b4e879bdb5608ea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:34:37.629Z"
+    },
+    "candidate_directive-micro-tokenized-context-aware-text-normalization-pre-processing": {
+      "item_id": "candidate_directive-micro-tokenized-context-aware-text-normalization-pre-processing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ATRW-micro-tokenized-context-aware-text-normalization-pre-processing.md",
+      "title": "Micro-Tokenized Context-Aware Text Normalization Pre-Processing",
+      "repository": "hf-conwayresearch-underdog-woof-learnings",
+      "source_version": "HEAD",
+      "content_hash": "874c8b93536305e1a7f156236ec28328cf761dca4936e989405b5167d1af957a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:34:38.064Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-conwayresearch-underdog-woof-learnings-co": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-conwayresearch-underdog-woof-learnings-co",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-conwayresearch-underdog-woof-learnings-technical-construction-intelligence-hf.md",
+      "title": "Technical Construction Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
+      "repository": "hf-conwayresearch-underdog-woof-learnings",
+      "source_version": "HEAD",
+      "content_hash": "54a959e3033434c63fd1b79d08736cfbc07e217f7695050b6b6b2fdd1ded7fe0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:34:38.512Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-conwayresearch-underdog-woo": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-conwayresearch-underdog-woo",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-conwayresearch-underdog-woof-learnings-verification-protocol-empirical-defect.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-conwayresearch-underdog-woof-learnings",
+      "repository": "hf-conwayresearch-underdog-woof-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cc83450b46686492a5604021bfa0ea8f5f6b507f8d11a77f917fdd4c737816e5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T09:34:38.910Z"
+    },
+    "agent_contract-agent-contract-czy0729-bangumi-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-czy0729-bangumi-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/czy0729-bangumi-learnings-agent-contract-czy0729-bangumi-learnings-autonomous-sp.md",
+      "title": "Agent Contract: czy0729-bangumi-learnings Autonomous Specialist Persona",
+      "repository": "czy0729-bangumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9a900c7d2c3c84dfa142894a59f604bb1c25b3541d6cd2d8953ba1a900c893f2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T09:35:27.838Z"
     }
   },
   "ai-builder-brain": {

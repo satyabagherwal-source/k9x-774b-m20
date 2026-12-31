@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "59843775",
+    "sourceVersion": "b4b64739",
     "license": "Apache-2.0",
-    "contentHash": "6b0542831369a21f8c4cfc50daacecb6e0dd5cc463fc255c834b487eda009d15",
-    "lastHarvestedAt": "2026-12-31T07:52:54.354Z",
+    "contentHash": "c80dd768ac0a61742bd403ace85a1cbd170307632fac7d7d14e302747a03ae7c",
+    "lastHarvestedAt": "2026-12-31T09:31:38.281Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5303,10 +5303,10 @@
     "repository": "czy0729/Bangumi",
     "platform": "github",
     "sourceUrl": "https://github.com/czy0729/Bangumi",
-    "sourceVersion": "42bb49fe",
+    "sourceVersion": "624b3eb7",
     "license": "MIT",
-    "contentHash": "9ac70eaaf0804d5893fd799d8420da18f42207e97c7676383e36fc5f512de6e7",
-    "lastHarvestedAt": "2026-12-27T04:49:51.359Z",
+    "contentHash": "edc7e0333d0faf13593a7c9d4f317b6d6b4b4ba57ccb73e87cebc71530a7ebf1",
+    "lastHarvestedAt": "2026-12-31T09:33:56.817Z",
     "learningId": "learn-github-czy0729-bangumi"
   },
   "aquasecurity-tfsec": {
@@ -12345,18 +12345,18 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Woof",
     "sourceVersion": "hf-conwayresearch-underdog-woof",
     "license": "Open-Source",
-    "contentHash": "2dc4d8b04e56b9679f8f838142723392ddbeca68412d92ddef1f7c17af368bae",
-    "lastHarvestedAt": "2026-12-23T03:23:47.038Z",
+    "contentHash": "f26af37600d389131264308383bad263b457ca3f2c86ce33c605e3b0f11852c2",
+    "lastHarvestedAt": "2026-12-31T09:33:58.911Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-woof"
   },
   "caviraoss-longmemory": {
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "8376f219",
+    "sourceVersion": "4763e8f0",
     "license": "Apache-2.0",
-    "contentHash": "3da67ba53490ff790506fa208f6db6a88acd9f49f169147ac908483a5c170396",
-    "lastHarvestedAt": "2026-12-29T21:37:34.753Z",
+    "contentHash": "226cb0c28b97d96264b885f65c377119b22307b3c2b5eb06e11b5a258d861e5f",
+    "lastHarvestedAt": "2026-12-31T09:31:35.246Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {

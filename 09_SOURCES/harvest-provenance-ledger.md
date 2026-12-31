@@ -23101,3 +23101,9 @@ Every entry in this ledger must capture:
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `45d255d8` | Multi-dimensional audit evidence | 2026-12-31T09:12:19.200Z |
 | `learn-github-fish2018-pansou` | `https://github.com/fish2018/pansou` | `ae0b295f` | Multi-dimensional audit evidence | 2026-12-31T09:15:34.069Z |
 | `learn-dom-h-b62b8053` | `project://fish2018-pansou` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fish2018-pansou-learnings.md` | 2026-12-31T09:16:18.273Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `4763e8f0` | Multi-dimensional audit evidence | 2026-12-31T09:31:35.246Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b4b64739` | Multi-dimensional audit evidence | 2026-12-31T09:31:38.281Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `624b3eb7` | Multi-dimensional audit evidence | 2026-12-31T09:33:56.817Z |
+| `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-31T09:33:58.911Z |
+| `learn-dom-h-5c7ea14a` | `project://hf-conwayresearch-underdog-woof` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | 2026-12-31T09:34:36.899Z |
+| `learn-dom-f-3c3e62fd` | `project://czy0729-bangumi` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md` | 2026-12-31T09:35:25.746Z |

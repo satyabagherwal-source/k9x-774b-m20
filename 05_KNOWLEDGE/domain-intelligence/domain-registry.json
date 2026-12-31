@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T09:16:27.238Z",
-  "total_records": 5091,
+  "last_updated": "2026-12-31T09:35:29.812Z",
+  "total_records": 5095,
   "domains": {
     "A": {
       "total": 66,
@@ -1780,7 +1780,7 @@
       ]
     },
     "F": {
-      "total": 255,
+      "total": 256,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2036,7 +2036,8 @@
         "DOM-F-5F4A0BB3",
         "domain_intelligence-design-intelligence-aloxaf-silicon-core-invariants",
         "domain_intelligence-design-intelligence-aloxaf-silicon-learnings-core-invariants",
-        "DOM-F-63728AE0"
+        "DOM-F-63728AE0",
+        "DOM-F-3C3E62FD"
       ]
     },
     "G": {
@@ -2787,7 +2788,7 @@
       ]
     },
     "H": {
-      "total": 1395,
+      "total": 1398,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4183,7 +4184,10 @@
         "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-learnings-core-invari",
         "domain_intelligence-technical-construction-intelligence-fish2018-pansou-core-invariants",
         "DOM-H-B62B8053",
-        "domain_intelligence-technical-construction-intelligence-fish2018-pansou-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-fish2018-pansou-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-loyalai-underdog-woof-core-invariants",
+        "DOM-H-5C7EA14A",
+        "domain_intelligence-technical-construction-intelligence-hf-conwayresearch-underdog-woof-learnings-co"
       ]
     },
     "I": {
@@ -18326,8 +18330,8 @@
       "title": "Technical Construction Intelligence: czy0729/Bangumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-czy0729-bangumi-technical-construction-intelligence-czy0729-bangumi-core-invaria.md",
       "repository": "czy0729/Bangumi",
-      "content_hash": "c9283b2da58c31c869927348d960fca5b7e71a4e9e002a42d10ac0a91a2f811e",
-      "created_at": "2026-12-24T08:55:47.345Z"
+      "content_hash": "0602bb442bca5f0ad14dc99979778671a32b36cffd4de5fd30fe0ab02d36bfdb",
+      "created_at": "2026-12-31T09:33:58.097Z"
     },
     "domain_intelligence-content-information-intelligence-peerdb-io-peerdb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-peerdb-io-peerdb-core-invariants",
@@ -18404,8 +18408,8 @@
       "title": "Technical Construction Intelligence: czy0729-bangumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-czy0729-bangumi-learnings-technical-construction-intelligence-czy0729-bangumi-le.md",
       "repository": "czy0729-bangumi-learnings",
-      "content_hash": "1123c61b181739bce4b660624c5a53df55952d9302c8e670c216dfa0474cfb86",
-      "created_at": "2026-12-24T08:55:54.704Z"
+      "content_hash": "e1be947b8d8d4bdac2fde1afd3e411cb446447fbeaffdff861f07f28a14ac250",
+      "created_at": "2026-12-31T09:35:27.408Z"
     },
     "domain_intelligence-research-knowledge-intelligence-intfloat-multilingual-e5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-intfloat-multilingual-e5-small-core-invariants",
@@ -18854,8 +18858,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "3830e6aeab4253f242d97199a0123436f53a8e45edfc603c2dfbf7990e274337",
-      "created_at": "2026-12-31T07:52:55.484Z"
+      "content_hash": "3177e7ce6c06efb957d9d124322e7c6c0fef411f425af714501c136e5de72ff9",
+      "created_at": "2026-12-31T09:31:39.047Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -49125,8 +49129,8 @@
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "repository": "CaviraOSS/LongMemory",
-      "content_hash": "cdbedfd65008b1e427a069bf26c28e5bbbad191b266c3da106a949f2386221e1",
-      "created_at": "2026-12-29T21:37:35.868Z"
+      "content_hash": "782ce130a30a441f264a8e2f7017671afe28c94193f6fb0658fdc4ce69f07ac7",
+      "created_at": "2026-12-31T09:31:36.047Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -49134,8 +49138,8 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-learnings-technical-construction-intelligence-caviraoss-lon.md",
       "repository": "caviraoss-longmemory-learnings",
-      "content_hash": "f4301615f0fe37a6522aafd6195f7aba9796165b59abcaddca9eb0f830bb1dd4",
-      "created_at": "2026-12-28T07:52:34.600Z"
+      "content_hash": "4b3525cfc47f38b4d611dcb68249fd1740351a81f16778b74fa1455eb150d108",
+      "created_at": "2026-12-31T09:35:29.812Z"
     },
     "DOM-H-82FF7827": {
       "record_id": "DOM-H-82FF7827",
@@ -93001,6 +93005,92 @@
       "repository": "fish2018-pansou-learnings",
       "content_hash": "acb42ed092facff5c32bcc15d11ae44b183f8a5ca6a142a58676679870072902",
       "created_at": "2026-12-31T09:16:22.717Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-loyalai-underdog-woof-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-loyalai-underdog-woof-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: LoyalAI/Underdog-Woof Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-conwayresearch-underdog-woof-technical-construction-intelligence-loyalai-unde.md",
+      "repository": "LoyalAI/Underdog-Woof",
+      "content_hash": "318cc6c886b9f0964c068d6bc8939552b629eb7b6b91d0369dd4e734e5277ec4",
+      "created_at": "2026-12-31T09:33:59.669Z"
+    },
+    "DOM-H-5C7EA14A": {
+      "record_id": "DOM-H-5C7EA14A",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "NumPy Memory Bloat During Single-Thread Matrix Transposition (BUG-WOOF-01)",
+      "content": "Weight matrices for quantized edge inference engines must be stored and unpacked directly in the exact physical memory layout (`C_CONTIGUOUS` vs. `F_CONTIGUOUS`) expected by the target GEMM kernel.",
+      "content_hash": "db1b380fd08cb18d10245982fa42c33247f59ac905b8e6691a6a01c5154f4eb0",
+      "summary": "Calling `.T` on non-contiguous weight matrices inside looped `np.dot` operations forced NumPy to allocate intermediate non-contiguous views  -> Weight matrices for quantized edge inference engines must be stored and unpacked directly in the exact physical memory layout (`C_CONTIGUOUS",
+      "provenance": {
+        "source_uri": "project://hf-conwayresearch-underdog-woof/hf-conwayresearch-underdog-woof-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T09:34:03.456Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-conwayresearch-underdog-woof)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Noted in model card contrast table: One-voice PyTorch runtime hit 852 MB; two-voice pure NumPy runtime required re-architecting weight transpositions to achieve 402 MB peak memory."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T09:34:36.813Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-conwayresearch-underdog-woof-learnings-co": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-conwayresearch-underdog-woof-learnings-co",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-conwayresearch-underdog-woof-learnings-technical-construction-intelligence-hf.md",
+      "repository": "hf-conwayresearch-underdog-woof-learnings",
+      "content_hash": "54a959e3033434c63fd1b79d08736cfbc07e217f7695050b6b6b2fdd1ded7fe0",
+      "created_at": "2026-12-31T09:34:38.512Z"
+    },
+    "DOM-F-3C3E62FD": {
+      "record_id": "DOM-F-3C3E62FD",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Infinite Layout Invalidation from Sub-Pixel Float Oscillations (BUG-LAYOUT-02)",
+      "content": "Native layout listeners connected to reactive state stores must implement an absolute deadband threshold (`abs(new - old) >= 1.0`) to absorb font renderer floating-point noise.",
+      "content_hash": "1de27d8b10894e3be63c3fe15786760d6cc34e4e2ff55822b6ee3898154888a2",
+      "summary": "Lack of deadband filtering on incoming native layout metrics. -> Native layout listeners connected to reactive state stores must implement an absolute deadband threshold (`abs(new - old) >= 1.0`) to absorb",
+      "provenance": {
+        "source_uri": "project://czy0729-bangumi/czy0729-bangumi-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T09:34:39.256Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (czy0729-bangumi)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`src/components/accordion/hooks.ts` patch adding `shouldUpdateHeight`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T09:35:25.666Z"
     }
   }
 }

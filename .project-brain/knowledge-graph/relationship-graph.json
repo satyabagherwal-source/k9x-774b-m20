@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-31T09:16:18.264Z",
+  "updated_at": "2026-12-31T09:35:25.740Z",
   "statistics": {
-    "total_nodes": 1323,
+    "total_nodes": 1325,
     "total_edges": 457,
     "domain_distribution": {
       "D": 614,
       "M": 1,
-      "H": 359,
+      "H": 360,
       "J": 45,
       "K": 123,
       "L": 40,
       "G": 1,
-      "F": 85,
+      "F": 86,
       "B": 20,
       "E": 3,
       "I": 29,
@@ -29482,6 +29482,50 @@
       ],
       "created_at": "2026-12-31T09:16:18.264Z",
       "updated_at": "2026-12-31T09:16:18.264Z"
+    },
+    "DOM-H-5C7EA14A": {
+      "id": "DOM-H-5C7EA14A",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "NumPy Memory Bloat During Single-Thread Matrix Transposition (BUG-WOOF-01)",
+      "summary": "Calling `.T` on non-contiguous weight matrices inside looped `np.dot` operations forced NumPy to allocate intermediate non-contiguous views  -> Weight matrices for quantized edge inference engines must be stored and unpacked directly in the exact physical memory layout (`C_CONTIGUOUS",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-conwayresearch-underdog-woof/hf-conwayresearch-underdog-woof-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T09:34:03.456Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-conwayresearch-underdog-woof)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-31T09:34:36.891Z",
+      "updated_at": "2026-12-31T09:34:36.891Z"
+    },
+    "DOM-F-3C3E62FD": {
+      "id": "DOM-F-3C3E62FD",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Infinite Layout Invalidation from Sub-Pixel Float Oscillations (BUG-LAYOUT-02)",
+      "summary": "Lack of deadband filtering on incoming native layout metrics. -> Native layout listeners connected to reactive state stores must implement an absolute deadband threshold (`abs(new - old) >= 1.0`) to absorb",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://czy0729-bangumi/czy0729-bangumi-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T09:34:39.256Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (czy0729-bangumi)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-31T09:35:25.740Z",
+      "updated_at": "2026-12-31T09:35:25.740Z"
     }
   },
   "edges": [
