@@ -23096,3 +23096,6 @@
 | `CYCLE-20261231-ILWF` | `2026-12-31T12:00:38.751Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16784` | Yes (`a1574587...`) |
 | `CYCLE-20261231-IQEL` | `2026-12-31T12:00:44.589Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`069c4732...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T12:01:29.183Z` | `xiaochangxu-avbox` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-778C628A` [Domain D] | Yes (`772ae459...`) |
+| `CYCLE-20261231-BUZC` | `2026-12-31T12:23:23.544Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16785` | Yes (`08ee0ce4...`) |
+| `CYCLE-20261231-FYZG` | `2026-12-31T12:26:35.356Z` | `meituan-longcat/LongCat-2.5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16786, Rule 16787, Rule 16788` | Yes (`c204b3fb...`) |
+| `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T12:27:13.792Z` | `hf-meituan-longcat-longcat-2.5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8072F0AB` [Domain H] | Yes (`8c59cf78...`) |

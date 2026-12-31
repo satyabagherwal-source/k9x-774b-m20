@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-31T12:01:29.176Z",
+  "updated_at": "2026-12-31T12:27:13.786Z",
   "statistics": {
-    "total_nodes": 1328,
-    "total_edges": 457,
+    "total_nodes": 1329,
+    "total_edges": 458,
     "domain_distribution": {
       "D": 616,
       "M": 1,
-      "H": 361,
+      "H": 362,
       "J": 45,
       "K": 123,
       "L": 40,
@@ -23,7 +23,7 @@
     },
     "relation_distribution": {
       "CONSTRAINED_BY_ARCHITECTURE": 440,
-      "VERIFIED_BY_TEST": 10,
+      "VERIFIED_BY_TEST": 11,
       "STYLED_BY_DESIGN": 7
     }
   },
@@ -29592,6 +29592,29 @@
       ],
       "created_at": "2026-12-31T12:01:29.176Z",
       "updated_at": "2026-12-31T12:01:29.176Z"
+    },
+    "DOM-H-8072F0AB": {
+      "id": "DOM-H-8072F0AB",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "MoE Switch Token Invariant Memory Thrashing (BUG-LONGCAT-02)",
+      "summary": "Dynamically choosing the execution path without a static buffer pool triggered dynamic allocation calls (`cudaMalloc` / `cudaFree` churn) in -> Hybrid execution kernels (\"mix\" implementations) must use pre-allocated static execution scratchpads to avoid GPU memory allocator thrashing",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-meituan-longcat-longcat-2.5/hf-meituan-longcat-longcat-2.5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T12:26:40.208Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meituan-longcat-longcat-2.5)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "K"
+      ],
+      "created_at": "2026-12-31T12:27:13.785Z",
+      "updated_at": "2026-12-31T12:27:13.785Z"
     }
   },
   "edges": [
@@ -34164,6 +34187,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-CE69D061 [H] with Domain G",
       "created_at": "2026-12-31T07:00:01.961Z"
+    },
+    {
+      "id": "EDGE-B94CA1C2D78E",
+      "sourceId": "DOM-H-8072F0AB",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "VERIFIED_BY_TEST",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-8072F0AB [H] with Domain K",
+      "created_at": "2026-12-31T12:27:13.785Z"
     }
   ]
 }

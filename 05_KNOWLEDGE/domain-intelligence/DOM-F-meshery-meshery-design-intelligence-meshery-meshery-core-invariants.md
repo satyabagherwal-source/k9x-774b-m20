@@ -4,24 +4,24 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "c28577fa",
+  "source_version": "f1582b42",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T02:42:36.736Z",
+  "timestamp": "2026-12-31T12:23:24.004Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `c28577fa`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T02:42:36.736Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `f1582b42`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T12:23:24.004Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery/meshery:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T02:42:34.646Z  
+> **Harvest Timestamp**: 2026-12-31T12:23:21.390Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12782 stars
+- **Stars / Engagement**: 12819 stars
 
 ---
 
@@ -818,11 +818,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #27588** (2026-12-29): **test(mesheryctl): add system context e2e error tests and re-enable skipped tests**
-  *Symptoms*: ## Intent  Add e2e error-path tests for mesheryctl system context and re-enable the two skipped tests (create --set and switch) using a temporary config. Address review feedback: assert the invalid component error message and note that available contexts are sorted. Test-only: change only the two .bats files under mesheryctl/tests/e2e/999-system. Do not add package.json, package-lock.json, docs or other files. Fixes `#27582`  ## What Changed - Added end-to-end error-path tests for `mesheryctl system context` covering invalid parameters, blank names, platforms, components, and deletion guardrails. - Re-enabled previously skipped tests for `create --set` and `switch` using a temporary configuration file.  ✅ Low: The change consists entirely of BATS end-to-end tests for mesheryctl system context, using isolated temporary configuration files and fulfilling all stated requirements cleanly.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"ac0227b6d1248b26e365d927cfa05462cd80f4de","steps":[{"step":"intent","status":"completed"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live_validation":{"verdict":"go","live":4,"total":4}} -->  <!-- This is an aut
+- **Issue #27845** (2026-12-31): **fix(models): write the Workspace reference in Prometheus Service edges**
+  *Symptoms*: ## Intent  Fix the Prometheus Service relationships reported in meshery/meshery#27843.  Problem: AlertManagerDefinition -> Workspace (pfrjo), LoggingConfiguration -> Workspace (dvvpv) and RuleGroupsNamespace -> Workspace (dpsas) read spec.workspaceARN and wrote to the Workspace's status.ackResourceMetadata.arn. Neither field exists in the component schemas, so the edges had no effect on the design.  Fix: read the Workspace's displayName and write it to spec.workspaceRef.from.name. This field exists as a string in all three components, in all 11 shipped versions, v1.5.2 to v1.11.0. It is a single reference, not a list, so the limitation in meshery/meshery#27384 does not apply.  Tests: a new engine test evaluates each relationship in every version. It fails on the old files (33 of 33 cases) and passes on the new ones. The model is also added to the schema conformance test. This was not tried in a running Meshery instance.  Known limitation: the matching rows in the Integrations spreadsheet need the same change, or the model sync may revert these files. That needs someone with edit access to the sheet.  This is the same approach as meshery/meshery#27382.  ## What Changed  - Fixed three `aws-prometheusservice-controller` relationships in all 11 shipped versions (v1.5.2 to v1.11.0): AlertManagerDefinition → Workspace (`pfrjo`), LoggingConfiguration → Workspace (`dvvpv`) and RuleGroupsNamespace → Workspace (`dpsas`). They used to read `spec.workspaceARN` and write to the Workspace'
 
-- **Issue #27587** (2026-12-29): **fix(ui): make the Invite User team search return matching teams**
-  *Symptoms*: ## Intent  The team search in the Invite User dialog (Getting Started) never finds a team. The UI's getTeams query asks Meshery Server for /api/identity/orgs/{orgId}/teams, a route the server does not have, so the request falls through to the UI file handler, comes back 404, and every keystroke shows an error notification and an empty list. Request /api/extensions/api/identity/orgs/{orgId}/teams instead, the provider proxy path the other team calls in ui/rtk-query/user.ts already use and this query used before it moved to the generated schemas hook. With the request working, a second fault shows: useLazyGetTeamsQuery returns a new trigger on every render, and Sistent's team search field reruns an empty search whenever that trigger changes, so each search's matches are replaced by the unfiltered list a moment later. Keep the trigger stable with useCallback. Unit tests pin the request path and the trigger's identity across renders.  ## What Changed  - `getTeams` in `ui/rtk-query/user.ts` now requests `/api/extensions/api/identity/orgs/{orgId}/teams`, the provider proxy path the other team calls use, instead of `/api/identity/orgs/{orgId}/teams`, which Meshery Server does not serve. - `useLazyGetTeamsQuery` wraps its trigger in `useCallback`, so its identity stays the same across renders. Sistent's team search field runs an empty search whenever the trigger changes, which replaced each search's matches with the unfiltered list. - Unit tests in `ui/rtk-query/__tests__/user.test.t
+- **Issue #27843** (2026-12-31): **[Models] Prometheus Service relationships to Workspace read a field that doesn't exist**
+  *Symptoms*: **### Current Behavior  In `aws-prometheusservice-controller`, connecting any of these components to a Workspace has no effect on the design:  | File | From | To | | --- | --- | --- | | `edge-binding-reference-pfrjo.json` | AlertManagerDefinition | Workspace | | `edge-binding-reference-dvvpv.json` | LoggingConfiguration | Workspace | | `edge-non-binding-reference-dpsas.json` | RuleGroupsNamespace | Workspace |  All three read `spec.workspaceARN` and write to the Workspace's `status.ackResourceMetadata.arn`. Neither field exists in the component schemas. The files are the same in all 11 shipped versions (v1.5.2 to v1.11.0).  I ran each relationship through the Go policy engine in every version, and neither component changed. I have not tried this in a running Meshery instance.  ### Expected Behavior  Connecting one of these components to a Workspace should fill in its reference to that Workspace.  ### Proposed Fix  Read the Workspace's `displayName` and write it to `spec.workspaceRef.from.name`. This field exists as a string in all three components, in all 11 versions. With these paths, the engine wrote the correct name in all 33 cases.  `workspaceRef` is a single reference, not a list, so the limitation in #27384 does not apply here.  I would also add an engine test and include this model in the relationship schema conformance test. This is the same approach as #27382.  ### Related  - #20624 adds a separate AlertManagerDefinition to Workspace relationship that writes `spec.wo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -839,816 +839,668 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b56062c` (2026-12-29)
-**Commit Message**: [mesheryctl] Add offline design analyze command for RBAC security checks
+### Incident Patch 1: `747e2f17` (2026-12-31)
+**Commit Message**: fix(policies): generate removal reasons only when asked for
 
-Signed-off-by: kishanpatelp1 <[REDACTED_EMAIL]>
+Reasons were built on every evaluation, and an approved relationship
+without selectors caused a nil pointer panic. They are now built after
+the evaluation, only when the caller asks for them.
 
-**File**: `docs/content/en/reference/mesheryctl/design/analyze.md` (added, +89/-0)
-```diff
-@@ -0,0 +1,89 @@
-+---
-+title: mesheryctl-design-analyze
-+display_title: false
-+command: design
-+subcommand: analyze
-+categories: [mesheryctl-design]
-+aliases:
-+- /reference/references/mesheryctl/design/analyze/
-+---
-+
-+# mesheryctl design analyze
-+
-+Run offline security checks on a design
-+
-+## Synopsis
-+
-+Run offline pre-deploy security analysis on a local Meshery design file without connecting to Meshery Server or a Kubernetes cluster.
-+
-+Currently runs rule SEC-RBAC-001 (wildcard RBAC permissions on Roles and ClusterRoles).
-+
-+Exits 0 when no findings are reported and non-zero when one or more findings are detected or the command fails.
-+
-+
-+<pre class='codeblock-pre'>
-+<div class='codeblock'>
-+<div class='clipboardjs'>
-+mesheryctl design analyze [flags]
-+
-+</div>
-+</div>
-+</pre> 
-+
-+## Examples
-+
-+Analyze a design file (table output)
-+<pre class='codeblock-pre'>
-+<div class='codeblock'>
-+<div class='clipboardjs'>
-+mesheryctl design analyze -f ./my-design.yaml
-+
-+</div>
-+</div>
-+</pre> 
-+
-+Analyze a design file and emit JSON output
-+<pre class='codeblock-pre'>
-+<div class='codeblock'>
-+<div class='clipboardjs'>
-+mesheryctl design analyze -f ./my-design.yaml --output-format json
-+
-+</div>
-+</div>
-+</pre> 
-+
-+Analyze a design file and emit YAML output
-+<pre class='codeblock-pre'>
-+<div class='codeblock'>
-+<div class='clipboardjs'>
-+mesheryctl design analyze -f ./my-design.yaml -o yaml
-+
-+</div>
-+</div>
-+</pre> 
-+
-+## Options
-+
-+<pre class='codeblock-pre'>
-+<div class='codeblock'>
-+  -f, --file string            Path to a local Meshery design file (YAML or JSON)
-+  -h, --help                   help for analyze
-+  -o, --output-format string   Output format [table|json|yaml] (default "table")
-+
-+</div>
-+</pre>
-+
-+## Options inherited from parent commands
-+
-+<pre class='codeblock-pre'>
-+<div class='codeblock'>
-+      --config string   path to config file (default "~/.meshery/config.yaml")
-+  -t, --token string    Path to token file default from current context
-+  -v, --verbose         verbose output
-+
-+</div>
-+</pre>
-+
-+## See Also
-+
-+Go back to [command reference index]({{< ref "reference/mesheryctl/_index.md" >}}), if you want to add content manually to the CLI documentation, please refer to the [instruction]({{< ref "project/contributing/cli/cli.md#documenting" >}}) for guidance.
-```
-
-**File**: `docs/data/errorindex/mesheryctl_errors_index.json` (modified, +93/-0)
-```diff
-@@ -4764,6 +4764,99 @@
-         "Fix the reported component configuration, or rerun with --skip-validation to deploy without server-side validation",
-         "Check `mesheryctl system logs` if the design configuration is valid, since the server may have failed while deploying it"
-       ]
-+    },
-+    {
-+      "code": "mesheryctl-1303",
-+      "moniker": "ErrLoginEndpointCode",
-+      "component": {
-+        "name": "mesheryctl",
-+        "type": "client"
-+      },
-+      "numericCode": "1303",
-+      "severity": "alert",
-+      "shortDescription": "Unable to reach Meshery Server",
-+      "probableCause": [
-+        "Meshery Server is not running, the endpoint in the selected context is incorrect, or the TLS connection to it failed"
-+      ],
-+      "suggestedRemediation": [
-+        "If the server is stopped, run `mesheryctl system start`. Verify the endpoint in the selected context and run `mesheryctl system check`"
-+      ]
-+    },
-+    {
-+      "code": "mesheryctl-1304",
-+      "moniker": "ErrGenerateModelDocsCode",
-+      "component": {
-+        "name": "mesheryctl",
-+        "type": "client"
-+      },
-+      "numericCode": "1304",
-+      "severity": "alert",
-+      "shortDescription": "Failed to generate the model docs",
-+      "probableCause": [
-+        "The output path may not exist or may not be writable",
-+        "The path may not be resolvable from the current working directory"
-+      ],
-+      "suggestedRemediation": [
-+        "Check the permissions of the output path",
-+        "Run the command from the directory the output paths are relative to"
-+      ]
-+    },
-+    {
-+      "code": "mesheryctl-1305",
-+      "moniker": "ErrWorkspaceDesignCode",
-+      "component": {
-+        "name": "mesheryctl",
-+        "type": "client"
-+      },
-+      "numericCode": "1305",
-+      "severity": "alert",
-+      "shortDescription": "Failed to list or change the designs of a workspace",
-+      "longDescription": "Meshery Server refused to list, add or remove a design of a workspace",
-+      "probableCause": [
-+        "The workspace or design does not exist or is not visible to you",
-+        "Meshery Server refused the request; its message is shown above"
-+      ],
-+      "suggestedRemediation": [
-+        "Check the IDs with `mesheryctl workspace list --orgId [orgId]` and `mesheryctl design list`",
-+        "Act on the server's message and try again"
-+      ]
-+    },
-+    {
-+      "code": "mesheryctl-1306",
-+      "moniker": "ErrWorkspaceTeamCode",
-+      "component": {
-+        "name": "mesheryctl",
-+        "type": "client"
-+      },
-+      "numericCode": "1306",
-+      "severity": "alert",
-+      "shortDescription": "Failed to list or change the teams of a workspace",
-+      "longDescription": "Meshery Server refused to list, add or remove a team of a workspace",
-+      "probableCause": [
-+        "The workspace or team does not exist or is not visible to you",
-+        "Meshery Server refused the request; its message is shown above"
-+      ],
-+      "suggestedRemediation": [
-+        "Check the workspace ID with `mesheryctl workspace list --orgId [orgId]` and the team ID with your Remote Provider, which manages teams",
-+        "Act on the server's message and try again"
-+      ]
-+    },
-+    {
-+      "code": "mesheryctl-1307",
-+      "moniker": "ErrDesignAnalysisFindingsCode",
-+      "component": {
-+        "name": "mesheryctl",
-+        "type": "client"
-+      },
-+      "numericCode": "1307",
-+      "severity": "alert",
-+      "shortDescription": "Design security analysis reported findings",
-+      "probableCause": [
-+        "One or more components or evaluated relationships in the design matched a pre-deploy security rule"
-+      ],
-+      "suggestedRemediation": [
-+        "Review the reported findings and remediations, update the design, and re-run `mesheryctl design analyze -f <design>`"
-+      ]
-     }
-   ],
-   "schemaVersion": 2
-```
-
-**File**: `docs/data/errorref/mesheryctl_errors_export.json` (modified, +52/-7)
-```diff
-@@ -1359,17 +1359,17 @@
-         "severity": "Alert",
-         "long_description": "",
-         "short_description": "Failed to parse design file",
--        "probable_cause": "The design file format is invalid or corrupted\nThe YAML/JSON syntax may be incorrect",
--        "suggested_remediation": "Ensure the design file is a valid Meshery design format\nCheck for YAML/JSON syntax errors\nValidate the design file structure"
-+        "probable_cause": "The design file format is invalid or corrupted\n The YAML/JSON syntax may be incorrect",
-+        "suggested_remediation": "Ensure the design file is a valid Meshery design format\n Check for YAML/JSON syntax errors\n Validate the design file structure"
-       },
-       "1164": {
-         "name": "ErrDeleteDesignCode",
-         "code": "1164",
-         "severity": "Alert",
-         "long_description": "",
-         "short_description": "Unable to delete design",
--        "probable_cause": "Design may not exist\nNetwork connection issue\nMeshery server unreachable",
--        "suggested_remediation": "Verify the design exists using 'mesheryctl design list'\nCheck your network connection and Meshery server status"
-+        "probable_cause": "Design may not exist\n Network connection issue\n Meshery server unreachable",
-+        "suggested_remediation": "Verify the design exists using 'mesheryctl design list'\n Check your network connection and Meshery server status"
-       },
-       "1165": {
-         "name": "ErrGetKubernetesContextsCode",
-@@ -1612,7 +1612,7 @@
-         "long_description": "",
-         "short_description": "Invalid API response",
-         "probable_cause": "The API response is missing expected fields or has an unexpected format",
--        "suggested_remediation": "Ensure the Meshery server is running a compatible version\nCheck for any issues with the Meshery server that may cause it to return malformed responses"
-+        "suggested_remediation": "Ensure the Meshery server is running a compatible version\n Check for any issues with the Meshery server that may cause it to return malformed responses"
-       },
-       "1200": {
-         "name": "ErrDeleteModelCode",
-@@ -2034,8 +2034,8 @@
-         "severity": "Alert",
-         "long_description": "",
-         "short_description": "Failed to evaluate design",
--        "probable_cause": "The Meshery server returned an error while evaluating the design\nThe design file may be invalid or the server may be experiencing issues",
--        "suggested_remediation": "Ensure the design file is valid\nCheck that the Meshery server is running and accessible\nVerify that the server has the required policies loaded"
-+        "probable_cause": "The Meshery server returned an error while evaluating the design\n The design file may be invalid or the server may be experiencing issues",
-+        "suggested_remediation": "Ensure the design file is valid\n Check that the Meshery server is running and accessible\n Verify that the server has the required policies loaded"
-       },
-       "1249": {
-         "name": "ErrPurgeInvalidRetainCode",
-@@ -2522,6 +2522,51 @@
-         "short_description": "Meshery Server could not deploy the design",
-         "probable_cause": "Meshery Server rejected the design during validation, or hit an internal error while deploying it",
-         "suggested_remediation": "Fix the reported component configuration, or rerun with --skip-validation to deploy without server-side validation\nCheck `mesheryctl system logs` if the design configuration is valid, since the server may have failed while deploying it"
-+      },
-+      "1303": {
-+        "name": "ErrLoginEndpointCode",
-+        "code": "1303",
-+        "severity": "Alert",
-+        "long_description": "",
-+        "short_description": "Unable to reach Meshery Server",
-+        "probable_cause": "Meshery Server is not running, the endpoint in the selected context is incorrect, or the TLS connection to it failed",
-+        "suggested_remediation": "If the server is stopped, run `mesheryctl system start`. Verify the endpoint in the selected context and run `mesheryctl system check`"
-+      },
-+      "1304": {
-+        "name": "ErrGenerateModelDocsCode",
-+        "code": "1304",
-+        "severity": "Alert",
-+        "long_description": "",
-+        "short_description": "Failed to generate the model docs",
-+        "probable_cause": "The output path may not exist or may not be writable\nThe path may not be resolvable from the current working directory",
-+        "suggested_remediation": "Check the permissions of the output path\nRun the command from the directory the output paths are relative to"
-+      },
-+      "1305": {
-+        "name": "ErrWorkspaceDesignCode",
-+        "code": "1305",
-+        "severity": "Alert",
-+        "long_description": "Meshery Server refused to list, add or remove a design of a workspace",
-+        "short_description": "Failed to list or change the designs of a workspace",
-+        "probable_cause": "The workspace or 
-```
-
-**File**: `mesheryctl/helpers/component_info.json` (modified, +2/-2)
-```diff
-@@ -1,5 +1,5 @@
- {
-   "name": "mesheryctl",
-   "type": "client",
--  "next_error_code": 1307
--}
-+  "next_error_code": 1308
-+}
-\ No newline at end of file
-```
-
-**File**: `mesheryctl/helpers/errorutil_errors_index.json` (modified, +17/-0)
-```diff
-@@ -4840,6 +4840,23 @@
-         "Check the workspace ID with `mesheryctl workspace list --orgId [orgId]` and the team ID with your Remote Provider, which manages teams",
-         "Act on the server's message and try again"
-       ]
-+    },
-+    {
-+      "code": "mesheryctl-1307",
-+      "moniker": "ErrDesignAnalysisFindingsCode",
-+      "component": {
-+        "name": "mesheryctl",
-+        "type": "client"
-+      },
-+      "numericCode": "1307",
-+      "severity": "alert",
-+      "shortDescription": "Design security analysis reported findings",
-+      "probableCause": [
-+        "One or more components or evaluated relationships in the design matched a pre-deploy security rule"
-+      ],
-+      "suggestedRemediation": [
-+        "Review the reported findings and remediations, update the design, and re-run `mesheryctl design analyze -f \u003cdesign\u003e`"
-+      ]
-     }
-   ],
-   "schemaVersion": 2
-```
-
-**File**: `mesheryctl/internal/cli/root/design/analyze.go` (added, +168/-0)
-```diff
-@@ -0,0 +1,168 @@
-+// Copyright Meshery Authors
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package design
-+
-+import (
-+	"errors"
-+	"fmt"
-+	"io"
-+	"os"
-+	"strings"
-+	"text/tabwriter"
-+
-+	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/display"
-+	"github.com/meshery/meshery/mesheryctl/pkg/utils"
-+	"github.com/meshery/meshery/server/policies/security"
-+	"github.com/spf13/cobra"
-+)
-+
-+type cmdDesignAnalyzeFlags struct {
-+	File         string
-+	OutputFormat string
-+}
-+
-+var designAnalyzeFlagsProvided cmdDesignAnalyzeFlags
-+
-+var analyzeDesignCmd = &cobra.Command{
-+	Use:   "analyze",
-+	Short: "Run offline security checks on a design",
-+	Long: `Run offline pre-deploy security analysis on a local Meshery design file without connecting to Meshery Server or a Kubernetes cluster.
-+
-+Currently runs rule SEC-RBAC-001 (wildcard RBAC permissions on Roles and ClusterRoles).
-+
-+Exits 0 when no findings are reported and non-zero when one or more findings are detected or the command fails.
-+
-+Find more information at: https://docs.meshery.io/reference/mesheryctl/design/analyze`,
-+	Example: `
-+// Analyze a design file (table output)
-+mesheryctl design analyze -f ./my-design.yaml
-+
-+// Analyze a design file and emit JSON output
-+mesheryctl design analyze -f ./my-design.yaml --output-format json
-+
-+// Analyze a design file and emit YAML output
-+mesheryctl design analyze -f ./my-design.yaml -o yaml
-+`,
-+	Args: func(_ *cobra.Command, args []string) error {
-+		if len(args) > 0 {
-+			return utils.ErrInvalidArgument(fmt.Errorf("unexpected argument(s): %q\n\nUsage: mesheryctl design analyze -f [file] [-o table|json|yaml]", args))
-+		}
-+		return nil
-+	},
-+	PreRunE: func(_ *cobra.Command, _ []string) error {
-+		format := strings.ToLower(strings.TrimSpace(designAnalyzeFlagsProvided.OutputFormat))
-+		if format == "table" {
-+			return nil
-+		}
-+		_, err := (&display.OutputFormatterFactory[security.Report]{}).New(designAnalyzeFlagsProvided.OutputFormat, security.Report{})
-+		return err
-+	},
-+	RunE: func(cmd *cobra.Command, _ []string) error {
-+		filePath := strings.TrimSpace(designAnalyzeFlagsProvided.File)
-+		if filePath == "" {
-+			return ErrDesignFileNotProvided()
-+		}
-+
-+		raw, err := os.ReadFile(filePath)
-+		if err != nil {
-+			return utils.ErrFileRead(err)
-+		}
-+		if strings.TrimSpace(string(raw)) == "" {
-+			return ErrInvalidDesignFile(errors.New("design file is empty"))
-+		}
-+
-+		pf, err := parsePatternForDeploy(string(raw))
-+		if err != nil {
-+			return ErrParseDesignFile(err)
-+		}
-+		if pf == nil || len(pf.Components) == 0 {
-+			return ErrInvalidDesignFile(errors.New("design contains no components; expected a Meshery design file with at least one component"))
-+		}
-+
-+		report := security.Analyze(*pf)
-+		if err := renderAnalysisReport(cmd.OutOrStdout(), designAnalyzeFlagsProvided.OutputFormat, report); err != nil {
-+			return err
-+		}
-+
-+		if len(report.Findings) > 0 {
-+			cmd.SilenceUsage = true
-+			return ErrDesignAnalysisFindings(len(report.Findings))
-+		}
-+		return nil
-+	},
-+}
-+
-+func renderAnalysisReport(out io.Writer, format string, report security.Report) error {
-+	switch strings.ToLower(strings.TrimSpace(format)) {
-+	case "table":
-+		if len(report.Findings) == 0 {
-+			_, err := fmt.Fprintln(out, "No security findings.")
-+			return err
-+		}
-+		tw := tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
-+		if _, err := fmt.Fprintln(tw, "RULE\tSEVERITY\tSCOPE\tBLAST RADIUS\tPATH"); err != nil {
-+			return err
-+		}
-+		seenRem := make(map[string]bool)
-+		var remediations []struct {
-+			ruleID string
-+			text   string
-+		}
-+		for _, f := range report.Findings {
-+			path := strings.Join(f.Path, " -> ")
-+			if path == "" {
-+				path = strings.Join(f.ComponentIDs, ", ")
-+			}
-+			if _, err := fmt.Fprintf(tw, "%s\t%s\t%s\t%d\t%s\n", f.RuleID, f.Severity, f.Scope, f.BlastRadius, path); err != nil {
-+				return err
-+			}
-+			if f.Remediation != "" {
-+				key := f.RuleID + "\x00" + f.Remediation
-+				if !seenRem[key] {
-+					seenRem[key] = true
-+					remediations = append(remediations, struct {
-+						ruleID string
-+						text   string
-+					}{ruleID: f.RuleID, text: f.Remediation})
-+				}
-+			}
-+		}
-+		if err := tw.Flush(); err != nil {
-+			return err
-+		}
-+		if len(remediations) > 0 {
-+			if _, err := fmt.Fprintln(out, "\nRemediations:"); err != nil {
-+				return err
-+			}
-+			for _, r := range remediations {
-+				if _, err := fmt.Fprintf(out, "- %s: %s\n", r.ruleID, r.text); err != nil {
-+					return err
-+				}
-+			}
-
-```
-
-**File**: `mesheryctl/internal/cli/root/design/analyze_test.go` (added, +322/-0)
-```diff
-@@ -0,0 +1,322 @@
-+// Copyright Meshery Authors
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package design
-+
-+import (
-+	"bytes"
-+	"encoding/json"
-+	"os"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/ghodss/yaml"
-+	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/display"
-+	"github.com/meshery/meshery/server/policies/security"
-+	meshkiterrors "github.com/meshery/meshkit/errors"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+const wildcardDesignYAML = `id: 11111111-1111-4111-8111-111111111111
-+name: wildcard-rbac-demo
-+schemaVersion: designs.meshery.io/v1beta3
-+version: 0.0.1
-+components:
-+  - id: 22222222-2222-4222-8222-222222222222
-+    schemaVersion: components.meshery.io/v1beta1
-+    version: v1.0.0
-+    displayName: admin-role
-+    component:
-+      kind: ClusterRole
-+      version: rbac.authorization.k8s.io/v1
-+    metadata: {}
-+    configuration:
-+      metadata:
-+        name: admin-role
-+      rules:
-+        - apiGroups: ["*"]
-+          resources: ["*"]
-+          verbs: ["*"]
-+  - id: 33333333-3333-4333-8333-333333333333
-+    schemaVersion: components.meshery.io/v1beta1
-+    version: v1.0.0
-+    displayName: admin-binding
-+    component:
-+      kind: ClusterRoleBinding
-+      version: rbac.authorization.k8s.io/v1
-+    metadata: {}
-+    configuration:
-+      metadata:
-+        name: admin-binding
-+      roleRef:
-+        apiGroup: rbac.authorization.k8s.io
-+        kind: ClusterRole
-+        name: admin-role
-+      subjects:
-+        - kind: ServiceAccount
-+          name: app-sa
-+          namespace: default
-+  - id: 44444444-4444-4444-8444-444444444444
-+    schemaVersion: components.meshery.io/v1beta1
-+    version: v1.0.0
-+    displayName: app-sa
-+    component:
-+      kind: ServiceAccount
-+      version: v1
-+    metadata: {}
-+    configuration:
-+      metadata:
-+        name: app-sa
-+        namespace: default
-+  - id: 55555555-5555-4555-8555-555555555555
-+    schemaVersion: components.meshery.io/v1beta1
-+    version: v1.0.0
-+    displayName: app-deploy
-+    component:
-+      kind: Deployment
-+      version: apps/v1
-+    metadata: {}
-+    configuration:
-+      metadata:
-+        name: app-deploy
-+        namespace: default
-+      spec:
-+        template:
-+          spec:
-+            serviceAccountName: app-sa
-+relationships: []
-+`
-+
-+const cleanDesignYAML = `id: 11111111-1111-4111-8111-111111111111
-+name: least-privilege
-+schemaVersion: designs.meshery.io/v1beta3
-+version: 0.0.1
-+components:
-+  - id: 22222222-2222-4222-8222-222222222222
-+    schemaVersion: components.meshery.io/v1beta1
-+    version: v1.0.0
-+    displayName: pod-reader
-+    component:
-+      kind: Role
-+      version: rbac.authorization.k8s.io/v1
-+    metadata: {}
-+    configuration:
-+      metadata:
-+        name: pod-reader
-+        namespace: default
-+      rules:
-+        - apiGroups: [""]
-+          resources: ["pods"]
-+          verbs: ["get", "list"]
-+relationships: []
-+`
-+
-+func writeTempDesign(t *testing.T, name, content string) string {
-+	t.Helper()
-+	p := filepath.Join(t.TempDir(), name)
-+	require.NoError(t, os.WriteFile(p, []byte(content), 0o600))
-+	return p
-+}
-+
-+func runAnalyzeCmd(t *testing.T, filePath, format string) (string, error) {
-+	t.Helper()
-+	prev := designAnalyzeFlagsProvided
-+	t.Cleanup(func() {
-+		designAnalyzeFlagsProvided = prev
-+		analyzeDesignCmd.SetOut(nil)
-+		analyzeDesignCmd.SetErr(nil)
-+	})
-+	designAnalyzeFlagsProvided = cmdDesignAnalyzeFlags{
-+		File:         filePath,
-+		OutputFormat: format,
-+	}
-+
-+	var buf bytes.Buffer
-+	analyzeDesignCmd.SetOut(&buf)
-+	analyzeDesignCmd.SetErr(&buf)
-+	if err := analyzeDesignCmd.PreRunE(analyzeDesignCmd, nil); err != nil {
-+		return buf.String(), err
-+	}
-+	err := analyzeDesignCmd.RunE(analyzeDesignCmd, nil)
-+	return buf.String(), err
-+}
-+
-+func TestDesignAnalyzeWildcardFindings(t *testing.T) {
-+	path := writeTempDesign(t, "wildcard.yaml", wildcardDesignYAML)
-+
-+	t.Run("table format", func(t *testing.T) {
-+		out, err := runAnalyzeCmd(t, path, "table")
-+		require.Error(t, err)
-+		assert.Equal(t, ErrDesignAnalysisFindingsCode, meshkiterrors.GetCode(err))
-+		assert.Contains(t, out, "RULE")
-+		assert.Contains(t, out, "SEC-RBAC-001")
-+		assert.Contains(t, out, "critical")
-+		assert.Contains(t, out, "ClusterRole/admin-role")
-+		assert.NotContains(t, out, "PATH  REMEDIATION")
-+		assert.Contains(t, out, "Remediations:")
-+		assert.Contains(t, out, "- SEC-RBAC-001:")
-+	})
-+
-+	t.Run("json format", func(t *te
-```
-
-**File**: `mesheryctl/internal/cli/root/design/design.go` (modified, +1/-1)
-```diff
-@@ -94,7 +94,7 @@ mesheryctl design lint [path to design file]
- func init() {
- 	DesignCmd.PersistentFlags().StringVarP(&utils.TokenFlag, "token", "t", "", "Path to token file default from current context")
- 
--	availableSubcommands = []*cobra.Command{applyCmd, deleteCmd, viewCmd, listCmd, importCmd, deployDesignCmd, exportCmd, designUndeployCmd, evaluateCmd, cloneCmd, lintCmd}
-+	availableSubcommands = []*cobra.Command{applyCmd, deleteCmd, viewCmd, listCmd, importCmd, deployDesignCmd, exportCmd, designUndeployCmd, evaluateCmd, cloneCmd, lintCmd, analyzeDesignCmd}
- 	DesignCmd.AddCommand(availableSubcommands...)
- }
- 
-```
-
----
-
-### Incident Patch 2: `4efc7915` (2026-12-29)
-**Commit Message**: no-mistakes(review): Clarify auth client timeout comments
-
-Signed-off-by: Shikhar Verma <[REDACTED_EMAIL]>
-
-**File**: `server/models/remote_auth.go` (modified, +12/-8)
-```diff
-@@ -65,13 +65,16 @@ const (
- // remoteAuthTimeout bounds token refresh calls Meshery makes to the remote provider.
- const remoteAuthTimeout = 30 * time.Second
- 
--// remoteAuthClient provides the default timeout and traced transport for remote
--// provider auth calls. http.DefaultClient has no timeout, so an unresponsive provider
--// would otherwise block the caller indefinitely. Its transport is wrapped for tracing,
--// as in doRequestHelper, so these calls are traced and send trace headers. Token
--// refresh, revocation and introspection build their requests from the caller context so
--// they continue an incoming trace when one is present; callers without a request context
--// (such as UpdateJWKs and LogoutMesheryServer) start their own trace.
-+// remoteAuthClient provides the 30s default timeout for performTokenRefresh and the
-+// shared tracing.NewTransport(http.DefaultTransport) for remote provider auth calls;
-+// authHTTPClient() (used by UpdateJWKs, revokeToken, and introspectToken) reuses this
-+// transport while capping its timeout at defaultTokenIntrospectTimeout (10s).
-+// http.DefaultClient has no timeout, so an unresponsive provider would otherwise block
-+// the caller indefinitely. Its transport is wrapped for tracing, as in doRequestHelper,
-+// so these calls are traced and send trace headers. Token refresh, revocation and
-+// introspection build their requests from the caller context so they continue an
-+// incoming trace when one is present; callers without a request context (such as
-+// UpdateJWKs and LogoutMesheryServer) start their own trace.
- var remoteAuthClient = &http.Client{
- 	Timeout:   remoteAuthTimeout,
- 	Transport: tracing.NewTransport(http.DefaultTransport),
-@@ -723,7 +726,8 @@ func (l *RemoteProvider) revokeToken(ctx context.Context, tokenString string) er
- 	return nil
- }
- 
--// defaultTokenIntrospectTimeout bounds a single token introspection call.
-+// defaultTokenIntrospectTimeout bounds authHTTPClient() calls (UpdateJWKs,
-+// revokeToken, and introspectToken).
- // Introspection sits on request paths (GetSession, the login callback), so
- // a provider that accepts the connection and never responds must not hang
- // the handler goroutine indefinitely. It sits between the 3s capabilities
-```
-
----
-
-### Incident Patch 3: `af3b7605` (2026-12-29)
-**Commit Message**: fix(server): keep the provider status when cloning a design fails to read it
+- Handle relationships with a missing endpoint and aliases whose target
+  is not in the design.
+- Report near misses for binding definitions when no component fits one
+  side.
+- Show the ID of components that share a kind and name, so their lines
+  are not merged.
+- Log a warning and return the evaluated design when explaining the
+  unmatched pairs fails.
 
 Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
 
-**File**: `server/handlers/design_read_retry_after_test.go` (modified, +51/-0)
+**File**: `server/handlers/policy_relationship_explain_test.go` (modified, +4/-2)
 ```diff
-@@ -4,6 +4,7 @@ import (
- 	"fmt"
- 	"net/http"
- 	"net/http/httptest"
-+	"strings"
- 	"testing"
- 
- 	"github.com/gofrs/uuid"
-@@ -94,3 +95,53 @@ func TestDownloadMesheryPatternHandler_ForwardsProviderRetryAfter(t *testing.T)
- 		t.Errorf("Retry-After = %q, want the provider's 7", got)
+@@ -121,9 +121,11 @@ func TestEvaluateDesign_ReasonsAreOptIn(t *testing.T) {
  	}
  }
-+
-+// TestCloneMesheryPatternHandler_KeepsProviderReadStatus pins that cloning
-+// answers a failed design read with the provider's status instead of a fixed
-+// 404, and keeps 404 for an error that carries no status, such as the local
-+// provider's missing design.
-+func TestCloneMesheryPatternHandler_KeepsProviderReadStatus(t *testing.T) {
-+	log, err := logger.New("test", logger.Options{})
-+	if err != nil {
-+		t.Fatal(err)
+ 
+-func TestMergeTraceUniqueKeepsOneOfEachPolicyAction(t *testing.T) {
++// Two relationships removed in one pass can read the same, so both lines stay. A
++// line that an earlier pass already reported is not repeated.
++func TestMergeTraceUniqueSkipsPolicyActionsOfEarlierPasses(t *testing.T) {
+ 	dst := pattern.Trace{PolicyActions: []string{"a"}}
+ 	mergeTraceUnique(&dst, &pattern.Trace{PolicyActions: []string{"b", "a", "b"}})
+ 	mergeTraceUnique(&dst, &pattern.Trace{PolicyActions: []string{"c", "b"}})
+-	assert.Equal(t, []string{"a", "b", "c"}, dst.PolicyActions)
++	assert.Equal(t, []string{"a", "b", "b", "c"}, dst.PolicyActions)
+ }
+```
+
+**File**: `server/handlers/policy_relationship_handler.go` (modified, +9/-4)
+```diff
+@@ -223,8 +223,11 @@ func mergeTraceUnique(dst, src *pattern.Trace) {
+ 			dst.RelationshipsUpdated = append(dst.RelationshipsUpdated, r)
+ 		}
+ 	}
++	// Policy actions have no ID. Two in one pass can read the same and still
++	// be separate, so only those of earlier passes are skipped.
++	earlierActions := dst.PolicyActions
+ 	for _, action := range src.PolicyActions {
+-		if !slices.Contains(dst.PolicyActions, action) {
++		if !slices.Contains(earlierActions, action) {
+ 			dst.PolicyActions = append(dst.PolicyActions, action)
+ 		}
+ 	}
+@@ -557,11 +560,13 @@ func (h *Handler) EvaluateDesign(
+ 	}
+ 
+ 	// Explain missing relationships once, against the settled design. A pair
+-	// that fails in one pass can match in the next, after a patch.
++	// that fails in one pass can match in the next, after a patch. The design is
++	// already evaluated, so a failure here only leaves out these reasons. The
++	// check before returning still ends a canceled request.
+ 	if enableTrace {
+ 		unmatched, err := h.GoEngine.ExplainUnmatched(ctx, &lastEvaluationResponse.Design, convertedRels)
+-		if err != nil {
+-			return pattern.EvaluationResponse{}, err
++		if err != nil && h.log != nil {
++			h.log.Warnf("failed to explain unmatched relationships: %v", err)
+ 		}
+ 		lastEvaluationResponse.Trace.PolicyActions = append(lastEvaluationResponse.Trace.PolicyActions, unmatched...)
+ 	}
+```
+
+**File**: `server/policies/actions.go` (modified, +0/-3)
+```diff
+@@ -39,9 +39,6 @@ type PolicyAction struct {
+ 	// For component update ops (UpdateComponentOp, UpdateComponentConfigurationOp).
+ 	UpdatePath  []string
+ 	UpdateValue interface{}
+-	// Reason says why validation retired a relationship. It is not part of
+-	// the API action; WithRemovalReasons reports it.
+-	Reason string
+ }
+ 
+ // toPatternAction converts a typed PolicyAction to the API response format.
+```
+
+**File**: `server/policies/engine.go` (modified, +1/-1)
+```diff
+@@ -102,7 +102,7 @@ func (e *GoEngine) EvaluateDesign(
+ 
+ 	resp.Trace = buildTrace(allActions, &design, resultDesign)
+ 	if options.removalReasons {
+-		resp.Trace.PolicyActions = removalReasons(allActions, &design)
++		resp.Trace.PolicyActions = e.removalReasons(allActions, &design)
+ 	}
+ 
+ 	if err := ctx.Err(); err != nil {
+```
+
+**File**: `server/policies/explain.go` (modified, +110/-50)
+```diff
+@@ -34,11 +34,14 @@ func WithRemovalReasons() EvaluateOption {
+ // removalReason says why validation retires a relationship. It repeats the
+ // checks behind [RelationshipPolicy.IsInvalid], so it is only called for a
+ // relationship that has already failed them.
+-func removalReason(policy RelationshipPolicy, rel *relationship.RelationshipDefinition, design *pattern.PatternFile) string {
++func removalReason(policy RelationshipPolicy, rel *relationship.RelationshipDefinition, design *pattern.PatternFile, labels componentLabels) string {
+ 	if getRelStatus(rel) == StatusDeleted {
+-		return markedDeletedReason
++		return "it was marked deleted in the design"
+ 	}
+-	if missing := missingEndpoints(rel, design); len(missing) == 1 {
++	if fromComponentID(rel) == "" || toComponentID(rel) == "" {
++		return "it does not name both of the components it links"
 +	}
-+	db, err := database.New(database.Options{Engine: database.SQLITE, Filename: t.TempDir() + "/clone.db"})
-+	if err != nil {
-+		t.Fatal(err)
++	if missing := missingEndpoints(rel, design, labels); len(missing) == 1 {
+ 		return missing[0] + " is not in the design"
+ 	} else if len(missing) > 1 {
+ 		return strings.Join(missing, " and ") + " are not in the design"
+@@ -58,27 +61,28 @@ func removalReason(policy RelationshipPolicy, rel *relationship.RelationshipDefi
+ 			return fmt.Sprintf("its status is %q, not %q", status, StatusApproved)
+ 		}
+ 		toComp := componentDeclarationByID(design, toComponentID(rel))
++		if toComp == nil {
++			break
++		}
+ 		config := getComponentConfiguration(toComp, design)
+ 		for _, ref := range aliasRefsFromRelationship(rel) {
+ 			if objectGetNested(config, popFirst(ref), nil) == nil {
+-				return fmt.Sprintf("%s is not set on %s", formatConfigPath(ref), componentLabel(toComp))
++				return fmt.Sprintf("%s is not set on %s", formatConfigPath(ref), labels[toComp.ID.String()])
+ 			}
+ 		}
+ 	}
+ 	return "it is no longer valid under the " + policy.Identifier() + " policy"
+ }
+ 
+-const markedDeletedReason = "it was marked deleted in the design"
+-
+ // missingEndpoints labels the endpoints of a relationship that the design does
+ // not contain.
+-func missingEndpoints(rel *relationship.RelationshipDefinition, design *pattern.PatternFile) []string {
++func missingEndpoints(rel *relationship.RelationshipDefinition, design *pattern.PatternFile, labels componentLabels) []string {
+ 	var missing []string
+ 	forEachEndpoint(rel, func(sel relationship.SelectorItem) {
+ 		if componentDeclarationByID(design, selectorItemID(sel)) != nil {
+ 			return
+ 		}
+-		if label := endpointLabel(sel, design); !slices.Contains(missing, label) {
++		if label := endpointLabel(sel, labels); !slices.Contains(missing, label) {
+ 			missing = append(missing, label)
+ 		}
+ 	})
+@@ -99,30 +103,33 @@ func forEachEndpoint(rel *relationship.RelationshipDefinition, visit func(relati
+ 	}
+ }
+ 
+-// removalReasons describes the relationships that an evaluation deleted. The
+-// reason comes from the validation action that retired the relationship. A
+-// deleted relationship without one arrived already marked deleted.
+-func removalReasons(actions []PolicyAction, design *pattern.PatternFile) []string {
+-	reasons := make(map[string]string)
++// removalReasons describes the relationships of a design that an evaluation
++// deleted. design is the one that was evaluated, so the reasons reflect the
++// state that validation saw.
++func (e *GoEngine) removalReasons(actions []PolicyAction, design *pattern.PatternFile) []string {
++	deleted := make(map[string]bool)
+ 	for _, action := range actions {
+-		if action.Op == UpdateRelationshipOp && action.Reason != "" {
+-			reasons[action.ID] = action.Reason
++		if action.Op == DeleteRelationshipOp {
++			deleted[action.ID] = true
+ 		}
+ 	}
++	if len(deleted) == 0 {
++		return nil
 +	}
-+	t.Cleanup(func() { _ = db.DBClose() })
-+	if err := db.AutoMigrate(events.Event{}, models.MesheryPattern{}); err != nil {
-+		t.Fatal(err)
-+	}
-+	systemID, userID := uuid.Must(uuid.NewV4()), uuid.Must(uuid.NewV4())
-+	h := &Handler{config: &models.HandlerConfig{EventBroadcaster: models.NewBroadcaster("Events")}, log: log, SystemID: &systemID}
-+	base := &models.DefaultLocalProvider{EventsPersister: &models.EventsPersister{DB: &db}, GenericPersister: &db}
-+
-+	for _, tc := range []struct {
-+		name           string
-+		err            error
-+		wantStatus     int
-+		wantRetryAfter string
+ 
++	labels := newComponentLabels(design)
+ 	var lines []string
+-	seen := make(map[string]bool)
+-	for _, action := range actions {
+-		if action.Op != DeleteRelationshipOp || action.Relationship == nil || seen[action.ID] {
++	for _, rel := range design.Relationships {
++		if rel == nil || !deleted[rel.ID.String()] {
+ 			continue
+ 		}
+-		seen[action.ID] = true
+-		reason := reasons[action.ID]
+-		if reason == "" {
+-			reason = markedDeletedReason
++		for _, policy := range e.policies {
++			if policy.IsImplicatedBy(rel) {
++				lines = append(lines, fmt.Sprintf("removed %s %s: %s",
++					relationshipLabel(rel), endpointsLabel(rel, labels), removalReason(policy, rel, design, labels)))
++				break
++			}
+ 		}
+-		lines = append(lines, fmt.Sprintf("removed %s %s: %s",
+-			relationshipLabel(action.Relationship), endpointsLabel(action.Relationship, design), reason))
+ 	}
+ 	return lines
+ }
+@@ -185,6 +192,7 @@ func (e *GoEngine) ExplainUnmatched(
+ type explainer struct {
+ 	design *pattern.PatternFile
+ 	comps  []*component.ComponentDefinition
++	labels componentLabels
+ 	linked map[linkKey]bool
+ 	maps   componentMapCache
+ 	lines  map[string]bool
+@@ -201,6 +209,7 @@ type linkKey struct {
+ func newExplainer(design *pattern.PatternFile) *explainer {
+ 	x := &explainer{
+ 		design: design,
++		labels: newComponentLabels(design),
+ 		linked: make(map[linkKey]bool),
+ 		ma
+```
+
+**File**: `server/policies/explain_test.go` (modified, +152/-0)
+```diff
+@@ -284,6 +284,56 @@ func TestExplainUnmatchedBinding(t *testing.T) {
+ 	}
+ }
+ 
++// A binding reports the components that come close to a side that nothing in the
++// design fits.
++func TestExplainUnmatchedBindingNearMisses(t *testing.T) {
++	tests := []struct {
++		name string
++		edit func(role, account *component.ComponentDefinition)
++		want string
 +	}{
-+		{"rate limited", rateLimitedReadErr(), http.StatusTooManyRequests, "7"},
-+		{"forbidden", httputil.WithProviderStatus(fmt.Errorf("forbidden"), http.StatusForbidden), http.StatusForbidden, ""},
-+		{"no provider status", fmt.Errorf("record not found"), http.StatusNotFound, ""},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			provider := &rateLimitedPatternProvider{DefaultLocalProvider: base, err: tc.err}
-+			patternID := uuid.Must(uuid.NewV4())
-+			req := httptest.NewRequest(http.MethodPost, "/api/pattern/clone/"+patternID.String(), strings.NewReader(`{"name":"copy"}`))
-+			req = mux.SetURLVars(req, map[string]string{"id": patternID.String()})
-+			req.Header.Set("token", "test-token")
-+			rec := httptest.NewRecorder()
-+			h.CloneMesheryPatternHandler(rec, req, nil, &models.User{ID: userID}, provider)
++		{
++			name: "expected kind from another model",
++			edit: func(_, account *component.ComponentDefinition) { inModel(account, "openshift") },
++			want: "not matched edge/binding/permission from RoleBinding/read-pods to ServiceAccount/bot: " +
++				`the selector expects model "kubernetes", but ServiceAccount/bot is from "openshift"`,
++		},
++		{
++			name: "cluster-scoped form of the expected kind",
++			edit: func(role, _ *component.ComponentDefinition) { role.Component.Kind = "ClusterRole" },
++			want: "not matched edge/binding/permission from ClusterRole/reader to RoleBinding/read-pods: " +
++				`the selector expects kind "Role", got "ClusterRole"`,
++		},
++	}
 +
-+			if rec.Code != tc.wantStatus {
-+				t.Fatalf("status = %d, want %d (body: %s)", rec.Code, tc.wantStatus, rec.Body.String())
-+			}
-+			if got := rec.Header().Get("Retry-After"); got != tc.wantRetryAfter {
-+				t.Errorf("Retry-After = %q, want %q", got, tc.wantRetryAfter)
-+			}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			role, binding, account, relDef := explainBindingFixture()
++			allow := &(*relDef.Selectors)[0].Allow
++			model := modelv1beta1.ModelReference{Name: "kubernetes"}
++			allow.From[0].Model, allow.To[0].Model = &model, &model
++			tt.edit(role, account)
++			comps := []*component.ComponentDefinition{role, binding, account}
++			assert.Equal(t, []string{tt.want}, explainEvaluated(t, comps, relDef))
 +		})
 +	}
 +}
++
++// Components that share a kind and name must not hide each other's reason.
++func TestExplainUnmatchedTellsComponentsWithTheSameNameApart(t *testing.T) {
++	first := explainComp("PersistentVolumeClaim", "data", nil)
++	second := explainComp("PersistentVolumeClaim", "data", nil)
++	second.ID = staticUUID("another claim named data")
++	comps := []*component.ComponentDefinition{explainComp("Deployment", "web", nil), first, second}
++
++	var want []string
++	for _, claim := range []*component.ComponentDefinition{first, second} {
++		want = append(want, "not matched edge/non-binding/reference from Deployment/web to PersistentVolumeClaim/data ("+
++			claim.ID.String()+"): configuration.spec.claimName is not set on Deployment/web")
++	}
++	assert.ElementsMatch(t, want, explainEvaluated(t, comps, claimDefinition()))
++}
++
+ // An alias stands for a field of another component. It is never the reason a
+ // relationship is missing, so it must not appear in the output.
+ func TestExplainUnmatchedSkipsAliases(t *testing.T) {
+@@ -452,6 +502,28 @@ func TestRemovalReasons(t *testing.T) {
+ 			want: "removed hierarchical/parent/alias from Volume/web-claim to Deployment/web: " +
+ 				"configuration.spec.volumes[0] is not set on Deployment/web",
+ 		},
++		{
++			name: "alias that names no target",
++			setup: func(t *testing.T) (pattern.PatternFile, []*relationship.RelationshipDefinition) {
++				parent := explainComp("Deployment", "web", claims("data"))
++				alias := explainComp("Volume", "web-claim", nil)
++				rel := aliasOf(alias, parent, "configuration", "spec", "claimName")
++				(*rel.Selectors)[0].Allow.To = nil
++				return *makePatternFile([]*component.ComponentDefinition{parent, alias}, []*relationship.RelationshipDefinition{rel}), nil
++			},
++			want: "removed hierarchical/parent/alias with missing endpoints: it does not name both of the components it links",
++		},
++		{
++			name: "alias whose target is not in the design",
++			setup: func(t *testing.T) (pattern.PatternFile, []*relationship.RelationshipDefinition) {
++				parent := explainComp("Deployment", "web", claims("data"))
++				alias := explainComp("Volume", "web-claim", nil)
++				rel := aliasOf(alias, parent, "configuration", "spec", "claimName")
++				return *makePatternFile([]*component.ComponentDefinition{alias}, []*relationship.RelationshipDefinition{rel}), nil
++			},
++			want: "removed hierarchical/parent/alias from Volume/web-claim to component " + staticUUID("Deployment/web").String() +
++				": component " + staticUUID("Deployment/web").String() + " is not in the design",
++		},
+ 		{
+ 			name: "alias with an unknown status",
+ 			setup: func(t *testing.T) (pattern.PatternFile, []*relationship.RelationshipDefinition) {
+@@ -489,6 +561,86 @@ func TestRemovalReasons(t *testing.T) {
+ 	}
+ }
+ 
++// identifierSpy rejects every relationship and counts how often it is asked for
++// its name, which only happens when a reason is written.
++type identifierSpy struct {
++	RelationshipPolicy
++	calls int
++}
++
++func (p *identifierSpy) Identifier() string {
++	p.calls++
++	return "spy"
++}
++
++func (p *identifierSpy) IsInvalid(*relationship.RelationshipDefinition, *pattern.PatternFile) bool {
++	return true
++}
++
++func TestEvaluationWithoutReasonsDoesNotGenerateThem(t *testing.T) {
++	relDefs := []*relationship.RelationshipDefinition{claimDefinition()}
++	design := evaluateForReasons(t, *makePatternFile([]*component.ComponentDefinition{
++		explainComp("Deployment", "web", claims("data")),
++		explainComp("PersistentVolumeClaim
 ```
 
-**File**: `server/handlers/meshery_pattern_handler.go` (modified, +4/-1)
+**File**: `server/policies/policy.go` (modified, +1/-3)
 ```diff
-@@ -1557,7 +1557,10 @@ func (h *Handler) CloneMesheryPatternHandler(
- 		}).WithDescription(fmt.Sprintf("Failed to fetch meshery pattern \"%s\" with id: %s.", parsedBody.Name, patternID)).Build()
- 		h.persistAndPublish(provider, token, userID, event)
- 
--		writeMeshkitError(rw, ErrGetPattern(err), http.StatusNotFound)
-+		// Answer with the provider's status (403, 429 with its Retry-After, 5xx)
-+		// when it reported one. The local provider reports none for a missing
-+		// design, so 404 stays the fallback.
-+		writeMeshkitError(rw, httputil.PreserveProviderResponseMetadata(ErrGetPattern(err), err), httputil.StatusForProviderError(err, http.StatusNotFound))
- 		return
+@@ -33,9 +33,7 @@ func validateRelationshipsInDesign(design *pattern.PatternFile, policy Relations
+ 	var actions []PolicyAction
+ 	for _, rel := range implicated {
+ 		if getRelStatus(rel) != StatusPending && (policy.IsInvalid(rel, design) || fromOrToComponentsDontExist(rel, design)) {
+-			action := newUpdateRelationshipAction(rel.ID.String(), "/status", StatusDeleted)
+-			action.Reason = removalReason(policy, rel, design)
+-			actions = append(actions, action)
++			actions = append(actions, newUpdateRelationshipAction(rel.ID.String(), "/status", StatusDeleted))
+ 		}
  	}
+ 	return actions
+```
+
+---
+
+### Incident Patch 2: `526e7063` (2026-12-31)
+**Commit Message**: Merge pull request #27845 from fizae47-arch/fix/prometheus-workspace-refs
+
+fix(models): write the Workspace reference in Prometheus Service edges
+
+**File**: `models/aws-prometheusservice-controller/v1.10.0/v1.0.0/relationships/edge-binding-reference-dvvpv.json` (modified, +6/-7)
+```diff
+@@ -46,11 +46,13 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatorRef": [
++              "mutatedRef": [
+                 [
+                   "configuration",
+                   "spec",
+-                  "workspaceARN"
++                  "workspaceRef",
++                  "from",
++                  "name"
+                 ]
+               ],
+               "patchStrategy": "replace"
+@@ -76,12 +78,9 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatedRef": [
++              "mutatorRef": [
+                 [
+-                  "configuration",
+-                  "status",
+-                  "ackResourceMetadata",
+-                  "arn"
++                  "displayName"
+                 ]
+               ],
+               "patchStrategy": "replace"
+```
+
+**File**: `models/aws-prometheusservice-controller/v1.10.0/v1.0.0/relationships/edge-binding-reference-pfrjo.json` (modified, +6/-7)
+```diff
+@@ -46,11 +46,13 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatorRef": [
++              "mutatedRef": [
+                 [
+                   "configuration",
+                   "spec",
+-                  "workspaceARN"
++                  "workspaceRef",
++                  "from",
++                  "name"
+                 ]
+               ],
+               "patchStrategy": "replace"
+@@ -76,12 +78,9 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatedRef": [
++              "mutatorRef": [
+                 [
+-                  "configuration",
+-                  "status",
+-                  "ackResourceMetadata",
+-                  "arn"
++                  "displayName"
+                 ]
+               ],
+               "patchStrategy": "replace"
+```
+
+**File**: `models/aws-prometheusservice-controller/v1.10.0/v1.0.0/relationships/edge-non-binding-reference-dpsas.json` (modified, +6/-7)
+```diff
+@@ -46,11 +46,13 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatorRef": [
++              "mutatedRef": [
+                 [
+                   "configuration",
+                   "spec",
+-                  "workspaceARN"
++                  "workspaceRef",
++                  "from",
++                  "name"
+                 ]
+               ],
+               "patchStrategy": "replace"
+@@ -76,12 +78,9 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatedRef": [
++              "mutatorRef": [
+                 [
+-                  "configuration",
+-                  "status",
+-                  "ackResourceMetadata",
+-                  "arn"
++                  "displayName"
+                 ]
+               ],
+               "patchStrategy": "replace"
+```
+
+**File**: `models/aws-prometheusservice-controller/v1.11.0/v1.0.0/relationships/edge-binding-reference-dvvpv.json` (modified, +6/-7)
+```diff
+@@ -46,11 +46,13 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatorRef": [
++              "mutatedRef": [
+                 [
+                   "configuration",
+                   "spec",
+-                  "workspaceARN"
++                  "workspaceRef",
++                  "from",
++                  "name"
+                 ]
+               ],
+               "patchStrategy": "replace"
+@@ -76,12 +78,9 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatedRef": [
++              "mutatorRef": [
+                 [
+-                  "configuration",
+-                  "status",
+-                  "ackResourceMetadata",
+-                  "arn"
++                  "displayName"
+                 ]
+               ],
+               "patchStrategy": "replace"
+```
+
+**File**: `models/aws-prometheusservice-controller/v1.11.0/v1.0.0/relationships/edge-binding-reference-pfrjo.json` (modified, +6/-7)
+```diff
+@@ -46,11 +46,13 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatorRef": [
++              "mutatedRef": [
+                 [
+                   "configuration",
+                   "spec",
+-                  "workspaceARN"
++                  "workspaceRef",
++                  "from",
++                  "name"
+                 ]
+               ],
+               "patchStrategy": "replace"
+@@ -76,12 +78,9 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatedRef": [
++              "mutatorRef": [
+                 [
+-                  "configuration",
+-                  "status",
+-                  "ackResourceMetadata",
+-                  "arn"
++                  "displayName"
+                 ]
+               ],
+               "patchStrategy": "replace"
+```
+
+**File**: `models/aws-prometheusservice-controller/v1.11.0/v1.0.0/relationships/edge-non-binding-reference-dpsas.json` (modified, +6/-7)
+```diff
+@@ -46,11 +46,13 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatorRef": [
++              "mutatedRef": [
+                 [
+                   "configuration",
+                   "spec",
+-                  "workspaceARN"
++                  "workspaceRef",
++                  "from",
++                  "name"
+                 ]
+               ],
+               "patchStrategy": "replace"
+@@ -76,12 +78,9 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatedRef": [
++              "mutatorRef": [
+                 [
+-                  "configuration",
+-                  "status",
+-                  "ackResourceMetadata",
+-                  "arn"
++                  "displayName"
+                 ]
+               ],
+               "patchStrategy": "replace"
+```
+
+**File**: `models/aws-prometheusservice-controller/v1.5.2/v1.0.0/relationships/edge-binding-reference-dvvpv.json` (modified, +6/-7)
+```diff
+@@ -46,11 +46,13 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatorRef": [
++              "mutatedRef": [
+                 [
+                   "configuration",
+                   "spec",
+-                  "workspaceARN"
++                  "workspaceRef",
++                  "from",
++                  "name"
+                 ]
+               ],
+               "patchStrategy": "replace"
+@@ -76,12 +78,9 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatedRef": [
++              "mutatorRef": [
+                 [
+-                  "configuration",
+-                  "status",
+-                  "ackResourceMetadata",
+-                  "arn"
++                  "displayName"
+                 ]
+               ],
+               "patchStrategy": "replace"
+```
+
+**File**: `models/aws-prometheusservice-controller/v1.5.2/v1.0.0/relationships/edge-binding-reference-pfrjo.json` (modified, +6/-7)
+```diff
+@@ -46,11 +46,13 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatorRef": [
++              "mutatedRef": [
+                 [
+                   "configuration",
+                   "spec",
+-                  "workspaceARN"
++                  "workspaceRef",
++                  "from",
++                  "name"
+                 ]
+               ],
+               "patchStrategy": "replace"
+@@ -76,12 +78,9 @@
+               "version": ""
+             },
+             "patch": {
+-              "mutatedRef": [
++              "mutatorRef": [
+                 [
+-                  "configuration",
+-                  "status",
+-                  "ackResourceMetadata",
+-                  "arn"
++                  "displayName"
+                 ]
+               ],
+               "patchStrategy": "replace"
+```
+
+---
+
+### Incident Patch 3: `efa7c307` (2026-12-31)
+**Commit Message**: no-mistakes(document): Document relationship evaluation trace reasons
+
+Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
+
+**File**: `docs/content/en/project/contributing/models/relationships.md` (modified, +2/-0)
+```diff
+@@ -307,6 +307,8 @@ Meshery evaluates designs with a built-in policy engine, written in Go. The engi
  
+ For `POST /api/registry/relationships/evaluate`, setting `options.returnDiffOnly` to `true` returns the net changes in `design.relationships`. Meshery evaluates the complete design on each pass and matches active relationships by ID. It compares the public JSON captured before evaluation with the final public JSON, including metadata such as styles and descriptions. Changes confined to internal fields have no effect on the diff. Added and updated relationships use their final state. Relationships that were active in the submitted design and are no longer active are returned with `status: deleted`. Unchanged relationships and deletion markers for relationships that were already inactive are omitted.
+ 
++Set `options.enableTrace` to `true` to include reasons in the response's existing `trace.policyActions` field. The reasons cover relationships removed during evaluation and component pairs considered by registered definitions but not linked. This is opt-in; without it, evaluation keeps its previous response behavior. Reasons identify components and configuration paths, but do not include configuration values.
++
+ In diff mode, `design.components` contains only newly added components that were successfully hydrated from the registry and are present in the final design. Omit `options.returnDiffOnly` or set it to `false` to return the complete evaluated design.
+ 
+ **What value should `evaluationQuery` carry?**
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #27588** (2026-12-29): test(mesheryctl): add system context e2e error tests and re-enable skipped tests (@abhishek5127-hash)
-- **PR #27587** (2026-12-29): fix(ui): make the Invite User team search return matching teams (@tanishgodbole)
-- **PR #27581** (2026-12-29): fix(server): preserve provider read status (@BarbieRajput)
-- **PR #27579** (2026-12-30): fix(server): bound connection registration bodies and return 413 when oversized (@Nixantsingh943)
-- **PR #27578** (2026-12-29): [CI] Include error diagnostics in server benchmark artifacts (@ManshaAgarwal716)
-- **PR #27573** (2026-12-29): feat(mesheryctl): add offline design lint command (@BarbieRajput)
+- **PR #27845** (2026-12-31): fix(models): write the Workspace reference in Prometheus Service edges (@fizae47-arch)
+- **PR #27836** (2026-12-31): fix(server): propagate request context and handle errors in DeleteEnvironment (@patelshivani2283-lab)
+- **PR #27835** (2026-12-31): feat(policies): explain removed and unmatched relationships (@BarbieRajput)
+- **PR #27827** (2026-12-31): [Docs] Import a local Kubernetes manifest from Kanvas (@Unaccepted02)
+- **PR #27826** (2026-12-31): [Docs] Clarify how to start Kanvas examples without a local install (@Unaccepted02)
+- **PR #27811** (2026-12-31): [CI] Include UI unit test output in failure artifacts (@ManshaAgarwal716)
 
 ---
 
@@ -1668,85 +1520,35 @@ Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [mesheryctl] Add offline design analyze command for RBAC security checks
+## X. policies): generate removal reasons only when asked for
 
 **RULE**:
-When implementing operations in `docs/content/en/reference/mesheryctl/design/analyze.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/handlers/policy_relationship_explain_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b56062c`: [mesheryctl] Add offline design analyze command for RBAC security checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `747e2f17`: policies): generate removal reasons only when asked for. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/content/en/reference/mesheryctl/design/analyze.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/policy_relationship_explain_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
----
-title: mesheryctl-design-analyze
-display_title: false
-command: design
-subcommand: analyze
-categories: [mesheryctl-design]
-aliases:
-- /reference/references/mesheryctl/design/analyze/
----
-
-# mesheryctl design analyze
-
-Run offline security checks on a design
-
-## Synopsis
-
-Run offline pre-deploy security analysis on a local Meshery design file without connecting to Meshery Server or a Kubernetes cluster.
-
-Currently runs rule SEC-RBAC-001 (wildcard RBAC permissions on Roles and ClusterRoles).
-
-Exits 0 when no findings are reported and non-zero when one or more findings are detected or the command fails.
-
-
-<pre class='codeblock-pre'>
-<div class='codeblock'>
-<div class='clipboardjs'>
-mesheryctl design analyze [flags]
-
-</div>
-</div>
-</pre> 
-
-## Examples
-
-Analyze a design file (table output)
-<pre class='codeblock-pre'>
-<div class='codeblock'>
-<div class='clipboardjs'>
-mesheryctl design analyze -f ./my-design.yaml
-
-</div>
-</div>
-</pre> 
-
-Analyze a design file and emit JSON output
-<pre class='codeblock-pre'>
-<div class='codeblock'>
-<div class='clipboardjs'>
-mesheryctl design analyze -f ./my-design.yaml --output-format json
-
-</div>
-</div>
-</pre> 
-
-Analyze a design file and emit YAML output
+// Two relationships removed in one pass can read the same, so both lines stay. A
+// line that an earlier pass already reported is not repeated.
+func TestMergeTraceUniqueSkipsPolicyActionsOfEarlierPasses(t *testing.T) {
+	assert.Equal(t, []string{"a", "b", "b", "c"}, dst.PolicyActions)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+func TestMergeTraceUniqueKeepsOneOfEachPolicyAction(t *testing.T) {
+	assert.Equal(t, []string{"a", "b", "c"}, dst.PolicyActions)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b56062c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `747e2f17` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

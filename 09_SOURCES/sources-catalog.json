@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "c28577fa",
+    "sourceVersion": "f1582b42",
     "license": "Apache-2.0",
-    "contentHash": "7d40b36cbc0e3ec28932f4223c254b391a803c624e95966b4b43537a3e0f44fc",
-    "lastHarvestedAt": "2026-12-30T02:42:35.912Z",
+    "contentHash": "08ee0ce4b27ff5fdcd749ed8050afafe76dfc328b224d5f63753355170d1f5b8",
+    "lastHarvestedAt": "2026-12-31T12:23:23.551Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -12485,8 +12485,8 @@
     "sourceUrl": "https://huggingface.co/meituan-longcat/LongCat-2.5",
     "sourceVersion": "hf-meituan-longcat-longcat-2.5",
     "license": "Open-Source",
-    "contentHash": "c8be7668574e256e1ea1c6818ab4fed2c3334cb6133c0d7c396c3057d6276bfc",
-    "lastHarvestedAt": "2026-12-23T05:20:48.593Z",
+    "contentHash": "c204b3fb85796876ade274b8fb73911c6ba0776f1cddb5b778c6bffca5675c9f",
+    "lastHarvestedAt": "2026-12-31T12:26:35.364Z",
     "learningId": "learn-huggingface-meituan-longcat-longcat-2-5"
   },
   "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized": {

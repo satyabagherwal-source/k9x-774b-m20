@@ -23129,3 +23129,6 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `95336288` | Multi-dimensional audit evidence | 2026-12-31T12:00:38.760Z |
 | `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-31T12:00:44.596Z |
 | `learn-dom-d-778c628a` | `project://xiaochangxu-avbox` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md` | 2026-12-31T12:01:29.183Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `f1582b42` | Multi-dimensional audit evidence | 2026-12-31T12:23:23.551Z |
+| `learn-huggingface-meituan-longcat-longcat-2-5` | `https://huggingface.co/meituan-longcat/LongCat-2.5` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-31T12:26:35.364Z |
+| `learn-dom-h-8072f0ab` | `project://hf-meituan-longcat-longcat-2.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md` | 2026-12-31T12:27:13.792Z |

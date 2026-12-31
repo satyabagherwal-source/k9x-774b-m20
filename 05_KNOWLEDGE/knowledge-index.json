@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T12:01:30.505Z",
+  "last_updated": "2026-12-31T12:27:20.745Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43346,
+  "total_items": 43357,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "95419cb449f7c4d7cdc29648a45c96ea4f53474be2df6f3d1c5d08c8f9d8ec4a",
+      "content_hash": "bfe4335bd069e90e93ea82002c28d0fff5bc0aa4aaffda738b76e0bfafddca3d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T02:43:34.537Z"
+      "persisted_at": "2026-12-31T12:27:17.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "98a66f2d26804eccf159f71e4b573fd025d08e35f268022b2068deabc73d0412",
+      "content_hash": "babecd3ec77c19a3b0e7417ec553ace16af879fad61576df7d22891f5ed850a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T11:29:19.502Z"
+      "persisted_at": "2026-12-31T12:27:20.745Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -229023,7 +229023,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
       "source_version": "hf-meituan-longcat-longcat-2.5",
-      "content_hash": "c8be7668574e256e1ea1c6818ab4fed2c3334cb6133c0d7c396c3057d6276bfc",
+      "content_hash": "c204b3fb85796876ade274b8fb73911c6ba0776f1cddb5b778c6bffca5675c9f",
       "dossier_path": "07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md",
       "promoted_rules": [
@@ -229041,6 +229041,21 @@
           "number": 9911,
           "title": "Sparse MoE Zero-Expert Identity Passthrough Contract",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16786,
+          "title": "Invariant Boundary Enforcement for Hybrid Sparse-Dense MoE Routing",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16787,
+          "title": "Multi-Head Latent Attention (MLA) Matrix Factorization & KV Cache Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16788,
+          "title": "Agentic Thinking State and Chat Formatting Canonical Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229048,7 +229063,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T05:20:48.180Z",
+      "verified_at": "2026-12-31T12:26:34.930Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254693,8 +254708,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "c28577fa",
-      "content_hash": "7d40b36cbc0e3ec28932f4223c254b391a803c624e95966b4b43537a3e0f44fc",
+      "source_version": "f1582b42",
+      "content_hash": "08ee0ce4b27ff5fdcd749ed8050afafe76dfc328b224d5f63753355170d1f5b8",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -254912,6 +254927,11 @@
           "number": 16310,
           "title": "keep the provider status on remote design read errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16785,
+          "title": "generate removal reasons only when asked for",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254919,7 +254939,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T02:42:35.360Z",
+      "verified_at": "2026-12-31T12:23:23.090Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254973,10 +254993,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "c28577fa",
-      "content_hash": "9a002e6d023cc810c7efd3c35c0bab517d278aefc7100244e951da929d6a86ca",
+      "source_version": "f1582b42",
+      "content_hash": "7779b7440f2d3d9f86ffc108116525ee5c432db12a905a14528772238df32bab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T02:42:37.668Z"
+      "persisted_at": "2026-12-31T12:23:24.803Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -350379,9 +350399,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meituan-longcat/LongCat-2.5",
       "repository": "meituan-longcat/LongCat-2.5",
       "source_version": "hf-meituan-longcat-longcat-2.5",
-      "content_hash": "74af2ab8f4fdb53c6a0c5823a23f5507f6ec9aaead616d8e6ba7be0a9bf4f69e",
+      "content_hash": "6fec15f63b978535ceab7b82c75e95fb2d6d7d7a00bf85ef0cc2a2bbb8442b58",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T07:48:35.134Z"
+      "persisted_at": "2026-12-31T12:26:36.662Z"
     },
     "candidate_directive-multi-head-latent-attention-mla-decoupled-rotary-content-invariant": {
       "item_id": "candidate_directive-multi-head-latent-attention-mla-decoupled-rotary-content-invariant",
@@ -350439,9 +350459,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-meituan-longcat-longcat-2.5-learnings",
       "repository": "hf-meituan-longcat-longcat-2.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "20a10d413c23f2bba8468c9a0fa5a97f35a1f9f3cfcd1f73eddf0a416ecb97c1",
+      "content_hash": "79e63f36d95f4f10253a8278169efdf66962408141176d93c8373a2e121b23f3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T07:48:39.004Z"
+      "persisted_at": "2026-12-31T12:27:16.080Z"
     },
     "rule-9912": {
       "learning_id": "rule-9912",
@@ -505704,10 +505724,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-meshery-meshery-design-intelligence-meshery-meshery-core-invariants.md",
       "title": "Design Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "c28577fa",
-      "content_hash": "b5e31bb4f0b10ef6f9c09e2b17d1f7232bd5b97ec082044156e3b2bcd9d0219a",
+      "source_version": "f1582b42",
+      "content_hash": "7a219fa0ab7409f72f05644e46682fbdfb3927b1529924c5d2db9479438f281b",
       "domain_letter": "F",
-      "persisted_at": "2026-12-30T02:42:37.223Z"
+      "persisted_at": "2026-12-31T12:23:24.398Z"
     },
     "rule-13896": {
       "learning_id": "rule-13896",
@@ -505743,9 +505763,9 @@
       "title": "Design Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "008c8f9679be7a974fab2527726f75954aed28e4993141a414d108b6608d0d39",
+      "content_hash": "f0923cc3047898b887a3559317f1369f053cbe51e853be643db12300da1b533a",
       "domain_letter": "F",
-      "persisted_at": "2026-12-30T02:43:34.057Z"
+      "persisted_at": "2026-12-31T12:27:17.585Z"
     },
     "rule-13897": {
       "learning_id": "rule-13897",
@@ -573383,9 +573403,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a49f76520edc734856b04140922f68b848a68d2e7ee2fdfb1762958183647f75",
+      "content_hash": "600d9e2ea968076c6b059300534584b8118b8b52d45dfadf7c267d14fde6bc63",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T11:29:18.974Z"
+      "persisted_at": "2026-12-31T12:27:20.348Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -606019,13 +606039,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z6A2-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GXDA-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "85e8aacb88e779aa3af5bfb4729fceac58f820a7f13636cf7dea5b8132ac98da",
+      "content_hash": "7d42cab83e27f61fde785c2f9155d15775a92ec42781b24263b21dd64c381bbe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T11:45:32.043Z"
+      "persisted_at": "2026-12-31T12:27:19.918Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -611906,6 +611926,146 @@
       "content_hash": "43d2f00e0923c086ebe214fc8669468e044630ced69aecd3d59fbe24b9cf346a",
       "domain_letter": "G",
       "persisted_at": "2026-12-31T12:00:49.313Z"
+    },
+    "rule-16785": {
+      "learning_id": "rule-16785",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16785,
+      "title": "generate removal reasons only when asked for",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "f1582b42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T12:23:23.090Z"
+    },
+    "candidate_directive-generate-removal-reasons-only-when-asked-for": {
+      "item_id": "candidate_directive-generate-removal-reasons-only-when-asked-for",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BVC3-generate-removal-reasons-only-when-asked-for.md",
+      "title": "generate removal reasons only when asked for",
+      "repository": "meshery/meshery",
+      "source_version": "f1582b42",
+      "content_hash": "51b99118173195963ea90967ae0e8fd25bd4eb4a209564e80c155dec65ee81ce",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-31T12:23:24.004Z"
+    },
+    "rule-16786": {
+      "learning_id": "rule-16786",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16786,
+      "title": "Invariant Boundary Enforcement for Hybrid Sparse-Dense MoE Routing",
+      "source_url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+      "source_version": "hf-meituan-longcat-longcat-2.5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T12:26:34.930Z"
+    },
+    "rule-16787": {
+      "learning_id": "rule-16787",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16787,
+      "title": "Multi-Head Latent Attention (MLA) Matrix Factorization & KV Cache Invariant",
+      "source_url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+      "source_version": "hf-meituan-longcat-longcat-2.5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T12:26:34.930Z"
+    },
+    "rule-16788": {
+      "learning_id": "rule-16788",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16788,
+      "title": "Agentic Thinking State and Chat Formatting Canonical Invariant",
+      "source_url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+      "source_version": "hf-meituan-longcat-longcat-2.5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T12:26:34.930Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-meituan-longcat-longcat-2-5-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-meituan-longcat-longcat-2-5-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meituan-longcat-longcat-2-5-technical-construction-intelligence-meituan-longc.md",
+      "title": "Technical Construction Intelligence: meituan-longcat/LongCat-2.5 Core Invariants",
+      "repository": "meituan-longcat/LongCat-2.5",
+      "source_version": "hf-meituan-longcat-longcat-2.5",
+      "content_hash": "c7ac8471173eb5b0daef8bd0a500c7ad0a6f0ce964a4a21d2b1845e129eca81d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T12:26:36.276Z"
+    },
+    "candidate_directive-invariant-boundary-enforcement-for-hybrid-sparse-dense-moe-routing": {
+      "item_id": "candidate_directive-invariant-boundary-enforcement-for-hybrid-sparse-dense-moe-routing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GT3W-invariant-boundary-enforcement-for-hybrid-sparse-dense-moe-routing.md",
+      "title": "Invariant Boundary Enforcement for Hybrid Sparse-Dense MoE Routing",
+      "repository": "hf-meituan-longcat-longcat-2.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "774a0555257054fb199c6aa8471250f0d1d96c26792464c2c3075e72b91a3b5a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T12:27:14.398Z"
+    },
+    "candidate_directive-multi-head-latent-attention-mla-matrix-factorization-kv-cache-invariant": {
+      "item_id": "candidate_directive-multi-head-latent-attention-mla-matrix-factorization-kv-cache-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GT3W-multi-head-latent-attention-mla-matrix-factorization-kv-cache-invariant.md",
+      "title": "Multi-Head Latent Attention (MLA) Matrix Factorization & KV Cache Invariant",
+      "repository": "hf-meituan-longcat-longcat-2.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8d001ceca8484c63684d401ec35808e361d91f91b33b08b04516b3f53ae73b5b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-31T12:27:14.825Z"
+    },
+    "candidate_directive-agentic-thinking-state-and-chat-formatting-canonical-invariant": {
+      "item_id": "candidate_directive-agentic-thinking-state-and-chat-formatting-canonical-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GT3X-agentic-thinking-state-and-chat-formatting-canonical-invariant.md",
+      "title": "Agentic Thinking State and Chat Formatting Canonical Invariant",
+      "repository": "hf-meituan-longcat-longcat-2.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "802f1cfdf20bb9944b9e01ed6537b2e0f779d5d12d3c1583efc0d8b62537eae1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T12:27:15.264Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-meituan-longcat-longcat-2-5-learnings-cor": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-meituan-longcat-longcat-2-5-learnings-cor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meituan-longcat-longcat-2-5-learnings-technical-construction-intelligence-hf-.md",
+      "title": "Technical Construction Intelligence: hf-meituan-longcat-longcat-2.5-learnings Core Invariants",
+      "repository": "hf-meituan-longcat-longcat-2.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "37b0c9fc6d5dba1ab7538646aaf5cfb064b1717e72f383895ccde36dbe8eeae2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-31T12:27:15.690Z"
+    },
+    "candidate_directive-policies-generate-removal-reasons-only-when-asked-for": {
+      "item_id": "candidate_directive-policies-generate-removal-reasons-only-when-asked-for",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GV7R-policies-generate-removal-reasons-only-when-asked-for.md",
+      "title": "policies): generate removal reasons only when asked for",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8922230942b8c80d135787789011d680ddfbf59eddce4471171218f2b281fbe8",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-31T12:27:17.127Z"
     }
   },
   "ai-builder-brain": {

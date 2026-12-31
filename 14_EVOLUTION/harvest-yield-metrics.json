@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T12:00:44.604Z",
-  "total_cycles_completed": 21649,
-  "total_learnings_persisted": 21649,
-  "total_rules_promoted": 18152,
+  "last_updated": "2026-12-31T12:26:35.371Z",
+  "total_cycles_completed": 21651,
+  "total_learnings_persisted": 21651,
+  "total_rules_promoted": 18156,
   "history": [
-    {
-      "timestamp": "2026-12-30T16:46:15.975Z",
-      "repository": "DefGuard/defguard",
-      "learningId": "learn-github-defguard-defguard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-30T17:11:58.691Z",
-      "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-30T17:12:15.361Z",
       "repository": "ytsaurus/ytsaurus",
@@ -1403,6 +1389,20 @@
       "repository": "thinkingmachines/Inkling-2-Small",
       "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T12:23:23.559Z",
+      "repository": "meshery/meshery",
+      "learningId": "learn-github-meshery-meshery",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-31T12:26:35.371Z",
+      "repository": "meituan-longcat/LongCat-2.5",
+      "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

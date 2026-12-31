@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T12:01:30.505Z",
-  "total_records": 5104,
+  "last_updated": "2026-12-31T12:27:20.348Z",
+  "total_records": 5107,
   "domains": {
     "A": {
       "total": 66,
@@ -2790,7 +2790,7 @@
       ]
     },
     "H": {
-      "total": 1405,
+      "total": 1408,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4196,7 +4196,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-mirage-learnings-core-inva",
         "domain_intelligence-technical-construction-intelligence-crate-crate-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-ggu",
-        "domain_intelligence-technical-construction-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-"
+        "domain_intelligence-technical-construction-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-",
+        "domain_intelligence-technical-construction-intelligence-meituan-longcat-longcat-2-5-core-invariants",
+        "DOM-H-8072F0AB",
+        "domain_intelligence-technical-construction-intelligence-hf-meituan-longcat-longcat-2-5-learnings-cor"
       ]
     },
     "I": {
@@ -72408,8 +72411,8 @@
       "title": "Design Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-meshery-meshery-design-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "b5e31bb4f0b10ef6f9c09e2b17d1f7232bd5b97ec082044156e3b2bcd9d0219a",
-      "created_at": "2026-12-30T02:42:37.223Z"
+      "content_hash": "7a219fa0ab7409f72f05644e46682fbdfb3927b1529924c5d2db9479438f281b",
+      "created_at": "2026-12-31T12:23:24.398Z"
     },
     "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants",
@@ -72417,8 +72420,8 @@
       "title": "Design Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-meshery-meshery-learnings-design-intelligence-meshery-meshery-learnings-core-inv.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "008c8f9679be7a974fab2527726f75954aed28e4993141a414d108b6608d0d39",
-      "created_at": "2026-12-30T02:43:34.057Z"
+      "content_hash": "f0923cc3047898b887a3559317f1369f053cbe51e853be643db12300da1b533a",
+      "created_at": "2026-12-31T12:27:17.585Z"
     },
     "DOM-D-06669E68": {
       "record_id": "DOM-D-06669E68",
@@ -86200,8 +86203,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a49f76520edc734856b04140922f68b848a68d2e7ee2fdfb1762958183647f75",
-      "created_at": "2026-12-31T11:29:18.974Z"
+      "content_hash": "600d9e2ea968076c6b059300534584b8118b8b52d45dfadf7c267d14fde6bc63",
+      "created_at": "2026-12-31T12:27:20.348Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -93264,6 +93267,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-31T12:01:29.077Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-meituan-longcat-longcat-2-5-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-meituan-longcat-longcat-2-5-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: meituan-longcat/LongCat-2.5 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meituan-longcat-longcat-2-5-technical-construction-intelligence-meituan-longc.md",
+      "repository": "meituan-longcat/LongCat-2.5",
+      "content_hash": "c7ac8471173eb5b0daef8bd0a500c7ad0a6f0ce964a4a21d2b1845e129eca81d",
+      "created_at": "2026-12-31T12:26:36.276Z"
+    },
+    "DOM-H-8072F0AB": {
+      "record_id": "DOM-H-8072F0AB",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "MoE Switch Token Invariant Memory Thrashing (BUG-LONGCAT-02)",
+      "content": "Hybrid execution kernels (\"mix\" implementations) must use pre-allocated static execution scratchpads to avoid GPU memory allocator thrashing at switching boundaries.",
+      "content_hash": "8c59cf7872dccdc899133a28b94451a87ea49d2e26b8a7d3f132974ae3ccdb5a",
+      "summary": "Dynamically choosing the execution path without a static buffer pool triggered dynamic allocation calls (`cudaMalloc` / `cudaFree` churn) in -> Hybrid execution kernels (\"mix\" implementations) must use pre-allocated static execution scratchpads to avoid GPU memory allocator thrashing",
+      "provenance": {
+        "source_uri": "project://hf-meituan-longcat-longcat-2.5/hf-meituan-longcat-longcat-2.5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-31T12:26:40.208Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meituan-longcat-longcat-2.5)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` specifies `\"moe_switch_token_num\": 1024` and `\"moe_impl\": \"mix\"`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-31T12:27:13.719Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-meituan-longcat-longcat-2-5-learnings-cor": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-meituan-longcat-longcat-2-5-learnings-cor",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-meituan-longcat-longcat-2.5-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meituan-longcat-longcat-2-5-learnings-technical-construction-intelligence-hf-.md",
+      "repository": "hf-meituan-longcat-longcat-2.5-learnings",
+      "content_hash": "37b0c9fc6d5dba1ab7538646aaf5cfb064b1717e72f383895ccde36dbe8eeae2",
+      "created_at": "2026-12-31T12:27:15.690Z"
     }
   }
 }
