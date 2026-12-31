@@ -23119,3 +23119,5 @@
 | `CYCLE-20261231-1AL9` | `2026-12-31T14:35:08.637Z` | `higurashi-ai/Haru-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md` | Yes (`094b8eb8...`) |
 | `CYCLE-20261231-1BSK` | `2026-12-31T14:35:10.196Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16801` | Yes (`8fbcd322...`) |
 | `CYCLE-20261231-1M2C` | `2026-12-31T14:35:23.508Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16802` | Yes (`d5a52296...`) |
+| `CYCLE-20261231-QIGE` | `2026-12-31T14:54:45.230Z` | `ConceptCountry/qwen-concept-27b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md` | Yes (`48a6f012...`) |
+| `CYCLE-20261231-QQLG` | `2026-12-31T14:54:55.780Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16803` | Yes (`48a016d8...`) |

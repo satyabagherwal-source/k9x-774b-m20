@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T14:35:32.995Z",
+  "last_updated": "2026-12-31T14:55:06.661Z",
   "total_verified_learnings": 9460,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43395,
+  "total_items": 43397,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a26e76cf35dd37b35992be81ab66fdba35fb8cfff9026b88cfc4f41458a59b2",
+      "content_hash": "8ddd5c8d69080839d804600c69f76a44102fe1154c0ce81c048895fde4b145aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T12:47:56.471Z"
+      "persisted_at": "2026-12-31T14:55:06.292Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bf37c4e37e34f2688d4d68949a35d831bb1b03cdd27d166f997e70bfc964e51",
+      "content_hash": "2dd8f2e255119189f600d9085518cc5f42788b855b05c03ea35ed9a56e040734",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T12:47:56.923Z"
+      "persisted_at": "2026-12-31T14:55:06.661Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -258318,8 +258318,8 @@
       "slug": "dnscontrol-dnscontrol",
       "platform": "github",
       "source_url": "https://github.com/DNSControl/dnscontrol",
-      "source_version": "65686e0b",
-      "content_hash": "afbd0d6df84a74f045db3ae3e1de39bb0f22fc2c275118f222f04c3b1cd7db68",
+      "source_version": "e0e2d51b",
+      "content_hash": "48a016d8ee696ad2d1a98a15c1874c3168ceeaf75800e533f69f1e9a6a6a135b",
       "dossier_path": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "promoted_rules": [
@@ -258432,6 +258432,11 @@
           "number": 16559,
           "title": "build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16803,
+          "title": "build(deps): bump step-security/harden-runner from 2.24.0 to 2.24.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258439,7 +258444,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T04:55:24.163Z",
+      "verified_at": "2026-12-31T14:54:55.194Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258481,10 +258486,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-architecture-intelligence-dnscontrol-dnscontrol-core-invar.md",
       "title": "Architecture Intelligence: DNSControl/dnscontrol Core Invariants",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "65686e0b",
-      "content_hash": "6b5fcd3fc733c9318574e6a2e529abd9c8ad1609a16b1fa3869f915eced949f7",
+      "source_version": "e0e2d51b",
+      "content_hash": "a05b6a35b8c5cf888c4158f6ff2810a7b679ead1d44d1e1bed65c66117fefcf2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T04:55:25.536Z"
+      "persisted_at": "2026-12-31T14:54:56.587Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol",
@@ -258493,10 +258498,10 @@
       "relative_path": "08_VERIFICATION/dnscontrol-dnscontrol-verification-protocol-empirical-defect-shield-for-dnscontr.md",
       "title": "Verification Protocol: Empirical Defect Shield for DNSControl/dnscontrol",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "65686e0b",
-      "content_hash": "83b062f628633768f49978fb603eca05289bfa5f83f8d1520ef7d56a6033066d",
+      "source_version": "e0e2d51b",
+      "content_hash": "ecfbc07462a963f0635369f2331646ab6f29bf386228e8ef97cb277616857d31",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T04:55:25.923Z"
+      "persisted_at": "2026-12-31T14:54:57.000Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -258530,9 +258535,9 @@
       "title": "Architecture Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "daa4742d19642267077f08de997cf1477938cc3acc0403e713c22e7c47754820",
+      "content_hash": "3cca919591f1298d50d18ff0e7474d61c7f0d30331152918e4165f3d33b49f90",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T04:55:39.797Z"
+      "persisted_at": "2026-12-31T14:55:03.324Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol-learning",
@@ -258542,9 +258547,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dnscontrol-dnscontrol-learnings",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "609ab9b2b3efaff874451ada215b77ed3aa750f98cc6bd4fe1bb3d079cfe4710",
+      "content_hash": "7a4d0374051230700f4ff823bf672cbc873ed624a6fc0c3979ff4a8bc7a6232c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T04:55:40.222Z"
+      "persisted_at": "2026-12-31T14:55:03.735Z"
     },
     "learn-huggingface-autotrust-jev-35b": {
       "learning_id": "learn-huggingface-autotrust-jev-35b",
@@ -258594,7 +258599,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
       "source_version": "hf-conceptcountry-qwen-concept-27b",
-      "content_hash": "027e30f7c3e3f1c25cbad9bafb101d187df13c6b690e38067489fc18feecf3dc",
+      "content_hash": "48a6f012bbb6b4e3730f5a738f4611f16fc1336dd0863600ff42c37c3b3ffc18",
       "dossier_path": "07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
       "promoted_rules": [
@@ -258614,7 +258619,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T07:42:20.933Z",
+      "verified_at": "2026-12-31T14:54:44.774Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258631,9 +258636,9 @@
       "title": "Research & Knowledge Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
       "repository": "ConceptCountry/qwen-concept-27b",
       "source_version": "hf-conceptcountry-qwen-concept-27b",
-      "content_hash": "9e810f9bb708ba23ebd8626ae71e0f7f467c3bf542c29afbd74acbedc58720a2",
+      "content_hash": "57e3eae5f0b5bcf2eabc5582b071cfb5eb364c5904c70329e2ecf50b4747b588",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T07:42:21.752Z"
+      "persisted_at": "2026-12-31T14:54:45.698Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conceptcountry-qwen-concept-27b-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conceptcountry-qwen-concept-27b-learnings-cor",
@@ -258643,9 +258648,9 @@
       "title": "Research & Knowledge Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
       "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "2450852b88049d449b1d5e1d9d982c01982a6d8ab0f3d417e7a742a3e021f6df",
+      "content_hash": "1d0f52a69e4ef35fd9f7e06d8dceef7ea84bf92c261e689760a29e630ce4374c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T07:42:41.036Z"
+      "persisted_at": "2026-12-31T14:55:00.650Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-35b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-35b-learnings-core-invariants",
@@ -277870,9 +277875,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e98645139345091ab50afbe7829aa4882860fa7620f4e37958c6e4d093998b0",
+      "content_hash": "ae46d3212efd9ca0d00a2c7d393a47a53b02c0c2131c79a4eac48c003d720028",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T12:47:55.996Z"
+      "persisted_at": "2026-12-31T14:55:05.875Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -602031,13 +602036,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7EP1-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QY1P-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a9748dca18af2d1c9023732527acc8aa8f8117ff28227d2b14db17893360c66",
+      "content_hash": "8df201a37a0aefcfb9f3e801b67cfff8bf72331294a394e8f15d7f8552729864",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T12:47:55.430Z"
+      "persisted_at": "2026-12-31T14:55:05.437Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -612621,6 +612626,32 @@
       "content_hash": "5a31e186d724857dfad92bc2294e5e671cc6a070f6eea22191f53667f575a394",
       "domain_letter": "K",
       "persisted_at": "2026-12-31T14:35:32.282Z"
+    },
+    "rule-16803": {
+      "learning_id": "rule-16803",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16803,
+      "title": "build(deps): bump step-security/harden-runner from 2.24.0 to 2.24.1",
+      "source_url": "https://github.com/DNSControl/dnscontrol",
+      "source_version": "e0e2d51b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-31T14:54:55.194Z"
+    },
+    "candidate_directive-build-deps-bump-step-security-harden-runner-from-2-24-0-to-2-24-1": {
+      "item_id": "candidate_directive-build-deps-bump-step-security-harden-runner-from-2-24-0-to-2-24-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QW4L-build-deps-bump-step-security-harden-runner-from-2-24-0-to-2-24-1.md",
+      "title": "build(deps): bump step-security/harden-runner from 2.24.0 to 2.24.1",
+      "repository": "dnscontrol-dnscontrol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6d35f8d3a22361887b4025c235c93b16ebeffc18d26a05599ab81aeb83dbd9ac",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-31T14:55:02.949Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T14:35:32.664Z",
+  "last_updated": "2026-12-31T14:55:05.875Z",
   "total_records": 5111,
   "domains": {
     "A": {
@@ -21521,8 +21521,8 @@
       "title": "Architecture Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-architecture-intelligence-dnscontrol-dnscontrol-core-invar.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "6b5fcd3fc733c9318574e6a2e529abd9c8ad1609a16b1fa3869f915eced949f7",
-      "created_at": "2026-12-30T04:55:25.536Z"
+      "content_hash": "a05b6a35b8c5cf888c4158f6ff2810a7b679ead1d44d1e1bed65c66117fefcf2",
+      "created_at": "2026-12-31T14:54:56.587Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -21539,8 +21539,8 @@
       "title": "Architecture Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-learnings-architecture-intelligence-dnscontrol-dnscontrol-.md",
       "repository": "dnscontrol-dnscontrol-learnings",
-      "content_hash": "daa4742d19642267077f08de997cf1477938cc3acc0403e713c22e7c47754820",
-      "created_at": "2026-12-30T04:55:39.797Z"
+      "content_hash": "3cca919591f1298d50d18ff0e7474d61c7f0d30331152918e4165f3d33b49f90",
+      "created_at": "2026-12-31T14:55:03.324Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-core-invaria",
@@ -21557,8 +21557,8 @@
       "title": "Research & Knowledge Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conceptcountry-qwen-concept-27b-research-knowledge-intelligence-conceptcountr.md",
       "repository": "ConceptCountry/qwen-concept-27b",
-      "content_hash": "9e810f9bb708ba23ebd8626ae71e0f7f467c3bf542c29afbd74acbedc58720a2",
-      "created_at": "2026-12-23T07:42:21.752Z"
+      "content_hash": "57e3eae5f0b5bcf2eabc5582b071cfb5eb364c5904c70329e2ecf50b4747b588",
+      "created_at": "2026-12-31T14:54:45.698Z"
     },
     "DOM-E-5B37AC18": {
       "record_id": "DOM-E-5B37AC18",
@@ -21614,8 +21614,8 @@
       "title": "Research & Knowledge Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conceptcountry-qwen-concept-27b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
-      "content_hash": "2450852b88049d449b1d5e1d9d982c01982a6d8ab0f3d417e7a742a3e021f6df",
-      "created_at": "2026-12-23T07:42:41.036Z"
+      "content_hash": "1d0f52a69e4ef35fd9f7e06d8dceef7ea84bf92c261e689760a29e630ce4374c",
+      "created_at": "2026-12-31T14:55:00.650Z"
     },
     "DOM-D-CE38AA18": {
       "record_id": "DOM-D-CE38AA18",
@@ -26282,8 +26282,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "2e98645139345091ab50afbe7829aa4882860fa7620f4e37958c6e4d093998b0",
-      "created_at": "2026-12-31T12:47:55.996Z"
+      "content_hash": "ae46d3212efd9ca0d00a2c7d393a47a53b02c0c2131c79a4eac48c003d720028",
+      "created_at": "2026-12-31T14:55:05.875Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

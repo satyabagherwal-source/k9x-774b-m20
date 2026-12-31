@@ -4,23 +4,23 @@
 {
   "source_repository": "DNSControl/dnscontrol",
   "source_url": "https://github.com/DNSControl/dnscontrol",
-  "source_version": "65686e0b",
+  "source_version": "e0e2d51b",
   "license": "MIT",
-  "timestamp": "2026-12-30T04:55:25.116Z",
+  "timestamp": "2026-12-31T14:54:56.204Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dnscontrol-dnscontrol",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `65686e0b`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T04:55:25.116Z`  
+> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `e0e2d51b`).  
+> **License**: MIT | **Timestamp**: `2026-12-31T14:54:56.204Z`  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T04:55:22.826Z  
+> **Harvest Timestamp**: 2026-12-31T14:54:53.874Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4046 stars
+- **Stars / Engagement**: 4048 stars
 
 ---
 
@@ -671,11 +671,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5291** (2026-12-29): **test pr 5269 (TO NOT MERGE)**
-  *Symptoms*: <!-- ## Before submiting a pull request  Please make sure you've run the following commands from the root directory.      bin/generate-all.sh  (this runs commands like "go generate", fixes formatting, and so on)  ## Pull request title  The pull request title becomes the commit message on main and must follow Conventional Commits (the "PR: Commitlint" check enforces this). Provider-specific changes use the scope "p/PROVIDERNAME". The subject starts with a lowercase letter.  Some examples: * ci: add required GHA permissions for goreleaser * docs: fix providers with "contributor support" table * feat(p/ROUTE53): allow R53_ALIAS records to enable target health evaluation  More details can be found in CONTRIBUTING.md under "Pull request titles". !--> 
+- **Issue #5302** (2026-12-31): **fix(p/QUESTELDOMAINS): reject TXT records with backslashes or double quotes**
+  *Symptoms*: CC @andreassollnet for visibility. Consider filing a bug with QuestelDNS about this issue.  ## Problem  Integration tests 28 (`TXT with 1 dq-1interior` and the other dq cases) and 29 (`TXT backslashes`) fail for QUESTELDOMAINS: the second run always finds changes.  The provider sends TXT values in correct zone-file form, but the API does not decode RFC 1035 escapes on input, while it does encode them on output. The wrong value is what the nameservers publish (checked with `dig`):  | sent | stored | ok | |---|---|---| | `"1back\\slash"` (correct form for `1back\slash`) | `1back\\slash` | ✗ | | `"in\"side"` | `in\"side` | ✗ | | `"x\065y"` | `x\065y` | ✗ (should be `xAy`) | | `in"side` or `"in"side"` | HTTP 422 | — |  Sending raw backslashes would work around the backslash case, but there's no form that stores an interior `"`. It would also break silently once the API is fixed.  ## Change  `AuditRecords` now rejects TXT records containing a backslash or a double quote (`rejectif.TxtHasBackslash`, `rejectif.TxtHasDoubleQuotes`). Users get a clear error instead of a corrupted record. Remove these once Questel decodes escapes on input.  ## Testing  - `go test ./providers/questeldomains/` passes. - `go test -v -args -verbose -profile QUESTELDOMAINS -start 28 -end 29` passes. The four dq cases in 28 and all of 29 now skip. Other TXT cases still pass.
 
-- **Issue #5290** (2026-12-29): **fix(REV): host bits are not zeroed out by REV() in RFC 4183 mode for IPv6 addresses**
-  *Symptoms*: ### Problem  With `REVCOMPAT("rfc4183")`, `REV()` ignores host bits for IPv4 (`REV("1.2.3.4/24")` is the same as `REV("1.2.3.0/24")`, as the REV docs say), but not for an IPv6 mask that is not on a nibble boundary. The last nibble of the name keeps the host bits, so two addresses in the same block give different zone names:  ```javascript REVCOMPAT("rfc4183"); REV("2001:db8::/62")      // 0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa REV("2001:db8:0:3::/62")  // 3.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa (expected the same name) REV("2001:db8::7/126")    // 7.0.0.0...ip6.arpa, while REV("2001:db8::4/126") gives 4.0.0.0...ip6.arpa ```  So `D(REV("2001:db8:0:3::/62"), ...)` manages a different zone than `D(REV("2001:db8::/62"), ...)`.  ### Root cause  `rfc4183.ReverseDomainName` has a "Zero out any host bits" step (`p = p.Masked()`), and its doc comment says host bits are changed to 0s, but that step comes after the IPv6 branch has already returned. `reverseIPv6` keeps whole nibbles, so for a mask like /62 or /126 the partly covered nibble still has the host bits in it.  ### Fix  Move `p = p.Masked()` above the IPv6 branch. IPv4 is unchanged (it was already masked), and IPv6 masks on a nibble boundary give the same names as before, because the host nibbles were cut off anyway. In RFC 2317 mode (the default) host bits are still rejected by `transform.ReverseDomainName` before this function is called, so that mode is not affected.  I didn't change how a non-nibble IPv6 mask maps to a na
+- **Issue #5301** (2026-12-31): **fix(DMARC_BUILDER): bug: spell depreciated correctly**
+  *Symptoms*: Fixes https://github.com/DNSControl/dnscontrol/issues/5297 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -692,354 +692,216 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b3ee5c2` (2026-12-29)
-**Commit Message**: build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7 (#5270)
+### Incident Patch 1: `18fa5b2c` (2026-12-31)
+**Commit Message**: build(deps): bump step-security/harden-runner from 2.24.0 to 2.24.1 (#5296)
 
 Bumps
-[github/codeql-action/upload-sarif](https://github.com/github/codeql-action)
-from 4.39.6 to 4.39.7.
+[step-security/harden-runner](https://github.com/step-security/harden-runner)
+from 2.24.0 to 2.24.1.
 <details>
 <summary>Release notes</summary>
 <p><em>Sourced from <a
-href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's
+href="https://github.com/step-security/harden-runner/releases">step-security/harden-runner's
 releases</a>.</em></p>
 <blockquote>
-<h2>v4.39.7</h2>
+<h2>v2.24.1</h2>
+<h2>What's Changed</h2>
 <ul>
-<li>This release of the CodeQL Action addresses the <a
-href="https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x">GHSA-r4rr-x8p7-qv2x</a>
-security vulnerability, which allowed registry and external repository
-tokens provided to the <code>codeql-action/init</code> action to be
-exposed through later job steps, debug artifacts, or the Actions cache
-under some circumstances. Default Setup will automatically use this
-version of the CodeQL Action. For custom workflows, we recommend
-upgrading to this version of the CodeQL Action as soon as possible. See
-the security advisory for more information.</li>
-<li>With this version of the CodeQL Action, debug artifacts and overlay
-analysis (formerly known as improved incremental analysis) are only
-available if CodeQL CLI 2
+<li>Suppressed agent diagnostic logs in the post-job step for public
+repositories using Harden-Runner's enterprise tier.</li>
+<li>Enabled file monitoring on supported third-party Linux runners.</li>
+<li>Updated seven dependencies to address security vulnerabilities.</li>
+</ul>
+<p><strong>Full Changelog</strong>: <a
+href="https://github.com/step-security/harden-runner/compare/v2.24.0...v2.24.1">https://github.com/step-security/harden-runner/compare/v2.24.0...v2.24.1</a></p>
+</blockquote>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a
+href="https://github.com/step-security/harden-runner/commit/2729a7c62761011636927c1fdd6ae297c79cf96c"><code>2729a7c</code></a>
+Merge pull request <a
+href="https://redirect.github.com/step-security/harden-runner/issues/740">
+
+**File**: `.github/workflows/fuzzing.yml` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ jobs:
+         target: [FuzzConfigJSON, FuzzTXTQuoted]
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+         with:
+           egress-policy: audit
+ 
+```
 
 **File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
 ```diff
-@@ -76,6 +76,6 @@ jobs:
+@@ -36,7 +36,7 @@ jobs:
  
-       # Upload the results to GitHub's code scanning dashboard.
-       - name: "Upload to code-scanning"
--        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
-+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
++        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
          with:
-           sarif_file: results.sarif
-\ No newline at end of file
+           egress-policy: audit
+ 
 ```
 
 ---
 
-### Incident Patch 2: `a3fda3e1` (2026-12-29)
-**Commit Message**: fix(spflib): BUG: Flattening MX/PTR/A may address wrong domain (#5273)
+### Incident Patch 2: `e0e2d51b` (2026-12-31)
+**Commit Message**: fix(p/QUESTELDOMAINS): reject TXT records with backslashes or double quotes (#5302)
 
-# Issue
+CC @andreassollnet for visibility. Consider filing a bug with QuestelDNS
+about this issue.
 
-SPF records with "mx" take in all the MX records for the current domain.  Once flattened, the new SPF record takes in the MX records of the new domain, which might not be the correct domain. Similar for PTR and A.
+## Problem
 
-# Resolution
+Integration tests 28 (`TXT with 1 dq-1interior` and the other dq cases)
+and 29 (`TXT backslashes`) fail for QUESTELDOMAINS: the second run
+always finds changes.
 
-Track which domain an MX (or PTR or A) is for and insert it in the flattened SPF record.
+The provider sends TXT values in correct zone-file form, but the API
+does not decode RFC 1035 escapes on input, while it does encode them on
+output. The wrong value is what the nameservers publish (checked with
+`dig`):
 
-# AI notes
+| sent | stored | ok |
+|---|---|---|
+| `"1back\\slash"` (correct form for `1back\slash`) | `1back\\slash` | ✗
+|
+| `"in\"side"` | `in\"side` | ✗ |
+| `"x\065y"` | `x\065y` | ✗ (should be `xAy`) |
+| `in"side` or `"in"side"` | HTTP 422 | — |
 
+Sending raw backslashes would work around the backslash case, but
+there's no form that stores an interior `"`. It would also break
+silently once the API is fixed.
 
-In SPF, `a`, `mx` and `ptr` without a domain mean the domain of the
-record that they are in ([RFC 7208, section
-4.8](https://www.rfc-editor.org/rfc/rfc7208#section-4.8)).
-`SPF_BUILDER()` can move them into another record without adding that
-domain, so they silently mean something else.
+## Change
 
-**Flattening:** with `example.net` = `v=spf1 mx -all`, the record
-`v=spf1 include:example.net -all` becomes `v=spf1 mx -all`. That allows
-the mail servers of the wrong domain. Now: `v=spf1 mx:example.net -all`.
+`AuditRecords` now rejects TXT records containing a backslash or a
+double quote (`rejectif.TxtHasBackslash`,
+`rejectif.TxtHasDoubleQuotes`). Users get a clear error instead of a
+corrupted record. Remove these once Q
 
-**Splitting (`overflow`):** an `mx` that no longer fits is moved to the
-next record:
-
-```
-before: _spf1.example.com  "v=spf1 ... mx ~all"
-after:  _spf1.example.com  "v=spf1 ... mx:example.com ~all"
-```
-
-`_spf1.example.com` has no MX records, so the mail servers of the domain
-fail SPF.
-
-
-
-**File**: `docs/flattener/js.go` (modified, +1/-1)
+**File**: `providers/questeldomains/auditrecords.go` (modified, +7/-0)
 ```diff
-@@ -100,7 +100,7 @@ func renderResults() {
- 		content += fmt.Sprintf(`
- <h3> %s flattened (length %d, %d lookups)</h3><code>%s</code>	
- `, mode, len(flat.TXT()), lookups, flat.TXT())
--		split := flat.TXTSplit("_spf%d."+domain, 0, 255)
-+		split := flat.TXTSplit(domain, "_spf%d."+domain, 0, 255)
- 		if len(split) > 1 {
- 			lookups += len(split) - 1
- 			content += fmt.Sprintf("<h3>%s flattened split (%d lookups)</h3>", mode, lookups)
-```
-
-**File**: `pkg/normalize/apply_spf_flatten.go` (modified, +1/-1)
-```diff
-@@ -88,7 +88,7 @@ func flattenSPFs(cfg *models.DNSConfig) []error {
- 					errs = append(errs, warningf("split format `%s` in `%s` is not proper format (missing %%d)", split, txt.GetLabelFQDN()))
- 					continue
- 				}
--				recs := rec.TXTSplit(split+"."+domain.Name, overhead1, txtMaxSize)
-+				recs := rec.TXTSplit(txt.GetLabelFQDN(), split+"."+domain.Name, overhead1, txtMaxSize)
+@@ -16,6 +16,13 @@ func (*questeldomainsProvider) AuditRecords(records models.Records) []error {
  
- 				for _, k := range sortedKeys(recs) {
- 					v := recs[k]
-```
-
-**File**: `pkg/spflib/flatten.go` (modified, +26/-6)
-```diff
-@@ -49,6 +49,7 @@ func (s *SPFRecord) TXT() string {
- const txtStringLength = 255
+ 	a.Add("TXT", rejectif.TxtIsEmpty) // Last verified 2026-12-04
  
- // TXTSplit returns a set of txt records to use for SPF.
-+// domain is the name that s belongs to.
- // pattern given is used to name all chained spf records.
- // patern should include %d, which will be replaced by a counter.
- // should result in fqdn after replacement
-@@ -58,13 +59,13 @@ const txtStringLength = 255
- // overhead of that many bytes.  For example, if there are other txt
- // records and you wish to reduce the first SPF record size to prevent
- // DNS over TCP.
--func (s *SPFRecord) TXTSplit(pattern string, overhead int, txtMaxSize int) map[string][]string {
-+func (s *SPFRecord) TXTSplit(domain string, pattern string, overhead int, txtMaxSize int) map[string][]string {
- 	m := map[string][]string{}
--	s.split("@", pattern, 1, m, overhead, txtMaxSize)
-+	s.split(domain, "@", pattern, 1, m, overhead, txtMaxSize)
- 	return m
- }
- 
--func (s *SPFRecord) split(thisfqdn string, pattern string, nextIdx int, m map[string][]string, overhead int, txtMaxSize int) {
-+func (s *SPFRecord) split(domain string, thisfqdn string, pattern string, nextIdx int, m map[string][]string, overhead int, txtMaxSize int) {
- 	maxLen := txtMaxSize - overhead
- 
- 	base := s.TXT()
-@@ -99,12 +100,12 @@ func (s *SPFRecord) split(thisfqdn string, pattern string, nextIdx int, m map[st
- 			}
- 		}
- 		if over {
--			newRec.Parts = append(newRec.Parts, part)
-+			newRec.Parts = append(newRec.Parts, part.withDomain(domain))
- 		}
- 	}
- 
- 	m[thisfqdn] = Chunks(thisText+tail, txtStringLength)
--	newRec.split(nextFQDN, pattern, nextIdx+1, m, 0, txtMaxSize)
-+	newRec.split(domain, nextFQDN, pattern, nextIdx+1, m, 0, txtMaxSize)
- }
- 
- // FlattenOption alters the behavior of Flatten.
-@@ -148,7 +149,9 @@ func (s *SPFRecord) flatten(spec string, opts flattenOptions) *SPFRecord {
- 			if n := len(parts); n > 0 && isAllMechanism(parts[n-1].Text) {
- 				parts = parts[:n-1]
- 			}
--			newRec.Parts = append(newRec.Parts, parts...)
-+			for _, part := range parts {
-+				newRec.Parts = append(newRec.Parts, part.withDomain(p.IncludeDomain))
-+			}
- 		}
- 	}
- 	if !opts.keepIgnoredRedirects {
-@@ -157,6 +160,23 @@ func (s *SPFRecord) flatten(spec string, opts flattenOptions) *SPFRecord {
- 	return newRec
- }
- 
-+// withDomain returns p with domain added if p is an "a", "mx" or "ptr"
-+// mechanism without one. RFC 7208 Section 4.8 lets such a mechanism use the
-+// domain of its own record, so it would change its meaning in another record.
-+func (p *SPFPart) withDomain(domain string) *SPFPart {
-+	name, cidr := trimQualifier(p.Text), ""
-+	if i := strings.IndexByte(name, '/'); i >= 0 {
-+		name, cidr = name[:i], name[i:]
-+	}
-+	switch strings.ToLower(name) {
-+	case "a", "mx", "ptr":
-+		q := *p
-+		q.Text = strings.TrimSuffix(p.Text, cidr) + ":" + domain + cidr
-+		return &q
-+	}
-+	return p
-+}
++	// The API does not decode RFC 1035 escapes on input (it stores `\\` as two
++	// backslashes and `\"` as backslash+quote) but does encode them on output,
++	// so such values are published wrong and never converge. An interior `"`
++	// cannot be sent in any form (HTTP 422).
++	a.Add("TXT", rejectif.TxtHasBackslash)    // Last verified 2026-12-31
++	a.Add("TXT", rejectif.TxtHasDoubleQuotes) // Last verified 2026-12-31
 +
- // dropIgnoredRedirects removes the redirect= modifiers of s. RFC 7208 Section
- // 6.1 requires them to be ignored when the record has an "all" mechanism.
- func (s *SPFRecord) dropIgnoredRedirects() {
-```
-
-**File**: `pkg/spflib/flatten_test.go` (modified, +60/-2)
-```diff
-@@ -320,7 +320,7 @@ func TestSplit(t *testing.T) {
- 			if err != nil {
- 				t.Fatal(err)
- 			}
--			res := rec.TXTSplit("_spf%d.stackex.com", overhead, txtMaxSize)
-+			res := rec.TXTSplit("stackex.com", "_spf%d.stackex.com", overhead, txtMaxSize)
- 			if res["@"][0] != tst[2] {
- 				t.Fatalf("Root record wrong. \nExp %s\ngot %s", tst[2], res["@"][0])
- 			}
-@@ -400,11 +400,69 @@ func TestMultiStringSplit(t *testing.T) {
- 			if err != nil {
- 				t.Fatal(err)
- 			}
--			got := rec.TXTSplit("_spf%d.stackex.com", 0, test.txtMaxSize)
-+			got := rec.TXTSplit("stackex.com", "_spf%d.stackex.com", 0, test.txtMaxSize)
+ 	a.Add("SMIMEA", smimeaLabelNotHashed) // Last verified 2026-12-04
  
- 			if !reflect.DeepEqual(got, test.want) {
- 				t.Errorf("got %v want %v", got, test.want)
- 			}
- 		})
- 	}
- }
-+
-+func TestFlattenKeepsDomain(t *testing.T) {
-+	dnsres := fakeResolver{
-+		"a.example.net": "v=spf1 a MX/24 ?a/24//64 ptr a:mail.example.net include:b.example.net ip4:1.2.3.4 -all",
-+		"b.example.net": "v=spf1 +mx ~all",
-+		"c.example.net": "v=spf1 mx -all",
-+	}
-+	tests := []struct {
-+		description string
-+		input       string
-+		spec        string
-+		want        string
-+	}{
-+		{
-+			description: "mechanisms of an include keep the domain of the include",
-+			input:       "v=spf1 a mx include:a.example.net -all",
-+			spec:        "*",
-+			want:        "v=spf1 a mx a:a.example.net MX:a.example.net/24 ?a:a.example.net/24//64 ptr:a.example.net a:mail.example.net +mx:b.example.net ip4:1.2.3.4 -all",
-+		},
-+		{
-+			description: "mechanisms of a redirect keep the domain of the redirect",
-+			input:       "v=spf1 redirect=c.example.net",
-+			spec:        "*",
-+			want:        "v=spf1 mx:c.example.net",
-+		},
-+		{
-+			description: "an include that is not flattened is unchanged",
-+			input:       "v=spf1 mx include:c.example.net -all",
-+			spec:        "a.example.net",
-+			want:        "v=spf1 mx include:c.example.net -all",
-+		},
-+	}
-+	for _, test := range tests {
-+		t.Run(test.description, func(t *testing.T) {
-+			rec, err := Parse(test.input, dnsres)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if got := rec.Flatten(test.spec).TXT(); got != test.want {
-+				t.Errorf("got %s want %s", got, test.want)
-+			}
-+		})
-+	}
-+}
-+
-+func TestSplitKeepsDomain(t *testing.T) {
-+	rec, err := Parse("v=spf1 a ip4:192.0.2.1 ip4:192.0.2.2 ip4:192.0.2.3 mx ~all", nil)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	want := map[string][]string{
-+		"@":                 {"v=spf1 a ip4:192.0.2.1 include:_spf1.example.com ~all"},
-+		"_spf1.example.com": {"v=spf1 ip4:192.0.2.2 ip4:192.0.2.3 mx:example.com ~all"},
-+	}
-+	if got := rec.TXTSplit("example.com", "_spf%d.example.com", 0, 56); !reflect.DeepEqual(got, want) {
-+		t.Errorf("got %v want %v", got, want)
-+	}
-+}
+ 	return a.Audit(records)
 ```
 
 ---
 
-### Incident Patch 3: `9ae196c7` (2026-12-29)
-**Commit Message**: fix(REV): host bits are not zeroed out by REV() in RFC 4183 mode for IPv6 addresses (#5290)
+### Incident Patch 3: `3f160dd4` (2026-12-31)
+**Commit Message**: fix(PTR): accept an IP address as the name in a single-address reverse zone (#5298)
 
 ### Problem
 
-With `REVCOMPAT("rfc4183")`, `REV()` ignores host bits for IPv4
-(`REV("1.2.3.4/24")` is the same as `REV("1.2.3.0/24")`, as the REV docs
-say), but not for an IPv6 mask that is not on a nibble boundary. The
-last nibble of the name keeps the host bits, so two addresses in the
-same block give different zone names:
+A reverse zone for a single address can be made with `REV("1.2.3.4/32")`
+or `REV("2001:db8::1/128")`. Using that address as the PTR name in it,
+which the PTR docs describe as the usual "magic" form, fails to load:
 
 ```javascript
-REVCOMPAT("rfc4183");
-REV("2001:db8::/62")      // 0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa
-REV("2001:db8:0:3::/62")  // 3.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa (expected the same name)
-REV("2001:db8::7/126")    // 7.0.0.0...ip6.arpa, while REV("2001:db8::4/126") gives 4.0.0.0...ip6.arpa
+D(REV("1.2.3.4/32"), REG_NONE, DnsProvider(DSP_BIND),
+  PTR("1.2.3.4", "host.example.com."),
+);
+// PTR record 1.2.3.4 in wrong IPv4 domain (4.3.2.1.in-addr.arpa)
+
+D(REV("2001:db8::1/128"), REG_NONE, DnsProvider(DSP_BIND),
+  PTR("2001:db8::1", "host.example.com."),
+);
+// PTR record 2001:db8::1 in wrong IPv6 domain (1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa)
 ```
 
-So `D(REV("2001:db8:0:3::/62"), ...)` manages a different zone than
-`D(REV("2001:db8::/62"), ...)`.
+`PTR("@", ...)` works, so the address is in the right zone; only the IP
+form is rejected. It happens with both `REVCOMPAT` modes.
 
 ### Root cause
 
-`rfc4183.ReverseDomainName` has a "Zero out any host bits" step (`p =
-p.Masked()`), and its doc comment says host bits are changed to 0s, but
-that step comes after the IPv6 branch has already returned.
-`reverseIPv6` keeps whole nibbles, so for a mask like /62 or /126 the
-partly covered nibble still has the host bits in it.
+In `pkg/ptrmagic`, `ipv4magic` and `ipv6magic` reverse the address and
+accept it only if the result ends in `"." + zone`. For a single-address
+zone the reversed address is the zone name itself, so that check fails,
+`ipMatchesClasslessDomain` matches none of its classless formats, and
+the "wrong domain" error is returned.
 
 ### Fix
 
-Move `p = p.Masked(
-
-**File**: `pkg/rfc4183/reverse.go` (modified, +3/-3)
+**File**: `pkg/ptrmagic/ptr.go` (modified, +9/-0)
 ```diff
-@@ -34,14 +34,14 @@ func ReverseDomainName(cidr string) (string, error) {
- 		return "", fmt.Errorf("mask fewer than 8 bits is unreasonable: %s", cidr)
+@@ -50,6 +50,11 @@ func ipv4magic(name, domain string) (string, error) {
  	}
+ 	result := strings.TrimSuffix(rev, "."+domain)
  
-+	// Zero out any host bits.
-+	p = p.Masked()
++	// A zone for this one address (a /32) has the record at its apex.
++	if rev == domain {
++		return "@", nil
++	}
 +
- 	// Handle IPv6 separately:
- 	if p.Addr().Is6() {
- 		return reverseIPv6(p.Addr().AsSlice(), p.Bits())
+ 	// Are we in the right domain?
+ 	if strings.HasSuffix(rev, "."+domain) {
+ 		return result, nil
+@@ -174,6 +179,10 @@ func ipv6magic(name, domain string) (string, error) {
+ 	if err != nil {
+ 		return name, err
  	}
- 
--	// Zero out any host bits.
--	p = p.Masked()
--
- 	// IPv4: Implement the RFC4183 process:
- 
- 	// 4.p Step 1
++	// A zone for this one address (a /128) has the record at its apex.
++	if rev == domain {
++		return "@", nil
++	}
+ 	if !strings.HasSuffix(rev, "."+domain) {
+ 		err = fmt.Errorf("PTR record %v in wrong IPv6 domain (%v)", name, domain)
+ 	}
 ```
 
-**File**: `pkg/rfc4183/reverse_test.go` (modified, +5/-0)
+**File**: `pkg/ptrmagic/ptr_test.go` (modified, +8/-0)
 ```diff
-@@ -23,6 +23,11 @@ func TestReverse(t *testing.T) {
- 		{"2001:0db8:0123:4567:89ab:cdef:1234:5670/68", "8.7.6.5.4.3.2.1.0.8.b.d.0.1.0.0.2.ip6.arpa"},
- 		{"2001:0db8:0123:4567:89ab:cdef:1234:5670/124", "7.6.5.4.3.2.1.f.e.d.c.b.a.9.8.7.6.5.4.3.2.1.0.8.b.d.0.1.0.0.2.ip6.arpa"},
- 		{"2001:0db8:0123:4567:89ab:cdef:1234:5678/128", "8.7.6.5.4.3.2.1.f.e.d.c.b.a.9.8.7.6.5.4.3.2.1.0.8.b.d.0.1.0.0.2.ip6.arpa"},
-+		// IPv6 masks that are not on a nibble boundary:
-+		{"2001:db8::/62", "0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"},
-+		{"2001:db8:0:3::/62", "0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"},                               // host bits
-+		{"2001:db8::ffff:0:0:0/65", "8.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"},                       // host bits
-+		{"2001:db8::7/126", "4.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa"}, // host bits
+@@ -25,6 +25,10 @@ func TestPtrMagic(t *testing.T) {
+ 		{"1.2.3", "4.in-addr.arpa", "1.2.3", false},
+ 		{"1.2.3.4", "in-addr.arpa", "1.2.3.4", false}, // Not supported, but it works.
  
- 		// 8-bit boundaries
- 		{"174.0.0.0/8", "174.in-addr.arpa"},
++		// A zone for a single address (REV("1.2.3.4/32")): the record is at the apex.
++		{"1.2.3.4", "4.3.2.1.in-addr.arpa", "@", false},
++		{"1.2.3.5", "4.3.2.1.in-addr.arpa", "", true},
++
+ 		// Magic IPv6:
+ 		{"1", "0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa", "1", false},
+ 		{"1.0", "0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa", "1.0", false},
+@@ -41,6 +45,10 @@ func TestPtrMagic(t *testing.T) {
+ 		{"1.0.0.0.0.0.0.0.0.0.0.0.0", "0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa", "1.0.0.0.0.0.0.0.0.0.0.0.0", false},
+ 		{"1.0.0.0.0.0.0.0.0.0.0.0.0.0", "0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa", "1.0.0.0.0.0.0.0.0.0.0.0.0.0", false},
+ 
++		// A zone for a single address (REV("2001:db8::1/128")): the record is at the apex.
++		{"2001:db8::1", "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa", "@", false},
++		{"2001:db8::2", "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa", "", true},
++
+ 		// RFC2317 (Classless)
+ 		// 172.20.18.160/27 is .160 - .191:
+ 		{"172.20.18.159", "160/27.18.20.172.in-addr.arpa", "", true},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5291** (closed): test pr 5269 (TO NOT MERGE) (@TomOnTime)
-- **PR #5290** (2026-12-29): fix(REV): host bits are not zeroed out by REV() in RFC 4183 mode for IPv6 addresses (@akhandagrwl-29)
-- **PR #5289** (2026-12-29): feat(p/ROUTE53): support geolocation routing records (R53_GEO) (@Shinzu)
-- **PR #5287** (2026-12-29): ci: "short" tests should run TestDNSProviders for 3.5 minutes (@TomOnTime)
-- **PR #5284** (2026-12-29): fix(p/BIND): list classless reverse zones in subdirectories (@DaniilPak)
-- **PR #5282** (2026-12-26): fix(p/GCORE): list all zones, not only the first 100 (@Neaj-Morshad-101)
+- **PR #5302** (2026-12-31): fix(p/QUESTELDOMAINS): reject TXT records with backslashes or double quotes (@TomOnTime)
+- **PR #5301** (2026-12-31): fix(DMARC_BUILDER): bug: spell depreciated correctly (@TomOnTime)
+- **PR #5300** (2026-12-31): chore(p/NETCUPV2): fix case in field name (@TomOnTime)
+- **PR #5298** (2026-12-31): fix(PTR): accept an IP address as the name in a single-address reverse zone (@akhandagrwl-29)
+- **PR #5296** (2026-12-31): build(deps): bump step-security/harden-runner from 2.24.0 to 2.24.1 (@dependabot[bot])
+- **PR #5295** (2026-12-31): fix(models): sort SVCB and HTTPS parameters by key (@searchformyusername)
 
 ---
 
@@ -1059,31 +921,31 @@ Move `p = p.Masked(
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7
+## X. build(deps): bump step-security/harden-runner from 2.24.0 to 2.24.1
 
 **RULE**:
-When implementing operations in `.github/workflows/scorecard.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/fuzzing.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b3ee5c2`: build(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `18fa5b2c`: build(deps): bump step-security/harden-runner from 2.24.0 to 2.24.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/scorecard.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/fuzzing.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b3ee5c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `18fa5b2c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

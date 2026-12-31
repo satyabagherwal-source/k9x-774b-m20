@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "65686e0b",
+    "sourceVersion": "e0e2d51b",
     "license": "MIT",
-    "contentHash": "afbd0d6df84a74f045db3ae3e1de39bb0f22fc2c275118f222f04c3b1cd7db68",
-    "lastHarvestedAt": "2026-12-30T04:55:24.704Z",
+    "contentHash": "48a016d8ee696ad2d1a98a15c1874c3168ceeaf75800e533f69f1e9a6a6a135b",
+    "lastHarvestedAt": "2026-12-31T14:54:55.785Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -12595,8 +12595,8 @@
     "sourceUrl": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
     "sourceVersion": "hf-conceptcountry-qwen-concept-27b",
     "license": "Open-Source",
-    "contentHash": "027e30f7c3e3f1c25cbad9bafb101d187df13c6b690e38067489fc18feecf3dc",
-    "lastHarvestedAt": "2026-12-23T07:42:21.375Z",
+    "contentHash": "48a6f012bbb6b4e3730f5a738f4611f16fc1336dd0863600ff42c37c3b3ffc18",
+    "lastHarvestedAt": "2026-12-31T14:54:45.236Z",
     "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b"
   },
   "hf-abiray-minimax-h3-image-gguf": {

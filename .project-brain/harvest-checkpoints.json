@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-31T14:35:23.526Z",
+  "last_updated": "2026-12-31T14:54:55.795Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8241,14 +8241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "afbd0d6df84a74f045db3ae3e1de39bb0f22fc2c275118f222f04c3b1cd7db68",
-      "verified_at": "2026-12-30T04:55:24.714Z",
+      "content_hash": "48a016d8ee696ad2d1a98a15c1874c3168ceeaf75800e533f69f1e9a6a6a135b",
+      "verified_at": "2026-12-31T14:54:55.794Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T04:55:24.714Z"
+      "last_updated": "2026-12-31T14:54:55.794Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
@@ -18981,14 +18981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conceptcountry-qwen-concept-27b",
-      "content_hash": "027e30f7c3e3f1c25cbad9bafb101d187df13c6b690e38067489fc18feecf3dc",
-      "verified_at": "2026-12-23T07:42:21.383Z",
+      "content_hash": "48a6f012bbb6b4e3730f5a738f4611f16fc1336dd0863600ff42c37c3b3ffc18",
+      "verified_at": "2026-12-31T14:54:45.245Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T07:42:21.383Z"
+      "last_updated": "2026-12-31T14:54:45.245Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B-NVFP4": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",

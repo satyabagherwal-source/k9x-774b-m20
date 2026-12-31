@@ -23152,3 +23152,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-higurashi-ai-haru-4b` | `https://huggingface.co/higurashi-ai/Haru-4B` | `hf-higuras` | Multi-dimensional audit evidence | 2026-12-31T14:35:08.645Z |
 | `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `ad331ec9` | Multi-dimensional audit evidence | 2026-12-31T14:35:10.203Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `69bf822f` | Multi-dimensional audit evidence | 2026-12-31T14:35:23.515Z |
+| `learn-huggingface-conceptcountry-qwen-concept-27b` | `https://huggingface.co/ConceptCountry/qwen-concept-27b` | `hf-concept` | Multi-dimensional audit evidence | 2026-12-31T14:54:45.236Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `e0e2d51b` | Multi-dimensional audit evidence | 2026-12-31T14:54:55.785Z |

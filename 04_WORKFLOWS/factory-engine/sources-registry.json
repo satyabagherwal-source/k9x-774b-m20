@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T14:35:27.477Z",
-    "lastVerified": "2026-12-31T14:35:27.477Z",
+    "lastChecked": "2026-12-31T14:54:59.942Z",
+    "lastVerified": "2026-12-31T14:54:59.942Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -338,12 +338,12 @@
     "lastVerified": "2026-12-31T01:02:34.023Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T13:47:42.259Z",
-    "lastVerified": "2026-12-31T13:47:42.259Z",
+    "lastChecked": "2026-12-31T14:54:56.170Z",
+    "lastVerified": "2026-12-31T14:54:56.170Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -352,7 +352,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7afbd175"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1916,8 +1917,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T05:21:00.906Z",
-    "lastVerified": "2026-12-31T05:21:00.906Z",
+    "lastChecked": "2026-12-31T14:54:50.944Z",
+    "lastVerified": "2026-12-31T14:54:50.944Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -3498,9 +3499,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-30T01:30:51.857Z",
+    "lastChecked": "2026-12-31T14:54:53.403Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-30T01:30:51.857Z"
+    "lastVerified": "2026-12-31T14:54:53.403Z"
   },
   "sigoden-aichat": {
     "name": "aichat",
@@ -5605,9 +5606,9 @@
   "shoutem-ui": {
     "name": "ui",
     "officialUrl": "https://github.com/shoutem/ui",
-    "lastChecked": "2026-12-27T09:27:19.428Z",
+    "lastChecked": "2026-12-31T14:54:46.122Z",
     "revisionIdentifier": "0e7e547b",
-    "lastVerified": "2026-12-27T09:27:19.428Z"
+    "lastVerified": "2026-12-31T14:54:46.122Z"
   },
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
@@ -5689,14 +5690,14 @@
     "officialUrl": "https://github.com/DNSControl/dnscontrol",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T04:55:22.826Z",
-    "lastVerified": "2026-12-30T04:55:22.826Z",
+    "lastChecked": "2026-12-31T14:54:53.874Z",
+    "lastVerified": "2026-12-31T14:54:53.874Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "afbd0d6df84a74f045db3ae3e1de39bb0f22fc2c275118f222f04c3b1cd7db68",
+    "contentHash": "48a016d8ee696ad2d1a98a15c1874c3168ceeaf75800e533f69f1e9a6a6a135b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6044,12 +6045,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dicklesworthstone-destructive_command_guard": {
-    "name": "Dicklesworthstone/destructive_command_guard",
+    "name": "destructive_command_guard",
     "officialUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T13:54:03.581Z",
-    "lastVerified": "2026-12-29T13:54:03.581Z",
+    "lastChecked": "2026-12-31T14:54:40.933Z",
+    "lastVerified": "2026-12-31T14:54:40.933Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
@@ -6058,7 +6059,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d2acaca2"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
     "name": "Qwen/Qwen3-VL-8B-Instruct",
@@ -14538,6 +14540,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-higurashi-ai-haru-4b",
     "contentHash": "094b8eb84758ce6a4101532bf77a42502b3f644cc8c1e8ed16fe6f7a0e2edc78",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-conceptcountry-qwen-concept-27b": {
+    "name": "ConceptCountry/qwen-concept-27b",
+    "officialUrl": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-31T14:54:43.985Z",
+    "lastVerified": "2026-12-31T14:54:43.985Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
+    "contentHash": "48a6f012bbb6b4e3730f5a738f4611f16fc1336dd0863600ff42c37c3b3ffc18",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
