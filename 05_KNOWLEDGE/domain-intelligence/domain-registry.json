@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T04:59:28.741Z",
+  "last_updated": "2027-01-01T05:14:12.292Z",
   "total_records": 5139,
   "domains": {
     "A": {
@@ -18902,8 +18902,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "58b4d6ac2e7bc8711a730537a1934601a4510910f6c77990c556aabe8b5003a9",
-      "created_at": "2027-01-01T04:09:58.401Z"
+      "content_hash": "d2d801d46db121719b3321c72e58bf3734982d0a920ffe109de28841c01b6324",
+      "created_at": "2027-01-01T05:14:03.469Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18962,8 +18962,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "011a5d4bd93534d7d0c8d62cfd4db1252159523da2ad1fee68e527bf04e1a23d",
-      "created_at": "2027-01-01T02:09:40.517Z"
+      "content_hash": "1b4cfb324cce696f20c95f79c8714db6f08cfcc68f24c00d7557a8bd51051513",
+      "created_at": "2027-01-01T05:14:12.292Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -46983,8 +46983,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/LingSante-3.1-air-VL Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-air-vl-research-knowledge-intelligence-inclusionai-.md",
       "repository": "inclusionAI/LingSante-3.1-air-VL",
-      "content_hash": "7671a6b9645ca9930922613d36af752d02dee0dd14602a419d5f4ed1849fb5a3",
-      "created_at": "2026-12-09T17:07:52.226Z"
+      "content_hash": "d5b972763cdd6126926d02aae950a612eb250cbac8057fe23611353136ca01f7",
+      "created_at": "2027-01-01T05:13:46.377Z"
     },
     "DOM-D-51CE07E9": {
       "record_id": "DOM-D-51CE07E9",
@@ -47034,8 +47034,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-air-vl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-air-vl-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-inclusionai-lingsante-3.1-air-vl-learnings",
-      "content_hash": "2cb31f4e2ac26e606236bcdd0f15b2e30c4523e4a9eb65e55262256cfba9ea94",
-      "created_at": "2026-12-09T17:08:10.943Z"
+      "content_hash": "51ab1a2b2dbeee2b029d664677aa856b6d4867e08b9a415b3848a97fafa7608b",
+      "created_at": "2027-01-01T05:14:09.646Z"
     },
     "domain_intelligence-technical-construction-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -65340,8 +65340,8 @@
       "title": "Quality & Verification Intelligence: vercel-labs/agent-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vercel-labs-agent-desktop-quality-verification-intelligence-vercel-labs-agent-de.md",
       "repository": "vercel-labs/agent-desktop",
-      "content_hash": "2999f9a751e4300fc9b7ac13fe65e863d71cdc81ff30a37959d9378c16ad27e5",
-      "created_at": "2026-12-17T18:42:36.924Z"
+      "content_hash": "dd216413dbd234f925f1602fe92546ece3d33b5bb60ff6ad6ad6a0ca6a3ed854",
+      "created_at": "2027-01-01T05:13:49.594Z"
     },
     "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar",
@@ -65349,8 +65349,8 @@
       "title": "Quality & Verification Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vercel-labs-agent-desktop-learnings-quality-verification-intelligence-vercel-lab.md",
       "repository": "vercel-labs-agent-desktop-learnings",
-      "content_hash": "0de14e39925544c7777605ae53c4889a7d423810e47800d7ea712392c76f0247",
-      "created_at": "2026-12-17T18:42:58.287Z"
+      "content_hash": "ac2cc253d0574bd163f4d9baf553918669ba8afde226b8a53fd6c8f883e0305e",
+      "created_at": "2027-01-01T05:14:08.179Z"
     },
     "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants",

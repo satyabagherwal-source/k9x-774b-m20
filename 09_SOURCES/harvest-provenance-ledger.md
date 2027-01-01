@@ -23315,3 +23315,6 @@ Every entry in this ledger must capture:
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `b3f73863` | Multi-dimensional audit evidence | 2027-01-01T04:41:37.267Z |
 | `learn-huggingface-memtensor-memt-1-0-pro` | `https://huggingface.co/MemTensor/MemT-1.0-Pro` | `hf-memtens` | Multi-dimensional audit evidence | 2027-01-01T04:59:01.793Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `b803f93a` | Multi-dimensional audit evidence | 2027-01-01T04:59:17.014Z |
+| `learn-huggingface-inclusionai-lingsante-3-1-air-vl` | `https://huggingface.co/inclusionAI/LingSante-3.1-air-VL` | `hf-inclusi` | Multi-dimensional audit evidence | 2027-01-01T05:13:45.962Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `8b256fa0` | Multi-dimensional audit evidence | 2027-01-01T05:13:48.768Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0cae3689` | Multi-dimensional audit evidence | 2027-01-01T05:14:02.541Z |

@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T04:59:21.913Z",
-    "lastVerified": "2027-01-01T04:59:21.913Z",
+    "lastChecked": "2027-01-01T05:14:06.973Z",
+    "lastVerified": "2027-01-01T05:14:06.973Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -341,12 +341,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T04:09:56.600Z",
-    "lastVerified": "2027-01-01T04:09:56.600Z",
+    "lastChecked": "2027-01-01T05:14:01.533Z",
+    "lastVerified": "2027-01-01T05:14:01.533Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "afcabddaf2b4899666b8c655472ca34e7a8951f5e24f3ab78a997809d944fed4",
+    "contentHash": "a6304a88108091112afbd01c7e36906f4eb5f499deb4360427994f925d808950",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1461,9 +1461,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-31T21:16:09.605Z",
+    "lastChecked": "2027-01-01T05:13:52.227Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-31T21:16:09.605Z"
+    "lastVerified": "2027-01-01T05:13:52.227Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2344,12 +2344,12 @@
     "revisionIdentifier": "45c85ab7"
   },
   "authzed-spicedb": {
-    "name": "authzed/spicedb",
+    "name": "spicedb",
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T22:32:59.954Z",
-    "lastVerified": "2026-12-30T22:32:59.954Z",
+    "lastChecked": "2027-01-01T05:13:49.703Z",
+    "lastVerified": "2027-01-01T05:13:49.703Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
@@ -2358,7 +2358,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1ca80db9"
   },
   "rosenpass-rosenpass": {
     "name": "rosenpass",
@@ -6737,9 +6738,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2026-12-30T19:05:15.505Z",
+    "lastChecked": "2027-01-01T05:13:54.513Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2026-12-30T19:05:15.505Z"
+    "lastVerified": "2027-01-01T05:13:54.513Z"
   },
   "ynqa-jnv": {
     "name": "jnv",
@@ -8563,9 +8564,9 @@
   "ronitsingh10-finetune": {
     "name": "FineTune",
     "officialUrl": "https://github.com/ronitsingh10/FineTune",
-    "lastChecked": "2026-12-28T03:41:59.334Z",
+    "lastChecked": "2027-01-01T05:13:47.401Z",
     "revisionIdentifier": "2285279d",
-    "lastVerified": "2026-12-28T03:41:59.334Z"
+    "lastVerified": "2027-01-01T05:13:47.401Z"
   },
   "google-tcmalloc": {
     "name": "google/tcmalloc",
@@ -8723,11 +8724,21 @@
     "lastVerified": "2026-12-28T04:48:34.618Z"
   },
   "vercel-labs-agent-desktop": {
-    "name": "agent-desktop",
+    "name": "vercel-labs/agent-desktop",
     "officialUrl": "https://github.com/vercel-labs/agent-desktop",
-    "lastChecked": "2026-12-30T05:09:23.755Z",
-    "revisionIdentifier": "433a9ca3",
-    "lastVerified": "2026-12-30T05:09:23.755Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2027-01-01T05:13:46.712Z",
+    "lastVerified": "2027-01-01T05:13:46.712Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vercel-labs-agent-desktop",
+    "contentHash": "df2cb5aaae81529d4f293abb86aba1ccc578e7ae5e641ee589c5c83c236e2459",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {
     "name": "meta-models/Muse-Spark-Open-816B-A42B",
@@ -15558,6 +15569,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
     "contentHash": "8ae9eb0a479191f509d360067a3d3f6029931990fef3d43a87255913c0bef43c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-inclusionai-lingsante-3.1-air-vl": {
+    "name": "inclusionAI/LingSante-3.1-air-VL",
+    "officialUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T05:13:44.795Z",
+    "lastVerified": "2027-01-01T05:13:44.795Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
+    "contentHash": "7dbf6ae04162cd5b5201231f9babfe5d4f0495fcac3bacf2971399e201e3638c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

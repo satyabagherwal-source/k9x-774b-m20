@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T04:59:29.970Z",
+  "last_updated": "2027-01-01T05:14:13.218Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2027-01-01T03:10:40.187Z",
+      "processed_at": "2027-01-01T05:14:10.094Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1048,7 +1048,7 @@
       "staged_for_review": 1
     },
     "vercel-labs-agent-desktop-learnings.md": {
-      "processed_at": "2026-12-21T03:22:24.050Z",
+      "processed_at": "2027-01-01T05:14:07.271Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3918,9 +3918,9 @@
       "staged_for_review": 1
     },
     "hf-inclusionai-lingsante-3.1-air-vl-learnings.md": {
-      "processed_at": "2026-12-17T22:59:26.903Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 1
+      "processed_at": "2027-01-01T05:14:09.131Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 0
     },
     "hf-thinkingmachines-tml-d24-varloop-research-learnings.md": {
       "processed_at": "2026-12-17T23:15:59.938Z",
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15237,
+  "total_dossiers_evaluated": 15240,
   "total_canonical_promoted": 1322,
-  "total_staged_for_review": 11287
+  "total_staged_for_review": 11289
 }

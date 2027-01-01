@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T04:59:17.023Z",
-  "total_cycles_completed": 21824,
-  "total_learnings_persisted": 21824,
-  "total_rules_promoted": 18270,
+  "last_updated": "2027-01-01T05:14:02.675Z",
+  "total_cycles_completed": 21827,
+  "total_learnings_persisted": 21827,
+  "total_rules_promoted": 18271,
   "history": [
-    {
-      "timestamp": "2026-12-31T09:12:19.208Z",
-      "repository": "infiniflow/infinity",
-      "learningId": "learn-github-infiniflow-infinity",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T09:15:34.078Z",
-      "repository": "fish2018/pansou",
-      "learningId": "learn-github-fish2018-pansou",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T09:31:35.254Z",
-      "repository": "CaviraOSS/LongMemory",
-      "learningId": "learn-github-caviraoss-longmemory",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T09:31:38.288Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1382,27 @@
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T05:13:45.970Z",
+      "repository": "inclusionAI/LingSante-3.1-air-VL",
+      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T05:13:48.776Z",
+      "repository": "vercel-labs/agent-desktop",
+      "learningId": "learn-github-vercel-labs-agent-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T05:14:02.675Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

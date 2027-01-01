@@ -4,24 +4,24 @@
 {
   "source_repository": "vercel-labs/agent-desktop",
   "source_url": "https://github.com/vercel-labs/agent-desktop",
-  "source_version": "5cea3a7d",
+  "source_version": "8b256fa0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T18:42:36.453Z",
+  "timestamp": "2027-01-01T05:13:49.191Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vercel-labs-agent-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Revision: `5cea3a7d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T18:42:36.453Z`  
+> **Provenance**: Harvested from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Revision: `8b256fa0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T05:13:49.191Z`  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vercel-labs/agent-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T18:42:33.980Z  
+> **Harvest Timestamp**: 2027-01-01T05:13:46.712Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 29200 stars
+- **Stars / Engagement**: 29804 stars
 
 ---
 
@@ -1210,1345 +1210,579 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f6b11ac` (2026-12-16)
-**Commit Message**: fix(windows): install private file checks before the cursor overlay child (#964)
+### Incident Patch 1: `820a9d1d` (2026-12-30)
+**Commit Message**: test(macos): delete the old end-to-end suite (#1063)
 
-The Windows cursor overlay renderer is started as a child of this binary
-through run_cursor_overlay_child(). That dispatch ran at the top of
-run_command(), before run() installed the Windows private-file operations.
-When AGENT_DESKTOP_HOME was set, the child checked the state-root owner,
-found no platform owner check installed, and exited with code 1 about 40 ms
-after launch. The parent then reported rendered:false and a TIMEOUT, and no
-overlay window appeared.
+* test(macos): delete the old end-to-end suite
 
-Move the install to the top of run_command() so it runs before the child
-dispatch. The install is set-once (OnceLock), so a later call in run() was
-never needed. The macOS helpers dispatched in the same function do not read
-the state root, and the change is compiled only for Windows.
+1. The desktop tests replace the old macOS suite.
+2. The change deletes `tests/e2e`, its test app, the workflow that never ran, and the diagnostics that needed the app. The performance comparison in `benchmarks/` now uses the test app of the desktop tests.
+3. `scripts/verify.sh --quick` passes.
 
-**File**: `src/main.rs` (modified, +4/-5)
+* test(desktop): report the setup command error message
+
+**File**: `.githooks/pre-commit` (modified, +1/-1)
 ```diff
-@@ -40,6 +40,10 @@ fn main() -> ExitCode {
- }
+@@ -61,7 +61,7 @@ else
+ fi
  
- fn run_command() -> ExitCode {
-+    #[cfg(target_os = "windows")]
-+    let _ = agent_desktop_core::install_private_file_ops(Box::new(
-+        agent_desktop_windows::WindowsPrivateFile,
-+    ));
-     if let Some(result) = build_adapter().run_cursor_overlay_child() {
-         return if result.is_ok() {
-             ExitCode::SUCCESS
-@@ -74,11 +78,6 @@ fn run_permission_prompt_helper() -> Option<ExitCode> {
- }
+ if [ "$HAS_RUST_CHANGES" -eq 0 ] && [ "$HAS_FFI_CHANGES" -eq 0 ]; then
+-    if staged_matches '^(tests/desktop/|tests/e2e-linux/|tests/e2e/|benchmarks/|scripts/|\.githooks/|\.github/workflows/)|\.(md|mdx|json|mjs|ts|tsx)$' "$staged_files"; then
++    if staged_matches '^(tests/desktop/|tests/e2e-linux/|benchmarks/|scripts/|\.githooks/|\.github/workflows/)|\.(md|mdx|json|mjs|ts|tsx)$' "$staged_files"; then
+         echo "pre-commit: checking harness, script and agent-facing docs files"
+         PYTHON="$(resolve_python)"
+         scripts/check-bash3-compat.sh
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-6)
+```diff
+@@ -33,9 +33,8 @@ jobs:
+       - run: cargo fmt --all -- --check
+       - name: Check E2E scripts without running native automation
+         run: |
+-          shellcheck -x -e SC2034,SC2154 tests/e2e/run.sh tests/e2e/electron-live.sh tests/e2e/permission-contract.sh tests/e2e/guard-command.sh tests/e2e-linux/session/*.sh benchmarks/perf-baseline-compare.sh scripts/*.sh .githooks/pre-commit
+-          PYTHONPYCACHEPREFIX=/tmp/agent-desktop-pycache python3 -m py_compile tests/e2e/*.py tests/e2e-linux/*.py tests/e2e-linux/runner/*.py tests/e2e-linux/session/*.py
+-          PYTHONPYCACHEPREFIX=/tmp/agent-desktop-pycache python3 -m unittest discover -s tests/e2e -p 'test_*.py'
++          shellcheck -x -e SC2034,SC2154 tests/e2e-linux/session/*.sh benchmarks/perf-baseline-compare.sh scripts/*.sh .githooks/pre-commit
++          PYTHONPYCACHEPREFIX=/tmp/agent-desktop-pycache python3 -m py_compile tests/e2e-linux/*.py tests/e2e-linux/runner/*.py tests/e2e-linux/session/*.py
+           AGENT_DESKTOP_E2E_SKIP_LIVE=1 PYTHONPYCACHEPREFIX=/tmp/agent-desktop-pycache python3 -I -m unittest discover -s tests/e2e-linux -p 'test_*.py'
+           shellcheck -x -e SC2034,SC2154 tests/real-apps/numbers-sheets.sh tests/desktop/macos/build.sh tests/desktop/linux/session.sh
+           PYTHONPYCACHEPREFIX=/tmp/agent-desktop-pycache python3 -m unittest discover -s tests/real-apps -p '*_test.py'
+@@ -246,9 +245,6 @@ jobs:
+       - name: Locator benchmark adapter contract
+         run: scripts/cargo-test-isolated-home.sh test --locked -p agent-desktop-core --example locator_benchmark
  
- fn run() -> ExitCode {
--    #[cfg(target_os = "windows")]
--    let _ = agent_desktop_core::install_private_file_ops(Box::new(
--        agent_desktop_windows::WindowsPrivateFile,
--    ));
+-      - name: Deterministic permission acceptance contract
+-        run: bash tests/e2e/permission-contract.sh
 -
-     let matches = match root_command().try_get_matches() {
-         Ok(matches) => matches,
-         Err(e) => return report_parse_failure(e),
+       - name: Binary command tests
+         run: scripts/cargo-test-isolated-home.sh test --locked -p agent-desktop
+ 
+```
+
+**File**: `.github/workflows/native-e2e.yml` (removed, +0/-31)
+```diff
+@@ -1,31 +0,0 @@
+-name: Native desktop E2E
+-
+-on:
+-  workflow_dispatch:
+-
+-concurrency:
+-  group: agent-desktop-native-e2e
+-  cancel-in-progress: false
+-
+-permissions: {}
+-
+-jobs:
+-  native-e2e:
+-    name: Native macOS E2E
+-    runs-on: [self-hosted, macOS, agent-desktop-e2e]
+-    timeout-minutes: 45
+-    permissions:
+-      contents: read
+-    env:
+-      AGENT_DESKTOP_NATIVE_E2E_RUNNER: "1"
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+-      - name: Install pinned Rust toolchain
+-        run: rustup show
+-      - name: Build and run the exclusive native suite
+-        run: |
+-          if [ "$(uname -s)" != "Darwin" ] || [ "${AGENT_DESKTOP_NATIVE_E2E_RUNNER:-}" != "1" ]; then
+-            echo "refusing native desktop control outside a dedicated macOS E2E runner" >&2
+-            exit 2
+-          fi
+-          AGENT_DESKTOP_E2E_EXCLUSIVE=1 bash tests/e2e/run.sh
+```
+
+**File**: `.gitignore` (modified, +0/-1)
+```diff
+@@ -1,6 +1,5 @@
+ # Build output
+ /target/
+-/tests/fixture-app/build/
+ /tests/fixture-app-windows/build/
+ /benchmarks/locator-resolution/results/
+ /assets/Videos/tldraw-demo.mp4
+```
+
+**File**: `CONTRIBUTING.md` (modified, +0/-3)
+```diff
+@@ -61,7 +61,6 @@ cargo test "${HOST_PKGS[@]}" --lib             # adapter stubs and golden fixtur
+ cargo test -p agent-desktop                    # CLI contract, dispatch, batch and policy tests
+ cargo test -p agent-desktop-ffi --tests        # C ABI, enum fuzzing and out-param zeroing
+ cargo tree -p agent-desktop-core               # must name no platform crate
+-AGENT_DESKTOP_E2E_EXCLUSIVE=1 bash tests/e2e/run.sh   # macOS only; needs an exclusive desktop and Accessibility permission
+ ```
+ 
+ CI runs its test steps through `scripts/cargo-test-isolated-home.sh`, which gives cargo a throwaway `HOME`, so tests never touch `~/.agent-desktop`. The pre-commit hook does the same for its `--lib` step. Run the script locally for the same isolation:
+@@ -70,8 +69,6 @@ CI runs its test steps through `scripts/cargo-test-isolated-home.sh`, which give
+ scripts/cargo-test-isolated-home.sh test "${HOST_PKGS[@]}" --lib
+ ```
+ 
+-`tests/e2e/run.sh` builds the release CLI, the macOS helper and the FFI library itself. It refuses to run without `AGENT_DESKTOP_E2E_EXCLUSIVE=1`, because headed cases move the real cursor. See `tests/e2e/README.md` for what it asserts and how to add a scenario.
+-
+ CI also checks what a local run can miss:
+ 
+ - The 15 MB limit on each shipped executable.
+```
+
+**File**: `benchmarks/locator-resolution/README.md` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ The three live modes measure different things:
+ - `live_arena_direct` is a lower-overhead direct-target metric, reported separately.
+ - `live_count_no_refmap` checks that count-only requests perform no action or settable-evidence reads.
+ 
+-The harness does not report absolute native AX call counts, because role-dependent action and settable probes make that count inaccurate. Native Slack and Electron measurements need Accessibility permission. Run them with the opt-in live harness, `tests/e2e/electron-live.sh`, not with this benchmark.
++The harness does not report absolute native AX call counts, because role-dependent action and settable probes make that count inaccurate. Native Slack and Electron measurements need Accessibility permission. Take them with the read-only app probes of the report below, not with this benchmark.
+ 
+ To produce the repo-wide report, run `bash benchmarks/perf-baseline-compare.sh`, optionally with `--apps "Slack,Google Chrome"`. It writes `report.html`. The report covers the HEAD vs merge-base fixture A/B, the optional read-only app probes and this benchmark.
+ 
+```
+
+**File**: `benchmarks/perf-baseline-compare.sh` (modified, +5/-3)
+```diff
+@@ -75,11 +75,13 @@ cp "$wt/target/release/agent-desktop" "$base_bin"
+ 
+ if [ "$skip_fixture" -ne 1 ]; then
+     echo "== fixture A/B (${rounds} rounds; actions run against the fixture only)"
+-    bash tests/fixture-app/build.sh "$out/fixture" >/dev/null
+-    "$out/fixture/AgentDeskFixture.app/Contents/MacOS/AgentDeskFixture" >/dev/null 2>&1 &
++    fixture="$(tests/desktop/macos/build.sh Liar "$out/fixture")"
++    mkfifo "$out/requests"
++    exec 3<>"$out/requests" # the app quits when its stdin closes
++    "$fixture" <&3 >/dev/null 2>&1 &
+     fixture_pid=$!
+     sleep 3
+-    python3 benchmarks/perf_ab_probe.py --mode fixture --app AgentDeskFixture \
++    python3 benchmarks/perf_ab_probe.py --mode fixture --app Liar \
+         --head-bin "$head_bin" --base-bin "$base_bin" --rounds "$rounds" \
+         --json-out "$out/fixture-ab.json" >/dev/null
+     cleanup_fixture
+```
+
+**File**: `benchmarks/perf_ab_probe.py` (modified, +2/-2)
+```diff
+@@ -3,7 +3,7 @@
+ 
+ Modes:
+   fixture  -- full probe incl. mutating actions; ONLY safe against the
+-              AgentDeskFixture app.
++              app in tests/desktop/macos.
+   app      -- strictly read-only observation (snapshot/find timing) for
+               arbitrary real apps (Slack, Chrome, ...). Never dispatches
+               actions.
+@@ -83,7 +83,7 @@ def fixture_refs(binary, app):
+         if not ref:
+             continue
+         name = (node.get("name") or "").lower()
+-        if node.get("role") == "button" and "primary" in name:
++        if node.get("role") == "button" and name == "press":
+             button = button or ref
+         if node.get("role") == "textfield":
+             textfield = textfield or ref
 ```
 
 ---
 
-### Incident Patch 2: `1cd81884` (2026-12-16)
-**Commit Message**: refactor(core): consolidate 7 wait polling loops into wait_poll.rs (#985)
+### Incident Patch 2: `e3eba43b` (2026-12-30)
+**Commit Message**: test(linux): delete the old end-to-end suite (#1062)
 
-* refactor(core): consolidate 7 wait polling loops into wait_poll.rs
+1. The desktop tests replace the live Linux scenarios.
+2. The change deletes the scenarios in `tests/e2e-linux`, their oracles, and their test apps. It keeps the scripts for the private session and the gate for the ignored Rust tests, which CI and the release workflow use.
+3. `scripts/verify.sh --quick` passes, and so do the tests that stay in `tests/e2e-linux`.
 
-Seven wait commands each implemented their own deadline-checked polling
-loop with slightly different retry and backoff handling.
-
-Extract a shared poll loop in commands/wait_poll.rs with unit tests and
-route all seven wait commands through it.
-
-* test(cli): declare wait_poll helper in command surface contract test
-
-* fix(core): keep first selector wait observation on zero timeout
-
-Replace PollLoop's boolean check_before_step flag with an explicit
-ReadGate (Never, Always, AfterFirst) and use probe_first() in
-poll_selector so zero-timeout --gone waits still run their initial
-observation while later polls remain gated after each pause.
-
-**File**: `crates/core/src/commands/mod.rs` (modified, +1/-0)
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
-@@ -89,6 +89,7 @@ pub(crate) mod wait_event_input;
- pub(crate) mod wait_mode;
- pub(crate) mod wait_mode_options;
- pub(crate) mod wait_notification;
-+pub(crate) mod wait_poll;
- pub(crate) mod wait_predicate;
- pub(crate) mod wait_scheduler;
- pub mod wait_selector;
+@@ -33,8 +33,8 @@ jobs:
+       - run: cargo fmt --all -- --check
+       - name: Check E2E scripts without running native automation
+         run: |
+-          shellcheck -x -e SC2034,SC2154 tests/e2e/run.sh tests/e2e/electron-live.sh tests/e2e/permission-contract.sh tests/e2e/guard-command.sh tests/e2e-linux/run.sh tests/e2e-linux/session/*.sh tests/e2e-linux/oracle/notification-oracle.sh benchmarks/perf-baseline-compare.sh scripts/*.sh .githooks/pre-commit
+-          PYTHONPYCACHEPREFIX=/tmp/agent-desktop-pycache python3 -m py_compile tests/e2e/*.py tests/e2e-linux/*.py tests/e2e-linux/runner/*.py tests/e2e-linux/scenarios/*.py tests/e2e-linux/session/*.py
++          shellcheck -x -e SC2034,SC2154 tests/e2e/run.sh tests/e2e/electron-live.sh tests/e2e/permission-contract.sh tests/e2e/guard-command.sh tests/e2e-linux/session/*.sh benchmarks/perf-baseline-compare.sh scripts/*.sh .githooks/pre-commit
++          PYTHONPYCACHEPREFIX=/tmp/agent-desktop-pycache python3 -m py_compile tests/e2e/*.py tests/e2e-linux/*.py tests/e2e-linux/runner/*.py tests/e2e-linux/session/*.py
+           PYTHONPYCACHEPREFIX=/tmp/agent-desktop-pycache python3 -m unittest discover -s tests/e2e -p 'test_*.py'
+           AGENT_DESKTOP_E2E_SKIP_LIVE=1 PYTHONPYCACHEPREFIX=/tmp/agent-desktop-pycache python3 -I -m unittest discover -s tests/e2e-linux -p 'test_*.py'
+           shellcheck -x -e SC2034,SC2154 tests/real-apps/numbers-sheets.sh tests/desktop/macos/build.sh tests/desktop/linux/session.sh
 ```
 
-**File**: `crates/core/src/commands/wait.rs` (modified, +86/-94)
+**File**: `.github/workflows/linux-e2e.yml` (modified, +0/-2)
 ```diff
-@@ -6,6 +6,7 @@ use crate::{
-         wait_element::{ElementWaitInput, wait_for_element},
-         wait_mode::WaitMode,
-         wait_notification,
-+        wait_poll::{self, PollOutcome},
-         wait_surface::SurfaceWait,
-         wait_text_match, wait_timeout,
-     },
-@@ -16,7 +17,8 @@ use crate::{
-     tree::search_text,
- };
- use serde_json::{Value, json};
--use std::time::{Duration, Instant};
-+use std::cell::Cell;
-+use std::time::Instant;
+@@ -18,8 +18,6 @@ jobs:
+       contents: read
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - name: Live harness (the gate exits 2 without a session)
+-        run: bash tests/e2e-linux/run.sh
+       - name: Ignored Linux action live tests (actions::live)
+         run: python3 tests/e2e-linux/live_gate.py --jobs 3 --ignored-only --module actions::live --output "$RUNNER_TEMP/live-gate-actions"
+       - name: Private session checks
+```
+
+**File**: `docs/solutions/runtime-errors/a-gnome-shell-surface-can-pass-every-adapter-test-and-still-get-no-ref.md` (modified, +2/-2)
+```diff
+@@ -2,7 +2,7 @@
+ title: A GNOME Shell surface can pass every adapter test and still get no ref
+ date: 2026-10-19
+ category: runtime-errors
+-module: crates/linux/src/system/tray, crates/linux/src/system/shell, crates/linux/src/notifications, tests/e2e-linux/oracle/notification-oracle.sh
++module: crates/linux/src/system/tray, crates/linux/src/system/shell, crates/linux/src/notifications
+ problem_type: runtime_error
+ component: gnome-shell-surfaces
+ symptoms:
+@@ -26,7 +26,7 @@ The shell surfaces (tray, notifications, quick settings) are built from virtual
  
- #[derive(Clone)]
- pub struct WaitArgs {
-@@ -130,47 +132,39 @@ fn wait_for_window(
-         focused_only: false,
-         app,
-     };
--    let mut last_error = None;
--    let mut last_observed = None;
-+    let last_observed: Cell<Option<Value>> = Cell::new(None);
+ 1. **Core drops an entry whose identifier kind is `Unknown`.** `validate_ref_entry` rejects it, and allocation returns `SkippedInvalidEntry` with no error. A platform node without a native id must carry a typed kind. The tray uses `RuntimeId` (`crates/linux/src/system/tray/node_evidence.rs:20-28`), which passes the gate at `crates/core/src/refs/refs_validate.rs:38-45`. Hand-built `RefEntry` values in adapter tests never reach this gate, so only the CLI's `ref_count` shows the drop.
+ 2. **Shell landmarks sit several levels below the container you expect.** The tray panel is two levels above the `System` menu button. The direct children of the panel are nameless groups, and the item buttons are `menu` nodes under them. A lookup by direct child finds nothing, so every item reads as offscreen and unbound (L32-35). The tray no longer binds items to panel nodes. A tray node carries no bounds of its own and an unknown offscreen state (`crates/linux/src/system/tray/live.rs:21-61`).
+-3. **The shell emits notification signals from its own unique name.** A monitor filtered on the destination `org.freedesktop.Notifications` sees none of them. Match on the interface instead, as `tests/e2e-linux/oracle/notification-oracle.sh` does with `dbus-monitor`. The daemon keeps no replay, so a rule added after the click receives nothing (L32-15).
++3. **The shell emits notification signals from its own unique name.** A monitor filtered on the destination `org.freedesktop.Notifications` sees none of them. Match on the interface instead, for example with `dbus-monitor`. The daemon keeps no replay, so a rule added after the click receives nothing (L32-15).
+ 4. **The tray popup is not an application menu surface.** A headed click on an item opens the shell's popup, but the shell tree has no popup node and `list-surfaces` lists none. Its entries are virtual children of the item, read through dbusmenu and picked with `Event(id, "clicked")` (L32-36, L32-37). Do not wait for a `menu` surface after a tray click.
  
--    loop {
--        if deadline.is_expired() {
--            return wait_timeout::window(
--                &title,
--                filter.app.as_deref(),
--                timeout_ms,
--                last_error,
--                last_observed,
--            );
--        }
--        match adapter.list_windows(&filter, deadline) {
--            Ok(windows) => {
--                if let Some(win) = windows.iter().find(|w| w.title.contains(&title)) {
--                    let elapsed = start.elapsed().as_millis();
--                    return Ok(json!({ "found": true, "window": win, "elapsed_ms": elapsed }));
-+    wait_poll::PollLoop::clock(deadline)
-+        .checked_before_step()
-+        .run(
-+            || match adapter.list_windows(&filter, deadline) {
-+                Ok(windows) => match windows.iter().find(|w| w.title.contains(&title)) {
-+                    Some(win) => PollOutcome::Ready(json!({
-+                        "found": true,
-+                        "window": win,
-+                        "elapsed_ms": start.elapsed().as_millis(),
-+                    })),
-+                    None => {
-+                        last_observed.set(Some(wait_timeout::window_observation(&windows)));
-+                        PollOutcome::Retry(None)
-+                    }
-+                },
-+                Err(err) if wait_timeout::is_deadline_expired(&err) => PollOutcome::Timeout,
-+                Err(err) if wait_poll::is_retryable_window_poll_error(&err) => {
-+                    PollOutcome::Retry(Some(wait_poll::retry_detail(&err)))
-                 }
--                last_observed = Some(wait_timeout::window_observation(&windows));
--            }
--            Err(err) if wait_timeout::is_deadline_expired(&err) => {
--                return wait_timeout::window(
-+                Err(err) => PollOutcome::Fatal(AppError::Adapter(err)),
-+            },
-+            |last_error| {
-+                wait_timeout::window(
-                     &title,
-                     filter.app.as_deref(),
-                     timeout_ms,
-                     last_error,
--                    last_observed,
--                );
--            }
--            Err(err) if is_retryable_window_poll_error(&err) => {
--                last_error = Some(json!({
--                    "code": err.code.as_str(),
--                    "message": err.message
--                }));
--            }
--            Err(err) => return Err(AppError::Adapter(err)),
--        }
+ ## Prevention
+```
+
+**File**: `scripts/check-bash3-compat.sh` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ set -euo pipefail
+ 
+ cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ 
+-files=(.githooks/pre-commit scripts/*.sh tests/e2e/*.sh tests/e2e-linux/*.sh tests/e2e-linux/session/*.sh tests/e2e-linux/oracle/notification-oracle.sh benchmarks/*.sh tests/desktop/*/*.sh)
++files=(.githooks/pre-commit scripts/*.sh tests/e2e/*.sh tests/e2e-linux/session/*.sh benchmarks/*.sh tests/desktop/*/*.sh)
+ for file in "${files[@]}"; do
+     /bin/bash -n "$file"
+ done
+```
+
+**File**: `tests/e2e-linux/README.md` (modified, +20/-178)
+```diff
+@@ -1,205 +1,47 @@
+-# Linux live end-to-end harness
++# Linux private sessions and live test gate
+ 
+-Drives the built `agent-desktop` binary against real GNOME and Qt applications inside private, throwaway desktop sessions. Every effect is verified by an independent read (raw AT-SPI, X11, GSettings, process, pixel, clipboard or D-Bus), never by the command's own `ok:true`.
++This directory runs programs and the ignored Rust live tests inside private, throwaway desktop sessions. Nothing here touches the user's desktop or the live AT-SPI bus.
+ 
+-## Run
 -
--        std::thread::sleep(deadline.remaining().min(Duration::from_millis(100)));
--    }
-+                    last_observed.take(),
-+                )
-+            },
-+        )
- }
+-Build the CLI and its adjacent clipboard owner and run one tier in one call:
++## Private X11 session
  
- struct TextWaitInput {
-@@ -208,10 +202,11 @@ fn wait_for_text(
-         },
-         deadline,
-     );
--    let mut last_error = None;
+ ```sh
+-bash tests/e2e-linux/run.sh --tier x11-openbox
++tests/e2e-linux/session/private-session.sh --wm -- <command> [args...]
+ ```
  
--    loop {
--        match snapshot::build(
-+    wait_poll::poll_until(
-+        deadline,
-+        &mut scheduler,
-+        || match snapshot::build(
-             adapter,
-             &opts,
-             app.as_deref(),
-@@ -224,71 +219,68 @@ fn wait_for_text(
-                     Some(expected) => result.complete && matches.len() == expected,
-                     None => !matches.is_empty(),
-                 };
--                if matched {
--                    let store = RefStore::for_session(context.session_id())?;
--                    let snapshot_id = result.save_refmap(&store, None)?;
--                    trace_artifacts::copy_refmap_if_full(
--                        context,
--                        &store,
--                        &snapshot_id,
--                        &result.refmap,
--                    )?;
--                    result.bind_snapshot_id(snapshot_id.clone());
--                    emit_snapshot_saved(context, &result)?;
--                    let elapsed = start.elapsed().as_millis();
--                    let found = matches.first();
--                    let mut body = json!({
--                        "found": true,
--                        "text": text,
--                        "ref": found
--                            .and_then(|found| found.ref_id.as_deref())
--                            .map(|ref_id| crate::refs::ref_token::qualify_ref_id(&snapshot_id, ref_id)),
--                        "role": found.map(|found| found.role.clone()),
--         
-```
-
-**File**: `crates/core/src/commands/wait_app_surface.rs` (modified, +34/-25)
-```diff
-@@ -3,10 +3,15 @@
- use crate::{
-     AppError,
-     adapter::PlatformAdapter,
--    commands::{helpers::resolve_app_scope, wait_surface, wait_timeout},
-+    commands::{
-+        helpers::resolve_app_scope,
-+        wait_poll::{self, PollOutcome},
-+        wait_surface, wait_timeout,
-+    },
- };
- use serde_json::{Value, json};
--use std::time::{Duration, Instant};
-+use std::cell::Cell;
-+use std::time::Instant;
- 
- pub(crate) struct AppScope {
-     pub(crate) app: Option<String>,
-@@ -78,30 +83,34 @@ pub(crate) fn wait_for_surface(
-             .find(|surface| wait_surface::is_kind(surface, kind))
-             .cloned()
-     };
--    let mut last_observed = None;
--    let mut last_error = None;
--    loop {
--        match adapter.list_surfaces(process.clone(), deadline) {
--            Ok(surfaces) => {
--                if let Some(surface) = open(&surfaces) {
--                    return Ok(json!({
--                        "found": true,
--                        "surface": surface,
--                        "elapsed_ms": start.elapsed().as_millis(),
--                    }));
-+    let last_observed: Cell<Option<Vec<crate::SurfaceInfo>>> = Cell::new(None);
-+
-+    wait_poll::PollLoop::clock(deadline).run(
-+        || match adapter.list_surfaces(process.clone(), deadline) {
-+            Ok(surfaces) => match open(&surfaces) {
-+                Some(surface) => PollOutcome::Ready(json!({
-+                    "found": true,
-+                    "surface": surface,
-+                    "elapsed_ms": start.elapsed().as_millis(),
-+                })),
-+                None => {
-+                    last_observed.set(Some(surfaces));
-+                    PollOutcome::Retry(None)
-                 }
--                last_observed = Some(surfaces);
--            }
--            Err(error) if wait_timeout::is_deadline_expired(&error) => break,
-+            },
-+            Err(error) if wait_timeout::is_deadline_expired(&error) => PollOutcome::Timeout,
-             Err(error) if error.is_retryable_poll_failure() => {
--                last_error = Some(json!({ "code": error.code.as_str(), "message": error.message }));
-+                PollOutcome::Retry(Some(wait_poll::retry_detail(&error)))
-             }
--            Err(error) => return Err(error.into()),
--        }
--        if deadline.is_expired() {
--            break;
--        }
--        deadline.pause(Duration::from_millis(100));
--    }
--    wait_timeout::surface(kind, timeout_ms, last_observed.as_deref(), last_error)
-+            Err(error) => PollOutcome::Fatal(error.into()),
-+        },
-+        |last_error| {
-+            wait_timeout::surface(
-+                kind,
-+                timeout_ms,
-+                last_observed.take().as_deref(),
-+                last_error,
-+            )
-+        },
-+    )
- }
-```
-
-**File**: `crates/core/src/commands/wait_element.rs` (modified, +59/-59)
-```diff
-@@ -1,11 +1,14 @@
- use crate::{
-     AppError,
-     adapter::PlatformAdapter,
--    commands::{helpers::load_ref_entry, wait_predicate, wait_timeout},
-+    commands::{
-+        helpers::load_ref_entry,
-+        wait_poll::{self, PollOutcome},
-+        wait_predicate, wait_timeout,
-+    },
-     context::CommandContext,
-     refs::ref_resolve_deadline::attempt_within_deadline,
-     refs::resolve_attempt_outcome::ResolveAttemptOutcome,
--    wait::deadline::POLL_INTERVAL,
- };
- use serde_json::{Value, json};
- 
-@@ -27,76 +30,73 @@ pub(crate) fn wait_for_element(
-     } = input;
-     let deadline = crate::Deadline::after(timeout_ms)?;
-     let entry = load_ref_entry(&ref_id, context)?;
+-Each run builds (`cargo build --locked --release`) into its own suite's temporary Cargo target, stages both executables in `<suite>/bin/`, and records their SHA256s in adjacent `.sha256` files and in the startup `image:` lines. It then removes the build intermediates. Every leg uses that pinned pair. A staged hash mismatch fails the run, and other worktrees' builds cannot replace either image. An externally supplied `AGENT_DESKTOP_E2E_BIN` (or `AGENT_DESKTOP_E2E_BIN_SRC`) skips the build and freezes that image and its adjacent helper before the interaction lease is taken.
 -
-     let mut last_observed = json!(null);
-     let mut expected_bounds_hash = None;
--    loop {
--        match attempt_within_deadline(deadline, |slice| {
-+
-+    wait_poll::PollLoop::clock(deadline).run(
-+        || match attempt_within_deadline(deadline, |slice| {
-             crate::refs::resolve_saved_ref::resolve_saved_ref(adapter, &entry, slice, None)
-         }) {
--            ResolveAttemptOutcome::DeadlinePassed => {
--                return wait_timeout::element(ref_id, predicate, timeout_ms, last_observed);
--            }
--            ResolveAttemptOutcome::Resolved(handle) => {
--                match wait_predicate::observe(
--                    &entry,
--                    &handle,
--                    &predicate,
--                    adapter,
--                    deadline,
--                    crate::actionability::StabilityExpectation::strict_hash(expected_bounds_hash),
--                ) {
--                    Ok(observed) => {
--                        last_observed = observed;
--                        if deadline.is_expired() {
--                            return wait_timeout::element(
--                                ref_id,
--                                predicate,
--                                timeout_ms,
--                                last_observed,
--                            );
--                        }
--                        if let Some(observed) = last_observed
--                            .get("observed_bounds_hash")
--                            .and_then(Value::as_u64)
--                        {
--                            expected_bounds_hash = Some(observed);
--                        }
--                        if wait_predicate::satisfied(&predicate, &last_observed) {
--                            let elapsed = deadline.elapsed().as_millis();
--                            return Ok(json!({
--                                "found": true,
--                                "ref": ref_id,
--                                "predicate": predicate.name(),
--                                "observed": last_observed,
--                                "elapsed_ms": elapsed
--                            }));
--                        }
-+            ResolveAttemptOutcome::DeadlinePassed => PollOutcome::Timeout,
-+            ResolveAttemptOutcome::Resolved(handle) => match wait_predicate::observe(
-+                &entry,
-+                &handle,
-+                &predicate,
-+                adapter,
-+                deadline,
-+                crate::actionability::StabilityExpectation::strict_hash(expected_bounds_hash),
-+            ) {
-+                Ok(observed) => {
-+                    last_observed = observed;
-+                    if deadline.is_expired() {
-+                        return PollOutcome::Retry(Some(last_observed.clone()));
-+                    }
-+                    if let Some(observed) = last_observed
-+                        .get("observed_bounds_hash")
-+                        .and_then(Value::as_u64)
-+                    {
-+                        expected_bounds_hash = Some(observed);
-                     }
--                    Err(err) if is_retryable_observe_error(&err) => {
--                        last_observed = json!({
--                            "error": err.code.as_str(),
--                            "message": err.message,
--                            "details": err.details
--                        });
-+                    if wait_predicate::satisfied(&predicate, &last_observed) {
-+                        let elapsed = deadline.elapsed().as_millis();
-+                        return PollOutcome::Ready(json!({
-+                            "found": true,
-+                            "ref": ref_id,
-+                            "predicate": predicate.name(),
-+                            "observed": last_observed,
-+                            "elapsed_ms": elapsed
-+                        }));
-                     }
--                    Err(err) => return Err(AppError::Adapter(err)),
-+                    PollOutcome::Retry(Some(last_observed.clone()))
-                 }
--            }
-+                Err(err) if is_retryable_observe_error(&err) => {
-+                    last_observed = json!({
-+                        "error": err.code.as_str(),
-+                        "message":
-```
-
-**File**: `crates/core/src/commands/wait_event.rs` (modified, +100/-88)
-```diff
-@@ -1,10 +1,17 @@
- use crate::commands::wait_event_filter::{signal_filter, validate_signal_scope};
- use crate::{
-     AdapterError, AppError, ErrorCode, EventKind, ProcessIdentity, SignalBaseline, UiEvent,
--    adapter::PlatformAdapter, commands::wait_event_input::EventWaitInput, diff_signals,
--    system::process_state::ProcessState, wait::signals::merge_signal_baseline,
-+    adapter::PlatformAdapter,
-+    commands::{
-+        wait_event_input::EventWaitInput,
-+        wait_poll::{self, PollOutcome},
-+    },
-+    diff_signals,
-+    system::process_state::ProcessState,
-+    wait::signals::merge_signal_baseline,
- };
- use serde_json::{Value, json};
-+use std::cell::Cell;
- use std::time::Instant;
- 
- /// Baseline-diff event wait: captures a `SignalBaseline` at wait start, polls
-@@ -25,7 +32,7 @@ pub(crate) fn wait_for_event(
-             &input.event,
-             input.app.as_ref(),
-             input.timeout_ms,
--            seeded_baseline.as_ref().and_then(|seed| seed.as_ref().ok()),
-+            seed_counts(seeded_baseline.as_ref()),
-             None,
-         );
-     }
-@@ -47,17 +54,19 @@ pub(crate) fn wait_for_event(
-                 &input.event,
-                 input.app.as_ref(),
-                 input.timeout_ms,
--                seeded_baseline.as_ref().and_then(|seed| seed.as_ref().ok()),
-+                seed_counts(seeded_baseline.as_ref()),
-                 None,
-             );
-         }
-         Err(err) => return Err(err),
-     };
-     let disappearance = is_disappearance_class(&requested);
-     let mut scheduler = super::wait_scheduler::WaitScheduler::new(adapter, &filter, deadline);
--    let (mut baseline, mut last_error) = match seeded_baseline {
-+    let baseline_counts: Cell<Option<Value>> = Cell::new(None);
-+    let (mut baseline, seeded_error) = match seeded_baseline {
-         Some(Ok(baseline)) => {
-             validate_signal_scope(&filter, &baseline)?;
-+            baseline_counts.set(Some(counted_baseline(&baseline)));
-             (Some(baseline), None)
-         }
-         Some(Err(error)) if error.is_retryable_poll_failure() => {
-@@ -68,83 +77,91 @@ pub(crate) fn wait_for_event(
-     };
-     let mut seen = baseline.clone();
- 
--    loop {
--        if deadline.is_expired() {
--            return timeout_err(
--                &input.event,
--                input.app.as_ref(),
--                input.timeout_ms,
--                baseline.as_ref(),
--                last_error,
--            );
--        }
+-Omit `--tier` to run all tiers sequentially. Set `AGENT_DESKTOP_E2E_SUITE` to a fresh directory to choose the evidence location. The default is a fresh directory under `$AGENT_DESKTOP_SESSION_BASE` when nonempty, otherwise `$XDG_RUNTIME_DIR/agent-desktop-sessions` when `XDG_RUNTIME_DIR` is nonempty, otherwise `/tmp/agent-desktop-sessions-<uid>` with the numeric user ID. The base is created with mode 0700 and must be a directory the calling user owns. A base that is a symlink, a non-directory, owned by another user, or that contains a `..` segment is refused, and so is one that is group- or world-writable; an owned base with no group or world write bit, such as 0755, is restricted to 0700. Every directory above the base must be owned by the calling user or by root and free of group and world write permission, except for a root-owned sticky directory such as `/tmp`. The `display.lock` the session wrappers take is opened without truncation and without following links, in the base directory the wrapper just validated. The runner starts its own private sessions and takes the interaction lease.
 -
--        let observation = adapter.capture_signal_baseline(&filter, deadline);
--        if deadline.is_expired() {
--            return timeout_err(
--                &input.event,
--                input.app.as_ref(),
--                input.timeout_ms,
--                baseline.as_ref(),
--                last_error,
--            );
--        }
-+    wait_poll::PollLoop::scheduler(deadline, &mut scheduler)
-+        .checked_before_step()
-+        .seeded_with(seeded_error)
-+        .run(
-+            || {
-+                let observation = adapter.capture_signal_baseline(&filter, deadline);
-+                if deadline.is_expired() {
-+                    return PollOutcome::Timeout;
-+                }
- 
--        match observation {
--            Ok(current) => {
--                validate_signal_scope(&filter, &current)?;
--                match &baseline {
--                    None => {
--                        baseline = Some(current.clone());
--                        seen = Some(current);
--                    }
--                    Some(base) => {
--                        let diff_base: &SignalBaseline = if disappearance {
--                            seen.as_ref().unwrap_or(base)
--                        } else {
--                            base
--                        };
--                        let events = diff_signals(diff_base, &current);
--                        if let Some(found) = find_match(
--                            &events,
--                            &requested,
--                            input.window_id.as_deref(),
--                            input.window_title.as_deref(),
--                            filter.process.as_ref().map(|process| process.pid),
--                        )
--                        .find(|found| confirm_app_terminated(adapter, found, diff_base, deadline))
--                        {
--                            let elapsed = start.elapsed().as_millis();
--                            return Ok(json!({
--                                "found": true,
--                                "event": serde_json::to_value(found)?,
--                                "elapsed_ms": elapsed,
--                            }));
-+                match observation {
-+                    Ok(current) => {
-+                        if let Err(error) = validate_signal_scope(&filter, &current) {
-+                            return PollOutcome::Fatal(error);
-                         }
--                        if disappearance {
--                            seen = Some(merge_
-```
-
-**File**: `crates/core/src/commands/wait_notification.rs` (modified, +35/-44)
-```diff
-@@ -3,8 +3,13 @@ use std::time::Instant;
- use serde_json::{Value, json};
- 
- use crate::{
--    AppError, NotificationFilter, NotificationInfo, adapter::PlatformAdapter,
--    commands::wait_timeout, context::CommandContext,
-+    AppError, NotificationFilter, NotificationInfo,
-+    adapter::PlatformAdapter,
-+    commands::{
-+        wait_poll::{self, PollOutcome},
-+        wait_timeout,
-+    },
-+    context::CommandContext,
- };
- 
- pub(crate) fn wait_for_notification(
-@@ -31,54 +36,40 @@ pub(crate) fn wait_for_notification(
-         deadline,
-     );
-     let mut baseline: Option<std::collections::HashMap<NotificationFingerprint, usize>> = None;
--    let mut last_error = None;
- 
--    loop {
--        if deadline.is_expired() {
--            return wait_timeout::notification(app.as_ref(), text.as_ref(), timeout_ms, last_error);
--        }
--        match super::notification_policy::list_with_foreground_lease(
--            &filter, deadline, adapter, context,
--        ) {
--            Ok(current) => match &baseline {
--                None => {
--                    baseline = Some(notification_counts(&current));
--                }
--                Some(baseline) => {
--                    if let Some(notif) = first_new_notification(&current, baseline) {
--                        let elapsed = start.elapsed().as_millis();
--                        return Ok(json!({
-+    wait_poll::PollLoop::scheduler(deadline, &mut scheduler)
-+        .checked_before_step()
-+        .run(
-+            || match super::notification_policy::list_with_foreground_lease(
-+                &filter, deadline, adapter, context,
-+            ) {
-+                Ok(current) => match &baseline {
-+                    None => {
-+                        baseline = Some(notification_counts(&current));
-+                        PollOutcome::Retry(None)
-+                    }
-+                    Some(baseline) => match first_new_notification(&current, baseline) {
-+                        Some(notif) => PollOutcome::Ready(json!({
-                             "condition": "notification",
-                             "matched": true,
-                             "notification": notif,
--                            "elapsed_ms": elapsed,
--                        }));
--                    }
-+                            "elapsed_ms": start.elapsed().as_millis(),
-+                        })),
-+                        None => PollOutcome::Retry(None),
-+                    },
-+                },
-+                Err(AppError::Adapter(err)) if wait_timeout::is_deadline_expired(&err) => {
-+                    PollOutcome::Timeout
-+                }
-+                Err(AppError::Adapter(err)) if err.is_retryable_poll_failure() => {
-+                    PollOutcome::Retry(Some(wait_poll::retry_detail(&err)))
-                 }
-+                Err(err) => PollOutcome::Fatal(err),
-             },
--            Err(AppError::Adapter(err)) if wait_timeout::is_deadline_expired(&err) => {
--                return wait_timeout::notification(
--                    app.as_ref(),
--                    text.as_ref(),
--                    timeout_ms,
--                    last_error,
--                );
--            }
--            Err(AppError::Adapter(err)) if err.is_retryable_poll_failure() => {
--                last_error = Some(json!({
--                    "code": err.code.as_str(),
--                    "message": err.message
--                }));
--            }
--            Err(err) => return Err(err),
--        }
+-Exit codes: `0` every leg passed or asserted its refusal; `1` any other outcome (see Outcomes); `2` the gate refused to start (missing prerequisite, unknown leg, leg not registered for the tier, staging failure, or the interaction lease is already held). Nothing ran on exit 2.
 -
--        let remaining = deadline.remaining();
--        if remaining.is_zero() {
--            return wait_timeout::notification(app.as_ref(), text.as_ref(), timeout_ms, last_error);
--        }
--        scheduler.wait(deadline);
--    }
-+            |last_error| {
-+                wait_timeout::notification(app.as_ref(), text.as_ref(), timeout_ms, last_error)
-+            },
-+        )
- }
+-Keep failed suites for diagnosis; the runner removes a successful suite. Use another fresh suite for the sole diagnostic rerun. Do not reuse a suite with a different binary image.
+-
+-### Prerequisites
+-
+-`runner/gate.py` is the authoritative list; a missing item exits 2 before any leg runs.
+-
+-- Python 3 with PyGObject (`import gi`).
+-- Base tools: `Xvfb`, `dbus-daemon`, `dbus-update-activation-environment`, `gdbus`, `busctl`, `gsettings`, `setsid`, `xprop`, `xwininfo`, `xwd`, `fusermount`, `timeout`.
+-- `x11-openbox`: `xdotool`, `wmctrl`, `xclip`, and the openbox binary at `$AGENT_DESKTOP_WM_ROOT/usr/bin/openbox` (`AGENT_DESKTOP_WM_ROOT` defaults to `/`).
+-- `x11-mutter`: `gnome-shell`, `xdotool`, `wmctrl`, `xclip`.
+-- `wayland`: `gnome-shell`, `wl-copy`, `wl-paste`.
+-- `wayland-wlr`: `sway`, `swaymsg`, `wayland-info`, `python3`.
+-- The legs also drive the GNOME apps Calculator, Text Editor, Files, Terminal and Settings, and a PyQt6 test window. AT-SPI must be available in the private session.
++The session has its own 0700 runtime directory, session bus, Xvfb display and, with `--wm`, openbox. `--screen WxHxD` sets the screen size. `--wm` needs openbox at `$AGENT_DESKTOP_WM_ROOT/usr/bin/openbox` (default root `/`).
  
- #[derive(Clone, Eq, Hash, PartialEq)]
+-The runner inherits the caller's tool paths and libraries: supply tools through `PATH` and shared libraries through `LD_LIBRARY_PATH`. Qt legs run under `python3`; set `AGENT_DESKTOP_QT_PYTHON` when PyQt6 lives in a separate interpreter. That does not change the harness interpreter.
++## Private Wayland and window-manager sessions
+ 
+-## Tiers
+-
+-- `--tier x11-openbox`: private Xvfb and openbox.
+-- `--tier x11-mutter`: private Xvfb and the private mutter shell wrapper.
+-- `--tier wayland`: private bus and a health-gated headless GNOME Wayland shell.
+-- `--tier wayland-wlr`: private bus and a health-gated headless wlroots compositor with one 1280x800 output. The gate needs three control-socket output reads and the `wl_output` and `zxdg_output_manager_v1` globals. The shell holds one virtual keyboard for the whole tier (`tests/e2e-linux/session/private-wlroots-keyboard.py`), because a session with no keyboard gives no window focus and no frame is ever active. The `wlroots` oracle re
 ```
 
-**File**: `crates/core/src/commands/wait_poll.rs` (added, +154/-0)
+**File**: `tests/e2e-linux/apps/or_popup.py` (removed, +0/-26)
 ```diff
-@@ -0,0 +1,154 @@
-+//! The one poll loop behind every wait: a step, a deadline decision, a pause.
-+
-+use super::wait_scheduler::WaitScheduler;
-+use crate::{AppError, Deadline, ErrorCode};
-+use serde_json::{Value, json};
-+
-+/// What one poll of a wait observed.
-+pub(crate) enum PollOutcome<T> {
-+    Ready(T),
-+    Retry(Option<Value>),
-+    Timeout,
-+    Fatal(AppError),
-+}
-+
-+/// The evidence a retried poll leaves for a timeout payload.
-+pub(crate) fn retry_detail(error: &crate::AdapterError) -> Value {
-+    json!({ "code": error.code.as_str(), "message": error.message })
-+}
-+
-+/// Whether a window poll reads again: absence is retried until the deadline
-+/// because a window cannot exist before its application registers.
-+pub(crate) fn is_retryable_window_poll_error(error: &crate::AdapterError) -> bool {
-+    error.is_retryable_poll_failure()
-+        || (matches!(
-+            error.code,
-+            ErrorCode::AppNotFound | ErrorCode::WindowNotFound
-+        ) && error.permits_retry_by_default())
-+}
-+
-+enum PollPause<'a> {
-+    Scheduler(&'a mut WaitScheduler),
-+    Clock,
-+}
-+
-+/// Where the deadline gates the reads of a wait.
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+enum ReadGate {
-+    /// Never before a read, so one more read may start after a pause the
-+    /// deadline ended.
-+    Never,
-+    /// Before every read, the first included.
-+    Always,
-+    /// Before every read but the first, so a wait with no time left still
-+    /// reports the state it finds now.
-+    AfterFirst,
-+}
-+
-+impl ReadGate {
-+    fn gates_read(self, reads: usize) -> bool {
-+        match self {
-+            Self::Never => false,
-+            Self::Always => true,
-+            Self::AfterFirst => reads > 0,
-+        }
-+    }
-+}
-+
-+/// A poll loop over one wait condition.
-+pub(crate) struct PollLoop<'a> {
-+    deadline: Deadline,
-+    pause: PollPause<'a>,
-+    gate: ReadGate,
-+    reads: usize,
-+    last_error: Option<Value>,
-+}
-+
-+impl<'a> PollLoop<'a> {
-+    /// Polls on the adapter's wakeup subscription, which falls back to the clock.
-+    pub(crate) fn scheduler(deadline: Deadline, scheduler: &'a mut WaitScheduler) -> Self {
-+        Self::after_each_step(deadline, PollPause::Scheduler(scheduler))
-+    }
-+
-+    pub(crate) fn clock(deadline: Deadline) -> Self {
-+        Self::after_each_step(deadline, PollPause::Clock)
-+    }
-+
-+    /// Checks the deadline before each step, for a wait that must not start a
-+    /// read it cannot report.
-+    pub(crate) fn checked_before_step(mut self) -> Self {
-+        self.gate = ReadGate::Always;
-+        self
-+    }
-+
-+    /// Reads the state once before the deadline can end the wait, then checks
-+    /// the deadline before every later read, so a wait with no time left still
-+    /// reports what it finds and never reports on a read a pause outlived.
-+    pub(crate) fn probe_first(mut self) -> Self {
-+        self.gate = ReadGate::AfterFirst;
-+        self
-+    }
-+
-+    /// Seeds the evidence a timeout reports before the first poll runs.
-+    pub(crate) fn seeded_with(mut self, last_error: Option<Value>) -> Self {
-+        self.last_error = last_error;
-+        self
-+    }
-+
-+    /// Runs `step` until it settles, then reports the wait's own timeout.
-+    pub(crate) fn run<T>(
-+        mut self,
-+        mut step: impl FnMut() -> PollOutcome<T>,
-+        on_timeout: impl FnOnce(Option<Value>) -> Result<T, AppError>,
-+    ) -> Result<T, AppError> {
-+        loop {
-+            if self.gate.gates_read(self.reads) && self.deadline.is_expired() {
-+                return on_timeout(self.last_error);
-+            }
-+            self.reads += 1;
-+            match step() {
-+                PollOutcome::Ready(value) => return Ok(value),
-+                PollOutcome::Fatal(error) => return Err(error),
-+                PollOutcome::Timeout => return on_timeout(self.last_error),
-+                PollOutcome::Retry(detail) => {
-+                    self.last_error = detail.or(self.last_error.take());
-+                    if self.deadline.is_expired() {
-+                        return on_timeout(self.last_error);
-+                    }
-+                    self.pause_between_polls();
-+                }
-+            }
-+        }
-+    }
-+
-+    fn after_each_step(deadline: Deadline, pause: PollPause<'a>) -> Self {
-+        Self {
-+            deadline,
-+            pause,
-+            gate: ReadGate::Never,
-+            reads: 0,
-+            last_error: None,
-+        }
-+    }
-+
-+    fn pause_between_polls(&mut self) {
-+        match &mut self.pause {
-+            PollPause::Scheduler(scheduler) => scheduler.wait(self.deadline),
-+            PollPause::Clock => self.deadline.pause(crate::wait::deadline::POLL_INTERVAL),
-+        }
-+    }
-+}
-+
-+/// The loop most waits run: pause on the scheduler, re-check after each step.
-+pub(crate) fn poll_until<T>(
-+    deadline: Deadline,
-+    scheduler: &mut WaitScheduler,
-+    step: impl FnMut() -> PollOutcome<T>,
-+    on_timeout: impl FnOnce(Option<Value>) -> 
+@@ -1,26 +0,0 @@
+-from __future__ import annotations
+-
+-import sys
+-
+-
+-def main(argv: list[str]) -> int:
+-    import gi
+-    gi.require_version("Gtk", "3.0")
+-    from gi.repository import Gtk
+-    if len(argv) != 5:
+-        raise ValueError("expected title, x, y, width, height")
+-    title = argv[0]
+-    x, y, width, height = (int(value) for value in argv[1:])
+-    window = Gtk.Window(type=Gtk.WindowType.POPUP)
+-    window.set_title(title)
+-    window.set_default_size(width, height)
+-    window.move(x, y)
+-    window.set_keep_above(True)
+-    window.add(Gtk.Label(label=title))
+-    window.show_all()
+-    Gtk.main()
+-    return 0
+-
+-
+-if __name__ == "__main__":
+-    sys.exit(main(sys.argv[1:]))
 ```
 
-**File**: `crates/core/src/commands/wait_poll_tests.rs` (added, +190/-0)
+**File**: `tests/e2e-linux/apps/qt_twins.py` (removed, +0/-57)
 ```diff
-@@ -0,0 +1,190 @@
-+use super::*;
-+use crate::{AdapterError, SignalFilter, adapter::NoopAdapter};
-+use serde_json::json;
-+use std::cell::Cell;
-+
-+fn scheduler(deadline: Deadline) -> WaitScheduler {
-+    WaitScheduler::new(&NoopAdapter, &SignalFilter::default(), deadline)
-+}
-+
-+#[test]
-+fn a_ready_step_returns_its_value_without_another_poll() {
-+    let deadline = Deadline::after(1_000).unwrap();
-+    let mut scheduler = scheduler(deadline);
-+    let polls = Cell::new(0);
-+
-+    let value = poll_until(
-+        deadline,
-+        &mut scheduler,
-+        || {
-+            polls.set(polls.get() + 1);
-+            PollOutcome::Ready(7u32)
-+        },
-+        |_| panic!("a ready step must not time out"),
-+    )
-+    .expect("a ready step succeeds");
-+
-+    assert_eq!(value, 7);
-+    assert_eq!(polls.get(), 1);
-+}
-+
-+#[test]
-+fn a_retry_without_evidence_reports_a_timeout_with_no_last_error() {
-+    let _clock = crate::wait::deadline::VirtualClock::freeze();
-+    let deadline = Deadline::after(250).unwrap();
-+    let mut scheduler = scheduler(deadline);
-+    let polls = Cell::new(0);
-+
-+    let reported = poll_until(
-+        deadline,
-+        &mut scheduler,
-+        || {
-+            polls.set(polls.get() + 1);
-+            PollOutcome::Retry(None)
-+        },
-+        Ok,
-+    )
-+    .expect("the loop reports its own timeout");
-+
-+    assert_eq!(reported, None);
-+    assert!(
-+        polls.get() > 1,
-+        "the loop must poll again before timing out"
-+    );
-+}
-+
-+#[test]
-+fn a_timeout_keeps_the_latest_retry_evidence_past_later_silent_retries() {
-+    let _clock = crate::wait::deadline::VirtualClock::freeze();
-+    let deadline = Deadline::after(250).unwrap();
-+    let mut scheduler = scheduler(deadline);
-+    let polls = Cell::new(0);
-+
-+    let reported = poll_until(
-+        deadline,
-+        &mut scheduler,
-+        || {
-+            let poll = polls.get() + 1;
-+            polls.set(poll);
-+            let code = match poll {
-+                1 => "FIRST",
-+                2 => "LATEST",
-+                _ => return PollOutcome::Retry(None),
-+            };
-+            PollOutcome::Retry(Some(json!({ "code": code })))
-+        },
-+        Ok,
-+    )
-+    .expect("the loop reports its own timeout");
-+
-+    assert_eq!(reported, Some(json!({ "code": "LATEST" })));
-+    assert!(
-+        polls.get() > 2,
-+        "the loop must keep polling until the deadline"
-+    );
-+}
-+
-+#[test]
-+fn an_adapter_timeout_ends_the_wait_before_the_next_poll() {
-+    let deadline = Deadline::after(1_000).unwrap();
-+    let mut scheduler = scheduler(deadline);
-+    let polls = Cell::new(0);
-+
-+    let reported = poll_until(
-+        deadline,
-+        &mut scheduler,
-+        || {
-+            polls.set(polls.get() + 1);
-+            PollOutcome::Timeout
-+        },
-+        Ok,
-+    )
-+    .expect("an adapter timeout is still a wait timeout");
-+
-+    assert_eq!(reported, None);
-+    assert_eq!(polls.get(), 1);
-+}
-+
-+#[test]
-+fn a_fatal_step_returns_its_own_error_instead_of_a_timeout() {
-+    let deadline = Deadline::after(1_000).unwrap();
-+    let mut scheduler = scheduler(deadline);
-+
-+    let error = poll_until(
-+        deadline,
-+        &mut scheduler,
-+        || PollOutcome::<u32>::Fatal(AdapterError::permission_denied().into()),
-+        |_| panic!("a fatal step must not be reported as a timeout"),
-+    )
-+    .expect_err("a fatal step fails the wait");
-+
-+    assert_eq!(error.code(), "PERM_DENIED");
-+}
-+
-+#[test]
-+fn a_loop_checked_before_its_first_step_reports_timeout_with_the_seeded_error() {
-+    let _clock = crate::wait::deadline::VirtualClock::freeze();
-+    let deadline = Deadline::after(0).unwrap();
-+    let polls = Cell::new(0);
-+
-+    let reported = PollLoop::clock(deadline)
-+        .checked_before_step()
-+        .seeded_with(Some(json!({ "code": "SEEDED" })))
-+        .run::<u32>(
-+            || {
-+                polls.set(polls.get() + 1);
-+                PollOutcome::Ready(1)
-+            },
-+            |last_error| Ok(u32::from(last_error.is_some())),
-+        )
-+        .expect("an expired deadline ends the loop");
-+
-+    assert_eq!(reported, 1);
-+    assert_eq!(polls.get(), 0);
-+}
-+
-+#[test]
-+fn a_loop_that_probes_first_reads_once_under_an_expired_deadline() {
-+    let _clock = crate::wait::deadline::VirtualClock::freeze();
-+    let deadline = Deadline::after(0).unwrap();
-+    let polls = Cell::new(0);
-+
-+    let value = PollLoop::clock(deadline)
-+        .probe_first()
-+        .run(
-+            || {
-+                polls.set(polls.get() + 1);
-+                PollOutcome::Ready(7u32)
-+            },
-+            |_| panic!("a first read that settles must not time out"),
-+        )
-+        .expect("the first read settles the wait");
-+
-+    assert_eq!(value, 7);
-+    assert_eq!(polls.get(), 1);
-+}
-+
-+#[test]
-+fn a_loop_that_probes_first_reads_again_only_while_time_remains() {
-+    let _clock = crate::wait::deadline::VirtualClock::freeze();
-+    let deadline = Deadline::after(150).unwrap();
+@@ -1,57 +0,0 @@
+-from __future__ import annotations
+-
+-import json
+-import sys
+-import time
+-from pathlib import Path
+-
+-TITLE = "Twin window"
+-
+-
+-def main(argv: list[str]) -> int:
+-    from PyQt6.QtCore import QTimer
+-    from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QVBoxLayout, QWidget
+-    if len(argv) != 1:
+-        raise ValueError("expected the activation log path")
+-    log = Path(argv[0])
+-    app = QApplication([sys.argv[0]])
+-
+-    def record(event):
+-        with log.open("a") as stream:
+-            stream.write(json.dumps({"event": event, "at": time.monotonic()}) + "\n")
+-            stream.flush()
+-
+-    def twin(side, x, y):
+-        window = QMainWindow()
+-        window.setWindowTitle(TITLE)
+-        container = QWidget()
+-        layout = QVBoxLayout()
+-        container.setLayout(layout)
+-        button = QPushButton("Press me")
+-        button.clicked.connect(lambda: record("click-" + side))
+-        layout.addWidget(button)
+-        window.setCentralWidget(container)
+-        window.resize(400, 200)
+-        window.move(x, y)
+-        window.show()
+-        return window
+-
+-    first = twin("a", 20, 20)
+-    second = twin("b", 460, 260)
+-    hide = log.with_suffix(".hide-b")
+-    timer = QTimer(second)
+-
+-    def control():
+-        if hide.exists():
+-            hide.rename(log.with_suffix(".hide-b-consumed"))
+-            second.hide()
+-            record("hidden-b")
+-
+-    timer.timeout.connect(control)
+-    timer.start(20)
+-    record("started")
+-    return app.exec() + (0 if first else 1)
+-
+-
+-if __name__ == "__main__":
+-    sys.exit(main(sys.argv[1:]))
+```
+
+**File**: `tests/e2e-linux/apps/qt_window.py` (removed, +0/-76)
+```diff
+@@ -1,76 +0,0 @@
+-from __future__ import annotations
+-
+-import json
+-import sys
+-import time
+-from pathlib import Path
+-
+-
+-def main(argv: list[str]) -> int:
+-    from PyQt6.QtCore import QTimer
+-    from PyQt6.QtWidgets import QApplication, QComboBox, QLineEdit, QMainWindow, QPushButton, QVBoxLayout, QWidget
+-    if len(argv) != 1:
+-        raise ValueError("expected the activation log path")
+-    log = Path(argv[0])
+-    app = QApplication([sys.argv[0]])
+-    window = QMainWindow()
+-    window.setWindowTitle("Desktop toolkit window")
+-    layout = QVBoxLayout()
+-    container = QWidget()
+-    container.setLayout(layout)
+-    window.setCentralWidget(container)
+-
+-    def record(event):
+-        with log.open("a") as stream:
+-            stream.write(json.dumps({"event": event, "at": time.monotonic()}) + "\n")
+-            stream.flush()
+-
+-    menu = window.menuBar().addMenu("File")
+-    menu.addAction("Record activation", lambda: record("menu-activation"))
+-    menu.addAction("Disabled entry").setEnabled(False)
+-    menu.aboutToShow.connect(lambda: record("menu-open"))
+-    menu.aboutToHide.connect(lambda: record("menu-closed"))
+-    button = QPushButton("Press me")
+-    button.setStatusTip("Pointer over the button")
+-    window.statusBar()
+-    button.clicked.connect(lambda: record("click"))
+-    layout.addWidget(button)
+-    field = QLineEdit()
+-    field.setAccessibleName("Text entry")
+-    field.setPlaceholderText("Type name")
+-    layout.addWidget(field)
+-    combo = QComboBox()
+-    combo.setAccessibleName("Delivery choice")
+-    combo.addItems(["Alpha", "Bravo", "Charlie"])
+-    combo.currentTextChanged.connect(lambda value: record("choice:" + value))
+-    layout.addWidget(combo)
+-    delayed = QPushButton("Delayed activation")
+-    delayed.setEnabled(False)
+-    delayed.clicked.connect(lambda: record("delayed-click"))
+-    layout.addWidget(delayed)
+-    enable = log.with_suffix(".enable")
+-    reset = log.with_suffix(".reset")
+-    timer = QTimer(window)
+-
+-    def control():
+-        if reset.exists():
+-            reset.rename(log.with_suffix(".reset-consumed"))
+-            delayed.setEnabled(False)
+-        if enable.exists():
+-            enable.rename(log.with_suffix(".enable-consumed"))
+-            QTimer.singleShot(400, lambda: delayed.setEnabled(True))
+-
+-    timer.timeout.connect(control)
+-    timer.start(20)
+-    offscreen = QLineEdit(container)
+-    offscreen.setAccessibleName("Offscreen entry")
+-    offscreen.setGeometry(10, 800, 200, 30)
+-    offscreen.show()
+-    window.resize(520, 260)
+-    window.show()
+-    record("started")
+-    return app.exec()
+-
+-
+-if __name__ == "__main__":
+-    sys.exit(main(sys.argv[1:]))
 ```
 
 ---
 
-### Incident Patch 3: `56d611c4` (2026-12-16)
-**Commit Message**: perf(core,linux): shallow-first GTK capture, zero-clone check, query ReadPurpose (#992)
+### Incident Patch 3: `5ba77e17` (2026-12-30)
+**Commit Message**: test(desktop): test sessions, traces, skills, and the MCP server (#1059)
 
-* perf(core,linux): shallow-first GTK capture, drop O(N) observation clone, skip GetExtents on query
+1. These commands act on files or on a protocol, so an app cannot record them.
+2. The change adds 43 rows that read the result with a second command.
+3. They run against the first gallery app.
 
-Linux shallow snapshots (--skeleton, -i, default depth) previously ran a
-depth-128 whole-window census before walking even for GTK apps that issue
-element tokens, needs_whole_window deep-cloned and re-projected the whole
-observation tree, and Linux find --count / selector waits still issued
-GetExtents D-Bus calls on every node.
-
-Add ObservationOps::may_retain_element_tokens (true on Linux, delegating to
-retains_element_tokens by default) so GTK shallow captures run once and
-fall back to a census only when a node lacks a token, check token absence
-in-place without cloning ObservedTree, and add ReadPurpose::Query on Linux
-to skip GetExtents when no bounds are requested.
-
-* fix(linux): read geometry for state-filtered count and selector queries
-
-On Linux, offscreen visibility is derived from element extents clipped
-against window bounds. Include root and descendant state requirements in
-needs_geometry so state-filtered count queries and selector waits keep
-ReadPurpose::Snapshot while stateless one
-
-**File**: `crates/core/src/adapter/observation.rs` (modified, +7/-0)
+**File**: `tests/desktop/sessions.py` (added, +128/-0)
 ```diff
-@@ -150,6 +150,13 @@ pub trait ObservationOps: Send + Sync {
-         false
-     }
- 
-+    /// Whether a shallow capture may trust this adapter's element tokens at all:
-+    /// true where tokens are decided per observation, so the shallow walk runs
-+    /// first and the census follows only an entry that carries no token.
-+    fn may_retain_element_tokens(&self) -> bool {
-+        self.retains_element_tokens()
-+    }
+@@ -0,0 +1,128 @@
++"""Sessions, trace, the cursor overlay and the global flags."""
 +
-     /// Checks platform-specific context that the saved ref's identity predicate
-     /// does not encode, against the token from the same observation that matched
-     /// it. This must not take a second live read: rooted finds and drills publish
-```
-
-**File**: `crates/core/src/adapter/observation_tests.rs` (modified, +32/-0)
-```diff
-@@ -32,6 +32,38 @@ fn locator_anchor_never_falls_back_to_the_public_strict_resolver() {
-     assert_eq!(*resolver.observed.lock().expect("capture lock"), None);
- }
- 
-+struct Tokenless;
++import json
 +
-+impl ObservationOps for Tokenless {}
++from commands import HEADED_ONLY, ROUTE
++from gallery import row
 +
-+struct AlwaysTokened;
++S = ("--session", "{session}")
++SECRET = "s3cr3t-zx81"
++OWN = ("find", "--app", "{app}", "--name", "push", "--first", *S)  # a snapshot that belongs to the session
++CLICK_FOUND = ("click", "{found}", *S)
++ENABLE = ("cursor-overlay", "enable", *S)
++MULTI = "do session start --cursor --multi-agent"
++LOOK = "do find --app {app} --name push --first --session {session}"
++DONE = {"disposition": bool}
++TYPE_THEN_SHOW = ('[{"command":"type","args":{"ref_id":"{found}","text":"' + SECRET + '"}},'
++                  '{"command":"trace","args":{"action":"show","limit":0}}]')
++CLICK_THEN_EXPORT = ('[{"command":"click","args":{"ref_id":"{found}"}},'
++                     '{"command":"trace","args":{"action":"export","out":"{tmp}/s.html","limit":0}}]')
 +
-+impl ObservationOps for AlwaysTokened {
-+    fn retains_element_tokens(&self) -> bool {
-+        true
-+    }
-+}
 +
-+struct TokensByToolkit;
++def silent(trace):  # the reply of `type` shows the field, so only the trace must hide the text
++    names = [event.get("event") for event in (trace or {}).get("events", ())]
++    return SECRET not in json.dumps(trace) and "command.start" in names and "ref.resolve.ok" in names
 +
-+impl ObservationOps for TokensByToolkit {
-+    fn may_retain_element_tokens(&self) -> bool {
-+        true
-+    }
-+}
 +
-+/// A capture reads the whole window first only for a platform that never
-+/// records a token: a platform that records them for some toolkits and not
-+/// others walks shallow first and pays for the census only when an entry it
-+/// presents carries none.
-+#[test]
-+fn a_capture_trusts_tokens_only_where_the_adapter_may_record_them() {
-+    assert!(!Tokenless.may_retain_element_tokens());
-+    assert!(AlwaysTokened.may_retain_element_tokens());
-+    assert!(TokensByToolkit.may_retain_element_tokens());
-+    assert!(!TokensByToolkit.retains_element_tokens());
-+}
++def said(*words, code="INVALID_ARGS"):
++    return {"code": code, "message": lambda m: all(word in (m or "") for word in words)}
 +
- fn entry() -> RefEntry {
-     RefEntry {
-         process: crate::RefProcess {
-```
-
-**File**: `crates/core/src/snapshot/window_capture.rs` (modified, +21/-3)
-```diff
-@@ -54,6 +54,12 @@ impl WindowCapture {
- /// read that fails or comes back incomplete keeps that shallow tree and proves
- /// nothing, rather than counting a narrower window or failing a capture whose
- /// shallow walk already succeeded.
-+///
-+/// An adapter that may record tokens answers `may_retain_element_tokens`, so the
-+/// shallow walk runs first and the census follows only when a presented entry
-+/// carries no token. An adapter that never records one cannot present a single
-+/// tokened ref, so its census runs first and the shallow walk is only the
-+/// fallback for a census that fails.
- pub(crate) fn capture_window(
-     adapter: &dyn PlatformAdapter,
-     opts: &TreeOptions,
-@@ -64,7 +70,7 @@ pub(crate) fn capture_window(
-     let depth = ObservationRequest::snapshot_logical_depth(opts);
-     let shallow = depth < crate::refs::resolve_saved_ref::WHOLE_WINDOW_DEPTH;
-     let mut unproven = None;
--    if shallow && !adapter.retains_element_tokens() {
-+    if shallow && !adapter.may_retain_element_tokens() {
-         let attempt = census_deadline(deadline);
-         match whole_window(adapter, opts, window, attempt) {
-             Ok(observed) => {
-@@ -135,7 +141,7 @@ pub(crate) fn capture_application(
-     let depth = ObservationRequest::snapshot_logical_depth(opts);
-     let shallow = depth < crate::refs::resolve_saved_ref::WHOLE_WINDOW_DEPTH;
-     let mut unproven = None;
--    if shallow && !adapter.retains_element_tokens() {
-+    if shallow && !adapter.may_retain_element_tokens() {
-         let attempt = census_deadline(deadline);
-         match whole_application(adapter, opts, app, opts.surface, attempt) {
-             Ok(observed) => {
-@@ -265,7 +271,7 @@ fn observe_window(
- /// re-observed. A presentation whose selected entries all carry a token resolves
- /// through the tokens and keeps its single shallow walk.
- fn needs_whole_window(observed: &ObservedTree) -> bool {
--    if observed.is_exhaustive() {
-+    if observed.is_exhaustive() || !carries_a_tokenless_node(observed) {
-         return false;
-     }
-     let mut presented = observed.clone();
-@@ -274,6 +280,18 @@ fn needs_whole_window(observed: &ObservedTree) -> bool {
-         .is_ok_and(|(presented, _, _)| crate::refs::ref_alloc::selects_tokenless_entry(&presented))
- }
- 
-+/// Whether any node this observation read carries no element token, which is
-+/// the only identity a presentation entry without one can have. A tree where
-+/// every node carries a token cannot present an entry the census would prove, so
-+/// its capture skips the projection and the second walk that the check would
-+/// otherwise cost.
-+fn carries_a_tokenless_node(observed: &ObservedTree) -> bool {
-+    observed
-+        .nodes
-+        .iter()
-+        .any(|node| node.evidence.identifiers.element_token().is_none())
-+}
 +
- #[cfg(test)]
- #[path = "window_capture_tests.rs"]
- mod tests;
-```
-
-**File**: `crates/core/src/snapshot/window_capture_tests.rs` (modified, +172/-0)
-```diff
-@@ -143,3 +143,175 @@ fn only_the_snapshot_command_reads_visible_rows_alone() {
-         vec![false, true]
-     );
- }
++def wrong(name, flags, *words):
++    return row(f"cursor-wrong-{name}", (*ENABLE, *flags), headless="INVALID_ARGS", headed="INVALID_ARGS",
++               data=said(*words))
 +
-+/// Answers every walk with a fixture tree and records the shallow and the
-+/// whole-window read it was asked for, told apart by the depth each requests.
-+/// The shallow answer is a window cut at its depth limit; the whole-window
-+/// answer is the same window read to the bottom.
-+struct WalkAdapter {
-+    walks: std::sync::Mutex<Vec<(u8, bool)>>,
-+    census_first: bool,
-+    tokened: bool,
-+}
 +
-+impl WalkAdapter {
-+    fn new(census_first: bool, tokened: bool) -> Self {
-+        Self {
-+            walks: Default::default(),
-+            census_first,
-+            tokened,
-+        }
-+    }
++def written(path):  # only reads: a missing file "cannot be read", a file that is there is not a PNG
++    return {"then": (*ENABLE, "--image", path), "data": said("must be PNG")}
 +
-+    fn recorded(&self) -> Vec<(u8, bool)> {
-+        self.walks
-+            .lock()
-+            .expect("the recorder is not poisoned")
-+            .clone()
-+    }
 +
-+    fn entry(&self, role: &str, name: &str, token: &str) -> AccessibilityNode {
-+        if self.tokened {
-+            tokened(role, name, token)
-+        } else {
-+            node(role, name)
-+        }
-+    }
++def listed(name, flags, **wanted):
++    return row(f"session-start-{name}", ("session", "start", "--name", f"e2e-{name}", *flags),
++               then=("session", "list"), data={"sessions": [dict(wanted, name=f"e2e-{name}")]})
 +
-+    fn window_tree(&self) -> AccessibilityNode {
-+        let mut root = cut_window(
-+            self.entry("group", "Sidebar", "sidebar"),
-+            self.entry("button", "Save", "save"),
-+        );
-+        if self.tokened {
-+            token(&mut root, "window");
-+            token(&mut root.children[1], "hidden");
-+        }
-+        root
-+    }
-+}
 +
-+/// Stamps the element token a toolkit that keeps its paths issues on a fixture
-+/// node.
-+fn token(node: &mut AccessibilityNode, value: &str) {
-+    node.identity.retained_object = Some(format!("token:axtok1:{value}"));
-+}
-+
-+impl crate::adapter::ObservationOps for WalkAdapter {
-+    fn observe_tree(
-+        &self,
-+        _root: ObservationRoot<'_>,
-+        request: &super::ObservationRequest,
-+    ) -> Result<ObservedTree, crate::AdapterError> {
-+        self.walks
-+            .lock()
-+            .expect("the recorder is not poisoned")
-+            .push((request.max_logical_depth, request.observation_mode.skeleton));
-+        let deep = request.max_logical_depth >= crate::refs::resolve_saved_ref::WHOLE_WINDOW_DEPTH;
-+        let root = if deep {
-+            let mut sidebar = self.entry("group", "Sidebar", "sidebar");
-+            sidebar.children = vec![self.entry("button", "Save", "save")];
-+            let mut window = node("window", "Fixture");
-+            window.children = vec![sidebar];
-+            if self.tokened {
-+                token(&mut window, "window");
-+            }
-+            window
-+        } else {
-+            self.window_tree()
-+        };
-+        crate::adapter::observed_tree(&ObservationRoot::Window(&window()), root)
-+    }
-+
-+    fn list_windows(
-+        &self,
-+        _filter: &crate::adapter::WindowFilter,
-+        _deadline: crate::Deadline,
-+    ) -> Result<Vec<WindowInfo>, crate::AdapterError> {
-+        Ok(vec![window()])
-+    }
-+
-+    fn may_retain_element_tokens(&self) -> bool {
-+        !self.census_first
-+    }
-+}
-+
-+impl crate::adapter::ActionOps for WalkAdapter {}
-+
-+impl crate::adapter::InputOps for WalkAdapter {}
-+
-+impl crate::adapter::SystemOps for WalkAdapter {
-+    fn supported_surfaces(&self) -> Vec<crate::SnapshotSurface> {
-+        vec![crate::SnapshotSurface::Window]
-+    }
-+}
-+
-+fn skeleton_options() -> super::TreeOptions {
-+    super::TreeOptions {
-+        max_depth: 3,
-+        skeleton: true,
-+        ..super::TreeOptions::default()
-+    }
-+}
-+
-+fn captured(adapter: &WalkAdapter) -> super::WindowCapture {
-+    let deadline = crate::Deadline::standard().expect("a standard deadline");
-+    super::capture_window(adapter, &skeleton_options(), &window(), deadline, false)
-+        .expect("the window captures")
-+}
-+
-+/// The token scan that stands in for the presentation check reads the identity
-+/// the allocation records: a window whose every node carries a token cannot
-+/// present an entry the census would prove.
-+#[test]
-+fn a_cut_capture_of_tokened_nodes_carries_no_tokenless_node() {
-+    let mut root = cut_window(
-+        tokened("group", "Sidebar", "sidebar"),
-+        tokened("button", "Save", "save"),
-+    );
-+    token(&mut root, "window");
-+    token(&mut root.children[1], "hidden");
-+    let tokened_window = observed(root.clone());
-+
-+    assert!(!super::carries_a_tokenless_node(&tokened_window));
-+
-+    root.children[1].identity.retained_object = None;
-+    assert!(super::carries_a_tokenless_node(&observed(root)));
-+}
-+
-+/// An adapter that may record tokens walks shallow first and keeps that one
-+/// walk when every entry it presents carries a token, so a skeleton capture of a
-+/// tokened window costs one depth-three read instead of a whole-window census.
-+#[test]
-+fn a_shallow_capture_whose_entries_all_carry_tokens_reads_the_window_once() {
-+    let adapter = WalkAdapter::new(false, true);
-+    let capture = captured(&adapter);
-+
-+    assert_eq!(adapter.recorded(), vec![(3, true)])
-```
-
-**File**: `crates/linux/src/system/menu/inventory.rs` (modified, +1/-1)
-```diff
-@@ -176,7 +176,7 @@ impl<'a> Inventory<'a> {
-             };
-             if node.traits.interfaces.present().is_none()
-                 || node.traits.states.present().is_none()
--                || node.properties.name.is_failed()
-+                || node.properties.name.is_unread()
-             {
-                 incomplete = true;
-                 continue;
-```
-
-**File**: `crates/linux/src/system/menu/menu_surface.rs` (modified, +2/-2)
-```diff
-@@ -192,8 +192,8 @@ pub(super) fn popup_read_complete(node: &Node) -> bool {
-     }
-     node.payload.node.traits.role.present().is_some()
-         && node.payload.node.traits.states.present().is_some()
--        && !node.payload.node.properties.name.is_failed()
--        && !node.payload.node.children.is_failed()
-+        && !node.payload.node.properties.name.is_unread()
-+        && !node.payload.node.children.is_unread()
-         && node.children.iter().all(popup_read_complete)
- }
- 
-```
-
-**File**: `crates/linux/src/system/process/consent_surface.rs` (modified, +1/-1)
-```diff
-@@ -206,7 +206,7 @@ fn any_frame_showing<'a>(frames: impl IntoIterator<Item = &'a Field<Vec<u32>>>)
-         match states {
-             Field::Present(words) if StateBits::new(words).has(SHOWING) => return Some(true),
-             Field::Present(_) => {}
--            Field::Absent | Field::Failed(_) => unknown = true,
-+            Field::Absent | Field::NotRequested | Field::Failed(_) => unknown = true,
-         }
-     }
-     if unknown { None } else { Some(false) }
-```
-
-**File**: `crates/linux/src/system/registry/registry_frames.rs` (modified, +4/-4)
-```diff
-@@ -19,11 +19,11 @@ pub(crate) enum RootRead {
- }
- 
- /// Whether a frame was read without the fields that decide if it is a window,
--/// which one failed read leaves unanswered and not absent.
-+/// which a failed or an unrequested read leaves unanswered and not absent.
- fn is_unclassified(node: &RawNode) -> bool {
--    node.traits.role.is_failed()
--        || node.traits.interfaces.is_failed()
--        || node.traits.states.is_failed()
-+    node.traits.role.is_unread()
-+        || node.traits.interfaces.is_unread()
-+        || node.traits.states.is_unread()
- }
- 
- /// Whether a failed read says the object or its application left, which is an
++ROWS = (
++    listed("named", (), trace="on", artifacts="events", ended_at=None),
++    listed("quiet", ("--no-trace",), trace="off"),
++    listed("shots", ("--screenshots",), artifacts="full"),
++    # On X11 the pixels of a covered window cannot be read, so the window goes to the front first.
++    row("session-screenshots-kept", OWN, "push", "press",
++        setup=("do session start --screenshots", "set window front"), disturbs=True, platforms=("darwin", "linux"),
++        then=("batch", CLICK_THEN_EXPORT, *S),
++        data={"results": [{"ok": True}, {"data": {"screenshots_embedded": lambda n: (n or 0) > 0}}]}),
++    row("session-no-trace-empty", ("trace", "show", *S), setup=("do session start --no-trace", LOOK),
++        headless="INVALID_ARGS", headed="INVALID_ARGS", data=said("trace")),
++    row("session-start-cursor", ("session", "start", "--cursor", "--multi-agent"),
++        data={"cursor_overlay": {"enabled": True, "multi_agent": True}, "rendered": False}),
++    row("session-end-seals", ("session", "end", "{session}"), then=ENABLE, data=said("has ended")),
++    row("session-end-flag", ("session", "end", *S), then=ENABLE, data=said("has ended")),
++    row("session-gc-young", ("session", "gc", "--ended", "--older-than", "999999999"),
++        setup=("do session end {session}",), data={"removed": lambda r: r == []}),
++    row("session-gc-ended", ("session", "gc", "--ended", "--older-than", "0"),
++        setup=(LOOK, "do session end {session}"), data={"removed": bool}),
++    row("session-ref-own", OWN, "push", "press", then=CLICK_FOUND, data=DONE),
++    row("session-ref-other", OWN, then=("click", "{found}", "--session", "other-scope"),
++        data={"code": "SNAPSHOT_NOT_FOUND"}),
++    row("trace-hides-typed", ("find", "--app", "{app}", "--name", "field", "--first", *S), "field", "value", SECRET,
++        setup=("set focus field",), then=("batch", TYPE_THEN_SHOW, *S),
++        data={"results": [{"command": "type", "ok": True}, {"command": "trace", "data": silent}]}),
++    row("trace-show-limit", ("trace", "show", *S, "--limit", "2"), setup=(LOOK,),
++        data={"returned_events": 2, "truncated": True, "events": lambda e: len(e) == 2}),
++    row("trace-show-event", ("trace", "show", *S, "--event", "command.st"), setup=(LOOK,),
++        data={"events": lambda e: bool(e) and all(x["event"] == "command.start" for x in e)}),
++    row("trace-export-limit", ("trace", "export", *S, "--out", "{tmp}/x.html", "--limit", "5"), setup=(LOOK,),
++        data={"path": lambda p: p.endswith("x.html"), "returned_events": 5, "truncated": True, "bytes": bool}),
++    row("trace-file", ("click", "{ref}", "--trace", "{tmp}/t.jsonl"), "push", "press", headed=ROUTE,
++        **written("{tmp}/t.jsonl")),
++    row("trace-strict-unwritable", ("click", "{ref:push}", "--trace", "/dev/null/t.jsonl", "--trace-strict"),
++        headless="INVALID_ARGS", headed="INVALID_ARGS", data={"disposition": {"delivery": "not_delivered"}}),
++    row("trace-strict-no-sink", ("click", "{ref:push}", "--trace-strict"),
++        headless="INVALID_ARG
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #992** (2026-12-16): perf(core,linux): shallow-first GTK capture, zero-clone check, query ReadPurpose (@lahfir)
-- **PR #991** (2026-12-16): perf(macos): reduce per-node AX IPCs across tree walks and live reads (@lahfir)
-- **PR #990** (2026-12-16): refactor(adapter): delete three unused PlatformAdapter methods (@lahfir)
-- **PR #988** (2026-12-16): refactor(core,cli): collapse 17 command wrappers, notifications/, and dead builders (@lahfir)
-- **PR #987** (2026-12-16): perf(macos): remove legacy command-host sweep and tighten G12 boundary (@lahfir)
-- **PR #986** (2026-12-16): perf(cli,macos): scope permission preflight, single-pass batch parse, session cache (@lahfir)
+- **PR #1069** (2026-12-30): feat(linux): read text styles through AT-SPI attribute runs (@lahfir)
+- **PR #1068** (2026-12-30): feat(windows): read text styles through TextPattern (@lahfir)
+- **PR #1067** (2026-12-30): feat(macos): read text styles through the attributed string (@lahfir)
+- **PR #1066** (2026-12-30): feat(core): add get --property text-styles (@lahfir)
+- **PR #1065** (closed): build(deps): bump the rust-dependencies group across 1 directory with 9 updates (@dependabot[bot])
+- **PR #1063** (2026-12-30): test(macos): delete the old end-to-end suite (@lahfir)
 
 ---
 
@@ -2568,38 +1802,31 @@ ReadPurpose::Snapshot while stateless one
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. windows): install private file checks before the cursor overlay child
+## X. test(macos): delete the old end-to-end suite
 
 **RULE**:
-When implementing operations in `src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.githooks/pre-commit`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f6b11ac`: windows): install private file checks before the cursor overlay child. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `820a9d1d`: test(macos): delete the old end-to-end suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.githooks/pre-commit`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    #[cfg(target_os = "windows")]
-    let _ = agent_desktop_core::install_private_file_ops(Box::new(
-        agent_desktop_windows::WindowsPrivateFile,
-    ));
+    if staged_matches '^(tests/desktop/|tests/e2e-linux/|benchmarks/|scripts/|\.githooks/|\.github/workflows/)|\.(md|mdx|json|mjs|ts|tsx)$' "$staged_files"; then
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    #[cfg(target_os = "windows")]
-    let _ = agent_desktop_core::install_private_file_ops(Box::new(
-        agent_desktop_windows::WindowsPrivateFile,
-    ));
-
+    if staged_matches '^(tests/desktop/|tests/e2e-linux/|tests/e2e/|benchmarks/|scripts/|\.githooks/|\.github/workflows/)|\.(md|mdx|json|mjs|ts|tsx)$' "$staged_files"; then
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f6b11ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `820a9d1d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

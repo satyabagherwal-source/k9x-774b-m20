@@ -23282,3 +23282,6 @@
 | `CYCLE-20270101-9VCC` | `2027-01-01T04:41:37.260Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16894` | Yes (`59fbe326...`) |
 | `CYCLE-20270101-W9AY` | `2027-01-01T04:59:01.786Z` | `MemTensor/MemT-1.0-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md` | Yes (`8ae9eb0a...`) |
 | `CYCLE-20270101-WL1R` | `2027-01-01T04:59:17.007Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16895` | Yes (`1e5d42c2...`) |
+| `CYCLE-20270101-F7J6` | `2027-01-01T05:13:45.954Z` | `inclusionAI/LingSante-3.1-air-VL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md` | Yes (`7dbf6ae0...`) |
+| `CYCLE-20270101-F9P5` | `2027-01-01T05:13:48.761Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16896` | Yes (`df2cb5aa...`) |
+| `CYCLE-20270101-FKBP` | `2027-01-01T05:14:02.533Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`a6304a88...`) |

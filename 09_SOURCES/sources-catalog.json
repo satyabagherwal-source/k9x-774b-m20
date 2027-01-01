@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "cfbc7684",
+    "sourceVersion": "0cae3689",
     "license": "Apache-2.0",
-    "contentHash": "afcabddaf2b4899666b8c655472ca34e7a8951f5e24f3ab78a997809d944fed4",
-    "lastHarvestedAt": "2027-01-01T04:09:57.422Z",
+    "contentHash": "a6304a88108091112afbd01c7e36906f4eb5f499deb4360427994f925d808950",
+    "lastHarvestedAt": "2027-01-01T05:14:02.541Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -11633,10 +11633,10 @@
     "repository": "vercel-labs/agent-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/vercel-labs/agent-desktop",
-    "sourceVersion": "433a9ca3",
+    "sourceVersion": "8b256fa0",
     "license": "Apache-2.0",
-    "contentHash": "fbcae135826bbb120f2a458c5c98afb18aca8bd786137a51f073ff2d511b23c9",
-    "lastHarvestedAt": "2026-12-21T03:22:12.386Z",
+    "contentHash": "df2cb5aaae81529d4f293abb86aba1ccc578e7ae5e641ee589c5c83c236e2459",
+    "lastHarvestedAt": "2027-01-01T05:13:48.768Z",
     "learningId": "learn-github-vercel-labs-agent-desktop"
   },
   "hf-efficient-large-model-open-h3-regenerate-2k": {
@@ -13445,8 +13445,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
     "sourceVersion": "hf-inclusionai-lingsante-3.1-air-vl",
     "license": "Open-Source",
-    "contentHash": "e090a9b7372f52eb8bcce370011aff26ac5d3a4dfe06ae36ba51e72e74bced6d",
-    "lastHarvestedAt": "2026-12-17T22:58:51.744Z",
+    "contentHash": "7dbf6ae04162cd5b5201231f9babfe5d4f0495fcac3bacf2971399e201e3638c",
+    "lastHarvestedAt": "2027-01-01T05:13:45.962Z",
     "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl"
   },
   "hf-thinkingmachines-tml-d24-varloop-research": {
