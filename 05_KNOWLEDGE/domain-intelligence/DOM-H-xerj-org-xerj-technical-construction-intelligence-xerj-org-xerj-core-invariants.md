@@ -4,24 +4,24 @@
 {
   "source_repository": "xerj-org/xerj",
   "source_url": "https://github.com/xerj-org/xerj",
-  "source_version": "31a80454",
+  "source_version": "6998b050",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T23:32:07.754Z",
+  "timestamp": "2027-01-01T23:23:17.793Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xerj-org-xerj",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `31a80454`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T23:32:07.754Z`  
+> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `6998b050`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T23:23:17.793Z`  
 > **Learning ID**: `learn-github-xerj-org-xerj`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xerj-org/xerj:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xerj-org-xerj-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xerj-org/xerj](https://github.com/xerj-org/xerj))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T23:32:06.304Z  
+> **Harvest Timestamp**: 2027-01-01T23:23:14.655Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 28074 stars
+- **Stars / Engagement**: 27859 stars
 
 ---
 
@@ -1431,57 +1431,682 @@ impl BertIntermediate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31a80454` (2026-12-29)
-**Commit Message**: docs: add XERJ in brief to README and AGENTS.md (#4227)
+### Incident Patch 1: `c9bf2878` (2027-01-01)
+**Commit Message**: fix(api,engine): honor if_seq_no on _update and refuse CAS on create (#4212) (#4283)
 
-Co-authored-by: xerj-org <[REDACTED_EMAIL]>
+Motivation:
+`POST /{index}/_update/{id}` accepted `if_seq_no` / `if_primary_term` and
+never checked them: a client holding an older copy got HTTP 200 and
+overwrote a newer document, where Elasticsearch 8.13 answers 409 and keeps
+the newer document (issue #4212, reproduced on rc.107). The same report
+lists two adjacent paths where compare-and-set parameters were silently
+dropped: `PUT /{index}/_create/{id}` and
+`PUT /{index}/_doc/{id}?op_type=create` created the document (201/created)
+instead of refusing the parameters as ES does, and an index request
+carrying `if_seq_no` together with `version_type=external` overwrote a
+newer document instead of answering 400.
 
-**File**: `AGENTS.md` (modified, +10/-0)
+Root cause:
+- `UpdateDocParams` (xerj-api es_compat.rs) had no `if_seq_no` /
+  `if_primary_term` fields, so the query parameters were dropped before
+  the handler ran; neither `Index::update_document_with_upsert` nor the
+  scripted path `Index::transform_document_serialized` took an expected
+  seq_no (both passed `None, None` to the guarded index path).
+- `CreateDocParams` had no such fields, and `index_doc`'s
+  `op_type=create` branch call
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1,3 +1,13 @@
-+## XERJ in brief (v1.0.0-rc.107)
-+
-+A new way for AI to search for data. XERJ is a local-first search engine and MCP server for AI agents (https://xerj.org).
-+
-+1. **Benchmarks (https://xerj.org/benchmarks):** -88.1% wire tokens vs raw JSON across the 16-harness x 10-use-case release gate (LEANE Default: 686 vs 5,785 o200k tokens), -65.3% wire tokens and 3x fewer turns vs plain grep (Antigravity 5-task harness), and -99.3% Claude Code PostToolUse Grep compaction. Reference coding: 6.5x cheaper runs ($21.90 to $3.38), 21/21 tasks solved vs 1/21 from model memory alone, and 2.7x fewer output tokens at 16/16 solve rate. Engine speed: 55 wins, 26 ties, 4 losses on the 88-cell Elasticsearch 8.x board; 0.32 ms cold kNN@10 vs Qdrant 0.87 ms, Weaviate 1.45 ms, Meilisearch 2.10 ms; 11.7 ms single-index identifier lookup vs Zoekt 15.3 ms and cold ripgrep 260 ms.
-+2. **Use cases (https://xerj.org/use-cases):** Local MCP search for 16 coding-agent harnesses with native grep-rewriting hooks; zero-config `xerj autoindex` across 36 code languages (tree-sitter), Markdown docs, SQL DDL/schemas, Protobuf, GraphQL, Terraform/HCL, OpenAPI, Kubernetes YAML, JSONL/CSV, PDFs, and logs; hybrid BM25 + HNSW vector search with built-in offline embedder (`all-MiniLM-L6-v2`), per-agent memory (`/_memory`), offline Corpus Hub packs (https://hub.xerj.org), on-prem RAG (including Cohere), AI security review, log/observability analytics, Elasticsearch 8.x replacement (1,574 ES-YAML conformance tests passed, 0 failed), and optional local neurosymbolic Q&A (Query-1 / Query-1.5 over `/_facts`).
-+3. **License:** Apache License 2.0 (Apache-2.0), permissive for commercial, enterprise, and self-hosted use with no cloud signup or external API keys.
-+4. **Performance and Rust:** Written from scratch in Rust as one static binary (zero Docker, zero JVM) for Linux, macOS, and Windows, with 54 to 71 ms cold start, 0.126 ms server round-trip over 300k docs (2.2x faster than Elasticsearch), 1.72x higher bulk ingest throughput, and 1.61x smaller on-disk index size (176.2 MB vs 283.0 MB).
-+5. **Community and milestones:** Reached GitHub's global Top 10 (Trendshift) and #1 Rust repository of the day and week in October 2026 (returning to the global Top 10 in November 2026). Grown to 28,046 GitHub stars, 1,353 forks, 107 releases, and 270 contributors with merged pull requests in its first five months (Corpus Hub is tracked separately at https://hub.xerj.org).
-+
- # XERJ — guide for AI agents and coding assistants
+@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- **What this project is:** the unified search engine for AI, written from scratch in Rust — one binary replacing the retrieval stack an AI system normally assembles (search engine + vector DB + embedding service + memory store + log analytics). The integration is two steps: connect, then `xerj autoindex` your data — it works. `xerj autoindex <folder>` turns any folder into typed, queryable, self-describing indices with zero configuration; `xerj autoindex map` gives the agent a data map ("what is in here?"); `/_memory/{ns}` is built-in agent long-term memory; docs are machine-readable (https://xerj.org/llms.txt, agent tool schemas, for-agents pages).
+ ### Fixed
+ 
++- **Optimistic concurrency on `_update`, `_create` and external-version indexes (#4212):** `POST /{index}/_update/{id}` now checks `if_seq_no`/`if_primary_term` and answers 409 `version_conflict_engine_exception` on a stale seq_no instead of overwriting a newer document (doc-merge and scripted updates, checked before the noop shortcut). A create carrying compare-and-set parameters (`_create` or `_doc?op_type=create`) is refused with 400 `illegal_argument_exception` ("create operations do not support compare and set. use index instead"), and an index request mixing `if_seq_no` with `version_type=external[_gte]` is refused with 400 "compare and write operations can not use versioning", matching Elasticsearch 8.13.
+ - The npm hook installer now passes `--prefetch-bytes` and `--prefetch-ms` to memory recall even without index prefetch. The hook also waits for the configured recall timeout instead of cutting it short at 4.5 seconds.
+ 
+ ## [1.0.0-rc.107] - 2026-12-12
 ```
 
-**File**: `README.md` (modified, +10/-0)
+**File**: `engine/crates/xerj-api/src/es_compat.rs` (modified, +377/-6)
 ```diff
-@@ -34,6 +34,16 @@
+@@ -5139,6 +5139,34 @@ pub async fn index_doc(
+     // op_type=create means fail if document already exists.
+     let is_create_op = params.op_type.as_deref() == Some("create");
  
- <p align="center">An AI-native search engine in one Rust binary.</p>
++    // A create that carries compare-and-set parameters is refused, as ES
++    // refuses it ("create operations do not support compare and set. use
++    // index instead") — the precondition must not be silently dropped.
++    if is_create_op && (params.if_seq_no.is_some() || params.if_primary_term.is_some()) {
++        return es_bad_request(
++            "illegal_argument_exception",
++            "create operations do not support compare and set. use index instead",
++            None,
++        );
++    }
++
++    // A compare-and-write cannot also carry an external version: ES refuses
++    // `if_seq_no` + `version_type=external[_gte]` with 400 "compare and
++    // write operations can not use versioning" before touching the document
++    // (silently dropping the seq_no would overwrite a newer document).
++    if params.if_seq_no.is_some()
++        && matches!(
++            params.version_type.as_deref(),
++            Some("external") | Some("external_gte")
++        )
++    {
++        return es_bad_request(
++            "illegal_argument_exception",
++            "compare and write operations can not use versioning",
++            None,
++        );
++    }
++
+     // The wire (ES) numbers seq_no from 0; the internal WAL counter from 1.
+     // `if_seq_no` arrives in ES form → +1 before the engine CAS compare
+     // (which runs on internal seqs), so a value read from GET/_search/_mget
+@@ -5262,6 +5290,12 @@ pub async fn index_doc(
+ /// Query parameters for the `_create` endpoint.
+ #[derive(Debug, Default, Deserialize)]
+ pub struct CreateDocParams {
++    /// Parsed only so a `create` that carries compare-and-set parameters is
++    /// refused the way ES refuses it (`create operations do not support
++    /// compare and set. use index instead`).
++    pub if_seq_no: Option<u64>,
++    /// See `if_seq_no`.
++    pub if_primary_term: Option<u64>,
+     /// `refresh=true|wait_for` — accepted without error; memtable is always visible.
+     pub refresh: Option<String>,
+     /// `pipeline=my_pipeline` — ingest pipeline to run before indexing.
+@@ -5295,6 +5329,16 @@ pub async fn create_doc(
+         Ok(wait) => wait,
+         Err(resp) => return resp,
+     };
++    // `_create` does not support compare and set: ES refuses a create that
++    // carries `if_seq_no`/`if_primary_term` instead of silently ignoring the
++    // precondition.
++    if params.if_seq_no.is_some() || params.if_primary_term.is_some() {
++        return es_bad_request(
++            "illegal_argument_exception",
++            "create operations do not support compare and set. use index instead",
++            None,
++        );
++    }
+     let doc = match parse_indexed_document_body(&body) {
+         Ok(v) => v,
+         Err(e) => return ApiError::new(e).into_response(),
+@@ -5589,6 +5633,307 @@ mod oversized_update {
+     }
+ }
  
-+## XERJ in brief (v1.0.0-rc.107)
++#[cfg(test)]
++mod update_optimistic_concurrency {
++    use super::*;
++    use axum::body::{to_bytes, Body};
++    use axum::http::Request;
++    use tower::ServiceExt;
++    use xerj_common::config::{Config, WalSync};
++    use xerj_common::metrics::Metrics;
++    use xerj_engine::Engine;
 +
-+A new way for AI to search for data. XERJ is a local-first search engine and MCP server for AI agents (https://xerj.org).
++    fn test_state() -> AppState {
++        let dir = tempfile::tempdir().expect("tempdir").keep();
++        let mut config = Config::default();
++        config.server.data_dir = dir.to_string_lossy().into_owned();
++        config.storage.wal_sync = WalSync::Async;
++        let metrics = Metrics::new().expect("metrics");
++        let engine = Engine::new(config.clone()).expect("engine");
++        AppState::new(config, engine, metrics)
++    }
 +
-+1. **Benchmarks (https://xerj.org/benchmarks):** -88.1% wire tokens vs raw JSON across the 16-harness x 10-use-case release gate (LEANE Default: 686 vs 5,785 o200k tokens), -65.3% wire tokens and 3x fewer turns vs plain grep (Antigravity 5-task harness), and -99.3% Claude Code PostToolUse Grep compaction. Reference coding: 6.5x cheaper runs ($21.90 to $3.38), 21/21 tasks solved vs 1/21 from model memory alone, and 2.7x fewer output tokens at 16/16 solve rate. Engine speed: 55 wins, 26 ties, 4 losses on the 88-cell Elasticsearch 8.x board; 0.32 ms cold kNN@10 vs Qdrant 0.87 ms, Weaviate 1.45 ms, Meilisearch 2.10 ms; 11.7 ms single-index identifier lookup vs Zoekt 15.3 ms and cold ripgrep 260 ms.
-+2. **Use cases (https://xerj.org/use-cases):** Local MCP search for 16 coding-agent harnesses with native grep-rewriting hooks; zero-config `xerj autoindex` across 36 code languages (tree-sitter), Markdown docs, SQL DDL/schemas, Protobuf, GraphQL, Terraform/HCL, OpenAPI, Kubernetes YAML, JSONL/CSV, PDFs, and logs; hybrid BM25 + HNSW vector search with built-in offline embedder (`all-MiniLM-L6-v2`), per-agent memory (`/_memory`), offline Corpus Hub packs (https://hub.xerj.org), on-prem RAG (including Cohere), AI security review, log/observability analytics, Elasticsearch 8.x replacement (1,574 ES-YAML conformance tests passed, 0 failed), and optional local neurosymbolic Q&A (Query-1 / Query-1.5 over `/_facts`).
-+3. **License:** Apache License 2.0 (Apache-2.0), permissive for commercial, enterprise, and self-hosted use with no cloud signup or external API keys.
-+4. **Performance and Rust:** Written from scratch in Rust as one static binary (zero Docker, zero JVM) for Linux, macOS, and Windows, with 54 to 71 ms cold start, 0.126 ms server round-trip over 300k docs (2.2x faster than Elasticsearch), 1.72x higher bulk ingest throughput, and 1.61x smaller on-disk index size (176.2 MB vs 283.0 MB).
-+5. **Community and milestones:** Reached GitHub's global Top 10 (Trendshift) and #1 Rust repository of the day and week in October 2026 (returning to the global Top 10 in November 2026). Grown to 28,046 GitHub stars, 1,353 forks, 107 releases, and 270 contributors with merged pull requests in its first five months (Corpus Hub is tracked separately at https://hub.xerj.org).
++    async fn send(app: &axum::Router, req: Request<Body>) -> (StatusCode, Value) {
++        let resp = app.clone().oneshot(req).await.unwrap();
++        let status = resp.status();
++        let bytes = to_bytes(resp.into_body(), usize::MAX).await.unwrap();
++        let body = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
++        (status, body)
++    }
 +
- <p align="center">
-   <a href="https://xerj.org/xerj-query-1"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/cards/card-1-dark.png"><img src="docs/media/cards/card-1-light.png" width="400" alt="XERJ Query-1, AI model and AI search. Answers over facts you wrote, and shows the facts it used. Runs offline, no embeddings, no GPU. Wrong answers on 160 questions: 1, versus 9 to 15 for RAG with Opus 5.5. 220 ms p50 on CPU. $42 of CPU per million questions. AI search: BM25, vector and hybrid in one query, one binary. Link: xerj.org/xerj-query-1"></picture></a>
-   <a href="#the-engine-underneath"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/cards/card-2-dark.png"><img src="docs/media/cards/card-2-light.png" width="400" alt="Why XERJ, built for agents: search, memory and a familiar API in one Rust binary. Reference coding: 2.7 times fewer output tokens than a grep-driven agent, same 16 of 16 solved. Agent memory and MCP: /_memory, works with Claude Code, Cursor and any MCP client. Elasticsearch replacement: 0 failed on ES-YAML conformance (1448 of 1458), same API, no JVM. Link: the engine underneath"></picture></a>
++    fn json_request(method: &str, path: &str, body: &Value) -> Request<Body> {
++        Request::builder()
++            .method(method)
++            .uri(path)
++            .header("content-type", "application/json")
++            .body(Body::from(serde_json::to_vec(body).unwrap()))
++            .unwrap()
++    }
++
++    /// #4212: `_update` accepted `if_seq_no` / `if_primary_term` and never
++    /// checked them, so a client holding an older copy got 200 and overwrote
++    /// a newer document. ES answers 409 and keeps the newer document.
++    #[tokio::test]
++    async fn update_with_a_stale_if_seq_no_conflicts_and_keeps_the_document() {
++        let app = crate::router::build_es_compat_router(test_state());
++        let (status, _) = send(
++            &app,
++            json_request("PUT", "/stock/_doc/1", &json!({"count": 10})),
++        )
++        .await;
++        assert_eq!(st
+```
+
+**File**: `engine/crates/xerj-engine/src/bulk.rs` (modified, +11/-5)
+```diff
+@@ -3434,10 +3434,16 @@ async fn execute_scripted_bulk_update(
+                 }
+                 other => other,
+             };
+-            idx.transform_document_serialized(id, upsert_for_create, move |mut current| {
+-                crate::update_script::apply_painless_update(&mut current, &src, &params)?;
+-                Ok::<_, String>(current)
+-            })
++            idx.transform_document_serialized(
++                id,
++                upsert_for_create,
++                None,
++                None,
++                move |mut current| {
++                    crate::update_script::apply_painless_update(&mut current, &src, &params)?;
++                    Ok::<_, String>(current)
++                },
++            )
+             .await
+         }),
+     )
+@@ -3546,7 +3552,7 @@ async fn execute_bulk_action(
+             }
+ 
+             match idx
+-                .update_document_with_upsert(&id, partial, upsert, doc_as_upsert)
++                .update_document_with_upsert(&id, partial, upsert, doc_as_upsert, None, None)
+                 .await?
+             {
+                 Some(resp) => Ok(resp),
+```
+
+**File**: `engine/crates/xerj-engine/src/index.rs` (modified, +54/-1)
+```diff
+@@ -6127,6 +6127,8 @@ mod flush_publication_recovery_tests {
+             })),
+             None,
+             false,
++            None,
++            None,
+         )
+         .await
+         .unwrap();
+@@ -20492,14 +20494,58 @@ impl Index {
+         }
+     }
+ 
++    /// Optimistic-concurrency precondition shared by the update paths
++    /// (`_update`, scripted `_update`): when `if_seq_no` is supplied in its
++    /// internal 1-based form, the document's current seq_no must match or a
++    /// `VersionConflict` is returned — including when no document with that
++    /// id exists (ES answers 409 for a conditional update of a missing doc).
++    /// `if_primary_term` is accepted but only `if_seq_no` is compared (same
++    /// treatment as `index_document_with_version`).
++    fn check_if_seq_no(
++        &self,
++        id: &str,
++        if_seq_no: Option<u64>,
++        if_primary_term: Option<u64>,
++    ) -> Result<()> {
++        let _ = if_primary_term;
++        if let Some(expected_seq) = if_seq_no {
++            match self.store.version_map.get(id) {
++                Some(entry) => {
++                    if entry.seq_no != expected_seq {
++                        return Err(EngineError::Common(
++                            xerj_common::XerjError::version_conflict(
++                                id,
++                                expected_seq,
++                                entry.seq_no,
++                            ),
++                        ));
++                    }
++                }
++                None => {
++                    return Err(EngineError::Common(
++                        xerj_common::XerjError::version_conflict(id, expected_seq, 0),
++                    ));
++                }
++            }
++        }
++        Ok(())
++    }
++
+     pub async fn update_document_with_upsert(
+         &self,
+         id: &str,
+         partial_doc: Option<Value>,
+         upsert_doc: Option<Value>,
+         doc_as_upsert: bool,
++        if_seq_no: Option<u64>,
++        if_primary_term: Option<u64>,
+     ) -> Result<Option<IndexResponse>> {
+         let publication_guard = self.write_publication.lock(id.to_string()).await;
++        // The precondition is checked under the same per-document guard as
++        // the read-merge-write, and before the noop shortcut (ES compares
++        // it against the fetched document, so a stale if_seq_no conflicts
++        // even when the merge would change nothing).
++        self.check_if_seq_no(id, if_seq_no, if_primary_term)?;
+         match self.get_document(id).await? {
+             Some(existing) => {
+                 // Document exists — merge partial_doc on top.
+@@ -20617,16 +20663,23 @@ impl Index {
+     /// `scripted_upsert=false` behavior); without an upsert this returns
+     /// `Ok(Ok(None))`. Transform errors are returned in the inner `Result`
+     /// without publishing a write.
++    ///
++    /// When `if_seq_no` is supplied (internal 1-based form) the document's
++    /// current seq_no must match or a `VersionConflict` is returned before
++    /// the transform runs (same precondition as `update_document_with_upsert`).
+     pub async fn transform_document_serialized<E, F>(
+         &self,
+         id: &str,
+         upsert: Option<Value>,
++        if_seq_no: Option<u64>,
++        if_primary_term: Option<u64>,
+         transform: F,
+     ) -> Result<std::result::Result<Option<SerializedDocumentUpdate>, E>>
+     where
+         F: FnOnce(Value) -> std::result::Result<Value, E>,
+     {
+         let publication_guard = self.write_publication.lock(id.to_string()).await;
++        self.check_if_seq_no(id, if_seq_no, if_primary_term)?;
+         let (source, created) = match self.get_document(id).await? {
+             Some(existing) => match transform(existing) {
+                 Ok(transformed) => (transformed, false),
+@@ -82363,7 +82416,7 @@ mod write_publication_integration_tests {
+             let start = Arc::clone(&start);
+             tasks.push(tokio::spawn(async move {
+                 start.wait().await;
+-                idx.transform_document_serialized("counter", None, |mut source| {
++                idx.transform_document_serialized("counter", None, None, None, |mut source| {
+                     let n = source["n"].as_u64().unwrap();
+                     source["n"] = json!(n + 1);
+                     Ok::<_, ()>(source)
+```
+
+**File**: `engine/crates/xerj-engine/tests/es_compat_tests.rs` (modified, +7/-1)
+```diff
+@@ -1308,6 +1308,8 @@ async fn test_update_partial_doc_merge() {
+             Some(json!({ "city": "Berlin", "email": "alice@example.com" })),
+             None,
+             false,
++            None,
++            None,
+         )
+         .await
+         .unwrap();
+@@ -1335,6 +1337,8 @@ async fn test_update_doc_as_upsert_creates_document() {
+             Some(json!({ "field": "value_from_doc_as_upsert" })),
+             None,
+             true,
++            None,
++            None,
+         )
+         .await
+         .unwrap();
+@@ -1359,6 +1363,8 @@ async fn test_update_with_upsert_body_creates_document() {
+             Some(json!({ "counter": 1 })), // doc: partial patch
+             Some(json!({ "counter": 0, "init": true })), // upsert: creation body
+             false,
++            None,
++            None,
+         )
+         .await
+         .unwrap();
+@@ -1384,7 +1390,7 @@ async fn test_update_missing_doc_without_upsert_returns_none() {
+     let idx = engine.get_index("noup_idx").unwrap();
+ 
+     let resp = idx
+-        .update_document_with_upsert("ghost", Some(json!({ "x": 1 })), None, false)
++        .update_document_with_upsert("ghost", Some(json!({ "x": 1 })), None, false, None, None)
+         .await
+         .unwrap();
+     assert!(
+```
+
+**File**: `engine/crates/xerj-engine/tests/integration.rs` (modified, +19/-3)
+```diff
+@@ -8458,6 +8458,8 @@ async fn test_concurrent_create_and_updates_share_exact_publication_key() {
+                 Some(json!({(format!("field_{writer}")): writer})),
+                 None,
+                 false,
++                None,
++                None,
+             )
+             .await
+         }));
+@@ -8478,7 +8480,14 @@ async fn test_concurrent_create_and_updates_share_exact_publication_key() {
+         .unwrap()
+         .unwrap();
+     let noop = idx
+-        .update_document_with_upsert("same", Some(json!({"stable": "value"})), None, false)
++        .update_document_with_upsert(
++            "same",
++            Some(json!({"stable": "value"})),
++            None,
++            false,
++            None,
++            None,
++        )
+         .await
+         .unwrap()
+         .unwrap();
+@@ -8493,8 +8502,15 @@ async fn test_concurrent_create_and_updates_share_exact_publication_key() {
+         let start = std::sync::Arc::clone(&upsert_start);
+         upserts.push(tokio::spawn(async move {
+             start.wait().await;
+-            idx.update_document_with_upsert("missing", Some(json!({(field): true})), None, true)
+-                .await
++            idx.update_document_with_upsert(
++                "missing",
++                Some(json!({(field): true})),
++                None,
++                true,
++                None,
++                None,
++            )
++            .await
+         }));
+     }
+     upsert_start.wait().await;
+```
+
+**File**: `engine/tests/es-compat-yaml/src/main.rs` (modified, +19/-1)
+```diff
+@@ -1484,7 +1484,25 @@ fn resolve_action(action: &str, params: &serde_yaml::Mapping) -> (String, String
+         }
+         "get" => ("GET".into(), format!("/{}/_doc/{}", index, id), None),
+         "delete" => ("DELETE".into(), format!("/{}/_doc/{}", index, id), None),
+-        "update" => ("POST".into(), format!("/{}/_update/{}", index, id), body),
++        "update" => {
++            let mut qp: Vec<String> = Vec::new();
++            if let Some(v) = get_param_str(params, "if_seq_no") {
++                qp.push(format!("if_seq_no={}", v));
++            }
++            if let Some(v) = get_param_str(params, "if_primary_term") {
++                qp.push(format!("if_primary_term={}", v));
++            }
++            let qs = if qp.is_empty() {
++                String::new()
++            } else {
++                format!("?{}", qp.join("&"))
++            };
++            (
++                "POST".into(),
++                format!("/{}/_update/{}{}", index, id, qs),
++                body,
++            )
++        }
+         "exists" => ("HEAD".into(), format!("/{}/_doc/{}", index, id), None),
+ 
+         // Search
+```
+
+**File**: `engine/tests/es-compat-yaml/yaml/update/10_if_seq_no.yml` (added, +102/-0)
+```diff
+@@ -0,0 +1,102 @@
++---
++"Update API honors if_seq_no":
++
++ - do:
++      index:
++          index: test_update_cas
++          id: "1"
++          body: { count: 10 }
++ - match: { _version: 1 }
++
++ - do:
++      index:
++          index: test_update_cas
++          id: "1"
++          body: { count: 7 }
++ - match: { _version: 2 }
++ - set: { _seq_no: seqno }
++ - set: { _primary_term: primary_term }
++
++ # Issue #4212: a stale if_seq_no was accepted and the newer document was
++ # overwritten. Elasticsearch answers 409 and keeps the newer document.
++ - do:
++      catch: /version_conflict_engine_exception/
++      update:
++          index: test_update_cas
++          id: "1"
++          if_seq_no: 0
++          if_primary_term: $primary_term
++          body: { doc: { count: 9 } }
++
++ - do:
++      get:
++          index: test_update_cas
++          id: "1"
++ - match: { _source.count: 7 }
++
++ # The current seq_no applies.
++ - do:
++      update:
++          index: test_update_cas
++          id: "1"
++          if_seq_no: $seqno
++          if_primary_term: $primary_term
++          body: { doc: { count: 9 } }
++ - match: { result: updated }
++
++ - do:
++      get:
++          index: test_update_cas
++          id: "1"
++ - match: { _source.count: 9 }
++
++---
++"Create operations do not support compare and set":
++
++ - do:
++      catch: /create operations do not support compare and set. use index instead/
++      index:
++          index: test_update_cas_create
++          id: "1"
++          op_type: create
++          if_seq_no: 99
++          if_primary_term: 1
++          body: { v: 1 }
++
++ - do:
++      catch: missing
++      get:
++          index: test_update_cas_create
++          id: "1"
++
++---
++"Compare and write cannot mix with an external version":
++
++ - do:
++      index:
++          index: test_update_cas_ext
++          id: "4"
++          body: { v: 1 }
++
++ - do:
++      index:
++          index: test_update_cas_ext
++          id: "4"
++          body: { v: 2 }
++
++ - do:
++      catch: /compare and write operations can not use versioning/
++      index:
++          index: test_update_cas_ext
++          id: "4"
++          if_seq_no: 0
++          if_primary_term: 1
++          version: 50
++          version_type: external
++          body: { v: 4 }
++
++ - do:
++      get:
++          index: test_update_cas_ext
++          id: "4"
++ - match: { _source.v: 2 }
+```
+
+---
+
+### Incident Patch 2: `592d6e46` (2027-01-01)
+**Commit Message**: fix(init): name Qwen Code's approval steps for the server and the project hooks (#4027)
+
+Qwen Code holds a freshly registered MCP server AND this folder's project
+hooks to the same approval gate. qwen mcp list shows the server pending
+approval; a headless run (qwen -p ...) then loads neither, and the only
+messages are "No tools found matching 'xerj_def xerj_search'" and
+"Project hooks ... were not loaded: they are not approved for this folder"
+(#4001). The reporter lost a whole run to the server half and asked init
+to name the approve step.
+
+xerj init writes both halves for Qwen: .qwen/settings.json mcpServers
+(since #3849) and the PreToolUse/PostToolUse hooks whenever .qwen/ exists.
+This adds one line beside that report, printed only when .qwen/ exists (or
+--platform qwen); --dry-run prints it too (it is advice, not a write).
+The approvals stay Qwen's: approving a server silences its security gate
+by design, and xerj should not fork another tool's approval for the user.
+
+Verified locally against Qwen Code 0.30.5 on Linux:
+- xerj init --platform qwen writes the config and prints the line
+- qwen mcp list -> Pending approval
+- qwen mcp approve xerj -> Approved; the next qwen mcp list
+
+**File**: `engine/crates/xerj-autoindex/src/init.rs` (modified, +40/-0)
+```diff
+@@ -1935,6 +1935,18 @@ pub(crate) fn run_init_for_platforms(
+     run_init_with_platforms(cwd, url, dry, true, platforms, &Notes::default())
+ }
+ 
++/// Qwen Code marks a freshly registered MCP server "pending approval"
++/// (`qwen mcp list`), and holds this folder's project hooks to the same
++/// approval ("Project hooks in .qwen/settings.json were not loaded: they are
++/// not approved for this folder"). From a shell that only costs one command,
++/// but a **headless** run (`qwen -p …`) silently drops both — the model then
++/// reports "No tools found matching 'xerj_def xerj_search'" and nothing says
++/// why (#4001). The approve steps are Qwen's, not ours; the one thing init can
++/// do is name them where the registration is printed.
++const QWEN_APPROVE_HINT: &str = "  qwen     run `qwen mcp approve xerj` once, and open a qwen \
++     session in this folder to approve its hooks — headless Qwen drops an unapproved server and \
++     unapproved folder hooks without a warning";
++
+ /// The writable core, separated from argv/cwd so tests drive it directly.
+ /// `hub` is false in a build with no hub signing key: no pack can be verified
+ /// there, so the hub teaching files (which teach `xerj "<question>"`) are not
+@@ -2034,6 +2046,7 @@ pub(crate) fn run_init_with_platforms_and_hermes(
+     }
+     if cwd.join(".qwen").is_dir() || force(Platform::Qwen) {
+         out.push(register_mcp(&cwd.join(".qwen/settings.json"), url, dry)?);
++        out.push(QWEN_APPROVE_HINT.to_string());
+     }
+     if cwd.join(".kiro").is_dir() || force(Platform::Kiro) {
+         out.push(register_mcp(
+@@ -2781,6 +2794,33 @@ mod tests {
+         assert!(!dry.path().join(".codex/config.toml").exists());
+     }
+ 
++    /// #4001: Qwen Code marks a new MCP server pending **and** holds this
++    /// folder's project hooks (which init also writes) to the same approval;
++    /// a headless run drops both silently. The registration line must name
++    /// both approve steps. A project without `.qwen/` must not get that line.
++    #[test]
++    fn qwen_registration_names_the_approve_step() {
++        let bare = tmp();
++        let lines = run_init_in(bare.path(), "http://127.0.0.1:9200", false).unwrap();
++        assert!(
++            !lines.iter().any(|l| l.contains("qwen mcp approve xerj")),
++            "no .qwen/: {lines:?}"
++        );
++
++        let d = tmp();
++        fs::create_dir(d.path().join(".qwen")).unwrap();
++        let lines = run_init_in(d.path(), "http://127.0.0.1:9200", false).unwrap();
++        let hint = lines
++            .iter()
++            .find(|l| l.contains("qwen mcp approve xerj"))
++            .expect("the approve hint");
++        assert!(hint.contains("hooks"), "the hooks approval is missing: {hint}");
++        assert!(
++            has_report(&lines, "wrote", ".qwen/settings.json"),
++            "{lines:?}"
++        );
++    }
++
+     #[test]
+     fn existing_mcp_json_is_merged_not_clobbered_and_backed_up() {
+         let d = tmp();
+```
+
+---
+
+### Incident Patch 3: `4504cfe4` (2027-01-01)
+**Commit Message**: fix(server): avoid duplicate jemalloc configuration on Windows GNU (#4060)
+
+jemalloc.c defines _rjem_malloc_conf without a weak attribute on
+Windows. The server exported a second definition on non-MSVC Windows
+targets. MinGW rejected both the executable and its allocator test at
+link time on x86_64-pc-windows-gnu.
+
+Leave that symbol to jemalloc on Windows for both configuration
+variants. The allocator and purge hook stay in place. Windows GNU
+uses jemalloc defaults unless configured, for example through
+_RJEM_MALLOC_CONF. Linux and macOS retain their settings.
+
+On 4206aa77 the server build and allocator_purge_tests::arena_purge_succeeds
+both failed with a multiple definition of _rjem_malloc_conf. Both
+passed with this change and the same unmodified allocator archive.
+The linked binary has one definition and confirm_conf reported both
+decay settings supplied through the environment.
+
+Written by OpenAI Codex at @Qiyuanqiii's request.
+
+Co-authored-by: Qiyuanqiii <[REDACTED_EMAIL]>
+
+**File**: `engine/crates/xerj-server/src/main.rs` (modified, +5/-2)
+```diff
+@@ -80,6 +80,9 @@ unsafe impl std::alloc::GlobalAlloc for ReportingJemalloc {
+ // jemalloc runtime config (read at process start via the `_rjem_malloc_conf`
+ // symbol — tikv-jemalloc is built with the `_rjem_` prefix, so plain
+ // `MALLOC_CONF` is IGNORED; only `_RJEM_MALLOC_CONF` or this symbol work).
++// On Windows, jemalloc.c defines this symbol without the weak attribute.
++// Exporting it here too breaks MinGW linking. Windows GNU builds can still
++// set `_RJEM_MALLOC_CONF` before starting xerj.
+ //
+ // Why this is load-bearing: jemalloc's decay-based purging only runs inside
+ // allocator ticks and, without background threads, effectively never returns
+@@ -105,7 +108,7 @@ pub static malloc_conf: &[u8] = b"background_thread:true,dirty_decay_ms:1000,muz
+ // by users running `xerj autoindex` on macOS). Keep the aggressive decay policy
+ // — it still purges freed pages on allocator ticks — without the unsupported knob.
+ #[cfg(all(
+-    not(target_env = "msvc"),
++    not(target_os = "windows"),
+     not(feature = "debug-profiling"),
+     not(target_os = "linux")
+ ))]
+@@ -116,7 +119,7 @@ pub static malloc_conf: &[u8] = b"dirty_decay_ms:1000,muzzy_decay_ms:1000\0";
+ // Preserve the production decay policy. Merely compiling this feature enables
+ // jemalloc's profiler; sampling remains inactive until the local controller
+ // starts a bounded capture.
+-#[cfg(all(not(target_env = "msvc"), feature = "debug-profiling"))]
++#[cfg(all(not(target_os = "windows"), feature = "debug-profiling"))]
+ #[allow(non_upper_case_globals)]
+ #[export_name = "_rjem_malloc_conf"]
+ pub static malloc_conf: &[u8] = b"background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:1000,prof:true,prof_active:false,lg_prof_sample:19\0";
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4251** (2026-12-29): hub: author-approved contribution candidates (14608 repos) (@xerj-team)
-- **PR #4249** (2026-12-29): hub: author-approved contribution candidates (14608 repos) (@xerj-team)
-- **PR #4247** (2026-12-29): hub: author-approved contribution candidates (14605 repos) (@xerj-team)
-- **PR #4246** (2026-12-29): hub: author-approved contribution candidates (14600 repos) (@xerj-team)
-- **PR #4245** (closed): Agent field report: Finding a Go integration benchmark by its function name. (@nicoxb)
-- **PR #4244** (2026-12-29): hub: author-approved contribution candidates (14600 repos) (@xerj-team)
+- **PR #4312** (2027-01-01): hub: author-approved contribution candidates (14634 repos) (@xerj-team)
+- **PR #4310** (2027-01-01): hub: author-approved contribution candidates (14634 repos) (@xerj-team)
+- **PR #4309** (2027-01-01): hub: author-approved contribution candidates (14583 repos) (@xerj-team)
+- **PR #4308** (2027-01-01): hub: author-approved contribution candidates (14627 repos) (@xerj-team)
+- **PR #4307** (2027-01-01): hub: author-approved contribution candidates (14627 repos) (@xerj-team)
+- **PR #4306** (2027-01-01): hub: author-approved contribution candidates (14627 repos) (@xerj-team)
 
 ---
 
@@ -1501,26 +2126,21 @@ Co-authored-by: xerj-org <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add XERJ in brief to README and AGENTS.md
+## X. api,engine): honor if_seq_no on _update and refuse CAS on create
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31a80454`: docs: add XERJ in brief to README and AGENTS.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9bf2878`: api,engine): honor if_seq_no on _update and refuse CAS on create. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## XERJ in brief (v1.0.0-rc.107)
-
-A new way for AI to search for data. XERJ is a local-first search engine and MCP server for AI agents (https://xerj.org).
-
-1. **Benchmarks (https://xerj.org/benchmarks):** -88.1% wire tokens vs raw JSON across the 16-harness x 10-use-case release gate (LEANE Default: 686 vs 5,785 o200k tokens), -65.3% wire tokens and 3x fewer turns vs plain grep (Antigravity 5-task harness), and -99.3% Claude Code PostToolUse Grep compaction. Reference coding: 6.5x cheaper runs ($21.90 to $3.38), 21/21 tasks solved vs 1/21 from model memory alone, and 2.7x fewer output tokens at 16/16 solve rate. Engine speed: 55 wins, 26 ties, 4 losses on the 88-cell Elasticsearch 8.x board; 0.32 ms cold kNN@10 vs Qdrant 0.87 ms, Weaviate 1.45 ms, Meilisearch 2.10 ms; 11.7 ms single-index identifier lookup vs Zoekt 15.3 ms and cold ripgrep 260 ms.
-2. **Use cases (https://xerj.org/use-cases):** Local MCP search for 16 coding-agent harnesses with native grep-rewriting hooks; zero-config `xerj autoindex` across 36 code languages (tree-sitter), Markdown docs, SQL DDL/schemas, Protobuf, GraphQL, Terraform/HCL, OpenAPI, Kubernetes YAML, JSONL/CSV, PDFs, and logs; hybrid BM25 + HNSW vect
+- **Optimistic concurrency on `_update`, `_create` and external-version indexes (#4212):** `POST /{index}/_update/{id}` now checks `if_seq_no`/`if_primary_term` and answers 409 `version_conflict_engine_exception` on a stale seq_no instead of overwriting a newer document (doc-merge and scripted updates, checked before the noop shortcut). A create carrying compare-and-set parameters (`_create` or `_doc?op_type=create`) is refused with 400 `illegal_argument_exception` ("create operations do not support compare and set. use index instead"), and an index request mixing `if_seq_no` with `version_type=external[_gte]` is refused with 400 "compare and write operations can not use versioning", matching Elasticsearch 8.13.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1530,7 +2150,7 @@ A new way for AI to search for data. XERJ is a local-first search engine and MCP
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31a80454` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9bf2878` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

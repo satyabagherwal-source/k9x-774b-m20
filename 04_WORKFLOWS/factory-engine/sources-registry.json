@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T23:03:29.791Z",
-    "lastVerified": "2027-01-01T23:03:29.791Z",
+    "lastChecked": "2027-01-01T23:23:22.278Z",
+    "lastVerified": "2027-01-01T23:23:22.278Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -178,12 +178,12 @@
     "revisionIdentifier": "e324d79e"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T22:15:52.373Z",
-    "lastVerified": "2027-01-01T22:15:52.373Z",
+    "lastChecked": "2027-01-01T23:23:12.466Z",
+    "lastVerified": "2027-01-01T23:23:12.466Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -192,7 +192,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "fbaacf2e"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1461,9 +1462,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2027-01-01T15:06:26.814Z",
+    "lastChecked": "2027-01-01T23:23:08.039Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2027-01-01T15:06:26.814Z"
+    "lastVerified": "2027-01-01T23:23:08.039Z"
   },
   "valeriansaliou-sonic": {
     "name": "valeriansaliou/sonic",
@@ -3043,22 +3044,21 @@
     "lastVerified": "2027-01-01T07:55:22.729Z"
   },
   "xerj-org-xerj": {
-    "name": "xerj",
+    "name": "xerj-org/xerj",
     "officialUrl": "https://github.com/xerj-org/xerj",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T12:23:21.376Z",
-    "lastVerified": "2026-12-31T12:23:21.376Z",
+    "lastChecked": "2027-01-01T23:23:14.655Z",
+    "lastVerified": "2027-01-01T23:23:14.655Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xerj-org-xerj",
-    "contentHash": "655b147be429fd0723642168b6437f5672844524285ec709d0d98581c95af535",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "3cca650c8890715e1e93faec4fc054be24ff370f015b82d70d772983d8cf6fcd",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "31a80454"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "asciinema-asciinema": {
     "name": "asciinema",
@@ -3227,11 +3227,21 @@
     "lastVerified": "2026-12-31T13:23:53.571Z"
   },
   "orf-gping": {
-    "name": "gping",
+    "name": "orf/gping",
     "officialUrl": "https://github.com/orf/gping",
-    "lastChecked": "2026-12-30T23:48:35.166Z",
-    "revisionIdentifier": "32c80e01",
-    "lastVerified": "2026-12-30T23:48:35.166Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2027-01-01T23:23:02.070Z",
+    "lastVerified": "2027-01-01T23:23:02.070Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-orf-gping",
+    "contentHash": "ab08048f99b44250c540fb3c596c95e5171dfd7eb99e90ad77464fe109d0abe8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -6037,9 +6047,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-31T16:10:01.271Z",
+    "lastChecked": "2027-01-01T23:23:05.523Z",
     "revisionIdentifier": "a2f53ff0",
-    "lastVerified": "2026-12-31T16:10:01.271Z"
+    "lastVerified": "2027-01-01T23:23:05.523Z"
   },
   "yugabyte-yugabyte-db": {
     "name": "yugabyte/yugabyte-db",
@@ -10123,9 +10133,9 @@
   "zoontek-react-native-bootsplash": {
     "name": "react-native-bootsplash",
     "officialUrl": "https://github.com/zoontek/react-native-bootsplash",
-    "lastChecked": "2026-12-28T22:25:04.816Z",
+    "lastChecked": "2027-01-01T23:23:02.838Z",
     "revisionIdentifier": "b1edfdf3",
-    "lastVerified": "2026-12-28T22:25:04.816Z"
+    "lastVerified": "2027-01-01T23:23:02.838Z"
   },
   "hf-sand-ai-magi-2": {
     "name": "sand-ai/MAGI-2",
@@ -16745,6 +16755,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
     "contentHash": "9281a98edfee5afd25a384f69654d0adf5c59a50b10610142d3772d700a13900",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-coherelabs-cohere-transcribe-2.0-nano": {
+    "name": "CohereLabs/cohere-transcribe-2.0-nano",
+    "officialUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T23:23:00.195Z",
+    "lastVerified": "2027-01-01T23:23:00.195Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
+    "contentHash": "6411fc07f0ae420961e6280bfff751672db49bc8e803379bf2f1480feb533fbd",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

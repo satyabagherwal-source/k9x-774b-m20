@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
   "source_version": "hf-coherelabs-cohere-transcribe-2.0-nano",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T14:29:15.507Z",
+  "timestamp": "2027-01-01T23:23:02.317Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [CohereLabs/cohere-transcribe-2.0-nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) (Revision: `hf-coherel`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T14:29:15.507Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T23:23:02.317Z`  
 > **Learning ID**: `learn-huggingface-coherelabs-cohere-transcribe-2-0-nano`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-nano-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T14:29:14.303Z  
+> **Harvest Timestamp**: 2027-01-01T23:23:00.195Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 30225 downloads | 641 likes
+- **Stars / Engagement**: 54640 downloads | 825 likes
 
 ---
 

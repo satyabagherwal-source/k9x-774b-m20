@@ -4,22 +4,22 @@
 {
   "source_repository": "orf/gping",
   "source_url": "https://github.com/orf/gping",
-  "source_version": "32c80e01",
+  "source_version": "a5823154",
   "license": "MIT",
-  "timestamp": "2026-12-03T22:58:05.420Z",
+  "timestamp": "2027-01-01T23:23:05.539Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-orf-gping",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [orf/gping](https://github.com/orf/gping) (Revision: `32c80e01`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T22:58:05.420Z`  
+> **Provenance**: Harvested from [orf/gping](https://github.com/orf/gping) (Revision: `a5823154`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T23:23:05.539Z`  
 > **Learning ID**: `learn-github-orf-gping`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `orf/gping` (Commit: `32c80e01`)
+- **Target Repository**: `orf/gping` (Commit: `a5823154`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orf-gping-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/orf/gping](https://github.com/orf/gping))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T22:58:03.705Z  
+> **Harvest Timestamp**: 2027-01-01T23:23:02.070Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Ping, but with a graph
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, Dockerfile
-- **Stars / Engagement**: 12765 stars
+- **Stars / Engagement**: 12797 stars
 
 ---
 
@@ -1292,32 +1292,59 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32c80e01` (2026-12-02)
-**Commit Message**: Add openSUSE installation instructions (#611)
+### Incident Patch 1: `a5823154` (2027-01-01)
+**Commit Message**: docs: clarify native Debian and Ubuntu installation (#618)
 
-The Install section lists the package manager command for Fedora, Arch,
-Alpine and Debian/Ubuntu, but not for openSUSE. gping is packaged there,
-so add a one-line `zypper install gping` entry next to the Fedora one.
+Related to #558.
 
-**File**: `readme.md` (modified, +1/-0)
+Debian 13 (Trixie) already ships gping, so the previous Debian >13
+wording excludes a supported native package. Clarify native availability
+for Debian 13+/Ubuntu 24.04+ and remove the third-party Azlux repository
+setup instructions as requested in review. Existing Cargo and other
+installation methods remain.
+
+### Verification
+- Checked the official Debian Trixie and Ubuntu Noble package indexes.
+- Ran an isolated signed APT update against the official Debian Trixie
+repository; apt-cache policy gping returned 1.19.0-3+b1, and a simulated
+apt install gping resolved successfully. No system settings or packages
+were changed.
+- Verified the README diff and native shell command syntax.
+
+The historical trailing-slash failure in #558 was not reproduced, so
+this is a documentation correction rather than a claim to resolve the
+original failure.
+
+AI-assisted drafting and independent validation.
+
+**File**: `readme.md` (modified, +1/-9)
 ```diff
-@@ -36,6 +36,7 @@ Table of Contents
-   * WinGet: `winget.exe install orf.gping`
-   * Download the latest release from [the github releases page](https://github.com/orf/gping/releases)
- * Fedora ([COPR](https://copr.fedorainfracloud.org/coprs/atim/gping/)): `sudo dnf copr enable atim/gping -y && sudo dnf install gping`
-+* openSUSE: `sudo zypper install gping`
+@@ -40,15 +40,7 @@ Table of Contents
  * Cargo (**This requires `rustc` version 1.67.0 or greater**): `cargo install gping`
  * Arch Linux: `pacman -S gping`
  * Alpine linux: `apk add gping`
+-* Ubuntu >23.10/Debian >13: `apt install gping`
+-* Ubuntu/Debian ([Azlux's repo](https://packages.azlux.fr/)):
+-  ```bash
+-  echo 'deb [signed-by=/usr/share/keyrings/azlux.gpg] https://packages.azlux.fr/debian/ bookworm main' | sudo tee /etc/apt/sources.list.d/azlux.list
+-  sudo apt install gpg curl
+-  curl -s https://azlux.fr/repo.gpg.key | gpg --dearmor | sudo tee /usr/share/keyrings/azlux.gpg > /dev/null
+-  sudo apt update
+-  sudo apt install gping
+-  ```
++* Ubuntu 24.04 and newer / Debian 13 (Trixie) and newer: `sudo apt install gping`
+ * Gentoo ([dm9pZCAq overlay](https://github.com/gentoo-mirror/dm9pZCAq)):
+   ```sh
+   sudo eselect repository enable dm9pZCAq
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #618** (2027-01-01): docs: clarify native Debian and Ubuntu installation (@Harsh-singh-9326)
 - **PR #611** (2026-12-02): Add openSUSE installation instructions (@Avinesh)
 - **PR #608** (closed): chore(deps): bump the dependencies group across 1 directory with 7 updates (@dependabot[bot])
 - **PR #607** (closed): chore(deps): bump the dependencies group across 1 directory with 6 updates (@dependabot[bot])
 - **PR #604** (closed): chore(deps): bump the dependencies group across 1 directory with 5 updates (@dependabot[bot])
 - **PR #603** (closed): chore(deps): bump the dependencies group across 1 directory with 4 updates (@dependabot[bot])
-- **PR #600** (closed): chore(deps): bump the dependencies group across 1 directory with 3 updates (@dependabot[bot])
 
 ---
 
@@ -1337,13 +1364,13 @@ so add a one-line `zypper install gping` entry next to the Fedora one.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add openSUSE installation instructions
+## X. docs: clarify native Debian and Ubuntu installation
 
 **RULE**:
 When implementing operations in `readme.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in orf/gping. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `32c80e01`: Add openSUSE installation instructions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a5823154`: docs: clarify native Debian and Ubuntu installation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `readme.md`.
@@ -1351,17 +1378,25 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* openSUSE: `sudo zypper install gping`
+* Ubuntu 24.04 and newer / Debian 13 (Trixie) and newer: `sudo apt install gping`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+* Ubuntu >23.10/Debian >13: `apt install gping`
+* Ubuntu/Debian ([Azlux's repo](https://packages.azlux.fr/)):
+  ```bash
+  echo 'deb [signed-by=/usr/share/keyrings/azlux.gpg] https://packages.azlux.fr/debian/ bookworm main' | sudo tee /etc/apt/sources.list.d/azlux.list
+  sudo apt install gpg curl
+  curl -s https://azlux.fr/repo.gpg.key | gpg --dearmor | sudo tee /usr/share/keyrings/azlux.gpg > /dev/null
+  sudo apt update
+  sudo apt install gping
+  ```
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `32c80e01` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a5823154` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

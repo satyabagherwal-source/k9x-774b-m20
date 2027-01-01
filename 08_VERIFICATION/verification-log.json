@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-HQ21",
-    "timestamp": "2026-12-30T21:04:09.769Z",
-    "repository": "Kuddev/pebrel",
-    "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "5a33b045c960976df26c1b01de8b4f1bd46649833a8f0a808acc7ed7c3bb00aa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-HWYK",
-    "timestamp": "2026-12-30T21:04:18.716Z",
-    "repository": "higress-group/higress",
-    "learningId": "learn-github-higress-group-higress",
-    "contentHash": "aa2309f62cdfb01f71c14fb64e7f15eb8103cdb23b839768ee156f4dd13f4bd1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-HZYZ",
-    "timestamp": "2026-12-30T21:04:22.619Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "cfa2d4a2abedaf0d62c5775441c9a91dbabb69a9ccbb3e2b1d6773932051e8e1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-I1RN",
     "timestamp": "2026-12-30T21:04:24.947Z",
     "repository": "tursodatabase/turso",
@@ -7490,6 +7445,51 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "8bfb4be8a0cb117521cade0db69aa02d7e7d7ee10e22b0246f5cd065d24f30ee",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-C0AG",
+    "timestamp": "2027-01-01T23:23:01.624Z",
+    "repository": "CohereLabs/cohere-transcribe-2.0-nano",
+    "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
+    "contentHash": "6411fc07f0ae420961e6280bfff751672db49bc8e803379bf2f1480feb533fbd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-C2TG",
+    "timestamp": "2027-01-01T23:23:04.900Z",
+    "repository": "orf/gping",
+    "learningId": "learn-github-orf-gping",
+    "contentHash": "ab08048f99b44250c540fb3c596c95e5171dfd7eb99e90ad77464fe109d0abe8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-CCAE",
+    "timestamp": "2027-01-01T23:23:17.174Z",
+    "repository": "xerj-org/xerj",
+    "learningId": "learn-github-xerj-org-xerj",
+    "contentHash": "3cca650c8890715e1e93faec4fc054be24ff370f015b82d70d772983d8cf6fcd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

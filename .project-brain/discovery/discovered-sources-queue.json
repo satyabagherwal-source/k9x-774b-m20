@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T23:03:31.803Z",
+  "updated_at": "2027-01-01T23:23:24.080Z",
   "stats": {
-    "total_discovered": 25479,
-    "approved_pending_harvest": 24228,
+    "total_discovered": 25483,
+    "approved_pending_harvest": 24232,
     "harvested_count": 0,
     "rejected_count": 1251,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24215,
+      "COMMUNITY_AND_EXPERT": 24219,
       "OFFICIAL_DOCUMENTATION": 724,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -551817,6 +551817,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
         "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-03A6E1CA4911": {
+      "id": "SRC-03A6E1CA4911",
+      "url": "https://packages.azlux.fr/",
+      "title": "https://packages.azlux.fr/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T23:23:23.117Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orf-gping-learnings.md",
+        "fileName": "orf-gping-learnings.md"
+      }
+    },
+    "SRC-C313E06FA629": {
+      "id": "SRC-C313E06FA629",
+      "url": "https://packages.azlux.fr/debian",
+      "title": "https://packages.azlux.fr/debian",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T23:23:23.452Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orf-gping-learnings.md",
+        "fileName": "orf-gping-learnings.md"
+      }
+    },
+    "SRC-B28D98E4DC56": {
+      "id": "SRC-B28D98E4DC56",
+      "url": "https://azlux.fr/repo.gpg.key",
+      "title": "https://azlux.fr/repo.gpg.key",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T23:23:23.753Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orf-gping-learnings.md",
+        "fileName": "orf-gping-learnings.md"
+      }
+    },
+    "SRC-A78A0C8A71B1": {
+      "id": "SRC-A78A0C8A71B1",
+      "url": "https://github.com/gentoo-mirror/dm9pZCAq",
+      "title": "https://github.com/gentoo-mirror/dm9pZCAq",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T23:23:24.080Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orf-gping-learnings.md",
+        "fileName": "orf-gping-learnings.md"
       }
     }
   }

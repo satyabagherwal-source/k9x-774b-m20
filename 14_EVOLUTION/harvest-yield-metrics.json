@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T23:03:25.322Z",
-  "total_cycles_completed": 22001,
-  "total_learnings_persisted": 22001,
-  "total_rules_promoted": 18409,
+  "last_updated": "2027-01-01T23:23:17.190Z",
+  "total_cycles_completed": 22004,
+  "total_learnings_persisted": 22004,
+  "total_rules_promoted": 18411,
   "history": [
-    {
-      "timestamp": "2027-01-01T03:25:08.218Z",
-      "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-      "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T03:25:11.795Z",
-      "repository": "pola-rs/polars",
-      "learningId": "learn-github-pola-rs-polars",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T03:25:18.547Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T03:38:41.896Z",
       "repository": "Aleph-Alpha/Bienenelfe-1.1",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T23:03:25.322Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:23:01.641Z",
+      "repository": "CohereLabs/cohere-transcribe-2.0-nano",
+      "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:23:04.917Z",
+      "repository": "orf/gping",
+      "learningId": "learn-github-orf-gping",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:23:17.190Z",
+      "repository": "xerj-org/xerj",
+      "learningId": "learn-github-xerj-org-xerj",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

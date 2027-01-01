@@ -23509,3 +23509,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bcd34c37` | Multi-dimensional audit evidence | 2027-01-01T22:49:02.592Z |
 | `learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora` | `https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA` | `hf-lpfchan` | Multi-dimensional audit evidence | 2027-01-01T23:03:07.308Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `5aaf8e54` | Multi-dimensional audit evidence | 2027-01-01T23:03:25.315Z |
+| `learn-huggingface-coherelabs-cohere-transcribe-2-0-nano` | `https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano` | `hf-coherel` | Multi-dimensional audit evidence | 2027-01-01T23:23:01.632Z |
+| `learn-github-orf-gping` | `https://github.com/orf/gping` | `a5823154` | Multi-dimensional audit evidence | 2027-01-01T23:23:04.907Z |
+| `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `6998b050` | Multi-dimensional audit evidence | 2027-01-01T23:23:17.181Z |

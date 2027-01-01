@@ -2763,10 +2763,10 @@
     "repository": "xerj-org/xerj",
     "platform": "github",
     "sourceUrl": "https://github.com/xerj-org/xerj",
-    "sourceVersion": "31a80454",
+    "sourceVersion": "6998b050",
     "license": "Apache-2.0",
-    "contentHash": "655b147be429fd0723642168b6437f5672844524285ec709d0d98581c95af535",
-    "lastHarvestedAt": "2026-12-29T23:32:07.249Z",
+    "contentHash": "3cca650c8890715e1e93faec4fc054be24ff370f015b82d70d772983d8cf6fcd",
+    "lastHarvestedAt": "2027-01-01T23:23:17.181Z",
     "learningId": "learn-github-xerj-org-xerj"
   },
   "markmead-hyperui": {
@@ -3943,10 +3943,10 @@
     "repository": "orf/gping",
     "platform": "github",
     "sourceUrl": "https://github.com/orf/gping",
-    "sourceVersion": "32c80e01",
+    "sourceVersion": "a5823154",
     "license": "MIT",
-    "contentHash": "dbba643fa65c0b6b1699c686e13133e87950ab8e7ec4f953880690d7234bbf69",
-    "lastHarvestedAt": "2026-12-03T22:58:05.147Z",
+    "contentHash": "ab08048f99b44250c540fb3c596c95e5171dfd7eb99e90ad77464fe109d0abe8",
+    "lastHarvestedAt": "2027-01-01T23:23:04.907Z",
     "learningId": "learn-github-orf-gping"
   },
   "leecade-react-native-swiper": {
@@ -14475,8 +14475,8 @@
     "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
     "sourceVersion": "hf-coherelabs-cohere-transcribe-2.0-nano",
     "license": "Open-Source",
-    "contentHash": "47b8b218dc34d0decbe77653f7cda35e88553ec0931a072aea23fc77b45b84e5",
-    "lastHarvestedAt": "2026-12-18T14:29:15.143Z",
+    "contentHash": "6411fc07f0ae420961e6280bfff751672db49bc8e803379bf2f1480feb533fbd",
+    "lastHarvestedAt": "2027-01-01T23:23:01.632Z",
     "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano"
   },
   "googleanalytics-google-analytics-mcp": {
