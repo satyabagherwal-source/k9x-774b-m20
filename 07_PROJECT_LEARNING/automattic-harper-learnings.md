@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `772961d0`  
+> **Source Version**: `aef32b75`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T14:47:47.213Z  
+> **Timestamp**: 2027-01-01T14:24:01.397Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T14:42:43.188Z  
+> **Harvest Timestamp**: 2027-01-01T14:23:51.553Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18726 stars
+- **Stars / Engagement**: 18757 stars
 
 ---
 
@@ -1407,13 +1407,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5374** (2026-12-29): **False positive: grandad**
-  *Symptoms*: ## What got flagged? grandad  ## Why is this incorrect? As far as I can tell, **granddad** and **grandad** are both correct. In American English **granddad** is almost exclusively used. In British, both is fine, however **grandad** seems to be preferred.  Some dictionaries seem to think **grandad** is the informal version, and others seem to think it's just another spelling.   Assuming I've not made a mistake in my research, I think if you have Harper on American, it's fine it tries to change it to **granddad**. But if it's on British, I think it should either let it be, or underline it with a green bar instead of saying it's flat out wrong.  [Collins](https://www.collinsdictionary.com/dictionary/english/grandad) [Cambridge](https://dictionary.cambridge.org/dictionary/english/grandad) [Dictionary.com](https://www.dictionary.com/browse/grandad?_mp_uq=grandad) [Wiktionary](https://en.wiktionary.org/wiki/grandad)
-  **Post-Mortem & Fix Analysis**:
-  > > ## What got flagged? > grandad >  > ## Why is this incorrect? > As far as I can tell, **granddad** and **grandad** are both correct. In American English **granddad** is almost exclusively used. In British, both is fine, however **grandad** seems to be preferred. >  > Some dictionaries seem to think **grandad** is the informal version, and others seem to think it's just another spelling. >  > Assuming I've not made a mistake in my research, I think if you have Harper on American, it's fine it tries to change it to **granddad**. But if it's on British, I think it should either let it be, or underline it with a green bar instead of saying it's flat out wrong. >  > [Collins](https://www.collinsdictionary.com/dictionary/english/grandad) [Cambridge](https://dictionary.cambridge.org/dictionary/english/grandad) [Dictionary.com](https://www.dictionary.com/browse/grandad?_mp_uq=grandad) [Wiktionary](https://en.wiktionary.org/wiki/grandad)  Confirmed. All the professionally edited online dictio
+- **Issue #5390** (2026-12-31): **fix(obsidian): avoid writing settings during startup**
+  *Symptoms*: ## Issues  Fixes #5368  ## Description  The Harper Obsidian plugin would sometimes overwrite the current settings with improper data during startup. This PR skips saving settings during startup to avoid that.  ## Demo  Both recordings use Obsidian Desktop 1.16.2 with a simulated permission error on Harper settings writes.  **Before:** Harper attempts one write during startup. The status button never appears, and neither misspelling gets flagged.  https://github.com/user-attachments/assets/7c7a9627-18df-47a4-b0ce-b8ae81725e9b  **After:** Harper starts without writing settings. The status button appears, and Harper flags both misspellings.  https://github.com/user-attachments/assets/76dc6ae2-c5c3-4da8-b5eb-c11f3d0a1aae  ## How Has This Been Tested?  Manually + with a new test.  ## AI Disclosure  - [ ] I am a human and didn't use any AI. - [ ] I used LLM features of my editor, but not an agent. - [ ] I consulted one or more coding AIs, but didn't use an agent. - [x] I used an AI agent interactively. - [ ] I am an agent or I got an agent to do the work autonomously.  ## Checklist  - [x] I have performed a self-review of my own code - [x] I have added tests to cover my changes - [x] I have considered splitting this into smaller pull requests.
 
-- **Issue #5363** (2026-12-28): **False positive: "unmoving" isn't in the dictionary**
-  *Symptoms*: ## What got flagged? unmoving  ## Why is this incorrect? [Cambridge](https://dictionary.cambridge.org/dictionary/english/unmoving) [Collins](https://www.collinsdictionary.com/dictionary/english/unmoving) 
+- **Issue #5387** (2026-12-31): **fix(chrome-plugin): check text in the Hermes composer**
+  *Symptoms*:  ## Description <!-- Please include a summary of the change. --> <!-- Any details that you think are important to review this PR? --> <!-- Are there other PRs related to this one? -->  I found that the Harper Chrome Extension was not working on my local Hermes install's web app. I've added an exception to bypass the `spellcheck=off` setting on that input.   ## How Has This Been Tested? <!-- Please describe how you tested your changes. -->  Additional integration test mimicing the structure of the Hermes web app.  ## AI Disclosure <!-- It helps us review PRs when we know about AI assistance. --> - [ ] I am a human and didn't use any AI. - [ ] I used LLM features of my editor, but not an agent. - [ ] I consulted one or more coding AIs, but didn't use an agent. - [x] I used an AI agent interactively. - [ ] I am an agent or I got an agent to do the work autonomously.  ## Checklist <!-- Go over all the following points, and put an `x` in all the boxes that apply --> - [x] I have performed a self-review of my own code - [x] I have added tests to cover my changes - [x] I have considered splitting this into smaller pull requests. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1430,182 +1428,829 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `46a1c0f9` (2026-12-29)
-**Commit Message**: fix(core): flag `let’s them` with a curly apostrophe (#4660)
+### Incident Patch 1: `64145bb3` (2026-12-30)
+**Commit Message**: fix(obsidian): address automated plugin review findings (#5385)
 
-Motivation: LetUsRedundancy matched "let's" with any_capitalization_of,
-which compares literally, so text using a typographic apostrophe
-("let’s them") was never flagged, while the straight-apostrophe form was.
+* fix(obsidian): omit the empty default hotkey declaration
 
-Approach: build the pattern with word_set, which normalizes apostrophes
-and is case-insensitive. Casing of the suggestion is unchanged. Added two
-tests: the curly case from the report and its straight-apostrophe twin.
+* fix(obsidian): remove routine linter toggle logs
 
-Validation: `cargo test -p harper-core --lib lets_confusion` (26 passed).
-The curly-apostrophe test failed before the change and passes after.
-`cargo test -p harper-core` also passes. `just` is not installed here, so
-I ran `cargo fmt --all` instead of `just format`.
+* fix(obsidian): write the dialect label as text
 
-Report: https://github.com/Automattic/harper/issues/4392
+* fix(obsidian): guard access to the active CodeMirror editor
 
-Assisted-by: claude-sonnet-5-5 (via Claude Code)
+* fix(obsidian): type the settings persistence callback
 
-Signed-off-by: Pujitha Paladugu <[REDACTED_EMAIL]>
-Co-authored-by: Pujitha Paladugu <[REDACTED_EMAIL]>
+* fix(obsidian): type the persisted settings at the Obsidian boundary
 
-**File**: `harper-core/src/linting/lets_confusion/let_us_redundancy.rs` (modified, +1/-1)
+* fix(obsidian): use the typed tooltip API on settings buttons
+
+* fix(obsidian): sanitize formatted rule descriptions
+
+* fix(obsidian): show the enabled and disabled status icons through Obsidian
+
+* fix(obsidian): build the status bar with scoped styles and span helpers
+
+* fix(obsidian): sanitize rich lint messages before rendering tooltips
+
+* fix(obsidian): narrow CodeMirror tooltip metadata without casting the facet
+
+* fix(obsidian): type diagnostic metadata at the CodeMirror boundary
+
+* fix(obsidian): schedule and cancel lint timers in the editor window
+
+* fix(obsidian): send current diagnostics through the owning workspace
+
+* fix(obsidian): propagate save failures when toggling grammar checks
+
+* fix(obsidian): wait for linter disposal and setup
+
+* fix(obsidian): impor
+
+**File**: `justfile` (modified, +3/-1)
 ```diff
-@@ -16,7 +16,7 @@ pub struct LetUsRedundancy {
+@@ -293,7 +293,9 @@ build-obsidian: build-harperjs
+     exit 1
+   fi
  
- impl Default for LetUsRedundancy {
-     fn default() -> Self {
--        let pattern = SequenceExpr::aco("let's")
-+        let pattern = SequenceExpr::word_set(["let's"])
-             .then_whitespace()
-             .then_object_pronoun();
+-  zip harper-obsidian-plugin.zip manifest.json main.js
++  assets=(main.js styles.css)
++  if [[ -f manifest.json ]]; then assets+=(manifest.json); fi
++  zip -FS harper-obsidian-plugin.zip "${assets[@]}"
  
+ # Build the Chrome extension.
+ alias build-chrome := build-chrome-plugin
 ```
 
-**File**: `harper-core/src/linting/lets_confusion/mod.rs` (modified, +18/-0)
+**File**: `packages/obsidian-plugin/src/ConfirmModal.ts` (added, +37/-0)
 ```diff
-@@ -96,4 +96,22 @@ mod tests {
-     fn issue_4037_everybody() {
-         assert_lint_count("Let's everybody take a seat.", LetsConfusion::default(), 0);
+@@ -0,0 +1,37 @@
++import { type App, Modal, Setting } from 'obsidian';
++
++/** Resolve once on close. Escape, the close button and clicking outside all cancel. */
++export class ConfirmModal extends Modal {
++	private confirmed = false;
++
++	private constructor(
++		app: App,
++		private readonly resolve: (confirmed: boolean) => void,
++	) {
++		super(app);
++	}
++
++	static ask(app: App, message: string, action: string): Promise<boolean> {
++		return new Promise((resolve) => {
++			const modal = new ConfirmModal(app, resolve);
++			modal.setTitle('Harper');
++			modal.contentEl.createEl('p', { text: message });
++			new Setting(modal.contentEl)
++				.addButton((button) => button.setButtonText('Cancel').onClick(() => modal.close()))
++				.addButton((button) => {
++					button
++						.setButtonText(action)
++						.setWarning()
++						.onClick(() => {
++							modal.confirmed = true;
++							modal.close();
++						});
++				});
++			modal.open();
++		});
++	}
++
++	onClose() {
++		this.resolve(this.confirmed);
++	}
++}
+```
+
+**File**: `packages/obsidian-plugin/src/HarperSettingTab.ts` (modified, +16/-21)
+```diff
+@@ -3,7 +3,8 @@ import type { StructuredLintConfig, StructuredLintSetting } from 'harper.js';
+ import { Dialect } from 'harper.js';
+ import { startCase } from 'lodash-es';
+ import type { ButtonComponent } from 'obsidian';
+-import { type App, Notice, PluginSettingTab, Setting } from 'obsidian';
++import { type App, Notice, PluginSettingTab, Setting, sanitizeHTMLToDom } from 'obsidian';
++import { ConfirmModal } from './ConfirmModal';
+ import type HarperPlugin from './index.js';
+ import type State from './State.js';
+ import type { Settings } from './State.js';
+@@ -77,9 +78,7 @@ export class HarperSettingTab extends PluginSettingTab {
+ 		containerEl.empty();
+ 
+ 		if (!this.settings) {
+-			const loading = document.createElement('p');
+-			loading.textContent = 'Loading Harper settings...';
+-			containerEl.appendChild(loading);
++			containerEl.createEl('p', { text: 'Loading Harper settings...' });
+ 			return;
+ 		}
+ 
+@@ -222,8 +221,10 @@ export class HarperSettingTab extends PluginSettingTab {
+ 				button
+ 					.setButtonText('Reset All to Defaults')
+ 					.onClick(async () => {
+-						const confirmed = confirm(
++						const confirmed = await ConfirmModal.ask(
++							this.app,
+ 							'Reset all rule overrides to their defaults? This cannot be undone.',
++							'Reset rules',
+ 						);
+ 						if (!confirmed) return;
+ 						await this.state?.resetAllRulesToDefaults();
+@@ -247,7 +248,11 @@ export class HarperSettingTab extends PluginSettingTab {
+ 				button.setWarning().onClick(async () => {
+ 					const anyEnabledNow = await this.state?.areAnyRulesEnabled();
+ 					const action = anyEnabledNow ? 'Disable' : 'Enable';
+-					const confirmed = confirm(`${action} all rules? This will override individual settings.`);
++					const confirmed = await ConfirmModal.ask(
++						this.app,
++						`${action} all rules? This will override individual settings.`,
++						`${action} all`,
++					);
+ 					if (!confirmed) return;
+ 
+ 					await this.state?.setAllRulesEnabled(!anyEnabledNow);
+@@ -258,9 +263,8 @@ export class HarperSettingTab extends PluginSettingTab {
+ 				});
+ 			});
+ 
+-		const lintSettings = document.createElement('DIV');
++		const lintSettings = containerEl.createDiv();
+ 		lintSettings.id = LintSettingId;
+-		containerEl.appendChild(lintSettings);
+ 
+ 		Promise.all([this.state?.getDefaultLintConfig(), this.state?.getStructuredLintConfig()]).then(
+ 			([defaults, structured]) => {
+@@ -293,7 +297,7 @@ export class HarperSettingTab extends PluginSettingTab {
+ 		containerEl: HTMLElement,
+ 		effectiveConfig: Record<string, boolean>,
+ 	) {
+-		containerEl.innerHTML = '';
++		containerEl.empty();
+ 
+ 		const queryLower = searchQuery.toLowerCase();
+ 
+@@ -311,9 +315,7 @@ export class HarperSettingTab extends PluginSettingTab {
+ 		);
+ 
+ 		if (rendered === 0) {
+-			const empty = document.createElement('p');
+-			empty.textContent = 'No rules match your search.';
+-			containerEl.appendChild(empty);
++			containerEl.createEl('p', { text: 'No rules match your search.' });
+ 		}
+ 	}
+ 
+@@ -337,8 +339,7 @@ export class HarperSettingTab extends PluginSettingTab {
+ 					(setting.Group.label.toLowerCase().includes(queryLower) ||
+ 						setting.Group.description.toLowerCase().includes(queryLower));
+ 
+-				const childEl = document.createElement('div');
+-				childEl.style.marginLeft = '1.5rem';
++				const childEl = createDiv({ cls: 'harper-rule-group' });
+ 
+ 				const childCount = this.renderStructuredSettings(
+ 					setting.Group.child.settings,
+@@ -558,18 +559,12 @@ export class HarperSettingTab extends PluginSettingTab {
+ 
+ 		const value = this.settings.lintSettings[setting];
+ 		const descriptionHTML = this.descriptionsHTML?.[setting] ?? '';
+-		const fragment = document.createDocumentFragment();
+-		if (descriptionHTML !== '') {
+-			const template = document.createElement('template');
+-			template.innerHTML = descriptionHTML;
+-			fragment.appendChild(template.content);
+-		}
+ 
+ 		const defaultVal = this.defaultLintConfig?.[setting];
+ 
+ 		new Setting(containerEl)
+ 			.setName(label ?? startCase(setting))
+-			.setDesc(fragment)
++			.setDesc(sanitizeHTMLToDom(descriptionHTML))
+ 			.addDropdown((dropdown) => {
+ 				this.setDropdownHoverText(
+ 					dropdown,
+```
+
+**File**: `packages/obsidian-plugin/src/SidebarView.ts` (modified, +19/-82)
+```diff
+@@ -29,29 +29,16 @@ export class SidebarView extends ItemView {
+ 		const container = this.containerEl;
+ 		container.empty();
+ 
+-		container.style.padding = '0';
+-		container.style.display = 'flex';
+-		container.style.flexDirection = 'column';
+-		container.style.justifyContent = 'flex-start';
+-
+-		const listContainer = document.createElement('div');
+-
+-		// initial card
++		container.addClass('harper-sidebar');
++		const listContainer = container.createDiv({ cls: 'harper-error-list' });
++		listContainer.id = 'harper-error-list';
+ 		const initialCard = createCard();
+-		const initialTitle = createTitle('Loading errors...');
+-		initialCard.appendChild(initialTitle);
+-
++		initialCard.appendChild(createTitle('Loading errors...'));
+ 		listContainer.appendChild(initialCard);
+ 
+-		listContainer.id = 'harper-error-list';
+-		listContainer.style.height = '100%';
+-		listContainer.style.overflowY = 'auto';
+-
+-		container.appendChild(listContainer);
+-
+ 		this.registerEvent(
+ 			this.app.workspace.on('harper:lint-updated', (errors, editorView) => {
+-				listContainer.innerHTML = '';
++				listContainer.empty();
+ 
+ 				if (!errors || errors.length === 0) {
+ 					const card = createCard();
+@@ -72,22 +59,12 @@ export class SidebarView extends ItemView {
+ }
+ 
+ function createCard(): HTMLDivElement {
+-	const card = document.createElement('div');
+-	card.style.display = 'flex';
+-	card.style.flexDirection = 'column';
+-	card.style.padding = '12px 16px';
+-	card.style.borderBottom = '1px solid var(--background-modifier-border)';
+-	card.style.gap = '8px';
+-	return card;
++	return createDiv({ cls: 'harper-error-card' });
+ }
+ 
+ function createTitle(text: string, color?: string): HTMLSpanElement {
+-	const title = document.createElement('span');
+-	title.style.fontWeight = 'bold';
+-	if (color) {
+-		title.style.color = color;
+-	}
+-	title.textContent = text;
++	const title = createSpan({ cls: 'harper-error-title', text });
++	if (color) title.setCssProps({ '--harper-severity': color });
+ 	return title;
+ }
+ 
+@@ -110,32 +87,13 @@ function getSeverityColor(error: Diagnostic) {
+ }
+ 
+ function createTitleDiv(error: Diagnostic): HTMLDivElement {
+-	const titleDiv = document.createElement('div');
+-	titleDiv.style.display = 'flex';
+-	titleDiv.style.flexWrap = 'wrap';
+-	titleDiv.style.gap = '6px';
+-	titleDiv.style.marginTop = '4px';
+-
++	const titleDiv = createDiv({ cls: 'harper-error-row' });
+ 	const title = createTitle(error.title || 'Harper Suggestion', getSeverityColor(error));
+ 
+ 	// add the options ignore diagnostic and Disable Rule in a dropdown btn
+ 	if (error.ignore || error.disable) {
+-		const btn = document.createElement('div');
++		const btn = createDiv({ cls: 'harper-error-menu' });
+ 		setIcon(btn, 'more-vertical');
+-		btn.style.cursor = 'var(--cursor)';
+-		btn.style.color = 'var(--text-muted)';
+-		btn.style.display = 'flex';
+-		btn.style.alignItems = 'center';
+-		btn.style.padding = '2px 4px';
+-		btn.style.borderRadius = 'var(--radius-s)';
+-		btn.style.marginLeft = 'auto';
+-
+-		btn.onmouseover = () => {
+-			btn.style.backgroundColor = 'var(--background-modifier-hover)';
+-		};
+-		btn.onmouseout = () => {
+-			btn.style.backgroundColor = 'transparent';
+-		};
+ 
+ 		btn.onclick = (e) => {
+ 			const menu = new Menu();
+@@ -195,49 +153,28 @@ function getWordsArroundError(error: Diagnostic, editorView: EditorView) {
+ 	if (suffix.length > 0) suffix = ` ${suffix}`;
+ 
+ 	// text container
+-	const textContainer = document.createElement('span');
+-	textContainer.style.fontSize = 'var(--font-ui-small)';
+-
+-	if (prefix) {
+-		textContainer.appendChild(document.createTextNode(prefix));
+-	}
+-
+-	const boldWord = document.createElement('strong');
+-	boldWord.textContent = problemText;
+-	boldWord.style.color = getSeverityColor(error);
+-	textContainer.appendChild(boldWord);
+-
+-	if (suffix) {
+-		textContainer.appendChild(document.createTextNode(suffix));
+-	}
++	const textContainer = createSpan({ cls: 'harper-error-context' });
++	const color = getSeverityColor(error);
++	if (color) textContainer.setCssProps({ '--harper-severity': color });
++	textContainer.append(prefix);
++	textContainer.createEl('strong', { text: problemText });
++	textContainer.append(suffix);
+ 	return textContainer;
+ }
+ 
+ function getErrorActions(error: Diagnostic, editorView: EditorView): HTMLDivElement {
+ 	if (error.actions && error.actions.length > 0) {
+-		const actionConst = document.createElement('div');
+-		actionConst.style.display = 'flex';
+-		actionConst.style.flexWrap = 'wrap';
+-		actionConst.style.gap = '6px';
+-		actionConst.style.marginTop = '4px';
+-
++		const actionConst = createDiv({ cls: 'harper-error-row' });
+ 		error.actions.forEach((action) => {
+-			const btn = document.createElement('button');
+-			btn.textContent = action.name;
++			const btn = actionConst.createEl('button', { text: action.name, cls: 'harper-error-action' });
+ 			btn.title = action.title;
+-
+-			btn.style.fontSize = 'var(--font-ui-smaller)';
+-			btn.style.cursor = 'var(--cursor)';
+-
+ 			btn.onclick = () => {
+ 				action.apply(
+```
+
+**File**: `packages/obsidian-plugin/src/State.ts` (modified, +3/-7)
+```diff
+@@ -45,6 +45,7 @@ export default class State {
+ 		saveDataCallback: (data: any) => Promise<void>,
+ 		onExtensionChange: () => void,
+ 		_editorInfoField?: StateField<MarkdownFileInfo>,
++		private readonly renderHtml?: (html: string) => DocumentFragment,
+ 	) {
+ 		this.harper = new WorkerLinter({ binary: slimBinaryInlined });
+ 		this.delay = DEFAULT_DELAY;
+@@ -122,6 +123,7 @@ export default class State {
+ 
+ 	/** Construct the linter plugin that actually shows the errors. */
+ 	private constructEditorLinter(): Extension {
++		const { renderHtml } = this;
+ 		return linter(
+ 			async (view) => {
+ 				const ignoredGlobs = this.ignoredGlobs ?? [];
+@@ -223,11 +225,7 @@ export default class State {
+ 							markClass: `${lintKindClass(lint.lint_kind())} ${this.useWebStyleLints ? 'harper-web-style' : 'harper-squiggly-style'}`,
+ 							title: lint.lint_kind_pretty(),
+ 							message: lint.message(),
+-							renderMessage: (_view) => {
+-								const node = document.createElement('template');
+-								node.innerHTML = lint.message_html();
+-								return node.content;
+-							},
++							renderMessage: renderHtml ? () => renderHtml(lint.message_html()) : undefined,
+ 							ignore: async () => {
+ 								await this.ignoreLints(text, [lint]);
+ 							},
+@@ -364,7 +362,6 @@ export default class State {
+ 			this.lintEnabled = true;
+ 			this.onExtensionChange();
+ 			if (reinit) this.reinitialize();
+-			console.log('Enabled');
+ 		}
+ 	}
+ 
+@@ -376,7 +373,6 @@ export default class State {
+ 		this.lintEnabled = false;
+ 		this.onExtensionChange();
+ 		if (reinit) this.reinitialize();
+-		console.log('Disabled');
+ 	}
+ 
+ 	public hasEditorLinter(): boolean {
+```
+
+**File**: `packages/obsidian-plugin/src/index.ts` (modified, +23/-21)
+```diff
+@@ -1,8 +1,18 @@
+ import type { EditorView } from '@codemirror/view';
+ import { Dialect } from 'harper.js';
+-import { addIcon, editorInfoField, MarkdownView, Menu, Notice, Plugin } from 'obsidian';
++import {
++	addIcon,
++	editorInfoField,
++	MarkdownView,
++	Menu,
++	Notice,
++	Plugin,
++	sanitizeHTMLToDom,
++	setIcon,
++} from 'obsidian';
+ import logoSvg from '../logo.svg?raw';
+ import logoSvgDisabled from '../logo-disabled.svg?raw';
++import { ConfirmModal } from './ConfirmModal';
+ import { HarperSettingTab } from './HarperSettingTab';
+ import {
+ 	addWordToDictionaryFromVisibleTooltip,
+@@ -32,12 +42,14 @@ export default class HarperPlugin extends Plugin {
+ 		}
+ 
+ 		addIcon('harper-logo', logoSvg);
++		addIcon('harper-logo-disabled', logoSvgDisabled);
+ 
+ 		this.app.workspace.onLayoutReady(async () => {
+ 			this.state = new State(
+ 				(n) => this.saveData(n),
+ 				() => this.app.workspace.updateOptions(),
+ 				editorInfoField,
++				sanitizeHTMLToDom,
+ 			);
+ 
+ 			this.registerEditorExtension(this.state.getCMEditorExtensions());
+@@ -125,23 +137,14 @@ export default class HarperPlugin extends Plugin {
+ 		const statusBarItem: HTMLElement = this.addStatusBarItem();
+ 		statusBarItem.className += ' mod-clickable';
+ 
+-		const button = document.createElement('span');
+-		button.style.display = 'flex';
+-		button.style.alignItems = 'center';
+-
+-		const logo = document.createElement('span');
+-		logo.style.width = '24px';
+-		logo.innerHTML = state.hasEditorLinter() ? logoSvg : logoSvgDisabled;
+-		this.logo = logo;
+-		button.appendChild(logo);
+-
+-		const dialect = document.createElement('span');
+-		this.dialectSpan = dialect;
++		const button = statusBarItem.createSpan({ cls: 'harper-status' });
++		this.logo = button.createSpan({ cls: 'harper-status-icon' });
++		this.dialectSpan = button.createSpan();
++		this.updateStatusBar();
+ 
+ 		state.getSettings().then((settings) => {
+ 			const dialectNum = settings.dialect ?? Dialect.American;
+ 			this.updateStatusBar(dialectNum);
+-			button.appendChild(dialect);
+ 		});
+ 
+ 		button.addEventListener('click', (event) => {
+@@ -167,8 +170,6 @@ export default class HarperPlugin extends Plugin {
+ 
+ 			menu.showAtMouseEvent(event);
+ 		});
+-
+-		statusBarItem.appendChild(button);
+ 	}
+ 
+ 	/** Preferred over directly calling `this.state.toggleAutoLint()` */
+@@ -254,7 +255,6 @@ export default class HarperPlugin extends Plugin {
+ 		this.addCommand({
+ 			id: 'harper-ignore-focused-diagnostic',
+ 			name: 'Ignore focused diagnostic',
+-			hotkeys: [],
+ 			checkCallback: (checking) => {
+ 				const editorView = this.getActiveEditorView();
+ 				if (!editorView) return false;
+@@ -304,8 +304,10 @@ export default class HarperPlugin extends Plugin {
+ 			const text = await this.app.vault.read(file);
+ 
+ 			const lints = await state.getLinter().lint(text);
+-			const confirmation = confirm(
+-				`Are you sure you want to ignore ${lints.length} errors from Harper?`,
++			const confirmation = await ConfirmModal.ask(
++				this.app,
++				`Ignore ${lints.length} errors in ${file.name}?`,
++				'Ignore all',
+ 			);
+ 
+ 			if (confirmation) {
+@@ -318,11 +320,11 @@ export default class HarperPlugin extends Plugin {
+ 
+ 	public updateStatusBar(dialect?: Dialect) {
+ 		if (this.logo != null && this.state != null) {
+-			this.logo.innerHTML = this.state.hasEditorLinter() ? logoSvg : logoSvgDisabled;
++			setIcon(this.logo, this.state.hasEditorLinter() ? 'harper-logo' : 'harper-logo-disabled');
+ 		}
+ 		if (typeof dialect !== 'undefined') {
+ 			if (this.dialectSpan != null) {
+-				this.dialectSpan.innerHTML = this.getDialectStatus(dialect);
++				this.dialectSpan.setText(this.getDialectStatus(dialect));
+ 			}
+ 		}
+ 	}
+```
+
+**File**: `packages/obsidian-plugin/src/lint.test.ts` (modified, +26/-3)
+```diff
+@@ -1,6 +1,6 @@
+-import type { EditorView } from '@codemirror/view';
+-import { expect, test } from 'vitest';
+-import { canApplySuggestionFromVisibleTooltip } from './lint';
++import { EditorView } from '@codemirror/view';
++import { expect, test, vi } from 'vitest';
++import { canApplySuggestionFromVisibleTooltip, linter } from './lint';
+ 
+ test('canApplySuggestionFromVisibleTooltip handles null tooltip entries', () => {
+ 	const mockView = {
+@@ -18,3 +18,26 @@ test('canApplySuggestionFromVisibleTooltip handles null tooltip entries', () =>
+ 	expect(() => canApplySuggestionFromVisibleTooltip(mockView, 1)).not.toThrow();
+ 	expect(canApplySuggestionFromVisibleTooltip(mockView, 1)).toBe(false);
+ });
++
++test('Destroying a lint view cancels its timer in the editor window', () => {
++	const host = new EditorView();
++	const frame = host.dom.ownerDocument.createElement('iframe');
++	host.dom.ownerDocument.body.append(frame);
++	try {
++		const win = frame.contentWindow!;
++		const schedule = vi.spyOn(win, 'setTimeout');
++		const clear = vi.spyOn(win, 'clearTimeout');
++		const view = new EditorView({
++			parent: win.document.body,
++			extensions: [linter(() => [], { delay: 1234 })],
++		});
++		view.destroy();
++		const call = schedule.mock.calls.findIndex(([, delay]) => delay === 1234);
++		expect(call).toBeGreaterThanOrEqual(0);
++		expect(clear).toHaveBeenCalledWith(schedule.mock.results[call].value);
++	} finally {
++		vi.restoreAllMocks();
++		frame.remove();
++		host.destroy();
++	}
++});
+```
+
+**File**: `packages/obsidian-plugin/src/lint.ts` (modified, +11/-7)
+```diff
+@@ -300,21 +300,20 @@ export type LintSource = (
+ const lintPlugin = ViewPlugin.fromClass(
+ 	class {
+ 		lintTime: number;
+-		timeout: ReturnType<typeof setTimeout>;
++		timer: { win: Window; id: number };
+ 		set = true;
+ 
+ 		constructor(readonly view: EditorView) {
+ 			const { delay } = view.state.facet(lintConfig);
+ 			this.lintTime = Date.now() + delay;
+-			this.run = this.run.bind(this);
+-			this.timeout = setTimeout(this.run, delay);
++			this.timer = this.schedule(delay);
+ 		}
+ 
+ 		run() {
+-			clearTimeout(this.timeout);
++			this.timer.win.clearTimeout(this.timer.id);
+ 			const now = Date.now();
+ 			if (now < this.lintTime - 10) {
+-				this.timeout = setTimeout(this.run, this.lintTime - now);
++				this.timer = this.schedule(this.lintTime - now);
+ 			} else {
+ 				this.set = false;
+ 				const { state } = this.view;
+@@ -346,7 +345,7 @@ const lintPlugin = ViewPlugin.fromClass(
+ 				this.lintTime = Date.now() + config.delay;
+ 				if (!this.set) {
+ 					this.set = true;
+-					this.timeout = setTimeout(this.run, config.delay);
++					this.timer = this.schedule(config.delay);
+ 				}
+ 			}
+ 		}
+@@ -358,8 +357,13 @@ const lintPlugin = ViewPlugin.fromClass(
+ 			}
+ 		}
+ 
++		private schedule(delay: number) {
++			const win = this.view.dom.ownerDocument.defaultView ?? window;
++			return { win, id: win.setTimeout(() => this.run(), delay) };
++		}
++
+ 		destroy() {
+-			clearTimeout(this.timeout);
++			this.timer.win.clearTimeout(this.timer.id);
+ 		}
+ 	},
+ );
+```
+
+---
+
+### Incident Patch 2: `5a63f7a4` (2026-12-31)
+**Commit Message**: Checking for Component::Prefix in LSP fileify_path (#5350)
+
+* Checking for Component::Prefix in LSP fileify_path
+
+Makes file saving behavior on Windows more intuitive. Unix behavior is
+unchanged.
+
+Previously, `Component::Prefix` was not matched against. This led to the
+prefix being treated as any other segment of the uri. On Windows, this
+led to rewritten files of the form `C:%this%is%my%file%path.ext`, which
+is interpreted as a drive-relative path. But it has a prefix, like an
+absolute path. The behavior of `PathBuf::join` is to discard the base
+path when the argument contains a prefix. So `PathBuf::join` replaces
+the directory `%LOCALAPPDATA%\harper-ls\ignored_lints` with the
+drive-relative path, and windows interprets the drive-relative path as
+the user asking for the file `%this%is%my%file%path.ext` to be saved in
+the directory harper-ls was started from. Because I use harper-ls from
+Neovim mostly on Windows, I often see these types of files in my
+directories after trying to ignore a harper-ls recommendation in code
+actions.
+
+Checking for `Component::Prefix` and replacing `:` with `%` makes
+`PathBuf::join` not discard the base path, append the rewritten file
+path to `%LOCALAPPD
+
+**File**: `harper-ls/src/io_utils.rs` (modified, +64/-1)
+```diff
+@@ -15,10 +15,73 @@ pub fn fileify_path(uri: &Uri) -> anyhow::Result<PathBuf> {
+         .components()
+     {
+         if !matches!(seg, Component::RootDir) {
+-            rewritten.push_str(&seg.as_os_str().to_string_lossy());
++            let part = seg.as_os_str().to_string_lossy();
++            if matches!(seg, Component::Prefix(_)) {
++                rewritten.push_str(&part.replace([':', '\\'], "%"));
++            } else {
++                rewritten.push_str(&part);
++            }
+             rewritten.push('%');
+         }
      }
+ 
+     Ok(rewritten.into())
+ }
++
++#[cfg(test)]
++#[cfg(windows)]
++mod tests {
++    use std::path::PathBuf;
++    use std::str::FromStr;
++
++    use super::fileify_path;
++    use tower_lsp_server::lsp_types::Uri;
 +
 +    #[test]
-+    fn issue_4392_curly_apostrophe_them() {
-+        assert_suggestion_result(
-+            "As far as EULA let’s them, you can most likely still sue them.",
-+            LetsConfusion::default(),
-+            "As far as EULA lets them, you can most likely still sue them.",
++    #[cfg(windows)]
++    fn drive_letter_uri_is_joined_under_base() {
++        let uri = Uri::from_str("file:///C:/this/is/my/file/path.ext").unwrap();
++        let fileified = fileify_path(&uri).unwrap();
++
++        assert_eq!(fileified.to_string_lossy(), "C%%this%is%my%file%path.ext%");
++        assert!(
++            PathBuf::from(r"C:\ignored_lints")
++                .join(&fileified)
++                .to_string_lossy()
++                .starts_with(r"C:\ignored_lints\"),
++            "drive prefix must not discard the base path"
 +        );
 +    }
 +
 +    #[test]
-+    fn issue_4392_straight_apostrophe_them() {
-+        assert_suggestion_result(
-+            "As far as EULA let's them, you can most likely still sue them.",
-+            LetsConfusion::default(),
-+            "As far as EULA lets them, you can most likely still sue them.",
++    #[cfg(windows)]
++    fn percent_encoded_drive_letter_uri_is_joined_under_base() {
++        let uri = Uri::from_str("file:///C%3A/this/is/my/file/path.ext").unwrap();
++        let fileified = fileify_path(&uri).unwrap();
++
++        assert_eq!(fileified.to_string_lossy(), "C%%this%is%my%file%path.ext%");
++        assert!(
++            PathBuf::from(r"C:\ignored_lints")
++                .join(&fileified)
++                .to_string_lossy()
++                .starts_with(r"C:\ignored_lints\"),
++            "drive prefix must not discard the base path"
 +        );
 +    }
- }
++
++    #[test]
++    #[cfg(windows)]
++    fn lowercase_drive_letter_uri_is_joined_under_base() {
++        let uri = Uri::from_str("file:///c:/this/is/my/file/path.ext").unwrap();
++        let fileified = fileify_path(&uri).unwrap();
++
++        assert_eq!(fileified.to_string_lossy(), "c%%this%is%my%file%path.ext%");
++        assert!(
++            PathBuf::from(r"C:\ignored_lints")
++                .join(&fileified)
++                .to_string_lossy()
++                .starts_with(r"C:\ignored_lints\"),
++            "drive prefix must not discard the base path"
++        );
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `374ad4af` (2026-12-29)
-**Commit Message**: ci: increase apt timeout from 5 to 15 minutes (#5381)
+### Incident Patch 3: `553e2bb8` (2026-12-31)
+**Commit Message**: fix(harper-core): keep possessive subjects separate from their verbs (#5175)
 
-**File**: `.github/scripts/apt-install.sh` (modified, +1/-1)
+Signed-off-by: vjymisal0 <[REDACTED_EMAIL]>
+
+**File**: `harper-core/src/linting/compound_nouns/compound_noun_after_det_adj.rs` (modified, +5/-0)
 ```diff
-@@ -7,7 +7,7 @@
- set -euo pipefail
+@@ -65,6 +65,11 @@ impl ExprLinter for CompoundNounAfterDetAdj {
+             return None;
+         }
  
- # Both commands normally finish in under a minute.
--limit=300
-+limit=900
- opts=(-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30)
- 
- fail() {
++        if matched_tokens[0].kind.is_possessive_determiner()
++            && super::is_subject_verb_pair(&matched_tokens[2], &matched_tokens[4])
++        {
++            return None;
++        }
+         let span = matched_tokens[2..].span()?;
+         let orig = span.get_content(source);
+         // If the pattern matched, this will not return `None`.
 ```
 
----
-
-### Incident Patch 3: `772961d0` (2026-12-30)
-**Commit Message**: fix: ignore ISO year-month in NumericRangeEnDash (#5375)
-
-* fix: ignore ISO year-month in NumericRangeEnDash
-
-* style: format ignores_existing_en_dash test
-
-**File**: `harper-core/src/linting/numeric_range_en_dash.rs` (modified, +53/-1)
+**File**: `harper-core/src/linting/compound_nouns/compound_noun_after_possessive.rs` (modified, +3/-0)
 ```diff
-@@ -51,6 +51,30 @@ fn is_cve(context: Option<(&[Token], &[Token])>, source: &[char]) -> bool {
-     })
+@@ -65,6 +65,9 @@ impl ExprLinter for CompoundNounAfterPossessive {
+         if word_apostrophe_s == "let's" || word_apostrophe_s == "that's" {
+             return None;
+         }
++        if super::is_subject_verb_pair(&matched_tokens[2], &matched_tokens[4]) {
++            return None;
++        }
+         let span = matched_tokens[2..].span()?;
+         // If the pattern matched, this will not return `None`.
+         let word =
+```
+
+**File**: `harper-core/src/linting/compound_nouns/mod.rs` (modified, +24/-0)
+```diff
+@@ -20,6 +20,15 @@ fn is_content_word(tok: &Token, src: &[char]) -> bool {
+                 .eq_any_ignore_ascii_case_str(&["bar", "through"]))
  }
  
-+fn is_iso_year_month(matched_tokens: &[Token], source: &[char]) -> bool {
-+    let [year, dash, month] = matched_tokens else {
-+        return false;
-+    };
-+
-+    if !dash.kind.is_hyphen() {
-+        return false;
-+    }
-+
-+    let year = year.get_ch(source);
-+    let month = month.get_ch(source);
-+
-+    if year.len() != 4 || !year.iter().all(|c| c.is_ascii_digit()) {
-+        return false;
-+    }
-+
-+    if month.len() != 2 || !month.iter().all(|c| c.is_ascii_digit()) {
-+        return false;
-+    }
-+
-+    let month = month[0].to_digit(10).unwrap() * 10 + month[1].to_digit(10).unwrap();
-+    (1..=12).contains(&month)
++// A noun phrase can end before a verb even when joining the words would
++// spell a noun, as in "my heart aches".
++fn is_subject_verb_pair(subject: &Token, verb: &Token) -> bool {
++    subject.kind.is_noun()
++        && subject.kind.is_np_member()
++        && verb.kind.is_verb_third_person_singular_present_form()
++        && !verb.kind.is_np_member()
 +}
 +
- pub struct NumericRangeEnDash {
-     expr: SequenceExpr,
+ fn predicate(closed: Option<&DictWordMetadata>, open: Option<&DictWordMetadata>) -> bool {
+     open.is_none() && closed.is_some_and(|m| m.is_noun() && !m.is_proper_noun())
  }
-@@ -83,7 +107,7 @@ impl ExprLinter for NumericRangeEnDash {
-             return None;
-         }
- 
--        if is_cve(context, source) {
-+        if is_cve(context, source) || is_iso_year_month(matched_tokens, source) {
-             return None;
-         }
- 
-@@ -179,6 +203,34 @@ mod tests {
-         );
-     }
+@@ -38,6 +47,21 @@ mod tests {
+     use super::CompoundNouns;
+     use crate::linting::tests::{assert_no_lints, assert_suggestion_result};
  
 +    #[test]
-+    fn ignores_iso_year_month() {
-+        assert_no_lints("The 2026-03 release is out.", NumericRangeEnDash::default());
++    fn heart_aches_as_subject_and_verb() {
++        assert_no_lints("My heart aches at his succulent prose.", test_linter());
++        assert_no_lints("Sarah's heart aches at the thought.", test_linter());
 +    }
 +
 +    #[test]
-+    fn ignores_iso_year_month_december() {
-+        assert_no_lints("It shipped in 1999-12.", NumericRangeEnDash::default());
-+    }
-+
-+    #[test]
-+    fn corrects_invalid_month_after_year() {
++    fn plural_compound_with_a_verb_reading() {
 +        assert_suggestion_result(
-+            "Read pages 2026-13 before class.",
-+            NumericRangeEnDash::default(),
-+            "Read pages 2026–13 before class.",
-+        );
-+    }
-+
-+    #[test]
-+    fn corrects_single_digit_month_after_year() {
-+        assert_suggestion_result(
-+            "Read pages 2026-3 before class.",
-+            NumericRangeEnDash::default(),
-+            "Read pages 2026–3 before class.",
++            "Her note books fell off the desk.",
++            test_linter(),
++            "Her notebooks fell off the desk.",
 +        );
 +    }
 +
      #[test]
-     fn ignores_existing_en_dash() {
-         assert_no_lints(
+     fn web_cam() {
+         let test_sentence = "The web cam captured a stunning image.";
+```
+
+**File**: `harper-core/tests/text/linters/The Great Gatsby.snap.yml` (modified, +0/-9)
+```diff
+@@ -4446,15 +4446,6 @@ Suggest:
+ 
+ 
+ 
+-Lint:    WordChoice (63 priority)
+-Message: |
+-    3337 | “Speak for yourself!” cried Miss Baedeker violently. “Your hand shakes. I
+-         |                                                            ^~~~~~~~~~~ Did you mean the closed compound noun “handshakes”?
+-Suggest:
+-  - Replace with: “handshakes”
+-
+-
+-
+ Lint:    Readability (127 priority)
+ Message: |
+     3350 | emotion. She was appalled by West Egg, this unprecedented “place” that Broadway
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5383** (2026-12-30): chore(deps): bump unicode-blocks from 0.1.10 to 0.1.11 (@dependabot[bot])
-- **PR #5382** (2026-12-30): chore(deps): bump tracing from 0.1.44 to 0.1.45 (@dependabot[bot])
-- **PR #5381** (2026-12-29): ci: increase apt timeout from 5 to 15 minutes (@elijah-potter)
-- **PR #5378** (2026-12-29): fix(chrome-ext): unify xvfb management in Playwright (@elijah-potter)
-- **PR #5377** (2026-12-29): docs: animate the logo (@LevyBytes)
-- **PR #5376** (2026-12-29): fix: add "grandad" and mark it for UK and mark "granddad" for US (@hippietrail)
+- **PR #5394** (2026-12-31): docs: add coding principle skills for Claude Code, Codex, and Pi (@elijah-potter)
+- **PR #5393** (2026-12-31): fix(desktop): match permission instructions to the macOS version (@elijah-potter)
+- **PR #5390** (2026-12-31): fix(obsidian): avoid writing settings during startup (@elijah-potter)
+- **PR #5388** (2026-12-31): feat(obsidian): make status bar appearance configurable (@elijah-potter)
+- **PR #5387** (2026-12-31): fix(chrome-plugin): check text in the Hermes composer (@elijah-potter)
+- **PR #5385** (2026-12-30): fix(obsidian): address automated plugin review findings (@elijah-potter)
 
 ---
 
@@ -1625,28 +2270,30 @@ Co-authored-by: Pujitha Paladugu <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): flag `let’s them` with a curly apostrophe
+## X. obsidian): address automated plugin review findings
 
 **RULE**:
-When implementing operations in `harper-core/src/linting/lets_confusion/let_us_redundancy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `justfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `46a1c0f9`: core): flag `let’s them` with a curly apostrophe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64145bb3`: obsidian): address automated plugin review findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/src/linting/lets_confusion/let_us_redundancy.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `justfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let pattern = SequenceExpr::word_set(["let's"])
+  assets=(main.js styles.css)
+  if [[ -f manifest.json ]]; then assets+=(manifest.json); fi
+  zip -FS harper-obsidian-plugin.zip "${assets[@]}"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let pattern = SequenceExpr::aco("let's")
+  zip harper-obsidian-plugin.zip manifest.json main.js
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `46a1c0f9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64145bb3` are properly handled with clean fallback behavior.

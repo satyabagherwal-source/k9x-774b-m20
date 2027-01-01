@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T14:04:55.216Z",
-    "lastVerified": "2027-01-01T14:04:55.216Z",
+    "lastChecked": "2027-01-01T14:24:11.378Z",
+    "lastVerified": "2027-01-01T14:24:11.378Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T12:57:24.923Z",
+    "lastChecked": "2027-01-01T14:24:01.880Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T12:57:24.923Z"
+    "lastVerified": "2027-01-01T14:24:01.880Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -685,8 +685,8 @@
     "officialUrl": "https://github.com/topoteretes/cognee",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-31T02:33:52.977Z",
-    "lastVerified": "2026-12-31T02:33:52.977Z",
+    "lastChecked": "2027-01-01T14:23:59.522Z",
+    "lastVerified": "2027-01-01T14:23:59.522Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topoteretes-cognee",
@@ -703,14 +703,14 @@
     "officialUrl": "https://github.com/Automattic/harper",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T14:42:43.188Z",
-    "lastVerified": "2026-12-30T14:42:43.188Z",
+    "lastChecked": "2027-01-01T14:23:51.553Z",
+    "lastVerified": "2027-01-01T14:23:51.553Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-automattic-harper",
-    "contentHash": "8c447b36d758afae5a832d1654d66fad8442fb44c088f7c1f983c00b17c55926",
+    "contentHash": "b86a2b0d4b4c8c350b947a2c1e67f54a7e253c91ec89af3fd470debc3cca704e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1295,9 +1295,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2027-01-01T04:41:35.265Z",
+    "lastChecked": "2027-01-01T14:23:56.894Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2027-01-01T04:41:35.265Z"
+    "lastVerified": "2027-01-01T14:23:56.894Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4052,9 +4052,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-31T05:53:23.420Z",
+    "lastChecked": "2027-01-01T14:23:54.470Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-31T05:53:23.420Z"
+    "lastVerified": "2027-01-01T14:23:54.470Z"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -9522,12 +9522,12 @@
     "lastVerified": "2026-12-28T13:20:11.333Z"
   },
   "vanniktech-emoji": {
-    "name": "vanniktech/Emoji",
+    "name": "Emoji",
     "officialUrl": "https://github.com/vanniktech/Emoji",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-28T13:20:21.096Z",
-    "lastVerified": "2026-12-28T13:20:21.096Z",
+    "lastChecked": "2027-01-01T14:23:51.919Z",
+    "lastVerified": "2027-01-01T14:23:51.919Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vanniktech-emoji",
@@ -9536,7 +9536,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "62876341"
   },
   "luzikov-codex-seo-skill": {
     "name": "codex-seo-skill",
@@ -16126,6 +16127,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-agnes-ai-agnes-3-1-pro",
     "contentHash": "fb23f293ae25ad7838b4d70c5f3c720cca87df70764b76bf368f7020a8444241",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ekam-libra-tts": {
+    "name": "Ekam/Libra-TTS",
+    "officialUrl": "https://huggingface.co/Ekam/Libra-TTS",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T14:23:49.542Z",
+    "lastVerified": "2027-01-01T14:23:49.542Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ekam-libra-tts",
+    "contentHash": "adf54f6e92be02e1235b18d4d9ad0a2a01c736308fadef12283f3d40d8cd6455",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

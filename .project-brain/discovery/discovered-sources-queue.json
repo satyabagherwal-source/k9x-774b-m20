@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T14:05:29.302Z",
+  "updated_at": "2027-01-01T14:24:12.196Z",
   "stats": {
-    "total_discovered": 25371,
-    "approved_pending_harvest": 24131,
+    "total_discovered": 25373,
+    "approved_pending_harvest": 24133,
     "harvested_count": 0,
     "rejected_count": 1240,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24121,
+      "COMMUNITY_AND_EXPERT": 24123,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -549518,6 +549518,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-pro-learnings.md",
         "fileName": "hf-agnes-ai-agnes-3.1-pro-learnings.md"
+      }
+    },
+    "SRC-90F226ABFBA2": {
+      "id": "SRC-90F226ABFBA2",
+      "url": "https://github.com/user-attachments/assets/7c7a9627-18df-47a4-b0ce-b8ae81725e9b",
+      "title": "https://github.com/user-attachments/assets/7c7a9627-18df-47a4-b0ce-b8ae81725e9b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T14:24:11.920Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
+      }
+    },
+    "SRC-C77E1B92A26D": {
+      "id": "SRC-C77E1B92A26D",
+      "url": "https://github.com/user-attachments/assets/76dc6ae2-c5c3-4da8-b5eb-c11f3d0a1aae",
+      "title": "https://github.com/user-attachments/assets/76dc6ae2-c5c3-4da8-b5eb-c11f3d0a1aae",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T14:24:12.196Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
       }
     }
   }

@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "772961d0",
+    "sourceVersion": "aef32b75",
     "license": "Apache-2.0",
-    "contentHash": "8c447b36d758afae5a832d1654d66fad8442fb44c088f7c1f983c00b17c55926",
-    "lastHarvestedAt": "2026-12-30T14:47:49.338Z",
+    "contentHash": "b86a2b0d4b4c8c350b947a2c1e67f54a7e253c91ec89af3fd470debc3cca704e",
+    "lastHarvestedAt": "2027-01-01T14:24:03.622Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -13895,8 +13895,8 @@
     "sourceUrl": "https://huggingface.co/Ekam/Libra-TTS",
     "sourceVersion": "hf-ekam-libra-tts",
     "license": "Open-Source",
-    "contentHash": "8006f1e8018274f99727cf8308597f6ca785533436024d017887f1cc66d3d413",
-    "lastHarvestedAt": "2026-12-18T05:31:06.308Z",
+    "contentHash": "adf54f6e92be02e1235b18d4d9ad0a2a01c736308fadef12283f3d40d8cd6455",
+    "lastHarvestedAt": "2027-01-01T14:24:07.865Z",
     "learningId": "learn-huggingface-ekam-libra-tts"
   },
   "hf-oracomputing-inkling-2-mini-ora-gguf": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-HHB8",
-    "timestamp": "2026-12-30T13:08:04.964Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "cc1e1c2b8f6869477e275dc3ca3f599feb0939d2d4a51dbf24d1647027980c4b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-HL41",
-    "timestamp": "2026-12-30T13:08:09.889Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "eb6898f5c19c40af4ff5b33ecc38601381ab060329a27a8db9e6bdce62c384a8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-78OV",
     "timestamp": "2026-12-30T13:56:06.463Z",
     "repository": "facebook/stem-fission",
@@ -7492,6 +7462,36 @@
     "contentHash": "b95867333d67bdd6519c502c26bf0f7e159b20ea469aaacf9945b09bff51f9b7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-2W4F",
+    "timestamp": "2027-01-01T14:24:03.615Z",
+    "repository": "Automattic/harper",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "b86a2b0d4b4c8c350b947a2c1e67f54a7e253c91ec89af3fd470debc3cca704e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-2ZEB",
+    "timestamp": "2027-01-01T14:24:07.859Z",
+    "repository": "Ekam/Libra-TTS",
+    "learningId": "learn-huggingface-ekam-libra-tts",
+    "contentHash": "adf54f6e92be02e1235b18d4d9ad0a2a01c736308fadef12283f3d40d8cd6455",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

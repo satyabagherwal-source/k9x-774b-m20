@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T14:05:34.538Z",
+  "last_updated": "2027-01-01T14:24:17.572Z",
   "total_records": 5177,
   "domains": {
     "A": {
@@ -26348,8 +26348,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "cca283f995dac4c397b363273f1146c3b3ec2d7339bce031ab298671f1d00272",
-      "created_at": "2027-01-01T11:56:43.270Z"
+      "content_hash": "832b08bc43b36e80d11d34494e3d6d87587c6168beb05eb62d5226c32cd70a06",
+      "created_at": "2027-01-01T14:24:17.572Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -55723,8 +55723,8 @@
       "title": "Research & Knowledge Intelligence: Ekam/Libra-TTS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ekam-libra-tts-research-knowledge-intelligence-ekam-libra-tts-core-invariants.md",
       "repository": "Ekam/Libra-TTS",
-      "content_hash": "90dc32de184be2b800c6982d95c55bb406de4e224615a43d9a788112ee505d61",
-      "created_at": "2026-12-18T05:31:06.676Z"
+      "content_hash": "5e272d25acc0ef05917c38b5680953c17a1d5b85a5c3c5d3bbe658b1ab975fe8",
+      "created_at": "2027-01-01T14:24:08.366Z"
     },
     "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants",
@@ -55783,8 +55783,8 @@
       "title": "Research & Knowledge Intelligence: hf-ekam-libra-tts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ekam-libra-tts-learnings-research-knowledge-intelligence-hf-ekam-libra-tts-le.md",
       "repository": "hf-ekam-libra-tts-learnings",
-      "content_hash": "57f2c08c69ebd63e479bc32d60c358caf8f8071ad1794ac731ea44940493a9d7",
-      "created_at": "2026-12-18T05:31:25.660Z"
+      "content_hash": "eb5fd849b022e0092f6a90097e7f43659feb4ab2dfa2e13232c045b6bbc41dc1",
+      "created_at": "2027-01-01T14:24:14.985Z"
     },
     "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari",
@@ -57831,8 +57831,8 @@
       "title": "Architecture Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-automattic-harper-architecture-intelligence-automattic-harper-core-invariants.md",
       "repository": "Automattic/harper",
-      "content_hash": "29d06704c5725d4a67446a6747414ebe3308229889f9e0c2ed77fa7546de0d8a",
-      "created_at": "2026-12-03T17:24:05.876Z"
+      "content_hash": "fd39876ef01cceb319e6fdffcb0668588cf75cc9cf5ca3367f98461f0cd69e0f",
+      "created_at": "2027-01-01T14:24:04.617Z"
     },
     "domain_intelligence-architecture-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-automattic-harper-learnings-core-invariants",
@@ -57840,8 +57840,8 @@
       "title": "Architecture Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-automattic-harper-learnings-architecture-intelligence-automattic-harper-learning.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "fc6f4a32bef48194a4f5bfda91cbefa86ad7ee1678f5d221ac998a678af6cb71",
-      "created_at": "2026-12-03T17:24:18.760Z"
+      "content_hash": "8009845b74fa3edf9d825412109a4e40ae1336d3095075ea6d8bb01b6f6e17e7",
+      "created_at": "2027-01-01T14:24:13.344Z"
     },
     "DOM-H-2F4C5675": {
       "record_id": "DOM-H-2F4C5675",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T14:05:35.049Z",
+  "last_updated": "2027-01-01T14:24:18.548Z",
   "total_verified_learnings": 9467,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43869,
+  "total_items": 43872,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8cdd1507a3b3f2a23629cec71d5f928691f3cecb9df85698d05d26f857fb6f7",
+      "content_hash": "d2e57c3e5c798ced00ac789d4139b26daa68f022046e86165eca914b4b333bd6",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T11:56:43.765Z"
+      "persisted_at": "2027-01-01T14:24:18.082Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ac7d4c1877b0d4b1efa7e745dd2a322629f8aff8952e5773e7a14e7e65d9a07",
+      "content_hash": "f2dc532e0837ed9cb1f19803da07b0a4a910a60b34280e54257c44065648c3ea",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T11:56:44.192Z"
+      "persisted_at": "2027-01-01T14:24:18.548Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -255534,8 +255534,8 @@
       "slug": "automattic-harper",
       "platform": "github",
       "source_url": "https://github.com/Automattic/harper",
-      "source_version": "772961d0",
-      "content_hash": "8c447b36d758afae5a832d1654d66fad8442fb44c088f7c1f983c00b17c55926",
+      "source_version": "aef32b75",
+      "content_hash": "b86a2b0d4b4c8c350b947a2c1e67f54a7e253c91ec89af3fd470debc3cca704e",
       "dossier_path": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "promoted_rules": [
@@ -255668,6 +255668,11 @@
           "number": 16633,
           "title": "flag `let’s them` with a curly apostrophe",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16978,
+          "title": "address automated plugin review findings",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255675,7 +255680,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T14:47:48.798Z",
+      "verified_at": "2027-01-01T14:24:02.997Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255729,10 +255734,10 @@
       "relative_path": "08_VERIFICATION/automattic-harper-verification-protocol-empirical-defect-shield-for-automattic-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for Automattic/harper",
       "repository": "Automattic/harper",
-      "source_version": "772961d0",
-      "content_hash": "f548929b43b745fd48e8e6ce6e13b6eb32aa3c5e2f79662b9d5ffb95897c1419",
+      "source_version": "aef32b75",
+      "content_hash": "8bf7edbd0659349434ba15642f088277bce933c29a586807ed22d11e7249ddd4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T14:47:50.548Z"
+      "persisted_at": "2027-01-01T14:24:05.110Z"
     },
     "learn-github-kotest-kotest": {
       "learning_id": "learn-github-kotest-kotest",
@@ -256163,9 +256168,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for automattic-harper-learnings",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1d6d8efc7dccb29a5b8178336abade6ccc7f74a30fb128848ba20445f97f84b",
+      "content_hash": "91ec5cc633399a47c84ffc8929482789fd0799b0f7bcdd75daf845f193fd0e80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T14:47:56.540Z"
+      "persisted_at": "2027-01-01T14:24:13.879Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co",
@@ -278350,9 +278355,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cca283f995dac4c397b363273f1146c3b3ec2d7339bce031ab298671f1d00272",
+      "content_hash": "832b08bc43b36e80d11d34494e3d6d87587c6168beb05eb62d5226c32cd70a06",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T11:56:43.270Z"
+      "persisted_at": "2027-01-01T14:24:17.572Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -420604,7 +420609,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Ekam/Libra-TTS",
       "source_version": "hf-ekam-libra-tts",
-      "content_hash": "8006f1e8018274f99727cf8308597f6ca785533436024d017887f1cc66d3d413",
+      "content_hash": "adf54f6e92be02e1235b18d4d9ad0a2a01c736308fadef12283f3d40d8cd6455",
       "dossier_path": "07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md",
       "promoted_rules": [],
@@ -420613,7 +420618,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T05:31:05.925Z",
+      "verified_at": "2027-01-01T14:24:07.287Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -420630,9 +420635,9 @@
       "title": "Research & Knowledge Intelligence: Ekam/Libra-TTS Core Invariants",
       "repository": "Ekam/Libra-TTS",
       "source_version": "hf-ekam-libra-tts",
-      "content_hash": "90dc32de184be2b800c6982d95c55bb406de4e224615a43d9a788112ee505d61",
+      "content_hash": "5e272d25acc0ef05917c38b5680953c17a1d5b85a5c3c5d3bbe658b1ab975fe8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T05:31:06.676Z"
+      "persisted_at": "2027-01-01T14:24:08.366Z"
     },
     "rule-11663": {
       "learning_id": "rule-11663",
@@ -420716,9 +420721,9 @@
       "title": "Research & Knowledge Intelligence: hf-ekam-libra-tts-learnings Core Invariants",
       "repository": "hf-ekam-libra-tts-learnings",
       "source_version": "HEAD",
-      "content_hash": "57f2c08c69ebd63e479bc32d60c358caf8f8071ad1794ac731ea44940493a9d7",
+      "content_hash": "eb5fd849b022e0092f6a90097e7f43659feb4ab2dfa2e13232c045b6bbc41dc1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T05:31:25.660Z"
+      "persisted_at": "2027-01-01T14:24:14.985Z"
     },
     "rule-11664": {
       "learning_id": "rule-11664",
@@ -435319,10 +435324,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-automattic-harper-architecture-intelligence-automattic-harper-core-invariants.md",
       "title": "Architecture Intelligence: Automattic/harper Core Invariants",
       "repository": "Automattic/harper",
-      "source_version": "f5ba4023",
-      "content_hash": "29d06704c5725d4a67446a6747414ebe3308229889f9e0c2ed77fa7546de0d8a",
+      "source_version": "aef32b75",
+      "content_hash": "fd39876ef01cceb319e6fdffcb0668588cf75cc9cf5ca3367f98461f0cd69e0f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:24:05.876Z"
+      "persisted_at": "2027-01-01T14:24:04.617Z"
     },
     "rule-12054": {
       "learning_id": "rule-12054",
@@ -435358,9 +435363,9 @@
       "title": "Architecture Intelligence: automattic-harper-learnings Core Invariants",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc6f4a32bef48194a4f5bfda91cbefa86ad7ee1678f5d221ac998a678af6cb71",
+      "content_hash": "8009845b74fa3edf9d825412109a4e40ae1336d3095075ea6d8bb01b6f6e17e7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:24:18.760Z"
+      "persisted_at": "2027-01-01T14:24:13.344Z"
     },
     "candidate_directive-deps-update-minio-for-crc64nvme-trailers": {
       "item_id": "candidate_directive-deps-update-minio-for-crc64nvme-trailers",
@@ -602854,13 +602859,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TDKO-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-36HG-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b4cf179e9b6d0659dc30a5a7b7b42dd7f313e5d02bfccfc420d7fa3904fb91c",
+      "content_hash": "e6b001071e7965756301226f61531bf3034041f1a9596ee8ee654fb1da7d83f5",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T11:56:41.611Z"
+      "persisted_at": "2027-01-01T14:24:17.045Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -619589,6 +619594,44 @@
       "content_hash": "b371d7634c4ff9f17cd180b5e1fcf0388ec77fc3f75b60b8b8dcfb48035508a8",
       "domain_letter": "D",
       "persisted_at": "2027-01-01T14:05:30.005Z"
+    },
+    "rule-16978": {
+      "learning_id": "rule-16978",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16978,
+      "title": "address automated plugin review findings",
+      "source_url": "https://github.com/Automattic/harper",
+      "source_version": "aef32b75",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T14:24:02.997Z"
+    },
+    "candidate_directive-address-automated-plugin-review-findings": {
+      "item_id": "candidate_directive-address-automated-plugin-review-findings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2WIZ-address-automated-plugin-review-findings.md",
+      "title": "address automated plugin review findings",
+      "repository": "Automattic/harper",
+      "source_version": "aef32b75",
+      "content_hash": "d13f435a59de79c5d78c2c702c655a0782d4dedd66cade123d6aa8243a6f7feb",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T14:24:04.140Z"
+    },
+    "candidate_directive-obsidian-address-automated-plugin-review-findings": {
+      "item_id": "candidate_directive-obsidian-address-automated-plugin-review-findings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-339N-obsidian-address-automated-plugin-review-findings.md",
+      "title": "obsidian): address automated plugin review findings",
+      "repository": "automattic-harper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0d90c66f41960c926a01e24be1dc22af68357a0054f1a060df16fcc1137c0366",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T14:24:12.876Z"
     }
   },
   "ai-builder-brain": {

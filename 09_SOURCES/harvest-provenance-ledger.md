@@ -23416,3 +23416,5 @@ Every entry in this ledger must capture:
 | `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `407286a1` | Multi-dimensional audit evidence | 2027-01-01T14:04:45.444Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `2e00fff2` | Multi-dimensional audit evidence | 2027-01-01T14:04:50.463Z |
 | `learn-dom-d-09465f7a` | `project://hf-agnes-ai-agnes-3.1-pro` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-pro-learnings.md` | 2027-01-01T14:05:29.151Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `aef32b75` | Multi-dimensional audit evidence | 2027-01-01T14:24:03.622Z |
+| `learn-huggingface-ekam-libra-tts` | `https://huggingface.co/Ekam/Libra-TTS` | `hf-ekam-li` | Multi-dimensional audit evidence | 2027-01-01T14:24:07.865Z |
