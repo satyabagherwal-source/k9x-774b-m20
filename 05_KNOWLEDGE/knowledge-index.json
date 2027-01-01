@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T21:27:55.872Z",
+  "last_updated": "2027-01-01T21:44:00.643Z",
   "total_verified_learnings": 9470,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44000,
+  "total_items": 44007,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224529,8 +224529,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "c808745d",
-      "content_hash": "ad2200d481f16fdcd621202c1dc2954d5604355a1cd437f3b0ffd9d10c564c94",
+      "source_version": "d1fc03b6",
+      "content_hash": "b5a5212c1fd5094b7d69b8105d69ba0fda9fde1c65ceb0fef90be4644fa70dc9",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -224688,6 +224688,11 @@
           "number": 16773,
           "title": "isolate foreground timing and distinguish cancelled connections",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17024,
+          "title": "keep search text out of request telemetry",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224695,7 +224700,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T10:15:56.401Z",
+      "verified_at": "2027-01-01T21:43:46.520Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224737,10 +224742,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "85078df7",
-      "content_hash": "678522a4e2d2932e1d802cfc0135639686089884ec51b3e4ab9ea93aa9cfaa6e",
+      "source_version": "d1fc03b6",
+      "content_hash": "8049b431ee7163314b5f276516f7eeb067bbe3c1e5ddeecac8e5eeb32e24a457",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T22:05:34.922Z"
+      "persisted_at": "2027-01-01T21:43:48.056Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -224749,10 +224754,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "c808745d",
-      "content_hash": "7a62873e6203a19b737fa27735b8480ff5cb98cf5a1990cb262857c150dcf5ea",
+      "source_version": "d1fc03b6",
+      "content_hash": "e62c301477fbf0030b150d02a86879fc4506543262adf93e8feecfb4bb48319f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T10:15:58.295Z"
+      "persisted_at": "2027-01-01T21:43:48.635Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -224774,9 +224779,9 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccc1984c691371cd47e6c6cba8ac1dafbd43f29a474b31da439bdda87e70805b",
+      "content_hash": "2b3132dc0390d945b2690489759dd7368a912a150eec92af502f21e5b8e2a6ca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T22:05:48.438Z"
+      "persisted_at": "2027-01-01T21:44:00.120Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings",
@@ -224786,9 +224791,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3b3f7d2aec604112136c333c1f15b35ac7385c19563993b5b377364306503e0",
+      "content_hash": "d6cb03c49c51e9f2467653015d75b4ba8d751ad9628051f566a36a0a87550948",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T10:16:31.004Z"
+      "persisted_at": "2027-01-01T21:44:00.643Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -240754,8 +240759,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "17a7a9ec",
-      "content_hash": "6a8c71824bd9a72249b73d6792cde73e2284721fba6e933cc43866f55a4b0635",
+      "source_version": "d2480a0f",
+      "content_hash": "9df83e33ef77b150f345c9c874623b2e13d43b1b99f46e5ebec200a69a24548a",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242158,6 +242163,11 @@
           "number": 17018,
           "title": "Add ARC dataset for puzzle a68b268e",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17025,
+          "title": "Add ARC dataset for puzzle 1f0c79e5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242165,7 +242175,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T20:36:49.284Z",
+      "verified_at": "2027-01-01T21:43:49.532Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242219,10 +242229,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "17a7a9ec",
-      "content_hash": "96e6251834883c752387819f12fbd7d3c19eb654bb9d2d27f7eb7a63a6b4ed19",
+      "source_version": "d2480a0f",
+      "content_hash": "cdf28a5075b4e2c7694c5047afc2c642337390fb2f083a0aa94fc47a84209448",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T20:36:51.862Z"
+      "persisted_at": "2027-01-01T21:43:52.031Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244595,10 +244605,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "17a7a9ec",
-      "content_hash": "1406c6f65af7e217e68a34d7adb85de5f9450434a84368a2686acd6351532ac7",
+      "source_version": "d2480a0f",
+      "content_hash": "1dad813e971834a188e510c214ebcfd69a3a1c234bead746053d4b26b2f95bd7",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T20:36:50.948Z"
+      "persisted_at": "2027-01-01T21:43:51.057Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -264860,8 +264870,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "029c31f8",
-      "content_hash": "d79ca8813f7162fbcb0740fc825d336c37bb431fc93dbf54dc597cca9b714078",
+      "source_version": "b27264fa",
+      "content_hash": "62fb4cf53b13aa606a06d95ab701b274a0a05729a508ab9764af87e97bd717b5",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -265054,6 +265064,11 @@
           "number": 16694,
           "title": "Distinguish queued runtime delivery from active injection and legacy continuatio",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17023,
+          "title": "Fail closed on invalid update evidence and distinguish Cloud status from quiet w",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265061,7 +265076,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T22:15:11.854Z",
+      "verified_at": "2027-01-01T21:43:34.368Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265115,10 +265130,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "029c31f8",
-      "content_hash": "fb816a0d1de780b6441c33ce085bef55caacfe6c5af15505fd92141af401abe8",
+      "source_version": "b27264fa",
+      "content_hash": "999a6c68edd1749efb0c85d536fa259773dab8c06ebc65d0436ae05c63412995",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T22:15:14.203Z"
+      "persisted_at": "2027-01-01T21:43:36.514Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -265127,10 +265142,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "029c31f8",
-      "content_hash": "3fa483b335de0b2b6dbeb1ca5aba33d5ada6f044f4b53bf01d921adceecb751a",
+      "source_version": "b27264fa",
+      "content_hash": "d994a1122648ca4974b95923e6d6ede3223e717a38e8cead7331601290519c87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T22:15:14.672Z"
+      "persisted_at": "2027-01-01T21:43:36.934Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -265215,9 +265230,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "c904f99e1d06b4f1f9eab85a77c988d668d2ea87a6111b3959fed19f56df1ca2",
+      "content_hash": "cc607e64a70f9536b0b45afd73dbaba97dc0603636e2cf5b8781a4417e69b677",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T22:15:32.376Z"
+      "persisted_at": "2027-01-01T21:43:56.972Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -265227,9 +265242,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "48d2c9475a813fadef70a85143df1f675b31f60934b41122ac5efe4be906081f",
+      "content_hash": "534ae823652304ffe87c8198a3f4268b3045b376f570adee9f809c266eb05b27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T22:15:32.781Z"
+      "persisted_at": "2027-01-01T21:43:57.393Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -291050,10 +291065,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "029c31f8",
-      "content_hash": "76b234bc620eeae37676d462d16a5e19d6f04e2f8c58d40e022c16b011403b80",
+      "source_version": "b27264fa",
+      "content_hash": "c76172b23002eb4ecf5e2ed4597ea8868aaf7a08a0f3b5bacb62cb58c02e234e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T22:15:13.703Z"
+      "persisted_at": "2027-01-01T21:43:35.982Z"
     },
     "learn-github-rdfjs-n3-js": {
       "learning_id": "learn-github-rdfjs-n3-js",
@@ -291254,9 +291269,9 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "f12cac2cf01a7e54bd1033a959d13ff50cdc5155dd526a8a7d83450a96c10af3",
+      "content_hash": "9680f313576e11b8facf9bd594d1f565d66abb49c7444fa7a2840b8935a87014",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T22:15:31.876Z"
+      "persisted_at": "2027-01-01T21:43:56.454Z"
     },
     "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates",
@@ -379822,10 +379837,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "17a7a9ec",
-      "content_hash": "aff37425284b4f1cfe1a642c1c7e88e4f990f0977a0fcc84decff766591ec610",
+      "source_version": "d2480a0f",
+      "content_hash": "4e2d5b23331eb62e4d8a6595f7dbd7921be4c7c7c6320495e77db5ad702aa90c",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T20:36:51.430Z"
+      "persisted_at": "2027-01-01T21:43:51.608Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -462764,7 +462779,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
       "source_version": "hf-dealignai-qwen4-35b-a3b-uncensored-gguf",
-      "content_hash": "1532ac9e51606e192b069a08145666e3ecdb655ae1ac4ab162c2820a57938677",
+      "content_hash": "c3d69ebbde23ad3e1a83bb25865269beb5820b6c023559c8c184eae631c7a66f",
       "dossier_path": "07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -462773,7 +462788,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T12:26:20.576Z",
+      "verified_at": "2027-01-01T21:43:31.164Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -462790,9 +462805,9 @@
       "title": "Research & Knowledge Intelligence: dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF Core Invariants",
       "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
       "source_version": "hf-dealignai-qwen4-35b-a3b-uncensored-gguf",
-      "content_hash": "98c7b53c531c2db9b7ced1a66bc85848dc1bd6a22ac57962a12dceae350e0c04",
+      "content_hash": "60e0dbd0b58fc4d1a5d187c9a50477c87d19d33c77d472ad155e28f711dc5f81",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T12:26:21.308Z"
+      "persisted_at": "2027-01-01T21:43:32.371Z"
     },
     "rule-12752": {
       "learning_id": "rule-12752",
@@ -462854,9 +462869,9 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bf66343cf13ec2fdbd7a13f6173b15e8f7c8e807f768174b7c10952ac95efe7",
+      "content_hash": "d77e8228b7470f2c6bc8854313e2293f57a523e7e0ff9a5d7879d08a8184ed78",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T12:26:38.925Z"
+      "persisted_at": "2027-01-01T21:43:58.468Z"
     },
     "rule-12754": {
       "learning_id": "rule-12754",
@@ -621516,6 +621531,96 @@
       "content_hash": "5e9ce50df387c198d7f564c8399b65d646a40f2af4d00c9bd513e289f3ab37e9",
       "domain_letter": "F",
       "persisted_at": "2027-01-01T21:27:55.421Z"
+    },
+    "rule-17023": {
+      "learning_id": "rule-17023",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17023,
+      "title": "Fail closed on invalid update evidence and distinguish Cloud status from quiet w",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "b27264fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T21:43:34.368Z"
+    },
+    "candidate_directive-fail-closed-on-invalid-update-evidence-and-distinguish-cloud-status-from-quiet-w": {
+      "item_id": "candidate_directive-fail-closed-on-invalid-update-evidence-and-distinguish-cloud-status-from-quiet-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SKKG-fail-closed-on-invalid-update-evidence-and-distinguish-cloud-status-from-quiet-w.md",
+      "title": "Fail closed on invalid update evidence and distinguish Cloud status from quiet w",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ecb5255067119b3e9b2f29e4723bd90de054709a71c83a12493016d19e43841",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T21:43:55.938Z"
+    },
+    "rule-17024": {
+      "learning_id": "rule-17024",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17024,
+      "title": "keep search text out of request telemetry",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "d1fc03b6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T21:43:46.520Z"
+    },
+    "candidate_directive-keep-search-text-out-of-request-telemetry": {
+      "item_id": "candidate_directive-keep-search-text-out-of-request-telemetry",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SE40-keep-search-text-out-of-request-telemetry.md",
+      "title": "keep search text out of request telemetry",
+      "repository": "Ontos-AI/knowhere",
+      "source_version": "d1fc03b6",
+      "content_hash": "2198c0da67c07d7a4ad8801777cca2e65330e8250782c6a5668eb6dab0a600f2",
+      "domain_letter": "J",
+      "persisted_at": "2027-01-01T21:43:47.569Z"
+    },
+    "rule-17025": {
+      "learning_id": "rule-17025",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17025,
+      "title": "Add ARC dataset for puzzle 1f0c79e5",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "d2480a0f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T21:43:49.532Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-1f0c79e5": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-1f0c79e5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SGG4-add-arc-dataset-for-puzzle-1f0c79e5.md",
+      "title": "Add ARC dataset for puzzle 1f0c79e5",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "d2480a0f",
+      "content_hash": "142f430d3251f5e022f9d4e289c9d862282dd25f65105c2b68afb2864277e3e2",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T21:43:50.597Z"
+    },
+    "candidate_directive-api-keep-search-text-out-of-request-telemetry": {
+      "item_id": "candidate_directive-api-keep-search-text-out-of-request-telemetry",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SNEL-api-keep-search-text-out-of-request-telemetry.md",
+      "title": "api): keep search text out of request telemetry",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6612171fcf1a5f717ecb2d59d6cfe591b047b91669c4788aa3781392634fc3ad",
+      "domain_letter": "J",
+      "persisted_at": "2027-01-01T21:43:59.614Z"
     }
   },
   "ai-builder-brain": {

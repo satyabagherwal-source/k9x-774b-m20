@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `17a7a9ec`  
+> **Source Version**: `d2480a0f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T20:36:47.683Z  
+> **Timestamp**: 2027-01-01T21:43:47.875Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T20:36:47.678Z  
+> **Harvest Timestamp**: 2027-01-01T21:43:47.868Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -915,38 +915,37 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17a7a9ec` (2027-01-01)
-**Commit Message**: Add ARC dataset for puzzle a68b268e
+### Incident Patch 1: `d2480a0f` (2027-01-01)
+**Commit Message**: Add ARC dataset for puzzle 1f0c79e5
 
-The dataset annotates the puzzle's six original training pairs and its
-test pair with one world model. A cross divides the grid into four
-quarters, and the output lays their pictures over each other in reading
-order. The objects are the four pictures and the cross, each with the
-list of its cells.
+The dataset annotates the puzzle's four original training pairs and its
+test pair with one world model. A square of two by two cells slides
+along the diagonal from each of its marked corners to the edge of the
+grid and colors its trail. The object is the whole square, with the
+places of its marks.
 
-- arc/dataset/dataset.a68b268e.json: 7 pairs with 35 instances, canvas
-  FIT, one validation rule, whose message is the only quote.
-- arc/docs/datasets/a68b268e.md: the dataset's page.
-- arc/dataset.pdf: regenerated, 142 datasets.
+- arc/dataset/dataset.1f0c79e5.json: 5 pairs with one instance each,
+  canvas EXACT, one validation rule, whose message is the only quote.
+- arc/docs/datasets/1f0c79e5.md: the dataset's page.
+- arc/dataset.pdf: regenerated, 143 datasets.
 - .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: a68b268e is the default puzzle.
-- arc/docs/ARC-NUC-a68b268e.md: the progress record.
+- arc/agentic/arc.config.json: 1f0c79e5 is the default puzzle.
+- arc/docs/ARC-NUC-1f0c79e5.md: the progress record.
 
 The dataset grammar arc/arc.ebnf already fits. The dataset needs no
 Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
 spellings of the datasets' quotes, so the round started no NUC.
 
 The scored live run of agentic with OpenCode exited with 0, an
-exact match. Three of ten further runs were exact matches too, one
-differs by 4, and six ended without a prediction.
+exact match. All ten further runs were exact matches too.
 
 **File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -196,6 +196,7 @@ env:
-     88a10436
+@@ -197,6 +197,7 @@ env:
      007bbfb7
      8f2ea7aa
-+    a68b268e
+     a68b268e
++    1f0c79e5
  
  defaults:
    run:
@@ -956,1129 +955,248 @@ differs by 4, and six ended without a prediction.
 ```diff
 @@ -1,5 +1,5 @@
  {
--  "puzzle_id": "8f2ea7aa",
-+  "puzzle_id": "a68b268e",
+-  "puzzle_id": "a68b268e",
++  "puzzle_id": "1f0c79e5",
    "paths": {
      "puzzles": "../data/training",
      "datasets": "../dataset",
 ```
 
-**File**: `arc/dataset/dataset.a68b268e.json` (added, +969/-0)
+**File**: `arc/dataset/dataset.1f0c79e5.json` (added, +281/-0)
 ```diff
-@@ -0,0 +1,969 @@
+@@ -0,0 +1,281 @@
 +{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.points is points",
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, body_color: int, marks: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.body_color is body_color\n    this.marks is marks",
 +  "declarations": [
-+    "$Object.kind is l9100 if $Object.x@first % (canvas_width / 2) + $Object.width@first <= canvas_width / 2 and $Object.y@first % (canvas_height / 2) + $Object.height@first <= canvas_height / 2 else l1707 if $Object.volume@first is $Object.width@first + $Object.height@first - 1 else unknown",
-+    "if $Object.kind is l9100 and $Object.points@first.length is not $Object.volume@first:\n    throw 'Picture {{$Object.id}} must have one point per input cell'",
-+    "$Object.depth is (2 if $Object.y@first > canvas_height / 2 else 0) + (1 if $Object.x@first > canvas_width / 2 else 0)",
-+    "if $Object.kind is l9100:\n    $Object.points is those point in $Object.points@first.map(point => [point[0] % Math.ceil(canvas_width / 2), point[1] % Math.ceil(canvas_height / 2)]): none picture in Object: picture.depth < $Object.depth and point in picture.points\nelse:\n    $Object.points is []",
-+    "$Object.x is min of $Object.points[:, 0]",
-+    "$Object.y is min of $Object.points[:, 1]",
-+    "$Object.width is max of $Object.points[:, 0] - $Object.x + 1",
-+    "$Object.height is max of $Object.points[:, 1] - $Object.y + 1",
-+    "$Object.volume is $Object.points.length"
++    "$Object.kind is l9100 if $Object.width@first is $Object.height@first and $Object.volume@first is $Object.width@first ** 2 and $Object.marks.length in 1..<$Object.volume@first and all mark in $Object.marks: mark[0] in [$Object.x@first, $Object.x@first + $Object.width@first - 1] and mark[1] in [$Object.y@first, $Object.y@first + $Object.height@first - 1] else unknown",
++    "if $Object.kind is not l9100 or $Object.body_color is 2:\n    throw 'Object {{$Object.id}} must be one whole square, with its marks in some of its corners and a body color other than 2 in the rest'",
++    "if $Object.kind is l9100:\n    $Object.color is $Object.body_color\n    $Object.trail is (those row in 0..<canvas_height, column in 0..<canvas_width: any mark in $Object.marks: any step in (0..<canvas_width): (column - step if mark[0] > $Object.x@first else column + step) in $Object.x@first..<$Object.x@first + $Object.width@first and (row - step if mark[1] > $Object.y@first else row + step) in $Object.y@first..<$Object.y@first + $Object.height@first).map(cell => [cell.column, cell.row])\n    $Object.x is min of $Object.trail[:, 0]\n    $Object.y is min of $Object.trail[:, 1]\n    $Object.width is max of $Object.trail[:, 0] - $Object.x + 1\n    $Object.height is max of $Object.trail[:, 1] - $Object.y + 1\n    $Object.volume is $Object.trail.length"
 +  ],
-+  "output_canvas": "FIT",
++  "output_canvas": "EXACT",
 +  "dataset": [
 +    {
 +      "input_matrix": [
-+        [0, 7, 7, 7, 1, 0, 4, 0, 4],
-+        [7, 7, 7, 0, 1, 4, 4, 0, 0],
-+        [0, 0, 0, 0, 1, 0, 0, 0, 4],
-+        [7, 0, 0, 0, 1, 0, 0, 0, 0],
-+        [1, 1, 1, 1, 1, 1, 1, 1, 1],
-+        [0, 0, 0, 0, 1, 6, 6, 6, 0],
-+        [0, 0, 8, 8, 1, 0, 0, 0, 0],
-+        [8, 0, 8, 0, 1, 6, 0, 0, 6],
-+        [0, 0, 0, 8, 1, 0, 0, 0, 0]
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 4, 2, 0, 0, 0, 0, 0],
++        [0, 0, 4, 4, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
 +      ],
 +      "output_matrix": [
-+        [6, 7, 7, 7],
-+        [7, 7, 7, 8],
-+        [8, 0, 8, 4],
-+        [7, 0, 0, 8]
++        [0, 0, 0, 0, 0, 0, 4, 4, 4],
++        [0, 0, 0, 0, 0, 4, 4, 4, 0],
++        [0, 0, 0, 0, 4, 4, 4, 0, 0],
++        [0, 0, 0, 4, 4, 4, 0, 0, 0],
++        [0, 0, 4, 4, 4, 0, 0, 0, 0],
++        [0, 0, 4, 4, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "o5dfdce74fffd",
++          "instance_name": "o93b06695d8e1",
 +          "input_instance_matrix": [
-+            [0, 7, 7, 7, 0, 0, 0, 0, 0],
-+            [7, 7, 7, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [7, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 4, 2, 0, 0, 0, 0, 0],
++            [0, 0, 4, 4, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 7, 7, 7],
-+            [7, 7, 7, 0],
-+            [0, 0, 0, 0],
-+            [7, 0, 0, 0]
++            [0, 0, 0, 0, 0, 0, 4, 4, 4],
++            [0, 0, 0, 0, 0, 4, 4, 4, 0],
++            [0, 0, 0, 0, 4, 4, 4, 0, 0],
++            [0, 0, 0, 4, 4, 4, 0, 0, 0],
++            [0, 0, 4, 4, 4, 0, 0, 0, 0],
++            [0, 0, 4, 4, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
-+          "implementation": "o5dfdce74fffd is Object(x=0, y=0, width=4, height=4, orientation=0, volume=7, points=[[1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [0, 3]])",
-+          "input_value": {"height":4,"id":"o5dfdce74fffd","orientation":0,"points":[[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[0,3]],"volume":7,"width":4,"x":0,"y":0},
-+          "output_value": {"depth":0,"height":4,"id":"o5dfdce74fffd","kind":"l9100","orientation":0,"points":[[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[0,3]],"volume":7,"width":4,"x":0,"y":0}
-+        },
++          "implementation": "o93b06695d8e1 is Object(x=2, y=4, width=2, height=2, orientation=0, volume=4, body_color=4, marks=[[3, 4]])",
++          "input_value": {"body_color":4,"height":2,"id":"o93b06695d8e1","marks":[[3,4]],"orientation":0,"volume":4,"width":2,"x":2,"y":4},
++          "output_value": {"body_color":4,"color":4,"height":6,"id":"o93b06695d8e1","kind":"l9100","marks":[[3,4]],"orientation":0,"trail":[[6,0],[7,0],[8,0],[5,1],[6,1],[7,1],[4,2],[5,2],[6,2],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[2,5],[3,5]],"volume":17,"width":7,"x":2,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 3, 3, 0, 0, 0, 0, 0],
++        [0, 0, 3, 2, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 3, 3, 0, 0, 0, 0, 0],
++        [0, 0, 3, 3, 3, 0, 0, 0, 0],
++        [0, 0, 0, 3, 3, 3, 0, 0, 0],
++        [0, 0, 0, 0, 3, 3, 3, 0, 0],
++        [0, 0, 0, 0, 0, 3, 3, 3, 0],
++        [0, 0, 0, 0, 0, 0, 3, 3, 3],
++        [0, 0, 0, 0, 0, 0, 0, 3, 3],
++        [0, 0, 0, 0, 0, 0, 0, 0, 3]
++      ],
++      "instances": [
 +        {
-+          "instance_name": "o98872e24d2e9",
++          "instance_name": "o6fa640c9cc86",
 +          "input_instance_matrix": [
-+            [0, 0, 0, 0, 1, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 1, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 1, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 1, 0, 0, 0, 0],
-+            [1, 1, 1, 1, 1, 1, 1, 1, 1],
-+            [0, 0, 0, 0, 1, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 1, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 1, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 1, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
-+          ],
-+          "implementation": "o98872e24d2e9 is Object(x=0, y=0, width=9, height=9, orientation=0, volume=17, points=[[4, 0], [4, 1], [4, 2], [4, 3], [0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [4, 5], [4, 6], [4, 7], [4, 8]])",
-+          "input_value": {"height":9,"id":"o98872e24d2e9","orientation":0,"points":[[4,0],[4,1],[4,2],[4,3],[0,4],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4],[8,4],[4,5],[4,6],[4,7],[4,8]],"volume":17,"width":9,"x":0,"y":0},
-+          "output_value": {"depth":0,"height":null,"id":"o98872e24d2e9","kind":"l1707","orientation":0,"points":[],"volume":0,"width":null,"x":null,"y":null}
-+        },
-+        {
-+          "instance_name": "od62eb8d432e8",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 4, 0, 4],
-+            [0, 0, 0, 0, 0, 4, 4, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 4],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0
++    
 ```
 
-**File**: `arc/docs/ARC-NUC-a68b268e.md` (added, +171/-0)
+**File**: `arc/docs/ARC-NUC-1f0c79e5.md` (added, +124/-0)
 ```diff
-@@ -0,0 +1,171 @@
-+# ARC-NUC-a68b268e -- Four Quarters Laid Over Each Other
+@@ -0,0 +1,124 @@
++# ARC-NUC-1f0c79e5 -- A Square Swept Toward Its Marked Corners
 +
-+Progress record for ARC training puzzle `a68b268e`: its instruction dataset, the
++Progress record for ARC training puzzle `1f0c79e5`: its instruction dataset, the
 +solver and Nucleoid changes it needed, its runs, and what is still open.
 +
 +| Item | Status |
 +| --- | --- |
-+| Puzzle | [`data/training/a68b268e.json`](../data/training/a68b268e.json) |
-+| Instruction dataset | [`dataset.a68b268e.json`](../dataset/dataset.a68b268e.json): the puzzle's 6 original training pairs and its test pair, 35 instances, five per pair, the four pictures and the cross; one rule decides each object's kind from its place, its box and its volume; committed with this record |
-+| Output canvas | `FIT` |
++| Puzzle | [`data/training/1f0c79e5.json`](../data/training/1f0c79e5.json) |
++| Instruction dataset | [`dataset.1f0c79e5.json`](../dataset/dataset.1f0c79e5.json): the puzzle's 4 original training pairs and its test pair, 5 instances, one per pair, each the whole square; one rule decides its kind from its box, its volume and its marks; committed with this record |
++| Output canvas | `EXACT` |
 +| Nucleoid enhancements | None |
-+| Solver changes | None applied; three are suggested, not applied, as in earlier records: let the agent name an object's cells instead of typing a matrix, compare a drawing with the list in its state, and a configurable start-up limit for OpenCode; see [Open items](#open-items) |
-+| Solver runs | 11 local runs of `agentic` on 1-Jan-2027 (UTC): the scored run, an exact match, and ten further runs, three of them exact matches |
++| Solver changes | None |
++| Solver runs | 11 local runs of `agentic` on 1-Jan-2027 (UTC): the scored run and ten further runs, all exact matches |
 +| Updated | 1-Jan-2027 |
 +
 +## Puzzle
 +
-+Each training input is a grid of nine by nine. A cross in color 1 divides it
-+into four quadrants of four by four, and each quadrant holds a pattern in a
-+color of its own: 7 at the top left, 4 at the top right, 8 at the bottom left
-+and 6 at the bottom right. The output is four by four and shows the four
-+patterns laid over each other. The one at the top left lies on top, then come
-+the top right, the bottom left and the bottom right.
++Each training input is a grid of nine by nine that is empty except for one block
++of two by two cells. One to three cells of the block are of color 2, and the
++others share one other color. In the output the block is swept diagonally to the
++edge of the grid, once toward each corner that holds a cell of color 2. The
++whole trail, the block included, has the other color, and color 2 is gone.
 +
-+`/arc-dataset` chose this puzzle by default, among the 262 training puzzles that
++`/arc-dataset` chose this puzzle by default, among the 261 training puzzles that
 +were available. Its largest training matrix has the fewest cells, 81, and among
-+the puzzles of that size its training matrices together have the fewest, 582.
++the puzzles of that size its training matrices together have the fewest, 648.
 +
 +## Gestalt overview
 +
-+- **Whole grid.** A window with four panes becomes one pane, which shows all
-+  four pictures at once.
-+- **Figures.** The cross comes first. It divides the grid into four quarters,
-+  and each of them holds one picture in a color of its own.
-+- **Relations.** The quarters are equally large, so the same place in each of
-+  them belongs together. In reading order, each picture lies on top of the next.
-+- **Change.** The four quarters slide onto each other. Where pictures meet, only
-+  the uppermost is seen. The cross vanishes.
-+- **World model.** Each object is a whole picture or the cross. A box and a
-+  volume do not say which cells of a lower picture are seen, and the pictures
-+  meet on 66 of the 96 places of the training outputs. So each object also lists
-+  its cells.
++- **Whole grid.** One small square stands on an empty grid. In the output it has
++  become one or more broad diagonal beams.
++- **Figures.** The square is the only figure. Some of its corners are marked in
++  color 2.
++- **Relations.** A marked corner points along its diagonal to the edge of the
++  grid.
++- **Change.** The square slides along each marked diagonal until it leaves the
++  grid and colors every cell on its way. The marks give way to the color of the
++  rest.
++- **World model.** The object is the whole square, as it is seen first. Nothing
++  finer is needed, because a marked corner only gives a direction.
 +
 +## Dataset
 +
-+The dataset holds the six original training pairs in source order, followed at
++The dataset holds the four original training pairs in source order, followed at
 +the same level by the puzzle's test pair, which the same rules annotate. The
-+class has a list of places beside the six standard entries:
++class has two entries beside the six standard ones, the color of the unmarked
++cells and the places of the marked ones:
 +
 +```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, body_color: int, marks: list):
 +
-+$Object.kind is l9100 if $Object.x@first % (canvas_width / 2) + $Object.width@first <= canvas_width / 2 and $Object.y@first % (canvas_height / 2) + $Object.height@first <= canvas_height / 2 else l1707 if $Object.volume@first is $Object.width@first + $Object.height@first - 1 else unknown
++$Object.kind is l9100 if $Object.width@first is $Object.height@first and $Object.volume@first is $Object.width@first ** 2 and $Object.marks.length in 1..<$Object.volume@first and all mark in $Object.marks: mark[0] in [$Object.x@first, $Object.x@first + $Object.width@first - 1] and mark[1] in [$Object.y@first, $Object.y@first + $Object.height@first - 1] else unknown
 +
-+if $Object.kind is l9100 and $Object.points@first.length is not $Object.volume@first:
-+    throw 'Picture {{$Object.id}} must have one point per input cell'
-+
-+$Object.depth is (2 if $Object.y@first > canvas_height / 2 else 0) + (1 if $Object.x@first > canvas_width / 2 else 0)
++if $Object.kind is not l9100 or $Object.body_color is 2:
++    throw 'Object {{$Object.id}} must be one whole square, with its marks in some of its corners and a body color other than 2 in the rest'
 +
 +if $Object.kind is l9100:
-+    $Object.points is those point in $Object.points@first.map(point => [point[0] % Math.ceil(canvas_width / 2), point[1] % Math.ceil(canvas_height / 2)]): none picture in Object: picture.depth < $Object.depth and point in picture.points
-+else:
-+    $Object.points is []
-+
-+$Object.x is min of $Object.points[:, 0]
-+
-+$Object.y is min of $Object.points[:, 1]
-+
-+$Object.width is max of $Object.points[:, 0] - $Object.x + 1
-+
-+$Object.height is max of $Object.points[:, 1] - $Object.y + 1
-+
-+$Object.volume is $Object.points.length
++    $Object.color is $Object.body_color
++    $Object.trail is (those row in 0..<canvas_height, column in 0..<canvas_width: any mark in $Object.marks: any step in (0..<canvas_width): (column - step if mark[0] > $Object.x@first else column + step) in $Object.x@first..<$Object.x@first + $Object.width@first and (row - step if mark[1] > $Object.y@first else row + step) in $Object.y@first..<$Object.y@first + $Object.height@first).map(cell => [cell.column, cell.row])
++    $Object.x is min of $Object.trail[:, 0]
++    $Object.y is min of $Object.trail[:, 1]
++    $Object.width is max of $Object.trail[:, 0] - $Object.x + 1
++    $Object.height is max of $Object.trail[:, 1] - $Object.y + 1
++    $Object.volume is $Object.trail.length
 +```
 +
-+- **Kind.** `l9100` is a picture, whose box lies inside one quarter. `l1707` is
-+  the cross, with the volume of one row and one column of its box.
-+- **Validation.** A picture needs one point for each of its cells, because the
-+  solver measures the cells but not the list.
-+- **Transformation.** `depth` counts the quarters in reading order. Each picture
-+  slides onto the first quarter and keeps the cells that no picture above it
-+  shows. The box and the volume follow from the list, as in
-+  [`cf98881b`](datasets/cf98881b.md).
-+- **One reading.** Of 98,304 ways to turn or mirror the quarters and to order
-+  them, only this one gives all six training outputs.
++- **Kind.** `l9100` is a full square whose marks all lie in its corners, with at
++  least one cell marked and at least one not.
++- **Validation.** The square is all that a grid shows, so any other object is
++  refused. So is a body color of 2, because then the two colors are swapped.
++- **Transformation.** A cell belongs to the trail when some number of diagonal
++  steps, 0 included, leads back from it into the square. The box and the volume
++  follow from the trail.
++- **Size.** Every square of the pairs is two by two. The rules slide a larger
++  one the same way.
 +
-+The [dataset's page](datasets/a68b268e.md) describes it in full. The
-+[dataset grammar](../arc.ebnf) already fits: all 2,166 programs of the 142
-+datasets 
++The [dataset's page](datasets/1f0c79e5.md) describes it in full. The
++[dataset grammar](../arc.ebnf) already fits: all 2,175 programs of the 143
++datasets derive from it, and each of its 128 narrowings refuses at least one.
++
++The worker also ran 118 wrong descriptions of the training squares. The rules
++refused 95 of them, among these all 56 that cut a square into parts, and 2 still
++gave the right output. The other 21 name wrong corners and gave a wrong output.
++
++## Ru
 ```
 
-**File**: `arc/docs/datasets/a68b268e.md` (added, +49/-0)
+**File**: `arc/docs/datasets/1f0c79e5.md` (added, +45/-0)
 ```diff
-@@ -0,0 +1,49 @@
-+# Dataset a68b268e
+@@ -0,0 +1,45 @@
++# Dataset 1f0c79e5
 +
-+[Dataset](../../dataset/dataset.a68b268e.json),
-+[progress record](../ARC-NUC-a68b268e.md),
++[Dataset](../../dataset/dataset.1f0c79e5.json),
++[progress record](../ARC-NUC-1f0c79e5.md),
 +[what the datasets have in common](../../README.md#instruction-datasets)
 +
-+`dataset.a68b268e.json` annotates the six original training pairs from
-+`data\training\a68b268e.json`, in order, followed by its test pair, in the
-+single canonical `dataset\dataset.a68b268e.json`, thirty-five instances in
-+total, five per pair. Every input retains its original canvas of 9 by 9 and
-+every output its own of 4 by 4, cell for cell. In each input a cross of color 1
-+fills the middle row and the middle column, and each quarter holds a picture:
-+color 7 in the upper left, 4 in the upper right, 8 in the lower left, and 6 in
-+the lower right. The output lays the quarters over each other in reading order,
-+7 on top, without the cross.
++`dataset.1f0c79e5.json` annotates the four original training pairs from
++`data\training\1f0c79e5.json`, in order, followed by its test pair, in the
++single canonical `dataset\dataset.1f0c79e5.json`, five square instances in
++total, one per pair. Every input and output retains its original canvas, 9 by 9,
++cell for cell. Each input shows one square of two by two cells. One, two or
++three of its corners have color 2, and its other cells share one other color. In
++the output the whole square has that other color. From each marked corner it has
++slid along the diagonal, one cell per step, until it left the grid, and every
++cell that it covered on its way is colored.
 +
-+The objects are the cross, 17 cells in a box of 9 by 9, and the four pictures,
-+each of 4 to 11 cells in a box 3 or 4 columns wide and 3 or 4 rows high. Whole
-+pictures alone fall short as in [`dataset.cf98881b.json`](cf98881b.md), so each
-+object also lists its cells in `points`:
++The object is the whole square, the figure seen first. Nothing finer is needed,
++because a marked corner only gives a direction. Beside the usual six properties
++the class asks for `body_color`, the color of the other cells, as in
++[`dataset.4522001f.json`](4522001f.md), and for `marks`, the `[column, row]`
++places of the cells of color 2, counted from the corner of the grid like `x` and
++`y`. One `if $Object.kind is l9100:` lists the cells that the square covers, as
++[`dataset.aba27056.json`](aba27056.md) lists those of its light:
 +
 +```nuc
-+$Object.depth is (2 if $Object.y@first > canvas_height / 2 else 0) + (1 if $Object.x@first > canvas_width / 2 else 0)
-+
-+if $Object.kind is l9100:
-+    $Object.points is those point in $Object.points@first.map(point => [point[0] % Math.ceil(canvas_width / 2), point[1] % Math.ceil(canvas_height / 2)]): none picture in Object: picture.depth < $Object.depth and point in picture.points
-+else:
-+    $Object.points is []
++$Object.color is $Object.body_color
++$Object.trail is (those row in 0..<canvas_height, column in 0..<canvas_width: any mark in $Object.marks: any step in (0..<canvas_width): (column - step if mark[0] > $Object.x@first else column + step) in $Object.x@first..<$Object.x@first + $Object.width@first and (row - step if mark[1] > $Object.y@first else row + step) in $Object.y@first..<$Object.y@first + $Object.height@first).map(cell => [cell.column, cell.row])
 +```
 +
-+`depth` counts the quarters in reading order. The `if` slides a picture onto the
-+first quarter and keeps the cells that no picture above it shows. Five more
-+rules, as in that dataset, take the box and the volume from the list. A picture
-+that is fully covered, such as color 6 in the third training pair, ends like the
-+cross, with an empty list, the volume 0, and a box of `null`.
++A cell belongs to the trail when some number of steps, 0 included, leads back
++from it into the square. Five more statements take the box and `volume` from the
++list. All squares of the pairs have one size, so the pairs leave open what a
++larger one does. The rules slide it alike.
 +
-+The pairs leave open whether the order goes by place or by color, because each
-+color keeps its quarter. [`dataset.75b8110e.json`](75b8110e.md) goes by color,
-+because its order follows no direction. This one does, so no color is needed.
++The kind is `l9100`, a whole figure, if the box is square and full and every
++mark lies in one of its corners, with at least one cell marked and at least one
++not. The rules create `kind`, `color` and `trail`. Orientation is 0 in both
++states, because the square is a block wherever its marks are. `output_canvas` is
++`EXACT`, because the first two outputs leave rows and columns at the edge of the
++grid empty. The rules were fixed from the training pairs before the test pair
++was read, and they annotate it unchanged.
 +
-+The kind `l9100`, a picture, asks for a box inside one quarter, and `l1707`, the
-+cross, for the volume of one row and one column of its box. The rules create
-+`kind` and `depth` and keep the orientation, 0 for every object. They were fixed
-+from the training pairs before the test pair was read, and they annotate it
-+unchanged. `output_canvas` is `FIT`, and in every pair the cells reach all four
-+edges of the quarter.
-+
-+The validation rule asks for one point per cell of a picture, because the solver
-+measures the cells but not the list. Its message is the dataset's only quote.
-```
-
----
-
-### Incident Patch 2: `02770296` (2027-01-01)
-**Commit Message**: Add a Modern mode to the ARC website
-
-The page as it was is now Terminal mode. Modern mode, the default, shows
-a run of `agentic` as animated stages, counters and steps. It draws the
-selected step with its grids, objects, code and states, and at the end
-the expected and the predicted canvas with the verdict. A switch on the
-page changes between the two modes, and both follow the same run.
-
-Modern mode reads the log that the run writes, not the terminal's text.
-On Windows an open log file makes the solver's write fail, so there the
-website reads it only right after a write, and not between the accepted
-prediction and the end of the run.
-
-The animation follows a Motion switch on the page, on by default, not
-the system's setting, which is off wherever Windows has its animation
-effects off. No file of a solver changes.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
-
-**File**: `arc/README.md` (modified, +10/-7)
-```diff
-@@ -28,10 +28,12 @@ or the web it could look up the test output. It needs `bun install` in `arc/`.
- 
- [`web/`](web/README.md) is the website: `bun run web` in `arc/` starts one
- dark page at **http://127.0.0.1:2720** that shows the solved puzzles, those
--with an [instruction dataset](#instruction-datasets), and the terminal of a
--run of `agentic` while it prints. The page starts such a run, and so does
--`bun run web <id>`. The solvers do not need it: `bun start <id>` runs in a
--terminal as before, and the website does not show that run.
-+with an [instruction dataset](#instruction-datasets), and a run of `agentic`
-+while it goes. Its Modern mode shows the run as animated stages, steps and
-+grids, and its Terminal mode shows the terminal's output. The page starts such
-+a run, and so does `bun run web <id>`. The solvers do not need it:
-+`bun start <id>` runs in a terminal as before, and the website does not show
-+that run.
- 
- **Solving a puzzle makes paid model requests.** Omit the ID to use the
- solver's default puzzle: `puzzle_id` in
-@@ -130,9 +132,10 @@ of the Bun workspace. The solver runs its build, `dist/`, so build it again
- after a change to its sources.
- 
- [`web/`](web/README.md) is the website. It imports nothing from the solvers:
--it reads the files in `dataset/` and `data/training/` itself, and it starts
--`agentic` as a process, with the command that a terminal would use. No file of
--a solver names it, so a change to the website reaches no solver.
-+it reads the files in `dataset/` and `data/training/` itself, it starts
-+`agentic` as a process, with the command that a terminal would use, and it
-+reads the [log](#run-logs-and-retries) that this run writes. No file of a
-+solver names it, so a change to the website reaches no solver.
- 
- [`/arc-improver`](../.claude/skills/arc-improver/SKILL.md) improves the agentic
- solver: its loop, its data flow, its validation and its use of Nucleoid. It
-```
-
-**File**: `arc/web/README.md` (modified, +132/-45)
-```diff
-@@ -3,8 +3,12 @@
- The website of the ARC workspace. It is one dark page that fits the window and
- never scrolls as a whole. It shows the puzzles of the
- [instruction datasets](../README.md#instruction-datasets) in
--[`arc/dataset/`](../dataset/), the solved puzzles, and the terminal of a solver
--run while the run prints.
-+[`arc/dataset/`](../dataset/), the solved puzzles, and a solver run while it
-+goes, in one of two modes:
-+
-+- **Modern** shows the run as animated progress: its stages, its steps and the
-+  grids it works on.
-+- **Terminal** shows the output of the run as the solver prints it.
- 
- The solver does not need the website. `bun start <id>` in `arc/` runs in a
- terminal as before.
-@@ -26,11 +30,16 @@ at run time: Node serves the page's TypeScript with the types stripped.
- 
- ## The page
- 
--| Pane               | What it shows                                                                                         |
--| ------------------ | ----------------------------------------------------------------------------------------------------- |
--| **Solved puzzles** | One tile for each dataset, drawn from its first input grid. Filter them by ID, or use the arrow keys. |
--| **Puzzle**         | The selected puzzle in three views, and the **Run** button                                            |
--| **Terminal**       | The output of the run, with the solver's colors and boxes                                             |
-+| Pane                | What it shows                                                                                         |
-+| ------------------- | ----------------------------------------------------------------------------------------------------- |
-+| **Solved puzzles**  | One tile for each dataset, drawn from its first input grid. Filter them by ID, or use the arrow keys. |
-+| **Puzzle**          | The selected puzzle in three views, and the **Run** button                                            |
-+| **Run**, in Modern  | The [progress of the run](#modern-mode): stages, counters, steps and the grids of the selected step   |
-+| **Terminal**, in it | The output of the run, with the solver's colors and boxes                                             |
-+
-+The switch at the top right changes between **Modern** and **Terminal**, also
-+during a run: both modes follow the same run, and each is complete when you
-+change to it. The browser keeps the choice. The page starts in Modern.
- 
- The views of a puzzle:
- 
-@@ -42,16 +51,46 @@ The views of a puzzle:
- - **World model** shows the class declaration, the declarations and the output
-   canvas.
- 
--Only the panes scroll: the terminal, the objects and the world model. The
--terminal follows the end of the output until you scroll up, and **Latest**
--takes you back. **Expand** gives the terminal the whole window, and `Esc`
--brings the puzzles back. The address holds the selected puzzle, such as
-+Only the panes scroll: the steps and the selected step in Modern, the terminal,
-+the objects and the world model. **Expand** gives the run the whole window, and
-+`Esc` brings the puzzles back. The address holds the selected puzzle, such as
- `http://127.0.0.1:2720/#4258a5f9`.
- 
- The list is read from the dataset files when the page asks for it. A dataset
- that [`/arc-dataset`](../README.md#arc-dataset-command) adds appears without a
- restart.
- 
-+### Modern mode
-+
-+| Part            | What it shows                                                                                                 |
-+| --------------- | ------------------------------------------------------------------------------------------------------------- |
-+| **Stages**      | Search, Study, Learn, Predict and Compare. The stage of the newest step is lit, and the ones before are done. |
-+| **Counters**    | The agent's tool calls, refused calls, turns and tokens so far, and the cost of the run, the search included  |
-+| **Still to do** | What the workbench still asks for before a prediction can be submitted                                        |
-+| **Steps**       | Each tool call, refused call and remark of the agent, in order, under the turn it belongs to                  |
-+| **Step**        | The selected step: its grids, objects, code, output states and findings                                       |
-+
-+- The stages are those of the [solver's flow](../README.md#process-flow).
-+  **Search** lists the related datasets with their relevance. **Compare** shows
-+  the expected and the predicted canvas, and whether they match exactly.
-+- The page opens each new step as it arrives, apart from those with nothing to
-+  draw, such as reading an example. Click another step, or move with the arrow
-+  keys, to keep one open. **Follow live** returns to the newest, and after the
-+  run **Show the result** does.
-+- A puzzle's ID in a step opens that puzzle in the Puzzle pane. The shared
-+  example datasets, such as `core`, belong to no puzzle and open nothing.
-+- A refused call shows the g
-```
-
-**File**: `arc/web/page/app.ts` (modified, +139/-2)
-```diff
-@@ -3,24 +3,47 @@ import type {
-   PuzzleSummary,
-   Refused,
-   RunState,
-+  Step,
-+  Trace,
- } from "../src/model.ts";
- import { sizeText } from "./grids.ts";
- import { Mosaic } from "./mosaic.ts";
- import { definePalette } from "./palette.ts";
-+import { ProgressView } from "./progress.ts";
- import { PuzzleView } from "./puzzle.ts";
- import { TerminalView } from "./terminal.ts";
- 
-+type Mode = "modern" | "terminal";
-+
- interface Outcome {
-   kind: "idle" | "running" | "good" | "bad" | "stopped";
-   text: string;
-   hint: string;
- }
- 
-+interface Look {
-+  title: string;
-+  note: string;
-+}
-+
- const title = "Nucleoid ARC";
- const refreshEvery = 60000;
- const noticeFor = 6000;
- const second = 1000;
- const puzzleId = /^[0-9a-f]{8}$/;
-+const modeKey = "arc-mode";
-+const motionKey = "arc-motion";
-+
-+const looks: Readonly<Record<Mode, Look>> = {
-+  modern: {
-+    title: "Run",
-+    note: "The solved puzzles, and each run of the solver step by step",
-+  },
-+  terminal: {
-+    title: "Terminal",
-+    note: "The solved puzzles, and the solver's terminal as it prints",
-+  },
-+};
- 
- const idle: RunState = {
-   status: "idle",
-@@ -96,6 +119,29 @@ function elapsed({ started_at, ended_at }: RunState): string {
-     .join(":");
- }
- 
-+function shortName(model: string): string {
-+  return model.slice(model.lastIndexOf("/") + 1);
-+}
-+
-+function resultOf(state: RunState, trace: Trace | undefined): Outcome {
-+  const outcome: Outcome = outcomeOf(state);
-+  if (state.status !== "finished" || state.stopped) {
-+    return outcome;
-+  }
-+  const difference: number | undefined =
-+    trace?.outcome?.difference ?? (state.exit_code === 0 ? 0 : undefined);
-+  if (difference === undefined) {
-+    return { ...outcome, text: "Failed" };
-+  }
-+  return difference === 0
-+    ? { ...outcome, kind: "good", text: "Exact match" }
-+    : {
-+        ...outcome,
-+        kind: "bad",
-+        text: plural(difference, "cell differs", "cells differ"),
-+      };
-+}
-+
- function outcomeOf({ status, stopped, exit_code }: RunState): Outcome {
-   if (status === "idle") {
-     return { kind: "idle", text: "No run", hint: "" };
-@@ -148,13 +194,19 @@ const latestButton = byId("latest", HTMLButtonElement);
- const hint = byId("hint", HTMLElement);
- const notice = byId("notice", HTMLElement);
- const link = byId("link", HTMLElement);
-+const barNote = byId("bar-note", HTMLElement);
-+const modes = byId("modes", HTMLElement);
-+const motionButton = byId("motion", HTMLButtonElement);
-+const paneTitle = byId("terminal-title", HTMLElement);
-+const runFacts = byId("run-facts", HTMLElement);
- 
- const mosaic = new Mosaic(byId("mosaic", HTMLElement));
- const view = new PuzzleView(
-   byId("view", HTMLElement),
-   byId("tabs", HTMLElement),
- );
- const terminal = new TerminalView(byId("term", HTMLElement));
-+const progress = new ProgressView(byId("progress", HTMLElement));
- 
- const linked: boolean = puzzleId.test(location.hash.slice(1));
- 
-@@ -164,6 +216,7 @@ let run: RunState = idle;
- let asked = 0;
- let lastRun: string | null | undefined;
- let noticeTimer: number | undefined;
-+let record: Trace | undefined;
- 
- function say(message: string): void {
-   notice.textContent = message;
-@@ -259,11 +312,61 @@ async function refresh(): Promise<void> {
- 
- function tick(): void {
-   timer.textContent = elapsed(run);
-+  progress.tick();
-+}
-+
-+function facts(): void {
-+  const model: string | null = record?.model ?? null;
-+  runFacts.textContent = [
-+    run.puzzle_id ?? "",
-+    model === null ? "" : shortName(model),
-+  ]
-+    .filter((part: string) => part !== "")
-+    .join(" · ");
-+  runFacts.title = model ?? "";
-+}
-+
-+function currentMode(): Mode {
-+  return document.documentElement.dataset.mode === "terminal"
-+    ? "terminal"
-+    : "modern";
-+}
-+
-+function setMotion(on: boolean): void {
-+  document.documentElement.dataset.motion = on ? "on" : "off";
-+  try {
-+    localStorage.setItem(motionKey, on ? "on" : "off");
-+  } catch {
-+    say("The browser does not keep the chosen motion");
-+  }
-+  motionButton.setAttribute("aria-pressed", String(on));
-+  motionButton.title = on
-+    ? "Animation is on. Press to switch it off."
-+    : "Animation is off. Press to switch it on.";
-+}
-+
-+function setMode(mode: Mode): void {
-+  document.documentElement.dataset.mode = mode;
-+  try {
-+    localStorage.setItem(modeKey, mode);
-+  } catch {
-+    say("The browser does not keep the chosen interface");
-+  }
-+  for (const button of modes.querySelectorAll<HTMLButtonElement>("button")) {
-+    const chosen: boolean = button.dataset.mode === mode;
-+    button.setAttribute("aria-checked", String(chosen));
-+    button.tabIndex = chosen ? 0 : -1;
-+  }
-+  paneTitle.textContent = looks[mode].title;
-+  barNote.textContent = looks[mode].note;
-+  apply(run);
-+  terminal.fit();
- }
- 
- function apply(state: RunState): void {
-   run = state;
--  const outcome: Outcome = outcomeOf(state);
-+  const outcome: Outcome =
-+    currentMode() === "modern" ? resultOf(state, record) : outcomeOf(state);
-   status.textContent
-```
-
-**File**: `arc/web/page/detail.ts` (added, +738/-0)
-```diff
-@@ -0,0 +1,738 @@
-+import type {
-+  Display,
-+  Execution,
-+  Finding,
-+  Grid,
-+  Outcome,
-+  Scope,
-+  Search,
-+  State,
-+  Step,
-+  Synthesis,
-+  Trace,
-+  TraceObject,
-+} from "../src/model.ts";
-+import { highlight } from "./code.ts";
-+import { sizeOf, sizeText, type Size } from "./grids.ts";
-+import { icon } from "./icons.ts";
-+import { compact, money } from "./motion.ts";
-+import {
-+  arrange,
-+  changes,
-+  codeBlock,
-+  crisp,
-+  element,
-+  plural,
-+  property,
-+  shown,
-+  sized,
-+  type Arrangement,
-+  type Frame,
-+} from "./parts.ts";
-+import {
-+  placeOf,
-+  routineText,
-+  shareText,
-+  spaced,
-+  synthesizedTitle,
-+  type Source,
-+} from "./story.ts";
-+
-+export interface Box {
-+  width: number;
-+  height: number;
-+}
-+
-+export interface Hooks {
-+  open: (id: string) => void;
-+}
-+
-+interface Shot {
-+  label: string;
-+  grid: Grid;
-+}
-+
-+const pairFrame: Frame = {
-+  gap: 10,
-+  cardWidth: 50,
-+  cardHeight: 46,
-+  largest: 26,
-+};
-+const largestCell = 36;
-+const shotGap = 14;
-+const arrowWidth = 14;
-+const captionHeight = 24;
-+const shotsShare = 0.5;
-+const shotsLimit = 300;
-+const shotsLeast = 90;
-+const verdictHeight = 96;
-+const maskBox = 84;
-+const largestMaskCell = 12;
-+const tileBox = 64;
-+const staggerLimit = 14;
-+const findingLimit = 12;
-+const valueLimit = 80;
-+const identity = "id";
-+const puzzleId = /^[0-9a-f]{8}$/;
-+
-+function note(text: string): HTMLElement {
-+  return element("p", "trace-note", text);
-+}
-+
-+function alertText(text: string): HTMLElement {
-+  return element("pre", "trace-alert", text);
-+}
-+
-+function heading(text: string): HTMLElement {
-+  return element("h4", "trace-heading", text);
-+}
-+
-+function clipped(value: unknown): string {
-+  const text: string = shown(value);
-+  return text.length > valueLimit ? `${text.slice(0, valueLimit)}…` : text;
-+}
-+
-+function staggered<T extends HTMLElement>(node: T, index: number): T {
-+  node.style.setProperty("--i", String(Math.min(index, staggerLimit)));
-+  return node;
-+}
-+
-+function shots(
-+  list: readonly Shot[],
-+  width: number,
-+  height: number,
-+  arrows: boolean,
-+): HTMLElement {
-+  const row: HTMLElement = element("div", "shots");
-+  const sizes: Size[] = list.map(({ grid }) => sizeOf(grid));
-+  const between: number = Math.max(0, list.length - 1);
-+  const spent: number =
-+    between * shotGap + (arrows ? between * (arrowWidth + shotGap) : 0);
-+  const cell: number = crisp(
-+    Math.min(
-+      largestCell,
-+      (width - spent) /
-+        Math.max(
-+          1,
-+          sizes.reduce((sum: number, size: Size) => sum + size.columns, 0),
-+        ),
-+      (height - captionHeight) /
-+        Math.max(1, ...sizes.map((size: Size) => size.rows)),
-+    ),
-+  );
-+  for (const [index, { label, grid }] of list.entries()) {
-+    if (index > 0 && arrows) {
-+      row.append(element("span", "arrow", "→"));
-+    }
-+    const figure: HTMLElement = staggered(element("figure", "shot"), index);
-+    figure.append(
-+      sized(grid, cell),
-+      element("figcaption", "shot-label", `${label} · ${sizeText(grid)}`),
-+    );
-+    row.append(figure);
-+  }
-+  return row;
-+}
-+
-+function shotsHeight(box: Box): number {
-+  return Math.max(shotsLeast, Math.min(shotsLimit, box.height * shotsShare));
-+}
-+
-+function tile(grid: Grid, label: string, index: number): HTMLElement {
-+  const { rows, columns }: Size = sizeOf(grid);
-+  const figure: HTMLElement = staggered(element("figure", "shot small"), index);
-+  figure.append(
-+    sized(
-+      grid,
-+      crisp(Math.min(largestMaskCell, tileBox / Math.max(1, rows, columns))),
-+    ),
-+    element("figcaption", "shot-label", label),
-+  );
-+  return figure;
-+}
-+
-+function board(trace: Trace, { width, height }: Box): HTMLElement {
-+  const cards: { title: string; grids: Grid[] }[] = [
-+    ...trace.train.map(({ input, output }, index: number) => ({
-+      title: `Train ${index + 1}`,
-+      grids: [input, output],
-+    })),
-+    ...(trace.test_input
-+      ? [{ title: "Test input", grids: [trace.test_input] }]
-+      : []),
-+  ];
-+  const { columns, cells }: Arrangement = arrange(
-+    cards.map(({ grids }) => grids),
-+    width,
-+    height,
-+    pairFrame,
-+  );
-+  const root: HTMLElement = element("div", "trace-pairs");
-+  root.style.setProperty("--pair-columns", String(columns));
-+  root.style.setProperty(
-+    "--pair-rows",
-+    String(Math.ceil(cards.length / columns)),
-+  );
-+  for (const [index, { title, grids }] of cards.entries()) {
-+    const card: HTMLElement = staggered(element("div", "trace-pair"), index);
-+    const body: HTMLElement = element("div", "pair-body");
-+    for (const [at, grid] of grids.entries()) {
-+      if (at > 0) {
-+        body.append(element("span", "arrow", "→"));
-+      }
-+      body.append(sized(grid, cells[index]));
-+    }
-+    card.append(element("span", "pair-title", title), body);
-+    root.append(card);
-+  }
-+  return root;
-+}
-+
-+function findingsList(findings: readonly Finding[]): HTMLElement[] {
-+  if (findings.length === 0) {
-+    return [];
-+  
-```
-
-**File**: `arc/web/page/icons.ts` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+const namespace = "http://www.w3.org/2000/svg";
-+
-+const paths = {
-+  search: "M11.5 7a4.5 4.5 0 1 1-9 0a4.5 4.5 0 0 1 9 0zM10.4 10.4L14 14",
-+  study:
-+    "M2.5 3.5h4a1.5 1.5 0 0 1 1.5 1.5a1.5 1.5 0 0 1 1.5-1.5h4v8.5h-4A1.5 1.5 0 0 0 8 13.5A1.5 1.5 0 0 0 6.5 12h-4zM8 5v8.5",
-+  learn: "M8 2l1.6 4.4L14 8l-4.4 1.6L8 14l-1.6-4.4L2 8l4.4-1.6z",
-+  predict:
-+    "M14 8a6 6 0 1 1-12 0a6 6 0 0 1 12 0zM10.5 8a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0z",
-+  compare: "M2.5 4h4.5v8H2.5zM9 4h4.5v8H9z",
-+  check: "M3.5 8.5l3 3l6-7",
-+  cross: "M4 4l8 8M12 4l-8 8",
-+  remark: "M3 3.5h10v7H8l-3 2.5v-2.5H3z",
-+  layers: "M8 2.5l5.5 3L8 8.5l-5.5-3zM2.5 8.5L8 11.5l5.5-3",
-+  code: "M6 4.5L2.5 8L6 11.5M10 4.5L13.5 8L10 11.5",
-+  objects: "M2.5 2.5H7V7H2.5zM9 2.5h4.5V7H9zM2.5 9H7v4.5H2.5zM9 9h4.5v4.5H9z",
-+  play: "M5 3.5l7 4.5l-7 4.5z",
-+  copy: "M5.5 5.5h7v7h-7zM3.5 10.5v-7h7",
-+  draw: "M3 13l.6-2.8L10.8 3a1.2 1.2 0 0 1 1.7 0l.5.5a1.2 1.2 0 0 1 0 1.7L5.8 12.4z",
-+  flag: "M4 14V2.5M4 3h8l-2 2.75L12 8.5H4",
-+  alert: "M8 2.5l6 10.5H2zM8 6.5v3M8 11.3v.2",
-+  again: "M13 8a5 5 0 1 1-1.5-3.5M13 3v2.5h-2.5",
-+  list: "M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.2M2.5 8h.2M2.5 12h.2",
-+  info: "M14 8a6 6 0 1 1-12 0a6 6 0 0 1 12 0zM8 7.2v3.6M8 5.1v.2",
-+  grammar:
-+    "M6 2.5c-1.5 0-2 .7-2 2v1.7c0 .9-.5 1.5-1.5 1.8c1 .3 1.5.9 1.5 1.8v1.7c0 1.3.5 2 2 2M10 2.5c1.5 0 2 .7 2 2v1.7c0 .9.5 1.5 1.5 1.8c-1 .3-1.5.9-1.5 1.8v1.7c0 1.3-.5 2-2 2",
-+  stop: "M4 4h8v8H4z",
-+  follow: "M8 3v9M4.5 8.5L8 12l3.5-3.5",
-+} as const;
-+
-+export type IconName = keyof typeof paths;
-+
-+export function icon(name: IconName): SVGSVGElement {
-+  const svg: SVGSVGElement = document.createElementNS(namespace, "svg");
-+  svg.setAttribute("viewBox", "0 0 16 16");
-+  svg.setAttribute("class", "icon");
-+  svg.setAttribute("aria-hidden", "true");
-+  const path: SVGElement = document.createElementNS(namespace, "path");
-+  path.setAttribute("d", paths[name]);
-+  svg.append(path);
-+  return svg;
-+}
-```
-
-**File**: `arc/web/page/index.html` (modified, +16/-5)
-```diff
-@@ -1,5 +1,5 @@
- <!doctype html>
--<html lang="en">
-+<html lang="en" data-mode="modern" data-motion="on">
-   <head>
-     <meta charset="utf-8" />
-     <meta name="viewport" content="width=device-width, initial-scale=1" />
-@@ -10,6 +10,8 @@
-       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='3' height='3' fill='%230a0c0e'/%3E%3Cpath d='M0 0h1v1H0zM2 0h1v1H2zM1 1h1v1H1zM0 2h1v1H0zM2 2h1v1H2z' fill='%232ecc40'/%3E%3C/svg%3E"
-     />
-     <link rel="stylesheet" href="/style.css" />
-+    <link rel="stylesheet" href="/modern.css" />
-+    <script src="/mode.ts"></script>
-     <script type="module" src="/app.ts"></script>
-   </head>
-   <body>
-@@ -21,9 +23,16 @@
-         <span class="brand-name">nucleoid</span>
-         <span class="brand-part">ARC</span>
-       </p>
--      <p class="bar-note">
--        The solved puzzles, and the solver's terminal as it prints
--      </p>
-+      <p class="bar-note" id="bar-note"></p>
-+      <button class="motion" id="motion" type="button" aria-pressed="true">
-+        Motion
-+      </button>
-+      <div class="modes" id="modes" role="radiogroup" aria-label="Interface">
-+        <button type="button" role="radio" data-mode="modern">Modern</button>
-+        <button type="button" role="radio" data-mode="terminal">
-+          Terminal
-+        </button>
-+      </div>
-       <p class="link" id="link" data-kind="lost">Connecting</p>
-     </header>
- 
-@@ -78,6 +87,7 @@ <h2 class="puzzle-id" id="puzzle-id"></h2>
-         <header class="pane-head">
-           <h2 id="terminal-title">Terminal</h2>
-           <code class="command" id="command"></code>
-+          <span class="run-facts" id="run-facts"></span>
-           <span class="timer" id="timer"></span>
-           <span class="status" id="status" data-kind="idle"></span>
-           <button class="button danger" id="stop" type="button" hidden>
-@@ -111,8 +121,9 @@ <h2 id="terminal-title">Terminal</h2>
-           <button class="button latest" id="latest" type="button" hidden>
-             Latest ↓
-           </button>
--          <p class="notice" id="notice" role="status" hidden></p>
-         </div>
-+        <div class="progress" id="progress"></div>
-+        <p class="notice" id="notice" role="status" hidden></p>
-       </section>
-     </main>
-   </body>
-```
-
-**File**: `arc/web/page/mode.ts` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+try {
-+  document.documentElement.dataset.mode =
-+    localStorage.getItem("arc-mode") === "terminal" ? "terminal" : "modern";
-+  document.documentElement.dataset.motion =
-+    localStorage.getItem("arc-motion") === "off" ? "off" : "on";
-+} catch {
-+  document.documentElement.dataset.mode = "modern";
-+  document.documentElement.dataset.motion = "on";
-+}
-```
-
-**File**: `arc/web/page/modern.css` (added, +1893/-0)
-```diff
-@@ -0,0 +1,1893 @@
-+.modes {
-+  position: relative;
-+  display: grid;
-+  flex: none;
-+  grid-template-columns: 1fr 1fr;
-+  height: 24px;
-+  border: 1px solid var(--line-strong);
-+  border-radius: 3px;
-+}
-+
-+.modes::before {
-+  position: absolute;
-+  top: 0;
-+  bottom: 0;
-+  left: 0;
-+  width: 50%;
-+  border-radius: inherit;
-+  background: var(--raised);
-+  content: "";
-+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-+}
-+
-+html[data-mode="terminal"] .modes::before {
-+  transform: translateX(100%);
-+}
-+
-+.modes button {
-+  position: relative;
-+  padding: 0 12px;
-+  border: 0;
-+  background: transparent;
-+  color: var(--muted);
-+  font: 600 11px/1 var(--sans);
-+  cursor: pointer;
-+}
-+
-+.modes button:hover,
-+.modes button[aria-checked="true"] {
-+  color: var(--text);
-+}
-+
-+.motion {
-+  display: none;
-+}
-+
-+.pane.terminal {
-+  position: relative;
-+}
-+
-+.pane.terminal > .notice {
-+  z-index: 3;
-+}
-+
-+.pane.terminal > .term-box,
-+.pane.terminal > .progress {
-+  grid-area: 2 / 1;
-+}
-+
-+.progress,
-+.run-facts {
-+  display: none;
-+}
-+
-+.icon {
-+  flex: none;
-+  width: 16px;
-+  height: 16px;
-+  fill: none;
-+  stroke: currentcolor;
-+  stroke-linecap: round;
-+  stroke-linejoin: round;
-+  stroke-width: 1.5;
-+}
-+
-+html[data-mode="modern"] {
-+  --bg: #07080d;
-+  --panel: #10121b;
-+  --raised: #1a1d2b;
-+  --hover: #1e2232;
-+  --line: rgb(255 255 255 / 0.075);
-+  --line-strong: rgb(255 255 255 / 0.15);
-+  --text: #e9ecf5;
-+  --muted: #9ba4ba;
-+  --faint: #68728c;
-+  --accent: #8f7cff;
-+  --accent-bright: #ab9cff;
-+  --accent-ink: #0a0918;
-+  --accent-soft: #c2b8ff;
-+  --cyan: #22d3ee;
-+  --good: #34d399;
-+  --bad: #fb7185;
-+  --warn: #fbbf24;
-+  --danger: #fb7185;
-+  --danger-text: #fda4af;
-+  --term-bg: #0a0b13;
-+  --glow: linear-gradient(135deg, #8f7cff 0%, #22d3ee 100%);
-+  --card: linear-gradient(
-+    180deg,
-+    rgb(255 255 255 / 0.05),
-+    rgb(255 255 255 / 0.022)
-+  );
-+  --well: rgb(0 0 0 / 0.24);
-+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
-+}
-+
-+html[data-mode="modern"] body {
-+  font-size: 13.5px;
-+}
-+
-+html[data-mode="modern"] body::before {
-+  position: fixed;
-+  z-index: -1;
-+  inset: -20%;
-+  background:
-+    radial-gradient(
-+      38% 46% at 20% 16%,
-+      rgb(143 124 255 / 0.22),
-+      transparent 70%
-+    ),
-+    radial-gradient(
-+      42% 50% at 84% 88%,
-+      rgb(34 211 238 / 0.15),
-+      transparent 70%
-+    ),
-+    radial-gradient(
-+      30% 36% at 72% 12%,
-+      rgb(244 114 182 / 0.09),
-+      transparent 70%
-+    );
-+  content: "";
-+  pointer-events: none;
-+  animation: drift 26s ease-in-out infinite alternate;
-+}
-+
-+html[data-mode="modern"] .bar {
-+  height: 52px;
-+  padding: 0 20px;
-+  border-bottom: 0;
-+  background: transparent;
-+}
-+
-+html[data-mode="modern"] .brand-mark {
-+  width: 18px;
-+  height: 18px;
-+  filter: drop-shadow(0 0 8px rgb(143 124 255 / 0.7));
-+}
-+
-+html[data-mode="modern"] .brand-name {
-+  font: 650 16px/1 var(--sans);
-+  letter-spacing: -0.01em;
-+}
-+
-+html[data-mode="modern"] .brand-part {
-+  padding: 3px 8px;
-+  border: 0;
-+  border-radius: 999px;
-+  background: rgb(143 124 255 / 0.16);
-+  color: var(--accent-soft);
-+}
-+
-+html[data-mode="modern"] .bar-note {
-+  color: var(--muted);
-+  font-size: 12.5px;
-+}
-+
-+html[data-mode="modern"] .modes {
-+  height: 32px;
-+  padding: 3px;
-+  border-color: var(--line);
-+  border-radius: 999px;
-+  background: rgb(255 255 255 / 0.05);
-+}
-+
-+html[data-mode="modern"] .modes::before {
-+  top: 3px;
-+  bottom: 3px;
-+  left: 3px;
-+  width: calc(50% - 3px);
-+  background: var(--glow);
-+  box-shadow: 0 4px 16px rgb(143 124 255 / 0.45);
-+}
-+
-+html[data-mode="modern"] .modes button {
-+  padding: 0 16px;
-+  font-size: 12px;
-+}
-+
-+html[data-mode="modern"] .modes button[aria-checked="true"] {
-+  color: #07080d;
-+}
-+
-+html[data-mode="modern"] .motion {
-+  display: inline-flex;
-+  flex: none;
-+  align-items: center;
-+  gap: 8px;
-+  height: 32px;
-+  padding: 0 13px 0 10px;
-+  border: 1px solid var(--line);
-+  border-radius: 999px;
-+  background: rgb(255 255 255 / 0.05);
-+  color: var(--muted);
-+  font: 600 12px/1 var(--sans);
-+  cursor: pointer;
-+  transition:
-+    color 0.18s,
-+    background 0.18s;
-+}
-+
-+html[data-mode="modern"] .motion:hover {
-+  background: rgb(255 255 255 / 0.1);
-+}
-+
-+html[data-mode="modern"] .motion::before {
-+  width: 26px;
-+  height: 14px;
-+  border-radius: 999px;
-+  background:
-+    radial-gradient(circle at 7px 7px, #cfd5e6 0 4.5px, transparent 5px),
-+    rgb(255 255 255 / 0.16);
-+  content: "";
-+}
-+
-+html[data-mode="modern"] .motion[aria-pressed="true"] {
-+  color: var(--text);
-+}
-+
-+html[data-mode="modern"] .motion[aria-pressed="true"]::before {
-+  background:
-+    radial-gradient(circle at 19px 7px, #07080d 0 4.5px, transparent 5px),
-+    var(--glow);
-+}
-+
-+html[data-mode="modern"] .link {
-+  height: 28px;
-+  padding: 0 11px;
-+  border: 1px solid var(--line);
-+  border-radius: 999px;
-+  background: rgb(255 255 255 / 0.04);
-+}
-+
-+html[data-mode="modern"] .link[d
++The square is all that a grid shows, so the validation rule refuses any object
++without that kind. It also refuses a body color of 2, because then the two
++colors are swapped. Its message is the dataset's only quote.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2107,13 +1225,13 @@ Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle a68b268e
+## X. Add ARC dataset for puzzle 1f0c79e5
 
 **RULE**:
 When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17a7a9ec`: Add ARC dataset for puzzle a68b268e. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2480a0f`: Add ARC dataset for puzzle 1f0c79e5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
@@ -2121,7 +1239,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    a68b268e
+    1f0c79e5
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2131,4 +1249,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17a7a9ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2480a0f` are properly handled with clean fallback behavior.

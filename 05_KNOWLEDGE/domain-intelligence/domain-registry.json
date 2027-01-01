@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T21:27:55.421Z",
+  "last_updated": "2027-01-01T21:44:00.120Z",
   "total_records": 5197,
   "domains": {
     "A": {
@@ -14711,8 +14711,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "678522a4e2d2932e1d802cfc0135639686089884ec51b3e4ab9ea93aa9cfaa6e",
-      "created_at": "2026-12-29T22:05:34.922Z"
+      "content_hash": "8049b431ee7163314b5f276516f7eeb067bbe3c1e5ddeecac8e5eeb32e24a457",
+      "created_at": "2027-01-01T21:43:48.056Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -14777,8 +14777,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "ccc1984c691371cd47e6c6cba8ac1dafbd43f29a474b31da439bdda87e70805b",
-      "created_at": "2026-12-29T22:05:48.438Z"
+      "content_hash": "2b3132dc0390d945b2690489759dd7368a912a150eec92af502f21e5b8e2a6ca",
+      "created_at": "2027-01-01T21:44:00.120Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",
@@ -18960,8 +18960,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "1406c6f65af7e217e68a34d7adb85de5f9450434a84368a2686acd6351532ac7",
-      "created_at": "2027-01-01T20:36:50.948Z"
+      "content_hash": "1dad813e971834a188e510c214ebcfd69a3a1c234bead746053d4b26b2f95bd7",
+      "created_at": "2027-01-01T21:43:51.057Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -28208,8 +28208,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "76b234bc620eeae37676d462d16a5e19d6f04e2f8c58d40e022c16b011403b80",
-      "created_at": "2026-12-30T22:15:13.703Z"
+      "content_hash": "c76172b23002eb4ecf5e2ed4597ea8868aaf7a08a0f3b5bacb62cb58c02e234e",
+      "created_at": "2027-01-01T21:43:35.982Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -28277,8 +28277,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "f12cac2cf01a7e54bd1033a959d13ff50cdc5155dd526a8a7d83450a96c10af3",
-      "created_at": "2026-12-30T22:15:31.876Z"
+      "content_hash": "9680f313576e11b8facf9bd594d1f565d66abb49c7444fa7a2840b8935a87014",
+      "created_at": "2027-01-01T21:43:56.454Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",
@@ -63671,8 +63671,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-research-knowledge-intelligence-deali.md",
       "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
-      "content_hash": "98c7b53c531c2db9b7ced1a66bc85848dc1bd6a22ac57962a12dceae350e0c04",
-      "created_at": "2026-12-18T12:26:21.308Z"
+      "content_hash": "60e0dbd0b58fc4d1a5d187c9a50477c87d19d33c77d472ad155e28f711dc5f81",
+      "created_at": "2027-01-01T21:43:32.371Z"
     },
     "DOM-D-762A77CD": {
       "record_id": "DOM-D-762A77CD",
@@ -63722,8 +63722,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings",
-      "content_hash": "8bf66343cf13ec2fdbd7a13f6173b15e8f7c8e807f768174b7c10952ac95efe7",
-      "created_at": "2026-12-18T12:26:38.925Z"
+      "content_hash": "d77e8228b7470f2c6bc8854313e2293f57a523e7e0ff9a5d7879d08a8184ed78",
+      "created_at": "2027-01-01T21:43:58.468Z"
     },
     "DOM-K-ABBCA2E5": {
       "record_id": "DOM-K-ABBCA2E5",

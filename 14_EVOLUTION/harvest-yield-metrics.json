@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T21:27:41.459Z",
-  "total_cycles_completed": 21984,
-  "total_learnings_persisted": 21984,
-  "total_rules_promoted": 18398,
+  "last_updated": "2027-01-01T21:43:50.097Z",
+  "total_cycles_completed": 21988,
+  "total_learnings_persisted": 21988,
+  "total_rules_promoted": 18401,
   "history": [
-    {
-      "timestamp": "2027-01-01T01:53:05.581Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T01:53:12.565Z",
-      "repository": "zeromicro/go-zero",
-      "learningId": "learn-github-zeromicro-go-zero",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T02:09:10.187Z",
-      "repository": "inclusionAI/LingSante-3.1-flash",
-      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T02:09:28.179Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T02:09:28.357Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1374,34 @@
       "timestamp": "2027-01-01T21:27:41.459Z",
       "repository": "thebaselab/codeapp",
       "learningId": "learn-github-thebaselab-codeapp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T21:43:31.862Z",
+      "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+      "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T21:43:34.923Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T21:43:47.071Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T21:43:50.097Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

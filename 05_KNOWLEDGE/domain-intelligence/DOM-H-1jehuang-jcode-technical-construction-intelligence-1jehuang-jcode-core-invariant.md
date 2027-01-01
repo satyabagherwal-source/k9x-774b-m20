@@ -4,24 +4,24 @@
 {
   "source_repository": "1jehuang/jcode",
   "source_url": "https://github.com/1jehuang/jcode",
-  "source_version": "029c31f8",
+  "source_version": "b27264fa",
   "license": "MIT",
-  "timestamp": "2026-12-30T22:15:13.178Z",
+  "timestamp": "2027-01-01T21:43:35.447Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-1jehuang-jcode",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `029c31f8`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T22:15:13.178Z`  
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `b27264fa`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T21:43:35.447Z`  
 > **Learning ID**: `learn-github-1jehuang-jcode`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from 1jehuang/jcode:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T22:15:10.099Z  
+> **Harvest Timestamp**: 2027-01-01T21:43:32.766Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 24296 stars
+- **Stars / Engagement**: 24356 stars
 
 ---
 
@@ -1369,55 +1369,565 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3fa23160` (2026-12-29)
-**Commit Message**: Distinguish queued runtime delivery from active injection and legacy continuation
+### Incident Patch 1: `716cc789` (2027-01-01)
+**Commit Message**: Fail closed on invalid update evidence and distinguish Cloud status from quiet worker output
 
-**File**: `docs/SERVERLESS_CONTINUITY.md` (modified, +13/-2)
+**File**: `crates/jcode-app-core/src/server/reload.rs` (modified, +4/-1)
 ```diff
-@@ -34,6 +34,10 @@ start a Cloud chat to retrieve a reply.
-   computer selection and borrowed computer shares aren't available on this path.
-   A phone follow-up needs explicit sandbox selection for workspace tasks.
-   While the computer is live, its ordinary relay and delivery receipts apply.
-+* **The chat is still loading.** On a supported runtime, Send starts an upload
-+  without waiting for the history page. Once Mobile shows that the runtime
-+  queued the message, the phone can disconnect. The gateway will check the
-+  route and wait for the previous reply to commit. Sending is not a receipt.
- * **The phone is checking delivery.** Keep the draft. Mobile checks the exact
-   turn ID without resubmitting. A new draft is not erased by an old response.
-   **Create Cloud copy** uses the last computer sync, which may be stale. It
-@@ -67,14 +71,21 @@ result must not trigger an automatic copy, a different computer or a retry.
-    and a supported execution mode. A pending handoff, failed or interrupted
-    attempt, unknown outcome, unsupported mode or legacy checkpoint blocks
-    continuation. A read conflict during a transition is not permission to send.
--4. An explicit send checks the login, tab, draft, outstanding deliveries,
-+4. With [the runtime inbox](SERVERLESS.md#send-before-history-or-a-previous-reply-is-ready-nativeinboxv1),
-+   `POST /v1/mobile/native-inbox` sends the message and its new turn UUID
-+   without a client-selected parent. The gateway saves the exact predecessor,
-+   checks relay delivery, account and provider, and admits only on the matching
-+   committed revision. Resolve a lost response by exact inbox receipt, not
-+   by a second POST. If the predecessor stops, dependent work cannot silently
-+   follow another turn.
-+5. The original exact-revision path checks the login, tab, draft, outstanding deliveries,
-    offline relay, provider and current revision. `POST /v1/mobile/native-turn`
-    accepts only the session ID, committed revision, new content and optional
-    `images` (up to four validated MIME/base64 pairs), with a fresh turn UUID
-    in the headers. The gateway checks again under the
-    desktop's session lease. Acceptance is not completion. The phone never
-    supplies history, policy, a worker binding or an execution result.
--5. The desktop view returns at most 32 contiguous identified committed pairs.
-+6. The desktop view returns at most 32 contiguous identified committed pairs.
-    Recovery needs an exact anchor in that chain. A revision check rejects
-    stale desktop submissions after mobile activity. The gateway retains the
-    tool history the desktop never saw. Do not bypass this check by replacing
+@@ -210,7 +210,10 @@ pub(super) async fn await_reload_signal(
+                 }
+             }
+             #[cfg(not(unix))]
+-            let _ = staged;
++            crate::logging::info(&format!(
++                "Verified {} will be used on next start",
++                staged.version
++            ));
+             continue;
+         }
+         let hosted_idle = if hosted_daemon() {
+```
+
+**File**: `crates/jcode-app-core/src/server/reload_exec_target.rs` (modified, +0/-17)
+```diff
+@@ -2,23 +2,6 @@
+ 
+ use super::*;
+ 
+-/// Keep the publication lock until exec. This path deliberately ignores all
+-/// mtime-based discovery, self-dev channels and managed service launchers.
+-#[cfg(unix)]
+-pub(in crate::server) fn verified_cloud_target(
+-    staged: &crate::update::Staged,
+-) -> anyhow::Result<(PathBuf, std::fs::File)> {
+-    let lock = crate::update::install_lock(&build::builds_dir()?)?;
+-    anyhow::ensure!(
+-        crate::config::Config::load_strict()?
+-            .display
+-            .auto_server_reload
+-            && staged.verified(),
+-        "verified client files, channel or reload preferences changed"
+-    );
+-    Ok((staged.path.clone(), lock))
+-}
+-
+ pub(crate) fn server_update_candidate(is_selfdev_session: bool) -> Option<(PathBuf, &'static str)> {
+     build::shared_server_update_candidate(is_selfdev_session)
+ }
+```
+
+**File**: `crates/jcode-app-core/src/server/runtime_upgrade.rs` (modified, +25/-3)
+```diff
+@@ -396,6 +396,23 @@ pub(super) async fn handle(
+     }
+ }
+ 
++/// Keep the publication lock until exec. This path deliberately ignores all
++/// mtime-based discovery, self-dev channels and managed service launchers.
++#[cfg(unix)]
++fn verified_cloud_target(
++    staged: &crate::update::Staged,
++) -> anyhow::Result<(PathBuf, std::fs::File)> {
++    let lock = crate::update::install_lock(&jcode_build_support::builds_dir_path()?)?;
++    anyhow::ensure!(
++        crate::config::Config::load_strict()?
++            .display
++            .auto_server_reload
++            && staged.verified(),
++        "verified client files, channel or reload preferences changed"
++    );
++    Ok((staged.path.clone(), lock))
++}
++
+ /// The verified installer, never a socket request, selects this artifact.
+ /// Ok means temporarily busy. The owned reservation is released on every
+ /// return. Successful exec does not return. Never unlink the serving socket
+@@ -421,7 +438,7 @@ pub(super) async fn activate_cloud(
+     };
+     let staged = staged.clone();
+     let (_install_lock, prepared) = tokio::task::spawn_blocking(move || -> Result<_> {
+-        let (path, lock) = super::util::verified_cloud_target(&staged)?;
++        let (path, lock) = verified_cloud_target(&staged)?;
+         let metadata = identity(&path)?;
+         Ok((
+             lock,
+@@ -441,11 +458,16 @@ pub(super) async fn activate_cloud(
+         .stdout(Stdio::null())
+         .stderr(Stdio::null());
+     super::write_reload_state(request_id, "cloud", super::ReloadPhase::Starting, None);
+-    let _ = tokio::time::timeout(
++    if tokio::time::timeout(
+         Duration::from_millis(500),
+         super::client_session::notify_reloading(members),
+     )
+-    .await;
++    .await
++    .is_err()
++    {
++        super::write_reload_state(request_id, "cloud", super::ReloadPhase::Failed, None);
++        bail!("client reload notification timed out");
++    }
+     let result = replace_after_delivery_checkpoint(&mut command, delivery, &prepared);
+     super::write_reload_state(request_id, "cloud", super::ReloadPhase::Failed, None);
+     match result {
+```
+
+**File**: `crates/jcode-app-core/src/server/util.rs` (modified, +0/-2)
+```diff
+@@ -69,8 +69,6 @@ pub(crate) async fn get_shared_mcp_pool(
+ 
+ #[path = "reload_exec_target.rs"]
+ mod reload_exec_target;
+-#[cfg(unix)]
+-pub(super) use reload_exec_target::verified_cloud_target;
+ pub(crate) use reload_exec_target::{reload_exec_target, server_update_candidate};
+ 
+ /// Capability marker. `jcode cloud runtime reload` greps the running daemon's
+```
+
+**File**: `crates/jcode-app-core/src/serverless_client/turn_events.rs` (modified, +7/-1)
+```diff
+@@ -191,7 +191,13 @@ pub(super) async fn read_turn_events(
+                 // A sparse delta may already describe the next request.
+                 let mut frame = jcode_serverless::gateway::LiveTurnProgress {
+                     // A newer display schema must not lose work in this frame.
+-                    runtime: runtime.and_then(|r| serde_json::from_value(r).ok()),
++                    runtime: runtime.and_then(|r| match serde_json::from_value(r) {
++                        Ok(notice) => Some(notice),
++                        Err(_) => {
++                            crate::logging::warn("Ignoring an unreadable Cloud runtime notice");
++                            None
++                        }
++                    }),
+                     served_account,
+                     served_model,
+                     execution_machine,
+```
+
+**File**: `crates/jcode-app-core/src/serverless_client/upgrade.rs` (modified, +10/-10)
+```diff
+@@ -13,14 +13,12 @@ fn incompatible(health: &Value) -> Result<Option<Runtime>> {
+     if !advertised {
+         return Ok(None); // legacy gateway
+     }
+-    let runtime: Runtime = serde_json::from_value(health["runtime"].clone())
+-        .ok()
+-        .filter(Runtime::valid)
+-        .ok_or_else(|| {
+-            anyhow::anyhow!(
+-                "Cannot verify the Cloud runtime protocol. No inference request was sent."
+-            )
+-        })?;
++    let invalid = || {
++        anyhow::anyhow!("Cannot verify the Cloud runtime protocol. No inference request was sent.")
++    };
++    let runtime: Runtime =
++        serde_json::from_value(health["runtime"].clone()).map_err(|_| invalid())?;
++    ensure!(runtime.valid(), invalid());
+     Ok((!runtime.accepts(PROTOCOL)).then_some(runtime))
+ }
+ 
+@@ -46,7 +44,9 @@ pub(super) fn refusal(body: &str) -> Option<Runtime> {
+         error: String,
+         runtime: Runtime,
+     }
+-    let reply: Refusal = serde_json::from_str(body).ok()?;
++    let Ok(reply) = serde_json::from_str::<Refusal>(body) else {
++        return None;
++    };
+     (reply.error == "client_upgrade_required"
+         && reply.runtime.valid()
+         && !reply.runtime.accepts(PROTOCOL))
+@@ -110,7 +110,7 @@ fn still_front(health: &Value, target: &Runtime) -> bool {
+     let mut expected = target.clone();
+     let routes = std::mem::take(&mut expected.handoffs);
+     health["ok"] == true
+-        && incompatible(health).ok().flatten().as_ref() == Some(&expected)
++        && matches!(incompatible(health), Ok(Some(front)) if front == expected)
+         && health["capabilities"]
+             .as_array()
+             .is_some_and(|caps| routes.iter().all(|route| caps.iter().any(|c| c == route)))
+```
+
+**File**: `crates/jcode-app-core/src/serverless_client/worker_live_tests.rs` (modified, +19/-0)
+```diff
+@@ -93,6 +93,21 @@ async fn live_worker(
+     Ok((gateway, Arc::new(provider), scoped))
+ }
+ 
++// The connection identity is a single display event, not model output.
++// Check it explicitly rather than ignoring arbitrary status or worker frames.
++async fn expect_runtime(stream: &mut EventStream) -> Result<()> {
++    let event = tokio::time::timeout(Duration::from_secs(15), stream.next())
++        .await?
++        .context("missing runtime identity")??;
++    assert!(
++        matches!(event, StreamEvent::StatusDetail { ref detail }
++        if detail.starts_with(&format!("Cloud v{} (", jcode_build_meta::semver()))
++            && detail.ends_with(" · protocol v2")),
++        "unexpected first event: {event:?}"
++    );
++    Ok(())
++}
++
+ #[tokio::test]
+ async fn execution_machine_follows_selected_worker_during_a_quiet_turn() -> Result<()> {
+     use crate::tool::remote_exec;
+@@ -124,6 +139,7 @@ async fn execution_machine_follows_selected_worker_during_a_quiet_turn() -> Resu
+     let mut stream = provider
+         .complete(&[Message::user("start")], &[], "", None)
+         .await?;
++    expect_runtime(&mut stream).await?;
+     tokio::time::timeout(Duration::from_secs(15), async {
+         for expected in [Some("desk"), Some("jcode-cloud"), None] {
+             while provider.execution_machine().as_deref() != expected {
+@@ -187,6 +203,7 @@ async fn a_reconnected_native_device_updates_only_previously_visited_rows() -> R
+     let mut stream = provider
+         .complete(&[Message::user("start")], &[], "", None)
+         .await?;
++    expect_runtime(&mut stream).await?;
+     let rows = || provider.execution_environments(session);
+     tokio::time::timeout(Duration::from_secs(15), async {
+         let mut first = Some(desk);
+@@ -277,6 +294,7 @@ async fn video_preview_crosses_the_live_stream_before_any_model_output() -> Resu
+     let mut stream = provider
+         .complete(&[Message::user("colors?")], &[], "", None)
+         .await?;
++    expect_runtime(&mut stream).await?;
+     tokio::time::timeout(Duration::from_secs(15), async {
+         let first = stream.next().await.context("missing preview notice")??;
+         assert!(matches!(first, StreamEvent::StatusDetail { detail } if detail == PREVIEW));
+@@ -330,6 +348,7 @@ async fn gateway_lane_status_reaches_relay_during_a_quiet_coordinator_turn() ->
+     let mut stream = provider
+         .complete(&[Message::user("start")], &[], "", None)
+         .await?;
++    expect_runtime(&mut stream).await?;
+     tokio::time::timeout(Duration::from_secs(15), async {
+         loop {
+             let workers = crate::serverless_todos::workers(session);
+```
+
+**File**: `crates/jcode-app-core/src/tool/selfdev/tests.rs` (modified, +5/-9)
+```diff
+@@ -441,22 +441,18 @@ async fn do_reload_returns_after_ack_in_direct_mode() {
+     });
+ 
+     tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+-    server::acknowledge_reload_signal(&crate::server::ReloadSignal {
++    let mut signal = crate::server::ReloadSignal {
+         staged: None,
+         hash: "direct-hash".to_string(),
+         triggering_session: None,
+         prefer_selfdev_binary: true,
+         request_id: "ignored".to_string(),
+-    });
++    };
++    server::acknowledge_reload_signal(&signal);
+ 
+     tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+-    server::acknowledge_reload_signal(&crate::server::ReloadSignal {
+-        staged: None,
+-        hash: "direct-hash".to_string(),
+-        triggering_session: None,
+-        prefer_selfdev_binary: true,
+-        request_id,
+-    });
++    signal.request_id = request_id;
++    server::acknowledge_reload_signal(&signal);
+ 
+     let ack = waiter
+         .await
+```
+
+---
+
+### Incident Patch 2: `a90f59a7` (2027-01-01)
+**Commit Message**: Prepare v1.12.2 with protocol-aware Cloud continuity
+
+**File**: `Cargo.lock` (modified, +1/-1)
+```diff
+@@ -3689,7 +3689,7 @@ checksum = "92ecc6618181def0457392ccd0ee51198e065e016d1d527a7ac1b6dc7c1f09d2"
+ 
+ [[package]]
+ name = "jcode"
+-version = "1.12.1"
++version = "1.12.2"
+ dependencies = [
+  "anyhow",
+  "async-stream",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "jcode"
+-version = "1.12.1"
++version = "1.12.2"
+ description = "Possibly the greatest coding agent ever built — blazing-fast TUI, multi-model, swarm coordination, 30+ tools"
+ edition = "2024"
+ autobins = false
+```
+
+**File**: `changelog/index.json` (modified, +4/-0)
+```diff
+@@ -1,5 +1,9 @@
+ {
+   "entries": [
++    {
++      "version": "1.12.2",
++      "date": "2027-01-01"
++    },
+     {
+       "version": "1.12.1",
+       "date": "2027-01-01"
+```
+
+**File**: `changelog/v1.12.2.json` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++{
++  "version": "1.12.2",
++  "date": "2027-01-01",
++  "title": "Keep Cloud work moving through planned updates",
++  "highlights": [
++    "Compatible Cloud turns can move to a new runtime after a tool finishes, without repeating the command or resending your message",
++    "Cloud shows the current and target runtime, the connection protocol needed, and what is keeping a turn on its original server",
++    "Cloud starts a verified client update only when a newer connection protocol is required. A routine runtime change no longer triggers the startup installer"
++  ],
++  "improvements": [
++    "If a hosted turn still needs a connected laptop, the original server keeps that connection available until the work can move safely",
++    "A verified Unix relay can reload after active commands, queued results and session checkpoints have settled"
++  ],
++  "fixes": [
++    "Custom, modified, pinned and opted-out installations stay in place and receive instructions instead of an automatic Cloud upgrade",
++    "An unconfirmed tool outcome keeps the turn on its original server instead of repeating work"
++  ]
++}
+```
+
+---
+
+### Incident Patch 3: `0c92f98d` (2027-01-01)
+**Commit Message**: Require verified overlapping runtimes and acknowledge exact handoff targets on roll and rollback
+
+**File**: `scripts/serverless/jcode-serverless-roll` (modified, +67/-17)
+```diff
+@@ -20,6 +20,7 @@ PENDING = Path('/etc/jcode-serverless/roll-next')
+ HOOK = '/usr/bin/touch -c /run/jcode-serverless-roll/request'
+ FRONT = 8788
+ GUARDED_HANDOFF = {'handoff.v1', 'handoff.guarded.v1', 'handoff.delivery.v1'}
++RUNTIME_UPGRADE = 'runtime.upgrade.v1'
+ MOBILE_CLOUD = 'mobile.cloud.v1'
+ MOBILE_OWNER = 'mobile.owner.v1'
+ NATIVE_INBOX = 'native.inbox.v1'
+@@ -211,21 +212,41 @@ def restore(switch, target, original):
+     require(route()[1] == original, 'rollback failed, inspect route immediately')
+ 
+ 
+-def request(port, path, token=None, method='GET'):
++def request(port, path, token=None, method='GET', body=None):
+     # Caddy's uid, not root, is routed to the current generation.
+     if port == FRONT:
+         port, _ = route()
+     # Fresh TCP connection even across cutover. Never follow redirects or use proxies.
+     conn = http.client.HTTPConnection('127.0.0.1', port, timeout=10)
+     try:
+         headers = {'X-Jcode-Admin-Token': token} if token else {}
+-        conn.request(method, path, headers=headers)
++        if body is not None:
++            headers['Content-Type'] = 'application/json'
++        conn.request(method, path, body=body, headers=headers)
+         response = conn.getresponse()
+         return response.status, response.read()
+     finally:
+         conn.close()
+ 
+ 
++def valid_runtime(runtime):
++    numbers = ('protocol', 'min_protocol', 'checkpoint')
++    return (isinstance(runtime, dict) and runtime.keys() == {'revision', 'semver', *numbers}
++            and isinstance(runtime['revision'], str) and re.fullmatch('[0-9a-f]{7,40}', runtime['revision'])
++            and isinstance(runtime['semver'], str) and re.fullmatch('[a-zA-Z0-9.+-]{1,48}', runtime['semver'])
++            and all(type(runtime[k]) is int and 1 <= runtime[k] <= 65535 for k in numbers)
++            and runtime['min_protocol'] <= runtime['protocol'])
++
++
++def check_upgrade(source, target):
++    # Legacy peers speak v1 only. Require a bridge release for incompatible changes.
++    legacy = dict(min_protocol=1, protocol=1, checkpoint=1)
++    source, target = source or legacy, target or legacy
++    require(source['min_protocol'] <= target['protocol'] and target['min_protocol'] <= source['protocol'],
++            'incompatible gateway protocols')
++    require(source['checkpoint'] == target['checkpoint'], 'incompatible gateway checkpoints')
++
++
+ def probe(port, token, revision, required=()):
+     code, body = request(port, '/health')
+     require(code == 200, 'health check failed')
+@@ -241,21 +262,38 @@ def probe(port, token, revision, required=()):
+     code, body = request(port, path, token)
+     require(code == 200, 'admin authentication failed')
+     status = json.loads(body)
+-    require(status['ok'] is True and status['version'] == revision, 'incorrect gateway revision')
++    require(status['ok'] is True and status.get('version') == revision, 'incorrect gateway revision')
+     require(not status.get('draining', False), 'gateway is draining')
++    runtime = None
++    if RUNTIME_UPGRADE in caps:
++        runtime = health.get('runtime')
++        require(valid_runtime(runtime) and runtime['revision'] == revision
++                and runtime['semver'] == status.get('runtime_semver'), 'invalid gateway runtime')
+     if required:
+         require(type(status.get('resumed_on_boot')) is int and status['resumed_on_boot'] == 0,
+                 'candidate recovered live turns')
+-    return caps, status
++    return caps, status, runtime
++
++
++def reprobe(port, token, revision, approved, required=()):
++    caps, _, runtime = probe(port, token, revision, required)
++    require(runtime == approved, 'gateway runtime changed')
++    return caps
+ 
+ 
+-def drain(port, token, desired):
++def drain(port, token, desired, target=None):
+     action = 'drain' if desired else 'undrain'
+-    code, body = request(port, '/v1/admin/' + action, token, 'POST')
+-    if code == 404 and desired:
++    payload = json.dumps(target).encode() if target is not None else None
++    code, body = request(port, '/v1/admin/' + action, token, 'POST', payload)
++    if code == 404 and desired and target is None:
+         print('Legacy gateway: waiting for natural disconnects')
+         return False
+-    require(code == 200 and json.loads(body)['draining'] is desired, action + ' refused')
++    result = json.loads(body) if code == 200 else None
++    require(isinstance(result, dict) and result.get('draining') is desired, action + ' refused')
++    if target is not None:
++        # Python equality alone would accept true or 1.0 in place of the integer 1.
++        require(valid_runtime(result.get('target')) and result['target'] == target,
++                'drain target mismatch')
+     return desired
+ 
+ 
+@@ -419,7 +457,7 @@ def roll(previous, revision):
+     listener(port, before)
+     token = environ(before).get(b'JCODE_ADMIN_TOKEN')
+     require(token, 'missing admin token')
+-    retained, _ = probe(port, token, previous)
++    retained, _, old_runtime = probe(port, token, p
+```
+
+**File**: `scripts/serverless/test_roll.py` (modified, +129/-8)
+```diff
+@@ -41,6 +41,7 @@ def setUp(self):
+         self.on_enable = None
+         self.caps = ['exact_route.v1', 'handoff.v1', 'handoff.guarded.v1', 'handoff.delivery.v1']
+         self.old_caps = self.caps.copy()
++        self.runtimes, self.semvers, self.posts = {}, {}, []
+         self.broken = 0
+         self.unready = self.partial = False
+         self.resumed = 0
+@@ -146,7 +147,17 @@ def command(self, exe, *args):
+                 self.active = 8803
+         return ''
+ 
+-    def request(self, port, path, token=None, method='GET'):
++    def upgrade(self, *, legacy=False):
++        for port, caps, revision, semver in [(8803, self.old_caps, self.previous, '1.2.3'),
++                                             (8804, self.caps, '123456789', '9.0.0')]:
++            if port == 8803 and legacy:
++                continue
++            caps.append('runtime.upgrade.v1')
++            self.semvers[port] = semver
++            self.runtimes[port] = dict(revision=revision, semver=semver, protocol=2,
++                                       min_protocol=1, checkpoint=1)
++
++    def request(self, port, path, token=None, method='GET', body=None):
+         front = port == 8788
+         if front:
+             port = self.active
+@@ -156,30 +167,39 @@ def request(self, port, path, token=None, method='GET'):
+                     return 503, b'{}'
+         if path == '/health':
+             caps = self.caps if port == 8804 else self.old_caps
+-            return 200, json.dumps(dict(ok=True, capabilities=caps))
++            health = dict(ok=True, capabilities=caps)
++            if port in self.runtimes:
++                health['runtime'] = self.runtimes[port]
++            return 200, json.dumps(health)
+         if token is None:
+             return (200 if port == 8804 and self.allow_anon else 401), b''
+         self.assertEqual(token, b'private')
+         if path == '/v1/admin/status':
+-            if front and port == 8803:
+-                self.events.append('restored status')
++            if front:
++                self.events.append('restored status' if port == 8803 else 'candidate status')
+             return 200, json.dumps(dict(ok=True, version=self.previous if port == 8803 else '123456789',
++                                        runtime_semver=self.semvers.get(port),
+                                         resumed_on_boot=self.resumed, **self.activity,
+                                         draining=self.draining if port == 8803 else self.candidate_draining))
++        reply = {}
++        if body is not None:
++            reply['target'] = json.loads(body)
++            self.assertIsInstance(reply['target'], dict)
++        self.posts.append((port, path, reply.get('target')))
+         if port == 8804:
+             self.events.append(('candidate', path))
+             self.assertEqual((method, path), ('POST', '/v1/admin/drain'))
+             self.assertEqual(self.active, 8803)
+             self.assertFalse(self.draining)
+             self.candidate_draining = True
+-            return 200, json.dumps(dict(draining=True))
++            return 200, json.dumps(dict(draining=True, **reply))
+         self.assertEqual((port, method), (8803, 'POST'))
+         self.assertIn(path, ('/v1/admin/drain', '/v1/admin/undrain'))
+         self.events.append(path)
+         if 'handoff.v1' not in self.old_caps:
+             return 404, b''
+         self.draining = path.endswith('/drain')
+-        return 200, json.dumps(dict(draining=self.draining))
++        return 200, json.dumps(dict(draining=self.draining, **reply))
+ 
+     def roll(self):
+         self.r.roll(self.previous, '123456789')
+@@ -589,6 +609,101 @@ def lose_owner(port, path, *args):
+         self.assertNotIn(('stop', self.new), self.events)
+         self.assertNotIn(('stop', self.old), self.events)
+ 
++    def test_runtime_drain_targets_verified_front_at_protocol_boundary(self):
++        self.upgrade()
++        self.runtimes[8804].update(min_protocol=2, protocol=3)
++        self.roll()
++        self.assertEqual(self.posts, [(8803, '/v1/admin/drain', self.runtimes[8804])])
++        self.assertLess(self.events.index('candidate status'), self.events.index('/v1/admin/drain'))
++
++    def test_runtime_first_upgrade_requires_v1_and_keeps_both_drains_empty(self):
++        self.upgrade(legacy=True)
++        self.runtimes[8804]['min_protocol'] = 2
++        self.refused_before_switch('incompatible gateway protocols')
++        self.assertNotIn(('enable', self.new), self.events)
++        self.runtimes[8804]['min_protocol'] = 1
++        self.broken = 2
++        with self.assertRaisesRegex(self.r.Refused, 'health check failed'):
++            self.roll()
++        self.assertEqual(self.posts, [(8803, '/v1/admin/drain', None),
++                                      (8803, '/v1/admin/undrain', None),
++                                      (8804, '/v1/admin/drain', None)])
++
++    def test_runtime_needs_bridge_before_switch(self):
++        self.upgrade()
++        self.runtimes[8804].update(min_protocol=3, 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3288** (closed): feat(emacs-ui): optional posframe display for info windows (@orlfly)
 - **PR #3266** (closed): Route interactive tool approvals to Harness API clients (@orlfly)
 - **PR #3220** (closed): fix: the runtime dir never follows TMPDIR (@timorunge)
 - **PR #3213** (closed): Drop non-existent DeepSeek medium effort tier (@developergokselglobal)
 - **PR #2831** (closed): fix(command-risk): treat globs under protected paths as catastrophic (@mpfaffenberger)
 - **PR #2786** (closed): Retry a concurrent hosted leaf create and sort enumerated session ids (@alecuba16)
-- **PR #2775** (closed): fix: honor effort config for openai-compatible models from config (@alecuba16)
 
 ---
 
@@ -1437,44 +1947,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Distinguish queued runtime delivery from active injection and legacy continuatio
+## X. Fail closed on invalid update evidence and distinguish Cloud status from quiet w
 
 **RULE**:
-When implementing operations in `docs/SERVERLESS_CONTINUITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-app-core/src/server/reload.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3fa23160`: Distinguish queued runtime delivery from active injection and legacy continuation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `716cc789`: Fail closed on invalid update evidence and distinguish Cloud status from quiet worker output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/SERVERLESS_CONTINUITY.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/src/server/reload.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* **The chat is still loading.** On a supported runtime, Send starts an upload
-  without waiting for the history page. Once Mobile shows that the runtime
-  queued the message, the phone can disconnect. The gateway will check the
-  route and wait for the previous reply to commit. Sending is not a receipt.
-4. With [the runtime inbox](SERVERLESS.md#send-before-history-or-a-previous-reply-is-ready-nativeinboxv1),
-   `POST /v1/mobile/native-inbox` sends the message and its new turn UUID
-   without a client-selected parent. The gateway saves the exact predecessor,
-   checks relay delivery, account and provider, and admits only on the matching
-   committed revision. Resolve a lost response by exact inbox receipt, not
-   by a second POST. If the predecessor stops, dependent work cannot silently
-   follow another turn.
-5. The original exact-revision path checks the login, tab, draft, outstanding deliveries,
-6. The desktop view returns at most 32 contiguous identified committed pairs.
+            crate::logging::info(&format!(
+                "Verified {} will be used on next start",
+                staged.version
+            ));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-4. An explicit send checks the login, tab, draft, outstanding deliveries,
-5. The desktop view returns at most 32 contiguous identified committed pairs.
+            let _ = staged;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3fa23160` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `716cc789` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

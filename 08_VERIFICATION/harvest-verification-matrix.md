@@ -23458,3 +23458,7 @@
 | `CYCLE-20270101-7HPH` | `2027-01-01T21:27:32.453Z` | `SC117/Qwen4-35B-A3B-abliterated-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md` | Yes (`e3b1f44f...`) |
 | `CYCLE-20270101-7JN1` | `2027-01-01T21:27:34.957Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17021` | Yes (`9973eef1...`) |
 | `CYCLE-20270101-7ON6` | `2027-01-01T21:27:41.442Z` | `thebaselab/codeapp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17022` | Yes (`c713d9b7...`) |
+| `CYCLE-20270101-S1WC` | `2027-01-01T21:43:31.740Z` | `dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md` | Yes (`c3d69ebb...`) |
+| `CYCLE-20270101-S4CE` | `2027-01-01T21:43:34.910Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17023` | Yes (`62fb4cf5...`) |
+| `CYCLE-20270101-SDPU` | `2027-01-01T21:43:47.058Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17024` | Yes (`b5a5212c...`) |
+| `CYCLE-20270101-SG1V` | `2027-01-01T21:43:50.083Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17025` | Yes (`9df83e33...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `c808745d`  
+> **Source Version**: `d1fc03b6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T10:15:55.127Z  
+> **Timestamp**: 2027-01-01T21:43:44.924Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T10:15:54.933Z  
+> **Harvest Timestamp**: 2027-01-01T21:43:44.919Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4452 stars
+- **Stars / Engagement**: 4474 stars
 
 ---
 
@@ -997,840 +997,250 @@ class LoggingMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `752fb8fe` (2026-12-31)
-**Commit Message**: fix(api): isolate foreground timing and distinguish cancelled connections
+### Incident Patch 1: `73bcd6ce` (2027-01-01)
+**Commit Message**: fix(api): keep search text out of request telemetry
 
-Exclude detached activity and hit statistics from the request clock. Record successful connections, failed attempts and reused checkouts separately. Exercise mixed reuse and cancellation as well as a contending background task.
+Request spans recorded every parsed argument, so a retrieval span carried the
+user's search text, and a validation error repeated the rejected body. The
+span now shows a placeholder for the search text and leaves the rejected input
+out of validation errors. Handlers receive the request unchanged.
 
-**File**: `apps/api/tests/contract/test_retrieval_timing.py` (modified, +100/-31)
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `apps/api/main.py` (modified, +4/-2)
 ```diff
-@@ -2,12 +2,15 @@
+@@ -10,7 +10,7 @@
+ # Import from shared packages
+ from shared.core.config import redis_pool_manager, settings
+ from shared.core.database import dispose_all_engines
+-from shared.core.logging import setup_logging
++from shared.core.logging import omit_user_text_from_request_attributes, setup_logging
  
- import asyncio
- import time
--from collections.abc import Iterator
-+from collections.abc import AsyncIterator, Iterator
- from unittest.mock import AsyncMock, Mock
- 
- import pytest
-+import pytest_asyncio
+ # Import from local API project
  from loguru import logger
-+from sqlalchemy import text
- from sqlalchemy.engine import make_url
-+from sqlalchemy.ext.asyncio import AsyncEngine
- from starlette.types import ASGIApp, Receive, Scope, Send
+@@ -231,7 +231,9 @@ def create_app() -> FastAPI:
+             import logfire
  
- from shared.testing.contract_runtime import PostgreSQLProcess, get_contract_database_url
-@@ -99,11 +102,10 @@ async def reject(scope: Scope, receive: Receive, send: Send) -> None:
-     assert not rejected["cancelled"] and rejected["stages"] == {}
+             logfire.instrument_fastapi(
+-                app, excluded_urls="/$,/health,/api/health,/database/*"
++                app,
++                excluded_urls="/$,/health,/api/health,/database/*",
++                request_attributes_mapper=omit_user_text_from_request_attributes,
+             )
+         except ImportError:
+             pass
+```
+
+**File**: `apps/api/tests/contract/test_logging_security_contract.py` (modified, +26/-0)
+```diff
+@@ -38,3 +38,29 @@ def test_logfire_callback_does_not_export_exception_with_database_credentials()
+     _downgrade_expected_logfire_exception(helper)  # pyright: ignore[reportArgumentType]
  
- 
--@pytest.mark.asyncio
--async def test_connection_creation_reuse_and_contention(
--    monkeypatch: pytest.MonkeyPatch, records: list[dict], postgresql_proc: PostgreSQLProcess
--) -> None:
--    from sqlalchemy import text
-+@pytest_asyncio.fixture
-+async def engine(
-+    monkeypatch: pytest.MonkeyPatch, postgresql_proc: PostgreSQLProcess
-+) -> AsyncIterator[AsyncEngine]:
-     from shared.core import database as database_module
- 
-     url = make_url(get_contract_database_url(postgresql_proc)).set(database="postgres")
-@@ -112,36 +114,103 @@ async def test_connection_creation_reuse_and_contention(
-     monkeypatch.setattr(database_module.settings, "DB_MAX_OVERFLOW", 0)
-     monkeypatch.setattr(database_module, "is_async_database_pool_disabled", False)
-     engine = database_module._createApiEngine(statementTimeoutMs=3000, commandTimeoutSeconds=3)
+     assert helper.is_recording_exception is False
++
++
++def test_request_span_records_no_search_text() -> None:
++    from pydantic import ValidationError
++
++    from app.api.v1.routes.retrieval import RetrievalQueryRequest
++    from shared.core.logging import omit_user_text_from_request_attributes
++
++    payload = RetrievalQueryRequest(namespace="notes", query="my salary next year")
 +    try:
-+        yield engine
-+    finally:
-+        await engine.dispose()
- 
++        RetrievalQueryRequest.model_validate({"query": "my salary next year", "top_k": "many"})
++    except ValidationError as rejected:
++        errors = rejected.errors(include_url=False)
++    else:
++        raise AssertionError("the body was expected to be rejected")
 +
-+@pytest.mark.asyncio
-+async def test_connection_creation_reuse_and_contention(
-+    engine: AsyncEngine, records: list[dict]
-+) -> None:
-     async def query(scope: Scope, receive: Receive, send: Send) -> None:
-         async with engine.connect() as connection:
-             assert await connection.scalar(text("select 1")) == 1
-         await send({"type": "http.response.start", "status": 200})
- 
--    try:
--        await request(query)
--        await request(query)
--        async with engine.connect():
--            waiting = asyncio.create_task(request(query))
--            await asyncio.sleep(0.06)
--            assert not waiting.done()
--        await asyncio.wait_for(waiting, timeout=3)
--        cold, warm, contended = records
--        assert cold["connect_count"] == 1 and cold["connect_ms"] > 0
--        assert cold["pool_wait_count"] == warm["pool_wait_count"] == 0
--        assert warm["connect_count"] == contended["connect_count"] == 0
--        assert warm["checkout_count"] == 1 and warm["sql_ms"] > 0
--        assert warm["stages"]["outside_stages"]["sql_max_ms"] > 0
--        assert contended["pool_wait_count"] == 1 and contended["pool_wait_ms"] >= 40
-+    await request(query)
-+    await request(query)
-+    async with engine.connect():
-+        waiting = asyncio.create_task(request(query))
-+        await asyncio.sleep(0.06)
-+        assert not waiting.done()
-+    await asyncio.wait_for(waiting, timeout=3)
-+    cold, warm, contended = records
-+    assert cold["connect_count"] == 1 and cold["connect_ms"] > 0
-+    assert cold["reuse_count"] == cold["connect_failed_count"] == 0
-+    assert warm["reuse_count"] == contended["reuse_count"] == 1
-+    assert cold["pool_wait_count"] == warm["pool_wait_count"] == 0
-+    assert warm["connect_count"] == contended["connect_count"] == 0
-+    assert warm["checkout_count"] == 1 and warm["sql_ms"] > 0
-+    assert warm["stages"]["outside_stages"]["sql_max_ms"] > 0
-+    assert contended["pool_wait_count"] == 1 and contended["pool_wait_ms"] >= 40
-+    async with engine.connect():
-+        cancelled = asyncio.create_task(request(query))
-+        await asyncio.sleep(0.03)
-+        cancelled.cancel()
-+        with pytest.raises(asyncio.CancelledError):
-+            await cancelled
-+    assert records[-1]["cancelled"] and records[-1]["pool_wait_count"] == 1
-+    assert records[-1]["checkout_count"] == records[-1]["connect_count"] == 0
-+    await request(query)
-+    assert records[-1]["pool_wait_count"] == 0
++    recorded = omit_user_text_from_request_attributes(
++        None, {"values": {"payload": payload, "document_id": "doc_1"}, "errors": errors}
++    )
 +
-+
-+@pytest.mark.asyncio
-+async def test_cancelled_connect_is_separate_from_successful_reuse(
-+    engine: AsyncEngine, records: list[dict], monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    async with engine.connect():
-+        pass
-+
-+    async def query(scope: Scope, receive: Receive, send: Send) -> None:
-+        async with engine.connect() as connection:
-+            assert await connection.scalar(text("select 1")) == 1
-+        await engine.dispose()
-+        monkeypatch.setattr(engine.sync_engine.dialect, "connect", Mock(side_effect=asyncio.CancelledError))
-         async with engine.connect():
--            cancelled = asyncio.create_task(request(query))
--            await asyncio.sleep(0.03)
--            cancelled.cancel()
--            with pytest.raises(asyncio.CancelledError):
--                await cancelled
--        assert records[-1]["cancelled"] and records[-1]["pool_wait_count"
++    assert "salary" not in repr(recorded)
++    assert recorded["values"]["payload"].namespace == "notes"
++    assert recorded["values"]["document_id"] == "doc_1"
++    assert [error["type"] for error in recorded["errors"]] == [error["type"] for error in errors]
++    # The request itself is untouched.
++    assert payload.query == "my salary next year"
 ```
 
-**File**: `packages/shared-python/shared/core/database_timing.py` (modified, +14/-3)
+**File**: `packages/shared-python/shared/core/logging.py` (modified, +34/-0)
 ```diff
-@@ -48,15 +48,26 @@ def connect(
-             return None
-         started = perf_counter()
-         try:
--            return dialect.connect(*args, **params)
--        finally:
--            timing.add("connect", started)
-+            connection = dialect.connect(*args, **params)
-+        except BaseException:
-+            # Include driver cancellation, then propagate it without alteration.
-+            timing.add("connect_failed", started)
-+            raise
-+        timing.add("connect", started)
-+        return connection
+@@ -7,6 +7,7 @@
+ from typing import TYPE_CHECKING, Any, Dict
  
-     @event.listens_for(engine, "checkout")
-     def checkout(connection: object, record: ConnectionPoolEntry, proxy: PoolProxiedConnection) -> None:
-+        # SQLAlchemy clears info when the physical connection is replaced.
-+        # A warm-up or background task can be the first borrower.
-+        reused = "knowhere_checked_out" in record.info
-+        if not reused:
-+            record.info["knowhere_checked_out"] = True
-         timing = current_timing()
-         if timing is not None:
-             timing.totals["checkout_count"] = timing.totals.get("checkout_count", 0) + 1
-+            if reused:
-+                timing.totals["reuse_count"] = timing.totals.get("reuse_count", 0) + 1
- 
-     @event.listens_for(engine, "before_cursor_execute")
-     def start_sql(connection: object, cursor: object, statement: str, parameters: object,
-```
-
-**File**: `packages/shared-python/shared/core/retrieval_timing.py` (modified, +12/-1)
-```diff
-@@ -59,6 +59,16 @@ def current_timing() -> _RequestTiming | None:
-     return timing if timing is not None and not timing.closed else None
- 
- 
-+@contextmanager
-+def exclude_background_timing() -> Iterator[None]:
-+    """Keep unrelated trace context when spawning work outside the response path."""
-+    token = _request.set(None)
-+    try:
-+        yield
-+    finally:
-+        _request.reset(token)
-+
-+
- def measure_stage(
-     name: str,
- ) -> Callable[
-@@ -116,7 +126,8 @@ def sample() -> None:
-         lag = max(timing.maximum_lag, loop.time() - deadline)
-         totals = {key: round(value, 2) for key, value in timing.totals.items()}
-         totals.setdefault("checkout_count", 0)
--        for operation in ("connect", "pool_wait", "acquire", "sql"):
-+        totals.setdefault("reuse_count", 0)
-+        for operation in ("connect", "connect_failed", "pool_wait", "acquire", "sql"):
-             totals.setdefault(operation + "_count", 0)
-             totals.setdefault(operation + "_ms", 0)
-         status_code = 499 if cancelled else status()
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/stats/recorder.py` (modified, +3/-1)
-```diff
-@@ -8,6 +8,7 @@
  from loguru import logger
- from sqlalchemy.ext.asyncio import AsyncSession
++from pydantic import BaseModel
  
-+from shared.core.retrieval_timing import exclude_background_timing
- from shared.services.retrieval.stats.active_days import record_active_day, utc_day
- from shared.services.retrieval.stats.service import record_document_usage, record_retrieval_hits
+ if TYPE_CHECKING:
+     from logfire.types import ExceptionCallbackHelper
+@@ -142,6 +143,39 @@ def _is_expected_client_exception(exception: BaseException) -> bool:
+     )
  
-@@ -52,7 +53,8 @@ def schedule_active_day_update(*, user_id: str, namespace: str) -> None:
  
- def _schedule_best_effort(record: Callable[[AsyncSession], Awaitable[Any]], *, name: str) -> None:
-     try:
--        task = asyncio.create_task(_record_best_effort(record), name=name)
-+        with exclude_background_timing():
-+            task = asyncio.create_task(_record_best_effort(record), name=name)
-         _pending_retrieval_hit_stat_tasks.add(task)
-         task.add_done_callback(_finalize_retrieval_hit_stats_task)
-     except Exception as exc:
++# The words a user searched with. They are kept in ``retrieval_runs``, not in telemetry.
++_USER_TEXT_FIELDS: frozenset[str] = frozenset({"query"})
++_OMITTED_USER_TEXT: str = "[omitted]"
++
++
++def omit_user_text_from_request_attributes(
++    _request: object,
++    attributes: dict[str, Any],
++) -> dict[str, Any]:
++    """What a request span records of its parsed arguments, without the user's words.
++
++    A validation error repeats the input it rejected, which can be the whole body.
++    """
++    return {
++        "values": {
++            name: _without_user_text(value) for name, value in attributes["values"].items()
++        },
++        "errors": [
++            {key: detail for key, detail in error.items() if key != "input"}
++            for error in attributes["errors"]
++        ],
++    }
++
++
++def _without_user_text(value: object) -> object:
++    if not isinstance(value, BaseModel):
++        return value
++    user_text_fields = _USER_TEXT_FIELDS & type(value).model_fields.keys()
++    if not user_text_fields:
++        return value
++    return value.model_copy(update=dict.fromkeys(user_text_fields, _OMITTED_USER_TEXT))
++
++
+ def _downgrade_expected_logfire_exception(
+     helper: "ExceptionCallbackHelper",
+ ) -> None:
 ```
 
 ---
 
-### Incident Patch 2: `b9abd84d` (2026-12-31)
-**Commit Message**: feat(api): trace retrieval stages, database waits and event loop lag
+### Incident Patch 2: `f23258e3` (2027-01-01)
+**Commit Message**: Merge pull request #744 from Ontos-AI/fix/wuchengke/keep-search-text-out-of-telemetry
 
-Emit one request-scoped timing event for successful, failed and cancelled retrievals. Separate physical connections from queue waits and cover contention with a real PostgreSQL pool.
+fix(api): keep search text out of request telemetry
 
-**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +2/-0)
+**File**: `apps/api/main.py` (modified, +4/-2)
 ```diff
-@@ -10,6 +10,7 @@
- from pydantic import BaseModel, Field, field_validator
- from sqlalchemy.ext.asyncio import AsyncSession
+@@ -10,7 +10,7 @@
+ # Import from shared packages
+ from shared.core.config import redis_pool_manager, settings
+ from shared.core.database import dispose_all_engines
+-from shared.core.logging import setup_logging
++from shared.core.logging import omit_user_text_from_request_attributes, setup_logging
  
-+from shared.core.retrieval_timing import measure_stage
- from shared.core.database import get_db
- from shared.models.schemas.llm_config import LLMConfig
- from shared.models.schemas.retrieval_namespace import normalize_retrieval_namespace
-@@ -214,6 +215,7 @@ class RetrievalQueryResponse(BaseModel):
-     )
+ # Import from local API project
+ from loguru import logger
+@@ -231,7 +231,9 @@ def create_app() -> FastAPI:
+             import logfire
  
- 
-+@measure_stage("handler")
- async def execute_retrieval_query(
-     payload: RetrievalQueryRequest,
-     current_user: CurrentUser,
+             logfire.instrument_fastapi(
+-                app, excluded_urls="/$,/health,/api/health,/database/*"
++                app,
++                excluded_urls="/$,/health,/api/health,/database/*",
++                request_attributes_mapper=omit_user_text_from_request_attributes,
+             )
+         except ImportError:
+             pass
 ```
 
-**File**: `apps/api/app/core/middleware/telemetry.py` (modified, +10/-1)
+**File**: `apps/api/tests/contract/test_logging_security_contract.py` (modified, +26/-0)
 ```diff
-@@ -3,9 +3,11 @@
- from __future__ import annotations
+@@ -38,3 +38,29 @@ def test_logfire_callback_does_not_export_exception_with_database_credentials()
+     _downgrade_expected_logfire_exception(helper)  # pyright: ignore[reportArgumentType]
  
- import time
-+from contextlib import nullcontext
- 
- from starlette.types import ASGIApp, Message, Receive, Scope, Send
- 
-+from shared.core.retrieval_timing import current_timing, observe_retrieval
- from shared.services.telemetry.api_metrics import ApiRequestTelemetryMetrics
- 
- 
-@@ -28,10 +30,17 @@ async def send_wrapper(message: Message) -> None:
-             nonlocal status_code
-             if message["type"] == "http.response.start":
-                 status_code = int(message.get("status", 500))
-+                if (timing := current_timing()) is not None:
-+                    timing.totals["response_start_ms"] = (time.perf_counter() - timing.started) * 1000
-             await send(message)
- 
-+        is_query = scope.get("method") == "POST" and scope.get("path", "").rstrip("/") in {
-+            "/v1/retrieval/query", "/v2/retrieval/query",
-+            "/api/v1/retrieval/query", "/api/v2/retrieval/query",
-+        }
-         try:
--            await self.app(scope, receive, send_wrapper)
-+            with observe_retrieval(lambda: status_code) if is_query else nullcontext():
-+                await self.app(scope, receive, send_wrapper)
-         finally:
-             elapsed_ms = (time.perf_counter() - started_at) * 1000
-             self.metrics.record(status_code=status_code, latency_ms=elapsed_ms)
-```
-
-**File**: `apps/api/tests/contract/test_retrieval_timing.py` (added, +147/-0)
-```diff
-@@ -0,0 +1,147 @@
-+"""Request timing at the API boundary, including unsuccessful requests."""
-+
-+import asyncio
-+import time
-+from collections.abc import Iterator
-+from unittest.mock import AsyncMock, Mock
-+
-+import pytest
-+from loguru import logger
-+from sqlalchemy.engine import make_url
-+from starlette.types import ASGIApp, Receive, Scope, Send
-+
-+from shared.testing.contract_runtime import PostgreSQLProcess, get_contract_database_url
+     assert helper.is_recording_exception is False
 +
 +
-+@pytest.fixture
-+def records() -> Iterator[list[dict]]:
-+    entries: list[dict] = []
-+    sink = logger.add(
-+        lambda message: entries.append(message.record["extra"]),
-+        filter=lambda record: record["message"].startswith("Retrieval timing"),
-+    )
++def test_request_span_records_no_search_text() -> None:
++    from pydantic import ValidationError
++
++    from app.api.v1.routes.retrieval import RetrievalQueryRequest
++    from shared.core.logging import omit_user_text_from_request_attributes
++
++    payload = RetrievalQueryRequest(namespace="notes", query="my salary next year")
 +    try:
-+        yield entries
-+    finally:
-+        logger.remove(sink)
++        RetrievalQueryRequest.model_validate({"query": "my salary next year", "top_k": "many"})
++    except ValidationError as rejected:
++        errors = rejected.errors(include_url=False)
++    else:
++        raise AssertionError("the body was expected to be rejected")
 +
-+
-+async def request(app: ASGIApp, path: str = "/v2/retrieval/query") -> AsyncMock:
-+    from app.core.middleware.telemetry import ApiTelemetryMiddleware
-+
-+    send = AsyncMock()
-+    middleware = ApiTelemetryMiddleware(app, metrics=Mock())
-+    scope: Scope = {"type": "http", "method": "POST", "path": path, "query_string": b"private"}
-+    await middleware(scope, AsyncMock(), send)
-+    return send
-+
-+
-+@pytest.mark.asyncio
-+async def test_completed_query_measures_blocking_and_preserves_response(records: list[dict]) -> None:
-+    async def respond(scope: Scope, receive: Receive, send: Send) -> None:
-+        from shared.services.retrieval.execution.response_projection import project_public_retrieval_response
-+
-+        result = await project_public_retrieval_response({"query": "private", "results": []})
-+        assert result["query"] == "private" and result["results"] == []
-+        time.sleep(0.09)  # Block through one sampling deadline without yielding.
-+        await send({"type": "http.response.start", "status": 200})
-+        await send({"type": "http.response.body", "body": b"private"})
-+
-+    send = await request(respond)
-+    send.assert_awaited_with({"type": "http.response.body", "body": b"private"})
-+    [entry] = records
-+    assert entry["status_code"] == 200
-+    assert entry["elapsed_ms"] >= 85
-+    assert 85 <= entry["response_start_ms"] <= entry["elapsed_ms"]
-+    assert entry["loop_lag_max_ms"] >= 30
-+    assert entry["stages"]["projection"]["count"] == 1
-+    assert "private" not in str(entry)
-+
-+
-+@pytest.mark.asyncio
-+async def test_cancelled_query_records_partial_work_and_propagates(
-+    records: list[dict], monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    from shared.services.retrieval.execution import response_projection
-+
-+    monkeypatch.setattr(
-+        response_projection, "enrich_rows_with_retrieval_asset_url", AsyncMock(side_effect=asyncio.CancelledError)
++    recorded = omit_user_text_from_request_attributes(
++        None, {"values": {"payload": payload, "document_id": "doc_1"}, "errors": errors}
 +    )
 +
-+    async def cancel(scope: Scope, receive: Receive, send: Send) -> None:
-+        await response_projection.project_public_retrieval_response({"results": []})
-+
-+    for path in ("/health", "/v1/retrieval/query"):
-+        with pytest.raises(asyncio.CancelledError):
-+            await request(cancel, path)
-+    [entry] = records
-+    assert entry["cancelled"] is True
-+    assert entry["status_code"] == 499
-+    assert entry["stages"]["projection"]["end_ms"] <= entry["elapsed_ms"]
-+
-+
-+@pytest.mark.asyncio
-+async def test_disconnect_and_overlapping_requests_have_independent_stages(records: list[dict]) -> None:
-+    from shared.services.retrieval.execution.response_projection import project_public_retrieval_response
-+
-+    async def disconnect(scope: Scope, receive: Receive, send: Send) -> None:
-+        await asyncio.create_task(project_public_retrieval_response({"results": []}))
-+        await send({"type": "http.response.start", "status": 499})
-+
-+    async def reject(scope: Scope, receive: Receive, send: Send) -> None:
-+        await asyncio.sleep(0)
-+        await send({"type": "http.response.start", "status": 403})
-+
-+    await asyncio.gather(request(disconnect), request(reject))
-+    cancelled, rejected = sorted(records, key=lambda item: -item["status_code"])
-+    assert cancelled["event"] == "retrieval.query.timing" and cancelled["cancelled"]
-+    assert cancelled["stages"]["projection"]["count"] == 1
-+    assert not rejected["cancelled"] and rejected["stages"] == {}
-+
-+
-+@pytest.mark.asyncio
-+async def test_connection_creation_reuse_and_contention(
-+    monkeypatch: pytest.MonkeyPatch, records: list[dict], postgresql_proc: PostgreSQLProcess
-+) -> None:
-+    from sqlalchemy import text
-+    from shared.core import database as database_module
-+
-+    url = make_url(get_contract_database_url(postgresql_proc)).set(database="postgres")
-+    monkeypatch.setattr(database_module.settings, "DATABASE_URL", url.render_as_string(hide_password=False))
-+    monkeypatch.setattr(database_module.settings, "DB_POOL_SIZE", 1)
-+    monkeypatch.setattr(database_module.settings, "DB_MAX_OVERFLOW", 0)
-+    monkeypatch.setattr(database_module, "is_async_database_pool_disabled", False)
-+    engine = database_module._createApiEngine(statementTimeoutMs=3000, c
++    assert "salary" not in repr(recorded)
++    assert recorded["values"]["payload"].namespace == "notes"
++    assert recorded["values"]["document_id"] == "doc_1"
++    assert [error["type"] for error in recorded["errors"]] == [error["type"] for error in errors]
++    # The request itself is untouched.
++    assert payload.query == "my salary next year"
 ```
 
-**File**: `packages/shared-python/shared/core/database.py` (modified, +4/-0)
+**File**: `packages/shared-python/shared/core/logging.py` (modified, +34/-0)
 ```diff
-@@ -17,6 +17,7 @@
+@@ -7,6 +7,7 @@
+ from typing import TYPE_CHECKING, Any, Dict
  
- from shared.core.config import settings
- from shared.core.constants import ProcessingConstants
-+from shared.core.database_timing import TimedQueuePool, observe_database
+ from loguru import logger
++from pydantic import BaseModel
  
- logger = logging.getLogger(__name__)
- 
-@@ -54,6 +55,7 @@ def _async_engine_options(
-     else:
-         options.update(
-             {
-+                "poolclass": TimedQueuePool,
-                 "pool_size": settings.DB_POOL_SIZE,
-                 "max_overflow": settings.DB_MAX_OVERFLOW,
-                 "pool_timeout": settings.DB_POOL_TIMEOUT,
-@@ -73,6 +75,8 @@ def _createApiEngine(
-         ),
+ if TYPE_CHECKING:
+     from logfire.types import ExceptionCallbackHelper
+@@ -142,6 +143,39 @@ def _is_expected_client_exception(exception: BaseException) -> bool:
      )
  
-+    observe_database(apiEngine.sync_engine)
-+
-     @event.listens_for(apiEngine.sync_engine, "begin")
-     def applyTransactionTimeouts(connection: Connection) -> None:
-         # Pooled PostgreSQL connections can ignore the driver's startup settings.
-```
-
-**File**: `packages/shared-python/shared/core/database_timing.py` (added, +83/-0)
-```diff
-@@ -0,0 +1,83 @@
-+"""Measure async retrieval database work without recording statements or arguments."""
-+
-+from time import perf_counter
-+
-+from sqlalchemy import event
-+from sqlalchemy.engine import Dialect, Engine, ExceptionContext, ExecutionContext
-+from sqlalchemy.pool import AsyncAdaptedQueuePool, ConnectionPoolEntry, PoolProxiedConnection
-+from sqlalchemy.util.queue import AsyncAdaptedQueue
-+
-+from shared.core.retrieval_timing import current_timing
-+
-+
-+class _ObservedQueue(AsyncAdaptedQueue[ConnectionPoolEntry]):
-+    def get(self, block: bool = True, timeout: float | None = None) -> ConnectionPoolEntry:
-+        timing = current_timing()
-+        if timing is None or not block or not self.empty():
-+            return super().get(block, timeout)
-+        started = perf_counter()
-+        try:
-+            return super().get(block, timeout)
-+        finally:
-+            timing.add("pool_wait", started)
-+
-+
-+class TimedQueuePool(AsyncAdaptedQueuePool):
-+    # SQLAlchemy 2.0 checkout events fire only after queueing, connecting and pinging.
-+    # Observe the actual blocking queue get, including cancelled and timed-out waits.
-+    _queue_class = _ObservedQueue
-+
-+    def connect(self) -> PoolProxiedConnection:
-+        timing = current_timing()
-+        if timing is None:
-+            return super().connect()
-+        started = perf_counter()
-+        try:
-+            return super().connect()
-+        finally:
-+            timing.add("acquire", started)
-+
-+
-+def observe_database(engine: Engine) -> None:
-+    @event.listens_for(engine, "do_connect")
-+    def connect(
-+        dialect: Dialect, record: ConnectionPoolEntry, args: list[object], params: dict[str, object]
-+    ) -> object:
-+        timing = current_timing()
-+        if timing is None:
-+            return None
-+        started = perf_counter()
-+        try:
-+            return dialect.connect(*args, **params)
-+        finally:
-+            timing.add("connect", started)
-+
-+    @event.listens_for(engine, "checkout")
-+    def checkout(connection: object, record: ConnectionPoolEntry, proxy: PoolProxiedConnection) -> None:
-+        timing = current_timing()
-+        if timing is not None:
-+            timing.totals["checkout_count"] = timing.totals.get("checkout_count", 0) + 1
-+
-+    @event.listens_for(engine, "before_cursor_execute")
-+    def start_sql(connection: object, cursor: object, statement: str, parameters: object,
-+                  context: ExecutionContext, executemany: bool) -> None:
-+        timing = current_timing()
-+        if timing is not None:
-+            timing.active_statements[id(context)] = perf_counter()
-+
-+    def finish_sql(context: ExecutionContext | None) -> None:
-+        timing = current_timing()
-+        if timing is None or context is None:
-+            return
-+        started = timing.active_statements.pop(id(context), None)
-+        if started is not None:
-+            timing.add("sql", started)
-+
-+    @event.listens_for(engine, "after_cursor_execute")
-+    def complete_sql(connection: object, cursor: object, statement: str, parameters: object,
-+                     context: ExecutionContext, executemany: bool) -> None:
-+        finish_sql(context)
-+
-+    @event.listens_for(engine, "handle_error")
-+    def fail_sql(error: ExceptionContext) -> None:
-+        finish_sql(error.execution_context)
-```
-
-**File**: `packages/shared-python/shared/core/logging.py` (modified, +1/-0)
-```diff
-@@ -58,6 +58,7 @@ class LogEvent(Enum):
-     RETRIEVAL_QUERY_ROUTER_DECISION = "retrieval.query_router.decision"
-     RETRIEVAL_QUERY_ROUTER_FALLBACK = "retrieval.query_router.fallback"
-     RETRIEVAL_QUERY_COMPLETE = "retrieval.query.complete"
-+    RETRIEVAL_QUERY_TIMING = "retrieval.query.timing"
  
-     S3_WEBHOOK_EVENT = "s3.webhook"
- 
-```
-
-**File**: `packages/shared-python/shared/core/retrieval_timing.py` (added, +134/-0)
-```diff
-@@ -0,0 +1,134 @@
-+"""One bounded timing record per retrieval request. Parallel intervals overlap."""
-+
-+import asyncio
-+from collections.abc import Awaitable, Callable, Coroutine, Iterator
-+from contextlib import contextmanager
-+from contextvars import ContextVar
-+from dataclasses import dataclass, field
-+from functools import wraps
-+from time import perf_counter
-+from typing import ParamSpec, TypeVar
-+
-+from loguru import logger
-+
-+from shared.core.logging import LogEvent
-+
-+_SAMPLE_SECONDS = 0.05
-+_Parameters = ParamSpec("_Parameters")
-+_Result = TypeVar("_Result")
++# The words a user searched with. They are kept in ``retrieval_runs``, not in telemetry.
++_USER_TEXT_FIELDS: frozenset[str] = frozenset({"query"})
++_OMITTED_USER_TEXT: str = "[omitted]"
 +
 +
-+@dataclass
-+class _RequestTiming:
-+    started: float = field(default_factory=perf_counter)
-+    stages: dict[str, dict[str, float]] = field(default_factory=dict)
-+    totals: dict[str, float] = field(default_factory=dict)
-+    active_statements: dict[int, float] = field(default_factory=dict)
-+    maximum_lag: float = 0
-+    closed: bool = False
++def omit_user_text_from_request_attributes(
++    _request: object,
++    attributes: dict[str, Any],
++) -> dict[str, Any]:
++    """What a request span records of its parsed arguments, without the user's words.
 +
-+    def add(self, name: str, started: float, *, stage: bool = False) -> None:
-+        if self.closed:
-+            return
-+        end = perf_counter()
-+        elapsed = (end - started) * 1000
-+        if stage:
-+            values = self.stages.setdefault(name, {})
-+            offset = (started - self.started) * 1000
-+            values["start_ms"] = min(values.get("start_ms", offset), offset)
-+            values["end_ms"] = round((end - self.started) * 1000, 2)
-+        else:
-+            values = self.totals
-+        prefix = "" if stage else name + "_"
-+        values[prefix + "count"] = values.get(prefix + "count", 0) + 1
-+        values[prefix + "ms"] = values.get(prefix + "ms", 0) + elapsed
-+        if not stage:
-+            current = self.stages.setdefault(_stage.get(), {})
-+            current[name + "_ms"] = current.get(name + "_ms", 0) + elapsed
-+            if name == "sql":
-+                current["sql_count"] = current.get("sql_count", 0) + 1
-+                current["sql_max_ms"] = max(current.get("sql_max_ms", 0), elapsed)
++    A validation error repeats the input it rejected, which can be the whole body.
++    """
++    return {
++        "values": {
++            name: _without_user_text(value) for name, value in attributes["values"].items()
++        },
++        "errors": [
++            {key: detail for key, detail in error.items() if key != "input"}
++            for error in attributes["errors"]
++        ],
++    }
 +
 +
-+_request: ContextVar[_RequestTiming | None] = ContextVar("retrieval_timing", default=None)
-+_stage: ContextVar[str] = ContextVar("retrieval_stage", default="outside_stages")
++def _without_user_text(value: object) -> object:
++    if not isinstance(value, BaseModel):
++        return value
++    user_text_fields = _USER_TEXT_FIELDS & type(value).model_fields.keys()
++    if not user_text_fields:
++        return value
++    return value.model_copy(update=dict.fromkeys(user_text_fields, _OMITTED_USER_TEXT))
 +
 +
-+def current_timing() -> _RequestTiming | None:
-+    timing = _request.get()
-+    return timing if timing is not None and not timing.closed else None
-+
-+
-+def measure_stage(
-+    name: str,
-+) -> Callable[
-+    [Callable[_Parameters, Awaitable[_Result]]],
-+    Callable[_Parameters, Coroutine[object, object, _Result]],
-+]:
-+    """Use fixed stage names. Nested SQL is charged to its innermost task-local stage."""
-+    def decorate(
-+        function: Callable[_Parameters, Awaitable[_Result]],
-+    ) -> Callable[_Parameters, Coroutine[object, object, _Result]]:
-+        @wraps(function)
-+        async def measured(*args: _Parameters.args, **kwargs: _Parameters.kwargs) -> _Result:
-+            timing = current_timing()
-+            if timing is None:
-+                return await function(*args, **kwargs)
-+            token = _stage.set(name)
-+            started = perf_counter()
-+            try:
-+                return await function(*args, **kwargs)
-+            finally:
-+                _stage.reset(token)
-+                timing.add(name, started, stage=True)
-+
-+        return measured
-+
-+    return decorate
-+
-+
-+@contextmanager
-+def observe_retrieval(status: Callable[[], int]) -> Iterator[None]:
-+    timing = _RequestTiming()
-+    token = _request.set(timing)
-+    loop = asyncio.get_running_loop()
-+    deadline = loop.time() + _SAMPLE_SECONDS
-+    cancelled = False
-+
-+    def sample() -> None:
-+        nonlocal handle, deadline
-+        now = loop.time()
-+        timing.maximum_lag = max(timing.maximum_lag, now - deadline)
-+        deadline = now + _SAMPLE_SECONDS
-+        handle = loop.call_at(deadline, sample)
-+
-+    handle = loop.call_at(deadline, sample)
-+    try:
-+        yield
-+    except asyncio.CancelledError:
-+        cancelled = True
-+        raise
-+    finally:
-+        handle.cancel()
-+        _request.reset(token)
-+        timing.closed = True
-+        # A blocking handler can finish before the overdue callback runs.
-+        lag = max(timing.maximum_lag, loop.time() - deadline)
-+        totals = {key: round(value, 2) for key, value in timing.totals.items()}
-+        totals.setdefault("checkout_count", 0)
-+        for operation in ("connect", "pool_wait", "acquire", "sql"):
-+            totals.setdefault(operation + "_count", 0)
-+            totals.setdefault(operation + "_ms", 0)
-+        status_code = 499 if cancelled else status()
-+        logger.bind(
-+            event=LogEvent.RETRIEVAL_QUERY_TIMING.value,
-+            status_code=status_code,
-+            cancelled=status_code == 499,
-+            elapsed_ms=round((perf_counter() - timing.started) * 1000, 2),
-+            loop_lag_max_ms=round(lag * 1000, 2),
-+            stages={
-+                name: {key: round(value, 2) for key, value in values.items()}
-+                for name, values in timing.st
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/execution/plan.py` (modified, +4/-0)
-```diff
-@@ -9,6 +9,7 @@
- from sqlalchemy import select
- from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, AsyncSession
- 
-+from shared.core.retrieval_timing import measure_stage
- from shared.core.config import settings
- from shared.core.exceptions.domain_exceptions import ConflictException, UnavailableException
- from shared.core.logging import LogEvent
-@@ -162,6 +163,7 @@ async def _capture_postgresql_epoch(request: RetrievalQuery) -> int:
-             raise LexicalIndexError("PostgreSQL retrieval is gated or another backend is selected", isRetryable=True)
-         return epoch
- 
-+    @measure_stage("native")
-     async def _execute_native(
-         self, request: RetrievalQuery, *, can_retry_classic: bool = True,
-     ) -> dict[str, Any]:
-@@ -437,6 +439,7 @@ async def _execute_with_overrides(
-         return await project_public_retrieval_response(outcome.response)
- 
- 
-+@measure_stage("cache_read")
- async def _read_cached_response(
-     *,
-     user_id: str,
-@@ -473,6 +476,7 @@ async def _read_cached_response(
-     return cache_version, None
- 
- 
-+@measure_stage("cache_write")
- async def _write_cached_response(
-     *,
-     user_id: str,
-```
-
----
-
-### Incident Patch 3: `e59fdc8b` (2026-12-31)
-**Commit Message**: fix(retrieval): supply page similarity and check section ranking boundaries
-
-**File**: `apps/api/tests/contract/test_visual_page_ranking_contract.py` (modified, +28/-13)
-```diff
-@@ -237,27 +237,38 @@ def _coarse_hit(section: str, page: int) -> dict[str, Any]:
- def test_section_lookups_share_one_ranking_query_and_keep_separate_limits(
-     engine: Engine,
+ def _downgrade_expected_logfire_exception(
+     helper: "ExceptionCallbackHelper",
  ) -> None:
-+    # With page 1 hidden, pages 2..200 take the first 199 prefix places.
-+    # Pages 201 and 202 beat all of them on full vectors. Only 201 qualifies.
-     _seed_document(
-         engine,
-         vectors_by_page={
--            page: _vector_with_similarity(1.0 - page * 0.003)
--            for page in range(1, 231)
-+            **{
-+                page: _vector({0: 1.0, _PREFIX_DIMENSIONS + 1: 1.0 + page * 0.01})
-+                for page in range(1, 201)
-+            },
-+            201: _vector_with_similarity(0.9),
-+            202: _vector_with_similarity(0.8),
-+            **{page: _vector_with_similarity(0.1) for page in range(203, 231)},
-         },
-         second_section_pages=(229, 230),
-         hidden_pages=(1,),
-     )
--    rows = [
--        _coarse_hit("First", 2), _coarse_hit("First", 11),
--        _coarse_hit("First", 12), _coarse_hit("Second", 230),
-+    rows: list[dict[str, Any]] = [
-+        _coarse_hit("First", 10),
-+        _coarse_hit("First", 11),
-+        _coarse_hit("First", 201),
-+        _coarse_hit("First", 202),
-+        _coarse_hit("Second", 230),
-     ]
--    query_count = _lookup_section_pages(rows)
--    assert [row.get("matched_page_nums") for row in rows] == [[2], [11], None, [230]]
-+    query_count: int = _lookup_section_pages(rows)
-+    assert [row.get("matched_page_nums") for row in rows] == [[10], None, [201], None, [230]]
-     # Allow an existence check and one ranking query across all requested sections.
-     assert 1 <= query_count <= 2
- 
- 
-+@pytest.mark.parametrize("parent_first", [False, True])
- def test_overlapping_sections_keep_last_match_and_narrow_text_to_visible_pages(
--    engine: Engine,
-+    engine: Engine, parent_first: bool,
- ) -> None:
-     _seed_document(
-         engine,
-@@ -278,17 +289,21 @@ def test_overlapping_sections_keep_last_match_and_narrow_text_to_visible_pages(
-                WHERE id = 'row-10'"""
-         ))
- 
--    child = _coarse_hit("First / Child", 10)
-+    child: dict[str, Any] = _coarse_hit("First / Child", 10)
-     child["chunk_metadata"]["page_texts"] = [
-         {"page_num": 10, "text": "earlier"},
-         {"page_num": 11, "text": "later"},
-     ]
--    # The child ranks both pages. The subsequent parent has nine closer pages
-+    # The child ranks both pages. The parent has nine closer pages
-     # and room only for page 11, even though the prefix prefers page 10.
--    rows = [child, _coarse_hit("First", 1), _coarse_hit("First / Child", 11)]
-+    parent: dict[str, Any] = _coarse_hit("First", 1)
-+    shared: dict[str, Any] = _coarse_hit("First / Child", 11)
-+    rows: list[dict[str, Any]] = [parent, child, shared] if parent_first else [child, parent, shared]
-     _lookup_section_pages(rows)
--    assert [row["matched_page_nums"] for row in rows] == [[11], [1], [11]]
--    assert child["content"] == "later"
-+    assert parent["matched_page_nums"] == [1]
-+    assert shared["matched_page_nums"] == [11]
-+    assert child["matched_page_nums"] == ([11, 10] if parent_first else [11])
-+    assert child["content"] == ("earlier\n\nlater" if parent_first else "later")
- 
- 
- @pytest.mark.parametrize(
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/search/visual_page_ranking.py` (modified, +3/-2)
-```diff
-@@ -186,7 +186,7 @@ def build_section_page_search_sql(filters: VisualPageFilters) -> str:
-     all its chunks in the same order as separate searches. The caller already
-     has their content, so only the identities and page matches travel back.
-     """
--    section_filters = replace(filters, section_clauses="""
-+    section_filters: VisualPageFilters = replace(filters, section_clauses="""
-         AND dc.document_id = target.document_id
-         AND (ds.section_path = target.section_path
-              OR ds.section_path LIKE target.section_path || ' / %')
-@@ -212,7 +212,8 @@ def build_section_page_search_sql(filters: VisualPageFilters) -> str:
-             ),
-             {_NEAREST_PAGES},
-             {_TOP_PAGES}
--            SELECT tp.page_num, tp.distance, {filters.attempt_columns}
-+            SELECT tp.page_num, tp.distance, 1.0 - tp.distance AS similarity,
-+                   {filters.attempt_columns}
-                    dc.document_id, dc.chunk_id, dc.sort_order,
-                    {filters.visual_build} AS visual_build_id
-             FROM top_pages tp
-```
-
-**File**: `packages/shared-python/shared/tests/test_required_query_embedding.py` (modified, +3/-2)
-```diff
-@@ -106,7 +106,7 @@ def page_row(page: int) -> Mock:
-             "document_id": "d", "chunk_id": f"p{page}", "page_num": page, "similarity": 0.9,
-         })
- 
--    database_results = [
-+    database_results: list[Mock] = [
-         has_embeddings,
-         Mock(all=Mock(return_value=[page_row(5)])),
-         has_embeddings,
-@@ -188,13 +188,14 @@ async def test_section_lighting_does_not_copy_pages_from_another_build(
-     }
-     monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
-     monkeypatch.setattr(visual_discovery, "embed_query", Mock(return_value=[0.25, 0.5]))
--    database = Mock(execute=AsyncMock(side_effect=[
-+    database: Mock = Mock(execute=AsyncMock(side_effect=[
-         Mock(scalar=Mock(return_value=True)),
-         Mock(all=Mock(return_value=[Mock(position=1, _mapping={
-             "document_id": "document",
-             "chunk_id": "shared-chunk",
-             "visual_build_id": "later-build",
-             "page_num": 7,
-+            "similarity": 0.9,
-         })])),
-     ]))
- 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #745** (2027-01-01): Reduce page retrieval work and support reference-only page results (@suguanYang)
+- **PR #744** (2027-01-01): fix(api): keep search text out of request telemetry (@EricNGOntos)
 - **PR #742** (2026-12-31): perf(retrieval): batch section page lookups using visible page keys (@suguanYang)
 - **PR #741** (2026-12-31): Trace retrieval stages, database waits and event loop lag (@suguanYang)
 - **PR #738** (2026-12-30): Hotfix: include existing Alembic history in the table reuse release (@suguanYang)
 - **PR #737** (2026-12-30): Hotfix: reuse parsed tables within an agent episode on v1.2.110 (@suguanYang)
-- **PR #732** (2026-12-30): perf(retrieval): reuse parsed tables within an agent episode (@suguanYang)
-- **PR #731** (2026-12-30): Bound parallel verification during frozen grep handover (@suguanYang)
 
 ---
 
@@ -1850,84 +1260,32 @@ Emit one request-scoped timing event for successful, failed and cancelled retrie
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. api): isolate foreground timing and distinguish cancelled connections
+## X. api): keep search text out of request telemetry
 
 **RULE**:
-When implementing operations in `apps/api/tests/contract/test_retrieval_timing.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/api/main.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `752fb8fe`: api): isolate foreground timing and distinguish cancelled connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `73bcd6ce`: api): keep search text out of request telemetry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/contract/test_retrieval_timing.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/main.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from collections.abc import AsyncIterator, Iterator
-import pytest_asyncio
-from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncEngine
-@pytest_asyncio.fixture
-async def engine(
-    monkeypatch: pytest.MonkeyPatch, postgresql_proc: PostgreSQLProcess
-) -> AsyncIterator[AsyncEngine]:
-    try:
-        yield engine
-    finally:
-        await engine.dispose()
-
-@pytest.mark.asyncio
-async def test_connection_creation_reuse_and_contention(
-    engine: AsyncEngine, records: list[dict]
-) -> None:
-    await request(query)
-    await request(query)
-    async with engine.connect():
-        waiting = asyncio.create_task(request(query))
-        await asyncio.sleep(0.06)
-        assert not waiting.done()
-    await asyncio.wait_for(waiting, timeout=3)
-    cold, warm, contended = records
-    assert cold["connect_count"] == 1 and cold["connect_ms"] > 0
-    assert cold["reuse_count"] == cold["connect_failed_count"] == 0
-    assert warm["reuse_count"] == contended["reuse_count"] == 1
-    assert cold["pool_wait_count"] == warm["pool_wait_count"] == 0
-    assert warm["connect_count"] == contended["connect_count"] == 0
-    assert warm["checkout_count"] == 1 and warm["sql_ms"] > 0
-    assert wa
+from shared.core.logging import omit_user_text_from_request_attributes, setup_logging
+                app,
+                excluded_urls="/$,/health,/api/health,/database/*",
+                request_attributes_mapper=omit_user_text_from_request_attributes,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-from collections.abc import Iterator
-@pytest.mark.asyncio
-async def test_connection_creation_reuse_and_contention(
-    monkeypatch: pytest.MonkeyPatch, records: list[dict], postgresql_proc: PostgreSQLProcess
-) -> None:
-    from sqlalchemy import text
-    try:
-        await request(query)
-        await request(query)
-        async with engine.connect():
-            waiting = asyncio.create_task(request(query))
-            await asyncio.sleep(0.06)
-            assert not waiting.done()
-        await asyncio.wait_for(waiting, timeout=3)
-        cold, warm, contended = records
-        assert cold["connect_count"] == 1 and cold["connect_ms"] > 0
-        assert cold["pool_wait_count"] == warm["pool_wait_count"] == 0
-        assert warm["connect_count"] == contended["connect_count"] == 0
-        assert warm["checkout_count"] == 1 and warm["sql_ms"] > 0
-        assert warm["stages"]["outside_stages"]["sql_max_ms"] > 0
-        assert contended["pool_wait_count"] == 1 and contended["pool_wait_ms"] >= 40
-            cancelled = asyncio.create_task(request(query))
-            await asyncio.sleep(0.03)
-            cancelled.cancel()
-            with pytest.raises(asyncio.CancelledError):
-      
+from shared.core.logging import setup_logging
+                app, excluded_urls="/$,/health,/api/health,/database/*"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `752fb8fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `73bcd6ce` are properly handled with clean fallback behavior.

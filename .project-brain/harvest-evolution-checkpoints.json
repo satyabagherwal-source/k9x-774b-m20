@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T21:27:56.264Z",
+  "last_updated": "2027-01-01T21:44:01.043Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -218,7 +218,7 @@
       "staged_for_review": 1
     },
     "ontos-ai-knowhere-learnings.md": {
-      "processed_at": "2026-12-31T10:16:29.793Z",
+      "processed_at": "2027-01-01T21:43:59.033Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -548,7 +548,7 @@
       "staged_for_review": 1
     },
     "1jehuang-jcode-learnings.md": {
-      "processed_at": "2026-12-30T22:15:30.700Z",
+      "processed_at": "2027-01-01T21:43:55.303Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4543,7 +4543,7 @@
       "staged_for_review": 1
     },
     "hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-18T12:26:38.507Z",
+      "processed_at": "2027-01-01T21:43:57.879Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5603,7 +5603,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15390,
+  "total_dossiers_evaluated": 15393,
   "total_canonical_promoted": 1335,
-  "total_staged_for_review": 11382
+  "total_staged_for_review": 11384
 }

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-4DEW",
-    "timestamp": "2026-12-30T19:57:47.624Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "e01d8a7fc131f9debe8769fc6c515f0f79ff97e9b7889e0af994be0fb06cde63",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-4HKV",
-    "timestamp": "2026-12-30T19:57:53.023Z",
-    "repository": "pubkey/rxdb",
-    "learningId": "learn-github-pubkey-rxdb",
-    "contentHash": "90f452ffc72cf3b3c79172b94425151e54fd23ee40a24f75c143274489baceac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-4NUM",
-    "timestamp": "2026-12-30T19:58:01.150Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "80137318e32e77eda21545f4bd81d404561860620944dbac7ade260553452ef6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-QIBV",
-    "timestamp": "2026-12-30T20:15:00.427Z",
-    "repository": "LiquidAI/LFM3-1.7B-GGUF",
-    "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-    "contentHash": "7d513ded4916c8b5dbd6ff64273a3506c6f3b9624e342858a720b3858f7f84b8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-QNF2",
     "timestamp": "2026-12-30T20:15:07.022Z",
     "repository": "infinitered/reactotron",
@@ -7490,6 +7430,66 @@
     "repository": "thebaselab/codeapp",
     "learningId": "learn-github-thebaselab-codeapp",
     "contentHash": "c713d9b7a65d9f47598c2ce7e2d8b851be73f9bf358523bac328a51c88ee00d1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-S1WC",
+    "timestamp": "2027-01-01T21:43:31.740Z",
+    "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
+    "contentHash": "c3d69ebbde23ad3e1a83bb25865269beb5820b6c023559c8c184eae631c7a66f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-S4CE",
+    "timestamp": "2027-01-01T21:43:34.910Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "62fb4cf53b13aa606a06d95ab701b274a0a05729a508ab9764af87e97bd717b5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-SDPU",
+    "timestamp": "2027-01-01T21:43:47.058Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "b5a5212c1fd5094b7d69b8105d69ba0fda9fde1c65ceb0fef90be4644fa70dc9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-SG1V",
+    "timestamp": "2027-01-01T21:43:50.083Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "9df83e33ef77b150f345c9c874623b2e13d43b1b99f46e5ebec200a69a24548a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

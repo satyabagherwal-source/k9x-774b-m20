@@ -23491,3 +23491,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata` | `https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata` | `hf-sc117-q` | Multi-dimensional audit evidence | 2027-01-01T21:27:32.461Z |
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `ef8a8550` | Multi-dimensional audit evidence | 2027-01-01T21:27:34.964Z |
 | `learn-github-thebaselab-codeapp` | `https://github.com/thebaselab/codeapp` | `759f39d1` | Multi-dimensional audit evidence | 2027-01-01T21:27:41.450Z |
+| `learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf` | `https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF` | `hf-dealign` | Multi-dimensional audit evidence | 2027-01-01T21:43:31.747Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `b27264fa` | Multi-dimensional audit evidence | 2027-01-01T21:43:34.916Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `d1fc03b6` | Multi-dimensional audit evidence | 2027-01-01T21:43:47.064Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d2480a0f` | Multi-dimensional audit evidence | 2027-01-01T21:43:50.089Z |

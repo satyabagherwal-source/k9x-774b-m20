@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "17a7a9ec",
+    "sourceVersion": "d2480a0f",
     "license": "Apache-2.0",
-    "contentHash": "6a8c71824bd9a72249b73d6792cde73e2284721fba6e933cc43866f55a4b0635",
-    "lastHarvestedAt": "2027-01-01T20:36:49.942Z",
+    "contentHash": "9df83e33ef77b150f345c9c874623b2e13d43b1b99f46e5ebec200a69a24548a",
+    "lastHarvestedAt": "2027-01-01T21:43:50.089Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "c808745d",
+    "sourceVersion": "d1fc03b6",
     "license": "Apache-2.0",
-    "contentHash": "ad2200d481f16fdcd621202c1dc2954d5604355a1cd437f3b0ffd9d10c564c94",
-    "lastHarvestedAt": "2026-12-31T10:15:56.853Z",
+    "contentHash": "b5a5212c1fd5094b7d69b8105d69ba0fda9fde1c65ceb0fef90be4644fa70dc9",
+    "lastHarvestedAt": "2027-01-01T21:43:47.064Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "029c31f8",
+    "sourceVersion": "b27264fa",
     "license": "MIT",
-    "contentHash": "d79ca8813f7162fbcb0740fc825d336c37bb431fc93dbf54dc597cca9b714078",
-    "lastHarvestedAt": "2026-12-30T22:15:12.636Z",
+    "contentHash": "62fb4cf53b13aa606a06d95ab701b274a0a05729a508ab9764af87e97bd717b5",
+    "lastHarvestedAt": "2027-01-01T21:43:34.916Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -14355,8 +14355,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
     "sourceVersion": "hf-dealignai-qwen4-35b-a3b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "1532ac9e51606e192b069a08145666e3ecdb655ae1ac4ab162c2820a57938677",
-    "lastHarvestedAt": "2026-12-18T12:26:20.944Z",
+    "contentHash": "c3d69ebbde23ad3e1a83bb25865269beb5820b6c023559c8c184eae631c7a66f",
+    "lastHarvestedAt": "2027-01-01T21:43:31.747Z",
     "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf"
   },
   "apache-eventmesh": {

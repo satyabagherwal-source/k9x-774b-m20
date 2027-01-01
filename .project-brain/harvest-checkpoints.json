@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T21:27:41.464Z",
+  "last_updated": "2027-01-01T21:43:50.101Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6a8c71824bd9a72249b73d6792cde73e2284721fba6e933cc43866f55a4b0635",
-      "verified_at": "2027-01-01T20:36:49.953Z",
+      "content_hash": "9df83e33ef77b150f345c9c874623b2e13d43b1b99f46e5ebec200a69a24548a",
+      "verified_at": "2027-01-01T21:43:50.100Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T20:36:49.953Z"
+      "last_updated": "2027-01-01T21:43:50.100Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3577,14 +3577,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "ad2200d481f16fdcd621202c1dc2954d5604355a1cd437f3b0ffd9d10c564c94",
-      "verified_at": "2026-12-31T10:15:56.862Z",
+      "content_hash": "b5a5212c1fd5094b7d69b8105d69ba0fda9fde1c65ceb0fef90be4644fa70dc9",
+      "verified_at": "2027-01-01T21:43:47.075Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T10:15:56.862Z"
+      "last_updated": "2027-01-01T21:43:47.075Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -5542,14 +5542,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "d79ca8813f7162fbcb0740fc825d336c37bb431fc93dbf54dc597cca9b714078",
-      "verified_at": "2026-12-30T22:15:12.648Z",
+      "content_hash": "62fb4cf53b13aa606a06d95ab701b274a0a05729a508ab9764af87e97bd717b5",
+      "verified_at": "2027-01-01T21:43:34.927Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T22:15:12.648Z"
+      "last_updated": "2027-01-01T21:43:34.927Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -21727,14 +21727,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
-      "content_hash": "1532ac9e51606e192b069a08145666e3ecdb655ae1ac4ab162c2820a57938677",
-      "verified_at": "2026-12-18T12:26:20.962Z",
+      "content_hash": "c3d69ebbde23ad3e1a83bb25865269beb5820b6c023559c8c184eae631c7a66f",
+      "verified_at": "2027-01-01T21:43:31.865Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T12:26:20.962Z"
+      "last_updated": "2027-01-01T21:43:31.865Z"
     },
     "apache/eventmesh": {
       "repository": "apache/eventmesh",
