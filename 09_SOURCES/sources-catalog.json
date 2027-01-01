@@ -8203,10 +8203,10 @@
     "repository": "modelcontextprotocol/kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
-    "sourceVersion": "f9de4800",
+    "sourceVersion": "806d3989",
     "license": "NOASSERTION",
-    "contentHash": "a02c430aa14c3392ee781df108ff870af9aaf08497ed5983617fdc2e4c996bb3",
-    "lastHarvestedAt": "2026-12-28T15:05:37.180Z",
+    "contentHash": "62e65397f92156157418a040ccabb1e252ddba4b2f424b134d2faee8520d5aa5",
+    "lastHarvestedAt": "2027-01-01T15:43:08.322Z",
     "learningId": "learn-github-modelcontextprotocol-kotlin-sdk"
   },
   "ivanvorobei-swiftui": {
@@ -13965,8 +13965,8 @@
     "sourceUrl": "https://huggingface.co/LumineResearch/Lumine2",
     "sourceVersion": "hf-lumineresearch-lumine2",
     "license": "Open-Source",
-    "contentHash": "5576beebceabad57e5aa47a97981f1df36d654eeeae754d51ce5c4ff7500cba2",
-    "lastHarvestedAt": "2026-12-18T06:20:00.351Z",
+    "contentHash": "7dabc85ab161fc6aaaa2316d566565421edca459fb32dc426a7101c2d9dfd370",
+    "lastHarvestedAt": "2027-01-01T15:43:00.820Z",
     "learningId": "learn-huggingface-lumineresearch-lumine2"
   },
   "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills": {

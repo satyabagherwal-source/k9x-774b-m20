@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T15:28:14.765Z",
-  "total_records": 5179,
+  "last_updated": "2027-01-01T15:43:21.378Z",
+  "total_records": 5181,
   "domains": {
     "A": {
       "total": 66,
@@ -4696,7 +4696,7 @@
       ]
     },
     "K": {
-      "total": 443,
+      "total": 445,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5140,7 +5140,9 @@
         "DOM-K-B20F1360",
         "DOM-K-CA60B1CF",
         "DOM-K-EDB4EA88",
-        "DOM-K-D352F963"
+        "DOM-K-D352F963",
+        "domain_intelligence-quality-verification-intelligence-modelcontextprotocol-kotlin-sdk-core-invariant",
+        "domain_intelligence-quality-verification-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core"
       ]
     },
     "L": {
@@ -26350,8 +26352,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "832b08bc43b36e80d11d34494e3d6d87587c6168beb05eb62d5226c32cd70a06",
-      "created_at": "2027-01-01T14:24:17.572Z"
+      "content_hash": "c993462e0cb7ec2aad424b63c643dfc6b7a6ebd180029576f9544d32b3c3428a",
+      "created_at": "2027-01-01T15:43:21.378Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -56635,8 +56637,8 @@
       "title": "Research & Knowledge Intelligence: LumineResearch/Lumine2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lumineresearch-lumine2-research-knowledge-intelligence-lumineresearch-lumine2.md",
       "repository": "LumineResearch/Lumine2",
-      "content_hash": "090035db34c9bc51f65ae069a2843e81e5cb0a6b9fcefc7dcc9eb07718bcee8e",
-      "created_at": "2026-12-18T06:20:00.776Z"
+      "content_hash": "90dc379911817913bdf9542af8d48bde76ceed5d146468f12df568704d1b29b7",
+      "created_at": "2027-01-01T15:43:01.348Z"
     },
     "DOM-D-886E13F0": {
       "record_id": "DOM-D-886E13F0",
@@ -56686,8 +56688,8 @@
       "title": "Research & Knowledge Intelligence: hf-lumineresearch-lumine2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lumineresearch-lumine2-learnings-research-knowledge-intelligence-hf-lumineres.md",
       "repository": "hf-lumineresearch-lumine2-learnings",
-      "content_hash": "1765104ab855a2a92cfec46c4aa1b4944be458994cc5bd314c8df2b6a367d692",
-      "created_at": "2026-12-18T06:20:56.818Z"
+      "content_hash": "de598ded5321e4f0ec753575c359c1d70bc3eb5f0d82b7d8dfee999c4c5a7054",
+      "created_at": "2027-01-01T15:43:13.725Z"
     },
     "DOM-H-6B831FB8": {
       "record_id": "DOM-H-6B831FB8",
@@ -94767,6 +94769,24 @@
       "repository": "typicode-kachi-learnings",
       "content_hash": "47ee62acf837c24d0932b79ee40253f936901f8608a0d18c4fed85ff6f69f15f",
       "created_at": "2027-01-01T14:49:39.649Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-modelcontextprotocol-kotlin-sdk-core-invariant": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-modelcontextprotocol-kotlin-sdk-core-invariant",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-modelcontextprotocol-kotlin-sdk-quality-verification-intelligence-modelcontextpr.md",
+      "repository": "modelcontextprotocol/kotlin-sdk",
+      "content_hash": "98a863b0245a37d6308bbe2e7c90bea97c5aa0eee5734ebebb107d99e404a299",
+      "created_at": "2027-01-01T15:43:09.330Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-modelcontextprotocol-kotlin-sdk-learnings-quality-verification-intelligence-mode.md",
+      "repository": "modelcontextprotocol-kotlin-sdk-learnings",
+      "content_hash": "ac3f4eac7b5ab607dfe2bf96c2628a1a2fc3f4b197d85fa21da826acef3588ef",
+      "created_at": "2027-01-01T15:43:18.275Z"
     }
   }
 }

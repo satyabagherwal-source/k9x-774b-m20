@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-VC45",
-    "timestamp": "2026-12-30T14:42:50.261Z",
-    "repository": "storybookjs/storybook",
-    "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "c60ae32788d4108ebbc645e4169193a1d48b1373a0b855404d27c02ddae1991f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-VDIG",
-    "timestamp": "2026-12-30T14:42:52.072Z",
-    "repository": "actions/actions-runner-controller",
-    "learningId": "learn-github-actions-actions-runner-controller",
-    "contentHash": "392335e101a16f4a200635034cf53df3e0c8f68de62c80682e274844d289e3d8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-VHQZ",
     "timestamp": "2026-12-30T14:42:57.563Z",
     "repository": "FastVideo/FastH3-Omni-Comfy",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "c4fdb017f593763955304474ab0f453fa4311fea8d899945b0b1cb6d7c87cb40",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-WFDA",
+    "timestamp": "2027-01-01T15:43:00.814Z",
+    "repository": "LumineResearch/Lumine2",
+    "learningId": "learn-huggingface-lumineresearch-lumine2",
+    "contentHash": "7dabc85ab161fc6aaaa2316d566565421edca459fb32dc426a7101c2d9dfd370",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-WL5O",
+    "timestamp": "2027-01-01T15:43:08.316Z",
+    "repository": "modelcontextprotocol/kotlin-sdk",
+    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+    "contentHash": "62e65397f92156157418a040ccabb1e252ddba4b2f424b134d2faee8520d5aa5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T15:28:01.034Z",
-  "total_cycles_completed": 21922,
-  "total_learnings_persisted": 21922,
-  "total_rules_promoted": 18359,
+  "last_updated": "2027-01-01T15:43:08.330Z",
+  "total_cycles_completed": 21924,
+  "total_learnings_persisted": 21924,
+  "total_rules_promoted": 18360,
   "history": [
-    {
-      "timestamp": "2026-12-31T20:26:20.231Z",
-      "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
-      "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T20:26:28.743Z",
-      "repository": "mikepenz/AboutLibraries",
-      "learningId": "learn-github-mikepenz-aboutlibraries",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T20:26:33.731Z",
       "repository": "freenet/freenet-core",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-01T15:28:01.034Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T15:43:00.828Z",
+      "repository": "LumineResearch/Lumine2",
+      "learningId": "learn-huggingface-lumineresearch-lumine2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T15:43:08.330Z",
+      "repository": "modelcontextprotocol/kotlin-sdk",
+      "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

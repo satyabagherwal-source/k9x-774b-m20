@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T15:05:54.440Z",
+  "timestamp": "2027-01-01T15:43:17.517Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-modelcontextprotocol-kotlin-sdk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [modelcontextprotocol-kotlin-sdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T15:05:54.440Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T15:43:17.517Z`  
 > **Learning ID**: `LEARN-EVO-modelcontextprotocol-kotlin-sdk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source**: github ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
-> **Source Version**: `f9de4800`  
+> **Source Version**: `806d3989`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T15:05:35.290Z  
+> **Timestamp**: 2027-01-01T15:43:06.124Z  
 > **Learning ID**: `learn-github-modelcontextprotocol-kotlin-sdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T15:05:35.285Z  
+> **Harvest Timestamp**: 2027-01-01T15:43:06.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The official Kotlin SDK for Model Context Protocol servers and clients. Maintained in collaboration with JetBrains
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1514 stars
+- **Stars / Engagement**: 1516 stars
 
 ---
 
@@ -1065,11 +1065,11 @@ public open class TransportSendOptions(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1170** (2026-11-16): **Resuming a request stream cancels the other SSE streams in StreamableHttpClientTransport**
-  *Symptoms*: `StreamableHttpClientTransport` runs all its GET streams in one `sseJob`, and `startSseSession` cancels the running job before starting the next. So resuming a request stream (after the server closes it before the response, or via `resumptionToken`) cancels either the standalone GET stream for the rest of the session or another request's resumption, and that request times out. A resumption also ends only on a response, so after a request is cancelled the client keeps reconnecting until the transport closes.  #1091 brings this to TypeScript and Python SDK servers: once the client sends `MCP-Protocol-Version`, they can close request streams to make the client poll.
+- **Issue #1304** (2026-12-30): **Client hands elicitation requests in an undeclared mode to the handler instead of answering -32602**
+  *Symptoms*: **Describe the bug** A client that declares only form mode, `ClientCapabilities(elicitation = ClientCapabilities.Elicitation())`, still passes a URL-mode `elicitation/create` to the handler set with `setElicitationHandler`, and the handler's result goes back to the server. The 2025-11-25 elicitation spec says clients must answer a request in a mode not declared in their capabilities with `-32602` (Invalid params).  **To Reproduce** Steps to reproduce the behavior: 1. Connect a client that declares only form mode, with an elicitation handler that returns `accept`. 2. From the server, send `ElicitRequest(ElicitRequestURLParams(...))` through `ServerSession.request`. (`createElicitation` already refuses this on the server side, so this only happens with servers that don't check the client's modes.)  **Expected behavior** The client answers `-32602` without calling the handler. The TypeScript and Python SDKs reject the request this way before the handler runs.  **Logs** The request returns `ElicitResult(action = accept)` instead of failing with `-32602`.  **Additional context** `Client.wrapRequestHandler` already checks `sampling.tools` for `sampling/createMessage`, but it has no check for the elicitation mode. I have a fix with a test and can open a PR.
 
-- **Issue #1093** (2026-11-09): **stdio: the time to receive a message grows with the square of its size**
-  *Symptoms*: **Describe the bug**  `ReadBuffer.readNextLine()` searches for the newline from the start of the buffer on every `readMessage()` call:  https://github.com/modelcontextprotocol/kotlin-sdk/blob/382e27b0ee5bfd3dad89c9fbc34fff1984e16ecd/kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/ReadBuffer.kt#L65-L72  The stdio transports read up to 8 KiB at a time and call `readMessage()` after each chunk, so the time to receive one message grows with the square of its size. A 15 MiB message arrives in at least 1,920 chunks, and about 14 GiB is searched in total.  **To Reproduce**  The snippet feeds one message to `ReadBuffer` in 8 KiB chunks, as the stdio transports do.  ```kotlin import io.modelcontextprotocol.kotlin.sdk.shared.ReadBuffer import kotlin.time.Duration import kotlin.time.measureTime  fun receive(sizeMiB: Int): Duration {     val data = "x".repeat(sizeMiB * 1024 * 1024)     val frame = """{"jsonrpc":"2.0","method":"notifications/message","params":{"level":"info","data":"$data"}}""" + "\n"     val bytes = frame.encodeToByteArray()     val readBuffer = ReadBuffer()     return measureTime {         for (offset in bytes.indices step 8192) {             readBuffer.append(bytes.copyOfRange(offset, minOf(offset + 8192, bytes.size)))             // null until the last chunk arrives; every call searches the buffer from the start             readBuffer.readMessage()         }     } }  fun main() {     receive(1) // warm-up     for (sizeMiB in listOf(1, 2
+- **Issue #1253** (2027-01-01): **StreamableHttpClientTransport buffers an SSE reply to a POST, so progress notifications only arrive when the stream closes**
+  *Symptoms*: ## Describe the bug  When a server answers a POST with `Content-Type: text/event-stream`, `StreamableHttpClientTransport` delivers none of the events until the server closes the stream. Notifications the server sends before the final response (for example `notifications/progress` during a long tool call) reach `onMessage` together with the response, not as they are sent.  The cause is in `performSend`: it sends the request with `client.post(url) { ... }`. Ktor's `post` reads the whole response body before it returns, so `handleInlineSse` only starts reading `bodyAsChannel()` after the stream has ended.  Seen on `main` at `74c9bec`. Release 0.16.0 has the same `client.post(url)` call in `performSend`; I did not run the repro against the release.  ## To reproduce  Unit-level, with `MockEngine` (can be added to `StreamableHttpClientTransportTest`):  ```kotlin @Test fun `inline SSE events arrive while the POST response is still open`() = runTest {     val body = ByteChannel()     val messages = mutableListOf<JSONRPCMessage>()     val client = HttpClient(MockEngine {         respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "text/event-stream"))     })     val transport = StreamableHttpClientTransport(client, "http://localhost/mcp")     transport.onMessage { messages += it }     transport.start()      withContext(Dispatchers.Default) {         val send = launch { transport.send(JSONRPCRequest(id = "req-1", method = "test")) }         body.writeStringUtf8(        
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1086,558 +1086,1447 @@ public open class TransportSendOptions(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9de4800` (2026-12-27)
-**Commit Message**: chore(deps): bump the all-actions group across 1 directory with 3 updates (#1274)
+### Incident Patch 1: `fbc5d651` (2027-01-01)
+**Commit Message**: fix(client): stream HTTP replies and limit their size (#1321)
 
-Bumps the all-actions group with 3 updates in the / directory:
-[gradle/actions](https://github.com/gradle/actions),
-[github/codeql-action](https://github.com/github/codeql-action) and
-[modelcontextprotocol/conformance](https://github.com/modelcontextprotocol/conformance).
+The Streamable HTTP and SSE client transports now read server replies as
+they arrive instead of saving the whole reply first. A reply body or a
+single event that is too large is rejected. The limit is
+`maxInlineSseEventSize`, 16 MiB by default. Until now it applied only to
+events inside a POST reply.
 
-Updates `gradle/actions` from 6.4.1 to 6.5.0
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/gradle/actions/releases">gradle/actions's
-releases</a>.</em></p>
-<blockquote>
-<h2>v6.5.0</h2>
-<h2>Highlights</h2>
-<h3>Authenticate to Develocity with a GitHub Actions OIDC token</h3>
-<p>When <code>setup-gradle</code> or <code>dependency-submission</code>
-is given a <code>develocity-url</code> but no Develocity access key, it
-now
-mints a GitHub Actions OIDC token with that URL as its audience, and
-exchanges it with Develocity for a short-lived
-access token (<a
-href="https://redirect.github.com/gradle/actions/issues/1147">#1147</a>,
-<a
-href="https://redirect.github.com/gradle/actions/issues/1161">#1161</a>).
-The workflow grants <code>id-token: write</code>, and the Develocity
-server needs a
-matching 
+- An oversized reply fails the request it belongs to. On the GET stream,
+an oversized event closes the stream and goes to `onError`.
+- Events inside a POST reply are delivered right away, not after the
+reply ends.
+- The deprecated SSE transport has a fixed limit of 16 MiB.
 
-**File**: `.github/workflows/apidocs.yaml` (modified, +1/-1)
+Fixes #1253
+
+## How Has This Been Tested?
+- [x] Automated unit / integration tests
+- [ ] Tested manually
+- [ ] Tested in a real application
+
+New tests cover oversized replies and events on both transports, events
+that arrive while the reply is still open, and streams that drop or time
+out. The client tests pass on JVM, JS, Wasm and macOS. The integration
+`jvmTest`, the client conformance suites, `ktlintCheck`, `detekt` and
+`checkKotlinAbi` pass.
+
+## Breaking Changes
+None in the API. Some behavior changes:
+- Replies larger than 16 MiB now fail. If your s
+
+**File**: `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/streamablehttp/StreamableHttpClientTransportIntegrationTest.kt` (modified, +1/-4)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
-           cache: gradle
+@@ -69,10 +69,7 @@ private const val INITIALIZE_RESULT =
+ /** Long enough for a resumption the client should not start, immediate or after a short `retry`, to arrive. */
+ private val RESUMPTION_WINDOW = 500.milliseconds
  
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
+-/**
+- * Drives [StreamableHttpClientTransport]'s GET SSE handling against a scripted server on a real socket;
+- * the MockEngine-based unit tests can't serve SSE.
+- */
++/** Drives [StreamableHttpClientTransport]'s GET SSE handling against a scripted server on a real socket. */
+ class StreamableHttpClientTransportIntegrationTest {
  
-       - name: Generate Dokka Site
-         run: |-
+     @Test
 ```
 
-**File**: `.github/workflows/build.yml` (modified, +3/-3)
+**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/KtorClient.kt` (modified, +2/-2)
 ```diff
-@@ -63,7 +63,7 @@ jobs:
-         run: npm ci
- 
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
-         with:
-           validate-wrappers: true
-           add-job-summary: 'always'
-@@ -135,7 +135,7 @@ jobs:
-           distribution: ${{ env.JAVA_DISTRIBUTION }}
- 
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
-         with:
-           validate-wrappers: true
-           add-job-summary: 'always'
-@@ -177,7 +177,7 @@ jobs:
-           distribution: ${{ env.JAVA_DISTRIBUTION }}
- 
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
-         with:
-           add-job-summary: 'always'
-           cache-read-only: true
+@@ -11,7 +11,7 @@ import kotlin.time.Duration
+  * Returns a new SSE transport for the Model Context Protocol using the provided HttpClient.
+  *
+  * @param urlString Optional URL of the MCP server.
+- * @param reconnectionTime Optional duration to wait before attempting to reconnect.
++ * @param reconnectionTime Ignored: when the stream ends, the transport closes instead of reconnecting.
+  * @param requestBuilder Optional lambda to configure the HTTP request.
+  * @return A [SseClientTransport] configured for MCP communication.
+  */
+@@ -30,7 +30,7 @@ public fun HttpClient.mcpSseTransport(
+  * Creates and connects an MCP client over SSE using the provided HttpClient.
+  *
+  * @param urlString Optional URL of the MCP server.
+- * @param reconnectionTime Optional duration to wait before attempting to reconnect.
++ * @param reconnectionTime Ignored: when the stream ends, the transport closes instead of reconnecting.
+  * @param requestBuilder Optional lambda to configure the HTTP request.
+  * @return A connected [Client] ready for MCP communication.
+  */
 ```
 
-**File**: `.github/workflows/codeql.yml` (modified, +3/-3)
+**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/ResponseBody.kt` (added, +105/-0)
 ```diff
-@@ -34,13 +34,13 @@ jobs:
-           java-version: ${{ env.JAVA_VERSION }}
- 
-       - name: Initialize CodeQL
--        uses: github/codeql-action/init@v4.39.3
-+        uses: github/codeql-action/init@v4.39.7
-         with:
-           languages: java-kotlin
-           build-mode: manual
- 
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
-         with:
-           validate-wrappers: true
-           cache-read-only: true
-@@ -52,6 +52,6 @@ jobs:
-             --no-daemon --rerun-tasks --stacktrace
- 
-       - name: Analyze
--        uses: github/codeql-action/analyze@v4.39.3
-+        uses: github/codeql-action/analyze@v4.39.7
-         with:
-           category: '/language:java-kotlin'
+@@ -0,0 +1,105 @@
++package io.modelcontextprotocol.kotlin.sdk.client
++
++import io.ktor.client.HttpClient
++import io.ktor.client.network.sockets.SocketTimeoutException
++import io.ktor.client.plugins.HttpTimeoutCapability
++import io.ktor.client.plugins.HttpTimeoutConfig
++import io.ktor.client.request.HttpRequestBuilder
++import io.ktor.client.request.accept
++import io.ktor.client.request.prepareGet
++import io.ktor.client.request.url
++import io.ktor.client.statement.HttpResponse
++import io.ktor.client.statement.HttpStatement
++import io.ktor.client.statement.bodyAsChannel
++import io.ktor.http.ContentType
++import io.ktor.http.HttpHeaders
++import io.ktor.http.HttpStatusCode
++import io.ktor.http.charset
++import io.ktor.http.contentType
++import io.ktor.sse.ServerSentEvent
++import io.ktor.utils.io.ByteReadChannel
++import io.ktor.utils.io.LineEnding
++import io.ktor.utils.io.charsets.Charsets
++import io.ktor.utils.io.charsets.TooLongLineException
++import io.ktor.utils.io.core.readText
++import io.ktor.utils.io.readLineStrict
++import io.ktor.utils.io.readTo
++import io.modelcontextprotocol.kotlin.sdk.shared.TooLongFrameException
++import kotlinx.coroutines.flow.Flow
++import kotlinx.coroutines.flow.catch
++import kotlinx.coroutines.flow.flow
++import kotlinx.io.Buffer
++import kotlinx.io.EOFException
++import kotlinx.io.IOException
++
++internal const val DEFAULT_MAX_REPLY_SIZE: Int = 16 * 1024 * 1024
++
++internal suspend fun HttpResponse.bodyAsTextWithLimit(maxSize: Int): String {
++    val body = Buffer()
++    val size = bodyAsChannel().readTo(body, limit = maxSize + 1L)
++    if (size > maxSize) throw TooLongFrameException(size, maxSize)
++    return body.readText(charset() ?: Charsets.UTF_8)
++}
++
++internal suspend fun HttpClient.prepareEventStream(
++    urlString: String?,
++    block: HttpRequestBuilder.() -> Unit,
++): HttpStatement = prepareGet {
++    urlString?.let { url(it) }
++    block()
++    accept(ContentType.Text.EventStream)
++    headers.append(HttpHeaders.CacheControl, "no-store")
++    if (HttpTimeoutCapability in engine.supportedCapabilities) {
++        val timeouts = getCapabilityOrNull(HttpTimeoutCapability) ?: HttpTimeoutConfig()
++        timeouts.requestTimeoutMillis = HttpTimeoutConfig.INFINITE_TIMEOUT_MS
++        setCapability(HttpTimeoutCapability, timeouts)
++    }
++}
++
++internal fun HttpResponse.isEventStream(): Boolean = when (status) {
++    HttpStatusCode.NoContent -> true
++    HttpStatusCode.OK -> contentType()?.match(ContentType.Text.EventStream) ?: true
++    else -> false
++}
++
++internal fun HttpResponse.serverSentEvents(maxSize: Int): Flow<ServerSentEvent> = flow {
++    val channel = bodyAsChannel()
++    while (true) {
++        val event = channel.readEvent(maxSize) ?: break
++        emit(event)
++    }
++}
++
++private suspend fun ByteReadChannel.readEvent(maxSize: Int): ServerSentEvent? {
++    val data = StringBuilder()
++    var event: String? = null
++    var id: String? = null
++    var retry: Long? = null
++
++    while (true) {
++        val line = readLineOrNull(maxSize) ?: return null
++        if (line.isEmpty()) return ServerSentEvent(data.toString().ifEmpty { null }, event, id, retry)
++
++        val value = line.substringAfter(':', missingDelimiterValue = "").trim()
++        when (line.substringBefore(':')) {
++            "data" -> data.append(value)
++            "event" -> event = value
++            "id" -> id = value
++            "retry" -> retry = value.toLongOrNull() ?: retry
++        }
++        if (data.length > maxSize) throw TooLongFrameException(data.length.toLong(), maxSize)
++    }
++}
++
++private suspend fun ByteReadChannel.readLineOrNull(maxSize: Int): String? = try {
++    readLineStrict(maxSize.toLong(), LineEnding.Lenient)
++} catch (_: EOFException) {
++    null
++} catch (_: TooLongLineException) {
++    throw TooLongFrameException(maxSize + 1L, maxSize)
++}
++
++internal fun Flow<ServerSentEvent>.endOnDisconnect(): Flow<ServerSentEvent> = catch { cause ->
++    val timedOut = generateSequence(cause) { it.cause }.any { it is SocketTimeoutException }
++    if (timedOut || cause !is IOException || cause is TooLongFrameException) throw cause
++}
 ```
 
-**File**: `.github/workflows/conformance.yml` (modified, +13/-10)
+**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/SseClientTransport.kt` (modified, +48/-34)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
-           distribution: ${{ env.JAVA_DISTRIBUTION }}
+@@ -3,17 +3,17 @@ package io.modelcontextprotocol.kotlin.sdk.client
+ import io.github.oshai.kotlinlogging.KLogger
+ import io.github.oshai.kotlinlogging.KotlinLogging
+ import io.ktor.client.HttpClient
+-import io.ktor.client.plugins.sse.ClientSSESession
+-import io.ktor.client.plugins.sse.sseSession
++import io.ktor.client.plugins.sse.SSEClientException
+ import io.ktor.client.request.HttpRequestBuilder
+-import io.ktor.client.request.post
++import io.ktor.client.request.preparePost
+ import io.ktor.client.request.setBody
+-import io.ktor.client.request.url
+-import io.ktor.client.statement.bodyAsText
++import io.ktor.client.statement.HttpResponse
++import io.ktor.client.statement.request
+ import io.ktor.http.ContentType
+ import io.ktor.http.HttpHeaders
+ import io.ktor.http.Url
+ import io.ktor.http.append
++import io.ktor.http.contentType
+ import io.ktor.http.isSuccess
+ import io.ktor.http.parseUrl
+ import io.ktor.http.protocolWithAuthority
+@@ -25,12 +25,12 @@ import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.CompletableDeferred
+ import kotlinx.coroutines.CoroutineName
+ import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.ExperimentalCoroutinesApi
+ import kotlinx.coroutines.Job
+ import kotlinx.coroutines.NonCancellable
+ import kotlinx.coroutines.SupervisorJob
+ import kotlinx.coroutines.cancel
+-import kotlinx.coroutines.ensureActive
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.withContext
+ import kotlinx.serialization.SerializationException
+@@ -52,29 +52,45 @@ internal const val SSE_DEPRECATION_MESSAGE =
+ public class SseClientTransport(
+     private val client: HttpClient,
+     private val urlString: String?,
+-    private val reconnectionTime: Duration? = null,
++    reconnectionTime: Duration? = null,
+     private val requestBuilder: HttpRequestBuilder.() -> Unit = {},
+ ) : AbstractClientTransport() {
  
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
-         with:
-           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+     override val logger: KLogger = KotlinLogging.logger {}
  
-@@ -53,11 +53,12 @@ jobs:
-           done
++    init {
++        if (reconnectionTime != null) logger.warn { "reconnectionTime is ignored, the transport does not reconnect" }
++    }
++
+     private val endpoint = CompletableDeferred<String>()
  
-       - name: Run conformance tests
--        uses: modelcontextprotocol/conformance@v0.1.16
-+        uses: modelcontextprotocol/conformance@v0.2.0
-         with:
-           mode: server
-           url: http://localhost:3001/mcp
-           suite: active
-+          spec-version: '2025-11-25'
-           node-version: ${{ env.NODE_VERSION }}
-           expected-failures: ./conformance-test/conformance-baseline.yml
+-    private lateinit var session: ClientSSESession
+-    private lateinit var scope: CoroutineScope
++    private val scope by lazy { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
+     private var job: Job? = null
  
-@@ -85,19 +86,20 @@ jobs:
-           distribution: ${{ env.JAVA_DISTRIBUTION }}
+     override suspend fun initialize() {
+-        session = client.sseSession(reconnectionTime = reconnectionTime) {
+-            urlString?.let { url(it) }
+-            followRedirectsWithinOrigin(client)
+-            requestBuilder()
+-        }
+-
+-        scope = CoroutineScope(session.coroutineContext + SupervisorJob())
+-
+         job = scope.launch(CoroutineName("SseMcpClientTransport.connect#${hashCode()}")) {
+-            collectMessages()
++            try {
++                client.prepareEventStream(urlString) {
++                    followRedirectsWithinOrigin(client)
++                    requestBuilder()
++                }.execute { response ->
++                    if (!response.isEventStream()) {
++                        throw SSEClientException(
++                            response,
++                            message = "Expected an event stream but got ${response.status}, ${response.contentType()}",
++                        )
++                    }
++
++                    collectMessages(response)
++                }
++            } catch (e: CancellationException) {
++                endpoint.cancel(e)
++                throw e
++            } catch (e: SSEClientException) {
++                endpoint.completeExceptionally(e)
++            } catch (e: Exception) {
++                endpoint.completeExceptionally(SSEClientException(cause = e, message = e.message))
++            }
+         }
  
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
-         with:
-           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+         endpoint.await()
+@@ -85,26 +101,24 @@ public class SseClientTransport(
+         check(job?.isActive == true) { "SseClientTransport is closed!" }
+         check(endpoint.isCompleted) { "Not connected!" }
  
-       - name: Build
-         run: ./gradlew :conformance-test:installDist
+-        val response = client.post(endpoint.getCompleted()) {
++        client.preparePost(endpoint.getCompleted()) {
+             followRedirectsWithinOrigin(client)
+             requestBuilder()
+             headers.append(HttpHeaders.ContentType, ContentType.Application.Json)
+             setBody(McpJson.encodeToString(message))
+-        }
+-
+-        if (!response.status.isSuccess()) {
+-            val text = response.bodyAsText()
+-            error("Error POSTing to endpoint (HTTP ${response.status}): $text")
++        }.execute { response ->
++            if (!response.status.isSuccess()) {
++                val text = response.bodyAsTextWithLimit(DEFAULT_MAX_REPLY_SIZE)
++                error("Error POSTing to endpoint (HTTP ${response.status}): $text")
++            }
+         }
  
-       - name: Run conformance tests
--        uses: modelcontextprotocol/conformance@v0.1.16
-+        uses: modelcontextprotocol/conformance@v0.2.0
-         with:
-           mode: client
-           command: conformance-test/build/install/conformance-test/bin/conformance-client
-           scenario: ${{ matrix.scenario }}
-+          spec-version: '2025-11-25'
-           node-version: ${{ env.NODE_VERSION }}
-           expected-failures: ./conformance-test/conformance-baseline.yml
+         logger.debug { "Client successfully sent message via SSE $endpoint" }
+     }
  
-@@ -116,19 +118,20 @@ jobs:
-           distribution: ${{ env.JAVA_DISTRIBUTION }}
- 
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
-         with:
-           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
- 
-       - name: Build
-         run: ./gradlew :conformance-test:installDist
- 
-       - name: Run conformance tests
--        uses: modelcontextprotocol/conformance@v0.1.16
-+        uses: modelcontextprotocol/conformance@v0.2.0
-         with:
-           mode: client
-           command: conformance-test/build/install/conformance-test/bin/conformance-client
-           suite: auth
-+          spec-version: '2025-11-25'
-           node-version: ${{ env.NODE_VERSION }}
-           expected-failures: ./conformance-test/conformance-baseline.yml
- 
-@@ -159,7 +162,7 @@ jobs:
-           node-version: ${{ env.NODE_VERSION }}
- 
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
-         with:
-           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
- 
-@@ -177,7 +180,7 @@ jobs:
-         scenario:
-           - auth/client-credentials-jwt
-           - auth/client-credentials-basic
--          - auth/cross-app-access-complete-flow
-+          - auth/enterprise-managed-authorization
- 
-     steps:
-       - uses: actions/checkout@v7
-@@ -189,15 +192,15 @@ jobs:
-           distribution: ${{ env.JAVA_DISTRIBUTION }}
- 
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
-         with:
-           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
- 
-       - name: Build
-         run: ./gradlew :conformance-test:installDist
- 
-       - name: Run conformance tests
--        uses: modelcontextprotocol/conformance@v0.1.16
-+        uses: modelcontextprotocol/conformance@v0.2.0
-         with:
-           mode: client
-           command: conformance-test/build/install/conformance-test/bin/conformance-client
+-    private suspend fun CoroutineScope.collectMessages() {
++    private suspend
 ```
 
-**File**: `.github/workflows/gradle-publish.yml` (modified, +1/-1)
+**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/StreamableHttpClientTransport.kt` (modified, +76/-120)
 ```diff
-@@ -30,7 +30,7 @@ jobs:
-           node-version: '22' # increase only after https://github.com/nodejs/node/issues/56645 will be fixed
+@@ -3,26 +3,18 @@ package io.modelcontextprotocol.kotlin.sdk.client
+ import io.github.oshai.kotlinlogging.KLogger
+ import io.github.oshai.kotlinlogging.KotlinLogging
+ import io.ktor.client.HttpClient
+-import io.ktor.client.plugins.sse.ClientSSESession
+-import io.ktor.client.plugins.sse.SSEClientException
+-import io.ktor.client.plugins.sse.sseSession
+ import io.ktor.client.request.HttpRequestBuilder
+ import io.ktor.client.request.accept
+-import io.ktor.client.request.delete
+ import io.ktor.client.request.headers
+-import io.ktor.client.request.post
++import io.ktor.client.request.prepareDelete
++import io.ktor.client.request.preparePost
+ import io.ktor.client.request.setBody
+ import io.ktor.client.statement.HttpResponse
+-import io.ktor.client.statement.bodyAsChannel
+-import io.ktor.client.statement.bodyAsText
+ import io.ktor.http.ContentType
+ import io.ktor.http.HttpHeaders
+-import io.ktor.http.HttpMethod
+ import io.ktor.http.HttpStatusCode
+ import io.ktor.http.contentType
+ import io.ktor.http.isSuccess
+-import io.ktor.utils.io.charsets.TooLongLineException
+-import io.ktor.utils.io.readUTF8Line
+ import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.InternalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.shared.AbstractClientTransport
+@@ -70,14 +62,6 @@ import kotlin.time.Duration.Companion.seconds
+ private const val MCP_SESSION_ID_HEADER = "mcp-session-id"
+ private const val MCP_RESUMPTION_TOKEN_HEADER = "Last-Event-ID"
  
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
+-/**
+- * Default maximum size, in characters, of a single inline SSE event assembled from a POST response.
+- *
+- * Mirrors the stdio transport's 16 MiB frame cap: a server that streams `data:` lines without ever
+- * terminating the event cannot grow the client's buffer without bound.
+- */
+-private const val DEFAULT_MAX_INLINE_SSE_EVENT_SIZE: Int = 16 * 1024 * 1024
+-
+ /**
+  * Represents an error from the Streamable HTTP transport.
+  *
+@@ -87,12 +71,6 @@ private const val DEFAULT_MAX_INLINE_SSE_EVENT_SIZE: Int = 16 * 1024 * 1024
+ public class StreamableHttpError(public val code: Int? = null, message: String? = null) :
+     Exception("Streamable HTTP error: $message")
  
-       - name: Check
-         run: ./gradlew check --no-configuration-cache
+-private sealed interface ConnectResult {
+-    data class Success(val session: ClientSSESession) : ConnectResult
+-    data object NonRetryable : ConnectResult
+-    data object Failed : ConnectResult
+-}
+-
+ /**
+  * Client transport implementing the MCP Streamable HTTP transport specification.
+  *
+@@ -108,17 +86,16 @@ private sealed interface ConnectResult {
+  * @param client Ktor HTTP client used for all requests
+  * @param url MCP endpoint URL
+  * @param reconnectionOptions reconnection backoff and retry-limit settings for the SSE stream
+- * @param maxInlineSseEventSize maximum size, in characters, of a single inline SSE event parsed from a
+- *      POST response; a server that exceeds it (including by never terminating an event) fails the send
+- *      with [io.modelcontextprotocol.kotlin.sdk.shared.TooLongFrameException]. Defaults to 16 MiB.
++ * @param maxInlineSseEventSize maximum size of one SSE event or of any other reply body, 16 MiB by default. A larger
++ *      one fails the send or, on the GET stream, closes that stream and goes to [onError].
+  * @param requestBuilder builder applied to every outgoing HTTP request, e.g. for adding auth headers
+  */
+ @OptIn(InternalMcpApi::class)
+ public class StreamableHttpClientTransport(
+     private val client: HttpClient,
+     private val url: String,
+     private val reconnectionOptions: ReconnectionOptions = ReconnectionOptions(),
+-    private val maxInlineSseEventSize: Int = DEFAULT_MAX_INLINE_SSE_EVENT_SIZE,
++    private val maxInlineSseEventSize: Int = DEFAULT_MAX_REPLY_SIZE,
+     private val requestBuilder: HttpRequestBuilder.() -> Unit = {},
+ ) : AbstractClientTransport() {
+ 
+@@ -173,6 +150,12 @@ public class StreamableHttpClientTransport(
+         val serverRetryDelay: Duration? = null,
+     )
+ 
++    private sealed interface ConnectResult {
++        data class Success(val stream: SseStreamResult) : ConnectResult
++        data object NonRetryable : ConnectResult
++        data object Failed : ConnectResult
++    }
++
+     override suspend fun initialize() {
+         logger.debug { "Client transport is starting..." }
+     }
+@@ -199,16 +182,22 @@ public class StreamableHttpClientTransport(
+         }
+ 
+         val jsonBody = McpJson.encodeToString(message)
+-        val response = client.post(url) {
++        client.preparePost(url) {
+             followRedirectsWithinOrigin(client)
+             applyCommonHeaders(this)
+             applyStandardPostHeaders(this, message)
+             headers.append(HttpHeaders.Accept, "${ContentType.Application.Json}, ${ContentType.Text.EventStream}")
+             contentType(ContentType.Application.Json)
+             setBody(jsonBody)
+             requestBuilder()
+-        }
++        }.execute { response -> handlePostResponse(message, response, options) }
++    }
+ 
++    private suspend fun handlePos
 ```
 
-**File**: `.github/workflows/samples.yml` (modified, +1/-1)
+**File**: `kotlin-sdk-client/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/client/sse/MockSseClientEngine.kt` (modified, +11/-24)
 ```diff
-@@ -46,7 +46,7 @@ jobs:
-           distribution: ${{ env.JAVA_DISTRIBUTION }}
+@@ -2,10 +2,8 @@ package io.modelcontextprotocol.kotlin.sdk.client.sse
  
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v6.4.1
-+        uses: gradle/actions/setup-gradle@v6.5.0
-         with:
-           validate-wrappers: true
-           add-job-summary: 'always'
+ import io.ktor.client.engine.HttpClientEngine
+ import io.ktor.client.engine.HttpClientEngineConfig
+-import io.ktor.client.plugins.sse.SSECapability
+ import io.ktor.client.request.HttpRequestData
+ import io.ktor.client.request.HttpResponseData
+-import io.ktor.client.request.ResponseAdapterAttributeKey
+ import io.ktor.http.Headers
+ import io.ktor.http.HttpMethod
+ import io.ktor.http.HttpProtocolVersion
+@@ -15,11 +13,13 @@ import io.ktor.util.date.GMTDate
+ import io.ktor.utils.io.ByteChannel
+ import io.ktor.utils.io.ByteReadChannel
+ import io.ktor.utils.io.InternalAPI
++import io.ktor.utils.io.close
+ import io.ktor.utils.io.writeStringUtf8
+ import kotlinx.coroutines.CoroutineDispatcher
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.Job
+ import kotlinx.coroutines.SupervisorJob
++import kotlinx.io.IOException
+ import kotlin.coroutines.CoroutineContext
+ 
+ @OptIn(InternalAPI::class)
+@@ -30,15 +30,14 @@ internal open class MockSseClientEngine(
+ ) : HttpClientEngine {
+ 
+     override val config = HttpClientEngineConfig()
+-    override val supportedCapabilities = setOf(SSECapability)
+ 
+     private val job = SupervisorJob()
+     override val coroutineContext: CoroutineContext = dispatcher + job
+ 
+     private val channel by lazy { ByteChannel(true) }
+ 
+     override suspend fun execute(data: HttpRequestData): HttpResponseData = when (data.method) {
+-        HttpMethod.Get -> respondWithSseEndpointEvent(data)
++        HttpMethod.Get -> respondWithSseEndpointEvent()
+ 
+         HttpMethod.Post -> {
+             onPostRequest(data)
+@@ -57,39 +56,27 @@ internal open class MockSseClientEngine(
+      * Closes the SSE byte channel without disposing the engine, simulating a server-side
+      * disconnect of the SSE stream.
+      */
+-    fun disconnectSseStream() {
+-        channel.close()
++    fun disconnectSseStream(cause: IOException = IOException("Connection reset")) {
++        channel.close(cause)
+     }
+ 
++    suspend fun writeSse(text: String) = channel.writeStringUtf8(text)
++
+     private fun responseContext(): CoroutineContext = dispatcher + Job()
+ 
+-    private suspend fun respondWithSseEndpointEvent(data: HttpRequestData): HttpResponseData {
+-        val sseResponseAdapter = requireNotNull(data.attributes.getOrNull(ResponseAdapterAttributeKey)) {
+-            "Missing SSE response adapter."
+-        }
++    private suspend fun respondWithSseEndpointEvent(): HttpResponseData {
+         channel.writeStringUtf8(endpointEvent())
+         channel.flush()
+-        val responseContext = responseContext()
+-        val responseBody = sseResponseAdapter.adapt(
+-            data,
+-            HttpStatusCode.OK,
+-            eventStreamHeader,
+-            channel,
+-            data.body,
+-            responseContext,
+-        ) ?: error("Failed to adapt SSE response.")
+         return HttpResponseData(
+             statusCode = HttpStatusCode.OK,
+             requestTime = GMTDate(),
+-            headers = eventStreamHeader,
++            headers = headersOf("Content-Type", "text/event-stream"),
+             version = HttpProtocolVersion.HTTP_1_1,
+-            body = responseBody,
+-            callContext = responseContext,
++            body = channel,
++            callContext = responseContext(),
+         )
+     }
+ 
+-    private val eventStreamHeader by lazy { headersOf("Content-Type", "text/event-stream") }
+-
+     private fun endpointEvent(): String = buildString {
+         appendLine("event: endpoint")
+         appendLine("data: $endpoint")
 ```
 
-**File**: `conformance-test/README.md` (modified, +3/-4)
+**File**: `kotlin-sdk-client/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/client/sse/SseClientTransportTest.kt` (modified, +64/-0)
 ```diff
-@@ -2,8 +2,8 @@
+@@ -5,11 +5,17 @@ package io.modelcontextprotocol.kotlin.sdk.client.sse
+ import io.kotest.assertions.throwables.shouldThrow
+ import io.kotest.matchers.collections.shouldBeEmpty
+ import io.kotest.matchers.shouldBe
++import io.kotest.matchers.string.shouldContain
+ import io.kotest.matchers.types.shouldBeInstanceOf
+ import io.ktor.client.HttpClient
+ import io.ktor.client.HttpClientConfig
++import io.ktor.client.engine.mock.MockEngine
++import io.ktor.client.engine.mock.respond
++import io.ktor.client.plugins.SocketTimeoutException
+ import io.ktor.client.plugins.defaultRequest
+ import io.ktor.client.plugins.sse.SSE
++import io.ktor.client.plugins.sse.SSEClientException
++import io.ktor.client.request.HttpRequestBuilder
+ import io.ktor.client.request.HttpRequestData
+ import io.ktor.client.request.HttpResponseData
+ import io.ktor.http.HttpHeaders
+@@ -18,13 +24,16 @@ import io.ktor.http.HttpProtocolVersion
+ import io.ktor.http.HttpStatusCode
+ import io.ktor.http.headersOf
+ import io.ktor.util.date.GMTDate
++import io.ktor.utils.io.ByteChannel
+ import io.ktor.utils.io.ByteReadChannel
+ import io.modelcontextprotocol.kotlin.sdk.client.RedirectNotFollowedException
+ import io.modelcontextprotocol.kotlin.sdk.client.SseClientTransport
++import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCMessage
+ import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCNotification
+ import kotlinx.coroutines.CompletableDeferred
+ import kotlinx.coroutines.Job
+ import kotlinx.coroutines.test.runTest
++import kotlinx.io.IOException
+ import kotlin.test.Test
  
- Conformance tests for the Kotlin MCP SDK. Uses the external
- [`@modelcontextprotocol/conformance`](https://www.npmjs.com/package/@modelcontextprotocol/conformance)
--runner to validate compliance with the MCP specification. The handshake-era suites are pinned to **0.1.16**;
--the 2026-07-28 suites to **0.2.0-alpha.12**.
-+runner to validate compliance with the MCP specification. The runner is pinned to **0.2.0**;
-+`server`, `client` and the auth suite run at protocol version 2025-11-25, the extension auth scenarios at the latest one.
+ private const val SSE_URL = "http://example.com/api/mcp/sse"
+@@ -184,16 +193,71 @@ class SseClientTransportTest {
+         val engine = CapturingSseClientEngine(endpoint = "/messages?sessionId=abc")
+         val transport = sseTransport(SSE_URL, engine)
+         val closed = CompletableDeferred<Unit>()
++        val errors = mutableListOf<Throwable>()
+         transport.onClose { closed.complete(Unit) }
++        transport.onError { errors += it }
  
- ## Prerequisites
+         transport.start()
+         engine.disconnectSseStream()
  
-@@ -41,8 +41,7 @@ Any `[extra-args]` are forwarded to the conformance runner (e.g. `--verbose`).
+         closed.await()
++        errors.shouldBeEmpty()
++        transport.close()
++        engine.close()
++    }
++
++    @Test
++    fun `a socket timeout on the SSE stream is reported`() = runTest {
++        val engine = CapturingSseClientEngine(endpoint = "/messages?sessionId=abc")
++        val transport = sseTransport(SSE_URL, engine)
++        val reported = CompletableDeferred<Throwable>()
++        transport.onError { reported.complete(it) }
++        transport.start()
++
++        engine.disconnectSseStream(SocketTimeoutException(HttpRequestBuilder().build()))
++
++        reported.await().message.orEmpty() shouldContain "Socket timeout"
++        transport.close()
++        engine.close()
++    }
++
++    @Test
++    fun `keep-alive comments are not reported as errors`() = runTest {
++        val engine = CapturingSseClientEngine(endpoint = "/messages?sessionId=abc")
++        val transport = sseTransport(SSE_URL, engine)
++        val received = CompletableDeferred<JSONRPCMessage>()
++        val errors = mutableListOf<Throwable>()
++        transport.onMessage { received.complete(it) }
++        transport.onError { errors += it }
++        transport.start()
++
++        engine.writeSse(": keep-alive\n\n")
++        engine.writeSse("""data: {"jsonrpc":"2.0","method":"test"}""" + "\n\n")
++
++        received.await() shouldBe JSONRPCNotification(method = "test")
++        errors.shouldBeEmpty()
+         transport.close()
+         engine.close()
+     }
  
- 1. **Builds** the module via `./gradlew :conformance-test:installDist`
- 2. For `server` and `server-modern` — starts the conformance server on `localhost:3001`, polls until ready
--3. Invokes `npx @modelcontextprotocol/conformance@0.1.16` (`@0.2.0-alpha.12` for `server-modern` and `client-modern`)
--   with the appropriate arguments
-+3. Invokes `npx @modelcontextprotocol/conformance@0.2.0` with the appropriate arguments
- 4. Saves results to `conformance-test/results/<command>/`
- 5. Cleans up the server process on exit
- 6. Exits non-zero if any suite fails
++    @Test
++    fun `start fails on a reply that is not an event stream without waiting for its end`() = runTest {
++        val engine = MockEngine { respond(ByteChannel(), headers = headersOf(HttpHeaders.ContentType, "text/html")) }
++
++        val exception = shouldThrow<SSEClientException> { SseClientTransport(HttpClient(engine), SSE_URL).start() }
++
++        exception.response?.status shouldBe HttpStatusCode.OK
++    }
++
++    @Test
++    fun `start fails with SSEClientException when the server is unreachable`() = runTest {
++        val engine = MockEngine { throw IOException("Connection refused") }
++
++        val exception = shouldThrow<SSEClientException> { SseClientTransport(HttpClient(engine), SSE_URL).start() }
++
++        exception.message shouldBe "Connection refused"
++    }
++
+     private fun sseTransport(
+         sseUrl: String,
+         engine: CapturingSseClientEngine,
 ```
 
-**File**: `conformance-test/run-conformance.sh` (modified, +8/-5)
+**File**: `kotlin-sdk-client/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/client/streamable/http/StreamableHttpClientTransportTest.kt` (modified, +172/-6)
 ```diff
-@@ -9,8 +9,8 @@ set -uo pipefail
- SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1; pwd)"
- PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." || exit 1; pwd)"
+@@ -10,7 +10,11 @@ import io.ktor.client.HttpClient
+ import io.ktor.client.engine.mock.MockEngine
+ import io.ktor.client.engine.mock.MockRequestHandler
+ import io.ktor.client.engine.mock.respond
++import io.ktor.client.plugins.HttpTimeoutCapability
++import io.ktor.client.plugins.HttpTimeoutConfig
+ import io.ktor.client.plugins.sse.SSE
++import io.ktor.client.plugins.timeout
++import io.ktor.client.request.HttpRequestBuilder
+ import io.ktor.client.request.HttpRequestData
+ import io.ktor.http.ContentType
+ import io.ktor.http.Headers
+@@ -19,9 +23,13 @@ import io.ktor.http.HttpMethod
+ import io.ktor.http.HttpStatusCode
+ import io.ktor.http.content.TextContent
+ import io.ktor.http.headersOf
++import io.ktor.utils.io.ByteChannel
+ import io.ktor.utils.io.ByteReadChannel
++import io.ktor.utils.io.writeStringUtf8
++import io.ktor.utils.io.writer
+ import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.client.Client
++import io.modelcontextprotocol.kotlin.sdk.client.ReconnectionOptions
+ import io.modelcontextprotocol.kotlin.sdk.client.StreamableHttpClientTransport
+ import io.modelcontextprotocol.kotlin.sdk.client.StreamableHttpError
+ import io.modelcontextprotocol.kotlin.sdk.shared.TooLongFrameException
+@@ -39,19 +47,26 @@ import io.modelcontextprotocol.kotlin.sdk.types.PROTOCOL_VERSION_META_KEY
+ import io.modelcontextprotocol.kotlin.sdk.types.RPCError
+ import io.modelcontextprotocol.kotlin.sdk.types.RequestId
+ import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
++import kotlinx.coroutines.CompletableDeferred
++import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.launch
+ import kotlinx.coroutines.test.runTest
+ import kotlinx.coroutines.withContext
++import kotlinx.io.IOException
+ import kotlinx.serialization.json.JsonObject
+ import kotlinx.serialization.json.buildJsonObject
+ import kotlinx.serialization.json.put
+ import kotlinx.serialization.json.putJsonObject
+ import kotlin.test.Test
++import kotlin.time.Duration.Companion.milliseconds
  
--CONFORMANCE_VERSION="0.1.16"
--MODERN_CONFORMANCE_VERSION="0.2.0-alpha.12"
-+CONFORMANCE_VERSION="0.2.0"
-+SPEC_VERSION="2025-11-25"
- MODERN_SPEC_VERSION="2026-07-28"
- PORT="${MCP_PORT:-3001}"
- SERVER_URL="http://localhost:${PORT}/mcp"
-@@ -94,6 +94,7 @@ run_server_suite() {
-     local rc=0
-     npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" server \
-         --url "$SERVER_URL" \
-+        --spec-version "$SPEC_VERSION" \
-         --output-dir "$output_dir" \
-         --expected-failures "$SCRIPT_DIR/conformance-baseline.yml" \
-         "$@" || rc=$?
-@@ -114,6 +115,7 @@ run_client_suite() {
-         npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" client \
-             --command "$CLIENT_DIST" \
-             --scenario "$scenario" \
-+            --spec-version "$SPEC_VERSION" \
-             --output-dir "$output_dir" \
-             --expected-failures "$SCRIPT_DIR/conformance-baseline.yml" \
-             "$@" || rc=$?
-@@ -132,11 +134,12 @@ run_client_auth_suite() {
-     npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" client \
-         --command "$CLIENT_DIST" \
-         --suite auth \
-+        --spec-version "$SPEC_VERSION" \
-         --output-dir "$output_dir" \
-         --expected-failures "$SCRIPT_DIR/conformance-baseline.yml" \
-         "$@" || rc=$?
+ private const val URL = "http://localhost:8080/mcp"
+ private const val SESSION_ID_HEADER = "mcp-session-id"
+ private const val SESSION_ID = "test-session-id"
+ private const val MAX_INLINE_SSE_EVENT_SIZE = 16 * 1024 * 1024
++private val EVENT_STREAM_HEADERS = headersOf(HttpHeaders.ContentType, ContentType.Text.EventStream.toString())
  
--    local extra_scenarios=("auth/client-credentials-jwt" "auth/client-credentials-basic" "auth/cross-app-access-complete-flow")
-+    local extra_scenarios=("auth/client-credentials-jwt" "auth/client-credentials-basic" "auth/enterprise-managed-authorization")
-     for scenario in "${extra_scenarios[@]}"; do
-         npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" client \
-             --command "$CLIENT_DIST" \
-@@ -157,7 +160,7 @@ run_server_modern_suite() {
-     echo "=========================================="
-     start_server || return 1
-     local rc=0
--    npx "@modelcontextprotocol/conformance@$MODERN_CONFORMANCE_VERSION" server \
-+    npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" server \
-         --url "$MODERN_SERVER_URL" \
-         --suite all \
-         --spec-version "$MODERN_SPEC_VERSION" \
-@@ -176,7 +179,7 @@ run_client_modern_suite() {
-     echo "  Running CLIENT conformance tests ($MODERN_SPEC_VERSION)"
-     echo "=========================================="
-     local rc=0
--    npx "@modelcontextprotocol/conformance@$MODERN_CONFORMANCE_VERSION" client \
-+    npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" client \
-         --command "$CLIENT_DIST" \
-         --suite all \
-         --spec-version "$MODERN_SPEC_VERSION" \
+ @OptIn(ExperimentalMcpApi::class)
+ class StreamableHttpClientTransportTest {
+@@ -64,14 +79,22 @@ class StreamableHttpClientTransportTest {
+ 
+     private fun createTransport(
+         maxInlineSseEventSize: Int = MAX_INLINE_SSE_EVENT_SIZE,
++        reconnectionOptions: ReconnectionOptions = ReconnectionOptions(),
++        requestBuilder: HttpRequestBuilder.() -> Unit = {},
+         handler: MockRequestHandler = { respond("", HttpStatusCode.Accepted) },
+     ): StreamableHttpClientTransport {
+         val engine = MockEngine { data ->
+             requests += data
+             handler(data)
+         }
+         val httpClient = HttpClient(engine) { install(SSE) }
+-        return StreamableHttpClientTransport(httpClient, URL, maxInlineSseEventSize = maxInlineSseEventSize).apply {
++        return StreamableHttpClientTransport(
++            httpClient,
++            URL,
++            reconnectionOptions,
++            maxInlineSseEventSize,
++            requestBuilder,
++        ).apply {
+             onMessage { messages += it }
+             onError { errors += it }
+         }
+@@ -425,6 +448,150 @@ class StreamableHttpClientTransportTest {
+         errors.shouldBeEmpty()
+     }
+ 
++    @Test
++    fun `should fail the send on a reply larger than the size limit without waiting for its end`() = runTest {
++        listOf(
++            HttpStatusCode.OK to ContentType.Application.Json,
++            HttpStatusCode.OK to ContentType.Text.Plain,
++            HttpStatusCode.InternalServerError to ContentType.Text.Plain,
++        ).forEach { (status, contentType) ->
++            withClue("$status, $contentType") {
++                val transport = createTransport(maxInlineSseEventSize = 64) {
++                    respond(
++                        unfinishedBody("A".repeat(65)),
++                        status,
++                        headersOf(HttpHeaders.ContentType, contentType.toString()),
++                    )
++                }
++                transport.start()
++
++                val exception = shouldThrow<McpException> { transport.send(request) }
++
++                exception.cause.shouldBeInstanceOf<TooLongFrameException>()
++                transport.close()
++            }
++        }
++    }
++
++    @Test
++    fun `should deliver inline SSE events while the reply is still open`() = runTest {
++        val received = CompletableDeferred<JSONRPCMessage>()
++        val transport = createTransport {
++            respond(
++                unfinishedBody(sseEvent("""data: {"jsonrpc":"2.0","method":"notifications/tools/list_changed"}
 ```
 
 ---
 
-### Incident Patch 2: `6d738127` (2026-12-26)
-**Commit Message**: chore(deps): bump dev.detekt:detekt-gradle-plugin from 2.0.0-alpha.6 to 2.0.0-alpha.8 (#1266)
+### Incident Patch 2: `da48186c` (2027-01-01)
+**Commit Message**: fix(client): follow redirects only within the origin (#1319)
 
-Bumps
-[dev.detekt:detekt-gradle-plugin](https://github.com/detekt/detekt) from
-2.0.0-alpha.6 to 2.0.0-alpha.8.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/detekt/detekt/releases">dev.detekt:detekt-gradle-plugin's
-releases</a>.</em></p>
-<blockquote>
-<h2>v2.0.0-alpha.8</h2>
-<h2>2.0.0-alpha.8 - 2026-12-11</h2>
-<p>This is an alpha release of Detekt 2.0.0. It's built against Kotlin
-2.5.0, Gradle 9.9.4, AGP 9.5.3 and is tested against JDK 25.</p>
-<h3>Notable Changes</h3>
-<ul>
-<li>detekt now uses the official Kotlin Analysis API dependencies and
-analyzes code with Kotlin 2.5.0 - <a
-href="https://redirect.github.com/detekt/detekt/pull/9888">#9888</a></li>
-<li><code>detekt-rules-ktlint-wrapper</code> now uses the new ktlint
-major version <code>2.0.0</code> - <a
-href="https://redirect.github.com/detekt/detekt/pull/9708">#9708</a></li>
-<li>New rule: <code>RedundantExplicitOperatorCall</code> - <a
-href="https://redirect.github.com/detekt/detekt/pull/9953">#9953</a></li>
-</ul>
-<h3>Breaking Changes</h3>
-<ul>
-<li>Custom rules need to be reviewed and may nee
+The Streamable HTTP, SSE and WebSocket client transports now follow a
+redirect only within the same origin, or from http to https on the same
+host. Where the HTTP client would follow a redirect elsewhere, the
+request fails with an error that names the new address.
 
-**File**: `config/detekt/detekt.yml` (modified, +130/-97)
+- The GET stream reports such a redirect through `onError` and stops
+reconnecting.
+- Other requests that the app sends through the same HTTP client are
+redirected as before.
+- On JS and Wasm, fetch no longer follows redirects on its own. Browsers
+hide where a redirect points, so every redirect is refused there.
+
+## How Has This Been Tested?
+- [x] Automated unit / integration tests
+- [ ] Tested manually
+- [ ] Tested in a real application
+
+New tests cover a redirect on each transport, a retry by the app and an
+HTTP client that the app uses at the same time. The client tests pass on
+JVM, JS, Wasm and macOS. The integration `jvmTest`, `ktlintCheck`,
+`detekt` and `checkKotlinAbi` pass.
+
+## Breaking Changes
+None in the API. If a server redirects to another origin, use the new
+address as the endpoint. On JS and Wasm, a redirected POST now fails, as
+it already does on
+
+**File**: `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/streamablehttp/StreamableHttpClientTransportIntegrationTest.kt` (modified, +22/-1)
 ```diff
-@@ -3,9 +3,6 @@ config:
-   warningsAsErrors: false
-   checkExhaustiveness: false
+@@ -6,6 +6,7 @@ import io.kotest.matchers.shouldBe
+ import io.ktor.client.HttpClient
+ import io.ktor.client.plugins.sse.SSE
+ import io.ktor.http.ContentType
++import io.ktor.http.HttpHeaders
+ import io.ktor.http.HttpStatusCode
+ import io.ktor.server.engine.embeddedServer
+ import io.ktor.server.request.receiveText
+@@ -111,6 +112,24 @@ class StreamableHttpClientTransportIntegrationTest {
+         client.ping()
+     }
  
--processors:
--  active: false
--
- console-reports:
-   active: true
-   exclude:
-@@ -116,17 +113,6 @@ complexity:
-   NestedBlockDepth:
-     active: true
-     allowedDepth: 4
--  NestedScopeFunctions:
--    active: false
--    allowedDepth: 1
--    functions:
--      - 'kotlin.apply'
--      - 'kotlin.run'
--      - 'kotlin.with'
--      - 'kotlin.let'
--      - 'kotlin.also'
--  ReplaceSafeCallChainWithRun:
--    active: false
-   StringLiteralDuplication:
-     active: false
-     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
-@@ -160,6 +146,8 @@ coroutines:
-       - 'IO'
-       - 'Default'
-       - 'Unconfined'
-+  MissingStackTraceRecoverable:
-+    active: false
-   RedundantSuspendModifier:
-     active: true
-   SleepInsteadOfDelay:
-@@ -380,21 +368,15 @@ naming:
- 
- performance:
-   active: true
--  ArrayPrimitive:
--    active: true
--  CouldBeSequence:
--    active: false
--    allowedOperations: 3
--  ForEachOnRange:
--    active: true
--    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
-   SpreadOperator:
-     active: false
-     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
-   UnnecessaryInitOnArray:
-     active: false
-   UnnecessaryPartOfBinaryExpression:
-     active: true
-+  UnnecessarySubjectlessWhen:
-+    active: false
-   UnnecessaryTemporaryInstantiation:
-     active: true
-   UnnecessaryTypeCasting:
-@@ -411,38 +393,27 @@ potential-bugs:
-     ignorePlatformTypes: true
-   CastToNullableType:
-     active: false
--  CharArrayToStringCall:
--    active: false
-   Deprecation:
-     active: false
-     aliases: ['DEPRECATION']
--  DontDowncastCollectionTypes:
--    active: false
--  DoubleMutabilityForCollection:
--    active: true
--    aliases: ['DoubleMutability']
--    mutableTypes:
--      - 'kotlin.collections.MutableList'
--      - 'kotlin.collections.MutableMap'
--      - 'kotlin.collections.MutableSet'
--      - 'java.util.ArrayList'
--      - 'java.util.LinkedHashSet'
--      - 'java.util.HashSet'
--      - 'java.util.LinkedHashMap'
--      - 'java.util.HashMap'
-   ElseCaseInsteadOfExhaustiveWhen:
-     active: false
-     ignoredSubjectTypes: []
-   EqualsAlwaysReturnsTrueOrFalse:
-     active: true
-   EqualsWithHashCodeExist:
-     active: true
-+  EqualsWithHashCodeUseSameFields:
-+    active: false
-+    allowHashCodeSubset: false
-   ExitOutsideMain:
-     active: false
-   ExplicitGarbageCollectionCall:
-     active: true
-   HasPlatformType:
-     active: true
-+  IgnoredJavaDefaultMethod:
-+    active: false
-   IgnoredReturnValue:
-     active: true
-     restrictToConfig: true
-@@ -468,16 +439,10 @@ potential-bugs:
-     allowExplicitReturnType: true
-   InvalidRange:
-     active: true
--  IteratorHasNextCallsNextMethod:
--    active: true
--  IteratorNotThrowingNoSuchElementException:
--    active: true
-   LateinitUsage:
-     active: false
-     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
-     ignoreOnClassesPattern: ''
--  MapGetWithNotNullAssertionOperator:
--    active: true
-   MissingPackageDeclaration:
-     active: true
-     excludes: ['**/*.kts']
-@@ -486,11 +451,6 @@ potential-bugs:
-     mustInvokeSuperAnnotations:
-       - 'androidx.annotation.CallSuper'
-       - 'javax.annotation.OverridingMethodsMustInvokeSuper'
--  MissingUseCall:
--    active: false
--    ignoreClass:
--      - 'java.io.ByteArrayInputStream'
--      - 'java.io.ByteArrayOutputStream'
-   NullCheckOnMutableProperty:
-     active: false
-   NullableToStringCall:
-@@ -528,13 +488,111 @@ potential-bugs:
-   WrongEqualsTypeParameter:
-     active: true
- 
-+standard-library:
-+  active: true
-+  AlsoCouldBeApply:
-+    active: false
-+  ArrayPrimitive:
-+    active: true
-+  CharArrayToStringCall:
-+    active: false
-+  CouldBeSequence:
-+    active: false
-+    allowedOperations: 3
-+  DontDowncastCollectionTypes:
-+    active: false
-+  DoubleMutabilityForCollection:
-+    active: true
-+    aliases: ['DoubleMutability']
-+    mutableTypes:
-+      - 'kotlin.collections.MutableList'
-+      - 'kotlin.collections.MutableMap'
-+      - 'kotlin.collections.MutableSet'
-+      - 'java.util.ArrayList'
-+      - 'java.util.LinkedHashSet'
-+      - 'java.util.HashSet'
-+      - 'java.util.LinkedHashMap'
-+      - 'java.util.HashMap'
-+  ForEachOnRange:
-+    active: true
-+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
-+  IteratorHasNextCallsNextMethod:
-+    active: true
-+  IteratorNotThrowingNoSuchElementException:
++    @Test
++    fun `client reports a GET SSE redirect to another origin through onError`() {
++        val otherOrigin = "http://localhost:1$MCP_PATH"
++        val error = CompletableDeferred<Throwable>()
++        withConnectedClient(
++            getRoute = {
++                get(MCP_PATH) {
++                    call.response.header(HttpHeaders.Location, otherOrigin)
++                    call.respond(HttpStatusCode.TemporaryRedirect)
++                }
++            },
++            configureTransport = { onError { error.complete(it) } },
++        ) {
++            withTimeout(5.seconds) { error.await() }.message shouldBe "Streamable HTTP error: " +
++                "Redirect to $otherOrigin not followed; use that URL as the endpoint if it is the intended server"
++        }
++    }
++
+     @Test
+     fun `client survives non streaming JSON response on GET SSE`() = withConnectedClient(
+         getRoute = {
+@@ -296,6 +315,7 @@ class StreamableHttpClientTransportIntegrationTest {
+         getRoute: Route.() -> Unit,
+         postRoute: Route.() -> Unit = { mcpPostRoute() },
+         configure: Client.() -> Unit = {},
++        configureTransport: StreamableHttpClientTransport.() -> Unit = {},
+         block: suspend (Client) -> Unit,
+     ) = runIntegrationTest(timeout = 20.seconds) {
+         val server = embeddedServer(ServerCIO, host = HOST, port = 0) {
+@@ -307,7 +327,8 @@ class StreamableHttpClientTransportIntegrationTest {
+         val httpClient = HttpClient(ClientCIO) { install(SSE) }
+         val client = Client(Implementation("test-client", "1.0.0")).apply(configure)
+         try {
+-            client.connect(StreamableHttpClientTransport(httpClient, "http://$HOST:${server.actualPort()}$MCP_PATH"))
++            val url = "http://$HOST:${server.actualPort()}$MCP_PATH"
++            client.connect(StreamableHttpClientTransport(httpClient, url).apply(configureTransport))
+             block(client)
+         } finally {
+             client.close()
 ```
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/Redirects.kt` (added, +60/-0)
 ```diff
-@@ -1,7 +1,7 @@
- [versions]
- # plugins version
- atomicfu = "0.33.0"
--detekt = "2.0.0-alpha.6"
-+detekt = "2.0.0-alpha.8"
- dokka = "2.3.1"
- kotlin = "2.4.21"
- kover = "0.9.11"
+@@ -0,0 +1,60 @@
++package io.modelcontextprotocol.kotlin.sdk.client
++
++import io.ktor.client.HttpClient
++import io.ktor.client.request.HttpRequestBuilder
++import io.ktor.client.statement.request
++import io.ktor.client.utils.HttpRequestIsReadyForSending
++import io.ktor.client.utils.HttpResponseReceived
++import io.ktor.http.Url
++import io.ktor.http.hostWithPortIfSpecified
++import io.ktor.http.isSecure
++import io.ktor.util.AttributeKey
++
++private const val OPAQUE_REDIRECT_STATUS = 0
++
++private class RedirectChain(var start: Url? = null)
++
++private val McpRedirectChain = AttributeKey<RedirectChain>("McpRedirectChain")
++private val McpRedirectCheckInstalled = AttributeKey<Unit>("McpRedirectCheckInstalled")
++
++internal class RedirectNotFollowedException(message: String) : IllegalStateException(message) {
++    constructor(target: Url) : this(
++        "Redirect to ${target.safeOrigin}${target.encodedPath} not followed; " +
++            "use that URL as the endpoint if it is the intended server",
++    )
++}
++
++internal fun HttpRequestBuilder.followRedirectsWithinOrigin(client: HttpClient) {
++    client.attributes.computeIfAbsent(McpRedirectCheckInstalled) {
++        client.monitor.subscribe(HttpResponseReceived) { response ->
++            val chain = response.request.attributes.getOrNull(McpRedirectChain) ?: return@subscribe
++            when (response.status.value) {
++                OPAQUE_REDIRECT_STATUS -> throw RedirectNotFollowedException(
++                    "Redirect not followed: this runtime does not expose where it points",
++                )
++
++                in 300..399 -> chain.start = chain.start ?: response.request.url
++
++                else -> chain.start = null
++            }
++        }
++        client.monitor.subscribe(HttpRequestIsReadyForSending) { request ->
++            val start = request.attributes.getOrNull(McpRedirectChain)?.start ?: return@subscribe
++            val target = request.url.build()
++            if (!target.isWithinOriginOf(start)) throw RedirectNotFollowedException(target)
++        }
++    }
++    attributes.put(McpRedirectChain, RedirectChain())
++    disableEngineRedirects()
++}
++
++internal expect fun HttpRequestBuilder.disableEngineRedirects()
++
++internal val Url.safeOrigin: String
++    get() = "${protocol.name}://$hostWithPortIfSpecified"
++
++private fun Url.isWithinOriginOf(source: Url): Boolean = when {
++    !host.equals(source.host, ignoreCase = true) -> false
++    protocol.isSecure() == source.protocol.isSecure() -> port == source.port
++    else -> protocol.isSecure() && port == protocol.defaultPort && source.port == source.protocol.defaultPort
++}
+```
+
+**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/SseClientTransport.kt` (modified, +6/-25)
+```diff
+@@ -8,12 +8,12 @@ import io.ktor.client.plugins.sse.sseSession
+ import io.ktor.client.request.HttpRequestBuilder
+ import io.ktor.client.request.post
+ import io.ktor.client.request.setBody
++import io.ktor.client.request.url
+ import io.ktor.client.statement.bodyAsText
+ import io.ktor.http.ContentType
+ import io.ktor.http.HttpHeaders
+ import io.ktor.http.Url
+ import io.ktor.http.append
+-import io.ktor.http.hostWithPortIfSpecified
+ import io.ktor.http.isSuccess
+ import io.ktor.http.parseUrl
+ import io.ktor.http.protocolWithAuthority
+@@ -65,26 +65,10 @@ public class SseClientTransport(
+     private var job: Job? = null
+ 
+     override suspend fun initialize() {
+-        session = urlString?.let {
+-            client.sseSession(
+-                urlString = it,
+-                reconnectionTime = reconnectionTime,
+-                block = requestBuilder,
+-            )
+-        } ?: client.sseSession(
+-            reconnectionTime = reconnectionTime,
+-            block = requestBuilder,
+-        )
+-
+-        // Endpoints are validated against the origin of the SSE request, so that request must not
+-        // have been redirected away from the origin the transport was configured with.
+-        val requestedUrl = urlString?.let(::parseUrl)
+-        val connectionUrl = session.call.request.url
+-        if (requestedUrl != null) {
+-            check(requestedUrl.hasSameOrigin(connectionUrl)) {
+-                "SSE request to ${requestedUrl.safeOrigin} was redirected to a different origin " +
+-                    connectionUrl.safeOrigin
+-            }
++        session = client.sseSession(reconnectionTime = reconnectionTime) {
++            urlString?.let { url(it) }
++            followRedirectsWithinOrigin(client)
++            requestBuilder()
+         }
+ 
+         scope = CoroutineScope(session.coroutineContext + SupervisorJob())
+@@ -102,6 +86,7 @@ public class SseClientTransport(
+         check(endpoint.isCompleted) { "Not connected!" }
+ 
+         val response = client.post(endpoint.getCompleted()) {
++            followRedirectsWithinOrigin(client)
+             requestBuilder()
+             headers.append(HttpHeaders.ContentType, ContentType.Application.Json)
+             setBody(McpJson.encodeToString(message))
+@@ -191,10 +176,6 @@ public class SseClientTransport(
+ private fun Url.hasSameOrigin(other: Url): Boolean =
+     protocol.name == other.protocol.name && host.equals(other.host, ignoreCase = true) && port == other.port
+ 
+-/** Scheme, host and non-default port, without user info, so it is safe to put into error messages. */
+-private val Url.safeOrigin: String
+-    get() = "${protocol.name}://$hostWithPortIfSpecified"
+-
+ /**
+  * Resolves [reference] from an `endpoint` event against this SSE request URL.
+  * A full URL must have the same origin, and a query-only reference keeps the path (RFC 3986, section 5.2.2).
+```
+
+**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/StreamableHttpClientTransport.kt` (modified, +10/-4)
+```diff
+@@ -200,6 +200,7 @@ public class StreamableHttpClientTransport(
+ 
+         val jsonBody = McpJson.encodeToString(message)
+         val response = client.post(url) {
++            followRedirectsWithinOrigin(client)
+             applyCommonHeaders(this)
+             applyStandardPostHeaders(this, message)
+             headers.append(HttpHeaders.Accept, "${ContentType.Application.Json}, ${ContentType.Text.EventStream}")
+@@ -300,6 +301,7 @@ public class StreamableHttpClientTransport(
+         if (sessionId == null) return
+         logger.debug { "Terminating session: $sessionId" }
+         val response = client.delete(url) {
++            followRedirectsWithinOrigin(client)
+             applyCommonHeaders(this)
+             requestBuilder()
+         }
+@@ -410,6 +412,7 @@ public class StreamableHttpClientTransport(
+         return try {
+             val session = client.sseSession(urlString = url, showRetryEvents = true) {
+                 method = HttpMethod.Get
++                followRedirectsWithinOrigin(client)
+                 applyCommonHeaders(this)
+                 accept(ContentType.Application.Json)
+                 lastEventId?.let { headers.append(MCP_RESUMPTION_TOKEN_HEADER, it) }
+@@ -441,15 +444,18 @@ public class StreamableHttpClientTransport(
+         return delay.coerceAtMost(reconnectionOptions.maxReconnectionDelay)
+     }
+ 
+-    /**
+-     * Checks if an SSE session error is non-retryable (404, 405, JSON-only).
+-     * Returns `true` if non-retryable (should stop trying), `false` otherwise.
+-     */
+     private fun isNonRetryableSseError(e: SSEClientException): Boolean {
+         val responseStatus = e.response?.status
+         val responseContentType = e.response?.contentType()
+ 
+         return when {
++            e.cause is RedirectNotFollowedException -> {
++                val error = StreamableHttpError(null, e.message)
++                logger.warn { error.message }
++                _onError(error)
++                true
++            }
++
+             responseStatus == HttpStatusCode.NotFound && sessionId != null -> {
+                 val error = StreamableHttpError(responseStatus.value, "Session $sessionId not found, stream disabled")
+                 logger.warn { error.message }
+```
+
+**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/WebSocketClientTransport.kt` (modified, +4/-7)
+```diff
+@@ -5,6 +5,7 @@ import io.ktor.client.HttpClient
+ import io.ktor.client.plugins.websocket.webSocketSession
+ import io.ktor.client.request.HttpRequestBuilder
+ import io.ktor.client.request.header
++import io.ktor.client.request.url
+ import io.ktor.http.HttpHeaders
+ import io.ktor.websocket.WebSocketSession
+ import io.modelcontextprotocol.kotlin.sdk.shared.MCP_SUBPROTOCOL
+@@ -26,13 +27,9 @@ public class WebSocketClientTransport(
+     override suspend fun initializeSession() {
+         logger.debug { "Websocket session initialization started..." }
+ 
+-        session = urlString?.let { url ->
+-            client.webSocketSession(url) {
+-                requestBuilder()
+-
+-                header(HttpHeaders.SecWebSocketProtocol, MCP_SUBPROTOCOL)
+-            }
+-        } ?: client.webSocketSession {
++        session = client.webSocketSession {
++            urlString?.let { url(it) }
++            followRedirectsWithinOrigin(client)
+             requestBuilder()
+ 
+             header(HttpHeaders.SecWebSocketProtocol, MCP_SUBPROTOCOL)
+```
+
+**File**: `kotlin-sdk-client/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/client/RedirectsTest.kt` (added, +112/-0)
+```diff
+@@ -0,0 +1,112 @@
++package io.modelcontextprotocol.kotlin.sdk.client
++
++import io.kotest.assertions.throwables.shouldThrow
++import io.kotest.matchers.shouldBe
++import io.kotest.matchers.types.shouldBeInstanceOf
++import io.ktor.client.HttpClient
++import io.ktor.client.HttpClientConfig
++import io.ktor.client.engine.mock.MockEngine
++import io.ktor.client.engine.mock.respond
++import io.ktor.client.plugins.HttpRedirect
++import io.ktor.client.plugins.HttpRequestRetry
++import io.ktor.client.plugins.websocket.WebSockets
++import io.ktor.client.request.HttpRequestBuilder
++import io.ktor.client.request.get
++import io.ktor.client.request.request
++import io.ktor.client.request.url
++import io.ktor.http.HttpHeaders
++import io.ktor.http.HttpStatusCode
++import io.ktor.http.headersOf
++import io.ktor.http.isSuccess
++import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCRequest
++import io.modelcontextprotocol.kotlin.sdk.types.McpException
++import kotlinx.coroutines.test.runTest
++import kotlin.test.Test
++
++private const val URL = "http://example.com/mcp"
++private const val OTHER_ORIGIN_URL = "http://other.example.com/mcp"
++
++class RedirectsTest {
++
++    private val sent = mutableListOf<String>()
++
++    @Test
++    fun `a redirect to another port is not sent`() = runTest {
++        val client = redirectingClient("http://example.com:8080/mcp")
++
++        shouldThrow<RedirectNotFollowedException> { client.get(URL) { followRedirectsWithinOrigin(client) } }
++
++        sent shouldBe listOf(URL)
++    }
++
++    @Test
++    fun `a request sent again after a redirect from http to https is not refused`() = runTest {
++        val client = redirectingClient("https://example.com/mcp", "https://example.com/mcp/")
++        val request = HttpRequestBuilder().apply {
++            url(URL)
++            followRedirectsWithinOrigin(client)
++        }
++
++        repeat(2) { client.request(HttpRequestBuilder().takeFrom(request)) }
++
++        sent shouldBe listOf(URL, "https://example.com/mcp", "https://example.com/mcp/", URL)
++    }
++
++    @Test
++    fun `a request the app retries on another host is not refused`() = runTest {
++        val client = redirectingClient("http://example.com/mcp/") {
++            install(HttpRequestRetry) {
++                retryIf(maxRetries = 1) { _, response -> response.status.isSuccess() }
++                delayMillis { 0 }
++                modifyRequest { it.url(OTHER_ORIGIN_URL) }
++            }
++        }
++
++        client.get(URL) { followRedirectsWithinOrigin(client) }
++
++        sent shouldBe listOf(URL, "http://example.com/mcp/", OTHER_ORIGIN_URL)
++    }
++
++    @Test
++    fun `a redirect whose target the engine hides is not followed`() = runTest {
++        val client = HttpClient(MockEngine { respond("", HttpStatusCode(0, "")) })
++
++        shouldThrow<RedirectNotFollowedException> { client.get(URL) { followRedirectsWithinOrigin(client) } }
++    }
++
++    @Test
++    fun `websocket handshake redirected to another origin is not sent`() = runTest {
++        val client = redirectingClient(OTHER_ORIGIN_URL) { install(WebSockets) }
++
++        shouldThrow<RedirectNotFollowedException> { client.mcpWebSocketTransport("ws://example.com/mcp").start() }
++
++        sent shouldBe listOf("ws://example.com/mcp")
++    }
++
++    @Test
++    fun `streamable http POST redirected to another origin is not sent`() = runTest {
++        val client = redirectingClient(OTHER_ORIGIN_URL) { install(HttpRedirect) { checkHttpMethod = false } }
++        val transport = StreamableHttpClientTransport(client, URL)
++        transport.start()
++
++        val exception = shouldThrow<McpException> { transport.send(JSONRPCRequest(id = "1", method = "test")) }
++
++        exception.cause.shouldBeInstanceOf<RedirectNotFollowedException>()
++        sent shouldBe listOf(URL)
++        transport.close()
++    }
++
++    private fun redirectingClient(vararg locations: String, config: HttpClientConfig<*>.() -> Unit = {}): HttpClient =
++        HttpClient(
++            MockEngine { request ->
++                val location = locations.getOrNull(sent.size)
++                sent += request.url.toString()
++                if (location != null) {
++                    respond("", HttpStatusCode.TemporaryRedirect, headersOf(HttpHeaders.Location, location))
++                } else {
++                    respond("")
++                }
++            },
++            config,
++        )
++}
+```
+
+**File**: `kotlin-sdk-client/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/client/sse/SseClientTransportTest.kt` (modified, +3/-2)
+```diff
+@@ -5,6 +5,7 @@ package io.modelcontextprotocol.kotlin.sdk.client.sse
+ import io.kotest.assertions.throwables.shouldThrow
+ import io.kotest.matchers.collections.shouldBeEmpty
+ import io.kotest.matchers.shouldBe
++import io.kotest.matchers.types.shouldBeInstanceOf
+ import io.ktor.client.HttpClient
+ import io.ktor.client.HttpClientConfig
+ import io.ktor.client.plugins.defaultRequest
+@@ -18,6 +19,7 @@ import io.ktor.http.HttpStatusCode
+ import io.ktor.http.headersOf
+ import io.ktor.util.date.GMTDate
+ import io.ktor.utils.io.ByteReadChannel
++import io.modelcontextprotocol.kotlin.sdk.client.RedirectNotFollowedException
+ import io.modelcontextprotocol.kotlin.sdk.client.SseClientTransport
+ import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCNotification
+ import kotlinx.coroutines.CompletableDeferred
+@@ -150,8 +152,7 @@ class SseClientTransportTest {
+ 
+         val exception = shouldThrow<IllegalStateException> { sseTransport(SSE_URL, engine).start() }
+ 
+-        exception.message shouldBe
+-            "SSE request to http://example.com was redirected to a different origin http://evil.example.com"
++        exception.cause.shouldBeInstanceOf<RedirectNotFollowedException>()
+         engine.capturedPosts.shouldBeEmpty()
+         engine.close()
+     }
+```
+
+**File**: `kotlin-sdk-client/src/jsMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/Redirects.js.kt` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++package io.modelcontextprotocol.kotlin.sdk.client
++
++import io.ktor.client.fetchOptions
++import io.ktor.client.request.HttpRequestBuilder
++
++internal actual fun HttpRequestBuilder.disableEngineRedirects() {
++    fetchOptions { redirect = "manual" }
++}
+```
+
+---
+
+### Incident Patch 3: `7f7ceab5` (2027-01-01)
+**Commit Message**: fix: limit concurrent pings and WebSocket frame queues (#1323)
+
+A server now stops reading from a client that does not read its replies,
+also when the client sends only pings or connects over WebSocket.
+
+- Clients and servers handle at most 256 pings per connection at once.
+When all places are taken, reading waits until earlier replies are sent.
+Before, pings skipped the limit that other requests have.
+- `Application.mcpWebSocket` limits Ktor's frame queues, which have no
+limit by default, to 16 frames in each direction. On the JVM, Ktor's
+writer can hold up to 1024 more outgoing frames for a client that reads
+slowly.
+- `Route.mcpWebSocket` uses the `WebSockets` plugin that the app
+installs, so the app has to limit the queues itself. The KDoc now says
+so.
+
+## How Has This Been Tested?
+- [x] Automated unit / integration tests
+- [ ] Tested manually
+- [ ] Tested in a real application
+
+Two new tests, one for MCP pings and one for WebSocket frames, leave the
+replies unread and check that the other side stops reading. The core and
+server tests pass on JVM, JS and Wasm. The client and integration
+`jvmTest`, the server conformance suites, `ktlintCheck`, `detekt` and
+`checkKotlinAbi` pass.
+
+
+**File**: `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/WebSocketBackpressureIntegrationTest.kt` (added, +68/-0)
+```diff
+@@ -0,0 +1,68 @@
++package io.modelcontextprotocol.kotlin.sdk.integration
++
++import io.kotest.assertions.throwables.shouldThrow
++import io.kotest.matchers.shouldBe
++import io.ktor.client.HttpClient
++import io.ktor.client.plugins.websocket.WebSockets
++import io.ktor.client.plugins.websocket.cio.webSocketRawSession
++import io.ktor.client.request.header
++import io.ktor.http.HttpHeaders
++import io.ktor.server.engine.embeddedServer
++import io.ktor.websocket.Frame
++import io.ktor.websocket.FrameType
++import io.modelcontextprotocol.kotlin.sdk.server.Server
++import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
++import io.modelcontextprotocol.kotlin.sdk.server.mcpWebSocket
++import io.modelcontextprotocol.kotlin.sdk.shared.MCP_SUBPROTOCOL
++import io.modelcontextprotocol.kotlin.sdk.types.Implementation
++import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
++import io.modelcontextprotocol.kotlin.test.utils.actualPort
++import io.modelcontextprotocol.kotlin.test.utils.runIntegrationTest
++import kotlinx.coroutines.TimeoutCancellationException
++import kotlinx.coroutines.withTimeout
++import org.junit.jupiter.api.Test
++import kotlin.time.Duration.Companion.seconds
++import io.ktor.client.engine.cio.CIO as ClientCIO
++import io.ktor.server.cio.CIO as ServerCIO
++
++class WebSocketBackpressureIntegrationTest {
++
++    @Test
++    fun `server stops reading until the client reads the replies`() = runIntegrationTest(timeout = 30.seconds) {
++        val server = Server(Implementation("test-server", "1.0.0"), ServerOptions(ServerCapabilities()))
++        val engine = embeddedServer(ServerCIO, host = HOST, port = 0) { mcpWebSocket { server } }
++            .startSuspend(wait = false)
++        val httpClient = HttpClient(ClientCIO) {
++            install(WebSockets) {
++                channels {
++                    incoming = bounded(16)
++                    outgoing = bounded(16)
++                }
++            }
++        }
++        try {
++            val peer = httpClient.webSocketRawSession(host = HOST, port = engine.actualPort()) {
++                header(HttpHeaders.SecWebSocketProtocol, MCP_SUBPROTOCOL)
++            }
++            val ping = Frame.Ping(ByteArray(125))
++            var sent = 0
++
++            shouldThrow<TimeoutCancellationException> {
++                repeat(500_000) {
++                    withTimeout(1.seconds) { peer.outgoing.send(ping) }
++                    sent++
++                }
++            }
++
++            repeat(sent) { peer.incoming.receive().frameType shouldBe FrameType.PONG }
++        } finally {
++            httpClient.close()
++            engine.stopSuspend(gracePeriodMillis = 0, timeoutMillis = 1_000)
++            server.close()
++        }
++    }
++
++    private companion object {
++        const val HOST = "127.0.0.1"
++    }
++}
+```
+
+**File**: `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/Protocol.kt` (modified, +6/-2)
+```diff
+@@ -562,7 +562,9 @@ public abstract class Protocol(@PublishedApi internal val options: ProtocolOptio
+             return
+         }
+         val bypass = request.method in CONTROL_METHODS
+-        if (!bypass && !tryAdmit(connection)) {
++        if (bypass) {
++            connection.controlRequestSemaphore.acquire()
++        } else if (!tryAdmit(connection)) {
+             rejectOverloadedRequest(connection, request)
+             return
+         }
+@@ -581,7 +583,7 @@ public abstract class Protocol(@PublishedApi internal val options: ProtocolOptio
+                     }
+                 }
+             } finally {
+-                if (!bypass) connection.inFlightCount.decrementAndGet()
++                if (bypass) connection.controlRequestSemaphore.release() else connection.inFlightCount.decrementAndGet()
+             }
+         }
+     }
+@@ -1379,6 +1381,8 @@ public abstract class Protocol(@PublishedApi internal val options: ProtocolOptio
+         /** Admission tier: launched-but-not-completed handler jobs (running + parked). */
+         val inFlightCount = atomic(0)
+ 
++        val controlRequestSemaphore = Semaphore(maxInFlightHandlers)
++
+         /** In-flight request handler jobs, for `notifications/cancelled`. */
+         val inFlightRequestJobs: AtomicRef<PersistentMap<RequestId, Job>> = atomic(persistentMapOf())
+     }
+```
+
+**File**: `kotlin-sdk-core/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/ProtocolConcurrencyTest.kt` (modified, +19/-0)
+```diff
+@@ -332,6 +332,25 @@ class ProtocolConcurrencyTest {
+         responsesOn(transport) shouldHaveSize 5 // ping + the 4 admitted
+     }
+ 
++    @Test
++    fun `pings beyond maxInFlightHandlers wait until the peer reads the earlier replies`() = runTest {
++        val (_, transport) = connected(maxConcurrentHandlers = 1, maxInFlightHandlers = 2)
++        val peerReads = CompletableDeferred<Unit>()
++        transport.beforeSend = { peerReads.await() }
++
++        val delivery = launch {
++            repeat(3) { i ->
++                transport.deliver(JSONRPCRequest(id = RequestId(i.toLong()), method = Method.Defined.Ping.value))
++            }
++        }
++        runCurrent()
++        delivery.isCompleted shouldBe false
++
++        peerReads.complete(Unit)
++        advanceUntilIdle()
++        responsesOn(transport) shouldHaveSize 3
++    }
++
+     @Test
+     fun `overflowing notifications are dropped and reported via onError`() = runTest {
+         val (protocol, transport) = connected(maxConcurrentHandlers = 1, maxInFlightHandlers = 2)
+```
+
+**File**: `kotlin-sdk-core/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/ProtocolTestFakes.kt` (modified, +2/-0)
+```diff
+@@ -58,6 +58,7 @@ internal class RecordingTransport(
+     private var onMessageCallback: (suspend (JSONRPCMessage) -> Unit)? = null
+ 
+     val sentWithOptions = mutableListOf<Pair<JSONRPCMessage, TransportSendOptions?>>()
++    var beforeSend: suspend () -> Unit = {}
+ 
+     var closeCallback: (() -> Unit)? = null
+         private set
+@@ -67,6 +68,7 @@ internal class RecordingTransport(
+     }
+ 
+     override suspend fun send(message: JSONRPCMessage, options: TransportSendOptions?) {
++        beforeSend()
+         sendFailure?.let { throw it }
+         sentWithOptions.add(message to options)
+         sentMessages.send(message)
+```
+
+**File**: `kotlin-sdk-server/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/server/WebSocketMcpKtorServerExtensions.kt` (modified, +12/-0)
+```diff
+@@ -21,9 +21,12 @@ private val logger = KotlinLogging.logger {}
+ // Ktor's default maxFrameSize does not limit inbound messages at all.
+ private const val DEFAULT_MAX_FRAME_SIZE: Long = 16L * 1024 * 1024
+ 
++private const val DEFAULT_FRAME_QUEUE_CAPACITY: Int = 16
++
+ /**
+  * Configures the Ktor Application to handle Model Context Protocol (MCP) over WebSocket.
+  *
++ * Set `channels` when installing the `WebSockets` plugin: by default Ktor does not limit the frame queues.
+  * Set `maxFrameSize` when installing the `WebSockets` plugin: by default Ktor does not limit inbound messages.
+  */
+ @KtorDsl
+@@ -36,6 +39,7 @@ public fun Route.mcpWebSocket(block: () -> Server) {
+ /**
+  * Configures the Ktor Application to handle Model Context Protocol (MCP) over WebSocket.
+  *
++ * Set `channels` when installing the `WebSockets` plugin: by default Ktor does not limit the frame queues.
+  * Set `maxFrameSize` when installing the `WebSockets` plugin: by default Ktor does not limit inbound messages.
+  */
+ @KtorDsl
+@@ -54,6 +58,10 @@ public fun Route.mcpWebSocket(path: String, block: () -> Server) {
+ public fun Application.mcpWebSocket(block: () -> Server) {
+     install(WebSockets) {
+         maxFrameSize = DEFAULT_MAX_FRAME_SIZE
++        channels {
++            incoming = bounded(DEFAULT_FRAME_QUEUE_CAPACITY)
++            outgoing = bounded(DEFAULT_FRAME_QUEUE_CAPACITY)
++        }
+     }
+ 
+     routing {
+@@ -70,6 +78,10 @@ public fun Application.mcpWebSocket(block: () -> Server) {
+ public fun Application.mcpWebSocket(path: String, block: () -> Server) {
+     install(WebSockets) {
+         maxFrameSize = DEFAULT_MAX_FRAME_SIZE
++        channels {
++            incoming = bounded(DEFAULT_FRAME_QUEUE_CAPACITY)
++            outgoing = bounded(DEFAULT_FRAME_QUEUE_CAPACITY)
++        }
+     }
+ 
+     routing {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1290** (closed): fix: keep kotlin-logging's startup message off a stdio server's stdout (@GuguguYun)
-- **PR #1281** (2026-12-26): chore(deps): bump hono from 4.13.18 to 4.13.28 in /integration-test/src/jvmTest/typescript (@dependabot[bot])
-- **PR #1275** (2026-12-26): chore(deps): bump the all-dependencies group across 1 directory with 4 updates (@dependabot[bot])
-- **PR #1274** (2026-12-27): chore(deps): bump the all-actions group across 1 directory with 3 updates (@dependabot[bot])
-- **PR #1267** (2026-12-22): chore(deps): bump gradle-wrapper from 9.8.2 to 9.9.4 (@dependabot[bot])
-- **PR #1266** (2026-12-26): chore(deps): bump dev.detekt:detekt-gradle-plugin from 2.0.0-alpha.6 to 2.0.0-alpha.8 (@dependabot[bot])
+- **PR #1324** (2027-01-01): fix(server): accept at most 100 messages in a batch (@devcrocod)
+- **PR #1323** (2027-01-01): fix: limit concurrent pings and WebSocket frame queues (@devcrocod)
+- **PR #1322** (2027-01-01): fix(server): limit the size of initialize parameters (@devcrocod)
+- **PR #1321** (2027-01-01): fix(client): stream HTTP replies and limit their size (@devcrocod)
+- **PR #1320** (2027-01-01): fix: end WebSocket sessions when the connection closes (@devcrocod)
+- **PR #1319** (2027-01-01): fix(client): follow redirects only within the origin (@devcrocod)
 
 ---
 
@@ -1657,31 +2546,34 @@ href="https://redirect.github.com/detekt/detekt/pull/9953">#9953</a></li>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the all-actions group across 1 directory with 3 updates
+## X. client): stream HTTP replies and limit their size
 
 **RULE**:
-When implementing operations in `.github/workflows/apidocs.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/streamablehttp/StreamableHttpClientTransportIntegrationTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9de4800`: deps): bump the all-actions group across 1 directory with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fbc5d651`: client): stream HTTP replies and limit their size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/apidocs.yaml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/streamablehttp/StreamableHttpClientTransportIntegrationTest.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        uses: gradle/actions/setup-gradle@v6.5.0
+/** Drives [StreamableHttpClientTransport]'s GET SSE handling against a scripted server on a real socket. */
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        uses: gradle/actions/setup-gradle@v6.4.1
+/**
+ * Drives [StreamableHttpClientTransport]'s GET SSE handling against a scripted server on a real socket;
+ * the MockEngine-based unit tests can't serve SSE.
+ */
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9de4800` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fbc5d651` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -23427,3 +23427,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-caveman-so-caveling-2-mini` | `https://huggingface.co/caveman-so/caveling-2-mini` | `hf-caveman` | Multi-dimensional audit evidence | 2027-01-01T15:27:43.697Z |
 | `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `4f62f2a0` | Multi-dimensional audit evidence | 2027-01-01T15:27:45.438Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `632fa8cc` | Multi-dimensional audit evidence | 2027-01-01T15:28:01.027Z |
+| `learn-huggingface-lumineresearch-lumine2` | `https://huggingface.co/LumineResearch/Lumine2` | `hf-luminer` | Multi-dimensional audit evidence | 2027-01-01T15:43:00.820Z |
+| `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `806d3989` | Multi-dimensional audit evidence | 2027-01-01T15:43:08.322Z |
