@@ -23363,3 +23363,10 @@ Every entry in this ledger must capture:
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `1fdf672a` | Multi-dimensional audit evidence | 2027-01-01T08:38:28.599Z |
 | `learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2027-01-01T08:42:07.490Z |
 | `learn-dom-d-63e92ec5` | `project://apache-pinot` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md` | 2027-01-01T08:42:57.544Z |
+| `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `bb4ddd93` | Multi-dimensional audit evidence | 2027-01-01T09:04:06.455Z |
+| `learn-github-vcaesar-riot` | `https://github.com/vcaesar/riot` | `06dc7790` | Multi-dimensional audit evidence | 2027-01-01T09:04:25.440Z |
+| `learn-huggingface-ai-sage-gigaam-v4` | `https://huggingface.co/ai-sage/GigaAM-v4` | `hf-ai-sage` | Multi-dimensional audit evidence | 2027-01-01T09:04:28.170Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `82982248` | Multi-dimensional audit evidence | 2027-01-01T09:04:32.942Z |
+| `learn-dom-l-07382952` | `project://beautifulrem-tdl-next` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md` | 2027-01-01T09:05:20.432Z |
+| `learn-dom-k-ca60b1cf` | `project://hf-ai-sage-gigaam-v4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md` | 2027-01-01T09:06:14.091Z |
+| `learn-dom-h-d6c00c8d` | `project://authelia-authelia` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md` | 2027-01-01T09:07:20.271Z |

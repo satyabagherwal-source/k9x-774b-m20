@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T08:42:07.500Z",
-  "total_cycles_completed": 21868,
-  "total_learnings_persisted": 21868,
-  "total_rules_promoted": 18308,
+  "last_updated": "2027-01-01T09:04:32.951Z",
+  "total_cycles_completed": 21872,
+  "total_learnings_persisted": 21872,
+  "total_rules_promoted": 18319,
   "history": [
-    {
-      "timestamp": "2026-12-31T14:35:23.523Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T14:54:45.242Z",
-      "repository": "ConceptCountry/qwen-concept-27b",
-      "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T14:54:55.791Z",
-      "repository": "DNSControl/dnscontrol",
-      "learningId": "learn-github-dnscontrol-dnscontrol",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T15:09:26.893Z",
-      "repository": "babysor/UniversalThroat",
-      "learningId": "learn-github-babysor-universalthroat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T15:09:28.736Z",
       "repository": "Abiray/MiniMax-H3-Image-GGUF",
@@ -1403,6 +1375,34 @@
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
       "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:04:06.464Z",
+      "repository": "beautifulrem/tdl-next",
+      "learningId": "learn-github-beautifulrem-tdl-next",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:04:25.450Z",
+      "repository": "vcaesar/riot",
+      "learningId": "learn-github-vcaesar-riot",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:04:28.183Z",
+      "repository": "ai-sage/GigaAM-v4",
+      "learningId": "learn-huggingface-ai-sage-gigaam-v4",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:04:32.951Z",
+      "repository": "authelia/authelia",
+      "learningId": "learn-github-authelia-authelia",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

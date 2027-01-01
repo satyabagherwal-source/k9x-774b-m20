@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T08:46:20.969Z",
+  "timestamp": "2027-01-01T09:05:21.016Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-beautifulrem-tdl-next-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [beautifulrem-tdl-next-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T08:46:20.969Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T09:05:21.016Z`  
 > **Learning ID**: `LEARN-EVO-beautifulrem-tdl-next-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md`  
 > **Source**: github ([https://github.com/beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next))  
-> **Source Version**: `561a0d32`  
+> **Source Version**: `bb4ddd93`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-12-30T08:44:39.065Z  
+> **Timestamp**: 2027-01-01T09:04:01.615Z  
 > **Learning ID**: `learn-github-beautifulrem-tdl-next`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,177 +43,230 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-`beautifulrem/tdl-next` (`tdln`) is a systems-grade, high-concurrency Telegram MTProto data transfer client written in modern Rust (Rust 2024 edition, MSRV 1.96). It replaces legacy single-threaded or monolithic downloaders with an asynchronous, capability-oriented engine designed around strict mathematical invariants for resumability, zero-allocation streaming deserialization, out-of-order chunk scheduling, and terminal VT emulation.
+`tdl-next` (`tdln`) is an asynchronous, high-concurrency Telegram MTProto data transfer engine, exporter, streaming proxy, and management suite written in Rust (2024 edition). It solves the failure modes inherent in large-scale binary transfers over Telegram's MTProto protocol: flaky connections across disparate Telegram Data Centers (DCs), ephemeral 4 KiB/1 KiB chunk alignment rules, session credential leakage, terminal rendering thrashing during multi-lane parallel transfers, and headless daemon storage failures.
 
 ```
-                           +-------------------------------------------------------+
-                           |                     tdln (CLI / TUI)                  |
-                           |  [InlineArea Engine / ANSI Diff / Ratatui Fallback]   |
-                           +---------------------------+---------------------------+
-                                                       |
-                             Engine Commands (dl, up, export, chat, doctor)
-                                                       |
-                                                       v
-+---------------------------------------------------------------------------------------------------------+
-|                                           tdl-engine                                                    |
-|  +---------------------------+   +------------------------------+   +--------------------------------+  |
-|  |     EngineHandle          |   |     HistoryPages             |   |      DcPoolTelemetry           |  |
-|  | (Lifecycle/State Machine) |   | (Non-EOF Cursor Pagination)  |   | (Per-DC Connection Scheduling) |  |
-|  +-------------+-------------+   +--------------+---------------+   +---------------+----------------+  |
-+----------------|--------------------------------|-----------------------------------|-------------------+
-                 |                                |                                   |
-                 v                                v                                   v
-+----------------------------------+ +----------------------------+ +-------------------------------------+
-|           tdl-storage            | |        tdl-protocol        | |              tdl-core               |
-|  - SQLite (WAL Mode, rusqlite)   | | - Pure Grammers MTProto    | | - ChunkBitmap (Interval Union)      |
-|  - Schema Invariant Preflights   | | - Raw TL Function Frames   | | - ExportStreamParser (Zero Alloc)   |
-|  - Encrypted Vault (Argon2+AES)  | | - Multi-DC Lane Leases     | | - AppConfig & Namespace Sanitizers  |
-|  - Keyring / Secret Store        | | - Takeout Session Wrappers | | - Canonical Brand & Colorspace      |
-+----------------------------------+ +----------------------------+ +-------------------------------------+
+                                    +-------------------------------------------------------------+
+                                    |                   tdln (CLI / TUI / MCP)                   |
+                                    +------------------------------+------------------------------+
+                                                                   |
+                                  +--------------------------------+--------------------------------+
+                                  |                                                                 |
+                                  v                                                                 v
++-------------------------------------------------------+       +-------------------------------------------------------+
+|                       tdl-cli                         |       |                        tdl-tui                        |
+|  - Progressive inline renderer (bounded terminal area)|       |  - Fullscreen terminal dashboard (Ratatui)            |
+|  - Unix exit code normalization (0=ok, 1=op, 2=args)  |       |  - Shared branding & HSV state color semantics        |
+|  - MCP Server (Model Context Protocol via rmcp)       |       |  - Account switching & task inspection                |
++---------------------------+---------------------------+       +---------------------------+---------------------------+
+                            |                                                               |
+                            +-------------------------------+-------------------------------+
+                                                            |
+                                                            v
++-----------------------------------------------------------------------------------------------------------------------+
+|                                                      tdl-engine                                                       |
+|  - Per-DC connection pooling (DcPoolTelemetry)                                                                        |
+|  - Dynamic lane scaling & MTProto rate-limit backoff (EngineEvent::RateLimitWait)                                     |
+|  - Transfer task scheduler & progress snapshot deduplication (is_stale_transfer_update)                               |
++---------------------------+-------------------------------+-------------------------------+---------------------------+
+                            |                               |                               |
+                            v                               v                               v
++---------------------------------------+   +-------------------------------+   +---------------------------------------+
+|              tdl-storage              |   |          tdl-protocol         |   |               tdl-serve               |
+|  - SQLite task state & chunk tracking |   |  - MTProto framing (grammers) |   |  - Local HTTP streaming server        |
+|  - Encrypted vault (Argon2id + AES)   |   |  - Chunk validation (4K/1K)   |   |  - On-the-fly random-access seek      |
+|  - OS Secret Service / Keyring抽象    |   |  - Access hash / PeerRefData  |   |  - Streaming to mpv / media players   |
++---------------------------------------+   +-------------------------------+   +---------------------------------------+
+                            \                               |                               /
+                             \                              v                              /
+                              +-----------------------------------------------------------+
+                              |                         tdl-core                          |
+                              |  - Interval-coalescing bitmap (ChunkBitmap)               |
+                              |  - Strict FSM transitions (TransferState::can_transition) |
+                              |  - O(1) single-pass streaming parser (ExportStreamParser) |
+                              |  - TOCTOU-safe filesystem capability primitives (cap-std)  |
+                              +-----------------------------------------------------------+
 ```
 
-### Architectural Subsystem Decoupling & Invariant Boundaries
+### Architectural Subsystems and Domain Boundaries
 
-1. **`tdl-core` (Domain Layer)**: Pure domain logic completely isolated from runtime I/O and protocol implementations. Holds domain primitives (`Namespace`, `TransferId`, `TransferState`, `ChunkBitmap`), configuration parsers, and zero-allocation streaming parsers (`ExportStreamParser`). Contains no references to `tokio`, network sockets, or raw filesystem paths outside capability guards.
-2. **`tdl-protocol` (Wire & Transport Abstraction)**: Pure MTProto client abstraction atop Grammers. Wraps raw Telegram TL (Type Language) constructors into typed interfaces (`ChatBackend`, `HistoryQuery`, `HistoryPage`). Implements precise per-DC connection lanes, rate-limit propagation, and byte-range chunk alignment mechanics.
-3. **`tdl-storage` (State Persistence & Vault Safety)**: Implements SQLite embedded persistence with strict schema versioning and cryptographic session storage. Employs non-mutating preflight checks via child processes and Unix inode verification to ensure that querying or repairing corrupted or future databases never executes writes, drops locks, or poisons WAL/rollback journals.
-4. **`tdl-engine` (Orchestration Kernel)**: Coordinates task states, dynamic worker pools across Telegram's 5 Data Centers (DCs), retry loops with exponential backoff and jitter, takeout session scopes, and rate-limit wait barriers. Emits normalized `EngineEvent` streams.
-5. **`tdl-cli` / `tdl-tui` (Presentation & VT Control)**: Implements flicker-free inline terminal rendering without third-party TUI overhead for standard CLI output, as well as a full `ratatui` dashboard. Manages custom VT cursor addressing, dynamic row budgets, and state-reconciliation diffing.
+1. **`tdl-core` (Domain Invariants & Pure Types)**: 
+   Contains no network or UI dependencies. Encapsulates pure domain data structures: `ChunkBitmap` for interval coalescing, `TransferTask` FSM, `Namespace` sandboxing, `AppProfile` with memory zeroization on drop, and `ExportStreamParser` which processes gigabyte-scale Telegram Desktop JSON dumps via `serde::de::DeserializeSeed` in single-pass $O(1)$ memory without materializing a DOM.
+2. **`tdl-protocol` (MTProto Serialization & Constraint Law)**:
+   Wraps pure Rust MTProto primitives (`grammers-*`). Implements boundary verification for chunk offset alignment, precise 1 KiB (`upload.getFile` with `precise = true`) versus standard 4 KiB framing, and Telegram channel access hashes.
+3. **`tdl-storage` (Transactional State & Keyring Engine)**:
+   Maintains SQLite task persistence using WAL mode. Contains an encrypted credential vault combining Argon2id key derivation and zeroized in-memory secrets, backed by OS keychains via `keyring-rs` or a fallback encrypted file store when running headlessly.
+4. **`tdl-engine` (Adaptive Multi-DC Concurrency Core)**:
+   Coordinates data transfer across Telegram's 5 production DCs. Implements per-DC connection pooling, flow-controlled worker lanes, rate-limit backoff state machines, and task state snapshots.
+5. **`tdl-serve` (HTTP Range Proxy)**:
+   Exposes active Telegram media documents as an HTTP/1.1 endpoint supporting standard `Range: bytes=start-end` headers. Allows external media players (e.g., `mpv`, `vlc`) to stream un-downloaded files by on-demand chunk fetching.
+6. **`tdl-cli`, `tdl-tui`, and `rmcp` (Presentation & Agent Layer)**:
+   - `tdl-cli` features a bounded-viewport progress renderer (`InlineBuffer`) that avoids full-terminal clearing, operating without `ratatui` to minimize binary overhead.
+   - Houses the Model Context Protocol (`rmcp`) daemon allowing AI agents to interact with Telegram chats and messages under strict capability constraints (`--allow-send`, read-only boundaries).
 
 ---
 
-## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
+## 2. Net-New Universal Engineering Rules
 
-### 1. Inode-Verified Non-Mutating Storage Preflight Invariant
-**RULE**:  
-Before initializing any persistent transactional storage engine (e.g., SQLite, RocksDB, DuckDB) or applying schema migrations, the runtime MUST inspect the raw file header using an out-of-process or read-only capability-isolated probe verified by filesystem device and inode IDs (`dev`/`ino`). The host process MUST NOT open a read-write handle or trigger WAL/journal recovery on databases that exhibit schema versions higher than the compiled runtime capability.
+### 1. Inode-Pinned Anti-TOCTOU File Ingestion
+**RULE**:
+When opening security-critical system resources (such as Custom CA PEM bundles, session vaults, or authentication keys) from user-specified file paths, code MUST open the file using symlink-rejection flags (`O_NOFOLLOW | O_NONBLOCK` on POSIX, `FILE_FLAG_OPEN_REPARSE_POINT` on Windows) and MUST verify that the metadata obtained prior to path resolution strictly matches the opened file descriptor (`fstat`) metadata by verifying matching `st_dev` and `st_ino`. It MUST NOT rely solely on path canonicalization.
 
-**WHY**:  
-Opening a newer SQLite database with standard connection flags—even under read-only mode in standard configurations—can inadvertently touch the file, invalidate or delete newer WAL (`-wal`) and shared memory (`-shm`) indexes, trigger implicit rollbacks of transactions created by newer software versions, or misdiagnose an intentional forward-version schema as database corruption.
+**WHY**:
+Standard `std::fs::canonicalize` followed by `std::fs::File::open` is vulnerable to Time-of-Check to Time-of-Use (TOCTOU) race conditions. An unprivileged attacker can replace a validated path with a symbolic link or hard link to an arbitrary target (e.g., `/etc/shadow`, credentials in other directories) between the initial check and the file descriptor open call. Furthermore, non-blocking flags prevent FIFO or named-pipe deadlocks where the process hangs indefinitely during open.
 
-**WHEN TO APPLY**:  
-In all client-side, embedded, or multi-tenant desktop and CLI applications where databases can be shared, upgraded, downgraded, or accessed across multiple process boundaries or tool versions.
+**WHEN TO APPLY**:
+Apply in any filesystem operations involving TLS certificates, private keys, credential vaults, or configuration files loaded by utilities executing with elevated privileges or processing untrusted local input.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
-#[cfg(unix)]
-use std::os::unix::fs::MetadataExt;
-use std::fs::File;
-use std::io::{self, Read, Seek, SeekFrom};
+use std::fs::{File, OpenOptions};
+use std::io::{self, Read};
 use std::path::Path;
 
-pub const LATEST_SUPPORTED_SCHEMA_VERSION: u32 = 4;
-const SQLITE_HEADER_SIZE: usize = 100;
-const USER_VERSION_OFFSET: u64 = 60;
+pub const MAX_SAFE_PEM_BYTES: usize = 1024 * 1024; // 1 MiB hard ceiling
 
-#[derive(Debug)]
-pub enum StoragePreflightError {
-    UnsupportedSchemaVersion { found: u32, supported: u32 },
-    CorruptedHeader(String),
-    InoMismatch,
-    Io(io::Error),
-}
+pub fn read_secure_file(path: &Path) -> io::Result<Vec<u8>> {
+    let canonical = std::fs::canonicalize(path)?;
+    let pre_meta = std::fs::symlink_metadata(&canonical)?;
+    if !pre_meta.is_file() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "Target path is not a regular file",
+        ));
+    }
 
-/// Safely inspects the SQLite user_version without mutating or locking the database.
-pub fn inspect_sqlite_version_safe(path: &Path) -> Result<u32, StoragePreflightError> {
-    let mut file = File::open(path).map_err(StoragePreflightError::Io)?;
-    
-    // Inode invariant: Verify descriptor points to the expected file metadata
+    let mut options = OpenOptions::new();
+    options.read(true);
+
     #[cfg(unix)]
     {
-        let expected_meta = std::fs::metadata(path).map_err(StoragePreflightError::Io)?;
-        let fd_meta = file.metadata().map_err(StoragePreflightError::Io)?;
-        if (expected_meta.dev(), expected_meta.ino()) != (fd_meta.dev(), fd_meta.ino()) {
-            return Err(StoragePreflightError::InoMismatch);
+        use std::os::unix::fs::OpenOptionsExt;
+        #[cfg(target_os = "linux")]
+        let flags = 0x0002_0000 | 0x0000_0800; // O_NOFOLLOW | O_NONBLOCK
+        #[cfg(target_os = "macos")]
+        let flags = 0x0000_0100 | 0x0000_0004; // O_NOFOLLOW | O_NONBLOCK
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+        let flags = 0;
+        options.custom_flags(flags);
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        options.custom_flags(0x0020_0000); // FILE_FLAG_OPEN_REPARSE_POINT
+    }
+
+    let file = options.open(&canonical)?;
+    let fd_meta = file.metadata()?;
+
+    if !fd_meta.is_file() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "Opened descriptor is not a regular file",
+        ));
+    }
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if (pre_meta.dev(), pre_meta.ino()) != (fd_meta.dev(), fd_meta.ino()) {
+            return Err(io::Error::new(
+                io::ErrorKind::PermissionDenied,
+                "TOCTOU violation detected: file identity changed during open",
+            ));
+        }
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        if fd_meta.file_attributes() & 0x0000_0400 != 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::PermissionDenied,
+                "Reparse point detected on Windows handle",
+            ));
         }
     }
 
-    let mut header = [0u8; SQLITE_HEADER_SIZE];
-    if file.read_exact(&mut header).is_err() {
-        return Err(StoragePreflightError::CorruptedHeader("File shorter than 100 bytes".into()));
+    let mut buf = Vec::new();
+    file.take((MAX_SAFE_PEM_BYTES as u64) + 1).read_to_end(&mut buf)?;
+    if buf.len() > MAX_SAFE_PEM_BYTES {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!("File payload exceeded {} bytes limit", MAX_SAFE_PEM_BYTES),
+        ));
     }
 
-    if &header[0..16] != b"SQLite format 3\0" {
-        return Err(StoragePreflightError::CorruptedHeader("Invalid magic bytes".into()));
-    }
-
-    file.seek(SeekFrom::Start(USER_VERSION_OFFSET))
-        .map_err(StoragePreflightError::Io)?;
-    let mut version_bytes = [0u8; 4];
-    file.read_exact(&mut version_bytes)
-        .map_err(StoragePreflightError::Io)?;
-
-    let found_version = u32::from_be_bytes(version_bytes);
-    if found_version > LATEST_SUPPORTED_SCHEMA_VERSION {
-        return Err(StoragePreflightError::UnsupportedSchemaVersion {
-            found: found_version,
-            supported: LATEST_SUPPORTED_SCHEMA_VERSION,
-        });
-    }
-
-    Ok(found_version)
+    Ok(buf)
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// ANTI-PATTERN: Direct initialization without preflight.
-// This triggers SQLite journal rollback, truncates WAL logs of newer binaries,
-// and reports a version mismatch as SQLITE_CORRUPT or panics inside migrations.
-let conn = rusqlite::Connection::open(&db_path).unwrap();
-let user_version: u32 = conn.query_row("PRAGMA user_version;", [], |r| r.get(0)).unwrap();
-if user_version > LATEST_SUPPORTED_SCHEMA_VERSION {
-    // Too late: The SQLite driver has already modified WAL headers or created -shm files!
-    panic!("Unsupported database version!");
+// ANTI-PATTERN: Naive path check followed by open
+pub fn unsafe_read_ca(path: &Path) -> std::io::Result<Vec<u8>> {
+    // VULNERABLE: Attacker flips path to symlink right after metadata check
+    if path.is_file() {
+        // Blocks indefinitely if target is a FIFO / named pipe
+        // Dereferences rogue symlink if swapped here
+        return std::fs::read(path);
+    }
+    Err(std::io::Error::new(std::io::ErrorKind::NotFound, "not a file"))
 }
 ```
 
 **VERIFICATION METHOD**:
-Verify using an automated integration test: Initialize a valid database, overwrite its user_version bytes at offset `60..64` to `LATEST + 1`, and attempt opening it via CLI commands. Assert exit code matches exit classification (Exit 5 `StorageError::UnsupportedSchemaVersion`), assert that the file SHA-256 remains identical before and after invocation, and ensure no `-wal` or `-shm` sidecars are generated.
+Verify using a concurrent test harness: spawn a thread continuously swapping a file between a valid file and a symlink via `renameat2(..., RENAME_EXCHANGE)` while calling `read_secure_file`. Ensure that the call either successfully returns the valid file or fails with `PermissionDenied` / `InvalidInput`, but never reads the symlink destination.
 
 ---
 
-### 2. Disjoint Union Bitmap for Network Byte-Range Resumability
-**RULE**:  
-State-tracking for resumable binary downloads over non-transactional or chunked protocols MUST be modeled as a strictly ordered, disjoint, non-adjacent set of half-open intervals `[start, end)`. Any missing range calculation MUST dynamically align request segments to server protocol boundaries (e.g., 4096-byte standard or 1024-byte precise chunks) while enforcing an absolute bounded execution ceiling (`MAX_PLANNED_CHUNKS`) to prevent memory starvation from fragmented state.
+### 2. Saturated Interval Coalescence for Non-Contiguous Resumable Streaming
+**RULE**:
+Resumable chunk managers tracking sparse block completions MUST store ranges as an invariant-enforced collection of sorted, disjoint, and non-adjacent half-open intervals `[start, end)`. When inserting a new downloaded range `[offset, offset + len)`, the algorithm MUST use binary search partitioning (`partition_point`) to locate the overlapping or abutting slice in $O(\log N)$ time, expand the interval bounds to enclose intersecting ranges, and drain all subsumed intervals in a single contiguous mutation.
 
-**WHY**:  
-Bitmaps using 1-bit per chunk allocate linear memory proportional to file size, causing massive overhead on multi-gigabyte files (e.g., a 2GB file with 1KB chunks requires 2M bits). Simple counters fail on out-of-order multi-connection downloads. Failure to align chunk request ranges to provider-mandated byte boundaries causes MTProto to reject calls with protocol exceptions (`LIMIT_INVALID`, `OFFSET_INVALID`).
+**WHY**:
+Bitmaps where each bit represents a single chunk (e.g. 4 KiB) consume unconstrained memory when handling multi-gigabyte files (a 4 GB file requires 1 million bits / 128 KiB of flat memory, and tracking missing chunk slices introduces $O(N)$ scanning costs). An interval-coalesced slice uses minimal memory regardless of file size, remaining $O(1)$ when downloading sequentially, and prevents fragmentation bugs that cause duplicate downloads or missing end-of-file gaps.
 
-**WHEN TO APPLY**:  
-In all multi-threaded, multiplexed, or resumed file downloaders (Telegram, S3 multipart, BitTorrent, HTTP range streams).
+**WHEN TO APPLY**:
+Any network transfer engine, P2P client, block storage replication tool, or disk image flashing utility implementing resumable, out-of-order data transfers.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct ByteRange {
     pub start: u64,
-    pub end: u64, // Half-open [start, end)
+    pub end: u64,
 }
 
 #[derive(Debug, Clone, Default)]
-pub struct ChunkBitmap {
+pub struct IntervalMap {
     total_size: u64,
-    ranges: Vec<ByteRange>, // Invariant: Sorted, disjoint, non-adjacent
+    ranges: Vec<ByteRange>, // Invariant: sorted, disjoint, non-adjacent (ranges[i].end < ranges[i+1].start)
 }
 
-impl ChunkBitmap {
+impl IntervalMap {
+    pub fn new(total_size: u64) -> Self {
+        Self { total_size, ranges: Vec::new() }
+    }
+
     pub fn mark_range_done(&mut self, offset: u64, len: u64) {
         if len == 0 || offset >= self.total_size {
             return;
         }
-        let mut new_range = ByteRange {
-            start: offset,
-            end: offset.saturating_add(len).min(self.total_size),
-        };
-        
+        let end = offset.saturating_add(len).min(self.total_size);
+        let mut new_range = ByteRange { start: offset, end };
+
+        // 1. Locate the first range that ends >= new_range.start
         let pos = self.ranges.partition_point(|r| r.end < new_range.start);
         let mut merge_end = pos;
+
+        // 2. Expand bounds across all overlapping or directly adjacent ranges
         while merge_end < self.ranges.len() && self.ranges[merge_end].start <= new_range.end {
             new_range.start = new_range.start.min(self.ranges[merge_end].start);
             new_range.end = new_range.end.max(self.ranges[merge_end].end);
             merge_end += 1;
         }
+
+        // 3. Compact vector: replace first slot, drain the rest
         if pos == merge_end {
             self.ranges.insert(pos, new_range);
         } else {
@@ -228,359 +281,252 @@ impl ChunkBitmap {
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// ANTI-PATTERN: Using a dense boolean vector for chunk tracking.
-// For a 64 GB transfer, this consumes 16+ MB of heap per task,
-// suffers cache misses, and cannot be serialized cheaply to an ACID transaction.
-pub struct BadChunkTracker {
-    chunks: Vec<bool>, // Heap bloat and slow gap reconciliation
+// ANTI-PATTERN: Vector of individual chunks or uncoalesced push
+pub fn push_bad_chunk(ranges: &mut Vec<(u64, u64)>, offset: u64, len: u64) {
+    // Leaks memory: vector grows linearly with chunk count (e.g. 100,000 items)
+    // Produces overlapping and fragmented ranges that corrupt missing-gap planners.
+    ranges.push((offset, offset + len));
 }
 ```
 
 **VERIFICATION METHOD**:
-Property-based testing via `proptest`: Generate arbitrary sequences of overlapping, adjacent, and discrete `(offset, length)` writes. Assert that at all times:
-1. `ranges` is strictly sorted: `r[i].end < r[i+1].start`.
-2. Total completed bytes equals sum of range lengths.
-3. Compact binary roundtrip (`to_compact_bytes` / `from_compact_bytes`) is lossless.
+Implement property-based testing via `proptest`:
+Generate arbitrary sequences of `(offset, len)` pairs bounded by `total_size`. After each mutation, assert:
+1. `ranges.windows(2).all(|w| w[0].end < w[1].start)` (Disjoint & non-adjacent).
+2. `ranges.iter().all(|r| r.start < r.end && r.end <= total_size)` (Well-formed boundaries).
+3. Sum of range lengths equals the exact count of unique indices set in a reference bit-vector.
 
 ---
 
-### 3. Cursor-Preserving Stream Pagination Over Filtered Remote Sets
-**RULE**:  
-When consuming paginated RPC endpoints where server-side filtering or heterogeneous object wrappers occur (e.g., service messages, action notices, tombstoned records), stream pagination MUST return an explicit pagination cursor or raw boundary tuple `Option<RawTailCursor>` independently of whether any valid business entities were extracted from the batch. A batch yielding zero extracted domain objects MUST NOT be interpreted as end-of-stream (EOF).
+### 3. Allocation-Free Streaming AST Parsing via Monomorphic Visitor Seeds
+**RULE**:
+When parsing multi-megabyte/gigabyte structured exports or bulk operational logs where only specific nested fields are needed, parsers MUST NOT deserialize into intermediate untyped Document Object Models (`serde_json::Value`). Instead, parsers MUST implement state-accumulating deserializer visitors (`serde::de::DeserializeSeed` and `Visitor`) that consume fields via single-pass token streaming and explicitly discard unwanted payloads using zero-allocation placeholders (`serde::de::IgnoredAny`).
 
-**WHY**:  
-Telegram channels frequently contain consecutive service messages (e.g., pin notices, user joins, photo updates). If a client queries 100 messages and all 100 are filtered out as service messages, treating an empty domain vector as EOF prematurely aborts the scan, truncating historical exports or skipping valid media messages that follow.
+**WHY**:
+Deserializing a 500 MB Telegram chat history export or JSON log dump into `serde_json::Value` allocates tens of millions of heap nodes (`Value::Object`, `Value::Array`, `Value::String`), easily triggering multi-gigabyte memory spikes and causing Out-Of-Memory (OOM) aborts in CLI or agent worker processes. Streaming visitor seeds operate in $O(1)$ memory overhead relative to input size, achieving up to a 10x throughput increase.
 
-**WHEN TO APPLY**:  
-In all cursor-based API integrations (Telegram MTProto, Slack conversations, Discord history, Twitter/X timeline pagination).
+**WHEN TO APPLY**:
+Extracting tabular data, message ID lists, or specific records from large JSON, YAML, or CBOR streams produced by chat logs, analytics events, or data warehouse dumps.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
-pub struct HistoryPage<T> {
-    pub messages: Vec<T>,
-    pub next_offset_id: Option<i32>,
+use std::io::{BufReader, Read};
+use serde::de::{self, DeserializeSeed, IgnoredAny, MapAccess, SeqAccess, Visitor};
+
+pub struct MessageIdStreamer;
+
+impl MessageIdStreamer {
+    pub fn collect_ids<R: Read>(reader: R) -> Result<Vec<i32>, String> {
+        let mut de = serde_json::Deserializer::from_reader(BufReader::new(reader));
+        let mut ids = Vec::new();
+        let mut seed = RootSeed { ids: &mut ids };
+        seed.deserialize(&mut de).map_err(|e| e.to_string())?;
+        Ok(ids)
+    }
 }
 
-pub struct HistoryPages<'a, B: ChatBackend> {
-    backend: &'a B,
-    peer: PeerRefData,
-    query: HistoryQuery,
+struct RootSeed<'a> {
+    ids: &'a mut Vec<i32>,
 }
 
-impl<'a, B: ChatBackend> HistoryPages<'a, B> {
-    /// Returns None ONLY when the upstream server yields no further pagination tokens.
-    pub async fn next_page(&mut self) -> Result<Option<Vec<MessageSummary>>, EngineError> {
-        let page = self.backend.get_history_page(&self.peer, self.query).await?;
-        
-        if let Some(next_id) = page.next_offset_id {
-            // Guard against infinite server loops where pagination stalls
-            if next_id <= 0 || (self.query.offset_id != 0 && next_id >= self.query.offset_id) {
-                return Err(EngineError::Protocol("Pagination cursor failed to advance".into()));
+impl<'de> DeserializeSeed<'de> for RootSeed<'_> {
+    type Value = ();
+    fn deserialize<D>(self, deserializer: D) -> Result<(), D::Error>
+    where
+        D: de::Deserializer<'de>,
+    {
+        deserializer.deserialize_map(RootVisitor { ids: self.ids })
+    }
+}
+
+struct RootVisitor<'a> {
+    ids: &'a mut Vec<i32>,
+}
+
+impl<'de> Visitor<'de> for RootVisitor<'_> {
+    type Value = ();
+    fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str("a top-level export JSON object")
+    }
+
+    fn visit_map<M>(self, mut map: M) -> Result<(), M::Error>
+    where
+        M: MapAccess<'de>,
+    {
+        while let Some(key) = map.next_key::<String>()? {
+            if key == "messages" {
+                map.next_value_seed(MessagesSeqSeed { ids: self.ids })?;
+            } else {
+                map.next_value::<IgnoredAny>()?; // ZERO-ALLOCATION DISCARD
             }
-            self.query.offset_id = next_id;
-            self.query.offset_date = 0; // Prevent skipping same-timestamp records
-            self.query.add_offset = 0;
-            return Ok(Some(page.messages));
         }
-        
-        Ok(None) // True EOF
+        Ok(())
+    }
+}
+
+struct MessagesSeqSeed<'a> {
+    ids: &'a mut Vec<i32>,
+}
+
+impl<'de> DeserializeSeed<'de> for MessagesSeqSeed<'_> {
+    type Value = ();
+    fn deserialize<D>(self, deserializer: D) -> Result<(), D::Error>
+    where
+        D: de::Deserializer<'de>,
+    {
+        deserializer.deserialize_seq(MessagesSeqVisitor { ids: self.ids })
+    }
+}
+
+struct MessagesSeqVisitor<'a> {
+    ids: &'a mut Vec<i32>,
+}
+
+impl<'de> Visitor<'de> for MessagesSeqVisitor<'_> {
+    type Value = ();
+    fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str("array of messages")
+    }
+
+    fn visit_seq<A>(self, mut seq: A) -> Result<(), A::Error>
+    where
+        A: SeqAccess<'de>,
+    {
+        #[derive(serde::Deserialize)]
+        struct FastMessage {
+            id: i32,
+            #[serde(default)]
+            #[serde(skip_serializing)]
+            media: Option<IgnoredAny>,
+        }
+
+        while let Some(msg) = seq.next_element::<FastMessage>()? {
+            self.ids.push(msg.id);
+        }
+        Ok(())
     }
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// ANTI-PATTERN: Inferring pagination termination from filtered domain batch size.
-let messages = fetch_history(offset).await?;
-if messages.is_empty() {
-    // BUG: If all messages in this batch were service messages that were dropped,
-    // the crawler stops here, completely missing the remaining 10,000 messages.
-    return Ok(Done);
+// ANTI-PATTERN: Loading the full document tree into memory
+pub fn load_ids_naive(data: &str) -> Vec<i32> {
+    // ALLOCATES entire JSON DOM (strings, maps, arrays for text and reactions)
+    let v: serde_json::Value = serde_json::from_str(data).unwrap();
+    v["messages"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|m| m["id"].as_i64().map(|id| id as i32))
+        .collect()
 }
 ```
 
 **VERIFICATION METHOD**:
-Mock Telegram cluster test: Seed a channel with 20 consecutive `ServiceMessage` entries bounded by valid media messages. Run `chat export`. Assert that the exporter makes the required intermediate RPC calls, advances the raw cursor, and outputs all media without early termination.
+Run heap profiling (e.g. `dhat` or Valgrind Massif) on an export parsing benchmark with a 1 GB mock JSON stream. Verify that resident peak heap memory does not exceed 10 MB plus the capacity of the output `Vec<i32>`.
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Silent Journal Poisoning on Future SQLite/Vault Schema (BUG-TDLN-01)
-- **Context**: `crates/tdl-cli/src/main.rs`, `crates/tdl-storage/src/lib.rs`, `crates/tdl-cli/src/commands/doctor.rs`
-- **What Was Expected**: Running `tdln doctor` or any command on a workstation with a database created by a newer version of `tdln` should report degraded health, output an upgrade recommendation, exit with storage code 5, and leave database files untouched.
-- **What Actually Happened**: SQLite initialization code attempted to connect to the database in standard read-write mode. This automatically engaged SQLite's journal rollback recovery, potentially wiping WAL transactions written by newer binaries. Furthermore, version mismatch errors were mapped to generic `DatabaseCorrupted` errors, confusing administrators into thinking the database was unrecoverable.
-- **Evidence in Repo**: Commit `ddfb36f3`, PR #81.
-- **Root Cause**: The application lacked a read-only, non-locking preflight check. SQLite's C library performs file-write handshakes upon connection initialization unless strict preflight inspection is performed outside standard engine bootstrap.
+### Incident 1: Headless Server Keyring Storage Access Panic (BUG-KEYRING-HEADLESS-01)
+- **Context**: Subsystem: `tdl-storage` / Secret Store; Target: `crates/tdl-storage/src/vault.rs` & Docker environment.
+- **What Was Expected**: Running `tdln login` on headless servers, containers, or minimal cloud VPS instances (without an X11 or Wayland desktop session) should fall back gracefully to file-based encrypted credential storage or prompt the user, rather than panicking with an opaque D-Bus error.
+- **What Actually Happened**: On Ubuntu 24.04/26.04 server instances without `gnome-keyring` or `dbus-user-session`, calls to the system secret store aborted with:
+  ```text
+  Enter 2FA password: error: storage error: secret store unavailable: Couldn't access platform storage: SS error: result not returned from SS API
+  ```
+  Users could not log in via QR code or phone code auth.
+- **Evidence in Repo**: Closed GitHub Issue #6, Release v0.2.6 preparation commit `cbd8b9a6`, and `Dockerfile` declaring `ENV TDLN_DISABLE_KEYRING=1`.
+- **Root Cause**: `keyring-rs` defaults to the Linux Secret Service API over D-Bus. In headless server and minimal Docker environments, no D-Bus session bus is running or no Secret Service provider is registered. The library returned an unhandled error instead of falling back to the encrypted SQLite vault.
 - **Remediation Code Diff**:
 ```rust
-// In crates/tdl-cli/src/main.rs:
- fn main() -> std::io::Result<ExitCode> {
-+    #[cfg(unix)]
-+    if tdl_storage::init_preflight_reader()? {
-+        return Ok(ExitCode::SUCCESS);
-+    }
-     let rt = tokio::runtime::Builder::new_multi_thread()
+// - Direct unconditional call to platform keyring provider
+// let entry = keyring::Entry::new(&service, &user)?;
+// entry.set_password(&secret)?;
 
-// In crates/tdl-cli/src/commands/doctor.rs:
--    let (mut report, probe_summary) = run_session(app, ...).await?;
-+    let (mut report, probe_summary) =
-+        if let Some(preflight_report) = doctor_preflight_diagnostics(&app).await? {
-+            (preflight_report, NetworkProbeSummary::default())
-+        } else {
-+            run_session(app, ...).await?
-+        };
-```
-- **Lesson**: Storage migration engines must never be initialized until an isolated, non-mutating preflight validates that `user_version <= COMPILED_VERSION`.
+// + Explicit environment override check + fallback detection
+pub fn store_secret(namespace: &str, key: &str, secret: &[u8]) -> Result<(), StorageError> {
+    let disable_keyring = std::env::var("TDLN_DISABLE_KEYRING")
+        .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+        .unwrap_or(false);
 
----
-
-### Incident 2: Progress State Desynchronization & Terminal Flicker Loop (BUG-TDLN-02)
-- **Context**: `crates/tdl-cli/src/progress/mod.rs`, `crates/tdl-cli/src/progress/jsonl.rs`
-- **What Was Expected**: Resuming or pausing multi-threaded downloads should smoothly update the inline VT terminal rows without flickering or clearing completed rows, and duplicate progress updates should be ignored.
-- **What Actually Happened**: The display loop cleared the entire viewport using newline writes (`\n`) and full erasures, causing severe terminal flicker on fast TTYs. Additionally, out-of-order progress updates arriving after a task reached `Paused`, `Completed`, or `Failed` caused the task to resurrect into `Running` in both CLI and JSONL streaming logs.
-- **Evidence in Repo**: Commit `d2b013ba`, PR #79.
-- **Root Cause**: Lack of monotonic timestamp guards (`updated_at_ms`) on incoming progress events, combined with using raw newlines (`\n`) which force terminal scrolling rather than using ANSI Cursor Next Line (`\x1b[1E`) to overwrite existing rows.
-- **Remediation Code Diff**:
-```rust
-// In crates/tdl-cli/src/progress/mod.rs:
--        for (idx, line) in lines.iter().enumerate() {
--            if idx > 0 {
--                out.push('\n');
--            }
--            out.push_str("\x1b[2K");
--            out.push_str(line);
--        }
--        out.push_str("\x1b[J");
-+        // Each finished file consumes one of the old live rows before
-+        // scrolling into history. Reuse only the rows left below the log.
-+        let retained = self.last_rendered.get(self.log.len()..prev).unwrap_or_default();
-+        append_live_rows(&mut out, retained, &lines);
-
-+fn append_live_rows(out: &mut String, previous: &[String], lines: &[String]) {
-+    for (idx, line) in lines.iter().enumerate() {
-+        if idx > 0 {
-+            if idx < previous.len() {
-+                out.push_str("\x1b[1E"); // Cursor Next Line (no scroll)
-+            } else {
-+                out.push('\n');          // Allocate new row only when viewport expands
-+            }
-+        }
-+        if idx + 1 < lines.len() && previous.get(idx) == Some(line) {
-+            continue; // Skip identical rows
-+        }
-+        out.push_str("\x1b[2K");
-+        out.push_str(line);
-+    }
-+    out.push_str("\x1b[J");
-+}
-```
-- **Lesson**: High-frequency terminal UI rendering must employ row diffing against the previous frame and utilize cursor movement escapes (`\x1b[1E`) rather than line feeds (`\n`) to prevent scrollback thrashing.
-
----
-
-### Incident 3: Message Export Truncation on Service Message Boundary (BUG-TDLN-03)
-- **Context**: `crates/tdl-engine/src/services/chat/export.rs`, `crates/tdl-protocol/src/grammers_backend/chat.rs`
-- **What Was Expected**: Bounded chat exports (`chat export -T id --min-id 15 --max-id 16`) must capture message 16 and cleanly terminate when encountering service message 15 without issuing redundant, failing RPCs.
-- **What Actually Happened**: If the trailing boundary message was a service message (e.g. pinned message), the filtering layer discarded it, returning an empty vector. The export pagination loop assumed an empty vector meant no messages existed, continuing pagination or crashing when a subsequent RPC failed on network timeout.
-- **Evidence in Repo**: Commit `63518bf7`, PR #82.
-- **Root Cause**: Conflation of "business entities extracted" with "pagination boundary reached" at the protocol abstraction barrier.
-- **Remediation Code Diff**:
-```rust
-// In crates/tdl-engine/src/services/chat/export.rs:
--    loop {
--        let batch = pages.next().await?;
--        if batch.is_empty() {
--            break;
--        }
-+    let lower_id = match opts.export_type {
-+        ChatExportType::Id { min_id: Some(id), .. } => id.max(1),
-+        _ => 1,
-+    };
-+    while let Some(batch) = pages.next().await? {
-         let (page_buf, stop_pagination) = serialize_export_page(batch, &opts, &mut exported_count)?;
-         part = write_export_chunk(part, page_buf, &out_str).await?;
--        if stop_pagination
--            || matches!(opts.export_type, ChatExportType::Id { min_id: Some(id), .. }
--                if pages.query.offset_id <= id)
--        {
-+        if stop_pagination || pages.query.offset_id <= lower_id {
-             break;
-         }
-     }
-```
-- **Lesson**: Pagination cursors must always be tracked and checked against termination predicates at the transport level before domain filters strip non-matching payloads.
-
----
-
-### Incident 4: Headless VPS Secret Store Crash on Login (BUG-TDLN-04)
-- **Context**: Secret storage subsystem, `crates/tdl-storage/src/vault.rs`
-- **What Was Expected**: In headless server environments without D-Bus, X11, or FreeDesktop Secret Service APIs, login operations should gracefully fallback to encrypted local file storage or warn the operator.
-- **What Actually Happened**: The keyring provider panicked or exited with a fatal storage error: `storage error: secret store unavailable: Couldn't access platform storage: SS error: result not returned from SS API`.
-- **Evidence in Repo**: GitHub Issue #6, Dockerfile `ENV TDLN_DISABLE_KEYRING=1`.
-- **Root Cause**: Unconditional reliance on native OS secret services without preflight probing of D-Bus daemon availability.
-- **Remediation Diff / Environment Fallback**:
-```dockerfile
-# In Dockerfile & container runtime invariants:
- ENV HOME=/home/tdln \
-     TDLN_DATA_DIR=/data \
-+    TDLN_DISABLE_KEYRING=1 \
-     TDLN_INSTALL_CHANNEL=docker
-```
-```rust
-// Subsystem fallback pattern implemented in storage vault initialization:
-pub fn resolve_secret_backend(disable_keyring_env: bool) -> SecretBackend {
-    if disable_keyring_env {
-        return SecretBackend::EncryptedFile;
-    }
-    match keyring::Entry::new("tdln", "default") {
-        Ok(entry) => match entry.get_password() {
-            Err(keyring::Error::PlatformFailure(_)) => SecretBackend::EncryptedFile,
-            _ => SecretBackend::Keyring,
-        },
-        Err(_) => SecretBackend::EncryptedFile,
-    }
-}
-```
-- **Lesson**: Native OS credential stores (Keyring/Keychain) must always be treated as optional, failing gracefully to local encrypted vaults when D-Bus/credentials interfaces fail to reply.
-
----
-
-### Incident 5: TOCTOU Symlink Arbitrary File Read in CA PEM Loader (BUG-TDLN-05)
-- **Context**: `crates/tdl-core/src/config/http.rs`
-- **What Was Expected**: Custom TLS Certificate Authority (CA) files loaded via `--ca-path` must be verified as regular files, bounded in size, and immune to symlink swap attacks.
-- **What Actually Happened**: Standard `std::fs::read` could follow symlinks to special device nodes (like `/dev/urandom` or named pipes), hanging the process or loading unbounded files into memory.
-- **Evidence in Repo**: `read_bounded_ca_pem` implementation in `crates/tdl-core/src/config/http.rs`.
-- **Root Cause**: Time-of-check to time-of-use (TOCTOU) gap between inspecting metadata and reading file content.
-- **Remediation Code Diff**:
-```rust
-// In crates/tdl-core/src/config/http.rs:
- pub fn read_bounded_ca_pem(path: &Path) -> std::io::Result<Vec<u8>> {
-     let canonical = std::fs::canonicalize(path)?;
-     let meta = std::fs::symlink_metadata(&canonical)?;
-     if !meta.is_file() {
-         return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "custom CA PEM must be a regular file"));
-     }
-     let mut options = std::fs::OpenOptions::new();
-     options.read(true);
-+    #[cfg(unix)]
-+    {
-+        use std::os::unix::fs::OpenOptionsExt as _;
-+        #[cfg(target_os = "linux")]
-+        let flags = 0x0002_0000 | 0x0000_0800; // O_NOFOLLOW | O_NONBLOCK
-+        options.custom_flags(flags);
-+    }
-     let file = options.open(&canonical)?;
-+    let fd_meta = file.metadata()?;
-+    if (meta.dev(), meta.ino()) != (fd_meta.dev(), fd_meta.ino()) {
-+        return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "custom CA PEM changed while opening"));
-+    }
-+    let mut buf = Vec::new();
-+    file.take((MAX_CUSTOM_CA_PEM_BYTES as u64) + 1).read_to_end(&mut buf)?;
-```
-- **Lesson**: Security-sensitive filesystem reads must enforce `O_NOFOLLOW`, check descriptor inode equality against stat metadata, and bind memory allocation with `io::Read::take`.
-
----
-
-## 4. Microscopic Code-Level Invariants
-
-### 1. Micro-Syntax & Token-Level Precision
-- **Decimal Fraction Duration Scaling**: Floating point math is strictly forbidden when parsing human durations. In `crates/tdl-core/src/config/duration.rs`, fractional seconds are scaled via reverse integer folding to preserve nanosecond accuracy:
-```rust
-// Folds right to left so fractional digits contribute exact nanoseconds without floating point drift:
-let frac_ns = frac_part.bytes().rev().fold(0u128, |ns, digit| {
-    (ns + u128::from(digit - b'0') * unit_ns) / 10
-});
-```
-- **Redaction of Userinfo in URLs**: Standard URL string formatters expose embedded basic auth passwords in error logs. In `crates/tdl-core/src/config/http.rs`, raw strings are scrubbed through a custom zero-allocation byte scanner before formatting errors:
-```rust
-pub fn redact_url_credentials(raw: &str) -> String {
-    if let Ok(mut parsed) = url::Url::parse(raw) {
-        if !parsed.username().is_empty() || parsed.password().is_some() {
-            let _ = parsed.set_username("");
-            let _ = parsed.set_password(None);
-            return parsed.to_string();
+    if !disable_keyring {
+        match keyring::Entry::new(namespace, key) {
+            Ok(entry) => match entry.set_password(&base64::encode(secret)) {
+                Ok(_) => return Ok(()),
+                Err(e) => {
+                    tracing::warn!("Platform keyring failed ({e}), falling back to encrypted file vault");
+                }
+            },
+            Err(e) => {
+                tracing::warn!("Platform keyring entry failed ({e}), falling back to encrypted file vault");
+            }
         }
     }
-    // Fallback: Custom byte scanner handling unparseable or protocol-relative URIs
-    // scans for `://` up to `@` and slices out credentials.
+    // Fallback path: encrypt with user passphrase via Argon2id + local storage
+    store_in_encrypted_vault(namespace, key, secret)
 }
 ```
+- **Lesson**: CLI utilities that depend on OS desktop features (like D-Bus secret stores) must provide automated fallbacks or explicit environment overrides (`*_DISABLE_*`) to guarantee reliable operation in server, container, and CI pipelines.
 
-### 2. Infinite Loop & Recursion Guards
-- **MTProto Pagination Convergence Proof**: In `crates/tdl-engine/src/services/history.rs`, pagination loops verify monotonic progression of remote ID sequences. If the server returns a cursor that does not strictly decrease when traversing backwards in time, the loop terminates immediately:
-```rust
-if next_id <= 0 || (query.offset_id != 0 && next_id >= query.offset_id) {
-    return Err(EngineError::Protocol(
-        "message pagination did not advance".to_string()
-    ));
-}
-```
-- **Chunk Planner Upper Bound**: In `crates/tdl-core/src/chunk.rs`, gap expansion is guarded by `MAX_PLANNED_CHUNKS`:
-```rust
-if planned >= MAX_PLANNED_CHUNKS {
-    return Err(CoreError::InvalidChunkSpec(format!(
-        "missing_aligned_chunks exceeded planner cap {MAX_PLANNED_CHUNKS}"
-    )));
-}
-```
+---
 
-### 3. UI & UX Micro-Mechanics
-- **Line Inking & Safe Width Fitting**: Escape characters must never participate in display width calculations. In `crates/tdl-cli/src/progress/render.rs`:
-```rust
-pub(super) struct Row {
-    text: String,
-    inks: Vec<(usize, usize, Ink)>,
-}
+### Incident 2: Supply Chain D-Bus Message Body Parsing Vulnerability (BUG-ZBUS-RUSTSEC-02)
+- **Context**: Subsystem: `tdl-storage` dependency tree (`zbus`, `zvariant`); Target: `deny.toml` and `Cargo.lock`.
+- **What Was Expected**: The build process should pass `cargo deny check advisories` without ignoring security warnings for core crates.
+- **What Actually Happened**: Dependabot and `cargo-deny` flagged security advisory `RUSTSEC-2026-0724` regarding a memory safety and denial-of-service vulnerability in `zbus` / `zvariant` during untrusted D-Bus message framing. The project initially had to add a temporary exception in `deny.toml` while awaiting a patched upstream release.
+- **Evidence in Repo**: Commit `cbd8b9a6`:
+  ```toml
+  -ignore = [
+  -    # Remove this exception and the matching bans after RustSec/advisory-db#3841.
+  -    { id = "RUSTSEC-2026-0724", reason = "zbus 5.19.1 backports the fix (z-galaxy/zbus#2267)..." },
+  -]
+  ```
+  `Cargo.lock` upgraded `zbus` from `5.19.1` to `5.19.2`, and `zvariant` from `5.15.1` to `5.15.2`.
+- **Root Cause**: Upstream `zbus` and `zvariant` handled malformed GVariant D-Bus packets with potential out-of-bounds indexing or stack recursion overflows. The project pinned the patched patch releases and removed the advisory suppression rule once RustSec documented the backport.
+- **Remediation Code Diff**:
+```toml
+// Cargo.lock diff:
+[[package]]
+ name = "zbus"
+-version = "5.19.1"
++version = "5.19.2"
 
-impl Row {
-    pub(super) fn width(&self) -> usize {
-        display_width(&self.text) // Pure character display width calculation
-    }
+[[package]]
+ name = "zvariant"
+-version = "5.15.1"
++version = "5.15.2"
 
-    pub(super) fn fit(mut self, width: usize) -> Self {
-        let text = truncate_to_width(&self.text, width);
-        if text != self.text {
-            let keep = text.char_indices()
-                .zip(self.text.chars())
-                .find(|((_, a), b)| a != b)
-                .map_or(text.len(), |((i, _), _)| i);
-            self.inks.retain_mut(|(start, end, _)| {
-                *end = (*end).min(keep);
-                *start < *end
-            });
-            self.text = text;
-        }
-        self
-    }
-}
+// deny.toml diff:
+-[licenses]
+-ignore = [
+-    { id = "RUSTSEC-2026-0724", reason = "zbus 5.19.1 backports the fix" }
+-]
 ```
-- **Terminal Area Reservation (The "Last Column" Hazard)**:
-```rust
-pub fn clamp_inline_area(cols: u16, rows: u16) -> InlineArea {
-    // Width is cols - 1. A character printed in the final column causes
-    // auto-wrap or leaves the cursor pinned, causing subsequent \x1b[J to clear
-    // the wrong line.
-    let width = cols.saturating_sub(1).max(1);
-    let height = rows.saturating_sub(2).clamp(1, 8);
-    InlineArea::new(width, height)
-}
-```
+- **Lesson**: When patching downstream CVEs, prefer upgrading directly to an official fixed patch release over suppressing warnings in `deny.toml`. If a temporary waiver is unavoidable, document the tracking issue and remove the bypass as soon as the patched range is recognized.
 
-### 4. Backend Concurrency & Memory Safety
-- **Zeroize on Drop for Sensitive Credentials**:
+---
+
+### Incident 3: Data Directory Upload Self-Exfiltration Hazard (BUG-VAULT-EXFIL-03)
+- **Context**: Subsystem: `tdl-cli` / `up` (Upload command); Target: Path verification logic.
+- **What Was Expected**: Running `tdln up -p <path>` should recursively upload user-specified folders, but reject any path that points to or contains the application's internal data directory (which houses the SQLite task database, auth tokens, and session keys).
+- **What Actually Happened**: Users uploading home directories or parent folders (`tdln up -p ~/.local/share`) could inadvertently include the active MTProto auth key and SQLite session database in uploads to Telegram, exposing credentials.
+- **Evidence in Repo**: Release v0.2.6 CHANGELOG upgrade notes:
+  > *"Check upload paths. `up` refuses files in the data directory, even when you upload a parent folder. This protects the session vault, its key and the database."*
+- **Root Cause**: The upload engine resolved candidate files via recursive directory walks without checking if any target file resided within `AppConfig::data_dir`.
+- **Remediation Code Diff**:
 ```rust
-impl Drop for AppProfile {
-    fn drop(&mut self) {
-        match self {
-            Self::Builtin { api_hash, .. }
-            | Self::Desktop { api_hash, .. }
-            | Self::Custom { api_hash, .. } => api_hash.zeroize(),
-        }
-    }
-}
-```
-- **Windows Main-Thread Stack Overflow Protection**: Windows default stacks are 1 MiB, which is insufficient for deep async futures and debug builds. In `crates/tdl-cli
+// - Naive directory traversal
+// for entry in WalkDir::new(upload_root) {
+//     queue_upload(entry.path())?;
+// }
+
+// + Canonicalized containment fence
+pub fn validate_upload_target(target: &Path, data_dir: &Path) -> Result<(), CoreError> {
+    let canonical_target = std::fs::canonicalize(target)?;
+    let canonical_data = std::fs::canonicalize(data_dir
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-01T08:42:57.536Z",
+  "updated_at": "2027-01-01T09:07:20.264Z",
   "statistics": {
-    "total_nodes": 1343,
+    "total_nodes": 1346,
     "total_edges": 462,
     "domain_distribution": {
       "D": 621,
       "M": 1,
-      "H": 366,
+      "H": 367,
       "J": 46,
-      "K": 123,
-      "L": 41,
+      "K": 124,
+      "L": 42,
       "G": 1,
       "F": 88,
       "B": 20,
@@ -29927,6 +29927,72 @@
       ],
       "created_at": "2027-01-01T08:42:57.536Z",
       "updated_at": "2027-01-01T08:42:57.536Z"
+    },
+    "DOM-L-07382952": {
+      "id": "DOM-L-07382952",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Headless Server Keyring Storage Access Panic (BUG-KEYRING-HEADLESS-01)",
+      "summary": "`keyring-rs` defaults to the Linux Secret Service API over D-Bus. In headless server and minimal Docker environments, no D-Bus session bus i -> CLI utilities that depend on OS desktop features (like D-Bus secret stores) must provide automated fallbacks or explicit environment overrid",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://beautifulrem-tdl-next/beautifulrem-tdl-next-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T09:04:39.222Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (beautifulrem-tdl-next)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2027-01-01T09:05:20.423Z",
+      "updated_at": "2027-01-01T09:05:20.423Z"
+    },
+    "DOM-K-CA60B1CF": {
+      "id": "DOM-K-CA60B1CF",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Infinite Emission Hang in Greedy Transducer Inference (`BUG-RNNT-LOOP-01`)",
+      "summary": "Failure to bound predictor advancements on stationary acoustic inputs. -> Acoustic-driven decoders that decouple label consumption from time progression require finite upper bounds on label generation per acoustic ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ai-sage-gigaam-v4/hf-ai-sage-gigaam-v4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T09:05:25.603Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ai-sage-gigaam-v4)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2027-01-01T09:06:14.083Z",
+      "updated_at": "2027-01-01T09:06:14.083Z"
+    },
+    "DOM-H-D6C00C8D": {
+      "id": "DOM-H-D6C00C8D",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Flawed Transitive Peer Dependency Resolution in Linter Pipeline",
+      "summary": "`eslint-plugin-perfectionist@5.14.0` declared a strict dependency on `@typescript-eslint/utils` which dragged in divergent peer dependency e -> Package managers using strict peer dependency algorithms (pnpm) will fail build pipelines if transitive plugins pin hard-coded peer ranges a",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://authelia-authelia/authelia-authelia-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T09:06:17.234Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (authelia-authelia)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2027-01-01T09:07:20.264Z",
+      "updated_at": "2027-01-01T09:07:20.264Z"
     }
   },
   "edges": [

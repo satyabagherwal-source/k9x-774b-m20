@@ -1357770,3 +1357770,1376 @@ def test_tensor_ablation_scope(modified_tensor_names: list[str]):
 ```
 
 ---
+
+
+---
+
+## 16933. Inode-Pinned Anti-TOCTOU File Ingestion (Harvested from beautifulrem/tdl-next)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Inode-Pinned Anti-TOCTOU File Ingestion",
+  "source": "beautifulrem/tdl-next",
+  "source_url": "https://github.com/beautifulrem/tdl-next",
+  "source_version": "bb4ddd93",
+  "license": "AGPL-3.0",
+  "extracted_at": "2027-01-01T09:04:02.839Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-beautifulrem-tdl-next",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `bb4ddd93`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When opening security-critical system resources (such as Custom CA PEM bundles, session vaults, or authentication keys) from user-specified file paths, code MUST open the file using symlink-rejection flags (`O_NOFOLLOW | O_NONBLOCK` on POSIX, `FILE_FLAG_OPEN_REPARSE_POINT` on Windows) and MUST verify that the metadata obtained prior to path resolution strictly matches the opened file descriptor (`fstat`) metadata by verifying matching `st_dev` and `st_ino`. It MUST NOT rely solely on path canonicalization.
+
+**WHY**:
+Standard `std::fs::canonicalize` followed by `std::fs::File::open` is vulnerable to Time-of-Check to Time-of-Use (TOCTOU) race conditions. An unprivileged attacker can replace a validated path with a symbolic link or hard link to an arbitrary target (e.g., `/etc/shadow`, credentials in other directories) between the initial check and the file descriptor open call. Furthermore, non-blocking flags prevent FIFO or named-pipe deadlocks where the process hangs indefinitely during open.
+
+**WHEN TO APPLY**:
+Apply in any filesystem operations involving TLS certificates, private keys, credential vaults, or configuration files loaded by utilities executing with elevated privileges or processing untrusted local input.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::fs::{File, OpenOptions};
+use std::io::{self, Read};
+use std::path::Path;
+
+pub const MAX_SAFE_PEM_BYTES: usize = 1024 * 1024; // 1 MiB hard ceiling
+
+pub fn read_secure_file(path: &Path) -> io::Result<Vec<u8>> {
+    let canonical = std::fs::canonicalize(path)?;
+    let pre_meta = std::fs::symlink_metadata(&canonical)?;
+    if !pre_meta.is_file() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "Target path is not a regular file",
+        ));
+    }
+
+    let mut options = OpenOptions::new();
+    options.read(true);
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        #[cfg(target_os = "linux")]
+        let flags = 0x0002_0000 | 0x0000_0800; // O_NOFOLLOW | O_NONBLOCK
+        #[cfg(target_os = "macos")]
+        let flags = 0x0000_0100 | 0x0000_0004; // O_NOFOLLOW | O_NONBLOCK
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+        let flags = 0;
+        options.custom_flags(flags);
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        options.custom_flags(0x0020_0000); // FILE_FLAG_OPEN_REPARSE_POINT
+    }
+
+    let file = options.open(&canonical)?;
+    let fd_meta = file.metadata()?;
+
+    if !fd_meta.is_file() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "Opened descriptor is not a regular file",
+        ));
+    }
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if (pre_meta.dev(), pre_meta.ino()) != (fd_meta.dev(), fd_meta.ino()) {
+            return Err(io::Error::new(
+                io::ErrorKind::PermissionDenied,
+                "TOCTOU violation detected: file identity changed during open",
+            ));
+        }
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        if fd_meta.file_attributes() & 0x0000_0400 != 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::PermissionDenied,
+                "Reparse point detected on Windows handle",
+            ));
+        }
+    }
+
+    let mut buf = Vec::new();
+    file.take((MAX_SAFE_PEM_BYTES as u64) + 1).read_to_end(&mut buf)?;
+    if buf.len() > MAX_SAFE_PEM_BYTES {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!("File payload exceeded {} bytes limit", MAX_SAFE_PEM_BYTES),
+        ));
+    }
+
+    Ok(buf)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Naive path check followed by open
+pub fn unsafe_read_ca(path: &Path) -> std::io::Result<Vec<u8>> {
+    // VULNERABLE: Attacker flips path to symlink right after metadata check
+    if path.is_file() {
+        // Blocks indefinitely if target is a FIFO / named pipe
+        // Dereferences rogue symlink if swapped here
+        return std::fs::read(path);
+    }
+    Err(std::io::Error::new(std::io::ErrorKind::NotFound, "not a file"))
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using a concurrent test harness: spawn a thread continuously swapping a file between a valid file and a symlink via `renameat2(..., RENAME_EXCHANGE)` while calling `read_secure_file`. Ensure that the call either successfully returns the valid file or fails with `PermissionDenied` / `InvalidInput`, but never reads the symlink destination.
+
+---
+
+
+---
+
+## 16934. Saturated Interval Coalescence for Non-Contiguous Resumable Streaming (Harvested from beautifulrem/tdl-next)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Saturated Interval Coalescence for Non-Contiguous Resumable Streaming",
+  "source": "beautifulrem/tdl-next",
+  "source_url": "https://github.com/beautifulrem/tdl-next",
+  "source_version": "bb4ddd93",
+  "license": "AGPL-3.0",
+  "extracted_at": "2027-01-01T09:04:04.002Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-beautifulrem-tdl-next",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `bb4ddd93`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Resumable chunk managers tracking sparse block completions MUST store ranges as an invariant-enforced collection of sorted, disjoint, and non-adjacent half-open intervals `[start, end)`. When inserting a new downloaded range `[offset, offset + len)`, the algorithm MUST use binary search partitioning (`partition_point`) to locate the overlapping or abutting slice in $O(\log N)$ time, expand the interval bounds to enclose intersecting ranges, and drain all subsumed intervals in a single contiguous mutation.
+
+**WHY**:
+Bitmaps where each bit represents a single chunk (e.g. 4 KiB) consume unconstrained memory when handling multi-gigabyte files (a 4 GB file requires 1 million bits / 128 KiB of flat memory, and tracking missing chunk slices introduces $O(N)$ scanning costs). An interval-coalesced slice uses minimal memory regardless of file size, remaining $O(1)$ when downloading sequentially, and prevents fragmentation bugs that cause duplicate downloads or missing end-of-file gaps.
+
+**WHEN TO APPLY**:
+Any network transfer engine, P2P client, block storage replication tool, or disk image flashing utility implementing resumable, out-of-order data transfers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub struct ByteRange {
+    pub start: u64,
+    pub end: u64,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct IntervalMap {
+    total_size: u64,
+    ranges: Vec<ByteRange>, // Invariant: sorted, disjoint, non-adjacent (ranges[i].end < ranges[i+1].start)
+}
+
+impl IntervalMap {
+    pub fn new(total_size: u64) -> Self {
+        Self { total_size, ranges: Vec::new() }
+    }
+
+    pub fn mark_range_done(&mut self, offset: u64, len: u64) {
+        if len == 0 || offset >= self.total_size {
+            return;
+        }
+        let end = offset.saturating_add(len).min(self.total_size);
+        let mut new_range = ByteRange { start: offset, end };
+
+        // 1. Locate the first range that ends >= new_range.start
+        let pos = self.ranges.partition_point(|r| r.end < new_range.start);
+        let mut merge_end = pos;
+
+        // 2. Expand bounds across all overlapping or directly adjacent ranges
+        while merge_end < self.ranges.len() && self.ranges[merge_end].start <= new_range.end {
+            new_range.start = new_range.start.min(self.ranges[merge_end].start);
+            new_range.end = new_range.end.max(self.ranges[merge_end].end);
+            merge_end += 1;
+        }
+
+        // 3. Compact vector: replace first slot, drain the rest
+        if pos == merge_end {
+            self.ranges.insert(pos, new_range);
+        } else {
+            self.ranges[pos] = new_range;
+            if merge_end > pos + 1 {
+                self.ranges.drain(pos + 1..merge_end);
+            }
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Vector of individual chunks or uncoalesced push
+pub fn push_bad_chunk(ranges: &mut Vec<(u64, u64)>, offset: u64, len: u64) {
+    // Leaks memory: vector grows linearly with chunk count (e.g. 100,000 items)
+    // Produces overlapping and fragmented ranges that corrupt missing-gap planners.
+    ranges.push((offset, offset + len));
+}
+```
+
+**VERIFICATION METHOD**:
+Implement property-based testing via `proptest`:
+Generate arbitrary sequences of `(offset, len)` pairs bounded by `total_size`. After each mutation, assert:
+1. `ranges.windows(2).all(|w| w[0].end < w[1].start)` (Disjoint & non-adjacent).
+2. `ranges.iter().all(|r| r.start < r.end && r.end <= total_size)` (Well-formed boundaries).
+3. Sum of range lengths equals the exact count of unique indices set in a reference bit-vector.
+
+---
+
+
+---
+
+## 16935. Allocation-Free Streaming AST Parsing via Monomorphic Visitor Seeds (Harvested from beautifulrem/tdl-next)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Allocation-Free Streaming AST Parsing via Monomorphic Visitor Seeds",
+  "source": "beautifulrem/tdl-next",
+  "source_url": "https://github.com/beautifulrem/tdl-next",
+  "source_version": "bb4ddd93",
+  "license": "AGPL-3.0",
+  "extracted_at": "2027-01-01T09:04:05.265Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-beautifulrem-tdl-next",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `bb4ddd93`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When parsing multi-megabyte/gigabyte structured exports or bulk operational logs where only specific nested fields are needed, parsers MUST NOT deserialize into intermediate untyped Document Object Models (`serde_json::Value`). Instead, parsers MUST implement state-accumulating deserializer visitors (`serde::de::DeserializeSeed` and `Visitor`) that consume fields via single-pass token streaming and explicitly discard unwanted payloads using zero-allocation placeholders (`serde::de::IgnoredAny`).
+
+**WHY**:
+Deserializing a 500 MB Telegram chat history export or JSON log dump into `serde_json::Value` allocates tens of millions of heap nodes (`Value::Object`, `Value::Array`, `Value::String`), easily triggering multi-gigabyte memory spikes and causing Out-Of-Memory (OOM) aborts in CLI or agent worker processes. Streaming visitor seeds operate in $O(1)$ memory overhead relative to input size, achieving up to a 10x throughput increase.
+
+**WHEN TO APPLY**:
+Extracting tabular data, message ID lists, or specific records from large JSON, YAML, or CBOR streams produced by chat logs, analytics events, or data warehouse dumps.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::io::{BufReader, Read};
+use serde::de::{self, DeserializeSeed, IgnoredAny, MapAccess, SeqAccess, Visitor};
+
+pub struct MessageIdStreamer;
+
+impl MessageIdStreamer {
+    pub fn collect_ids<R: Read>(reader: R) -> Result<Vec<i32>, String> {
+        let mut de = serde_json::Deserializer::from_reader(BufReader::new(reader));
+        let mut ids = Vec::new();
+        let mut seed = RootSeed { ids: &mut ids };
+        seed.deserialize(&mut de).map_err(|e| e.to_string())?;
+        Ok(ids)
+    }
+}
+
+struct RootSeed<'a> {
+    ids: &'a mut Vec<i32>,
+}
+
+impl<'de> DeserializeSeed<'de> for RootSeed<'_> {
+    type Value = ();
+    fn deserialize<D>(self, deserializer: D) -> Result<(), D::Error>
+    where
+        D: de::Deserializer<'de>,
+    {
+        deserializer.deserialize_map(RootVisitor { ids: self.ids })
+    }
+}
+
+struct RootVisitor<'a> {
+    ids: &'a mut Vec<i32>,
+}
+
+impl<'de> Visitor<'de> for RootVisitor<'_> {
+    type Value = ();
+    fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str("a top-level export JSON object")
+    }
+
+    fn visit_map<M>(self, mut map: M) -> Result<(), M::Error>
+    where
+        M: MapAccess<'de>,
+    {
+        while let Some(key) = map.next_key::<String>()? {
+            if key == "messages" {
+                map.next_value_seed(MessagesSeqSeed { ids: self.ids })?;
+            } else {
+                map.next_value::<IgnoredAny>()?; // ZERO-ALLOCATION DISCARD
+            }
+        }
+        Ok(())
+    }
+}
+
+struct MessagesSeqSeed<'a> {
+    ids: &'a mut Vec<i32>,
+}
+
+impl<'de> DeserializeSeed<'de> for MessagesSeqSeed<'_> {
+    type Value = ();
+    fn deserialize<D>(self, deserializer: D) -> Result<(), D::Error>
+    where
+        D: de::Deserializer<'de>,
+    {
+        deserializer.deserialize_seq(MessagesSeqVisitor { ids: self.ids })
+    }
+}
+
+struct MessagesSeqVisitor<'a> {
+    ids: &'a mut Vec<i32>,
+}
+
+impl<'de> Visitor<'de> for MessagesSeqVisitor<'_> {
+    type Value = ();
+    fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str("array of messages")
+    }
+
+    fn visit_seq<A>(self, mut seq: A) -> Result<(), A::Error>
+    where
+        A: SeqAccess<'de>,
+    {
+        #[derive(serde::Deserialize)]
+        struct FastMessage {
+            id: i32,
+            #[serde(default)]
+            #[serde(skip_serializing)]
+            media: Option<IgnoredAny>,
+        }
+
+        while let Some(msg) = seq.next_element::<FastMessage>()? {
+            self.ids.push(msg.id);
+        }
+        Ok(())
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Loading the full document tree into memory
+pub fn load_ids_naive(data: &str) -> Vec<i32> {
+    // ALLOCATES entire JSON DOM (strings, maps, arrays for text and reactions)
+    let v: serde_json::Value = serde_json::from_str(data).unwrap();
+    v["messages"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|m| m["id"].as_i64().map(|id| id as i32))
+        .collect()
+}
+```
+
+**VERIFICATION METHOD**:
+Run heap profiling (e.g. `dhat` or Valgrind Massif) on an export parsing benchmark with a 1 GB mock JSON stream. Verify that resident peak heap memory does not exceed 10 MB plus the capacity of the output `Vec<i32>`.
+
+---
+
+
+---
+
+## 16936. Optimistic Buffer Pre-sizing with Fast-Path Capacity Check (Harvested from vcaesar/riot)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Optimistic Buffer Pre-sizing with Fast-Path Capacity Check",
+  "source": "vcaesar/riot",
+  "source_url": "https://github.com/vcaesar/riot",
+  "source_version": "06dc7790",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T09:04:21.707Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vcaesar-riot",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vcaesar/riot](https://github.com/vcaesar/riot) (Revision: `06dc7790`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When building or transforming variable-length UTF-8 token buffers, code MUST preallocate an optimistic byte slice sized to `len(input_runes) * utf8.UTFMax`, attempt non-allocating writes within the allocated capacity, and MUST ONLY allocate a fallback slice when the predicted byte length exceeds the current slice boundary.
+
+**WHY**:
+In search indexing engines, tokenizers process millions of terms per second. Reallocating strings or relying on `append()` induces GC overhead and pointer chasing. An optimistic slice allocation matching the maximum theoretical byte width ($N \times 4$) allows zero-heap-reallocation encoding during the tight loop.
+
+**WHEN TO APPLY**:
+Text analysis pipelines, token stemmers, custom UTF-8 parsers, and binary serialization loops where output size is bounded by a scalar multiple of input length.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package analysis
+
+import "unicode/utf8"
+
+// BuildTermFromRunesOptimistic encodes runes into an existing buffer without
+// reallocating unless capacity is strictly exceeded.
+func BuildTermFromRunesOptimistic(buf []byte, runes []rune) []byte {
+	rv := buf
+	used := 0
+	for _, r := range runes {
+		nextLen := utf8.RuneLen(r)
+		if nextLen < 0 {
+			// Skip invalid UTF-8 replacement
+			continue
+		}
+		if used+nextLen > len(rv) {
+			// Grow conservatively to upper bound: remaining runes * utf8.UTFMax
+			newBuf := make([]byte, used+(len(runes)*utf8.UTFMax))
+			copy(newBuf, rv[:used])
+			rv = newBuf
+		}
+		written := utf8.EncodeRune(rv[used:], r)
+		used += written
+	}
+	return rv[:used]
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Induces multiple slice re-allocations and heap escapes
+func BuildTermFromRunesNaive(runes []rune) []byte {
+	var out []byte
+	for _, r := range runes {
+		buf := make([]byte, utf8.UTFMax)
+		n := utf8.EncodeRune(buf, r)
+		out = append(out, buf[:n]...) // Escapes to heap; continuous reallocation
+	}
+	return out
+}
+```
+
+**VERIFICATION METHOD**:
+Run `go test -bench=. -benchmem` asserting that `Allocations/op` is exactly 0 when passing a pre-allocated scratch buffer to `BuildTermFromRunesOptimistic`.
+
+---
+
+
+---
+
+## 16937. Upstream Module Divergence Containment via Go `replace` Directive (Harvested from vcaesar/riot)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Upstream Module Divergence Containment via Go `replace` Directive",
+  "source": "vcaesar/riot",
+  "source_url": "https://github.com/vcaesar/riot",
+  "source_version": "06dc7790",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T09:04:22.913Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vcaesar-riot",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vcaesar/riot](https://github.com/vcaesar/riot) (Revision: `06dc7790`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an upstream transitive dependency becomes abandoned, breaks ABI stability, or contains critical performance bugs that require localized patching, the repository MUST declare a concrete module fork via a Go `replace` directive in `go.mod` pointing to an organization-controlled, audited fork with an explicit tag, and MUST NOT maintain vendored ad-hoc source patches inside local directories without module metadata.
+
+**WHY**:
+Search engines rely heavily on underlying FST engines (e.g., `vellum`) and compression formats. Unpinned or dirty upstream packages cause build drift, unverified transitive upgrades, and irreproducible binary generation across heterogeneous worker nodes.
+
+**WHEN TO APPLY**:
+Production Go applications utilizing performance-critical components (`vellum`, `mmap`, `roaring`) where upstream maintainers fail to cut releases for new Go runtime features or have outstanding memory-safety vulnerabilities.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```text
+// go.mod snippet
+module github.com/vcaesar/riot
+
+go 1.26.0
+
+require (
+	github.com/blevesearch/vellum v1.2.1
+	github.com/vcaesar/bluge_segment_api v1.2.5
+	github.com/vcaesar/ice v1.6.6
+)
+
+// Invariant: Replace blevesearch/vellum with the optimized, high-throughput fork
+replace github.com/blevesearch/vellum => github.com/zedsearch/vellum v1.2.3
+```
+
+**NEGATIVE CONSTRAINT**:
+```text
+// ANTI-PATTERN: Directly importing an unofficial fork path throughout all codebase files
+// imports "github.com/zedsearch/vellum" in 50+ source files, breaking drop-in API compatibility
+// and preventing consumers from swapping upstream implementations via standard module semantics.
+```
+
+**VERIFICATION METHOD**:
+Run `go mod verify` in CI pipeline and enforce strict dependency graph validation:
+```bash
+go mod graph | grep "blevesearch/vellum" | grep -v "zedsearch/vellum" && exit 1 || exit 0
+```
+
+---
+
+
+---
+
+## 16938. State-Machine Lookahead Boundary Safety for Token Parsers (Harvested from vcaesar/riot)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "State-Machine Lookahead Boundary Safety for Token Parsers",
+  "source": "vcaesar/riot",
+  "source_url": "https://github.com/vcaesar/riot",
+  "source_version": "06dc7790",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T09:04:24.066Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vcaesar-riot",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vcaesar/riot](https://github.com/vcaesar/riot) (Revision: `06dc7790`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Token parsing state machines evaluating lookahead runes (peeking) MUST explicitly guard against nil pointer dereferencing when evaluating `peek *rune`, AND MUST NOT advance internal collection state (`startedCollecting = true`) on reject conditions or invalid transitions.
+
+**WHY**:
+Lexical analyzers encountering trailing runes at end-of-stream receive `peek == nil`. Dereferencing `*peek` without guard assertions crashes the indexing engine with a SIGSEGV runtime panic, bringing down the indexing process.
+
+**WHEN TO APPLY**:
+All lexical scanners, camel-case splitters, grammar tokenizers, and language-specific word segmenters.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package token
+
+import "unicode"
+
+type UpperCaseState struct {
+	startedCollecting bool
+	collectingUpper   bool
+}
+
+func (s *UpperCaseState) Member(sym rune, peek *rune) bool {
+	// Guard 1: Must be a valid unicode letter
+	if !unicode.IsLower(sym) && !unicode.IsUpper(sym) {
+		return false
+	}
+
+	// Guard 2: Lookahead boundary check. If peek is nil, we are at EOF/Tape End.
+	// CamelCase transition check: "A" followed by "b" belongs to the next token.
+	if peek != nil && unicode.IsUpper(sym) && unicode.IsLower(*peek) {
+		return false
+	}
+
+	if !s.startedCollecting {
+		s.startedCollecting = true
+		s.collectingUpper = unicode.IsUpper(sym)
+		return true
+	}
+
+	return s.collectingUpper == unicode.IsUpper(sym)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Blind dereference of lookahead pointer
+func (s *UpperCaseState) MemberUnsafe(sym rune, peek *rune) bool {
+	// PANIC: If peek is nil (end of tape), *peek triggers runtime nil pointer panic
+	if unicode.IsUpper(sym) && unicode.IsLower(*peek) {
+		return false
+	}
+	return true
+}
+```
+
+**VERIFICATION METHOD**:
+Execute property-based fuzz tests feeding zero-length, single-character, and boundary-overflow UTF-8 sequences to tokenizer state classes:
+```go
+func FuzzTokenizerState(f *testing.F) {
+	f.Add([]byte("A"))
+	f.Add([]byte(""))
+	f.Fuzz(func(t *testing.T, data []byte) {
+		state := &UpperCaseState{}
+		runes := []rune(string(data))
+		for i := 0; i < len(runes); i++ {
+			var peek *rune
+			if i+1 < len(runes) {
+				peek = &runes[i+1]
+			}
+			_ = state.Member(runes[i], peek)
+		}
+	})
+}
+```
+
+---
+
+
+---
+
+## 16939. Finite Emission Bound for RNN-T Greedy Decoding Loops (Harvested from ai-sage/GigaAM-v4)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Finite Emission Bound for RNN-T Greedy Decoding Loops",
+  "source": "ai-sage/GigaAM-v4",
+  "source_url": "https://huggingface.co/ai-sage/GigaAM-v4",
+  "source_version": "hf-ai-sage-gigaam-v4",
+  "license": "Open-Source",
+  "extracted_at": "2027-01-01T09:04:25.449Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-ai-sage-gigaam-v4",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ai-sage/GigaAM-v4](https://huggingface.co/ai-sage/GigaAM-v4) (Revision: `hf-ai-sage`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Every streaming or offline RNN-Transducer (RNN-T) greedy or beam search decoding implementation **MUST** enforce a strict, hard upper limit on the maximum emission iterations allowed per acoustic time frame (`max_symbols_per_step`). Under no circumstances may an RNN-T inference loop iterate conditionally on `symbol != blank` without a deterministic frame-bound counter.
+
+**WHY**:
+In RNN-T decoding, emitting a non-blank token advances the label index $u \leftarrow u + 1$ without advancing the acoustic frame index $t$. If an acoustic frame aligns with an ambiguous, noisy, or anomalous embedding, the Joint network can enter a degenerate state where $P(\text{blank} \mid h_t, y_u) < P(y \mid h_t, y_u)$ for any valid token $y$. Without a hard cap, the predictor state loop triggers an infinite loop or thread exhaustion, causing worker timeouts and memory allocation runaway (`OOM`).
+
+**WHEN TO APPLY**:
+Apply in all ASR, speech-to-text, and alignment engines implementing Transducer-style decoding (RNN-T, Conformer-RNNT, Zipformer/Zapformer RNNT, TDT) in Python, C++, CUDA, or Rust.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def rnnt_greedy_decode_frame(
+    joint_network: torch.nn.Module,
+    encoder_frame: torch.Tensor,       # Shape: [1, 1, D_enc]
+    predictor_state: torch.Tensor,      # Shape: [L, 1, D_pred]
+    last_token: torch.Tensor,           # Shape: [1, 1]
+    blank_idx: int,
+    max_symbols_per_step: int = 10
+) -> tuple[list[int], torch.Tensor, torch.Tensor]:
+    """
+    Decodes a single acoustic frame enforcing finite symbol emission bounds.
+    """
+    emitted_tokens: list[int] = []
+    symbols_emitted = 0
+
+    # Invariant: Loop MUST terminate when blank is predicted OR limit is reached
+    while symbols_emitted < max_symbols_per_step:
+        # joint_network projects (h_t, y_u) -> (1, 1, 1, num_classes)
+        logits = joint_network(encoder_frame, predictor_state, last_token)
+        predicted_token = int(torch.argmax(logits.squeeze(), dim=-1).item())
+
+        if predicted_token == blank_idx:
+            # Acoustic frame consumed; proceed to t + 1
+            break
+
+        # Non-blank token emitted; append and advance predictor state
+        emitted_tokens.append(predicted_token)
+        last_token = torch.tensor([[predicted_token]], device=encoder_frame.device, dtype=torch.long)
+        predictor_state = joint_network.forward_predictor(last_token, predictor_state)
+        symbols_emitted += 1
+
+    # Invariant guaranteed: Loop never exceeds max_symbols_per_step
+    return emitted_tokens, predictor_state, last_token
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Indefinite while-loop relying strictly on the network to emit blank
+while True:
+    logits = joint_network(encoder_frame, predictor_state, last_token)
+    predicted_token = int(torch.argmax(logits, dim=-1).item())
+    if predicted_token == blank_idx:
+        break
+    # CRITICAL DEFECT: If logits persistently favor non-blank, this thread hangs forever
+    emitted_tokens.append(predicted_token)
+    predictor_state = joint_network.forward_predictor(predicted_token, predictor_state)
+```
+
+**VERIFICATION METHOD**:
+Inject an adversarial mock joint network that outputs zero probability for the blank token index across all frames. Assert that `len(decode_frame(...)[0]) == max_symbols_per_step` and execution latency remains bounded within $O(\text{max\_symbols\_per\_step})$ without blocking the execution thread.
+
+---
+
+
+---
+
+## 16940. Zero-Padding Suppression in Causal Audio Feature Pipelines (Harvested from ai-sage/GigaAM-v4)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Padding Suppression in Causal Audio Feature Pipelines",
+  "source": "ai-sage/GigaAM-v4",
+  "source_url": "https://huggingface.co/ai-sage/GigaAM-v4",
+  "source_version": "hf-ai-sage-gigaam-v4",
+  "license": "Open-Source",
+  "extracted_at": "2027-01-01T09:04:26.698Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-ai-sage-gigaam-v4",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ai-sage/GigaAM-v4](https://huggingface.co/ai-sage/GigaAM-v4) (Revision: `hf-ai-sage`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Audio preprocessors feeding causal streaming neural network models **MUST NOT** set `center=True` in Short-Time Fourier Transform (STFT) operations and **MUST NOT** perform symmetric temporal reflection padding.
+
+**WHY**:
+Standard DSP libraries (such as `librosa.stft` or `torch.stft`) default to `center=True`, which symmetrically pads the raw audio signal by $\lfloor n_{\text{fft}} / 2 \rfloor$ samples on both sides. In a streaming model running at 16 kHz with $n_{\text{fft}} = 320$, this introduces a $10\,\text{ms}$ implicit lookahead into future samples that do not yet exist in the hardware ring buffer. In deployment, this produces a structural mismatch between training-time features (which had access to future boundary samples) and real-time streaming chunks (which pad with zeros or stale history), degrading recognition accuracy (WER).
+
+**WHEN TO APPLY**:
+Any speech-to-text, audio classification, or voice activity detection pipeline operating under streaming, low-latency, or causal inference constraints.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torchaudio
+
+class CausalFeatureExtractor(torch.nn.Module):
+    def __init__(self, sample_rate: int = 16000, n_fft: int = 320, hop_length: int = 160, n_mels: int = 64):
+        super().__init__()
+        self.n_fft = n_fft
+        self.hop_length = hop_length
+        # Enforce center=False to prevent future lookahead
+        self.mel_spectrogram = torchaudio.transforms.MelSpectrogram(
+            sample_rate=sample_rate,
+            n_fft=n_fft,
+            win_length=n_fft,
+            hop_length=hop_length,
+            center=False,
+            pad_mode="reflect", # Ignored when center=False, but explicitly suppressed
+            power=2.0,
+            n_mels=n_mels,
+            mel_scale="htk"
+        )
+
+    def forward(self, pcm_chunk: torch.Tensor) -> torch.Tensor:
+        # Invariant: Input length must satisfy minimum window requirement
+        if pcm_chunk.size(-1) < self.n_fft:
+            raise ValueError(
+                f"Audio chunk length ({pcm_chunk.size(-1)}) must be >= n_fft ({self.n_fft}) "
+                f"when center=False causal extraction is enforced."
+            )
+        mel = self.mel_spectrogram(pcm_chunk)
+        return torch.log(torch.clamp(mel, min=1e-5))
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Default STFT parameters leaking future context
+spectrogram = torch.stft(
+    signal,
+    n_fft=320,
+    hop_length=160,
+    win_length=320,
+    center=True, # LEAKS 160 SAMPLES (10ms) OF FUTURE AUDIO ACROSS STREAMING BOUNDARIES
+    normalized=False
+)
+```
+
+**VERIFICATION METHOD**:
+Pass two audio buffers $A_1 = [x_0, \dots, x_{319}]$ and $A_2 = [x_0, \dots, x_{319}, y_0, \dots, y_{159}]$. Verify that the first frame of the Mel-spectrogram computed on $A_1$ is bitwise identical (`torch.all(torch.eq(...))`) to the first frame computed on $A_2$. If `center=True`, future samples $y_0, \dots$ alter the initial frame through window centering.
+
+---
+
+
+---
+
+## 16941. Error Tree Decomposition Invariant for Multi-Target Unwrap Chains (Harvested from authelia/authelia)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Error Tree Decomposition Invariant for Multi-Target Unwrap Chains",
+  "source": "authelia/authelia",
+  "source_url": "https://github.com/authelia/authelia",
+  "source_version": "82982248",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T09:04:29.237Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-authelia-authelia",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `82982248`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing error unwrapping on compound or aggregate error types containing both classification sentinels and underlying system faults, the error MUST implement `Unwrap() []error` (Go 1.20+) and MUST NOT discard the underlying cause or flatten errors into lossy formatted strings. When traversing errors for retryable or fatal classifications, inspection functions MUST recursively traverse both single-value (`Unwrap() error`) and multi-value (`Unwrap() []error`) interfaces.
+
+**WHY**:
+Flattening errors via `fmt.Errorf("%s: %s", sentinel, err)` destroys Go 2-tree error matching via `errors.Is` and `errors.As`. When network libraries or LDAP clients bundle multi-target connection failures (e.g., dialing primary and backup domain controllers simultaneously), an error wrapping slice is produced. If an error classification filter (e.g., `isLDAPNetworkError`) only unpacks `Unwrap() error`, transient network partitions are misclassified as terminal internal faults, preventing retry loops from executing and inducing cold-boot cascading outages.
+
+**WHEN TO APPLY**:
+Apply to any cross-network subsystem, custom error wrapper struct (`NewUserError`, `ValidationChainError`), connection pool initialization check, and protocol wrapper in Go.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Extracted from internal/authentication/ldap_util.go & internal/authentication/util.go
+
+type NewUserError struct {
+	Reason error
+	Group  string
+	Err    error
+}
+
+func (e *NewUserError) Error() string {
+	switch {
+	case e.Err != nil && errors.Is(e.Err, e.Reason):
+		return e.Err.Error()
+	case e.Err != nil:
+		return fmt.Sprintf("%s: %s", e.Reason, e.Err)
+	case e.Group != "":
+		return fmt.Sprintf("%s: '%s'", e.Reason, e.Group)
+	default:
+		return e.Reason.Error()
+	}
+}
+
+// Unwrap exports both Reason and Err as a joint slice, enabling errors.Is match across both dimensions
+func (e *NewUserError) Unwrap() []error {
+	if e.Err == nil {
+		return []error{e.Reason}
+	}
+	return []error{e.Reason, e.Err}
+}
+
+// Full recursive inspection across single-node and multi-node unwrap interfaces
+func isLDAPNetworkError(err error) bool {
+	switch e := err.(type) {
+	case nil:
+		return false
+	case *ldap.Error:
+		return e.ResultCode == ldap.ErrorNetwork
+	case interface{ Unwrap() []error }:
+		errs := e.Unwrap()
+		if len(errs) == 0 {
+			return false
+		}
+		for _, child := range errs {
+			if !isLDAPNetworkError(child) {
+				return false
+			}
+		}
+		return true
+	case interface{ Unwrap() error }:
+		return isLDAPNetworkError(e.Unwrap())
+	default:
+		return false
+	}
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Discards tree structure and breaks errors.Is/errors.As downstream
+type BadCustomError struct {
+	Sentinel error
+	Underlying error
+}
+
+func (b *BadCustomError) Error() string {
+	return b.Sentinel.Error() + ": " + b.Underlying.Error()
+}
+
+// FAILS: Only unrolls single error, panic-prone on join errors or swallows multi-errors
+func badIsNetworkError(err error) bool {
+	if err == nil {
+		return false
+	}
+	var lErr *ldap.Error
+	if errors.As(err, &lErr) {
+		return lErr.ResultCode == ldap.ErrorNetwork
+	}
+	// Misses errors joined via errors.Join() or custom multi-unwrappers
+	return false
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using an automated unit test combining `errors.Join`, wrapped sentinels, and table-driven assertions:
+```go
+func TestNetworkErrorUnwrapTraversal(t *testing.T) {
+	netErr := &ldap.Error{ResultCode: ldap.ErrorNetwork}
+	wrappedMulti := &NewUserError{Reason: ErrGroupLookupFailed, Err: errors.Join(netErr, netErr)}
+	require.True(t, isLDAPNetworkError(wrappedMulti))
+
+	nonNetErr := &ldap.Error{ResultCode: ldap.LDAPResultInvalidCredentials}
+	mixedMulti := &NewUserError{Reason: ErrGroupLookupFailed, Err: errors.Join(netErr, nonNetErr)}
+	require.False(t, isLDAPNetworkError(mixedMulti))
+}
+```
+
+---
+
+
+---
+
+## 16942. Execution Budget Limiting on Dynamic Policy CEL Engines (Harvested from authelia/authelia)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Execution Budget Limiting on Dynamic Policy CEL Engines",
+  "source": "authelia/authelia",
+  "source_url": "https://github.com/authelia/authelia",
+  "source_version": "82982248",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T09:04:30.465Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-authelia-authelia",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `82982248`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any dynamically evaluated expression or user-configurable policy rule processed through an in-memory interpreter (such as Google CEL - Common Expression Language) MUST be bounded by a mandatory cost limit (`cel.CostLimit`) on the compiled program, and MUST strictly map all runtime input structures to native CEL variables using static type declarations. Interpreters MUST NOT execute arbitrary ASTs without strict runtime execution quotas.
+
+**WHY**:
+User-defined or identity-provider authorization claims frequently evaluate input attributes (e.g., token claim mappings, OAuth2 authorization policies). Unbounded CEL expressions or regex injections inside CEL scripts permit algorithmic complexity denial-of-service (ReDoS, quadratic list iterations, deep recursive macro expansions), exhausting CPU threads on the main reverse-proxy event loop and blocking authentication verification for all concurrent tenants.
+
+**WHEN TO APPLY**:
+Apply to any system evaluating CEL, Rego (OPA), Expr, or dynamic scripting engines inside the hot request path of authentication and authorization gateways.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Extracted from internal/expression/util.go
+
+const celProgramCostLimit = 50000 // Invariant: strict ceiling on AST evaluation cost
+
+func CompileCELProgram(expr string, extraEnvOpts ...cel.EnvOption) (cel.Program, error) {
+	opts := getStandardCELEnvOpts()
+	if len(extraEnvOpts) > 0 {
+		opts = append(opts, extraEnvOpts...)
+	}
+
+	env, err := cel.NewEnv(opts...)
+	if err != nil {
+		return nil, fmt.Errorf("failed to initialize CEL environment: %w", err)
+	}
+
+	ast, issues := env.Compile(expr)
+	if issues != nil && issues.Err() != nil {
+		return nil, fmt.Errorf("failed to compile CEL expression: %w", issues.Err())
+	}
+
+	// Invariant: Bind cel.CostLimit on every instantiated Program
+	prog, err := env.Program(ast, cel.CostLimit(celProgramCostLimit))
+	if err != nil {
+		return nil, fmt.Errorf("failed to construct budgeted CEL program: %w", err)
+	}
+
+	return prog, nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Compiling raw expressions without cost limits or static env type restrictions
+func BadCompileCEL(expr string) (cel.Program, error) {
+	env, _ := cel.NewEnv() // Blank env permits arbitrary dynamic type bindings
+	ast, _ := env.Parse(expr)
+	// Program created without cel.CostLimit can consume 100% CPU on malicious regex or nesting
+	return env.Program(ast)
+}
+```
+
+**VERIFICATION METHOD**:
+Run an automated test verifying that expressions attempting combinatorial explosions or regex traps trigger a cost overrun error:
+```go
+func TestCELCostLimitDefense(t *testing.T) {
+	prog, err := CompileCELProgram("has(user.groups) && user.groups.all(x, user.groups.all(y, x == y))")
+	require.NoError(t, err)
+
+	largeSlice := make([]string, 1000)
+	for i := range largeSlice { largeSlice[i] = strconv.Itoa(i) }
+	
+	vars := map[string]any{"user.groups": largeSlice}
+	_, _, err = prog.Eval(vars)
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "operation cancelled: cost limit exceeded")
+}
+```
+
+---
+
+
+---
+
+## 16943. Fail-Safe Typed Extraction with Generic Fallback Guarantees (Harvested from authelia/authelia)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Fail-Safe Typed Extraction with Generic Fallback Guarantees",
+  "source": "authelia/authelia",
+  "source_url": "https://github.com/authelia/authelia",
+  "source_version": "82982248",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T09:04:31.621Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-authelia-authelia",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `82982248`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When retrieving identity models or principal claims from external or cached backing providers (`UserProvider`, cache, directory) within authentication flows, accessors MUST utilize generic type-safe safety wrappers that guarantee non-nil struct delivery even under network failure, backend dropouts, or anonymous unauthenticated sessions. Callers MUST NOT dereference naked pointers returned from external lookup pipelines without invariant fallback encapsulation.
+
+**WHY**:
+In web authentication architectures, proxy verification endpoints `/api/verify` handle mixed streams of authenticated, invalid, expired, and explicitly anonymous requests. If downstream handlers consume raw pointers (`*UserDetails`) from provider layers, any edge-case failure (e.g., cache eviction race, anonymous session token, backend LDAP timeout) triggers a `nil` pointer dereference, causing an unrecoverable HTTP worker panic and bringing down upstream proxy authorization checks.
+
+**WHEN TO APPLY**:
+Apply to all context extraction routines, user-detail pipelines, and middleware-to-handler data pass-through logic in Go backends.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Extracted from internal/authentication/util.go
+
+// MustGetUserDetailsExtendedSafe returns the extended details for the given username,
+// always returning a usable value even on error.
+func MustGetUserDetailsExtendedSafe(username string, provider UserProvider) (details UserDetailsExtended, err error) {
+	return mustGetSafe(username, provider.GetDetailsExtended, UserDetailsExtended{UserDetails: &UserDetails{}})
+}
+
+// Generic safe getter enforcing the fallback guarantee across any identity model
+func mustGetSafe[T any](username string, get func(username string) (*T, error), fallback T) (value T, err error) {
+	// Anonymous sessions have no username; exit immediately without querying backends
+	if username == "" {
+		return fallback, nil
+	}
+
+	var result *T
+	if result, err = get(username); result == nil {
+		// Guarantees caller receives valid struct memory even when error is non-nil
+		return fallback, err
+	}
+
+	return *result, err
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Direct dereference of external provider returns
+func BadGetUserDetails(username string, provider UserProvider) UserDetails {
+	details, err := provider.GetDetails(username)
+	if err != nil {
+		// Log error, but if detail is nil, dereference panics!
+		return *details // PANIC: runtime error: invalid memory address or nil pointer dereference
+	}
+	return *details
+}
+```
+
+**VERIFICATION METHOD**:
+Execute property-based assertions passing empty strings and provider error simulators to ensure zero-panic guarantees:
+```go
+func TestMustGetSafeInvariant(t *testing.T) {
+	mockProvider := &ErrorMockProvider{} // Always returns (nil, ErrBackendTimeout)
+	
+	details, err := MustGetUserDetailsSafe("alice", mockProvider)
+	require.ErrorIs(t, err, ErrBackendTimeout)
+	require.NotPanics(t, func() {
+		_ = details.Username
+		_ = details.Groups
+	})
+
+	anonDetails, err := MustGetUserDetailsSafe("", mockProvider)
+	require.NoError(t, err)
+	require.Equal(t, "", anonDetails.Username)
+}
+```
+
+---

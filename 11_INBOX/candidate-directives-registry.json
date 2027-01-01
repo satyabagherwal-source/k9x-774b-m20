@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T08:43:03.668Z",
+  "last_updated": "2027-01-01T09:06:15.641Z",
   "directives": [
     {
       "id": "CD-001",
@@ -213264,6 +213264,125 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-56E9C2-add-arc-dataset-for-puzzle-60b61512.md",
       "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-P17Y",
+      "directive_title": "Inode-Pinned Anti-TOCTOU File Ingestion",
+      "source_repo": "beautifulrem-tdl-next-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P17Y-inode-pinned-anti-toctou-file-ingestion.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-P17Z",
+      "directive_title": "Saturated Interval Coalescence for Non-Contiguous Resumable Streaming",
+      "source_repo": "beautifulrem-tdl-next-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P17Z-saturated-interval-coalescence-for-non-contiguous-resumable-streaming.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-P180",
+      "directive_title": "Allocation-Free Streaming AST Parsing via Monomorphic Visitor Seeds",
+      "source_repo": "beautifulrem-tdl-next-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P180-allocation-free-streaming-ast-parsing-via-monomorphic-visitor-seeds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NULZ",
+      "directive_title": "Optimistic Buffer Pre-sizing with Fast-Path Capacity Check",
+      "source_repo": "vcaesar/riot",
+      "source_commit": "06dc7790",
+      "staged_file": "11_INBOX/candidate-directives/CD-NULZ-optimistic-buffer-pre-sizing-with-fast-path-capacity-check.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NUM0",
+      "directive_title": "Upstream Module Divergence Containment via Go `replace` Directive",
+      "source_repo": "vcaesar/riot",
+      "source_commit": "06dc7790",
+      "staged_file": "11_INBOX/candidate-directives/CD-NUM0-upstream-module-divergence-containment-via-go-replace-directive.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NUM1",
+      "directive_title": "State-Machine Lookahead Boundary Safety for Token Parsers",
+      "source_repo": "vcaesar/riot",
+      "source_commit": "06dc7790",
+      "staged_file": "11_INBOX/candidate-directives/CD-NUM1-state-machine-lookahead-boundary-safety-for-token-parsers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-O0E1",
+      "directive_title": "Error Tree Decomposition Invariant for Multi-Target Unwrap Chains",
+      "source_repo": "authelia/authelia",
+      "source_commit": "82982248",
+      "staged_file": "11_INBOX/candidate-directives/CD-O0E1-error-tree-decomposition-invariant-for-multi-target-unwrap-chains.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-O0E2",
+      "directive_title": "Fail-Safe Typed Extraction with Generic Fallback Guarantees",
+      "source_repo": "authelia/authelia",
+      "source_commit": "82982248",
+      "staged_file": "11_INBOX/candidate-directives/CD-O0E2-fail-safe-typed-extraction-with-generic-fallback-guarantees.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B00C0A",
+      "directive_title": "Temporal Boundary Lookahead Mismatch in Streaming Export (`BUG-CAUSAL-STFT-02`)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ai-sage-gigaam-v4",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B00C0A-temporal-boundary-lookahead-mismatch-in-.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-Q6Q5",
+      "directive_title": "Finite Emission Bound for RNN-T Greedy Decoding Loops",
+      "source_repo": "hf-ai-sage-gigaam-v4-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q6Q5-finite-emission-bound-for-rnn-t-greedy-decoding-loops.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Q6Q6",
+      "directive_title": "Zero-Padding Suppression in Causal Audio Feature Pipelines",
+      "source_repo": "hf-ai-sage-gigaam-v4-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q6Q6-zero-padding-suppression-in-causal-audio-feature-pipelines.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "B"
     }
   ]
 }

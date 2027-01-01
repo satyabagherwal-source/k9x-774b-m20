@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T08:43:04.222Z",
-  "total_records": 5153,
+  "last_updated": "2027-01-01T09:07:20.233Z",
+  "total_records": 5158,
   "domains": {
     "A": {
       "total": 66,
@@ -2813,7 +2813,7 @@
       ]
     },
     "H": {
-      "total": 1422,
+      "total": 1425,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4236,7 +4236,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-l",
         "DOM-H-ADB7C52D",
         "domain_intelligence-technical-construction-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored",
-        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncenso"
+        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncenso",
+        "domain_intelligence-technical-construction-intelligence-ai-sage-gigaam-v4-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigaam-v4-learnings-core-invarian",
+        "DOM-H-D6C00C8D"
       ]
     },
     "I": {
@@ -4675,7 +4678,7 @@
       ]
     },
     "K": {
-      "total": 440,
+      "total": 441,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5116,11 +5119,12 @@
         "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-core-invariants",
         "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-learnings-core-invariants",
-        "DOM-K-B20F1360"
+        "DOM-K-B20F1360",
+        "DOM-K-CA60B1CF"
       ]
     },
     "L": {
-      "total": 92,
+      "total": 93,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -5213,7 +5217,8 @@
         "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-learnings-core-invarian",
         "DOM-L-6A847650",
         "DOM-L-C79F195E",
-        "DOM-L-C6FE5A57"
+        "DOM-L-C6FE5A57",
+        "DOM-L-07382952"
       ]
     },
     "M": {
@@ -36196,8 +36201,8 @@
       "title": "Technical Construction Intelligence: vcaesar/riot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vcaesar-riot-technical-construction-intelligence-vcaesar-riot-core-invariants.md",
       "repository": "vcaesar/riot",
-      "content_hash": "74a925f58cbd79a2b3c0fa33fcefd3d3f4b467aa9acffb0872d678e717315d8f",
-      "created_at": "2026-11-19T09:43:41.945Z"
+      "content_hash": "867e7963ee50a2b03d95b63630e136ac43aca824cf402d02a974e4fac7d4b7fd",
+      "created_at": "2027-01-01T09:04:27.749Z"
     },
     "domain_intelligence-technical-construction-intelligence-vcaesar-riot-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vcaesar-riot-learnings-core-invariants",
@@ -87940,8 +87945,8 @@
       "title": "Technical Construction Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authelia-authelia-technical-construction-intelligence-authelia-authelia-core-inv.md",
       "repository": "authelia/authelia",
-      "content_hash": "0fd05016a2bc453b65b159a2942f9582d823e8287290b88be378d5427ed53d06",
-      "created_at": "2026-12-29T11:29:23.413Z"
+      "content_hash": "f2eacb6964564974255a1d4ef9648a7a1b759d14cca37535cf76c95dc916f162",
+      "created_at": "2027-01-01T09:04:35.128Z"
     },
     "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants",
@@ -92056,8 +92061,8 @@
       "title": "Technical Construction Intelligence: beautifulrem/tdl-next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beautifulrem-tdl-next-technical-construction-intelligence-beautifulrem-tdl-next-.md",
       "repository": "beautifulrem/tdl-next",
-      "content_hash": "5dfc7ce7d5011731d60f054108a846c5d2a151aed8c6d93d7043937e049e9e2e",
-      "created_at": "2026-12-30T08:44:44.106Z"
+      "content_hash": "96a5ac0493ff602101ac14db749c6a4e69e9f91459dfa53c6e6f04ca5abae16e",
+      "created_at": "2027-01-01T09:04:08.664Z"
     },
     "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beautifulrem-tdl-next-learnings-core-invaria",
@@ -92065,8 +92070,8 @@
       "title": "Technical Construction Intelligence: beautifulrem-tdl-next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beautifulrem-tdl-next-learnings-technical-construction-intelligence-beautifulrem.md",
       "repository": "beautifulrem-tdl-next-learnings",
-      "content_hash": "091f85c846905682fb7a695988298e6f8da2f3f1d6f9b78f103c764c4e608515",
-      "created_at": "2026-12-30T08:46:22.342Z"
+      "content_hash": "9fa93a573cfbd20390c36b0d95be6a4c47a4346d877596071f5f874153c80858",
+      "created_at": "2027-01-01T09:05:22.976Z"
     },
     "DOM-F-B98451C3": {
       "record_id": "DOM-F-B98451C3",
@@ -94209,6 +94214,126 @@
       "repository": "apache-pinot-learnings",
       "content_hash": "cb5681a62f57f1061bc93a14090291fce41d75b69bb4e7794c8dc4f9d8c0c591",
       "created_at": "2027-01-01T08:42:58.647Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ai-sage-gigaam-v4-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ai-sage-gigaam-v4-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ai-sage/GigaAM-v4 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ai-sage-gigaam-v4-technical-construction-intelligence-ai-sage-gigaam-v4-core-.md",
+      "repository": "ai-sage/GigaAM-v4",
+      "content_hash": "7e5a0651f9599d2c471aca4bfbdd09f5c9e788605fa912fbf0115f0083fd0179",
+      "created_at": "2027-01-01T09:04:29.557Z"
+    },
+    "DOM-L-07382952": {
+      "record_id": "DOM-L-07382952",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "Headless Server Keyring Storage Access Panic (BUG-KEYRING-HEADLESS-01)",
+      "content": "CLI utilities that depend on OS desktop features (like D-Bus secret stores) must provide automated fallbacks or explicit environment overrides (`*_DISABLE_*`) to guarantee reliable operation in server, container, and CI pipelines.",
+      "content_hash": "a88da345ca048f9f256375e0057d4b4110b4c2676b026cc1a327f8f0adb0fdf7",
+      "summary": "`keyring-rs` defaults to the Linux Secret Service API over D-Bus. In headless server and minimal Docker environments, no D-Bus session bus i -> CLI utilities that depend on OS desktop features (like D-Bus secret stores) must provide automated fallbacks or explicit environment overrid",
+      "provenance": {
+        "source_uri": "project://beautifulrem-tdl-next/beautifulrem-tdl-next-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T09:04:39.222Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (beautifulrem-tdl-next)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed GitHub Issue #6, Release v0.2.6 preparation commit `cbd8b9a6`, and `Dockerfile` declaring `ENV TDLN_DISABLE_KEYRING=1`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T09:05:20.333Z"
+    },
+    "DOM-K-CA60B1CF": {
+      "record_id": "DOM-K-CA60B1CF",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Infinite Emission Hang in Greedy Transducer Inference (`BUG-RNNT-LOOP-01`)",
+      "content": "Acoustic-driven decoders that decouple label consumption from time progression require finite upper bounds on label generation per acoustic unit.",
+      "content_hash": "9100355ad31c2c3f4b4b14434b43fe43eaf55391cc96fa7f3c7023eeda7f6f3f",
+      "summary": "Failure to bound predictor advancements on stationary acoustic inputs. -> Acoustic-driven decoders that decouple label consumption from time progression require finite upper bounds on label generation per acoustic ",
+      "provenance": {
+        "source_uri": "project://hf-ai-sage-gigaam-v4/hf-ai-sage-gigaam-v4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T09:05:25.603Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ai-sage-gigaam-v4)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` mandates `\"max_symbols_per_step\": 10` inside `\"decodings\"`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T09:06:13.995Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigaam-v4-learnings-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigaam-v4-learnings-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-ai-sage-gigaam-v4-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ai-sage-gigaam-v4-learnings-technical-construction-intelligence-hf-ai-sage-gi.md",
+      "repository": "hf-ai-sage-gigaam-v4-learnings",
+      "content_hash": "185a678d0850d0d1c75a601ee669d7f8f4c611f6593a3078ba7a728273747f9c",
+      "created_at": "2027-01-01T09:06:16.245Z"
+    },
+    "DOM-H-D6C00C8D": {
+      "record_id": "DOM-H-D6C00C8D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Flawed Transitive Peer Dependency Resolution in Linter Pipeline",
+      "content": "Package managers using strict peer dependency algorithms (pnpm) will fail build pipelines if transitive plugins pin hard-coded peer ranges against internal utility shims. Linter plugin minor bumps must normalize peer specifications to `optional: true`.",
+      "content_hash": "009d36cb8339141a6a3d427830e06173f50b8ac48f4480600241e460e5886896",
+      "summary": "`eslint-plugin-perfectionist@5.14.0` declared a strict dependency on `@typescript-eslint/utils` which dragged in divergent peer dependency e -> Package managers using strict peer dependency algorithms (pnpm) will fail build pipelines if transitive plugins pin hard-coded peer ranges a",
+      "provenance": {
+        "source_uri": "project://authelia-authelia/authelia-authelia-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T09:06:17.234Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (authelia-authelia)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `82982248`, Issue/PR `#14312`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T09:07:20.196Z"
     }
   }
 }

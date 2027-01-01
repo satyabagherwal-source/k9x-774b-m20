@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T08:42:07.505Z",
+  "last_updated": "2027-01-01T09:04:32.956Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19522,14 +19522,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vcaesar-riot",
-      "content_hash": "b3af71130013bddb1e942065dffa15720d0bb53a1de3cff8f1ed3f5593979f78",
-      "verified_at": "2026-12-24T22:33:25.175Z",
+      "content_hash": "34efbf8cbec8180e8064f4ff67968f8976b1b0c9d9a33a04394bd7b6aaf9b6d0",
+      "verified_at": "2027-01-01T09:04:25.456Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T22:33:25.175Z"
+      "last_updated": "2027-01-01T09:04:25.456Z"
     },
     "RadixArk/DaisyRose-27B": {
       "repository": "RadixArk/DaisyRose-27B",
@@ -20692,14 +20692,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-sage-gigaam-v4",
-      "content_hash": "eaa5039b3b386ce1fde31412526f0b1141f4111305eec2f92845a40d956ef1cc",
-      "verified_at": "2026-12-18T02:20:42.975Z",
+      "content_hash": "1524db64d78d8cbef1079bab9f2e0f16a2b6fed9aa865a858077ff29469413c3",
+      "verified_at": "2027-01-01T09:04:28.189Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T02:20:42.975Z"
+      "last_updated": "2027-01-01T09:04:28.189Z"
     },
     "atuinsh/atuin": {
       "repository": "atuinsh/atuin",
@@ -22537,14 +22537,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beautifulrem-tdl-next",
-      "content_hash": "ee0ab4e5c4b1f3c1b1ea1ca147ccee4044359cd8977359ea83658c781238e195",
-      "verified_at": "2026-12-30T08:44:42.384Z",
+      "content_hash": "3c7c31308b00d650a9e5a3eb0158ce2f04fc05aaada0fc360b19705a223bceb0",
+      "verified_at": "2027-01-01T09:04:06.468Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T08:44:42.384Z"
+      "last_updated": "2027-01-01T09:04:06.468Z"
     },
     "walidboulanouar/freefall": {
       "repository": "walidboulanouar/freefall",
@@ -23557,14 +23557,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authelia-authelia",
-      "content_hash": "15d5a963fb2998f0fd15827894165aa25b4912e12a9c1c3cd85a6551984160d2",
-      "verified_at": "2027-01-01T00:57:11.351Z",
+      "content_hash": "5e92aba595592e9b1c3bb927f12c6537bcfaee509fc6bf3a5ded8d695b70da07",
+      "verified_at": "2027-01-01T09:04:32.955Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T00:57:11.351Z"
+      "last_updated": "2027-01-01T09:04:32.955Z"
     },
     "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",

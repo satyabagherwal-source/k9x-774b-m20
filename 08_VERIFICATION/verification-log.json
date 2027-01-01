@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-Y340",
-    "timestamp": "2026-12-30T07:45:04.320Z",
-    "repository": "NeuralNomadsAI/CodeNomad",
-    "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "7a268dd1c2ca3c53c9635f5692dbdaf231fca0f4d0645756e9ecf8c6a16690b3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-Y99I",
-    "timestamp": "2026-12-30T07:45:12.294Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "42164ba113a5d587a27b6dad412191bf9a5e8b9d5be99cd77d5ed8d08ae493e9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-F70Y",
-    "timestamp": "2026-12-30T07:58:22.546Z",
-    "repository": "InternScience/Sage-A1.5",
-    "learningId": "learn-huggingface-internscience-sage-a1-5",
-    "contentHash": "71a31db58815d8be7cdd71b2ad1074b07d792a3cab9c58c59db251f1ab286b2e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-FDG8",
-    "timestamp": "2026-12-30T07:58:30.872Z",
-    "repository": "uzairansaruzi/hermex",
-    "learningId": "learn-github-uzairansaruzi-hermex",
-    "contentHash": "46bd215a7bf51872296a215227e27d007584b659d4ecdb466b5e7bfde47778ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-F8DS",
     "timestamp": "2026-12-30T08:26:23.920Z",
     "repository": "Qwen/Qwen3-14B",
@@ -7492,6 +7432,66 @@
     "contentHash": "ca8b2e5208b323ebe10a7d62d4571366b41586842825bfe882d6e873410bb481",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-NFHS",
+    "timestamp": "2027-01-01T09:04:06.448Z",
+    "repository": "beautifulrem/tdl-next",
+    "learningId": "learn-github-beautifulrem-tdl-next",
+    "contentHash": "3c7c31308b00d650a9e5a3eb0158ce2f04fc05aaada0fc360b19705a223bceb0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-NU54",
+    "timestamp": "2027-01-01T09:04:25.432Z",
+    "repository": "vcaesar/riot",
+    "learningId": "learn-github-vcaesar-riot",
+    "contentHash": "34efbf8cbec8180e8064f4ff67968f8976b1b0c9d9a33a04394bd7b6aaf9b6d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-NW8X",
+    "timestamp": "2027-01-01T09:04:28.161Z",
+    "repository": "ai-sage/GigaAM-v4",
+    "learningId": "learn-huggingface-ai-sage-gigaam-v4",
+    "contentHash": "1524db64d78d8cbef1079bab9f2e0f16a2b6fed9aa865a858077ff29469413c3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-NZXJ",
+    "timestamp": "2027-01-01T09:04:32.935Z",
+    "repository": "authelia/authelia",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "5e92aba595592e9b1c3bb927f12c6537bcfaee509fc6bf3a5ded8d695b70da07",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
