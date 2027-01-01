@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "7b63d0ee",
+    "sourceVersion": "ec8e9e68",
     "license": "MIT",
-    "contentHash": "3773dd06366a687783d892e278100c49511a3b00029816b71482042c6895e3f3",
-    "lastHarvestedAt": "2027-01-01T02:26:56.119Z",
+    "contentHash": "8e60ad9398bec64c3c27cf65a7285c1b8d95e43ff6470505286533e2c4cdd39d",
+    "lastHarvestedAt": "2027-01-01T04:27:09.082Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "966ad37b",
+    "sourceVersion": "738374da",
     "license": "Apache-2.0",
-    "contentHash": "ae3c276fee2ec4322300bc4cfcdb2b05b56d038802abc1282519d27f414dcd39",
-    "lastHarvestedAt": "2026-12-30T21:35:40.031Z",
+    "contentHash": "5fce21bedf782961ce5df0947ad2f040ca04bfb6ce596a2432df72566636c937",
+    "lastHarvestedAt": "2027-01-01T04:27:02.023Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "aacddff9",
+    "sourceVersion": "75cb88f9",
     "license": "NOASSERTION",
-    "contentHash": "c68298d70749ba7ec152528e5a355b7edb30442615f603212746ef143e997ea0",
-    "lastHarvestedAt": "2026-12-31T20:26:33.724Z",
+    "contentHash": "e20a061b2dfc05d330b54d6dbb33d16180147a28b1542a7c3dce89ab234358c5",
+    "lastHarvestedAt": "2027-01-01T04:27:04.501Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7813,10 +7813,10 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "d4dd1c21",
+    "sourceVersion": "c07a423d",
     "license": "GPL-3.0",
-    "contentHash": "b500dcab889254e47cb3a0be438e5345ea442968c57056dd2b4889d7ab15e008",
-    "lastHarvestedAt": "2026-12-28T02:52:16.707Z",
+    "contentHash": "9e968aa750fb591450a08d29eb43114cd299c3435f5d26505f7d6b7fa4d7b6c9",
+    "lastHarvestedAt": "2027-01-01T04:26:59.085Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {
@@ -13395,8 +13395,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
     "sourceVersion": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "ed90f9fb26b320aab295fad025e561f1c0248f98c3f35b813620e0f084820071",
-    "lastHarvestedAt": "2026-12-17T22:18:00.955Z",
+    "contentHash": "5041e83676c57129c3b97d6b95d21ad86f9a9659a5c976029c90893b4f2dc15f",
+    "lastHarvestedAt": "2027-01-01T04:26:51.669Z",
     "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf"
   },
   "dembrandt-dembrandt": {

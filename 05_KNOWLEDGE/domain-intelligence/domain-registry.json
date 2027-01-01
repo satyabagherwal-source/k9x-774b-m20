@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T04:10:06.203Z",
-  "total_records": 5137,
+  "last_updated": "2027-01-01T04:27:20.984Z",
+  "total_records": 5139,
   "domains": {
     "A": {
       "total": 66,
@@ -2054,7 +2054,7 @@
       ]
     },
     "G": {
-      "total": 744,
+      "total": 746,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2799,7 +2799,9 @@
         "domain_intelligence-architecture-intelligence-burner22-numbat-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-burner22-numbat-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-nex-agi-nex-n2-6-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-nex-agi-nex-n2-6-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-nex-agi-nex-n2-6-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-core-invariants",
+        "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants"
       ]
     },
     "H": {
@@ -12503,8 +12505,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "d85b523fe1555430cc1288464c52aef08c4d7c1a2052e7005967484ab2c0f4e7",
-      "created_at": "2026-12-31T20:26:34.519Z"
+      "content_hash": "051bca22c63e8e7eb93ba3d14a882efe073c6d129f885c83d7e735c052502ab6",
+      "created_at": "2027-01-01T04:27:05.618Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -21415,8 +21417,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "9beccedd102b25464247a7f0f0b939436e2a702a0643aef13f1abc96ff421d1a",
-      "created_at": "2027-01-01T02:26:57.239Z"
+      "content_hash": "0121e0c8aa282b177ca4f799d4efd541fe7bc2c78a94cb8707dce0fbaf4c7d3c",
+      "created_at": "2027-01-01T04:27:10.201Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -45717,8 +45719,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Inkling-2-Mini-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-inkling-2-mini-abliterated-gguf-research-knowledge-intelligence-or.md",
       "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-      "content_hash": "b062633616078016253ff617a2171b2f605fe92bfb4191763d9cdb27011a8bd8",
-      "created_at": "2026-12-17T22:18:01.468Z"
+      "content_hash": "bc4426ffeb56ce8f8b11861cb2d4ea737267fba64939d49362d6bf96597ecd77",
+      "created_at": "2027-01-01T04:26:52.242Z"
     },
     "DOM-D-3B305647": {
       "record_id": "DOM-D-3B305647",
@@ -45768,8 +45770,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings-research-knowledge-intel.md",
       "repository": "hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings",
-      "content_hash": "b82f5fdbf2b90cd8985e212c618cad960c9e9a5249e224a9f5824bc661d39aae",
-      "created_at": "2026-12-17T22:18:20.613Z"
+      "content_hash": "e6f045a30a63ed67d5b7387e91d424bf56b8403b2ba4b10c0d126ef2ec424afb",
+      "created_at": "2027-01-01T04:27:14.613Z"
     },
     "domain_intelligence-design-intelligence-dembrandt-dembrandt-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dembrandt-dembrandt-core-invariants",
@@ -59778,8 +59780,8 @@
       "title": "Architecture Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshtastic-meshtastic-android-architecture-intelligence-meshtastic-meshtastic-an.md",
       "repository": "meshtastic/Meshtastic-Android",
-      "content_hash": "5a7283fb6b49b168a2b7981074c6b42c49b0e02898a0f59a7d1fff478a8101f9",
-      "created_at": "2026-12-28T02:52:17.505Z"
+      "content_hash": "7238b8303bdbeb390959ae305a74de0c292807916be1b04af8c46cef7a2cab1a",
+      "created_at": "2027-01-01T04:27:00.355Z"
     },
     "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant": {
       "record_id": "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant",
@@ -59787,8 +59789,8 @@
       "title": "Architecture Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshtastic-meshtastic-android-learnings-architecture-intelligence-meshtastic-mes.md",
       "repository": "meshtastic-meshtastic-android-learnings",
-      "content_hash": "4a3b70b6eb134e7f0085fd9ee963b9240caac5ebb4599c35781f96db3d92fc96",
-      "created_at": "2026-12-28T02:52:22.978Z"
+      "content_hash": "13497e8dd7067a68e2a5018b9668dbbe4fbb401dd2337566a50e62932f30c796",
+      "created_at": "2027-01-01T04:27:16.511Z"
     },
     "DOM-F-D00A1EA3": {
       "record_id": "DOM-F-D00A1EA3",
@@ -93933,6 +93935,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-01T03:25:58.595Z"
+    },
+    "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: chaos-mesh/chaos-mesh Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chaos-mesh-chaos-mesh-architecture-intelligence-chaos-mesh-chaos-mesh-core-invar.md",
+      "repository": "chaos-mesh/chaos-mesh",
+      "content_hash": "4933c49f2670107d8b45bae5a533901005c95fa29a52a239d1b278692a67475d",
+      "created_at": "2027-01-01T04:27:03.305Z"
+    },
+    "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chaos-mesh-chaos-mesh-learnings-architecture-intelligence-chaos-mesh-chaos-mesh-.md",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "content_hash": "41cc0cea62e0c68a2883124aaa191d76454fd6183ec705b80f0bb55cb6ea4038",
+      "created_at": "2027-01-01T04:27:20.984Z"
     }
   }
 }

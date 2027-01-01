@@ -4,22 +4,22 @@
 {
   "source_repository": "chaos-mesh/chaos-mesh",
   "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-  "source_version": "966ad37b",
+  "source_version": "738374da",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T21:35:40.553Z",
+  "timestamp": "2027-01-01T04:27:02.694Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chaos-mesh-chaos-mesh",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `966ad37b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T21:35:40.553Z`  
+> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `738374da`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T04:27:02.694Z`  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `chaos-mesh/chaos-mesh` (Commit: `966ad37b`)
+- **Target Repository**: `chaos-mesh/chaos-mesh` (Commit: `738374da`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T21:35:37.881Z  
+> **Harvest Timestamp**: 2027-01-01T04:26:59.233Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A Chaos Engineering Platform for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8032 stars
+- **Stars / Engagement**: 8034 stars
 
 ---
 
@@ -928,11 +928,11 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5394** (2026-12-30): **fix(httpchaos): withdraw pending rules on stop and upgrade chaos-tproxy to v0.7.0**
-  *Symptoms*: ## What problem does this PR solve?  Two issues affect HTTPChaos reliability and recoverability:  - When an HTTPChaos experiment is paused or deleted while injection is still pending or failing (`Not Injected/Wait`), the records controller still invokes `Apply` before allowing recovery. Because `Apply` required injection to succeed first, the experiment could remain stuck and impossible to pause or delete cleanly. - The `chaos-daemon` image only shipped `iptables`/`ebtables` with `chaos-tproxy v0.6.0`, so HTTPChaos interception failed on modern Linux kernels without legacy ebtables/iptables bridge modules.  ## What's changed and how does it work?  **HTTPChaos controller**  - In `controllers/chaosimpl/httpchaos/impl.go`, when a record is in `Not Injected/Wait` and `DesiredPhase` is `StoppedPhase` without a confirmed injection, `Apply` now delegates to `Recover` to withdraw the pending rule and transition to `Injected/Wait` instead of waiting for injection to succeed. - Preserve the current record phase on error paths in `Recover` so a failed withdrawal from `Not Injected/Wait` does not falsely report `Injected`. - Add unit tests in `controllers/chaosimpl/httpchaos/impl_test.go` covering withdrawal on stop for both failed and pending injections, as well as confirmed injection and disappeared child cases.  **Chaos Daemon image**  - Upgrade `chaos-tproxy` from `v0.6.0` to [`v0.7.0`](https://github.com/chaos-mesh/chaos-tproxy/releases/tag/v0.7.0) and install `nftables` in `images/
+- **Issue #5407** (2027-01-01): **refactor(api,ui): drive PhysicalMachineChaos trimming via struct tags**
+  *Symptoms*: ## What problem does this PR solve?  `PhysicalMachineChaosSpec.trim()` manually enumerated 30+ action cases and individual fields in a 110-line `switch` statement, making every new action or field error-prone to keep in sync. On the Dashboard side, `AutoForm/validation.ts` carried `kind === 'PhysicalMachineChaos'` special-casing (`selectValue` and `explicitEmpty`) to accommodate trimmed enum values from imported YAML.  ## What's changed and how does it work?  - **`api/v1alpha1`**: Mark trimmable `PhysicalMachineChaos` string fields (including shared `JVMClassMethodSpec` / `JVMMySQLSpec` fields) with declarative `trim:"true"` / `trim:"nonpath"` struct tags. Replace the manual `switch` in `PhysicalMachineChaosSpec.trim()` with a small reflection walker that trims top-level fields and only the selected action struct matched by its `json` tag, preserving unselected actions, credentials, keys, and Unix socket paths (`trim:"nonpath"`). - **`ui/app/src/components/AutoForm`**: Remove `selectValue` and `PhysicalMachineChaos` special-casing from `validation.ts`. Normalize imported string select values once when `AutoForm` loads `initialValues`, and pass `preserveEmpty` explicitly instead of branching on `kind` inside `validateFields`.  No CRD schema, API, or user-visible behavior changes are introduced.  This change was developed with AI coding assistance and verified against the affected Go and UI checks.  ## How was it verified?  - `(cd api && go vet ./... && go test -v ./v1alpha1 -r
 
-- **Issue #5393** (2026-12-30): **test: streamline redundant Go unit tests and fix false-positive specs**
-  *Symptoms*: ## What problem does this PR solve?  After expanding Go unit test coverage across the repository, several legacy and recently added test suites accumulated duplicate validation matrices, unused `panic("implement me")` mock boilerplate, repetitive envtest polling scaffolding, and a few broken or false-positive assertions. This PR streamlines those tests and fixes the ineffective assertions without sacrificing coverage.  ## What's changed and how does it work?  All changes are limited to Go unit tests (97 `*_test.go` files) and the two test-generation templates under `cmd/chaos-builder/` (`test.go` and `test_workflow.go`), removing 6,665 net lines (+1,744 / -8,409) with no production runtime changes:  - **Fix broken and false-positive tests**:   - `pkg/chaosdaemon/crclients/client_test.go`: add missing Ginkgo `RunSpecs` runner and fix inverted `defer mock.With(...)()` lifecycle.   - `pkg/chaosdaemon/ipset_server_test.go`: replace 8 self-mutating `/tmp/mockfail.sh` scripts with `daemonTestCommand` and fix the `renameIPSet` second-command (`swap`) failure case.   - `pkg/dashboard/store/event/query_test.go`: use distinct per-field ordering and assert full paged ID sequences for both Asc and Desc so reversed sorting or wrong column mapping fails.   - `pkg/workflow/controllers/deadline_reconciler_test.go`: replace the `Eventually(...)` missing `.Should(...)` assertion with a deterministic fake-client/interceptor test covering `deadline_reconciler.go:119-132`.   - `pkg/workflow/contr
+- **Issue #5404** (2027-01-01): **fix(daemon): reuse pinned sandbox netns for HTTPChaos and clean up crclients**
+  *Symptoms*: ## What problem does this PR solve?  #5392 and #5395 added overlapping sandbox lookup paths in `pkg/chaosdaemon`:  - Under CRI-O with `drop_infra_ctr` (no infra container PID), `httpchaos_server.go` still entered the Pod's network namespace by looking up a workload container's PID, even though #5395 already added `GetSandboxNetNSFromPodUID` for pinned network namespaces. If the workload container is restarting or not running, HTTPChaos fails to start `tproxy`. - After #5395 implemented `GetSandboxPidFromPodUID` for Docker, `docker.Client.GetSandboxID` added in #5392 became unreachable dead code. - `server.go` and `httpchaos_server.go` relied on inline anonymous interface assertions for optional sandbox runtime capabilities. - In `containerd.Client.GetSandboxPidFromPodUID`, encountering a stopped sandbox awaiting GC overwrote `crerrors.ErrSandboxNotFound` with the raw containerd `errdefs.ErrNotFound`, diverging from Docker and CRI-O.  ## What's changed and how does it work?  - **`pkg/chaosdaemon/crclients`**: Define optional `SandboxNetNSClient` and `SandboxIDClient` interfaces (with compile-time assertions for `crio.Client`) and use them in `server.go` and `httpchaos_server.go` instead of inline anonymous interface assertions. - **`pkg/chaosdaemon/httpchaos_server.go`**: Extend `httpChaosTarget` with `netNSPath` and enter pinned sandbox network namespaces directly via `GetSandboxNetNSFromPodUID` + `GetSandboxID` when `GetSandboxPidFromPodUID` returns `ErrNotSupported`, removi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -949,149 +949,161 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `966ad37b` (2026-12-30)
-**Commit Message**: fix(httpchaos): withdraw pending rules on stop and upgrade chaos-tproxy to v0.7.0 (#5394)
+### Incident Patch 1: `2b705738` (2026-12-31)
+**Commit Message**: fix(iochaos): allow deletion after a failed injection (#5396)
 
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Co-authored-by: Copilot App <[REDACTED_EMAIL]>
+Signed-off-by: Hsiu-Chia Cheng <[REDACTED_EMAIL]>
+Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +2/-1)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -31,6 +31,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
- 
- ### Changed
- 
-+- Upgrade to [chaos-tproxy v0.7.0](https://github.com/chaos-mesh/chaos-tproxy/releases/tag/v0.7.0) for native nftables HTTP interception, recovery fixes and improved HTTP handling. [#5394](https://github.com/chaos-mesh/chaos-mesh/pull/5394), [#5242](https://github.com/chaos-mesh/chaos-mesh/pull/5242), [#5170](https://github.com/chaos-mesh/chaos-mesh/pull/5170), [#5113](https://github.com/chaos-mesh/chaos-mesh/pull/5113)
- - Group [examples](https://github.com/chaos-mesh/chaos-mesh/tree/master/examples) by resource kind. Update scripts that use the old paths. [#5372](https://github.com/chaos-mesh/chaos-mesh/pull/5372)
- - Align PhysicalMachineChaos with [chaosd v1.7.1](https://github.com/chaos-mesh/chaosd/releases/tag/v1.7.1). Recover incompatible experiments and update CRDs before upgrading. [#5362](https://github.com/chaos-mesh/chaos-mesh/pull/5362), [#5356](https://github.com/chaos-mesh/chaos-mesh/pull/5356)
- - Default Schedule concurrency to `Forbid` and require positive `startingDeadlineSeconds` when specified. [#5360](https://github.com/chaos-mesh/chaos-mesh/pull/5360), [#5356](https://github.com/chaos-mesh/chaos-mesh/pull/5356)
-@@ -45,7 +46,6 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
- - Upgrade to [Toda v0.5.1](https://github.com/chaos-mesh/toda/releases/tag/v0.5.1) for ARM64 IOChaos, ioctl support and fixes for file operations, symlinks and cleanup. [#5328](https://github.com/chaos-mesh/chaos-mesh/pull/5328), [#5311](https://github.com/chaos-mesh/chaos-mesh/pull/5311), [#5304](https://github.com/chaos-mesh/chaos-mesh/pull/5304), [#5138](https://github.com/chaos-mesh/chaos-mesh/pull/5138), [#5128](https://github.com/chaos-mesh/chaos-mesh/pull/5128)
- - Expand CRD validation for experiment parameters, including those in Schedules and Workflows. [#5268](https://github.com/chaos-mesh/chaos-mesh/pull/5268), [#5267](https://github.com/chaos-mesh/chaos-mesh/pull/5267), [#5245](https://github.com/chaos-mesh/chaos-mesh/pull/5245)
- - Avoid unnecessary Pod restarts when cert-manager manages certificates. [#5246](https://github.com/chaos-mesh/chaos-mesh/pull/5246)
--- Upgrade to [chaos-tproxy v0.6.0](https://github.com/chaos-mesh/chaos-tproxy/releases/tag/v0.6.0) to fix HTTPChaos recovery, invalid CA handling and repeated HTTP values. [#5242](https://github.com/chaos-mesh/chaos-mesh/pull/5242), [#5170](https://github.com/chaos-mesh/chaos-mesh/pull/5170), [#5113](https://github.com/chaos-mesh/chaos-mesh/pull/5113)
- - Support multi-value filters and time sorting for Dashboard events. Use `GET /events/page` for pagination. [#5229](https://github.com/chaos-mesh/chaos-mesh/pull/5229), [#5222](https://github.com/chaos-mesh/chaos-mesh/pull/5222)
- - Helm now pulls from `cr.chaos-mesh.dev` by default. Set `images.registry=ghcr.io` to keep using GHCR. [#5226](https://github.com/chaos-mesh/chaos-mesh/pull/5226)
- - Drop the redundant `SYS_PTRACE` capability from privileged daemon Helm manifests. [#5215](https://github.com/chaos-mesh/chaos-mesh/pull/5215)
-@@ -85,6 +85,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
- 
+@@ -86,8 +86,8 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  ### Fixed
  
-+- Allow HTTPChaos experiments to be paused or deleted when injection fails or stalls. [#5394](https://github.com/chaos-mesh/chaos-mesh/pull/5394)
+ - Prevent NetworkChaos partitions from blocking traffic between target Pods and external targets. [#5398](https://github.com/chaos-mesh/chaos-mesh/pull/5398)
++- Allow IOChaos and HTTPChaos experiments to be paused or deleted when injection fails or stalls. [#5396](https://github.com/chaos-mesh/chaos-mesh/pull/5396), [#5394](https://github.com/chaos-mesh/chaos-mesh/pull/5394)
+ - Prevent stopped or missing containers from blocking chaos experiment recovery. [#5395](https://github.com/chaos-mesh/chaos-mesh/pull/5395)
+-- Allow HTTPChaos experiments to be paused or deleted when injection fails or stalls. [#5394](https://github.com/chaos-mesh/chaos-mesh/pull/5394)
  - Keep HTTPChaos active across container restarts, and handle deleted or replaced Pods without leaking proxies or getting stuck. [#5392](https://github.com/chaos-mesh/chaos-mesh/pull/5392)
  - Record the real error instead of a literal string in the finalizer update failure event. [#5390](https://github.com/chaos-mesh/chaos-mesh/pull/5390)
  - Preserve explicit zero and false values in Dashboard experiments, schedules and workflows. [#5387](https://github.com/chaos-mesh/chaos-mesh/pull/5387)
 ```
 
-**File**: `controllers/chaosimpl/httpchaos/impl.go` (modified, +13/-9)
+**File**: `controllers/chaosimpl/iochaos/impl.go` (modified, +39/-31)
 ```diff
-@@ -74,14 +74,20 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
- 			return waitForApplySync, err
+@@ -91,36 +91,13 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
+ 			}) {
+ 			return prepareLegacyRecovery, nil
  		}
- 
--		if podhttpchaos.Status.FailedMessage != "" {
--			return waitForApplySync, errors.New(podhttpchaos.Status.FailedMessage)
-+		status := podhttpchaos.Status
-+		if status.FailedMessage == "" && status.ObservedGeneration >= httpchaos.Status.Instances[record.Id] {
-+			return v1alpha1.Injected, nil
- 		}
- 
--		if podhttpchaos.Status.ObservedGeneration >= httpchaos.Status.Instances[record.Id] {
--			return v1alpha1.Injected, nil
-+		// Records still calls Apply for a pending injection on stop. Withdraw the
-+		// rule and wait for recovery instead of requiring injection to succeed.
-+		if httpchaos.Status.Experiment.DesiredPhase == v1alpha1.StoppedPhase {
+-		if err := targetError(podiochaos, target); err != nil {
+-			return waitForApplySync, err
+-		}
+-		if podiochaos.Status.ObservedGeneration >= podiochaos.Generation && podiochaos.Status.ObservedGeneration >= iochaos.Status.Instances[record.Id] {
+-			// The previous controller could overwrite the container of an outstanding record.
+-			// Recreate a missing rule before reporting this record as injected.
+-			for _, action := range podiochaos.Spec.Actions {
+-				scope := podiochaos.Spec.DefaultTarget()
+-				if action.Target != nil {
+-					scope = action.Target.Canonical()
+-				}
+-				if action.Source == iochaos.Namespace+"/"+iochaos.Name && scope == target {
+-					if action.Target == nil && len(podiochaos.Status.Targets) == 0 {
+-						if podiochaos.Status.Pid != 0 {
+-							return v1alpha1.Injected, nil
+-						}
+-						return waitForApplySync, nil
+-					}
+-					for _, state := range podiochaos.Status.Targets {
+-						if state.PodIOTarget == target && state.Pid != 0 {
+-							return v1alpha1.Injected, nil
+-						}
+-					}
+-					return waitForApplySync, nil
+-				}
+-			}
+-			return v1alpha1.NotInjected, nil
++		phase, err := applyStatus(podiochaos, target, iochaos.Namespace+"/"+iochaos.Name, iochaos.Status.Instances[record.Id])
++		// Records calls Apply on stop while injection is unconfirmed. Withdraw
++		// the pending rule even if the daemon failed to install it.
++		if phase == waitForApplySync && iochaos.Status.Experiment.DesiredPhase == v1alpha1.StoppedPhase {
 +			return impl.Recover(ctx, index, records, obj)
  		}
- 
-+		if status.FailedMessage != "" {
-+			return waitForApplySync, errors.New(status.FailedMessage)
-+		}
- 		return waitForApplySync, nil
+-
+-		return waitForApplySync, nil
++		return phase, err
  	}
  
-@@ -131,8 +137,6 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
+ 	podID, containerName, err := controller.ParseNamespacedNameContainer(records[index].Id)
+@@ -168,9 +145,40 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
+ 	return waitForApplySync, nil
  }
  
- func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Record, obj v1alpha1.InnerObject) (v1alpha1.Phase, error) {
+-func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Record, obj v1alpha1.InnerObject) (v1alpha1.Phase, error) {
 -	// The only possible phase to get in here is "Injected" or "Injected/Wait"
--
- 	httpchaos := obj.(*v1alpha1.HTTPChaos)
- 	if httpchaos.Status.Instances == nil {
- 		httpchaos.Status.Instances = make(map[string]int64)
-@@ -176,7 +180,7 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
++func applyStatus(podiochaos *v1alpha1.PodIOChaos, target v1alpha1.PodIOTarget, source string, generation int64) (v1alpha1.Phase, error) {
++	if err := targetError(podiochaos, target); err != nil {
++		return waitForApplySync, err
++	}
++	if podiochaos.Status.ObservedGeneration >= podiochaos.Generation && podiochaos.Status.ObservedGeneration >= generation {
++		// The previous controller could overwrite the container of an outstanding record.
++		// Recreate a missing rule before reporting this record as injected.
++		for _, action := range podiochaos.Spec.Actions {
++			scope := podiochaos.Spec.DefaultTarget()
++			if action.Target != nil {
++				scope = action.Target.Canonical()
++			}
++			if action.Source == source && scope == target {
++				if action.Target == nil && len(podiochaos.Status.Targets) == 0 {
++					if podiochaos.Status.Pid != 0 {
++						return v1alpha1.Injected, nil
++					}
++					return waitForApplySync, nil
++				}
++				for _, state := range podiochaos.Status.Targets {
++					if state.PodIOTarget == target && state.Pid != 0 {
++						return v1alpha1.Injected, nil
++					}
++				}
++				return waitForApplySync, nil
++			}
++		}
++		return v1alpha1.NotInjected, nil
++	}
++
++	return waitForApplySync, nil
++}
  
- 	podID, err := controller.ParseNamespacedName(records[index].Id)
- 	if err != nil {
--		return v1alpha1.Injected, err
-+		return phase, err
- 	}
- 	var pod v1.Pod
- 	err = impl.Client.Get(ctx, podID, &pod)
-@@ -185,7 +189,7 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
- 		if k8sError.IsNotFound(err) {
- 			return v1alpha1.NotInjected, nil
- 		}
--		return v1alpha1.Injected, err
-+		return phase, err
- 	}
- 
- 	source := httpchaos.Namespace + "/" + httpchaos.Name
-@@ -205,7 +209,7 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
- 				return v1alpha1.NotInjected, nil
- 			}
- 		}
--		return v1alpha1.Injected, err
-+		return phase, err
- 	}
- 
- 	// Now modify the custom status and phase
++func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Record, obj v1alpha1.InnerObject) (v1alpha1.Phase, error) {
+ 	iochaos := obj.(*v1alpha1.IOChaos)
+ 	if iochaos.Status.Instances == nil {
+ 		iochaos.Status.Instances = make(map[string]int64)
 ```
 
-**File**: `controllers/chaosimpl/httpchaos/impl_test.go` (modified, +46/-0)
+**File**: `controllers/chaosimpl/iochaos/impl_test.go` (modified, +48/-0)
 ```diff
-@@ -163,6 +163,8 @@ var _ = Describe("HTTP chaos synchronization", func() {
- 		child.Status = v1alpha1.PodHttpChaosStatus{ObservedGeneration: applied}
+@@ -133,6 +133,8 @@ var _ = Describe("IO chaos synchronization", func() {
+ 		child.Status.ObservedGeneration = child.Generation
  		Expect(kube.Status().Update(ctx, child)).To(Succeed())
  		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.Injected))
 +		chaos.Status.Experiment.DesiredPhase = v1alpha1.StoppedPhase
 +		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.Injected))
  
  		record.Phase = v1alpha1.Injected
- 		updateFailure = errors.New("unable to update")
-@@ -186,6 +188,47 @@ var _ = Describe("HTTP chaos synchronization", func() {
+ 		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(waitForRecoverSync))
+@@ -146,6 +148,49 @@ var _ = Describe("IO chaos synchronization", func() {
  		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
  	})
  
-+	DescribeTable("withdraws an unconfirmed rule on stop", func(failedMessage string) {
-+		otherRule := v1alpha1.PodHttpChaosRule{Source: "test/other", Port: 9090}
-+		child := &v1alpha1.PodHttpChaos{
++	DescribeTable("withdraws an unconfirmed rule on stop", func(failedMessage string, observed bool) {
++		records := []*v1alpha1.Record{record}
++		otherAction := v1alpha1.IOChaosAction{Source: "test/other"}
++		child := &v1alpha1.PodIOChaos{
 +			ObjectMeta: metav1.ObjectMeta{Namespace: key.Namespace, Name: key.Name, Generation: 1},
-+			Spec:       v1alpha1.PodHttpChaosSpec{Rules: []v1alpha1.PodHttpChaosRule{otherRule}},
++			Spec:       v1alpha1.PodIOChaosSpec{Actions: []v1alpha1.IOChaosAction{otherAction}},
 +		}
 +		Expect(kube.Create(ctx, child)).To(Succeed())
 +		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForApplySync))
 +		record.Phase = waitForApplySync
 +		Expect(kube.Get(ctx, key, child)).To(Succeed())
-+		if failedMessage != "" {
-+			child.Status = v1alpha1.PodHttpChaosStatus{ObservedGeneration: child.Generation, FailedMessage: failedMessage}
++		if observed {
++			child.Status = v1alpha1.PodIOChaosStatus{ObservedGeneration: child.Generation, FailedMessage: failedMessage}
 +			Expect(kube.Status().Update(ctx, child)).To(Succeed())
 +		}
 +
 +		chaos.Status.Experiment.DesiredPhase = v1alpha1.StoppedPhase
-+		updateFailure = errors.New("cannot withdraw rule")
++		updateError = errors.New("cannot withdraw rule")
 +		phase, err := impl.Apply(ctx, 0, records, chaos)
-+		Expect(err).To(MatchError(updateFailure))
++		Expect(err).To(MatchError(updateError))
 +		Expect(phase).To(Equal(waitForApplySync))
 +
-+		updateFailure = nil
++		updateError = nil
 +		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForRecoverSync))
 +		record.Phase = waitForRecoverSync
 +		Expect(kube.Get(ctx, key, child)).To(Succeed())
-+		Expect(child.Spec.Rules).To(Equal([]v1alpha1.PodHttpChaosRule{otherRule}))
-+		Expect(chaos.Status.Instances[targetID]).To(Equal(child.Generation))
++		Expect(child.Spec.Actions).To(Equal([]v1alpha1.IOChaosAction{otherAction}))
++		Expect(chaos.Status.Instances[target]).To(Equal(child.Generation))
 +
-+		child.Status = v1alpha1.PodHttpChaosStatus{ObservedGeneration: child.Generation, FailedMessage: "recovery failed"}
++		child.Status = v1alpha1.PodIOChaosStatus{ObservedGeneration: child.Generation, FailedMessage: "recovery failed"}
 +		Expect(kube.Status().Update(ctx, child)).To(Succeed())
 +		phase, err = impl.Recover(ctx, 0, records, chaos)
 +		Expect(err).To(MatchError("recovery failed"))
@@ -1100,15 +1112,16 @@ Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 +		Expect(kube.Status().Update(ctx, child)).To(Succeed())
 +		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
 +	},
-+		Entry("after injection failed", "injection failed"),
-+		Entry("while injection is pending", ""),
++		Entry("after injection failed", "injection failed", true),
++		Entry("while injection is pending", "", false),
++		Entry("while waiting for a process ID", "", true),
 +	)
 +
- 	It("creates a child owned by the target pod and accepts disappearance during recovery", func() {
- 		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForApplySync))
- 		child := &v1alpha1.PodHttpChaos{}
-@@ -243,6 +286,9 @@ var _ = Describe("HTTP chaos synchronization", func() {
- 
+ 	It("uses 100 percent when percent is omitted", func() {
+ 		chaos.Spec.Percent = nil
+ 		Expect(impl.Apply(ctx, 0, []*v1alpha1.Record{record}, chaos)).To(Equal(waitForApplySync))
+@@ -175,6 +220,9 @@ var _ = Describe("IO chaos synchronization", func() {
+ 		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
  		record.Phase = waitForApplySync
  		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
 +		chaos.Status.Experiment.DesiredPhase = v1alpha1.StoppedPhase
@@ -1116,1493 +1129,889 @@ Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 +		Expect(apierrors.IsNotFound(kube.Get(ctx, key, child))).To(BeTrue())
  	})
  
- 	It("finishes recovery when the target has stopped and there is no child configuration", func() {
-```
-
-**File**: `images/chaos-daemon/Dockerfile` (modified, +2/-2)
-```diff
-@@ -29,7 +29,7 @@ RUN case "$TARGET_PLATFORM" in \
-     *) echo >&2 "error: unsupported architecture '$TARGET_PLATFORM'"; exit 1 ;; \
-     esac; \
-     curl -L https://github.com/chaos-mesh/nsexec/releases/download/v0.1.7-r1/nsexec-$NSEXEC_ARCH-unknown-linux-gnu.tar.gz | tar xz -C /tmp/bin; \
--    curl -L https://github.com/chaos-mesh/chaos-tproxy/releases/download/v0.6.0/tproxy-$NSEXEC_ARCH.tar.gz | tar xz -C /tmp/bin; \
-+    curl -L https://github.com/chaos-mesh/chaos-tproxy/releases/download/v0.7.0/tproxy-$NSEXEC_ARCH.tar.gz | tar xz -C /tmp/bin; \
-     curl -L https://github.com/chaos-mesh/memStress/releases/download/v0.4.0/memStress_v0.4.0-$NSEXEC_ARCH-linux-gnu.tar.gz | tar xz -C /tmp/bin
- 
- # ---
-@@ -47,7 +47,7 @@ RUN echo "deb http://security.debian.org/debian-security bookworm-security main
-     echo "deb http://deb.debian.org/debian bookworm-proposed-updates main contrib non-free" >> /etc/apt/sources.list && \
-     apt-get -o Acquire::Retries=3 update --allow-releaseinfo-change && \
-     apt-get -o Acquire::Retries=3 upgrade -y && \
--    apt-get -o Acquire::Retries=3 install -y --no-install-recommends tzdata iptables ebtables kmod net-tools ipset stress-ng iproute2 fuse util-linux procps openjdk-17-jre-headless && \
-+    apt-get -o Acquire::Retries=3 install -y --no-install-recommends tzdata iptables ebtables nftables kmod net-tools ipset stress-ng iproute2 fuse util-linux procps openjdk-17-jre-headless && \
-     rm -rf /var/lib/apt/lists/*
- 
- ENV RUST_BACKTRACE=1
+ 	It("keeps the recorded generation when recovery cannot be persisted", func() {
 ```
 
 ---
 
-### Incident Patch 2: `e42ef91f` (2026-12-30)
-**Commit Message**: test: streamline redundant Go unit tests and fix false-positive specs (#5393)
+### Incident Patch 2: `5936da69` (2027-01-01)
+**Commit Message**: fix(records): recover pending injections directly on stop (#5403)
 
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Co-authored-by: Copilot App <[REDACTED_EMAIL]>
+Signed-off-by: GitHub <[REDACTED_EMAIL]>
+Signed-off-by: g1eny0ung <[REDACTED_EMAIL]>
+Co-authored-by: g1eny0ung <[REDACTED_EMAIL]>
+Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
 
-**File**: `api/genericwebhook/bfs_test.go` (modified, +32/-84)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -24,96 +24,44 @@ import (
- )
- 
- func TestBfs(t *testing.T) {
--	g := gomega.NewGomegaWithT(t)
--
--	{
--		type Test struct {
--			A, B, C int
--		}
--
--		testStruct := &Test{1, 2, 3}
--		walker := NewFieldWalker(testStruct, func(_ *field.Path, obj any, _ *reflect.StructField) bool {
--			val := obj.(*int)
--			*val = 2
--			return true
--		})
--		walker.Walk()
--		g.Expect(testStruct).To(gomega.Equal(&Test{2, 2, 2}))
--	}
--
--	{
--		type Test struct {
-+	t.Run("updates values and pointers", func(t *testing.T) {
-+		g := gomega.NewGomegaWithT(t)
-+		type mixed struct {
- 			A, B int
- 			C    *int
- 		}
--
--		testC := 3
--		two := 2
--		testStruct := &Test{1, 2, &testC}
--		walker := NewFieldWalker(testStruct, func(_ *field.Path, obj any, _ *reflect.StructField) bool {
--			switch obj := obj.(type) {
--			case *int:
--				*obj = 2
--			case **int:
--				*obj = &two
--			default:
--				panic("unexpected type")
--			}
-+		obj := &mixed{1, 3, new(4)}
-+		NewFieldWalker(obj, func(_ *field.Path, value any, _ *reflect.StructField) bool {
-+			*value.(*int) = 2
- 			return true
--		})
--		walker.Walk()
--		g.Expect(testStruct).To(gomega.Equal(&Test{2, 2, &two}))
--	}
--
--	{
--		type Inside struct {
--			A, B int
--		}
--		type DeepTest struct {
--			A, B int
--			C    Inside
--		}
-+		}).Walk()
-+		g.Expect(obj).To(gomega.Equal(&mixed{2, 2, new(2)}))
-+	})
- 
--		testStruct := &DeepTest{1, 2, Inside{3, 4}}
--		walker := NewFieldWalker(testStruct, func(_ *field.Path, obj any, _ *reflect.StructField) bool {
--			switch obj := obj.(type) {
--			case *int:
--				*obj = 2
--			case *Inside:
--				*obj = Inside{2, 2}
--			default:
--				panic("unexpected type")
--			}
--
--			return false
--		})
--		walker.Walk()
--		g.Expect(testStruct).To(gomega.Equal(&DeepTest{2, 2, Inside{2, 2}}))
-+	type inner struct{ A, B int }
-+	type nested struct {
-+		A, B int
-+		C    inner
- 	}
--
--	{
--		type Inside struct {
--			A, B int
--		}
--		type DeepTest struct {
--			A, B int
--			C    Inside
--		}
--
--		testStruct := &DeepTest{1, 2, Inside{3, 4}}
--		walker := NewFieldWalker(testStruct, func(_ *field.Path, obj any, _ *reflect.StructField) bool {
--			switch obj := obj.(type) {
--			case *int:
--				*obj = 2
--			case *Inside:
--				return true
--			default:
--				panic("unexpected type")
--			}
--
--			return false
-+	for _, tc := range []struct {
-+		name    string
-+		descend bool
-+		want    inner
-+	}{
-+		{"stop at nested struct", false, inner{3, 4}},
-+		{"visit nested fields", true, inner{2, 2}},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			g := gomega.NewGomegaWithT(t)
-+			obj := &nested{1, 5, inner{3, 4}}
-+			NewFieldWalker(obj, func(_ *field.Path, value any, _ *reflect.StructField) bool {
-+				if n, ok := value.(*int); ok {
-+					*n = 2
-+					return false
-+				}
-+				return tc.descend
-+			}).Walk()
-+			g.Expect(obj).To(gomega.Equal(&nested{2, 2, tc.want}))
- 		})
--		walker.Walk()
--		g.Expect(testStruct).To(gomega.Equal(&DeepTest{2, 2, Inside{2, 2}}))
- 	}
- }
-```
-
-**File**: `api/v1alpha1/awschaos_webhook_test.go` (modified, +9/-100)
-```diff
-@@ -16,107 +16,16 @@
- package v1alpha1
- 
- import (
--	"context"
--
- 	. "github.com/onsi/ginkgo/v2"
- 	. "github.com/onsi/gomega"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- )
- 
--var _ = Describe("awschaos_webhook", func() {
--	Context("webhook.Validator of awschaos", func() {
--		It("Validate", func() {
--
--			type TestCase struct {
--				name    string
--				chaos   AWSChaos
--				execute func(chaos *AWSChaos) error
--				expect  string
--			}
--			testDeviceName := "testDeviceName"
--			testEbsVolume := "testEbsVolume"
--			tcs := []TestCase{
--				{
--					name: "simple ValidateCreate for DetachVolume",
--					chaos: AWSChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo1",
--						},
--						Spec: AWSChaosSpec{
--							Action: DetachVolume,
--						},
--					},
--					execute: func(chaos *AWSChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "unknow action",
--					chaos: AWSChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo6",
--						},
--					},
--					execute: func(chaos *AWSChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate the DetachVolume without EbsVolume",
--					chaos: AWSChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo7",
--						},
--						Spec: AWSChaosSpec{
--							Action: DetachVolume,
--							AWSSelector: AWSSelector{
--								DeviceName: &testDeviceName,
--							},
--						},
--					},
--					execute: func(chaos *AWSChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate the DetachVolume without DeviceName",
--					chaos: AWSChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo7",
--						},
--						Spec: AWSChaosSpec{
--							Action: DetachVolume,
--							AWSSelector: AWSSelector{
--								EbsVolume: &testEbsVolume,
--							},
--						},
--					},
--					execute: func(chaos *AWSChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--			}
--
--			for _, tc := range tcs {
--				err := tc.execute(&tc.chaos)
--				if tc.expect == "error" {
--					Expect(err).To(HaveOccurred())
--				} else {
--					Expect(err).NotTo(HaveOccurred())
--				}
--			}
--		})
--	})
--})
-+var _ = DescribeTable("AWSChaos rejects invalid specifications",
-+	func(ctx SpecContext, spec AWSChaosSpec, wantErr string) {
-+		chaos := &AWSChaos{Spec: spec}
-+		Expect(chaos.ValidateCreate(ctx, chaos)).Error().To(MatchError(ContainSubstring(wantErr)))
-+	},
-+	Entry("unknown action", AWSChaosSpec{Action: "unknown"}, "unknown action"),
-+	Entry("missing volume", AWSChaosSpec{Action: DetachVolume, DeviceName: new("/dev/sdf")}, "ID of EBS volume is required"),
-+	Entry("missing device", AWSChaosSpec{Action: DetachVolume, EbsVolume: new("vol-1")}, "name of device is required"),
-+)
-```
-
-**File**: `api/v1alpha1/azurechaos_webhook_test.go` (modified, +9/-100)
-```diff
-@@ -16,107 +16,16 @@
- package v1alpha1
- 
- import (
--	"context"
--
- 	. "github.com/onsi/ginkgo/v2"
- 	. "github.com/onsi/gomega"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- )
- 
--var _ = Describe("azurechaos_webhook", func() {
--	Context("webhook.Validator of azurechaos", func() {
--		It("Validate", func() {
--
--			type TestCase struct {
--				name    string
--				chaos   AzureChaos
--				execute func(chaos *AzureChaos) error
--				expect  string
--			}
--			testDiskName := "testDiskName"
--			testLUN := 0
--			tcs := []TestCase{
--				{
--					name: "simple ValidateCreate for disk-detach",
--					chaos: AzureChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo1",
--						},
--						Spec: AzureChaosSpec{
--							Action: AzureDiskDetach,
--						},
--					},
--					execute: func(chaos *AzureChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "unknow action",
--					chaos: AzureChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo6",
--						},
--					},
--					execute: func(chaos *AzureChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate the disk-detach without LUN",
--					chaos: AzureChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo7",
--						},
--						Spec: AzureChaosSpec{
--							Action: AzureDiskDetach,
--							AzureSelector: AzureSelector{
--								DiskName: &testDiskName,
--							},
--						},
--					},
--					execute: func(chaos *AzureChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate the DetachVolume without DiskName",
--					chaos: AzureChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo7",
--						},
--						Spec: AzureChaosSpec{
--							Action: AzureDiskDetach,
--							AzureSelector: AzureSelector{
--								LUN: &testLUN,
--							},
--						},
--					},
--					execute: func(chaos *AzureChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--			}
--
--			for _, tc := range tcs {
--				err := tc.execute(&tc.chaos)
--				if tc.expect == "error" {
--					Expect(err).To(HaveOccurred())
--				} else {
--					Expect(err).NotTo(HaveOccurred())
--				}
--			}
--		})
--	})
--})
-+var _ = DescribeTable("AzureChaos rejects invalid specifications",
-+	func(ctx SpecContext, spec AzureChaosSpec, wantErr string) {
-+		chaos := &AzureChaos{Spec: spec}
-+		Expect(chaos.ValidateCreate(ctx, chaos)).Error().To(MatchError(ContainSubstring(wantErr)))
-+	},
-+	Entry("unknown action", AzureChaosSpec{Action: "unknown"}, "unknown action"),
-+	Entry("missing LUN", AzureChaosSpec{Action: AzureDiskDetach, DiskName: new("disk")}, "LUN of data disk"),
-+	Entry("missing disk name", AzureChaosSpec{Action: AzureDiskDetach, LUN: new(0)}, "name of data disk"),
-+)
-```
-
-**File**: `api/v1alpha1/blockchaos_webhook_test.go` (modified, +8/-249)
-```diff
-@@ -16,256 +16,15 @@
- package v1alpha1
- 
- import (
--	"context"
--
- 	. "github.com/onsi/ginkgo/v2"
- 	. "github.com/onsi/gomega"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- )
- 
--var _ = Describe("blockchaos_webhook", func() {
--	Context("webhook.Validator of blockchaos", func() {
--		It("Validate", func() {
--
--			type TestCase struct {
--				name    string
--				chaos   BlockChaos
--				execute func(chaos *BlockChaos) error
--				expect  string
--			}
--			errorDuration := "400S"
--
--			tcs := []TestCase{
--				{
--					name: "simple ValidateCreate",
--					chaos: BlockChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo1",
--						},
--					},
--					execute: func(chaos *BlockChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "",
--				},
--				{
--					name: "simple ValidateUpdate",
--					chaos: BlockChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo2",
--						},
--					},
--					execute: func(chaos *BlockChaos) error {
--						_, err := chaos.ValidateUpdate(context.Background(), chaos, chaos)
--						return err
--					},
--					expect: "",
--				},
--				{
--					name: "simple ValidateDelete",
--					chaos: BlockChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo3",
--						},
--					},
--					execute: func(chaos *BlockChaos) error {
--						_, err := chaos.ValidateDelete(context.Background(), chaos)
--						return err
--					},
--					expect: "",
--				},
--				{
--					name: "parse the duration error",
--					chaos: BlockChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo6",
--						},
--						Spec: BlockChaosSpec{
--							Duration: &errorDuration,
--						},
--					},
--					execute: func(chaos *BlockChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with FixedPercentMode",
--					chaos: BlockChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo7",
--						},
--						Spec: BlockChaosSpec{
--							ContainerNodeVolumePathSelector: ContainerNodeVolumePathSelector{
--								ContainerSelector: ContainerSelector{
--									PodSelector: PodSelector{
--										Value: "0",
--										Mode:  FixedMode,
--									},
--								},
--								VolumeName: "",
--							},
--						},
--					},
--					execute: func(chaos *BlockChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with FixedPercentMode, parse value error",
--					chaos: BlockChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo8",
--						},
--						Spec: BlockChaosSpec{
--							ContainerNodeVolumePathSelector: ContainerNodeVolumePathSelector{
--								ContainerSelector: ContainerSelector{
--									PodSelector: PodSelector{
--										Value: "num",
--										Mode:  FixedMode,
--									},
--								},
--								VolumeName: "",
--							},
--						},
--					},
--					execute: func(chaos *BlockChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with RandomMaxPercentMode",
--					chaos: BlockChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo9",
--						},
--						Spec: BlockChaosSpec{
--							ContainerNodeVolumePathSelector: ContainerNodeVolumePathSelector{
--								ContainerSelector: ContainerSelector{
--									PodSelector: PodSelector{
--										Value: "0",
--										Mode:  RandomMaxPercentMode,
--									},
--								},
--								VolumeName: "",
--							},
--						},
--					},
--					execute: func(chaos *BlockChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with RandomMaxPercentMode ,parse value error",
--					chaos: BlockChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo10",
--						},
--						Spec: BlockChaosSpec{
--							ContainerNodeVolumePathSelector: ContainerNodeVolumePathSelector{
--								ContainerSelector: ContainerSelector{
--									PodSelector: PodSelector{
--										Value: "num",
--										Mode:  RandomMaxPercentMode,
--									},
--								},
--							},
--						},
--					},
--					execute: func(chaos *BlockChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with FixedPercentMode",
--					chaos: BlockChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Na
-```
-
-**File**: `api/v1alpha1/common_webhook_test.go` (modified, +25/-0)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	. "github.com/onsi/ginkgo/v2"
- 	. "github.com/onsi/gomega"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/util/validation/field"
- )
- 
- var _ = Describe("common_webhook", func() {
-@@ -29,4 +30,28 @@ var _ = Describe("common_webhook", func() {
- 			Expect(selector.Namespaces[0]).To(Equal(metav1.NamespaceDefault))
- 		})
- 	})
-+
-+	It("rejects an invalid duration unit", func() {
-+		duration := Duration("400S")
-+		errs := duration.Validate(nil, field.NewPath("spec", "duration"))
-+		Expect(errs).To(ConsistOf(HaveField("Field", "spec.duration")))
-+	})
-+
-+	DescribeTable("rejects invalid pod selector values",
-+		func(mode SelectorMode, value, detail string) {
-+			selector := PodSelector{Mode: mode, Value: value}
-+			errs := selector.Validate(nil, field.NewPath("spec"))
-+			Expect(errs).To(HaveLen(1))
-+			Expect(errs[0].Field).To(Equal("spec.value"))
-+			Expect(errs[0].Detail).To(ContainSubstring(detail))
-+		},
-+		Entry("zero count", FixedMode, "0", "greater than 0"),
-+		Entry("non-numeric count", FixedMode, "num", "parse value"),
-+		Entry("zero percentage", FixedPercentMode, "0", "(0,100]"),
-+		Entry("non-numeric percentage", FixedPercentMode, "num", "parse value"),
-+		Entry("percentage above 100", FixedPercentMode, "101", "(0,100]"),
-+		Entry("zero maximum", RandomMaxPercentMode, "0", "(0,100]"),
-+		Entry("non-numeric maximum", RandomMaxPercentMode, "num", "parse value"),
-+		Entry("maximum above 100", RandomMaxPercentMode, "101", "(0,100]"),
-+	)
- })
-```
-
-**File**: `api/v1alpha1/gcpchaos_webhook_test.go` (modified, +8/-58)
-```diff
-@@ -16,65 +16,15 @@
- package v1alpha1
- 
- import (
--	"context"
--
- 	. "github.com/onsi/ginkgo/v2"
- 	. "github.com/onsi/gomega"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- )
- 
--var _ = Describe("gcpchaos_webhook", func() {
--	Context("ChaosValidator of gcpchaos", func() {
--		It("Validate", func() {
--
--			type TestCase struct {
--				name    string
--				chaos   GCPChaos
--				execute func(chaos *GCPChaos) error
--				expect  string
--			}
--			tcs := []TestCase{
--				{
--					name: "simple ValidateCreate for DiskLoss",
--					chaos: GCPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo1",
--						},
--						Spec: GCPChaosSpec{
--							Action: DiskLoss,
--						},
--					},
--					execute: func(chaos *GCPChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "unknow action",
--					chaos: GCPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo6",
--						},
--					},
--					execute: func(chaos *GCPChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--			}
--
--			for _, tc := range tcs {
--				err := tc.execute(&tc.chaos)
--				if tc.expect == "error" {
--					Expect(err).To(HaveOccurred())
--				} else {
--					Expect(err).NotTo(HaveOccurred())
--				}
--			}
--		})
--	})
--})
-+var _ = DescribeTable("GCPChaos rejects invalid specifications",
-+	func(ctx SpecContext, spec GCPChaosSpec, wantErr string) {
-+		chaos := &GCPChaos{Spec: spec}
-+		Expect(chaos.ValidateCreate(ctx, chaos)).Error().To(MatchError(ContainSubstring(wantErr)))
-+	},
-+	Entry("missing device names", GCPChaosSpec{Action: DiskLoss}, "at least one device name is required"),
-+	Entry("unknown action", GCPChaosSpec{Action: "unknown"}, "unknown action"),
-+)
-```
-
-**File**: `api/v1alpha1/httpchaos_webhook_test.go` (modified, +18/-375)
-```diff
-@@ -26,383 +26,26 @@ import (
- 
- var _ = Describe("HTTPChaos Webhook", func() {
- 	Context("webhook.Validator of httpchaos", func() {
--		It("Validate", func() {
--			type TestCase struct {
--				name    string
--				chaos   HTTPChaos
--				execute func(chaos *HTTPChaos) error
--				expect  string
--			}
--			errorDuration := "400S"
--			errorMethod := "gET"
--			validMethod := http.MethodGet
--			errorDelay := "1"
--			valideDelay := "1s"
--
--			tcs := []TestCase{
--				{
--					name: "simple ValidateCreate",
--					chaos: HTTPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo1",
--						},
--						Spec: HTTPChaosSpec{
--							Target: PodHttpRequest,
--							Port:   80,
--						},
--					},
--					execute: func(chaos *HTTPChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "",
--				},
--				{
--					name: "simple ValidateUpdate",
--					chaos: HTTPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo2",
--						},
--						Spec: HTTPChaosSpec{
--							Target: PodHttpRequest,
--							Port:   80,
--						},
--					},
--					execute: func(chaos *HTTPChaos) error {
--						_, err := chaos.ValidateUpdate(context.Background(), chaos, chaos)
--						return err
--					},
--					expect: "",
--				},
--				{
--					name: "simple ValidateDelete",
--					chaos: HTTPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo3",
--						},
--						Spec: HTTPChaosSpec{
--							Target: PodHttpRequest,
--							Port:   80,
--						},
--					},
--					execute: func(chaos *HTTPChaos) error {
--						_, err := chaos.ValidateDelete(context.Background(), chaos)
--						return err
--					},
--					expect: "",
--				},
--				{
--					name: "parse the duration error",
--					chaos: HTTPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo6",
--						},
--						Spec: HTTPChaosSpec{
--							Duration: &errorDuration,
--							Target:   PodHttpRequest,
--							Port:     80,
--						},
--					},
--					execute: func(chaos *HTTPChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with FixedPercentMode",
--					chaos: HTTPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo7",
--						},
--						Spec: HTTPChaosSpec{
--							PodSelector: PodSelector{
--								Value: "0",
--								Mode:  FixedMode,
--							},
--							Port:   80,
--							Target: PodHttpRequest,
--						},
--					},
--					execute: func(chaos *HTTPChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with FixedPercentMode, parse value error",
--					chaos: HTTPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo8",
--						},
--						Spec: HTTPChaosSpec{
--							PodSelector: PodSelector{
--								Value: "num",
--								Mode:  FixedMode,
--							},
--							Port:   80,
--							Target: PodHttpRequest,
--						},
--					},
--					execute: func(chaos *HTTPChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with RandomMaxPercentMode",
--					chaos: HTTPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo9",
--						},
--						Spec: HTTPChaosSpec{
--							PodSelector: PodSelector{
--								Value: "0",
--								Mode:  RandomMaxPercentMode,
--							},
--							Port:   80,
--							Target: PodHttpRequest,
--						},
--					},
--					execute: func(chaos *HTTPChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with RandomMaxPercentMode ,parse value error",
--					chaos: HTTPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo10",
--						},
--						Spec: HTTPChaosSpec{
--							PodSelector: PodSelector{
--								Value: "num",
--								Mode:  RandomMaxPercentMode,
--							},
--							Port:   80,
--							Target: PodHttpRequest,
--						},
--					},
--					execute: func(chaos *HTTPChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with FixedPercentMode",
--					chaos: HTTPChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo11",
--						},
--						Spec: HTTPChaosSpec{
--							PodSelector: PodSelector{
--								Value: "101",
--								Mode:  FixedPercentMode,
--							},
--							Port:   8
-```
-
-**File**: `api/v1alpha1/iochaos_webhook_test.go` (modified, +8/-210)
-```diff
-@@ -33,215 +33,13 @@ var _ = Describe("iochaos_webhook", func() {
- 			Expect(iochaos.Spec.Selector.Namespaces[0]).To(Equal(metav1.NamespaceDefault))
- 		})
- 	})
--	Context("webhook.Validator of iochaos", func() {
--		It("Validate", func() {
- 
--			type TestCase struct {
--				name    string
--				chaos   IOChaos
--				execute func(chaos *IOChaos) error
--				expect  string
--			}
--			errorDuration := "400S"
--
--			tcs := []TestCase{
--				{
--					name: "simple ValidateCreate",
--					chaos: IOChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo1",
--						},
--					},
--					execute: func(chaos *IOChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "",
--				},
--				{
--					name: "simple ValidateUpdate",
--					chaos: IOChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo2",
--						},
--					},
--					execute: func(chaos *IOChaos) error {
--						_, err := chaos.ValidateUpdate(context.Background(), chaos, chaos)
--						return err
--					},
--					expect: "",
--				},
--				{
--					name: "simple ValidateDelete",
--					chaos: IOChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo3",
--						},
--					},
--					execute: func(chaos *IOChaos) error {
--						_, err := chaos.ValidateDelete(context.Background(), chaos)
--						return err
--					},
--					expect: "",
--				},
--				{
--					name: "parse the duration error",
--					chaos: IOChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo6",
--						},
--						Spec: IOChaosSpec{
--							Duration: &errorDuration,
--						},
--					},
--					execute: func(chaos *IOChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with FixedPercentMode",
--					chaos: IOChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo7",
--						},
--						Spec: IOChaosSpec{
--							ContainerSelector: ContainerSelector{
--								PodSelector: PodSelector{
--									Value: "0",
--									Mode:  FixedMode,
--								},
--							},
--						},
--					},
--					execute: func(chaos *IOChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with FixedPercentMode, parse value error",
--					chaos: IOChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo8",
--						},
--						Spec: IOChaosSpec{
--							ContainerSelector: ContainerSelector{
--								PodSelector: PodSelector{
--									Value: "num",
--									Mode:  FixedMode,
--								},
--							},
--						},
--					},
--					execute: func(chaos *IOChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with RandomMaxPercentMode",
--					chaos: IOChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo9",
--						},
--						Spec: IOChaosSpec{
--							ContainerSelector: ContainerSelector{
--								PodSelector: PodSelector{
--									Value: "0",
--									Mode:  RandomMaxPercentMode,
--								},
--							},
--						},
--					},
--					execute: func(chaos *IOChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with RandomMaxPercentMode ,parse value error",
--					chaos: IOChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo10",
--						},
--						Spec: IOChaosSpec{
--							ContainerSelector: ContainerSelector{
--								PodSelector: PodSelector{
--									Value: "num",
--									Mode:  RandomMaxPercentMode,
--								},
--							},
--						},
--					},
--					execute: func(chaos *IOChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate value with FixedPercentMode",
--					chaos: IOChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceDefault,
--							Name:      "foo11",
--						},
--						Spec: IOChaosSpec{
--							ContainerSelector: ContainerSelector{
--								PodSelector: PodSelector{
--									Value: "101",
--									Mode:  FixedPercentMode,
--								},
--							},
--						},
--					},
--					execute: func(chaos *IOChaos) error {
--						_, err := chaos.ValidateCreate(context.Background(), chaos)
--						return err
--					},
--					expect: "error",
--				},
--				{
--					name: "validate delay",
--					chaos: IOChaos{
--						ObjectMeta: metav1.ObjectMeta{
--							Namespace: metav1.NamespaceD
-```
-
----
-
-### Incident Patch 3: `44e6afd1` (2026-12-30)
-**Commit Message**: fix(httpchaos): tie the proxy lifecycle to the Pod (#5392)
-
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Co-authored-by: Copilot App <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -85,6 +85,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
- 
+@@ -86,8 +86,8 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  ### Fixed
  
-+- Keep HTTPChaos active across container restarts, and handle deleted or replaced Pods without leaking proxies or getting stuck. [#5392](https://github.com/chaos-mesh/chaos-mesh/pull/5392)
+ - Keep HTTPChaos active across container restarts, and handle deleted or replaced Pods without leaking proxies or getting stuck. [#5404](https://github.com/chaos-mesh/chaos-mesh/pull/5404), [#5392](https://github.com/chaos-mesh/chaos-mesh/pull/5392)
++- Allow HTTPChaos, IOChaos and NetworkChaos experiments to be paused or deleted when injection fails or stalls. [#5403](https://github.com/chaos-mesh/chaos-mesh/pull/5403), [#5396](https://github.com/chaos-mesh/chaos-mesh/pull/5396), [#5394](https://github.com/chaos-mesh/chaos-mesh/pull/5394)
+ - Prevent NetworkChaos partitions from blocking traffic between target Pods and external targets. [#5398](https://github.com/chaos-mesh/chaos-mesh/pull/5398)
+-- Allow IOChaos and HTTPChaos experiments to be paused or deleted when injection fails or stalls. [#5396](https://github.com/chaos-mesh/chaos-mesh/pull/5396), [#5394](https://github.com/chaos-mesh/chaos-mesh/pull/5394)
+ - Prevent stopped or missing containers from blocking chaos experiment recovery. [#5395](https://github.com/chaos-mesh/chaos-mesh/pull/5395)
  - Record the real error instead of a literal string in the finalizer update failure event. [#5390](https://github.com/chaos-mesh/chaos-mesh/pull/5390)
  - Preserve explicit zero and false values in Dashboard experiments, schedules and workflows. [#5387](https://github.com/chaos-mesh/chaos-mesh/pull/5387)
- - Recover HTTPChaos after its TLS Secret is deleted and clear TLS settings left on Pods. [#5386](https://github.com/chaos-mesh/chaos-mesh/pull/5386)
 ```
 
-**File**: `controllers/chaosimpl/httpchaos/impl.go` (modified, +4/-0)
+**File**: `controllers/chaosimpl/httpchaos/impl.go` (modified, +4/-10)
 ```diff
-@@ -67,6 +67,10 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
+@@ -75,19 +75,13 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
  		}
- 		err = impl.Client.Get(ctx, namespacedName, podhttpchaos)
- 		if err != nil {
-+			// The rule is gone with its PodHttpChaos, so there is nothing left to wait for.
-+			if k8sError.IsNotFound(err) {
-+				return v1alpha1.NotInjected, nil
-+			}
- 			return waitForApplySync, err
+ 
+ 		status := podhttpchaos.Status
+-		if status.FailedMessage == "" && status.ObservedGeneration >= httpchaos.Status.Instances[record.Id] {
+-			return v1alpha1.Injected, nil
+-		}
+-
+-		// Records still calls Apply for a pending injection on stop. Withdraw the
+-		// rule and wait for recovery instead of requiring injection to succeed.
+-		if httpchaos.Status.Experiment.DesiredPhase == v1alpha1.StoppedPhase {
+-			return impl.Recover(ctx, index, records, obj)
+-		}
+-
+ 		if status.FailedMessage != "" {
+ 			return waitForApplySync, errors.New(status.FailedMessage)
  		}
++		if status.ObservedGeneration >= httpchaos.Status.Instances[record.Id] {
++			return v1alpha1.Injected, nil
++		}
++
+ 		return waitForApplySync, nil
+ 	}
  
 ```
 
-**File**: `controllers/chaosimpl/httpchaos/impl_test.go` (modified, +38/-0)
+**File**: `controllers/chaosimpl/httpchaos/impl_test.go` (modified, +2/-7)
 ```diff
-@@ -207,6 +207,44 @@ var _ = Describe("HTTP chaos synchronization", func() {
- 		Expect(apierrors.IsNotFound(err)).To(BeTrue())
- 		Expect(phase).To(Equal(v1alpha1.NotInjected))
+@@ -163,8 +163,6 @@ var _ = Describe("HTTP chaos synchronization", func() {
+ 		child.Status = v1alpha1.PodHttpChaosStatus{ObservedGeneration: applied}
+ 		Expect(kube.Status().Update(ctx, child)).To(Succeed())
+ 		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.Injected))
+-		chaos.Status.Experiment.DesiredPhase = v1alpha1.StoppedPhase
+-		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.Injected))
+ 
+ 		record.Phase = v1alpha1.Injected
+ 		updateFailure = errors.New("unable to update")
+@@ -203,14 +201,13 @@ var _ = Describe("HTTP chaos synchronization", func() {
+ 			Expect(kube.Status().Update(ctx, child)).To(Succeed())
+ 		}
+ 
+-		chaos.Status.Experiment.DesiredPhase = v1alpha1.StoppedPhase
+ 		updateFailure = errors.New("cannot withdraw rule")
+-		phase, err := impl.Apply(ctx, 0, records, chaos)
++		phase, err := impl.Recover(ctx, 0, records, chaos)
+ 		Expect(err).To(MatchError(updateFailure))
+ 		Expect(phase).To(Equal(waitForApplySync))
+ 
+ 		updateFailure = nil
+-		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForRecoverSync))
++		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(waitForRecoverSync))
+ 		record.Phase = waitForRecoverSync
+ 		Expect(kube.Get(ctx, key, child)).To(Succeed())
+ 		Expect(child.Spec.Rules).To(Equal([]v1alpha1.PodHttpChaosRule{otherRule}))
+@@ -286,8 +283,6 @@ var _ = Describe("HTTP chaos synchronization", func() {
+ 
+ 		record.Phase = waitForApplySync
+ 		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
+-		chaos.Status.Experiment.DesiredPhase = v1alpha1.StoppedPhase
+-		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
+ 		Expect(apierrors.IsNotFound(kube.Get(ctx, key, child))).To(BeTrue())
  	})
-+
-+	It("waits for the child of a replaced pod to be collected before injecting", func() {
-+		stale := &v1alpha1.PodHttpChaos{ObjectMeta: metav1.ObjectMeta{
-+			Namespace: key.Namespace, Name: key.Name,
-+			OwnerReferences: []metav1.OwnerReference{{APIVersion: "v1", Kind: "Pod", Name: key.Name, UID: "old-uid"}},
-+		}}
-+		Expect(kube.Create(ctx, stale)).To(Succeed())
-+
-+		phase, err := impl.Apply(ctx, 0, records, chaos)
-+		Expect(err).To(MatchError(podhttpchaosmanager.ErrPodReplaced))
-+		Expect(phase).To(Equal(v1alpha1.NotInjected))
-+		Expect(kube.Get(ctx, key, stale)).To(Succeed())
-+		Expect(stale.Spec.Rules).To(BeEmpty())
-+
-+		record.Phase = v1alpha1.Injected
-+		phase, err = impl.Recover(ctx, 0, records, chaos)
-+		Expect(err).To(MatchError(podhttpchaosmanager.ErrPodReplaced))
-+		Expect(phase).To(Equal(v1alpha1.Injected))
-+
-+		Expect(kube.Delete(ctx, stale)).To(Succeed())
-+		record.Phase = v1alpha1.NotInjected
-+		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForApplySync))
-+		child := &v1alpha1.PodHttpChaos{}
-+		Expect(kube.Get(ctx, key, child)).To(Succeed())
-+		Expect(child.OwnerReferences[0].UID).To(BeEquivalentTo("pod-uid"))
-+		Expect(child.Spec.Rules).To(HaveLen(1))
-+	})
-+
-+	It("stops waiting for injection when the child is collected", func() {
-+		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForApplySync))
-+		child := &v1alpha1.PodHttpChaos{}
-+		Expect(kube.Get(ctx, key, child)).To(Succeed())
-+		Expect(kube.Delete(ctx, child)).To(Succeed())
-+
-+		record.Phase = waitForApplySync
-+		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
-+	})
-+
- 	It("finishes recovery when the target has stopped and there is no child configuration", func() {
- 		var pod corev1.Pod
- 		Expect(kube.Get(ctx, key, &pod)).To(Succeed())
+ 
 ```
 
-**File**: `controllers/chaosimpl/httpchaos/podhttpchaosmanager/manager.go` (modified, +30/-0)
+**File**: `controllers/chaosimpl/iochaos/impl.go` (modified, +1/-14)
 ```diff
-@@ -38,6 +38,10 @@ var (
- 	// ErrPodNotRunning means operate pod may be not working
- 	// and it's non-sense to make changes on it.
- 	ErrPodNotRunning = errors.New("pod not running")
-+
-+	// ErrPodReplaced means the podhttpchaos belongs to a deleted pod with the same name.
-+	// It can be retried once the podhttpchaos is garbage collected.
-+	ErrPodReplaced = errors.New("podhttpchaos belongs to a replaced pod")
- )
+@@ -17,7 +17,6 @@ package iochaos
  
- // PodHTTPManager will save all the related podhttpchaos
-@@ -81,6 +85,10 @@ func (m *PodHTTPManager) Commit(ctx context.Context) (int64, error) {
- 			return nil
+ import (
+ 	"context"
+-	"slices"
+ 	"strings"
+ 
+ 	"github.com/go-logr/logr"
+@@ -85,19 +84,7 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
  		}
  
-+		if err := m.checkOwner(ctx, chaos); err != nil {
-+			return err
+ 		target := v1alpha1.PodIOTarget{Container: container, VolumeMountPath: iochaos.Spec.VolumePath}.Canonical()
+-		if iochaos.Status.Experiment.DesiredPhase == v1alpha1.StoppedPhase && podiochaos.Spec.DefaultTarget() != target &&
+-			slices.ContainsFunc(podiochaos.Spec.Actions, func(action v1alpha1.IOChaosAction) bool {
+-				return action.Target == nil && action.Source == iochaos.Namespace+"/"+iochaos.Name
+-			}) {
+-			return prepareLegacyRecovery, nil
+-		}
+-		phase, err := applyStatus(podiochaos, target, iochaos.Namespace+"/"+iochaos.Name, iochaos.Status.Instances[record.Id])
+-		// Records calls Apply on stop while injection is unconfirmed. Withdraw
+-		// the pending rule even if the daemon failed to install it.
+-		if phase == waitForApplySync && iochaos.Status.Experiment.DesiredPhase == v1alpha1.StoppedPhase {
+-			return impl.Recover(ctx, index, records, obj)
+-		}
+-		return phase, err
++		return applyStatus(podiochaos, target, iochaos.Namespace+"/"+iochaos.Name, iochaos.Status.Instances[record.Id])
+ 	}
+ 
+ 	podID, containerName, err := controller.ParseNamespacedNameContainer(records[index].Id)
+```
+
+**File**: `controllers/chaosimpl/iochaos/impl_test.go` (modified, +11/-12)
+```diff
+@@ -133,8 +133,6 @@ var _ = Describe("IO chaos synchronization", func() {
+ 		child.Status.ObservedGeneration = child.Generation
+ 		Expect(kube.Status().Update(ctx, child)).To(Succeed())
+ 		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.Injected))
+-		chaos.Status.Experiment.DesiredPhase = v1alpha1.StoppedPhase
+-		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.Injected))
+ 
+ 		record.Phase = v1alpha1.Injected
+ 		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(waitForRecoverSync))
+@@ -164,14 +162,13 @@ var _ = Describe("IO chaos synchronization", func() {
+ 			Expect(kube.Status().Update(ctx, child)).To(Succeed())
+ 		}
+ 
+-		chaos.Status.Experiment.DesiredPhase = v1alpha1.StoppedPhase
+ 		updateError = errors.New("cannot withdraw rule")
+-		phase, err := impl.Apply(ctx, 0, records, chaos)
++		phase, err := impl.Recover(ctx, 0, records, chaos)
+ 		Expect(err).To(MatchError(updateError))
+ 		Expect(phase).To(Equal(waitForApplySync))
+ 
+ 		updateError = nil
+-		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForRecoverSync))
++		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(waitForRecoverSync))
+ 		record.Phase = waitForRecoverSync
+ 		Expect(kube.Get(ctx, key, child)).To(Succeed())
+ 		Expect(child.Spec.Actions).To(Equal([]v1alpha1.IOChaosAction{otherAction}))
+@@ -220,8 +217,6 @@ var _ = Describe("IO chaos synchronization", func() {
+ 		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
+ 		record.Phase = waitForApplySync
+ 		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
+-		chaos.Status.Experiment.DesiredPhase = v1alpha1.StoppedPhase
+-		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
+ 		Expect(apierrors.IsNotFound(kube.Get(ctx, key, child))).To(BeTrue())
+ 	})
+ 
+@@ -320,24 +315,28 @@ var _ = Describe("IO chaos synchronization", func() {
+ 		Entry("on another container at the same mount path", "sidecar", "/data"),
+ 	)
+ 
+-	DescribeTable("cleans up the old mount before completing a displaced apply", func(phase v1alpha1.Phase, desired v1alpha1.DesiredPhase) {
++	DescribeTable("cleans up the old mount before completing a displaced apply", func(phase v1alpha1.Phase, recoverOnStop bool) {
+ 		container := "sidecar"
+ 		child := &v1alpha1.PodIOChaos{ObjectMeta: metav1.ObjectMeta{Namespace: key.Namespace, Name: key.Name},
+ 			Spec: v1alpha1.PodIOChaosSpec{Container: &container, VolumeMountPath: "/data",
+ 				Actions: []v1alpha1.IOChaosAction{{Source: source}, {Source: "test/other"}}}}
+ 		Expect(kube.Create(ctx, child)).To(Succeed())
+-		record.Phase, chaos.Status.Experiment.DesiredPhase = phase, desired
++		record.Phase = phase
+ 		records := []*v1alpha1.Record{record}
+-		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(prepareLegacyRecovery))
++		if recoverOnStop {
++			Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(prepareLegacyRecovery))
++		} else {
++			Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(prepareLegacyRecovery))
 +		}
-+
- 		err = m.T.Apply(chaos)
- 		if err != nil {
- 			m.Log.Error(err, "error while applying transactions", "transaction", m.T)
-@@ -103,6 +111,28 @@ func (m *PodHTTPManager) Commit(ctx context.Context) (int64, error) {
- 	return chaos.GetGeneration(), nil
+ 		Expect(kube.Get(ctx, key, child)).To(Succeed())
+ 		Expect(child.Spec.Actions).To(HaveLen(2))
+ 		record.Phase = prepareLegacyRecovery
+ 		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(waitForLegacyRecoverSync))
+ 		Expect(kube.Get(ctx, key, child)).To(Succeed())
+ 		Expect(child.Spec.Actions).To(Equal([]v1alpha1.IOChaosAction{{Source: "test/other"}}))
+ 	},
+-		Entry("on stop while waiting for a legacy apply", waitForApplySync, v1alpha1.StoppedPhase),
+-		Entry("on applying the rule to its intended target again", v1alpha1.NotInjected, v1alpha1.RunningPhase),
++		Entry("on stop while waiting for a legacy apply", waitForApplySync, true),
++		Entry("on applying the rule to its intended target again", v1alpha1.NotInjected, false),
+ 	)
+ 
+ 	It("preserves the active default container's legacy rule when recovering another selected container", func() {
+```
+
+**File**: `controllers/chaosimpl/networkchaos/partition/impl.go` (modified, +7/-7)
+```diff
+@@ -247,19 +247,19 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
  }
  
-+// checkOwner rejects a podhttpchaos left by a replaced pod. The podhttpchaos
-+// controller ignores it, so rules written to it would be lost with it.
-+func (m *PodHTTPManager) checkOwner(ctx context.Context, chaos *v1alpha1.PodHttpChaos) error {
-+	for _, owner := range chaos.OwnerReferences {
-+		if owner.Kind != "Pod" {
-+			continue
-+		}
+ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Record, obj v1alpha1.InnerObject) (v1alpha1.Phase, error) {
++	record := records[index]
++	phase := record.Phase
 +
-+		pod := v1.Pod{}
-+		if err := m.Client.Get(ctx, m.Key, &pod); err != nil {
-+			if k8sError.IsNotFound(err) {
-+				return ErrPodNotFound
-+			}
-+			return err
-+		}
-+		if owner.UID != pod.UID {
-+			return ErrPodReplaced
-+		}
-+	}
-+	return nil
-+}
-+
- func (m *PodHTTPManager) CreateNewPodHTTPChaos(ctx context.Context) error {
- 	var err error
- 	chaos := &v1alpha1.PodHttpChaos{}
-```
-
-**File**: `controllers/podhttpchaos/controller.go` (modified, +23/-10)
-```diff
-@@ -78,6 +78,14 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
- 		return ctrl.Result{}, nil
- 	}
- 
-+	// The old PodHttpChaos may still be awaiting garbage collection when
-+	// another Pod takes the same name.
-+	for _, owner := range obj.OwnerReferences {
-+		if owner.Kind == "Pod" && owner.UID != pod.UID {
-+			return ctrl.Result{}, nil
-+		}
-+	}
-+
- 	observedGeneration := obj.ObjectMeta.Generation
- 	pid := obj.Status.Pid
- 	startTime := obj.Status.StartTime
-@@ -89,19 +97,22 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
- 		}
- 
- 		updateError := retry.RetryOnConflict(retry.DefaultBackoff, func() error {
--			obj := &v1alpha1.PodHttpChaos{}
-+			current := &v1alpha1.PodHttpChaos{}
- 
--			if err := r.Client.Get(context.TODO(), req.NamespacedName, obj); err != nil {
-+			if err := r.Client.Get(ctx, req.NamespacedName, current); err != nil {
- 				r.Log.Error(err, "unable to get chaos")
- 				return err
- 			}
- 
--			obj.Status.FailedMessage = failedMessage
--			obj.Status.ObservedGeneration = observedGeneration
--			obj.Status.Pid = pid
--			obj.Status.StartTime = startTime
-+			if current.UID != obj.UID {
-+				return nil
-+			}
-+			current.Status.FailedMessage = failedMessage
-+			current.Status.ObservedGeneration = observedGeneration
-+			current.Status.Pid = pid
-+			current.Status.StartTime = startTime
- 
--			return r.Client.Status().Update(context.TODO(), obj)
-+			return r.Client.Status().Update(ctx, current)
- 		})
- 
- 		if updateError != nil {
-@@ -122,14 +133,16 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
- 	}
- 	defer pbClient.Close()
- 
--	if len(pod.Status.ContainerStatuses) == 0 {
-+	// Recovery can reach an existing proxy by Pod UID between container restarts.
-+	var containerID string
-+	if len(pod.Status.ContainerStatuses) > 0 {
-+		containerID = pod.Status.ContainerStatuses[0].ContainerID
-+	} else if len(obj.Spec.Rules) != 0 || pod.UID == "" {
- 		err = errors.Wrapf(utils.ErrContainerNotFound, "pod %s/%s has empty container status", pod.Namespace, pod.Name)
- 		r.Recorder.Event(obj, "Warning", "Failed", err.Error())
- 		return ctrl.Result{}, nil
- 	}
- 
--	containerID := pod.Status.ContainerStatuses[0].ContainerID
--
- 	rules := make([]v1alpha1.PodHttpChaosBaseRule, 0)
- 	proxyPortsMap := make(map[uint32]bool)
- 
-```
-
-**File**: `controllers/podhttpchaos/controller_test.go` (modified, +33/-1)
-```diff
-@@ -32,6 +32,7 @@ import (
- 	v1 "k8s.io/api/core/v1"
- 	discoveryv1 "k8s.io/api/discovery/v1"
- 	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/apimachinery/pkg/runtime/schema"
- 	"k8s.io/apimachinery/pkg/types"
-@@ -47,6 +48,37 @@ import (
- 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/tproxyconfig"
- )
- 
-+func TestHTTPChaosSkipsReplacedPod(t *testing.T) {
-+	f := newHTTPChaosFixture(t, nil)
-+	ctx := context.Background()
-+	obj := &v1alpha1.PodHttpChaos{}
-+	require.NoError(t, f.client.Get(ctx, f.key, obj))
-+	obj.OwnerReferences = []metav1.OwnerReference{{Kind: "Pod", Name: f.key.Name, UID: "old-uid"}}
-+	require.NoError(t, f.client.Update(ctx, obj))
-+	_, err := f.reconciler.Reconcile(ctx, ctrl.Request{NamespacedName: f.key})
-+	require.NoError(t, err)
-+	require.Empty(t, f.daemon.requests)
-+}
-+
-+func TestHTTPChaosRecoveryBetweenContainerRestarts(t *testing.T) {
-+	f := newHTTPChaosFixture(t, nil)
-+	ctx := context.Background()
-+	pod := &v1.Pod{}
-+	require.NoError(t, f.client.Get(ctx, f.key, pod))
-+	pod.Status.ContainerStatuses = nil
-+	require.NoError(t, f.client.Status().Update(ctx, pod))
-+	obj := &v1alpha1.PodHttpChaos{}
-+	require.NoError(t, f.client.Get(ctx, f.key, obj))
-+	obj.Spec.Rules = nil
-+	require.NoError(t, f.client.Update(ctx, obj))
-+	f.reconcile(t, false)
-+	require.Len(t, f.daemon.requests, 1)
-+	req := <-f.daemon.requests
-+	require.Empty(t, req.ContainerId)
-+	require.Equal(t, string(pod.UID), req.PodUid)
-+	require.Empty(t, req.ProxyPorts)
-+}
-+
- func TestHTTPChaosTLSConfiguration(t *testing.T) {
- 	for _, mode := range []string{"with CA", "without CA", "without TLS"} {
- 		t.Run(mode, func(t *testing.T) {
-@@ -321,7 +353,7 @@ func newHTTPChaosFixture(t *testing.T, tlsConfig *v1alpha1.PodHttpChaosTLS) *htt
- 	key := types.NamespacedName{Namespace: "application", Name: "target-pod"}
- 	nodeName := "test-node"
- 	abort := true
--	pod := &v1.Pod{Name: key.Name, Namespace: key.Namespace, Spec: v1.PodSpec{NodeName: nodeName}, Status: v1.PodStatus{
-+	pod := &v1.Pod{Name: key.Name, Namespace: key.Namespace, UID: "pod-uid", Spec: v1.PodSpec{NodeName: nodeName}, Status: v1.PodStatus{
- 		ContainerStatuses: []v1.ContainerStatus{{Name: "app", ContainerID: "containerd://target"}},
- 	}}
- 	chaos := &v1alpha1.PodHttpChaos{
-```
-
-**File**: `pkg/bpm/bpm.go` (modified, +14/-3)
-```diff
-@@ -107,7 +107,7 @@ type BackgroundProcessManager struct {
- 	// wait group to await all processes exit
- 	wg *sync.WaitGroup
- 
--	// identifiers is a map to prevent duplicated processes
-+	// identifiers maps each identifier to its process UID, or "" during startup.
- 	identifiers *sync.Map
- 
- 	// UID -> Process
-@@ -218,7 +218,7 @@ func (m *BackgroundProcessManager) recycle(uid string) {
- func (m *BackgroundProcessManager) StartProcess(ctx context.Context, cmd *ManagedCommand) (*Process, error) {
- 	log := m.getLoggerFromContext(ctx)
- 	if cmd.Identifier != nil {
--		_, loaded := m.identifiers.LoadOrStore(*cmd.Identifier, true)
-+		_, loaded := m.identifiers.LoadOrStore(*cmd.Identifier, "")
- 		if loaded {
- 			return nil, errors.Errorf("process with identifier %s is running", *cmd.Identifier)
- 		}
-@@ -234,7 +234,9 @@ func (m *BackgroundProcessManager) StartProcess(ctx context.Context, cmd *Manage
- 
- 	m.processes.Store(process.UID, process)
- 	m.pidPairToUID.Store(process.Pair, process.UID)
--	// end
-+	if cmd.Identifier != nil {
-+		m.identifiers.Store(*cmd.Identifier, process.UID)
-+	}
- 
- 	if m.metricsCollector != nil {
- 		m.metricsCollector.bpmControlledProcessTotal.Inc()
-@@ -292,6 +294,15 @@ func (m *BackgroundProcessManager) getProc(uid string) (*Process, bool) {
- 	return nil, false
- }
- 
-+// GetProcessByIdentifier returns the running process, excluding pending starts.
-+func (m *BackgroundProcessManager) GetProcessByIdentifier(identifier string) (*Process, bool) {
-+	uid, ok := m.identifiers.Load(identifier)
-+	if !ok {
-+		return nil, false
-+	}
-+	return m.getProc(uid.(string))
-+}
-+
- func (m *BackgroundProcessManager) GetPipes(uid string) (Pipes, bool) {
- 	proc, ok := m.getProc(uid)
+ 	networkchaos, ok := obj.(*v1alpha1.NetworkChaos)
  	if !ok {
+ 		err := errors.New("chaos is not NetworkChaos")
+ 		impl.Log.Error(err, "chaos is not NetworkChaos", "chaos", obj)
+-		return v1alpha1.Injected, err
++		return phase, err
+ 	}
+ 	if networkchaos.Status.Instances == nil {
+ 		networkchaos.Status.Instances = make(map[string]int64)
+ 	}
+ 
+-	record := records[index]
+-	phase := record.Phase
+-
+ 	if phase == waitForRecoverSync {
+ 		podnetworkchaos := &v1alpha1.PodNetworkChaos{}
+ 		namespacedName, err := controller.ParseNamespacedName(record.Id)
+@@ -299,15 +299,15 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
+ 	var pod v1.Pod
+ 	namespacedName, err := controller.ParseNamespacedName(record.Id)
+ 	if err != nil {
+-		return v1alpha1.Injected, err
++		return phase, err
+ 	}
+ 	err = impl.Client.Get(ctx, namespacedName, &pod)
+ 	if err != nil {
+ 		// TODO: handle this error
+ 		if k8sError.IsNotFound(err) {
+ 			return v1alpha1.NotInjected, nil
+ 		}
+-		return v1alpha1.Injected, err
++		return phase, err
+ 	}
+ 
+ 	source := networkchaos.Namespace + "/" + networkchaos.Name
+@@ -326,7 +326,7 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
+ 				return v1alpha1.NotInjected, nil
+ 			}
+ 		}
+-		return v1alpha1.Injected, err
++		return phase, err
+ 	}
+ 
+ 	// Other experiments may still have rules, but the Pod's network namespace is gone.
 ```
 
-**File**: `pkg/chaosdaemon/crclients/containerd/client.go` (modified, +15/-10)
+**File**: `controllers/chaosimpl/networkchaos/partition/impl_test.go` (modified, +48/-6)
 ```diff
-@@ -23,6 +23,7 @@ import (
- 	"time"
+@@ -16,6 +16,7 @@ package partition
  
- 	containerd "github.com/containerd/containerd/v2/client"
-+	"github.com/containerd/errdefs"
- 	"github.com/pkg/errors"
- 	"google.golang.org/grpc"
- 	"google.golang.org/protobuf/types/known/emptypb"
-@@ -146,29 +147,33 @@ func (c Client) GetLabelsFromContainerID(ctx context.Context, containerID string
- // GetSandboxPidFromPodUID returns the PID of the sandbox (pause) container for the given pod.
- // This container is always running, making it reliable for network operations
- func (c Client) GetSandboxPidFromPodUID(ctx context.Context, podUID string) (uint32, error) {
--	sandboxFilter := fmt.Sprintf("labels.%q==%q", containerKindLabel, containerKindSandbox)
-+	sandboxFilter := fmt.Sprintf("labels.%q==%q,labels.%q==%q", containerKindLabel, containerKindSandbox, podUIDLabel, podUID)
+ import (
+ 	"context"
++	"errors"
+ 	"testing"
  
- 	containers, err := c.client.Containers(ctx, sandboxFilter)
- 	if err != nil {
- 		return 0, err
+ 	"github.com/go-logr/logr"
+@@ -27,6 +28,7 @@ import (
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
++	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
+ 
+ 	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
+ 	"github.com/chaos-mesh/chaos-mesh/controllers/chaosimpl/networkchaos/podnetworkchaosmanager"
+@@ -43,10 +45,11 @@ var _ = Describe("Partition rules", func() {
+ 	sourceKey := client.ObjectKey{Namespace: namespace, Name: "source"}
+ 	targetKey := client.ObjectKey{Namespace: namespace, Name: "target"}
+ 	var (
+-		kube    client.Client
+-		impl    *Impl
+-		chaos   *v1alpha1.NetworkChaos
+-		records []*v1alpha1.Record
++		kube          client.Client
++		impl          *Impl
++		chaos         *v1alpha1.NetworkChaos
++		records       []*v1alpha1.Record
++		updateFailure error
+ 	)
+ 
+ 	workingPod := func(key client.ObjectKey, ip string) *corev1.Pod {
+@@ -57,12 +60,21 @@ var _ = Describe("Partition rules", func() {
  	}
  
-+	lookupErr := crerrors.ErrSandboxNotFound
- 	for _, container := range containers {
- 		labels, err := container.Labels(ctx)
--		if err != nil {
-+		if err != nil || labels[podUIDLabel] != podUID {
- 			continue
+ 	BeforeEach(func() {
++		updateFailure = nil
+ 		scheme := runtime.NewScheme()
+ 		Expect(corev1.AddToScheme(scheme)).To(Succeed())
+ 		Expect(v1alpha1.AddToScheme(scheme)).To(Succeed())
+ 		kube = fake.NewClientBuilder().WithScheme(scheme).
+ 			WithObjects(workingPod(sourceKey, "192.0.2.10"), workingPod(targetKey, "192.0.2.11")).
+-			WithStatusSubresource(&v1alpha1.PodNetworkChaos{}).Build()
++			WithStatusSubresource(&v1alpha1.PodNetworkChaos{}).
++			WithInterceptorFuncs(interceptor.Funcs{
++				Update: func(ctx context.Context, c client.WithWatch, obj client.Object, opts ...client.UpdateOption) error {
++					if updateFailure != nil {
++						return updateFailure
++					}
++					return c.Update(ctx, obj, opts...)
++				},
++			}).Build()
+ 		log := logr.Discard()
+ 		builder := podnetworkchaosmanager.NewBuilder(podnetworkchaosmanager.Params{
+ 			Logger: log, Client: kube, Reader: kube, Scheme: scheme,
+@@ -211,14 +223,44 @@ var _ = Describe("Partition rules", func() {
+ 
+ 	It("keeps an invalid target ID in its recovery phase", func() {
+ 		records[0].Id = "invalid"
+-		for _, expected := range []v1alpha1.Phase{v1alpha1.Injected, waitForRecoverSync} {
++		for _, expected := range []v1alpha1.Phase{waitForApplySync, v1alpha1.Injected, waitForRecoverSync} {
+ 			records[0].Phase = expected
+ 			phase, err := impl.Recover(ctx, 0, records, chaos)
+ 			Expect(err).To(HaveOccurred())
+ 			Expect(phase).To(Equal(expected))
  		}
--
--		if labels[podUIDLabel] == podUID {
--			task, err := container.Task(ctx, nil)
--			if err != nil {
--				return 0, err
--			}
-+		task, err := container.Task(ctx, nil)
-+		if errdefs.IsNotFound(err) {
-+			// A previous sandbox for this UID may still be awaiting GC.
-+			lookupErr = err
-+			continue
+ 	})
+ 
++	It("withdraws an unconfirmed partition rule directly via Recover", func() {
++		other := v1alpha1.RawIptables{RawRuleSource: v1alpha1.RawRuleSource{Source: "test/other"}, Device: "eth0"}
++		child := &v1alpha1.PodNetworkChaos{
++			ObjectMeta: metav1.ObjectMeta{Namespace: sourceKey.Namespace, Name: sourceKey.Name, Generation: 1},
++			Spec:       v1alpha1.PodNetworkChaosSpec{Iptables: []v1alpha1.RawIptables{other}},
 +		}
-+		if err != nil {
-+			return 0, err
-+		}
-+		if task.Pid() != 0 {
- 			return task.Pid(), nil
- 		}
- 	}
--
--	return 0, crerrors.ErrSandboxNotFound
-+	return 0, lookupErr
++		Expect(kube.Create(ctx, child)).To(Succeed())
++		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForApplySync))
++		records[0].Phase = waitForApplySync
++		Expect(kube.Get(ctx, sourceKey, child)).To(Succeed())
++		child.Status = v1alpha1.PodNetworkChaosStatus{ObservedGeneration: child.Generation, FailedMessage: "injection failed"}
++		Expect(kube.Status().Update(ctx, child)).To(Succeed())
++
++		updateFailure = errors.New("cannot withdraw rule")
++		phase, err := impl.Recover(ctx, 0, records, chaos)
++		Expect(err).To(MatchError(updateFailure))
++		Expect(phase).To(Equal(waitForApplySync))
++
++		updateFailure = nil
++		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(waitForRecoverSync))
++		records[0].Phase = waitForRecoverSync
++		Expect(kube.Get(ctx, sourceKey, child)).To(Succeed())
++		Expect(child.Spec.Iptables).To(Equal([]v1alpha1.RawIptables{other}))
++		Expect(child.Spec.IPSets).To(BeEmpty())
++
++		child.Status = v1alpha1.PodNetworkChaosStatus{ObservedGeneration: child.Generation}
++		Expect(kube.Status().Update(ctx, child)).To(Succeed())
++		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(v1alpha1.NotInjected))
++	})
++
+ 	DescribeTable("clears only this experiment without waiting for a terminal Pod", func(phase corev1.PodPhase, shared bool) {
+ 		child := &v1alpha1.PodNetworkChaos{ObjectMeta: metav1.ObjectMeta{Namespace: namespace, Name: sourceKey.Name}}
+ 		if shared {
+```
+
+**File**: `controllers/chaosimpl/networkchaos/trafficcontrol/impl.go` (modified, +3/-5)
+```diff
+@@ -172,8 +172,6 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
  }
  
- func New(address string, opts ...containerd.Opt) (*Client, error) {
+ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Record, obj v1alpha1.InnerObject) (v1alpha1.Phase, error) {
+-	// The only possible phase to get in here is "Injected" or "Injected/Wait"
+-
+ 	networkchaos := obj.(*v1alpha1.NetworkChaos)
+ 	if networkchaos.Status.Instances == nil {
+ 		networkchaos.Status.Instances = make(map[string]int64)
+@@ -223,7 +221,7 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
+ 	namespacedName, err := controller.ParseNamespacedName(record.Id)
+ 	if err != nil {
+ 		// This error is not expected to exist
+-		return v1alpha1.Injected, err
++		return phase, err
+ 	}
+ 	err = impl.Client.Get(ctx, namespacedName, &pod)
+ 	if err != nil {
+@@ -237,7 +235,7 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
+ 				return v1alpha1.NotInjected, nil
+ 			}
+ 		}
+-		return v1alpha1.Injected, err
++		return phase, err
+ 	}
+ 
+ 	source := networkchaos.Namespace + "/" + networkchaos.Name
+@@ -254,7 +252,7 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
+ 		if k8sError.IsForbidden(err) && strings.Contains(err.Error(), "because it is being terminated") {
+ 			return v1alpha1.NotInjected, nil
+ 		}
+-		return v1alpha1.Injected, err
++		return phase, err
+ 	}
+ 
+ 	// Other experiments may still have rules, but the Pod's network namespace is gone.
+```
+
+---
+
+### Incident Patch 3: `738374da` (2027-01-01)
+**Commit Message**: refactor(api,ui): drive PhysicalMachineChaos trimming via struct tags (#5407)
+
+Signed-off-by: GitHub <[REDACTED_EMAIL]>
+Co-authored-by: g1eny0ung <[REDACTED_EMAIL]>
+Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
+
+**File**: `api/v1alpha1/jvmchaos_types.go` (modified, +4/-4)
+```diff
+@@ -137,13 +137,13 @@ type JVMClassMethodSpec struct {
+ 	// +kubebuilder:validation:Optional
+ 	// +ui:form:when=action=='latency'||action=='return'||action=='exception'||action=='jvm-latency'||action=='jvm-return'||action=='jvm-exception'
+ 	// +ui:form:required
+-	Class string `json:"class,omitempty"`
++	Class string `json:"class,omitempty" trim:"true"`
+ 
+ 	// Target method. Required for exception, latency and return.
+ 	// +kubebuilder:validation:Optional
+ 	// +ui:form:when=action=='latency'||action=='return'||action=='exception'||action=='jvm-latency'||action=='jvm-return'||action=='jvm-exception'
+ 	// +ui:form:required
+-	Method string `json:"method,omitempty"`
++	Method string `json:"method,omitempty" trim:"true"`
+ }
+ 
+ // JVMStressCfgSpec configures CPU or memory stress in the JVM.
+@@ -171,7 +171,7 @@ type JVMMySQLSpec struct {
+ 	// +ui:form:when=action=='mysql'||action=='jvm-mysql'
+ 	// +ui:form:required
+ 	// +ui:form:enum=5;8
+-	MySQLConnectorVersion string `json:"mysqlConnectorVersion,omitempty"`
++	MySQLConnectorVersion string `json:"mysqlConnectorVersion,omitempty" trim:"true"`
+ 
+ 	// the match database
+ 	// default value is "", means match all database
+@@ -187,7 +187,7 @@ type JVMMySQLSpec struct {
+ 	// default value is "", means match all SQL type.
+ 	// The value can be 'select', 'insert', 'update', 'delete', 'replace'.
+ 	// +ui:form:when=action=='mysql'||action=='jvm-mysql'
+-	SQLType string `json:"sqlType,omitempty"`
++	SQLType string `json:"sqlType,omitempty" trim:"true"`
+ }
+ 
+ // JVMChaosStatus defines the observed state of JVMChaos
+```
+
+**File**: `api/v1alpha1/physical_machine_chaos_types.go` (modified, +59/-59)
+```diff
+@@ -111,7 +111,7 @@ type PhysicalMachineChaosSpec struct {
+ 
+ 	// Optional experiment duration. If set, use a positive duration such as 30s.
+ 	// +optional
+-	Duration *string `json:"duration,omitempty"`
++	Duration *string `json:"duration,omitempty" trim:"true"`
+ 
+ 	// RemoteCluster represents the remote cluster where the chaos will be deployed
+ 	// +optional
+@@ -140,7 +140,7 @@ type PhysicalMachineSelector struct {
+ 	// DEPRECATED: Use Selector instead.
+ 	// Only one of Address and Selector could be specified.
+ 	// +optional
+-	Address []string `json:"address,omitempty"`
++	Address []string `json:"address,omitempty" trim:"true"`
+ 
+ 	// Selector is used to select physical machines that are used to inject chaos action.
+ 	// +optional
+@@ -156,7 +156,7 @@ type PhysicalMachineSelector struct {
+ 	// If `FixedPercentMode`, provide a number from 0-100 to specify the percent of physical machines the server can do chaos action.
+ 	// IF `RandomMaxPercentMode`,  provide a number from 0-100 to specify the max percent of pods to do chaos action
+ 	// +optional
+-	Value string `json:"value,omitempty"`
++	Value string `json:"value,omitempty" trim:"true"`
+ }
+ 
+ // PhysicalMachineSelectorSpec defines some selectors to select objects.
+@@ -186,7 +186,7 @@ type ExpInfo struct {
+ 	// Experiment UUID. Omit in Workflow and Schedule templates.
+ 	// +optional
+ 	// +kubebuilder:validation:MinLength=1
+-	UID *string `json:"uid,omitempty" swaggerignore:"true"`
++	UID *string `json:"uid,omitempty" swaggerignore:"true" trim:"true"`
+ 
+ 	// the subAction, generate automatically
+ 	// +optional
+@@ -381,21 +381,21 @@ type StressCPUSpec struct {
+ type StressMemorySpec struct {
+ 	// Total memory across all workers. Use a fixed size such as 100MiB. Bare numbers are bytes.
+ 	// +ui:form:required
+-	Size string `json:"size,omitempty"`
++	Size string `json:"size,omitempty" trim:"true"`
+ 	// Number of workers sharing the total allocation. Defaults to 1.
+ 	// +kubebuilder:validation:Minimum=1
+ 	Workers *int `json:"workers,omitempty"`
+ 	// Time to reach the target allocation, such as 5s. Defaults to 0s (allocate immediately).
+ 	// +kubebuilder:validation:MinLength=1
+-	Time *string `json:"time,omitempty"`
++	Time *string `json:"time,omitempty" trim:"true"`
+ 	// Deprecated: rejected at admission. Use size, workers and time instead.
+ 	Options []string `json:"options,omitempty" swaggerignore:"true"`
+ }
+ 
+ type DiskFileSpec struct {
+ 	// Amount of data to read, write, or allocate, for example 1MiB or 512kB. Bare integers are MiB.
+ 	// +ui:form:required
+-	Size string `json:"size,omitempty"`
++	Size string `json:"size,omitempty" trim:"true"`
+ 	// By default, disk-read-payload reads from the root filesystem device.
+ 	// The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
+ 	// +kubebuilder:validation:MinLength=1
+@@ -424,22 +424,22 @@ type DiskFillSpec struct {
+ type NetworkCommonSpec struct {
+ 	// correlation is percentage (10 is 10%)
+ 	// +kubebuilder:validation:MinLength=1
+-	Correlation *string `json:"correlation,omitempty"`
++	Correlation *string `json:"correlation,omitempty" trim:"true"`
+ 	// the network interface to impact
+ 	// +ui:form:required
+-	Device string `json:"device,omitempty"`
++	Device string `json:"device,omitempty" trim:"true"`
+ 	// Source ports, e.g. 80,8001:8010. Requires TCP or UDP.
+-	SourcePort string `json:"source-port,omitempty"`
++	SourcePort string `json:"source-port,omitempty" trim:"true"`
+ 	// Destination ports, e.g. 80,8001:8010. Requires TCP or UDP.
+-	EgressPort string `json:"egress-port,omitempty"`
++	EgressPort string `json:"egress-port,omitempty" trim:"true"`
+ 	// only impact egress traffic to these IP addresses
+-	IPAddress string `json:"ip-address,omitempty"`
++	IPAddress string `json:"ip-address,omitempty" trim:"true"`
+ 	// only impact traffic using this IP protocol, supported: tcp, udp, icmp, all
+ 	// +ui:form:enum=tcp;udp;icmp;all
+ 	// +ui:form:default=all
+-	IPProtocol string `json:"ip-protocol,omitempty"`
++	IPProtocol string `json:"ip-protocol,omitempty" trim:"true"`
+ 	// only impact traffic to these hostnames
+-	Hostname string `json:"hostname,omitempty"`
++	Hostname string `json:"hostname,omitempty" trim:"true"`
+ }
+ 
+ type NetworkCorruptSpec struct {
+@@ -448,7 +448,7 @@ type NetworkCorruptSpec struct {
+ 	// percentage of packets to corrupt (10 is 10%)
+ 	// +ui:form:required
+ 	// +ui:form:default=1
+-	Percent string `json:"percent,omitempty"`
++	Percent string `json:"percent,omitempty" trim:"true"`
+ }
+ 
+ type NetworkDuplicateSpec struct {
+@@ -457,7 +457,7 @@ type NetworkDuplicateSpec struct {
+ 	// percentage of packets to duplicate (10 is 10%)
+ 	// +ui:form:required
+ 	// +ui:form:default=1
+-	Percent string `json:"percent,omitempty"`
++	Percent string `json:"percent,omitempty" trim:"true"`
+ }
+ 
+ type NetworkLossSpec struct {
+@@ -466,59 +466,59 @@ type NetworkLossSpec struct {
+ 	// percentage of packets to loss (10 is 10%)
+ 	// +ui:form:required
+ 	// +ui:form:default=1
+-	Percent string `json
+```
+
+**File**: `api/v1alpha1/physical_machine_chaos_webhook.go` (modified, +59/-103)
+```diff
+@@ -53,114 +53,70 @@ func (in *PhysicalMachineChaosSpec) Default(root any, _ *reflect.StructField) {
+ }
+ 
+ func (in *PhysicalMachineChaosSpec) trim() {
+-	trim := func(fields ...*string) {
+-		for _, field := range fields {
+-			if field != nil {
+-				*field = strings.TrimSpace(*field)
+-			}
+-		}
+-	}
+-	trim(in.Duration, in.UID, &in.Value)
+-	for i := range in.Address {
+-		trim(&in.Address[i])
++	trimFields(reflect.ValueOf(in).Elem())
++	if action := in.selectedAction(); action.IsValid() {
++		trimFields(action)
+ 	}
++}
+ 
+-	trimNetwork := func(n *NetworkCommonSpec) {
+-		trim(n.Correlation, &n.Device, &n.SourcePort, &n.EgressPort, &n.IPAddress, &n.IPProtocol, &n.Hostname)
++func (in *PhysicalMachineChaosSpec) selectedAction() reflect.Value {
++	if in.Action == "" {
++		return reflect.Value{}
+ 	}
+-	trimRedis := func(r *RedisCommonSpec) {
+-		if !strings.HasPrefix(r.Addr, "/") {
+-			trim(&r.Addr)
++	info := reflect.ValueOf(&in.ExpInfo).Elem()
++	infoType := info.Type()
++	for i := range info.NumField() {
++		name, _, _ := strings.Cut(infoType.Field(i).Tag.Get("json"), ",")
++		if name != string(in.Action) {
++			continue
++		}
++		field := info.Field(i)
++		if field.Kind() == reflect.Pointer && !field.IsNil() && field.Elem().Kind() == reflect.Struct {
++			return field.Elem()
+ 		}
++		break
+ 	}
+-	switch {
+-	case in.Action == PMStressMemAction && in.StressMemory != nil:
+-		s := in.StressMemory
+-		trim(&s.Size, s.Time)
+-	case in.Action == PMDiskWritePayloadAction && in.DiskWritePayload != nil:
+-		trim(&in.DiskWritePayload.Size)
+-	case in.Action == PMDiskReadPayloadAction && in.DiskReadPayload != nil:
+-		trim(&in.DiskReadPayload.Size)
+-	case in.Action == PMDiskFillAction && in.DiskFill != nil:
+-		trim(&in.DiskFill.Size)
+-	case in.Action == PMNetworkCorruptAction && in.NetworkCorrupt != nil:
+-		trimNetwork(&in.NetworkCorrupt.NetworkCommonSpec)
+-		trim(&in.NetworkCorrupt.Percent)
+-	case in.Action == PMNetworkDuplicateAction && in.NetworkDuplicate != nil:
+-		trimNetwork(&in.NetworkDuplicate.NetworkCommonSpec)
+-		trim(&in.NetworkDuplicate.Percent)
+-	case in.Action == PMNetworkLossAction && in.NetworkLoss != nil:
+-		trimNetwork(&in.NetworkLoss.NetworkCommonSpec)
+-		trim(&in.NetworkLoss.Percent)
+-	case in.Action == PMNetworkDelayAction && in.NetworkDelay != nil:
+-		s := in.NetworkDelay
+-		trimNetwork(&s.NetworkCommonSpec)
+-		trim(&s.Latency, s.Jitter, &s.AcceptTCPFlags)
+-	case in.Action == PMNetworkPartitionAction && in.NetworkPartition != nil:
+-		s := in.NetworkPartition
+-		trim(&s.Device, &s.Hostname, &s.IPAddress, &s.Direction, &s.IPProtocol, &s.AcceptTCPFlags)
+-	case in.Action == PMNetworkBandwidthAction && in.NetworkBandwidth != nil:
+-		s := in.NetworkBandwidth
+-		trim(&s.Device, &s.IPAddress, &s.Hostname, &s.Rate)
+-	case in.Action == PMNetworkDNSAction && in.NetworkDNS != nil:
+-		s := in.NetworkDNS
+-		trim(&s.DNSServer, &s.DNSIp, &s.DNSDomainName)
+-	case in.Action == PMNetworkFloodAction && in.NetworkFlood != nil:
+-		s := in.NetworkFlood
+-		trim(&s.IPAddress, &s.Port, &s.Rate, &s.Duration)
+-	case in.Action == PMNetworkDownAction && in.NetworkDown != nil:
+-		s := in.NetworkDown
+-		trim(&s.Device, &s.Duration)
+-	case in.Action == PMJVMExceptionAction && in.JVMException != nil:
+-		s := in.JVMException
+-		trim(&s.Class, &s.Method)
+-	case in.Action == PMJVMLatencyAction && in.JVMLatency != nil:
+-		s := in.JVMLatency
+-		trim(&s.Class, &s.Method)
+-	case in.Action == PMJVMReturnAction && in.JVMReturn != nil:
+-		s := in.JVMReturn
+-		trim(&s.Class, &s.Method)
+-	case in.Action == PMJVMStressAction && in.JVMStress != nil:
+-		trim(&in.JVMStress.MemoryType)
+-	case in.Action == PMJVMMySQLAction && in.JVMMySQL != nil:
+-		s := in.JVMMySQL
+-		trim(&s.MySQLConnectorVersion, &s.SQLType)
+-	case in.Action == PMClockAction && in.Clock != nil:
+-		s := in.Clock
+-		trim(&s.TimeOffset, s.ClockIdsSlice)
+-	case in.Action == PMRedisExpirationAction && in.RedisExpiration != nil:
+-		s := in.RedisExpiration
+-		trimRedis(&s.RedisCommonSpec)
+-		trim(&s.Expiration, &s.Option)
+-	case in.Action == PMRedisCacheLimitAction && in.RedisCacheLimit != nil:
+-		s := in.RedisCacheLimit
+-		trimRedis(&s.RedisCommonSpec)
+-		trim(s.Size, s.Percent)
+-	case in.Action == PMRedisPenetrationAction && in.RedisPenetration != nil:
+-		trimRedis(&in.RedisPenetration.RedisCommonSpec)
+-	case in.Action == PMRedisSentinelStopAction && in.RedisSentinelStop != nil:
+-		trimRedis(&in.RedisSentinelStop.RedisCommonSpec)
+-	case in.Action == PMRedisSentinelRestartAction && in.RedisSentinelRestart != nil:
+-		trimRedis(&in.RedisSentinelRestart.RedisCommonSpec)
+-	case in.Action == PMKafkaFillAction && in.KafkaFill != nil:
+-		s := in.KafkaFill
+-		trim(&s.Host, &s.Topic, &s.AuthMechanism)
+-	case in.Action == PMKafkaFloodAction && in.KafkaFlood != nil:
+-		s := in.KafkaFlood
+-		trim(&s.Host, &s.Topic, &s.AuthMechanism)
+-	case in.Action == PMKafkaIOAction && in.KafkaIO != nil:
+-		s := in.KafkaIO
+-		trim(&s.Host, &s.Topic, &s.AuthMechanism)
+-	case in.Action == PMHTTPAbortAction && in.HTTPAbort != nil:
+-		s := in.HTTP
+```
+
+**File**: `api/v1alpha1/physical_machine_chaos_webhook_test.go` (modified, +127/-53)
+```diff
+@@ -128,8 +128,6 @@ var _ = Describe("PhysicalMachineChaos action admission", func() {
+ 			ExpInfo{DiskReadPayload: &DiskPayloadSpec{PayloadProcessNum: 1, Size: "100MB"}}, ""),
+ 		Entry("DiskFill size is required", PMDiskFillAction,
+ 			ExpInfo{DiskFill: &DiskFillSpec{Size: ""}}, "size is required"),
+-		Entry("DiskFill unknown unit", PMDiskFillAction,
+-			ExpInfo{DiskFill: &DiskFillSpec{Size: "100HB"}}, "unknown unit"),
+ 		Entry("DiskFill valid parameters", PMDiskFillAction,
+ 			ExpInfo{DiskFill: &DiskFillSpec{Size: "100MB"}}, ""),
+ 		Entry("NetworkCorrupt correlation -1 is invalid", PMNetworkCorruptAction,
+@@ -140,18 +138,12 @@ var _ = Describe("PhysicalMachineChaos action admission", func() {
+ 			ExpInfo{NetworkCorrupt: &NetworkCorruptSpec{Correlation: new("100"), Device: "eth0", IPAddress: "123.123.123.123", Percent: "0"}}, "percent is invalid"),
+ 		Entry("NetworkCorrupt valid parameters", PMNetworkCorruptAction,
+ 			ExpInfo{NetworkCorrupt: &NetworkCorruptSpec{Correlation: new("100"), Device: "eth0", IPAddress: "123.123.123.123", Percent: "10"}}, ""),
+-		Entry("NetworkDuplicate percent is invalid", PMNetworkDuplicateAction,
+-			ExpInfo{NetworkDuplicate: &NetworkDuplicateSpec{Correlation: new("100"), Device: "eth0", IPAddress: "123.123.123.123", Percent: "0"}}, "percent is invalid"),
+ 		Entry("NetworkDuplicate valid parameters", PMNetworkDuplicateAction,
+ 			ExpInfo{NetworkDuplicate: &NetworkDuplicateSpec{Correlation: new("100"), Device: "eth0", IPAddress: "123.123.123.123", Percent: "10"}}, ""),
+-		Entry("NetworkLoss percent is invalid", PMNetworkLossAction,
+-			ExpInfo{NetworkLoss: &NetworkLossSpec{Correlation: new("100"), Device: "eth0", IPAddress: "123.123.123.123", Percent: "0"}}, "percent is invalid"),
+ 		Entry("NetworkLoss valid parameters", PMNetworkLossAction,
+ 			ExpInfo{NetworkLoss: &NetworkLossSpec{Correlation: new("100"), Device: "eth0", IPAddress: "123.123.123.123", Percent: "10"}}, ""),
+ 		Entry("NetworkDelay latency must be a non-negative duration", PMNetworkDelayAction,
+ 			ExpInfo{NetworkDelay: &NetworkDelaySpec{Correlation: new("100"), Device: "eth0", Hostname: "chaos-mesh.org"}}, "latency must be a non-negative duration"),
+-		Entry("NetworkDelay valid parameters", PMNetworkDelayAction,
+-			ExpInfo{NetworkDelay: &NetworkDelaySpec{Correlation: new("100"), Device: "eth0", Hostname: "chaos-mesh.org", Latency: "10ms"}}, ""),
+ 		Entry("NetworkPartition device is required", PMNetworkPartitionAction,
+ 			ExpInfo{NetworkPartition: &NetworkPartitionSpec{Device: ""}}, "device is required"),
+ 		Entry("partition requires a target after trimming", PMNetworkPartitionAction,
+@@ -161,7 +153,7 @@ var _ = Describe("PhysicalMachineChaos action admission", func() {
+ 		Entry("NetworkPartition protocol should be 'tcp' when set accept-tcp-flags", PMNetworkPartitionAction,
+ 			ExpInfo{NetworkPartition: &NetworkPartitionSpec{Device: "eth0", Hostname: "chaos-mesh.org", Direction: "to", AcceptTCPFlags: "SYN,ACK SYN,ACK", IPProtocol: "udp"}}, "protocol should be 'tcp' when set accept-tcp-flags"),
+ 		Entry("NetworkPartition valid parameters", PMNetworkPartitionAction,
+-			ExpInfo{NetworkPartition: &NetworkPartitionSpec{Device: " eth0 ", Hostname: " db,cache ", Direction: " to ", AcceptTCPFlags: " SYN,ACK SYN,ACK ", IPProtocol: " tcp "}}, ""),
++			ExpInfo{NetworkPartition: &NetworkPartitionSpec{Device: " eth0 ", Hostname: " db,cache ", Direction: " both ", AcceptTCPFlags: " SYN,ACK SYN,ACK ", IPProtocol: " tcp "}}, ""),
+ 		Entry("NetworkDNS missing IP", PMNetworkDNSAction,
+ 			ExpInfo{NetworkDNS: &NetworkDNSSpec{DNSDomainName: "chaos-mesh.org", DNSIp: ""}}, "dns-domain-name and dns-ip must be set together"),
+ 		Entry("NetworkDNS missing domain", PMNetworkDNSAction,
+@@ -196,16 +188,12 @@ var _ = Describe("PhysicalMachineChaos action admission", func() {
+ 			ExpInfo{JVMReturn: &JVMReturnSpec{Pid: 123, Class: "Main", Method: "test", ReturnValue: ""}}, ""),
+ 		Entry("JVMReturn valid parameters", PMJVMReturnAction,
+ 			ExpInfo{JVMReturn: &JVMReturnSpec{Pid: 123, Class: "Main", Method: "test", ReturnValue: "123"}}, ""),
+-		Entry("JVMStress pid is required", PMJVMStressAction,
+-			ExpInfo{JVMStress: &JVMStressSpec{Pid: 0}}, "pid is required"),
+ 		Entry("JVMStress one of cpu-count and mem-type is required", PMJVMStressAction,
+ 			ExpInfo{JVMStress: &JVMStressSpec{Pid: 10, CPUCount: 0, MemoryType: ""}}, "one of cpu-count and mem-type is required"),
+ 		Entry("JVM stress rejects simultaneous CPU and memory stress", PMJVMStressAction,
+ 			ExpInfo{JVMStress: &JVMStressSpec{Pid: 10, CPUCount: 1, MemoryType: "heap"}}, "inject stress on both CPU and memory is not support"),
+ 		Entry("JVMStress valid parameters", PMJVMStressAction,
+ 			ExpInfo{JVMStress: &JVMStressSpec{Pid: 10, CPUCount: 0, MemoryType: "heap"}}, ""),
+-		Entry("JVMRuleData pid is required", PMJVMRuleDataAction,
+-			ExpInfo{JVMRuleData: &JVMRuleDataSpec{Pid: 0}}, "pid is required"),
+ 		Entry("JVMRuleData rule-data is required", PMJVMRuleDataAction,
+ 			ExpInfo{JVMRule
+```
+
+**File**: `ui/app/src/components/AutoForm/index.tsx` (modified, +32/-4)
+```diff
+@@ -44,7 +44,7 @@ import {
+   scopeInitialValues,
+   workflowNodeInfoInitialValues,
+ } from './data'
+-import { chooseSchemaByBelong, formFieldName, isInstant, selectValue, validateFields } from './validation'
++import { chooseSchemaByBelong, formFieldName, isInstant, validateFields } from './validation'
+ 
+ export interface AutoFormProps {
+   belong?: Belong
+@@ -121,6 +121,29 @@ const AutoForm: ReactFCWithChildren<AutoFormProps> = ({
+       }, {} as FormikValues)
+     }
+ 
++    function normalizeSelectValues(fields: AtomFormData[], values: FormikValues, nested = false): FormikValues {
++      let next = values
++      for (const field of fields) {
++        const key = nested ? field.label : formFieldName(kind, field.label)
++        const raw = next[key]
++        if (field.field === 'ref' && raw) {
++          const normalized =
++            field.multiple && Array.isArray(raw)
++              ? raw.map((item) => (_.isPlainObject(item) ? normalizeSelectValues(field.children!, item, true) : item))
++              : _.isPlainObject(raw)
++                ? normalizeSelectValues(field.children!, raw, true)
++                : raw
++          if (normalized !== raw) next = { ...next, [key]: normalized }
++        } else if (field.field === 'select' && typeof field.items?.[0] === 'string' && typeof raw === 'string') {
++          const trimmed = raw.trim()
++          if (trimmed !== raw && (trimmed === '' || field.items.includes(trimmed))) {
++            next = { ...next, [key]: trimmed }
++          }
++        }
++      }
++      return next
++    }
++
+     async function loadData() {
+       if (
+         kind === SpecialTemplateType.Suspend ||
+@@ -166,7 +189,10 @@ const AutoForm: ReactFCWithChildren<AutoFormProps> = ({
+           })
+         : data
+ 
+-      setInitialValues((oldValues) => _.merge({}, oldValues, formikProps.initialValues || formToRecords(form)))
++      const loaded = formikProps.initialValues
++        ? normalizeSelectValues(form, formikProps.initialValues)
++        : formToRecords(form)
++      setInitialValues((oldValues) => _.merge({}, oldValues, loaded))
+       setForm(form)
+     }
+ 
+@@ -212,7 +238,7 @@ const AutoForm: ReactFCWithChildren<AutoFormProps> = ({
+           const fallback =
+             serverDefault ?? (kind === 'PhysicalMachineChaos' && label === 'flushConfig' ? true : undefined)
+           return (
+-            <SelectField key={_label} {...fieldProps} value={selectValue(kind, items, value) ?? ''} displayEmpty>
++            <SelectField key={_label} {...fieldProps} value={value ?? ''} displayEmpty>
+               <MenuItem value="">{fallback === undefined ? 'Unset' : `Default (${fallback})`}</MenuItem>
+               {items!.map((option) => (
+                 <MenuItem key={option.toString()} value={option}>
+@@ -316,7 +342,9 @@ const AutoForm: ReactFCWithChildren<AutoFormProps> = ({
+       enableReinitialize
+       initialValues={initialValues}
+       validationSchema={chooseSchemaByBelong(belong, kind, action)}
+-      validate={(values) => validateFields(form, values, kind, formikProps.initialValues)}
++      validate={(values) =>
++        validateFields(form, values, kind, kind === 'PhysicalMachineChaos' ? formikProps.initialValues : undefined)
++      }
+       onSubmit={(values, helpers) => {
+         if (kind === 'PhysicalMachineChaos' && action) {
+           values = { ...values, [action]: physicalMachineParams(values[action], formikProps.initialValues?.[action]) }
+```
+
+**File**: `ui/app/src/components/AutoForm/validation.ts` (modified, +5/-15)
+```diff
+@@ -29,20 +29,12 @@ export function formFieldName(kind: string, label: string) {
+   return kind === 'JVMChaos' && label === 'name' ? 'ruleName' : label
+ }
+ 
+-// The physical machine webhook trims enum values before validating them.
+-// Keep the original YAML value until the user changes the selection.
+-export function selectValue(kind: string, items: unknown[] | undefined, value: unknown) {
+-  return kind === 'PhysicalMachineChaos' && typeof items?.[0] === 'string' && typeof value === 'string'
+-    ? value.trim()
+-    : value
+-}
+-
+ function fieldError(field: AtomFormData, value: unknown, explicitEmpty: boolean) {
+   const options = field.items
+   if (isDeepEmpty(value)) {
+     if (field.required) return 'This field is required.'
+-    // Optional physical machine string enums accept an explicit empty string.
+-    // Other fields still need their type and length checks on YAML import.
++    // Optional string enums treat an explicit empty string as unset.
++    // Other preserved empty strings still need their length and format checks.
+     if (!explicitEmpty || (field.field === 'select' && typeof options?.[0] === 'string')) return
+   }
+ 
+@@ -69,13 +61,12 @@ function fieldError(field: AtomFormData, value: unknown, explicitEmpty: boolean)
+   }
+ }
+ 
+-export function validateFields(form: AtomFormData[], values: FormikValues, kind: string, original?: FormikValues) {
++export function validateFields(form: AtomFormData[], values: FormikValues, kind: string, preserveEmpty?: FormikValues) {
+   let errors = {}
+   function visit(fields: AtomFormData[], parent = '') {
+     for (const field of fields) {
+       const path = parent ? `${parent}.${field.label}` : formFieldName(kind, field.label)
+-      const raw = getIn(values, path)
+-      const value = field.field === 'select' ? selectValue(kind, field.items, raw) : raw
++      const value = getIn(values, path)
+       if (field.field === 'ref') {
+         // A selected action has an active parameter group. Other optional
+         // objects (such as HTTP TLS) only exist once a value is supplied.
+@@ -88,8 +79,7 @@ export function validateFields(form: AtomFormData[], values: FormikValues, kind:
+         continue
+       }
+ 
+-      // physicalMachineParams preserves empty strings from imported YAML.
+-      const explicitEmpty = kind === 'PhysicalMachineChaos' && value === '' && getIn(original, path) === ''
++      const explicitEmpty = value === '' && getIn(preserveEmpty, path) === ''
+       const message = fieldError(field, value, explicitEmpty)
+       if (message) errors = setIn(errors, path, message)
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5394** (2026-12-30): fix(httpchaos): withdraw pending rules on stop and upgrade chaos-tproxy to v0.7.0 (@g1eny0ung)
-- **PR #5393** (2026-12-30): test: streamline redundant Go unit tests and fix false-positive specs (@g1eny0ung)
-- **PR #5392** (2026-12-30): fix(httpchaos): tie the proxy lifecycle to the Pod (@g1eny0ung)
-- **PR #5390** (2026-12-30): fix(finalizers): record the real error in the finalizer update event (@Thedarkmatter10)
-- **PR #5388** (2026-12-26): fix(dashboard): apply action-specific constraints and presets to workflow forms (@g1eny0ung)
-- **PR #5387** (2026-12-26): fix(dashboard): validate generated experiment forms and preserve explicit zero and false values (@g1eny0ung)
+- **PR #5407** (2027-01-01): refactor(api,ui): drive PhysicalMachineChaos trimming via struct tags (@g1eny0ung)
+- **PR #5404** (2027-01-01): fix(daemon): reuse pinned sandbox netns for HTTPChaos and clean up crclients (@g1eny0ung)
+- **PR #5403** (2027-01-01): fix(records): recover pending injections directly on stop (@g1eny0ung)
+- **PR #5401** (2026-12-31): chore(release): prepare v2.9.0-beta.1 (@g1eny0ung)
+- **PR #5400** (2026-12-31): chore(release): prepare v2.8.11 (@g1eny0ung)
+- **PR #5399** (2026-12-31): docs: update and streamline repository documentation (@g1eny0ung)
 
 ---
 
@@ -2622,13 +2031,13 @@ Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. httpchaos): withdraw pending rules on stop and upgrade chaos-tproxy to v0.7.0
+## X. iochaos): allow deletion after a failed injection
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `966ad37b`: httpchaos): withdraw pending rules on stop and upgrade chaos-tproxy to v0.7.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2b705738`: iochaos): allow deletion after a failed injection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2636,18 +2045,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Upgrade to [chaos-tproxy v0.7.0](https://github.com/chaos-mesh/chaos-tproxy/releases/tag/v0.7.0) for native nftables HTTP interception, recovery fixes and improved HTTP handling. [#5394](https://github.com/chaos-mesh/chaos-mesh/pull/5394), [#5242](https://github.com/chaos-mesh/chaos-mesh/pull/5242), [#5170](https://github.com/chaos-mesh/chaos-mesh/pull/5170), [#5113](https://github.com/chaos-mesh/chaos-mesh/pull/5113)
-- Allow HTTPChaos experiments to be paused or deleted when injection fails or stalls. [#5394](https://github.com/chaos-mesh/chaos-mesh/pull/5394)
+- Allow IOChaos and HTTPChaos experiments to be paused or deleted when injection fails or stalls. [#5396](https://github.com/chaos-mesh/chaos-mesh/pull/5396), [#5394](https://github.com/chaos-mesh/chaos-mesh/pull/5394)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- Upgrade to [chaos-tproxy v0.6.0](https://github.com/chaos-mesh/chaos-tproxy/releases/tag/v0.6.0) to fix HTTPChaos recovery, invalid CA handling and repeated HTTP values. [#5242](https://github.com/chaos-mesh/chaos-mesh/pull/5242), [#5170](https://github.com/chaos-mesh/chaos-mesh/pull/5170), [#5113](https://github.com/chaos-mesh/chaos-mesh/pull/5113)
+- Allow HTTPChaos experiments to be paused or deleted when injection fails or stalls. [#5394](https://github.com/chaos-mesh/chaos-mesh/pull/5394)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `966ad37b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2b705738` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

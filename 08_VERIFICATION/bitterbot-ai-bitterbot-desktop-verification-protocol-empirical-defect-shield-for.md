@@ -4,22 +4,22 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "7b63d0ee",
+  "source_version": "ec8e9e68",
   "license": "MIT",
-  "timestamp": "2027-01-01T02:26:56.734Z",
+  "timestamp": "2027-01-01T04:27:09.698Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `7b63d0ee`).  
-> **License**: MIT | **Timestamp**: `2027-01-01T02:26:56.734Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `ec8e9e68`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T04:27:09.698Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `7b63d0ee`)
+- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `ec8e9e68`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T02:26:53.558Z  
+> **Harvest Timestamp**: 2027-01-01T04:27:06.538Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1581,175 +1581,211 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `569202b0` (2027-01-01)
-**Commit Message**: Fix CI type-aware lint in local model requests, quote parsing and setup confirmations
+### Incident Patch 1: `ec8e9e68` (2027-01-01)
+**Commit Message**: Let owners opt into automatic community GPU analysis of public research
 
-**File**: `src/agents/local-quote-check.ts` (modified, +2/-1)
+**File**: `desktop/renderer/src/components/compute/BatchRecords.tsx` (modified, +6/-1)
 ```diff
-@@ -70,7 +70,8 @@ export function checkQuotes(task: string, hits: QuoteHit[], followUp?: string):
-       sources.add(citation);
-     for (const raw of snippet.split(/(?<=[.!?])\s+|\n/)) {
-       const line = raw.trim().replace(/[.!?]$/, "");
--      if (!line || (citation && line === "Source: " + citation)) continue;
-+      if (!line || (typeof citation === "string" && citation && line === "Source: " + citation))
-+        continue;
-       const count = countLine.exec(line);
-       if (count) {
-         const n = Number(count[1] ?? count[2]);
+@@ -64,7 +64,12 @@ export function BatchRecords({
+           attestation is unavailable here.
+         </p>
+         <p>
+-          Review policy · {b.policyVersion === 1 ? "Approved pool inputs" : "Legacy or unknown"}
++          Review policy ·{" "}
++          {b.agentDonation
++            ? "Automatic public sources"
++            : b.policyVersion === 1
++              ? "Approved pool inputs"
++              : "Legacy or unknown"}
+         </p>
+         {b.digest && <p>Model digest · {b.digest}</p>}
+         {b.shards.length === 0 ? (
 ```
 
-**File**: `src/agents/local-setup.test.ts` (modified, +5/-4)
+**File**: `desktop/renderer/src/components/compute/MeshPanel.tsx` (modified, +5/-0)
 ```diff
-@@ -1,6 +1,7 @@
- import { afterEach, describe, expect, it, vi } from "vitest";
- import { ModelsConfigSchema } from "../config/zod-schema.core.js";
- import { createEmbeddingProvider } from "../memory/embeddings.js";
-+import { fetchTextBody } from "../test-utils/fetch-body.js";
- import { discoverLocalModels, type LocalCandidate } from "./local-inventory.js";
- import { checkedModel, compatibleBaseUrl, privateModelEndpoint } from "./local-route.js";
- import {
-@@ -219,7 +220,7 @@ describe("explicit local inference", () => {
-           })),
-         });
-       return Response.json({
--        capabilities: [String(init.body).includes("embed") ? "embedding" : "completion"],
-+        capabilities: [fetchTextBody(init.body).includes("embed") ? "embedding" : "completion"],
-         model_info: { "general.architecture": "test", "test.context_length": 32000 },
-       });
-     });
-@@ -335,11 +336,11 @@ describe("explicit local inference", () => {
-     await (await stream(model, { messages: [] })).result();
-     const temperatures = request.mock.calls
-       .filter(([url]) => url.endsWith("/api/chat"))
--      .map(([, init]) => JSON.parse(String(init.body)).options.temperature);
-+      .map(([, init]) => JSON.parse(fetchTextBody(init.body)).options.temperature);
-     expect(temperatures).toEqual([0.2, 0, 0.75, undefined]);
-     const prompts = request.mock.calls
-       .filter(([url]) => url.endsWith("/api/chat"))
--      .map(([, init]) => JSON.parse(String(init.body)).messages[0]?.content);
-+      .map(([, init]) => JSON.parse(fetchTextBody(init.body)).messages[0]?.content);
-     expect(prompts[0]).toContain("read takes");
-     expect(prompts[0]).not.toMatch(/write takes|call edit|use_tool|list_tools/);
-     expect(prompts.at(-1)).toBeUndefined();
-@@ -369,7 +370,7 @@ describe("explicit local inference", () => {
-     await expect(checkSavedLocalChat(saved)).resolves.toMatchObject({ model: choice.id });
-     const chat = request.mock.calls.filter(([url]) => url.endsWith("/api/chat"));
-     expect(chat).toHaveLength(1);
--    expect(JSON.parse(String(chat[0][1].body))).toMatchObject({
-+    expect(JSON.parse(fetchTextBody(chat[0][1].body))).toMatchObject({
-       options: { num_ctx: 16000, num_predict: 128 },
-     });
-     route.baseUrl = "http://127.0.0.1:9000";
+@@ -790,6 +790,11 @@ export function MeshPanel({
+                   </span>
+                   <JobStatus status={b.status} />
+                 </div>
++                {b.agentDonation && (
++                  <p className="text-xs text-ink-secondary">
++                    Automatic agent job · Donated GPU · Free
++                  </p>
++                )}
+                 {b.placement && (
+                   <p className="break-all text-xs">
+                     {b.placement.name} ·{" "}
 ```
 
-**File**: `src/agents/local-studio.test.ts` (modified, +9/-3)
+**File**: `desktop/renderer/src/components/config/SettingsForm.test.tsx` (modified, +21/-0)
 ```diff
-@@ -1,5 +1,6 @@
- import { afterEach, describe, expect, it, vi } from "vitest";
- import { ModelsConfigSchema } from "../config/zod-schema.core.js";
-+import { fetchTextBody } from "../test-utils/fetch-body.js";
- import { listLocalModels, verifyStudioModel, type LocalCandidate } from "./local-inventory.js";
- import {
-   checkSavedLocalChat,
-@@ -55,14 +56,17 @@ function server(start = installed()) {
-     if (url.pathname === "/api/v1/models/load") {
-       state.loads++;
-       expect(init.method).toBe("POST");
--      expect(JSON.parse(String(init.body))).toEqual({ model: studio.key, context_length: 16384 });
-+      expect(JSON.parse(fetchTextBody(init.body))).toEqual({
-+        model: studio.key,
-+        context_length: 16384,
-+      });
-       if (state.status !== 200) return new Response("private details", { status: state.status });
-       state.models = [state.loaded];
-       return Response.json({ type: "llm", instance_id: state.instance, status: "loaded" });
-     }
-     if (url.pathname === "/v1/chat/completions") {
-       state.chats++;
--      const body = JSON.parse(String(init.body));
-+      const body = JSON.parse(fetchTextBody(init.body));
-       return new Response(
-         "data: " +
-           JSON.stringify({
-@@ -209,6 +213,8 @@ describe("guided LM Studio", () => {
-     expect(result.stopReason).toBe("stop");
-     expect(request).toHaveBeenCalledTimes(1);
-     expect(state.chats).toBe(1);
--    expect(JSON.parse(String(request.mock.calls[0][1].body))).not.toHaveProperty("stream_options");
-+    expect(JSON.parse(fetchTextBody(request.mock.calls[0][1].body))).not.toHaveProperty(
-+      "stream_options",
-+    );
-   });
+@@ -69,6 +69,27 @@ describe("reloadKindForPath", () => {
  });
+ 
+ describe("SettingsForm", () => {
++  it("offers automatic donated compute off by default and changes only requester consent", async () => {
++    const onPatch = vi.fn(async () => true);
++    const path = "compute.autoUseDonated";
++    const label = "Automatically use donated compute";
++    const schema = {
++      uiHints: { [path]: { label, default: false } },
++      schema: {
++        type: "object",
++        properties: {
++          compute: { type: "object", properties: { autoUseDonated: { type: "boolean" } } },
++        },
++      },
++      reloadRules: [{ prefix: path, kind: "none" as const }],
++    };
++    render(<SettingsForm snapshot={SNAPSHOT} schema={schema} saving={false} onPatch={onPatch} />);
++    const toggle = screen.getByRole("switch", { name: label });
++    expect(toggle.getAttribute("aria-checked")).toBe("false");
++    await userEvent.click(toggle);
++    await userEvent.click(screen.getByRole("button", { name: "Save" }));
++    expect(onPatch).toHaveBeenCalledWith({ compute: { autoUseDonated: true } }, false);
++  });
+   it("renders a toggle for a flipped flag and saves a nested patch", async () => {
+     const onPatch = vi.fn(async () => true);
+     render(<SettingsForm snapshot={SNAPSHOT} schema={SCHEMA} saving={false} onPatch={onPatch} />);
 ```
 
-**File**: `src/agents/ollama-stream.test.ts` (modified, +2/-1)
+**File**: `docs/network/soapbox.md` (modified, +7/-0)
 ```diff
-@@ -1,4 +1,5 @@
- import { describe, expect, it, vi } from "vitest";
-+import { fetchTextBody } from "../test-utils/fetch-body.js";
+@@ -39,6 +39,13 @@ Check the recipients and inputs before approving the batch. Discovery sends
+ no workload text. Operators can read the data they process, so use public inputs.
+ Availability depends on the donors' worker limits and idle settings.
+ 
++To let your agent use donated GPUs during multi-source research, enable
++**Settings → Compute → Automatically use donated compute**. It is off by default.
++Donors can see the public search excerpts they receive. The agent can group
++eligible results without a separate approval and fall back to local keyword
++grouping. This does not enable hosting or payments.
++[How automatic use works](../tools/compute.md#automatic-use-of-donated-gpus).
++
+ ## Find the right screen
+ 
+ - **P2P Network** shows this node's connections, peer ID, uptime and skill sharing.
+```
+
+**File**: `docs/tools/compute.md` (modified, +32/-2)
+```diff
+@@ -135,13 +135,43 @@ What never wakes the agent: worker or GPU count changes, credit changes,
+ progress, queue depth, and anything started by the memory system for its own
+ use (those jobs are recorded with origin `internal`).
+ 
++## Automatic use of donated GPUs
++
++Enable **Settings → Compute → Automatically use donated compute** on the requesting
++gateway. The setting defaults to off. It needs P2P and Compute. It is independent
++of donating your own machine, paid compute and memory embedding preferences.
++
++For example, ask the agent to compare a set of public articles, group related
++approaches and identify two representative sources to read first. On an owner
++turn the agent can call `donated_compute` after gathering structured
++`web_search` results. The tool accepts only the source IDs issued in this run.
++It never takes free-form inputs, a peer address or a payment mode. Search
++providers that return only a synthesized answer do not provide eligible rows.
++
++- For one analysis per run, the agent can choose up to 24 public excerpts
++  (32 KiB total). It filters common sensitive patterns. Donors can read their
++  assigned titles and snippets. Search queries, links, personal memory, file
++  contents and conversations are excluded from the submission.
++- The gateway tries free GPU capacity for at least four unique excerpts totaling
++  320 characters or more. It selects up to four available donors advertising the
++  pinned MiniLM model and rechecks donation before sending each part.
++- The agent uses the returned vectors to group related results and shortlist
++  sources. The gateway checks dimensions and reported runtime details. These
++  are suggestions, and the agent should verify claims against the sources.
++- Small batches and unavailable capacity use local keyword grouping. An
++  interrupted or invalid job also falls back locally. There is no paid retry.
++  Disabling automatic use stops further dispatch and requests cancellation
++  of outstanding jobs. Already sent data can remain on a donor.
++
++Review the operator records in **Compute → Batches**. Automatic jobs are marked
++separately from batches approved through the manual picker.
++
+ ## Starting work from the agent
+ 
+ The agent can use a configured coordinator for a supported step of an owner's
+ request. For example, it can estimate the cost of embedding a set of abstracts,
+ submit them to a permitted free pool with a matching model, and use the returned
+-vectors to group related abstracts. The agent still handles the rest of the task.
+-There is no general trigger that distributes an arbitrary complex workflow.
++vectors to group related abstracts. The agent handles the rest of the workflow.
+ 
+ The separate **Compute → Batches** mesh picker checks approved peers and
+ offers automatic or named-device placement. It requires review of the current
+```
+
+**File**: `src/agents/agent-tools.cache.ts` (modified, +8/-1)
+```diff
+@@ -82,5 +82,12 @@ export function wrapToolsWithCache(
+   cache: ToolCache,
+   scope?: string,
+ ): AnyAgentTool[] {
+-  return tools.map((tool) => wrapToolWithCache(tool, cache, scope));
++  // Public source handles belong to one run. The search provider still caches
++  // the underlying rows, but each tool set must bind its own handles to them.
++  const hasResearch = tools.some((t) => t.name === "donated_compute");
++  return tools.map((tool) =>
++    hasResearch && (tool.name === "web_search" || tool.name === "donated_compute")
++      ? tool
++      : wrapToolWithCache(tool, cache, scope),
++  );
+ }
+```
+
+**File**: `src/agents/bitterbot-tools.ts` (modified, +3/-1)
+```diff
+@@ -17,6 +17,7 @@ import { createComputerUseTool } from "./tools/computer-use-tool.js";
+ import { createCronTool } from "./tools/cron-tool.js";
+ import { createCuriosityResolveTool, createCuriosityStateTool } from "./tools/curiosity-tool.js";
+ import { createDeepRecallTool } from "./tools/deep-recall-tool.js";
++import { createDonatedResearch } from "./tools/donated-compute-tool.js";
+ import { createDreamSearchTool, createDreamStatusTool } from "./tools/dream-tool.js";
  import {
-   createOllamaStreamFn,
-   convertToOllamaMessages,
-@@ -416,7 +417,7 @@ describe("createOllamaStreamFn", () => {
-           ]);
-           expect(result.usage).toMatchObject({ input: 16, output: 8, totalTokens: 24 });
-           expect(verify.mock.calls).toEqual([[controller.signal], [controller.signal]]);
--          const bodies = request.mock.calls.map(([, init]) => JSON.parse(String(init.body)));
-+          const bodies = request.mock.calls.map(([, init]) => JSON.parse(fetchTextBody(init.body)));
-           expect(bodies).toHaveLength(2);
-           expect(bodies[1].messages[0].content).toContain("Original policy");
-           expect(bodies[1].messages[0].content).not.toEqual(bodies[0].messages[0].content);
+   createEmotionalAnchorTool,
+@@ -196,6 +197,7 @@ export function createBitterbotTools(options?: {
+     config: options?.config,
+     sandboxed: options?.sandboxed,
+   });
++  const research = createDonatedResearch(options ?? {}, webSearchTool);
+   const webFetchTool = createWebFetchTool({
+     config: options?.config,
+     sandboxed: options?.sandboxed,
+@@ -277,7 +279,7 @@ export function createBitterbotTools(options?: {
+       agentSessionKey: options?.agentSessionKey,
+       config: options?.config,
+     }),
+-    ...(webSearchTool ? [webSearchTool] : []),
++    ...(research ? [research.webSearch, research.tool] : webSearchTool ? [webSearchTool] : []),
+     ...(webFetchTool ? [webFetchTool] : []),
+     ...(imageTool ? [imageTool] : []),
+     createExpandMessageTool(),
 ```
 
-**File**: `src/agents/ollama-stream.ts` (modified, +1/-1)
+**File**: `src/agents/system-prompt.compute.test.ts` (modified, +12/-0)
 ```diff
-@@ -334,7 +334,7 @@ export function createOllamaStreamFn(
-         stream: true,
-         // Some Ollama models spend the entire output budget on hidden
-         // reasoning by default, even on the 16-token Doctor check.
--        ...(local && model.reasoning === false ? { think: false } : {}),
-+        ...(local && !model.reasoning ? { think: false } : {}),
-         ...(ollamaTools.length > 0 ? { tools: ollamaTools } : {}),
-         options: ollamaOptions,
-       };
-```
-
-**File**: `src/gateway/server.setup-wizard.test.ts` (modified, +1/-1)
-```diff
-@@ -177,7 +177,7 @@ describe("browser setup over wizard.* (setup token)", () => {
-     const before = await fs.readFile(file, "utf8").catch(() => null);
-     const destinations: string[] = [];
-     const fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
--      destinations.push(String(input));
-+      destinations.push(input instanceof Request ? input.url : input.toString());
-       return Response.json({ models: [] });
-     });
-     try {
-```
-
-**File**: `src/test-utils/fetch-body.ts` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+/** Local model transports serialize JSON themselves. A stream, object or
-+ * missing body in a fetch mock should fail at the request boundary. */
-+export function fetchTextBody(body: RequestInit["body"]): string {
-+  if (typeof body !== "string") throw new TypeError("Expected a serialized request body");
-+  return body;
-+}
-```
-
-**File**: `src/wizard/setup-steps.ts` (modified, +1/-1)
-```diff
-@@ -1052,7 +1052,7 @@ export async function runSetupSteps(params: {
-             "Remove the local AI restriction? Hosted providers, stored fallback models and previous agent overrides can send data off this machine.",
-           initialValue: false,
-         });
--        if (allow !== true) continue;
-+        if (!allow) continue;
-         draft.leavingLocal = true;
-         delete draft.config.models.localOnly;
-       }
+@@ -26,6 +26,18 @@ describe("compute section in the system prompt", () => {
+     expect(prompt).toContain("You cannot fund, approve or sign a payment");
+   });
+ 
++  it("guides complex research automatically only when both tools are available", () => {
++    const toolNames = ["web_search", "donated_compute"];
++    expect(buildAgentSystemPrompt({ ...base, toolNames })).toContain(
++      "proactively call donated_compute",
++    );
++    expect(buildAgentSystemPrompt({ ...base, toolNames: ["web_search"] })).not.toContain(
++      "Automatic public research",
++    );
++    expect(buildAgentSystemPrompt({ ...base, toolNames, promptMode: "minimal" })).not.toContain(
++      "Automatic public research",
++    );
++  });
+   it("is absent in minimal (subagent) mode", () => {
+     const prompt = buildAgentSystemPrompt({
+       ...base,
 ```
 
 #### Recent Merged Pull Requests:
@@ -1778,32 +1814,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CI type-aware lint in local model requests, quote parsing and setup confirmation
+## X. Let owners opt into automatic community GPU analysis of public research
 
 **RULE**:
-When implementing operations in `src/agents/local-quote-check.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/renderer/src/components/compute/BatchRecords.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `569202b0`: CI type-aware lint in local model requests, quote parsing and setup confirmations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec8e9e68`: Let owners opt into automatic community GPU analysis of public research. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agents/local-quote-check.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/compute/BatchRecords.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      if (!line || (typeof citation === "string" && citation && line === "Source: " + citation))
-        continue;
+          Review policy ·{" "}
+          {b.agentDonation
+            ? "Automatic public sources"
+            : b.policyVersion === 1
+              ? "Approved pool inputs"
+              : "Legacy or unknown"}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      if (!line || (citation && line === "Source: " + citation)) continue;
+          Review policy · {b.policyVersion === 1 ? "Approved pool inputs" : "Legacy or unknown"}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `569202b0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec8e9e68` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

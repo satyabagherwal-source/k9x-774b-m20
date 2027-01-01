@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T04:10:06.593Z",
+  "last_updated": "2027-01-01T04:27:21.440Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43626,
+  "total_items": 43637,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "aacddff9",
-      "content_hash": "d85b523fe1555430cc1288464c52aef08c4d7c1a2052e7005967484ab2c0f4e7",
+      "source_version": "75cb88f9",
+      "content_hash": "051bca22c63e8e7eb93ba3d14a882efe073c6d129f885c83d7e735c052502ab6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T20:26:34.519Z"
+      "persisted_at": "2027-01-01T04:27:05.618Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "aacddff9",
-      "content_hash": "8fea0fed65be33bbfd54f051cb2b263e0d55e21614581121637c29899bef8c58",
+      "source_version": "75cb88f9",
+      "content_hash": "6b7796dcab9c46a79edd5f0e5f3edb70d743097bfe52f488de99ce34503c27b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T20:26:34.862Z"
+      "persisted_at": "2027-01-01T04:27:06.163Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -223196,8 +223196,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "7b63d0ee",
-      "content_hash": "3773dd06366a687783d892e278100c49511a3b00029816b71482042c6895e3f3",
+      "source_version": "ec8e9e68",
+      "content_hash": "8e60ad9398bec64c3c27cf65a7285c1b8d95e43ff6470505286533e2c4cdd39d",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223445,6 +223445,11 @@
           "number": 16877,
           "title": "CI type-aware lint in local model requests, quote parsing and setup confirmation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16892,
+          "title": "Let owners opt into automatic community GPU analysis of public research",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223452,7 +223457,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T02:26:55.456Z",
+      "verified_at": "2027-01-01T04:27:08.453Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223506,10 +223511,10 @@
       "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
       "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "7b63d0ee",
-      "content_hash": "a301c276b166bd56931be5d22fe60cebad40e6c37acce58951e1b2661b7b329c",
+      "source_version": "ec8e9e68",
+      "content_hash": "50b65b3e017ef541129a0102a17832bb2d6b8cc2f5c8ffd3671040b81678ae1a",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T02:26:57.686Z"
+      "persisted_at": "2027-01-01T04:27:10.646Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -258163,10 +258168,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "7b63d0ee",
-      "content_hash": "9beccedd102b25464247a7f0f0b939436e2a702a0643aef13f1abc96ff421d1a",
+      "source_version": "ec8e9e68",
+      "content_hash": "0121e0c8aa282b177ca4f799d4efd541fe7bc2c78a94cb8707dce0fbaf4c7d3c",
       "domain_letter": "G",
-      "persisted_at": "2027-01-01T02:26:57.239Z"
+      "persisted_at": "2027-01-01T04:27:10.201Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -267612,8 +267617,8 @@
       "slug": "meshtastic-meshtastic-android",
       "platform": "github",
       "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-      "source_version": "d4dd1c21",
-      "content_hash": "b500dcab889254e47cb3a0be438e5345ea442968c57056dd2b4889d7ab15e008",
+      "source_version": "c07a423d",
+      "content_hash": "9e968aa750fb591450a08d29eb43114cd299c3435f5d26505f7d6b7fa4d7b6c9",
       "dossier_path": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "promoted_rules": [
@@ -267706,6 +267711,11 @@
           "number": 16222,
           "title": "recommend libnotify in the .deb",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16889,
+          "title": "stop the crash when the window narrows",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267713,7 +267723,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T02:52:16.198Z",
+      "verified_at": "2027-01-01T04:26:58.548Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267844,9 +267854,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic-meshtastic-android-learnings",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab83be66ff06ba21f6e0b7c14225ec9f4eb7f6854fbf869dd2a3debbe6c7f234",
+      "content_hash": "03b267ee5190cd11178464264e78a5ffaa6c47630909adb36d3bccc572b0ddfd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T02:52:23.310Z"
+      "persisted_at": "2027-01-01T04:27:16.963Z"
     },
     "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -289153,8 +289163,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "966ad37b",
-      "content_hash": "ae3c276fee2ec4322300bc4cfcdb2b05b56d038802abc1282519d27f414dcd39",
+      "source_version": "738374da",
+      "content_hash": "5fce21bedf782961ce5df0947ad2f040ca04bfb6ce596a2432df72566636c937",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -289302,6 +289312,11 @@
           "number": 16687,
           "title": "withdraw pending rules on stop and upgrade chaos-tproxy to v0.7.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16890,
+          "title": "allow deletion after a failed injection",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289309,7 +289324,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T21:35:39.475Z",
+      "verified_at": "2027-01-01T04:27:01.470Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289363,10 +289378,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "966ad37b",
-      "content_hash": "5c76c444b70f3ecfc02d68fc6b2c34891ce2e2fec11b51725f94eb32daf3e796",
+      "source_version": "738374da",
+      "content_hash": "85d0f8b610bd65a23c2c6a66217fc90c940de168e3e49ae94c3a2a1b6483352e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T21:35:41.643Z"
+      "persisted_at": "2027-01-01T04:27:03.915Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -289462,9 +289477,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "60a4e75e68eb14867a1044b0402a209467985568d3886977ff4491d920898890",
+      "content_hash": "ef05ccf6917971ab241cc392597bf04e583e4ac758e785f954694f747a3be9ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T21:35:59.032Z"
+      "persisted_at": "2027-01-01T04:27:21.440Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -369262,7 +369277,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
       "source_version": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
-      "content_hash": "ed90f9fb26b320aab295fad025e561f1c0248f98c3f35b813620e0f084820071",
+      "content_hash": "5041e83676c57129c3b97d6b95d21ad86f9a9659a5c976029c90893b4f2dc15f",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md",
       "promoted_rules": [],
@@ -369271,7 +369286,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T22:18:00.500Z",
+      "verified_at": "2027-01-01T04:26:51.073Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -369288,9 +369303,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Inkling-2-Mini-abliterated-GGUF Core Invariants",
       "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
       "source_version": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
-      "content_hash": "b062633616078016253ff617a2171b2f605fe92bfb4191763d9cdb27011a8bd8",
+      "content_hash": "bc4426ffeb56ce8f8b11861cb2d4ea737267fba64939d49362d6bf96597ecd77",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T22:18:01.468Z"
+      "persisted_at": "2027-01-01T04:26:52.242Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-inkling-2-mini-abliterated-gguf-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-inkling-2-mini-abliterated-gguf-le",
@@ -369300,9 +369315,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "b82f5fdbf2b90cd8985e212c618cad960c9e9a5249e224a9f5824bc661d39aae",
+      "content_hash": "e6f045a30a63ed67d5b7387e91d424bf56b8403b2ba4b10c0d126ef2ec424afb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T22:18:20.613Z"
+      "persisted_at": "2027-01-01T04:27:14.613Z"
     },
     "learn-github-dembrandt-dembrandt": {
       "learning_id": "learn-github-dembrandt-dembrandt",
@@ -444206,10 +444221,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshtastic-meshtastic-android-architecture-intelligence-meshtastic-meshtastic-an.md",
       "title": "Architecture Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "d4dd1c21",
-      "content_hash": "5a7283fb6b49b168a2b7981074c6b42c49b0e02898a0f59a7d1fff478a8101f9",
+      "source_version": "c07a423d",
+      "content_hash": "7238b8303bdbeb390959ae305a74de0c292807916be1b04af8c46cef7a2cab1a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T02:52:17.505Z"
+      "persisted_at": "2027-01-01T04:27:00.355Z"
     },
     "candidate_directive-connections-neutral-failure-text-for-non-bluetooth-links": {
       "item_id": "candidate_directive-connections-neutral-failure-text-for-non-bluetooth-links",
@@ -444231,9 +444246,9 @@
       "title": "Architecture Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a3b70b6eb134e7f0085fd9ee963b9240caac5ebb4599c35781f96db3d92fc96",
+      "content_hash": "13497e8dd7067a68e2a5018b9668dbbe4fbb401dd2337566a50e62932f30c796",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T02:52:22.978Z"
+      "persisted_at": "2027-01-01T04:27:16.511Z"
     },
     "rule-12299": {
       "learning_id": "rule-12299",
@@ -616040,6 +616055,144 @@
       "content_hash": "02597162e7b45727821b83384c2cc7d9e4d9317f65874d91d563da5b3ec7cc14",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T04:09:57.964Z"
+    },
+    "rule-16889": {
+      "learning_id": "rule-16889",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16889,
+      "title": "stop the crash when the window narrows",
+      "source_url": "https://github.com/meshtastic/Meshtastic-Android",
+      "source_version": "c07a423d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T04:26:58.548Z"
+    },
+    "candidate_directive-stop-the-crash-when-the-window-narrows": {
+      "item_id": "candidate_directive-stop-the-crash-when-the-window-narrows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R28E-stop-the-crash-when-the-window-narrows.md",
+      "title": "stop the crash when the window narrows",
+      "repository": "meshtastic/Meshtastic-Android",
+      "source_version": "c07a423d",
+      "content_hash": "d350b87407cd342f390bc6a814fa5c8e23ad2d99930afe7350b400adb0fcdc5e",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T04:26:59.728Z"
+    },
+    "rule-16890": {
+      "learning_id": "rule-16890",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16890,
+      "title": "allow deletion after a failed injection",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "738374da",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T04:27:01.470Z"
+    },
+    "candidate_directive-allow-deletion-after-a-failed-injection": {
+      "item_id": "candidate_directive-allow-deletion-after-a-failed-injection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R4IT-allow-deletion-after-a-failed-injection.md",
+      "title": "allow deletion after a failed injection",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "738374da",
+      "content_hash": "8f48ab9f518033a943eabac5d76b20e8a94417a9d7adad996ad65147a0464e18",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T04:27:02.695Z"
+    },
+    "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chaos-mesh-chaos-mesh-architecture-intelligence-chaos-mesh-chaos-mesh-core-invar.md",
+      "title": "Architecture Intelligence: chaos-mesh/chaos-mesh Core Invariants",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "738374da",
+      "content_hash": "4933c49f2670107d8b45bae5a533901005c95fa29a52a239d1b278692a67475d",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T04:27:03.305Z"
+    },
+    "candidate_directive-rank-peers-by-what-they-can-give-when-making-room-for-summaries": {
+      "item_id": "candidate_directive-rank-peers-by-what-they-can-give-when-making-room-for-summaries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R6DK-rank-peers-by-what-they-can-give-when-making-room-for-summaries.md",
+      "title": "rank peers by what they can give when making room for summaries",
+      "repository": "freenet/freenet-core",
+      "source_version": "75cb88f9",
+      "content_hash": "8cf44162a3fb84771dd59f7126a3128ab521e3d45cfe478809c4cb7072f91a87",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T04:27:05.098Z"
+    },
+    "rule-16892": {
+      "learning_id": "rule-16892",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16892,
+      "title": "Let owners opt into automatic community GPU analysis of public research",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "ec8e9e68",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T04:27:08.453Z"
+    },
+    "candidate_directive-let-owners-opt-into-automatic-community-gpu-analysis-of-public-research": {
+      "item_id": "candidate_directive-let-owners-opt-into-automatic-community-gpu-analysis-of-public-research",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R9XD-let-owners-opt-into-automatic-community-gpu-analysis-of-public-research.md",
+      "title": "Let owners opt into automatic community GPU analysis of public research",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "ec8e9e68",
+      "content_hash": "41e68405cff2fcfffd4a63227523ef373382ac3c6361a38f6926dc7c1dc390fb",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T04:27:09.699Z"
+    },
+    "candidate_directive-connections-stop-the-crash-when-the-window-narrows": {
+      "item_id": "candidate_directive-connections-stop-the-crash-when-the-window-narrows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RERU-connections-stop-the-crash-when-the-window-narrows.md",
+      "title": "connections): stop the crash when the window narrows",
+      "repository": "meshtastic-meshtastic-android-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ea087ba888e6bdb53bc3fbb19941247c1d238c60277c5dc336eab51449517fb5",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T04:27:15.979Z"
+    },
+    "candidate_directive-iochaos-allow-deletion-after-a-failed-injection": {
+      "item_id": "candidate_directive-iochaos-allow-deletion-after-a-failed-injection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RI8K-iochaos-allow-deletion-after-a-failed-injection.md",
+      "title": "iochaos): allow deletion after a failed injection",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6f4ae11d5426994cf0c36f0c6e2777ac879bfccc7ea42c931cd278b1b2557321",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T04:27:20.469Z"
+    },
+    "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chaos-mesh-chaos-mesh-learnings-architecture-intelligence-chaos-mesh-chaos-mesh-.md",
+      "title": "Architecture Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "41cc0cea62e0c68a2883124aaa191d76454fd6183ec705b80f0bb55cb6ea4038",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T04:27:20.984Z"
     }
   },
   "ai-builder-brain": {

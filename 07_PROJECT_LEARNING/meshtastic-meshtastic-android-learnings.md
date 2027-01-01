@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source**: github ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
-> **Source Version**: `d4dd1c21`  
+> **Source Version**: `c07a423d`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T02:52:14.689Z  
+> **Timestamp**: 2027-01-01T04:26:56.625Z  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T02:52:14.684Z  
+> **Harvest Timestamp**: 2027-01-01T04:26:56.618Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2014 stars
+- **Stars / Engagement**: 2022 stars
 
 ---
 
@@ -565,11 +565,11 @@ internal fun ActivityLifecycle(content: @Composable () -> Unit) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8947** (2026-12-31): **[Bug]: Linux Desktop: Cinnamon system tray Show and Quit fail due to missing D-Bus grouped menu methods**
+  *Symptoms*: ### Contact Details  _No response_  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.6  ### Affected Android version  Linux LMDE  ### Affected phone model  Lenovo Desktop  ### Affected node model  N/A  ### Affected node firmware version  N/A  ### Steps to reproduce the bug  1. Launch the official Meshtastic Desktop 2.8.6 x86_64 AppImage on Linux Mint Debian Edition (LMDE) with Cinnamon. 2. Right-click the Meshtastic system tray icon. 3. Select Show. 4. Right-click the system tray icon again and select Quit. 5. Observe that neither menu action responds.  ### Actual behavior  Neither Show nor Quit responds when selected from the system tray context menu. The application remains running and responsive.  Ctrl+Q successfully terminates the application.  The issue occurs with the TAK Server both enable
+
 - **Issue #8767** (2026-12-26): **[Bug]: MQTT proxy drops every 45 s with the screen off: the connection wake lock ends after 30 min and is not renewed**
   *Symptoms*: ### Contact Details  _No response_  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.5 (29323272) google  ### Affected Android version  Android 12  ### Affected phone model  Ulefone Power Armor X11 Pro  ### Affected node model  RAK WisMesh Tag (nRF52840), connected over BLE, "Proxy to client" on  ### Affected node firmware version  2.8.4-based build. The fault is on the phone side: the broker sees the phone's MQTT client.  ### Steps to reproduce the bug  ### Related - #4016: same symptom on 2.7.9. It was closed as stale, with no cause found. - #4963: added reconnect logic, closed without merge. Since the move to MQTTastic, reconnects work (about 2 s). The drops themselves still happen.  1. Turn on "Proxy to client" with your own broker (Mosquitto, MQTT 5; the app sends keepalive 30 s). 2. Open th
-
-- **Issue #8622** (2026-12-16): **[Bug]: MQTT proxy traffic over BLE makes sent messages fail with "Unrecognized"**
-  *Symptoms*: With the MQTT client proxy active, a text message can be dropped on the phone before it is written to the node. The message then shows "Unrecognized".  **Affected:** 2.8.1 to 2.8.5 over BLE.  ### Steps to reproduce  1. Connect to a node over BLE. 2. Enable MQTT with proxy to client and downlink on a busy topic. 3. Send text messages.  **Expected:** the message is sent, or the status says why it was not. **Actual:** some messages fail at once with "Unrecognized". With MQTT off they are sent.  ### Cause  1. `BleRadioTransport` admits 4 pending writes (`BLE_MAX_PENDING_WRITES`, added in #6716). Proxied MQTT downlink and the user's messages share them. When they are taken, `handleSendToRadio()` returns false with `BLE write backlog is full`, and `PacketHandlerImpl` marks the message `ERROR` without retrying. 2. No routing error is stored for a local failure, so `routing_error` keeps its default of -1 and `getStringResFrom()` falls through to `unrecognized`.  `main` (b3b72547) no longer has the 4 write limit, since sending moved to the SDK. Point 2 is still there: a send that is not dispatched, or that the node rejects in its queue status, is projected as `ERROR` with `routing_error` -1. I read that code but did not run it.  ### Measurements  v2.8.5 `MqttManagerImpl`, `PacketHandlerImpl` and `BleRadioTransport` on a fake BLE link, 200 messages per run, random MQTT arrivals. Messages that ended as "Unrecognized":  | MQTT messages/s | 30 ms per write | 60 ms | 100 ms | | --- | --- |
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -586,322 +586,12 @@ internal fun ActivityLifecycle(content: @Composable () -> Unit) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b554d1f0` (2026-12-28)
-**Commit Message**: fix(desktop): recommend libnotify in the .deb (#8926)
+### Incident Patch 1: `6f984ec7` (2027-01-01)
+**Commit Message**: fix(connections): stop the crash when the window narrows (#8992)
 
-**File**: `docs/en/user/desktop.md` (modified, +2/-2)
+**File**: `feature/connections/src/org/meshtastic/feature/connections/ui/ConnectionsPanes.kt` (added, +102/-0)
 ```diff
-@@ -2,7 +2,7 @@
- title: Desktop App
- parent: User Guide
- nav_order: 14
--last_updated: 2026-12-26
-+last_updated: 2026-12-27
- description: Install and use the Meshtastic Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
- aliases:
-   - desktop
-@@ -21,7 +21,7 @@ This page covers installing the Meshtastic desktop app, connecting a node, and h
- ### Linux
- 
- - Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
--- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-+- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. It also recommends `libnotify4`, which desktop notifications need. The `.rpm` and `.AppImage` carry no such recommendations.
- - The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
- - Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
- - Or build from source using `./kotlin run -m desktopApp`
-```
-
-**File**: `scripts/package-desktop.sh` (modified, +3/-2)
-```diff
-@@ -239,8 +239,9 @@ finish_deb() {
-     grep -qxF "$dep" <(sed -n 's/^Depends: //p' "$control" | tr ',|' '\n' | awk '{print $1}') ||
-       sed -i "/^Depends:/ s/\$/, $dep/" "$control"
-   done
--  # Emoji come from the system fonts, and Raspberry Pi OS ships no color emoji font.
--  grep -q '^Recommends:' "$control" || sed -i '/^Depends:/a Recommends: fonts-noto-color-emoji' "$control"
-+  # Emoji come from the system fonts, and Raspberry Pi OS ships no color emoji font. Notifications load libnotify at
-+  # run time, and the app runs without it.
-+  grep -q '^Recommends:' "$control" || sed -i '/^Depends:/a Recommends: fonts-noto-color-emoji, libnotify4' "$control"
-   dpkg-deb -b --root-owner-group "$dir" "$deb"
- }
- 
-```
-
----
-
-### Incident Patch 2: `74afe832` (2026-12-27)
-**Commit Message**: fix(desktop): drop Debian 12 support from the .deb (#8924)
-
-**File**: `desktopApp/packaging/linux/org.meshtastic.MeshtasticDesktop.metainfo.xml` (modified, +1/-1)
-```diff
-@@ -98,7 +98,7 @@
-   <releases>
-     <release version="2.8.7" date="2026-12-25">
-       <description>
--        <p>Clearer telemetry charts: gaps where a node went quiet, colored severity bands, twice the history and screen reader descriptions. The MQTT proxy stays connected with the screen off. Turning the packet log off clears it for every radio. Bigger touch targets. A TV remote works on the F-Droid map. Print a badge on 50 x 70 mm Niimbot B1 labels. Longer node values no longer cut off in some languages. Large meshes no longer freeze the traceroute map. Each logged packet shows which connection it came in on. Restore backups made with an older app version. Reset dialogs name the node. Importing channels leaves transparent mode alone. Smaller F-Droid downloads. The Linux .deb installs on Debian 12 again.</p>
-+        <p>Clearer telemetry charts: gaps where a node went quiet, colored severity bands, twice the history and screen reader descriptions. The MQTT proxy stays connected with the screen off. Turning the packet log off clears it for every radio. Bigger touch targets. A TV remote works on the F-Droid map. Print a badge on 50 x 70 mm Niimbot B1 labels. Longer node values no longer cut off in some languages. Large meshes no longer freeze the traceroute map. Each logged packet shows which connection it came in on. Restore backups made with an older app version. Reset dialogs name the node. Importing channels leaves transparent mode alone. Smaller F-Droid downloads. The Linux .deb lists the libraries it needs again.</p>
-       </description>
-     </release>
-     <release version="2.8.6" date="2026-11-27">
-```
-
-**File**: `scripts/package-desktop.sh` (modified, +1/-8)
-```diff
-@@ -227,15 +227,12 @@ build_dmg() {
-   echo "packaged $out/$(basename "$dmg")"
- }
- 
--# jpackage names each dependency after the package holding the library on the build host, sees no library packed in the
--# jar, and writes no Recommends, so finish its control file here.
-+# jpackage sees no library packed in the jar and writes no Recommends, so finish its control file here.
- finish_deb() {
-   local deb=$1 dir=$work/deb control dep needed=(libfontconfig1 libgcc-s1 libgl1 'libstdc++6')
-   rm -rf "$dir"
-   dpkg-deb -R "$deb" "$dir"
-   control=$dir/DEBIAN/control
--  # Debian 12 and Raspberry Pi OS have only the names without t64, which the t64 packages also provide.
--  sed -i -E '/^(Pre-Depends|Depends|Recommends):/ s/(lib[a-z0-9.+-]*)t64([^a-z0-9.+-]|$)/\1\2/g' "$control"
-   # What Skiko and Filament link from inside the jar; only the arm64 Skiko links EGL.
-   if grep -q '^Architecture: arm64$' "$control"; then needed+=(libegl1); fi
-   for dep in "${needed[@]}"; do
-@@ -245,10 +242,6 @@ finish_deb() {
-   # Emoji come from the system fonts, and Raspberry Pi OS ships no color emoji font.
-   grep -q '^Recommends:' "$control" || sed -i '/^Depends:/a Recommends: fonts-noto-color-emoji' "$control"
-   dpkg-deb -b --root-owner-group "$dir" "$deb"
--  if dpkg-deb -f "$deb" Pre-Depends Depends Recommends | grep -E 't64([^a-z0-9]|$)'; then
--    echo "a t64 dependency name is left in $(basename "$deb")" >&2
--    return 1
--  fi
- }
- 
- case $id in
-```
-
----
-
-### Incident Patch 3: `e6b67c3c` (2026-12-27)
-**Commit Message**: fix(node): correct traceroute colors and battery readings (#8920)
-
-**File**: `core/ui/src/org/meshtastic/core/ui/component/QrDialog.kt` (modified, +2/-2)
-```diff
-@@ -76,7 +76,7 @@ import org.meshtastic.core.ui.icon.Share
- import org.meshtastic.core.ui.label.LabelPrintSheet
- import org.meshtastic.core.ui.label.LabelSpec
- import org.meshtastic.core.ui.label.isLabelPrintSupported
--import org.meshtastic.core.ui.theme.SemanticColors
-+import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
- import org.meshtastic.core.ui.util.LocalNfcEmulationSupported
- import org.meshtastic.core.ui.util.LocalNfcEmulatorProvider
- import org.meshtastic.core.ui.util.LocalNfcScannerSupported
-@@ -157,7 +157,7 @@ fun QrDialog(
-             onDismiss = { writeSucceeded = null },
-             titleRes = Res.string.write_nfc,
-             messageRes = if (success) Res.string.write_nfc_success else Res.string.write_nfc_failed,
--            messageColor = if (success) SemanticColors.Success else MaterialTheme.colorScheme.error,
-+            messageColor = if (success) MaterialTheme.colorScheme.StatusGreen else MaterialTheme.colorScheme.error,
-             onConfirm = { writeSucceeded = null },
-             confirmTextRes = Res.string.okay,
-         )
-```
-
-**File**: `core/ui/src/org/meshtastic/core/ui/util/AlertPreviews.kt` (modified, +2/-2)
-```diff
-@@ -39,7 +39,7 @@ import org.meshtastic.core.ui.component.QrDialog
- import org.meshtastic.core.ui.icon.MeshtasticIcons
- import org.meshtastic.core.ui.icon.Warning
- import org.meshtastic.core.ui.theme.AppTheme
--import org.meshtastic.core.ui.theme.SemanticColors
-+import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
- 
- /** A helper component that renders an [AlertManager.AlertData] using the same logic as MainScreen. */
- @Composable
-@@ -133,7 +133,7 @@ fun PreviewNfcWriteSuccessAlert() {
-                 onDismiss = {},
-                 titleRes = Res.string.write_nfc,
-                 messageRes = Res.string.write_nfc_success,
--                messageColor = SemanticColors.Success,
-+                messageColor = MaterialTheme.colorScheme.StatusGreen,
-                 onConfirm = {},
-                 confirmTextRes = Res.string.okay,
-             )
-```
-
-**File**: `feature/node/src/org/meshtastic/feature/node/metrics/ChartGaps.kt` (modified, +17/-4)
-```diff
-@@ -50,16 +50,29 @@ internal fun <T> splitAtGaps(items: List<T>, timeSeconds: (T) -> Int): List<List
-  */
- internal data class GapRun(val line: Int, val run: Int, val isLone: Boolean)
- 
--/** Adds [items] as line number [line] of the layer, cut at outages. Draw the layer with [gapLineProvider]. */
-+/**
-+ * Adds [items] as line number [line] of the layer, cut at outages and at readings whose [value] is null. Draw the layer
-+ * with [gapLineProvider].
-+ */
- internal fun <T> LineCartesianLayerModel.BuilderScope.gapSeries(
-     items: List<T>,
-     timeSeconds: (T) -> Int,
-     line: Int = 0,
--    value: (T) -> Number,
-+    value: (T) -> Number?,
- ) {
--    splitAtGaps(items.sortedBy(timeSeconds), timeSeconds).forEachIndexed { run, readings ->
--        series(x = readings.map(timeSeconds), y = readings.map(value), key = GapRun(line, run, readings.size == 1))
-+    splitAtGaps(items.sortedBy(timeSeconds), timeSeconds)
-+        .flatMap { readings -> readings.map { timeSeconds(it) to value(it) }.splitAtMissing() }
-+        .forEachIndexed { run, points ->
-+            series(x = points.map { it.first }, y = points.map { it.second }, key = GapRun(line, run, points.size == 1))
-+        }
-+}
-+
-+private fun List<Pair<Int, Number?>>.splitAtMissing(): List<List<Pair<Int, Number>>> {
-+    val runs = mutableListOf(mutableListOf<Pair<Int, Number>>())
-+    forEach { (time, value) ->
-+        if (value != null) runs.last().add(time to value) else runs.add(mutableListOf())
-     }
-+    return runs.filter { it.isNotEmpty() }
- }
- 
- /** Styles every run a [gapSeries] added with the line it belongs to. */
-```
-
-**File**: `feature/node/src/org/meshtastic/feature/node/metrics/DeviceMetrics.kt` (modified, +15/-7)
-```diff
-@@ -113,6 +113,13 @@ private val LEGEND_DATA =
-         LegendData(nameRes = Res.string.air_utilization, color = Device.AIR_UTIL.color, isLine = true),
-     )
- 
-+/**
-+ * The battery percentage this reading carries, or null when it carries none: firmware sends a level above 100 for
-+ * external power, whose percentage is unknown, and 0 for no reading.
-+ */
-+internal val Telemetry.batteryPercent: Int?
-+    get() = device_metrics?.battery_level?.takeIf { it in 1..100 }
-+
- @Suppress("LongMethod")
- @Composable
- fun DeviceMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) {
-@@ -123,7 +130,7 @@ fun DeviceMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) {
- 
-     val exportLauncher = rememberSaveFileLauncher { uri -> viewModel.saveDeviceMetricsCSV(uri, data) }
- 
--    val hasBattery = remember(data) { data.any { it.device_metrics?.battery_level != null } }
-+    val hasBattery = remember(data) { data.any { it.batteryPercent != null } }
-     val hasVoltage = remember(data) { data.any { it.device_metrics?.voltage != null } }
-     val hasChUtil = remember(data) { data.any { it.device_metrics?.channel_utilization != null } }
-     val hasAirUtil = remember(data) { data.any { it.device_metrics?.air_util_tx != null } }
-@@ -257,19 +264,20 @@ private fun DeviceMetricsChart(
-                 },
-             )
- 
--        val batteryData = remember(telemetries) { telemetries.filter { it.device_metrics?.battery_level != null } }
-+        val batteryData = remember(telemetries) { telemetries.filter { it.batteryPercent != null } }
-         val chUtilData = remember(telemetries) { telemetries.filter { it.device_metrics?.channel_utilization != null } }
-         val airUtilData = remember(telemetries) { telemetries.filter { it.device_metrics?.air_util_tx != null } }
-         val voltageData = remember(telemetries) { telemetries.filter { it.device_metrics?.voltage != null } }
- 
-         val hasPercentData = batteryData.isNotEmpty() || chUtilData.isNotEmpty() || airUtilData.isNotEmpty()
- 
--        LaunchedEffect(batteryData, chUtilData, airUtilData, voltageData) {
-+        LaunchedEffect(telemetries, chUtilData, airUtilData, voltageData) {
-             modelProducer.runTransaction {
-                 /* Series for Left Axis (0-100%) */
-                 if (hasPercentData) {
-                     lineModel {
--                        gapSeries(batteryData, { it.time }, line = 0) { it.device_metrics?.battery_level ?: 0 }
-+                        // Every reading, so the line breaks where the node was on external power.
-+                        gapSeries(telemetries, { it.time }, line = 0) { it.batteryPercent }
-                         gapSeries(chUtilData, { it.time }, line = 1) { it.device_metrics?.channel_utilization ?: 0f }
-                         gapSeries(airUtilData, { it.time }, line = 2) { it.device_metrics?.air_util_tx ?: 0f }
-                     }
-@@ -337,7 +345,7 @@ private fun DeviceMetricsChart(
-                         batteryLabel,
-                         batteryData,
-                         { it.time },
--                        { it.device_metrics?.battery_level ?: 0 },
-+                        { it.batteryPercent ?: 0 },
-                     ) {
-                         MetricFormatter.percent(it.toFloat(), 1)
-                     },
-@@ -456,7 +464,7 @@ private fun DeviceMetricsCard(
-                 )
- 
-                 Row(verticalAlignment = Alignment.CenterVertically) {
--                    if (deviceMetrics?.battery_level != null) {
-+                    if (telemetry.batteryPercent != null) {
-                         MetricIndicator(Device.BATTERY.color)
-                         Spacer(Modifier.width(4.dp))
-                     }
-@@ -465,7 +473,7 @@ private fun DeviceMetricsCard(
-                         Spacer(Modifier.width(8.dp))
-                     }
-                     MaterialBatteryInfo(
--                        level = deviceMetrics?.battery_level ?: 0,
-+                        level = deviceMetrics?.battery_level?.takeIf { it > 0 },
-                         voltage = deviceMetrics?.voltage ?: 0f,
-                     )
-                 }
-```
-
-**File**: `feature/node/src/org/meshtastic/feature/node/metrics/TracerouteChart.kt` (modified, +3/-3)
-```diff
-@@ -124,10 +124,10 @@ internal fun tracerouteRequestState(
- }
- 
- /**
-- * Chart series colours for the three traceroute metrics. Forward and return use the same colours as the routes on the
-- * traceroute map, and the round trip is purple so it isn't mistaken for either direction.
-+ * Colours of the three traceroute metrics, in the chart and on the cards. Forward and return use the same colours as
-+ * the routes on the traceroute map, and the round trip is purple so it isn't mistaken for either direction.
-  */
--private enum class TracerouteMetric(val color: Color) {
-+internal enum class TracerouteMetric(val color: Color) {
-     FORWARD_HOPS(TracerouteColors.OutgoingRoute),
-     RETURN_HOPS(TracerouteColors.ReturnRoute),
-     ROUND_TRIP(GraphColors.Purple),
-```
-
-**File**: `feature/node/src/org/meshtastic/feature/node/metrics/TracerouteLog.kt` (modified, +3/-4)
-```diff
-@@ -97,7 +97,6 @@ import org.meshtastic.core.ui.icon.PersonSearch
- import org.meshtastic.core.ui.icon.Route
- import org.meshtastic.core.ui.icon.Speed
- import org.meshtastic.core.ui.icon.Visibility
--import org.meshtastic.core.ui.theme.GraphColors
- import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
- import org.meshtastic.core.ui.theme.StatusColors.StatusOrangeText
- import org.meshtastic.core.ui.theme.StatusColors.StatusRed
-@@ -382,7 +381,7 @@ private fun TracerouteCardMetrics(point: TraceroutePoint) {
-     ) {
-         point.forwardHops?.let { hops ->
-             Row(verticalAlignment = Alignment.CenterVertically) {
--                MetricIndicator(GraphColors.Blue)
-+                MetricIndicator(TracerouteMetric.FORWARD_HOPS.color)
-                 Spacer(Modifier.width(4.dp))
-                 Text(
-                     text = formatString("%s: %d", stringResource(Res.string.traceroute_forward_hops), hops),
-@@ -392,7 +391,7 @@ private fun TracerouteCardMetrics(point: TraceroutePoint) {
-         }
-         point.returnHops?.let { hops ->
-             Row(verticalAlignment = Alignment.CenterVertically) {
--                MetricIndicator(GraphColors.Green)
-+                MetricIndicator(TracerouteMetric.RETURN_HOPS.color)
-                 Spacer(Modifier.width(4.dp))
-                 Text(
-                     text = formatString("%s: %d", stringResource(Res.string.traceroute_return_hops), hops),
-@@ -402,7 +401,7 @@ private fun TracerouteCardMetrics(point: TraceroutePoint) {
-         }
-         point.roundTripSeconds?.let { rtt ->
-             Row(verticalAlignment = Alignment.CenterVertically) {
--                MetricIndicator(GraphColors.Orange)
-+                MetricIndicator(TracerouteMetric.ROUND_TRIP.color)
-                 Spacer(Modifier.width(4.dp))
-                 Text(
-                     text = formatString("%s: %.1f s", stringResource(Res.string.traceroute_round_trip), rtt),
-```
-
-**File**: `feature/node/test/org/meshtastic/feature/node/metrics/BatteryPercentTest.kt` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,102 @@
 +/*
 + * Copyright (c) 2026 Meshtastic LLC
 + *
@@ -918,64 +608,590 @@ Observed empirical fixes and code patches:
 + * You should have received a copy of the GNU General Public License
 + * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 + */
-+package org.meshtastic.feature.node.metrics
++package org.meshtastic.feature.connections.ui
 +
-+import org.meshtastic.proto.DeviceMetrics
-+import org.meshtastic.proto.Telemetry
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertNull
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.ColumnScope
++import androidx.compose.foundation.layout.PaddingValues
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.foundation.layout.calculateEndPadding
++import androidx.compose.foundation.layout.calculateStartPadding
++import androidx.compose.foundation.layout.consumeWindowInsets
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.verticalScroll
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.movableContentOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberUpdatedState
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.platform.LocalLayoutDirection
++import androidx.compose.ui.unit.Dp
++import androidx.compose.ui.unit.dp
++import org.meshtastic.core.ui.component.AdaptiveTwoPane
++import org.meshtastic.core.ui.component.isAdaptiveTwoPaneSplit
 +
-+/** The battery rule of meshtastic/design#194: only 1 to 100 is a percentage. */
-+class BatteryPercentTest {
-+    private fun reading(level: Int?): Telemetry {
-+        val metrics = DeviceMetrics.Builder().also { it.battery_level = level }.build()
-+        return Telemetry.Builder().also { it.device_metrics = metrics }.build()
++/**
++ * Lays the connection [header] and the [deviceList] side by side in a wide window, and otherwise hands the header to
++ * the list as its first item, so one scroll reaches everything at any font scale.
++ */
++@Composable
++internal fun ConnectionsPanes(
++    paddingValues: PaddingValues,
++    fabClearance: Dp,
++    header: @Composable ColumnScope.() -> Unit,
++    deviceList: @Composable (Modifier, PaddingValues, (@Composable () -> Unit)?) -> Unit,
++) {
++    // Not movable: a list item composes at layout, too late to claim movable content, and Compose crashes when the
++    // split
++    // pane that held it is already gone.
++    val headerColumn: @Composable (Modifier) -> Unit = { headerModifier ->
++        Column(modifier = headerModifier, verticalArrangement = Arrangement.spacedBy(HeaderItemSpacing)) { header() }
 +    }
 +
-+    @Test
-+    fun externalPowerAndNoReadingAreNotPercentages() {
-+        assertNull(reading(101).batteryPercent)
-+        assertNull(reading(0).batteryPercent)
-+        assertNull(reading(null).batteryPercent)
++    // Movable so the list's state survives a fold or resize across the breakpoint.
++    val currentDeviceList by rememberUpdatedState(deviceList)
++    val movableDeviceList = remember {
++        movableContentOf<Modifier, PaddingValues, (@Composable () -> Unit)?> { listModifier, listPadding, listHeader ->
++            currentDeviceList(listModifier, listPadding, listHeader)
++        }
 +    }
 +
-+    @Test
-+    fun everyLevelFromOneToAHundredIsAPercentage() {
-+        assertEquals(1, reading(1).batteryPercent)
-+        assertEquals(100, reading(100).batteryPercent)
++    if (isAdaptiveTwoPaneSplit()) {
++        Column(
++            modifier = Modifier.fillMaxSize().padding(paddingValues).padding(horizontal = 16.dp),
++            verticalArrangement = Arrangement.spacedBy(16.dp),
++        ) {
++            Spacer(modifier = Modifier.height(4.dp))
++            // Each pane scrolls on its own, so a tall header (large font scale) can't push its own actions
++            // off screen.
++            AdaptiveTwoPane(
++                first = {
++                    headerColumn(Modifier.verticalScroll(rememberScrollState()))
++                },
++                second = {
++                    movableDeviceList(Modifier.weight(1f).fillMaxWidth(), PaddingValues(bottom = fabClearance), null)
++                },
++            )
++        }
++    } else {
++        val layoutDirection = LocalLayoutDirection.current
++        movableDeviceList(
++            Modifier.fillMaxSize().consumeWindowInsets(paddingValues),
++            PaddingValues(
++                start = paddingValues.calculateStartPadding(layoutDirection) + 16.dp,
++                top = paddingValues.calculateTopPadding() + 20.dp,
++                end = paddingValues.calculateEndPadding(layoutDirection) + 16.dp,
++                bottom = paddingValues.calculateBottomPadding() + fabClearance,
++            ),
++        ) {
++            headerColumn(Modifier)
++        }
 +    }
 +}
 ```
 
-**File**: `feature/node/test/org/meshtastic/feature/node/metrics/ChartGapsTest.kt` (modified, +12/-0)
+**File**: `feature/connections/src/org/meshtastic/feature/connections/ui/ConnectionsScreen.kt` (modified, +7/-63)
 ```diff
-@@ -83,4 +83,16 @@ class ChartGapsTest {
-             model.series.map { run -> run.map { it.x } },
-         )
-     }
+@@ -28,18 +28,11 @@ import androidx.compose.foundation.layout.ColumnScope
+ import androidx.compose.foundation.layout.PaddingValues
+ import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.Spacer
+-import androidx.compose.foundation.layout.calculateEndPadding
+-import androidx.compose.foundation.layout.calculateStartPadding
+-import androidx.compose.foundation.layout.consumeWindowInsets
+-import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.heightIn
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.width
+-import androidx.compose.foundation.rememberScrollState
+-import androidx.compose.foundation.verticalScroll
+ import androidx.compose.material3.Button
+ import androidx.compose.material3.Card
+ import androidx.compose.material3.CardDefaults
+@@ -50,14 +43,12 @@ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.movableContentOf
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.rememberUpdatedState
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+-import androidx.compose.ui.platform.LocalLayoutDirection
+ import androidx.compose.ui.platform.LocalUriHandler
+ import androidx.compose.ui.text.style.TextAlign
+ import androidx.compose.ui.unit.dp
+@@ -109,7 +100,6 @@ import org.meshtastic.core.resources.transmit_disabled
+ import org.meshtastic.core.resources.transmit_disabled_summary
+ import org.meshtastic.core.resources.unknown_device
+ import org.meshtastic.core.resources.wifi_unavailable
+-import org.meshtastic.core.ui.component.AdaptiveTwoPane
+ import org.meshtastic.core.ui.component.ImportKind
+ import org.meshtastic.core.ui.component.ListItem
+ import org.meshtastic.core.ui.component.MainAppBar
+@@ -118,7 +108,6 @@ import org.meshtastic.core.ui.component.PermissionRationaleDialog
+ import org.meshtastic.core.ui.component.PermissionRecoveryCard
+ import org.meshtastic.core.ui.component.RecoveryCard
+ import org.meshtastic.core.ui.component.TransparentModeBanner
+-import org.meshtastic.core.ui.component.isAdaptiveTwoPaneSplit
+ import org.meshtastic.core.ui.icon.AppSettingsAlt
+ import org.meshtastic.core.ui.icon.Bluetooth
+ import org.meshtastic.core.ui.icon.CellTower
+@@ -884,62 +873,17 @@ fun ConnectionsScreen(
+                 )
+             }
+ 
+-        // Movable so the header's and the list's state survive a fold or resize across the breakpoint.
+-        val currentHeader by rememberUpdatedState(connectionHeader)
+-        val currentDeviceList by rememberUpdatedState(deviceListPane)
+-        val header = remember { movableContentOf<ColumnScope> { currentHeader(it) } }
+-        val deviceList = remember {
+-            movableContentOf<Modifier, PaddingValues, (@Composable () -> Unit)?> {
+-                    listModifier,
+-                    listPadding,
+-                    listHeader,
+-                ->
+-                currentDeviceList(listModifier, listPadding, listHeader)
+-            }
+-        }
+-
+-        val fabClearance = if (onConnectCode != null) FabClearance else 0.dp
+-        if (isAdaptiveTwoPaneSplit()) {
+-            Column(
+-                modifier = Modifier.fillMaxSize().padding(paddingValues).padding(horizontal = 16.dp),
+-                verticalArrangement = Arrangement.spacedBy(16.dp),
+-            ) {
+-                Spacer(modifier = Modifier.height(4.dp))
+-                // Each pane scrolls on its own, so a tall header (large font scale) can't push its own actions
+-                // off screen.
+-                AdaptiveTwoPane(
+-                    first = {
+-                        Column(
+-                            modifier = Modifier.verticalScroll(rememberScrollState()),
+-                            verticalArrangement = Arrangement.spacedBy(HeaderItemSpacing),
+-                        ) {
+-                            header(this)
+-                        }
+-                    },
+-                    second = {
+-                        deviceList(Modifier.weight(1f).fillMaxWidth(), PaddingValues(bottom = fabClearance), null)
+-                    },
+-                )
+-            }
+-        } else {
+-            val layoutDirection = LocalLayoutDirection.current
+-            deviceList(
+-                Modifier.fillMaxSize().consumeWindowInsets(paddingValues),
+-                PaddingValues(
+-                    start = paddingValues.calculateStartPadding(layoutDirection) + 16.dp,
+-                    top = paddingValues.calculateTopPadding() + 20.dp,
+-                    end = paddingValues.calculateEndPadding(layoutDirection) 
+```
+
+**File**: `feature/connections/test@jvm/org/meshtastic/feature/connections/ui/ConnectionsPanesTest.kt` (added, +92/-0)
+```diff
+@@ -0,0 +1,92 @@
++/*
++ * Copyright (c) 2026 Meshtastic LLC
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++package org.meshtastic.feature.connections.ui
 +
-+    /** meshtastic/design#194: a sample with no known battery percentage is a gap, however short. */
++import androidx.compose.foundation.layout.PaddingValues
++import androidx.compose.foundation.lazy.LazyColumn
++import androidx.compose.material3.Scaffold
++import androidx.compose.material3.Text
++import androidx.compose.material3.TextButton
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.CompositionLocalProvider
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableIntStateOf
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.platform.LocalWindowInfo
++import androidx.compose.ui.platform.WindowInfo
++import androidx.compose.ui.test.ExperimentalTestApi
++import androidx.compose.ui.test.assertIsDisplayed
++import androidx.compose.ui.test.onNodeWithText
++import androidx.compose.ui.test.performClick
++import androidx.compose.ui.test.v2.runComposeUiTest
++import androidx.compose.ui.unit.DpSize
++import androidx.compose.ui.unit.IntSize
++import androidx.compose.ui.unit.dp
++import org.meshtastic.core.ui.theme.AppTheme
++import kotlin.test.Test
++
++/** A window that crosses the two-pane breakpoint, as a rotation, fold or resize does. */
++@OptIn(ExperimentalTestApi::class)
++class ConnectionsPanesTest {
++
 +    @Test
-+    fun gapSeriesCutsALineAtAReadingWithNoValue() {
-+        val values = mapOf(0 to 80, 60 to 79, 120 to null, 180 to 90, 240 to 91)
-+        val model = LineCartesianLayerModel.build { gapSeries(values.keys.toList(), { it }) { values[it] } }
++    fun resizingAcrossTheBreakpointShowsTheHeaderAndKeepsTheListState() = runComposeUiTest {
++        val window = ResizableWindow()
++        setContent {
++            CompositionLocalProvider(LocalWindowInfo provides window) { AppTheme { Panes() } }
++        }
++        onNodeWithText("list taps 0").performClick()
++        onNodeWithText("list taps 1").assertIsDisplayed()
 +
-+        assertEquals(
-+            listOf(listOf(0.0, 60.0), listOf(180.0, 240.0)),
-+            model.series.map { run -> run.map { it.x } },
-+        )
++        repeat(3) {
++            window.wide = !window.wide
++            waitForIdle()
++            onNodeWithText("header").assertIsDisplayed()
++            onNodeWithText("list taps 1").assertIsDisplayed()
++        }
 +    }
++
++    @Composable
++    private fun Panes() {
++        Scaffold { padding ->
++            ConnectionsPanes(
++                paddingValues = padding,
++                fabClearance = 0.dp,
++                header = { Text("header") },
++                deviceList = { modifier, contentPadding: PaddingValues, header ->
++                    var taps by remember { mutableIntStateOf(0) }
++                    LazyColumn(modifier = modifier, contentPadding = contentPadding) {
++                        header?.let { item(key = "header") { it() } }
++                        item(key = "device") { TextButton(onClick = { taps++ }) { Text("list taps $taps") } }
++                    }
++                },
++            )
++        }
++    }
++
++    private class ResizableWindow : WindowInfo {
++        var wide by mutableStateOf(true)
++        override val isWindowFocused = true
++        override val containerDpSize: DpSize
++            get() = if (wide) DpSize(1000.dp, 700.dp) else DpSize(400.dp, 700.dp)
++
++        override val containerSize: IntSize
++            get() = if (wide) IntSize(1000, 700) else IntSize(400, 700)
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `6ba1e671` (2027-01-01)
+**Commit Message**: fix(connections): show when a connection is waiting to resume (#8957)
+
+**File**: `.skills/compose-ui/strings-index.txt` (modified, +1/-0)
+```diff
+@@ -362,6 +362,7 @@ connection_retry_in
+ connection_retry_now
+ connection_status
+ connection_stopped_retrying_select
++connection_waiting_to_resume
+ connections
+ contact_draft_prefix
+ contact_muted_snackbar
+```
+
+**File**: `core/repository/src/org/meshtastic/core/repository/ConnectionStateProvider.kt` (modified, +7/-0)
+```diff
+@@ -36,4 +36,11 @@ interface ConnectionStateProvider {
+      * @see ServiceRepository.connectionState
+      */
+     val connectionState: StateFlow<ConnectionState>
++
++    /**
++     * Whether a connect is requested and the service will open the link by itself once the environment allows it — the
++     * adapter returning, or a transport suppression lifting. Read beside [connectionState]: only a
++     * [ConnectionState.Disconnected] selected radio with this flag set is waiting to resume, not stopped.
++     */
++    val connectPending: StateFlow<Boolean>
  }
 ```
 
+**File**: `core/repository/src/org/meshtastic/core/repository/ServiceStateWriter.kt` (modified, +3/-0)
+```diff
+@@ -33,6 +33,9 @@ interface ServiceStateWriter {
+     /** Publishes the connection state. Only the radio service writes it. */
+     fun setConnectionState(connectionState: ConnectionState)
+ 
++    /** Publishes whether a requested connect is held for the environment and will resume on its own. */
++    fun setConnectPending(pending: Boolean)
++
+     /** Sets the current client notification. */
+     fun setClientNotification(notification: ClientNotification?)
+ 
+```
+
+**File**: `core/resources/composeResources/values/strings.xml` (modified, +1/-0)
+```diff
+@@ -404,6 +404,7 @@
+     <string name="connection_retry_now">Retrying now (attempt %1$d)</string>
+     <string name="connection_status">Current connections:</string>
+     <string name="connection_stopped_retrying_select">Stopped retrying. Select Connect to try again.</string>
++    <string name="connection_waiting_to_resume">Waiting to connect</string>
+     <string name="connections">Connection</string>
+     <string name="contact_draft_prefix">Draft: %1$s</string>
+     <string name="contact_muted_snackbar">Muted %1$s</string>
+```
+
+**File**: `core/service/src/org/meshtastic/core/service/LinkEnvironmentObserver.kt` (modified, +17/-11)
+```diff
+@@ -58,18 +58,21 @@ class LinkEnvironmentObserver(
+     /**
+      * Starts once. [onBluetoothRestored] runs with true when the Bluetooth adapter turns on, which ends a client's
+      * backoff or starts its connect over, and with false for the adapter's state at start, which is not a return from
+-     * off but can still find a link held moments earlier. It receives the on reading's sequence and the latest observed
+-     * off reading's sequence (0 when none was observed): the on sequence identifies when the adapter published it so a
+-     * delayed return cannot act on a newer link, and the off sequence tells a link opened after that off apart from one
+-     * stalled before it. The callback returns without waiting so the adapter watch keeps collecting while the
+-     * supervisor handles the report; [onRecovered] runs when the network or the selected USB device comes back, which
+-     * ends a backoff early; [onTransportSuppressed] runs with true when a firmware-maintenance operation takes the port
+-     * and false when it ends.
++     * off but can still find a link held moments earlier. [onBluetoothRestored] receives the on reading's sequence and
++     * the latest observed off reading's sequence (0 when none was observed): the on sequence identifies when the
++     * adapter published it so a delayed return cannot act on a newer link, and the off sequence tells a link opened
++     * after that off apart from one stalled before it. [onBluetoothLost] runs when a distinct reading turns the adapter
++     * off after an earlier reading, without waiting for the supervisor, and the reading at start is not a loss. The
++     * restored callback returns without waiting so the adapter watch keeps collecting while the supervisor handles the
++     * report; [onRecovered] runs when the network or the selected USB device comes back, which ends a backoff early;
++     * [onTransportSuppressed] runs with true when a firmware-maintenance operation takes the port and false when it
++     * ends.
+      */
+     fun start(
+         selectedAddress: Flow<String?>,
+         onRecovered: () -> Unit,
+         onBluetoothRestored: (returnedFromOff: Boolean, readingSequence: Long, lastOffSequence: Long) -> Unit,
++        onBluetoothLost: () -> Unit = {},
+         onTransportSuppressed: suspend (Boolean) -> Unit,
+     ) {
+         if (!started.compareAndSet(expect = false, update = true)) return
+@@ -85,10 +88,13 @@ class LinkEnvironmentObserver(
+             .distinctUntilChanged { old, new -> old.enabled == new.enabled }
+             .withIndex()
+             .onEach { (index, reading) ->
+-                if (!reading.enabled) {
+-                    lastOffSequence = reading.sequence
+-                } else {
+-                    onBluetoothRestored(index > 0, reading.sequence, lastOffSequence)
++                when {
++                    reading.enabled -> onBluetoothRestored(index > 0, reading.sequence, lastOffSequence)
++
++                    else -> {
++                        lastOffSequence = reading.sequence
++                        if (index > 0) onBluetoothLost()
++                    }
+                 }
+             }
+             .catch { Logger.e(it) { "bluetoothRepository.adapterAvailability flow crashed" } }
+```
+
+**File**: `core/service/src/org/meshtastic/core/service/RadioControllerImpl.kt` (modified, +3/-0)
+```diff
+@@ -291,6 +291,9 @@ class RadioControllerImpl(
+     override val connectionState: StateFlow<ConnectionState>
+         get() = serviceRepository.connectionState
+ 
++    override val connectPending: StateFlow<Boolean>
++        get() = serviceRepository.connectPending
++
+     override val clientNotification: StateFlow<ClientNotification?>
+         get() = serviceRepository.clientNotification
+ 
+```
+
+**File**: `core/service/src/org/meshtastic/core/service/ServiceRepositoryImpl.kt` (modified, +7/-0)
+```diff
+@@ -48,6 +48,13 @@ open class ServiceRepositoryImpl : ServiceRepository {
+         this.connectionState.value = connectionState
+     }
+ 
++    final override val connectPending: StateFlow<Boolean>
++        field: MutableStateFlow<Boolean> = MutableStateFlow(false)
++
++    override fun setConnectPending(pending: Boolean) {
++        connectPending.value = pending
++    }
++
+     final override val clientNotification: StateFlow<ClientNotification?>
+         field: MutableStateFlow<ClientNotification?> = MutableStateFlow(null)
+ 
+```
+
+**File**: `core/service/src/org/meshtastic/core/service/SharedRadioInterfaceService.kt` (modified, +110/-21)
+```diff
+@@ -357,11 +357,16 @@ class SharedRadioInterfaceService(
+         // The pipeline cannot close the link it runs on, so the close runs beside it.
+         override fun onSnapshotInstallFailed(session: RadioSessionContext) {
+             processLifecycle.coroutineScope.launch {
+-                linkMutex.withLock {
+-                    if (activeLink.value !== active) return@withLock
++                withLinkLock {
++                    if (activeLink.value !== active) return@withLinkLock
+                     ignoreExceptionSuspend { closeLinkLocked() }
++                    // A connect the environment now holds is idle, not the failure the closed link left showing.
+                     idleState.value =
+-                        ConnectionState.Failed(MeshtasticException.HandshakeTimeout(SNAPSHOT_INSTALL_STAGE))
++                        if (isConnectHeld()) {
++                            ConnectionState.Disconnected
++                        } else {
++                            ConnectionState.Failed(MeshtasticException.HandshakeTimeout(SNAPSHOT_INSTALL_STAGE))
++                        }
+                     connectionErrorReasons.trySend(
+                         TransportDisconnectReason.HandshakeRecoveryExhausted to active.address,
+                     )
+@@ -423,7 +428,7 @@ class SharedRadioInterfaceService(
+      * link is opened and no transport [ConnectionState.Failed] is published; the support check here keeps the hold to a
+      * platform that can report the adapter turning on.
+      */
+-    private fun bluetoothAdapterHoldsOff(address: String): Boolean =
++    private fun bluetoothAdapterHoldsOff(address: String?): Boolean =
+         address.isBluetoothAddress && bluetoothRepository.isSupported && !bluetoothRepository.isAdapterEnabled()
+ 
+     private fun openLink(address: String, openedAtAdapterSequence: Long) {
+@@ -540,19 +545,19 @@ class SharedRadioInterfaceService(
+     private fun onBluetoothRestored(returnedFromOff: Boolean, readingSequence: Long, lastOffSequence: Long) {
+         val observed = activeLink.value
+         processLifecycle.coroutineScope.launch {
+-            linkMutex.withLock {
+-                if (!bluetoothRepository.isAdapterEnabled()) return@withLock
++            withLinkLock {
++                if (!bluetoothRepository.isAdapterEnabled()) return@withLinkLock
+                 val active = activeLink.value
+                 if (active == null) {
+                     if (connectionRequested && getBondedDeviceAddress().isBluetoothAddress) openLinkLocked()
+-                    return@withLock
++                    return@withLinkLock
+                 }
+-                if (!returnedFromOff) return@withLock
++                if (!returnedFromOff) return@withLinkLock
+                 val observedCurrent = observed === active
+                 val readingBeforeLinkOpened = readingSequence > 0 && active.openedAtAdapterSequence >= readingSequence
+                 if (!observedCurrent || readingBeforeLinkOpened) {
+                     active.nudgeParkedBluetooth()
+-                    return@withLock
++                    return@withLinkLock
+                 }
+                 val openedAfterObservedOff = lastOffSequence > 0 && active.openedAtAdapterSequence >= lastOffSequence
+                 val endedBackoff = active.link.retryNow()
+@@ -582,15 +587,83 @@ class SharedRadioInterfaceService(
+         }
+     }
+ 
++    /**
++     * Records the user's connect intent. Nothing is published here: the pending report is computed once per section, at
++     * exit, from the state the section settled — a connect that opened at once, or one that failed outright, was never
++     * held.
++     */
++    private fun setConnectRequested(requested: Boolean) {
++        connectionRequested = requested
++    }
++
++    /**
++     * Whether the requested connect is held by the environment for the selected radio: a ready admission, no open link,
++     * and either a firmware-maintenance suppression or the Bluetooth adapter off for a selected Bluetooth radio.
++     */
++    private fun isConnectHeld(): Boolean {
++        val address = getDeviceAddress()
++        return connectionRequested &&
++            linkAdmission.value.isReadyFor(address) &&
++            activeLink.value == null &&
++            (radioOperationLock.suppressesTransport || bluetoothAdapterHoldsOff(getBondedDeviceAddress()))
++    }
++
++    /**
++     * The adapter turned off after an earlier reading. A requested connect the adapter now holds opens by itself when
++     * it returns, so the card shows the hold instead of the stale failure the last attempt left behind. The event runs
++     * as a link section so it linearizes with disconnect, deselection, radio switches and link closes; the live checks
++     * in [isConnectHeld] and [publishConnectPending] revalidate a queued loss that lands after the adapter returned or
++     * the selection moved, and the loss itself opens no link and ends no backoff.
++     */
++    private fun onBluetoothLost() {
++        if
+```
+
+---
+
+### Incident Patch 3: `68b59474` (2027-01-01)
+**Commit Message**: fix(notifications): open Messages from the grouped message notification (#8991)
+
+**File**: `core/navigation/src/org/meshtastic/core/navigation/NotificationDeepLinks.kt` (modified, +3/-0)
+```diff
+@@ -24,6 +24,9 @@ object NotificationDeepLinks {
+     /** Messages, reactions and alerts open their conversation. */
+     fun conversation(contactKey: String): String = "messages/$contactKey"
+ 
++    /** The messages group summary stands for several conversations, so it opens the conversation list. */
++    const val MESSAGES: String = "messages"
++
+     /** New-node and low-battery notifications open the node. */
+     fun nodeDetail(nodeNum: Int): String = "nodes/$nodeNum"
+ 
+```
+
+**File**: `core/navigation/test@nonAndroid/org/meshtastic/core/navigation/NotificationDeepLinksTest.kt` (modified, +1/-0)
+```diff
+@@ -30,6 +30,7 @@ class NotificationDeepLinksTest {
+             listOf(ContactsRoute.Contacts, ContactsRoute.Messages("0^all")),
+             route(NotificationDeepLinks.conversation("0^all")),
+         )
++        assertEquals(listOf(ContactsRoute.Contacts), route(NotificationDeepLinks.MESSAGES))
+         assertEquals(
+             listOf(NodesRoute.Nodes, NodesRoute.NodeDetail(destNum = 42)),
+             route(NotificationDeepLinks.nodeDetail(42)),
+```
+
+**File**: `core/service/src@android/org/meshtastic/core/service/MeshNotificationManagerImpl.kt` (modified, +1/-0)
+```diff
+@@ -739,6 +739,7 @@ internal constructor(
+         val summary =
+             NotificationSpec(
+                 channel = NotificationChannelSpec.DirectMessages,
++                tap = deepLink(NotificationDeepLinks.MESSAGES, SUMMARY_ID),
+                 title = appName,
+                 text = lines.lastOrNull(),
+                 style = StyleSpec.Inbox(appName, lines),
+```
+
+**File**: `core/service/test@android/org/meshtastic/core/service/MeshNotificationManagerImplConversationTest.kt` (modified, +1/-0)
+```diff
+@@ -294,6 +294,7 @@ class MeshNotificationManagerImplConversationTest {
+ 
+             val summary = h.system.activeByTag("message_summary").values.single()
+             assertTrue(summary.groupAlertChildrenOnly)
++            assertEquals("meshtastic://meshtastic/messages", (summary.tap as TapTarget.DeepLink).uri)
+             // The summary line is rebuilt from the child's real MessagingStyle, so it carries the actual sender, but
+             // the
+             // summary itself is not a conversation Android Auto could try to answer.
+```
+
 #### Recent Merged Pull Requests:
-- **PR #8928** (2026-12-28): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
-- **PR #8927** (2026-12-28): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
-- **PR #8926** (2026-12-28): fix(desktop): recommend libnotify in the .deb (@jamesarich)
-- **PR #8925** (2026-12-28): docs: update CHANGELOG.md (@jamesarich)
-- **PR #8924** (2026-12-27): fix(desktop): drop Debian 12 support from the .deb (@jamesarich)
-- **PR #8923** (2026-12-27): docs(release): add the last 2.8.7 highlights (@jamesarich)
+- **PR #8995** (2027-01-01): chore: Scheduled updates (Baseline Profile) (@jamesarich)
+- **PR #8994** (2027-01-01): chore(deps): update glob to v15.0.21 (@renovate[bot])
+- **PR #8993** (2027-01-01): chore(deps): update ruby to v4.1.0 (@renovate[bot])
+- **PR #8992** (2027-01-01): fix(connections): stop the crash when the window narrows (@jamesarich)
+- **PR #8991** (2027-01-01): fix(notifications): open Messages from the grouped message notification (@jamesarich)
+- **PR #8990** (2027-01-01): chore(deps): update takpacket-sdk to 0.11.5 (@jamesarich)
 
 ---
 
@@ -995,30 +1211,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): recommend libnotify in the .deb
+## X. connections): stop the crash when the window narrows
 
 **RULE**:
-When implementing operations in `docs/en/user/desktop.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/connections/src/org/meshtastic/feature/connections/ui/ConnectionsPanes.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b554d1f0`: desktop): recommend libnotify in the .deb. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f984ec7`: connections): stop the crash when the window narrows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/user/desktop.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/connections/src/org/meshtastic/feature/connections/ui/ConnectionsPanes.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-last_updated: 2026-12-27
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. It also recommends `libnotify4`, which desktop notifications need. The `.rpm` and `.AppImage` carry no such recommendations.
+/*
+ * Copyright (c) 2026 Meshtastic LLC
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package org.meshtastic.feature.connections.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.consumeWindowInsets
+import an
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-last_updated: 2026-12-26
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b554d1f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f984ec7` are properly handled with clean fallback behavior.

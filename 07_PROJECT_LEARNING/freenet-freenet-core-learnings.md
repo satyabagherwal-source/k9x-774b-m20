@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `aacddff9`  
+> **Source Version**: `75cb88f9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T20:26:31.703Z  
+> **Timestamp**: 2027-01-01T04:27:01.747Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T20:26:31.698Z  
+> **Harvest Timestamp**: 2027-01-01T04:27:01.739Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3397 stars
+- **Stars / Engagement**: 3404 stars
 
 ---
 
@@ -1737,11 +1737,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7077** (2026-12-31): **fix(tracing): release the metrics socket when its server goes away**
-  *Symptoms*: ## Problem  When event logging is on and a local `fdev` metrics server is running, the node sends its events to that server over a WebSocket. If the server is then stopped, the node uses a full CPU core until it exits.  `EventRegister::record_logs` kept the socket after the connection had ended. An ended stream is always ready and yields `None`, so the `select` completed at once on every pass and the loop never waited.  This mainly affects developers: event logging is off by default for network nodes, and the metrics server is a local tool.  ## Solution  Drop the socket when the stream ends or returns an error. The loop then waits on the log channel alone, and events still reach the event log. Dropping on any error is safe: tokio-tungstenite 0.27 marks the stream ended after every read error, so no usable connection is discarded.  The loop moves into its own function, `record_until_closed`, which takes the socket as a parameter so that tests can play the metrics server.  As before, the node does not reconnect if the metrics server comes back. It connects once, at start-up.  ## Testing  No test covered this loop with a connected metrics server, which is why CI missed the bug. Three new unit tests run the real loop over a loopback socket:  - `metrics_socket_is_released_after_the_server_closes_it` - `metrics_socket_is_released_after_the_server_dies` - `metrics_socket_is_kept_while_the_server_is_connected`  **Falsification:** with the old `ws_msg` arm restored, or `ws = None` rem
+- **Issue #7102** (2027-01-01): **fix: start on Windows without the Visual C++ runtime**
+  *Symptoms*: ## Problem  The published `freenet.exe` and `fdev.exe` import `VCRUNTIME140.dll`, which Windows does not ship. On a PC where no other program has installed the Visual C++ runtime, `freenet.exe` does not start. It is also the installer, so a new user there cannot get Freenet running at all. A user reported this in the River room. Releases up to and including 1.0.3 are affected.  ## Solution  - The Windows job in `cross-compile.yml` links the C runtime statically into both binaries, so users have nothing extra to install. - A new script, `scripts/check-windows-crt-imports.sh`, reads the import tables of the built binaries. The job fails before signing if either one still needs a C runtime DLL. - `cross-compile.yml` does not run on pull requests, so the Windows service E2E job now builds `freenet.exe` the same way and runs the same check. - `docs/RELEASING.md` says what to do if the check fails.  ## Testing  - CI missed this because GitHub's Windows runners already have the DLLs, so running the binary there proves nothing. The import check closes that gap. It rejects both published 1.0.2 binaries. - Four new tests in `windows_signing_order.rs` guard the workflow settings. They fail without the fix and pass with it (32 passed in that file). - The script has a self-test, which `ci.yml` runs. Clippy, fmt and shellcheck are clean. - No Windows build was run locally. The Windows service E2E job on this PR is the first proof that `freenet.exe` links and runs this way, so this must not
 
-- **Issue #7076** (2026-12-31): **fix(put): scale a relay's wait for its next hop with the payload**
-  *Symptoms*: ## Problem A relay forwarding a PUT gave its next hop a flat 60 s (`OPERATION_TTL`) to answer. Sending returns once the stream is queued, so that minute had to cover the transfer itself, the next hop's validation and storage, and every later hop's transfer. For a payload of several MiB over a slow link, a healthy next hop was given up on and recorded as a routing failure, and the relay answered upstream as if the PUT ended there. The originator already scales its own wait with the payload.  ## Solution - The three relay waits (the piped stream, a forward upgraded to a stream, and the code-hash-first request) now use the originator's payload-scaled formula. Payloads below the streaming threshold keep 60 s. - The wait is capped at 180 s. The originator stops listening 240 s after its last fragment, so a relay that waits longer answers nobody and gets the blame itself. - The piped relay sizes its wait from the bytes it assembled, not from the size the sender announced. - The assembled stream buffer is released before the wait.  **Cost:** a next hop that never answers is given up 30 to 120 s later than before.  **Not covered:** a transfer to the next hop that needs more than 180 s is still given up, relays on one path all wait equally long, and a relay still reports success upstream after its next hop times out. #5446 stays open for these.  ## Testing - New tests in `put/op_ctx_task.rs` drive the relay waits with a slow but healthy next hop and with a silent one. The six tests fo
+- **Issue #7093** (2027-01-01): **fix(service): start a macOS agent that is loaded but stopped**
+  *Symptoms*: ## Problem  On macOS, `freenet service start` could print "Freenet service started." and a dashboard address while the node stayed down. launchd keeps an agent loaded after a clean exit without restarting it, for example after `launchctl stop org.freenet.node` or when the wrapper gives up on a failing node. `launchctl bootstrap` then reports that the agent is already loaded, and the command took that as success.  `service start` and `service restart` also named the dashboard of a node that `freenet service disable` keeps idle, so the address did not answer.  The first problem was found by reading the code; it was not reproduced on a Mac beforehand.  ## Solution  "Loaded" does not mean "running", so a loaded agent now gets `launchctl kickstart`. It runs without `-k`, which leaves a running node alone. If the kickstart fails and the agent has no running process, the command fails with launchd's message.  On macOS, start and restart now say that a disabled node is disabled and name `freenet service enable`. This part is macOS only: Linux, Windows and `install.sh` still name the dashboard of a disabled node, and that is tracked separately.  Known limit, unchanged from before: if `service start` runs while a stopped agent is still shutting down, it can report success and the node then stays down. `service stop` and `service restart` wait for the agent to unload, so they are not affected. This is also tracked separately.  ## Testing  - New unit tests run the start logic against a f
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1758,351 +1758,866 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2818162a` (2026-12-31)
-**Commit Message**: fix(ring): keep the location of a peer that connects during cleanup (#7062)
+### Incident Patch 1: `c573285d` (2027-01-01)
+**Commit Message**: fix(ring): rank peers by what they can give when making room for summaries (#7089)
 
-**File**: `crates/core/src/ring/connection_manager.rs` (modified, +134/-32)
+**File**: `crates/core/src/node.rs` (modified, +49/-21)
 ```diff
-@@ -3728,12 +3728,14 @@ impl ConnectionManager {
-             }
-             return RingAddOutcome::Rejected;
-         }
-+        // Held from before the reservation goes until the ring entry is in
-+        // place: a `cleanup_stale_reservations` that got in between would take
-+        // the mapping for an orphan and remove it.
-+        let mut lop = self.location_for_peer.write();
-         if was_reserved {
-             self.pending_reservations.write().remove(&addr);
-         }
--        let mut lop = self.location_for_peer.write();
-         let previous_location = lop.insert(addr, loc);
--        drop(lop);
- 
-         // Enforce the global cap when adding a new peer (relocations reuse the existing slot).
-         // EXCEPTION (mechanism 3): admit a strictly-closer per-side
-@@ -3759,10 +3761,10 @@ impl ConnectionManager {
-         // a ceiling of 52). In production every add runs on the single p2p
-         // event-loop task so the race never fired, but holding the guard across
-         // the whole decision makes the bound hold regardless. Lock ordering is
--        // preserved: `location_for_peer` (lock #1) is inserted above and rolled
--        // back below OUTSIDE this guard (never acquired while it is held); the
--        // over-cap admission check reads the already-held `connections_by_location`
--        // map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
-+        // preserved: `location_for_peer` (lock #1) is acquired above and held
-+        // throughout, so the rollback below reuses that guard (locking it again
-+        // would deadlock); the over-cap admission check reads the already-held
-+        // `connections_by_location` map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
-         // speculative-count term — in the documented order (#2 before #3), never
-         // the reverse, so no ABBA (prune_connection nests #1→#2→#3 identically).
-         // The candidate's own reservation was already removed above (`was_reserved`
-@@ -3853,22 +3855,16 @@ impl ConnectionManager {
-                         "add_connection: admitting nearest-neighbor lattice edge over cap (a long link will be pruned)"
-                     );
-                 } else {
--                    // Release the ring write lock BEFORE touching lock #1
--                    // (`location_for_peer`): acquiring it while holding
--                    // `connections_by_location` would reverse the documented lock
--                    // ordering.
-+                    // Roll back bookkeeping since we're refusing the connection.
-                     drop(cbl);
-+                    lop.remove(&addr);
-+                    drop(lop);
-                     tracing::warn!(
-                         addr = %addr,
-                         peer_location = %loc,
-                         max = self.max_connections,
-                         "add_connection: rejecting new connection to enforce cap"
-                     );
--                    // Roll back bookkeeping since we're refusing the connection.
--                    self.location_for_peer.write().remove(&addr);
--                    if was_reserved {
--                        self.pending_reservations.write().remove(&addr);
--                    }
-                     return RingAddOutcome::Rejected;
-                 }
-             }
-@@ -3920,6 +3916,7 @@ impl ConnectionManager {
+@@ -5884,17 +5884,13 @@ async fn handle_interest_sync_message(
+                 // already deliver. So dedup is free here in exactly the way a
+                 // window is not.
+                 //
+-                // It is worth doing because bounding the other four loops makes
+-                // THIS the cheapest amplification path in the family: `added`
+-                // is peer-supplied and long, and every entry costs one
+-                // `summary_if_hosted_or_in_use` round trip that re-enters WASM
+-                // on a memo miss, sequentially on the handler. Leaving it would
+-                // repeat #5155's mistake one level up — bound the paths you
+-                // measured and leave the equivalent one you did not.
+-                //
+-                // Dedup works by DISTINCT hash within one message.
+-                // `take_change_summary_token` below limits summaries per
+-                // peer. It leaves out summaries, never interests.
++                // It is worth doing because `added` is peer-supplied and long.
++                // The costly part of an entry, a `summary_if_hosted_or_in_use`
++                // round trip that re-enters WASM on a memo miss, is limited per
++                // peer by `take_change_summary_token` below, which leaves out
++                // summaries, never interests. Without dedup, copies of one hash
++                // would use up that allowance, and the other contracts in the
++                // message would go without their summaries.
+                 let mut seen_added: HashSet<u32> = HashSet::new();
+                 for hash in added {
+                     if !seen_added.insert(hash) {
+@@ -14916,6 +14912,42 @@ mod tests {
              );
-             (count_after, outcome)
-         };
-+        drop(lop);
- 
-         // Verify the insertion actually persisted — detect silent state corruption.
-         let in_location_map = self.location_for_peer.read().contains_key(&addr);
-@@ -3980,10 +3977,10 @@ impl ConnectionManager {
- 
-         let Some(loc) = locations_for_peer.remove(&addr) else {
-             if is_alive {
--                // No mapping, but an established entry may still exist (its
--                // mapping lost to a concurrent reservation cleanup between an
--                // add's two locks). Remove it rather than leave a ghost
--                // connection that blocks zero-connection recovery.
-+                // No mapping. Adds and cleanups keep the two maps in step, but
-+                // should an established entry exist anyway, remove it rather
-+                // than leave a ghost connection that blocks zero-connection
-+                // recovery.
-                 let cbl = &mut *self.connections_by_location.write();
-                 let ghost = cbl.iter().find_map(|(loc, conns)| {
-                     conns
-@@ -4169,11 +4166,11 @@ impl ConnectionManager {
-     ///
-     /// Returns the number of stale entries removed (reservations + orphaned locations).
-     pub(crate) fn cleanup_stale_reservations(&self) -> usize {
--        // Phase 1: Clean expired pending reservations and snapshot surviving addresses.
-+        // Phase 1: Clean expired pending reservations.
-         // We release the pending_reservations lock before phase 2 to avoid deadlock:
-         // prune_connection acquires locat
-```
-
----
-
-### Incident Patch 2: `c9ef0288` (2026-12-31)
-**Commit Message**: fix(ring): count only failures since last success as a burst (#7059)
-
-**File**: `crates/core/src/ring/connection_manager.rs` (modified, +54/-2)
-```diff
-@@ -441,6 +441,8 @@ impl Drop for ConnectAdmissionGuard {
- pub(crate) struct PeerHealthStats {
-     pub successes: u64,
-     pub failures: u64,
-+    /// Failures recorded after `last_success` (all of them if there is none).
-+    pub failures_since_success: u64,
-     pub last_success: Option<Instant>,
-     pub added_at: Instant,
- }
-@@ -485,6 +487,7 @@ impl PeerHealthTracker {
-             PeerHealthStats {
-                 successes: 0,
-                 failures: 0,
-+                failures_since_success: 0,
-                 last_success: None,
-                 added_at: Instant::now(),
-             },
-@@ -500,6 +503,7 @@ impl PeerHealthTracker {
-     pub fn record_success(&mut self, addr: SocketAddr) {
-         if let Some(stats) = self.stats.get_mut(&addr) {
-             stats.successes += 1;
-+            stats.failures_since_success = 0;
-             stats.last_success = Some(Instant::now());
          }
-     }
-@@ -508,6 +512,7 @@ impl PeerHealthTracker {
-     pub fn record_failure(&mut self, addr: SocketAddr) {
-         if let Some(stats) = self.stats.get_mut(&addr) {
-             stats.failures += 1;
-+            stats.failures_since_success += 1;
-         }
-     }
  
-@@ -540,10 +545,11 @@ impl PeerHealthTracker {
-                     return true;
-                 }
- 
--                // Criterion 3: Last success was long ago and total failures exceed burst threshold.
-+                // Criterion 3: Last success was long ago and the failures since then exceed
-+                // the burst threshold. Lifetime failures would condemn any long-lived peer.
-                 if let Some(last_ok) = stats.last_success {
-                     if now.duration_since(last_ok) > HEALTH_LAST_SUCCESS_TIMEOUT
--                        && stats.failures > HEALTH_BURST_MIN_FAILURES
-+                        && stats.failures_since_success > HEALTH_BURST_MIN_FAILURES
-                     {
-                         return true;
-                     }
-@@ -11184,6 +11190,52 @@ mod tests {
-         );
-     }
- 
-+    /// Failures that a later success has answered must not count towards the
-+    /// burst criterion: a long-lived peer collects more than
-+    /// HEALTH_BURST_MIN_FAILURES of them over days, and was then evicted the
-+    /// first time it went 10 minutes without a request from this node.
-+    #[tokio::test(start_paused = true)]
-+    async fn test_peer_health_tracker_burst_ignores_failures_before_last_success() {
-+        let mut tracker = PeerHealthTracker::new();
-+        let addr = make_addr(9015);
-+        tracker.init_peer(addr);
-+
-+        for _ in 0..100 {
-+            tracker.record_success(addr);
-+        }
-+        for _ in 0..=HEALTH_BURST_MIN_FAILURES {
-+            tracker.record_failure(addr);
-+        }
-+        tracker.record_success(addr);
-+
-+        tokio::time::advance(HEALTH_LAST_SUCCESS_TIMEOUT + Duration::from_secs(60)).await;
-+        assert!(
-+            tracker.unhealthy_peers(1, 5).is_empty(),
-+            "A quiet peer whose failures all precede its last success is healthy"
-+        );
-+
-+        // At the threshold it is still spared; one more failure is a burst.
-+        for _ in 0..HEALTH_BURST_MIN_FAILURES {
-+            tracker.record_failure(addr);
-+        }
-+        assert!(
-+            tracker.unhealthy_peers(1, 5).is_empty(),
-+            "HEALTH_BURST_MIN_FAILURES failures since the last success are not yet a burst"
-+        );
-+        tracker.record_failure(addr);
-+        assert_eq!(
-+            tracker.unhealthy_peers(1, 5),
-+            vec![addr],
-+            "More than HEALTH_BURST_MIN_FAILURES failures since the last success are a burst"
-+        );
-+
-+        // The lifetime totals keep every event.
-+        assert_eq!(
-+            tracker.counts(&addr),
-+            Some((101, 2 * (HEALTH_BURST_MIN_FAILURES + 1)))
-+        );
-+    }
-+
-     #[test]
-     fn test_peer_health_tracker_cleanup_on_prune() {
-         let mut tracker = PeerHealthTracker::new();
-```
-
----
-
-### Incident Patch 3: `aacddff9` (2026-12-31)
-**Commit Message**: fix(tracing): release the metrics socket when its server goes away (#7077)
-
-**File**: `crates/core/src/tracing/register.rs` (modified, +174/-9)
-```diff
-@@ -4,7 +4,8 @@ use chrono::{DateTime, Utc};
- use either::Either;
- use futures::{FutureExt, future::BoxFuture};
- use serde::{Deserialize, Serialize};
--use tokio::sync::mpsc;
-+use tokio::{net::TcpStream, sync::mpsc};
-+use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
- 
- use crate::{
-     config::GlobalExecutor,
-@@ -1890,10 +1891,8 @@ impl EventRegister {
-         mut log_recv: mpsc::Receiver<EventLogCommand>,
-         event_log_path: Arc<PathBuf>,
-     ) {
--        use futures::StreamExt;
--
-         tokio::time::sleep(std::time::Duration::from_millis(200)).await; // wait for the node to start
--        let mut event_log = match aof::LogFile::open(event_log_path.as_path()).await {
-+        let event_log = match aof::LogFile::open(event_log_path.as_path()).await {
-             Ok(file) => file,
-             Err(err) => {
-                 tracing::error!("Failed opening event log file {:?}: {err}", event_log_path);
-@@ -1907,7 +1906,18 @@ impl EventRegister {
-             }
-         };
- 
--        let mut ws = connect_to_metrics_server().await;
-+        let ws = connect_to_metrics_server().await;
-+        Self::record_until_closed(log_recv, event_log, ws).await;
-+    }
-+
-+    /// Write every logged event to `event_log`, and to the metrics server while
-+    /// `ws` is connected, until the log channel closes.
-+    async fn record_until_closed(
-+        mut log_recv: mpsc::Receiver<EventLogCommand>,
-+        mut event_log: aof::LogFile,
-+        mut ws: Option<WebSocketStream<MaybeTlsStream<TcpStream>>>,
-+    ) {
-+        use futures::StreamExt;
- 
-         loop {
-             let ws_recv = if let Some(ws) = &mut ws {
-@@ -1934,9 +1944,18 @@ impl EventRegister {
-                         }
-                     }
-                 },
--                ws_msg = ws_recv => {
--                    if let Some((ws, ws_msg)) = ws.as_mut().zip(ws_msg) {
--                        received_from_metrics_server(ws, ws_msg).await;
-+                ws_msg = ws_recv => match ws_msg {
-+                    Some(msg @ Ok(_)) => {
-+                        if let Some(ws) = ws.as_mut() {
-+                            received_from_metrics_server(ws, msg).await;
-+                        }
-+                    }
-+                    // The connection has ended. Drop the socket: an ended
-+                    // stream is always ready, so polling it again would make
-+                    // this loop spin.
-+                    None | Some(Err(_)) => {
-+                        tracing::info!("Disconnected from network metrics server");
-+                        ws = None;
-                     }
-                 },
-             }
-@@ -2176,14 +2195,160 @@ impl NetEventRegister for EventRegister {
-     }
- }
- 
-+#[cfg(test)]
-+mod metrics_server_socket_tests {
-+    use std::io::Read;
-+    use std::net::{Shutdown, TcpListener, TcpStream};
-+    use std::time::Duration;
-+
-+    use tokio_tungstenite::tungstenite::{self, Message, WebSocket};
-+
-+    use super::*;
-+
-+    const TIMEOUT: Duration = Duration::from_secs(20);
-+
-+    /// The real recording loop, connected to a metrics server that the test
-+    /// plays. The loop has its own thread and runtime, and the test side is
-+    /// blocking std I/O: a spinning loop never yields, so on a shared runtime
-+    /// it could stall the timeouts that are meant to catch it.
-+    struct Recorder {
-+        commands: mpsc::Sender<EventLogCommand>,
-+        thread: std::thread::JoinHandle<()>,
-+        server: WebSocket<TcpStream>,
-+        log_path: PathBuf,
-+        _dir: tempfile::TempDir,
-+    }
-+
-+    impl Recorder {
-+        fn start() -> Self {
-+            NEW_RECORDS_TS.get_or_init(SystemTime::now);
-+            let dir = tempfile::tempdir().unwrap();
-+            let log_path = dir.path().join("event_log");
-+            let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-+            let url = format!("ws://{}/", listener.local_addr().unwrap());
-+            let (commands, log_recv) = mpsc::channel(10);
-+            let thread = std::thread::spawn({
-+                let log_path = log_path.clone();
-+                move || {
-+                    runtime().block_on(async move {
-+                        let event_log = aof::LogFile::open(&log_path).await.unwrap();
-+                        let (ws, _) = tokio_tungstenite::connect_async(url).await.unwrap();
-+                        EventRegister::record_until_closed(log_recv, event_log, Some(ws)).await;
-+                    })
-+                }
-+            });
-+            let (stream, _) = listener.accept().unwrap();
-+            stream.set_read_timeout(Some(TIMEOUT)).unwrap();
-+            Self {
-+                commands,
-+                thread,
-+                server: tungstenite::accept(stream).unwrap(),
-+                log_path,
-+                _dir: dir,
++        /// One `ChangeInterests` naming many contracts after the allowance is
++        /// used up: the summaries are left out, but every interest is recorded,
++        /// not only those before the first summary left out.
++        #[tokio::test]
++        async fn change_interests_records_every_interest_after_the_allowance_is_used_up() {
++            use crate::ring::interest::CHANGE_SUMMARIES_REFILL_INTERVAL;
++            let h = build_harness("hf-change-many", 17965, vec![9u8; 64]).await;
++            let keys = host_many(&h, 20);
++            let added = distinct_hashes(&keys);
++            let pk = h.peer_key_of(h.new_peer);
++            let interests = &h.op_manager.interest_manager;
++            // The clock is real here, so allow for what it earns meanwhile.
++            let start = tokio::time::Instant::now();
++            while interests.take_change_summary_token(&pk) {}
++            let message = InterestMessage::ChangeInterests {
++                added,
++                removed: Vec::new(),
++            };
++            let sent = match receive_interest_sync_message(&h.op_manager, h.new_peer, message).await
++            {
++                Some(InterestMessage::Summaries { entries, .. }) => entries.len(),
++                Some(InterestMessage::SummaryDigests { entries, .. }) => entries.len(),
++                Some(other) => panic!("unexpected reply {other:?}"),
++                None => 0,
++            };
++            let earned =
++                start.elapsed().as_millis() / CHANGE_SUMMARIES_REFILL_INTERVAL.as_millis() + 1;
++            assert!(sent as u128 <= earned, "{sent} > {earned}");
++            for key in &keys {
++                assert!(
++                    interests.get_peer_interest(key, &pk).is_some(),
++                    "interest in {key} was not recorded"
++                );
 +            }
 +        }
 +
-+        fn log_event(&self) {
-+            let event = Either::Left(eventlog_backpressure_tests::dummy_event());
-+            for msg in NetLogMessage::to_log
+         /// End-to-end #5157 digest-first `Interests` exchange:
+         /// 1. Cold `InterestsDigest` triggers `InterestsRequest`, and immediate repeats are
+         ///    per-peer rate-limited (`None`).
+@@ -17024,16 +17056,14 @@ mod tests {
+         ///
+         /// This arm is deliberately not windowed — it is churn-driven, so a
+         /// window could defer a newly-added interest indefinitely rather than
+-        /// by a bounded number of heartbeats. That leaves it as the cheapest
+-        /// amplification path in the family once the other four are bounded:
+-        /// `added` is peer-supplied and long, and every entry costs a
+-        /// `summary_if_hosted_or_in_use` round trip.
++        /// by a bounded number of heartbeats. `added` is peer-supplied and long,
++        /// and an entry can cost a `summary_if_hosted_or_in_use` round trip, up
++        /// to the peer's allowance (`take_change_summary_token`).
+         ///
+         /// Dedup is the part that is free. A window can drop a real new
+         /// interest; a repeated hash carries nothing the first copy did not,
+         /// so collapsing it cannot lose anything. The assertion is therefore
+-        /// on REPETITION only — a peer naming many genuinely distinct new
+-        /// interests still pays per interest, by design.
++        /// on REPETITION only.
+         #[tokio::test]
+         async fn c
+```
+
+**File**: `crates/core/src/ring/interest.rs` (modified, +306/-42)
+```diff
+@@ -326,8 +326,8 @@ pub(crate) const PEER_SUMMARY_SHARE_DIVISOR: u64 = 64;
+ /// summary is written. Our own summary's bytes are not counted and never
+ /// refused. Summaries can therefore take at most a quarter of the resident
+ /// budget, so no neighbour or group of neighbours can force a contract's
+-/// eviction through the summaries they send. Beyond this, the peers holding the
+-/// most give up summaries for peers that hold less
++/// eviction through the summaries they send. Beyond this, peers that hold more
++/// give up summaries for peers that hold less
+ /// ([`InterestManager::make_room_for`]), or the summary is refused; whoever's
+ /// summary is not kept gets full-state sends. At the 64 MiB floor
+ /// budget this is 16 MiB; at a 2 GiB node's 256 MiB, 64 MiB.
+@@ -620,9 +620,13 @@ pub(crate) const INTERESTS_REFILL_INTERVAL: Duration = Duration::from_secs(30);
+ pub(crate) const CHANGE_SUMMARIES_BURST: u32 = 256;
+ pub(crate) const CHANGE_SUMMARIES_REFILL_INTERVAL: Duration = Duration::from_secs(1);
+ 
+-/// Most index entries looked at to make room once. Copies of the same bytes are
+-/// chosen together, so more records than this can be cleared.
+-const MAX_ROOM_SCAN: usize = 1024;
++/// How many records a search for room may check before it judges no more
++/// summaries. Judging one checks every record of its contract, and counts as at
++/// least [`MIN_ROOM_CHECKS`]. Copies of the same bytes are judged and chosen
++/// together, so meeting another copy is not counted: there are no more of those
++/// than records already checked.
++const MAX_ROOM_CHECKS: usize = 16 * 1024;
++const MIN_ROOM_CHECKS: usize = 16;
+ 
+ /// How many times in quick succession one peer's summaries may have a full node
+ /// search for room, and how often it earns another. A search that fails changes
+@@ -887,11 +891,12 @@ pub enum SummaryMissingReason {
+     /// them was provably wrong.
+     ClearedByDeltaApplyFailure,
+ 
+-    /// The peer sent a summary that would take the contract over
+-    /// [`summary_cap_for_len`], or held more summary bytes on its own than
+-    /// its share (#5647, #5781), so we stopped
+-    /// holding its summary for this contract. Appended last so existing
+-    /// telemetry positions do not move.
++    /// We stopped holding the peer's summary for this contract to keep within a
++    /// size bound: it would have taken the contract over
++    /// [`summary_cap_for_len`], the peer held more summary bytes than its share
++    /// (#5647, #5781), or the node-wide budget was full and the summary was
++    /// cleared to make room for a peer that holds less. Appended last so
++    /// existing telemetry positions do not move.
+     ClearedOverSizeBound,
+ }
+ 
+@@ -2787,14 +2792,15 @@ impl<T: TimeSource + Sync> InterestManager<T> {
+ 
+     /// Before `peer`'s summary of `contract` becomes `summary`: if only the
+     /// node-wide budget stands in the way, clear summaries of peers that hold
+-    /// more than `peer` would, largest first, until it fits. The budget is
+-    /// then shared by what peers hold, not by the order in which they wrote.
++    /// more than `peer` would, those that could give most first, until it fits.
++    /// The budget is then shared by what peers hold, not by the order in which
++    /// they wrote.
+     ///
+     /// Nothing is cleared when the peers holding more could not free enough:
+     /// dropping their summaries would then cost full-state sends and gain
+-    /// nothing. The search is limited per write ([`MAX_ROOM_SCAN`]) and per peer
+-    /// ([`ROOM_SEARCHES_BURST`]), so a very long summary may not get room from
+-    /// very many short ones; it is then refused, as on any full node.
++    /// nothing. The search is limited per write ([`MAX_ROOM_CHECKS`]) and per peer
++    /// ([`ROOM_SEARCHES_BURST`]), so a very long summary can be refused although
++    /// clearing very many short ones would make room for it.
+     ///
+     /// The budget is shared out per peer, so one peer holding a lot gives way
+     /// to many that hold less. Whole summaries are cleared, longest first, so a
+@@ -2895,59 +2901,78 @@ impl<T: TimeSource + Sync> InterestManager<T> {
+     }
+ 
+     /// Choose what to clear for `room`, without clearing it: repeatedly the
+-    /// longest remaining summary of whichever peer has the most left, while that
+-    /// is more than `room.floor`. Returns one record for each summary, in the
+-    /// order to clear them, and the bytes that frees.
++    /// longest remaining summary of whichever peer could still give the most,
++    /// while it has more than `room.floor` left. Returns one record for each
++    /// summary, in the order to clear them, and the bytes that frees.
++    ///
++    /// A summary some holder must keep is passed over. Each holder is then ranked
++    /// without it once the search meets its copy, so a peer whose summaries all
++    /// have to stay gives way to the next one.
++    ///
++    /// The search can end before it reaches a summary that can go
++    /// ([`MAX_ROOM_CHEC
+```
+
+**File**: `crates/core/src/ring/interest/peer_records.rs` (modified, +27/-24)
+```diff
+@@ -244,7 +244,7 @@ struct PeerHoldings {
+ /// one record per contract, so no two of its records rank equal.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub(super) struct RecordRank {
+-    len: u64,
++    pub(super) len: u64,
+     pub(super) contract: ContractKey,
+ }
+ 
+@@ -285,11 +285,8 @@ pub(super) struct RoomRequest<'a> {
+ 
+ /// A stored summary that can be cleared to make room.
+ pub(super) struct RoomFound {
+-    /// Address of the shared allocation, to recognise copies of the same bytes.
+-    /// Compared, never dereferenced.
+-    pub(super) alloc: usize,
+     pub(super) len: u64,
+-    /// Everyone who would lose a copy.
++    /// Everyone who would lose a copy, in no particular order.
+     pub(super) holders: Vec<PeerKey>,
+ }
+ 
+@@ -877,6 +874,13 @@ impl ContractPeers {
+         cleared
+     }
+ 
++    /// Address of the allocation holding `peer`'s summary, to recognise copies
++    /// of the same bytes. Compared, never dereferenced.
++    pub(super) fn summary_address(&self, peer: &PeerKey) -> Option<usize> {
++        let summary = self.peers.get(peer)?.summary.as_ref()?;
++        Some(Arc::as_ptr(summary) as usize)
++    }
++
+     /// Whether clearing `peer`'s summary here helps `room`, and what it frees.
+     /// Bytes are only freed when every copy goes, so this is `None` when any
+     /// copy has to stay: it is our own summary, a holder would not be over
+@@ -896,29 +900,28 @@ impl ContractPeers {
+         // The write waiting for room replaces the writer's copy in its contract.
+         let replaced =
+             |holder: &PeerKey| holder == room.writer && self.contract == Some(room.contract);
+-        let may_lose = |holder: &PeerKey| {
+-            let left = self
+-                .ledger
+-                .peer_counted_bytes(holder)
+-                .saturating_sub(losing.get(holder).copied().unwrap_or(0));
+-            left > room.floor && holder != room.writer
+-        };
+-        // Usually decided by the first few holders, so before collecting them.
+-        let must_stay = self.peers.iter().any(|(holder, record)| {
+-            record
++        let mut holders = Vec::new();
++        // Locked once for all holders: there can be hundreds.
++        let by_peer = self.ledger.by_peer.lock();
++        for (holder, record) in &self.peers {
++            let has_copy = record
+                 .summary
+                 .as_ref()
+-                .is_some_and(|s| Arc::ptr_eq(s, summary))
+-                && !replaced(holder)
+-                && !may_lose(holder)
+-        });
+-        if must_stay {
+-            return None;
++                .is_some_and(|s| Arc::ptr_eq(s, summary));
++            if !has_copy || replaced(holder) {
++                continue;
++            }
++            let left = by_peer
++                .get(holder)
++                .map_or(0, |held| held.counted)
++                .saturating_sub(losing.get(holder).copied().unwrap_or(0));
++            if left <= room.floor || holder == room.writer {
++                return None;
++            }
++            holders.push(holder.clone());
+         }
+-        let mut holders = self.holders_of(summary);
+-        holders.retain(|holder| !replaced(holder));
++        drop(by_peer);
+         Some(RoomFound {
+-            alloc: Arc::as_ptr(summary) as usize,
+             len: summary.as_ref().as_ref().len() as u64,
+             holders,
+         })
+```
+
+**File**: `crates/core/src/router.rs` (modified, +2/-1)
+```diff
+@@ -731,7 +731,8 @@ pub(crate) struct RouterSnapshotInfo {
+     pub interest_summary_bound_trims_total: Option<u64>,
+     /// Distinct neighbour-summary bytes held node-wide, excluding our own
+     /// summaries (#5781). Capped at a quarter of
+-    /// `hosting_resident_overhead_budget_bytes` by write-time refusal.
++    /// `hosting_resident_overhead_budget_bytes`: at the cap, a write is refused
++    /// unless clearing summaries of peers that hold more makes room for it.
+     pub interest_neighbour_summary_bytes: Option<u64>,
+     pub interest_summary_bound_trimmed_bytes_total: Option<u64>,
+     /// Neighbour summaries not stored since startup, by the bound that refused
+```
+
+---
+
+### Incident Patch 2: `12f348e1` (2026-12-31)
+**Commit Message**: fix(get): store lost contract code again when the state is unchanged (#7078)
+
+**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +42/-0)
+```diff
+@@ -1348,6 +1348,48 @@ async fn v1_put_partial_store_params_and_delete_failure_preserves_code_and_clear
+     );
+ }
+ 
++/// A PUT of the state already stored brings back lost code, without counting as
++/// a state change. The GET reply path relies on it
++/// (`cache_contract_locally` in `operations/get/op_ctx_task.rs`).
++#[tokio::test(flavor = "current_thread")]
++async fn reput_of_the_stored_state_restores_lost_code() {
++    let contract = test_contract(b"reput_restores_lost_code");
++    let key = contract.key();
++    let state = WrappedState::new(vec![0x11u8; 24]);
++    let mut executor = Executor::new_mock_wasm("t", MockStateStorage::new(), None, None)
++        .await
++        .expect("build mock-wasm executor");
++    let put = (Either::Left(state.clone()), Some(contract));
++    executor
++        .upsert_contract_state(
++            key,
++            put.0.clone(),
++            RelatedContracts::default(),
++            put.1.clone(),
++        )
++        .await
++        .expect("initial PUT must succeed");
++    executor
++        .mock_runtime_mut()
++        .contract_store
++        .lose_code(key.code_hash());
++    let (held, code) = executor.fetch_contract(key, true).await.expect("GET");
++    assert_eq!(held.as_ref(), Some(&state), "the state outlives the code");
++    assert!(code.is_none(), "the fixture must have lost the code");
++
++    let result = executor
++        .upsert_contract_state(key, put.0, RelatedContracts::default(), put.1)
++        .await
++        .expect("re-PUT must succeed");
++    assert!(
++        matches!(result, crate::contract::UpsertResult::NoChange),
++        "got {result:?}"
++    );
++    let (held, code) = executor.fetch_contract(key, true).await.expect("GET");
++    assert_eq!(held, Some(state));
++    assert_eq!(code.map(|code| code.key()), Some(key));
++}
++
+ // ============================================================================
+ // Direct `Executor<Runtime>::verify_and_store_contract` rollback tests
+ // ============================================================================
+```
+
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +215/-26)
+```diff
+@@ -3185,10 +3185,10 @@ async fn build_host_response(
+         }
+         // The store accepted the contract and no longer has it: a node at its
+         // limit of unsubscribed contracts can evict one within a second of
+-        // fetching it. Or it has the state but not the code: the reply's code
+-        // is not stored when its state is the one already held. A state the
+-        // store does hold wins over the copy's, since it may be newer; for the
+-        // same reason any other failure is still an error.
++        // fetching it. Or it has the state but not the code, and could not
++        // store the reply's code (refused, or no room to host the contract). A
++        // state the store does hold wins over the copy's, since it may be
++        // newer; for the same reason any other failure is still an error.
+         Ok(ContractHandlerEvent::GetResponse {
+             response: Ok(StoreResponse { state, .. }),
+             ..
+@@ -3326,7 +3326,11 @@ fn note_reply_not_for_request() {
+ ///    local store first. If the existing bytes match the incoming
+ ///    state, skip `PutQuery` entirely so contracts that enforce
+ ///    identical-state rejection in `update_state()` aren't invoked
+-///    redundantly.
++///    redundantly. The exception is a node that lost the contract's code
++///    and gets it with this reply: the `PutQuery` then stores the code, and
++///    the executor skips the merge for identical bytes. Only its
++///    rate-limited idempotency probe may call `update_state()`, and it
++///    discards the result.
+ /// 2. **Hosting refresh** — `record_get_access` and interest-manager
+ ///    eviction cleanup run when the state is held after this call
+ ///    (state-matches short-circuit or an accepted write), and also for a
+@@ -3410,22 +3414,25 @@ async fn cache_contract_locally(
+     // A token, not the bare write count, which restarts when an evicted contract
+     // is stored again.
+     let token_before_read = op_manager.ring.state_hash_token(&key);
++    // The code is asked for only to learn whether it is there, and only when
++    // the reply could replace it. The store keeps recently used code in memory.
+     let local_state = op_manager
+         .notify_contract_handler(ContractHandlerEvent::GetQuery {
+             instance_id: *key.id(),
+-            return_contract_code: false,
++            return_contract_code: contract.is_some(),
+         })
+         .await;
+-    let state_matches = matches!(
+-        &local_state,
++    let (state_matches, code_held) = match &local_state {
+         Ok(ContractHandlerEvent::GetResponse {
+-            response: Ok(StoreResponse {
+-                state: Some(local),
+-                ..
+-            }),
++            response:
++                Ok(StoreResponse {
++                    state: Some(local),
++                    contract: local_code,
++                }),
+             ..
+-        }) if local.as_ref() == state.as_ref(),
+-    );
++        }) => (local.as_ref() == state.as_ref(), local_code.is_some()),
++        _ => (false, false),
++    };
+ 
+     // `for_subscription` and a `RemoteSubOp` fetch are a peer's demand, so they
+     // may not evict a contract that has subscribers. A loopback relay's store
+@@ -3462,13 +3469,13 @@ async fn cache_contract_locally(
+     let reply_code_size = contract
+         .as_ref()
+         .map_or(0, crate::operations::put::container_code_size);
+-    if !state_matches
+-        && contract.is_some()
+-        && !op_manager.ring.is_hosting_contract(&key)
+-        && !op_manager
+-            .ring
+-            .would_admit(&key, reply_size, reply_code_size, admission_policy)
+-    {
++    let may_host = || {
++        op_manager.ring.is_hosting_contract(&key)
++            || op_manager
++                .ring
++                .would_admit(&key, reply_size, reply_code_size, admission_policy)
++    };
++    if !state_matches && contract.is_some() && !may_host() {
+         op_manager.ring.record_offer_declined();
+         if admission_policy == crate::ring::AdmissionPolicy::RemoteDemand {
+             op_manager
+@@ -3487,14 +3494,17 @@ async fn cache_contract_locally(
+     // (2) Decide whether PutQuery must run. If local state already
+     // matches or we lack the contract code (issue #2306), skip the
+     // PutQuery; step (3) decides what hosting side effects still run.
++    // Matching state whose code this node lost is sent all the same, to store
++    // the code, unless the contract would not be hosted.
++    let restore_code = state_matches && !code_held && contract.is_some() && may_host();
+     let pre_write_gen = op_manager.ring.state_generation(&key);
+     let client_contract = if is_client_requester {
+         contract.clone()
+     } else {
+         None
+     };
+     let mut client_state = state_matches.then(|| state.clone());
+-    let (put_persisted, put_state_changed) = if state_matches {
++    let (put_persisted, put_state_changed) = if state_matches && !restore_code {
+         tracing::debug!(
+             %key,
+ 
+```
+
+**File**: `crates/core/src/wasm_runtime/simulation_runtime.rs` (modified, +6/-0)
+```diff
+@@ -52,6 +52,12 @@ impl InMemoryContractStore {
+         Self::default()
+     }
+ 
++    /// Lose the code blob but keep every instance's index entry.
++    #[cfg(test)]
++    pub(crate) fn lose_code(&self, code_hash: &CodeHash) {
++        self.inner.lock().unwrap().code_by_hash.remove(code_hash);
++    }
++
+     /// Fetch a contract by key and parameters.
+     pub fn fetch_contract(
+         &self,
+```
+
+---
+
+### Incident Patch 3: `75cb88f9` (2027-01-01)
+**Commit Message**: fix: start on Windows without the Visual C++ runtime (#7102)
+
+**File**: `.github/workflows/ci.yml` (modified, +7/-1)
+```diff
+@@ -327,6 +327,12 @@ jobs:
+       - name: Self-test no-testing-feature check
+         run: bash scripts/check-no-testing-feature_test.sh
+ 
++      # Releases up to 1.0.3 did not start on a Windows PC without the Visual
++      # C++ runtime. The check itself runs on the real binaries in
++      # cross-compile.yml; this tests the check.
++      - name: Self-test Windows C runtime import check
++        run: bash scripts/check-windows-crt-imports_test.sh
++
+       # Which RustSec findings gate the advisory watch (rustsec-watch.yml):
+       # the WASM runtime and the QUIC/TLS stack gate, a baseline entry is
+       # tolerated through its expiry and fails after it. Runs the real
+@@ -527,7 +533,7 @@ jobs:
+       # clean when they landed but were not actually in this list, so nothing
+       # held them to it. `-x` because the two test scripts `source` the canary.
+       - name: Lint install/uninstall scripts (shellcheck)
+-        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/install-e2e-linux_test.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/update-past-rate-limit.sh scripts/update-past-rate-limit_test.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/cache_warm_parity_test.sh .github/scripts/apt_update.sh scripts/ci_apt_update_test.sh .github/scripts/keep_pinned_toolchain.sh scripts/keep_pinned_toolchain_test.sh scripts/simulation_schedule_test.sh scripts/river_dev_notify_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/queue_unit_check.sh scripts/queue_unit_check_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
++        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/check-windows-crt-imports.sh scripts/check-windows-crt-imports_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/install-e2e-linux_test.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/update-past-rate-limit.sh scripts/update-past-rate-limit_test.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/cache_warm_parity_test.sh .github/scripts/apt_update.sh scripts/ci_apt_update_test.sh .github/scripts/keep_pinned_toolchain.sh scripts/keep_pinned_toolchain_test.sh scripts/simulation_schedule_test.sh scripts/river_dev_notify_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release
+```
+
+**File**: `.github/workflows/cross-compile.yml` (modified, +12/-0)
+```diff
+@@ -309,6 +309,13 @@ jobs:
+       id-token: write
+       contents: read
+ 
++    env:
++      # Link the C runtime into both binaries. Otherwise they need
++      # VCRUNTIME140.dll, which Windows does not ship, and freenet.exe does not
++      # start on a PC without it. Do not add a RUSTFLAGS variable to this job:
++      # cargo would then ignore this one.
++      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
++
+     steps:
+       - uses: actions/checkout@v7
+ 
+@@ -343,6 +350,11 @@ jobs:
+         shell: bash
+         run: bash scripts/check-no-testing-feature.sh --run target/release/freenet.exe
+ 
++      # The smoke test above cannot catch this: the runner has the DLLs.
++      - name: Assert the binaries do not need the Visual C++ runtime
++        shell: bash
++        run: bash scripts/check-windows-crt-imports.sh target/release/freenet.exe target/release/fdev.exe
++
+       # --- Authenticode signing (Azure Artifact Signing) -------------------
+       # freenet.exe IS the Windows installer, uninstaller, tray, service
+       # wrapper and updater -- they are all the same self-contained binary
+```
+
+**File**: `.github/workflows/windows-service-e2e.yml` (modified, +8/-0)
+```diff
+@@ -19,6 +19,7 @@ on:
+     paths:
+       - ".github/workflows/windows-service-e2e.yml"
+       - "scripts/windows-service-disable-e2e.ps1"
++      - "scripts/check-windows-crt-imports.sh"
+       - "crates/core/src/config.rs"
+       - "crates/core/src/config/report_redaction.rs"
+       - "crates/core/src/bin/freenet.rs"
+@@ -55,6 +56,9 @@ jobs:
+       # Reported as a modified build, so the node does not update itself before
+       # the script tells it to.
+       FREENET_GIT_IS_DIRTY: "1"
++      # As in cross-compile.yml, which does not run on pull requests: this job
++      # shows that freenet.exe links and runs with the C runtime built in.
++      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+     steps:
+       - uses: actions/checkout@v7
+         with:
+@@ -73,6 +77,10 @@ jobs:
+           RUST_MIN_STACK: 268435456
+         run: cargo build --locked -p freenet --bin freenet --config 'profile.dev.package.freenet.debug-assertions=false'
+ 
++      - name: Assert freenet.exe does not need the Visual C++ runtime
++        shell: bash
++        run: bash scripts/check-windows-crt-imports.sh target/debug/freenet.exe
++
+       - name: Service commands, update and uninstall
+         shell: pwsh
+         run: ./scripts/windows-service-disable-e2e.ps1 -Exe target\debug\freenet.exe
+```
+
+**File**: `crates/core/tests/windows_signing_order.rs` (modified, +161/-1)
+```diff
+@@ -40,12 +40,16 @@
+ use std::path::PathBuf;
+ 
+ fn cross_compile_yml() -> String {
++    workflow("cross-compile.yml")
++}
++
++fn workflow(file: &str) -> String {
+     let workspace_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+         .parent()
+         .and_then(|p| p.parent())
+         .expect("workspace layout: crates/core/../../ should resolve")
+         .to_path_buf();
+-    let path = workspace_root.join(".github/workflows/cross-compile.yml");
++    let path = workspace_root.join(".github/workflows").join(file);
+     std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("failed to read {path:?}: {e}"))
+ }
+ 
+@@ -553,6 +557,111 @@ fn signing_requests_an_rfc3161_timestamp() {
+     );
+ }
+ 
++/// Links the C runtime into the Windows binaries. At job level (indent 6).
++const STATIC_CRT_ENV: &str =
++    "      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static";
++const CRT_IMPORT_CHECK: &str = "run: bash scripts/check-windows-crt-imports.sh \
++     target/release/freenet.exe target/release/fdev.exe";
++
++/// The Windows job must link the C runtime statically, and must check both
++/// shipped binaries for C runtime imports before it spends signing quota.
++///
++/// Releases up to 1.0.3 needed VCRUNTIME140.dll, which Windows does not ship,
++/// so `freenet.exe` did not start on a PC without it. No smoke test in CI can
++/// see that: GitHub's Windows runners have the DLL.
++fn check_c_runtime_is_static(yml: &str) -> Result<(), String> {
++    let range = job_range(yml, "build-x86_64-windows")?;
++    let lines: Vec<&str> = yml.lines().collect();
++
++    if !lines[range.0..range.1].contains(&STATIC_CRT_ENV) {
++        return Err(format!(
++            "build-x86_64-windows no longer sets, at job level:\n{STATIC_CRT_ENV}\n\
++             Without it freenet.exe needs the Visual C++ runtime, which Windows does not ship."
++        ));
++    }
++
++    // Cargo reads rustflags from one source only, and a RUSTFLAGS variable wins
++    // over the one above. So neither this job nor the workflow-level `env:` may
++    // set any other.
++    let jobs = lines
++        .iter()
++        .position(|l| *l == "jobs:")
++        .ok_or("no `jobs:` line in the workflow")?;
++    if let Some(i) = (0..jobs).chain(range.0..range.1).find(|i| {
++        lines[*i].contains("RUSTFLAGS")
++            && !lines[*i].trim_start().starts_with('#')
++            && lines[*i] != STATIC_CRT_ENV
++    }) {
++        return Err(format!(
++            "line {} sets other rustflags, which can make cargo ignore +crt-static:\n{}",
++            i + 1,
++            lines[i]
++        ));
++    }
++
++    let check = sole_index(yml, range, CRT_IMPORT_CHECK, 1)?[0];
++    if lines[check].trim() != CRT_IMPORT_CHECK {
++        return Err(format!(
++            "the C runtime import check must be exactly `{CRT_IMPORT_CHECK}`, found:\n{}",
++            lines[check]
++        ));
++    }
++    let last_build = (range.0..range.1)
++        .rfind(|i| lines[*i].trim().starts_with("cargo build"))
++        .ok_or("no `cargo build` in build-x86_64-windows")?;
++    let login = sole_index(yml, range, "azure/login", 1)?[0];
++    if check < last_build || check > login {
++        return Err(format!(
++            "the C runtime import check (line {}) must run after the last build (line {}) and \
++             before the Azure login (line {})",
++            check + 1,
++            last_build + 1,
++            login + 1
++        ));
++    }
++
++    // The step must be able to fail the job.
++    let start = (range.0..=check)
++        .rfind(|i| lines[*i].starts_with("      - "))
++        .ok_or("the C runtime import check is not inside a step")?;
++    let end = (check + 1..range.1)
++        .find(|i| lines[*i].starts_with("      - "))
++        .unwrap_or(range.1);
++    for line in &lines[start..end] {
++        let key = line.trim_start().trim_start_matches("- ");
++        if key.starts_with("if:") || key.starts_with("continue-on-error:") {
++            return Err(format!(
++                "the C runtime import check step must be unconditional, found `{key}`"
++            ));
++        }
++    }
++    Ok(())
++}
++
++#[test]
++fn windows_binaries_do_not_need_the_visual_cpp_runtime() {
++    if let Err(e) = check_c_runtime_is_static(&cross_compile_yml()) {
++        panic!("{e}");
++    }
++}
++
++/// cross-compile.yml does not run on pull requests. windows-service-e2e.yml
++/// does, so it builds the same way to show that freenet.exe still links.
++#[test]
++fn windows_service_e2e_builds_with_the_static_c_runtime() {
++    let yml = workflow("windows-service-e2e.yml");
++    assert!(
++        yml.lines().any(|l| l == STATIC_CRT_ENV),
++        "windows-service-e2e.yml must set the same job-level variable as cross-compile.yml:\n\
++         {STATIC_CRT_ENV}"
++    );
++    assert!(
++        yml.lines().any(|l| l.trim()
++            == "run: bash scripts/check-windows-crt-imports.sh target/debug/freenet.exe"),
++        "windows-service-e2e.yml must run the C runtime import check on the binary it bu
+```
+
+**File**: `docs/RELEASING.md` (modified, +11/-0)
+```diff
+@@ -1281,6 +1281,17 @@ Do not publish that build. It fails in one of two ways, and
+   function, or the release profile now strips symbols. Replace the name in
+   `DEFAULT_SENTINELS`.
+ 
++### `Assert the binaries do not need the Visual C++ runtime` failed
++
++Do not publish that build: on a Windows PC without the Visual C++ runtime it
++does not start, as happened up to 1.0.3. The message names the DLLs.
++`scripts/check-windows-crt-imports.sh` explains the check in its header. Look
++for a change to `CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS` in
++`build-x86_64-windows`, another source of rustflags that overrides it, or a new
++dependency that links a prebuilt library.
++
++### A bad build has already been published
++
+ To stop a bad build that has already been published from reaching more nodes,
+ mark the previous release as latest with `gh release edit <tag> --latest`.
+ Without `--force`, nodes and gateways only move to a strictly newer version, so
+```
+
+**File**: `scripts/check-windows-crt-imports.sh` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++#!/usr/bin/env bash
++# Fail if a Windows binary needs the Visual C++ runtime to start.
++#
++# Releases up to 1.0.3 imported VCRUNTIME140.dll, which Windows does not ship.
++# On a PC where no other program had installed it, freenet.exe did not start at
++# all, and freenet.exe is also the installer. The Windows builds now link the C
++# runtime statically (`+crt-static`, in cross-compile.yml).
++#
++# Running the binary in CI cannot detect this, because GitHub's Windows runners
++# have the Visual C++ runtime installed. So this reads the import table.
++#
++# The Universal CRT (ucrtbase.dll, api-ms-win-crt-*.dll) ships with Windows 10
++# and later, but importing it means the static runtime was not used, so it fails
++# too. Delay-loaded DLLs are not listed by objdump and not checked.
++#
++# Usage: check-windows-crt-imports.sh EXE...
++# OBJDUMP overrides the tool (GNU objdump or llvm-objdump). Used by the test.
++set -euo pipefail
++
++FORBIDDEN='^(vcruntime|msvcp|msvcr[0-9]|concrt|vccorlib|vcomp|ucrtbase|api-ms-win-crt-)'
++
++if [ "$#" -eq 0 ]; then
++    echo "usage: $0 EXE..." >&2
++    exit 64
++fi
++
++objdump="${OBJDUMP:-}"
++if [ -z "$objdump" ]; then
++    objdump="$(command -v objdump || command -v llvm-objdump)" || {
++        echo "FAIL: neither objdump nor llvm-objdump is on PATH" >&2
++        exit 1
++    }
++fi
++
++failed=0
++for exe in "$@"; do
++    # Piped, not stored: GNU objdump prints about 100 MB for freenet.exe. With
++    # pipefail, a failing objdump still fails here. A native Windows objdump
++    # ends its lines with CRLF.
++    if ! imports="$("$objdump" -p "$exe" | awk '$1 == "DLL" && $2 == "Name:" { sub(/\r$/, "", $3); print tolower($3) }')"; then
++        echo "FAIL $exe: $objdump could not read it" >&2
++        failed=1
++        continue
++    fi
++    # Every Windows program imports kernel32.dll. If it is missing, the import
++    # table was not read, and an empty list must not pass.
++    if ! grep -qx 'kernel32\.dll' <<<"$imports"; then
++        echo "FAIL $exe: kernel32.dll is not among the imports, so the import table was not read" >&2
++        failed=1
++        continue
++    fi
++    if bad="$(grep -E "$FORBIDDEN" <<<"$imports")"; then
++        echo "FAIL $exe: needs C runtime DLLs: $(tr '\n' ' ' <<<"$bad")" >&2
++        echo "     Was it built with target-feature=+crt-static? See the header of $0" >&2
++        failed=1
++    else
++        echo "ok   $exe: no C runtime DLLs imported"
++    fi
++done
++
++exit "$failed"
+```
+
+**File**: `scripts/check-windows-crt-imports_test.sh` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++#!/usr/bin/env bash
++# Tests for check-windows-crt-imports.sh. A stub stands in for objdump and prints
++# the import lists in the fixtures, so no Windows binary or toolchain is needed.
++set -uo pipefail
++
++here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++check="$here/check-windows-crt-imports.sh"
++work="$(mktemp -d)"
++trap 'rm -rf "$work"' EXIT
++fails=0
++
++# Called as `objdump -p FILE`. Fails after printing partial*.exe.
++cat >"$work/objdump" <<'STUB'
++#!/usr/bin/env bash
++[ "$1" = -p ] && cat "$2" && [[ "$2" != */partial*.exe ]]
++STUB
++chmod +x "$work/objdump"
++
++# fixture NAME DLL...
++fixture() {
++    local name="$1" dll
++    shift
++    {
++        printf '\n%s:     file format pei-x86-64\n\nThe Import Tables:\n' "$name"
++        for dll in "$@"; do printf '\tDLL Name: %s\n\tvma:  Hint/Ord Member-Name Bound-To\n' "$dll"; done
++    } >"$work/$name"
++}
++
++# expect EXIT_CODE OUTPUT_SUBSTRING DESCRIPTION ARGS...
++expect() {
++    local want="$1" needle="$2" desc="$3" got output
++    shift 3
++    output="$(OBJDUMP="$work/objdump" bash "$check" "$@" 2>&1)"
++    got=$?
++    if [ "$got" -ne "$want" ] || [[ "$output" != *"$needle"* ]]; then
++        echo "not ok - $desc (exit $got, wanted $want)"
++        echo "$output"
++        fails=1
++    else
++        echo "ok - $desc"
++    fi
++}
++
++fixture static.exe advapi32.dll KERNEL32.dll api-ms-win-core-synch-l1-2-0.dll msvcrt.dll
++expect 0 'ok   ' 'a statically linked binary passes' "$work/static.exe"
++
++# What the published 1.0.2 freenet.exe imports.
++fixture v1_0_2.exe kernel32.dll VCRUNTIME140.dll VCRUNTIME140_1.dll api-ms-win-crt-heap-l1-1-0.dll
++expect 1 'vcruntime140.dll vcruntime140_1.dll api-ms-win-crt-heap-l1-1-0.dll' \
++    'the 1.0.2 imports fail and are all named' "$work/v1_0_2.exe"
++
++# One DLL from each group in FORBIDDEN, so removing a group fails here.
++for dll in VCRUNTIME140.dll MSVCP140.dll MSVCR120.dll CONCRT140.dll VCCORLIB140.dll VCOMP140.dll \
++    ucrtbase.dll api-ms-win-crt-runtime-l1-1-0.dll; do
++    fixture one.exe KERNEL32.dll "$dll"
++    expect 1 'needs C runtime DLLs' "forbids $dll" "$work/one.exe"
++done
++
++sed 's/$/\r/' "$work/v1_0_2.exe" >"$work/crlf_bad.exe"
++sed 's/$/\r/' "$work/static.exe" >"$work/crlf_good.exe"
++expect 1 'vcruntime140.dll' 'CRLF output is still checked' "$work/crlf_bad.exe"
++expect 0 'ok   ' 'CRLF output of a good binary passes' "$work/crlf_good.exe"
++
++expect 1 'vcruntime140.dll' 'one bad binary before a good one fails' "$work/v1_0_2.exe" "$work/static.exe"
++expect 1 'vcruntime140.dll' 'one bad binary after a good one fails' "$work/static.exe" "$work/v1_0_2.exe"
++
++fixture empty.exe
++expect 1 'was not read' 'an empty import list fails rather than passing' "$work/empty.exe"
++expect 1 'could not read' 'a missing file fails' "$work/absent.exe"
++cp "$work/static.exe" "$work/partial.exe"
++expect 1 'could not read' 'objdump failing after a clean list fails' "$work/partial.exe"
++expect 64 'usage' 'no arguments is a usage error'
++
++exit "$fails"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7077** (2026-12-31): fix(tracing): release the metrics socket when its server goes away (@sanity)
-- **PR #7076** (2026-12-31): fix(put): scale a relay's wait for its next hop with the payload (@sanity)
-- **PR #7075** (2026-12-31): fix(shell): going Back into an app no longer adds a history entry (@sanity)
-- **PR #7073** (2026-12-31): fix(put): treat a refused stream as a busy peer, not a rejection (@sanity)
-- **PR #7072** (2026-12-31): fix: register broadcast coverage for every state write (@sanity)
-- **PR #7071** (2026-12-31): fix(transport): let an outdated address answer a gateway's dial (@sanity)
+- **PR #7102** (2027-01-01): fix: start on Windows without the Visual C++ runtime (@sanity)
+- **PR #7093** (2027-01-01): fix(service): start a macOS agent that is loaded but stopped (@sanity)
+- **PR #7089** (2027-01-01): fix(ring): rank peers by what they can give when making room for summaries (@sanity)
+- **PR #7088** (2027-01-01): feat(fdev): add a shared post-quantum web container (@sanity)
+- **PR #7086** (2027-01-01): fix(wasm): replace damaged contract and delegate code on disk (@sanity)
+- **PR #7085** (2027-01-01): fix(transport): stop outbound streams when their connection drops (@sanity)
 
 ---
 
@@ -2122,62 +2637,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ring): keep the location of a peer that connects during cleanup
+## X. ring): rank peers by what they can give when making room for summaries
 
 **RULE**:
-When implementing operations in `crates/core/src/ring/connection_manager.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2818162a`: ring): keep the location of a peer that connects during cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c573285d`: ring): rank peers by what they can give when making room for summaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/ring/connection_manager.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // Held from before the reservation goes until the ring entry is in
-        // place: a `cleanup_stale_reservations` that got in between would take
-        // the mapping for an orphan and remove it.
-        let mut lop = self.location_for_peer.write();
-        // preserved: `location_for_peer` (lock #1) is acquired above and held
-        // throughout, so the rollback below reuses that guard (locking it again
-        // would deadlock); the over-cap admission check reads the already-held
-        // `connections_by_location` map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
-                    // Roll back bookkeeping since we're refusing the connection.
-                    lop.remove(&addr);
-                    drop(lop);
-        drop(lop);
-                // No mapping. Adds and cleanups keep the two maps in step, but
-                // should an established entry exist anyway, remove it rather
-                // than leave a ghost connection that blocks zero-connection
-                // recovery.
-        // Phase 1: Clean expired pending reservations.
+                // It is worth doing because `added` is peer-supplied and long.
+                // The costly part of an entry, a `summary_if_hosted_or_in_use`
+                // round trip that re-enters WASM on a memo miss, is limited per
+                // peer by `take_change_summary_token` below, which leaves out
+                // summaries, never interests. Without dedup, copies of one hash
+                // would use up that allowance, and the other contracts in the
+                // message would go without their summaries.
+        /// One `ChangeInterests` naming many contracts after the allowance is
+        /// used up: the summaries are left out, but every interest is recorded,
+        /// not only those before the first summary left out.
+        #[tokio::test]
+        async fn change_interests_records_every_interest_after_the_allowance_is_used_up() {
+            use crate::ring::interest::CHANGE_SUMMARIES_REFILL_INTERVAL;
+            let h = build_harness("hf-change-many", 17965, vec![9u8; 64]).await;
+            let keys = host_many(&h, 20);
+            let added = distinct_hashes(&keys);
+            let pk = h.peer_key_of(h.new_peer);
+            let interests = &h
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let mut lop = self.location_for_peer.write();
-        drop(lop);
-        // preserved: `location_for_peer` (lock #1) is inserted above and rolled
-        // back below OUTSIDE this guard (never acquired while it is held); the
-        // over-cap admission check reads the already-held `connections_by_location`
-        // map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
-                    // Release the ring write lock BEFORE touching lock #1
-                    // (`location_for_peer`): acquiring it while holding
-                    // `connections_by_location` would reverse the documented lock
-                    // ordering.
-                    // Roll back bookkeeping since we're refusing the connection.
-                    self.location_for_peer.write().remove(&addr);
-                    if was_reserved {
-                        self.pending_reservations.write().remove(&addr);
-                    }
-                // No mapping, but an established entry may still exist (its
-                // mapping lost to a concurrent reservation cleanup between an
-                // add's two locks). Remove it rather than leave a ghost
-                // connection 
+                // It is worth doing because bounding the other four loops makes
+                // THIS the cheapest amplification path in the family: `added`
+                // is peer-supplied and long, and every entry costs one
+                // `summary_if_hosted_or_in_use` round trip that re-enters WASM
+                // on a memo miss, sequentially on the handler. Leaving it would
+                // repeat #5155's mistake one level up — bound the paths you
+                // measured and leave the equivalent one you did not.
+                //
+                // Dedup works by DISTINCT hash within one message.
+                // `take_change_summary_token` below limits summaries per
+                // peer. It leaves out summaries, never interests.
+        /// by a bounded number of heartbeats. That leaves it as the cheapest
+        /// amplification path in the family once the other four are bounded:
+        /// `added` is peer-supplied and long, and every entry costs a
+        /// `summary_if_hosted_or_in_use` round trip.
+        /// on REPETITION only — a peer naming many genuinely distinct new
+        /// interests still pays per interest, by design.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2818162a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c573285d` are properly handled with clean fallback behavior.

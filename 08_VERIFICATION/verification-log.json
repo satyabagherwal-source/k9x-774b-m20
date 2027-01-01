@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-EHM2",
-    "timestamp": "2026-12-30T03:45:53.066Z",
-    "repository": "meta/folly",
-    "learningId": "learn-github-meta-folly",
-    "contentHash": "40648967159bbf47e23bfd1b67fc9b7b108e838a98a41159407f1cf9715c4673",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-EQ1Q",
-    "timestamp": "2026-12-30T03:46:03.998Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "a80a72fe81046760c8ba83265d9e27134ed91df89eaac4d7f5d849a0ea63ca34",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-ERFE",
-    "timestamp": "2026-12-30T03:46:05.786Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "21ea74b4ffaac5da24ea78d9696d095ac7de3c2f31d5f540df63dee80547db89",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-43SX",
-    "timestamp": "2026-12-30T04:05:48.225Z",
-    "repository": "google/tcmalloc",
-    "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "c8ca2b5e240a0f114d1ff879ee815df26df3e95c81a8bc638bb1a23da54c380c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-46EV",
-    "timestamp": "2026-12-30T04:05:51.607Z",
-    "repository": "meta/docusaurus",
-    "learningId": "learn-github-meta-docusaurus",
-    "contentHash": "887760ff77fe871121dfd580f315063a99dfd9bf720dd25f745902ec309c2aee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-47QW",
     "timestamp": "2026-12-30T04:05:53.336Z",
     "repository": "sceneview/sceneview",
@@ -7492,6 +7417,81 @@
     "contentHash": "afcabddaf2b4899666b8c655472ca34e7a8951f5e24f3ab78a997809d944fed4",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-QW0E",
+    "timestamp": "2027-01-01T04:26:51.662Z",
+    "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
+    "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
+    "contentHash": "5041e83676c57129c3b97d6b95d21ad86f9a9659a5c976029c90893b4f2dc15f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-R1QE",
+    "timestamp": "2027-01-01T04:26:59.078Z",
+    "repository": "meshtastic/Meshtastic-Android",
+    "learningId": "learn-github-meshtastic-meshtastic-android",
+    "contentHash": "9e968aa750fb591450a08d29eb43114cd299c3435f5d26505f7d6b7fa4d7b6c9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-R3ZZ",
+    "timestamp": "2027-01-01T04:27:02.015Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "5fce21bedf782961ce5df0947ad2f040ca04bfb6ce596a2432df72566636c937",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-R5WU",
+    "timestamp": "2027-01-01T04:27:04.494Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "e20a061b2dfc05d330b54d6dbb33d16180147a28b1542a7c3dce89ab234358c5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-R9G1",
+    "timestamp": "2027-01-01T04:27:09.073Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "8e60ad9398bec64c3c27cf65a7285c1b8d95e43ff6470505286533e2c4cdd39d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

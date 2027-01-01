@@ -23305,3 +23305,8 @@ Every entry in this ledger must capture:
 | `learn-github-mohamedrejeb-compose-rich-editor` | `https://github.com/MohamedRejeb/compose-rich-editor` | `61a06eac` | Multi-dimensional audit evidence | 2027-01-01T04:09:48.512Z |
 | `learn-github-fission-fission` | `https://github.com/fission/fission` | `33607a6a` | Multi-dimensional audit evidence | 2027-01-01T04:09:51.448Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cfbc7684` | Multi-dimensional audit evidence | 2027-01-01T04:09:57.422Z |
+| `learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf` | `https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2027-01-01T04:26:51.669Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `c07a423d` | Multi-dimensional audit evidence | 2027-01-01T04:26:59.085Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `738374da` | Multi-dimensional audit evidence | 2027-01-01T04:27:02.023Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `75cb88f9` | Multi-dimensional audit evidence | 2027-01-01T04:27:04.501Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `ec8e9e68` | Multi-dimensional audit evidence | 2027-01-01T04:27:09.082Z |
