@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-31T23:49:14.282Z",
+  "last_updated": "2027-01-01T00:04:40.513Z",
   "directives": [
     {
       "id": "CD-001",
@@ -211812,6 +211812,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-31",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-DO5C",
+      "directive_title": "Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to",
+      "source_repo": "gardener-gardener-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DO5C-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptracehttp-to.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-DPS0",
+      "directive_title": "Distinguish feature settings, dependencies and pauses in multi-area comparisons",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DPS0-distinguish-feature-settings-dependencies-and-pauses-in-multi-area-comparisons.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-C95B70",
+      "directive_title": "Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gardener-gardener",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C95B70-update-module-go-opentelemetry-io-otel-e.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-352706",
+      "directive_title": "Distinguish feature settings, dependencies and pauses in multi-area comparisons",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "bitterbot-ai-bitterbot-desktop",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-352706-distinguish-feature-settings-dependencie.md",
+      "staged_date": "2027-01-01"
     }
   ]
 }

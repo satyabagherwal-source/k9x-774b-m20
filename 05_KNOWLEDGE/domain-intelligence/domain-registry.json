@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-31T23:49:52.057Z",
+  "last_updated": "2027-01-01T00:04:40.890Z",
   "total_records": 5133,
   "domains": {
     "A": {
@@ -14722,8 +14722,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "90c84e524e2aa38b57dd555b86c1c67a3b5ddace4d3cfa6687102ad7cbf4bc4a",
-      "created_at": "2026-12-30T16:46:16.489Z"
+      "content_hash": "870f87dc6d6d099a33ba9699b313de187c91bf8ebe33ffc4e934643939a35676",
+      "created_at": "2027-01-01T00:04:24.891Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -14817,8 +14817,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "35238421dd122d794e9910119f2a872bf9ff1998c4a1259320332920fea044b7",
-      "created_at": "2026-12-29T07:16:50.367Z"
+      "content_hash": "f942d1a026d5dfd6f84aba970250574eecc9ce5b8fd09d923197d2b7675127e9",
+      "created_at": "2027-01-01T00:04:38.777Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -21411,8 +21411,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "d022ed7c44db6a980f6586794fbe9a5811264763950a0563bf79d1bd88644bae",
-      "created_at": "2026-12-31T21:48:21.671Z"
+      "content_hash": "82ca33befd8f02eb990eaa08b8beb5fc33f72570cac2c4f1b96af5596bca1a0d",
+      "created_at": "2027-01-01T00:04:31.572Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -31023,8 +31023,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "661d30e68b629ab65671193708d50354e419bb9f38b3d86d957e1d8a6f44feb4",
-      "created_at": "2026-12-31T21:48:28.478Z"
+      "content_hash": "4abf9cd4250771347f551765348927f61651785716b0136b13cf8754e2ac8cdd",
+      "created_at": "2027-01-01T00:04:40.890Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -39514,8 +39514,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-research-knowledge-intelligence-thinkingmachi.md",
       "repository": "thinkingmachines/Inkling-2-Mini",
-      "content_hash": "9388350c452bf7632c95bfe9cbab3e77bee5262ed3106f0bd670a1377b6071de",
-      "created_at": "2026-12-17T18:30:01.290Z"
+      "content_hash": "909b5b41643979fe68e774a5a591b3e59883a05e672f1f25847b4230435a5470",
+      "created_at": "2027-01-01T00:04:12.554Z"
     },
     "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -39574,8 +39574,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-thinkingmachines-inkling-2-mini-learnings",
-      "content_hash": "dbadabaaa8c8a23c6c894824fb1179ee1471d022027e36c795c2b7e26a396249",
-      "created_at": "2026-12-17T18:30:22.407Z"
+      "content_hash": "53fab996ff71deb1e18d48b2799b15735d0f1750b95dbe9e43668018dc49a690",
+      "created_at": "2027-01-01T00:04:35.533Z"
     },
     "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-learnings-core-invaria",

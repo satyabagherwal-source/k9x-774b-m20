@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-WCK9",
-    "timestamp": "2026-12-29T22:51:50.553Z",
-    "repository": "bee-san/Ciphey",
-    "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "bbf795a45bacf5aa24c8566ad0153641009a5912b140a37b4de6b2ed8bbb4c98",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-EALZ",
-    "timestamp": "2026-12-29T23:05:47.831Z",
-    "repository": "openbot-hub/openbot",
-    "learningId": "learn-github-openbot-hub-openbot",
-    "contentHash": "b0dee12d10434e08676a8a0aa54666f49d88194cb987ce9beaa2f7ef28cbf603",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-EI1U",
-    "timestamp": "2026-12-29T23:05:57.474Z",
-    "repository": "jestjs/jest",
-    "learningId": "learn-github-jestjs-jest",
-    "contentHash": "edf412c61d7f613472b19399ffed751fdee7249b926edd38000a4d1773f9a03f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-EIWD",
     "timestamp": "2026-12-29T23:05:58.573Z",
     "repository": "wcandillon/react-native-skia",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "6a428589bfaf17c1b78389d5973ad767c83684df18e40b72f99e30746ff5783b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-D3UX",
+    "timestamp": "2027-01-01T00:04:12.105Z",
+    "repository": "thinkingmachines/Inkling-2-Mini",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
+    "contentHash": "6e9b9a429eeae0d24ae3224e5afc9ae7c8bb48381fca67f1d64a122df26dfad3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-DD39",
+    "timestamp": "2027-01-01T00:04:24.069Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "e9e5af2997f0cc7b75e1cbd4abe6c6204e59311d1bacad8c0a817d53407ee18c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-DI8Q",
+    "timestamp": "2027-01-01T00:04:30.746Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "066466355874442ea78761fa7b043cbe13a02f71dc540e815243c5f1a1174fd9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-31T23:49:52.552Z",
+  "last_updated": "2027-01-01T00:04:41.229Z",
   "total_verified_learnings": 9463,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43551,
+  "total_items": 43555,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223196,8 +223196,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "b9ee9e6e",
-      "content_hash": "dc520ec4d2fd095b5c45bc6a3f60d643fb487ddd0cbda89a8d9561f13aae3307",
+      "source_version": "c19b3c05",
+      "content_hash": "066466355874442ea78761fa7b043cbe13a02f71dc540e815243c5f1a1174fd9",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223430,6 +223430,11 @@
           "number": 16844,
           "title": "Guide dependent local tool calls using confirmed results and scoped schemas",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16858,
+          "title": "Distinguish feature settings, dependencies and pauses in multi-area comparisons",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223437,7 +223442,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T21:48:19.943Z",
+      "verified_at": "2027-01-01T00:04:30.234Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223492,9 +223497,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9b4cd1dc584c728f9250004bdef9d5c251ac1850e55b5419f06872bd40529fd",
+      "content_hash": "1a3d85ad1ebbd6b8c63a9e7a13e014d22b5b803aa747d719896d79702b1f7eea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T21:48:28.935Z"
+      "persisted_at": "2027-01-01T00:04:41.229Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -224708,8 +224713,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "4b3d3aa8",
-      "content_hash": "710e4dffc211c5d7fb06852f4771353739f544536095002785b94aa7bcf27dd8",
+      "source_version": "1d6732f6",
+      "content_hash": "e9e5af2997f0cc7b75e1cbd4abe6c6204e59311d1bacad8c0a817d53407ee18c",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -224902,6 +224907,11 @@
           "number": 16648,
           "title": "Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16857,
+          "title": "Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224909,7 +224919,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T16:46:14.562Z",
+      "verified_at": "2027-01-01T00:04:23.569Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224951,10 +224961,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "4b3d3aa8",
-      "content_hash": "90c84e524e2aa38b57dd555b86c1c67a3b5ddace4d3cfa6687102ad7cbf4bc4a",
+      "source_version": "1d6732f6",
+      "content_hash": "870f87dc6d6d099a33ba9699b313de187c91bf8ebe33ffc4e934643939a35676",
       "domain_letter": "L",
-      "persisted_at": "2026-12-30T16:46:16.489Z"
+      "persisted_at": "2027-01-01T00:04:24.891Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -224963,10 +224973,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "6f0f4ca5",
-      "content_hash": "ff66963bd3b9ce3b174f0a34c6a4c9d10865057fa1e16c85047b4047e0a54a5a",
+      "source_version": "1d6732f6",
+      "content_hash": "a1f076be01b6164eef8d7fe65f3af74c74dbf4fab970376d212614752af3f4c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T07:16:35.439Z"
+      "persisted_at": "2027-01-01T00:04:25.241Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -225155,9 +225165,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "35238421dd122d794e9910119f2a872bf9ff1998c4a1259320332920fea044b7",
+      "content_hash": "f942d1a026d5dfd6f84aba970250574eecc9ce5b8fd09d923197d2b7675127e9",
       "domain_letter": "L",
-      "persisted_at": "2026-12-29T07:16:50.367Z"
+      "persisted_at": "2027-01-01T00:04:38.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -225167,9 +225177,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "272be91437f19616feb506c5f0c77bc3698c8e715a1312e4cbeea676d4135043",
+      "content_hash": "bfb0f202061a9bf0870bacc99c910a0a260f2122a2e9b74f526574d9ef2c9611",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T07:16:50.779Z"
+      "persisted_at": "2027-01-01T00:04:39.119Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -258048,10 +258058,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "b9ee9e6e",
-      "content_hash": "d022ed7c44db6a980f6586794fbe9a5811264763950a0563bf79d1bd88644bae",
+      "source_version": "c19b3c05",
+      "content_hash": "82ca33befd8f02eb990eaa08b8beb5fc33f72570cac2c4f1b96af5596bca1a0d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T21:48:21.671Z"
+      "persisted_at": "2027-01-01T00:04:31.572Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -304243,9 +304253,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "661d30e68b629ab65671193708d50354e419bb9f38b3d86d957e1d8a6f44feb4",
+      "content_hash": "4abf9cd4250771347f551765348927f61651785716b0136b13cf8754e2ac8cdd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T21:48:28.478Z"
+      "persisted_at": "2027-01-01T00:04:40.890Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -338529,7 +338539,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
       "source_version": "hf-thinkingmachines-inkling-2-mini",
-      "content_hash": "43e8e9335e50b7c7ace59d61ab2988c373eae7376e2efd40ae2f8ece2c22b24e",
+      "content_hash": "6e9b9a429eeae0d24ae3224e5afc9ae7c8bb48381fca67f1d64a122df26dfad3",
       "dossier_path": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md",
       "promoted_rules": [],
@@ -338538,7 +338548,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T18:30:00.594Z",
+      "verified_at": "2027-01-01T00:04:11.657Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -338555,9 +338565,9 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Mini Core Invariants",
       "repository": "thinkingmachines/Inkling-2-Mini",
       "source_version": "hf-thinkingmachines-inkling-2-mini",
-      "content_hash": "9388350c452bf7632c95bfe9cbab3e77bee5262ed3106f0bd670a1377b6071de",
+      "content_hash": "909b5b41643979fe68e774a5a591b3e59883a05e672f1f25847b4230435a5470",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T18:30:01.290Z"
+      "persisted_at": "2027-01-01T00:04:12.554Z"
     },
     "rule-9639": {
       "learning_id": "rule-9639",
@@ -338605,9 +338615,9 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-mini-learnings Core Invariants",
       "repository": "hf-thinkingmachines-inkling-2-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbadabaaa8c8a23c6c894824fb1179ee1471d022027e36c795c2b7e26a396249",
+      "content_hash": "53fab996ff71deb1e18d48b2799b15735d0f1750b95dbe9e43668018dc49a690",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T18:30:22.407Z"
+      "persisted_at": "2027-01-01T00:04:35.533Z"
     },
     "candidate_directive-trafficpolicy-prefer-the-parent-on-conflicts-under-deepmergepreferparent": {
       "item_id": "candidate_directive-trafficpolicy-prefer-the-parent-on-conflicts-under-deepmergepreferparent",
@@ -614903,6 +614913,58 @@
       "content_hash": "e77dbaa1d6168ad2a7d64eef0700f397e291a7b9222537e028ab4031079780f5",
       "domain_letter": "G",
       "persisted_at": "2026-12-31T23:49:14.282Z"
+    },
+    "rule-16857": {
+      "learning_id": "rule-16857",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16857,
+      "title": "Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "1d6732f6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T00:04:23.569Z"
+    },
+    "candidate_directive-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptracehttp-to": {
+      "item_id": "candidate_directive-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptracehttp-to",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DO5C-update-module-go-opentelemetry-io-otel-exporters-otlp-otlptrace-otlptracehttp-to.md",
+      "title": "Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f6bbedd611f100567a72928771c520331619667e11dd51936dde76ad5699b973",
+      "domain_letter": "L",
+      "persisted_at": "2027-01-01T00:04:38.401Z"
+    },
+    "rule-16858": {
+      "learning_id": "rule-16858",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16858,
+      "title": "Distinguish feature settings, dependencies and pauses in multi-area comparisons",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "c19b3c05",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T00:04:30.234Z"
+    },
+    "candidate_directive-distinguish-feature-settings-dependencies-and-pauses-in-multi-area-comparisons": {
+      "item_id": "candidate_directive-distinguish-feature-settings-dependencies-and-pauses-in-multi-area-comparisons",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DPS0-distinguish-feature-settings-dependencies-and-pauses-in-multi-area-comparisons.md",
+      "title": "Distinguish feature settings, dependencies and pauses in multi-area comparisons",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7bc5272c0f692397450ca48e2081778ced9d833a08f3f2454e547b38c3888a88",
+      "domain_letter": "B",
+      "persisted_at": "2027-01-01T00:04:40.513Z"
     }
   },
   "ai-builder-brain": {

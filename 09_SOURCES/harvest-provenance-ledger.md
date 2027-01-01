@@ -23247,3 +23247,6 @@ Every entry in this ledger must capture:
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `bdf28ae6` | Multi-dimensional audit evidence | 2026-12-31T23:49:06.509Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `39a937a2` | Multi-dimensional audit evidence | 2026-12-31T23:49:08.534Z |
 | `learn-dom-d-7b3dcbfd` | `project://tw93-mole` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md` | 2026-12-31T23:49:51.309Z |
+| `learn-huggingface-thinkingmachines-inkling-2-mini` | `https://huggingface.co/thinkingmachines/Inkling-2-Mini` | `hf-thinkin` | Multi-dimensional audit evidence | 2027-01-01T00:04:12.112Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `1d6732f6` | Multi-dimensional audit evidence | 2027-01-01T00:04:24.076Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `c19b3c05` | Multi-dimensional audit evidence | 2027-01-01T00:04:30.754Z |

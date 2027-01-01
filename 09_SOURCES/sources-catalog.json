@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "b9ee9e6e",
+    "sourceVersion": "c19b3c05",
     "license": "MIT",
-    "contentHash": "dc520ec4d2fd095b5c45bc6a3f60d643fb487ddd0cbda89a8d9561f13aae3307",
-    "lastHarvestedAt": "2026-12-31T21:48:20.570Z",
+    "contentHash": "066466355874442ea78761fa7b043cbe13a02f71dc540e815243c5f1a1174fd9",
+    "lastHarvestedAt": "2027-01-01T00:04:30.754Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "4b3d3aa8",
+    "sourceVersion": "1d6732f6",
     "license": "Apache-2.0",
-    "contentHash": "710e4dffc211c5d7fb06852f4771353739f544536095002785b94aa7bcf27dd8",
-    "lastHarvestedAt": "2026-12-30T16:46:15.161Z",
+    "contentHash": "e9e5af2997f0cc7b75e1cbd4abe6c6204e59311d1bacad8c0a817d53407ee18c",
+    "lastHarvestedAt": "2027-01-01T00:04:24.076Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -13105,8 +13105,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
     "sourceVersion": "hf-thinkingmachines-inkling-2-mini",
     "license": "Open-Source",
-    "contentHash": "43e8e9335e50b7c7ace59d61ab2988c373eae7376e2efd40ae2f8ece2c22b24e",
-    "lastHarvestedAt": "2026-12-17T18:30:00.956Z",
+    "contentHash": "6e9b9a429eeae0d24ae3224e5afc9ae7c8bb48381fca67f1d64a122df26dfad3",
+    "lastHarvestedAt": "2027-01-01T00:04:12.112Z",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini"
   },
   "hf-unsloth-inkling-2-mini-gguf": {

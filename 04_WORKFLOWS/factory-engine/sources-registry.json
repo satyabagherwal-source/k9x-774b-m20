@@ -76,30 +76,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-31T22:54:18.921Z",
-    "lastVerified": "2026-12-31T22:54:18.921Z",
+    "lastChecked": "2027-01-01T00:04:28.661Z",
+    "lastVerified": "2027-01-01T00:04:28.661Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "dc520ec4d2fd095b5c45bc6a3f60d643fb487ddd0cbda89a8d9561f13aae3307",
+    "contentHash": "066466355874442ea78761fa7b043cbe13a02f71dc540e815243c5f1a1174fd9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b9ee9e6e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-31T23:49:13.197Z",
-    "lastVerified": "2026-12-31T23:49:13.197Z",
+    "lastChecked": "2027-01-01T00:04:34.762Z",
+    "lastVerified": "2027-01-01T00:04:34.762Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -754,14 +753,14 @@
     "officialUrl": "https://github.com/gardener/gardener",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T16:46:12.824Z",
-    "lastVerified": "2026-12-30T16:46:12.824Z",
+    "lastChecked": "2027-01-01T00:04:21.984Z",
+    "lastVerified": "2027-01-01T00:04:21.984Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gardener-gardener",
-    "contentHash": "710e4dffc211c5d7fb06852f4771353739f544536095002785b94aa7bcf27dd8",
+    "contentHash": "e9e5af2997f0cc7b75e1cbd4abe6c6204e59311d1bacad8c0a817d53407ee18c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2162,12 +2161,12 @@
     "revisionIdentifier": "394db87f"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy/mitmproxy",
+    "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-31T16:10:08.034Z",
-    "lastVerified": "2026-12-31T16:10:08.034Z",
+    "lastChecked": "2027-01-01T00:04:18.257Z",
+    "lastVerified": "2027-01-01T00:04:18.257Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2176,7 +2175,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "abf5ac41"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -5517,12 +5517,12 @@
     "revisionIdentifier": "db80ceb9"
   },
   "apple-foundationdb": {
-    "name": "apple/foundationdb",
+    "name": "foundationdb",
     "officialUrl": "https://github.com/apple/foundationdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-30T11:47:46.037Z",
-    "lastVerified": "2026-12-30T11:47:46.037Z",
+    "lastChecked": "2027-01-01T00:04:20.904Z",
+    "lastVerified": "2027-01-01T00:04:20.904Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apple-foundationdb",
@@ -5531,7 +5531,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "189ad2c8"
   },
   "mlua-rs-mlua": {
     "name": "mlua",
@@ -7645,9 +7646,9 @@
   "jordanbaird-ice": {
     "name": "Ice",
     "officialUrl": "https://github.com/jordanbaird/Ice",
-    "lastChecked": "2026-12-27T22:25:27.156Z",
+    "lastChecked": "2027-01-01T00:04:13.612Z",
     "revisionIdentifier": "11edd391",
-    "lastVerified": "2026-12-27T22:25:27.156Z"
+    "lastVerified": "2027-01-01T00:04:13.612Z"
   },
   "oracle-devrel-oracle-ai-developer-hub": {
     "name": "oracle-ai-developer-hub",
@@ -7947,9 +7948,9 @@
   "atanunq-viu": {
     "name": "viu",
     "officialUrl": "https://github.com/atanunq/viu",
-    "lastChecked": "2026-12-30T00:12:21.335Z",
+    "lastChecked": "2027-01-01T00:04:08.196Z",
     "revisionIdentifier": "75ca8d42",
-    "lastVerified": "2026-12-30T00:12:21.335Z"
+    "lastVerified": "2027-01-01T00:04:08.196Z"
   },
   "hf-microsoft-frognano-4b-2609": {
     "name": "microsoft/FrogNano-4B-2609",
@@ -15179,6 +15180,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
     "contentHash": "104bc9a812133a3ee920efee434da1fc278528419276ad536fa11540abae158a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-thinkingmachines-inkling-2-mini": {
+    "name": "thinkingmachines/Inkling-2-Mini",
+    "officialUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T00:04:11.013Z",
+    "lastVerified": "2027-01-01T00:04:11.013Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
+    "contentHash": "6e9b9a429eeae0d24ae3224e5afc9ae7c8bb48381fca67f1d64a122df26dfad3",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

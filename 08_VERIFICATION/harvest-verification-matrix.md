@@ -23214,3 +23214,6 @@
 | `CYCLE-20261231-TP3A` | `2026-12-31T23:49:06.502Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16855` | Yes (`53b64eb1...`) |
 | `CYCLE-20261231-TQNK` | `2026-12-31T23:49:08.528Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16856` | Yes (`6a428589...`) |
 | `CYCLE-2026-12-31-PROJ-EVOLVE` | `2026-12-31T23:49:51.309Z` | `tw93-mole` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-7B3DCBFD` [Domain D] | Yes (`26894931...`) |
+| `CYCLE-20270101-D3UX` | `2027-01-01T00:04:12.105Z` | `thinkingmachines/Inkling-2-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md` | Yes (`6e9b9a42...`) |
+| `CYCLE-20270101-DD39` | `2027-01-01T00:04:24.069Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16857` | Yes (`e9e5af29...`) |
+| `CYCLE-20270101-DI8Q` | `2027-01-01T00:04:30.746Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16858` | Yes (`06646635...`) |
