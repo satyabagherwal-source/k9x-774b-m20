@@ -23284,3 +23284,6 @@ Every entry in this ledger must capture:
 | `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `e07e516d` | Multi-dimensional audit evidence | 2027-01-01T02:26:46.211Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `c1d27758` | Multi-dimensional audit evidence | 2027-01-01T02:26:55.796Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `7b63d0ee` | Multi-dimensional audit evidence | 2027-01-01T02:26:56.119Z |
+| `learn-huggingface-inclusionai-ling-3-2-air` | `https://huggingface.co/inclusionAI/Ling-3.2-air` | `hf-inclusi` | Multi-dimensional audit evidence | 2027-01-01T02:39:57.052Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `a5f315c9` | Multi-dimensional audit evidence | 2027-01-01T02:39:58.758Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `b26735c0` | Multi-dimensional audit evidence | 2027-01-01T02:40:12.793Z |

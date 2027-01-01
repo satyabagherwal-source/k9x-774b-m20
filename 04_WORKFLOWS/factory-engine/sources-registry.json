@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T02:27:00.657Z",
-    "lastVerified": "2027-01-01T02:27:00.657Z",
+    "lastChecked": "2027-01-01T02:40:16.935Z",
+    "lastVerified": "2027-01-01T02:40:16.935Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -182,8 +182,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T01:34:39.728Z",
-    "lastVerified": "2027-01-01T01:34:39.728Z",
+    "lastChecked": "2027-01-01T02:40:08.383Z",
+    "lastVerified": "2027-01-01T02:40:08.383Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -581,9 +581,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-31T18:42:06.430Z",
+    "lastChecked": "2027-01-01T02:40:03.382Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-31T18:42:06.430Z"
+    "lastVerified": "2027-01-01T02:40:03.382Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -1505,9 +1505,9 @@
   "nats-io-nats-server": {
     "name": "nats-server",
     "officialUrl": "https://github.com/nats-io/nats-server",
-    "lastChecked": "2026-12-30T19:41:23.392Z",
+    "lastChecked": "2027-01-01T02:40:01.055Z",
     "revisionIdentifier": "16441874",
-    "lastVerified": "2026-12-30T19:41:23.392Z"
+    "lastVerified": "2027-01-01T02:40:01.055Z"
   },
   "lunasec-io-lunasec": {
     "name": "lunasec",
@@ -6140,14 +6140,14 @@
     "officialUrl": "https://github.com/ydb-platform/ydb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-30T15:44:48.982Z",
-    "lastVerified": "2026-12-30T15:44:48.982Z",
+    "lastChecked": "2027-01-01T02:40:10.977Z",
+    "lastVerified": "2027-01-01T02:40:10.977Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "2a32d55d1a2bd775710d2f5fa3fac759cb74bf73ea3f4e3b06c6edb68aeef1e2",
+    "contentHash": "2ea800c524bfb3aca3c64d45c16a7189fe0f6698028279c8760268fcc59f0ece",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8116,9 +8116,9 @@
   "kotlin-kmp-production-sample": {
     "name": "kmp-production-sample",
     "officialUrl": "https://github.com/Kotlin/kmp-production-sample",
-    "lastChecked": "2026-12-28T00:55:50.369Z",
+    "lastChecked": "2027-01-01T02:39:58.583Z",
     "revisionIdentifier": "b0bed628",
-    "lastVerified": "2026-12-28T00:55:50.369Z"
+    "lastVerified": "2027-01-01T02:39:58.583Z"
   },
   "biomejs-biome": {
     "name": "biomejs/biome",
@@ -8300,12 +8300,12 @@
     "officialUrl": "https://github.com/tokio-rs/tokio",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T02:17:52.062Z",
-    "lastVerified": "2026-12-30T02:17:52.062Z",
+    "lastChecked": "2027-01-01T02:39:56.775Z",
+    "lastVerified": "2027-01-01T02:39:56.775Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tokio-rs-tokio",
-    "contentHash": "2ea99162356eaaeb6d2f91bd195156be03a075398c83abc7e9edd9cfc324c427",
+    "contentHash": "2beed422140280df273bc635ee5c5a9db570e5a08f2a7d638bf08b05081c2c82",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -15381,6 +15381,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tenstrip-10eros-max",
     "contentHash": "2a2e4aff0dd8fd21223b136948388c465aabafac5456587f17fa4953915e8a8d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-inclusionai-ling-3.2-air": {
+    "name": "inclusionAI/Ling-3.2-air",
+    "officialUrl": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T02:39:55.927Z",
+    "lastVerified": "2027-01-01T02:39:55.927Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-inclusionai-ling-3-2-air",
+    "contentHash": "3a4c9d0fe9c776fbcf76fa7496ae7e603a9df9a47f2def050af3cda0741f35c5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

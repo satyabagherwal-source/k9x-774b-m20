@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T02:27:08.079Z",
+  "last_updated": "2027-01-01T02:40:22.333Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -843,7 +843,7 @@
       "staged_for_review": 1
     },
     "ydb-platform-ydb-learnings.md": {
-      "processed_at": "2026-12-29T03:12:50.473Z",
+      "processed_at": "2027-01-01T02:40:20.293Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2658,7 +2658,7 @@
       "staged_for_review": 0
     },
     "tokio-rs-tokio-learnings.md": {
-      "processed_at": "2026-12-30T02:18:06.584Z",
+      "processed_at": "2027-01-01T02:40:17.235Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3783,7 +3783,7 @@
       "staged_for_review": 1
     },
     "hf-inclusionai-ling-3.2-air-learnings.md": {
-      "processed_at": "2026-12-17T20:41:10.500Z",
+      "processed_at": "2027-01-01T02:40:19.336Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15207,
+  "total_dossiers_evaluated": 15210,
   "total_canonical_promoted": 1321,
-  "total_staged_for_review": 11268
+  "total_staged_for_review": 11270
 }

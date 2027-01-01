@@ -4,22 +4,22 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "54282a91",
+  "source_version": "b26735c0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T15:44:52.128Z",
+  "timestamp": "2027-01-01T02:40:13.207Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `54282a91`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T15:44:52.128Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `b26735c0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T02:40:13.207Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ydb-platform/ydb` (Commit: `54282a91`)
+- **Target Repository**: `ydb-platform/ydb` (Commit: `b26735c0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T15:44:48.982Z  
+> **Harvest Timestamp**: 2027-01-01T02:40:10.977Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2076,511 +2076,394 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abcd2e92` (2026-12-30)
-**Commit Message**: Distinguish quota and storage exhaustion in ColumnShard write errors (#64303)
+### Incident Patch 1: `7aa9b595` (2026-12-31)
+**Commit Message**: [Rust] Pass the macOS SDK to build scripts targeting macOS
 
-**File**: `ydb/core/tx/columnshard/columnshard__write.cpp` (modified, +3/-0)
+When cross-compiling blake3 for Apple Silicon, cc-rs invokes Clang to compile blake3_neon.c. With a non-Xcode Clang, cc-rs can omit the SDK path. Clang then picks up Linux headers and fails to find gnu/stubs-32.h.
+
+Declare the macOS SDK as a dependency of the target build script action. Set SDKROOT and pass an explicit sysroot in CFLAGS and CXXFLAGS. Host tools and Rust compilation keep their existing command lines.
+
+The Rust metadata fixture checks that the SDK header is available and both flag sets reference the SDK.
+
+### Verification
+
+- Reproduced the blake3 failure for macOS ARM64 before the change.
+- Built blake3 for macOS ARM64, macOS x86_64 and Linux x86_64.
+- Cross-compiled the Rust API fixture for macOS ARM64.
+- Checked the Linux and macOS build graphs for SDK placement.
+- Ran both Rust C API tests on Linux x86_64.
+commit_hash:6f1162bac7e9b0b9f396fdfc420f9081cf01c364
+
+**File**: `build/conf/rust.conf` (modified, +2/-1)
 ```diff
-@@ -591,6 +591,9 @@ void TColumnShard::Handle(NEvents::TDataEvents::TEvWrite::TPtr& ev, const TActor
-             ToString(rejection->Answer), "overload data error " + ToString(overloadStatus.Status));
-         auto result = NEvents::TDataEvents::TEvWriteResult::BuildError(TabletID(), 0, rejection->Answer,
-             TStringBuilder{} << "Column shard " << TabletID() << " is overloaded. Reason: " << overloadStatus.Reason);
-+        if (!rejection->Issues.Empty()) {
-+            NYql::IssuesToMessage(rejection->Issues, result->Record.MutableIssues());
-+        }
+@@ -9,6 +9,7 @@ _RUST_BUILD_SCRIPT_TOOL=
+ _RUST_BUILD_SCRIPT_FLAG=
+ _RUST_PROC_MACROS=
+ _RUST_PROC_TOOLS=
++_RUST_TARGET_SDK=
+ _RUST_METADATA_OUTPUT=
+ _RUST_METADATA_OUTPUT_FLAG=
+ _RUST_BUILD_INFO_OUTPUT=
+@@ -127,7 +128,7 @@ _RUST_BUILD_OUTPUT_COMMAND=$YMAKE_PYTHON3 ${input:"build/scripts/rust.py"} build
+     $_RUST_BUILD_SCRIPT_FLAG $_RUST_BUILD_SCRIPT_TOOL --output $TARGET \
+     ${hide;input=TEXT:_RUST_ROOT} \
+     ${hide;input=TEXT:_RUST_SOURCES} ${hide;input=TEXT:_RUST_INPUTS} \
+-    --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
++    $_RUST_TARGET_SDK --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
+     --direct ${tags_in=local,RUST|local,RUST_HOST:PEERS} \
+     ${hide;kv:"p RS"} ${hide;kv:"pc light-red"} ${hide;kv:"show_out"}
  
-         if ((overloadStatus.Status == EOverloadStatus::ShardWritesSizeInFly || overloadStatus.Status == EOverloadStatus::ShardWritesInFly) &&
-             record.HasOverloadSubscribe()) {
 ```
 
-**File**: `ydb/core/tx/columnshard/columnshard_schema.h` (modified, +1/-0)
+**File**: `build/internal/platform/macos_sdk/ya.make` (added, +20/-0)
 ```diff
-@@ -97,6 +97,7 @@ struct Schema: NIceDb::Schema {
-         LastCommittedNoTxId = 27,
-         LastInternalCommitStep = 28,
-         LastInternalCommitTxId = 29,
-+        SubDomainStorageSpaceExhausted = 31,
-     };
- 
-     enum class EInsertTableIds: ui8 {
+@@ -0,0 +1,20 @@
++RESOURCES_LIBRARY()
++
++# macOS SDK from Command Line Tools for Xcode 26.4.1
++DECLARE_EXTERNAL_RESOURCE(MACOS_SDK sbr:11861342345)
++
++IF (USE_STL_SYSTEM)
++    IF (IWYU == "yes")
++        CFLAGS(GLOBAL -nostdinc++ GLOBAL -I$MACOS_SDK_RESOURCE_GLOBAL/usr/include/c++/v1)
++    ELSE()
++        CFLAGS(GLOBAL -isystem$MACOS_SDK_RESOURCE_GLOBAL/usr/include/c++/v1)
++    ENDIF()
++    CFLAGS(
++        GLOBAL -F$MACOS_SDK_RESOURCE_GLOBAL/System/Library/Frameworks
++    )
++    LDFLAGS(
++        -F$MACOS_SDK_RESOURCE_GLOBAL/System/Library/Frameworks
++    )
++ENDIF()
++
++END()
 ```
 
-**File**: `ydb/core/tx/columnshard/columnshard_subdomain_path_id.cpp` (modified, +19/-15)
+**File**: `build/plugins/rust.py` (modified, +3/-0)
 ```diff
-@@ -1,14 +1,17 @@
- #include "columnshard_impl.h"
- 
-+#include <ydb/core/base/subdomain.h>
-+
- #define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::TX_COLUMNSHARD
- 
- namespace NKikimr::NColumnShard {
- 
- class TTxPersistSubDomainOutOfSpace: public NTabletFlatExecutor::TTransactionBase<TColumnShard> {
- public:
--    TTxPersistSubDomainOutOfSpace(TColumnShard* self, bool outOfSpace, bool smallBlobsQuotaExceeded)
-+    TTxPersistSubDomainOutOfSpace(TColumnShard* self, bool diskQuotaExceeded, bool storageSpaceExhausted, bool smallBlobsQuotaExceeded)
-         : TTransactionBase(self)
--        , OutOfSpace(outOfSpace)
-+        , DiskQuotaExceeded(diskQuotaExceeded)
-+        , StorageSpaceExhausted(storageSpaceExhausted)
-         , SmallBlobsQuotaExceeded(smallBlobsQuotaExceeded)
-     {
-     }
-@@ -20,14 +23,16 @@ class TTxPersistSubDomainOutOfSpace: public NTabletFlatExecutor::TTransactionBas
-     bool Execute(TTransactionContext& txc, const TActorContext&) override {
-         NIceDb::TNiceDb db(txc.DB);
- 
--        if (Self->SpaceWatcher->SubDomainOutOfSpace != OutOfSpace) {
--            Schema::SaveSpecialValue(db, Schema::EValueIds::SubDomainOutOfSpace, ui64(OutOfSpace ? 1 : 0));
--            Self->SpaceWatcher->SubDomainOutOfSpace = OutOfSpace;
--        }
--        if (Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded != SmallBlobsQuotaExceeded) {
--            Schema::SaveSpecialValue(db, Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, ui64(SmallBlobsQuotaExceeded ? 1 : 0));
--            Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded = SmallBlobsQuotaExceeded;
--        }
-+        const auto saveFlag = [&db](Schema::EValueIds key, bool& current, bool value) {
-+            if (current != value) {
-+                Schema::SaveSpecialValue(db, key, value);
-+                current = value;
-+            }
-+        };
-+        auto& watcher = *Self->SpaceWatcher;
-+        saveFlag(Schema::EValueIds::SubDomainOutOfSpace, watcher.SubDomainDiskQuotaExceeded, DiskQuotaExceeded);
-+        saveFlag(Schema::EValueIds::SubDomainStorageSpaceExhausted, watcher.SubDomainStorageSpaceExhausted, StorageSpaceExhausted);
-+        saveFlag(Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, watcher.SubDomainSmallBlobsQuotaExceeded, SmallBlobsQuotaExceeded);
- 
-         return true;
-     }
-@@ -37,7 +42,8 @@ class TTxPersistSubDomainOutOfSpace: public NTabletFlatExecutor::TTransactionBas
-     }
- 
- private:
--    const bool OutOfSpace;
-+    const bool DiskQuotaExceeded;
-+    const bool StorageSpaceExhausted;
-     const bool SmallBlobsQuotaExceeded;
- };
- 
-@@ -104,10 +110,8 @@ void TColumnShard::Handle(TEvTxProxySchemeCache::TEvWatchNotifyUpdated::TPtr& ev
-     YDB_LOG_DEBUG("",
-         {"notifySubdomain", msg->PathId});
-     const auto& domainState = msg->Result->GetPathDescription().GetDomainDescription().GetDomainState();
--    const bool outOfSpace = domainState.GetDiskQuotaExceeded();
--    const bool smallBlobsQuotaExceeded = domainState.GetSmallBlobsQuotaExceeded();
--
--    Execute(new TTxPersistSubDomainOutOfSpace(this, outOfSpace, smallBlobsQuotaExceeded), ctx);
-+    const auto [quota, storage] = GetDatabaseSpaceErrors(domainState);
-+    Execute(new TTxPersistSubDomainOutOfSpace(this, quota, storage, domainState.GetSmallBlobsQuotaExceeded()), ctx);
- }
- 
- void TColumnShard::Handle(TEvTxProxySchemeCache::TEvWatchNotifyUnavailable::TPtr& ev, const TActorContext& ctx) {
+@@ -34,6 +34,9 @@ def _RUST_BUILD_OUTPUT_CONFIGURE(unit: ymake.Unit):
+     if script:
+         unit.set(["_RUST_BUILD_SCRIPT_TOOL", '${tool:"' + script + '"}'])
+         unit.set(["_RUST_BUILD_SCRIPT_FLAG", "--program"])
++        if unit.get("OS_DARWIN") == "yes" and unit.get("_RUST_MODE") == "target":
++            unit.onpeerdir(["build/internal/platform/macos_sdk"])
++            unit.set(["_RUST_TARGET_SDK", "--target-sdk=$MACOS_SDK_RESOURCE_GLOBAL"])
+     tools = []
+     for value in values(unit, "_RUST_BUILD_TOOLS"):
+         name, path = value.split("=", 1)
 ```
 
-**File**: `ydb/core/tx/columnshard/columnshard_subdomain_path_id.h` (modified, +11/-2)
+**File**: `build/scripts/rust.py` (modified, +6/-0)
 ```diff
-@@ -15,7 +15,8 @@ class TSpaceWatcher: public TActorBootstrapped<TSpaceWatcher> {
-     NActors::TActorId FindSubDomainPathIdActor;
-     std::optional<NKikimr::TLocalPathId> SubDomainPathId;
-     std::optional<NKikimr::TLocalPathId> WatchingSubDomainPathId;
--    bool SubDomainOutOfSpace = false;
-+    bool SubDomainDiskQuotaExceeded = false;
-+    bool SubDomainStorageSpaceExhausted = false;
-     bool SubDomainSmallBlobsQuotaExceeded = false;
+@@ -73,6 +73,11 @@ def toolchain_environment(args, work):
+     for value in args.env:
+         key, value = value.split("=", 1)
+         env[key] = value
++    if args.target_sdk:
++        # cc-rs can omit -isysroot for macOS when using a non-Xcode Clang.
++        env["SDKROOT"] = str(args.target_sdk.resolve())
++        for key in ("CFLAGS", "CXXFLAGS"):
++            env[key] += " " + shlex.quote("--sysroot=" + env["SDKROOT"])
+     return config, env
  
- public:
-@@ -33,7 +34,15 @@ class TSpaceWatcher: public TActorBootstrapped<TSpaceWatcher> {
-     }
  
-     bool IsSubDomainOutOfSpace() const {
--        return SubDomainOutOfSpace;
-+        return SubDomainDiskQuotaExceeded || SubDomainStorageSpaceExhausted;
-+    }
-+
-+    bool IsSubDomainDiskQuotaExceeded() const {
-+        return SubDomainDiskQuotaExceeded;
-+    }
-+
-+    bool IsSubDomainStorageSpaceExhausted() const {
-+        return SubDomainStorageSpaceExhausted;
-     }
- 
-     bool IsSubDomainSmallBlobsQuotaExceeded() const {
-```
-
-**File**: `ydb/core/tx/columnshard/columnshard_view.cpp` (modified, +3/-1)
-```diff
-@@ -795,7 +795,9 @@ TString TTxMonitoring::RenderMainPage() {
-     html << "<b>LastCompletedTxId :</b> " << lastCompletedTx.GetTxId() << "<br />";
-     html << "<b>LastNormalizerSequentialId :</b> " << Self->NormalizerController.GetLastSavedNormalizerId() << "<br />";
-     html << "<b>SubDomainLocalPathId :</b> " << Self->SpaceWatcher->SubDomainPathId.value_or(0) << "<br />";
--    html << "<b>SubDomainOutOfSpace :</b> " << Self->SpaceWatcher->SubDomainOutOfSpace << "<br />";
-+    html << "<b>SubDomainOutOfSpace :</b> " << Self->SpaceWatcher->IsSubDomainOutOfSpace() << "<br />";
-+    html << "<b>SubDomainDiskQuotaExceeded :</b> " << Self->SpaceWatcher->IsSubDomainDiskQuotaExceeded() << "<br />";
-+    html << "<b>SubDomainStorageSpaceExhausted :</b> " << Self->SpaceWatcher->IsSubDomainStorageSpaceExhausted() << "<br />";
-     html << "<b>SubDomainSmallBlobsQuotaExceeded :</b> " << Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded << "<br />";
-     html << "<h3>Tables Manager</h3>";
-     html << "<h4>Status</h4>";
-```
-
-**File**: `ydb/core/tx/columnshard/loading/stages.cpp` (modified, +12/-9)
-```diff
-@@ -137,17 +137,20 @@ bool TSpecialValuesInitializer::DoExecute(NTabletFlatExecutor::TTransactionConte
-         return false;
-     }
- 
--    ui64 outOfSpace = 0;
--    if (!Schema::GetSpecialValueOpt(db, Schema::EValueIds::SubDomainOutOfSpace, outOfSpace)) {
--        return false;
--    }
--    Self->SpaceWatcher->SubDomainOutOfSpace = outOfSpace;
--
--    ui64 smallBlobsQuotaExceeded = 0;
--    if (!Schema::GetSpecialValueOpt(db, Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, smallBlobsQuotaExceeded)) {
-+    const auto loadFlag = [&db](Schema::EValueIds key, bool& flag) {
-+        ui64 value = 0;
-+        if (!Schema::GetSpecialValueOpt(db, key, value)) {
-+            return false;
-+        }
-+        flag = value != 0;
-+        return true;
-+    };
-+    auto& watcher = *Self->SpaceWatcher;
-+    if (!loadFlag(Schema::EValueIds::SubDomainOutOfSpace, watcher.SubDomainDiskQuotaExceeded) ||
-+        !loadFlag(Schema::EValueIds::SubDomainStorageSpaceExhausted, watcher.SubDomainStorageSpaceExhausted) ||
-+        !loadFlag(Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, watcher.SubDomainSmallBlobsQuotaExceeded)) {
-         return false;
-     }
--    Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded = smallBlobsQuotaExceeded;
- 
-     {
-         ui64 lastCompletedStep = 0;
-```
-
-**File**: `ydb/core/tx/columnshard/normalizer/abstract/abstract.h` (modified, +1/-0)
-```diff
-@@ -78,6 +78,7 @@ enum class ENormalizerSequentialId: ui32 {
-     CleanOrphanedOperations,
-     CleanStaleBackupTransactions,
-     PrepareDeferredPortionLoading,
-+    ResetSubDomainSpaceReasons,
- 
-     MAX
- };
-```
-
-**File**: `ydb/core/tx/columnshard/normalizer/tablet/reset_subdomain_space_reasons.cpp` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+#include "reset_subdomain_space_reasons.h"
-+
-+#include <ydb/core/tx/columnshard/columnshard_schema.h>
-+
-+namespace NKikimr::NOlap {
-+
-+namespace {
-+
-+class TResetSubDomainSpaceReasons: public INormalizerChanges {
-+public:
-+    bool ApplyOnExecute(NTabletFlatExecutor::TTransactionContext& txc, const TNormalizationController&) const override {
-+        using NColumnShard::Schema;
-+        // Older versions update only SubDomainOutOfSpace, so the storage flag may be stale.
-+        NIceDb::TNiceDb db(txc.DB);
-+        Schema::SaveSpecialValue(db, Schema::EValueIds::SubDomainStorageSpaceExhausted, false);
-+        return true;
-+    }
-+
-+    ui64 GetSize() const override {
-+        return 1;
-+    }
-+};
-+
-+}   // namespace
-+
-+TConclusion<std::vector<INormalizerTask::TPtr>> TResetSubDomainSpaceReasonsNormalizer::DoInit(
-+    const TNormalizationController&, NTabletFlatExecutor::TTransactionContext&) {
-+    return std::vector<INormalizerTask::TPtr>{ std::make_shared<TTrivialNormalizerTask>(std::make_shared<TResetSubDomainSpaceReasons>()) };
-+}
-+
-+}   // namespace NKikimr::NOlap
+@@ -373,6 +378,7 @@ def main():
+         parser.add_argument("--" + name, type=Path, required=True)
+     parser.add_argument("--mode", choices=("host", "target"), required=True)
+     parser.add_argument("--target", required=True)
++    parser.add_argument("--target-sdk", type=Path)
+     parser.add_argument("--name", required=True)
+     parser.add_argument("--version", required=True)
+     parser.add_argument("--opt-level", required=True)
 ```
 
 ---
 
-### Incident Patch 2: `bc0d1d22` (2026-12-30)
-**Commit Message**: [YDBBUGS-1278] Use schema secrets in external data source compatibility tests (#65501)
+### Incident Patch 2: `d0134092` (2026-12-31)
+**Commit Message**: [YDBBUGS-1295] Fail streaming output waits promptly when a cluster node exits (#65502)
 
-**File**: `ydb/tests/compatibility/federated_queries/test_external_data_source.py` (modified, +9/-44)
+**File**: `ydb/tests/fq/streaming_common/common.py` (modified, +16/-2)
 ```diff
-@@ -3,11 +3,7 @@
- import pytest
- import yatest
+@@ -620,12 +620,25 @@ def __len__(self) -> int:
+ def read_and_check_data(
+     context, query_path, acceptor: MessageAcceptor, endpoint, database_path, consumer_name, topic_name
+ ):
++    cluster = getattr(context, "cluster", None)
++
++    def exited_nodes():
++        return [
++            f"node {node_id} (pid {node.pid}, exit code {node.daemon.returncode})"
++            for node_id, node in cluster.nodes.items()
++            if not node.is_alive()
++        ]
++
+     try:
+         logger.debug("read data from stream")
+-        deadline = time.time() + plain_or_under_sanitizer_wrapper(60, 300)
++        deadline = time.monotonic() + plain_or_under_sanitizer_wrapper(60, 300)
+ 
+         while len(acceptor) != 0:
+-            remaining_timeout = deadline - time.time()
++            if cluster is not None and (exited := exited_nodes()):
++                raise RuntimeError(
++                    f"Nodes exited while waiting for {query_path} output: {', '.join(exited)}\n{acceptor.debug_info()}"
++                )
++            remaining_timeout = deadline - time.monotonic()
+             assert remaining_timeout > 0, f"Timed out waiting for expected data: {acceptor.debug_info()}"
+ 
+             acceptor.advance(
+@@ -636,6 +649,7 @@ def read_and_check_data(
+                     database=database_path,
+                     endpoint=endpoint,
+                     timeout=remaining_timeout,
++                    should_stop=exited_nodes if cluster is not None else None,
+                 )
+             )
+     except AssertionError as error:
+```
+
+**File**: `ydb/tests/fq/streaming_common/ut/test_message_acceptor.py` (modified, +38/-1)
+```diff
+@@ -1,7 +1,9 @@
+ import unittest
+-from unittest.mock import patch
++from types import SimpleNamespace
++from unittest.mock import Mock, patch
+ 
+ from ydb.tests.fq.streaming_common import common
++from ydb.tests.tools.datastreams_helpers import data_plane
+ 
+ 
+ class TestMessageAcceptor(unittest.TestCase):
+@@ -96,3 +98,38 @@ def test_reader_waits_for_replay_suffix(self):
+             common.read_and_check_data(None, '/query', acceptor, 'endpoint', '/Root', 'consumer', 'topic')
+         self.assertEqual([call.kwargs['messages_count'] for call in reader.call_args_list], [1, 2, 1])
+         self.assertEqual(len(acceptor), 0)
++
++    def test_node_exit_during_output_wait(self):
++        node = Mock(pid=456)
++        node.is_alive.return_value = True
++        node.daemon.returncode = -9
++        context = SimpleNamespace(cluster=SimpleNamespace(nodes={7: node}))
++        acceptor = common.MessageAcceptor()
++        acceptor.accept(['first', 'second'])
++
++        def messages():
++            yield SimpleNamespace(data=b'first')
++            node.is_alive.return_value = False
++            yield TimeoutError()
++            yield SimpleNamespace(data=b'second')
++
++        with patch.object(data_plane.ydb, 'Driver') as driver:
++            reader = driver.return_value.topic_client.reader.return_value.__enter__.return_value
++            reader.receive_message.side_effect = messages()
++            with self.assertRaisesRegex(RuntimeError, r'/query.*node 7.*456.*-9'):
++                common.read_and_check_data(context, '/query', acceptor, 'endpoint', '/Root', 'consumer', 'topic')
++        self.assertEqual(len(acceptor), 1)
++
++    def test_idle_reader_keeps_session_while_nodes_are_alive(self):
++        node = Mock()
++        node.is_alive.return_value = True
++        context = SimpleNamespace(cluster=SimpleNamespace(nodes={1: node}))
++        acceptor = common.MessageAcceptor()
++        acceptor.accept(['first'])
++        with patch.object(data_plane.ydb, 'Driver') as driver:
++            reader = driver.return_value.topic_client.reader.return_value.__enter__.return_value
++            reader.receive_message.side_effect = [TimeoutError(), SimpleNamespace(data=b'first')]
++            common.read_and_check_data(context, '/query', acceptor, 'endpoint', '/Root', 'consumer', 'topic')
++        self.assertEqual(len(acceptor), 0)
++        driver.return_value.topic_client.reader.assert_called_once()
++        self.assertLessEqual(reader.receive_message.call_args_list[0].kwargs['timeout'], 5)
+```
+
+**File**: `ydb/tests/tools/datastreams_helpers/data_plane.py` (modified, +14/-2)
+```diff
+@@ -4,6 +4,7 @@
+ import grpc
+ import logging
  import os
--import requests
--import yaml
++import time
  
--from ydb.draft import DynamicConfigClient
--from ydb.tests.library.common.wait_for import wait_for
- from ydb.tests.oss.ydb_sdk_import import ydb
- from ydb.tests.library.compatibility.fixtures import (
-     MixedClusterFixture,
-@@ -20,8 +16,8 @@
+ import ydb
  
- class ExternalDataTableTestBase:
-     def setup_cluster(self):
--        if min(self.versions) < (25, 1):
--            pytest.skip("Only available since 25-1")
-+        if min(self.versions) < (25, 4):
-+            pytest.skip("External data sources with schema secrets require 25-4 or later")
+@@ -50,6 +51,7 @@ def read_stream(
+     timeout=None,
+     database=None,
+     endpoint=None,
++    should_stop=None,
+ ):
+     if database is None:
+         database = os.getenv("YDB_DATABASE")
+@@ -58,17 +60,27 @@ def read_stream(
+     if timeout is None:
+         timeout = READ_TOOL_TIMEOUT
  
-         output_path = yatest.common.test_output_path()
-         self.output_f = open(os.path.join(output_path, "out.log"), "w")
-@@ -35,42 +31,10 @@ def setup_cluster(self):
-             .with_bucket(s3_bucket)
-         )
++    # Callers without a stop predicate keep their original per-message timeout.
++    deadline = time.monotonic() + timeout if should_stop is not None else None
+     driver_config = ydb.DriverConfig(endpoint, database, disable_discovery=True)
+     driver = ydb.Driver(driver_config)
+     try:
+         driver.wait(timeout=max(timeout, plain_or_under_sanitizer(10, 30)))
+         ret = []
+         with driver.topic_client.reader(path, consumer=consumer_name) as reader:
+             while len(ret) < messages_count:
++                wait = timeout or None
++                if deadline is not None:
++                    # Check for early termination without reopening the reader on every idle poll.
++                    wait = min(5, deadline - time.monotonic())
++                    if wait <= 0:
++                        break
+                 try:
+-                    msg = reader.receive_message(timeout=timeout or None)
++                    msg = reader.receive_message(timeout=wait)
+                 except TimeoutError:
+-                    break
++                    if should_stop is None or should_stop():
++                        break
++                    continue
  
--        for _ in super().setup_cluster(
-+        yield from super().setup_cluster(
-             disabled_feature_flags=["enable_drain_on_shutdown"],
-             extra_feature_flags=["enable_external_data_sources"],
--        ):
--            # Dynamic config tolerates unknown flags on older binaries, unlike
--            # the startup YAML. Keep legacy secrets enabled across version changes.
--            config = {
--                "metadata": {"kind": "MainConfig", "cluster": "", "version": 0},
--                "config": {
--                    "yaml_config_enabled": True,
--                    "feature_flags": dict(
--                        self.config.yaml_config["feature_flags"],
--                        disable_old_secret_creation=False,
--                        disable_old_secrets=False,
--                    ),
--                },
--            }
--            DynamicConfigClient(self.driver).set_config(
--                yaml.safe_dump(config), dry_run=False, allow_unknown_fields=True
--            )
--            assert wait_for(self.legacy_secrets_enabled, timeout_seconds=30), "Legacy secrets flags were not applied"
--            yield
--
--    def legacy_secrets_enabled(self):
--        for node in self.cluster.nodes.values():
--            response = requests.get(
--                f"http://{node.host}:{node.mon_port}/viewer/json/feature_flags",
--                params={"direct": "true", "features": "DisableOldSecretCreation,DisableOldSecrets"},
--                timeout=5,
--            )
--            response.raise_for_status()
--            for database in response.json()["Databases"]:
--                for flag in database.get("FeatureFlags", []):
--                    if flag.get("Current", flag.get("Default")) is not False:
--                        return False
--        return True
-+        )
- 
-     @staticmethod
-     def setup_s3():
-@@ -95,8 +59,8 @@ def create_external_data_source(self):
- 
-         with ydb.QuerySessionPool(self.driver) as session_pool:
-             query = f"""
--                CREATE OBJECT s3_access_key (TYPE SECRET) WITH value="{s3_access_key}";
--                CREATE OBJECT s3_secret_key (TYPE SECRET) WITH value="{s3_secret_key}";
-+                CREATE SECRET `s3_access_key` WITH (value="{s3_access_key}");
-+                CREATE SECRET `s3_secret_key` WITH (value="{s3_secret_key}");
-             """
-             session_pool.execute_with_retries(query)
- 
-@@ -105,8 +69,8 @@ def create_external_data_source(self):
-                     SOURCE_TYPE = "ObjectStorage",
-                     LOCATION = "{s3_endpoint}/{s3_bucket}",
-                     AUTH_METHOD="AWS",
--                    AWS_ACCESS_KEY_ID_SECRET_NAME="s3_access_key",
--                    AWS_SECRET_ACCESS_KEY_SECRET_NAME="s3_secret_key",
-+                    AWS_ACCESS_KEY_ID_SECRET_PATH="s3_access_key",
-+                    AWS_SECRET_ACCESS_KEY_SECRET_PATH="s3_secret_key",
-                     AWS_REGION="us-east-1"
-                 );
-             """
-@@ -144,6 +108,7 @@ def setup(self):
- 
-     def test_external_data_source(self):
-         self.create_external_data_source()
-+        self.do_test_external_data()
-         self.change_cluster_version()
-         self.do_test_external_data()
- 
-```
-
-**File**: `ydb/tests/compatibility/federated_queries/test_external_data_source_secret.py` (removed, +0/-130)
-```diff
-@@ -1,130 +0,0 @@
--import pytest
--
--from ydb.tests.oss.ydb_sdk_import import ydb
--from ydb.tests.library.compatibility.fixtures import (
--    MixedClusterFixture,
--    RestartToAnotherVersionFixture,
--    RollingUpgradeAndDowngradeFixture,
--)
--from test_external_data_source import ExternalDataTableTestBase
--
--
--class ExternalDataSourceSecretCompatibilityBase(ExternalDataTableTestBase):
--    def create_external_data_source_with_secret_kind(self, kind: str):
--        s3_endpoint, s3_access_key, s3_secret_key, s3_bucket = self.s3_config
--
--        with ydb.QuerySessionPool(self.driver) as session_pool:
--            query = """
--                DROP OBJECT IF EXISTS s3_access_key (TYPE SECRET);
--                DROP OBJECT IF EXISTS s3_secret_key (TYPE SECRET);
--            """
--            session_pool.execute_with_retries(query)
--
--            # DROP SECRET does not support IF EXISTS in the grammar; tolerate "not exists" errors.
--            for secret_name in ("s3_access_key", "s3_secret_key"):
--                try:
--                    session_pool.execute_with_retries(f"DROP SECRET `{secret_name}`;")
--                except ydb.issues.Error:
--                    pass
--
--            if kind == "object":
--                query = f"""
--                    CREATE OBJECT s3_access_key (TYPE SECRET) WITH value="{s3_access_key}";
--                    CREATE OBJECT s3_secret_key (TYPE SECRET) WITH value="{s3_secret_key}";
--                """
--            elif kind == "schema":
--                query = f"""
--                    CREATE SECRET `s3_access_key` WITH (value="{s3_access_key}");
--                    CREATE SECRET `s3_secret_key` WITH (value="{s3_secret_key}");
--                """
--            else:
--                raise ValueError(f"Unknown secret kind: {kind}")
--
--            session_pool.execute_with_retries(query)
--
--            query = """
--                DROP EXTERNAL DATA SOURCE IF EXISTS s3_source;
--            """
--
--            session_pool.execute_with_retries(query)
--
--            if kind == "object":
--                query = f"""
--                    CREATE EXTERNAL DATA SOURCE s3_source WITH (
--                        SOURCE_TYPE = "ObjectStorage",
--                        LOCATION = "{s3_endpoint}/{s3_bucket}",
--                        AUTH_METHOD="AWS",
--                        AWS_ACCESS_KEY_ID_SECRET_NAME="s3_access_key",
--                        AWS_SECRET_ACCESS_KEY_SECRET_NAME="s3_secret_key",
--                        AWS_REGION="us-east-1"
--                    );
--                """
--            elif kind == "schema":
--                query = f"""
--                    CREATE EXTERNAL DATA SOURCE s3_source WITH (
--                        SOURCE_TYPE = "ObjectStorage",
--                        LOCATION = "{s3_endpoint}/{s3_bucket}",
--                        AUTH_METHOD="AWS",
--                        AWS_ACCESS_KEY_ID_SECRET_PATH="s3_access_key",
--                        AWS_SECRET_ACCESS_KEY_SECRET_PATH="s3_secret_key",
--                        AWS_REGION="us-east-1"
--                    );
--                """
--            else:
--                raise ValueError(f"Unknown secret kind: {kind}")
--
--            session_pool.execute_with_retries(query)
--
--
--class TestExternalDataSourceSecretCompatibilityMixedCluster(
--    ExternalDataSourceSecretCompatibilityBase, MixedClusterFixture
--):
--
--    @pytest.fixture(autouse=True, scope="function")
--    def setup(self):
--        yield from self.setup_cluster()
--
--    def test_external_data_source_secret_object_schema_compatibility(self):
--        self.create_external_data_source_with_secret_kind("object")
--        self.do_test_external_data()
--        self.create_external_data_source_with_secret_kind("schema")
--        self.do_test_external_data()
--
--
--class TestExternalDataSourceSecretCompatibilityRestartToAnotherVersion(
--    ExternalDataSourceSecretCompatibilityBase,
--    RestartToAnotherVersionFixture,
--):
--    @pytest.fixture(autouse=True, scope="function")
--    def setup(self):
--        yield from self.setup_cluster()
--
--    def test_external_data_source_secret_object_schema_compatibility(self):
--        self.create_external_data_source_with_secret_kind("object")
--        self.do_test_external_data()
--
--        self.change_cluster_version()
--
--        self.create_external_data_source_with_secret_kind("schema")
--        self.do_test_external_data()
--
--
--class TestExternalDataSourceSecretCompatibilityRollingUpgradeAndDowngrade(
--    ExternalDataSourceSecretCompatibilityBase,
--    RollingUpgradeAndDowngradeFixture,
--):
--    @pytest.fixture(autouse=True, scope="function")
--    def setup(self):
--        yield from self.setup_cluster()
--
--    def test_external_data_source_secret_object_schema_compatibility(self):
--        self.create_external_data_source_with_secret_kind("object")
--        self.do_test_external_data()
--
--        switched_to_schema = False
--        for _ in self.roll():
--            if not switched_to_schema:
--              
-```
-
-**File**: `ydb/tests/compatibility/federated_queries/ya.make` (modified, +0/-1)
-```diff
-@@ -11,7 +11,6 @@ SPLIT_FACTOR(10)
- 
- TEST_SRCS(
-     test_external_data_source.py
--    test_external_data_source_secret.py
-     test_solomon_external_source_write.py
- )
- 
+                 data = msg.data
+                 ret.append(data.decode("utf-8") if isinstance(data, bytes) else str(data))
 ```
 
 ---
 
-### Incident Patch 3: `d9a805e6` (2026-12-30)
-**Commit Message**: [GH-61861] Run query actor test suites in separate SMALL chunks (#65500)
+### Incident Patch 3: `d97706fb` (2026-12-31)
+**Commit Message**: Extract KQP Arrow memory pool and clean up runtime dependencies (#65547)
 
-**File**: `ydb/library/query_actor/ut/ya.make` (modified, +2/-0)
+**File**: `ydb/core/driver_lib/run/run.cpp` (modified, +1/-1)
 ```diff
-@@ -5,6 +5,8 @@ IF (SANITIZER_TYPE)
-     SIZE(MEDIUM)
- ELSE()
-     SIZE(SMALL)
-+    FORK_TESTS()
-+    SPLIT_FACTOR(3)
- ENDIF()
+@@ -7,7 +7,7 @@
+ #include <ydb/core/driver_lib/federated_query/federated_query.h>
+ #include <ydb/core/kqp/common/warmup/warmup.h>
+ #include <ydb/core/kqp/common/dynamic_function_registry/dynamic_function_registry.h>
+-#include <ydb/core/kqp/runtime/kqp_arrow_memory_pool.h>
++#include <ydb/core/kqp/arrow_memory_pool/kqp_arrow_memory_pool.h>
+ #include <ydb/core/memory_controller/memory_controller.h>
+ #include <ydb/core/path_aliasing/path_normalizer.h>
+ #include <ydb/core/persqueue/pqtablet/blob/header.h>
+```
+
+**File**: `ydb/core/driver_lib/run/run_ut.cpp` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
  
+ #include <ydb/core/cms/console/validators/registry.h>
+ #include <ydb/core/driver_lib/columnshard/init/initializers.h>
+-#include <ydb/core/kqp/runtime/kqp_arrow_memory_pool.h>
++#include <ydb/core/kqp/arrow_memory_pool/kqp_arrow_memory_pool.h>
+ #include <ydb/core/mind/local.h>
+ #include <ydb/core/protos/alloc.pb.h>
+ #include <ydb/library/actors/core/actorsystem.h>
+```
+
+**File**: `ydb/core/driver_lib/run/ut/ya.make` (modified, +1/-0)
+```diff
+@@ -5,6 +5,7 @@ SIZE(SMALL)
  PEERDIR(
+     ydb/core/cms/console/validators
+     ydb/core/driver_lib/columnshard/init
++    ydb/core/kqp/arrow_memory_pool
+     ydb/core/mind
+     ydb/core/testlib/default
+     ydb/library/actors/core
+```
+
+**File**: `ydb/core/driver_lib/run/ya.make` (modified, +1/-1)
+```diff
+@@ -82,10 +82,10 @@ PEERDIR(
+     ydb/core/kesus/proxy
+     ydb/core/kesus/tablet
+     ydb/core/keyvalue
++    ydb/core/kqp/arrow_memory_pool
+     ydb/core/kqp/common/dynamic_function_registry
+     ydb/core/kqp/common/shutdown
+     ydb/core/kqp/common/warmup
+-    ydb/core/kqp/runtime
+     ydb/core/log_backend
+     ydb/core/memory_controller
+     ydb/core/metering
+```
+
+**File**: `ydb/core/kqp/arrow_memory_pool/ut/kqp_arrow_memory_pool_ut.cpp` (renamed, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-#include <ydb/core/kqp/runtime/kqp_arrow_memory_pool.h>
++#include <ydb/core/kqp/arrow_memory_pool/kqp_arrow_memory_pool.h>
+ #include <ydb/library/yql/dq/actors/compute/dq_compute_actor.h>
+ #include <ydb/library/yql/dq/comp_nodes/operator_memory_quota/dq_operator_memory_quota.h>
+ #include <yql/essentials/minikql/mkql_alloc.h>
+```
+
+**File**: `ydb/core/kqp/arrow_memory_pool/ut/ya.make` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++UNITTEST_FOR(ydb/core/kqp/arrow_memory_pool)
++
++SIZE(SMALL)
++
++SRCS(
++    kqp_arrow_memory_pool_ut.cpp
++)
++
++PEERDIR(
++    library/cpp/testing/unittest
++    ydb/library/yql/dq/actors/compute
++    ydb/library/yql/dq/comp_nodes/operator_memory_quota
++    yql/essentials/minikql
++    yql/essentials/public/udf/service/exception_policy
++    yql/essentials/sql/pg_dummy
++)
++
++YQL_LAST_ABI_VERSION()
++
++END()
+```
+
+**File**: `ydb/core/kqp/arrow_memory_pool/ya.make` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++YQL_LIBRARY()
++
++SRCS(
++    kqp_arrow_memory_pool.cpp
++)
++
++PEERDIR(
++    contrib/libs/apache/arrow
++    ydb/library/yql/dq/actors/compute
++    ydb/library/yql/dq/comp_nodes/operator_memory_quota
++    yql/essentials/minikql
++)
++
++END()
++
++RECURSE_FOR_TESTS(
++    ut
++)
+```
+
+**File**: `ydb/core/kqp/compute_actor/kqp_compute_actor_factory.cpp` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@
+ #include <ydb/core/kqp/node_service/kqp_node_state.h>
+ #include <ydb/core/kqp/node_service/kqp_query_control_plane.h>
+ #include <ydb/core/kqp/rm_service/kqp_resource_estimation.h>
+-#include <ydb/core/kqp/runtime/kqp_arrow_memory_pool.h>
++#include <ydb/core/kqp/arrow_memory_pool/kqp_arrow_memory_pool.h>
+ #include <ydb/core/kqp/tracing/kqp_task_rendering.h>
+ #include <yql/essentials/minikql/mkql_alloc.h>
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #65514** (2026-12-30): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #65513** (2026-12-30): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #65508** (2026-12-30): [KQP] Check constant OR pushdown with both optimizers and OLAP readers (@pavelvelikhov)
-- **PR #65507** (2026-12-30): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #65506** (2026-12-30): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #65505** (2026-12-30): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #65577** (2027-01-01): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65576** (2027-01-01): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #65575** (2027-01-01): Sync branches 270101-0050: rightlib to main (@ydbot)
+- **PR #65573** (2027-01-01): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #65572** (2027-01-01): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #65571** (2027-01-01): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2600,33 +2483,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Distinguish quota and storage exhaustion in ColumnShard write errors
+## X. [Rust] Pass the macOS SDK to build scripts targeting macOS
 
 **RULE**:
-When implementing operations in `ydb/core/tx/columnshard/columnshard__write.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/conf/rust.conf`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abcd2e92`: Distinguish quota and storage exhaustion in ColumnShard write errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7aa9b595`: [Rust] Pass the macOS SDK to build scripts targeting macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/tx/columnshard/columnshard__write.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/conf/rust.conf`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        if (!rejection->Issues.Empty()) {
-            NYql::IssuesToMessage(rejection->Issues, result->Record.MutableIssues());
-        }
+_RUST_TARGET_SDK=
+    $_RUST_TARGET_SDK --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abcd2e92` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7aa9b595` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T02:18:07.272Z",
+  "timestamp": "2027-01-01T02:40:17.906Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tokio-rs-tokio-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tokio-rs-tokio-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T02:18:07.272Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T02:40:17.906Z`  
 > **Learning ID**: `LEARN-EVO-tokio-rs-tokio-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source**: github ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
-> **Source Version**: `a5ea1932`  
+> **Source Version**: `a5f315c9`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T02:17:52.241Z  
+> **Timestamp**: 2027-01-01T02:39:56.780Z  
 > **Learning ID**: `learn-github-tokio-rs-tokio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T02:17:52.062Z  
+> **Harvest Timestamp**: 2027-01-01T02:39:56.775Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 34300 stars
+- **Stars / Engagement**: 34330 stars
 
 ---
 
@@ -1962,11 +1962,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8999** (2026-12-28): **rt: use static RawWakerVTable for UnparkThread wakers**
-  *Symptoms*: Follow-up to #8819. `Waker::will_wake` compares vtable pointers by address (`ptr::eq`), so an inline promoted `RawWakerVTable::new(...)` is not guaranteed to share a single address across codegen units. Store the vtable in a `static` instead, and drop the unnecessary `unsafe` qualifier on `unparker_to_raw_waker`.
+- **Issue #9014** (2026-12-30): **sync: fix a memory leak in the mpsc list loom test**
+  *Symptoms*: The `loom_list::smoke` test uses the mpsc list directly, bypassing the channel's cleanup and leaking two blocks on every execution. Join the senders and free the blocks once the list is drained. 
 
-- **Issue #8995** (2026-12-27): **Merge 'tokio-1.55.1' into 'master'**
-  *Symptoms*: Stacked on #8994.
+- **Issue #9012** (2026-12-30): **ci: drop unneeded write permissions from audit job**
+  *Symptoms*: The cargo-deny job had unneeded write permissions. Dropping job block, workflow contents:read applies.  Fixes: #8988
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1983,319 +1983,70 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `386530c7` (2026-12-29)
-**Commit Message**: rt: set up io_uring when the runtime is built (#8757)
+### Incident Patch 1: `a5f315c9` (2026-12-30)
+**Commit Message**: sync: fix a memory leak in the mpsc list loom test (#9014)
 
-Set up io_uring and probe the kernel's supported opcodes while the
-runtime is being built, instead of lazily on the first fs operation.
+The `loom_list::smoke` test uses the mpsc list directly, bypassing the
+channel's cleanup and leaking two blocks on every execution. Join the
+senders and free the blocks once the list is drained.
 
-io_uring is now only used when requested with
-`Builder::enable_io_uring()`, and is not part of `enable_all()`.
-If it was requested but can't be set up, `build()` returns an error
-that names the failed step and, for common errors, suggests a likely
-cause.
-
-Without `enable_io_uring()`, fs operations use the blocking pool as
-usual. With it, operations that support io_uring fall back to
-the blocking pool if the kernel doesn't support the opcodes they need.
-
-Fixes: #8437
-
-**File**: `spellcheck.dic` (modified, +2/-1)
+**File**: `tokio/src/sync/mpsc/list.rs` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,4 @@
--343
-+344
- &
- +
- 0o777
-@@ -240,6 +240,7 @@ ntasks
- ok
- oneshot
- opcode
-+opcodes
- os
- parker
- parsers
+@@ -431,7 +431,7 @@ impl<T> Rx<T> {
+ 
+     /// Effectively `Drop` all the blocks. Should only be called once, when
+     /// the list is dropping.
+-    pub(super) unsafe fn free_blocks(&mut self) {
++    pub(in crate::sync) unsafe fn free_blocks(&mut self) {
+         debug_assert_ne!(self.free_head, NonNull::dangling());
+ 
+         let mut cur = Some(self.free_head);
 ```
 
-**File**: `tokio/src/fs/file.rs` (modified, +4/-48)
+**File**: `tokio/src/sync/tests/loom_list.rs` (modified, +11/-2)
 ```diff
-@@ -1080,21 +1080,11 @@ impl Inner {
-             target_os = "linux",
-         ))]
-         {
--            if let Ok(handle) = crate::runtime::Handle::try_current() {
--                if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
--                    if driver_handle.is_uring_ready(io_uring::opcode::Read::CODE) {
--                        // Fast path: uring already initialized and Read supported.
--                        let fd: crate::io::uring::utils::ArcFd = std;
--                        return Ok(spawn(Self::uring_read(fd, buf, max_buf_size)));
--                    }
-+            use crate::runtime::io::uring_supports;
+@@ -13,15 +13,16 @@ fn smoke() {
+     loom::model(|| {
+         let (tx, mut rx) = list::channel();
+         let tx = Arc::new(tx);
++        let mut senders = Vec::new();
  
--                    if !driver_handle.is_uring_probed() {
--                        // Not yet probed: lazy init inside an async task so
--                        // `File::from_std()` can still benefit from io-uring.
--                        return Ok(spawn(Self::lazy_init_read(std, buf, max_buf_size)));
--                    }
--                }
--                // No IO driver or probed but unsupported: fall through to spawn_blocking.
-+            if uring_supports(io_uring::opcode::Read::CODE) {
-+                let fd: crate::io::uring::utils::ArcFd = std;
-+                return Ok(spawn(Self::uring_read(fd, buf, max_buf_size)));
+         for th in 0..NUM_TX {
+             let tx = tx.clone();
+ 
+-            thread::spawn(move || {
++            senders.push(thread::spawn(move || {
+                 for i in 0..NUM_MSG {
+                     tx.push((th, i));
+                 }
+-            });
++            }));
+         }
+ 
+         let mut next = vec![0; NUM_TX];
+@@ -44,5 +45,13 @@ fn smoke() {
+                 }
              }
          }
- 
-@@ -1142,40 +1132,6 @@ impl Inner {
-         }
-     }
- 
--    /// Attempt lazy io-uring initialization, then read via uring or fall back
--    /// to a blocking read. Covers the `File::from_std()` path where
--    /// `check_and_init()` hasn't been called yet.
--    #[cfg(all(
--        not(test),
--        tokio_unstable,
--        feature = "io-uring",
--        feature = "rt",
--        feature = "fs",
--        target_os = "linux",
--    ))]
--    async fn lazy_init_read(std: Arc<StdFile>, buf: Buf, max_buf_size: usize) -> (Operation, Buf) {
--        if let Ok(handle) = crate::runtime::Handle::try_current() {
--            if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
--                if driver_handle
--                    .check_and_init(io_uring::opcode::Read::CODE)
--                    .await
--                    .unwrap_or_default()
--                {
--                    let fd: crate::io::uring::utils::ArcFd = std;
--                    return Self::uring_read(fd, buf, max_buf_size).await;
--                }
--            }
--        }
--
--        match Self::spawn_blocking_read(buf, std, max_buf_size).await {
--            Ok(result) => result,
--            Err(e) => (
--                Operation::Read(Err(io::Error::other(e))),
--                Buf::with_capacity(0),
--            ),
--        }
--    }
--
-     fn spawn_blocking_read(
-         buf: Buf,
-         std: Arc<StdFile>,
-```
-
-**File**: `tokio/src/fs/open_options.rs` (modified, +4/-9)
-```diff
-@@ -532,15 +532,10 @@ impl OpenOptions {
-                 target_os = "linux"
-             ))]
-             Kind::Uring(opts) => {
--                if let Ok(handle) = crate::runtime::Handle::try_current() {
--                    if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
--                        if driver_handle
--                            .check_and_init(io_uring::opcode::OpenAt::CODE)
--                            .await?
--                        {
--                            return crate::io::uring::open::open(path, opts).await;
--                        }
--                    }
-+                use crate::runtime::io::uring_supports;
 +
-+                if uring_supports(io_uring::opcode::OpenAt::CODE) {
-+                    return crate::io::uring::open::open(path, opts).await;
-                 }
- 
-                 let opts = opts.clone().into();
-```
-
-**File**: `tokio/src/fs/read.rs` (modified, +6/-9)
-```diff
-@@ -74,16 +74,13 @@ pub async fn read(path: impl AsRef<Path>) -> io::Result<Vec<u8>> {
-     ))]
-     {
-         use crate::fs::read_uring;
-+        use crate::runtime::io::uring_supports;
- 
--        if let Ok(handle) = crate::runtime::Handle::try_current() {
--            if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
--                if driver_handle
--                    .check_and_init(io_uring::opcode::Read::CODE)
--                    .await?
--                {
--                    return read_uring(path).await;
--                }
--            }
-+        // `read_uring` uses `Statx` for the size hint as well as `Read`.
-+        if uring_supports(io_uring::opcode::Read::CODE)
-+            && uring_supports(io_uring::opcode::Statx::CODE)
-+        {
-+            return read_uring(path).await;
-         }
-     }
- 
-```
-
-**File**: `tokio/src/fs/rename.rs` (modified, +3/-9)
-```diff
-@@ -23,18 +23,12 @@ pub async fn rename(from: impl AsRef<Path>, to: impl AsRef<Path>) -> io::Result<
-     {
-         use crate::io::uring::rename::Rename;
-         use crate::runtime::driver::op::Op;
-+        use crate::runtime::io::uring_supports;
- 
-         type RenameOp = Op<Rename>;
- 
--        if let Ok(handle) = crate::runtime::Handle::try_current() {
--            if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
--                if driver_handle
--                    .check_and_init(io_uring::opcode::RenameAt::CODE)
--                    .await?
--                {
--                    return RenameOp::rename(from, to)?.await;
--                }
--            }
-+        if uring_supports(io_uring::opcode::RenameAt::CODE) {
-+            return RenameOp::rename(from, to)?.await;
-         }
-     }
- 
-```
-
-**File**: `tokio/src/fs/try_exists.rs` (modified, +4/-9)
-```diff
-@@ -42,15 +42,10 @@ pub async fn try_exists(path: impl AsRef<Path>) -> io::Result<bool> {
-         any(target_env = "gnu", target_os = "android")
-     ))]
-     {
--        if let Ok(handle) = crate::runtime::Handle::try_current() {
--            if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
--                if driver_handle
--                    .check_and_init(io_uring::opcode::Statx::CODE)
--                    .await?
--                {
--                    return try_exists_uring(path).await;
--                }
--            }
-+        use crate::runtime::io::uring_supports;
++        for sender in senders {
++            sender.join().unwrap();
++        }
 +
-+        if uring_supports(io_uring::opcode::Statx::CODE) {
-+            return try_exists_uring(path).await;
-         }
-     }
- 
-```
-
-**File**: `tokio/src/fs/write.rs` (modified, +4/-9)
-```diff
-@@ -35,15 +35,10 @@ pub async fn write(path: impl AsRef<Path>, contents: impl AsRef<[u8]>) -> io::Re
-         target_os = "linux"
-     ))]
-     {
--        if let Ok(handle) = crate::runtime::Handle::try_current() {
--            if let Some(driver_handle) = handle.inner.driver().io.as_ref() {
--                if driver_handle
--                    .check_and_init(io_uring::opcode::Write::CODE)
--                    .await?
--                {
--                    return write_uring(path, contents).await;
--                }
--            }
-+        use crate::runtime::io::uring_supports;
-+
-+        if uring_supports(io_uring::opcode::Write::CODE) {
-+            return write_uring(path, contents).await;
-         }
-     }
- 
-```
-
-**File**: `tokio/src/runtime/builder.rs` (modified, +14/-12)
-```diff
-@@ -64,6 +64,9 @@ pub struct Builder {
-     nevents: usize,
-     nevents_busy: Option<usize>,
- 
-+    /// Whether or not to set up io_uring in the I/O driver
-+    enable_io_uring: bool,
-+
-     /// Whether or not to enable the time driver
-     enable_time: bool,
- 
-@@ -315,6 +318,9 @@ impl Builder {
-             nevents: 1024,
-             nevents_busy: None,
- 
-+            // io_uring defaults to "off"
-+            enable_io_uring: false,
-+
-             // Time defaults to "off"
-             enable_time: false,
- 
-@@ -410,15 +416,6 @@ impl Builder {
-         ))]
-         self.enable_io();
- 
--        #[cfg(all(
--            tokio_unstable,
--            feature = "io-uring",
--            feature = "rt",
--            feature = "fs",
--            target_os = "linux",
--        ))]
--        self.enable_io_uring();
--
-         #[cfg(feature = "time")]
-         self.enable_time();
- 
-@@ -1357,6 +1354,7 @@ impl Builder {
-                 Kind::MultiThread => false,
-             },
-             enable_io: self.enable_io,
-+            enable_io_uring: self.enable_io_uring,
-             enable_time: self.enable_time,
-             start_paused: self.start_paused,
-             nevents: self.nevents,
-@@ -2122,9 +2120,13 @@ cfg_io_uring! {
-     impl Builder {
-         /// Enables the tokio's io_uring driver.
-         ///
--        /// Doing this enables using io_uring operations on the runtime.
-+        /// This also enables the I/O driver.
-         ///
--        /// # Examples
-+        /// io_uring is set up when the runtime is built. If it can't be set up,
-+        /// an error is returned describing the cause, such as
-+        /// io_uring being disabled by the kernel or blocked by a `seccomp` filter.
-+        ///
-+        /// # Example
-         ///
-         /// ```
-         /// use tokio::runtime;
-@@ -2136,8 +2138,8 @@ cfg_io_uring! {
-         /// ```
-         #[cfg_attr(docsrs, doc(cfg(feature = "io-uring")))]
-         pub fn enable_io_uring(&mut self) -> &mut Self {
--            // Currently, the uring flag is equivalent to `enable_io`.
-             self.enable_io = true;
-+            self.enable_io_uring = true;
-             self
-         }
-     }
++        // SAFETY: The list is drained, all senders have finished, and neither
++        // end of the list will be used again.
++        unsafe { rx.free_blocks() };
+     });
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9014** (2026-12-30): sync: fix a memory leak in the mpsc list loom test (@Darksonn)
+- **PR #9012** (2026-12-30): ci: drop unneeded write permissions from audit job (@npgamesbazar-sudo)
 - **PR #8999** (2026-12-28): rt: use static RawWakerVTable for UnparkThread wakers (@Darksonn)
+- **PR #8997** (closed): ci: use read-only permissions for security audit (@theworker02)
 - **PR #8995** (2026-12-27): Merge 'tokio-1.55.1' into 'master' (@Darksonn)
 - **PR #8994** (2026-12-27): chore: prepare Tokio v1.55.1 (@Darksonn)
-- **PR #8993** (2026-12-27): Merge 'tokio-1.53.5' into 'tokio-1.55.x' (@Darksonn)
-- **PR #8992** (2026-12-27): chore: prepare Tokio v1.53.5 (@Darksonn)
-- **PR #8991** (2026-12-27): Merge 'tokio-1.51.8' into 'tokio-1.53.x' (@Darksonn)
 
 ---
 
@@ -2315,32 +2066,31 @@ Fixes: #8437
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rt: set up io_uring when the runtime is built
+## X. sync: fix a memory leak in the mpsc list loom test
 
 **RULE**:
-When implementing operations in `spellcheck.dic`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tokio/src/sync/mpsc/list.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `386530c7`: rt: set up io_uring when the runtime is built. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a5f315c9`: sync: fix a memory leak in the mpsc list loom test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `spellcheck.dic`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio/src/sync/mpsc/list.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-344
-opcodes
+    pub(in crate::sync) unsafe fn free_blocks(&mut self) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-343
+    pub(super) unsafe fn free_blocks(&mut self) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `386530c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a5f315c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

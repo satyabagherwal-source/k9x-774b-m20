@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "54282a91",
+    "sourceVersion": "b26735c0",
     "license": "Apache-2.0",
-    "contentHash": "2a32d55d1a2bd775710d2f5fa3fac759cb74bf73ea3f4e3b06c6edb68aeef1e2",
-    "lastHarvestedAt": "2026-12-30T15:44:51.515Z",
+    "contentHash": "2ea800c524bfb3aca3c64d45c16a7189fe0f6698028279c8760268fcc59f0ece",
+    "lastHarvestedAt": "2027-01-01T02:40:12.793Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -7763,10 +7763,10 @@
     "repository": "tokio-rs/tokio",
     "platform": "github",
     "sourceUrl": "https://github.com/tokio-rs/tokio",
-    "sourceVersion": "a5ea1932",
+    "sourceVersion": "a5f315c9",
     "license": "MIT",
-    "contentHash": "2ea99162356eaaeb6d2f91bd195156be03a075398c83abc7e9edd9cfc324c427",
-    "lastHarvestedAt": "2026-12-30T02:17:54.257Z",
+    "contentHash": "2beed422140280df273bc635ee5c5a9db570e5a08f2a7d638bf08b05081c2c82",
+    "lastHarvestedAt": "2027-01-01T02:39:58.758Z",
     "learningId": "learn-github-tokio-rs-tokio"
   },
   "simonschubert-linuxcommandlibrary": {
@@ -13285,8 +13285,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ling-3.2-air",
     "sourceVersion": "hf-inclusionai-ling-3.2-air",
     "license": "Open-Source",
-    "contentHash": "eadf961d5f5652bfdf0ebbf05ff46ec7a44359a7e45d8c81a7fbfeb46eab038f",
-    "lastHarvestedAt": "2026-12-17T20:40:49.999Z",
+    "contentHash": "3a4c9d0fe9c776fbcf76fa7496ae7e603a9df9a47f2def050af3cda0741f35c5",
+    "lastHarvestedAt": "2027-01-01T02:39:57.052Z",
     "learningId": "learn-huggingface-inclusionai-ling-3-2-air"
   },
   "microfeed-microfeed": {

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
   "source_version": "hf-inclusionai-ling-3.2-air",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T20:40:50.482Z",
+  "timestamp": "2027-01-01T02:39:57.484Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-inclusionai-ling-3-2-air",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [inclusionAI/Ling-3.2-air](https://huggingface.co/inclusionAI/Ling-3.2-air) (Revision: `hf-inclusi`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T20:40:50.482Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T02:39:57.484Z`  
 > **Learning ID**: `learn-huggingface-inclusionai-ling-3-2-air`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/inclusionAI/Ling-3.2-air](https://huggingface.co/inclusionAI/Ling-3.2-air))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T20:40:48.606Z  
+> **Harvest Timestamp**: 2027-01-01T02:39:55.927Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 9392 downloads | 309 likes
+- **Stars / Engagement**: 8971 downloads | 322 likes
 
 ---
 

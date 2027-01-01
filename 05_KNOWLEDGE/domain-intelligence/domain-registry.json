@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T02:27:07.252Z",
+  "last_updated": "2027-01-01T02:40:21.579Z",
   "total_records": 5136,
   "domains": {
     "A": {
@@ -19688,8 +19688,8 @@
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "repository": "tokio-rs/tokio",
-      "content_hash": "8947cbb3f9ac28726ad66ac1cc28a7a23bc3322fb7edbc6f81136cd57350c124",
-      "created_at": "2026-12-30T02:17:55.064Z"
+      "content_hash": "76d16d5e777225bd5cb6855b0647bb80be3edcd7ace488a80ba2b5443f9971b9",
+      "created_at": "2027-01-01T02:39:59.606Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants",
@@ -19715,8 +19715,8 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-learnings-technical-construction-intelligence-tokio-rs-tokio-lear.md",
       "repository": "tokio-rs-tokio-learnings",
-      "content_hash": "8a34d93e555fa57781ae8036e09933352f8ff0144e67a98e7112c25eac5d0cd3",
-      "created_at": "2026-12-30T02:18:07.854Z"
+      "content_hash": "fb75eb2efaf1121defe646c11016e447978f196708b4aed39c511b5543ba1c97",
+      "created_at": "2027-01-01T02:40:18.520Z"
     },
     "DOM-D-65E545AD": {
       "record_id": "DOM-D-65E545AD",
@@ -20228,8 +20228,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "f2047e0c0e4442d256e2a2125657fbff54e001d35e42dadc4e1cee5eabc96a75",
-      "created_at": "2026-12-29T03:12:45.060Z"
+      "content_hash": "f21188c1ab3c94e229f1867b87b125bd92880716cc08c485b4d645de7fe02b64",
+      "created_at": "2027-01-01T02:40:13.606Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -26289,8 +26289,8 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-learnings-technical-construction-intelligence-ydb-platform-ydb-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "fb99abc42180f267fa7a71b398ff0f28d546cf46335b6d8540a3d1589c86e0a1",
-      "created_at": "2026-12-29T03:12:52.214Z"
+      "content_hash": "b1f8161aed150ffdaa464d99e2eac00b1463917566e4cc0c2465265f5db1aa6d",
+      "created_at": "2027-01-01T02:40:21.579Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -43838,8 +43838,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ling-3.2-air Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ling-3-2-air-research-knowledge-intelligence-inclusionai-ling-3-2.md",
       "repository": "inclusionAI/Ling-3.2-air",
-      "content_hash": "5435cbace24c24463c095ad6aa74e3e8e69c167ee65ea705a63f5da1ba7d3bd2",
-      "created_at": "2026-12-17T20:40:50.484Z"
+      "content_hash": "70c48516d7bdf671ad9f3fd22f38ad96569a5e2fda6f90e550e672beb8e0a434",
+      "created_at": "2027-01-01T02:39:57.485Z"
     },
     "DOM-D-7E47FE9B": {
       "record_id": "DOM-D-7E47FE9B",
@@ -43889,8 +43889,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ling-3.2-air-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ling-3-2-air-learnings-research-knowledge-intelligence-hf-inclusi.md",
       "repository": "hf-inclusionai-ling-3.2-air-learnings",
-      "content_hash": "f3c313b79949dedffd03e834d4b04d4d83a11afcf45ab7146a79ac71dda28dd1",
-      "created_at": "2026-12-17T20:41:11.032Z"
+      "content_hash": "936652f1ea4be795264d4b63216395be766fb2be0001635a0c8ab9ec5dde52a3",
+      "created_at": "2027-01-01T02:40:19.830Z"
     },
     "domain_intelligence-quality-verification-intelligence-apache-pinot-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apache-pinot-core-invariants",

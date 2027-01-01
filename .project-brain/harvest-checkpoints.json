@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T02:26:56.133Z",
+  "last_updated": "2027-01-01T02:40:12.803Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8257,14 +8257,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "2a32d55d1a2bd775710d2f5fa3fac759cb74bf73ea3f4e3b06c6edb68aeef1e2",
-      "verified_at": "2026-12-30T15:44:51.529Z",
+      "content_hash": "2ea800c524bfb3aca3c64d45c16a7189fe0f6698028279c8760268fcc59f0ece",
+      "verified_at": "2027-01-01T02:40:12.802Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T15:44:51.529Z"
+      "last_updated": "2027-01-01T02:40:12.802Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -11692,14 +11692,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tokio-rs-tokio",
-      "content_hash": "2ea99162356eaaeb6d2f91bd195156be03a075398c83abc7e9edd9cfc324c427",
-      "verified_at": "2026-12-30T02:17:54.268Z",
+      "content_hash": "2beed422140280df273bc635ee5c5a9db570e5a08f2a7d638bf08b05081c2c82",
+      "verified_at": "2027-01-01T02:39:58.773Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T02:17:54.268Z"
+      "last_updated": "2027-01-01T02:39:58.773Z"
     },
     "SimonSchubert/LinuxCommandLibrary": {
       "repository": "SimonSchubert/LinuxCommandLibrary",
@@ -20047,14 +20047,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ling-3-2-air",
-      "content_hash": "eadf961d5f5652bfdf0ebbf05ff46ec7a44359a7e45d8c81a7fbfeb46eab038f",
-      "verified_at": "2026-12-17T20:40:50.021Z",
+      "content_hash": "3a4c9d0fe9c776fbcf76fa7496ae7e603a9df9a47f2def050af3cda0741f35c5",
+      "verified_at": "2027-01-01T02:39:57.062Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:40:50.021Z"
+      "last_updated": "2027-01-01T02:39:57.062Z"
     },
     "microfeed/microfeed": {
       "repository": "microfeed/microfeed",
