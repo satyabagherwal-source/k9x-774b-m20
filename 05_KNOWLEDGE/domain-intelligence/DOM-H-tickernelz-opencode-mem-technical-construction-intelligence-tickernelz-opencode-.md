@@ -4,24 +4,24 @@
 {
   "source_repository": "tickernelz/opencode-mem",
   "source_url": "https://github.com/tickernelz/opencode-mem",
-  "source_version": "22c1e41a",
+  "source_version": "b2f4f973",
   "license": "MIT",
-  "timestamp": "2026-12-30T21:35:45.533Z",
+  "timestamp": "2027-01-01T07:43:04.023Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tickernelz-opencode-mem",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `22c1e41a`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T21:35:45.533Z`  
+> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `b2f4f973`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T07:43:04.023Z`  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), E (Creative Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tickernelz/opencode-mem:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T21:35:42.833Z  
+> **Harvest Timestamp**: 2027-01-01T07:43:00.919Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1991 stars
+- **Stars / Engagement**: 1996 stars
 
 ---
 
@@ -1112,562 +1112,663 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b3b8d75` (2026-12-30)
-**Commit Message**: fix(search): combine hybrid web search with literal, project-scoped prompt matching (#604)
+### Incident Patch 1: `a12f628e` (2026-12-31)
+**Commit Message**: fix(plugin): bound storage handoff without blocking location setup (#615)
 
-* fix(search): pass query text to hybrid shard search in web API
-
-* test(search): verify filtered keyword recall beyond the vector scan
-
-* fix(profile): escape LIKE wildcards in user prompt search
-
-* fix(search): isolate project prompt queries and deduplicate filters
-
----------
-
-Co-authored-by: daTuzzo <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +2/-0)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -290,6 +290,8 @@ If you have chatted for a while and still see the message, check that auto-captu
+@@ -99,7 +99,7 @@ For the supported host platforms, see [Prerequisites](#prerequisites). For the l
  
- ### Web UI
+ Full 2.x → 3.0 checklist (config removals, `/api/v2`, exports, Nomic prefixes): [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
  
-+Web search combines semantic memory matches with keyword and tag matches. Captured prompt search treats `%`, `_`, and backslashes literally. Project filters without a known project path skip prompt results rather than searching all projects.
-+
- Open `http://127.0.0.1:4747` to browse the memory–prompt timeline, inspect captures, and manage the user profile. The UI has six views: **Project memories** (`/project-memories`), **User profile** (`/user-profile`), **Skill library** (`/skill-library`), **Markdown vault** (`/markdown-vault`), **Stats** (`/stats`) and **Model** (`/model-settings`). Change the port with `webServerPort`, or set `webServerEnabled: false` to run without the web UI. If you bind the server beyond loopback, see [Web UI HTTP Basic Auth](#web-ui-http-basic-auth).
+-Plugin setup and provider registration do not wait for the storage handoff. If another process holds the database, memory requests, DB-backed skills, and the web UI may wait up to 10 seconds for the handoff before initialization continues.
++Plugin setup and provider registration do not wait for the storage handoff. If an older plugin installation still owns storage after 2 seconds, memory stays unavailable for that location rather than opening the database concurrently. Reload the location after the old installation closes, or restart the service if it never releases storage. If another process holds the database, memory requests, DB-backed skills, and the web UI may wait up to 10 seconds for the handoff before initialization continues.
  
- The timeline shows each memory and prompt once. If several capture prompts refer to one memory, its current prompt is paired with it when available on the page; earlier prompts remain visible as separate entries.
-```
-
-**File**: `src/server/api-search.ts` (modified, +3/-1)
-```diff
-@@ -70,7 +70,7 @@ export async function handleSearch(
-     if (filterTags.length > 0) {
-       const seenMemoryKeys = new Set<string>();
-       const promptById = new Map<string, any>();
--      for (const filterTag of filterTags) {
-+      for (const filterTag of new Set(filterTags)) {
-         const { scope, hash } = extractScopeFromTag(filterTag);
-         const shards = await tursoShardManager.getAllShards(scope, hash);
-         for (const shard of shards) {
-@@ -93,6 +93,8 @@ export async function handleSearch(
-           }
-         }
-         const projectPath = await getProjectPathFromTag(filterTag);
-+        // An undefined path means global prompt search, not an empty project.
-+        if (scope === "project" && !projectPath) continue;
-         const prompts = await userPromptManager.searchPrompts(query, projectPath, pageSize * 2);
-         for (const prompt of prompts) promptById.set(prompt.id, prompt);
-       }
-```
-
-**File**: `tests/profile/user-prompt-search-escaping.test.ts` (modified, +13/-31)
-```diff
-@@ -1,43 +1,26 @@
--import { afterAll, afterEach, beforeEach, describe, expect, it } from "bun:test";
--import { mkdtempSync, rmSync } from "node:fs";
-+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
-+import { mkdtempSync } from "node:fs";
- import { tmpdir } from "node:os";
- import { join } from "node:path";
--
--const sandbox = mkdtempSync(join(tmpdir(), "opencode-mem-prompt-like-"));
--const originalHome = process.env.HOME;
--const originalUserProfile = process.env.USERPROFILE;
--process.env.HOME = sandbox;
--process.env.USERPROFILE = sandbox;
--
--const { UserPromptManager } = await import("../../src/profile/user-prompt/user-prompt-manager.js");
--
--afterAll(() => {
--  process.env.HOME = originalHome;
--  process.env.USERPROFILE = originalUserProfile;
--  try {
--    rmSync(sandbox, { recursive: true, force: true });
--  } catch {
--    // ignore
--  }
--});
-+import { CONFIG } from "../../src/config.js";
-+import { UserPromptManager } from "../../src/profile/user-prompt/user-prompt-manager.js";
-+import { cleanupTursoTestDirectory } from "../storage/turso-test-utils.js";
- 
- describe("UserPromptManager.searchPrompts LIKE escaping", () => {
--  let mgr: InstanceType<typeof UserPromptManager>;
--  let activeIds: string[];
-+  let mgr: UserPromptManager;
-+  let previousPath: string;
-+  let sandbox: string;
- 
-   beforeEach(() => {
-+    previousPath = CONFIG.storagePath;
-+    sandbox = mkdtempSync(join(tmpdir(), "opencode-mem-prompt-like-"));
-+    CONFIG.storagePath = sandbox;
-     mgr = new UserPromptManager();
--    activeIds = [];
-   });
- 
-   afterEach(async () => {
--    for (const id of activeIds) {
--      try {
--        await mgr.deletePrompt(id);
--      } catch {
--        // ignore
--      }
--    }
-+    CONFIG.storagePath = previousPath;
-+    await cleanupTursoTestDirectory(sandbox);
-   });
- 
-   async function saveCaptured(content: string, projectPath = "/workspace/app") {
-@@ -48,7 +31,6 @@ describe("UserPromptManager.searchPrompts LIKE escaping", () => {
-       content
-     );
-     await mgr.markAsCaptured(id);
--    activeIds.push(id);
-     return id;
-   }
+ On macOS and Linux, multiple OpenCode sessions can share the same `storagePath` via Turso’s experimental `multiprocess_wal` (every process must use the same mode — restart all sessions after upgrading). On Windows the engine rejects that flag, so only one OpenCode session can own the memory databases at a time.
  
 ```
 
-**File**: `tests/server/api-search-hybrid.test.ts` (modified, +7/-1)
+**File**: `src/host/plugin.ts` (modified, +5/-2)
 ```diff
-@@ -107,7 +107,11 @@ describe("handleSearch hybrid keyword and tag matching", () => {
- 
-       embeddingService.warmup = async () => {};
-       embeddingService.embedWithTimeout = async () => queryVector;
--      userPromptManager.searchPrompts = async () => [];
-+      const promptQueries: string[] = [];
-+      userPromptManager.searchPrompts = async (text) => {
-+        promptQueries.push(text);
-+        return [];
-+      };
- 
-       for (const tagFilter of [containerTag, undefined]) {
-         const ranked = await handleSearch("rate limit", tagFilter, 1, 10);
-@@ -121,6 +125,8 @@ describe("handleSearch hybrid keyword and tag matching", () => {
-         expect(recalled.success).toBe(true);
-         expect(recalled.data?.items.some((item) => item.id === "mem_kw_only")).toBe(true);
-       }
-+      // The test shard has no project_path. Only unfiltered queries may search all prompts.
-+      expect(promptQueries).toEqual(["rate limit", "unique-keyword-alpha"]);
-     } finally {
-       embeddingService.warmup = originalWarmup;
-       embeddingService.embedWithTimeout = originalEmbedWithTimeout;
-```
-
----
-
-### Incident Patch 2: `b6b9a54e` (2026-12-30)
-**Commit Message**: feat(recall): optionally replay fixed memory snapshots per user turn (#605)
-
-**File**: `README.md` (modified, +6/-1)
-```diff
-@@ -145,7 +145,7 @@ For legacy DiskANN stores, complete the [upgrade step](#upgrading-from-legacy-sq
- 
- ### Automatic memory context on OpenCode v2
- 
--The v2 plugin supplies automatic memory context through the model's system context.
-+By default, the v2 plugin supplies automatic memory context through the model's system context.
- These blocks are not added to the authored user prompt or stored in the chat transcript.
- Automatic memory context refreshes on each authored user turn so recall stays
- aligned with the current prompt (`recall: "relevant"` / `"both"`, issue #460).
-@@ -157,6 +157,11 @@ Restoration does not capture a synthetic user prompt or store a second copy of t
- memory text in OpenCode plugin storage. Compaction invalidates the cached automatic
- context; the existing compaction-memory restoration also continues to run.
- 
-+For prefix caching, set `chatMessage.cacheStableRecall` to `true`. Each new user
-+message keeps a fixed recall snapshot across tool calls and restarts. This stores
-+**plaintext memories and profile context in OpenCode message metadata** and uses
-+more context tokens. See [configuration](docs/configuration.md) for retention details.
-+
- ### Using a local checkout
- 
- To run the plugin from a local source checkout instead of the npm release, `bun install && bun run build` in the checkout, then point the `plugins` list at the checkout directory:
-```
-
-**File**: `docs/configuration.md` (modified, +6/-0)
-```diff
-@@ -84,6 +84,12 @@ These settings live under the `chatMessage` key in `~/.config/opencode/opencode-
- | `injectionMarkers`                                     | built-ins        | Extra markers identifying injected blocks; added to the built-in list, never replacing it.                                                                                                                                                                                                             |
- | `captureChildSessions`                                 | `false`          | Capture prompts from orchestrator child sessions (sessions with a `parentID`, e.g. OpenCode task/subagent children). Their "user" messages are written by the parent agent, not by you, so by default they are not stored, auto-captured, used for profile learning, or given injected memory context. |
- 
-+Set `chatMessage.cacheStableRecall` to `true` to keep changing recall out of the system prompt.
-+Each new authored turn stores its formatted memories and profile **in plaintext in OpenCode message metadata**.
-+The context hook appends a separate text part to that user message only in model requests, without changing your chat text.
-+Tool calls and reloads reuse the snapshot. Older turns without metadata are not backfilled, and turns removed by compaction no longer contribute snapshots.
-+This increases context usage. Deleting a memory does not erase existing snapshots; turning the option off (the default) stops replay and restores system injection.
-+
- Chat recall applies session and age exclusions before each candidate limit. For short
- follow-ups such as “go ahead” or “dann mach das so”, it can include up to 512 characters
- from the closest substantive prompt among the previous four in the same session.
-```
-
-**File**: `opencode-mem.example.jsonc` (modified, +2/-0)
-```diff
-@@ -180,6 +180,8 @@
-     // stored, auto-captured, used for profile learning, or given memory
-     // context. Enable only if you deliberately want those prompts memorized.
-     "captureChildSessions": false,
-+    // Persist recall (including profile) in OpenCode message metadata for prompt caching.
-+    "cacheStableRecall": false,
-     // Extra markers identifying injected blocks. These are ADDED to the
-     // built-in list, never replace it.
-     // "injectionMarkers": ["<my-plugin-banner>"],
-```
-
-**File**: `src/config/build.ts` (modified, +1/-0)
-```diff
-@@ -256,6 +256,7 @@ export function buildConfig(fileConfig: FileConfig) {
-       injectionMarkers: normalizeInjectionMarkers(fileConfig.chatMessage?.injectionMarkers),
-       captureChildSessions:
-         fileConfig.chatMessage?.captureChildSessions ?? DEFAULTS.chatMessage.captureChildSessions,
-+      cacheStableRecall: fileConfig.chatMessage?.cacheStableRecall === true,
-     },
-     dreaming: {
-       enabled: !syncing && (fileConfig.dreaming?.enabled ?? DEFAULTS.dreaming.enabled),
-```
-
-**File**: `src/config/defaults.ts` (modified, +1/-0)
-```diff
-@@ -130,6 +130,7 @@ export const DEFAULTS: Required<
-     filterInjectedPrompts: true,
-     injectionMarkers: [...getDefaultInjectionMarkers()],
-     captureChildSessions: false,
-+    cacheStableRecall: false,
-   },
-   dreaming: {
-     enabled: false,
-```
-
-**File**: `src/config/schema.ts` (modified, +1/-0)
-```diff
-@@ -262,6 +262,7 @@ export interface OpenCodeMemConfig {
-      * auto-capture / profile learning on the orchestrator's style.
-      */
-     captureChildSessions?: boolean;
-+    cacheStableRecall?: boolean;
-   };
-   /**
-    * Opt-in background memory consolidation ("dreaming"): merge near-duplicate
-```
-
-**File**: `src/host/adapter.ts` (modified, +23/-0)
-```diff
-@@ -10,6 +10,8 @@ import { isCaptureEvidenceEvent } from "../capture/capture-evidence-events.js";
- import { getTags } from "../memory/tags.js";
- import { eventBelongsToLocation, normalizeHostEvent, toToolResult } from "./mem-host-client.js";
- 
-+const recallKey = "opencode-mem.recall.v1";
-+
- const memoryInput = {
-   type: "object",
-   properties: {
-@@ -206,6 +208,12 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-         return;
-       }
-       suppressed.delete(event.sessionID);
-+      if (CONFIG.chatMessage.cacheStableRecall) {
-+        contexts.delete(event.sessionID);
-+        const text = await memoryContext.load(event.sessionID);
-+        if (text) event.metadata = { ...event.metadata, [recallKey]: text };
-+        return;
-+      }
-       // System parts exist only for one request, so retain loaded context
-       // across user turns unless refreshOnPrompt asks for a new load.
-       if (memoryContext.refreshOnPrompt()) contexts.delete(event.sessionID);
-@@ -221,6 +229,21 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
-   await ctx.session.hook("context", async (event) => {
-     if (!memoryContext.enabled()) {
-       contexts.clear();
-+    } else if (CONFIG.chatMessage.cacheStableRecall) {
-+      contexts.delete(event.sessionID);
-+      if (!suppressed.has(event.sessionID)) {
-+        for (const [index, message] of event.messages.entries()) {
-+          if (message.role !== "user") continue;
-+          const text = message.metadata?.[recallKey];
-+          if (typeof text !== "string" || !text) continue;
-+          const last = message.content.at(-1);
-+          if (last?.type === "text" && last.text === text) continue;
-+          event.messages[index] = {
-+            ...message,
-+            content: [...message.content, { type: "text", text }],
-+          };
+@@ -126,8 +126,11 @@ const memoryPlugin: Plugin = {
+       return async () => {
+         detachBackup();
+         // dispose() waits for in-flight captures, but the host can exit before they finish.
+-        await client.session.deleteGenerated();
+-        await dispose();
++        try {
++          await client.session.deleteGenerated();
++        } finally {
++          await dispose();
 +        }
-+      }
-     } else if (!suppressed.has(event.sessionID) && !contexts.has(event.sessionID)) {
-       try {
-         // Rehydrate from the canonical memory store, without replaying the
+       };
+     } catch (error) {
+       // Memory is optional: keep the rest of the location's plugins (and its
 ```
 
-**File**: `tests/host/v2-plugin-adapter.test.ts` (modified, +88/-0)
+**File**: `src/index.ts` (modified, +10/-3)
 ```diff
-@@ -1,4 +1,5 @@
- import { describe, expect, it } from "bun:test";
-+import { CONFIG } from "../../src/config.js";
- import { registerMemoryPlugin } from "../../src/host/adapter.js";
+@@ -99,8 +99,10 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+   const pluginLifetime = new AbortController();
+   let cleanedUp = false;
+   const captureEvidence = new CaptureEvidenceRecorder(directory);
++  let storageInitialized = false;
++  let leaseHeld = false;
+   const resumePendingCaptures = async () => {
+-    if (cleanedUp || !isConfigured() || !CONFIG.autoCaptureEnabled) return;
++    if (!storageInitialized || cleanedUp || !isConfigured() || !CONFIG.autoCaptureEnabled) return;
+     try {
+       for (const sessionID of await userPromptManager.getPendingCaptureSessions(directory)) {
+         if (cleanedUp) break;
+@@ -125,7 +127,6 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+     CONFIG.webServerPort,
+     CONFIG.storagePath
+   );
+-  await claimPluginTurso();
+   await configureOpencodeHostTransport(ctx);
  
- describe("OpenCode v2 plugin adapter", () => {
-@@ -247,3 +248,90 @@ describe("OpenCode v2 plugin adapter", () => {
-     ).rejects.toThrow(/session\.hook is required/);
+   const isDisposed = () => cleanedUp;
+@@ -184,6 +185,10 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+   // Only DB consumers wait for the probe. Provider discovery and host registration
+   // must finish even while another process holds the store (#575).
+   const initializeStorage = async (): Promise<boolean> => {
++    // Host registration must not wait for another install to dispose (#610).
++    await claimPluginTurso();
++    leaseHeld = true;
++    if (cleanedUp) return false;
+     if (isConfigured()) {
+       await waitForExclusiveStorageAccess({ signal: pluginLifetime.signal });
+       if (cleanedUp) return false;
+@@ -241,6 +246,7 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+ 
+     if (cleanedUp) return false;
+     if (CONFIG.webServerEnabled && tursoReadyForWeb) void startWebUI();
++    storageInitialized = true;
+     void resumePendingCaptures();
+     return true;
+   };
+@@ -262,6 +268,7 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+     // closing storage: abort only skips not-yet-started jobs.
+     try {
+       await storageReady;
++      if (!leaseHeld) return;
+       await captureEvidence.drain();
+       await awaitCaptureDrain();
+       try {
+@@ -273,7 +280,7 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+     } finally {
+       // Always release the Turso lease / generation handoff even if earlier
+       // teardown threw — otherwise the next hot-reload waits forever.
+-      if (memoryClient) await memoryClient.close();
++      if (leaseHeld && memoryClient) await memoryClient.close();
+     }
+   };
+ 
+```
+
+**File**: `src/storage/turso/plugin-generation.ts` (modified, +27/-8)
+```diff
+@@ -35,17 +35,36 @@ function generationGate(): PluginGenerationGate {
+  * Wait for any prior package copy to finish closing storage, then become the
+  * active generation. Call once when this module's lease goes 0→1.
+  */
+-export async function beginPluginGeneration(): Promise<void> {
++export async function beginPluginGeneration(timeoutMs = 2_000): Promise<void> {
+   const gate = generationGate();
+   const waitFor = gate.previous;
+-  let resolve!: () => void;
+-  // Publish our close promise before awaiting so a concurrent beginner waits on
+-  // us, without stealing the previous holder's resolveCurrent.
+-  gate.previous = new Promise<void>((r) => {
+-    resolve = r;
++  let release!: () => void;
++  const slot = new Promise<void>((resolve) => {
++    release = resolve;
    });
- });
-+
-+it("replays fixed user snapshots across tool calls, reloads and compaction without reloading recall", async () => {
-+  const hooks = new Map<string, (event: any) => Promise<void>>();
-+  let loads = 0;
-+  let enabled = true;
-+  const start = () =>
-+    registerMemoryPlugin(
-+      {
-+        tool: { transform: async () => {} },
-+        event: { async *subscribe() {} },
-+        session: {
-+          hook: async (name: string, callback: (event: any) => Promise<void>) => {
-+            hooks.set(name, callback);
-+          },
-+        },
-+      } as any,
-+      {
-+        executeMemoryTool: async () => "{}",
-+        handleChatParams: async () => {},
-+        handleEvent: async () => {},
-+        dispose: async () => {},
-+        memoryContext: {
-+          enabled: () => enabled,
-+          refreshOnPrompt: () => true,
-+          capturePrompt: async (_, output) => output.message.id !== "skip",
-+          load: async () => "snapshot-" + ++loads,
-+        },
-+      }
-+    );
-+  async function prompt(text: string) {
-+    const event = {
-+      sessionID: "session",
-+      messageID: text,
-+      prompt: { text },
-+      metadata: { other: 1 },
-+    };
-+    await hooks.get("prompt")!(event);
-+    expect(event.prompt).toEqual({ text });
-+    expect(event.metadata.other).toBe(1);
-+    return { role: "user", content: [{ type: "text", text }], metadata: event.metadata };
-+  }
-+  async function request(messages: unknown[]) {
-+    const event = {
-+      sessionID: "session",
-+      model: {},
-+      messages: structuredClone(messages),
-+      system: [],
-+    };
-+    await hooks.get("context")!(event);
-+    expect(event.system).toEqual([]);
-+    return event.messages;
-+  }
-+  const previous = CONFIG.chatMessage.cacheStableRecall;
-+  let cleanup = await start();
+-  await waitFor;
+-  gate.resolveCurrent = resolve;
++  gate.previous = slot;
++  let timer: ReturnType<typeof setTimeout> | undefined;
 +  try {
-+    CONFIG.chatMessage.cacheStableRecall = true;
-+    const first = await prompt("one");
-+    const prefix = await request([first]);
-+    expect(prefix[0]).toEqual({
-+      ...first,
-+      content: [...first.content, { type: "text", text: "snapshot-1" }],
-+    });
-+    const tool = { role: "tool", content: [], metadata: first.metadata };
-+    expect(await request([...prefix, tool])).toEqual([...prefix, tool]);
-+    const second = await prompt("two");
-+    const history = [first, tool, second];
-+    const expected = [
-+      ...prefix,
-+      tool,
-+      { ...second, content: [...second.content, { type: "text", text: "snapshot-2" }] },
-+    ];
-+    expect(await request(history)).toEqual(expected);
-+    await cleanup();
-+    cleanup = await start();
-+    expect(await request(history)).toEqual(expected);
-+    expect(await request([second])).toEqual(expected.slice(-1));
-+    enabled = false;
-+    expect(await request(history)).toEqual(history);
-+    enabled = true;
-+    const skipped = await prompt("skip");
-+    expect(await request([first, skipped])).toEqual([first, skipped]);
-+    expect(loads).toBe(2);
++    await Promise.race([
++      waitFor,
++      new Promise<never>((_, reject) => {
++        timer = setTimeout(
++          () =>
++            reject(new Error(`Previous plugin generation still owns storage after ${timeoutMs}ms`)),
++          timeoutMs
++        );
++      }),
++    ]);
++    gate.resolveCurrent = release;
++  } catch (error) {
++    // Never unlock the current owner. Unlink a tail waiter, or let a queued
++    // successor proceed only once our predecessor has actually released.
++    if (gate.previous === slot) gate.previous = waitFor;
++    else void waitFor.then(release, release);
++    throw error;
 +  } finally {
-+    CONFIG.chatMessage.cacheStableRecall = previous;
-+    await cleanup();
++    clearTimeout(timer);
 +  }
-+});
+ }
+ 
+ /** Signal that this package copy has closed its Turso pool (and related storage). */
 ```
 
----
-
-### Incident Patch 3: `fc06dd4d` (2026-12-30)
-**Commit Message**: fix(search): pass query text to hybrid shard search in web API (#600)
-
-* fix(search): pass query text to hybrid shard search in web API
-
-* test(search): verify filtered keyword recall beyond the vector scan
-
-**File**: `src/server/api-search.ts` (modified, +4/-2)
+**File**: `src/storage/turso/plugin-refs.ts` (modified, +2/-2)
 ```diff
-@@ -79,7 +79,8 @@ export async function handleSearch(
-               shard,
-               queryVector,
-               filterTag,
--              pageSize * 2
-+              pageSize * 2,
-+              query
-             );
-             for (const result of results) {
-               const key = String(result.id ?? `${result.memory}:${result.similarity}`);
-@@ -120,7 +121,8 @@ export async function handleSearch(
-               shard,
-               queryVector,
-               containerTag,
--              pageSize
-+              pageSize,
-+              query
-             );
-             memoryResults.push(...results);
-           } catch (error) {
+@@ -49,11 +49,11 @@ function lease(): PluginTursoLease {
+  * Claim a lease, waiting for any previous package copy to release storage when
+  * this is the first live instance of this install.
+  */
+-export async function claimPluginTurso(): Promise<void> {
++export async function claimPluginTurso(timeoutMs?: number): Promise<void> {
+   const current = lease();
+   if (current.count === 0) {
+     // A second location must join the first wait, not queue behind its own install.
+-    current.pending ??= beginPluginGeneration();
++    current.pending ??= beginPluginGeneration(timeoutMs);
+     try {
+       await current.pending;
+       current.generationHeld = true;
 ```
 
-**File**: `tests/server/api-search-hybrid.test.ts` (added, +132/-0)
+**File**: `tests/fixtures/v2-provider-refresh.mjs` (modified, +10/-1)
 ```diff
-@@ -0,0 +1,132 @@
-+import { afterEach, describe, expect, it } from "bun:test";
-+import { mkdtempSync } from "node:fs";
-+import { tmpdir } from "node:os";
-+import { join } from "node:path";
-+import { cleanupTursoTestDirectory } from "../storage/turso-test-utils.js";
-+
-+describe("handleSearch hybrid keyword and tag matching", () => {
-+  let baseDir: string;
-+
-+  afterEach(async () => {
-+    await cleanupTursoTestDirectory(baseDir);
+@@ -229,6 +229,8 @@ const client = createMemHostClient(
+   fakeCtx,
+   blocked ? { events: { emit: async () => {} } } : undefined
+ );
++const generation = await import(moduleUrl("storage/turso/plugin-generation"));
++if (scenario === "handoff-generation") await generation.beginPluginGeneration();
+ const runtime = await startMemoryRuntime({ directory: "/workspace/project", client });
+ 
+ /** Real adapter wiring; events stay gated until init has settled. */
+@@ -270,10 +272,17 @@ if (blocked) {
+   adapter.releaseGate();
+   await adapter.drained;
+   output.refreshed = await poll(() => opencodeProvider.isProviderConnected("newapi"));
+-  const tool = scenario === "handoff" ? runtime.executeMemoryTool({ mode: "list" }, {}) : undefined;
++  const tool = ["handoff", "handoff-generation"].includes(scenario)
++    ? runtime.executeMemoryTool({ mode: "list" }, {})
++    : undefined;
+   await new Promise((resolve) => setImmediate(resolve));
+   output.before = [...starts];
+   if (scenario === "handoff-dispose") await cleanup();
++  if (scenario === "handoff-generation") {
++    const refs = await import(moduleUrl("storage/turso/plugin-refs"));
++    output.waiting = refs.pluginTursoRefCount() === 0;
++    generation.endPluginGeneration();
++  }
+   releaseStorage();
+   await tool;
+   if (tool) {
+```
+
+**File**: `tests/host/plugin-generation.test.ts` (modified, +39/-0)
+```diff
+@@ -6,6 +6,45 @@ describe("plugin generation handoff", () => {
+     resetPluginTursoRefsForTests();
+   });
+ 
++  it("times out shared claims without releasing the owner or poisoning retries", async () => {
++    const {
++      claimPluginTurso,
++      releasePluginTurso,
++      pluginTursoRefCount,
++      resetPluginTursoRefsForTests,
++    } = await import("../../src/storage/turso/lifecycle.js");
++    const { beginPluginGeneration, endPluginGeneration } =
++      await import("../../src/storage/turso/plugin-generation.js");
++    resetPluginTursoRefsForTests();
++    await beginPluginGeneration();
++    const attempts = await Promise.allSettled([claimPluginTurso(20), claimPluginTurso(20)]);
++    expect(attempts.map((a) => a.status)).toEqual(["rejected", "rejected"]);
++    expect(pluginTursoRefCount()).toBe(0);
++    await expect(claimPluginTurso(20)).rejects.toThrow("still owns storage");
++    endPluginGeneration();
++    await claimPluginTurso(500);
++    expect(pluginTursoRefCount()).toBe(1);
++    expect(await releasePluginTurso()).toBe(true);
 +  });
 +
-+  it("boosts exact keyword/tag matches and recalls keyword-only hits in filtered and global search", async () => {
-+    baseDir = mkdtempSync(join(tmpdir(), "turso-api-search-hybrid-"));
++  it("keeps successors behind the owner when a middle waiter expires", async () => {
++    const { beginPluginGeneration, endPluginGeneration } =
++      await import("../../src/storage/turso/plugin-generation.js");
++    await beginPluginGeneration();
++    const middle = beginPluginGeneration(20);
++    let claimed = false;
++    const last = beginPluginGeneration(500).then(() => {
++      claimed = true;
++    });
++    await expect(middle).rejects.toThrow("still owns storage");
++    await Bun.sleep(0);
++    expect(claimed).toBe(false);
++    endPluginGeneration();
++    await last;
++    expect(claimed).toBe(true);
++    endPluginGeneration();
++  });
 +
-+    const { CONFIG } = await import("../../src/config.js");
-+    const previousStoragePath = CONFIG.storagePath;
-+    const previousDimensions = CONFIG.embeddingDimensions;
-+    CONFIG.storagePath = baseDir;
-+    CONFIG.embeddingDimensions = 8;
+   it("shares a pending generation between concurrent locations", async () => {
+     const {
+       claimPluginTurso,
+```
+
+**File**: `tests/host/plugin-shutdown.test.ts` (modified, +3/-1)
+```diff
+@@ -101,6 +101,8 @@ describe("plugin shutdown", () => {
+   it("deletes in-flight capture sessions before waiting for captures to drain", () => {
+     const source = readFileSync(new URL("../../src/host/plugin.ts", import.meta.url), "utf-8");
+ 
+-    expect(source).toMatch(/await client\.session\.deleteGenerated\(\);\s+await dispose\(\);/);
++    expect(source).toMatch(
++      /await client\.session\.deleteGenerated\(\);\s+\} finally \{\s+await dispose\(\);/
++    );
+   });
+ });
+```
+
+---
+
+### Incident Patch 2: `bce88fcb` (2026-12-31)
+**Commit Message**: fix(plugin): preserve running installs and isolate embeddings across reloads (#612)
+
+**File**: `.github/i18n/README.ar.md` (modified, +5/-5)
+```diff
+@@ -98,10 +98,10 @@ opencode-mem **لا** يتطلب وحدة معالجة رسومات (GPU). تع
+ استخدم `opencode-mem@2` أو `opencode-mem@latest-2`. إصدار دقيق مثل
+ `opencode-mem@3.0.4` لا يسحبه OpenCode تلقائيًا.
+ 
+-وبشكل منفصل، مع `autoUpdate: true` (الافتراضي) تحت غلاف OpenCode `@latest` /
+-نطاق، يمسح المكون الإضافي ذلك المخزن المؤقت عند إصدار npm أحدث **لنفس الإصدار
+-الرئيسي** ويطلب إعادة التشغيل. هذا الخيار لا يُبقي `@latest` على إصدار رئيسي
+-أقدم. الأغلفة الدقيقة مثل `opencode-mem@3.0.4` لا يمسحها المكون أيضًا. لفهارس DiskANN استخدم `opencode-mem@3.1.1` أولًا — انظر
++مع `autoUpdate: true` (الافتراضي)، يقتصر دور المكوّن الإضافي في أغلفة OpenCode
++المدعومة (`@latest` أو نطاق إصدارات) على التحقق من npm وإشعارك بوجود إصدار أحدث.
++يتخطى الإصدارات المثبّتة بدقة مثل `opencode-mem@3.0.4`. لا يمسح ذاكرة التخزين
++المؤقت ولا يثبّت التحديثات أبدًا. يتولى OpenCode إدارة التحديثات. لفهارس DiskANN استخدم `opencode-mem@3.1.1` أولًا — انظر
+ [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
+ 
+ ### سياق الذاكرة التلقائي على OpenCode v2
+@@ -252,7 +252,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
+ | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | اكتشاف الذكريات المكررة وإزالتها.                                                                                    |
+ | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | مرة واحدة يوميًا على الأكثر، حذف المطالبات الأقدم من فترة الاحتفاظ والذكريات التي لم تُحدَّث خلالها. الذكريات المثبّتة تُحفظ.               |
+ | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | إشعارات منبثقة لـ auto-capture وتحديثات الملف الشخصي والأخطاء.                                                        |
+-| `autoUpdate`                                                          | `true`                          | مسح مخزن OpenCode المؤقت لإصدار npm أحدث لنفس الإصدار الرئيسي (لا يمنع المضيف من اتباع `@latest` عبر الإصدارات الرئيسية).                                         |
++| `autoUpdate`                                                          | `true`                          | يتحقق من npm ويُشعرك بالإصدارات الأحدث في أغلفة OpenCode المدعومة فقط، ويتخطى الإصدارات المحددة بدقة. يدير OpenCode التحديثات.                                    |
+ 
+ ### [خلفية Markdown vault (`memoryBackend`)](../../docs/ar/configuration.md#خلفية-markdown-vault-memorybackend)
+ 
+```
+
+**File**: `.github/i18n/README.de.md` (modified, +6/-6)
+```diff
+@@ -99,11 +99,11 @@ Majors hinweg (`2.x` → `3.0`). Dieser Host-Pfad liest **`autoUpdate` in
+ `opencode-mem@latest-2`. Eine exakte Version (z. B. `opencode-mem@3.0.4`) lässt
+ OpenCode die Installation in Ruhe.
+ 
+-Unabhängig davon löscht das Plugin bei `autoUpdate: true` (Standard) unter einem
+-OpenCode-`@latest`-/Range-Wrapper den Cache bei einem neueren **same-major**-Release
+-und bittet um einen Neustart. Dieser Schalter hält einen `@latest`-Eintrag nicht
+-auf einer älteren Major. Gepinnte Wrapper wie `opencode-mem@3.0.4` werden vom
+-Plugin ebenfalls nicht geleert. Für DiskANN zuerst `opencode-mem@3.1.1` verwenden —
++Bei `autoUpdate: true` (Standard) prüft das Plugin in unterstützten OpenCode-Wrappern
++(`@latest` oder Versionsbereich) lediglich npm auf neuere Versionen und benachrichtigt
++dich, wenn eine verfügbar ist. Exakt festgelegte Versionen wie `opencode-mem@3.0.4`
++überspringt es. Das Plugin leert nie den Cache und installiert keine Updates.
++OpenCode verwaltet die Updates. Für DiskANN zuerst `opencode-mem@3.1.1` verwenden —
+ siehe [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
+ 
+ ### Automatischer Speicher-Kontext unter OpenCode v2
+@@ -254,7 +254,7 @@ Häufig angepasste Top-Level-Optionen:
+ | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Erkennt und entfernt doppelte Memories.                                                                                                    |
+ | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | Löscht höchstens einmal täglich Prompts, die älter als der Aufbewahrungszeitraum sind, und Memories, die innerhalb dieses Zeitraums nicht aktualisiert wurden. Angepinnte Memories bleiben erhalten. |
+ | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | Toasts für auto-capture, Profil-Updates und Fehler.                                                                                        |
+-| `autoUpdate`                                                          | `true`                          | Leert den OpenCode-Cache bei neuerem same-major-Release (hält `@latest` nicht auf einer älteren Major).                                      |
++| `autoUpdate`                                                          | `true`                          | Prüft npm nur in unterstützten OpenCode-Wrappern und meldet neuere Versionen. Überspringt exakte Pins. OpenCode verwaltet Updates.           |
+ 
+ ### [Markdown-Vault-Backend (`memoryBackend`)](../../docs/de/configuration.md#markdown-vault-backend-memorybackend)
+ 
+```
+
+**File**: `.github/i18n/README.fr.md` (modified, +2/-2)
+```diff
+@@ -96,7 +96,7 @@ OpenCode charge aussi automatiquement le compagnon `./tui` du paquet pour que le
+ 
+ Préférez `opencode-mem@3` pour rester sur la ligne 3.x plutôt que `@latest` : OpenCode installe et recharge à chaud les plugins écrits `name@latest` (et les plages semver) au démarrage et environ toutes les 24 h, y compris d'un major à l'autre (`2.x` → `3.0`). Ce chemin hôte **ne lit pas** `autoUpdate` dans `opencode-mem.jsonc`. Restez en 2.x avec `opencode-mem@2` ou `opencode-mem@latest-2`. Une version exacte (p. ex. `opencode-mem@3.0.4`) n'est pas installée automatiquement par OpenCode.
+ 
+-À part, avec `autoUpdate: true` (défaut) sous un wrapper OpenCode `@latest` / plage, le plugin vide ce cache pour une release npm **du même major** et demande un redémarrage. Ce réglage ne maintient pas `@latest` sur un ancien major. Les pins exacts comme `opencode-mem@3.0.4` ne sont pas non plus vidés par le plugin. Pour DiskANN, utilisez d’abord `opencode-mem@3.1.1` — voir [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
++Avec `autoUpdate: true` (par défaut), dans les wrappers OpenCode compatibles (`@latest` ou plage de versions), le plugin se limite à consulter npm et à vous signaler les nouvelles versions. Il ignore les versions exactes comme `opencode-mem@3.0.4`. Il ne vide jamais le cache et n’installe aucune mise à jour. OpenCode gère les mises à jour. Pour DiskANN, utilisez d’abord `opencode-mem@3.1.1` — voir [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
+ 
+ ### Contexte mémoire automatique sur OpenCode v2
+ 
+@@ -246,7 +246,7 @@ Options de premier niveau couramment ajustées :
+ | `deduplicationEnabled` / `deduplicationSimilarityThreshold` | `true` / `0.9` | Détecte et retire les mémoires en double. |
+ | `autoCleanupEnabled` / `autoCleanupRetentionDays` | `true` / `30` | Au plus une fois par jour, supprime les prompts plus vieux que la fenêtre de rétention et les mémoires non mises à jour dans cette fenêtre. Les mémoires épinglées sont conservées. |
+ | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true` | Toasts pour l'auto-capture, les mises à jour du profil et les erreurs. |
+-| `autoUpdate` | `true` | Vide le cache OpenCode pour une release npm same-major (n'empêche pas l'hôte de suivre `@latest` d'un major à l'autre). |
++| `autoUpdate` | `true` | Consulte npm et signale les nouvelles versions uniquement dans les wrappers OpenCode compatibles. Ignore les versions exactes. OpenCode gère les mises à jour. |
+ 
+ Les limites de contexte du profil sont définies par `userProfileInjectPreferences` (défaut `5`), `userProfileInjectPatterns` (`5`) et `userProfileInjectWorkflows` (`3`). Elles contrôlent le nombre d'éléments injectés dans la conversation LLM, pas le nombre affiché dans l'interface web. Les clés `maxProfileItems` / `userProfileDisplay*` ont été retirées en 3.0 ; utilisez `userProfileInjectPreferences`, `userProfileInjectPatterns` et `userProfileInjectWorkflows`.
+ 
+```
+
+**File**: `.github/i18n/README.nl.md` (modified, +5/-5)
+```diff
+@@ -98,10 +98,10 @@ Gebruik `opencode-mem@3` zodat OpenCode op de 3.x-lijn blijft. Verkies dat boven
+ Blijf op 2.x met `opencode-mem@2` of `opencode-mem@latest-2`. Een exacte versie
+ (bijv. `opencode-mem@3.0.4`) laat OpenCode met rust.
+ 
+-Apart wist de plugin bij `autoUpdate: true` (standaard) onder een OpenCode-
+-`@latest`-/range-wrapper de cache bij een nieuwere **same-major**-release en
+-vraagt om herstart. Die schakelaar houdt `@latest` niet op een oudere major.
+-Exacte wrappers zoals `opencode-mem@3.0.4` wist de plugin ook niet. Gebruik voor DiskANN eerst `opencode-mem@3.1.1` — zie
++Met `autoUpdate: true` (standaard) controleert de plugin alleen in ondersteunde
++OpenCode-wrappers (`@latest` of een versiebereik) of er op npm een nieuwere versie
++is en geeft je dan een melding. De plugin slaat vaste versies zoals `opencode-mem@3.0.4`
++over, wist nooit de cache en installeert geen updates. OpenCode beheert de updates. Gebruik voor DiskANN eerst `opencode-mem@3.1.1` — zie
+ [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
+ 
+ ### Automatische geheugencontext op OpenCode v2
+@@ -252,7 +252,7 @@ Vaak aangepaste opties op het hoogste niveau:
+ | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detecteert en verwijdert dubbele herinneringen.                                                                                       |
+ | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | Verwijdert maximaal één keer per dag prompts die ouder zijn dan de bewaartermijn en herinneringen die niet binnen die termijn zijn bijgewerkt. Vastgezette herinneringen blijven behouden. |
+ | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | Toasts voor auto-capture, profielupdates en fouten.                                                                                   |
+-| `autoUpdate`                                                          | `true`                          | Wist de OpenCode-cache bij een nieuwere same-major-release (stopt de host niet bij `@latest` over majors).                               |
++| `autoUpdate`                                                          | `true`                          | Controleert npm en meldt nieuwere versies alleen in ondersteunde OpenCode-wrappers. Slaat vaste versies over. OpenCode beheert updates.  |
+ 
+ ### [Markdown-vault-backend (`memoryBackend`)](../../docs/nl/configuration.md#markdown-vault-backend-memorybackend)
+ 
+```
+
+**File**: `.github/i18n/README.tr.md` (modified, +6/-6)
+```diff
+@@ -99,11 +99,11 @@ majörler dahil (`2.x` → `3.0`). Bu host yolu `opencode-mem.jsonc` içindeki
+ `opencode-mem@latest-2`. Tam sürüm (örn. `opencode-mem@3.0.4`) OpenCode
+ tarafından otomatik çekilmez.
+ 
+-Ayrıca `autoUpdate: true` (varsayılan) ile OpenCode `@latest` / aralık
+-sarmalayıcısı altındayken eklenti, daha yeni bir **same-major** npm sürümünde
+-önbelleği temizler ve yeniden başlatmanızı ister. Bu anahtar `@latest`’i eski
+-bir majörde tutmaz. `opencode-mem@3.0.4` gibi sabit sarmalayıcıları eklenti de
+-temizlemez. DiskANN için önce `opencode-mem@3.1.1` kullanın —
++`autoUpdate: true` (varsayılan) ayarıyla eklenti, desteklenen OpenCode
++sarmalayıcılarında (`@latest` veya sürüm aralığı) yalnızca npm’i kontrol eder ve
++daha yeni bir sürüm varsa sizi bilgilendirir. `opencode-mem@3.0.4` gibi sabitlenmiş
++tam sürümleri atlar. Eklenti hiçbir zaman önbelleği temizlemez veya güncelleme
++yüklemez. Güncellemeleri OpenCode yönetir. DiskANN için önce `opencode-mem@3.1.1` kullanın —
+ [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
+ 
+ ### OpenCode v2’de otomatik bellek bağlamı
+@@ -256,7 +256,7 @@ Sık ayarlanan üst düzey seçenekler:
+ | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Yinelenen bellekleri tespit eder ve kaldırır.                                                                                                   |
+ | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | Günde en fazla bir kez, saklama süresinden eski istemleri ve bu süre içinde güncellenmemiş bellekleri siler. Sabitlenmiş bellekler korunur.                                   |
+ | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | auto-capture, profil güncellemeleri ve hatalar için bildirimler.                                                                                |
+-| `autoUpdate`                                                          | `true`                          | Daha yeni same-major npm sürümünde OpenCode önbelleğini temizler (`@latest` majör atlamasını host’ta durdurmaz).                                      |
++| `autoUpdate`                                                          | `true`                          | Yalnızca desteklenen OpenCode sarmalayıcılarında npm’i kontrol eder ve yeni sürümleri bildirir. Sabitlenmiş tam sürümleri atlar. Güncellemeleri OpenCode yönetir. |
+ 
+ ### [Markdown vault backend (`memoryBackend`)](../../docs/tr/configuration.md#markdown-vault-backend-memorybackend)
+ 
+```
+
+**File**: `.github/i18n/README.zh.md` (modified, +4/-5)
+```diff
+@@ -98,10 +98,9 @@ OpenCode 也会自动加载该包的 `./tui` 配套组件，以便
+ `opencode-mem@latest-2`。精确版本（例如 `opencode-mem@3.0.4`）则不会被
+ OpenCode 自动拉取。
+ 
+-另外，当插件装在 OpenCode 的 `@latest` / 范围包装下且 `autoUpdate: true`
+-（默认）时，插件会在有更新的**同主版本** npm 发布时清除该缓存并提示重启。
+-该开关不会把 `@latest` 钉在旧主版本上。精确包装如 `opencode-mem@3.0.4`
+-也不会被插件清除。DiskANN 用户请先使用 `opencode-mem@3.1.1`——见
++启用 `autoUpdate: true`（默认）时，插件仅在符合条件的 OpenCode 包装器（`@latest`
++或版本范围）中检查 npm，发现新版本时通知你。插件会跳过 `opencode-mem@3.0.4`
++等锁定到精确版本的配置，绝不会清除缓存或安装更新。更新由 OpenCode 管理。DiskANN 用户请先使用 `opencode-mem@3.1.1`——见
+ [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md)。
+ 
+ ### OpenCode v2 上的自动记忆上下文
+@@ -251,7 +250,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
+ | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | 检测并移除重复记忆。                                                                                   |
+ | `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | 每天最多一次，删除早于保留期的提示词，以及在保留期内未更新的记忆。已置顶的记忆会被保留。                                       |
+ | `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | auto-capture、画像更新与错误的提示通知。                                                               |
+-| `autoUpdate`                                                          | `true`                          | 同主版本更新时清除 OpenCode 缓存安装（不会阻止主机跟随 `@latest` 跨主版本）。                                          |
++| `autoUpdate`                                                          | `true`                          | 仅在符合条件的 OpenCode 包装器中检查 npm 并通知新版本，跳过锁定的精确版本。更新由 OpenCode 管理。                              |
+ 
+ ### [Markdown vault 后端（`memoryBackend`）](../../docs/zh/configuration.md#markdown-vault-后端memorybackend)
+ 
+```
+
+**File**: `README.md` (modified, +16/-17)
+```diff
+@@ -136,11 +136,10 @@ across majors (`2.x` → `3.0`). That host path does **not** read
+ `opencode-mem@latest-2`. Pin an exact version (for example `opencode-mem@3.0.4`)
+ if you want OpenCode to leave the install alone.
+ 
+-Separately, when the plugin is installed under an OpenCode `@latest` / range
+-wrapper and `autoUpdate: true` in `opencode-mem.jsonc` (default), the plugin
+-clears that cached install for a newer **same-major** npm release and asks you
+-to restart. That switch does not hold an `@latest` entry on an older major.
+-Pinned wrappers like `opencode-mem@3.0.4` are never cleared by the plugin either.
++With `autoUpdate: true` (the default), the plugin only checks npm and notifies
++you of newer releases in eligible OpenCode wrappers (`@latest` or a version
++range). It skips exact pins such as `opencode-mem@3.0.4`. The plugin never
++clears the cache or installs updates. OpenCode manages updates.
+ For legacy DiskANN stores, complete the [upgrade step](#upgrading-from-legacy-sqlite-shards) first. See [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
+ 
+ ### Automatic memory context on OpenCode v2
+@@ -339,18 +338,18 @@ rewrite existing files.
+ 
+ Commonly tuned top-level options:
+ 
+-| Option                                                                | Default                         | What it does                                                                                                                        |
+-| --------------------------------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+-| `storagePath`                                                         | `"~/.opencode-mem/data"`        | Where the memory databases live.                                                                                                    |
+-| `webServerEnabled` / `webServerPort` / `webServerHost`                | `true` / `4747` / `"127.0.0.1"` | Web UI server switch, port and bind address.                                                                                        |
+-| `autoCaptureEnabled`                                                  | `true`                          | Summarize idle sessions into memories (needs a provider, see [Auto-Capture AI Provider](#auto-capture-ai-provider)).                |
+-| `autoCaptureIdleDelayMs` / `autoCaptureIdleResetOnPrompt`             | `10000` / `false`               | Idle wait before that summary runs, and whether returning to the session drops a pending run.                                       |
+-| `similarityThreshold` / `maxMemories`                                 | `0.6` / `10`                    | Minimum similarity score and maximum number of results for memory search.                                                           |
+-| `injectProfile`                                                       | `true`                          | Inject the user profile (preferences, patterns, workflows) into the AI context.                                                     |
+-| `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Allow manual duplicate removal in the Web UI or API. Pinned memories are kept.                                                      |
+-| `autoCleanupEnabled` / `autoCleanupRetentionDays`                     | `true` / `30`                   | At most once a day, delete prompts older than, and memories not updated within, the retention window. Pinned memories are kept.     |
+-| `showAutoCaptureToasts` / `showUserProfileToasts` / `showErrorToasts` | `true`                          | Toasts for auto-capture, profile updates and errors.                                                                                |
+-| `autoUpdate`                                                          | `true`                          | Clear OpenCode's cached install for a newer same-major npm release (does not stop OpenCode from following `@latest` across majors). |
++| Option                                                                | Default                         | What it does                                                                                                                    |
++| --------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
++| `storagePath`                                                         | `"~/.opencode-mem/data"`        | Where the memory databases live.                                                                                                |
++| `webServerEnabled` / `webServerPort` / `webServerHost`                | `true` / `4747` / `"127.0.0.1"` | Web
+```
+
+**File**: `opencode-mem.example.jsonc` (modified, +4/-4)
+```diff
+@@ -368,10 +368,10 @@
+   "databaseEncryptionEnabled": false,
+   // Optional override: "databaseEncryptionKey": "env://OPENCODE_MEM_DB_KEY",
+ 
+-  // Clear OpenCode's cached install for a newer same-major npm release when the
+-  // plugin lives under an @latest / range wrapper. Does not stop OpenCode from
+-  // following opencode-mem@latest across majors — prefer plugins: ["opencode-mem@3"].
+-  // Exact pins like opencode-mem@3.0.4 are never cleared by this switch.
++  // Enabled by default. In eligible OpenCode wrappers (@latest or a version range),
++  // the plugin only checks npm and notifies you of newer releases. It skips exact
++  // pins like opencode-mem@3.0.4 and never clears the cache or installs updates.
++  // OpenCode manages updates independently. Prefer opencode-mem@3 to stay on 3.x.
+   "autoUpdate": true,
+ 
+   // Recover a store whose Turso WAL index is stale (a leftover -tshm/-shm, often
+```
+
+---
+
+### Incident Patch 3: `9726dc2c` (2026-12-31)
+**Commit Message**: fix(server): keep slow Bun maintenance requests connected (#614)
+
+**File**: `docs/configuration.md` (modified, +4/-0)
+```diff
+@@ -189,6 +189,10 @@ work when it is false (manual-only mode). Soft-deleted rows are hard-purged afte
+ `dreaming.trashRetentionDays` during normal cleanup. The web UI also exposes **Trash**
+ (restore).
+ 
++Manual Dreaming, Cleanup, and Deduplicate requests wait for the results. On Bun, the
++server suspends its idle timeout only while handling these authenticated POSTs. Client,
++proxy, and provider deadlines still apply. A disconnect does not necessarily stop a run.
 +
-+    const { closeTursoAndInvalidateCaches } = await import("../../src/storage/turso/lifecycle.js");
-+    await closeTursoAndInvalidateCaches();
+ Enabled two-way Git sync (`backup.enabled: true`, `backup.provider: "git"`, `backup.git.mode: "sync"`) skips automatic dreaming even before the first upload is approved. Manual dreaming remains available. Local and one-way Git backups do not change the dreaming schedule.
+ 
+ Dreaming requires a valid keep ID and explicit drop IDs for rewrites. It prepares the
+```
+
+**File**: `src/server/http-routes.ts` (modified, +8/-1)
+```diff
+@@ -47,7 +47,11 @@ import {
+ import { type WebServerConfig } from "./web-server.js";
+ import { serveStaticFile, contentTypeFor } from "./http-static.js";
+ 
+-export async function routeRequest(req: Request, config: WebServerConfig): Promise<Response> {
++export async function routeRequest(
++  req: Request,
++  config: WebServerConfig,
++  disableIdleTimeout?: () => void
++): Promise<Response> {
+   const url = new URL(req.url);
+   const path = url.pathname;
+   const method = req.method;
+@@ -241,11 +245,13 @@ export async function routeRequest(req: Request, config: WebServerConfig): Promi
+     }
+ 
+     if (path === "/api/v2/cleanup" && method === "POST") {
++      disableIdleTimeout?.();
+       const result = await handleRunCleanup();
+       return jsonResponse(result);
+     }
+ 
+     if (path === "/api/v2/deduplicate" && method === "POST") {
++      disableIdleTimeout?.();
+       const result = await handleRunDeduplication();
+       return jsonResponse(result);
+     }
+@@ -256,6 +262,7 @@ export async function routeRequest(req: Request, config: WebServerConfig): Promi
+     }
+ 
+     if (path === "/api/v2/dreaming/run" && method === "POST") {
++      disableIdleTimeout?.();
+       const result = await handleRunDreaming();
+       if (!result.success && result.error === "already_running") {
+         return jsonResponse(result, 409);
+```
+
+**File**: `src/server/http-transport.ts` (modified, +17/-2)
+```diff
+@@ -75,10 +75,25 @@ export function nodeIncomingHasBody(
+ export async function serveFetch(opts: {
+   port: number;
+   hostname: string;
+-  fetch: (req: Request) => Promise<Response>;
++  fetch: (req: Request, disableIdleTimeout?: () => void) => Promise<Response>;
+ }): Promise<PortableServerHandle> {
+   if (isBun) {
+-    const bunHandle = Bun.serve(opts);
++    const idleTimeout = 10; // Bun's default, also restored before sending the response.
++    const bunHandle = Bun.serve({
++      ...opts,
++      idleTimeout,
++      async fetch(req, server) {
++        let suspended = false;
++        try {
++          return await opts.fetch(req, () => {
++            server.timeout(req, 0);
++            suspended = true;
++          });
++        } finally {
++          if (suspended && !req.signal.aborted) server.timeout(req, idleTimeout);
++        }
++      },
++    });
+     bunHandle.unref();
+     return { port: bunHandle.port ?? opts.port, stop: () => bunHandle.stop(true) };
+   }
+```
+
+**File**: `src/server/web-server.ts` (modified, +2/-2)
+```diff
+@@ -293,8 +293,8 @@ export class WebServer {
+     }
+   }
+ 
+-  private handleRequest(req: Request): Promise<Response> {
+-    return routeRequest(req, this.config);
++  private handleRequest(req: Request, disableIdleTimeout?: () => void): Promise<Response> {
++    return routeRequest(req, this.config, disableIdleTimeout);
+   }
+ }
+ export async function startWebServer(config: WebServerConfig): Promise<WebServer> {
+```
+
+**File**: `tests/server/http-transport.test.ts` (modified, +48/-1)
+```diff
+@@ -1,5 +1,52 @@
+-import { expect, it } from "bun:test";
++import { expect, it, spyOn } from "bun:test";
+ import { spawnSync } from "node:child_process";
++import { dreamingService } from "../../src/memory/dreaming-service.js";
++import { routeRequest } from "../../src/server/http-routes.js";
++import { startWebServer } from "../../src/server/web-server.js";
 +
-+    const { tursoShardManager } = await import("../../src/storage/turso/shard-manager.js");
-+    const { tursoConnectionManager } =
-+      await import("../../src/storage/turso/connection-manager.js");
-+    const { tursoVectorSearch } = await import("../../src/storage/turso/vector-search.js");
-+    const { handleSearch } = await import("../../src/server/api-handlers.js");
-+    const { embeddingService } = await import("../../src/embedding/embedding.js");
-+    const { userPromptManager } =
-+      await import("../../src/profile/user-prompt/user-prompt-manager.js");
++it("keeps idle protection for unauthorized maintenance and ordinary requests", async () => {
++  const config = { enabled: true, host: "127.0.0.1", port: 0, apiToken: crypto.randomUUID() };
++  let overrides = 0;
++  const disable = () => overrides++;
++  for (const path of ["cleanup", "deduplicate", "dreaming/run"]) {
++    const req = new Request(`http://localhost/api/v2/${path}`, { method: "POST" });
++    expect((await routeRequest(req, config, disable)).status).toBe(401);
++  }
++  const health = new Request("http://localhost/api/v2/health");
++  expect((await routeRequest(health, config, disable)).status).toBe(200);
++  expect(overrides).toBe(0);
++});
 +
-+    const originalWarmup = embeddingService.warmup;
-+    const originalEmbedWithTimeout = embeddingService.embedWithTimeout;
-+    const originalSearchPrompts = userPromptManager.searchPrompts;
-+
-+    try {
-+      const scopeHash = "d4e5f60718293a4b";
-+      const containerTag = `opencode_project_${scopeHash}`;
-+      const shard = await tursoShardManager.createShard("project", scopeHash, 0);
-+      const db = await tursoConnectionManager.getConnection(shard.dbPath);
-+
-+      const queryVector = new Float32Array(8);
-+      queryVector[0] = 1;
-+
-+      const semanticVec = new Float32Array(8);
-+      semanticVec[0] = 0.6;
-+      semanticVec[1] = 0.8;
-+
-+      const keywordTagVec = new Float32Array(8);
-+      keywordTagVec[0] = 0.55;
-+      keywordTagVec[1] = Math.sqrt(1 - 0.55 * 0.55);
-+
-+      const orthogonalVec = new Float32Array(8);
-+      orthogonalVec[1] = 1;
-+
-+      const fillerVec = new Float32Array(8);
-+      fillerVec[0] = 0.3;
-+      fillerVec[1] = Math.sqrt(1 - 0.3 * 0.3);
-+
-+      const now = Date.now();
-+      await tursoVectorSearch.insertVector(db, {
-+        id: "mem_semantic_only",
-+        content: "General database connection pooling notes.",
-+        tags: "postgres",
-+        vector: semanticVec,
-+        containerTag,
-+        createdAt: now,
-+        updatedAt: now,
-+      });
-+      await tursoVectorSearch.insertVector(db, {
-+        id: "mem_rate_limit",
-+        content: "Login requests share one rate limit per account, kept in Redis.",
-+        tags: "rate-limiting",
-+        vector: keywordTagVec,
-+        containerTag,
-+        createdAt: now - 1000,
-+        updatedAt: now - 1000,
-+      });
-+      await tursoVectorSearch.insertVector(db, {
-+        id: "mem_kw_only",
-+        content: "Retry policy for unique-keyword-alpha failures.",
-+        vector: orthogonalVec,
-+        containerTag,
-+        createdAt: now - 2000,
-+        updatedAt: now - 2000,
-+      });
-+
-+      // Exceed the top-k vector scan (k = max(limit * 2, 32)) so orthogonal
-+      // keyword-only hits can only be recalled when queryText is forwarded.
-+      for (let i = 0; i < 40; i++) {
-+        await tursoVectorSearch.insertVector(db, {
-+          id: `mem_filler_${i}`,
-+          content: `Unrelated background note ${i}.`,
-+          vector: fillerVec,
-+          containerTag,
-+          createdAt: now - 3000 - i,
-+          updatedAt: now - 3000 - i,
-+        });
-+      }
-+
-+      // Filtered search requests 20 results and scans the nearest 40 vectors.
-+      const nearest = await tursoVectorSearch.searchInShard(shard, queryVector, containerTag, 40);
-+      expect(nearest.some((item) => item.id === "mem_kw_only")).toBe(false);
-+
-+      embeddingService.warmup = async () => {};
-+      embeddingService.embedWithTimeout = async () => queryVector;
-+      userPromptManager.searchPrompts = async () => [];
-+
-+      for (const tagFilter of [containerTag, undefined]) {
-+        const ranked = await handleSearch("rate limit", tagFilter, 1, 10);
-+        expect(ranked.success).toBe(true);
-+        const items = ranked.data?.items ?? [];
-+        expect(items[0]?.id).toBe("mem_rate_limit");
-+        const semanticItem = items.find((item) => item.id === "mem_semantic_only");
-+        expect(semanticItem?.similarity).toBeCloseTo(0.36, 4);
-+
-+        const recalled = await handleSearch("unique-keyword-alpha", tagFilter, 1, 10);
-+        expect(recall
++it("delivers a body-less authenticated Dreaming POST past Bun's idle timeout", async () => {
++  const apiToken = crypto.randomUUID();
++  const server = await startWebServer({ enabled: true, host: "127.0.0.1", port: 0, apiToken });
++  const data = {
++    groupsConsidered: 1,
++    groupsMerged: 1,
++    groupsSkipped: 0,
++    groupsFailed: 0,
++    groupsFlagged: 0,
++    memoriesSoftDeleted: 2,
++  };
++  const run = spyOn(dreamingService, "run").mockImplementation(async () => {
++    // Bun checks its default 10s idle deadline on a coarse timer.
++    await Bun.sleep(15_000);
++    return data;
++  });
++  try {
++    const response = await fetch(`${server.getUrl()}/api/v2/dreaming/run`, {
++      method: "POST",
++      headers: { "x-opencode-mem-token": apiToken },
++      signal: AbortSignal.timeout(22_000),
++    });
++    expect(response.status).toBe(200);
++    expect(await response.json()).toEqual({ success: true, data });
++    expect(run).toHaveBeenCalledTimes(1);
++  } finally {
++    run.mockRestore();
++    await server.stop();
++  }
++}, 25_000);
+ 
+ it("does not keep a Bun process alive for an idle listener", () => {
+   const child = spawnSync(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #616** (2026-12-31): chore(release): prepare 3.3.2 (@EyJunge1)
+- **PR #615** (2026-12-31): fix(plugin): bound storage handoff without blocking location setup (@EyJunge1)
+- **PR #614** (2026-12-31): fix(server): keep slow Bun maintenance requests connected (@EyJunge1)
+- **PR #613** (closed): fix(server): raise Bun idle timeout for body-less POSTs (@BalderSKY)
+- **PR #612** (2026-12-31): fix(plugin): preserve running installs and isolate embeddings across reloads (@EyJunge1)
 - **PR #608** (2026-12-30): chore(release): prepare 3.3.1 (@EyJunge1)
-- **PR #607** (2026-12-30): test(storage): align Bun timeouts with isolated Markdown scenarios (@EyJunge1)
-- **PR #606** (2026-12-30): ci(pages): protect active deployments from workflow cancellation (@EyJunge1)
-- **PR #605** (2026-12-30): feat(recall): preserve prompt prefixes with opt-in per-turn memory snapshots (@EyJunge1)
-- **PR #604** (2026-12-30): fix(search): combine hybrid web search with literal, project-scoped prompt matching (@EyJunge1)
-- **PR #602** (2026-12-28): chore(deps): bump the minor-and-patch group across 2 directories with 14 updates (@dependabot[bot])
 
 ---
 
@@ -1687,13 +1788,13 @@ Co-authored-by: daTuzzo <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. search): combine hybrid web search with literal, project-scoped prompt matching
+## X. plugin): bound storage handoff without blocking location setup
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b3b8d75`: search): combine hybrid web search with literal, project-scoped prompt matching. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a12f628e`: plugin): bound storage handoff without blocking location setup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -1701,18 +1802,17 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-Web search combines semantic memory matches with keyword and tag matches. Captured prompt search treats `%`, `_`, and backslashes literally. Project filters without a known project path skip prompt results rather than searching all projects.
-
+Plugin setup and provider registration do not wait for the storage handoff. If an older plugin installation still owns storage after 2 seconds, memory stays unavailable for that location rather than opening the database concurrently. Reload the location after the old installation closes, or restart the service if it never releases storage. If another process holds the database, memory requests, DB-backed skills, and the web UI may wait up to 10 seconds for the handoff before initialization continues.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Plugin setup and provider registration do not wait for the storage handoff. If another process holds the database, memory requests, DB-backed skills, and the web UI may wait up to 10 seconds for the handoff before initialization continues.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b3b8d75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a12f628e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

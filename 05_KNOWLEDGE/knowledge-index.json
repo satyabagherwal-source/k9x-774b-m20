@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T07:26:36.039Z",
+  "last_updated": "2027-01-01T07:43:14.680Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43701,
+  "total_items": 43708,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237990,8 +237990,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "1fed8272",
-      "content_hash": "5e8dbe2236dc6e0b313e0b371def39e559b1817472374cf13b82336633651606",
+      "source_version": "f0fca1ce",
+      "content_hash": "84b73a54919031970a849efafe16cb46b93eb7b2be06a5980d01e3bb85981a3c",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -238164,6 +238164,11 @@
           "number": 16711,
           "title": "update Market app guides and Hermes Agent integrations in English and Chin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16919,
+          "title": "updates images in onboarding guide",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238171,7 +238176,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T00:45:56.339Z",
+      "verified_at": "2027-01-01T07:42:58.748Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238199,10 +238204,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "1fed8272",
-      "content_hash": "4805aa0de4e1411de0cacf2e1bcada430864a9c6056d0b45a7dc6e2d69d74dd6",
+      "source_version": "f0fca1ce",
+      "content_hash": "86b9bc5c6e695401965c6e12992384c34e8e7602a85b64e5bf32204367d66ede",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T00:45:57.657Z"
+      "persisted_at": "2027-01-01T07:43:00.520Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares",
@@ -238211,10 +238216,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "1fed8272",
-      "content_hash": "fae7f02b27fa685004b8c1a03bd3115b3753d3e6f6a2aa16b9679179341afb9d",
+      "source_version": "f0fca1ce",
+      "content_hash": "f27469daed86d6c06669c685485c1fe1da252dff0bfd1a8aa0a8a89a8521e0c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T00:45:58.009Z"
+      "persisted_at": "2027-01-01T07:43:01.059Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -238248,9 +238253,9 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc61396bd5c3ccfe24495074bb26caebb3dce62fa7909c9f1041eaa3f0e7ae0d",
+      "content_hash": "9160768b689d1c1f2f14ef45119a0d1d216b023ec50858ae1c7862f91fd1c5f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T00:46:04.402Z"
+      "persisted_at": "2027-01-01T07:43:14.163Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings",
@@ -238260,9 +238265,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "35fb7e37468b27257b907e72c0984f8033e29366b521b83cc82ca2cc88c32ad3",
+      "content_hash": "b6cb2dfb78055eab1a30ae6cd678c5de2b1cc9857076e8ea557fcc03608cf703",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T00:46:04.747Z"
+      "persisted_at": "2027-01-01T07:43:14.680Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -303721,8 +303726,8 @@
       "slug": "tickernelz-opencode-mem",
       "platform": "github",
       "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "22c1e41a",
-      "content_hash": "fab9c91a438db3271be6330c8202bb0573dd4d704cdf36746a232b0e45c070f4",
+      "source_version": "b2f4f973",
+      "content_hash": "6ecab8a3d9fb706c156de95324a2e38f817a9cbb4b03a049e65f0bc8eb664800",
       "dossier_path": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "promoted_rules": [
@@ -303805,6 +303810,11 @@
           "number": 16688,
           "title": "combine hybrid web search with literal, project-scoped prompt matching",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16920,
+          "title": "bound storage handoff without blocking location setup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -303812,7 +303822,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T21:35:44.397Z",
+      "verified_at": "2027-01-01T07:43:02.756Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303854,10 +303864,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "22c1e41a",
-      "content_hash": "0324080382a8b8fbd677839f3d88f8af2a848992c080f56ee37592f8fa8f844a",
+      "source_version": "b2f4f973",
+      "content_hash": "c373ee3ff20ffde73a7c648fc325e983646abbba54b7a1aaae55f447afde125f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T21:35:45.995Z"
+      "persisted_at": "2027-01-01T07:43:04.599Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem",
@@ -303866,10 +303876,10 @@
       "relative_path": "08_VERIFICATION/tickernelz-opencode-mem-verification-protocol-empirical-defect-shield-for-ticker.md",
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz/opencode-mem",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "22c1e41a",
-      "content_hash": "00ee853b843018d97b99b99657eb7ae6e842e078de340b0f99a8881d3c47687b",
+      "source_version": "b2f4f973",
+      "content_hash": "a4d501ca23f49221b6c061f8b56f71455274819ca1ef7e0a269b138980cbee94",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T21:35:46.451Z"
+      "persisted_at": "2027-01-01T07:43:05.121Z"
     },
     "candidate_directive-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-add-min-count-privacy-threshold-default-5",
@@ -367585,8 +367595,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "857710f3",
-      "content_hash": "2c2eebbdf385b4a5d8a0fb77f5f3dad65c11dfbd2e2d9405ac6c591280694b25",
+      "source_version": "f07ac750",
+      "content_hash": "270a1307fc3d67df43c8846807f5a3266b62993b9cd73ec119d2c8862de76764",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -367704,6 +367714,11 @@
           "number": 16575,
           "title": "give declared-pure assembly no effect",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16918,
+          "title": "rust/project: parallelize instances-1 save, bulk-copy reuse prefix, and isolate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -367711,7 +367726,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T07:27:52.098Z",
+      "verified_at": "2027-01-01T07:42:50.748Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -367777,10 +367792,10 @@
       "relative_path": "08_VERIFICATION/indexable-inc-blaze-verification-protocol-empirical-defect-shield-for-indexable-.md",
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "857710f3",
-      "content_hash": "d94bcd9aa53bf251345dcb6410dfaa3546d879274218b83eff5b6fc5b0d4badd",
+      "source_version": "f07ac750",
+      "content_hash": "71328c77fd96c8ea7d061f9e6fb245adb4151753a7e2f01ffc111366069a96f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T07:27:54.413Z"
+      "persisted_at": "2027-01-01T07:42:53.073Z"
     },
     "rule-10309": {
       "learning_id": "rule-10309",
@@ -367840,9 +367855,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f70fa22eaa26a4d6b3b9e02d2ac883b5ebc879d23d8e559269ba6cd98d0c798",
+      "content_hash": "56123e22d48f19aa4d06a8664d96b34b01b848eec3efd2daf8f0dde8b348f602",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T07:28:15.155Z"
+      "persisted_at": "2027-01-01T07:43:10.204Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -393219,7 +393234,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
       "source_version": "hf-ai-sage-gigachat4-708b-a41b",
-      "content_hash": "ebb7ed5558c33d4ced0e8c3a7f6e0f130e2fb3e43ad191d71bd379462797128e",
+      "content_hash": "aa02db1c382685938316492efb453214165419b1c5fd21e3ffa1b81bbdb6f9c9",
       "dossier_path": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md",
       "promoted_rules": [
@@ -393244,7 +393259,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:19:52.330Z",
+      "verified_at": "2027-01-01T07:42:47.384Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -393261,9 +393276,9 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaChat4-708B-A41B Core Invariants",
       "repository": "ai-sage/GigaChat4-708B-A41B",
       "source_version": "hf-ai-sage-gigachat4-708b-a41b",
-      "content_hash": "04bb8c6aa3486005852bbd6fc944429e7107f9c581f507622c82d25bce3e119d",
+      "content_hash": "05c6c879bb0b10f4b831602f269e734508ae2f507d8525253d4fac00cda2cf66",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T01:19:53.232Z"
+      "persisted_at": "2027-01-01T07:42:48.592Z"
     },
     "rule-10935": {
       "learning_id": "rule-10935",
@@ -393325,9 +393340,9 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigachat4-708b-a41b-learnings Core Invariants",
       "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ad5c663c19cda6a7d78249b2a9237ff6eeb1aaa4102d2886110a34caba139a8",
+      "content_hash": "a28d8e0a700fdf01d059912569e1cc686f2a137a7209a3eb0d42a6160a4a121d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T01:20:17.378Z"
+      "persisted_at": "2027-01-01T07:43:11.274Z"
     },
     "rule-10937": {
       "learning_id": "rule-10937",
@@ -566949,10 +566964,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-technical-construction-intelligence-indexable-inc-blaze-core.md",
       "title": "Technical Construction Intelligence: indexable-inc/blaze Core Invariants",
       "repository": "indexable-inc/blaze",
-      "source_version": "857710f3",
-      "content_hash": "0d0a86fae1d553e1f560d889e3b846f7fdf00b04a56079839f352289bd81657f",
+      "source_version": "f07ac750",
+      "content_hash": "8a142b057c363e3f2e752890b0d839c97ef6629d8bfe084b7063cedad239425e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T07:27:53.869Z"
+      "persisted_at": "2027-01-01T07:42:52.553Z"
     },
     "rule-15530": {
       "learning_id": "rule-15530",
@@ -567014,9 +567029,9 @@
       "title": "Technical Construction Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca8ef6dcb1419ca41eda0b18a2c933173ebbfdb9cdff8820d78755bc23a9966b",
+      "content_hash": "e0e907ff8d01866b915b4f3b45aa73d76c5365ef605e8274b1c1506cb1bca27c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T07:28:14.657Z"
+      "persisted_at": "2027-01-01T07:43:09.691Z"
     },
     "candidate_directive-runtime-wry-release-the-window-store-before-native-teardown": {
       "item_id": "candidate_directive-runtime-wry-release-the-window-store-before-native-teardown",
@@ -617130,6 +617145,96 @@
       "content_hash": "b82fd4f6f0662b88a6896d9f11b7d9ed80890ebb1ae857b923bcbd299afbc60e",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T07:26:25.900Z"
+    },
+    "rule-16918": {
+      "learning_id": "rule-16918",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16918,
+      "title": "rust/project: parallelize instances-1 save, bulk-copy reuse prefix, and isolate",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "f07ac750",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T07:42:50.749Z"
+    },
+    "candidate_directive-rust-project-parallelize-instances-1-save-bulk-copy-reuse-prefix-and-isolate": {
+      "item_id": "candidate_directive-rust-project-parallelize-instances-1-save-bulk-copy-reuse-prefix-and-isolate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RBK5-rust-project-parallelize-instances-1-save-bulk-copy-reuse-prefix-and-isolate.md",
+      "title": "rust/project: parallelize instances-1 save, bulk-copy reuse prefix, and isolate",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b20f67f5ad38e95c2cc5a8e0c326e466231fb959fcf5805d937befd755cef207",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T07:43:09.127Z"
+    },
+    "rule-16919": {
+      "learning_id": "rule-16919",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16919,
+      "title": "updates images in onboarding guide",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "f0fca1ce",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T07:42:58.748Z"
+    },
+    "candidate_directive-updates-images-in-onboarding-guide": {
+      "item_id": "candidate_directive-updates-images-in-onboarding-guide",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R4IN-updates-images-in-onboarding-guide.md",
+      "title": "updates images in onboarding guide",
+      "repository": "beclab/Olares",
+      "source_version": "f0fca1ce",
+      "content_hash": "9fd85136a8e0d48397d66440547f8d8874b24863d702dc813ff7f51ad367a381",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T07:43:00.000Z"
+    },
+    "rule-16920": {
+      "learning_id": "rule-16920",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16920,
+      "title": "bound storage handoff without blocking location setup",
+      "source_url": "https://github.com/tickernelz/opencode-mem",
+      "source_version": "b2f4f973",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T07:43:02.756Z"
+    },
+    "candidate_directive-bound-storage-handoff-without-blocking-location-setup": {
+      "item_id": "candidate_directive-bound-storage-handoff-without-blocking-location-setup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R7MF-bound-storage-handoff-without-blocking-location-setup.md",
+      "title": "bound storage handoff without blocking location setup",
+      "repository": "tickernelz/opencode-mem",
+      "source_version": "b2f4f973",
+      "content_hash": "a37aef0e207faed66e5e62baa20f64d3c5d6f33d265474e257b4e763442e426c",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T07:43:04.025Z"
+    },
+    "candidate_directive-docs-updates-images-in-onboarding-guide": {
+      "item_id": "candidate_directive-docs-updates-images-in-onboarding-guide",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RF12-docs-updates-images-in-onboarding-guide.md",
+      "title": "docs: updates images in onboarding guide",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a853c41d7059134e7b10106b3434242e21043a191427c5b58ba42277dcdb0fb8",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T07:43:13.622Z"
     }
   },
   "ai-builder-brain": {

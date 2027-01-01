@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-673M",
-    "timestamp": "2026-12-30T06:55:23.506Z",
-    "repository": "oshai/kotlin-logging",
-    "learningId": "learn-github-oshai-kotlin-logging",
-    "contentHash": "64774570843bad4e7e23efd92056447c99f8efe6b7df7e7262be2135613b4f70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-P8NG",
-    "timestamp": "2026-12-30T07:10:11.980Z",
-    "repository": "orcarouter/OrcaCyber-Nano-1.0",
-    "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-    "contentHash": "7b2e1cdb9c3c1be127e90d86ad69dcb20c0d9431887124bc1435e89fbaca847a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-PENW",
-    "timestamp": "2026-12-30T07:10:19.772Z",
-    "repository": "GeoPortApp/geoport-desktop",
-    "learningId": "learn-github-geoportapp-geoport-desktop",
-    "contentHash": "38e44735ff219945886f32372184a8bb16771bab103d15a7b1b2352185f8e9b0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-PIH6",
-    "timestamp": "2026-12-30T07:10:24.714Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "5470c9ec451878f77f56b0dfe5b0a9eeba2f0571f863c389454505644b6c8cca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-BXDE",
     "timestamp": "2026-12-30T07:27:50.450Z",
     "repository": "RecursiveSI/flint",
@@ -7490,6 +7430,66 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "4bf159e68057d1d119b2f7a281072fed132e9a0ae1cb585e17c5fbe02bb09d3a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-QV9T",
+    "timestamp": "2027-01-01T07:42:48.017Z",
+    "repository": "ai-sage/GigaChat4-708B-A41B",
+    "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
+    "contentHash": "aa02db1c382685938316492efb453214165419b1c5fd21e3ffa1b81bbdb6f9c9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-QXXH",
+    "timestamp": "2027-01-01T07:42:51.461Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "270a1307fc3d67df43c8846807f5a3266b62993b9cd73ec119d2c8862de76764",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-R43L",
+    "timestamp": "2027-01-01T07:42:59.457Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "84b73a54919031970a849efafe16cb46b93eb7b2be06a5980d01e3bb85981a3c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-R76Q",
+    "timestamp": "2027-01-01T07:43:03.458Z",
+    "repository": "tickernelz/opencode-mem",
+    "learningId": "learn-github-tickernelz-opencode-mem",
+    "contentHash": "6ecab8a3d9fb706c156de95324a2e38f817a9cbb4b03a049e65f0bc8eb664800",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

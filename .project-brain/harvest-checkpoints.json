@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T07:26:25.373Z",
+  "last_updated": "2027-01-01T07:43:03.481Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2199,14 +2199,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tickernelz-opencode-mem",
-      "content_hash": "fab9c91a438db3271be6330c8202bb0573dd4d704cdf36746a232b0e45c070f4",
-      "verified_at": "2026-12-30T21:35:45.053Z",
+      "content_hash": "6ecab8a3d9fb706c156de95324a2e38f817a9cbb4b03a049e65f0bc8eb664800",
+      "verified_at": "2027-01-01T07:43:03.480Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T21:35:45.053Z"
+      "last_updated": "2027-01-01T07:43:03.480Z"
     },
     "autotrust/JEV-35B-NVFP4": {
       "repository": "autotrust/JEV-35B-NVFP4",
@@ -4582,14 +4582,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "5e8dbe2236dc6e0b313e0b371def39e559b1817472374cf13b82336633651606",
-      "verified_at": "2026-12-31T00:45:56.865Z",
+      "content_hash": "84b73a54919031970a849efafe16cb46b93eb7b2be06a5980d01e3bb85981a3c",
+      "verified_at": "2027-01-01T07:42:59.478Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T00:45:56.865Z"
+      "last_updated": "2027-01-01T07:42:59.478Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -20152,14 +20152,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "2c2eebbdf385b4a5d8a0fb77f5f3dad65c11dfbd2e2d9405ac6c591280694b25",
-      "verified_at": "2026-12-30T07:27:52.786Z",
+      "content_hash": "270a1307fc3d67df43c8846807f5a3266b62993b9cd73ec119d2c8862de76764",
+      "verified_at": "2027-01-01T07:42:51.483Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T07:27:52.786Z"
+      "last_updated": "2027-01-01T07:42:51.483Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",
@@ -20587,14 +20587,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
-      "content_hash": "ebb7ed5558c33d4ced0e8c3a7f6e0f130e2fb3e43ad191d71bd379462797128e",
-      "verified_at": "2026-12-18T01:19:52.812Z",
+      "content_hash": "aa02db1c382685938316492efb453214165419b1c5fd21e3ffa1b81bbdb6f9c9",
+      "verified_at": "2027-01-01T07:42:48.038Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:19:52.812Z"
+      "last_updated": "2027-01-01T07:42:48.038Z"
     },
     "OpenUncensored/Inkling-2-Mini-Uncensored": {
       "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",

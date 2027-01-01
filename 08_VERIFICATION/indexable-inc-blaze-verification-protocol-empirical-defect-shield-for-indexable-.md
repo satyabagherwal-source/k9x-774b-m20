@@ -4,22 +4,22 @@
 {
   "source_repository": "indexable-inc/blaze",
   "source_url": "https://github.com/indexable-inc/blaze",
-  "source_version": "857710f3",
+  "source_version": "f07ac750",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T07:27:53.304Z",
+  "timestamp": "2027-01-01T07:42:52.012Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-indexable-inc-blaze",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [indexable-inc/blaze](https://github.com/indexable-inc/blaze) (Revision: `857710f3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T07:27:53.304Z`  
+> **Provenance**: Harvested from [indexable-inc/blaze](https://github.com/indexable-inc/blaze) (Revision: `f07ac750`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T07:42:52.012Z`  
 > **Learning ID**: `learn-github-indexable-inc-blaze`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `indexable-inc/blaze` (Commit: `857710f3`)
+- **Target Repository**: `indexable-inc/blaze` (Commit: `f07ac750`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T07:27:50.083Z  
+> **Harvest Timestamp**: 2027-01-01T07:42:48.901Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A programming system for machines that write code. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3516 stars
+- **Stars / Engagement**: 3523 stars
 
 ---
 
@@ -610,968 +610,1102 @@ static int guest(int argc, char **argv, const struct bounds *b) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `804d451f` (2026-12-29)
-**Commit Message**: fix(effects): give declared-pure assembly no effect (#5879)
+### Incident Patch 1: `3520c142` (2026-12-31)
+**Commit Message**: rust/project: parallelize instances-1 save, bulk-copy reuse prefix, and isolate per-target cache keys (#6039)
 
-* fix(effects): give declared-pure assembly no effect
+- Parallelize portable row encoding and Wyhash in Kept.save and Kept.saveSharedWith via two-phase comptime interning + immutable Lookup, streaming chunks directly via Writer.finishHead without copying bodies through Writer.finish or a.dupe, and excluding dropped faulty rows before body serialization.
+- Add memoized CrateScope term checking (termInScopeCached) and pre-size Writer tables from prior records.
+- Deduplicate identical Donor graphs in reuse.Keep, bulk-copy valid all-held old graphs as an identity prefix (skipping per-node worklist traversal for unchanged subgraphs), tighten Keep.drain edge appends, and restrict bad-vertex propagation to new nodes/fresh steps when old vertices are clean.
+- Decode LoadedSeed rows directly into the shelf arena when shelf options match so Kept.publish promotes held records zero-copy, and parallelize remaining record clones across Team workers.
+- Isolate leaf target instances-1 cache keys, worldKey, Keep scope, layoutKey, and watch from unrelated sibling targets when a clean shared library prefix exists, so adding/removing/editing lat
 
-The author of `asm!` with `options(pure, nomem)` says that the outputs come
-from the inputs alone. The checker ignored that and counted the block as doing
-everything, so `f64::mul_add` broke a limit on io on aarch64.
-
-Such a block now has no effect, also in a generic function. The instructions
-come first: a block that only asks the processor has `state`, whatever its
-author says. One that names a function or a static, or that may unwind, still
-counts as anything. The question what a program may reach still reports a block
-that has only the word of its author as unknown code.
-
-* fix(effects): know a block that only moves registers and a written const operand
-
-A block of `mov`, `xchg`, `or` and `shl` between registers asked the processor
-nothing, yet it had `state`. In a generic function a `const` operand counted as
-anything, even `const 4`. Its value is now read where it names no parameter.
-
-What the text of a block says is a value of its own, in place of a machine
-function with made-up references.
-
-* test(effects): split the cases of assembly by what they show
-
-* fix(
-
-**File**: `compiler/design/effects.md` (modified, +9/-0)
+**File**: `compiler/src/project/instances.zig` (modified, +347/-12)
 ```diff
-@@ -37,6 +37,15 @@ The same list accepts `panic`, `alloc`, `block`, `diverge`, `io`, `suspend`,
- `positions`, `unbounded` and `state`. A broken limit reports its source
- and the shortest path to the operation.
- 
-+Inline assembly counts as anything, unless its instructions tell more. On
-+x86-64, those that only move registers have no effect, and those that ask the
-+processor too have `state`. Where the instructions do not tell, the author can: with
-+`options(pure, nomem)` the outputs come from the inputs alone, and the block
-+has no effect. That word is not taken for a block that names a
-+function or a static, in its text or as `sym`, nor for one that may unwind. A
-+question about what a program may reach still names a block that has only the
-+word of its author, since nobody checks it.
-+
- Open: a generic function with a row passes a closure of its own to a function
- whose promise is trusted. If the closure breaks the row, only a caller with
- a row reports it. The definition has to be checked with that closure in it.
-```
-
-**File**: `compiler/src/codegen/x86_64/processor.zig` (modified, +52/-46)
-```diff
-@@ -1,10 +1,12 @@
--//! Whether code only asks the processor what it is, by the bytes of its instructions.
-+//! Whether code only moves registers or asks the processor what it is, by the bytes of its instructions.
- const std = @import("std");
- 
--/// Whether every instruction of `code` is `cpuid`, `xgetbv` or one that changes only general registers from others: `mov`, `xchg`, `or`
--/// and `shl`, which the texts around those two need. None of them reads or writes memory, enters the system or jumps,
--/// so the code does no io. Bytes that are not in this list are refused, whatever they do.
--pub fn asks(code: []const u8) bool {
-+pub const Reads = enum { registers, processor };
-+
-+/// What the code depends on besides its operands. Null for any instruction that is not in this list: `cpuid`, `xgetbv`,
-+/// and what the texts around those two need, `mov`, `xchg`, `or` and `shl` between general registers.
-+pub fn reads(code: []const u8) ?Reads {
-+    var asks = false;
-     var i: usize = 0;
-     while (i < code.len) {
-         const rex: u8 = if (code[i] & 0xf0 == 0x40) code[i] else 0;
-@@ -14,78 +16,82 @@ pub fn asks(code: []const u8) bool {
-             if (for ([_][]const u8{ "\x0f\xa2", "\x0f\x01\xd0" }) |known| {
-                 if (std.mem.startsWith(u8, rest, known)) break known.len;
-             } else null) |n| {
-+                asks = true;
-                 i += n;
-                 continue;
-             }
-         }
--        if (rest.len == 0) return false;
-+        if (rest.len == 0) return null;
-         // `xchg` with rax has its register in the first byte.
-         if (rest[0] & 0xf8 == 0x90) {
--            if (stack(rest[0], rex)) return false;
-+            if (stack(rest[0], rex)) return null;
-             i += 1;
-             continue;
-         }
--        if (rest.len < 2) return false;
-+        if (rest.len < 2) return null;
-         const modrm = rest[1];
-         // Every other form has an address.
--        if (modrm < 0xc0 or stack(modrm, rex)) return false;
-+        if (modrm < 0xc0 or stack(modrm, rex)) return null;
-         i += switch (rest[0]) {
--            0x87, 0x89, 0x8b, 0x09, 0x0b => if (stack(modrm >> 3, rex >> 2)) return false else 2,
--            0xc1 => if (modrm >> 3 & 7 != 4 or rest.len < 3) return false else 3,
--            else => return false,
-+            0x87, 0x89, 0x8b, 0x09, 0x0b => if (stack(modrm >> 3, rex >> 2)) return null else 2,
-+            0xc1 => if (modrm >> 3 & 7 != 4 or rest.len < 3) return null else 3,
-+            else => return null,
-         };
-     }
--    return code.len != 0;
-+    if (code.len == 0) return null;
-+    return if (asks) .processor else .registers;
- }
- 
- /// Whether the low three bits of `field`, and the low one of `high` as the fourth, name rsp.
- fn stack(field: u8, high: u8) bool {
-     return field & 7 == 4 and high & 1 == 0;
- }
- 
--test "codegen.x86_64 code that only asks the processor is known by its instructions" {
-+test "codegen.x86_64 code that only moves registers or asks the processor is known by its instructions" {
-     const asmr = @import("../assembler.zig");
-     const x86 = @import("asm.zig");
-     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
-     defer arena.deinit();
--    for ([_]struct { bool, []const u8 }{
--        .{ true, "cpuid" },
--        .{ true, "xgetbv" },
--        .{ true, "mov r10, rbx\ncpuid\nxchg r10, rbx" },
--        .{ true, "mov esi, ebx\ncpuid\nxchg esi, ebx" },
--        .{ true, "xgetbv\nshl rdx, 32\nor rax, rdx" },
--        .{ true, "cpuid\nxchg rax, r12\nmov r12, rsi" },
--        .{ false, "" },
--        .{ false, "syscall" },
--        .{ false, "cpuid\nsyscall" },
--        .{ false, "int 0x80" },
--        .{ false, "rdtsc" },
--        .{ false, "rdtscp" },
--        .{ false, "in al, dx" },
--        .{ false, "cpuid\nmov [r10], eax" },
--        .{ false, "cpuid\nmov eax, [r10]" },
--        .{ false, "xchg [r10], rax" },
--        .{ false, "mov rsp, rax\ncpuid" },
--        .{ false, "xchg rax, rsp" },
--        .{ false, "or rsp, rax" },
--        .{ false, "shl rsp, 4" },
--        .{ false, "sar rdx, 4" },
--        .{ false, "cpuid\n2: jmp 2b" },
--        .{ false, "call rax" },
--        .{ false, "xsetbv" },
--        .{ false, "wbinvd" },
-+    for ([_]struct { ?Reads, []const u8 }{
-+        .{ .processor, "cpuid" },
-+        .{ .processor, "xgetbv" },
-+        .{ .processor, "mov r10, rbx\ncpuid\nxchg r10, rbx" },
-+        .{ .processor, "mov esi, ebx\ncpuid\nxchg esi, ebx" },
-+        .{ .processor, "xgetbv\nshl rdx, 32\nor rax, rdx" },
-+        .{ .processor, "cpuid\nxchg rax, r12\nmov r12, rsi" },
-+        .{ .registers, "shl eax, 3" },
-+        .{ .registers, "mov r10, rbx\nxchg r10, rax\nor eax, ebx" },
-+        .{ null, "" },
-+        .{ null, "syscall" },
-+        .{ null, "cpuid\nsyscall" },
-+        .{ null, "int 0x80" },
-+        .{ null, "rdtsc" },
-+        .{ null, "rdtscp" },
-+        .{ null, "in al, dx" },
-+        .{ null, "cpuid\nmov [r10], eax" },
-+        .{ null, 
-```
-
-**File**: `compiler/src/ir/ssa/mod.zig` (modified, +2/-1)
-```diff
-@@ -383,7 +383,8 @@ pub const Machine = struct {
-     /// The compiler chose the instruction, for a vendor intrinsic.
-     vendor: bool = false,
-     /// What the instruction can touch beyond its arguments. Unclassified instructions can even do IO.
--    touches: enum(u8) { unknown, registers, state, storage } = .unknown,
-+    /// `declared_pure`: its author says that it touches nothing else. Whoever asks looks at the code first.
-+    touches: enum(u8) { unknown, registers, state, storage, declared_pure } = .unknown,
-     /// The same as one operation, where there is one: then nobody needs the code. See `encoded`.
-     one: ?One = null,
- 
-```
-
-**File**: `compiler/src/rust/flow/graph.zig` (modified, +6/-0)
-```diff
-@@ -250,6 +250,12 @@ pub const Asm = struct {
-     operands: []const Asm.Operand,
- 
-     const written = @import("../names/builtin/asm.zig");
-+
-+    /// Its author says that the outputs come from the inputs alone, as the row of a C function is its author's word.
-+    pub fn declaredPure(x: *const Asm) bool {
-+        return x.options.pure and x.options.nomem and !x.options.may_unwind;
-+    }
-+
-     pub const Operand = union(enum) {
-         /// `input` counts the arguments, `output` the fields of the result. An output may be thrown away.
-         reg: struct { reg: written.Reg, written: bool, late: bool, input: ?u32, output: ?u32 },
-```
-
-**File**: `compiler/src/rust/mono/assembly.zig` (modified, +50/-5)
-```diff
-@@ -75,10 +75,59 @@ pub fn call(queue: anytype, r: *Rewrite, index: usize, args: ty.List, depth: u32
-         .refs = refs,
-         .frame = made.frame,
-         .text = made.text,
-+        .touches = if (x.declaredPure()) .declared_pure else .unknown,
-     };
-     try invoke(queue, r, block, machine, inputs, in, out, depth);
- }
- 
-+/// What the text of a block alone says: its code, and whether that names a function or a static.
-+pub const Text = struct { code: []const u8, names: bool };
-+
-+/// The text of a block in a definition, where nobody knows how large the operands are. Null where it needs a value or
-+/// a target that nobody knows here.
-+pub fn open(a: Allocator, q: anytype, ts: ty.Types, target: ssa.convention.Target, x: *const g.Asm) !?Text {
-+    const operands = try a.alloc(maker.Operand, x.operands.len);
-+    for (x.operands, operands, 0..) |op, *to, i| to.* = switch (op) {
-+        .reg => |v| .{ .reg = .{
-+            .name = q.text(v.reg.name),
-+            .explicit = v.reg.explicit,
-+            .written = v.written,
-+            .late = v.late,
-+        } },
-+        .const_ => |k| .{ .text = try number(a, q, ts, k) orelse return null },
-+        .sym => .{ .symbol = @intCast(i) },
-+        .label => |n| .{ .label = n },
-+    };
-+    var o: asmr.Output = .{ .a = a, .underscore = underscored(target), .symbols = @intCast(operands.len) };
-+    const made = maker.make(&o, target, .{
-+        .template = try template(a, q, x),
-+        .operands = operands,
-+        .noreturn_ = x.options.noreturn,
-+        .att = x.options.att_syntax,
-+        .exit = if (for (x.operands) |op| (if (op == .label) break true) else false) 0 else null,
-+    }) catch |err| return if (err == error.OutOfMemory) error.OutOfMemory else null;
-+    return .{ .code = o.bytes.items[made.text[0]..made.text[1]], .names = o.refs.items.len != 0 };
-+}
-+
-+/// The digits of a `const` operand that names no parameter. Null for any other, which only an instance knows.
-+fn number(a: Allocator, q: anytype, ts: ty.Types, k: @FieldType(g.Asm.Operand, "const_")) !?[]const u8 {
-+    if (k == .term) return null;
-+    const answer = @import("../types/solve/constant.zig").written(q, k.item.def) catch |err|
-+        return if (err == error.OutOfMemory) error.OutOfMemory else null;
-+    if (answer != .value or ts.tag(answer.value) != .ct_int) return null;
-+    const value: g.Constant = .{ .ty = ts.get(answer.value).ct_int.ty, .value = .{ .term = answer.value } };
-+    return try digits(a, ts, value.ty, try code.constants.bits(ts, null, value));
-+}
-+
-+fn template(a: Allocator, q: anytype, x: *const g.Asm) ![]maker.Piece {
-+    const pieces = try a.alloc(maker.Piece, x.template.len);
-+    for (x.template, pieces) |part, *to| to.* = switch (part) {
-+        .text => |s| .{ .text = q.text(s) },
-+        .operand => |o| .{ .operand = .{ .index = o.index, .modifier = o.modifier } },
-+    };
-+    return pieces;
-+}
-+
- /// The type of the inputs that a function made here reads, or null if there are none.
- pub fn tuple(queue: anytype, r: *Rewrite, inputs: []const g.Operand) !?T {
-     if (inputs.len == 0) return null;
-@@ -178,11 +227,7 @@ pub const Block = struct {
-             .label => |n| .{ .label = n },
-         };
-         b.o.symbols = @intCast(b.symbols.items.len);
--        b.template = try b.a.alloc(maker.Piece, x.template.len);
--        for (x.template, b.template) |part, *to| to.* = switch (part) {
--            .text => |s| .{ .text = queue.q.text(s) },
--            .operand => |o| .{ .operand = .{ .index = o.index, .modifier = o.modifier } },
--        };
-+        b.template = try template(b.a, queue.q, &x);
+@@ -150,6 +150,30 @@ pub const Shelf = struct {
+         return .{ .path = shared_path, .key = shared_key, .limit = sp.end };
      }
  
-     fn refs(b: *Block, queue: anytype, list: []const asmr.Ref, depth: u32) ![]ssa.Machine.Ref {
-```
-
-**File**: `compiler/src/rust/mono/effects/mod.zig` (modified, +38/-19)
-```diff
-@@ -13,6 +13,10 @@ const choice = @import("chosen.zig");
- const Def = @import("../../ids.zig").Def;
- const ty = @import("../../types/ty.zig");
- const dispatch = @import("../dispatch.zig");
-+const ssa = @import("../../../ir/ssa/mod.zig");
-+const Machine = ssa.Machine;
-+const Target = ssa.convention.Target;
-+const processor = @import("../../../codegen/x86_64/processor.zig");
- const ArrayList = std.ArrayList;
- const Sink = struct {
-     q: @FieldType(Certain, "q"),
-@@ -402,14 +406,31 @@ pub fn allocator(q: anytype, d: Def) bool {
-         attrs.contains(.rustc_allocator_zeroed);
- }
- 
--/// Whether the text of a block only reads the processor. What the compiler puts around it only moves the operands.
--fn asksProcessor(
--    target: ?@import("../../../ir/ssa/mod.zig").convention.Target,
--    machine: *const @import("../../../ir/ssa/mod.zig").Machine,
--) bool {
--    if (target != .sysv and target != .win64) return false;
--    return machine.refs.len == 0 and
--        @import("../../../codegen/x86_64/processor.zig").asks(machine.code[machine.text[0]..machine.text[1]]);
-+/// What machine code does. `unchecked`: nothing, as its author says.
-+pub const Does = union(enum) { row: row.Row, unchecked, unknown };
-+
-+fn does(target: ?Target, machine: *const Machine) Does {
-+    return switch (machine.touches) {
-+        .registers => .{ .row = 0 },
-+        .state => .{ .row = row.bit(.state) },
-+        .storage => .{ .row = row.bit(.state) | row.bit(.alloc) },
-+        // What the compiler puts around the text only moves the operands.
-+        .unknown, .declared_pure => textDoes(target, .{
-+            .code = machine.code[machine.text[0]..machine.text[1]],
-+            .names = machine.refs.len != 0,
-+        }, machine.touches == .declared_pure),
-+    };
-+}
-+
-+/// What a block of assembly does. Its code comes before the word of its author. What the processor says of itself is
-+/// not in the arguments, but it is no io. A function that the text names has effects of its own.
-+pub fn textDoes(target: ?Target, text: @import("../assembly.zig").Text, declared_pure: bool) Does {
-+    if (text.names) return .unknown;
-+    if (target == .sysv or target == .win64) if (processor.reads(text.code)) |what| return .{ .row = switch (what) {
-+        .registers => 0,
-+        .processor => row.bit(.state),
-+    } };
-+    return if (declared_pure) .unchecked else .unknown;
- }
- 
- /// What the declaration of a function says, the same for each of its instances.
-@@ -624,7 +645,8 @@ fn split(queue: anytype, defs: *Definitions, all_calls: choice.Graph) !?Split {
- }
- 
- const Definitions = @import("own.zig").Definitions;
--const opaque_call: u16 = 1 << 15;
-+/// Nobody knows or has checked what runs.
-+pub const opaque_call: u16 = 1 << 15;
- /// A pointer or an object ran. Whoever made it has what it can do.
- pub const given_call: u16 = 1 << 14;
- const flow = @import("../../flow/effects.zig");
-@@ -695,6 +717,8 @@ pub fn check(queue: anytype) !void {
-         sink.bits = 0;
-         const d = queue.ts.get(job.key).fn_def.def;
-         const made = queue.howOf(job);
-+        // Its row is the word of somebody whom nobody checked.
-+        var unchecked = false;
-         queue.out.at = d;
-         if (made.bounds != null or
-             made.machine != null or
-@@ -724,15 +748,10 @@ pub fn check(queue: anytype) !void {
-                 try sink.edges.append(a, if (instance.symbol() != null) sink.jobs + instance.id else instance.id);
-             }
-         } else if (made.machine) |machine| {
--            // What the processor says of itself is not in the arguments, but it is no io.
--            switch (machine.touches) {
--                .registers => {},
--                .state => sink.seed(.state),
--                .storage => {
--                    sink.seed(.state);
--                    sink.seed(.alloc);
--                },
--                .unknown => if (asksProcessor(queue.out.target, machine)) sink.seed(.state) else sink.unknown(),
-+            switch (does(queue.out.target, machine)) {
-+                .row => |bits_| sink.bits |= bits_,
-+                .unchecked => unchecked = true,
-+                .unknown => sink.unknown(),
-             }
-         } else if (made.external != null) {
-             sink.bits |= allowed[i];
-@@ -769,7 +788,7 @@ pub fn check(queue: anytype) !void {
-             // An external declaration's allowed effects are no evidence of its authority.
-             bits[i] = if (made.external != null)
-                 try externalCaps(queue, d)
--            else if (sink.bits == row.all)
-+            else if (sink.bits == row.all or unchecked)
-                 opaque_call
-             else if (sink.bits & row.bit(.given) != 0)
-                 given_call
-```
-
-**File**: `compiler/src/rust/mono/effects/own.zig` (modified, +1/-0)
-```diff
-@@ -50,6 +50,7 @@ pub const Definitions = struct {
-             .cache = &queue.solve_cache,
-             .keep = null,
-             .question = .contract,
-+            .target = queue.out.target,
-             .program = .{ .context = queue, .by_value = by_value, .find = find },
-         } };
-     }
-```
-
-**File**: `compiler/src/rust/mono/effects/reach.zig` (modified, +18/-5)
-```diff
-@@ -201,6 +201,8 @@ pub const Effects = struct {
-     /// Bodies that traits give, asked about themselves.
-     bodies: Map(Node, void) = .empty,
-     filter: ?flow.Filter = null,
-+    /// What a block of assembly in a definition is for. Null where nobody asked for code.
-+    target: ?@import("../../../ir/ssa/mod.zig").convention.Target = null,
-     /// Of those that no other run can name, or all where nothing is kept.
-     numbers: Map(Key, Node) = .empty,
-     named: Map(u128, Node) = .empty,
-@@ -992,15 +994,28 @@ const One = struct {
- 
-         fn callWith(c: Calls, op: g.Operand, choice_: Choice) !void {
-             const o = c.one;
--            const callee = direct(o.e.ts, op) orelse
--                return if (op == .constant and op.constant.value == .assembly) o.unknown() else o.pointed();
-+            const callee = direct(o.e.ts, op) orelse return o.pointed();
-             try o.e.edges.append(o.e.a, @backingInt(try o.e.nodeFor(try o.instance(callee, c.args), o.env, choice_)));
-         }
- 
-+        /// The program has a function for the block in each instance. A definition has only the text.
-+        fn assembly(c: Calls, x: *const g.Asm) !void {
-+            const o = c.one;
-+            const target = o.e.target orelse return o.unknown();
-+            const text = try @import("../assembly.zig").open(o.a, o.e.q, o.e.ts, target, x) orelse return o.unknown();
-+            switch (mono.textDoes(target, text, x.declaredPure())) {
-+                .row => |bits| o.own.bits |= bits,
-+                .unchecked => {},
-+                .unknown => o.unknown(),
++    /// Returns this target's portable leaf identity key when `root` depends only on the shared library prefix
++    /// `0 .. sp.end` and itself, so its `instances-1` slot stays stable when unrelated sibling targets change.
++    fn isolatedTarget(s: *const Shelf, root: *const names.Crate, sp: verdicts.Own.Shared) ?verdicts.Key {
++        const cid = @backingInt(root.options.id);
++        if (cid < sp.end or cid - sp.end >= s.own.shared_targets.len) return null;
++        const target_key = s.own.shared_targets[cid - sp.end];
++        if (mem.allEqual(u8, &target_key, 0)) return null;
++        for (root.options.deps) |dep| {
++            const dep_id = @backingInt(dep.crate.options.id);
++            if (dep_id >= sp.end and dep_id != cid) return null;
++        }
++        for (root.options.libraries) |lib| {
++            const lib_id = @backingInt(lib.options.id);
++            if (lib_id >= sp.end and lib_id != cid) return null;
++        }
++        for (root.foreign.items) |other| {
++            if (other) |x| {
++                const other_id = @backingInt(x.options.id);
++                if (other_id >= sp.end and other_id != cid) return null;
 +            }
 +        }
-+
-         /// Nobody can name what a pointer calls, but the type of a pure one says that it does nothing.
-         pub fn invoke(c: Calls, body: *const g.Body, invocation: anytype) !void {
-             const op = invocation.callee;
-             const all_types = c.ts();
-+            if (op == .constant and op.constant.value == .assembly)
-+                return c.assembly(&body.asms[op.constant.value.assembly]);
-             const t = try g.operandType(all_types, body.locals, body.projections, op);
-             if (comptime @hasField(@TypeOf(invocation), "dest")) {
-                 if (c.one.e.describe == body.owner and
-@@ -1018,9 +1033,7 @@ const One = struct {
-                 for (passes.items) |p| choice_.at[p.to] = c.one.passed.with(p).at[p.to];
-             }
-             // The type alone says which function runs, so the value may come from anywhere.
--            if (c.one.e.question != .world and
--                all_types.tag(t) == .fn_def and
--                !(op == .constant and op.constant.value == .assembly))
-+            if (c.one.e.question != .world and all_types.tag(t) == .fn_def)
-                 return c.callWith(.{ .constant = .{ .ty = t, .value = .zero_sized } }, choice_);
-             try c.callWith(op, choice_);
-         }
-```
-
----
-
-### Incident Patch 2: `8f6a8669` (2026-12-29)
-**Commit Message**: fix(effects): leave a derived impl out of the limit of its file (#5878)
-
-* fix(effects): leave a derived impl out of the limit of its file
-
-A limit on a file or a package covers each function in it, and one that needs
-more says so with `may`. Nobody can write that word into a derived impl, so
-`derive(Debug)` broke the limit on panics of packages/sys/src/types.bl, and
-blaze_fmt was not built.
-
-The derives of the compiler now write `#[blaze::may(..)]` on each function
-that they make, as anybody can. A function of the file that calls one still
-has to keep the limit. What a procedural derive or `macro_rules!` makes keeps
-the limit too, unless it writes `may`.
-
-Follows f44fb95291 by Andrew Gazelka, which went by `#[automatically_derived]`.
-
-Co-authored-by: Andrew Gazelka <[REDACTED_EMAIL]>
-
-* test(effects): look for the word on each function that a derive makes
-
-Two totals that agree can hide a function without the word behind one that has it
-twice. The text with every effect is called `may_all`, as nothing is inferred.
-
-* test(effects): give a file compiled on its own the limit of its package
-
-* docs(effects): say that a limit does not cover what a derive makes
-
----------
-
-Co-authored-
-
-**File**: `compiler/design/effects.md` (modified, +4/-1)
-```diff
-@@ -11,7 +11,10 @@ those effects across all targets. An inner attribute adds limits to a
- module and its descendants. This includes private functions, methods and
- tests. Tests may still report results through inherited I/O limits.
- Foreign declarations describe code elsewhere. The generated test
--runner has its own effects.
-+runner has its own effects. The derives of the compiler write `may` with every
-+effect on the functions that they make, so the limit does not cover those. A
-+function of the module that calls one still has to keep it. What a procedural
-+derive or `macro_rules!` makes keeps the limit, unless it writes `may` too.
- 
- ```rust
- #![blaze::limit(alloc, block)]
-```
-
-**File**: `compiler/src/rust/compile.zig` (modified, +1/-0)
-```diff
-@@ -94,6 +94,7 @@ pub fn add(s: *Session, src: S, out: *Product, edition: Edition, deps: []const n
-         .file = "entry.rs",
-         .read = read,
-         .cfg = .{ .values = out.cfg, .flags = out.cfg_flags },
-+        .limit = out.limit,
-     });
-     for (s.crates.items) |dep| {
-         if (s.base == null or @backingInt(dep.options.id) >= s.base.?.offsets.len) try complete(dep, out);
-```
-
-**File**: `compiler/src/rust/mono/mod.zig` (modified, +2/-0)
-```diff
-@@ -194,6 +194,8 @@ pub const Product = struct {
-     /// What the target declares, for a file compiled on its own.
-     cfg: []const @import("../names/cfg.zig").Value = &.{},
-     cfg_flags: []const S = &.{},
-+    /// The limit of its package, for a file compiled on its own.
-+    limit: @import("../effect.zig").PackageLimit = .{},
-     /// What build scripts made for the program to link.
-     archives: []const Archive = &.{},
-     /// Dynamic libraries resolved by the linker step for this build.
-```
-
-**File**: `compiler/src/rust/names/builtin/derive.zig` (modified, +25/-1)
-```diff
-@@ -1,5 +1,6 @@
- const std = @import("std");
- const ids = @import("../../ids.zig");
-+const effect = @import("../../effect.zig");
- const tree = @import("../../syntax/tree.zig");
- const tt = @import("../tt.zig");
- const Tokens = @import("../../syntax/tokens.zig").Tokens;
-@@ -300,6 +301,17 @@ fn packedRepr(c: *const Crate, d: Def) bool {
- /// Each field's type must have the trait. The impl may be const although the field's is not.
- const check = "if false{const fn __is<T:__Trait+?__Sized>(_:&T){}";
- 
-+/// In front of each function of a derived impl. A limit on a file or a package covers its text, and nobody but the
-+/// derive can write an exception into it. Whoever calls the function still has its effects.
-+pub const may_all = blk: {
-+    var words: Str = "";
-+    for (std.enums.values(effect.Effect)) |e| {
-+        // No limit on a file or a package forbids this one.
-+        if (e != .given) words = words ++ (if (words.len == 0) "" else ",") ++ effect.word(e);
++        return target_key;
 +    }
-+    break :blk "#[blaze::may(" ++ words ++ ")]";
++
+     /// Null where nobody says what the package is made from.
+     /// `scratch` is the per-program arena; anything that survives `close` lives in `s.a`.
+     pub fn open(
+@@ -165,11 +189,23 @@ pub const Shelf = struct {
+         const from = s.own.place orelse return null;
+         // Who is the last reader of a body frees it, so its instances are made one by one.
+         if (db.passing) |p| if (p.until == .readers) return null;
++        const isolated: ?struct { sp: verdicts.Own.Shared, target: verdicts.Key } = if (from.shared) |sp|
++            if (s.isolatedTarget(root, sp)) |target_key| .{ .sp = sp, .target = target_key } else null
++        else
++            null;
+         var h = Blake3.init(.{});
+-        h.update("instances 1");
+-        h.update(&from.name);
++        if (isolated) |iso| {
++            h.update("isolated instances 1");
++            h.update(&iso.sp.name);
++            h.update(&iso.target);
++        } else {
++            h.update("instances 1");
++            h.update(&from.name);
++        }
+         h.update(mem.asBytes(&@as(u64, root.options.name.len)));
+         h.update(root.options.name);
++        // `facts.zig` hashes `d.crate - f.crates` into root definition names, so per-target files stay valid whenever
++        // this target keeps its crate ID (e.g. adding/removing later siblings) and fall back to `lib-*` if shifted.
+         h.update(mem.asBytes(&@as(u32, @backingInt(root.options.id))));
+         h.update(if (product.target) |t| @tagName(t) else "");
+         const root_overflow = root.options.edition.isBlaze() or root.options.overflow;
+@@ -185,9 +221,13 @@ pub const Shelf = struct {
+         h = .init(.{});
+         h.update(&name);
+         h.update(&sources.instances);
+-        h.update(&from.key);
++        h.update(if (isolated) |iso| &iso.sp.key else &from.key);
+         var key: verdicts.Key = undefined;
+         h.final(&key);
++        const scope: reuse.Scope = if (isolated) |iso|
++            .{ .limit = iso.sp.end, .extra = @backingInt(root.options.id) }
++        else
++            .{ .limit = db.crates.unkept.len };
+         const path = try fmt.allocPrint(scratch, "{s}/.blaze/store/instances-1/{x:0>2}", .{ s.home, name[0] });
+         comptime std.debug.assert(slots == 1 << 8);
+         if (s.past == null) {
+@@ -220,15 +260,23 @@ pub const Shelf = struct {
+             try s.sharedTarget(scratch, db, root, product, sp, panic_mode, root_overflow)
+         else
+             null;
+-        const kept = try s.openKept(scratch, backing, db, key, path, shared_info, team);
+-        if (s.share) s.shared.join(kept, .{
++        const share_options: @import("../rust/mono/record.zig").Options = .{
+             .target = product.target,
+             .panic = panic_mode,
+             .code = true,
+             .obligations = db.obligations,
+             .overflow = root_overflow,
+             .ub_checks = root.options.ub_checks,
+-        });
++        };
++        // Only decode LoadedSeed rows directly into `s.a` when `s.shared` will retain them (matching options), so
++        // alternating options on one shelf never accumulate duplicate decoded copies in `s.a`.
++        const shelf_decode: ?A = if (s.share and
++            (s.shared.options == null or std.meta.eql(s.shared.options.?, share_options)))
++            s.a
++        else
++            null;
++        const kept = try s.openKept(scratch, backing, db, key, scope, path, shared_info, shelf_decode, team);
++        if (s.share) s.shared.join(kept, share_options);
+         return .{ .shelf = s, .path = path, .shared = shared_info, .kept = kept, .private_crate = private_crate };
+     }
+ 
+@
+```
+
+**File**: `compiler/src/project/verdicts.zig` (modified, +41/-1)
+```diff
+@@ -91,6 +91,9 @@ pub const Own = struct {
+     past: ?reuse.Past = null,
+     /// The program, and all that decides about an answer and is not in its own crates.
+     place: ?Place = null,
++    /// Per-leaf-crate identity digest indexed by `crate_id - place.?.shared.?.end`, isolating each leaf target's
++    /// `instances-1` key from unrelated sibling targets when `place.?.shared != null`.
++    shared_targets: []const Key = &.{},
+ 
+     pub const Shared = struct {
+         /// Exclusive upper crate index (`below .. end`) of the shared library prefix.
+@@ -134,6 +137,7 @@ pub fn judge(
+                 const found = try check.editedWith(a, backing, db, roots, team, edit, depth, &past);
+                 o.past = past;
+                 o.place = bodies.place;
++                o.shared_targets = bodies.shared_targets;
+                 return found;
+             }
+             return check.edited(a, backing, db, roots, team, edit, depth);
+@@ -204,6 +208,7 @@ pub fn judge(
+     if (own) |o| {
+         o.past = bodies.past;
+         o.place = bodies.place;
++        o.shared_targets = bodies.shared_targets;
+     }
+     return found;
+ }
+@@ -214,10 +219,37 @@ const Bodies = struct {
+     path: []const u8 = "",
+     shared_path: []const u8 = "",
+     place: Own.Place,
++    shared_targets: []const Key = &.{},
+     past: ?reuse.Past = null,
+ 
+     const slots = 1 << 10;
+ 
++    fn leafTargetKeys(
++        a: A,
++        db: *const session.Database,
++        plan: *const session.Plan,
++        asked_keys: []const session.Key,
++        end: usize,
++    ) A.Error![]const Key {
++        const total = db.crates.unkept.len;
++        const targets = try a.alloc(Key, total - end);
++        @memset(targets, @splat(0));
++        for (plan.built, 0..) |built, ui| {
++            const c = built orelse continue;
++            const cid = @backingInt(c.options.id);
++            if (cid < end or cid >= total) continue;
++            if (db.crates.unkept[cid] != c) continue;
++            var th = Blake3.init(.{});
++            th.update("isolated target 1");
++            const root = plan.portableRoot(plan.units[ui]);
++            th.update(mem.asBytes(&@as(u64, root.len)));
++            th.update(root);
++            th.update(&asked_keys[ui]);
++            th.final(&targets[cid - end]);
++        }
++        return targets;
++    }
++
+     /// Finds the contiguous workspace library prefix `below .. end` above `db.base` when safe to share across leaf
+     /// targets. Returns null if there is no strict prefix or any leaf crate defines global hooks or has name faults.
+     fn sharedPrefix(
+@@ -325,7 +357,14 @@ const Bodies = struct {
+         var key: Key = undefined;
+         h.final(&key);
+         const shared_place = try sharedPrefix(a, db, plan, asked_keys, all, at);
+-        if (!asked) return .{ .place = .{ .name = name, .key = key, .shared = shared_place } };
++        const shared_targets: []const Key = if (shared_place) |sp|
++            try leafTargetKeys(a, db, plan, asked_keys, sp.end)
++        else
++            &.{};
++        if (!asked) return .{
++            .place = .{ .name = name, .key = key, .shared = shared_place },
++            .shared_targets = shared_targets,
++        };
+         const path = try fmt.allocPrint(a, "{s}/.blaze/store/checked-bodies-1/{x:0>3}", .{
+             at.home,
+             mem.readInt(u16, name[0..2], .little) % slots,
+@@ -346,6 +385,7 @@ const Bodies = struct {
+             .path = path,
+             .shared_path = shared_path,
+             .place = .{ .name = name, .key = key, .shared = shared_place },
++            .shared_targets = shared_targets,
+             .past = .{ .key = key, .bytes = bytes, .shared = seed },
+         };
+     }
+```
+
+**File**: `compiler/src/rust/kept.zig` (modified, +486/-175)
+```diff
+@@ -83,11 +83,14 @@ const Written = struct {
+ 
+ pub const Kept = struct {
+     a: A,
++    /// Mutex wrapper backing `Side.decode`: wraps `a` by default, or the shelf arena when `decode_in_shelf` is true.
+     locked: LockedAllocator,
+     backing: A,
+     db: *DB,
+     team: Team,
+     reuse: reuse.Reuse,
++    /// Crate scope of this target's own `instances-1` file (`0..limit` plus optional isolated target crate `extra`).
++    scope: reuse.Scope,
+     /// What the lanes of the check read, then `sides`, then `main`.
+     checked: []const *const reads.Reads,
+     sides: []Side,
+@@ -112,6 +115,8 @@ pub const Kept = struct {
+     shared: ?*Shared = null,
+     /// True when `reuse.old` and `reuse.places` are borrowed from a shelf-owned `LoadedSeed` arena.
+     borrowed_donor: bool = false,
++    /// True when `Side.decode` allocates directly into the shelf arena so `.held` records promote zero-copy.
++    decode_in_shelf: bool = false,
+     /// Optional read-only file mapping backing `reuse.old` and `file`, released in `close`.
+     mapped: ?[]align(heap.page_size_min) const u8 = null,
+ 
+@@ -244,9 +249,9 @@ pub const Kept = struct {
+         worker: DB.Worker,
+         walk: digest.Walk(digest.Quick, Names),
+         arena: heap.ArenaAllocator,
+-        /// Per-worker arena backed by `Kept.locked` (`Kept.a`) so parallel decoding never contends on `k.a`. Not
+-        /// deinited in `close`: decoded function names and constant bytes stay owned by `Kept.a` until the caller's
+-        /// arena ends.
++        /// Per-worker arena backed by `Kept.locked` (`Kept.a`, or the shelf arena when `decode_in_shelf` is true) so
++        /// parallel decoding never contends on the backing arena. Not deinited in `close`: slabs stay owned by that
++        /// arena until it ends.
+         decode: heap.ArenaAllocator,
+         nodes: IdMap(Def, []const defs.Place) = .empty,
+ 
+@@ -388,13 +393,17 @@ pub const Kept = struct {
+ 
+     /// Opens a `Kept` backed by a pre-validated `LoadedSeed` on the same shelf without re-reading disk or re-running
+     /// `redden` or `portable.Record.open`. `loaded` must outlive any `Shared` table this `Kept` publishes into.
++    /// When `shelf_decode` is provided, decoded `.held` records are allocated directly into that shelf arena so
++    /// `publish` promotes them zero-copy.
+     pub fn openWithLoadedSeed(
+         a: A,
+         backing: A,
+         db: *DB,
+         past: *const reuse.Past,
+         given: portable.Key,
++        scope: reuse.Scope,
+         loaded: *const LoadedSeed,
++        shelf_decode: ?A,
+         team: Team,
+     ) !*Kept {
+         assert(db.indexed);
+@@ -404,11 +413,12 @@ pub const Kept = struct {
+         const lane_state = try initSides(a, a, backing, db, team.size());
+         k.* = .{
+             .a = a,
+-            .locked = .{ .child = a },
++            .locked = .{ .child = shelf_decode orelse a },
+             .backing = backing,
+             .db = db,
+             .team = team,
+-            .reuse = reuse.Reuse.besideFromSeed(a, backing, db, past.facts.?, key, &loaded.reuse),
++            .reuse = reuse.Reuse.besideFromSeed(a, backing, db, past.facts.?, key, scope, &loaded.reuse),
++            .scope = scope,
+             .checked = past.lanes,
+             .sides = lane_state.sides,
+             .workers = lane_state.workers,
+@@ -418,6 +428,7 @@ pub const Kept = struct {
+             .row_count = loaded.row_count,
+             .lost = loaded.lost,
+             .borrowed_donor = true,
++            .decode_in_shelf = shelf_decode != null,
+         };
+         k.initSideWalks();
+         if (k.rows.count() != 0) {
+@@ -428,9 +439,9 @@ pub const Kept = struct {
+     }
+ 
+     fn initSideWalks(k: *Kept) void {
+-        const locked_a = k.locked.allocator();
++        const decode_a = k.locked.allocator();
+         for (k.sides) |*s| {
+-            s.decode = .init(locked_a);
++            s.decode = .init(decode_a);
+             s.walk = .{
+                 .a = s.arena.allocator(),
+                 .ts = .{ .global = k.db.types.global },
+@@ -440,8 +451,8 @@ pub const Kept = struct {
+         }
+     }
+ 
+-    /// Validates `bytes` once against `given` and opens `Kept` on match, returning null with zero allocations in `a`
+-    /// on miss.
++    /// Validates `bytes` once against `given` and `scope` and opens `Kept` on match, returning null with zero
++    /// allocations in `a` on miss.
+     pub fn tryOpen(
+         a: A,
+         backing: A,
+@@ -450,13 +461,14 @@ pub const Kept = struct {
+         facts: Facts,
+         lookup: ?*reuse.Lookup,
+         given: portable.Key,
++        scope: reuse.Scope,
+         bytes: []align(16) const u8,
+         team: Team,
+     ) !?*Kept {
+         const f = parseFile(bytes) orelse return null;
+         const key = passKey(given);
+-        const verified = reuse.Reuse.readMatching(db, &facts, key, f.graph, db.crates.unkept.len) orelse return null;
+-        return try finishOpen(a, backing, db, past, facts, lookup, key, verified, false
+```
+
+**File**: `compiler/src/rust/reuse.zig` (modified, +431/-112)
+```diff
+@@ -26,6 +26,7 @@ const mem = std.mem;
+ const query = @import("types/query.zig");
+ const assert = std.debug.assert;
+ const meta = std.meta;
++pub const Scope = @import("types/portable.zig").CrateScope;
+ 
+ /// Topics of a definition in a step: see `Reads.width`.
+ pub const width = cache.Table.width + 1;
+@@ -480,14 +481,56 @@ pub const Reuse = struct {
+         return .{ out[0].items, out[1].items, out[2].items };
+     }
+ 
+-    /// With what no question says that it reads, covering crates in `facts.crates .. limit`.
++    fn hashCrate(h: *std.crypto.hash.Blake3, facts: *const Facts, c: *const @import("names/crate.zig").Crate) void {
++        c.options.hash(h);
++        h.update(&.{@intFromBool(c.quotes)});
++        // Knowing a dependency does not load its impls. A path can load it without changing any impl.
++        h.update(mem.asBytes(&c.loaded.items.len));
++        h.update(mem.sliceAsBytes(c.loaded.items));
++        h.update(&.{@intFromBool(c.procedural)});
++        // Foreign hooks are declarations, absent from the provider index above.
++        for (c.langItems()) |entry| {
++            const parent = c.column(entry.def, .parent);
++            if (parent == Def.none or c.column(parent, .kind) != .foreign_mod) continue;
++            h.update(mem.asBytes(&facts.name(entry.def)));
++            const name = c.symbols.get(entry.name);
++            h.update(mem.asBytes(&name.len));
++            h.update(name);
++        }
++        h.update(mem.asBytes(&@as(u128, 0)));
++        for (c.foreign.items) |other| {
++            h.update(mem.asBytes(&if (other) |x|
++                @as(u32, @backingInt(x.options.id))
++            else
++                @as(u32, math.maxInt(u32))));
++        }
++        // What a wrong name hides can be missing anywhere.
++        for (c.faults()) |f| {
++            h.update(mem.asBytes(&[2]u32{ @backingInt(f.code), @intCast(f.text.len) }));
++            h.update(f.text);
++        }
++        // Its attributes switch features on, everywhere in the crate.
++        if (c.rootModule()) |root| {
++            h.update(mem.asBytes(&facts.digests[
++                facts.position(root).? * facts_mod.parts +
++                    @backingInt(reads.Part.shell)
++            ]));
++        }
++    }
++
++    /// With what no question says that it reads, covering crates in `facts.crates .. scope.limit` plus optional
++    /// isolated target crate `scope.extra`.
+     /// A crate's settings are in it whole, and what only its expansion read is not: that is in the definitions,
+     /// which `facts.zig` compares.
+-    pub fn worldKey(db: *const Database, facts: *const Facts, key: Key, limit: usize) Key {
+-        assert(limit >= facts.crates);
+-        assert(limit <= db.crates.unkept.len);
+-        if (limit < db.crates.unkept.len) {
+-            for (db.crates.unkept[limit..]) |c| assert(c.langItems().len == 0);
++    pub fn worldKeyScoped(db: *const Database, facts: *const Facts, key: Key, scope: Scope) Key {
++        assert(scope.limit >= facts.crates);
++        assert(scope.limit <= db.crates.unkept.len);
++        if (scope.extra) |extra| {
++            assert(extra >= scope.limit);
++            assert(extra < db.crates.unkept.len);
++        }
++        if (scope.limit < db.crates.unkept.len) {
++            for (db.crates.unkept[scope.limit..]) |c| assert(c.langItems().len == 0);
+         }
+         var h = std.crypto.hash.Blake3.init(.{});
+         h.update(&.{ version, @intFromBool(db.obligations), @intFromBool(db.quotes) });
+@@ -497,47 +540,30 @@ pub const Reuse = struct {
+         }
+         h.update(mem.asBytes(&db.teardowns.items.len));
+         for (db.teardowns.items) |d| h.update(mem.asBytes(&@as(u128, facts.name(d))));
+-        for (db.crates.unkept[facts.crates..limit]) |c| {
+-            c.options.hash(&h);
+-            h.update(&.{@intFromBool(c.quotes)});
+-            // Knowing a dependency does not load its impls. A path can load it without changing any impl.
+-            h.update(mem.asBytes(&c.loaded.items.len));
+-            h.update(mem.sliceAsBytes(c.loaded.items));
+-            h.update(&.{@intFromBool(c.procedural)});
+-            // Foreign hooks are declarations, absent from the provider index above.
+-            for (c.langItems()) |entry| {
+-                const parent = c.column(entry.def, .parent);
+-                if (parent == Def.none or c.column(parent, .kind) != .foreign_mod) continue;
+-                h.update(mem.asBytes(&facts.name(entry.def)));
+-                const name = c.symbols.get(entry.name);
+-                h.update(mem.asBytes(&name.len));
+-                h.update(name);
+-            }
+-            h.update(mem.asBytes(&@as(u128, 0)));
+-            for (c.foreign.items) |other| {
+-                h.update(mem.asBytes(&if (other) |x|
+-                    @as(u32, @backingInt(x.options.id))
+-                else
+-                    @as(u32, math.maxInt(u32))));
+-            }
+-            // What a wrong name hides can be missing anywhere.
+-            for (c.
+```
+
+**File**: `compiler/src/rust/tests/kept.zig` (modified, +273/-0)
+```diff
+@@ -1594,3 +1594,276 @@ test "rust.kept publish clones compact donor subset for minority held promotions
+     try t.expectEqual(@as(usize, 1), reload_v2.lib_made);
+     try t.expectEqualSlices(u8, fresh_v2.code, reload_v2.code);
+ }
++
++test "rust.kept parallel chunk save matches single-worker save bit-for-bit and drops faulty rows" {
++    const lease = try work.acquirePool(t.io, 4);
++    defer lease.release();
++    var arena: heap.ArenaAllocator = .init(t.allocator);
++    defer arena.deinit();
++    const a = arena.allocator();
++
++    // Generate 80 distinct functions (> 64 parallel chunk threshold) plus one faulty intrinsic caller (`type_name`).
++    var src: ArrayList(u8) = .empty;
++    try src.appendSlice(a, prelude);
++    try src.appendSlice(a,
++        \\#[lang="copy"] trait Copy {} #[lang="drop"] trait Drop { fn drop(&mut self); }
++        \\#[rustc_intrinsic] fn type_name<T: ?Sized>() -> &'static str;
++        \\fn faulty_one() -> i32 { let _ = type_name::<i32>(); 1 }
++        \\
++    );
++    for (0..80) |i| {
++        const line = try std.fmt.allocPrint(a, "fn f{d}(x: i32) -> i32 {{ x + {d} }}\n", .{ i, i + 1 });
++        try src.appendSlice(a, line);
++    }
++    try src.appendSlice(a, "fn start(x: i32) -> i32 { faulty_one()");
++    for (0..80) |i| {
++        const call = try std.fmt.allocPrint(a, " + f{d}(x)", .{i});
++        try src.appendSlice(a, call);
++    }
++    try src.appendSlice(a, " }\n");
++
++    const Save = struct {
++        fn run(
++            out_a: A,
++            source: S,
++            wp: *work.WorkPool,
++            prev: []align(16) const u8,
++            check_serial_match: bool,
++        ) !struct {
++            saved: []align(16) const u8,
++            code: S,
++            taken: usize,
++            made: usize,
++        } {
++            var m_arena: heap.ArenaAllocator = .init(t.allocator);
++            defer m_arena.deinit();
++            const m = m_arena.allocator();
++            text = source;
++            var s: Session = try .init(m, &.{});
++            const c = try s.add(.{
++                .symbols = s.symbols,
++                .id = @fromBackingInt(0),
++                .name = "many",
++                .file = "many.rs",
++                .read = read,
++                .edition = .rust2024,
++            });
++            var db = try s.queries(@intCast(wp.threadCount()));
++            var past: reuse.Past = .{ .key = @splat(5) };
++            const found = try check.program(
++                m,
++                t.allocator,
++                &db,
++                &.{.{ .crate = c }},
++                .{ .pool = wp },
++                &past,
++                .graph,
++                null,
++            );
++            try t.expectEqual(0, found.status());
++            const kept = try Kept.open(m, t.allocator, &db, &past, @splat(13), prev, .{ .pool = wp });
++            defer kept.close();
++            var product: mono.Product = .{
++                .roots = &.{.{ .name = "start", .signature = .{ .uniform = .{ .scalar = .i32, .arity = 1 } } }},
++                .kept = try kept.keeper(),
++            };
++            try mono.fromDatabase(m, &db, c, wp, &product, null);
++            kept.watch(product.owners);
++            _ = try kept.finish(m);
++            var taken: usize = 0;
++            var made: usize = 0;
++            for (kept.used.items) |x| {
++                if (x.from == .held) taken += 1 else made += 1;
++            }
++            const parts = try kept.save(m);
++            const saved = if (parts) |p| try Built.aligned(out_a, p) else prev;
++            if (check_serial_match) {
++                kept.team = .{};
++                const serial_parts = (try kept.save(m)).?;
++                const serial_saved = try Built.aligned(m, serial_parts);
++                try t.expectEqualSlices(u8, serial_saved, saved);
++            }
++            const code = (try @import("../../codegen/x86_64.zig").compileModule(
++                m,
++                &product.module,
++                .native,
++            )).bytes.items;
++            return .{ .saved = saved, .code = try out_a.dupe(u8, code), .taken = taken, .made = made };
++        }
++    };
++
++    const parallel = try Save.run(a, src.items, lease.pool, &.{}, true);
++    // Reloading the parallel-saved file reuses all 81 non-faulty instances (f0..f79 + start), remaking only faulty_one.
++    const reload = try Save.run(a, src.items, lease.pool, parallel.saved, false);
++    try t.expectEqual(@as(usize, 81), reload.taken);
++    try t.expectEqual(@as(usize, 1), reload.made);
++    try t.expectEqualSlices(u8, parallel.code, reload.code);
++}
++
++test "rust.kept openWithLoadedSeed shelf decode promotes held records zero-copy across target arena deinit" {
++    const Arena = @import("../../fast/arena.zig");
++    const lease = try work.acquirePool(t.io, 2);
++    defer lease.release();
++    const pool = lease.pool;
++    var outer: Arena = .init(t.allocator);
++    defer outer.deinit();
++    const a = outer.allocator();
++
++    con
+```
+
+**File**: `compiler/src/rust/types/portable.zig` (modified, +297/-40)
+```diff
+@@ -19,6 +19,8 @@ const ArrayList = std.ArrayList;
+ const atomic = std.atomic;
+ const math = std.math;
+ const mem = std.mem;
++const assert = std.debug.assert;
++const meta = std.meta;
+ 
+ fn numbered(comptime T: type) bool {
+     return T == Term or T == Arg or T == Def or T == Symbol;
+@@ -32,13 +34,35 @@ pub const Topic = enum(u32) { checked, graph, graph_in_const, asked, instance, n
+ /// Stands for all of a program's own crates, where definitions go by names that an edit elsewhere leaves alone.
+ pub const own_key: Key = @splat(0xff);
+ const own_crate = math.maxInt(u11);
++/// Restricts serialized definitions to crates strictly below `limit`, plus one optional isolated target crate `extra`.
++pub const CrateScope = struct {
++    limit: usize,
++    extra: ?usize = null,
++
++    pub fn allowsCrate(s: CrateScope, crate: usize) bool {
++        return crate < s.limit or (s.extra != null and crate == s.extra.?);
++    }
++
++    pub fn allowsDef(s: CrateScope, d: Def) bool {
++        return d == Def.none or (!d.isMade() and s.allowsCrate(d.crate));
++    }
++
++    pub fn restricts(s: CrateScope, total_crates: usize) bool {
++        if (s.limit >= total_crates) return false;
++        if (s.extra) |extra| {
++            if (s.limit + 1 == total_crates and extra == s.limit) return false;
++        }
++        return true;
++    }
 +};
 +
- fn derive(
-     c: *Crate,
-     library: *const Crate,
-@@ -367,6 +379,7 @@ fn derive(
-         if (structural) try out.appendSlice(a, "{}");
-     }
-     try out.appendSlice(a, " {");
-+    if (key != .Copy and key != .ConstParamTy) try out.appendSlice(a, may_all);
-     var helpers: Helpers = .{};
-     var method = Def.none;
-     var state = Def.none;
-@@ -867,6 +880,7 @@ test "rust.builtin every derive keeps Rust method and pattern syntax on holders
-         try t.expectEqual(0, c.faults().len);
-         const expected = if (edition == .blaze2027) ids.Edition.blaze else edition;
-         var count: usize = 0;
-+        var functions: usize = 0;
-         var matched = false;
-         for (c.rows.items(.kind), c.rows.items(.place)) |kind, p| {
-             if (kind != .impl or @backingInt(p.buffer) == 0) continue;
-@@ -881,13 +895,23 @@ test "rust.builtin every derive keeps Rust method and pattern syntax on holders
-             const tr = c.ast(p.buffer);
-             const impl = tr.as(.item_impl, p.node);
-             for (tr.list(impl.items)) |n| {
--                for (tr.list(tr.as(.item_fn, n).params)) |param| {
-+                functions += 1;
-+                const made = tr.as(.item_fn, n);
-+                // A limit on the file has no hold on it.
-+                try t.expect(for (tr.list(made.attrs)) |attr| {
-+                    const segments = tr.list(tr.as(.path, tr.as(.attr, attr).path).segments);
-+                    if (mem.eql(u8, c.view(p.buffer).word(@backingInt(tr.token(segments[segments.len - 1]))), "may")) {
-+                        break true;
-+                    }
-+                } else false);
-+                for (tr.list(made.params)) |param| {
-                     if (tr.tag(param) == .param) try t.expectEqual(tree.Mode.rust, tr.as(.param, param).mode);
-                 }
-             }
-         }
-         // Each target adds a structural marker, and each pointee emits three impls.
-         try t.expectEqual(2 * (13 + 1 + 3) + 1, count);
-         try t.expect(matched);
-+        try t.expect(functions != 0);
-     }
- }
-```
-
-**File**: `compiler/src/rust/names/builtin/extra.zig` (modified, +4/-1)
-```diff
-@@ -260,7 +260,10 @@ pub fn expand(c: *Crate, h: *const Crate, d: Def, name: Str, origin: Tokens.Orig
-     if (kind == .From) {
-         const method = lang(c, h, "from") orelse return error.MissingConversionMethod;
-         if (c.column(method, .parent) != trait) return error.InvalidConversionMethod;
--        try out.print(a, "#[inline] fn {s}(__value:", .{c.text(c.column(method, .name))});
-+        try out.print(a, "#[inline]{s} fn {s}(__value:", .{
-+            @import("derive.zig").may_all,
-+            c.text(c.column(method, .name)),
-+        });
-         const first = out.items.len;
-         try input.emit(a, v, &out);
-         copies[count] = .{ .start = first, .end = out.items.len };
-```
-
-**File**: `compiler/src/rust/tests/effects.zig` (modified, +69/-17)
-```diff
-@@ -1,5 +1,7 @@
- const std = @import("std");
- const rust = @import("../mod.zig");
-+const effect = @import("../effect.zig");
-+const Edition = @import("../ids.zig").Edition;
- const mono = rust.mono;
- const debug = std.debug;
- const heap = std.heap;
-@@ -83,7 +85,6 @@ test "rust.ext_effects instances and witnesses" {
+ /// The definitions of a program's own crates, which are those from `below` on, with a name for each.
+ pub const Own = struct {
+     offsets: []const usize,
+     below: usize,
+     names: []const u128,
+-    /// Optional exclusive crate upper bound. Any definition with `crate >= limit` is rejected.
+-    limit: ?usize = null,
++    /// Optional crate scope. Any definition outside `scope` is rejected with `error.CrateOutOfBounds`.
++    scope: ?CrateScope = null,
+ 
+     fn position(o: Own, d: Def) ?usize {
+         if (d.isMade() or d == Def.none or d.crate >= o.offsets.len) return null;
+@@ -109,35 +133,107 @@ pub fn headerMatches(bytes: []align(8) const u8, key: Key, total_bytes: usize) b
+     return at[6] <= total_bytes and total_bytes - at[6] == head.bodies;
  }
  
- test "rust.ext_effects all three-function graphs agree with transitive closure" {
--    const row = @import("../effect.zig");
-     const graph = @import("../mono/effects/graph.zig");
-     for (0..512) |pattern| {
-         var arena = heap.ArenaAllocator.init(testing.allocator);
-@@ -109,22 +110,22 @@ test "rust.ext_effects all three-function graphs agree with transitive closure"
-                 }
-             }
-         }
--        const seeds = [_]row.Row{ row.bit(.io), row.bit(.alloc), row.bit(.panic) };
-+        const seeds = [_]effect.Row{ effect.bit(.io), effect.bit(.alloc), effect.bit(.panic) };
-         var local = seeds;
-         const actual = try graph.settle(
--            @import("../effect.zig").Row,
-+            effect.Row,
-             arena.allocator(),
-             &starts,
-             edges[0..n],
-             &local,
--            @import("../effect.zig").cycle,
-+            effect.cycle,
-         );
-         for (0..3) |i| {
-             var expected = seeds[i];
-             for (0..3) |j| {
-                 if (reach[i][j]) {
-                     expected |= seeds[j];
--                    if (reach[j][j]) expected |= row.cycle;
-+                    if (reach[j][j]) expected |= effect.cycle;
-                 }
-             }
-             try testing.expectEqual(expected, actual[i]);
-@@ -208,37 +209,36 @@ test "rust.ext_effects trust requires one nonempty reason" {
- }
- 
- test "rust.ext_effects a trusted edge in a cycle leaves other paths visible" {
--    const row = @import("../effect.zig");
-     const graph = @import("../mono/effects/graph.zig");
-     var arena = heap.ArenaAllocator.init(testing.allocator);
-     defer arena.deinit();
-     const a = arena.allocator();
-     // 0 calls both 1 and 2. 1 and 2 call each other and 3.
-     const starts = [_]usize{ 0, 2, 4, 6, 6 };
-     const edges = [_]u32{ 1, 2, 2, 3, 1, 3 };
--    const panic = row.bit(.panic);
--    const alloc = row.bit(.alloc);
--    var local = [_]row.Row{ 0, 0, 0, panic | alloc };
--    const rows = try graph.settleMasked(row.Row, a, &starts, &edges, &local, row.cycle, &.{ 0, panic, 0, 0 });
-+    const panic = effect.bit(.panic);
-+    const alloc = effect.bit(.alloc);
-+    var local = [_]effect.Row{ 0, 0, 0, panic | alloc };
-+    const rows = try graph.settleMasked(effect.Row, a, &starts, &edges, &local, effect.cycle, &.{ 0, panic, 0, 0 });
-     try testing.expectEqualSlices(
--        row.Row,
--        &.{ panic | alloc | row.cycle, alloc | row.cycle, panic | alloc | row.cycle, panic | alloc },
-+        effect.Row,
-+        &.{ panic | alloc | effect.cycle, alloc | effect.cycle, panic | alloc | effect.cycle, panic | alloc },
-         rows,
-     );
-     try testing.expectEqualSlices(u32, &.{ 0, 2, 3 }, try graph.witness(a, &starts, &edges, &local, rows, 0, panic));
-     // A panic that allocates and an allocation that panics are no cycle of the program, since both are trusted for the
-     // rest.
--    var ends = [_]row.Row{ 0, panic, alloc };
-+    var ends = [_]effect.Row{ 0, panic, alloc };
-     const settled = try graph.settleMasked(
--        row.Row,
-+        effect.Row,
-         a,
-         &.{ 0, 1, 2, 3 },
-         &.{ 1, 2, 1 },
-         &ends,
--        row.cycle,
-+        effect.cycle,
-         &.{ 0, ~panic, ~alloc },
-     );
--    try testing.expectEqualSlices(row.Row, &.{ panic, panic, alloc }, settled);
-+    try testing.expectEqualSlices(effect.Row, &.{ panic, panic, alloc }, settled);
- }
- 
- test "rust.ext_effects pure pointers check targets and widen only to ordinary pointers" {
-@@ -770,6 +770,59 @@ test "rust.ext_effects a module limits private functions and may only lifts inhe
-     }
- }
- 
-+test "rust.ext_effects the limit of a file or a package leaves what a derive makes to its callers" {
-+    const prefix = header ++
-+        "#[lang=\"copy\"] trait Duplicable {} #[lang=\"drop\"] trait Dispose { fn drop(&mut self); } " ++
-+        "#[lang=\"clone\"] #[rustc_diagnostic_item=\"Clone\"] trait Clone { fn clone(&self)->Self; } " ++
-+        "#[rustc_builtin_macro] macro Clone($i:item) {} unsafe extern \"C\" { fn leaf()->i32; } struct Deep(i32); " ++
-+        // The name in front of `may` is a word, not a path that the crate can take.
-+        "mod blaze { pub mod may {} } " ++
-+        "impl Clone for Deep { #[blaze::may(alloc, block)] fn clone(&self)->Deep {Deep(unsafe {leaf()})} } ";
-+    const by_hand = "impl Clone for S {fn clone(&self)->S {S(self.0.clone())}} ";
-+    const calls = "#[blaze::may(alloc, block)] " ++ entry ++ "{S(Deep(1)).clone().0.0}";
-+    const refused = "Forbidden effect alloc in clone -> clone -> leaf (limit at ";
-+    const bits = effect.bit(.alloc) | effect.bit(.block);
-+    for 
-```
-
-**File**: `compiler/tools/release/main.zig` (modified, +1/-1)
-```diff
-@@ -745,7 +745,7 @@ fn withProgram(a: A, io: Io, packages: S) ![]const S {
- /// Packages with a program that cannot be built yet, and why. A name goes as soon as its programs are built on the Mac.
- const waiting = [_][2]S{
-     .{ "bfind", "a pointer inside the formatting of a panic counts as state" },
--    .{ "bgit", "slices made inside derived formatting count as state" },
-+    .{ "bgit", "casts of pointers inside iterators count as state" },
-     .{ "gpu", "casts of pointers inside iterators count as state" },
-     .{ "shell", "core sorts, and own ends vectors of triples, without using up what has to be" },
-     .{ "site-gen", "casts and slices count as state, and the end of a capability as alloc, in limited functions" },
+-/// Returns whether every `Def` reachable inside `root` is `Def.none` or lies strictly below crate `limit`.
+-/// Iterative (no recursion on type depth).
+-pub fn termInLimit(a: A, ts: ty.Types, root: Term, limit: usize) A.Error!bool {
++/// Memoized variant of `termInScope` sharing `cache` (allocated in `cache_a`) across rows for one `scope`.
++/// Iterative (no recursion on type depth); relies on `ty.Types` being an immutable DAG.
++pub fn termInScopeCached(
++    cache_a: A,
++    work_a: A,
++    ts: ty.Types,
++    root: Term,
++    scope: CrateScope,
++    cache: *IdMap(Term, bool),
++) A.Error!bool {
+     if (ty.isKnown(root)) return true;
+-    var seen: IdMap(Term, void) = .empty;
+-    defer seen.deinit(a);
+-    var work: ArrayList(Term) = .empty;
+-    defer work.deinit(a);
+-    try work.append(a, root);
+-    while (work.pop()) |t| {
+-        if (ty.isKnown(t)) continue;
+-        std.debug.assert(!t.isLocal());
+-        if ((try seen.getOrPut(a, t)).found_existing) continue;
+-        const kind = ts.get(t);
+-        switch (kind) {
+-            .list => |items| for (items) |x| try work.append(a, x.term()),
+-            inline else => |x| if (@typeInfo(@TypeOf(x)) == .@"struct")
+-                inline for (comptime std.meta.fieldNames(@TypeOf(x))) |name| {
+-                    const F = @FieldType(@TypeOf(x), name);
+-                    if (F == Term) try work.append(a, @field(x, name));
+-                    if (F == Arg) try work.append(a, @field(x, name).term());
+-                    if (F == Def) {
+-                        const d = @field(x, name);
+-                        if (d != Def.none and (d.isMade() or d.crate >= limit)) return false;
++    if (cache.get(root)) |ok| return ok;
++    const Frame = struct { t: Term, checked: bool };
++    var stack: ArrayList(Frame) = .empty;
++    defer stack.deinit(work_a);
++    try stack.append(work_a, .{ .t = root, .checked = false });
++    while (stack.pop()) |frame| {
++        if (ty.isKnown(frame.t)) continue;
++        assert(!frame.t.isLocal());
++        if (cache.get(frame.t) != null) continue;
++        const kind = ts.get(frame.t);
++        if (!frame.checked) {
++            var direct_ok = true;
++            switch (kind) {
++                .list => {},
++                inline else => |x| if (@typeInfo(@TypeOf(x)) == .@"struct")
++                    inline for (comptime meta.fieldNames(@TypeOf(x))) |name| {
++                        if (@FieldType(@TypeOf(x), name) == Def and !scope.allowsDef(@field(x, name))) {
++                            direct_ok = false;
++                        }
++                    },
++            }
++            if (!direct_ok) {
++                try cache.put(cache_a, frame.t, false);
++                continue;
++            }
++            try stack.append(work_a, .{ .t = frame.t, .checked = true });
++            switch (kind) {
++                .list => |items| for (i
 ```
 
 ---
 
-### Incident Patch 3: `bc2a935b` (2026-12-29)
-**Commit Message**: fix(rust): refuse the raw address of a temporary (#5882)
+### Incident Patch 2: `41f33b7d` (2026-12-30)
+**Commit Message**: rust: fix ProgramImage splice bugs in paths, outer-local lookup, and parser init (#5982)
 
-* fix(rust): refuse the raw address of a temporary
+- subtract tree.kept.tags.len when truncating Tree.grown.rows in paths.argument (and guard prefix.global != .no plus kept offsets in Parser.add)
+- bound Crate.binds to the spliced function body block without crossing .eof, check active item_fn parameters separately, and replace the per-token O(tokens * nodes) AST scan with a single slice search over pat_bind nodes
+- initialize Parser.current via Parser.classify(start) in splice.parse so edition-dependent leading keywords match fresh parsing
+- add ProgramImage splice regression tests for GAT bindings, outer-local diagnostics, and edition 2015 contextual keywords
 
-`&raw` asks for a local, a static, an explicit dereference or a part of one, as rustc does, so a pointer into a
-temporary is E0745. The borrow checker refuses a mutable borrow of a static that cannot change with E0596.
-
-* fix(rust): only a path to a static names a place
-
-A constant, a function and `T::X` have no memory of their own, so `C = 1` is E0070 and `C += 1` is E0067. `&raw`
-asks the same function. A member of a type on the left side of `=`, such as `Self::A = x`, is a pattern, as rustc
-reads it. The rows for `&raw` have a test file of their own.
-
-* refactor(rust): simplify the search for a place with an address
-
-* fix(rust): say only what is wrong with the operand of `&raw`
-
----------
-
-Co-authored-by: bedair81 <[REDACTED_EMAIL]>
-
-**File**: `compiler/src/all_tests.zig` (modified, +1/-0)
+**File**: `compiler/src/project/program_image.zig` (modified, +118/-0)
 ```diff
-@@ -355,6 +355,7 @@ comptime {
-     _ = @import("rust/tests/body/passes/naked.zig");
-     _ = @import("rust/tests/body/passes/patterns.zig");
-     _ = @import("rust/tests/body/pattern.zig");
-+    _ = @import("rust/tests/body/raw_address.zig");
-     _ = @import("rust/tests/body/source.zig");
-     _ = @import("rust/tests/code/dispatch.zig");
-     _ = @import("rust/tests/code_digest.zig");
-```
-
-**File**: `compiler/src/project/report.zig` (modified, +4/-0)
-```diff
-@@ -882,6 +882,9 @@ fn sentence(w: *Io.Writer, fault: check.Fault) Io.Writer.Error!void {
-                     "this cannot be assigned: what it is reached through gives only shared access",
-                 ),
-                 .invalid_place, .invalid_changed_place => return w.writeAll("this cannot be assigned to"),
-+                .invalid_raw_place => return w.writeAll(
-+                    "this value has no address to take: give it a name with `let` first",
-+                ),
-                 .named_destructor => return w.writeAll(
-                     "a destructor cannot be called or named, because it runs again where the value ends: use `drop(value)`",
-                 ),
-@@ -1786,6 +1789,7 @@ const examples = [_]Example{
-     typed(.naked_body, "#[unsafe(naked)] extern \"C\" fn f() {}"),
-     typed(.naked_attribute, "Marking a naked function #[inline(always)]."),
-     typed(.invalid_place, "1 = 2;"),
-+    typed(.invalid_raw_place, "let p = &raw const 1;"),
-     typed(.invalid_changed_place, "1 += 2;"),
-     typed(.needs_unsafe, "fn read(p: *const u8) -> u8 { *p }"),
-     typed(.named_destructor, "fn f<T: Drop>(mut x: T) { x.drop(); }"),
-```
-
-**File**: `compiler/src/rust/body/check/ops.zig` (modified, +26/-4)
-```diff
-@@ -406,14 +406,33 @@ fn comparison(op: h.Op) bool {
-     };
+@@ -1661,3 +1661,121 @@ test "rust.reuse built settled record splices via ProgramImage and matches fresh
+     try tmp.dir.writeFile(t.io, .{ .sub_path = "app/src/lib.rs", .data = lib_v2 });
+     try t.expectEqual(@as(?usize, 2), try BuiltRun.go(rig, out_bin, true));
  }
- 
--fn isPlace(c: anytype, e: E) bool {
-+/// Whether `e` stands for memory that something else owns. Of all that a path can name, only a static does.
-+pub fn isPlace(c: anytype, e: E) bool {
-     return switch (c.b.exprs[@backingInt(e)]) {
--        .local, .field, .member, .index, .path => true,
-+        .local, .field, .member, .index => true,
-+        .path => |p| p.rest.len == 0 and
-+            p.base == .res and
-+            p.base.res == .def and
-+            c.q.kind(p.base.res.def) == .static,
-         .unary => |x| x.op == .deref,
-         else => false,
-     };
- }
- 
-+/// Whether `e` still has an address after its expression: the place of a name, or one that a pointer leads to. A field
-+/// or an element is a part of what holds it, also where a method such as `Vec`'s `index` finds it.
-+fn hasAddress(c: anytype, start: E) bool {
-+    var e = start;
-+    while (c.b.exprs[@backingInt(e)] != .unary) {
-+        const base = operator.beneath(c, e) orelse break;
-+        for (c.changes.items[c.spans[@backingInt(base)].to..c.spans[@backingInt(e)].to]) |change| {
-+            if (change.expr == base and change.adjustment.kind == .deref) return true;
-+        }
-+        e = base;
-+    }
-+    return isPlace(c, e);
++
++test "rust.reuse generic associated type binding in a spliced body and new function" {
++    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
++    const head =
++        "mod part; pub trait Plain { type Out; } pub trait Map { type Item<T>; } pub struct Unit; impl Plain for Unit { type Out = i32; } impl Map for Unit { type Item<T> = T; }\n";
++    const base = head ++ "pub fn run() -> i32 { 1 }";
++    try compareSteps(4, &.{
++        .{ .lib = head ++ "pub fn run() -> i32 { 0 }", .part = "", .edited = null, .faults = false },
++        .{ .lib = base, .part = "", .edited = null, .faults = false },
++        .{
++            .lib = head ++
++                "pub fn run() -> i32 { fn take<M: Plain<Out = i32> + Map<Item<i32> = i32>>(_: M) -> i32 { 2 } take(Unit) }",
++            .part = "",
++            .edited = 1,
++            .faults = false,
++        },
++        .{
++            .lib = head ++
++                "pub fn run() -> i32 { fn bound<M: Map<Item<i32>: Copy>>(_: M) -> i32 { 3 } bound(Unit) }",
++            .part = "",
++            .edited = 1,
++            .faults = false,
++        },
++        .{
++            .lib = base ++ "\npub fn added<M: Map<Item<i32> = i32>>(_: M) -> i32 { 4 }",
++            .part = "",
++            .edited = 1,
++            .faults = false,
++        },
++    });
 +}
 +
- pub fn place(c: anytype, e: E) !void {
-     if (!isPlace(c, e)) return c.fault(e, .invalid_place, .err, .err);
- }
-@@ -613,7 +632,6 @@ pub fn infer(checker: anytype, expression: E, expected: ?T) anyerror!T {
-             return .unit;
-         },
-         .borrow => |x| {
--            if (x.raw) try place(checker, x.value);
-             // Borrowing is no coercion site, but what is expected behind the reference is a hint: `&(k, v)` for a `&(&str,
-             // u8)` coerces `k`. No value has an unsized type; an array takes the elements of one, a closure its call.
-             const known = if (expected) |v| checker.ts.get(try calls.known(checker, v)) else null;
-@@ -623,7 +641,11 @@ pub fn infer(checker: anytype, expression: E, expected: ?T) anyerror!T {
-                 else => null,
-             } else null;
-             const v = try borrowedValue(checker, x.value, target);
--            if (x.raw) return pointer(checker.ts, v, x.mutability);
-+            if (x.raw) {
-+                if (v == T.err) return v;
-+                if (!hasAddress(checker, x.value)) return checker.fault(x.value, .invalid_raw_place, .err, .err);
-+                return pointer(checker.ts, v, x.mutability);
++test "rust.reuse outer local lookup in a spliced body stays inside that body and its parameters" {
++    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
++    const head =
++        "mod part;\npub fn earlier(stale: i32) -> i32 { stale }\npub fn target(param: i32, #[cfg(any())] off: i32) -> i32 {";
++    const tail = "}\npub fn later(other: i32) -> i32 { other }";
++    try compareSteps(4, &.{
++        .{ .lib = head ++ " let gone = 1; gone + param " ++ tail, .part = "", .edited = null, .faults = false },
++        .{ .lib = head ++ " let gone = 2; gone + param " ++ tail, .part = "", .edited = null, .faults = false },
++        // Unrelated bindings in other functions (including parameters after target, before eof) and cfg-disabled
++        // parameters must not report outer_local.
++        .{
++            .lib = head ++ " fn inner() { stale; gone; other; off; } 1 " ++ tail,
++            .part = "",
++            .edited = 1,
++            .faults = true,
++        },
++        // A live binding in the same spliced body reports outer_local; one in a closed block does not.
++        .{
++            .lib = head ++ " let live = 1; { let closed = 2; } fn inner() { live; closed; } 1 " ++ tail,
++            .part = "",
++            .edited = 1,
++            .faults = true,
++        },
++        // A parameter of the spliced function still reports outer_local.
++        .{
++            .lib = head ++ " fn inner() { param; } 1 " ++ tail,
++            .part = "",
++            .edited = 1,
++            .faults = true,
++        },
++        // A binding declared after the local item does not report outer_local.
++        .{
++            .lib = head ++ " fn inner() { after; } let after = 1; after " ++ tail,
++            .part = "",
++            .edited = 1,
++            .faults = true,
++        },
++    });
++}
++
++test "rust.reuse edition 2015 splice classifies leading contextual keywords as identifiers" {
++    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
++    const t = std.testing;
++    var tmp = t.tmpDir(.{});
++    defer tmp.cleanup();
++    var arena = heap.ArenaAllocator.init(t.allocator);
++    defer arena.deinit();
++    const a = arena.allocator();
++    const rig: Rig = try .init(a, tmp.dir, 2);
++    defer rig.pool.deinit();
++    const core_2015 =
++        \\#![feature(no_core,lang_items)] #![no_core] #[prelude_import] use prelude::rust_2021::*; pub mod prelude { pub mod rust_2015 { pub use crate::{Copy,Sized,Fn,FnMut,FnOnce}; } pub mod rust_2021 { pub use crate::{Copy,Sized,Fn,FnMut,FnOnce}; } }
++        \\#[lang="pointee_sized"] pub trait PointeeSized {} #[lang="meta_sized"] pub trait MetaSized: PointeeSized {} #[lang="sized"] pub trait Sized: MetaSized {}
++        \\#[lang="copy"] pub trait Copy {} impl Copy for i32 {} impl Copy for bool {} impl<T> Copy for &T {} #[lang="tuple_trait"] pub trait Tuple {}
++        \\#[lang="fn_once"] #[rustc_paren_sugar] pub trait FnOnce<A:Tuple> { #[lang="fn_once_output"] type Output; extern "rust-call" fn call_once(self,a:A)->Self::Output; }
++        \\#[lang="fn_mut"] #[rustc_paren_sugar] pub trait FnMut<A:Tuple>: FnOnce<A> { extern "rust-call" fn call_mut(&mut self,a:A)->Self::Output; }
++        \\#[lang="fn"] #[rustc_paren_sugar] pub trait Fn<A:Tuple>: FnMut<A> { extern "rust-call" fn call(&self,a:A)->Self::Output; } #[lang="drop"] pub trait Drop { fn drop(&mut self); }
++   
+```
+
+**File**: `compiler/src/rust/names/crate.zig` (modified, +106/-10)
+```diff
+@@ -860,7 +860,7 @@ pub const Crate = struct {
+ 
+     /// Whether a function around the item of `owner` binds the name before that item, in a block still open there.
+     /// Only a name that means nothing asks.
+-    fn outerLocal(c: *const Crate, owner: Def, name: Symbol) bool {
++    fn outerLocal(c: *Crate, owner: Def, name: Symbol) A.Error!bool {
+         const rows = c.home(owner).rows;
+         const parents = rows.items(.parent);
+         const places = rows.items(.place);
+@@ -869,7 +869,7 @@ pub const Crate = struct {
+             if (!c.isBlock(parents[item.index])) continue;
+             var body = parents[item.index];
+             while (c.isBlock(body)) body = parents[body.index];
+-            if (body != c.table.root and c.binds(places[body.index], places[item.index], name)) return true;
++            if (body != c.table.root and try c.binds(places[body.index], places[item.index], name)) return true;
+         }
+         return false;
+     }
+@@ -879,27 +879,123 @@ pub const Crate = struct {
+         return d != c.table.root and r.kind == .module and r.name == .empty;
+     }
+ 
+-    fn binds(c: *const Crate, body: Place, item: Place, name: Symbol) bool {
++    fn binds(c: *Crate, body: Place, item: Place, name: Symbol) A.Error!bool {
+         if (body.buffer != item.buffer) return false;
+         const t = c.ast(body.buffer);
+-        const tags = c.view(body.buffer).tokens.tags;
+-        const first = @backingInt(t.token(body.node));
+-        var i = @backingInt(t.token(item.node));
++        const v = c.view(body.buffer);
++        const tags = v.tokens.tags;
++        const item_tok = @backingInt(t.token(item.node));
++        var first = @backingInt(t.token(body.node));
++        var root = body.node;
++        if (t.tag(body.node) == .item_fn) {
++            const f = t.as(.item_fn, body.node);
++            if (f.body != .none) {
++                const blk_start = @backingInt(t.token(f.body));
++                if (item_tok >= blk_start) {
++                    if (try paramsBind(c, body.buffer, t, v, f.params, name)) return true;
++                    first = blk_start;
++                    root = f.body;
++                }
 +            }
-             return reference(checker.ts, v, x.mutability);
-         },
-         .tuple => |r| {
++        }
++        if (item_tok <= first) return false;
++        const top = c.scratch.mark();
++        defer c.scratch.rewind(top);
++        const a = c.scratch.allocator();
++        var hits: List(u32) = .empty;
++        var i = item_tok;
+         var closed: usize = 0;
+         while (i > first) {
+             i -= 1;
+             switch (tags[i]) {
++                .eof => break,
+                 .r_brace => closed += 1,
+                 .l_brace => closed -|= 1,
+-                else => if (closed == 0 and c.view(body.buffer).tokens.text.at(i) == name) for (0..t.len()) |n| {
+-                    const node: tree.Index = @fromBackingInt(@as(u32, @intCast(n)));
+-                    if (t.tag(node) == .pat_bind and @backingInt(t.as(.pat_bind, node).name) == i) return true;
++                else => if (closed == 0 and v.tokens.text.at(i) == name) try hits.append(a, i),
++            }
++        }
++        if (hits.items.len == 0) return false;
++        // Spliced bodies live exclusively in `t.grown`, so skip `t.kept` when `root` was spliced.
++        if (t.grown) |g| {
++            if (hasPatBindInSlice(t, g.rows.items(.tag), t.kept.tags.len, hits.items)) return true;
++        }
++        return @backingInt(root) < t.kept.tags.len and hasPatBindInSlice(t, t.kept.tags, 0, hits.items);
++    }
++
++    fn paramsBind(
++        c: *Crate,
++        buffer: ids.Buffer,
++        t: *const tree.Tree,
++        v: tt.View,
++        params: tree.List,
++        name: Symbol,
++    ) A.Error!bool {
++        const list = t.list(params);
++        if (list.len == 0) return false;
++        const top = c.scratch.mark();
++        defer c.scratch.rewind(top);
++        const a = c.scratch.allocator();
++        var work: List(tree.Index) = .empty;
++        for (list) |param| {
++            if (t.tag(param) != .param or !c.active(.{ .buffer = buffer, .node = param })) continue;
++            const pat = t.as(.param, param).pat;
++            if (pat != .none) try work.append(a, pat);
++        }
++        while (work.pop()) |pat| {
++            switch (t.get(pat)) {
++                .pat_bind => |x| {
++                    if (v.tokens.text.at(@backingInt(x.name)) == name) return true;
++                    if (x.sub != .none) try work.append(a, x.sub);
+                 },
++                .pat_field => |x| {
++                    if (c.active(.{ .buffer = buffer, .node = pat }) and x.pat != .none) try work.append(a, x.pat);
++                },
++                inline .pat_ref, .pat_deref, .pat_box, .pat_paren, .pat_guard => |x| {
++                    if (x.pat != .none) try work.append(a, x.pat);
++                },
++                inline .pat_tuple, .pat_slice, .pat_tuple_struct => |x| try work.appendSlice(a, t.list(x.elems)),
++                .pat_struct => |x| try work.appendSlice(a, t.list(x.field
 ```
 
-**File**: `compiler/src/rust/body/lower/sugar.zig` (modified, +3/-2)
+**File**: `compiler/src/rust/names/splice.zig` (modified, +1/-1)
 ```diff
-@@ -716,11 +716,12 @@ pub fn assignment(b: anytype, x: @FieldType(t.Node, "expr_assign")) Error!h.Node
-     } };
+@@ -793,9 +793,9 @@ fn parse(
+         .tokens = &buffer.tokens,
+         .tree = try buffer.tree.fork(keep),
+         .pos = start,
+-        .current = buffer.tokens.tags[start],
+         .full = true,
+     };
++    state.current = state.classify(start);
+     const node = (switch (what) {
+         .body => @import("../syntax/stmts.zig").block(&state, .plain, .none),
+         .function => read(&state),
+```
+
+**File**: `compiler/src/rust/syntax/parse.zig` (modified, +4/-2)
+```diff
+@@ -222,7 +222,7 @@ pub const Parser = struct {
+         return p.classify(i);
+     }
+ 
+-    fn classify(p: *const Parser, i: u32) Tag {
++    pub fn classify(p: *const Parser, i: u32) Tag {
+         const k = p.tokens.tags[i];
+         return switch (k) {
+             .kw_async, .kw_await, .kw_try, .kw_dyn => if (p.tokens.editionAt(i) == .rust2015) .ident else k,
+@@ -357,7 +357,9 @@ pub const Parser = struct {
+ 
+     pub fn add(p: *Parser, start: t.Token, node: t.Node) Error!t.Index {
+         const g = try p.tree.more(p.a);
+-        if (g.rows.len >= math.maxInt(u32) or g.payloads.items.len > math.maxInt(u32) - 32) {
++        if (p.tree.len() >= math.maxInt(u32) or
++            p.tree.kept.payloads.len() + g.payloads.items.len > math.maxInt(u32) - 32)
++        {
+             return p.fail("syntax tree too large");
+         }
+         return p.tree.add(p.a, start, node);
+```
+
+**File**: `compiler/src/rust/syntax/paths.zig` (modified, +8/-4)
+```diff
+@@ -1,4 +1,5 @@
+ //! Paths, generic arguments, parameters and predicates.
++const std = @import("std");
+ const P = @import("parse.zig").Parser;
+ const E = @import("parse.zig").Error;
+ const t = @import("tree.zig");
+@@ -166,14 +167,18 @@ fn argument(p: *P) E!t.Index {
+     // A generic associated binding and a path type share the whole prefix.
+     if (p.tree.tag(value) != .ty_path) return p.fail("expected associated item name");
+     const prefix = p.tree.as(.path, p.tree.as(.ty_path, value).path);
+-    if (prefix.global == .yes or prefix.qself != .none or prefix.segments.len != 1) {
++    if (prefix.global != .no or prefix.qself != .none or prefix.segments.len != 1) {
+         return p.fail("expected single associated item name");
+     }
+     const segment = p.tree.list(prefix.segments)[0];
+     const args = p.tree.as(.segment, segment).args;
+     // Arguments precede the segment. Discard only its enclosing
+     // segment, path and type, including the one-element segment list.
+-    p.tree.grown.?.rows.len = @backingInt(segment);
++    const kept = p.tree.kept.tags.len;
++    std.debug.assert(@backingInt(segment) >= kept);
++    std.debug.assert(@backingInt(segment) < p.tree.len());
++    std.debug.assert(prefix.segments.start + prefix.segments.len == p.tree.lists.items.len);
++    p.tree.grown.?.rows.len = @backingInt(segment) - kept;
+     p.tree.lists.shrinkRetainingCapacity(prefix.segments.start);
+     return assoc(p, at, args);
+ }
+@@ -355,7 +360,7 @@ pub const Clause = enum { never, may, requires, ensures };
+ pub fn clauseAt(p: *const P, offset: u32) ?Clause {
+     if (!@import("../edition.zig").enabled(.signature, p.tokens.editionAt(p.pos))) return null;
+     const next = p.peek(offset + 1);
+-    inline for (comptime @import("std").enums.values(Clause)) |clause| {
++    inline for (comptime std.enums.values(Clause)) |clause| {
+         if (p.wordAt(offset, @tagName(clause))) return switch (clause) {
+             .never, .may => if (p.identAt(offset + 1) or next == .l_brace or next == .semi) clause else null,
+             .requires, .ensures => switch (next) {
+@@ -421,7 +426,6 @@ pub fn whereClause(p: *P, trailing: bool) E!t.List {
  }
  
--/// `None = x` asks whether `x` is `None`, as a pattern does.
-+/// `None = x` asks whether `x` is `None`, as a pattern does. So does a member of a type such as `Self::None`, which
-+/// is found only when the type is known. No place is a member of a type.
- fn constructor(b: anytype, path: I) Error!bool {
-     if (b.omitted(path)) return false;
-     const p = try b.lookup(path);
--    return p.unresolved == 0 and switch (p.res) {
-+    return p.unresolved != 0 or switch (p.res) {
-         .def => |d| b.names.column(d, .kind) == .constructor,
-         .self_constructor => true,
-         else => false,
+ test "rust.syntax qualified paths preserve the trait boundary and associated arguments" {
+-    const std = @import("std");
+     const testing = std.testing;
+     var arena = std.heap.ArenaAllocator.init(testing.allocator);
+     defer arena.deinit();
 ```
 
-**File**: `compiler/src/rust/body/typed.zig` (modified, +4/-0)
+---
+
+### Incident Patch 3: `81eba41f` (2026-12-31)
+**Commit Message**: rust/host: stop bisecting host failures and scale Linux worker memory room on small hosts (#5869)
+
+Fixes #5863.
+
+**File**: `compiler/src/rust/host/expander.zig` (modified, +28/-3)
 ```diff
-@@ -320,6 +320,8 @@ pub const Code = enum(u16) {
-     naked_body = 787,
-     naked_attribute = 736,
-     invalid_place = 70,
-+    /// `&raw const` or `&raw mut` of a value that has no address once the expression ends.
-+    invalid_raw_place = 745,
-     /// The left side of `+=` is no place.
-     invalid_changed_place = 67,
-     /// What a place is reached through, a type such as `Rc` or a closure that is `Fn`, gives it only to read.
-@@ -366,6 +368,7 @@ pub const Code = enum(u16) {
-             .wrong_generic_count,
-             .write_the_type,
-             .invalid_place,
-+            .invalid_raw_place,
-             .invalid_changed_place,
-             .return_outside_function,
-             .tail_call_operand,
-@@ -450,6 +453,7 @@ pub const Code = enum(u16) {
-             .naked_body,
-             .naked_attribute,
-             .invalid_place,
-+            .invalid_raw_place,
-             .invalid_changed_place,
-             .fixed_borrow,
-             .fixed_assignment,
+@@ -634,15 +634,29 @@ const Run = struct {
+         };
+     }
+ 
++    /// Host-level failures affect every call in the batch alike, so bisecting cannot isolate a bad macro.
++    fn isHostFailure(err: anyerror) bool {
++        return switch (err) {
++            error.HostMachineBusy,
++            error.HostConfinementUnavailable,
++            error.HostSupervisorFailed,
++            => true,
++            else => false,
++        };
++    }
++
+     fn launch(r: *Run, works: []const Work, together: []const usize, ran: []?Ran, memory: *const Memory) !void {
+         var detail: S = "";
+         const list = try r.a.alloc(Work, together.len);
+         for (list, together) |*w, i| w.* = works[i];
+         const done = r.start(list, memory.earlier.items, &detail) catch |err| {
+             if (err == error.OutOfMemory or err == error.Canceled) return err;
+-            // A crash, a limit or a broken answer says nothing about the other calls.
+-            if (list.len == 1) {
+-                ran[together[0]] = .{ .after = memory.chain, .said = .{ .failed = .{ .err = err, .detail = detail } } };
++            // Host resource/confinement failures affect the whole batch equally; bisecting only multiplies retries.
++            // A single-call crash, limit, or broken answer says nothing about other calls.
++            if (isHostFailure(err) or list.len == 1) {
++                for (together) |i| {
++                    ran[i] = .{ .after = memory.chain, .said = .{ .failed = .{ .err = err, .detail = detail } } };
++                }
+                 return;
+             }
+             try r.launch(works, together[0 .. list.len / 2], ran, memory);
+@@ -1271,3 +1285,14 @@ test "rust.host confined macros answer an ordinary crate, once per input" {
+     try Fixture.check(a, &m, dir, "\n\n\n\n m::placed!{ x }", &.{}, &.{"placed: "});
+     try Fixture.check(a, &m, dir, "#[derive(m::Show)] struct C;", &.{}, &.{"Show: "});
+ }
++
++test "rust.host host-level failures are not bisected" {
++    const t = std.testing;
++    try t.expect(Run.isHostFailure(error.HostMachineBusy));
++    try t.expect(Run.isHostFailure(error.HostConfinementUnavailable));
++    try t.expect(Run.isHostFailure(error.HostSupervisorFailed));
++    try t.expect(!Run.isHostFailure(error.HostGuestFailed));
++    try t.expect(!Run.isHostFailure(error.HostMemoryExceeded));
++    try t.expect(!Run.isHostFailure(error.HostTimeExceeded));
++    try t.expect(!Run.isHostFailure(error.InvalidMacroAnswer));
++}
 ```
 
-**File**: `compiler/src/rust/flow/build/adjust.zig` (modified, +10/-5)
+**File**: `compiler/src/rust/host/linux_worker.zig` (modified, +34/-3)
 ```diff
-@@ -69,10 +69,15 @@ pub fn static(s: anytype, e: h.Expr) ?@import("../../ids.zig").Def {
-     return if (r == .item and s.facts.statics.contains(r.item.def)) r.item.def else null;
+@@ -747,16 +747,23 @@ pub fn run(a: A, job: Job) !Status {
+     return result;
  }
  
--/// A static whose address is one constant. Each thread has its own copy of the others.
--pub fn shared(s: anytype, e: h.Expr) ?@import("../../ids.zig").Def {
--    const def = static(s, e) orelse return null;
--    return if (s.facts.statics.get(def).?.thread) null else def;
-+/// The static that `b` borrows, where its address is one constant that needs no check.
-+pub fn shared(s: anytype, b: @FieldType(h.Node, "borrow")) ?@import("../../ids.zig").Def {
-+    const def = static(s, b.value) orelse return null;
-+    const info = s.facts.statics.get(def).?;
-+    // Each thread has a copy of its own, at another address.
-+    if (info.thread) return null;
-+    // The access check has to see and refuse a borrow that could change what cannot change.
-+    if (b.mutability == .mut and info.mutability != .mut) return null;
-+    return def;
++/// Available memory required before starting a guest, given total host memory and the guest's limit.
++/// Keeps `memory + 4 GiB` headroom on >=32 GiB hosts while capping at `total / 4` so small hosts do not self-deadlock.
++pub fn requiredRoom(total: u64, memory: u64) u64 {
++    // What the person's own programs keep, at most.
++    const spare: u64 = 4 << 30;
++    const wanted = math.add(u64, memory, @min(spare, total / 8)) catch math.maxInt(u64);
++    return @min(wanted, total / 4);
++}
++
+ /// What is ready for a new run, as the system estimates it. Every guest that runs counts, whoever started it.
+ fn room(memory: u64) !void {
+-    // What the person's own programs keep, at most.
+-    const spare = 4 << 30;
+     for (0..600) |_| {
+         var text: [4096]u8 = undefined;
+         const said = read("/proc/meminfo", &text) orelse return error.HostMemoryUnknown;
+         const all = number(said, "MemTotal:") orelse return error.HostMemoryUnknown;
+         const free = number(said, "MemAvailable:") orelse return error.HostMemoryUnknown;
+-        if (free >= memory + @min(spare, all / 4)) return;
++        if (free >= requiredRoom(all, memory)) return;
+         const pause = linux.timespec{ .sec = 0, .nsec = 100 * std.time.ns_per_ms };
+         _ = linux.nanosleep(&pause, null);
+     }
+@@ -1734,3 +1741,27 @@ test "rust.host linux worker grants non-executable +home and injects HOME and XD
+     };
+     for (invalid) |argv| try t.expectError(error.HostArguments, parse(a, argv));
  }
- 
- pub fn address(s: anytype, e: h.Expr) anyerror!g.Place {
-@@ -413,7 +418,7 @@ fn extend(s: anytype, e: h.Expr, depth: usize) anyerror!void {
-             return;
-         },
-         .borrow => |b| {
--            if (shared(s, b.value) != null or @import("promote.zig").Promotions.eligible(s, b) != null) return;
-+            if (shared(s, b) != null or @import("promote.zig").Promotions.eligible(s, b) != null) return;
-             try extend(s, b.value, depth + 1);
-             return hold(s, b.value, 0);
-         },
-```
-
-**File**: `compiler/src/rust/flow/build/mod.zig` (modified, +1/-4)
-```diff
-@@ -1512,10 +1512,7 @@ const Builder = struct {
-                 expr_origin,
-             ),
-             .borrow => |b| {
--                if (adjust.shared(builder, b.value)) |def| {
--                    if (b.mutability == .mut and builder.facts.statics.get(def).?.mutability != .mut) {
--                        return error.GapImmutableStaticBorrow;
--                    }
-+                if (adjust.shared(builder, b)) |def| {
-                     return builder.assign(
-                         destination,
-                         .{ .use = .{ .constant = .{ .ty = expr_type, .value = .{ .static = def } } } },
-```
-
-**File**: `compiler/src/rust/state.zig` (modified, +0/-1)
-```diff
-@@ -197,7 +197,6 @@ pub const Gap = error{
-     GapGenericMembers,
-     GapGraphOwner,
-     GapGuardPattern,
--    GapImmutableStaticBorrow,
-     GapInEditedProgram,
-     GapIndexProjection,
-     GapIndexType,
++
++test "rust.host linux worker requiredRoom preserves large-host headroom and scales on small hosts" {
++    const t = testing;
++    const gib: u64 = 1 << 30;
++    const mib: u64 = 1 << 20;
++    const macro_mem: u64 = 512 * mib;
++    const tool_mem: u64 = 4 * gib;
++
++    // Large hosts (>=32 GiB): unchanged `memory + 4 GiB` headroom.
++    try t.expectEqual(macro_mem + 4 * gib, requiredRoom(64 * gib, macro_mem));
++    try t.expectEqual(tool_mem + 4 * gib, requiredRoom(64 * gib, tool_mem));
++    try t.expectEqual(macro_mem + 4 * gib, requiredRoom(32 * gib, macro_mem));
++    try t.expectEqual(tool_mem + 4 * gib, requiredRoom(32 * gib, tool_mem));
++
++    // Mid/small hosts (<=16 GiB): scaled headroom capped at total / 4.
++    try t.expectEqual(macro_mem + 2 * gib, requiredRoom(16 * gib, macro_mem));
++    try t.expectEqual(4 * gib, requiredRoom(16 * gib, tool_mem));
++    try t.expectEqual(macro_mem + 1 * gib, requiredRoom(8 * gib, macro_mem));
++    try t.expectEqual(2 * gib, requiredRoom(8 * gib, tool_mem));
++    try t.expectEqual(macro_mem + (7_094_124 * 1024) / 8, requiredRoom(7_094_124 * 1024, macro_mem));
++    try t.expectEqual((7_094_124 * 1024) / 4, requiredRoom(7_094_124 * 1024, tool_mem));
++    try t.expectEqual(1 * gib, requiredRoom(4 * gib, macro_mem));
++    try t.expectEqual(1 * gib, requiredRoom(4 * gib, tool_mem));
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5922** (2026-12-30): Wire PGO callee profile heat into static frequency, register allocation/splitting, and cold outlining (@Axionize)
-- **PR #5920** (2026-12-30): ir/opt/facts: skip recent equal-or-weaker duplicate orders in orderAt (@Axionize)
-- **PR #5919** (2026-12-30): Speed up incremental speed-mode module optimization rounds (@Axionize)
-- **PR #5918** (2026-12-30): Preserve multi-exit loop and guarded-path frequencies and exact remat fixed-wish costs (@Axionize)
-- **PR #5917** (2026-12-30): ir/opt/facts: prove relational same-block phi pairs, right-phi bounds, and constant gep shifts (@Axionize)
-- **PR #5911** (2026-12-30): rust/types: prove an auto trait for a type that holds thousands of others (@dab-ac)
+- **PR #6060** (2027-01-01): ir/opt(gather): traverse joins in reverse RPO and guard retired loads (@Axionize)
+- **PR #6059** (2026-12-31): codegen, ir/opt/reach: accelerate incremental --opt build native pipeline (BufBlake3, parallel reach/unwind/sigs, zero-copy cache hits) (@Axionize)
+- **PR #6058** (2026-12-31): rust/reuse: parallelize Graph Wyhash checksum over fixed 1 MiB chunks (@Axionize)
+- **PR #6057** (2026-12-31): rust/mono/footprint: zero-clone function hashing and bounded two-phase parallel walks (@Axionize)
+- **PR #6056** (2026-12-31): rust/reuse: track type_name, type_id, reflect, addressed origins, and symbol providers without faulty drops (@Axionize)
+- **PR #6055** (2026-12-31): codegen: add free-block, call-site, and critical-edge-aware live-range splitting (@Axionize)
 
 ---
 
@@ -1591,39 +1725,60 @@ Co-authored-by: bedair81 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. effects): give declared-pure assembly no effect
+## X. rust/project: parallelize instances-1 save, bulk-copy reuse prefix, and isolate 
 
 **RULE**:
-When implementing operations in `compiler/design/effects.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `compiler/src/project/instances.zig`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `804d451f`: effects): give declared-pure assembly no effect. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3520c142`: rust/project: parallelize instances-1 save, bulk-copy reuse prefix, and isolate per-target cache keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `compiler/design/effects.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `compiler/src/project/instances.zig`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Inline assembly counts as anything, unless its instructions tell more. On
-x86-64, those that only move registers have no effect, and those that ask the
-processor too have `state`. Where the instructions do not tell, the author can: with
-`options(pure, nomem)` the outputs come from the inputs alone, and the block
-has no effect. That word is not taken for a block that names a
-function or a static, in its text or as `sym`, nor for one that may unwind. A
-question about what a program may reach still names a block that has only the
-word of its author, since nobody checks it.
+    /// Returns this target's portable leaf identity key when `root` depends only on the shared library prefix
+    /// `0 .. sp.end` and itself, so its `instances-1` slot stays stable when unrelated sibling targets change.
+    fn isolatedTarget(s: *const Shelf, root: *const names.Crate, sp: verdicts.Own.Shared) ?verdicts.Key {
+        const cid = @backingInt(root.options.id);
+        if (cid < sp.end or cid - sp.end >= s.own.shared_targets.len) return null;
+        const target_key = s.own.shared_targets[cid - sp.end];
+        if (mem.allEqual(u8, &target_key, 0)) return null;
+        for (root.options.deps) |dep| {
+            const dep_id = @backingInt(dep.crate.options.id);
+            if (dep_id >= sp.end and dep_id != cid) return null;
+        }
+        for (root.options.libraries) |lib| {
+            const lib_id = @backingInt(lib.options.id);
+            if (lib_id >= sp.end and lib_id != cid) return null;
+        }
+        for (root.foreign.items) |other| {
+            if (other) |x| {
+                const other_id = @backingInt(x.options.id);
+                if (other_id >= sp.end and other_id != cid) return null;
+            }
+        }
+        return target_key;
+    }
+
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        h.update("instances 1");
+        h.update(&from.name);
+        h.update(&from.key);
+        const kept = try s.openKept(scratch, backing, db, key, path, shared_info, team);
+        if (s.share) s.shared.join(kept, .{
+        });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `804d451f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3520c142` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

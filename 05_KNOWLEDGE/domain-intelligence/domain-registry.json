@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T07:26:35.565Z",
+  "last_updated": "2027-01-01T07:43:14.163Z",
   "total_records": 5145,
   "domains": {
     "A": {
@@ -17529,8 +17529,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "4805aa0de4e1411de0cacf2e1bcada430864a9c6056d0b45a7dc6e2d69d74dd6",
-      "created_at": "2026-12-31T00:45:57.657Z"
+      "content_hash": "86b9bc5c6e695401965c6e12992384c34e8e7602a85b64e5bf32204367d66ede",
+      "created_at": "2027-01-01T07:43:00.520Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -17589,8 +17589,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "dc61396bd5c3ccfe24495074bb26caebb3dce62fa7909c9f1041eaa3f0e7ae0d",
-      "created_at": "2026-12-31T00:46:04.402Z"
+      "content_hash": "9160768b689d1c1f2f14ef45119a0d1d216b023ec50858ae1c7862f91fd1c5f6",
+      "created_at": "2027-01-01T07:43:14.163Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -30918,8 +30918,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "0324080382a8b8fbd677839f3d88f8af2a848992c080f56ee37592f8fa8f844a",
-      "created_at": "2026-12-30T21:35:45.995Z"
+      "content_hash": "c373ee3ff20ffde73a7c648fc325e983646abbba54b7a1aaae55f447afde125f",
+      "created_at": "2027-01-01T07:43:04.599Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -50344,8 +50344,8 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaChat4-708B-A41B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigachat4-708b-a41b-research-knowledge-intelligence-ai-sage-gigachat4.md",
       "repository": "ai-sage/GigaChat4-708B-A41B",
-      "content_hash": "04bb8c6aa3486005852bbd6fc944429e7107f9c581f507622c82d25bce3e119d",
-      "created_at": "2026-12-18T01:19:53.232Z"
+      "content_hash": "05c6c879bb0b10f4b831602f269e734508ae2f507d8525253d4fac00cda2cf66",
+      "created_at": "2027-01-01T07:42:48.592Z"
     },
     "DOM-D-33234269": {
       "record_id": "DOM-D-33234269",
@@ -50395,8 +50395,8 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigachat4-708b-a41b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigachat4-708b-a41b-learnings-research-knowledge-intelligence-hf-ai-s.md",
       "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
-      "content_hash": "4ad5c663c19cda6a7d78249b2a9237ff6eeb1aaa4102d2886110a34caba139a8",
-      "created_at": "2026-12-18T01:20:17.378Z"
+      "content_hash": "a28d8e0a700fdf01d059912569e1cc686f2a137a7209a3eb0d42a6160a4a121d",
+      "created_at": "2027-01-01T07:43:11.274Z"
     },
     "DOM-H-C23687A0": {
       "record_id": "DOM-H-C23687A0",
@@ -84642,8 +84642,8 @@
       "title": "Technical Construction Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-technical-construction-intelligence-indexable-inc-blaze-core.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "0d0a86fae1d553e1f560d889e3b846f7fdf00b04a56079839f352289bd81657f",
-      "created_at": "2026-12-30T07:27:53.869Z"
+      "content_hash": "8a142b057c363e3f2e752890b0d839c97ef6629d8bfe084b7063cedad239425e",
+      "created_at": "2027-01-01T07:42:52.553Z"
     },
     "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant",
@@ -84651,8 +84651,8 @@
       "title": "Technical Construction Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-learnings-technical-construction-intelligence-indexable-inc-.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "ca8ef6dcb1419ca41eda0b18a2c933173ebbfdb9cdff8820d78755bc23a9966b",
-      "created_at": "2026-12-30T07:28:14.657Z"
+      "content_hash": "e0e907ff8d01866b915b4f3b45aa73d76c5365ef605e8274b1c1506cb1bca27c",
+      "created_at": "2027-01-01T07:43:09.691Z"
     },
     "DOM-H-1AA7F0F5": {
       "record_id": "DOM-H-1AA7F0F5",
