@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-C3I8",
-    "timestamp": "2026-12-30T07:27:58.400Z",
-    "repository": "erkamyaman/unslop-anything",
-    "learningId": "learn-github-erkamyaman-unslop-anything",
-    "contentHash": "92fab8381e6ba84547c2e9bdcbc2430cd344384373af54f022ba21d39927fccb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-C5IQ",
-    "timestamp": "2026-12-30T07:28:01.010Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "e066c2b5822eabe8a602be8517000b87af32f190b99e3ea7ee2187928c1164a3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-C7TL",
-    "timestamp": "2026-12-30T07:28:03.993Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "d20608fc04d50672e4b54153fccdce4407033ecef636e046814f6ebb2f5992e7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-C962",
     "timestamp": "2026-12-30T07:28:05.738Z",
     "repository": "slatedb/slatedb",
@@ -7492,6 +7447,51 @@
     "contentHash": "bc079a48d3d230729dec76ac3003f579ecdbfaa19275cb4da47b9d9d0d4e6d53",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-VRZR",
+    "timestamp": "2027-01-01T08:14:36.663Z",
+    "repository": "ai-sage/GigaChat4-37B-A4B",
+    "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
+    "contentHash": "3b16f0db9781f6b9a761eaa1039e7420704c2870ee48271cb8d9b1e3238ab7ec",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-W7JZ",
+    "timestamp": "2027-01-01T08:14:56.831Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "e88761b5332a40fdd4ced6c105069b8f5ed5b0c55097d25071be33c5d19ee41d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-WQGW",
+    "timestamp": "2027-01-01T08:15:21.344Z",
+    "repository": "momenbasel/PureMac",
+    "learningId": "learn-github-momenbasel-puremac",
+    "contentHash": "4df086428591c159d2a3728172bc840e008076814a5f57001bb55b056a2bd433",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

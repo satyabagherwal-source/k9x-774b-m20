@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T07:55:34.395Z",
+  "last_updated": "2027-01-01T08:16:14.649Z",
   "directives": [
     {
       "id": "CD-001",
@@ -213126,6 +213126,101 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FAD5A4-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-XV6M",
+      "directive_title": "Multi-Tenant Role Isolation Separation Invariant",
+      "source_repo": "volcengine-openviking-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XV6M-multi-tenant-role-isolation-separation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-W7YU",
+      "directive_title": "Multi-Tenant Role Isolation Separation Invariant",
+      "source_repo": "volcengine/OpenViking",
+      "source_commit": "03cee3e0",
+      "staged_file": "11_INBOX/candidate-directives/CD-W7YU-multi-tenant-role-isolation-separation-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-XR78",
+      "directive_title": "APFS Clone & Deduplication Aware Size Calculation",
+      "source_repo": "momenbasel-puremac-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XR78-apfs-clone-deduplication-aware-size-calculation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WQVS",
+      "directive_title": "APFS Clone & Deduplication Aware Size Calculation",
+      "source_repo": "momenbasel/PureMac",
+      "source_commit": "fb8fbc4e",
+      "staged_file": "11_INBOX/candidate-directives/CD-WQVS-apfs-clone-deduplication-aware-size-calculation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-XR79",
+      "directive_title": "Subprocess Binary Pre-Flight & Shim Interception Rule",
+      "source_repo": "momenbasel-puremac-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XR79-subprocess-binary-pre-flight-shim-interception-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WVK2",
+      "directive_title": "Clamped Hybrid State Recurrence Invariant",
+      "source_repo": "hf-ai-sage-gigachat4-37b-a4b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WVK2-clamped-hybrid-state-recurrence-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-WVK3",
+      "directive_title": "Logit Soft-Capping & RoPE YaRN Boundedness Invariant",
+      "source_repo": "hf-ai-sage-gigachat4-37b-a4b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WVK3-logit-soft-capping-rope-yarn-boundedness-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-1A4E37",
+      "directive_title": "iCloud Drive File Provider Metadata Desynchronization & Finder Freezes (BUG-PUREMAC-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "momenbasel-puremac",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1A4E37-icloud-drive-file-provider-metadata-desy.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-2539BD",
+      "directive_title": "Admin Key Overwrite and Session Hijacking During User Creation (BUG-OV-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "volcengine-openviking",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2539BD-admin-key-overwrite-and-session-hijackin.md",
       "staged_date": "2027-01-01"
     }
   ]

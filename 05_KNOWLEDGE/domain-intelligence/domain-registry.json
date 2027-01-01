@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T07:55:34.819Z",
-  "total_records": 5145,
+  "last_updated": "2027-01-01T08:16:15.234Z",
+  "total_records": 5148,
   "domains": {
     "A": {
       "total": 66,
@@ -2057,7 +2057,7 @@
       ]
     },
     "G": {
-      "total": 746,
+      "total": 748,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2804,11 +2804,13 @@
         "domain_intelligence-architecture-intelligence-nex-agi-nex-n2-6-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-nex-agi-nex-n2-6-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-core-invariants",
-        "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-ai-sage-gigachat4-37b-a4b-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-ai-sage-gigachat4-37b-a4b-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1419,
+      "total": 1420,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4228,7 +4230,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-i",
         "DOM-H-561FDA9A",
         "domain_intelligence-technical-construction-intelligence-ista-daslab-inkling-2-mini-gsq-rco-gguf-core",
-        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-l"
+        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-l",
+        "DOM-H-ADB7C52D"
       ]
     },
     "I": {
@@ -11722,8 +11725,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "a40efdf8f09988ec34b37081e6c60fc32278a14ccfd4eb4f42ce29b9db5ef4ab",
-      "created_at": "2026-12-30T22:15:26.806Z"
+      "content_hash": "ffaea6f7deabb0e0061360350aaeaf2aae4ff6a6071c5e2b979291c4412e6dac",
+      "created_at": "2027-01-01T08:14:58.580Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -11791,8 +11794,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "f7d91830e46391b5bea3bd00aebbd03a5389ce38103c71a3f45f5af4dc65bfab",
-      "created_at": "2026-12-30T22:15:37.696Z"
+      "content_hash": "3104477f8b2428f518916af6e2ab42b8f402439773e67eeead5c36749ee781f9",
+      "created_at": "2027-01-01T08:16:15.234Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -54312,8 +54315,8 @@
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "repository": "momenbasel/PureMac",
-      "content_hash": "06adf30ec04b8aedede753e62a19054367b6e6a26b3445d850f3e479cbe8c23d",
-      "created_at": "2026-12-28T06:35:03.758Z"
+      "content_hash": "7780e46feb4548dbd33a4cea487c3b95da891241a531f74b8846dfb0e01a2630",
+      "created_at": "2027-01-01T08:15:23.598Z"
     },
     "DOM-D-C3063963": {
       "record_id": "DOM-D-C3063963",
@@ -54363,8 +54366,8 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-learnings-technical-construction-intelligence-momenbasel-pure.md",
       "repository": "momenbasel-puremac-learnings",
-      "content_hash": "50773fd6e0e557f0155755d2c9373298423ba627c6599eab123d6512626879f7",
-      "created_at": "2026-12-28T06:35:12.235Z"
+      "content_hash": "76394293cf4bf3317b8337a0dd26ddd285e05bde3ce5057b26217a741d624e79",
+      "created_at": "2027-01-01T08:16:10.716Z"
     },
     "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants",
@@ -94071,6 +94074,58 @@
       "repository": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings",
       "content_hash": "3e1efde2531b74baf19cd0d2d43d6d3ba9be093512d0ce58eb2a8f63affa6a03",
       "created_at": "2027-01-01T07:10:53.509Z"
+    },
+    "domain_intelligence-architecture-intelligence-ai-sage-gigachat4-37b-a4b-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-ai-sage-gigachat4-37b-a4b-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: ai-sage/GigaChat4-37B-A4B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-ai-sage-gigachat4-37b-a4b-architecture-intelligence-ai-sage-gigachat4-37b-a4b.md",
+      "repository": "ai-sage/GigaChat4-37B-A4B",
+      "content_hash": "bd9d9c8b6837009dd19f7368266641de2d27c6ba008e84c92a8a5f41678add1e",
+      "created_at": "2027-01-01T08:14:37.749Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-ai-sage-gigachat4-37b-a4b-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-ai-sage-gigachat4-37b-a4b-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-ai-sage-gigachat4-37b-a4b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-ai-sage-gigachat4-37b-a4b-learnings-architecture-intelligence-hf-ai-sage-giga.md",
+      "repository": "hf-ai-sage-gigachat4-37b-a4b-learnings",
+      "content_hash": "a9ea1121ba9a1eaa5aa3603557ad68d22f728b3bc9390464474249452bc781c7",
+      "created_at": "2027-01-01T08:15:29.583Z"
+    },
+    "DOM-H-ADB7C52D": {
+      "record_id": "DOM-H-ADB7C52D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Application Corruption via Code Signature Invalidation during Cache / Binary Cleanup (BUG-PUREMAC-02)",
+      "content": "Application bundles on macOS are cryptographic sealed units. Files inside `.app` cannot be unlinked via POSIX without invalidating the cryptographic bundle seal; any resource thinning requires ad-hoc or signature recreation via `/usr/bin/codesign`.",
+      "content_hash": "85b27c48494e6d8cd5818425e8c5b73901adf6502ac5e048c52c9b9ecb458e87",
+      "summary": "Unlinking localized strings folders (`.lproj`) or running naive `lipo -remove` on Mach-O files directly inside signed `.app` bundles invalid -> Application bundles on macOS are cryptographic sealed units. Files inside `.app` cannot be unlinked via POSIX without invalidating the crypt",
+      "provenance": {
+        "source_uri": "project://momenbasel-puremac/momenbasel-puremac-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T08:15:30.496Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (momenbasel-puremac)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #144; patch refactoring `BinaryThinner` to decouple plain file unlinking from sealed bundle resources and enforcing `CodeResources` re-signing."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T08:16:08.110Z"
     }
   }
 }

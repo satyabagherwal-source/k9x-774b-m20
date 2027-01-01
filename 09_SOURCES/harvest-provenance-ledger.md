@@ -23355,3 +23355,7 @@ Every entry in this ledger must capture:
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `b2f4f973` | Multi-dimensional audit evidence | 2027-01-01T07:43:03.467Z |
 | `learn-huggingface-openuncensored-inkling-2-mini-uncensored` | `https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2027-01-01T07:55:18.711Z |
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `26586131` | Multi-dimensional audit evidence | 2027-01-01T07:55:21.682Z |
+| `learn-huggingface-ai-sage-gigachat4-37b-a4b` | `https://huggingface.co/ai-sage/GigaChat4-37B-A4B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2027-01-01T08:14:36.669Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `03cee3e0` | Multi-dimensional audit evidence | 2027-01-01T08:14:56.837Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `fb8fbc4e` | Multi-dimensional audit evidence | 2027-01-01T08:15:21.350Z |
+| `learn-dom-h-adb7c52d` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2027-01-01T08:16:08.205Z |

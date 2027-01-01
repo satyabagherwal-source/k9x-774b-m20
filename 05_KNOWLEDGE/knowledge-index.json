@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T07:55:35.196Z",
+  "last_updated": "2027-01-01T08:16:16.209Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43711,
+  "total_items": 43733,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113546,10 +113546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "f58306d4",
-      "content_hash": "a40efdf8f09988ec34b37081e6c60fc32278a14ccfd4eb4f42ce29b9db5ef4ab",
+      "source_version": "03cee3e0",
+      "content_hash": "ffaea6f7deabb0e0061360350aaeaf2aae4ff6a6071c5e2b979291c4412e6dac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T22:15:26.806Z"
+      "persisted_at": "2027-01-01T08:14:58.580Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "f58306d4",
-      "content_hash": "023ac3dc1c208d8ce844e5de9b4360a8458780a5e396f2b2972b32a726d3ec39",
+      "source_version": "03cee3e0",
+      "content_hash": "672561b72cb1e626912692ed1230de2ffaa13bca07c47d29566a08a2f26c0a08",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T22:15:27.307Z"
+      "persisted_at": "2027-01-01T08:14:59.476Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -113607,9 +113607,9 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7d91830e46391b5bea3bd00aebbd03a5389ce38103c71a3f45f5af4dc65bfab",
+      "content_hash": "3104477f8b2428f518916af6e2ab42b8f402439773e67eeead5c36749ee781f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T22:15:37.696Z"
+      "persisted_at": "2027-01-01T08:16:15.234Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning",
@@ -113619,9 +113619,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for volcengine-openviking-learnings",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "4eb091684686f48652be76e934fa3151987488c25c6933a15ae9d67d85d96182",
+      "content_hash": "85d6c438b452cfbede035185c9f09c35aeda66564b6e6f7e930b70381bb3038b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T22:15:38.190Z"
+      "persisted_at": "2027-01-01T08:16:16.209Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -259746,8 +259746,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "f58306d4",
-      "content_hash": "74bf8e049ce143de9f46f436bcbd9c3602a6212259e6a1beee52ad9f6b886703",
+      "source_version": "03cee3e0",
+      "content_hash": "e88761b5332a40fdd4ced6c105069b8f5ed5b0c55097d25071be33c5d19ee41d",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -259905,6 +259905,16 @@
           "number": 16695,
           "title": "!: require the management key to change upstreams and profiles",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16925,
+          "title": "POSIX-TZif Direct Binary Zone Recovery Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16926,
+          "title": "Multi-Tenant Role Isolation Separation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259912,7 +259922,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T22:15:25.193Z",
+      "verified_at": "2027-01-01T08:14:56.252Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269823,8 +269833,8 @@
       "slug": "momenbasel-puremac",
       "platform": "github",
       "source_url": "https://github.com/momenbasel/PureMac",
-      "source_version": "bc88c360",
-      "content_hash": "59878266556a413a04cae86acb64af74598f8b3a04a09bbad12ee4e8c9885c59",
+      "source_version": "fb8fbc4e",
+      "content_hash": "4df086428591c159d2a3728172bc840e008076814a5f57001bb55b056a2bd433",
       "dossier_path": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "promoted_rules": [
@@ -269842,6 +269852,21 @@
           "number": 9432,
           "title": "bump to 3.3.0 (sha256 37a5e421061a)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16927,
+          "title": "FileProvider Framework Boundary Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16928,
+          "title": "APFS Clone & Deduplication Aware Size Calculation",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16929,
+          "title": "Subprocess Binary Pre-Flight & Shim Interception Rule",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269849,7 +269874,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T06:35:02.269Z",
+      "verified_at": "2027-01-01T08:15:20.763Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -328731,10 +328756,10 @@
       "relative_path": "08_VERIFICATION/momenbasel-puremac-verification-protocol-empirical-defect-shield-for-momenbasel-.md",
       "title": "Verification Protocol: Empirical Defect Shield for momenbasel/PureMac",
       "repository": "momenbasel/PureMac",
-      "source_version": "bc88c360",
-      "content_hash": "63f7b2fd708b179071db159fd63b7c2e7119be8ec60da4bbda60428165601bda",
+      "source_version": "fb8fbc4e",
+      "content_hash": "e2f305cdda8c60fc31dd3d4e71f3dd6a21c90702cab36ee66002661c881ae3ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:35:04.155Z"
+      "persisted_at": "2027-01-01T08:15:24.039Z"
     },
     "candidate_directive-release-netwatch-v1-0-0-diagnose-with-rule-maturity-and-earned-verdicts-dns": {
       "item_id": "candidate_directive-release-netwatch-v1-0-0-diagnose-with-rule-maturity-and-earned-verdicts-dns",
@@ -328768,9 +328793,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for momenbasel-puremac-learnings",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "86a697a4cff3430b063694020967acf42038b1035f66d51e0bb58f5487fee180",
+      "content_hash": "e4c2befccb308ac96b7c27e64aa046a2eb4160ecfacaa4e8f8d72a95ffc924bf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:35:12.668Z"
+      "persisted_at": "2027-01-01T08:16:11.228Z"
     },
     "rule-9433": {
       "learning_id": "rule-9433",
@@ -396975,16 +397000,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
       "source_version": "hf-ai-sage-gigachat4-37b-a4b",
-      "content_hash": "3070fb652e10a5b6d0ae9de76a29a42ba8222fa2dae0c5fec2693263495084a7",
+      "content_hash": "3b16f0db9781f6b9a761eaa1039e7420704c2870ee48271cb8d9b1e3238ab7ec",
       "dossier_path": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-37b-a4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-37b-a4b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 16922,
+          "title": "Clamped Hybrid State Recurrence Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16923,
+          "title": "Isolated Shared Expert Normalization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16924,
+          "title": "Logit Soft-Capping & RoPE YaRN Boundedness Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:50:13.098Z",
+      "verified_at": "2027-01-01T08:14:36.063Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -413798,10 +413839,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "repository": "momenbasel/PureMac",
-      "source_version": "bc88c360",
-      "content_hash": "06adf30ec04b8aedede753e62a19054367b6e6a26b3445d850f3e479cbe8c23d",
+      "source_version": "fb8fbc4e",
+      "content_hash": "7780e46feb4548dbd33a4cea487c3b95da891241a531f74b8846dfb0e01a2630",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T06:35:03.758Z"
+      "persisted_at": "2027-01-01T08:15:23.598Z"
     },
     "rule-11489": {
       "learning_id": "rule-11489",
@@ -413837,9 +413878,9 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "50773fd6e0e557f0155755d2c9373298423ba627c6599eab123d6512626879f7",
+      "content_hash": "76394293cf4bf3317b8337a0dd26ddd285e05bde3ce5057b26217a741d624e79",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T06:35:12.235Z"
+      "persisted_at": "2027-01-01T08:16:10.716Z"
     },
     "rule-11490": {
       "learning_id": "rule-11490",
@@ -617278,6 +617319,286 @@
       "content_hash": "35121fc379befc09ae6b5aa6222e952e66c29c18292727c622df99dde469b802",
       "domain_letter": "I",
       "persisted_at": "2027-01-01T07:55:31.156Z"
+    },
+    "rule-16922": {
+      "learning_id": "rule-16922",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16922,
+      "title": "Clamped Hybrid State Recurrence Invariant",
+      "source_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+      "source_version": "hf-ai-sage-gigachat4-37b-a4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:14:36.064Z"
+    },
+    "rule-16923": {
+      "learning_id": "rule-16923",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16923,
+      "title": "Isolated Shared Expert Normalization Invariant",
+      "source_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+      "source_version": "hf-ai-sage-gigachat4-37b-a4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:14:36.064Z"
+    },
+    "rule-16924": {
+      "learning_id": "rule-16924",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16924,
+      "title": "Logit Soft-Capping & RoPE YaRN Boundedness Invariant",
+      "source_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+      "source_version": "hf-ai-sage-gigachat4-37b-a4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:14:36.064Z"
+    },
+    "domain_intelligence-architecture-intelligence-ai-sage-gigachat4-37b-a4b-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-ai-sage-gigachat4-37b-a4b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-ai-sage-gigachat4-37b-a4b-architecture-intelligence-ai-sage-gigachat4-37b-a4b.md",
+      "title": "Architecture Intelligence: ai-sage/GigaChat4-37B-A4B Core Invariants",
+      "repository": "ai-sage/GigaChat4-37B-A4B",
+      "source_version": "hf-ai-sage-gigachat4-37b-a4b",
+      "content_hash": "bd9d9c8b6837009dd19f7368266641de2d27c6ba008e84c92a8a5f41678add1e",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T08:14:37.749Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ai-sage-gigachat4-37b-a4b": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ai-sage-gigachat4-37b-a4b",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ai-sage-gigachat4-37b-a4b-verification-protocol-empirical-defect-shield-for-a.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ai-sage/GigaChat4-37B-A4B",
+      "repository": "ai-sage/GigaChat4-37B-A4B",
+      "source_version": "hf-ai-sage-gigachat4-37b-a4b",
+      "content_hash": "d2edd5d50412047491d40429e94ab35f39401a31551726325fb3d02629898f13",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T08:14:38.344Z"
+    },
+    "rule-16925": {
+      "learning_id": "rule-16925",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16925,
+      "title": "POSIX-TZif Direct Binary Zone Recovery Rule",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "03cee3e0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:14:56.252Z"
+    },
+    "rule-16926": {
+      "learning_id": "rule-16926",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16926,
+      "title": "Multi-Tenant Role Isolation Separation Invariant",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "03cee3e0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:14:56.252Z"
+    },
+    "candidate_directive-posix-tzif-direct-binary-zone-recovery-rule": {
+      "item_id": "candidate_directive-posix-tzif-direct-binary-zone-recovery-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XV6M-posix-tzif-direct-binary-zone-recovery-rule.md",
+      "title": "POSIX-TZif Direct Binary Zone Recovery Rule",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "379ce4fbb61aead7aa5699e7a443565a57db966c05f9c1890e12b4284fab2a40",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T08:16:14.111Z"
+    },
+    "candidate_directive-multi-tenant-role-isolation-separation-invariant": {
+      "item_id": "candidate_directive-multi-tenant-role-isolation-separation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XV6M-multi-tenant-role-isolation-separation-invariant.md",
+      "title": "Multi-Tenant Role Isolation Separation Invariant",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e40223f63692d1584a2d62e705236246f413f78b488ddc23b428b994dde0517",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T08:16:14.649Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-volcengine-openviking": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-volcengine-openviking",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-volcengine-openviking-adr-subsystem-boundary-modular-decoupling-in-volcengine-op.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in volcengine/OpenViking",
+      "repository": "volcengine/OpenViking",
+      "source_version": "03cee3e0",
+      "content_hash": "228fb35507289cda71b269290db7637dfcd853013bf98aaa84e17f20ebcfbbc7",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T08:14:59.017Z"
+    },
+    "rule-16927": {
+      "learning_id": "rule-16927",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16927,
+      "title": "FileProvider Framework Boundary Invariant",
+      "source_url": "https://github.com/momenbasel/PureMac",
+      "source_version": "fb8fbc4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:15:20.763Z"
+    },
+    "rule-16928": {
+      "learning_id": "rule-16928",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16928,
+      "title": "APFS Clone & Deduplication Aware Size Calculation",
+      "source_url": "https://github.com/momenbasel/PureMac",
+      "source_version": "fb8fbc4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:15:20.763Z"
+    },
+    "rule-16929": {
+      "learning_id": "rule-16929",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16929,
+      "title": "Subprocess Binary Pre-Flight & Shim Interception Rule",
+      "source_url": "https://github.com/momenbasel/PureMac",
+      "source_version": "fb8fbc4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:15:20.763Z"
+    },
+    "candidate_directive-fileprovider-framework-boundary-invariant": {
+      "item_id": "candidate_directive-fileprovider-framework-boundary-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XR78-fileprovider-framework-boundary-invariant.md",
+      "title": "FileProvider Framework Boundary Invariant",
+      "repository": "momenbasel-puremac-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5c0087aabef8972eb5d43bf50b04156c380c524cc077358ca9da7f7791d5b809",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T08:16:08.949Z"
+    },
+    "candidate_directive-apfs-clone-deduplication-aware-size-calculation": {
+      "item_id": "candidate_directive-apfs-clone-deduplication-aware-size-calculation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XR78-apfs-clone-deduplication-aware-size-calculation.md",
+      "title": "APFS Clone & Deduplication Aware Size Calculation",
+      "repository": "momenbasel-puremac-learnings",
+      "source_version": "HEAD",
+      "content_hash": "56985c1f5c72f6fc0873ed16cc08893a5d20bbb9da941d4b6580809468613f17",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T08:16:09.541Z"
+    },
+    "candidate_directive-subprocess-binary-pre-flight-shim-interception-rule": {
+      "item_id": "candidate_directive-subprocess-binary-pre-flight-shim-interception-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XR79-subprocess-binary-pre-flight-shim-interception-rule.md",
+      "title": "Subprocess Binary Pre-Flight & Shim Interception Rule",
+      "repository": "momenbasel-puremac-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7be813cf221e8242b668a1a49d63c5eb66083090a49f7e12c9319cf4efcb78d6",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T08:16:10.138Z"
+    },
+    "candidate_directive-clamped-hybrid-state-recurrence-invariant": {
+      "item_id": "candidate_directive-clamped-hybrid-state-recurrence-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WVK2-clamped-hybrid-state-recurrence-invariant.md",
+      "title": "Clamped Hybrid State Recurrence Invariant",
+      "repository": "hf-ai-sage-gigachat4-37b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f0c8d0ae5d0bad369f13a666af49540b5e1cb28d867b9da7102e4ff7b99a764f",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T08:15:27.940Z"
+    },
+    "candidate_directive-isolated-shared-expert-normalization-invariant": {
+      "item_id": "candidate_directive-isolated-shared-expert-normalization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WVK3-isolated-shared-expert-normalization-invariant.md",
+      "title": "Isolated Shared Expert Normalization Invariant",
+      "repository": "hf-ai-sage-gigachat4-37b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d831e5330bd4c89dc83670c05c6f4e8fc64fd014943d6f7c463e1d10441bbe7d",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T08:15:28.453Z"
+    },
+    "candidate_directive-logit-soft-capping-rope-yarn-boundedness-invariant": {
+      "item_id": "candidate_directive-logit-soft-capping-rope-yarn-boundedness-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WVK3-logit-soft-capping-rope-yarn-boundedness-invariant.md",
+      "title": "Logit Soft-Capping & RoPE YaRN Boundedness Invariant",
+      "repository": "hf-ai-sage-gigachat4-37b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b14c77d3adaf15d50fe782c6e700ed5487b28eb71a2297595a0235bfe3358713",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T08:15:29.021Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-ai-sage-gigachat4-37b-a4b-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-ai-sage-gigachat4-37b-a4b-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-ai-sage-gigachat4-37b-a4b-learnings-architecture-intelligence-hf-ai-sage-giga.md",
+      "title": "Architecture Intelligence: hf-ai-sage-gigachat4-37b-a4b-learnings Core Invariants",
+      "repository": "hf-ai-sage-gigachat4-37b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a9ea1121ba9a1eaa5aa3603557ad68d22f728b3bc9390464474249452bc781c7",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T08:15:29.583Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ai-sage-gigachat4-37b-a4b-l": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ai-sage-gigachat4-37b-a4b-l",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ai-sage-gigachat4-37b-a4b-learnings-verification-protocol-empirical-defect-sh.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-ai-sage-gigachat4-37b-a4b-learnings",
+      "repository": "hf-ai-sage-gigachat4-37b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f3ab156ec3df27915c968a0bc35431fea0662683224235dd8216752c1e66f1e4",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T08:15:30.054Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-volcengine-openviking-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-volcengine-openviking-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-volcengine-openviking-learnings-adr-subsystem-boundary-modular-decoupling-in-vol.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in volcengine-openviking-learnings",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "57b26d74f349a7101755011af9c19d27d9dd7c7facb476e2883dca8a237ee89b",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T08:16:15.742Z"
     }
   },
   "ai-builder-brain": {

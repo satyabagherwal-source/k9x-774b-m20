@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-01T07:10:51.887Z",
+  "updated_at": "2027-01-01T08:16:08.197Z",
   "statistics": {
-    "total_nodes": 1341,
+    "total_nodes": 1342,
     "total_edges": 462,
     "domain_distribution": {
       "D": 620,
       "M": 1,
-      "H": 365,
+      "H": 366,
       "J": 46,
       "K": 123,
       "L": 41,
@@ -29883,6 +29883,28 @@
       ],
       "created_at": "2027-01-01T07:10:51.887Z",
       "updated_at": "2027-01-01T07:10:51.887Z"
+    },
+    "DOM-H-ADB7C52D": {
+      "id": "DOM-H-ADB7C52D",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Application Corruption via Code Signature Invalidation during Cache / Binary Cleanup (BUG-PUREMAC-02)",
+      "summary": "Unlinking localized strings folders (`.lproj`) or running naive `lipo -remove` on Mach-O files directly inside signed `.app` bundles invalid -> Application bundles on macOS are cryptographic sealed units. Files inside `.app` cannot be unlinked via POSIX without invalidating the crypt",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://momenbasel-puremac/momenbasel-puremac-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T08:15:30.496Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (momenbasel-puremac)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2027-01-01T08:16:08.197Z",
+      "updated_at": "2027-01-01T08:16:08.197Z"
     }
   },
   "edges": [

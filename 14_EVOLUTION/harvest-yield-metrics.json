@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T07:55:21.688Z",
-  "total_cycles_completed": 21862,
-  "total_learnings_persisted": 21862,
-  "total_rules_promoted": 18297,
+  "last_updated": "2027-01-01T08:15:21.358Z",
+  "total_cycles_completed": 21865,
+  "total_learnings_persisted": 21865,
+  "total_rules_promoted": 18305,
   "history": [
-    {
-      "timestamp": "2026-12-31T14:04:18.057Z",
-      "repository": "nezhahq/nezha",
-      "learningId": "learn-github-nezhahq-nezha",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T14:17:16.954Z",
-      "repository": "deepseek-ai/DeepSeek-V3.2",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T14:17:19.921Z",
-      "repository": "u-root/u-root",
-      "learningId": "learn-github-u-root-u-root",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T14:17:25.279Z",
       "repository": "react-native-webrtc/react-native-webrtc",
@@ -1403,6 +1382,27 @@
       "repository": "NeuralNomadsAI/CodeNomad",
       "learningId": "learn-github-neuralnomadsai-codenomad",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T08:14:36.677Z",
+      "repository": "ai-sage/GigaChat4-37B-A4B",
+      "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T08:14:56.845Z",
+      "repository": "volcengine/OpenViking",
+      "learningId": "learn-github-volcengine-openviking",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T08:15:21.358Z",
+      "repository": "momenbasel/PureMac",
+      "learningId": "learn-github-momenbasel-puremac",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

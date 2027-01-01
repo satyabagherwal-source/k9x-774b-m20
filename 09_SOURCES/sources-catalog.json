@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "f58306d4",
+    "sourceVersion": "03cee3e0",
     "license": "AGPL-3.0",
-    "contentHash": "74bf8e049ce143de9f46f436bcbd9c3602a6212259e6a1beee52ad9f6b886703",
-    "lastHarvestedAt": "2026-12-30T22:15:25.809Z",
+    "contentHash": "e88761b5332a40fdd4ced6c105069b8f5ed5b0c55097d25071be33c5d19ee41d",
+    "lastHarvestedAt": "2027-01-01T08:14:56.837Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -8003,10 +8003,10 @@
     "repository": "momenbasel/PureMac",
     "platform": "github",
     "sourceUrl": "https://github.com/momenbasel/PureMac",
-    "sourceVersion": "bc88c360",
+    "sourceVersion": "fb8fbc4e",
     "license": "MIT",
-    "contentHash": "59878266556a413a04cae86acb64af74598f8b3a04a09bbad12ee4e8c9885c59",
-    "lastHarvestedAt": "2026-12-28T06:35:02.797Z",
+    "contentHash": "4df086428591c159d2a3728172bc840e008076814a5f57001bb55b056a2bd433",
+    "lastHarvestedAt": "2027-01-01T08:15:21.350Z",
     "learningId": "learn-github-momenbasel-puremac"
   },
   "nalexn-clean-architecture-swiftui": {
@@ -13655,8 +13655,8 @@
     "sourceUrl": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
     "sourceVersion": "hf-ai-sage-gigachat4-37b-a4b",
     "license": "Open-Source",
-    "contentHash": "3070fb652e10a5b6d0ae9de76a29a42ba8222fa2dae0c5fec2693263495084a7",
-    "lastHarvestedAt": "2026-12-18T01:50:13.541Z",
+    "contentHash": "3b16f0db9781f6b9a761eaa1039e7420704c2870ee48271cb8d9b1e3238ab7ec",
+    "lastHarvestedAt": "2027-01-01T08:14:36.669Z",
     "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b"
   },
   "gitroomhq-postiz-app": {
