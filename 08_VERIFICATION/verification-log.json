@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-R58W",
-    "timestamp": "2026-12-30T04:23:43.184Z",
-    "repository": "autogluon/chronos-2",
-    "learningId": "learn-huggingface-autogluon-chronos-2",
-    "contentHash": "5e1cf770f82f5f3ae919cd76d12b42d5592fb09caed524297f881192b8393e3d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-R7XL",
-    "timestamp": "2026-12-30T04:23:46.665Z",
-    "repository": "nguyenphutrong/quotio",
-    "learningId": "learn-github-nguyenphutrong-quotio",
-    "contentHash": "fac0696d807f89b84d63d07d7c6d64dd843da35f1b2efb3300e85445fef0cd89",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-RCPT",
     "timestamp": "2026-12-30T04:23:52.865Z",
     "repository": "lingyired/status-trio",
@@ -7490,6 +7460,36 @@
     "repository": "thaw-app/Thaw",
     "learningId": "learn-github-thaw-app-thaw",
     "contentHash": "59fbe3260fe0feef472fab90169ec4abbd6eeed45cb5f3fade25d3088825342f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-W9AY",
+    "timestamp": "2027-01-01T04:59:01.786Z",
+    "repository": "MemTensor/MemT-1.0-Pro",
+    "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
+    "contentHash": "8ae9eb0a479191f509d360067a3d3f6029931990fef3d43a87255913c0bef43c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-WL1R",
+    "timestamp": "2027-01-01T04:59:17.007Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "1e5d42c20aad21fbf174cfee7012490edde7acec095c6a5e33494dc2b5248544",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

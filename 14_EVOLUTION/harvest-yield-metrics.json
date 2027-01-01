@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T04:41:37.274Z",
-  "total_cycles_completed": 21822,
-  "total_learnings_persisted": 21822,
-  "total_rules_promoted": 18269,
+  "last_updated": "2027-01-01T04:59:17.023Z",
+  "total_cycles_completed": 21824,
+  "total_learnings_persisted": 21824,
+  "total_rules_promoted": 18270,
   "history": [
-    {
-      "timestamp": "2026-12-31T09:12:10.494Z",
-      "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-      "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T09:12:13.003Z",
-      "repository": "ZSeven-W/op-studio",
-      "learningId": "learn-github-zseven-w-op-studio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T09:12:19.208Z",
       "repository": "infiniflow/infinity",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-01T04:41:37.274Z",
       "repository": "thaw-app/Thaw",
       "learningId": "learn-github-thaw-app-thaw",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T04:59:01.802Z",
+      "repository": "MemTensor/MemT-1.0-Pro",
+      "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T04:59:17.023Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

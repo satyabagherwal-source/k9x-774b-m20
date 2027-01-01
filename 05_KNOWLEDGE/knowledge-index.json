@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T04:41:49.652Z",
+  "last_updated": "2027-01-01T04:59:29.583Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43643,
+  "total_items": 43645,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "653ee9c07a49f514a7c7c4c5b02a08cb1f006d6185bc6b69cc7928cc4036f979",
+      "content_hash": "bb39a21b1a74def70216a2f7c14123b05876bd66e4affb10ab67df0c853518df",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T02:56:05.136Z"
+      "persisted_at": "2027-01-01T04:59:29.193Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ad6b6b7a42afd5d34d05aad643b455ad0f8e664b0993acd8720b1b4c8eabc07",
+      "content_hash": "3756390eaa8d7c0a8f210fcc601ee75b2b0834cb1f686e242d7966d99326eda9",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T02:56:05.464Z"
+      "persisted_at": "2027-01-01T04:59:29.583Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -254266,8 +254266,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "ab5d494f",
-      "content_hash": "9897f46f75086e1d115bf1021e93e6875ce49693a23c372972d3b69d096e6ba4",
+      "source_version": "b803f93a",
+      "content_hash": "1e5d42c20aad21fbf174cfee7012490edde7acec095c6a5e33494dc2b5248544",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -254420,6 +254420,11 @@
           "number": 16376,
           "title": "update module github.com/klauspost/compress to v1.21.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16895,
+          "title": "Empirical Invariant Guard in HttpServerIT.java",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254427,7 +254432,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T18:47:10.932Z",
+      "verified_at": "2027-01-01T04:59:16.387Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254469,10 +254474,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "ab5d494f",
-      "content_hash": "b47e7fa6515b79c61180d3e989245a12a66f8f7e968a785378f3c6cba5941e99",
+      "source_version": "b803f93a",
+      "content_hash": "403dcd97093fcd951d43d85dd4f51011eddaf7b1419611942891ac84d0cfd269",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T18:47:12.489Z"
+      "persisted_at": "2027-01-01T04:59:18.090Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -254481,10 +254486,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "ab5d494f",
-      "content_hash": "91d90ab5e9506bfe3caf1dc29423c3f8a8d255c8d78dde797208a0956ca7a030",
+      "source_version": "b803f93a",
+      "content_hash": "dc13bb1606efd2deb054254a5ed21fe126fe36470c52c80409efb7a424ba5ef4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T18:47:12.965Z"
+      "persisted_at": "2027-01-01T04:59:18.540Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -254493,10 +254498,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "ab5d494f",
-      "content_hash": "0577aebf0683d33613f7b7fd672e23e7ccd08988461b1c5752b8ada5ab559d71",
+      "source_version": "b803f93a",
+      "content_hash": "9c8c096a656e0b52d27f31e123d3ca2c1882ede47cc9b21ccce02e2b58a0600d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T18:47:13.383Z"
+      "persisted_at": "2027-01-01T04:59:18.929Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -254729,9 +254734,9 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfd7de9bb502df7dc2269ca3481d605e7e317229e594e423a1047bfd5acb5e1c",
+      "content_hash": "eea489fa1a583fe9c808b6e8fcb7bcb5b38ff982e9182cb5e266fe66e0412697",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T05:43:37.645Z"
+      "persisted_at": "2027-01-01T04:59:25.091Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona",
@@ -254741,9 +254746,9 @@
       "title": "Agent Contract: vespa-engine-vespa-learnings Autonomous Specialist Persona",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a32dcc7b8b3169ad307af7136885f5c81010fdc36ad58b0bdd9c6db6c0d1072",
+      "content_hash": "b3de379e79e10141858477c916737d0d2b592fb821dd28c6e84552ea9c700ff8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T05:43:38.043Z"
+      "persisted_at": "2027-01-01T04:59:25.543Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings",
@@ -254753,9 +254758,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine-vespa-learnings",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbcfa61486f405d9b1166902286dddbea643d1c64b9e8b355d8b85e3a17634ee",
+      "content_hash": "36c0707645936abefaae64f43e6f056193ea35106f235651015439923e65d9f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:43:38.451Z"
+      "persisted_at": "2027-01-01T04:59:25.933Z"
     },
     "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2": {
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
@@ -278185,9 +278190,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c0e4b7cb79c68a39cbd6edf981e898ca073f13b796e433530c7a2df6d34e601",
+      "content_hash": "6521729d19262cd887ec18fb66824d6d1698b44bb6a27160b55116f1420194b6",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T02:56:04.782Z"
+      "persisted_at": "2027-01-01T04:59:28.741Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -372948,7 +372953,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
       "source_version": "hf-memtensor-memt-1.0-pro",
-      "content_hash": "9e872f7d4d164e11a4e79989fe5b979c7e9a0b288b5a0cdfb9963b88fe82a1bf",
+      "content_hash": "8ae9eb0a479191f509d360067a3d3f6029931990fef3d43a87255913c0bef43c",
       "dossier_path": "07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md",
       "promoted_rules": [],
@@ -372957,7 +372962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T22:44:33.919Z",
+      "verified_at": "2027-01-01T04:59:01.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -372974,9 +372979,9 @@
       "title": "Research & Knowledge Intelligence: MemTensor/MemT-1.0-Pro Core Invariants",
       "repository": "MemTensor/MemT-1.0-Pro",
       "source_version": "hf-memtensor-memt-1.0-pro",
-      "content_hash": "5dab7e43e4b43123a1dbe3e90ba000cad312ac4ad667d403d9dca8fa87c93595",
+      "content_hash": "c909ea8783667b837a3657c9c04f8eed5ff9893f77979666291856ab1a759af1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T22:44:34.890Z"
+      "persisted_at": "2027-01-01T04:59:02.410Z"
     },
     "rule-10432": {
       "learning_id": "rule-10432",
@@ -373076,9 +373081,9 @@
       "title": "Research & Knowledge Intelligence: hf-memtensor-memt-1.0-pro-learnings Core Invariants",
       "repository": "hf-memtensor-memt-1.0-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed7ecf7b6dd69a4b115c95f69ecfe5131dec81fa5aef832d0ba566779760ff5f",
+      "content_hash": "4ecb7f703f1bf08536e414d601bed8443809a5c63df8c90cfa538b05e4fc0113",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T22:44:54.143Z"
+      "persisted_at": "2027-01-01T04:59:22.927Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants",
@@ -602469,13 +602474,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I4UT-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WTPC-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "19155860c7ed82fc9f59985625895830f750b435aa4723d874de1fb783431476",
+      "content_hash": "aa20138f06191c3a302efcd505971d5b0bf11dd601c2ffdd0cfb4ee75fc8884e",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T02:56:04.374Z"
+      "persisted_at": "2027-01-01T04:59:28.225Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -616279,6 +616284,32 @@
       "content_hash": "90246060cc4aea7c3cd8a51587bc24a1a2dd65954cf7503a0fba4a8821b1c830",
       "domain_letter": "G",
       "persisted_at": "2027-01-01T04:41:48.931Z"
+    },
+    "rule-16895": {
+      "learning_id": "rule-16895",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16895,
+      "title": "Empirical Invariant Guard in HttpServerIT.java",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "b803f93a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T04:59:16.387Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-httpserverit-java": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-httpserverit-java",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WQW7-empirical-invariant-guard-in-httpserverit-java.md",
+      "title": "Empirical Invariant Guard in HttpServerIT.java",
+      "repository": "vespa-engine-vespa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "089b4ce3cd660cc423f44cd9cb485e2699db1bf98e2fe869f380eaa5b55ece85",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T04:59:24.584Z"
     }
   },
   "ai-builder-brain": {

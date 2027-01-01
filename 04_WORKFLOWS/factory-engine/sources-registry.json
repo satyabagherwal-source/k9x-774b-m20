@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T04:41:41.280Z",
-    "lastVerified": "2027-01-01T04:41:41.280Z",
+    "lastChecked": "2027-01-01T04:59:21.913Z",
+    "lastVerified": "2027-01-01T04:59:21.913Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,9 +280,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T03:57:16.718Z",
+    "lastChecked": "2027-01-01T04:59:12.886Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T03:57:16.718Z"
+    "lastVerified": "2027-01-01T04:59:12.886Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1379,8 +1379,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T21:00:47.160Z",
-    "lastVerified": "2026-12-31T21:00:47.160Z",
+    "lastChecked": "2027-01-01T04:59:07.901Z",
+    "lastVerified": "2027-01-01T04:59:07.901Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2263,9 +2263,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-30T22:15:14.929Z",
+    "lastChecked": "2027-01-01T04:59:05.372Z",
     "revisionIdentifier": "2b748185",
-    "lastVerified": "2026-12-30T22:15:14.929Z"
+    "lastVerified": "2027-01-01T04:59:05.372Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -6684,14 +6684,14 @@
     "officialUrl": "https://github.com/vespa-engine/vespa",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-30T18:47:09.909Z",
-    "lastVerified": "2026-12-30T18:47:09.909Z",
+    "lastChecked": "2027-01-01T04:59:14.550Z",
+    "lastVerified": "2027-01-01T04:59:14.550Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "9897f46f75086e1d115bf1021e93e6875ce49693a23c372972d3b69d096e6ba4",
+    "contentHash": "1e5d42c20aad21fbf174cfee7012490edde7acec095c6a5e33494dc2b5248544",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8522,9 +8522,9 @@
   "gao-sun-eul": {
     "name": "eul",
     "officialUrl": "https://github.com/gao-sun/eul",
-    "lastChecked": "2026-12-28T03:22:50.832Z",
+    "lastChecked": "2027-01-01T04:59:03.398Z",
     "revisionIdentifier": "b5c3bd0a",
-    "lastVerified": "2026-12-28T03:22:50.832Z"
+    "lastVerified": "2027-01-01T04:59:03.398Z"
   },
   "facebook-folly": {
     "name": "meta/folly",
@@ -8694,9 +8694,9 @@
   "mrjackwills-oxker": {
     "name": "oxker",
     "officialUrl": "https://github.com/mrjackwills/oxker",
-    "lastChecked": "2026-12-30T04:55:09.953Z",
+    "lastChecked": "2027-01-01T04:58:57.903Z",
     "revisionIdentifier": "3f53d31b",
-    "lastVerified": "2026-12-30T04:55:09.953Z"
+    "lastVerified": "2027-01-01T04:58:57.903Z"
   },
   "hf-pyannote-speaker-diarization-community-1": {
     "name": "pyannote/speaker-diarization-community-1",
@@ -15541,6 +15541,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
     "contentHash": "eaa6fa92b463b1c9ed7f851902f8af89df33677e6e50b3429eddc485554fc52e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-memtensor-memt-1.0-pro": {
+    "name": "MemTensor/MemT-1.0-Pro",
+    "officialUrl": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T04:59:00.483Z",
+    "lastVerified": "2027-01-01T04:59:00.483Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
+    "contentHash": "8ae9eb0a479191f509d360067a3d3f6029931990fef3d43a87255913c0bef43c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

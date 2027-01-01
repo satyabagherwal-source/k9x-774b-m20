@@ -23313,3 +23313,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | `hf-prism-m` | Multi-dimensional audit evidence | 2027-01-01T04:41:28.775Z |
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `edb9b7a8` | Multi-dimensional audit evidence | 2027-01-01T04:41:32.007Z |
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `b3f73863` | Multi-dimensional audit evidence | 2027-01-01T04:41:37.267Z |
+| `learn-huggingface-memtensor-memt-1-0-pro` | `https://huggingface.co/MemTensor/MemT-1.0-Pro` | `hf-memtens` | Multi-dimensional audit evidence | 2027-01-01T04:59:01.793Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `b803f93a` | Multi-dimensional audit evidence | 2027-01-01T04:59:17.014Z |

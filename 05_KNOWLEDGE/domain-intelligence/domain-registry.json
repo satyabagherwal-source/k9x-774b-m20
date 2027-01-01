@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T04:41:49.310Z",
+  "last_updated": "2027-01-01T04:59:28.741Z",
   "total_records": 5139,
   "domains": {
     "A": {
@@ -20825,8 +20825,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "b47e7fa6515b79c61180d3e989245a12a66f8f7e968a785378f3c6cba5941e99",
-      "created_at": "2026-12-30T18:47:12.489Z"
+      "content_hash": "403dcd97093fcd951d43d85dd4f51011eddaf7b1419611942891ac84d0cfd269",
+      "created_at": "2027-01-01T04:59:18.090Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -20895,8 +20895,8 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-learnings-architecture-intelligence-vespa-engine-vespa-learni.md",
       "repository": "vespa-engine-vespa-learnings",
-      "content_hash": "dfd7de9bb502df7dc2269ca3481d605e7e317229e594e423a1047bfd5acb5e1c",
-      "created_at": "2026-12-29T05:43:37.645Z"
+      "content_hash": "eea489fa1a583fe9c808b6e8fcb7bcb5b38ff982e9182cb5e266fe66e0412697",
+      "created_at": "2027-01-01T04:59:25.091Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in",
@@ -26310,8 +26310,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "5c0e4b7cb79c68a39cbd6edf981e898ca073f13b796e433530c7a2df6d34e601",
-      "created_at": "2027-01-01T02:56:04.782Z"
+      "content_hash": "6521729d19262cd887ec18fb66824d6d1698b44bb6a27160b55116f1420194b6",
+      "created_at": "2027-01-01T04:59:28.741Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -46485,8 +46485,8 @@
       "title": "Research & Knowledge Intelligence: MemTensor/MemT-1.0-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-memtensor-memt-1-0-pro-research-knowledge-intelligence-memtensor-memt-1-0-pro.md",
       "repository": "MemTensor/MemT-1.0-Pro",
-      "content_hash": "5dab7e43e4b43123a1dbe3e90ba000cad312ac4ad667d403d9dca8fa87c93595",
-      "created_at": "2026-12-17T22:44:34.890Z"
+      "content_hash": "c909ea8783667b837a3657c9c04f8eed5ff9893f77979666291856ab1a759af1",
+      "created_at": "2027-01-01T04:59:02.410Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-core-invariants",
@@ -46545,8 +46545,8 @@
       "title": "Research & Knowledge Intelligence: hf-memtensor-memt-1.0-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-memtensor-memt-1-0-pro-learnings-research-knowledge-intelligence-hf-memtensor.md",
       "repository": "hf-memtensor-memt-1.0-pro-learnings",
-      "content_hash": "ed7ecf7b6dd69a4b115c95f69ecfe5131dec81fa5aef832d0ba566779760ff5f",
-      "created_at": "2026-12-17T22:44:54.143Z"
+      "content_hash": "4ecb7f703f1bf08536e414d601bed8443809a5c63df8c90cfa538b05e4fc0113",
+      "created_at": "2027-01-01T04:59:22.927Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants",

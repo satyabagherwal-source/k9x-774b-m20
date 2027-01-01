@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "ab5d494f",
+    "sourceVersion": "b803f93a",
     "license": "Apache-2.0",
-    "contentHash": "9897f46f75086e1d115bf1021e93e6875ce49693a23c372972d3b69d096e6ba4",
-    "lastHarvestedAt": "2026-12-30T18:47:11.486Z",
+    "contentHash": "1e5d42c20aad21fbf174cfee7012490edde7acec095c6a5e33494dc2b5248544",
+    "lastHarvestedAt": "2027-01-01T04:59:17.014Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -13425,8 +13425,8 @@
     "sourceUrl": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
     "sourceVersion": "hf-memtensor-memt-1.0-pro",
     "license": "Open-Source",
-    "contentHash": "9e872f7d4d164e11a4e79989fe5b979c7e9a0b288b5a0cdfb9963b88fe82a1bf",
-    "lastHarvestedAt": "2026-12-17T22:44:34.368Z",
+    "contentHash": "8ae9eb0a479191f509d360067a3d3f6029931990fef3d43a87255913c0bef43c",
+    "lastHarvestedAt": "2027-01-01T04:59:01.793Z",
     "learningId": "learn-huggingface-memtensor-memt-1-0-pro"
   },
   "alejandrobujan-tendedero": {

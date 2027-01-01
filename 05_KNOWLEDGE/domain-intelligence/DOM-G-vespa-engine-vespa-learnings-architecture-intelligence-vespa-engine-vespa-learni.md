@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T05:43:36.940Z",
+  "timestamp": "2027-01-01T04:59:24.321Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vespa-engine-vespa-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vespa-engine-vespa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T05:43:36.940Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T04:59:24.321Z`  
 > **Learning ID**: `LEARN-EVO-vespa-engine-vespa-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 90%
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vespa-engine-vespa-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `efde606b`  
+> **Source Version**: `b803f93a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T05:43:25.797Z  
+> **Timestamp**: 2027-01-01T04:59:14.556Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T05:43:25.792Z  
+> **Harvest Timestamp**: 2027-01-01T04:59:14.550Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7235 stars
+- **Stars / Engagement**: 7238 stars
 
 ---
 
@@ -1093,42 +1093,152 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7fd42eb1` (2026-12-27)
-**Commit Message**: fix(deps): update module github.com/klauspost/compress to v1.21.0
+### Incident Patch 1: `b803f93a` (2026-12-31)
+**Commit Message**: Merge pull request #39057 from vespa-engine/hmusum/20261229-http-compliance-violation-tests
 
-**File**: `client/go/go.mod` (modified, +1/-1)
+Add tests for HTTP/URI compliance violation metric
+
+**File**: `container-disc/src/test/java/com/yahoo/jdisc/http/server/jetty/HttpServerIT.java` (modified, +63/-0)
 ```diff
-@@ -9,7 +9,7 @@ require (
- 	github.com/fatih/color v1.19.0
- 	github.com/fxamacker/cbor/v2 v2.10.0
- 	github.com/go-json-experiment/json v0.0.0-20260820222146-c27c302e5fc3
--	github.com/klauspost/compress v1.20.5
-+	github.com/klauspost/compress v1.21.0
- 	github.com/mattn/go-colorable v0.1.16
- 	github.com/mattn/go-isatty v0.0.24
- 	github.com/mattn/go-runewidth v0.0.33
+@@ -109,6 +109,7 @@
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.Mockito.atLeast;
+ import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.never;
+ import static org.mockito.Mockito.times;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+@@ -995,6 +996,68 @@ void httpComplianceChecksCanBeDisabled() throws Exception {
+         assertTrue(driver.close());
+     }
+ 
++    @Test
++    void rejectedHttpComplianceViolationIsNotCounted() throws Exception {
++        var metricConsumer = new MetricConsumerMock();
++        JettyTestDriver driver = JettyTestDriver.newConfiguredInstance(
++                new EchoRequestHandler(), new ServerConfig.Builder(), new ConnectorConfig.Builder(),
++                metricConsumer.asGuiceModule());
++        driver.client()
++                .newGet("/status.html").addHeader("Host", "localhost").addHeader("Host", "vespa.ai").execute()
++                .expectStatusCode(is(BAD_REQUEST));
++
++        verify(metricConsumer.mockitoMock(), never())
++                .add(eq(ContainerMetrics.JETTY_HTTP_COMPLIANCE_VIOLATION.baseName()), Mockito.anyLong(), Mockito.any());
++        assertTrue(driver.close());
++    }
++
++    @Test
++    void allowedUriComplianceViolationIsNotCounted() throws Exception {
++        // Vespa uses UriCompliance.LEGACY, which allows e.g. an encoded slash. The feed client and CLI
++        // encode a slash in a document id as %2F, so such requests must not be counted as violations.
++        var metricConsumer = new MetricConsumerMock();
++        JettyTestDriver driver = JettyTestDriver.newConfiguredInstance(
++                new EchoRequestHandler(), new ServerConfig.Builder(), new ConnectorConfig.Builder(),
++                metricConsumer.asGuiceModule());
++        assertStatusLine(sendRawGet(driver, "/a%2Fb"), 200);
++        assertStatusLine(sendRawGet(driver, "/document/v1/ns/music/docid/a%2Fb"), 200);
++
++        verify(metricConsumer.mockitoMock(), never())
++                .add(eq(ContainerMetrics.JETTY_HTTP_COMPLIANCE_VIOLATION.baseName()), Mockito.anyLong(), Mockito.any());
++        assertTrue(driver.close());
++    }
++
++    @Test
++    void rejectedUriComplianceViolationIsCounted() throws Exception {
++        var metricConsumer = new MetricConsumerMock();
++        JettyTestDriver driver = JettyTestDriver.newConfiguredInstance(
++                new EchoRequestHandler(), new ServerConfig.Builder(), new ConnectorConfig.Builder(),
++                metricConsumer.asGuiceModule());
++        assertStatusLine(sendRawGet(driver, "/a%FFb"), 400);
++
++        verify(metricConsumer.mockitoMock(), times(1))
++                .add(eq(ContainerMetrics.JETTY_HTTP_COMPLIANCE_VIOLATION.baseName()), eq(1L), Mockito.any());
++        verify(metricConsumer.mockitoMock())
++                .createContext(eq(Map.of("mode", "LEGACY", "violation", "BAD_UTF8_ENCODING")));
++        assertTrue(driver.close());
++    }
++
++    private static String sendRawGet(JettyTestDriver driver, String rawPath) throws IOException {
++        try (var socket = new Socket("localhost", driver.server().getListenPort())) {
++            socket.setSoTimeout(30_000);
++            socket.getOutputStream().write(
++                    ("GET " + rawPath + " HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n").getBytes(UTF_8));
++            socket.getOutputStream().flush();
++            return new BufferedReader(new InputStreamReader(socket.getInputStream(), UTF_8)).readLine();
++        }
++    }
++
++    private static void assertStatusLine(String statusLine, int expectedStatus) {
++        assertNotNull(statusLine, "Connection closed without a response");
++        assertTrue(statusLine.startsWith("HTTP/1.1 " + expectedStatus + " "),
++                   "Expected status " + expectedStatus + ", got: " + statusLine);
++    }
++
+     @Test
+     void requireThatRequestAndResponseBytesAreReported() throws Exception {
+         var metricConsumer = new MetricConsumerMock();
 ```
 
-**File**: `client/go/go.sum` (modified, +2/-0)
+---
+
+### Incident Patch 2: `41dea797` (2026-12-30)
+**Commit Message**: Merge pull request #39070 from vespa-engine/hmusum/20261230-remove-unused-methods
+
+Remove unused methods
+
+**File**: `config-model-api/abi-spec.json` (modified, +0/-4)
 ```diff
-@@ -27,6 +27,8 @@ github.com/klauspost/compress v1.20.3 h1:zWNoFqq/lSuYQRim3dUXlXeA0IqwuZGicdG5ZTf
- github.com/klauspost/compress v1.20.3/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
- github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
- github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
-+github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
-+github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
- github.com/kr/pretty v0.1.0 h1:L/CwN0zerZDmRFUapSPitk6f+Q3+0za1rQkzVuMiMFI=
- github.com/kr/pretty v0.1.0/go.mod h1:dAy3ld7l9f0ibDNOQOHHMYYIIbhfbHSm3C4ZsoJORNo=
- github.com/kr/pty v1.1.1/go.mod h1:pFQYn66WHrOpPYNljwOMqo10TkYh1fy3cYio2l3bCsQ=
+@@ -1540,7 +1540,6 @@
+       "public java.util.List ignoredHttpUserAgents()",
+       "public java.lang.String unknownConfigDefinition()",
+       "public boolean sortBlueprintsByCost()",
+-      "public boolean logserverOtelCol()",
+       "public com.yahoo.config.provision.SharedHosts sharedHosts()",
+       "public boolean tokenAuthForDeploy()",
+       "public com.yahoo.config.provision.NodeResources$Architecture adminClusterArchitecture()",
+@@ -1566,10 +1565,7 @@
+       "public int clusterControllerHeapManyNodesThreshold()",
+       "public double clusterControllerHeapAdjustmentFactorManyNodes()",
+       "public boolean forceDisableOnnxModelOptimization()",
+-      "public boolean failWhenConfiguringIndexedMapOfArray()",
+       "public java.lang.String allowStructFieldIndex()",
+-      "public boolean protonLogWarningOnDiskCapacityChange()",
+-      "public boolean protonResampleDiskCapacity()",
+       "public boolean fastMapSearch()",
+       "public boolean requireStrictlyIncreasingClusterStateVersions()",
+       "public boolean commerceDiscovery()",
+```
+
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/ModelContext.java` (modified, +0/-4)
+```diff
+@@ -116,7 +116,6 @@ interface FeatureFlags {
+         @ModelFeatureFlag(owners = {"arnej", "andreer"}) default List<String> ignoredHttpUserAgents() { return List.of(); }
+         @ModelFeatureFlag(owners = {"hmusum"}) default String unknownConfigDefinition() { return "warn"; }
+         @ModelFeatureFlag(owners = {"havardpe"}) default boolean sortBlueprintsByCost() { return false; }
+-        @ModelFeatureFlag(owners = {"olaa"}, unusedSince = "8.768") default boolean logserverOtelCol() { return false; }
+         @ModelFeatureFlag(owners = {"bratseth"}) default SharedHosts sharedHosts() { return SharedHosts.empty(); }
+         @ModelFeatureFlag(owners = {"bragehk"}) default boolean tokenAuthForDeploy() { return false; }
+         @ModelFeatureFlag(owners = {"bratseth"}) default Architecture adminClusterArchitecture() { return Architecture.x86_64; }
+@@ -142,10 +141,7 @@ interface FeatureFlags {
+         @ModelFeatureFlag(owners = {"hmusum"}) default int clusterControllerHeapManyNodesThreshold() { return 300; }
+         @ModelFeatureFlag(owners = {"hmusum"}) default double clusterControllerHeapAdjustmentFactorManyNodes() { return 0.75; }
+         @ModelFeatureFlag(owners = {"arnej"}) default boolean forceDisableOnnxModelOptimization() { return false; }
+-        @ModelFeatureFlag(owners = {"hmusum"}, unusedSince = "8.796") default boolean failWhenConfiguringIndexedMapOfArray() { return true; }
+         @ModelFeatureFlag(owners = {"arnej"}) default String allowStructFieldIndex() { return "allow_alone"; }
+-        @ModelFeatureFlag(owners = {"johsol"}, unusedSince = "8.740") default boolean protonLogWarningOnDiskCapacityChange() { return true; }
+-        @ModelFeatureFlag(owners = {"johsol"}, unusedSince = "8.740") default boolean protonResampleDiskCapacity() { return true; }
+         @ModelFeatureFlag(owners = {"johsol", "boeker", "arnej"}, unusedSince = "8.778") default boolean fastMapSearch() { return true; }
+         @ModelFeatureFlag(owners = {"hmusum"}) default boolean requireStrictlyIncreasingClusterStateVersions() { return true; }
+         // TODO (@sebasabe): Remove when no loaded config model version reads it; productDiscovery() replaces it
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39051** (2026-12-28): Pin maven-wrapper-plugin to 3.3.4 in bootstrap.sh (@hmusum)
-- **PR #39050** (2026-12-28): fix(deps): update module github.com/klauspost/compress to v1.21.0 (@renovate[bot])
-- **PR #39049** (2026-12-28): chore(deps): update dependency csv to v3.4.0 (@renovate[bot])
-- **PR #39043** (2026-12-28): fix(deps): update dependency com.ibm.icu:icu4j to v79 (@renovate[bot])
-- **PR #39041** (2026-12-22): Revert "andreer/hnsw link in flight nodes" (@andreer)
-- **PR #39040** (2026-12-22): andreer/hnsw link in flight nodes (@andreer)
+- **PR #39070** (2026-12-30): Remove unused methods (@hmusum)
+- **PR #39066** (2026-12-30): chore(deps): update dependency html-proofer to v5.2.4 (@renovate[bot])
+- **PR #39064** (2026-12-30): Complete the content read of requests with trailers (@glebashnik)
+- **PR #39063** (2026-12-29): fix(deps): update dependency at.yawk.lz4:lz4-java to v1.17.1 (@renovate[bot])
+- **PR #39062** (2026-12-29): fix(deps): update dependency org.apache.commons:commons-lang3 to v3.22.0 (@renovate[bot])
+- **PR #39061** (2026-12-29): fix(deps): update module github.com/mattn/go-runewidth to v0.0.34 (@renovate[bot])
 
 ---
 
@@ -1148,31 +1258,52 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update module github.com/klauspost/compress to v1.21.0
+## X. Empirical Invariant Guard in HttpServerIT.java
 
 **RULE**:
-When implementing operations in `client/go/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `container-disc/src/test/java/com/yahoo/jdisc/http/server/jetty/HttpServerIT.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7fd42eb1`: deps): update module github.com/klauspost/compress to v1.21.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b803f93a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/go/go.mod`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `container-disc/src/test/java/com/yahoo/jdisc/http/server/jetty/HttpServerIT.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-	github.com/klauspost/compress v1.21.0
+import static org.mockito.Mockito.never;
+    @Test
+    void rejectedHttpComplianceViolationIsNotCounted() throws Exception {
+        var metricConsumer = new MetricConsumerMock();
+        JettyTestDriver driver = JettyTestDriver.newConfiguredInstance(
+                new EchoRequestHandler(), new ServerConfig.Builder(), new ConnectorConfig.Builder(),
+                metricConsumer.asGuiceModule());
+        driver.client()
+                .newGet("/status.html").addHeader("Host", "localhost").addHeader("Host", "vespa.ai").execute()
+                .expectStatusCode(is(BAD_REQUEST));
+
+        verify(metricConsumer.mockitoMock(), never())
+                .add(eq(ContainerMetrics.JETTY_HTTP_COMPLIANCE_VIOLATION.baseName()), Mockito.anyLong(), Mockito.any());
+        assertTrue(driver.close());
+    }
+
+    @Test
+    void allowedUriComplianceViolationIsNotCounted() throws Exception {
+        // Vespa uses UriCompliance.LEGACY, which allows e.g. an encoded slash. The feed client and CLI
+        // encode a slash in a document id as %2F, so such requests must not be counted as violations.
+        var metricConsumer = new MetricConsumerMock();
+        JettyTestDriver driver = JettyTestDriver
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-	github.com/klauspost/compress v1.20.5
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7fd42eb1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b803f93a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

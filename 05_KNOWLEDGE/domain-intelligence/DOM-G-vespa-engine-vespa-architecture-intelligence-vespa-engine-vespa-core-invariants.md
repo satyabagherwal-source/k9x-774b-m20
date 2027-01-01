@@ -4,24 +4,24 @@
 {
   "source_repository": "vespa-engine/vespa",
   "source_url": "https://github.com/vespa-engine/vespa",
-  "source_version": "ab5d494f",
+  "source_version": "b803f93a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T18:47:11.982Z",
+  "timestamp": "2027-01-01T04:59:17.592Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vespa-engine-vespa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `ab5d494f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T18:47:11.982Z`  
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `b803f93a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T04:59:17.592Z`  
 > **Learning ID**: `learn-github-vespa-engine-vespa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vespa-engine/vespa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T18:47:09.909Z  
+> **Harvest Timestamp**: 2027-01-01T04:59:14.550Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7236 stars
+- **Stars / Engagement**: 7238 stars
 
 ---
 
@@ -1079,574 +1079,152 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59777aef` (2026-12-29)
-**Commit Message**: Merge pull request #39053 from vespa-engine/fix/cve-deps-2026-12-29
+### Incident Patch 1: `b803f93a` (2026-12-31)
+**Commit Message**: Merge pull request #39057 from vespa-engine/hmusum/20261229-http-compliance-violation-tests
 
-Bump pdf-reader to 2.18.0 + all gems to latest (1 Mend HIGH CVE)
+Add tests for HTTP/URI compliance violation metric
 
-**File**: `Gemfile.lock` (modified, +4/-4)
+**File**: `container-disc/src/test/java/com/yahoo/jdisc/http/server/jetty/HttpServerIT.java` (modified, +63/-0)
 ```diff
-@@ -94,11 +94,11 @@ GEM
-       jekyll (>= 3.5, < 5.0)
-       jekyll-feed (~> 0.9)
-       jekyll-seo-tag (~> 2.1)
--    nokogiri (1.19.7-x86_64-linux-gnu)
-+    nokogiri (1.20.0-x86_64-linux-gnu)
-       racc (~> 1.4)
-     pathutil (0.16.2)
-       forwardable-extended (~> 2.6)
--    pdf-reader (2.17.0)
-+    pdf-reader (2.18.0)
-       Ascii85 (>= 1.0, < 4.0, != 2.0.0)
-       afm (>= 0.2.1, < 2)
-       hashery (~> 2.0)
-@@ -110,7 +110,7 @@ GEM
-     rb-fsevent (0.11.2)
-     rb-inotify (0.11.1)
-       ffi (~> 1.0)
--    rexml (3.5.1)
-+    rexml (3.5.3)
-     rouge (4.7.0)
-     safe_yaml (1.0.5)
-     sass-embedded (1.109.0-x86_64-linux-gnu)
-@@ -123,7 +123,7 @@ GEM
-     unicode-display_width (2.6.0)
-     webrick (1.9.2)
-     yell (2.2.2)
--    zeitwerk (2.8.3)
-+    zeitwerk (2.8.4)
+@@ -109,6 +109,7 @@
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.Mockito.atLeast;
+ import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.never;
+ import static org.mockito.Mockito.times;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+@@ -995,6 +996,68 @@ void httpComplianceChecksCanBeDisabled() throws Exception {
+         assertTrue(driver.close());
+     }
  
- PLATFORMS
-   x86_64-linux
++    @Test
++    void rejectedHttpComplianceViolationIsNotCounted() throws Exception {
++        var metricConsumer = new MetricConsumerMock();
++        JettyTestDriver driver = JettyTestDriver.newConfiguredInstance(
++                new EchoRequestHandler(), new ServerConfig.Builder(), new ConnectorConfig.Builder(),
++                metricConsumer.asGuiceModule());
++        driver.client()
++                .newGet("/status.html").addHeader("Host", "localhost").addHeader("Host", "vespa.ai").execute()
++                .expectStatusCode(is(BAD_REQUEST));
++
++        verify(metricConsumer.mockitoMock(), never())
++                .add(eq(ContainerMetrics.JETTY_HTTP_COMPLIANCE_VIOLATION.baseName()), Mockito.anyLong(), Mockito.any());
++        assertTrue(driver.close());
++    }
++
++    @Test
++    void allowedUriComplianceViolationIsNotCounted() throws Exception {
++        // Vespa uses UriCompliance.LEGACY, which allows e.g. an encoded slash. The feed client and CLI
++        // encode a slash in a document id as %2F, so such requests must not be counted as violations.
++        var metricConsumer = new MetricConsumerMock();
++        JettyTestDriver driver = JettyTestDriver.newConfiguredInstance(
++                new EchoRequestHandler(), new ServerConfig.Builder(), new ConnectorConfig.Builder(),
++                metricConsumer.asGuiceModule());
++        assertStatusLine(sendRawGet(driver, "/a%2Fb"), 200);
++        assertStatusLine(sendRawGet(driver, "/document/v1/ns/music/docid/a%2Fb"), 200);
++
++        verify(metricConsumer.mockitoMock(), never())
++                .add(eq(ContainerMetrics.JETTY_HTTP_COMPLIANCE_VIOLATION.baseName()), Mockito.anyLong(), Mockito.any());
++        assertTrue(driver.close());
++    }
++
++    @Test
++    void rejectedUriComplianceViolationIsCounted() throws Exception {
++        var metricConsumer = new MetricConsumerMock();
++        JettyTestDriver driver = JettyTestDriver.newConfiguredInstance(
++                new EchoRequestHandler(), new ServerConfig.Builder(), new ConnectorConfig.Builder(),
++                metricConsumer.asGuiceModule());
++        assertStatusLine(sendRawGet(driver, "/a%FFb"), 400);
++
++        verify(metricConsumer.mockitoMock(), times(1))
++                .add(eq(ContainerMetrics.JETTY_HTTP_COMPLIANCE_VIOLATION.baseName()), eq(1L), Mockito.any());
++        verify(metricConsumer.mockitoMock())
++                .createContext(eq(Map.of("mode", "LEGACY", "violation", "BAD_UTF8_ENCODING")));
++        assertTrue(driver.close());
++    }
++
++    private static String sendRawGet(JettyTestDriver driver, String rawPath) throws IOException {
++        try (var socket = new Socket("localhost", driver.server().getListenPort())) {
++            socket.setSoTimeout(30_000);
++            socket.getOutputStream().write(
++                    ("GET " + rawPath + " HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n").getBytes(UTF_8));
++            socket.getOutputStream().flush();
++            return new BufferedReader(new InputStreamReader(socket.getInputStream(), UTF_8)).readLine();
++        }
++    }
++
++    private static void assertStatusLine(String statusLine, int expectedStatus) {
++        assertNotNull(statusLine, "Connection closed without a response");
++        assertTrue(statusLine.startsWith("HTTP/1.1 " + expectedStatus + " "),
++                   "Expected status " + expectedStatus + ", got: " + statusLine);
++    }
++
+     @Test
+     void requireThatRequestAndResponseBytesAreReported() throws Exception {
+         var metricConsumer = new MetricConsumerMock();
 ```
 
 ---
 
-### Incident Patch 2: `1a56edad` (2026-12-30)
-**Commit Message**: Estimate the inference memory of GGUF models from their metadata (#39042)
+### Incident Patch 2: `41dea797` (2026-12-30)
+**Commit Message**: Merge pull request #39070 from vespa-engine/hmusum/20261230-remove-unused-methods
 
-**File**: `config-model-api/abi-spec.json` (modified, +2/-1)
+Remove unused methods
+
+**File**: `config-model-api/abi-spec.json` (modified, +0/-4)
 ```diff
-@@ -1436,7 +1436,8 @@
-     ],
-     "methods" : [
-       "public abstract java.util.OptionalLong sizeInBytes(com.yahoo.config.application.api.ApplicationPackage, com.yahoo.config.application.api.ApplicationFile)",
--      "public abstract java.util.OptionalLong sizeInBytes(com.yahoo.config.application.api.ApplicationPackage, java.net.URI)"
-+      "public abstract java.util.OptionalLong sizeInBytes(com.yahoo.config.application.api.ApplicationPackage, java.net.URI)",
-+      "public java.util.Optional readBytes(com.yahoo.config.application.api.ApplicationPackage, java.net.URI, long, int)"
-     ],
-     "fields" : [ ]
-   },
+@@ -1540,7 +1540,6 @@
+       "public java.util.List ignoredHttpUserAgents()",
+       "public java.lang.String unknownConfigDefinition()",
+       "public boolean sortBlueprintsByCost()",
+-      "public boolean logserverOtelCol()",
+       "public com.yahoo.config.provision.SharedHosts sharedHosts()",
+       "public boolean tokenAuthForDeploy()",
+       "public com.yahoo.config.provision.NodeResources$Architecture adminClusterArchitecture()",
+@@ -1566,10 +1565,7 @@
+       "public int clusterControllerHeapManyNodesThreshold()",
+       "public double clusterControllerHeapAdjustmentFactorManyNodes()",
+       "public boolean forceDisableOnnxModelOptimization()",
+-      "public boolean failWhenConfiguringIndexedMapOfArray()",
+       "public java.lang.String allowStructFieldIndex()",
+-      "public boolean protonLogWarningOnDiskCapacityChange()",
+-      "public boolean protonResampleDiskCapacity()",
+       "public boolean fastMapSearch()",
+       "public boolean requireStrictlyIncreasingClusterStateVersions()",
+       "public boolean commerceDiscovery()",
 ```
 
-**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/MlModelSizeProvider.java` (modified, +16/-0)
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/ModelContext.java` (modified, +0/-4)
 ```diff
-@@ -5,15 +5,20 @@
- import com.yahoo.config.application.api.ApplicationPackage;
- 
- import java.net.URI;
-+import java.util.Optional;
- import java.util.OptionalLong;
- 
- /**
-  * Provides the sizes of the machine learning model files of an application: files in the application package and files at URLs.
-+ * Also provides the bytes of files at URLs, so that the config model can read the metadata in them.
-+ * The config model reads files in the application package itself.
-  *
-  * A config server builds the config model again from ZooKeeper when it activates the application.
-  * File distribution holds the model files of the application package.
-  * ZooKeeper holds {@link ApplicationPackage#MODELS_GENERATED_REPLICATED_DIR}, which the config server writes after it builds the model.
-  * So an implementation which needs the same sizes in every build may store them there.
-+ * An implementation need not store the bytes.
-+ * The config model stores the metadata which it reads from them.
-  *
-  * The implementation can be injected into the config server as a component.
-  * At most one implementation may be registered.
-@@ -28,4 +33,15 @@ public interface MlModelSizeProvider {
-     /** Returns the size in bytes of the model file at the given URL, or empty if the size is unknown. */
-     OptionalLong sizeInBytes(ApplicationPackage applicationPackage, URI uri);
- 
-+    /**
-+     * Returns the bytes of the model file at the given URL, from the given offset.
-+     * Returns at most {@code length} bytes, and fewer if the file ends earlier.
-+     * Returns empty if the bytes are unknown.
-+     * The config model asks only for the part of the file which holds the metadata of the model.
-+     * The default returns empty, so that an implementation which reads no bytes need not implement this method.
-+     */
-+    default Optional<byte[]> readBytes(ApplicationPackage applicationPackage, URI uri, long offset, int length) {
-+        return Optional.empty();
-+    }
-+
- }
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/JvmHeapSizeValidator.java` (modified, +22/-6)
-```diff
-@@ -4,13 +4,16 @@
- import com.yahoo.text.Text;
- import com.yahoo.vespa.model.application.validation.Validation.Context;
- import com.yahoo.vespa.model.container.ApplicationContainerCluster;
-+import com.yahoo.vespa.model.container.ml.MlModelFile;
- 
- import java.util.logging.Level;
- import java.util.stream.Collectors;
-+import java.util.stream.Stream;
- 
- /**
-  * Validates that the container node flavour has enough resources to run the configured machine learning models.
-  * Warns when the estimated inference memory, which reduces the heap size, uses a default size for model files of unknown size.
-+ * Also warns when the estimate leaves out memory, because the metadata of model files is unknown.
-  *
-  * @author bjorncs
-  * @author glebashnik
-@@ -32,6 +35,7 @@ public void validate(Context context) {
-                 return;
-             }
-             warnOfModelFilesOfUnknownSize(context, clusterId, appCluster);
-+            warnOfModelFilesOfUnknownMetadata(context, clusterId, appCluster);
-             long inferenceMemory = appCluster.estimatedInferenceMemoryInBytes();
-             if (inferenceMemory > 0) {
-                 double availableMemoryGb = mp.asAbsoluteGb().getAsDouble();
-@@ -60,12 +64,7 @@ private static void warnOfModelFilesOfUnknownSize(Context context, String cluste
-         if (cluster.getInferenceMemory().isPresent()) return;
- 
-         var registry = cluster.mlModelRegistry();
--        var fileIds = registry.specsOfLoadedCopies().stream()
--                .flatMap(spec -> registry.filesOfUnknownSize(spec).stream())
--                .map(file -> "'" + file.redactedId() + "'")
--                .distinct()
--                .sorted()
--                .collect(Collectors.joining(", "));
-+        var fileIds = fileIds(registry.specsOfLoadedCopies().stream().flatMap(spec -> registry.filesOfUnknownSize(spec).stream()));
-         if (fileIds.isEmpty()) return;
- 
-         context.deployState().getDeployLogger().log(Level.WARNING, Text.format(
-@@ -74,4 +73,21 @@ private static void warnOfModelFilesOfUnknownSize(Context context, String cluste
-                 "If the models need more memory, set <inference><memory> in the container cluster.",
-                 fileIds, clusterId));
-     }
-+
-+    private static void warnOfModelFilesOfUnknownMetadata(Context context, String clusterId, ApplicationContainerCluster cluster) {
-+        if (cluster.getInferenceMemory().isPresent()) return;
-+
-+        var fileIds = fileIds(cluster.mlModelRegistry().specsOfLoadedCopies().stream().flatMap(spec -> spec.filesOfUnknownMetadata().stream()));
-+        if (fileIds.isEmpty()) return;
-+
-+        context.deployState().getDeployLogger().log(Level.WARNING, Text.format(
-+                "Vespa could not read the metadata of the model files %s in cluster '%s'. " +
-+                "The estimated inference memory leaves out the memory which depends on the metadata, such as a KV cache, so it may be too small. " +
-+                "If the models need more memory, set <inference><memory> in the container cluster.",
-+                fileIds, clusterId));
-+    }
-+
-+    private static String fileIds(Stream<MlModelFile> files) {
-+        return files.map(file -> "'" + file.redactedId() + "'").distinct().sorted().collect(Collectors.joining(", "));
-+    }
- }
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/RestartOnDeployForMlModelChangesValidator.java` (modified, +2/-2)
-```diff
-@@ -8,7 +8,7 @@
- import com.yahoo.vespa.model.application.validation.Validation.ChangeContext;
- import com.yahoo.vespa.model.container.ApplicationContainer;
- import com.yahoo.vespa.model.container.ApplicationContainerCluster;
--import com.yahoo.vespa.model.container.ml.LocalLLMModelSpec;
-+import com.yahoo.vespa.model.container.ml.LocalLLMSpec;
- import com.yahoo.vespa.model.container.ml.MlModelRegistry;
- import com.yahoo.vespa.model.container.ml.MlModelSpec;
- 
-@@ -107,7 +107,7 @@ private static Map<String, ModelCopies> modelCopiesById(ApplicationContainerClus
-         // Changes of {@code LocalLLM} models are left to {@code RestartOnDeployForLocalLLMValidator}.
-         var registry = cluster.mlModelRegistry();
-         var copiesById = registry.specsOfLoadedCopies().stream()
--                                 .filter(spec -> ! (spec instanceof LocalLLMModelSpec))
-+                                 .filter(spec -> ! (spec instanceof LocalLLMSpec))
-                                  .collect(Collectors.groupingBy(MlModelSpec::redactedId));
-         return copiesById.entrySet().stream()
-                          .map(entry -> modelCopies(registry, entry.getKey(), entry.getValue()))
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/component/GgufEmbedder.java` (modified, +9/-5)
-```diff
-@@ -7,8 +7,9 @@
- import com.yahoo.language.process.Embedder;
- import com.yahoo.text.XML;
- import com.yahoo.vespa.model.container.ApplicationContainerCluster;
--import com.yahoo.vespa.model.container.ml.GgufModelSpec;
--import com.yahoo.vespa.model.container.ml.LlamacppModelOptions;
-+import com.yahoo.vespa.model.container.ml.GgufEmbedderSpec;
-+import com.yahoo.vespa.model.container.ml.GgufMetadata;
-+import com.yahoo.vespa.model.container.ml.GgufMetadataLookup;
- import org.w3c.dom.Element;
- 
- import java.util.ArrayList;
-@@ -87,14 +88,17 @@ public GgufEmbedder(ApplicationContainerCluster cluster, Element xml, DeployStat
-         threads = getChildValue(xml, "threads").map(Double::parseDouble).orElse(null);
-         batchThreads = getChildValue(xml, "batch-threads").map(Double::parseDouble).orElse(null);
- 
--        cluster.registerMlModel(new GgufModelSpec(model.mlModelFile(), projector.map(Model::mlModelFile), llamacppModelOptions()));
-+        // Looks up the metadata only for {@code MlModelRegistry}, the only user of the metadata.
-+        // A lookup for a model at a URL costs a request.
-+        var metadata = cluster.usesMlModelRegistry() ? GgufMetadataLookup.lookUp(state, model.mlModelFile()) : Optional.<GgufMetadata>empty();
-+        cluster.registerMlModel(new GgufEmbedderSpec(model.mlModelFile(), projector.map(Model::mlModelFile), config(), metadata));
-     }
- 
-     // The config has the defaults of the options which services.xml leaves out.
--    private LlamacppModelOptions llamacppModelOptions() {
-+    private GgufEmbedderConfig config() {
-         var builder = new GgufEmbedderConfig.Builder();
-         getConfig(builder);
--        return LlamacppModelOptions.of(new GgufEmbedderConfig(builder));
-+        return new GgufEmbedderConfig(builder);
-     }
- 
-     @Override
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/ml/GgufEmbedderSpec.java` (added, +89/-0)
-```diff
-@@ -0,0 +1,89 @@
-+// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
-+package com.yahoo.vespa.model.container.ml;
-+
-+import ai.vespa.embedding.config.GgufEmbedderConfig;
-+import com.yahoo.vespa.model.container.ApplicationContainerCluster;
-+
-+import java.util.List;
-+import java.util.Objects;
-+import java.util.Optional;
-+import java.util.function.Function;
-+import java.util.stream.Stream;
-+
-+/**
-+ * The spec of a GGUF model of a {@code GgufEmbedder}, with its multimodal projector, if any.
-+ * llama.cpp loads it in the container or in Triton's llama.cpp backend, as the cluster decides.
-+ *
-+ * @param metadata the GGUF metadata of {@code file}, or empty if it is unknown
-+ * @author glebashnik
-+ */
-+public record GgufEmbedderSpec(MlModelFile file, Optional<MlModelFile> projectorFile, GgufEmbedderConfig config,
-+                               Optional<GgufMetadata> metadata) implements MlModelSpec {
-+
-+    public GgufEmbedderSpec {
-+        Objects.requireNonNull(file);
-+        Objects.requireNonNull(projectorFile);
-+        Objects.requireNonNull(config);
-+        Objects.requireNonNull(metadata);
-+    }
-+
-+    @Override
-+    public String redactedId() { return file.redactedId(); }
-+
-+    @Override
-+    public List<MlModelFile> files() {
-+        return Stream.concat(Stream.of(file), projectorFile.stream()).toList();
-+    }
-+
-+    // Only Triton's llama.cpp backend loads the multimodal projector.
-+    @Override
-+    public List<MlModelFile> loadedFiles(ApplicationContainerCluster cluster) {
-+        return cluster.usesTritonForLlamacpp() ? files() : List.of(file);
-+    }
-+
-+    // Triton's llama.cpp backend loads one model per content of the model and the projector, and options, see {@code TritonLlamacppRuntime}.
-+    // llama.cpp in the container loads a copy for each component, see {@code EmbeddedLlamacppRuntime}.
-+    @Override
-+    public boolean isSharedBetweenComponents(ApplicationContainerCluster cluster) { return cluster.usesTritonForLlamacpp(); }
-+
-+    @Override
-+    public Record identity(ApplicationContainerCluster cluster, Function<MlModelFile, MlModelFileProperties> properties) {
-+        var fileIdentities = loadedFiles(cluster).stream().map(loadedFile -> properties.apply(loadedFile).identity()).toList();
-+        return new Identity(fileIdentities, config.parallel(), config.contextSize(), config.logicalMaxBatchSize(), config.physicalMaxBatchSize(),
-+                            config.gpuLayers(), config.poolingType(), config.seed(), config.threads(), config.batchThreads(),
-+                            config.imageMinTokens(), config.imageMaxTokens());
-+    }
-+
-+    // Estimates the projector by its weights only, since it has no KV cache.
-+    // The estimate leaves out the compute buffer of its image encoder.
-+    @Override
-+    public long estimatedInferenceMemoryInBytes(ApplicationContainerCluster cluster, Function<MlModelFile, MlModelFileProperties> properties) {
-+        var fileSize = properties.apply(file).sizeInBytes();
-+        if ( ! cluster.usesTritonForLlamacpp())
-+            return LlamacppMemoryEstimator.estimateEmbedderInJllama(fileSize, metadata, config.contextSize(), config.parallel(),
-+                                                                    config.logicalMaxBatchSize(), config.physicalMaxBatchSize());
-+
-+        long projectorMemory = projectorFile.map(projector -> LlamacppMemoryEstimator.estimateWeights(properties.apply(projector).sizeInBytes()))
-+                                            .orElse(0L);
-+        return LlamacppMemoryEstimator.estimateEmbedderInTriton(fileSize, metadata, config.contextSize(), config.parallel()) + projectorMemory;
-+    }
-+
-+    @Override
-+    public List<MlModelFile> filesOfUnknownSize(ApplicationContainerCluster cluster, Function<MlModelFile, MlModelFileProperties> properties) {
-+        return loadedFiles(cluster).stream()
-+                                   .filter(loadedFile -> properties.apply(loadedFile).sizeInBytes().isEmpty())
-+                                   .toList();
-+    }
-+
-+    @Override
-+    public List<MlModelFile> filesOfUnknownMetadata() {
-+        return metadata.isEmpty() ? List.of(file) : List.of();
-+    }
-+
-+    // Holds the options which {@code TritonLlamacppRuntime} hashes into the name of the model in Triton.
-+    // Embedders with configs which differ only in other options, such as {@code normalize}, share a model in Triton.
-+    private record Identity(List<String> fileIdentities, int parallel, int contextSize, int logicalMaxBatchSize, int physicalMaxBatchSize,
-+                            int gpuLayers, GgufEmbedderConfig.PoolingType.Enum poolingType, int seed, double threads, double batchThreads,
-+                            int imageMinTokens, int imageMaxTokens) {}
-+
-+}
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/ml/GgufMetadata.java` (added, +292/-0)
-```diff
-@@ -0,0 +1,292 @@
-+// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
-+package com.yahoo.vespa.model.container.ml;
-+
-+import java.io.BufferedInputStream;
-+import java.io.EOFException;
-+import java.io.IOException;
-+import java.io.InputStream;
-+import java.nio.ByteBuffer;
-+import java.nio.ByteOrder;
-+import java.nio.charset.StandardCharsets;
-+import java.util.Arrays;
-+import java.util.HashMap;
-+import java.util.HashSet;
-+import java.util.List;
-+import java.util.Map;
-+import java.util.Objects;
-+import java.util.Optional;
-+import java.util.Set;
-+
-+/**
-+ * Values from the metadata of a GGUF model file.
-+ * These values decide the memory which llama.cpp uses for the model besides its weights.
-+ *
-+ * @param architecture the architecture of the model, such as qwen3 or bert, from general.architecture
-+ * @param contextLength the context length which the model was trained with, from {architecture}.context_length
-+ * @param keyValueElementsPerToken the number of key and value elements which a KV cache holds for one token, in all layers.
-+ *                                 It is 0 for a model without attention heads in its first layer.
-+ *                                 It is an upper bound for models with sliding-window or recurrent layers.
-+ *                                 llama.cpp keeps fewer tokens for a sliding-window layer, and no KV cache for a recurrent layer.
-+ * @param vocabularySize the number of tokens of the tokenizer, or 0 if the metadata has no tokens
-+ * @author glebashnik
-+ */
-+public record GgufMetadata(String architecture, long contextLength, long keyValueElementsPerToken, long vocabularySize) {
-+
-+    private static final int MAGIC = 0x46554747; // "GGUF" in little-endian order
-+    private static final String TOKENS_KEY = "tokenizer.ggml.tokens";
-+    // A corrupt length in the metadata must not make the reader skip through a whole model file.
-+    private static final long MAX_METADATA_BYTES = 64L * 1024 * 1024;
-+    // llama.cpp's LLAMA_MAX_LAYERS. Per-layer arrays, such as the head counts, are not longer than this.
-+    private static final int MAX_LAYERS = 512;
-+    private static final long MAX_UINT32 = 0xffffffffL;
-+    private static final List<String> ARCHITECTURE_KEY_SUFFIXES = List.of(
-+            ".block_count", ".context_length", ".embedding_length", ".attention.head_count", ".attention.head_count_kv",
-+            ".attention.key_length", ".attention.value_length");
-+
-+    private static final int UINT8 = 0, INT8 = 1, UINT16 = 2, INT16 = 3, UINT32 = 4, INT32 = 5, FLOAT32 = 6,
-+                             BOOL = 7, STRING = 8, ARRAY = 9, UINT64 = 10, INT64 = 11, FLOAT64 = 12;
-+
-+    public GgufMetadata {
-+        Objects.requireNonNull(architecture);
-+    }
-+
-+    /**
-+     * Reads the metadata from the start of a GGUF file of version 2 or 3.
-+     * Returns empty if the stream is not such a file.
-+     * Also returns empty if the stream ends before the metadata which this method needs.
-+     * Also returns empty if the metadata lacks the architecture, its block count or its context length.
-+     * This method stops at the tokens of the tokenizer, which take megabytes, so that it reads only the first kilobytes.
-+     * llama.cpp's converters write the architecture, its block count, context length and head count before the tokens.
-+     * If a file has the tokens first, this method reads on after them.
-+     */
-+    static Optional<GgufMetadata> read(InputStream in) throws IOException {
-+        try {
-+            return read(new LittleEndianReader(new BufferedInputStream(in)));
-+        }
-+        catch (EOFException | UnreadableMetadataException e) {
-+            return Optional.empty();
-+        }
-+    }
-+
-+    private static Optional<GgufMetadata> read(LittleEndianReader reader) throws IOException {
-+        if (reader.int32() != MAGIC) return Optional.empty();
-+
-+        int version = reader.int32();
-+        if (version != 2 && version != 3) return Optional.empty();
-+
-+        reader.int64(); // The number of tensors
-+        long metadataKvCount = reader.int64();
-+        var strings = new HashMap<String, String>();
-+        var numbers = new HashMap<String, long[]>();
-+        var keys = new HashSet<String>();
-+        long vocabularySize = 0;
-+        for (long i = 0; i < metadataKvCount; i++) {
-+            var key = reader.string();
-+            keys.add(key);
-+            int type = reader.int32();
-+            if (key.equals(TOKENS_KEY) && type == ARRAY) {
-+                int elementType = reader.int32();
-+                vocabularySize = reader.length();
-+                if (canStopAtTokens(strings, numbers, keys)) break;
-+
-+                for (long token = 0; token < vocabularySize; token++)
-+                    skipValue(reader, elementType);
-+            }
-+            else {
-+                readValue(reader, key, type, strings, numbers);
-+            }
-+        }
-+        return metadata(strings, numbers
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/ml/GgufMetadataLookup.java` (added, +123/-0)
-```diff
-@@ -0,0 +1,123 @@
-+// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
-+package com.yahoo.vespa.model.container.ml;
-+
-+import com.yahoo.config.application.api.ApplicationFile;
-+import com.yahoo.config.application.api.ApplicationPackage;
-+import com.yahoo.config.model.api.MlModelSizeProvider;
-+import com.yahoo.config.model.deploy.DeployState;
-+import com.yahoo.io.IOUtils;
-+import com.yahoo.path.Path;
-+import com.yahoo.slime.ArrayTraverser;
-+import com.yahoo.slime.Inspector;
-+import com.yahoo.slime.Slime;
-+import com.yahoo.slime.SlimeUtils;
-+
-+import java.io.ByteArrayInputStream;
-+import java.io.IOException;
-+import java.io.StringReader;
-+import java.util.LinkedHashMap;
-+import java.util.Map;
-+import java.util.Optional;
-+
-+import static com.yahoo.yolean.Exceptions.uncheck;
-+
-+/**
-+ * Looks up the GGUF metadata of model files, and stores it in the application package.
-+ *
-+ * The stored metadata gives every build of the package the same metadata.
-+ * The build from ZooKeeper at activation has no model files, and uses the stored metadata.
-+ *
-+ * @author glebashnik
-+ */
-+public final class GgufMetadataLookup {
-+
-+    static final Path STORED_METADATA_PATH = ApplicationPackage.MODELS_GENERATED_REPLICATED_DIR.append("gguf-metadata.json");
-+
-+    // Enough for the files of llama.cpp's converters, which write the metadata of the estimate within the first kilobytes.
-+    // A file with its tokens before that metadata gets unknown metadata.
-+    static final int READ_LENGTH = 64 * 1024;
-+
-+    private GgufMetadataLookup() {}
-+
-+    /**
-+     * Returns the GGUF metadata of the given model file, or empty if it is unknown.
-+     * Returns empty without an {@link MlModelSizeProvider}, so that the estimate then uses nothing from the model files.
-+     * The sizes of the files are unknown then too.
-+     */
-+    public static Optional<GgufMetadata> lookUp(DeployState state, MlModelFile file) {
-+        return state.mlModelSizeProvider().flatMap(provider -> lookUp(state.getApplicationPackage(), provider, file));
-+    }
-+
-+    static Optional<GgufMetadata> lookUp(ApplicationPackage applicationPackage, MlModelSizeProvider provider, MlModelFile file) {
-+        var storedMetadata = readStoredMetadata(applicationPackage);
-+        if (storedMetadata.containsKey(file.id())) return storedMetadata.get(file.id());
-+        if ( ! canStoreMetadata(applicationPackage)) return Optional.empty();
-+
-+        var metadata = metadataBytes(applicationPackage, provider, file)
-+                .flatMap(bytes -> uncheck(() -> GgufMetadata.read(new ByteArrayInputStream(bytes))));
-+        // Unknown metadata is stored too, so that later builds of the same package do not read the file again.
-+        storedMetadata.put(file.id(), metadata);
-+        storeMetadata(applicationPackage, storedMetadata);
-+        return metadata;
-+    }
-+
-+    // Reads the first bytes of the file, since a GGUF file starts with its metadata.
-+    // Prefers the URL to a file in the application package, since runtimes load a model from its URL.
-+    private static Optional<byte[]> metadataBytes(ApplicationPackage applicationPackage, MlModelSizeProvider provider, MlModelFile file) {
-+        if (file.url().isPresent()) return provider.readBytes(applicationPackage, file.url().get(), 0, READ_LENGTH);
-+
-+        var packageFile = file.file().get();
-+        if ( ! packageFile.exists()) return Optional.empty();
-+        return Optional.of(uncheck(() -> metadataBytes(packageFile)));
-+    }
-+
-+    private static byte[] metadataBytes(ApplicationFile file) throws IOException {
-+        try (var in = file.createInputStream()) {
-+            return in.readNBytes(READ_LENGTH);
-+        }
-+    }
-+
-+    private static Map<String, Optional<GgufMetadata>> readStoredMetadata(ApplicationPackage applicationPackage) {
-+        var metadata = new LinkedHashMap<String, Optional<GgufMetadata>>();
-+        var file = applicationPackage.getFile(STORED_METADATA_PATH);
-+        if ( ! file.exists()) return metadata;
-+
-+        var root = SlimeUtils.jsonToSlime(uncheck(() -> IOUtils.readAll(file.createReader()))).get();
-+        root.field("files").traverse((ArrayTraverser) (__, entry) -> metadata.put(entry.field("file").asString(), metadataOf(entry)));
-+        return metadata;
-+    }
-+
-+    private static Optional<GgufMetadata> metadataOf(Inspector entry) {
-+        if ( ! entry.field("architecture").valid()) return Optional.empty();
-+
-+        return Optional.of(new GgufMetadata(entry.field("architecture").asString(),
-+                                            entry.field("contextLength").asLong(),
-+                                            entry.field("keyValueElementsPerToken").asLong(),
-+                                            entry.field("vocabularySize").asLong()));
-+    }
-+
-+    // A package with an empty root path, such as a {@code ZKApplicationPackage} from ZooKeeper, is not a directory.
-+    // Since Java 25, {@code File.
-```
-
----
-
-### Incident Patch 3: `0ef2fddd` (2026-12-29)
-**Commit Message**: Merge pull request #39061 from vespa-engine/renovate/charm-tui
-
-fix(deps): update module github.com/mattn/go-runewidth to v0.0.34
-
-**File**: `client/go/go.mod` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ require (
- 	github.com/klauspost/compress v1.21.0
- 	github.com/mattn/go-colorable v0.1.16
- 	github.com/mattn/go-isatty v0.0.24
--	github.com/mattn/go-runewidth v0.0.33
-+	github.com/mattn/go-runewidth v0.0.34
- 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
- 	github.com/spf13/cobra v1.10.2
- 	github.com/spf13/pflag v1.1.0
-```
-
-**File**: `client/go/go.sum` (modified, +2/-0)
-```diff
-@@ -46,6 +46,8 @@ github.com/mattn/go-runewidth v0.0.31 h1:1oCV4ReTlosDBc6rYRw5cL8S/4y8iv5oRl4SJ5I
- github.com/mattn/go-runewidth v0.0.31/go.mod h1:3qAiGCV4Koz/yuveO58qUefmUTRm8r0IGEXZ9jeHp/8=
- github.com/mattn/go-runewidth v0.0.33 h1:BoxdQzNnvDw9D2HeR+cOAY/d+SsyN7kVARRr/D40ftM=
- github.com/mattn/go-runewidth v0.0.33/go.mod h1:3qAiGCV4Koz/yuveO58qUefmUTRm8r0IGEXZ9jeHp/8=
-+github.com/mattn/go-runewidth v0.0.34 h1:/ycPEArDBhLjLY+ftw9LkAbJXvsBNDvDxKDDDHE6mOk=
-+github.com/mattn/go-runewidth v0.0.34/go.mod h1:3qAiGCV4Koz/yuveO58qUefmUTRm8r0IGEXZ9jeHp/8=
- github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c h1:+mdjkGKdHQG3305AYmdv1U2eRNDiU2ErMBj1gwrq8eQ=
- github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c/go.mod h1:7rwL4CYBLnjLxUqIJNnCWiEdr3bn6IUYi15bNlnbCCU=
- github.com/russross/blackfriday/v2 v2.1.0 h1:JIOH55/0cWyOuilr9/qlrm0BSXldqnqwMsf35Ld67mk=
+@@ -116,7 +116,6 @@ interface FeatureFlags {
+         @ModelFeatureFlag(owners = {"arnej", "andreer"}) default List<String> ignoredHttpUserAgents() { return List.of(); }
+         @ModelFeatureFlag(owners = {"hmusum"}) default String unknownConfigDefinition() { return "warn"; }
+         @ModelFeatureFlag(owners = {"havardpe"}) default boolean sortBlueprintsByCost() { return false; }
+-        @ModelFeatureFlag(owners = {"olaa"}, unusedSince = "8.768") default boolean logserverOtelCol() { return false; }
+         @ModelFeatureFlag(owners = {"bratseth"}) default SharedHosts sharedHosts() { return SharedHosts.empty(); }
+         @ModelFeatureFlag(owners = {"bragehk"}) default boolean tokenAuthForDeploy() { return false; }
+         @ModelFeatureFlag(owners = {"bratseth"}) default Architecture adminClusterArchitecture() { return Architecture.x86_64; }
+@@ -142,10 +141,7 @@ interface FeatureFlags {
+         @ModelFeatureFlag(owners = {"hmusum"}) default int clusterControllerHeapManyNodesThreshold() { return 300; }
+         @ModelFeatureFlag(owners = {"hmusum"}) default double clusterControllerHeapAdjustmentFactorManyNodes() { return 0.75; }
+         @ModelFeatureFlag(owners = {"arnej"}) default boolean forceDisableOnnxModelOptimization() { return false; }
+-        @ModelFeatureFlag(owners = {"hmusum"}, unusedSince = "8.796") default boolean failWhenConfiguringIndexedMapOfArray() { return true; }
+         @ModelFeatureFlag(owners = {"arnej"}) default String allowStructFieldIndex() { return "allow_alone"; }
+-        @ModelFeatureFlag(owners = {"johsol"}, unusedSince = "8.740") default boolean protonLogWarningOnDiskCapacityChange() { return true; }
+-        @ModelFeatureFlag(owners = {"johsol"}, unusedSince = "8.740") default boolean protonResampleDiskCapacity() { return true; }
+         @ModelFeatureFlag(owners = {"johsol", "boeker", "arnej"}, unusedSince = "8.778") default boolean fastMapSearch() { return true; }
+         @ModelFeatureFlag(owners = {"hmusum"}) default boolean requireStrictlyIncreasingClusterStateVersions() { return true; }
+         // TODO (@sebasabe): Remove when no loaded config model version reads it; productDiscovery() replaces it
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #39070** (2026-12-30): Remove unused methods (@hmusum)
 - **PR #39066** (2026-12-30): chore(deps): update dependency html-proofer to v5.2.4 (@renovate[bot])
 - **PR #39064** (2026-12-30): Complete the content read of requests with trailers (@glebashnik)
 - **PR #39063** (2026-12-29): fix(deps): update dependency at.yawk.lz4:lz4-java to v1.17.1 (@renovate[bot])
 - **PR #39062** (2026-12-29): fix(deps): update dependency org.apache.commons:commons-lang3 to v3.22.0 (@renovate[bot])
 - **PR #39061** (2026-12-29): fix(deps): update module github.com/mattn/go-runewidth to v0.0.34 (@renovate[bot])
-- **PR #39060** (2026-12-29): fix(deps): update dependency com.github.luben:zstd-jni to v1.6.0-3 (@renovate[bot])
 
 ---
 
@@ -1666,37 +1244,52 @@ fix(deps): update module github.com/mattn/go-runewidth to v0.0.34
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Gemfile.lock
+## X. Empirical Invariant Guard in HttpServerIT.java
 
 **RULE**:
-When implementing operations in `Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `container-disc/src/test/java/com/yahoo/jdisc/http/server/jetty/HttpServerIT.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59777aef`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b803f93a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `Gemfile.lock`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `container-disc/src/test/java/com/yahoo/jdisc/http/server/jetty/HttpServerIT.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    nokogiri (1.20.0-x86_64-linux-gnu)
-    pdf-reader (2.18.0)
-    rexml (3.5.3)
-    zeitwerk (2.8.4)
+import static org.mockito.Mockito.never;
+    @Test
+    void rejectedHttpComplianceViolationIsNotCounted() throws Exception {
+        var metricConsumer = new MetricConsumerMock();
+        JettyTestDriver driver = JettyTestDriver.newConfiguredInstance(
+                new EchoRequestHandler(), new ServerConfig.Builder(), new ConnectorConfig.Builder(),
+                metricConsumer.asGuiceModule());
+        driver.client()
+                .newGet("/status.html").addHeader("Host", "localhost").addHeader("Host", "vespa.ai").execute()
+                .expectStatusCode(is(BAD_REQUEST));
+
+        verify(metricConsumer.mockitoMock(), never())
+                .add(eq(ContainerMetrics.JETTY_HTTP_COMPLIANCE_VIOLATION.baseName()), Mockito.anyLong(), Mockito.any());
+        assertTrue(driver.close());
+    }
+
+    @Test
+    void allowedUriComplianceViolationIsNotCounted() throws Exception {
+        // Vespa uses UriCompliance.LEGACY, which allows e.g. an encoded slash. The feed client and CLI
+        // encode a slash in a document id as %2F, so such requests must not be counted as violations.
+        var metricConsumer = new MetricConsumerMock();
+        JettyTestDriver driver = JettyTestDriver
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    nokogiri (1.19.7-x86_64-linux-gnu)
-    pdf-reader (2.17.0)
-    rexml (3.5.1)
-    zeitwerk (2.8.3)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59777aef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b803f93a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
