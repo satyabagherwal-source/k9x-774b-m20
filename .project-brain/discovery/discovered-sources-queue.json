@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T17:35:57.960Z",
+  "updated_at": "2027-01-01T17:57:46.505Z",
   "stats": {
-    "total_discovered": 25403,
-    "approved_pending_harvest": 24155,
+    "total_discovered": 25407,
+    "approved_pending_harvest": 24159,
     "harvested_count": 0,
     "rejected_count": 1248,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24150,
+      "COMMUNITY_AND_EXPERT": 24154,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -550166,6 +550166,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-7714DAB74B8A": {
+      "id": "SRC-7714DAB74B8A",
+      "url": "https://github.com/FalkorDB/FalkorDB/issues/4055",
+      "title": "https://github.com/FalkorDB/FalkorDB/issues/4055",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T17:57:41.567Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
+        "fileName": "falkordb-falkordb-learnings.md"
+      }
+    },
+    "SRC-E7E98BFB02DE": {
+      "id": "SRC-E7E98BFB02DE",
+      "url": "https://github.com/FalkorDB/FalkorDB/actions/runs/52712056383",
+      "title": "https://github.com/FalkorDB/FalkorDB/actions/runs/52712056383",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T17:57:42.018Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
+        "fileName": "falkordb-falkordb-learnings.md"
+      }
+    },
+    "SRC-F0305A297923": {
+      "id": "SRC-F0305A297923",
+      "url": "https://github.com/mitmproxy/mitmproxy/pull/8799",
+      "title": "https://github.com/mitmproxy/mitmproxy/pull/8799",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T17:57:46.022Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-3C1FB89501A1": {
+      "id": "SRC-3C1FB89501A1",
+      "url": "https://github.com/mitmproxy/mitmproxy/blob/main/mitmproxy/version.py",
+      "title": "https://github.com/mitmproxy/mitmproxy/blob/main/mitmproxy/version.py",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T17:57:46.505Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
       }
     }
   }

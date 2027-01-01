@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-9RG7",
-    "timestamp": "2026-12-30T16:46:01.783Z",
-    "repository": "openbmb/MiniCPM-OCR-1.0",
-    "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
-    "contentHash": "13495e7f61387d991783c14627a4f0b00af34d34f2c4a453bb24a005e575b8ce",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-9XVC",
-    "timestamp": "2026-12-30T16:46:10.104Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "c9ebb50c71a203498cdd1181f4be3df68a3b3be9679a30d2cfd6602b255d7765",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-9YKN",
-    "timestamp": "2026-12-30T16:46:11.015Z",
-    "repository": "react-hook-form/react-hook-form",
-    "learningId": "learn-github-react-hook-form-react-hook-form",
-    "contentHash": "b4e411abd9dc22650f150f10f5c950832c45799da148822e75323cd1b908cbec",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-A1RN",
     "timestamp": "2026-12-30T16:46:15.155Z",
     "repository": "gardener/gardener",
@@ -7490,6 +7445,51 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "55b8372790e6d4fd468929c9e41a2c538f7be0b6ee660fb4adebe551e0a6e8a7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-P85G",
+    "timestamp": "2027-01-01T17:57:22.948Z",
+    "repository": "google/medgemma-2-E4B-it",
+    "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
+    "contentHash": "7389939afeb37e7de179e27185d8bf43077daf8f5167dbadb1d4fcacea87b778",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-PB9Y",
+    "timestamp": "2027-01-01T17:57:26.998Z",
+    "repository": "FalkorDB/FalkorDB",
+    "learningId": "learn-github-falkordb-falkordb",
+    "contentHash": "0690f3bf62ae399aa37af179915c7c6a0539066cc00a9601b1a04cdb0cea0b6b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-PIE0",
+    "timestamp": "2027-01-01T17:57:36.216Z",
+    "repository": "mitmproxy/mitmproxy",
+    "learningId": "learn-github-mitmproxy-mitmproxy",
+    "contentHash": "d601a9fa6181d21489dda5f96a4629d1ebede7a7bc74bc20c8d3b280498155a6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

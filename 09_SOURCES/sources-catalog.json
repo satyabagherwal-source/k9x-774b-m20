@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "3627b31f",
+    "sourceVersion": "d0e62e5d",
     "license": "NOASSERTION",
-    "contentHash": "a772c1991b07754595b8afb36e2e3c3f713109ba6b0529347a0b9cb7397331b1",
-    "lastHarvestedAt": "2026-12-30T18:30:07.478Z",
+    "contentHash": "0690f3bf62ae399aa37af179915c7c6a0539066cc00a9601b1a04cdb0cea0b6b",
+    "lastHarvestedAt": "2027-01-01T17:57:27.006Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "abf5ac41",
+    "sourceVersion": "42bdf41b",
     "license": "MIT",
-    "contentHash": "a7360c6cc1a96e921ab43578e92c2a3693a83c2440ed0b6db459619c7b645d09",
-    "lastHarvestedAt": "2026-12-31T16:10:10.324Z",
+    "contentHash": "d601a9fa6181d21489dda5f96a4629d1ebede7a7bc74bc20c8d3b280498155a6",
+    "lastHarvestedAt": "2027-01-01T17:57:36.223Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -14135,8 +14135,8 @@
     "sourceUrl": "https://huggingface.co/google/medgemma-2-E4B-it",
     "sourceVersion": "hf-google-medgemma-2-e4b-it",
     "license": "Open-Source",
-    "contentHash": "baf020c79ed072442189639f160518ed68cd70728b9c1644dc772783ef3c0797",
-    "lastHarvestedAt": "2026-12-18T08:02:13.385Z",
+    "contentHash": "7389939afeb37e7de179e27185d8bf43077daf8f5167dbadb1d4fcacea87b778",
+    "lastHarvestedAt": "2027-01-01T17:57:22.955Z",
     "learningId": "learn-huggingface-google-medgemma-2-e4b-it"
   },
   "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf": {

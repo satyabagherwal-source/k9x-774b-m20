@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T17:35:59.178Z",
-  "total_records": 5183,
+  "last_updated": "2027-01-01T17:57:47.760Z",
+  "total_records": 5185,
   "domains": {
     "A": {
       "total": 66,
@@ -4261,7 +4261,7 @@
       ]
     },
     "I": {
-      "total": 308,
+      "total": 310,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4570,7 +4570,9 @@
         "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-core-invariants",
         "DOM-I-1B28926F",
         "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-core-invariants",
-        "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-learnings-core-in"
+        "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-learnings-core-in",
+        "domain_intelligence-content-information-intelligence-falkordb-falkordb-core-invariants",
+        "domain_intelligence-content-information-intelligence-falkordb-falkordb-learnings-core-invariants"
       ]
     },
     "J": {
@@ -11175,8 +11177,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "1aba5bf6bf4067bda1920ec6a8caf9d60fa59230d8b9c7a04328528408d95c31",
-      "created_at": "2026-12-31T16:10:11.399Z"
+      "content_hash": "509f1a37601a87a001a2afb79204a9b986c158ac1ef32a46223b12eda573249a",
+      "created_at": "2027-01-01T17:57:37.350Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -11253,8 +11255,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "079f8ee77b3df7b99312a47d41fbce5eb79a9c08bf98cbeeb69d582c8cf6da46",
-      "created_at": "2026-12-31T16:10:22.989Z"
+      "content_hash": "6d67a89e9a2015b95f84ebe6c340a60fb3adeca49f7a7712a92187b12cbb19fa",
+      "created_at": "2027-01-01T17:57:47.760Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -59473,8 +59475,8 @@
       "title": "Research & Knowledge Intelligence: google/medgemma-2-E4B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-e4b-it-research-knowledge-intelligence-google-medgemma-2-e4.md",
       "repository": "google/medgemma-2-E4B-it",
-      "content_hash": "109c321238c6d7d6f3d5dfd03f0b843ca296c116d5a297e67eb4fe8f10e0b67a",
-      "created_at": "2026-12-04T19:55:05.959Z"
+      "content_hash": "db4089ed722b6b1002086f08797bd97e7b7d1614653acca06a19e5fb4c86b5fb",
+      "created_at": "2027-01-01T17:57:23.585Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-core-i",
@@ -59542,8 +59544,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-medgemma-2-e4b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-e4b-it-learnings-research-knowledge-intelligence-hf-google-.md",
       "repository": "hf-google-medgemma-2-e4b-it-learnings",
-      "content_hash": "697ee5417ef88d21ac2deefcbe83e3522ca077deb939ae2c27fb241beb78b1b7",
-      "created_at": "2026-12-04T19:55:52.582Z"
+      "content_hash": "b6d61f55517cbae3a4815f6350e45ee9e26e3f4bfeac51537c97db18a4313c99",
+      "created_at": "2027-01-01T17:57:44.949Z"
     },
     "DOM-D-13CC3C1C": {
       "record_id": "DOM-D-13CC3C1C",
@@ -94807,6 +94809,24 @@
       "repository": "valeriansaliou-sonic-learnings",
       "content_hash": "00f765c44516739c9273d034968c39598591e291d9df18ddfcda46282a45e2fa",
       "created_at": "2027-01-01T17:04:58.114Z"
+    },
+    "domain_intelligence-content-information-intelligence-falkordb-falkordb-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-falkordb-falkordb-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: FalkorDB/FalkorDB Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-falkordb-falkordb-content-information-intelligence-falkordb-falkordb-core-invari.md",
+      "repository": "FalkorDB/FalkorDB",
+      "content_hash": "7d22b815a5f40f3b1b0feccc79bca2c924d8a9d5752a307a1b644c7227afe141",
+      "created_at": "2027-01-01T17:57:28.182Z"
+    },
+    "domain_intelligence-content-information-intelligence-falkordb-falkordb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-falkordb-falkordb-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: falkordb-falkordb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-falkordb-falkordb-learnings-content-information-intelligence-falkordb-falkordb-l.md",
+      "repository": "falkordb-falkordb-learnings",
+      "content_hash": "3a0ca4396930e1418659b8d985185c32ab6b58654c15c0ce654c0d93dedac848",
+      "created_at": "2027-01-01T17:57:43.318Z"
     }
   }
 }

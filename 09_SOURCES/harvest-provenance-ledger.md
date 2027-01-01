@@ -23450,3 +23450,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen4-35b-a3b-fp8` | `https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2027-01-01T17:35:29.416Z |
 | `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `53ec2560` | Multi-dimensional audit evidence | 2027-01-01T17:35:33.056Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0a0cbd30` | Multi-dimensional audit evidence | 2027-01-01T17:35:47.342Z |
+| `learn-huggingface-google-medgemma-2-e4b-it` | `https://huggingface.co/google/medgemma-2-E4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2027-01-01T17:57:22.955Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `d0e62e5d` | Multi-dimensional audit evidence | 2027-01-01T17:57:27.006Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `42bdf41b` | Multi-dimensional audit evidence | 2027-01-01T17:57:36.223Z |

@@ -23417,3 +23417,6 @@
 | `CYCLE-20270101-X2MA` | `2027-01-01T17:35:29.410Z` | `Qwen/Qwen4-35B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md` | Yes (`1713f568...`) |
 | `CYCLE-20270101-X5FD` | `2027-01-01T17:35:33.049Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16998` | Yes (`2f875c59...`) |
 | `CYCLE-20270101-XGG7` | `2027-01-01T17:35:47.335Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16999` | Yes (`55b83727...`) |
+| `CYCLE-20270101-P85G` | `2027-01-01T17:57:22.948Z` | `google/medgemma-2-E4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md` | Yes (`7389939a...`) |
+| `CYCLE-20270101-PB9Y` | `2027-01-01T17:57:26.998Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17000` | Yes (`0690f3bf...`) |
+| `CYCLE-20270101-PIE0` | `2027-01-01T17:57:36.216Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17001` | Yes (`d601a9fa...`) |

@@ -4,22 +4,22 @@
 {
   "source_repository": "FalkorDB/FalkorDB",
   "source_url": "https://github.com/FalkorDB/FalkorDB",
-  "source_version": "3627b31f",
+  "source_version": "d0e62e5d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-30T18:30:08.063Z",
+  "timestamp": "2027-01-01T17:57:27.654Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-falkordb-falkordb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `3627b31f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-30T18:30:08.063Z`  
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `d0e62e5d`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T17:57:27.654Z`  
 > **Learning ID**: `learn-github-falkordb-falkordb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `FalkorDB/FalkorDB` (Commit: `3627b31f`)
+- **Target Repository**: `FalkorDB/FalkorDB` (Commit: `d0e62e5d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T18:30:04.793Z  
+> **Harvest Timestamp**: 2027-01-01T17:57:24.142Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10593 stars
+- **Stars / Engagement**: 10592 stars
 
 ---
 
@@ -1350,15 +1350,15 @@ for eng, r in R.items():
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4607** (2026-12-31): **[Rust] An index created on an empty label in a MULTI, or by a module's RM_Call, is not usable until the caller lets go: every later lookup scans the label**
+  *Symptoms*: ### Summary  An index created inside `MULTI`/`EXEC` cannot be used by the later commands of the same transaction, even when the graph is empty and there is nothing to build. Every `MATCH`/`MERGE` lookup after it scans the whole label, so an import that creates its indexes first takes time quadratic in its size. The same happens to a module that calls `GRAPH.QUERY` several times through `RM_Call` within one command.  This is a regression from 6.2.0, first shipped in 6.4.0 with the native Range index. It was found from https://github.com/FalkorDB/FalkorDB/issues/4055#issuecomment-8198547281, which has a script. #4055 itself is about a write sent right behind `CREATE INDEX` outside a transaction, and stays open.  ### Reproduction  ``` MULTI GRAPH.QUERY g "CREATE INDEX FOR (n:L) ON (n.id)" GRAPH.QUERY g "UNWIND range(1000, 1999) AS i MERGE (:L {id: i})" GRAPH.QUERY g "UNWIND range(2000, 2999) AS i MERGE (:L {id: i})" ... GRAPH.QUERY g "CALL db.indexes() YIELD status RETURN status" EXEC ```  On main the status is `[Indexing] 0/N: UNDER CONSTRUCTION` until after `EXEC`, and each batch is slower than the last. On 6.2.0 the index is `OPERATIONAL` and every batch takes the same time.  ### Mechanism  The background builder reads the graph without a lock but takes the GIL to publish a batch. A `MULTI` holds the GIL until its last command, and a module holds it until its own command ends, so nothing is published before then. The planner does not use a column that is still `Building`.  ##
+  **Post-Mortem & Fix Analysis**:
+  > **Triage: reproduced the `MULTI` regression on 6.4.0, 6.4.1, and Rust `main`.**  With `CREATE INDEX` on an initially empty label and two 8-node `MERGE` batches in the same `MULTI`, 6.2.0 reported `OPERATIONAL` and planned a `Node By Index Scan` before `EXEC` returned. On 6.4.0, 6.4.1, and `edge-rs` built from `052538d0f26b4a8c43fd5f5025b5804e52ee1f4a`, the transaction instead reported `[Indexing] 0/16: UNDER CONSTRUCTION` and planned a `Node By Label Scan`. On 6.4.1 and `edge-rs`, the same lookup switched to an index scan once the index became `OPERATIONAL` after `EXEC`.  On Rust `main`, the index also stayed under construction inside the transaction when the label already contained eight nodes. In that populated-label case, 6.2.0 produced both outcomes on separate runs, so the clear release regression is the initially empty case. I did not independently test a calling module's `RM_Call` path.  Related to #4055, but not a duplicate: #4055 tracks a write issued separately while a popula
+
 - **Issue #4485** (2026-12-24): **[Rust] Lint fails on Rust 1.101: three new clippy lints**
   *Symptoms*: CI's lint job installs the `stable` toolchain, which is now Rust 1.101.0 (released 2026-12-22). Its clippy adds lints that fail `-D warnings` on main: `ifs_as_logical_ops` in `graph/src/graph/graphblas/matrix.rs`, `unnecessary_lazy_evaluations` in `graph/src/runtime/ops/set.rs`, and `new_instead_of_clear` in `graph/src/runtime/pending.rs`. Until they are fixed, every PR's `ci-gate` and the merge queue fail on lint, as the queue runs for #4473 did. 
   **Post-Mortem & Fix Analysis**:
   > <!-- falkordb-auto-triage --> **CI lint failure resolved on `main`.** #4486 fixes the three reported sites for Rust 1.101, and its [lint job passed](https://github.com/FalkorDB/FalkorDB/actions/runs/51618805220/job/159566017337). #4496 is separate: it proposes re-enabling an unrelated lint.
-
-- **Issue #4468** (2026-12-24): **[Rust] Crash in GRAPH.EFFECT and in UDF result conversion**
-  *Symptoms*: ## Problem  On the Rust engine, two paths can crash the server process instead of returning an error:  - applying a `GRAPH.EFFECT` payload - converting a UDF's return value into a query result  ## Expected  The command fails with an error, and the server keeps running. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- falkordb-auto-triage --> **Fix verified on Rust `main` by source and CI, not by replaying a crash.** #4471 merged the nesting checks for effects decoding and UDF result conversion, with regression coverage and a passing CI gate. Those checks are present on current `main`, so I added `fixed-rust`. #4488 is a separate follow-up on the proof annotations.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1375,1632 +1375,922 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `052538d0` (2026-12-29)
-**Commit Message**: Vector index: the vamana code returns errors instead of panicking (#4596)
+### Incident Patch 1: `6aa20b76` (2026-12-31)
+**Commit Message**: fix: GRAPH.COPY no longer blocks the server while it copies (#4621)
 
-* vector index: the vamana code returns errors instead of panicking
+* fix: GRAPH.COPY no longer blocks the server while it copies
 
-The storage, the graph writer, the fold, the insert rounds, the reachability
-walk and the delete step return a `WriteError` where they panicked, and
-`search` returns a `SearchError`. A caller that gets a `WriteError` drops the
-graph it was writing, which may be half written, and publishes nothing.
+The command forked a child to encode the graph, then read the pipe, decoded
+the copy and waited for the child on the main thread, so every other client
+waited for the whole copy.
 
-The entry point's choice sizes its sums by a vector it read, not by the
-index's dimension: a huge dimension with no vector no longer overflows.
+A worker makes the copy now. The main thread checks the keys and takes the
+source's published version, which never changes, so no fork is needed to keep
+it still. The worker encodes that version, decodes the copy from the bytes and
+replicates the same bytes. It takes the GIL only to create the copy's indexes
+(RediSearch registers a timer) and to store the copy.
 
-The tests' calls that now return a `Result` get their `.unwrap()` in the next
-commit.
+The command was admitted before the copy was made, so storing it checks again
+that the destination is empty, that replication is not paused and that this
+instance may still write. In a MULTI, where a client cannot be blocked, the
+copy is made inline.
 
-* vector index: the tests unwrap the results the vamana code now returns
+The pipe reader and writer had no other user and are removed. A reader over a
+payload in memory borrows it instead of copying it.
 
-No other change: each edit adds `.unwrap()` to a call that was there.
+Fixes #4049
 
-* vector index: iter_ids walks a set of ids, and a loop over it stops at the first error
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-It replaces for_each_id, which takes a function, and try_for_each_id, which went on through the rest
-of the ids after an error. Its for_each runs the bitmaps' fold as for_each_id did: 25 instructions an
-id. The fold's two loops can fail, so they are for loops: 57 an id, where try_for_each
+* GRAPH.COPY: free the encoder's buffer before decoding; steadier tests
 
-**File**: `graph/src/index/falkordb/falkordb_index.rs` (modified, +4/-2)
+Th
+
+**File**: `docs/write-authorization.md` (modified, +14/-5)
 ```diff
-@@ -1369,6 +1369,7 @@ impl FalkorDbIndex {
- mod tests {
-     use super::super::encode::encode_numeric;
-     use super::super::pending_writes::IndexChanges;
-+    use super::super::vector::error::TestResult;
-     use super::super::versioned::IndexerBatch;
-     use super::*;
-     use crate::entity_type::EntityType::{Node, Relationship};
-@@ -1613,7 +1614,7 @@ mod tests {
-     /// Constraint 13: after DROP then CREATE the index is another one, which holds nothing of the
-     /// old one and has its own options. A version made before the DROP keeps the old one.
-     #[test]
--    fn a_vector_index_created_again_is_a_new_index() {
-+    fn a_vector_index_created_again_is_a_new_index() -> TestResult {
-         let key: IndexKey = ("L".into(), "v".into());
-         let create = |idx: &mut FalkorDbIndex, m| {
-             let options = VectorIndexOptions {
-@@ -1630,14 +1631,15 @@ mod tests {
-         let mut idx = FalkorDbIndex::new();
-         create(&mut idx, 16);
-         let entry = idx.vector_indexes.get_mut(&(Node, key.clone())).unwrap();
--        entry.index.main_mut().insert_record(1, &[]);
-+        entry.index.main_mut().insert_record(1, &[])?;
-         let older = idx.clone();
+@@ -83,7 +83,7 @@ flowchart TD
+     A[graph write command] --> B{must_run_inline?<br/>MULTI · REPLICATED · LUA<br/>DENY_BLOCKING · LOADING}
  
-         idx.drop_index(&IndexType::Vector, Node, &key.0, from_ref(&key.1));
-         assert_eq!(state(&idx), None);
-         create(&mut idx, 8);
-         assert_eq!(state(&idx), Some((2, 0, 8)));
-         assert_eq!(state(&older), Some((1, 1, 16)));
-+        Ok(())
-     }
+     B -->|yes| C[runs inline on the main thread]
+-    C --> C1[no session at all — takes the graph<br/>write lock directly and replicates<br/>GRAPH.CONSTRAINT · DELETE · RESTORE<br/>UDF · COPY · EFFECT with index or constraint<br/>records or on a Fulltext/Vector graph]
++    C --> C1[no session at all — takes the graph<br/>write lock directly and replicates<br/>GRAPH.CONSTRAINT · DELETE · RESTORE<br/>UDF · EFFECT with index or constraint<br/>records or on a Fulltext/Vector graph]
+     C --> C3[no session — GRAPH.EFFECT otherwise:<br/>applied under the read lock beside<br/>the readers, published with commit_concurrent]
+     C3 --> CZ
+     C --> C2[begin — a reader that runs beside the readers<br/>or escalates; on the main thread<br/>neither re-checks · query_sync · profile_sync · RECORD]
+@@ -105,6 +105,13 @@ flowchart TD
+     W -->|yes| L([commit and propagate])
  
-     /// A column reports its pages, at sizes from empty to several levels of branches.
-```
-
-**File**: `graph/src/index/falkordb/vector/delete_step.rs` (modified, +173/-85)
-```diff
-@@ -31,8 +31,10 @@
- use std::ops::Range;
- use std::sync::Arc;
- 
-+use itertools::Itertools;
- use roaring::RoaringTreemap;
- 
-+use super::error::WriteError;
- use super::linker::{Linker, WriteOptions};
- use super::search_graph::VectorSearchGraph;
- use crate::graph::attribute_store::AttributeStore;
-@@ -61,6 +63,18 @@ pub struct Linkers {
-     ids: Vec<u64>,
- }
- 
-+impl Linkers {
-+    /// The linkers of the dead record at position `dead_index`; `None` past the last one.
-+    fn of(
-+        &self,
-+        dead_index: usize,
-+    ) -> Option<&[u64]> {
-+        let start = *self.starts.get(dead_index)?;
-+        let end = *self.starts.get(dead_index + 1)?;
-+        self.ids.get(start..end)
-+    }
-+}
+     S[spawned thread<br/>constraint validation] --> G
 +
- /// Side 2's choices for one dead record d: for each of d's scored links, in d's order, the linkers
- /// whose lists it joins, up to 3, closest first. `counts[k]` says how many the k-th link joins, and
- /// `linkers` holds them all, link after link.
-@@ -75,15 +89,17 @@ impl DeleteStep {
-     /// `newer` the newer ids. `options.m` must be main's M, and each link in main must point at one
-     /// of its records, as each merge leaves main.
-     ///
--    /// # Panics
-+    /// # Errors
-     /// If `main` holds a tombstone: a merge leaves main with none.
-     pub fn new(
-         main: &VectorSearchGraph,
-         options: WriteOptions,
-         deleted: RoaringTreemap,
-         newer: RoaringTreemap,
--    ) -> (Self, Linkers) {
--        assert_eq!(main.tombstone_count(), 0, "main carries no tombstone");
-+    ) -> Result<(Self, Linkers), WriteError> {
-+        if main.tombstone_count() > 0 {
-+            return Err(WriteError::MainHasTombstone);
-+        }
-         let records = main.record_set();
-         // A list: `list` finds a dead record's position by binary search, once per dead link.
-         let dead: Vec<u64> = (&records & &deleted).iter().collect();
-@@ -123,7 +139,7 @@ impl DeleteStep {
-             dead,
-             affected,
-         };
--        (step, linkers)
-+        Ok((step, linkers))
-     }
- 
-     /// Whether the step may measure a distance to `id`: whether it is scored, kept and not newer.
-@@ -153,23 +169,27 @@ impl DeleteStep {
-         main: &VectorSearchGraph,
-         attributes: &AttributeStore,
-         range: Range<usize>,
--    ) -> Vec<Joins> {
-+    ) -> Result<Vec<Joins>, WriteError> {
-         let mut linker = Linker::new(attributes, self.options);
--        let choose = |dead_index: usize| {
--            let (start, end) = (linkers.starts[dead_index], linkers.starts[dead_index + 1]);
--            let its_linkers = &linkers.ids[start..end];
-+        let choose = |(dead_index, &dead): (usize, &u64)| {
-+            let its_linkers = linkers.of(dead_index);
-+            let its_linkers = its_linkers.ok_or(WriteError::OtherLinkers(dead))?;
-             let (mut counts, mut chosen) = (Vec::new(), Vec::new());
--            for link in self.scored_links(main, self.dead[dead_index]) {
--                let closest = linker.closest(link, its_linkers);
--                counts.push(u8::try_from(closest.len()).expect("a repair offers a few links"));
--                chosen.extend(closest);
-+            for link in self.scored_links(main, dead) {
-+                let mut count = 0;
-+                for joined in linker.closest(link, its_linkers) {
-+                    chosen.push(joined);
-+                    count += 1;
-+                }
-+                counts.push(count);
-             }
--            Joins {
-+            Ok(Joins {
-                 counts: counts.into(),
-                 linkers: chosen.into(),
--            }
-+            })
-         };
--        range.map(choose).collect()
-+        let dead = self.dead.iter().enumerate().skip(range.start);
-+        dead.take(range.len()).map(choose).collect()
-     }
- 
-     /// The second pass, for the affected records `owners`: their new lists, in order. `joins`
-@@ -180,7 +200,7 @@ impl DeleteStep {
-         main: &VectorSearchGraph,
-         attributes: &AttributeStore,
-         owners: &[u64],
--    ) -> Vec<Vec<u64>> {
-+    ) -> Result<Vec<Vec<u64>>, WriteError> {
-         let mut linker = Linker::new(attributes, self.options);
-         owners
-             .iter()
-@@ -196,12 +216,12 @@ impl DeleteStep {
-         joins: &[Joins],
-         main: &VectorSearchGraph,
-         owner: u64,
--    ) -> Vec<u64> {
-+    ) -> Result<Vec<u64>, WriteError> {
-         let (dead_links, mut list): (Vec<u64>, Vec<u64>) = main
-             .iter_links(owner)
-             .partition(|&id| self.deleted.contains(id));
-         if self.newer.contains(owner) {
--            return list;
-+            return Ok(list);
-         }
-         // Appends `link` unless the list holds it; `closest` never offers `owner` itself.
-         let mut add = |link: u64| {
-@@ -210,39 +230,38 @@ impl DeleteStep {
-             }
-         };
-         for dead in dead_links {
--            let dead_index = self.dead.binary_search(&dead).expect("a link has a record");
-+            let dead_index = sel
-```
-
-**File**: `graph/src/index/falkordb/vector/error.rs` (added, +72/-0)
-```diff
-@@ -0,0 +1,72 @@
-+//! Why the vector index's code cannot go on: something it keeps true does not hold. That is a bug,
-+//! never a user's input.
-+
-+#[cfg(test)]
-+use std::{error, fmt, panic::Location};
-+
-+use thiserror::Error;
-+
-+/// Why a graph cannot be written any further. The graph may be half written, so the caller drops
-+/// it, publishes nothing and reports the error.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Error)]
-+pub enum WriteError {
-+    #[error("id {0} has no vector of the index's dimension")]
-+    NoVector(u64),
-+    #[error("id {0} has no record")]
-+    NoRecord(u64),
-+    #[error("{links} links are too many for id {id}")]
-+    TooManyLinks { id: u64, links: usize },
-+    #[error("the block that holds id {0} is broken, or too small for its links")]
-+    BrokenBlock(u64),
-+    #[error("id {id} is not among those that link to id {link}")]
-+    NotLinked { id: u64, link: u64 },
-+    #[error("no link can make way for one to id {0}")]
-+    NoSpareLink(u64),
-+    #[error("id {0} is in the graph already")]
-+    AlreadyIn(u64),
-+    #[error("a newer graph decides id {0}")]
-+    NewerDecides(u64),
-+    #[error("no newer graph decides id {0}")]
-+    NoNewerDecides(u64),
-+    #[error("main holds a tombstone")]
-+    MainHasTombstone,
-+    #[error("the linkers given are not those of the deleted id {0}")]
-+    OtherLinkers(u64),
-+    #[error("a task still holds the round that ended")]
-+    RoundHeld,
-+}
-+
-+/// Why a search gives no rows.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Error)]
-+pub enum SearchError {
-+    #[error("the query has {got} dimensions, the index {expected}")]
-+    DimensionMismatch { expected: usize, got: usize },
-+    #[error("id {0} has no score")]
-+    NoScore(u64),
-+}
-+
-+/// What a test returns, so that it can use `?`.
-+#[cfg(test)]
-+pub type TestResult<T = ()> = Result<T, TestError>;
-+
-+/// An error in a test, and the line of the `?` that met it, which `?` alone does not report.
-+#[cfg(test)]
-+pub struct TestError(String);
-+
-+#[cfg(test)]
-+impl fmt::Debug for TestError {
-+    fn fmt(
-+        &self,
-+        f: &mut fmt::Formatter<'_>,
-+    ) -> fmt::Result {
-+        f.write_str(&self.0)
-+    }
-+}
-+
-+#[cfg(test)]
-+impl<E: error::Error> From<E> for TestError {
-+    #[track_caller]
-+    fn from(error: E) -> Self {
-+        Self(format!("{}: {error:?}", Location::caller()))
-+    }
-+}
-```
-
-**File**: `graph/src/index/falkordb/vector/fold.rs` (modified, +145/-114)
-```diff
-@@ -18,11 +18,12 @@
- use std::sync::Arc;
- use std::time::Duration;
- 
--use super::insert::GraphWriter;
--use super::linker::WriteOptions;
- use roaring::RoaringTreemap;
- 
--use super::search_graph::{VectorSearchGraph, for_each_id};
-+use super::error::WriteError;
-+use super::insert::GraphWriter;
-+use super::linker::WriteOptions;
-+use super::search_graph::{VectorSearchGraph, iter_ids};
- use crate::graph::attribute_store::AttributeStore;
- 
- /// P is sealed at this many entries, whether the merger is free or not.
-@@ -49,16 +50,16 @@ impl VectorSearchGraph {
-     /// folded: a record that a newer graph of the prefix deletes or rewrites is passed, never
-     /// inserted.
-     ///
--    /// # Panics
--    /// May panic if a live record of this graph or `unfolded` that no graph of `newer` has an entry
--    /// for has no vector in `attributes`. In a version, L1 says it has one.
-+    /// # Errors
-+    /// If the writer cannot go on: for one, when a record it inserts has no vector in `attributes`.
-+    /// In a version, L1 says it has one.
-     pub fn fold(
-         self,
-         unfolded: &[Arc<Self>],
-         newer: &[Arc<Self>],
-         attributes: &AttributeStore,
-         options: WriteOptions,
--    ) -> Self {
-+    ) -> Result<Self, WriteError> {
-         let options = WriteOptions {
-             l_build: options.m.saturating_mul(2),
-             ..options
-@@ -97,18 +98,20 @@ impl VectorSearchGraph {
-         }
-         // A record P has is the one P would be given: it stays, block and all.
-         as_is -= in_p - self.tombstones();
--        let mut writer = GraphWriter::rewriting(self, options, newer, &tombstones, &rewritten);
-+        let mut writer = GraphWriter::rewriting(self, options, newer, &tombstones, &rewritten)?;
-         // No insert scores, links or edits these, and each keeps the links P has for it.
--        for_each_id(&as_is, |id| {
-+        for id in iter_ids(&as_is) {
-             let links: Vec<u64> =
-                 (writer.graph().links(id)).map_or_default(|links| links.iter().collect());
--            writer.insert_as_is(id, &links);
--        });
-+            writer.insert_as_is(id, &links)?;
-+        }
-         // The oldest graph's records first.
-         for fresh in records.iter().rev() {
--            for_each_id(fresh, |id| writer.insert(attributes, id));
-+            for id in iter_ids(fresh) {
-+                writer.insert(attributes, id)?;
-+            }
-         }
--        writer.into_graph()
-+        Ok(writer.into_graph())
-     }
- }
- 
-@@ -176,6 +179,7 @@ mod tests {
-     use rand::{RngExt, SeedableRng};
-     use rustc_hash::FxHashMap;
- 
-+    use super::super::error::TestResult;
-     use super::super::search::{SearchOptions, search};
-     use super::super::search_graph::{Entry, Links};
-     use super::*;
-@@ -244,49 +248,49 @@ mod tests {
-             &mut self,
-             writes: Vec<Write>,
-             freeze: usize,
--        ) {
-+        ) -> TestResult {
-             let empty = VectorSearchGraph::new(self.options.m as u64);
-             let new_w = || GraphWriter::new(empty.clone(), self.options, &[]);
--            let mut w = new_w();
-+            let mut w = new_w()?;
-             for (count, write) in (1..).zip(writes) {
-                 match write {
-                     Write::Insert(id, vector) => {
-                         let value = Value::VecF32(SharedVector::new(&vector));
-                         let row = FxHashMap::from_iter([(id, vec![(ATTRIBUTE, value)])]);
-                         self.attributes.insert_attrs(&row).unwrap();
-                         self.vectors.insert(id, vector);
--                        w.insert(&self.attributes, id);
-+                        w.insert(&self.attributes, id)?;
-                     }
-                     Write::Delete(id) => {
-                         self.attributes.remove_all(&RoaringTreemap::from_iter([id]));
-                         self.vectors.remove(&id);
--                        w.insert_tombstone(id);
-+                        w.insert_tombstone(id)?;
-                     }
-                 }
-                 if count % freeze == 0 {
--                    let frozen = std::mem::replace(&mut w, new_w()).into_graph();
-+                    let frozen = std::mem::replace(&mut w, new_w()?).into_graph();
-                     self.unfolded.push(Arc::new(frozen));
-                 }
-             }
-             self.unfolded.push(Arc::new(w.into_graph()));
-+            Ok(())
-         }
- 
-         /// Folds the oldest frozen graph into P, the rest being newer, and checks `FoldKeeps`.
-         /// Folds `unfolded` into P, with no newer graph, and leaves the version as it was.
-         fn fold_alone(
-             &self,
-             unfolded: &[Arc<VectorSearchGraph>],
--        ) -> VectorSearchGraph {
--            self.open
--                .clone()
--                .fold(unfolded, &[], &self.attributes, self.options)
-+        ) -> TestResult<VectorSearchGraph> {
-+            let open = self.open.clone();
-+            Ok(open
-```
-
-**File**: `graph/src/index/falkordb/vector/insert.rs` (modified, +427/-317)
-```diff
-@@ -19,6 +19,9 @@
- //! may hide entries of: an id one of them has an entry for is dead here, as a reader finds it, and
- //! its vector may be gone. The writer never scores it, passes it in one hop, never relinks it and
- //! never edits its list. [`GraphWriter::insert_as_is`] writes such an id's record.
-+//!
-+//! **A writer that returns an error is done.** Its graph may be half written: the caller drops the
-+//! writer and publishes nothing.
- 
- use std::mem;
- use std::ops::Deref;
-@@ -27,9 +30,10 @@ use std::sync::Arc;
- use roaring::RoaringTreemap;
- use rustc_hash::{FxBuildHasher, FxHashMap, FxHashSet};
- 
-+use super::error::WriteError;
- use super::linker::{Linker, List, WriteOptions};
- use super::search::{Buffers, Candidate};
--use super::search_graph::{Entry, Links, VectorSearchGraph, for_each_id};
-+use super::search_graph::{Entry, Links, VectorSearchGraph, iter_ids};
- use crate::graph::attribute_store::AttributeStore;
- 
- /// The entry point is chosen again when the graph reaches this many records, then at each doubling.
-@@ -106,20 +110,23 @@ impl InLinks {
-         &mut self,
-         id: u64,
-         links: &[u64],
--    ) {
--        for link in links {
-+    ) -> Result<(), WriteError> {
-+        for &link in links {
-+            let not_linked = WriteError::NotLinked { id, link };
-             let list = match self {
--                Self::Lists(lists) => Some(lists.get_mut(link).expect("a link has linkers")),
-+                Self::Lists(lists) => Some(lists.get_mut(&link).ok_or(not_linked)?),
-                 Self::Counts(counts, lists) => {
--                    *counts.get_mut(link).expect("a link has linkers") -= 1;
--                    lists.get_mut(link)
-+                    let count = counts.get_mut(&link).filter(|count| **count > 0);
-+                    *count.ok_or(not_linked)? -= 1;
-+                    lists.get_mut(&link)
-                 }
-             };
-             if let Some(list) = list {
-                 let at = list.iter().position(|&linker| linker == id);
--                list.swap_remove(at.expect("the linker is listed"));
-+                list.swap_remove(at.ok_or(not_linked)?);
-             }
-         }
-+        Ok(())
-     }
- }
- 
-@@ -147,7 +154,7 @@ impl GraphWriter {
-         graph: VectorSearchGraph,
-         options: WriteOptions,
-         newer: &[Arc<VectorSearchGraph>],
--    ) -> Self {
-+    ) -> Result<Self, WriteError> {
-         Self::with(graph, options, newer, InLinks::Lists(FxHashMap::default()))
-     }
- 
-@@ -158,7 +165,7 @@ impl GraphWriter {
-         graph: VectorSearchGraph,
-         options: WriteOptions,
-         newer: &[Arc<VectorSearchGraph>],
--    ) -> Self {
-+    ) -> Result<Self, WriteError> {
-         let none = RoaringTreemap::new();
-         Self::rewriting(graph, options, newer, &none, &none)
-     }
-@@ -175,10 +182,10 @@ impl GraphWriter {
-         newer: &[Arc<VectorSearchGraph>],
-         tombstones: &RoaringTreemap,
-         rewritten: &RoaringTreemap,
--    ) -> Self {
-+    ) -> Result<Self, WriteError> {
-         graph.insert_tombstones(tombstones);
-         let mut lists = FxHashMap::default();
--        for_each_id(rewritten, |id| {
-+        iter_ids(rewritten).for_each(|id| {
-             lists.insert(id, Vec::new());
-         });
-         let records = usize::try_from(graph.record_count()).unwrap_or_default();
-@@ -191,7 +198,7 @@ impl GraphWriter {
-         options: WriteOptions,
-         newer: &[Arc<VectorSearchGraph>],
-         in_links: InLinks,
--    ) -> Self {
-+    ) -> Result<Self, WriteError> {
-         let mut writer = Self {
-             next_medoid: FIRST_MEDOID.max((graph.record_count() + 1).next_power_of_two()),
-             graph,
-@@ -223,26 +230,34 @@ impl GraphWriter {
-             && !writer.is_live(old)
-         {
-             let links = writer.led_to(old);
--            if let Some(entry_point) = writer.move_entry_point(&links) {
-+            if let Some(entry_point) = writer.move_entry_point(&links)? {
-                 let live: Vec<u64> = links
-                     .into_iter()
-                     .filter(|&id| id != entry_point && writer.is_live(id))
-                     .collect();
--                for &id in &live {
--                    if writer.in_links.count(id) == 0 && !writer.link_if_room(entry_point, id) {
--                        writer.replace_spare(entry_point, id);
--                    }
--                }
--                for id in live {
--                    if !writer.links(entry_point).contains(&id)
--                        && !writer.link_if_room(entry_point, id)
--                    {
--                        break;
--                    }
--                }
-+                writer.hand_over(entry_point, live)?;
-             }
-         }
--        writer
-+        Ok(writer)
-+    }
-+
-+    /// Links from the new `entry_point` to `live`, what the old one led to, as [`Self::with`] says.
-+    fn hand_over(
-+        &mut self,
-+        entry_point: u64,
-+        live: Vec<u64>,
-+    ) -> Result<(), WriteError> {
-```
-
-**File**: `graph/src/index/falkordb/vector/link_blocks.rs` (modified, +120/-52)
-```diff
-@@ -22,6 +22,8 @@ use std::sync::Arc;
- 
- use roaring::{RoaringBitmap, RoaringTreemap};
- 
-+use super::error::WriteError;
-+
- /// Consecutive ids in a block.
- const BLOCK_IDS: u64 = 32;
- /// Blocks in a page.
-@@ -34,20 +36,25 @@ const MAX_OFFSETS: usize = BLOCK_IDS as usize + 1;
- const ARC_HEADER_BYTES: usize = 2 * size_of::<usize>();
- 
- /// The integer a graph stores its ids in: `u32` while every id fits, else `u64`.
--pub trait LinkWidth: Copy + Into<u64> + TryFrom<u64> {
-+pub trait LinkWidth: Copy + Into<u64> {
-     const LOG2_BITS: u32 = size_of::<Self>().ilog2() + 3;
- 
--    /// `value` in a link-sized word.
--    ///
--    /// # Panics
--    /// If it does not fit: the graph should have been widened first.
-+    /// `value` in a link-sized word. It fits: a graph is widened before it is given an id that would
-+    /// not, and a word of offsets is as wide as a link.
-+    fn pack(value: u64) -> Self;
-+}
-+
-+impl LinkWidth for u32 {
-     fn pack(value: u64) -> Self {
--        Self::try_from(value).unwrap_or_else(|_| panic!("{value} needs wider links"))
-+        value as Self
-     }
- }
- 
--impl LinkWidth for u32 {}
--impl LinkWidth for u64 {}
-+impl LinkWidth for u64 {
-+    fn pack(value: u64) -> Self {
-+        value
-+    }
-+}
- 
- /// The bits of a block's row offsets, the same for every block of a graph.
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-@@ -89,15 +96,16 @@ impl OffsetWidth {
-         }
-     }
- 
-+    /// Offset `index` of the block whose data is `data`; `None` if it is past the data's end.
-     fn read<L: LinkWidth>(
-         self,
--        header: &[L],
-+        data: &[L],
-         index: usize,
--    ) -> usize {
-+    ) -> Option<usize> {
-         let log2_per_word = self.log2_per_word::<L>();
-         let position = index & ((1 << log2_per_word) - 1);
--        let word: u64 = header[index >> log2_per_word].into();
--        ((word >> (position << self.log2_bits)) & self.max_offset()) as usize
-+        let word: u64 = (*data.get(index >> log2_per_word)?).into();
-+        Some(((word >> (position << self.log2_bits)) & self.max_offset()) as usize)
-     }
- 
-     /// Header word `word` of a block whose offsets are `offsets`.
-@@ -107,8 +115,9 @@ impl OffsetWidth {
-         word: usize,
-     ) -> L {
-         let per_word = 1 << self.log2_per_word::<L>();
--        let packed = offsets[word * per_word..]
-+        let packed = offsets
-             .iter()
-+            .skip(word * per_word)
-             .take(per_word)
-             .enumerate()
-             .fold(0, |packed, (position, &offset)| {
-@@ -153,6 +162,8 @@ impl<L: LinkWidth> Block<L> {
-         (self.present & ((1 << slot) - 1)).count_ones() as usize
-     }
- 
-+    /// The links of `slot`, if it has a record. `None` too if the offsets do not lie in `data`,
-+    /// which no edit leaves behind.
-     fn links(
-         &self,
-         offset_width: OffsetWidth,
-@@ -163,34 +174,38 @@ impl<L: LinkWidth> Block<L> {
-         }
-         let row = self.row_of(slot);
-         let header = offset_width.header_words::<L>(self.rows());
--        let start = header + offset_width.read(&self.data, row);
--        let end = header + offset_width.read(&self.data, row + 1);
--        Some(&self.data[start..end])
-+        let start = header + offset_width.read(&self.data, row)?;
-+        let end = header + offset_width.read(&self.data, row + 1)?;
-+        self.data.get(start..end)
-     }
- 
--    /// The `rows + 1` offsets, unpacked.
-+    /// The `rows + 1` offsets, unpacked: ascending, the last at the end of `data`. `None` if they
-+    /// are not, which no edit leaves behind.
-     fn offsets(
-         &self,
-         offset_width: OffsetWidth,
--    ) -> [usize; MAX_OFFSETS] {
-+    ) -> Option<[usize; MAX_OFFSETS]> {
-         let rows = self.rows();
--        from_fn(|index| {
--            if rows > 0 && index <= rows {
--                offset_width.read(&self.data, index)
--            } else {
--                0
-+        let mut offsets = [0; MAX_OFFSETS];
-+        if rows > 0 {
-+            for (index, offset) in offsets.iter_mut().enumerate().take(rows + 1) {
-+                *offset = offset_width.read(&self.data, index)?;
-             }
--        })
-+        }
-+        let end = offset_width.header_words::<L>(rows) + offsets[rows];
-+        (offsets[..=rows].is_sorted() && end == self.data.len()).then_some(offsets)
-     }
- 
--    /// Gives `slot` the row `links`, or no row, and rewrites the offsets.
-+    /// Gives `slot` the row `links`, or no row, and rewrites the offsets. `None`, and nothing
-+    /// changes, if the block's offsets are wrong or do not reach the new end.
-     fn replace_row(
-         &mut self,
-         offset_width: OffsetWidth,
-         slot: u32,
-         links: Option<&[u64]>,
--    ) {
--        let old = self.offsets(offset_width);
-+    ) -> Option<()> {
-+        // At most 32 rows, before and after, so no index below is past the last offset.
-+        let old = self.offsets(offset_width)?;
-         let old_rows = self.rows();
-         let row = self.
-```
-
-**File**: `graph/src/index/falkordb/vector/linker.rs` (modified, +5/-1)
-```diff
-@@ -182,13 +182,17 @@ impl<'version> Linker<'version> {
-                 if links.len() == pruned_links {
-                     break;
-                 }
--                let vector = &candidate.vector[..dimension];
-+                // Every candidate's vector is of the dimension: `Scorer::score` leaves out others.
-+                let Some(vector) = candidate.vector.get(..dimension) else {
-+                    continue;
-+                };
-                 let norm = candidate.vector.squared_norm();
-                 let groups = floats.chunks(COMPARED_AT_ONCE);
-                 for (floats, norms) in groups.zip(norms.chunks(COMPARED_AT_ONCE)) {
-                     if *cover > alpha {
-                         break;
-                     }
-+                    // A group holds at most COMPARED_AT_ONCE.
-                     let mut distances = [0.0; COMPARED_AT_ONCE];
-                     let distances = &mut distances[..floats.len()];
-                     kernel.many(vector, norm, floats, norms, distances);
-```
-
-**File**: `graph/src/index/falkordb/vector/mod.rs` (modified, +3/-0)
-```diff
-@@ -8,12 +8,15 @@
- //! the seal rule. [`delete_step`] is the merge's first step. [`rounds`] inserts many records into
- //! main at once, on the build pool, through [`fan_out`](super::online_build::fan_out). [`reachability`]
- //! ends a merge: main's entry point, and a link to every record a search from it could not reach.
-+//! [`error`] is what they return when they cannot go on.
- //! [`version`] is one index in one version of the graph: its options, and the graphs a query
- //! searches.
- 
- #[cfg_attr(not(test), expect(dead_code, reason = "no caller until #4326"))]
- pub mod delete_step;
- 
-+pub mod error;
-+
- #[cfg_attr(not(test), expect(dead_code, reason = "no caller until #4325"))]
- pub mod fold;
- 
-```
-
----
-
-### Incident Patch 2: `b34a3aa1` (2026-12-29)
-**Commit Message**: test: move the root pytest suites (e2e, functions, MVCC, concurrency) into the flow suite (#4300)
-
-* test: delete tck_done.txt, flow_tests_done.txt and flow_tests_todo.txt
-
-Also drop the mentions that only name them: the TCK_DONE variable (the TCK
-suite now runs every feature), the docs and skills, and the `extra` marker's
-registration in pytest.ini.
-
-The code that reads flow_tests_done.txt is left as it was and is broken by
-this commit, until it is decided where the flow file list comes from.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* test: run every tests/flow/test_*.py, listed by test_matrix_split.py
-
-The flow test files are now every tests/flow/test_*.py.
-`tests/flow/test_matrix_split.py --list` prints them, and every reader asks
-it: flow.sh's default, CI's flow-test-matrix jobs and select-tests,
-.auryn/tests.toml and `bench flow`.
-
-That adds test_defrag.py and test_divergence_report.py. test_defrag expected
-a naive localdatetime; C and Rust both return it in UTC, as test_temporal.py
-expects, so the test is fixed, not the engine.
-
-A file that checks FALKORDB_USE_SERVICE skips itself on the shared service,
-so the classifier now runs it on a server of its own. Three f
-
-**File**: `.claude/skills/coverage/SKILL.md` (modified, +2/-4)
-```diff
-@@ -1,6 +1,6 @@
- ---
- name: coverage
--description: Measure FalkorDB code coverage with LLVM source-based instrumentation across Rust unit tests, Python e2e/MVCC/concurrency tests, flow tests, and TCK - producing an lcov report. Use when asked to measure/report test coverage or reproduce the CI coverage job locally.
-+description: Measure FalkorDB code coverage with LLVM source-based instrumentation across Rust unit tests, flow tests, and TCK - producing an lcov report. Use when asked to measure/report test coverage or reproduce the CI coverage job locally.
- allowed-tools: Bash
- ---
- 
-@@ -27,9 +27,8 @@ COV_RUSTFLAGS="-C instrument-coverage -C link-arg=-Wl,--allow-multiple-definitio
- RUSTFLAGS="$COV_RUSTFLAGS" RUSTDOCFLAGS="$COV_RUSTFLAGS" cargo build
- RUSTFLAGS="$COV_RUSTFLAGS" RUSTDOCFLAGS="$COV_RUSTFLAGS" cargo test -p graph
- 
--# instrumented Python + flow + TCK suites (module already built above)
-+# instrumented flow + TCK suites (module already built above)
- source venv/bin/activate 2>/dev/null || source /data/venv/bin/activate
--pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
- ./flow.sh
- pytest tests/tck/test_tck.py -s
- 
-@@ -69,7 +68,6 @@ docker run --rm -v $(pwd):/workspace -w /workspace falkordb-dev bash -c "
-   RUSTFLAGS=\"\$CF\" RUSTDOCFLAGS=\"\$CF\" cargo build
-   RUSTFLAGS=\"\$CF\" RUSTDOCFLAGS=\"\$CF\" cargo test -p graph
-   source /data/venv/bin/activate
--  pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
-   ./flow.sh
-   pytest tests/tck/test_tck.py -s
-   TEST_OBJECTS=''
-```
-
-**File**: `.claude/skills/test/SKILL.md` (modified, +2/-12)
-```diff
-@@ -1,6 +1,6 @@
- ---
- name: test
--description: Run FalkorDB's test suites - Rust unit tests, Python e2e/function/MVCC/concurrency tests, openCypher TCK compliance tests, and flow tests. Use when asked to run, narrow down, or debug a failing test, or to decide which suite covers a change.
-+description: Run FalkorDB's test suites - Rust unit tests, openCypher TCK compliance tests, and flow tests. Use when asked to run, narrow down, or debug a failing test, or to decide which suite covers a change.
- allowed-tools: Bash
- ---
- 
-@@ -19,16 +19,6 @@ built first (`cargo build`, see the `build` skill) for anything that loads
- cargo test -p graph
++    B -->|no, GRAPH.COPY| P[block client, make the copy on the pool,<br/>then take GIL]
++    P --> P1{traffic paused,<br/>or READONLY?}
++    P1 -->|yes| X4[abort: ReplicaTrafficPaused<br/>or NotAMaster]
++    P1 -->|no| P2{destination key<br/>still empty?}
++    P2 -->|no| X5[abort: destination key already exists]
++    P2 -->|yes| P3([store the copy and propagate])
  ```
  
--## Python e2e / function / MVCC / concurrency tests
--
--```bash
--source venv/bin/activate 2>/dev/null || source /data/venv/bin/activate
--pytest tests/test_e2e.py tests/test_functions.py -vv       # e2e + function tests
--pytest tests/test_mvcc.py tests/test_concurrency.py -vv     # MVCC + concurrency tests
--```
--Run a single file/suite by narrowing the `pytest` args, e.g.
--`pytest tests/test_mvcc.py -vv`.
--
- ## TCK tests (openCypher language-compliance suite)
+ The checks run on every attempt, because the GIL is released between attempts: a writer
+@@ -135,9 +142,10 @@ but are identical here:
+   holds the GIL from its key lookup on, so no key can change under it (and a graph the
+   command is creating is registered only after it returns), and `reauthorize_write` because
+   the main thread holds no detached context to ask with;
+-* **with no session at all** — `GRAPH.DELETE`, `GRAPH.RESTORE`, `GRAPH.UDF` and `GRAPH.COPY`
++* **with no session at all** — `GRAPH.DELETE`, `GRAPH.RESTORE` and `GRAPH.UDF`
+   take the graph write lock directly, commit, and replicate inline, and so does
+-  `GRAPH.CONSTRAINT` when `must_run_inline` keeps it on the main thread. `GRAPH.EFFECT`
++  `GRAPH.CONSTRAINT` when `must_run_inline` keeps it on the main thread. So does `GRAPH.COPY`
++  then, which needs no graph lock: it writes a new key. `GRAPH.EFFECT`
+   applies its buffer under the read lock, beside the readers, and publishes it with
+   `commit_concurrent`; it takes the write lock instead when the graph has a Fulltext or
+   Vector index or a record creates or drops an index or a constraint. They never enter this
+@@ -153,7 +161,8 @@ spawns is a separate write that outlives the command and has to answer for itsel
+ | write origin | runs | escalates | re-authorized | why |
+ | --- | --- | --- | --- | --- |
+ | client command (`GRAPH.QUERY` / `PROFILE` / `RECORD` / `BULK` / `CONSTRAINT`) | pool | yes | **yes** | the case the guard exists for |
+-| client command, no session (`DELETE` / `RESTORE` / `UDF` / `COPY`) | inline | no | n/a | mutates and replicates on the main thread; dispatch already gated it |
++| client command, no session (`DELETE` / `RESTORE` / `UDF`) | inline | no | n/a | mutates and replicates on the main thread; dispatch already gated it |
++| client command, no session (`COPY`) | pool | no | **yes**, separately | makes the copy with no lock, then calls `reauthorize_write` under the GIL it stores and replicates the copy under |
+ | replication stream (`REPLICATED`) | inline | no | n/a | our master committed it; rejecting diverges us |
+ | AOF/RDB replay (`LOADING`) | inline | no | n/a | in `must_run_inline`, so it never reaches a worker |
+ | diskless load (`ASYNC_LOADING`) | pool | yes | **no** | not in `must_run_inline`, so it does reach the check — bypassed there, and captured at admission by `bulk_insert` |
+@@ -168,7 +177,7 @@ path that later starts replicating flips the field named after replication.
  
- ```bash
-@@ -56,7 +46,7 @@ them; CI's matrix uses the same list. It supports env vars for narrowing/debuggi
- - `RELEASE=1` — run against `target/release` instead of `target/debug`
- - `FALKORDB_SERVER=redis` — spawn `redis-server` (from `PATH`) instead of
-   the default `valkey-server`; also honored by `tests/common.py`
--  (e2e/function tests), which runs `/usr/local/bin/<server>-server`. The
-+  (TCK), which runs `/usr/local/bin/<server>-server`. The
-   toolchain image ships both. CI runs Valkey, and Redis per `redis_leg`
-   in `.github/workflows/_ci-pipeline.yml`.
-   Local runs only: with `FALKORDB_TEST_IMAGE` set (flow.sh) or `EXISTING_ENV=1`
+ | site | `replicates` | `originated_here` | why |
+ | --- | --- | --- | --- |
+-| query drainer, `record`, `bulk` (normal), `constraint` command | `true` | `true` | `WriteFacts::CLIENT`, the default |
++| query drainer, `record`, `bulk` (normal), `constraint` command, `copy` | `true` | `true` | `WriteFacts::CLIENT`, the default |
+ | `bulk` under `ASYNC_LOADING` | `true` | `false` | already authorized and persisted, but it still replicates, so only the role check is waived |
+ | `constraint` validation thread | `false` | `false` | emits no replication of its own; also runs on a replica applying the master's command |
+ | — once #2419 adds the re-announce | **`true`** | `false` | one field, flipped in the commit that adds the replication |
 ```
 
-**File**: `.github/workflows/_build-macos.yml` (modified, +0/-16)
+**File**: `graph/src/graph/graphblas/serialization.rs` (modified, +5/-5)
 ```diff
-@@ -308,22 +308,6 @@ jobs:
-         if: ${{ !inputs.deps_only }}
-         run: cargo test --release -p graph
+@@ -221,9 +221,9 @@ pub fn decode_capacity(count: u64) -> usize {
+ ///
+ /// A reader that knows the bytes left (a `GRAPH.RESTORE` payload) refuses a count they cannot
+ /// hold ([`check_count_fits`]) and reserves exactly the rest, so a load does not regrow the
+-/// vector. One that cannot know (an RDB, the `GRAPH.COPY` pipe) has nothing to check the count
+-/// against until the entries are read: it reserves at most [`decode_capacity`], and the vector
+-/// grows past that as they are.
++/// vector. One that cannot know (an RDB) has nothing to check the count against until the
++/// entries are read: it reserves at most [`decode_capacity`], and the vector grows past that as
++/// they are.
+ pub fn capacity_to_reserve(
+     r: &dyn Reader,
+     what: &str,
+@@ -455,8 +455,8 @@ mod tests {
+     }
  
--      - name: E2E and function tests
--        if: ${{ !inputs.deps_only }}
--        env:
--          RELEASE: "1"
--          TARGET: ${{ env.MODULE }}
--          PORT: "26379"
--        run: |
--          set -euo pipefail
--          python3 -m venv "$RUNNER_TEMP/venv"
--          . "$RUNNER_TEMP/venv/bin/activate"
--          pip install -q -r tests/requirements.txt
--          for SERVER in valkey redis; do
--            echo "=== $SERVER"
--            FALKORDB_SERVER="$SERVER" pytest tests/test_e2e.py tests/test_functions.py -q -p no:cacheprovider
--          done
--
-       - name: Upload falkordb-${{ env.SUFFIX }}.so
-         if: ${{ !inputs.deps_only }}
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+     /// A reader that knows what is left (a `GRAPH.RESTORE` payload) refuses a count those bytes
+-    /// cannot hold and reserves exactly one they can. A reader that cannot know (an RDB, the
+-    /// `GRAPH.COPY` pipe) reserves no more than the cap, whatever the count says.
++    /// cannot hold and reserves exactly one they can. A reader that cannot know (an RDB)
++    /// reserves no more than the cap, whatever the count says.
+     #[test]
+     fn vec_for_entries_holds_a_count_to_the_bytes_left_then_reserves_it_exactly() {
+         let v: Vec<u64> = vec_for_entries(&Left(Some(80)), "word", 10, 8).unwrap();
 ```
 
-**File**: `.github/workflows/_ci-pipeline.yml` (modified, +15/-11)
+**File**: `graph/src/index/mod.rs` (modified, +4/-2)
 ```diff
-@@ -142,6 +142,7 @@ jobs:
-           python3 tests/flow/test_matrix_split.py --list > "$RUNNER_TEMP/flow-files.txt"
-           hit=$( { grep -E "$FORCE" "$RUNNER_TEMP/changed.txt" || true
-                    grep -E '^tests/flow/' "$RUNNER_TEMP/changed.txt" | grep -vxFf "$RUNNER_TEMP/flow-files.txt" || true
-+                   git diff --diff-filter=AR --name-only HEAD^1 HEAD | grep -E '^tests/flow/test_[^/]*\.py$' || true
-                    grep -E '^tests/[^/]+\.py$' "$RUNNER_TEMP/changed.txt" | grep -vE '^tests/test_[^/]*\.py$' || true; } | head -5)
-           if [ -n "$hit" ]; then
-             echo "all=true" >> "$GITHUB_OUTPUT"
-@@ -284,14 +285,19 @@ jobs:
-           name: release-binary
-           path: target/release
-       - run: chmod +x target/release/libfalkordb.so
--      - name: Run tests
--        run: |
--          . /data/venv/bin/activate
--          RELEASE=1 pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
-       - name: Run TCK tests
-         run: |
-           . /data/venv/bin/activate
-           RELEASE=1 pytest tests/tck/test_tck.py -s
-+      # The MVCC tests that start servers of their own (snapshot/reload, replica)
-+      # skip where the server is a container, as in the image cells, so the
-+      # release build runs them here. MVCC_OWN_SERVERS=1 makes a server they
-+      # cannot start a failure, not a skip.
-+      - name: Run the MVCC tests on servers of their own
-+        if: ${{ !cancelled() }}
-+        run: |
-+          . /data/venv/bin/activate
-+          RELEASE=1 VERBOSE=0 MVCC_OWN_SERVERS=1 TEST=tests/flow/test_mvcc.py:testMvccOwnServers ./flow.sh
-   # Release flavour. The vehicle is the whole difference between the events: a
-   # fork pull request tests the binary it just built; a same-repo pull request
-   # and the queue test the images (image-valkey, image-redis below). Same file
-@@ -437,8 +443,8 @@ jobs:
-       restart_each_file: true
+@@ -1229,8 +1229,10 @@ impl Index {
+             // Requires the global lock (the host's module GIL):
+             // `RediSearch_CreateIndex` registers a GC timer in the host event loop
+             // (`GCContext_Start` -> `RM_CreateTimer`). Every caller holds it already —
+-            // a query escalated to writer mode, or the host's own thread on the
+-            // RDB-load and replica-`GRAPH.EFFECT` paths — so it is not taken here.
++            // a query escalated to writer mode, the host's own thread on the
++            // RDB-load and replica-`GRAPH.EFFECT` paths, or the host's decoder, which takes
++            // it to create the indexes of a graph it decodes on another thread — so it is
++            // not taken here.
+             let options = RediSearch_CreateIndexOptions();
+             RediSearch_IndexOptionsSetGCPolicy(options, GC_POLICY_FORK as _);
+             // A spec past 32 fulltext fields needs the wide encoding, and has to have
+```
+
+**File**: `proofs/graph_persist/GraphPersist/Persist.lean` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ Source: origin/main `3fec7d7c9`.
+ The v19 payload of one graph is a sequence of tagged words (`Tok`, from `Codec`): header,
+ schema, payload directory, then each payload. This file models the encoder
+ (`encode_graph`, `build_payloads`, `build_multi_key_payloads`) and the three decoders
+-(`rdb_load_graph`, `load_graph_from_reader` behind `pipe_load_graph`/`vec_load_graph`,
++(`rdb_load_graph`, `load_graph_from_reader` behind `vec_load_graph`,
+ `decode_payloads_into_pending` + `finalize_pending_graph`) and proves, compositionally:
  
-   # The native vector index's cargo feature, `vector-index` (#4030), is off by default, so nothing
--  # above compiles it. Its suites run here: the release build runs the flow files and the root
--  # suites, the debug build its unit tests and the root suites, with debug_assert! live. A path
-+  # above compiles it. Its suites run here: the release build runs the flow files and the TCK,
-+  # the debug build its unit tests and the TCK, with debug_assert! live. A path
-   # that is not wired yet fails under the feature, and tests/ledger/vector_index.txt lists those
-   # tests: vector-index-ledger fails the run on a failure the ledger does not list and on a
-   # ledgered test that passes. Artifacts rather than images, so a fork runs them too; amd64 and
-@@ -505,7 +511,6 @@ jobs:
-         profile: [release, debug]
-     env:
-       TARGET_DIR: target/${{ matrix.profile }}
--      # test_mvcc.py finds the module by RELEASE alone.
-       RELEASE: ${{ matrix.profile == 'release' && '1' || '0' }}
-       PROFILE: ${{ matrix.profile }}
-       FALKORDB_FEATURES: vector-index
-@@ -525,7 +530,7 @@ jobs:
-         run: |
-           . /data/venv/bin/activate
-           python3 tests/ledger/check_index_builder.py --module "$TARGET_DIR/libfalkordb.so"
--      - name: Run the root suites against the ledger
-+      - name: Run the TCK against the ledger
-         if: ${{ !cancelled() }}
-         shell: bash
-         run: |
-@@ -538,7 +543,6 @@ jobs:
-             printf '{"suite": "%s", "exit": %d}\n' "$PROFILE:$name" "$status" > "ledger-results/$PROFILE-$name.json"
-             echo "$PROFILE:$name" >> "$RUNNER_TEMP/suites.txt"
-           }
--          suite root pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
-           suite tck pytest tests/tck/test_tck.py -s
-           python3 tests/ledger/check_ledger.py --ledger tests/ledger/vector_index.txt --results ledger-results \
-             --expect "$RUNNER_TEMP/suites.txt" --partial
-@@ -553,7 +557,7 @@ jobs:
+ * `RT d toks a` — decoder `d` reads `toks ++ r` back as `a` leaving `r`, **and** on every
+```
+
+**File**: `proofs/graph_persist/GraphPersist/Persist/Payload.lean` (modified, +3/-5)
+```diff
+@@ -339,8 +339,7 @@ def encPayload (C : Codecs M Tn Nm Ix Cn) (g : G M Tn Nm Ix Cn) (e : Entry) : St
+   | _ => []
  
-   # The gate over every run above: each was reconciled on its own, and this reconciles them
-   # together, in both directions. Its expected suites are every flow file the shards were given
--  # and the root suites of both builds, so a shard or a build that reported nothing fails it too.
-+  # and the TCK of both builds, so a shard or a build that reported nothing fails it too.
-   # A ledgered test that ran in no shard fails it as one that did not run; on a selection, one in
-   # a file the selection left out does not.
-   vector-index-ledger:
-@@ -586,7 +590,7 @@ jobs:
-           . /data/venv/bin/activate
-           mkdir -p ledger-results
-           python3 -c 'import json, os; print(*(f for s in json.loads(os.environ["SHARDS"]) for f in s["files"]), sep="\n")' > "$RUNNER_TEMP/suites.txt"
--          printf '%s\n' release:root release:tck debug:root debug:tck >> "$RUNNER_TEMP/suites.txt"
-+          printf '%s\n' release:tck debug:tck >> "$RUNNER_TEMP/suites.txt"
-           set -- --ledger tests/ledger/vector_index.txt --
-```
-
-**File**: `.github/workflows/_image-leg.yml` (modified, +1/-6)
-```diff
-@@ -322,7 +322,7 @@ jobs:
-           if-no-files-found: error
-           retention-days: 7
+ -- RUST src/serializers/encoder/mod.rs `rdb_save_graph_key` [PROVEN] Persist.encodeGraph: load_encode, key_rt (any key_count); byte layer redis_layer rdb_roundtrip
+--- RUST src/serializers/encoder/mod.rs `pipe_save_graph` [PROVEN] Persist.encodeGraph (name = graph.name): load_encode; byte layer redis_layer pipe_roundtrip
+--- RUST src/serializers/encoder/mod.rs `vec_save_graph` [PROVEN] Persist.encodeGraph: load_encode, truncated_payload_eof; byte layer redis_layer vec_roundtrip
++-- RUST src/serializers/encoder/mod.rs `vec_save_graph` [PROVEN] Persist.encodeGraph (name = graph_name, GRAPH.COPY's destination up to its NUL): load_encode, truncated_payload_eof; byte layer redis_layer vec_roundtrip
+ -- RUST src/serializers/encoder/mod.rs `encode_graph` [PROVEN] Persist.encodeGraph/encDir/encPayload: load_encode, key_rt, decDir_rt, payload_rt, entry_rt
+ /-- `encode_graph` (encoder/mod.rs). -/
+ def encodeGraph (C : Codecs M Tn Nm Ix Cn) (g : G M Tn Nm Ix Cn) (name : Nm) (ps : List Entry) (k : Nat) :
+@@ -431,8 +430,8 @@ structure Restore (M Tn Nm Ix Cn : Type) where
+   indexes : List Ix
+   constraints : List Cn
  
--  # e2e, TCK, MVCC and concurrency suites against the RC image, amd64 only.
-+  # The TCK suite against the RC image, amd64 only.
-   test-image:
-     runs-on: ubuntu-latest
-     timeout-minutes: 40
-@@ -368,11 +368,6 @@ jobs:
-             docker exec "$SERVICE_CONTAINER" test -s "/usr/local/share/licenses/falkordb/$license"
-           done
-       # The Rust unit tests run once, in build-engine (_ci-pipeline.yml).
--      - name: Run pytest tests against the RC image
--        id: pytest
--        run: |
--          . /data/venv/bin/activate
--          pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
-       - name: Run TCK tests against the RC image
-         id: tck
-         run: |
+-/-- `load_graph_from_reader` (decoder/mod.rs), behind `pipe_load_graph` (:406)
+-and `vec_load_graph` (:421). `attrs_name.len()` is the schema's attribute count (the
++/-- `load_graph_from_reader` (decoder/mod.rs), behind `vec_load_graph`
++(`GRAPH.RESTORE`, `GRAPH.COPY`). `attrs_name.len()` is the schema's attribute count (the
+ names are distinct; `AttrNameMap` is an index set). -/
+ def finish (C : Codecs M Tn Nm Ix Cn) (dest : Nm) (nc ec : Nat) (s : Sch Nm Ix Cn) (prs : List (PR M Tn)) :
+     Restore M Tn Nm Ix Cn :=
+@@ -452,7 +451,6 @@ def kSch (C : Codecs M Tn Nm Ix Cn) (rc : Nat) (dest : Nm) (nc ec : Nat) (s : Sc
+ def kHdr (C : Codecs M Tn Nm Ix Cn) (dest : Nm) (h : Hdr Nm) : Dec (Restore M Tn Nm Ix Cn) :=
+   if h.keyCount ≠ 1 then Dec.fail else C.S.dec.bind (kSch C h.relCount dest h.nodeCount h.edgeCount)
+ 
+--- RUST src/serializers/decoder/mod.rs `pipe_load_graph` [PROVEN] Persist.loadFromReader (PipeReader): load_encode; byte layer redis_layer pipe_roundtrip
+ -- RUST src/serializers/decoder/mod.rs `vec_load_graph` [PROVEN] Persist.loadFromReader (from_slice): load_encode, truncated_payload_eof, empty_payload_eof (#2537 fixed by #3643: a cut payload is an Err: redis_layer from_slice_past_end_err); #4120 is_tagged_restore_payload picks from_slice for every payload a Rust master writes (redis_layer Stream.isTagged_vecWrite), else StreamReader for C's untagged layout (Stream.stream_roundtrip, stream_cut_vecWrite_err)
+ -- RUST src/serializers/decoder/mod.rs `load_graph_from_reader` [PROVEN] Persist.loadFromReader/kHdr/kSch/kDir: load_encode, truncated_payload_eof, buildPayloads_accepted; #3967 RelationMatrices tensors pass push_tensor (Persist.decTns; WF.tfit): decTns_rt0, decTn_refuses; #3643 check_header (2^34 id cap): IdBound.loadFromReaderChecked: load_encode_checked (within the cap); COUNTEREXAMPLE load_encode_fails_past_id_bound ; #4341 label/relation matrices decoded by decode_label_matrices/decode_relation_matrices (an id other than its position refused): decIdx_rt, decIdx_refuses_out_of_order, decTns_rt, decTn_refuses_out_of_order
+ def loadFromReader (C : Codecs M Tn Nm Ix Cn) (dest : Nm) : Dec (Restore M Tn Nm Ix Cn) :=
 ```
 
-**File**: `.github/workflows/rust-pr.yml` (modified, +2/-3)
+**File**: `proofs/pending_commit/PendingCommit/SaveLayout.lean` (modified, +1/-1)
 ```diff
-@@ -513,14 +513,13 @@ jobs:
-             TEST_OBJECTS="$TEST_OBJECTS -object $bin"
-           done
-           echo "Additional coverage objects: $TEST_OBJECTS"
--          # Snapshot coverage here, before the e2e/TCK suites run below, so
-+          # Snapshot coverage here, before the TCK suite runs below, so
-           # cargo test's own profraw can be reported as its own Codecov flag
--          # (unit-tests) instead of being indistinguishable from e2e coverage.
-+          # (unit-tests) instead of being indistinguishable from TCK coverage.
-           llvm-profdata-23 merge --sparse `find . -name "*.profraw"` -o cov-unit.profdata
-           llvm-cov-23 export --format=lcov --instr-profile cov-unit.profdata target/debug/libfalkordb.so $TEST_OBJECTS > codecov-unit.txt.all
-           lcov --ignore-errors unused -r codecov-unit.txt.all -o codecov-unit.txt
-           . /data/venv/bin/activate
--          pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
-           pytest tests/tck/test_tck.py -s
-           llvm-profdata-23 merge --sparse `find . -name "*.profraw"` -o cov.profdata
-           llvm-cov-23 export --format=lcov --instr-profile cov.profdata target/debug/libfalkordb.so $TEST_OBJECTS > codecov.txt.all
+@@ -169,7 +169,7 @@ theorem encoder_counts_pos (C : Codecs M Tn Nm Ix Cn) (g : G M Tn Nm Ix Cn) (hw
+ 
+ /-! ## The round trips, for the PR -/
+ 
+-/-- **Single key** (`vec_save_graph`/`pipe_save_graph`/one-key RDB): graph_persist's
++/-- **Single key** (`vec_save_graph`/one-key RDB): graph_persist's
+ `load_encode`, for the PR's encoder. -/
+ theorem load_encode_pr (rn re : RSet) (C : Codecs M Tn Nm Ix Cn) (g : G M Tn Nm Ix Cn)
+     (hw : WF C g) (hb : Backs rn re g) (dest : Nm) :
 ```
 
-**File**: `.github/workflows/rust-push.yml` (modified, +2/-3)
+**File**: `proofs/redis_layer/README.md` (modified, +4/-4)
 ```diff
-@@ -240,14 +240,13 @@ jobs:
-             TEST_OBJECTS="$TEST_OBJECTS -object $bin"
-           done
-           echo "Additional coverage objects: $TEST_OBJECTS"
--          # Snapshot coverage here, before the e2e/TCK suites run below, so
-+          # Snapshot coverage here, before the TCK suite runs below, so
-           # cargo test's own profraw can be reported as its own Codecov flag
--          # (unit-tests) instead of being indistinguishable from e2e coverage.
-+          # (unit-tests) instead of being indistinguishable from TCK coverage.
-           llvm-profdata-23 merge --sparse `find . -name "*.profraw"` -o cov-unit.profdata
-           llvm-cov-23 export --format=lcov --instr-profile cov-unit.profdata target/debug/libfalkordb.so $TEST_OBJECTS > codecov-unit.txt.all
-           lcov --ignore-errors unused -r codecov-unit.txt.all -o codecov-unit.txt
-           . /data/venv/bin/activate
--          pytest tests/test_e2e.py tests/test_functions.py tests/test_mvcc.py tests/test_concurrency.py -vv
-           pytest tests/tck/test_tck.py -s
-           llvm-profdata-23 merge --sparse `find . -name "*.profraw"` -o cov.profdata
-           llvm-cov-23 export --format=lcov --instr-profile cov.profdata target/debug/libfalkordb.so $TEST_OBJECTS > codecov.txt.all
+@@ -68,7 +68,7 @@ A header that names a property twice (`p,q,p`) still gives each record one entry
+ Yes:
+ 
+ - `writeAll_flatten`: buffered writes equal the concatenation of the logical writes for every buffer size, so the flush points are invisible;
+-- `roundtrip`: anything written reads back exactly, for any chunk source that honours the load contract. `rdb_roundtrip` (RDB string buffers), `pipe_roundtrip` (`GRAPH.COPY`) and `vec_roundtrip` (`GRAPH.RESTORE`) are instances. `i64` and the f64 bit patterns are exact;
++- `roundtrip`: anything written reads back exactly, for any chunk source that honours the load contract. `rdb_roundtrip` (RDB string buffers) and `vec_roundtrip` (`GRAPH.RESTORE`, and the payload `GRAPH.COPY` decodes its copy from and replicates) are instances. `i64` and the f64 bit patterns are exact;
+ - `stream_roundtrip`, `isTagged_vecWrite`, `stream_cut_vecWrite_err` (`StreamReader.lean`, #4120): `GRAPH.RESTORE` also reads C's untagged stream payload, every payload a Rust master writes still goes to the tagged reader, and a cut Rust payload is an error on either reader;
+ - `decH_encH`, `decSchema_encSchema`: the graph header and schema blocks round-trip, the schema up to an explicit normal form (`normSchema`). An index field named `range:x` keeps its name (`field_name_kept`).
+ 
+@@ -159,12 +159,12 @@ The project has 353 coverage rows across `src/`. The biggest files are `buffered
+ 
+ | Bucket | Rows |
+ |---|---|
+-| PROVEN | 310 |
++| PROVEN | 296 |
+ | CONDITIONAL | 0 |
+-| AXIOMATISED | 38 |
++| AXIOMATISED | 35 |
+ | NOT COVERED | 5 |
+ 
+-- **AXIOMATISED:** wrappers around the Redis module API (`RedisModule_*`), libc (`pipe`, `fork`, `_exit`, `waitpid`, `pthread_atfork`), the OS clock and file-descriptor I/O (including the banner's terminal I/O in `banner/mod.rs`). Most are in `graph_core.rs` (18).
++- **AXIOMATISED:** wrappers around the Redis module API (`RedisModule_*`), libc (`pthread_atfork`), the OS clock and file-descriptor I/O (including the banner's terminal I/O in `banner/mod.rs`). Most are in `graph_core.rs` (18).
+ - **Banner (#3973, #4074):** `graph_init` prints the logo before anything can fail (`ModuleInit.graphInit_banner_first`); `write_bounded` waits for the output queue before each line, so the terminal is not touched after the last line (`Banner.wb_last_is_write`, `wb_failed_wait_no_write`).
+ - **`on_shutdown`:** the index builder is stopped unconditionally since the `index-falkordb` feature gate was removed (`ModuleInit.onShutdown`, one parameter: whether every builder worker exited).
+ 
 ```
 
-**File**: `.gitignore` (modified, +1/-1)
+**File**: `proofs/redis_layer/RedisLayer.lean` (modified, +0/-1)
 ```diff
-@@ -60,7 +60,7 @@ logs/
- *.profile.json.gz
- profile.json.gz
- day6_*.json
--# tests/mvcc_history.py: the report a failing MVCC history run writes
-+# tests/flow/mvcc_history.py: the report a failing MVCC history run writes
- mvcc-history-*.json
- falkordb-arm.so
- rust_out
+@@ -42,7 +42,6 @@ See README.md for the theorems, open bugs and gaps; the `-- RUST` comments for t
+ 
+ /-! ## Rust functions covered without a declaration of their own -/
+ 
+--- RUST src/serializers/buffered_io.rs `PipeReader::close` [AXIOMATISED] drops the OwnedFd (close(2)); no logic
+ -- RUST graph/src/runtime/double_format.rs `format_g_snprintf` [AXIOMATISED] libc snprintf %.*g: Compact.Env.fmt (abstract)
+ -- RUST graph/src/runtime/double_format.rs `format_g_fast` [NOT COVERED] ryu shortest round-trip digits re-laid out as %.*g (precision <= 15, normal or zero), else None; equality with snprintf rests on f64/ryu rounding facts outside the abstract float model (Compact.Env.fmt); checked against libc by the matches_libc_* tests. Its exponent parser is proven (DoubleFormat.parseExp)
+ -- RUST graph/src/runtime/double_format.rs `format_g_into` [NOT COVERED] format_g_fast, else format_g_snprintf: = Compact.Env.fmt (%.*g) only through format_g_fast's ryu/f64 equivalence (NOT COVERED above)
 ```
 
 ---
 
-### Incident Patch 3: `36016c9f` (2026-12-28)
-**Commit Message**: ci: the vector-index cargo feature, and its suites against a strict ledger (#4336)
+### Incident Patch 2: `93e62623` (2026-12-31)
+**Commit Message**: fix: an index on an empty label or type is ready at once, also inside a MULTI (#4608)
 
-* ci: the vector-index cargo feature, and its suites against a strict ledger
+* fix: an index created in a MULTI serves the transaction's later queries
 
-The native vector index (#4030) is built behind a cargo feature, off by
-default, that only tests and CI turn on. `vector-index` is defined in both
-crates, the root crate's forwarding to graph's; the module is built with the
-root crate's.
+The background builder publishes a native Range index holding the GIL. A MULTI
+keeps the GIL until its last command, and a module that calls GRAPH.QUERY keeps
+it until its own command ends, so an index created there stayed under
+construction and every lookup after it scanned the whole label.
 
-Under it, on every pull request and in the merge queue:
-* lint: clippy -D warnings over both packages, after `cargo tree` shows the
-  root crate's feature turning graph's on;
-* a release and a debug build, the debug one running the unit tests;
-* every flow file the default build runs (the same Auryn selection), and the
-  root suites in both builds, each reconciled against
-  tests/ledger/vector_index.txt, then all of them together. An unledgered
-  failure fails the job, and so does a ledgered test that passes, one that
-  did not run, and a suite that cannot be read. The ledger is empty;
-* a check that the module starts the index builder: its threads exist, and
-  an async Range and vector index build reaches OPERATIONAL.
+CREATE INDEX on a label or type with no entity now makes the column Ready at
+once: there is nothing to build. With entities, a CREATE INDEX that runs inline
+fills the column before it returns. One that runs on the thread pool, and one a
+replica applies, still leave it to the background builder.
 
-The checker is the one 05146aab2 removed, adapted to pytest's JUnit r
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/_build-engine.yml` (modified, +12/-5)
+* proofs: update the Lean proofs for this change (proof-impact bot)
+
+Verified patch of the proof-impact run https://github.com/FalkorDB/FalkorDB/actions/runs/52712056383
+at 072a6e68df01b0e62a4f1b9cc84a86adb9514960, applied on request of AviAvni (held items reviewed).
+
+Proof-Bot-Run: https://github.com/FalkorDB/FalkorDB/actions/runs/52712056383
+
+* ci: run CI on the applied proof update
+
+Co-Aut
+
+**File**: `graph/src/graph/graph/falkordb_index_tests.rs` (modified, +30/-0)
 ```diff
-@@ -1,9 +1,9 @@
- # Reusable workflow: build libfalkordb.so in the toolchain container and upload it as an
- # artifact, for the artifact vehicle (_flow-artifact.yml) to run against.
- #
--# One definition for every build of the engine a CI job tests: the release build and the coverage
--# build differ only in the inputs below. Another build is another call
--# of this file, not another copy of it.
-+# One definition for every build of the engine a CI job tests: the release build, the coverage
-+# build and the `vector-index` feature's builds differ only in the inputs below. Another build is
-+# another call of this file, not another copy of it.
+@@ -4367,6 +4367,36 @@ fn the_planner_uses_a_column_only_once_this_version_built_it() {
+     assert!(!planned(&before), "the version before is still Building");
+ }
  
- name: Build engine artifact (reusable)
- 
-@@ -75,15 +75,22 @@ jobs:
-           cargo "$@"
-       - name: Run unit tests
-         if: ${{ inputs.unit_tests }}
-+        env:
-+          PROFILE: ${{ inputs.profile }}
-+          FEATURES: ${{ inputs.features }}
-         run: |
-+          # The build's own profile and features: a debug build's tests run its debug_assert!s.
-+          set -- test
-+          if [ "$PROFILE" = release ]; then set -- "$@" --release; fi
-+          if [ -n "$FEATURES" ]; then set -- "$@" --features "$FEATURES"; fi
-           # Doctests are linked separately by rustdoc, which ignores RUSTFLAGS and
-           # the .cargo rustflags, so the duplicate-symbol allowance for
-           # libredisearch_rs.a's bundled std has to come via RUSTDOCFLAGS. Release
-           # LTO is off for the test build: the embedded C/Rust archives carry no
-           # LLVM bitcode, so a release-LTO doctest fails on a missing .llvmbc.
--          CARGO_PROFILE_RELEASE_LTO=false RUSTDOCFLAGS="-C link-arg=-Wl,--allow-multiple-definition" cargo test --release -p graph
-+          CARGO_PROFILE_RELEASE_LTO=false RUSTDOCFLAGS="-C link-arg=-Wl,--allow-multiple-definition" cargo "$@" -p graph
-           # The module crate's own unit tests (the RDB codec); `--lib` skips doctests.
--          CARGO_PROFILE_RELEASE_LTO=false cargo test --release -p falkordb-rs --lib
-+          CARGO_PROFILE_RELEASE_LTO=false cargo "$@" -p falkordb-rs --lib
-       - name: Upload the engine
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-         with:
++/// CREATE INDEX on a label or type with no entity has nothing to build: its column is `Ready` at
++/// once, with no batch run, and holds what is written after it. With an entity it is `Building`.
++#[test]
++fn create_index_on_an_empty_label_or_type_is_ready_at_once() {
++    let _ = init_functions();
++    let v = ArcStr::from("v");
++    let (mut g, label, _) = people_with(&v, &[]);
++    let ty = ArcStr::from("R");
++    let create_index = |g: &mut Graph, entity: EntityType, name: &ArcStr| {
++        graph_writes::create_index(g, &IndexType::Range, entity, name, std::slice::from_ref(&v));
++    };
++    create_index(&mut g, EntityType::Node, &label);
++    create_index(&mut g, EntityType::Relationship, &ty);
++    assert!(g.is_indexed(&label, &v, &IndexType::Range));
++    assert!(g.is_edge_indexed(&ty, &v, &IndexType::Range));
++
++    let id = add_person(&mut g, &v, 20);
++    let plan = g
++        .get_plan("MATCH (n:Person) WHERE n.v = 20 RETURN n.v")
++        .expect("plans");
++    assert!(plans_index_scan(&plan));
++    assert_eq!(range_scan(&g, &label, &v, 0, 100), [id]);
++
++    // Created again, now that the label has an entity.
++    let before = g.new_version();
++    create_index(&mut g, EntityType::Node, &label);
++    assert!(!g.is_indexed(&label, &v, &IndexType::Range), "Building");
++    assert_eq!(g.indexes_to_build_since(Some(&before)).len(), 1);
++}
++
+ /// A plan made while a column was `Ready` can run on a version where the column is `Building`
+ /// again: dropped and created anew between planning and running. The index scan then stands in a
+ /// scan of the label or type that keeps only what the column would answer, though filter pushdown
 ```
 
-**File**: `.github/workflows/_ci-pipeline.yml` (modified, +160/-2)
+**File**: `graph/src/index/falkordb/falkordb_index.rs` (modified, +2/-1)
 ```diff
-@@ -123,7 +123,10 @@ jobs:
+@@ -760,7 +760,8 @@ impl FalkorDbIndex {
+     }
  
-       # Changes coverage cannot see run every file: the toolchain and images
-       # (build/, deps/, native-deps/), the workflows the flow tests run in,
--      # the flow harness, and Cargo manifests. So does any file
-+      # the flow harness, and Cargo manifests. So does the `vector-index`
-+      # feature's ledger (tests/ledger/): coverage never sees the code the
-+      # feature gates, so a pull request that changes the ledger runs every
-+      # file the ledger could name. So does any file
-       # under tests/flow/ that is not a flow test file (a helper, fixture,
-       # data file, or test_matrix_split.py), and a shared helper at the
-       # top of tests/ (conftest.py, record.py...). A changed flow test file is
-@@ -134,7 +137,7 @@ jobs:
-         run: |
-           set -euo pipefail
-           git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
--          FORCE='^(\.github/workflows/(rust-pr|build-toolchain|_[^/]*)\.yml$|\.github/actions/|build/|deps/|native-deps/|tests/infra/|tests/requirements[^/]*\.txt$|flow\.sh$|\.gitmodules$|\.dockerignore$|rust-toolchain(\.toml)?$|\.cargo/)|(^|/)(Cargo\.(toml|lock)|build\.rs)$'
-+          FORCE='^(\.github/workflows/(rust-pr|build-toolchain|_[^/]*)\.yml$|\.github/actions/|build/|deps/|native-deps/|tests/infra/|tests/ledger/|tests/requirements[^/]*\.txt$|flow\.sh$|\.gitmodules$|\.dockerignore$|rust-toolchain(\.toml)?$|\.cargo/)|(^|/)(Cargo\.(toml|lock)|build\.rs)$'
-           python3 tests/flow/test_matrix_split.py --list > "$RUNNER_TEMP/flow-files.txt"
-           hit=$( { grep -E "$FORCE" "$RUNNER_TEMP/changed.txt" || true
-                    grep -E '^tests/flow/' "$RUNNER_TEMP/changed.txt" | grep -vxFf "$RUNNER_TEMP/flow-files.txt" || true
-@@ -432,3 +435,158 @@ jobs:
-       build_image: ${{ inputs.build_image }}
-       sanitizer_env: address
-       restart_each_file: true
-+
-+  # The native vector index's cargo feature, `vector-index` (#4030), is off by default, so nothing
-+  # above compiles it. Its suites run here: the release build runs the flow files and the root
-+  # suites, the debug build its unit tests and the root suites, with debug_assert! live. A path
-+  # that is not wired yet fails under the feature, and tests/ledger/vector_index.txt lists those
-+  # tests: vector-index-ledger fails the run on a failure the ledger does not list and on a
-+  # ledgered test that passes. Artifacts rather than images, so a fork runs them too; amd64 and
-+  # Valkey only. Its lint is rust-pr.yml's vector-index-lint; /perf's image, vector-index-image.
-+  #
-+  # Both build the merge commit, as every artifact build does, so the module, the tests and the
-+  # ledger come from one commit: a pull request behind main is not held to main's ledger with its
-+  # own code.
-+  build-engine-vector-index:
-+    uses: ./.github/workflows/_build-engine.yml
-+    permissions:
-+      contents: read
-+    with:
-+      build_image: ${{ inputs.build_image }}
-+      features: vector-index
-+      # Not build-engine's key: a cache restored on an exact key is not saved again, and this
-+      # build compiles no test dependencies.
-+      cache_key: vector-index-release
-+      artifact_name: vector-index-release-binary
-+
-+  build-engine-vector-index-debug:
-+    uses: ./.github/workflows/_build-engine.yml
-+    permissions:
-+      contents: read
-+    with:
-+      build_image: ${{ inputs.build_image }}
-+      profile: debug
-+      features: vector-index
-+      cache_key: vector-index-debug
-+      artifact_name: vector-index-debug-binary
-+      unit_tests: true
-+
-+  # The flow files the default build runs (select-tests' selection on a pull request, every file in
-+  # the queue), in the release flavour's shards. Each file runs to its end, and each shard is
-+  # reconciled against the ledger on its own.
-+  vector-index-flow:
-+    needs: [build-engine-vector-index, flow-test-matrix]
-+    if: ${{ !cancelled() && needs.build-engine-vector-index.result == 'success' && needs.flow-test-matrix.result == 'success' }}
-+    uses: ./.github/workflows/_flow-artifact.yml
-+    permissions:
-+      contents: read
-+    with:
-+      flavour: vector-index
-+      server: valkey
-+      archs: '["amd64"]'
-+      shards: ${{ toJSON(fromJSON(needs.flow-test-matrix.outputs.shards).release.all) }}
-+      build_image: ${{ inputs.build_image }}
-+      artifact_name: vector-index-release-binary
-+      ledger: tests/ledger/vector_index.txt
-+      features: vector-index
-+
-+  # The `test` job's suites, under the feature, in both builds. First the builder check: the
-+  # module the root crate's feature built starts the index builder (its threads exist, and an
-+  # async build finishes), which a module built with only graph/'s feature once did not.
-+  vector-index-test:
-+    needs: [build-engine-vector-index, build-engine-vector-index-debug]
-+    if: ${{ !cancelled() }}
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 45
-+    container: ${{ inputs.build_image }}
-+    strategy:
-+      fail-fast: fal
+     /// Create an empty column for `(entity, label, attr)` in the `Ready`
+-    /// state, replacing any existing one. Used by the RDB-load path
++    /// state, replacing any existing one. Used by CREATE INDEX on a label with no entity
++    /// ([`graph_writes::create_index`](super::graph_writes::create_index)), and by the RDB-load path
+     /// ([`create_unpopulated`](Self::create_unpopulated)), whose populate rebuilds it once every
+     /// entity is in, before any read is served. An edge column's docs are `edge_id`s.
+     pub fn create_column(
 ```
 
-**File**: `.github/workflows/_flow-artifact.yml` (modified, +71/-1)
+**File**: `graph/src/index/falkordb/graph_writes.rs` (modified, +12/-5)
 ```diff
-@@ -77,6 +77,24 @@ on:
-         required: false
-         type: string
-         default: all
-+      ledger:
-+        description: >
-+          A strict ledger (tests/ledger/check_ledger.py) to reconcile each shard against,
-+          instead of run_shard.py's pass or fail. Set, every file runs to its end, not to its
-+          first failure, the shard fails only if its results disagree with the ledger, and each
-+          file's results (JUnit, and flow.sh's exit status) go up as <flavour>-results-flow-*
-+          for the caller's job over every shard. A flaky failure is then a red shard, which
-+          "Re-run failed jobs" runs again.
-+        required: false
-+        type: string
-+        default: ""
-+      features:
-+        description: >
-+          The cargo features the module was built with, comma-separated, as FALKORDB_FEATURES:
-+          a test that holds only under a feature checks for it there.
-+        required: false
-+        type: string
-+        default: ""
+@@ -574,11 +574,13 @@ pub fn edges_deleted(
  
- permissions:
-   contents: read
-@@ -136,15 +154,66 @@ jobs:
-           path: ${{ inputs.artifact_path }}
-       - run: chmod +x ${{ inputs.artifact_path }}/libfalkordb.so
-       - name: Run the shard's flow tests (${{ inputs.flavour }}, ${{ matrix.arch }})
-+        if: ${{ inputs.ledger == '' }}
-         env:
-           SHARD_FILES: ${{ toJSON(matrix.shard.files) }}
-           SHARD_NAME: ${{ inputs.flavour }}-flow shard ${{ matrix.shard.index }}/${{ matrix.shard.count }} (${{ inputs.server }}, ${{ matrix.arch }})
-         run: |
-           . /data/venv/bin/activate
-           python3 tests/flow/run_shard.py --name "$SHARD_NAME" \
-             --results tests/flow/shard-results.json --logs tests/flow/shard-logs
-+      - name: Run the shard's flow tests against the ledger (${{ inputs.flavour }}, ${{ matrix.arch }})
-+        if: ${{ inputs.ledger != '' }}
-+        env:
-+          SHARD_FILES: ${{ toJSON(matrix.shard.files) }}
-+          LEDGER: ${{ inputs.ledger }}
-+          # run_shard.py's --file-timeout: a file that hangs gets SIGINT, as Ctrl-C, so pytest's
-+          # exit hooks stop what it spawned, and SIGKILL two minutes later. Its exit status (124
-+          # or 137) is neither a pass nor a failure, so the check reports the file as one that
-+          # cannot be reconciled.
-+          FILE_TIMEOUT: "900"
-+          # And one per test (tests/ledger/time_limit.py): a test that hangs fails, which the ledger
-+          # can list, and its file goes on. The slowest test on 12-17 took 40 s.
-+          TEST_TIME_LIMIT: "300"
-+          FALKORDB_FEATURES: ${{ inputs.features }}
-+        # bash: the container's `sh` has no ${var//}.
-+        shell: bash
-+        run: |
-+          . /data/venv/bin/activate
-+          mkdir -p ledger-results ledger-logs
-+          : > "$RUNNER_TEMP/suites.txt"
-+          while IFS= read -r file; do
-+            slug=${file//\//_}
-+            slug=${slug%.py}
-+            status=0
-+            echo "::group::$file"
-+            # No FAIL_FAST: a ledgered failure must not hide the results after it. Its stdin is
-+            # /dev/null, not this loop's list of files.
-+            PYTEST_ADDOPTS="-p time_limit --junitxml=ledger-results/$slug.xml" TEST="$file" \
-+              PYTHONPATH="$PWD/tests/ledger${PYTHONPATH:+:$PYTHONPATH}" timeout -s INT -k 120 "$FILE_TIMEOUT" ./flow.sh < /dev/null || status=$?
-+            echo "::endgroup::"
-+            printf '{"suite": "%s", "exit": %d}\n' "$file" "$status" > "ledger-results/$slug.json"
-+            echo "$file" >> "$RUNNER_TEMP/suites.txt"
-+            # flow.sh empties tests/flow/logs at every start.
-+            if [ "$status" != 0 ] && [ -d tests/flow/logs ]; then
-+              mkdir -p "ledger-logs/$slug"
-+              find tests/flow/logs -mindepth 1 -maxdepth 1 -exec mv {} "ledger-logs/$slug/" \;
-+            fi
-+          done < <(python3 -c 'import json, os; print(*json.loads(os.environ["SHARD_FILES"]), sep="\n")')
-+          # --partial: the ledger's entries in other shards' files are theirs.
-+          python3 tests/ledger/check_ledger.py --ledger "$LEDGER" --results ledger-results \
-+            --expect "$RUNNER_TEMP/suites.txt" --partial
-+      - name: Upload the results for the ledger
-+        if: ${{ !cancelled() && inputs.ledger != '' }}
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-+        with:
-+          name: ${{ inputs.flavour }}-results-flow-${{ matrix.arch }}-${{ matrix.shard.index }}
-+          path: ledger-results/
-+          if-no-files-found: error
-+          # A re-run of the shard replaces its results.
-+          overwrite: true
-       - name: Upload the shard's results
--        if: ${{ !cancelled() }}
-+        if: ${{ !cancelled() && inputs.ledger == '' }}
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-         with:
-           name: ${{ inputs.flavour }}-${{ inputs.server }}-flow-results-${{ matrix.arch }}-${{ matrix.shard.index }}
-@@ -188,4 +257
+ // ---- Index DDL ----
+ 
+-/// CREATE INDEX: create each attribute's column `Building`, for the background builder to fill.
++/// CREATE INDEX: create each attribute's column `Building`, for the background builder to fill, or
++/// `Ready` if `label` has no entity yet: an empty column already holds everything there is to index.
+ ///
+-/// Each column's cursor starts at the start, and the commit that publishes the column hands it to
+-/// the builder ([`online_build`](super::online_build)). Until its last batch flips it `Ready`, the column serves no reads: the planner does not use it
+-/// ([`Graph::is_indexed`]), and `db.indexes()` reports the index under construction. Only a Range
++/// A `Building` column's cursor starts at the start, and the commit that publishes the column hands
++/// it to the builder ([`online_build`](super::online_build)). Until its last batch flips it `Ready`,
++/// the column serves no reads: the planner does not use it ([`Graph::is_indexed`]), and
++/// `db.indexes()` reports the index under construction. Only a Range
+ /// index has native columns. A Vector index is one native index per attribute, which its own job
+ /// builds: `Building` if `label` has an entity, and built, holding nothing, if it has none. Any other
+ /// type does nothing.
+@@ -595,8 +597,13 @@ pub fn create_index(
+ ) {
+     match index_type {
+         IndexType::Range => {
++            let has_entities = g.native_build_total(entity, label) > 0;
+             for attr in attrs {
+-                g.falkordb_index.create_building(entity, label, attr);
++                if has_entities {
++                    g.falkordb_index.create_building(entity, label, attr);
++                } else {
++                    g.falkordb_index.create_column(entity, label, attr);
++                }
+             }
+         }
+         #[cfg(feature = "vector-index")]
 ```
 
-**File**: `.github/workflows/rust-pr.yml` (modified, +95/-0)
+**File**: `proofs/native_index/FalkorNativeIndex/Ddl.lean` (modified, +78/-21)
 ```diff
-@@ -393,6 +393,38 @@ jobs:
-           cargo run --locked --manifest-path native-deps/Cargo.toml -- lock --check
-       - name: Server pins agree across Dockerfiles
-         run: build/check-server-pins.sh
-+
-+  # The native vector index's cargo feature (`vector-index`, #4030) is off by default, so `lint`
-+  # never compiles it. Its builds and suites are ci-pipeline's vector-index jobs.
-+  vector-index-lint:
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 30
-+    container: ${{ needs.check-files.outputs.toolchain_tag }}
-+    needs:
-+      - check-files
-+      - docker
-+    if: ${{ !cancelled() && needs.check-files.outputs.agent_only != 'true' && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
-+      - run: rustup default stable
-+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-+        with:
-+          # Not lint's: a cache restored on an exact key is not saved again, and lint also
-+          # checks the fuzz crates.
-+          shared-key: "vector-index-clippy"
-+      - name: The root crate's feature turns on graph's
-+        # The module is built with the root crate's feature; a module built with only graph's
-+        # once left the root's part of a gated path out.
-+        run: |
-+          cargo tree -e features -i graph --features vector-index | tee /tmp/features.txt
-+          grep -q 'graph feature "vector-index"' /tmp/features.txt
-+      - name: Lint
-+        # Both packages by name: with none selected, clippy lints only the root package's targets.
-+        run: |
-+          CXX=clang++-23 cargo clippy -p falkordb-rs -p graph --all-targets --features vector-index -- -D warnings
-+
-   coverage:
-     runs-on: ubuntu-latest
-     timeout-minutes: 40
-@@ -631,6 +663,68 @@ jobs:
-     with:
-       image: ghcr.io/falkordb/falkordb-server:rc-${{ needs.check-files.outputs.ci_key }}-valkey
+@@ -51,11 +51,24 @@ def buildInOneBatch (g : G) (e : EntityType) (label attr : String) : G :=
+   let g := { g with idx := g.idx.createBuilding e label attr }
+   (g.indexerPrepare (.column e (label, attr)) usizeMax).1
  
-+  # /perf's image of the feature: ci-pipeline's release `vector-index` module, layered onto this
-+  # run's rc-<key>-valkey, pushed as rc-<key>-vector-index-valkey (amd64, the perf VMs' arch). The
-+  # module is built from the merge commit, the base image from the head: for a pull request behind
-+  # main they differ by more than the feature, so merge main in before measuring one against the
-+  # other. In the merge queue they are one commit. For a same-repo pull request, and
-+  # for every merge-queue entry: main's is the baseline a pull request under the feature reports
-+  # against. A `/perf` comment measures rc-pr-<N>-valkey; this one is measured by dispatching
-+  # perf-nightly.yml with candidate_image and baseline_image. Not one of ci-gate's needs: a
-+  # missing image blocks no merge, and shows as a red check.
-+  vector-index-image:
-+    needs: [check-files, ci-pipeline]
-+    if: ${{ !cancelled() && needs.ci-pipeline.result == 'success' && (github.event_name == 'merge_group' || github.event.pull_request.head.repo.full_name == github.repository) }}
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 20
-+    permissions:
-+      contents: read
-+      packages: write
-+    steps:
-+      - name: Download the feature's module
-+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-+        with:
-+          name: vector-index-release-binary
-+          path: ${{ runner.temp }}/module
-+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-+        with:
-+          registry: ghcr.io
-+          username: ${{ github.actor }}
-+          password: ${{ secrets.GITHUB_TOKEN }}
-+      - name: Layer it onto this run's image
-+        env:
-+          CI_KEY: ${{ needs.check-files.outputs.ci_key }}
-+        working-directory: ${{ runner.temp }}/module
-+        run: |
-+          set -euo pipefail
-+          repo=ghcr.io/falkordb/falkordb-server
-+          # By digest, so the base cannot move between this build and its tag.
-+          base=$(docker buildx imagetools inspect "$repo:rc-$CI_KEY-valkey" --format '{{.Manifest.Digest}}')
-+          [[ "$base" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::no image $repo:rc-$CI_KEY-valkey ($base)"; exit 1; }
-+          image=$repo:rc-$CI_KEY-vector-index-valkey
-+          # An artifact loses the execute bit, and a server refuses a module without it.
-+          cat > Dockerfile <<'EOF'
-+          ARG BASE
-+          FROM ${BASE}
-+          COPY libfalkordb.so /tmp/falkordb.so
-+          # The base's own check (build/runtime/Dockerfile): the module resolves every library and symbol.
-+          RUN install -m 755 /tmp/falkordb.so "$FALKORDB_BIN_PATH/falkordb.so" && rm /tmp/falkordb.so && \
-+              lddr="$(ldd -r "$FALKORDB_BIN_PATH/falkordb.so" 2>&1)" && echo "$lddr" && \
-+              ! echo "$lddr" | grep -E 'undefined symbol|not found'
-+          EOF
-+          docker buildx build --platform linux/amd64 --build-arg "BASE=$rep
+--- RUST graph/src/index/falkordb/graph_writes.rs `create_index` [PROVEN] createIndex (each column created Building for the background builder, #2355): createIndex_entry, createIndex_not_ready, createIndex_nonrange (Vector: only without the `vector-index` feature; with it, FalkorDbIndex::create_vector_index, proofs/vector_index), createIndex_fields
++/-- `Graph::native_build_total` (`graph.rs`): the entities of `label` (the label matrix's `nvals`), or of
++    relationship type `label` (the tensor's `edge_count`); `0` when there is no such matrix. Its coverage row is
++    in graph_queries (`Index.nativeBuildTotal`); here it is read off this model's label lists. -/
++def nativeBuildTotal (g : G) (e : EntityType) (label : String) : Nat :=
++  match e with
++  | .node => ((g.labelNodes label).getD []).length
++  | .relationship => ((g.typeEdges label).getD []).length
++
++-- RUST graph/src/index/falkordb/graph_writes.rs `create_index` [PROVEN] createIndex (each column created Building for the background builder, #2355, or Ready and empty when the label or type has no entity, #4608): createIndex_entry, createIndex_not_ready, createIndex_ready_empty (= buildInOneBatch's column), createIndex_nonrange (Vector: only without the `vector-index` feature; with it, FalkorDbIndex::create_vector_index, proofs/vector_index), createIndex_fields
+ /-- `create_index` (`graph_writes.rs`): each listed attribute's column created `Building`, its cursor at
+-    the start, for the background builder to fill (`online_build.rs`, the online build, #2355). -/
++    the start, for the background builder to fill (`online_build.rs`, the online build, #2355), or `Ready`
++    and empty (`create_column`) when the label or type has no entity (#4608). -/
+ def createIndex (g : G) (t : FalkorDbIndex.IndexType) (e : EntityType) (label : String) (attrs : List String) : G :=
+-  if t = .range then { g with idx := attrs.foldl (fun x a => x.createBuilding e label a) g.idx } else g
++  if t = .range then
++    let hasEntities := decide (0 < nativeBuildTotal g e label)
++    { g with idx := attrs.foldl (fun x a => if hasEntities then x.createBuilding e label a
++                                            else x.createNumeric e label a) g.idx }
++  else g
+ 
+ /-- Every listed attribute's column built in one unlimited batch each (`build_in_one_batch`): what the RDB load
+     builds for a label's Range fields (`populate`, `graph_writes.rs`), and what `create_index` did before
+@@ -381,36 +394,80 @@ theorem createIndex_nonrange (g : G) (t : FalkorDbIndex.IndexType) (h : t ≠ .r
+ /-- `create_index` changes only the index: the graph's data is as it was. -/
+ theorem createIndex_fields (g : G) (e : EntityType) (label : String) (attrs : List String) :
+     ∃ i, createIndex g .range e label attrs = { g with idx := i } :=
+-  ⟨attrs.foldl (fun x a => x.createBuilding e label a) g.idx, by simp [createIndex]⟩
++  by simp only [createIndex, ↓reduceIte]; exact ⟨_, rfl⟩
+ 
+-/-- Each column `create_index` lists is created `Building`, empty, its cursor at the start; every other column is
+-    as it was. -/
++/-- Each column `create_index` lists is created empty: `Building`, its cursor at the start, when the label or
++    type has an entity, else `Ready`; every other column is as it was. -/
+ theorem createIndex_entry (g : G) (e : EntityType) (label : String) (attrs : List String) (e' : EntityType)
+     (l a : String) :
+     (createIndex g .range e label attrs).idx.entry e' l a =
+-      if e = e' ∧ l = label ∧ a ∈ attrs then some ⟨.numeric NumericIndex.new, .building (BuildCursor.new e)⟩
++      if e = e' ∧ l = label ∧ a ∈ attrs then
++        some ⟨.numeric NumericIndex.new,
++          if 0 < nativeBuildTotal g e label then .building (BuildCursor.new e) else .ready⟩
+       else g.idx.entry e' l a := by
+   simp only [createIndex, ↓reduceIte]
+-  induction attrs generalizing g with
++  generalize hb : decide (0 < nativeBuildTotal g e label) = b
++  have hst : (if 0 < nativeBuildTotal g e label then BuildState.building (BuildCursor.new e) else .ready) =
++      (if b = true then .building (BuildCursor.new e) else .ready) := by
++    subst hb; by_cases h : 0 < nativeBuildTotal g e label <;> simp [h]
++  rw [hst]
++  clear hst hb
++  generalize g.idx = x
++  induction attrs generalizing x with
+   | nil => simp
+-  | cons b bs ih =>
++  | cons c cs ih =>
+     simp only [List.foldl_cons]
+-    have := ih { g with idx := g.idx.createBuilding e label b }
+-    simp only at this
+-    rw [this]
+-    unfold FalkorDbIndex.createBuilding
+-    rw [entry_insertColumn]
+-    by_cases he : e = e' <;> by_cases hl : l = label <;> by_cases hab : a = b <;> by_cases hbs : a ∈ bs <;>
+-      simp_all [eq_comm]
+-
+-/-- ... so a column `create_index` creates serves no reads until its build is over: `readyNumeric` decline
 ```
 
-**File**: `Cargo.toml` (modified, +5/-0)
+**File**: `proofs/native_index/README.md` (modified, +2/-2)
 ```diff
-@@ -92,6 +92,11 @@ strip = false
+@@ -55,7 +55,7 @@ A column is created `Building` (`create_building`) and filled by indexer batches
  
- [features]
- fuzz = []
-+# The native vector index (#4030), off by default until it becomes the default. Forwards to
-+# graph's feature of the same name. Build the module with this one, not graph's alone: the
-+# module crate is where the engine is hosted, and a module built with only `graph/`'s feature
-+# can leave the root's part of a gated path out. CI: _ci-pipeline.yml's vector-index jobs.
-+vector-index = ["graph/vector-index"]
- # Drive GraphBLAS at GxB_JIT_ON (full JIT including compile-on-demand) so the
- # JIT cache populates as we exercise the test suite. Consumed by graph's
- # matrix.rs and forwarded by `native-deps prejit`; never enable in shipped builds —
+ - **Writes.** `writerRecord_eq_sequential` states what a unit of work does to a column at any state: its staged changes, filtered by `stateLog`, applied one by one. `stateLog_removes` / `stateLog_adds` say the filter keeps every removal and an addition only for an entity `place`d below the cursor (a node by its id, an edge by its `(src, dst)` pair, `None` for an edge deleted in the unit). The filter runs *before* the collapse: `building_reuse_removed` shows a removed-then-re-added tuple for an entity at or above the cursor (a reused edge id) is still removed, where collapsing first would have kept it (`collapse_first_would_keep`). Writes never move the cursor (`applyWrites_state`).
+ - **Batches.** `scanNodes_below_cursor` and `scanEdges_below_cursor` prove the entities a batch read are exactly those that `precede` the cursor it returns (with the matrices iterated in ascending order, a GraphBLAS fact), so "indexed" and "below the cursor" are the same set; a batch never stops inside a multi-edge `(src, dst)` pair (`edgeLoop_spec`). `prepareBatch_building` / `prepareBatch_idle` say a batch adds its tuples and moves the cursor (or flips `Ready`), and changes nothing on a column that is gone or not `Building`.
+-- **CREATE INDEX** creates each column `Building` for the background builder (#2355): `createIndex_entry`, and `createIndex_not_ready` (it serves no reads until its build is over). The RDB load builds a column in one batch of unlimited size: `buildInOneBatch_entry` proves the column is then `Ready` and holds exactly `from_entries` of the live pairs, so `buildColumns_nodeScan_agrees` carries `nodeScan_native_agrees` over to the batch path.
++- **CREATE INDEX** creates each column `Building` for the background builder (#2355): `createIndex_entry`, and `createIndex_not_ready` (it serves no reads until its build is over). On a label or type with no entity the column is `Ready` at once (#4608): `createIndex_ready_empty` proves it is the column `buildInOneBatch` would leave, holding the (no) live pairs. The RDB load builds a column in one batch of unlimited size: `buildInOneBatch_entry` proves the column is then `Ready` and holds exactly `from_entries` of the live pairs, so `buildColumns_nodeScan_agrees` carries `nodeScan_native_agrees` over to the batch path.
+ 
+ **4c. What does a read do under `index-falkordb`, and is there a fallthrough? (#3547, #2386)**
+ 
+@@ -110,7 +110,7 @@ No. `snapshot_isolated` proves a reader holding version `v` gets the same answer
+ | `writerRecord_eq_sequential` | #3307's batched apply = applying each staged change one by one (filtered by the column's build state since #2351) | `Pending.lean` |
+ | `queryNumeric_building` | a `Building` column is answered with a `ScanFilter`, never rows | `Query.lean` |
+ | `scanNodes_below_cursor`, `scanEdges_below_cursor` | a batch reads exactly the entities that precede its returned cursor | `Build.lean` |
+-| `buildInOneBatch_entry` | The RDB load's one-batch build leaves a `Ready` column holding `from_entries` of the live pairs; CREATE INDEX leaves it `Building` (`createIndex_entry`) | `Ddl.lean` |
++| `buildInOneBatch_entry` | The RDB load's one-batch build leaves a `Ready` column holding `from_entries` of the live pairs; CREATE INDEX leaves it `Building` (`createIndex_entry`), or `Ready` and empty on an empty label (`createIndex_ready_empty`) | `Ddl.lean` |
+ | `nodeAttrsSet_hit`, `nodesDeleted_hit` | An update replaces the old entry; a delete removes every entry | `Writes.lean` |
+ | `snapshot_isolated`, `runUnit_spec` | Readers keep their version's index; a commit publishes its staged changes once | `Ddl.lean` |
+ | `lookupSel_fromEntries`, `disjunction_agrees`, `combine_or_ok`, `combine_and_ok` | #2453 / #3736 / #3737: list values (a second, array tree), `Selection`, and several attributes: the scan that stands in for a building column keeps exactly what the built column returns | `Numeric.lean`, `Query.lean`, `Scan.lean` |
 ```
 
-**File**: `graph/Cargo.toml` (modified, +4/-0)
+**File**: `tests/flow/test_multi_exec.py` (modified, +28/-0)
 ```diff
-@@ -17,6 +17,10 @@ workspace = true
- # JIT-control choice in matrix.rs is selectable at build time, not from a
- # process env var that could leak into a shipped binary.
- prejit_harvest = []
-+# The native vector index (#4030): the paths the Build PRs wire, off by default. Only tests and
-+# CI turn it on, through the root crate's feature of the same name; the feature's suites run
-+# against tests/ledger/vector_index.txt.
-+vector-index = []
+@@ -162,3 +162,31 @@ def test_write_while_queued_write_matches(self):
+                                   "MATCH (n) RETURN labels(n)[0], count(n) ORDER BY labels(n)[0]")
+         assert res[1] == [["M", runs], ["N", runs], ["Seed", 1]]
  
- 
- # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
++    # A MULTI holds the server until EXEC, so a background index build cannot
++    # publish before the transaction ends. An index on a label or relationship
++    # type with no entities has nothing to build, so one created in the
++    # transaction must serve the queries that follow it there.
++    def test_index_created_in_a_transaction_on_new_labels(self):
++        graph_id = "multiexec-new-index"
++        node_query = "UNWIND range(1, 5) AS i MATCH (n:L {v: i}) RETURN n.v"
++        edge_query = "MATCH ()-[e:R {w: 3}]->() RETURN e.w"
++
++        pipe = self.redis_con.pipeline(transaction=True)
++        for query in ["CREATE INDEX FOR (n:L) ON (n.v)",
++                      "CREATE INDEX FOR ()-[e:R]-() ON (e.w)",
++                      "UNWIND range(1, 100) AS i CREATE (:L {v: i})-[:R {w: i}]->(:M)"]:
++            pipe.execute_command("GRAPH.QUERY", graph_id, query)
++        for query in [node_query, edge_query]:
++            pipe.execute_command("GRAPH.EXPLAIN", graph_id, query)
++            pipe.execute_command("GRAPH.QUERY", graph_id, query)
++        pipe.execute_command("GRAPH.QUERY", graph_id,
++                             "CALL db.indexes() YIELD status RETURN status")
++        res = pipe.execute()
++
++        node_plan, nodes, edge_plan, edges, status = res[3:]
++        assert "Node By Index Scan" in str(node_plan), node_plan
++        assert "Edge By Index Scan" in str(edge_plan), edge_plan
++        assert [row[0] for row in nodes[1]] == [1, 2, 3, 4, 5]
++        assert edges[1] == [[3]]
++        assert status[1] == [["OPERATIONAL"], ["OPERATIONAL"]]
++        self.redis_con.delete(graph_id)
 ```
 
-**File**: `tests/ledger/check_index_builder.py` (added, +103/-0)
+---
+
+### Incident Patch 3: `5f3f201f` (2026-12-31)
+**Commit Message**: index builder: one loop runs builds, folds and merges (#4625)
+
+The builder had two copies of the loop that runs a job on its pool one step
+at a time: Job::run for a build, IndexJob::run and submit for a fold or a
+merge. Builder::run_steps now is that loop, and each job passes in its step,
+which returns whether to run again. What a build, a fold or a merge does is
+unchanged.
+
+Job is renamed BuildJob, beside FoldJob and MergeJob. BuildJob::start_all
+picks the indexes to build, so start_jobs has no loop of its own, and loading
+a graph starts its builds the same way.
+
+Closes #4620.
+
+**File**: `fuzz-support/src/lib.rs` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,103 @@
-+#!/usr/bin/env python3
-+"""Check that a module starts the index builder: its threads exist, and an async build finishes.
-+
-+A module built with only `graph/`'s feature once compiled the native index in and never started
-+its builder, so every CREATE INDEX stayed under construction. This loads MODULE into a server of
-+its own and asks for the two observables:
-+
-+* the builder's threads (``falkordb-index-build-<n>``, ``falkordb-index-`` once Linux truncates the
-+  name to 15 bytes) are in the server's process. Read from /proc, so on Linux only;
-+* a Range index, created over nodes that already hold its attribute, reaches OPERATIONAL. CREATE
-+  INDEX returns first; the builder fills the index after. A Range index because the native index
-+  builds it: a vector index is RediSearch's until the feature wires its build (#4321).
-+
-+Usage::
-+
-+    check_index_builder.py --module target/release/libfalkordb.so [--server valkey-server]
-+"""
-+
-+from __future__ import annotations
-+
-+import argparse
-+import subprocess
-+import sys
-+import tempfile
-+import time
-+from pathlib import Path
-+
-+import redis
-+from redis.backoff import NoBackoff
-+from redis.retry import Retry
-+
-+INDEXES = {"L": "CREATE INDEX FOR (n:L) ON (n.v)"}
-+NODES = 100_000
-+TIMEOUT = 120.0
-+
-+
-+def builder_threads(pid: int) -> list[str] | None:
-+    """The names of the server's builder threads, or None where /proc cannot say."""
-+    tasks = Path(f"/proc/{pid}/task")
-+    if not tasks.is_dir():
-+        return None
-+    names = [(task / "comm").read_text().strip() for task in tasks.iterdir()]
-+    return sorted(name for name in names if name.startswith("falkordb-index-"))
-+
-+
-+def statuses(db: redis.Redis) -> dict[str, str]:
-+    rows = db.execute_command("GRAPH.QUERY", "g", "CALL db.indexes() YIELD label, status")[1]
-+    return {row[0].decode(): row[1].decode() for row in rows}
-+
-+
-+def main() -> int:
-+    ap = argparse.ArgumentParser(description=__doc__)
-+    ap.add_argument("--module", type=Path, required=True)
-+    ap.add_argument("--server", default="valkey-server")
-+    ap.add_argument("--port", type=int, default=26391)
-+    args = ap.parse_args()
-+
-+    with tempfile.TemporaryDirectory() as workdir:
-+        server = subprocess.Popen(
-+            [args.server, "--port", str(args.port), "--save", "", "--dir", workdir,
-+             "--loadmodule", str(args.module.resolve())],
-+            stdout=subprocess.DEVNULL,
-+        )
-+        try:
-+            # No retry: a query that outlives a timeout must not run twice (tests/infra/clients.py).
-+            client = redis.Redis(port=args.port, protocol=2, socket_timeout=600, retry=Retry(NoBackoff(), 0))
-+            return check(server, client)
-+        finally:
-+            server.terminate()
-+            server.wait(timeout=30)
-+
-+
-+def check(server: subprocess.Popen, db: redis.Redis) -> int:
-+    for _ in range(100):
-+        try:
-+            db.ping()
-+            break
-+        except redis.ConnectionError:
-+            time.sleep(0.1)
-+    threads = builder_threads(server.pid)
-+    print(f"builder threads: {threads if threads is not None else 'not readable here (no /proc)'}")
-+    ok = threads is None or bool(threads)
-+
-+    db.execute_command("GRAPH.QUERY", "g", f"UNWIND range(1, {NODES}) AS i CREATE (:L {{v: i}})")
-+    started = time.monotonic()
-+    for query in INDEXES.values():
-+        db.execute_command("GRAPH.QUERY", "g", query)
-+    seen = statuses(db)
-+    print(f"right after CREATE INDEX: {seen}")
-+    while set(seen) != set(INDEXES) or any(s != "OPERATIONAL" for s in seen.values()):
-+        if time.monotonic() - started > TIMEOUT:
-+            print(f"error: not built after {TIMEOUT:.0f} s: {seen}")
-+            return 1
-+        time.sleep(0.05)
-+        seen = statuses(db)
-+    print(f"OPERATIONAL after {time.monotonic() - started:.2f} s: {seen}")
-+    if not ok:
-+        print("error: the server has no falkordb-index-build thread")
-+    return 0 if ok else 1
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
+@@ -201,8 +201,8 @@ unsafe extern "C" fn mock_free_string(
+ /// `module_init`). Call once, before any query runs.
+ ///
+ /// The native index's background builder (`online_build`, feature `index-falkordb`) is
+-/// not started: as in the unit tests, its `enqueue` then does nothing, so no query can
+-/// meet an index that is still being built by it.
++/// not started: as in the unit tests, a commit then starts no job (`start_jobs`), so no
++/// query can meet an index that is still being built by it.
+ ///
+ /// # Panics
+ /// If RediSearch fails to initialise.
 ```
 
-**File**: `tests/ledger/check_ledger.py` (added, +222/-0)
+**File**: `graph/src/graph/graph/falkordb_index_tests.rs` (modified, +62/-21)
 ```diff
-@@ -0,0 +1,222 @@
-+#!/usr/bin/env python3
-+"""Reconcile a feature build's test runs against its strict ledger.
+@@ -11,7 +11,7 @@ use crate::index::falkordb::encode::{ColumnKey, KeyKind, encode_numeric, for_eac
+ use crate::index::falkordb::falkordb_index::{BuildCursor, IndexColumn, IndexKey};
+ use crate::index::falkordb::graph_writes;
+ use crate::index::falkordb::online_build::{
+-    self, BuildHost, Builder, Job, LocalHost, Sizing, Step,
++    self, BuildHost, BuildJob, Builder, LocalHost, Sizing, Step,
+ };
+ use crate::index::falkordb::vector::error::TestResult;
+ use crate::index::falkordb::vector::search_graph::VectorSearchGraph;
+@@ -3646,13 +3646,13 @@ fn builder_on(
+ 
+ /// A job for the generation of index `id` that `host`'s published version holds `Building`, on a
+ /// builder of its own with `sizing`, never started: the test runs its batches itself
+-/// ([`Job::step`]).
++/// ([`BuildJob::step`]).
+ fn job_on(
+     host: &Arc<TestHost>,
+     id: &IndexId,
+     sizing: Sizing,
+-) -> Job {
+-    Job::new(
++) -> BuildJob {
++    BuildJob::new(
+         builder_on(host, sizing),
+         Arc::downgrade(&host.mvcc),
+         id.clone(),
+@@ -3917,7 +3917,7 @@ fn a_batch_frees_what_it_did_not_publish_after_the_hosts_lock() {
+             );
+         }
+     });
+-    let mut job = Job::new(
++    let mut job = BuildJob::new(
+         Arc::clone(&builder),
+         Arc::downgrade(&host.mvcc),
+         id.clone(),
+@@ -3960,7 +3960,7 @@ fn a_job_whose_batch_is_refused_fails_and_leaves_its_index_building() {
+     let generation = generation_of(&host, &id);
+     let builder = builder_on(&host, Sizing::fixed(1));
+     builder.refuse_publish.store(true, Ordering::SeqCst);
+-    let mut job = Job::new(
++    let mut job = BuildJob::new(
+         Arc::clone(&builder),
+         Arc::downgrade(&host.mvcc),
+         id.clone(),
+@@ -4001,7 +4001,7 @@ fn a_batch_that_waited_while_the_builder_stopped_publishes_nothing() {
+     let host = TestHost::new(mvcc);
+     let id = IndexId::Column(EntityType::Node, (label.clone(), attr.clone()));
+     let builder = builder_on(&host, Sizing::fixed(2));
+-    let mut job = Job::new(
++    let mut job = BuildJob::new(
+         Arc::clone(&builder),
+         Arc::downgrade(&host.mvcc),
+         id.clone(),
+@@ -4037,7 +4037,7 @@ fn a_stopped_builder_runs_nothing() {
+         builder.stop_within(Duration::from_secs(2)),
+         "an idle worker was left behind"
+     );
+-    let mut job = Job::new(
++    let mut job = BuildJob::new(
+         Arc::clone(&builder),
+         Arc::downgrade(&host.mvcc),
+         id.clone(),
+@@ -4172,6 +4172,51 @@ fn a_jobs_batches_shrink_under_writers_and_grow_back() {
+     );
+ }
+ 
++/// A batch that writers made too large to commit does not end its index's build: on the pool, the job
++/// runs again until the index is `Ready`.
++#[test]
++fn a_build_goes_on_after_a_batch_too_large_to_commit() {
++    let values: Vec<i64> = (0..100).collect();
++    let (mvcc, label, attr, ids) = mvcc_building(&values);
++    let host = TestHost::new(mvcc);
++    let id = IndexId::Column(EntityType::Node, (label.clone(), attr.clone()));
++    let sizing = Sizing {
++        floor: 2,
++        cap: 1_000,
++        catch_up_max: 1,
++    };
++    // The build has read 4 entities after these, so its next batch reads 4: more than the floor, which
++    // limits what it may catch up on.
++    let mut job = job_on(&host, &id, sizing);
++    assert_eq!([job.step(), job.step()], [Step::More; 2]);
++    let (written, written_attr) = ([ids[0], ids[50]], attr.clone());
++    host.before_publish(move |mvcc| {
++        commit_write(mvcc, |g| {
++            for id in written {
++                set_attr(g, id, &written_attr, Value::Int(-1));
++            }
++        });
++    });
++    let read = Arc::new(parking_lot::Mutex::new(None));
++    host.after_publish({
++        let (read, id) = (Arc::clone(&read), id.clone());
++        move |mvcc| *read.lock() = mvcc.read().index_build_read(&id)
++    });
 +
-+A feature that is off by default (the native vector index's `vector-index`) runs every e2e and
-+flow suite in CI under the feature. Until each path is wired, some tests fail there; the ledger
-+(``vector_index.txt``) lists them, each with the Task whose pull request wires its path.
++    let builder = builder_on(&host, sizing);
++    builder.start(1);
++    let generation = generation_of(&host, &id);
++    builder.enqueue(Arc::downgrade(&host.mvcc), id, generation);
++    wait_for_jobs(&builder);
++    assert_eq!(*read.lock(), Some(4), "the first batch was not too large");
++    let g = host.mvcc.read();
++    assert_eq!(cursor(&g, EntityType::Node, &label, &attr), None, "Ready");
++    assert_eq!(
++        contents(&g, EntityType::Node, &label, &attr, &[]),
++        one_pass(&g, EntityType::Node, &label, &attr, &[]),
++    );
++}
 +
-+The check runs in BOTH directions and either one fails the job:
-+
-+* an **unledgered failure**: a test failed that the ledger does not list. A regression, or a gap
-+  nobody wrote down; both need a person.
-+* a **ledgered pass**: a listed test passed. The pull request that made it pass deletes its line.
-+  Without this direction the ledger rots into a list of things that quietly started working.
-+
-+It also fails on what would let either direction pass unseen: a ledgered test that did not run
-+(skipped, or its suite died first), and a suite that cannot be read (no results, a pytest exit
-+status other than 0 or 1, a collection error, no test reported, or an exit status its results
-+contradict).
-+
-+Usage::
-+
-+    check_ledger.py --ledger tests/ledger/vector_index.txt --results DIR --expect SUITES
-+
-+``DIR`` holds one ``<slug>.json`` per pytest run, ``{"suite": <name>, "exit": <status>}``, next to
-+its JUnit XML ``<slug>.xml`` (``--junitxml``). ``SUITES`` names every suite that must have
-+reported, one per line. Run it from the checkout the tests ran from: a JUnit class name is turned
-+back into a node id by finding its test file.
-+"""
-+
-+from __future__ import annotations
-+
-+import argparse
-+import json
-+import re
-+import sys
-+import xml.etree.ElementTree as ET
-+from pathlib import Path
-+from typing import NamedTuple
-+
-+# `tests/flow/test_x.py::testX::test_y  #4321`: the test's pytest node id, then the issue whose
-+# pull request wires its path. The node id is everything before the issue, since a parameter id
-+# may hold spaces.
-+ENTRY = re.compile(r"(\S.*?)\s+#[0-9]+")
-+
-+
-+class Result(NamedTuple):
-+    test: str  # pytest node id
-+    outcome: str  # passed, failed or skipped
-+    message: str
-+
-+
-+class Suite(NamedTuple):
-+    name: str
-+    results: list[Result]
-+    problem: str | None  # why the suite cannot be reconciled, if it cannot
-+
-+
-+def read_ledger(path: Path) -> dict[str, str]:
-+    """Map each ledgered node id to its line. A line that names no issue, or a test twice, is an
-+    error: an entry that cannot say which pull request removes it cannot be held to that. So is a
-+    line for the TCK, which is one test that stops at its first failing scenario."""
-+    ledger: dict[str, str] = {}
-+    for number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-+        line = raw.strip()
-+        if not line or line.startswith("#"):
-+            continue
-+        entry = ENTRY.fullmatch(line)
-+        if entry is None:
-+            sys.exit(f"{path}:{number}: `{line}` is not `<node id>  #<issue>`")
-+        test = entry.group(1)
-+        if test.startswith("tests/tck/"):
-+            # One pytest test runs every scenario and stops at the first failure: a line for it
-+            # would excuse the whole TCK, every scenario after the one that failed included.
-+            sys.exit(f"{path}:{number}: `{test}` is the TCK: a TCK failure is a regression, never a line")
-+        if test in ledger:
-+            sys.exit(f"{path}:{number}: `{test}` is ledgered twice")
-+        ledger[test] = line
-+    return ledger
-+
-+
-+def node_id(case: ET.Element, root: Path) -> str | None:
-+    """A JUnit test case's pytest node id, or None for a case that names no test, such as a module
-+    that failed to collect (an empty class name).
-+
-+    pytest writes a node id's file as a dotted module, then its classes, as the class name. The
-+    longest prefix that is a file under `root` is the module. Not the case's `file`: that is where
-+    the test function is defined, another module's for an inherited test."""
-+    parts, name = case.get("classname", "").split("."), case.get("name")
-+    for end in range(len(parts), 0, -1):
-+        file = "/".join(parts[:end]) + ".py"
-+        if name and (root / file).is_file():
-+            return "::".join([file, *parts[end:], name])
-+    return None
-+
-+
-+def read_suite(meta: Path, root: Path) -> Suite:
-+    """Read one pytest run: its exit status and its JUnit results."""
-+    try:
-+        record = json.loads(meta.read_text(encoding="utf-8"))
-+        name, status = str(record["suite"]), int(record["exit"])
-+    except (OSError, ValueError, KeyError, TypeError) as error:
-+        return Suite(meta.stem, [], f"unreadable {meta.name}: {error}")
-+    try:
-+        cases = ET.parse(meta.with_suffix(".xml")).getroot().iter("testcase")
-+    except (OSError, ET.ParseError) as error:
-+        return Suite(name, [], f"exit {status}, and no JUnit results: {error}")
-+    results, unnamed = [], []
-+    for case in cases:
-+        bad = case.find("failure")
-+        bad = case.find("error
+ /// The builder end to end, on a pool. It builds an index created before it started, and another
+ /// created while it runs, to `Ready` while a writer keeps re-valuing nodes in both, and each ends
+ /// as a one-pass build of the final data. The writer is writing before either build starts, and
+@@ -4707,9 +4752,7 @@ fn start_vector_builds(
+     threads: usize,
+ ) {
+     builder.start(threads);
+-    for (id, generation) in host.mvcc.read().indexes_to_build_since(None) {
+-        builder.enqueue(Arc::downgrade(&host.mvcc), id, generation);
+-    }
++    BuildJob::start_all(builder, &host.mvcc, None, 
+```
+
+**File**: `graph/src/index/falkordb/jobs.rs` (modified, +8/-15)
+```diff
+@@ -99,23 +99,19 @@ pub(crate) trait IndexJob: Sized + Send + 'static {
+     /// If it published nothing though there may be something to do.
+     fn step(&self) -> Result<bool, JobError>;
+ 
+-    /// Has the job run at least once more from now on, and starts it if it rests.
++    /// Has the job run at least once more from now on, and puts it on the pool if it rests
++    /// ([`Builder::run_steps`]).
+     fn request(self) {
+         let is_first = self.requests().add();
+         if is_first {
+-            self.submit();
++            let builder = Arc::clone(&self.target().builder);
++            builder.run_steps(move || self.run());
+         }
+     }
+ 
+-    /// Puts the job on the pool.
+-    fn submit(self) {
+-        let builder = Arc::clone(&self.target().builder);
+-        builder.spawn(move || self.run());
+-    }
+-
+-    /// One step, on a worker of the pool, and a warning if it failed. The job goes back to the pool's
+-    /// end while it publishes, and for a request that came during the step.
+-    fn run(self) {
++    /// One step, and a warning if it failed. Returns whether the job has to run again: the step
++    /// published something, or a request came during it.
++    fn run(&self) -> bool {
+         let step = || match self.step() {
+             Ok(published) => published,
+             Err(JobError::NotWanted | JobError::Overtaken) => false,
+@@ -129,10 +125,7 @@ pub(crate) trait IndexJob: Sized + Send + 'static {
+                 false
+             }
+         };
+-        let runs_again = self.requests().run_step(step);
+-        if runs_again {
+-            self.submit();
+-        }
++        self.requests().run_step(step)
+     }
+ }
+ 
+```
+
+**File**: `graph/src/index/falkordb/online_build.rs` (modified, +79/-53)
+```diff
+@@ -1,10 +1,11 @@
+ //! The background index builder: builds every `Building` index, in every graph, in batches, on a
+ //! pool of its own.
+ //!
+-//! A commit that brings in a `Building` index starts a [`Job`] for it ([`MvccGraph::commit`]), and
+-//! so does a load that leaves one ([`MvccGraph::from_graph`]). A job builds one generation of one
+-//! index ([`IndexEntry::generation`]): it runs one batch on the pool, and submits itself again
+-//! while that generation is `Building`, unless the batch's version was refused ([`Step::Failed`]).
++//! A commit that brings in a `Building` index starts a [`BuildJob`] for it
++//! ([`MvccGraph::commit`]), and so does a load that leaves one ([`MvccGraph::from_graph`]). A job
++//! builds one generation of one index ([`IndexEntry::generation`]): it runs one batch after another
++//! on the pool ([`Builder::run_steps`]) while that generation is `Building`, unless a batch fails
++//! ([`Step::Failed`]).
+ //! An index dropped, or dropped and created again, is another generation, so its job ends, and the
+ //! commit that created the new one started a job of its own. Each generation is started once, so no
+ //! two jobs build one index. A job holds its graph weakly: once the graph is gone, so is the job.
+@@ -116,7 +117,7 @@ impl BuildHost for LocalHost {
+ /// commit catches up, under the host's global lock, on what writers changed in its index while it
+ /// read, and holds what it read in memory until then: a batch bounds both. A job's batches grow:
+ /// each reads as many entities as the index's batches have read so far, between `floor` and the
+-/// job's limit ([`Job::limit`]). With no writers they go 10,000, 10,000, 20,000, 40,000, ...,
++/// job's limit ([`BuildJob::limit`]). With no writers they go 10,000, 10,000, 20,000, 40,000, ...,
+ /// doubling, and reach the 4M cap on the 11th, once 5.12M entities are read.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub(crate) struct Sizing {
+@@ -182,7 +183,7 @@ pub fn set_test_sizing(
+ 
+ impl Sizing {
+     /// How many entities a batch reads, when its index's batches have read `read` and its job's
+-    /// [`Job::limit`] is `limit`: `read`, between `floor` and `limit`.
++    /// [`BuildJob::limit`] is `limit`: `read`, between `floor` and `limit`.
+     pub(crate) fn batch(
+         self,
+         read: u64,
+@@ -195,7 +196,7 @@ impl Sizing {
+     }
+ }
+ 
+-/// What a job's batch did, and so what the job does next ([`Job::step`]).
++/// What a job's batch did, and so what the job does next ([`BuildJob::step`]).
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub(crate) enum Step {
+     /// The batch was published, and the job's generation is still `Building`. The next batch may
+@@ -225,7 +226,7 @@ pub(crate) enum Step {
+     Cancelled,
+ }
+ 
+-/// Runs jobs on a pool of its own. The builder is one ([`start`], [`stop`], [`enqueue`]); tests
++/// Runs jobs on a pool of its own. The builder is one ([`start`], [`stop`], [`start_jobs`]); tests
+ /// make their own.
+ pub(crate) struct Builder {
+     sizing: Sizing,
+@@ -306,7 +307,7 @@ impl Builder {
+             .is_none_or(|pool| pool.shutdown_within(wait))
+     }
+ 
+-    /// Start the [`Job`] that builds generation `generation` of index `id` of `graph`. Never
++    /// Start the [`BuildJob`] that builds generation `generation` of index `id` of `graph`. Never
+     /// blocks: [`MvccGraph::commit`] calls it under the host's global lock.
+     ///
+     /// [`MvccGraph::commit`]: crate::graph::mvcc_graph::MvccGraph::commit
+@@ -316,15 +317,22 @@ impl Builder {
+         id: IndexId,
+         generation: u64,
+     ) {
+-        self.submit(Job::new(Arc::clone(self), graph, id, generation));
++        let mut job = BuildJob::new(Arc::clone(self), graph, id, generation);
++        self.run_steps(move || matches!(job.step(), Step::More | Step::TooLarge));
+     }
+ 
+-    /// Run `job`'s next batch on the pool.
+-    fn submit(
+-        &self,
+-        job: Job,
++    /// Run a job on the pool: its `step`, again and again until one returns `false`. After each step
++    /// the job goes to the back of the pool's queue, so jobs take turns, however few the workers.
++    pub(crate) fn run_steps(
++        self: &Arc<Self>,
++        mut step: impl FnMut() -> bool + Send + 'static,
+     ) {
+-        self.spawn(move || job.run());
++        let builder = Arc::clone(self);
++        self.spawn(move || {
++            if step() {
++                builder.run_steps(step);
++            }
++        });
+     }
+ 
+     /// Run `task` on the pool. The module's builder is started before any graph exists ([`start`]). One
+@@ -501,7 +509,7 @@ pub fn test_spawn(threads: usize) -> Spawn {
+ 
+ /// The build of one generation of one index: one batch at a time on its builder's pool, until that
+ /// generation is `Ready` or gone, or a batch's version is refused ([`Step::Failed`]).
+-pub(crate) struct Job {
++pub(crate) struct BuildJob {
+     builder: Arc<Builder>,
+     /// Held weakly, so the job does not keep a deleted graph alive: once the key is delet
+```
+
+**File**: `graph/src/index/falkordb/vector/build.rs` (modified, +2/-2)
+```diff
+@@ -1,7 +1,7 @@
+ //! The CREATE build (#4030, Design "During the build").
+ //!
+ //! A vector index is built as a Range column is: in batches of the label's next entities, from a
+-//! cursor, each a job's step ([`Job`]) that publishes what it made. A batch goes straight into
++//! cursor, each a job's step ([`BuildJob`]) that publishes what it made. A batch goes straight into
+ //! main, in rounds ([`GraphWriter::insert_new`]), and is as large as what main has read so far. The
+ //! last batch flips the index `Ready`; until then no query reads main.
+ //!
+@@ -12,7 +12,7 @@
+ //! nothing is merged into main until the index is `Ready`. A batch that still comes across a vector
+ //! deleted since main got it ends the build ([`WriteError::NoVector`]).
+ //!
+-//! [`Job`]: crate::index::falkordb::online_build::Job
++//! [`BuildJob`]: crate::index::falkordb::online_build::BuildJob
+ 
+ use std::sync::Arc;
+ 
+```
+
+**File**: `graph/src/index/falkordb/vector/folder.rs` (modified, +0/-1)
+```diff
+@@ -32,7 +32,6 @@ pub struct FoldSchedule {
+ }
+ 
+ /// The folder of one index.
+-#[derive(Clone)]
+ pub struct FoldJob {
+     pub(super) target: JobTarget<VectorIndexVersion>,
+     pub(super) schedules: Arc<VectorSchedules>,
+```
+
+**File**: `proofs/native_index/FalkorNativeIndex/Online.lean` (modified, +26/-26)
+```diff
+@@ -5,7 +5,7 @@ set_option linter.unusedSimpArgs false
+ # The background index builder as a transition system (`online_build.rs`, #2355 / #3585)
+ 
+ A job builds one generation of one index: it reads a batch on a new build version (a snapshot of the
+-published entry), publishes it through the host's global lock, and submits itself again while the generation
++published entry), publishes it through the host's global lock, and runs again while the generation
+ is `Building`. Threads are an interleaving parameter: the pool runs any queued job next (`PoolStep`), what
+ is published when a job's publish runs is a free `World` (`mid`: writers, other commits, a drop and a
+ re-create may all have happened since the read), and whether a fitted batch is too large or refused is a
+@@ -37,13 +37,13 @@ structure Sizing where
+   cap : Nat
+   catchUpMax : Nat
+ 
+-/-- A job: the generation it builds and its batch limit (starts at `cap`). -/
++/-- `BuildJob`: the generation it builds and its batch limit (starts at `cap`). -/
+ structure Job where
+   generation : Nat
+   limit : Nat
+ deriving DecidableEq
+ 
+--- RUST graph/src/index/falkordb/online_build.rs `Job::new` [PROVEN] Online.lean Job.new (limit = cap)
++-- RUST graph/src/index/falkordb/online_build.rs `BuildJob::new` [PROVEN] Online.lean Job.new (limit = cap)
+ def Job.new (sz : Sizing) (generation : Nat) : Job := ⟨generation, sz.cap⟩
+ 
+ /-! ### The test sizing (#4133, `GRAPH.DEBUG INDEX_BUILD`)
+@@ -122,12 +122,12 @@ structure World where
+   stopped : Bool
+   alive : Bool
+ 
+--- RUST graph/src/index/falkordb/online_build.rs `Job::read` [PROVEN] Online.lean readPhase (#4133: sizing = Builder::sizing (builderSizing, Sizing::test while set); limit clamped to the sizing's cap, `self.limit.min(sizing.cap)`; the test delay is a sleep, no state): readPhase_size (floor <= batch <= max limit floor), readPhase_size_cap (batch <= max cap floor under any sizing); stopped / dead graph / standing end the job before reading; #4321 a vector index's batch that cannot be made ends it Failed and one no longer wanted Cancelled, either with nothing published (a column's add never fails): jobStepAdd, jobStepAdd_error, jobStepAdd_added; tested by a_vector_batch_that_cannot_be_made_ends_the_build and a_vector_batch_nobody_wants_publishes_nothing
+-/-- `Job::read`: the batch size and the snapshot entry the batch is built on (`new_build_version` then
++-- RUST graph/src/index/falkordb/online_build.rs `BuildJob::read` [PROVEN] Online.lean readPhase (#4133: sizing = Builder::sizing (builderSizing, Sizing::test while set); limit clamped to the sizing's cap, `self.limit.min(sizing.cap)`; the test delay is a sleep, no state): readPhase_size (floor <= batch <= max limit floor), readPhase_size_cap (batch <= max cap floor under any sizing); stopped / dead graph / standing end the job before reading; #4321 a vector index's batch that cannot be made ends it Failed and one no longer wanted Cancelled, either with nothing published (a column's add never fails): jobStepAdd, jobStepAdd_error, jobStepAdd_added; tested by a_vector_batch_that_cannot_be_made_ends_the_build and a_vector_batch_nobody_wants_publishes_nothing
++/-- `BuildJob::read`: the batch size and the snapshot entry the batch is built on (`new_build_version` then
+     `indexer_prepare`: `Never None`, the index is `Building` in this version), or the step that ends the job
+     before reading. Since #4133 the limit is clamped to the sizing's cap (`self.limit.min(sizing.cap)`), and
+     `sz` is `Builder::sizing()`: the builder's own, or `Sizing::test(batch)` while `GRAPH.DEBUG INDEX_BUILD`
+-    set one (`TEST_BATCH`; `Job::step` and `Job::read` each load it, so a command between the two loads
++    set one (`TEST_BATCH`; `BuildJob::step` and `BuildJob::read` each load it, so a command between the two loads
+     gives them different sizings: `jobStepRace`; the test delay is a sleep, no state). -/
+ def readPhase (sz : Sizing) (w : World) (j : Job) : Except Step (Nat × EN) :=
+   if w.stopped then .error .cancelled
+@@ -163,7 +163,7 @@ def fitDiscards (snap : EN) (work : EncodedTuples) (next : Option BuildCursor) (
+   discardedAgainst (batchEntry snap work next entities).proj (pub.map EN.proj)
+ 
+ -- RUST graph/src/index/falkordb/online_build.rs `BuildHost::publish` [PROVEN] Online.lean publishPhase: the host's global lock is the interleaving parameter (`Outcome`); the closure runs unless the builder stopped (jobStep_stopped, publish_noop), against the entry published at publish time (`mid`), not the read snapshot: publish_stale (dropped / re-created / another batch committed: nothing published, the replacement untouched), publish_valid (a valid batch keeps its generation and advances its commit count)
+-/-- `Job::step` after the read: publish holding the host's lock, against the entry published *now* (`w`).
++/-- `BuildJob::step` after the read: publish holding the host's lock, against the entry published *now* (`w`).
+     After the stop, or once the graph is gone (the j
+```
+
+**File**: `proofs/vector_index/VectorIndex/Jobs.lean` (modified, +4/-5)
+```diff
+@@ -385,9 +385,8 @@ Each row names the test that checks it.
+ -- RUST graph/src/index/falkordb/jobs.rs `IndexJob::target` [NOT COVERED] a declaration
+ -- RUST graph/src/index/falkordb/jobs.rs `IndexJob::requests` [NOT COVERED] a declaration
+ -- RUST graph/src/index/falkordb/jobs.rs `IndexJob::step` [NOT COVERED] a declaration; the folder's is below
+--- RUST graph/src/index/falkordb/jobs.rs `IndexJob::request` [NOT COVERED] `RunRequests::add`, and the job on the pool; tested by the_folder_folds_what_commits_add_and_seals_an_idle_p_for_a_query
+--- RUST graph/src/index/falkordb/jobs.rs `IndexJob::submit` [NOT COVERED] the job on the pool; tested by the_folder_folds_what_commits_add_and_seals_an_idle_p_for_a_query
+--- RUST graph/src/index/falkordb/jobs.rs `IndexJob::run` [NOT COVERED] a step in `RunRequests::run_step`, and a log line if it failed; tested by the_folder_folds_what_commits_add_and_seals_an_idle_p_for_a_query and a_fold_that_fails_changes_nothing_and_the_next_one_succeeds
++-- RUST graph/src/index/falkordb/jobs.rs `IndexJob::request` [NOT COVERED] `RunRequests::add`, and the job on the pool (`Builder::run_steps`); tested by the_folder_folds_what_commits_add_and_seals_an_idle_p_for_a_query
++-- RUST graph/src/index/falkordb/jobs.rs `IndexJob::run` [NOT COVERED] a step in `RunRequests::run_step`, and a log line if it failed; tested by the_folder_folds_what_commits_add_and_seals_an_idle_p_for_a_query, a_fold_that_fails_changes_nothing_and_the_next_one_succeeds and a_merge_that_cannot_be_made_leaves_the_index_as_it_was
+ -- RUST graph/src/index/falkordb/vector/folder.rs `FoldJob::new` [NOT COVERED] a constructor; tested by a_write_and_a_fold_keep_each_others_work
+ -- RUST graph/src/index/falkordb/vector/folder.rs `FoldJob::request_seal` [NOT COVERED] `IndexJob::request` for a query, if `VectorIndexVersion::is_seal_due`; tested by the_folder_folds_what_commits_add_and_seals_an_idle_p_for_a_query
+ -- RUST graph/src/index/falkordb/vector/folder.rs `FoldJob::request_all` [NOT COVERED] requests a fold of each index with unfolded graphs; tested by the_folder_folds_what_commits_add_and_seals_an_idle_p_for_a_query
+@@ -396,8 +395,8 @@ Each row names the test that checks it.
+ -- RUST graph/src/index/falkordb/vector/folder.rs `<FoldJob as IndexJob>::step` [NOT COVERED] `folded` with `nextFold`'s count and the seal rule, on the version read; its publish is `takeFold_newest`'s; tested by a_write_and_a_fold_keep_each_others_work, a_fold_and_a_build_batch_keep_each_others_work and a_fold_of_a_dropped_index_publishes_nothing
+ -- RUST graph/src/graph/mvcc_graph.rs `MvccGraph::commit_job` [NOT COVERED] publishes what a job made in a build version, as an indexer batch's commit does (proofs/native_index's Batch.lean); tested by random_writes_and_jobs_leave_exactly_what_the_index_must_hold
+ -- RUST graph/src/index/falkordb/jobs.rs `JobTarget::entry_mut` [NOT COVERED] `JobTarget::entry`, to change; tested by a_fold_of_a_dropped_index_publishes_nothing and a_write_and_a_fold_keep_each_others_work
+--- RUST graph/src/index/falkordb/online_build.rs `Job::request_fold` [NOT COVERED] `IndexJob::request` as a build ends
+--- RUST graph/src/index/falkordb/online_build.rs `start_jobs` [NOT COVERED] if the module started its builder, `Builder::enqueue` for each of `Graph::indexes_to_build_since`, and `FoldJob::request_all`
++-- RUST graph/src/index/falkordb/online_build.rs `BuildJob::request_fold` [NOT COVERED] `IndexJob::request` as a build ends
++-- RUST graph/src/index/falkordb/online_build.rs `start_jobs` [NOT COVERED] if the module started its builder, `BuildJob::start_all` and `FoldJob::request_all`
+ -- RUST graph/src/index/falkordb/online_build.rs `request_seal` [NOT COVERED] `FoldJob::request_seal`, if the module started its builder; tested by tests/flow/test_vecsim.py's test18_writes_beside_folds_and_merges_are_kept
+ 
+ -- RUST graph/src/index/falkordb/vector/version.rs `VectorIndexVersion::vector_source` [NOT COVERED] an attribute store and an id; tested by a_write_and_a_fold_keep_each_others_work
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4602** (2026-12-30): Vector index: the insert rounds and the delete step run as plain loops (@DvirDukhan)
-- **PR #4600** (2026-12-29): ci: Auryn 1.15.5 and test-impact action v1.16.6 (@swilly22)
-- **PR #4599** (2026-12-30): version 6.4.2 (@DvirDukhan)
-- **PR #4596** (2026-12-29): Vector index: the vamana code returns errors instead of panicking (@DvirDukhan)
-- **PR #4595** (2026-12-29): Vector index: functions that take an index struct become its methods (@DvirDukhan)
-- **PR #4591** (2026-12-29): ci: only main saves the Lean caches; pull requests and the re-prove restore them (@DvirDukhan)
+- **PR #4628** (2026-12-31): Load, replicate and replay a vector index: tests, proofs, and a faster restart from an AOF (@DvirDukhan)
+- **PR #4627** (2026-12-31): ci: a selection of most flow tests reaches flow-test-matrix (@AviAvni)
+- **PR #4625** (2026-12-31): Index builder: one loop runs builds, folds and merges (@DvirDukhan)
+- **PR #4622** (2026-12-31): Vector index: a background merge brings what was written into the main graph (@DvirDukhan)
+- **PR #4621** (2026-12-31): fix: GRAPH.COPY no longer blocks the server while it copies (@AviAvni)
+- **PR #4619** (2026-12-31): Vector index: fold and seal new graphs in the background (@DvirDukhan)
 
 ---
 
@@ -3020,35 +2310,48 @@ The checker is the one 05146aab2 removed, adapted to pytest's JUnit r
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Vector index: the vamana code returns errors instead of panicking
+## X. GRAPH.COPY no longer blocks the server while it copies
 
 **RULE**:
-When implementing operations in `graph/src/index/falkordb/falkordb_index.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/write-authorization.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `052538d0`: Vector index: the vamana code returns errors instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6aa20b76`: GRAPH.COPY no longer blocks the server while it copies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/index/falkordb/falkordb_index.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/write-authorization.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    use super::super::vector::error::TestResult;
-    fn a_vector_index_created_again_is_a_new_index() -> TestResult {
-        entry.index.main_mut().insert_record(1, &[])?;
-        Ok(())
+    C --> C1[no session at all — takes the graph<br/>write lock directly and replicates<br/>GRAPH.CONSTRAINT · DELETE · RESTORE<br/>UDF · EFFECT with index or constraint<br/>records or on a Fulltext/Vector graph]
+
+    B -->|no, GRAPH.COPY| P[block client, make the copy on the pool,<br/>then take GIL]
+    P --> P1{traffic paused,<br/>or READONLY?}
+    P1 -->|yes| X4[abort: ReplicaTrafficPaused<br/>or NotAMaster]
+    P1 -->|no| P2{destination key<br/>still empty?}
+    P2 -->|no| X5[abort: destination key already exists]
+    P2 -->|yes| P3([store the copy and propagate])
+* **with no session at all** — `GRAPH.DELETE`, `GRAPH.RESTORE` and `GRAPH.UDF`
+  `GRAPH.CONSTRAINT` when `must_run_inline` keeps it on the main thread. So does `GRAPH.COPY`
+  then, which needs no graph lock: it writes a new key. `GRAPH.EFFECT`
+| client command, no session (`DELETE` / `RESTORE` / `UDF`) | inline | no | n/a | mutates and replicates on the main thread; dispatch already gated it |
+| client command, no session (`COPY`) | pool | no | **yes**, separately | makes the copy with no lock, then calls `reauthorize_write` under the GIL it stores and replicates the copy under |
+| query drainer, `record`, `bulk` (nor
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    fn a_vector_index_created_again_is_a_new_index() {
-        entry.index.main_mut().insert_record(1, &[]);
+    C --> C1[no session at all — takes the graph<br/>write lock directly and replicates<br/>GRAPH.CONSTRAINT · DELETE · RESTORE<br/>UDF · COPY · EFFECT with index or constraint<br/>records or on a Fulltext/Vector graph]
+* **with no session at all** — `GRAPH.DELETE`, `GRAPH.RESTORE`, `GRAPH.UDF` and `GRAPH.COPY`
+  `GRAPH.CONSTRAINT` when `must_run_inline` keeps it on the main thread. `GRAPH.EFFECT`
+| client command, no session (`DELETE` / `RESTORE` / `UDF` / `COPY`) | inline | no | n/a | mutates and replicates on the main thread; dispatch already gated it |
+| query drainer, `record`, `bulk` (normal), `constraint` command | `true` | `true` | `WriteFacts::CLIENT`, the default |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `052538d0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6aa20b76` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

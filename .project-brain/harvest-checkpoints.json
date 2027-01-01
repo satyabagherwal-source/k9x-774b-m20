@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T17:35:47.355Z",
+  "last_updated": "2027-01-01T17:57:36.238Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4477,14 +4477,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-falkordb-falkordb",
-      "content_hash": "a772c1991b07754595b8afb36e2e3c3f713109ba6b0529347a0b9cb7397331b1",
-      "verified_at": "2026-12-30T18:30:07.491Z",
+      "content_hash": "0690f3bf62ae399aa37af179915c7c6a0539066cc00a9601b1a04cdb0cea0b6b",
+      "verified_at": "2027-01-01T17:57:27.023Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T18:30:07.491Z"
+      "last_updated": "2027-01-01T17:57:27.023Z"
     },
     "feathersjs/feathers": {
       "repository": "feathersjs/feathers",
@@ -5227,14 +5227,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "a7360c6cc1a96e921ab43578e92c2a3693a83c2440ed0b6db459619c7b645d09",
-      "verified_at": "2026-12-31T16:10:10.335Z",
+      "content_hash": "d601a9fa6181d21489dda5f96a4629d1ebede7a7bc74bc20c8d3b280498155a6",
+      "verified_at": "2027-01-01T17:57:36.237Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T16:10:10.335Z"
+      "last_updated": "2027-01-01T17:57:36.237Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -21367,14 +21367,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-medgemma-2-e4b-it",
-      "content_hash": "baf020c79ed072442189639f160518ed68cd70728b9c1644dc772783ef3c0797",
-      "verified_at": "2026-12-18T08:02:13.486Z",
+      "content_hash": "7389939afeb37e7de179e27185d8bf43077daf8f5167dbadb1d4fcacea87b778",
+      "verified_at": "2027-01-01T17:57:22.969Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T08:02:13.486Z"
+      "last_updated": "2027-01-01T17:57:22.969Z"
     },
     "orcarouter/Qwen4-35B-A3B-abliterated-GGUF": {
       "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",

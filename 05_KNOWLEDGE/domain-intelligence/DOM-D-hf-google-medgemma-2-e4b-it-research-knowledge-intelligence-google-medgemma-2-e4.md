@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/google/medgemma-2-E4B-it",
   "source_version": "hf-google-medgemma-2-e4b-it",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T19:55:05.959Z",
+  "timestamp": "2027-01-01T17:57:23.583Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-google-medgemma-2-e4b-it",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google/medgemma-2-E4B-it](https://huggingface.co/google/medgemma-2-E4B-it) (Revision: `hf-google-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T19:55:05.959Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T17:57:23.583Z`  
 > **Learning ID**: `learn-huggingface-google-medgemma-2-e4b-it`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/google/medgemma-2-E4B-it](https://huggingface.co/google/medgemma-2-E4B-it))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:55:04.898Z  
+> **Harvest Timestamp**: 2027-01-01T17:57:21.582Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: any-to-any
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 10 downloads | 169 likes
+- **Stars / Engagement**: 32108 downloads | 1146 likes
 
 ---
 

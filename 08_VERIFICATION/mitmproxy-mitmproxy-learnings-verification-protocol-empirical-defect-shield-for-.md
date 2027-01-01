@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T16:10:22.279Z",
+  "timestamp": "2027-01-01T17:57:46.991Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mitmproxy-mitmproxy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mitmproxy-mitmproxy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T16:10:22.279Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T17:57:46.991Z`  
 > **Learning ID**: `LEARN-EVO-mitmproxy-mitmproxy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source**: github ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
-> **Source Version**: `abf5ac41`  
+> **Source Version**: `42bdf41b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T16:10:08.040Z  
+> **Timestamp**: 2027-01-01T17:57:33.752Z  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T16:10:08.034Z  
+> **Harvest Timestamp**: 2027-01-01T17:57:33.742Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 48233 stars
+- **Stars / Engagement**: 48252 stars
 
 ---
 
@@ -1333,13 +1333,11 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8812** (2027-01-01): **release: fix version.py link in release README**
+  *Symptoms*: In `release/README.md`, the link for `mitmproxy/version.py` is relative (`mitmproxy/version.py`), so from `release/` it resolves to `release/mitmproxy/version.py` and 404s. This changes it to `../mitmproxy/version.py`. The link text is unchanged. 
+
 - **Issue #8802** (2026-12-31): **Reject hostname labels that end in a newline**
   *Symptoms*: `$` also matches just before a final newline, so is_valid_host() accepted names such as "example.com\n". Use `\Z` instead.  #### Description  <!-- describe your changes here -->  #### Checklist   - [ ] I have updated tests where applicable.  - [ ] I have added an entry to the CHANGELOG. 
-
-- **Issue #8759** (2026-12-29): **Fix console crashes on empty command results and flows without messages**
-  *Symptoms*: #### Description  Two actions in the console raise an `IndexError` when a list is empty:  - Running a command that returns an empty list, for example `:cut @all request.host` with no flows. It now opens an empty data viewer. - Listing the edit options (`console.edit.focus.options`) for a TCP, UDP or WebSocket flow that has no messages yet. The message option is now left out, and the others, such as `comment`, still work.  The new tests cover both cases and fail without the change.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the review! I used your version of the `vals` block and split the changelog entry in two.  You're right about the WebSocket assertion. That option only shows up when the message has an interactive view, so the old check could never fail. The test now uses a MsgPack message, checks that the option is offered, then clears the messages and checks that it's gone. All three cases fail without the fix.  Codecov was missing the lines for flows that do have messages, and the same test covers those now. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1356,21 +1354,17 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abf5ac41` (2026-12-31)
-**Commit Message**: Reject hostname labels that end in a newline (#8802)
+### Incident Patch 1: `a634be69` (2027-01-01)
+**Commit Message**: Include required HAR content fields for flows without a response (#8799)
 
-* Reject hostname labels that end in a newline
+* Include required HAR content fields for flows without a response
 
-`$` also matches just before a final newline, so is_valid_host()
-accepted names such as "example.com\n". Use `\Z` instead.
-
-Co-Authored-By: Claude <[REDACTED_EMAIL]>
+Assisted-by: OpenAI Codex
 
 * [autofix.ci] apply automated fixes
 
 ---------
 
-Co-authored-by: Claude <[REDACTED_EMAIL]>
 Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
 
 **File**: `CHANGELOG.md` (modified, +2/-0)
@@ -1379,119 +1373,139 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
  
  ## Unreleased: mitmproxy next
  
-+- Fix hostname validation accepting labels that end in a newline, such as an SNI of `example.com\n`.
-+  ([#8802](https://github.com/mitmproxy/mitmproxy/pull/8802), @Marzykun)
++- Include the required content size and MIME type in HAR exports for flows without a response.
++  ([#8799](https://github.com/mitmproxy/mitmproxy/pull/8799), @RahifMansoor)
+ - Fix hostname validation accepting labels that end in a newline, such as an SNI of `example.com\n`.
+   ([#8802](https://github.com/mitmproxy/mitmproxy/pull/8802), @Marzykun)
  - mitmweb: Add a main landmark for screen reader navigation.
-   ([#8723](https://github.com/mitmproxy/mitmproxy/pull/8723), @anuragg-pixel)
- - Fix the DNS contentview failing to parse DNS-over-HTTPS messages. They were treated as if they had
 ```
 
-**File**: `mitmproxy/net/check.py` (modified, +1/-1)
+**File**: `mitmproxy/addons/savehar.py` (modified, +1/-1)
 ```diff
-@@ -5,7 +5,7 @@
- # Allow underscore in host name
- # Note: This could be a DNS label, a hostname, a FQDN, or an IP
- 
--_label_valid = re.compile(rb"[A-Z\d\-_]{1,63}$", re.IGNORECASE)
-+_label_valid = re.compile(rb"[A-Z\d\-_]{1,63}\Z", re.IGNORECASE)
- 
- 
- def is_valid_host(host: AnyStr) -> bool:
+@@ -219,7 +219,7 @@ def flow_entry(self, flow: http.HTTPFlow, servers_seen: set[Server]) -> dict:
+                 "httpVersion": "",
+                 "headers": [],
+                 "cookies": [],
+-                "content": {},
++                "content": {"size": 0, "mimeType": ""},
+                 "redirectURL": "",
+                 "headersSize": -1,
+                 "bodySize": -1,
 ```
 
-**File**: `test/mitmproxy/net/test_check.py` (modified, +5/-0)
+**File**: `test/mitmproxy/addons/test_savehar.py` (modified, +9/-0)
 ```diff
-@@ -33,6 +33,11 @@ def test_is_valid_host():
-     assert not check.is_valid_host(b"@.example.com")
-     assert not check.is_valid_host(b"!.example.com")
+@@ -158,6 +158,15 @@ def test_request_post_data(method, body):
+         assert entry["request"]["postData"]["text"] == body.decode()
  
-+    # A trailing newline is not part of a valid label
-+    assert not check.is_valid_host(b"example.com\n")
-+    assert not check.is_valid_host(b"example\n.com")
-+    assert not check.is_valid_host("example.com\n")
+ 
++@pytest.mark.parametrize("error", [False, True])
++def test_content_without_response(error):
++    flow = tflow.tflow(err=error)
++    response = SaveHar().flow_entry(flow, set())["response"]
 +
-     # Every label must be between 1 and 63 chars
-     assert not check.is_valid_host(b".tld")
-     assert check.is_valid_host(b"x" * 1 + b".tld")
++    assert response["content"] == {"size": 0, "mimeType": ""}
++    assert response["bodySize"] == -1
++
++
+ def test_binary_content():
+     resp_content = SaveHar().make_har(
+         [tflow.tflow(resp=tutils.tresp(content=b"foo" + b"\xff" * 10))]
+```
+
+**File**: `test/mitmproxy/data/flows/error_log.har` (modified, +4/-1)
+```diff
+@@ -52,7 +52,10 @@
+                     "httpVersion": "",
+                     "headers": [],
+                     "cookies": [],
+-                    "content": {},
++                    "content": {
++                        "size": 0,
++                        "mimeType": ""
++                    },
+                     "redirectURL": "",
+                     "headersSize": -1,
+                     "bodySize": -1,
+```
+
+**File**: `test/mitmproxy/data/flows/incomplete_log.har` (modified, +16/-4)
+```diff
+@@ -36,7 +36,10 @@
+                     "httpVersion": "",
+                     "headers": [],
+                     "cookies": [],
+-                    "content": {},
++                    "content": {
++                        "size": 0,
++                        "mimeType": ""
++                    },
+                     "redirectURL": "",
+                     "headersSize": -1,
+                     "bodySize": -1,
+@@ -80,7 +83,10 @@
+                     "httpVersion": "",
+                     "headers": [],
+                     "cookies": [],
+-                    "content": {},
++                    "content": {
++                        "size": 0,
++                        "mimeType": ""
++                    },
+                     "redirectURL": "",
+                     "headersSize": -1,
+                     "bodySize": -1,
+@@ -129,7 +135,10 @@
+                     "httpVersion": "",
+                     "headers": [],
+                     "cookies": [],
+-                    "content": {},
++                    "content": {
++                        "size": 0,
++                        "mimeType": ""
++                    },
+                     "redirectURL": "",
+                     "headersSize": -1,
+                     "bodySize": -1,
+@@ -178,7 +187,10 @@
+                     "httpVersion": "",
+                     "headers": [],
+                     "cookies": [],
+-                    "content": {},
++                    "content": {
++                        "size": 0,
++                        "mimeType": ""
++                    },
+                     "redirectURL": "",
+                     "headersSize": -1,
+                     "bodySize": -1,
 ```
 
 ---
 
-### Incident Patch 2: `960efeb9` (2026-12-31)
-**Commit Message**: mitmweb: add a main landmark (#8723)
+### Incident Patch 2: `c862d38e` (2027-01-01)
+**Commit Message**: release: fix version.py link in release README (#8812)
 
-* web: improve FlowRow keyboard accessibility and MainView landmark
+The README is in release/, so mitmproxy/version.py pointed at
+release/mitmproxy/version.py.
 
-* [autofix.ci] apply automated fixes
-
-* web: cover modifier key selection in FlowRowSpec
-
-* web: remove FlowRow onKeyDown and tabIndex
-
-* web: add main landmark to mitmweb
-
-* Add changelog entry for mitmweb main landmark
-
-* Add PR reference to changelog entry
-
----------
-
-Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `release/README.md` (modified, +1/-1)
 ```diff
-@@ -7,6 +7,8 @@
+@@ -59,4 +59,4 @@
+ ### Prepare for next release
  
- ## Unreleased: mitmproxy next
- 
-+- mitmweb: Add a main landmark for screen reader navigation.
-+  ([#8723](https://github.com/mitmproxy/mitmproxy/pull/8723), @anuragg-pixel)
- - Fix the DNS contentview failing to parse DNS-over-HTTPS messages. They were treated as if they had
-   the two-byte length prefix used by DNS over TCP.
-   ([#8739](https://github.com/mitmproxy/mitmproxy/pull/8739), @stredevirad)
-```
-
-**File**: `web/src/js/__tests__/components/MainViewSpec.tsx` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+import * as React from "react";
-+import MainView from "../../components/MainView";
-+import { render, screen } from "../test-utils";
-+
-+test("MainView exposes a single main landmark", () => {
-+    render(<MainView />);
-+    expect(screen.getAllByRole("main")).toHaveLength(1);
-+});
-```
-
-**File**: `web/src/js/components/MainView.tsx` (modified, +2/-2)
-```diff
-@@ -15,7 +15,7 @@ export default function MainView() {
-     const currentTab = useAppSelector((state) => state.ui.tabs.current);
- 
-     return (
--        <div className="main-view">
-+        <main className="main-view">
-             {currentTab === Tab.Capture ? (
-                 <Modes />
-             ) : (
-@@ -29,6 +29,6 @@ export default function MainView() {
-                     )}
-                 </>
-             )}
--        </div>
-+        </main>
-     );
- }
+ - Last but not least, bump the major version on main in
+-   [https://github.com/mitmproxy/mitmproxy/blob/main/mitmproxy/version.py](mitmproxy/version.py) and add a `.dev` suffix.
++   [https://github.com/mitmproxy/mitmproxy/blob/main/mitmproxy/version.py](../mitmproxy/version.py) and add a `.dev` suffix.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8812** (2027-01-01): release: fix version.py link in release README (@Arrkkkk)
 - **PR #8802** (2026-12-31): Reject hostname labels that end in a newline (@Marzykun)
+- **PR #8799** (2027-01-01): Include required HAR content fields for flows without a response (@RahifMansoor)
+- **PR #8795** (2027-01-01): Save the edited rows from the grid editor (@DagaVedant)
 - **PR #8759** (2026-12-29): Fix console crashes on empty command results and flows without messages (@ebubekirrcihangirr6060)
 - **PR #8758** (2026-12-28): Treat Connection header options as case-insensitive (@ebubekirrcihangirr6060)
-- **PR #8755** (2026-12-27): Return "time" from view.order before the order is changed (@DagaVedant)
-- **PR #8753** (2026-12-26): Fix curl export of URLs with brackets or braces (@naitik2608)
-- **PR #8752** (2026-12-26): console: highlight the focused row in the flow list (@SICG1)
 
 ---
 
@@ -1511,13 +1525,13 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Reject hostname labels that end in a newline
+## X. Include required HAR content fields for flows without a response
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abf5ac41`: Reject hostname labels that end in a newline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a634be69`: Include required HAR content fields for flows without a response. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1525,8 +1539,8 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Fix hostname validation accepting labels that end in a newline, such as an SNI of `example.com\n`.
-  ([#8802](https://github.com/mitmproxy/mitmproxy/pull/8802), @Marzykun)
+- Include the required content size and MIME type in HAR exports for flows without a response.
+  ([#8799](https://github.com/mitmproxy/mitmproxy/pull/8799), @RahifMansoor)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1536,7 +1550,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abf5ac41` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a634be69` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T17:35:47.350Z",
-  "total_cycles_completed": 21945,
-  "total_learnings_persisted": 21945,
-  "total_rules_promoted": 18375,
+  "last_updated": "2027-01-01T17:57:36.232Z",
+  "total_cycles_completed": 21948,
+  "total_learnings_persisted": 21948,
+  "total_rules_promoted": 18377,
   "history": [
-    {
-      "timestamp": "2026-12-31T22:39:09.452Z",
-      "repository": "microsoft/Aion-1.0-Instruct-2.3B",
-      "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T22:39:23.518Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T22:54:07.815Z",
-      "repository": "Sentinel7/h3",
-      "learningId": "learn-huggingface-sentinel7-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T22:54:13.797Z",
       "repository": "MobileNativeFoundation/Store",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T17:35:47.350Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T17:57:22.965Z",
+      "repository": "google/medgemma-2-E4B-it",
+      "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T17:57:27.017Z",
+      "repository": "FalkorDB/FalkorDB",
+      "learningId": "learn-github-falkordb-falkordb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T17:57:36.232Z",
+      "repository": "mitmproxy/mitmproxy",
+      "learningId": "learn-github-mitmproxy-mitmproxy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T17:35:59.651Z",
+  "last_updated": "2027-01-01T17:57:48.229Z",
   "total_verified_learnings": 9468,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43930,
+  "total_items": 43936,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112610,10 +112610,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "abf5ac41",
-      "content_hash": "1aba5bf6bf4067bda1920ec6a8caf9d60fa59230d8b9c7a04328528408d95c31",
+      "source_version": "42bdf41b",
+      "content_hash": "509f1a37601a87a001a2afb79204a9b986c158ac1ef32a46223b12eda573249a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T16:10:11.399Z"
+      "persisted_at": "2027-01-01T17:57:37.350Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy",
@@ -112634,10 +112634,10 @@
       "relative_path": "08_VERIFICATION/mitmproxy-mitmproxy-verification-protocol-empirical-defect-shield-for-mitmproxy-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy/mitmproxy",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "abf5ac41",
-      "content_hash": "2321853a3024e55805744f69fa507c33664ce6f8ef909b2b7426bcadf09becf9",
+      "source_version": "42bdf41b",
+      "content_hash": "f214a8eb50ce87daa65e85167a16ed1bfbaa5d7fc75af6378ff46474b8656d87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T16:10:11.886Z"
+      "persisted_at": "2027-01-01T17:57:37.910Z"
     },
     "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default": {
       "item_id": "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default",
@@ -112719,9 +112719,9 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "079f8ee77b3df7b99312a47d41fbce5eb79a9c08bf98cbeeb69d582c8cf6da46",
+      "content_hash": "6d67a89e9a2015b95f84ebe6c340a60fb3adeca49f7a7712a92187b12cbb19fa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T16:10:22.989Z"
+      "persisted_at": "2027-01-01T17:57:47.760Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings",
@@ -112743,9 +112743,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy-mitmproxy-learnings",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "748b30a954eaab732f87429650d131e3eea3391f3716073fe2995d14a51606f6",
+      "content_hash": "63069d306a9e94fa34459ef3125ab574b6bd1d2c911841a175c9c31777712a14",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T16:10:23.477Z"
+      "persisted_at": "2027-01-01T17:57:48.229Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -232367,8 +232367,8 @@
       "slug": "mitmproxy-mitmproxy",
       "platform": "github",
       "source_url": "https://github.com/mitmproxy/mitmproxy",
-      "source_version": "abf5ac41",
-      "content_hash": "a7360c6cc1a96e921ab43578e92c2a3693a83c2440ed0b6db459619c7b645d09",
+      "source_version": "42bdf41b",
+      "content_hash": "d601a9fa6181d21489dda5f96a4629d1ebede7a7bc74bc20c8d3b280498155a6",
       "dossier_path": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "promoted_rules": [
@@ -232466,6 +232466,11 @@
           "number": 16812,
           "title": "Reject hostname labels that end in a newline",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17001,
+          "title": "Include required HAR content fields for flows without a response",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232473,7 +232478,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T16:10:09.675Z",
+      "verified_at": "2027-01-01T17:57:35.670Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260581,8 +260586,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "3627b31f",
-      "content_hash": "a772c1991b07754595b8afb36e2e3c3f713109ba6b0529347a0b9cb7397331b1",
+      "source_version": "d0e62e5d",
+      "content_hash": "0690f3bf62ae399aa37af179915c7c6a0539066cc00a9601b1a04cdb0cea0b6b",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -260735,6 +260740,11 @@
           "number": 16656,
           "title": "Vector index: the vamana code returns errors instead of panicking",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17000,
+          "title": "GRAPH.COPY no longer blocks the server while it copies",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260742,7 +260752,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T18:30:06.760Z",
+      "verified_at": "2027-01-01T17:57:26.122Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260796,10 +260806,10 @@
       "relative_path": "08_VERIFICATION/falkordb-falkordb-verification-protocol-empirical-defect-shield-for-falkordb-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for FalkorDB/FalkorDB",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "3627b31f",
-      "content_hash": "a81e1a1dd02ae9c90a2054e6b4cc3f71c83b3c3218ebbadd6d42e46a91916532",
+      "source_version": "d0e62e5d",
+      "content_hash": "c9d1ef26afb9b45732281c261fb2eda9a1a5fbb79802c4339556de0582ee73c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T18:30:09.466Z"
+      "persisted_at": "2027-01-01T17:57:28.682Z"
     },
     "learn-github-tencent-tds-kuiklyui": {
       "learning_id": "learn-github-tencent-tds-kuiklyui",
@@ -260972,9 +260982,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for falkordb-falkordb-learnings",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "057ecb023166e36a223814564283cec63f375d8f7dd49008874463788b0cc406",
+      "content_hash": "cc6ae318445084a6ededdf08ccad312d68cfb14c5b82ad4d32cd0fc5a98a3f27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T18:30:29.269Z"
+      "persisted_at": "2027-01-01T17:57:43.790Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari",
@@ -443792,7 +443802,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/medgemma-2-E4B-it",
       "source_version": "hf-google-medgemma-2-e4b-it",
-      "content_hash": "baf020c79ed072442189639f160518ed68cd70728b9c1644dc772783ef3c0797",
+      "content_hash": "7389939afeb37e7de179e27185d8bf43077daf8f5167dbadb1d4fcacea87b778",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md",
       "promoted_rules": [
@@ -443827,7 +443837,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T08:02:13.012Z",
+      "verified_at": "2027-01-01T17:57:22.387Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -443844,9 +443854,9 @@
       "title": "Research & Knowledge Intelligence: google/medgemma-2-E4B-it Core Invariants",
       "repository": "google/medgemma-2-E4B-it",
       "source_version": "hf-google-medgemma-2-e4b-it",
-      "content_hash": "109c321238c6d7d6f3d5dfd03f0b843ca296c116d5a297e67eb4fe8f10e0b67a",
+      "content_hash": "db4089ed722b6b1002086f08797bd97e7b7d1614653acca06a19e5fb4c86b5fb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T19:55:05.959Z"
+      "persisted_at": "2027-01-01T17:57:23.585Z"
     },
     "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf": {
       "learning_id": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
@@ -444012,9 +444022,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-medgemma-2-e4b-it-learnings Core Invariants",
       "repository": "hf-google-medgemma-2-e4b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "697ee5417ef88d21ac2deefcbe83e3522ca077deb939ae2c27fb241beb78b1b7",
+      "content_hash": "b6d61f55517cbae3a4815f6350e45ee9e26e3f4bfeac51537c97db18a4313c99",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T19:55:52.582Z"
+      "persisted_at": "2027-01-01T17:57:44.949Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-lea": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-lea",
@@ -620484,6 +620494,82 @@
       "content_hash": "9cc5fa5f27f99b06c231b1c5d4b56d7a3f799ee3ee6109c27d313fbd364445a3",
       "domain_letter": "G",
       "persisted_at": "2027-01-01T17:35:53.156Z"
+    },
+    "rule-17000": {
+      "learning_id": "rule-17000",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17000,
+      "title": "GRAPH.COPY no longer blocks the server while it copies",
+      "source_url": "https://github.com/FalkorDB/FalkorDB",
+      "source_version": "d0e62e5d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T17:57:26.122Z"
+    },
+    "candidate_directive-graph-copy-no-longer-blocks-the-server-while-it-copies": {
+      "item_id": "candidate_directive-graph-copy-no-longer-blocks-the-server-while-it-copies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PNGP-graph-copy-no-longer-blocks-the-server-while-it-copies.md",
+      "title": "GRAPH.COPY no longer blocks the server while it copies",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2ff24ac807698924fcd4ac202e79bf998260b4c217c7cd403b2799debcc313a4",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T17:57:42.795Z"
+    },
+    "domain_intelligence-content-information-intelligence-falkordb-falkordb-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-falkordb-falkordb-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-falkordb-falkordb-content-information-intelligence-falkordb-falkordb-core-invari.md",
+      "title": "Content & Information Intelligence: FalkorDB/FalkorDB Core Invariants",
+      "repository": "FalkorDB/FalkorDB",
+      "source_version": "d0e62e5d",
+      "content_hash": "7d22b815a5f40f3b1b0feccc79bca2c924d8a9d5752a307a1b644c7227afe141",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T17:57:28.182Z"
+    },
+    "rule-17001": {
+      "learning_id": "rule-17001",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17001,
+      "title": "Include required HAR content fields for flows without a response",
+      "source_url": "https://github.com/mitmproxy/mitmproxy",
+      "source_version": "42bdf41b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T17:57:35.670Z"
+    },
+    "candidate_directive-include-required-har-content-fields-for-flows-without-a-response": {
+      "item_id": "candidate_directive-include-required-har-content-fields-for-flows-without-a-response",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PQVP-include-required-har-content-fields-for-flows-without-a-response.md",
+      "title": "Include required HAR content fields for flows without a response",
+      "repository": "mitmproxy-mitmproxy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "20eca82dc0cdb83f1f2dea37e643d275bc0d46e84425fbbe119b560be041c64b",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T17:57:47.222Z"
+    },
+    "domain_intelligence-content-information-intelligence-falkordb-falkordb-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-falkordb-falkordb-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-falkordb-falkordb-learnings-content-information-intelligence-falkordb-falkordb-l.md",
+      "title": "Content & Information Intelligence: falkordb-falkordb-learnings Core Invariants",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a0ca4396930e1418659b8d985185c32ab6b58654c15c0ce654c0d93dedac848",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T17:57:43.318Z"
     }
   },
   "ai-builder-brain": {
