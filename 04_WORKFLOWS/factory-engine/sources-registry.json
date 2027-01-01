@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T21:10:25.453Z",
-    "lastVerified": "2027-01-01T21:10:25.453Z",
+    "lastChecked": "2027-01-01T21:27:46.008Z",
+    "lastVerified": "2027-01-01T21:27:46.008Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T20:19:46.172Z",
+    "lastChecked": "2027-01-01T21:27:43.969Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T20:19:46.172Z"
+    "lastVerified": "2027-01-01T21:27:43.969Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -844,8 +844,8 @@
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T12:24:00.815Z",
-    "lastVerified": "2027-01-01T12:24:00.815Z",
+    "lastChecked": "2027-01-01T21:27:38.719Z",
+    "lastVerified": "2027-01-01T21:27:38.719Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
@@ -2596,12 +2596,12 @@
     "lastVerified": "2027-01-01T06:08:34.241Z"
   },
   "crate-crate": {
-    "name": "crate/crate",
+    "name": "crate",
     "officialUrl": "https://github.com/crate/crate",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-31T09:57:10.619Z",
-    "lastVerified": "2026-12-31T09:57:10.619Z",
+    "lastChecked": "2027-01-01T21:27:41.036Z",
+    "lastVerified": "2027-01-01T21:27:41.036Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-crate",
@@ -2610,7 +2610,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d3dc826a"
   },
   "kuddev-pebrel": {
     "name": "Kuddev/pebrel",
@@ -2819,22 +2820,21 @@
     "lastVerified": "2026-12-31T11:02:24.177Z"
   },
   "ratatui-ratatui": {
-    "name": "ratatui",
+    "name": "ratatui/ratatui",
     "officialUrl": "https://github.com/ratatui/ratatui",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T21:55:14.923Z",
-    "lastVerified": "2026-12-30T21:55:14.923Z",
+    "lastChecked": "2027-01-01T21:27:32.191Z",
+    "lastVerified": "2027-01-01T21:27:32.191Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "f57094a7160c8737fe3784172160909bf5488194cf2da3be087c5dd44ea1f3fe",
+    "contentHash": "9973eef14a45cfe31461540a8edb1b381a71e909ba38439110eaf6be6a0dfca0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6db589aa"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
     "name": "unsloth/Qwen-Image-2.1-GGUF",
@@ -5570,8 +5570,8 @@
     "officialUrl": "https://github.com/goss-org/goss",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T14:04:18.559Z",
-    "lastVerified": "2026-12-31T14:04:18.559Z",
+    "lastChecked": "2027-01-01T21:27:36.485Z",
+    "lastVerified": "2027-01-01T21:27:36.485Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goss-org-goss",
@@ -9995,11 +9995,21 @@
     "lastVerified": "2026-12-28T20:45:01.680Z"
   },
   "thebaselab-codeapp": {
-    "name": "codeapp",
+    "name": "thebaselab/codeapp",
     "officialUrl": "https://github.com/thebaselab/codeapp",
-    "lastChecked": "2026-12-28T20:45:04.289Z",
-    "revisionIdentifier": "5033a0d3",
-    "lastVerified": "2026-12-28T20:45:04.289Z"
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2027-01-01T21:27:38.927Z",
+    "lastVerified": "2027-01-01T21:27:38.927Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-thebaselab-codeapp",
+    "contentHash": "c713d9b7a65d9f47598c2ce7e2d8b851be73f9bf358523bac328a51c88ee00d1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lifesciforge-seo-auditor": {
     "name": "seo-auditor",
@@ -16614,6 +16624,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
     "contentHash": "d4434f0ba0478131e9e550118b1b9434161eb98dd2a25f927336625237d8ad2e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sc117-qwen4-35b-a3b-abliterated-strata": {
+    "name": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "officialUrl": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T21:27:31.123Z",
+    "lastVerified": "2027-01-01T21:27:31.123Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
+    "contentHash": "e3b1f44f22e3a5cc622360d63f888337d385a9a07863879c8e2fe7ae8760539e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

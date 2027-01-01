@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T20:52:23.925Z",
+  "updated_at": "2027-01-01T21:27:54.174Z",
   "stats": {
-    "total_discovered": 25444,
-    "approved_pending_harvest": 24196,
+    "total_discovered": 25452,
+    "approved_pending_harvest": 24204,
     "harvested_count": 0,
     "rejected_count": 1248,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24180,
+      "COMMUNITY_AND_EXPERT": 24188,
       "OFFICIAL_DOCUMENTATION": 724,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -551068,6 +551068,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
         "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-279C24B0A30A": {
+      "id": "SRC-279C24B0A30A",
+      "url": "https://github.com/rust-random/rngs",
+      "title": "https://github.com/rust-random/rngs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T21:27:47.588Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
+        "fileName": "ratatui-ratatui-learnings.md"
+      }
+    },
+    "SRC-97EB4DD8C806": {
+      "id": "SRC-97EB4DD8C806",
+      "url": "https://github.com/dtolnay/thiserror",
+      "title": "https://github.com/dtolnay/thiserror",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T21:27:47.924Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
+        "fileName": "ratatui-ratatui-learnings.md"
+      }
+    },
+    "SRC-4280A525F9FB": {
+      "id": "SRC-4280A525F9FB",
+      "url": "https://redirect.github.com/XAMPPRocky/octocrab/pull/1036",
+      "title": "https://redirect.github.com/XAMPPRocky/octocrab/pull/1036",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T21:27:48.351Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
+        "fileName": "ratatui-ratatui-learnings.md"
+      }
+    },
+    "SRC-C5BE06903619": {
+      "id": "SRC-C5BE06903619",
+      "url": "https://github.com/XAMPPRocky/octocrab/compare/v0.55.5...v0.55.6",
+      "title": "https://github.com/XAMPPRocky/octocrab/compare/v0.55.5...v0.55.6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T21:27:48.789Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
+        "fileName": "ratatui-ratatui-learnings.md"
+      }
+    },
+    "SRC-56F9F5CBACBE": {
+      "id": "SRC-56F9F5CBACBE",
+      "url": "https://github.com/XAMPPRocky/octocrab/commit/024c9930527b4f881c9056aacf2c580f52cba6c3",
+      "title": "https://github.com/XAMPPRocky/octocrab/commit/024c9930527b4f881c9056aacf2c580f52cba6c3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T21:27:49.084Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
+        "fileName": "ratatui-ratatui-learnings.md"
+      }
+    },
+    "SRC-4C9CFA3FF529": {
+      "id": "SRC-4C9CFA3FF529",
+      "url": "https://redirect.github.com/XAMPPRocky/octocrab/issues/1037",
+      "title": "https://redirect.github.com/XAMPPRocky/octocrab/issues/1037",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T21:27:49.405Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
+        "fileName": "ratatui-ratatui-learnings.md"
+      }
+    },
+    "SRC-62AE48779037": {
+      "id": "SRC-62AE48779037",
+      "url": "https://github.com/XAMPPRocky/octo",
+      "title": "https://github.com/XAMPPRocky/octo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T21:27:49.699Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
+        "fileName": "ratatui-ratatui-learnings.md"
+      }
+    },
+    "SRC-8F21EEE11DA2": {
+      "id": "SRC-8F21EEE11DA2",
+      "url": "https://en.wikipedia.org/wiki/BSD_licen",
+      "title": "https://en.wikipedia.org/wiki/BSD_licen",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T21:27:54.174Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md",
+        "fileName": "thebaselab-codeapp-learnings.md"
       }
     }
   }

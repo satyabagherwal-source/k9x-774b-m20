@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T21:10:34.057Z",
+  "last_updated": "2027-01-01T21:27:56.264Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -1778,7 +1778,7 @@
       "staged_for_review": 0
     },
     "ratatui-ratatui-learnings.md": {
-      "processed_at": "2026-12-26T20:40:10.790Z",
+      "processed_at": "2027-01-01T21:27:46.361Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4528,7 +4528,7 @@
       "staged_for_review": 1
     },
     "hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md": {
-      "processed_at": "2026-12-18T12:11:58.044Z",
+      "processed_at": "2027-01-01T21:27:51.970Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5038,7 +5038,7 @@
       "staged_for_review": 1
     },
     "thebaselab-codeapp-learnings.md": {
-      "processed_at": "2026-12-25T21:07:16.204Z",
+      "processed_at": "2027-01-01T21:27:53.240Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5603,7 +5603,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15387,
+  "total_dossiers_evaluated": 15390,
   "total_canonical_promoted": 1335,
-  "total_staged_for_review": 11380
+  "total_staged_for_review": 11382
 }

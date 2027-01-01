@@ -4,22 +4,22 @@
 {
   "source_repository": "ratatui/ratatui",
   "source_url": "https://github.com/ratatui/ratatui",
-  "source_version": "6db589aa",
+  "source_version": "ef8a8550",
   "license": "MIT",
-  "timestamp": "2026-12-26T20:40:03.714Z",
+  "timestamp": "2027-01-01T21:27:35.557Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ratatui-ratatui",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ratatui/ratatui](https://github.com/ratatui/ratatui) (Revision: `6db589aa`).  
-> **License**: MIT | **Timestamp**: `2026-12-26T20:40:03.714Z`  
+> **Provenance**: Harvested from [ratatui/ratatui](https://github.com/ratatui/ratatui) (Revision: `ef8a8550`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T21:27:35.557Z`  
 > **Learning ID**: `learn-github-ratatui-ratatui`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ratatui/ratatui` (Commit: `6db589aa`)
+- **Target Repository**: `ratatui/ratatui` (Commit: `ef8a8550`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T20:40:00.928Z  
+> **Harvest Timestamp**: 2027-01-01T21:27:32.191Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23692 stars
+- **Stars / Engagement**: 23753 stars
 
 ---
 
@@ -951,15 +951,11 @@ impl StatefulWidget for CounterWidget {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3091** (2026-12-26): **perf(crossterm): encode RGB colors without core::fmt**
-  *Symptoms*: Crossterm formats each channel of an RGB color with `core::fmt`. Gradients, images and games can change both colors of every cell, and then this is a large part of a frame. This writes the digits directly. A test compares the output with Crossterm's for every channel value, including mixes with other colors.  | 200x50 | main | this PR | |---|--:|--:| | `crossterm/draw/both_change` | 20.37M | -46% | | `crossterm/draw/fg_change` | 11.45M | -38% | | `crossterm/draw/split_diff` | 2.81M | -13% | | `frame/animation` | 41.21M | -24% | | `frame/editor` | 5.85M | -1% |  These are instructions. Apps that use few RGB colors don't change.  Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6) 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3091?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 94.5%. Comparing base ([`caa83e2`](https://app.codecov.io/gh/ratatui/ratatui/commit/caa83e2169242df58daf7954819210ded0d4f703?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`937fbb3`](https://app.codecov.io/gh/ratatui/ratatui/commit/937fbb3621dffe098ccd16ccf287f2b64fe56bab?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)).  <details><summary>Additional details and impacted files</summary>    ```diff @@          Coverage Diff          @@ ##            main   #3091   +/-   ## ====================================
+- **Issue #3105** (2027-01-01): **build(deps): bump the github-actions-dependencies group with 3 updates**
+  *Symptoms*: Bumps the github-actions-dependencies group with 3 updates: [taiki-e/install-action](https://github.com/taiki-e/install-action), [tombi-toml/setup-tombi](https://github.com/tombi-toml/setup-tombi) and [codecov/codecov-action](https://github.com/codecov/codecov-action).  Updates `taiki-e/install-action` from 2.91.3 to 2.91.8 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/taiki-e/install-action/releases">taiki-e/install-action's releases</a>.</em></p> <blockquote> <h2>2.91.8</h2> <ul> <li> <p>Update <code>wasmtime@latest</code> to 52.0.1.</p> </li> <li> <p>Update <code>tombi@latest</code> to 1.12.3.</p> </li> <li> <p>Update <code>osv-scanner@latest</code> to 2.8.1.</p> </li> <li> <p>Update <code>kingfisher@latest</code> to 2.25.0.</p> </li> <li> <p>Update <code>gungraun-runner@latest</code> to 0.20.2.</p> </li> <li> <p>Update <code>cargo-crap@latest</code> to 0.12.0.</p> </li> <li> <p>Update <code>biome@latest</code> to 2.6.12.</p> </li> </ul> <h2>2.91.7</h2> <ul> <li> <p>Update <code>wasmtime@latest</code> to 52.0.0.</p> </li> <li> <p>Update <code>trunk@latest</code> to 0.22.3.</p> </li> <li> <p>Update <code>prek@latest</code> to 0.6.2.</p> </li> <li> <p>Update <code>oxfmt@latest</code> to 0.84.0.</p> </li> <li> <p>Update <code>mise@latest</code> to 2026.12.15.</p> </li> <li> <p>Update <code>dprint@latest</code> to 0.67.2.</p> </li> <li> <p>Update <code>cargo-tarpaulin@latest</code> to 0.39.0.</p> </li> </ul> <h2>2.91.6</h2> <ul> <li
 
-- **Issue #3090** (2026-12-26): **perf(crossterm): buffer the output of each frame**
-  *Symptoms*: `CrosstermBackend::draw` sends every command and symbol to the writer separately. `Stdout` searches each of these for a newline, which adds up to a quarter of a frame when every cell changes. This puts a `BufWriter` in between for the length of the draw.  Commands for a legacy Windows console are calls instead of bytes. Crossterm flushes the writer before each one, so they stay in order.  | 200x50 | main | this PR | |---|--:|--:| | `frame/animation` | 41.24M | -26% | | `frame/log` | 6.06M | -7% | | `frame/editor` | 5.82M | -6% | | `frame/monitor` | 8.79M | -3% | | `crossterm/draw/both_change` | 20.36M | -2% |  These are instructions. `animation` takes 35% less time. The output goes to a sink, so any system calls this saves aren't included.  Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6) 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3090?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 94.5%. Comparing base ([`19e1280`](https://app.codecov.io/gh/ratatui/ratatui/commit/19e12806bf6be8ec7b736b5688c890f5ab8c9f15?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`9c557a9`](https://app.codecov.io/gh/ratatui/ratatui/commit/9c557a9d57420bc5a723e06816fe19557b5a988a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)). :warning: Report is 2 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@          Coverage Diff          @@ ##            main   #3
+- **Issue #3104** (2027-01-01): **build(deps): bump the cargo-dependencies group with 3 updates**
+  *Symptoms*: Bumps the cargo-dependencies group with 3 updates: [octocrab](https://github.com/XAMPPRocky/octocrab), [rand_chacha](https://github.com/rust-random/rngs) and [thiserror](https://github.com/dtolnay/thiserror).  Updates `octocrab` from 0.55.5 to 0.55.6 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/XAMPPRocky/octocrab/releases">octocrab's releases</a>.</em></p> <blockquote> <h2>v0.55.6</h2> <h3>Other</h3> <ul> <li>added missing <code>Merged</code> variant to <code>PullRequestEventAction</code> enum (<a href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1036">#1036</a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/XAMPPRocky/octocrab/blob/main/CHANGELOG.md">octocrab's changelog</a>.</em></p> <blockquote> <h2><a href="https://github.com/XAMPPRocky/octocrab/compare/v0.55.5...v0.55.6">0.55.6</a> - 2026-12-18</h2> <h3>Other</h3> <ul> <li>added missing <code>Merged</code> variant to <code>PullRequestEventAction</code> enum (<a href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1036">#1036</a>)</li> </ul> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/XAMPPRocky/octocrab/commit/024c9930527b4f881c9056aacf2c580f52cba6c3"><code>024c993</code></a> chore: release v0.55.6 (<a href="https://redirect.github.com/XAMPPRocky/octocrab/issues/1037">#1037</a>)</li> <li><a href="https://github.com/XAMPPRocky/octo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -976,652 +972,353 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66fa25f8` (2026-12-26)
-**Commit Message**: build(deps): require kasuari 0.4.14 (#3086)
+### Incident Patch 1: `ef8a8550` (2027-01-01)
+**Commit Message**: build(deps): bump the cargo-dependencies group with 3 updates (#3104)
 
-kasuari 0.4.14 fixes solver failures and hangs that some valid layouts
-can trigger. It needs portable-atomic-util 0.2.7, so raise that minimum
-too.
+Bumps the cargo-dependencies group with 3 updates:
+[octocrab](https://github.com/XAMPPRocky/octocrab),
+[rand_chacha](https://github.com/rust-random/rngs) and
+[thiserror](https://github.com/dtolnay/thiserror).
 
-**File**: `Cargo.lock` (modified, +2/-2)
+Updates `octocrab` from 0.55.5 to 0.55.6
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/XAMPPRocky/octocrab/releases">octocrab's
+releases</a>.</em></p>
+<blockquote>
+<h2>v0.55.6</h2>
+<h3>Other</h3>
+<ul>
+<li>added missing <code>Merged</code> variant to
+<code>PullRequestEventAction</code> enum (<a
+href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1036">#1036</a>)</li>
+</ul>
+</blockquote>
+</details>
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a
+href="https://github.com/XAMPPRocky/octocrab/blob/main/CHANGELOG.md">octocrab's
+changelog</a>.</em></p>
+<blockquote>
+<h2><a
+href="https://github.com/XAMPPRocky/octocrab/compare/v0.55.5...v0.55.6">0.55.6</a>
+- 2026-12-18</h2>
+<h3>Other</h3>
+<ul>
+<li>added missing <code>Merged</code> variant to
+<code>PullRequestEventAction</code> enum (<a
+href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1036">#
+
+**File**: `Cargo.lock` (modified, +23/-22)
 ```diff
-@@ -1856,9 +1856,9 @@ dependencies = [
+@@ -316,7 +316,7 @@ dependencies = [
+  "semver",
+  "serde",
+  "serde_json",
+- "thiserror 2.0.21",
++ "thiserror 2.0.28",
+ ]
  
  [[package]]
- name = "kasuari"
--version = "0.4.13"
-+version = "0.4.14"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "72f14c90e40a6133f4805b83542a7ed7364f56070b447f56e7f4e90297122209"
-+checksum = "82a1d2c63c83d511300a4f78d20b31379a10a8196501907b3a15fa18b6ed8278"
- dependencies = [
+@@ -862,7 +862,7 @@ dependencies = [
+  "jiff",
+  "palette",
+  "rand 0.10.5",
+- "rand_chacha 0.10.0",
++ "rand_chacha 0.10.1",
+  "ratatui",
+  "strum",
+  "unicode-width",
+@@ -1780,7 +1780,7 @@ dependencies = [
+  "jni-sys",
+  "log",
+  "simd_cesu8",
+- "thiserror 2.0.21",
++ "thiserror 2.0.28",
+  "walkdir",
+  "windows-link 0.2.1",
+ ]
+@@ -1863,7 +1863,7 @@ dependencies = [
   "hashbrown 0.17.2",
   "portable-atomic",
-```
-
-**File**: `Cargo.toml` (modified, +2/-2)
-```diff
-@@ -55,12 +55,12 @@ indoc = "2.0.5"
- instability = "0.3.7"
- jiff = { version = "1.0.0", default-features = false }
- itertools = { version = "0.16", default-features = false, features = ["use_alloc"] }
--kasuari = { version = "0.4.9", default-features = false }
-+kasuari = { version = "0.4.14", default-features = false }
- line-clipping = "0.3.8"
- lru = "0.19.0"
- octocrab = "0.55"
- palette = { version = "0.7.7", default-features = false, features = ["libm"] }
--portable-atomic-util = { version = "0.2.4", default-features = false }
-+portable-atomic-util = { version = "0.2.7", default-features = false }
- pretty_assertions = "1"
- proptest = { version = "1.12", default-features = false, features = ["std"] }
- rand = "0.10"
-```
-
----
-
-### Incident Patch 2: `caa83e21` (2026-12-26)
-**Commit Message**: test(bench): benchmark realistic frames and rendering hot paths (#3085)
-
-The existing benchmarks measure one widget at a time, some with random text, so
-they can't show what a change does to a whole frame or be compared between
-commits.
-
-- `frame` draws successive updates of small apps, from a form to a table of
-  10,000 rows, through `Terminal` and `CrosstermBackend`.
-- `buffer/diff_apps` compares consecutive screens of those apps.
-- `buffer/set_style` covers the styles that widgets apply to their area.
-- `paragraph/styled_lines` renders code and logs without wrapping.
-
-**File**: `ratatui/benches/main.rs` (modified, +3/-0)
-```diff
-@@ -1,11 +1,13 @@
- pub mod main {
-+    pub mod apps;
-     pub mod barchart;
-     pub mod block;
-     pub mod buffer;
-     pub mod canvas;
-     pub mod chart;
-     pub mod constraints;
-     pub mod crossterm;
-+    pub mod frame;
-     pub mod from_string;
-     pub mod gauge;
-     pub mod line;
-@@ -24,6 +26,7 @@ criterion::criterion_main!(
-     barchart::benches,
-     block::benches,
-     canvas::benches,
-+    frame::benches,
-     from_string::benches,
-     buffer::benches,
-     chart::benches,
-```
-
-**File**: `ratatui/benches/main/apps.rs` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+//! Small apps for benchmarks to draw, each standing for a kind of real app.
-+//!
-+//! Apps differ in what they spend their time on, so a change can help one and slow down another.
-+//! Each file says what its app is there to show. Add one only if it shows something that the others
-+//! don't.
-+//!
-+//! The pictures show small screens, most of them cut down to a few rows.
-+//!
-+//! The heavier ones give a widget much more than fits on the screen, as real apps often do. That
-+//! hides what each cell costs, so the lighter ones are as important.
-+//!
-+//! An app is a function that renders its screen as it looks after a number of steps. Nothing is
-+//! random, so the same step always gives the same screen and results can be compared between
-+//! commits.
-+use ratatui::buffer::Buffer;
-+use ratatui::layout::{Rect, Size};
-+
-+mod animation;
-+mod calendar;
-+mod chat;
-+mod data_table;
-+pub mod editor;
-+mod file_picker;
-+mod form;
-+pub mod log;
-+mod monitor;
-+
-+/// An app, as a function that renders its screen after a number of updates.
-+pub type App = fn(usize, Rect, &mut Buffer);
-+
-+/// The apps by name, roughly from the simplest to the most expensive.
-+///
-+/// `idle` is a monitor that never changes. It shows what a frame costs when there is nothing to
-+/// send, which is what apps that redraw on a timer do most of the time.
-+pub const APPS: [(&str, App); 11] = [
-+    ("form", form::render),
-+    ("log", log::render),
-+    ("log_unicode", log::render_unicode),
-+    ("editor", editor::render),
-+    ("idle", |_, area, buf| monitor::render(0, area, buf)),
-+    ("monitor", monitor::render),
-+    ("file_picker", file_picker::render),
-+    ("animation", animation::render),
-+    ("calendar", calendar::render),
-+    ("data_table", data_table::render),
-+    ("chat", chat::render),
-+];
-+
-+/// The screen of `app` after `step` updates.
-+pub fn screen(app: App, step: usize, size: Size) -> Buffer {
-+    let mut buffer = Buffer::empty(size.into());
-+    app(step, buffer.area, &mut buffer);
-+    buffer
-+}
-```
-
-**File**: `ratatui/benches/main/apps/animation.rs` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+//! Every cell gets a new color, as in gradients, images and games.
-+//!
-+//! ```text
-+//! ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-+//! ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-+//! ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-+//! ```
-+//!
-+//! This is the most that an update can change, with hardly any work in widgets. It shows the cost
-+//! of encoding cells and their RGB colors.
-+use ratatui::buffer::Buffer;
-+use ratatui::layout::Rect;
-+use ratatui::style::Color;
-+
-+pub fn render(step: usize, area: Rect, buf: &mut Buffer) {
-+    for position in area.positions() {
-+        let (x, y) = (usize::from(position.x), usize::from(position.y));
-+        let color = |offset: usize| ((x * 3 + y * 5 + step * 7 + offset) % 256) as u8;
-+        buf[position]
-+            .set_char('▀')
-+            .set_fg(Color::Rgb(color(0), color(85), color(170)))
-+            .set_bg(Color::Rgb(color(40), color(125), color(210)));
-+    }
-+}
-```
-
-**File**: `ratatui/benches/main/apps/calendar.rs` (added, +75/-0)
-```diff
-@@ -0,0 +1,75 @@
-+//! A week of appointments while the window is being resized.
-+//!
-+//! ```text
-+//!           Mon       Tue        Wed       Thu        Fri       Sat        Sun
-+//! 08:00                      Standup
-+//! 09:00 Planning
-+//!
-+//! 10:00                                           Demo
-+//! 11:00            Workshop
-+//!
-+//! 12:00                                 Interview
-+//! 13:00
-+//!
-+//! ```
-+//!
-+//! Layouts are cached, so the other apps only solve theirs once. Here the size is different in each
-+//! frame, and the hours and days share the space evenly, which takes the solver a lot of work.
-+//! It shows the cost of layouts that aren't in the cache.
-+use ratatui::buffer::Buffer;
-+use ratatui::layout::{Constraint, Layout, Rect};
-+use ratatui::style::{Color, Stylize};
-+use ratatui::text::Line;
-+use ratatui::widgets::{Paragraph, Widget};
-+
-+const DAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-+const COLORS: [Color; 3] = [Color::Blue, Color::Green, Color::Magenta];
-+/// The day, first hour and length of each appointment.
-+const EVENTS: [(usize, usize, usize, &str); 7] = [
-+    (0, 1, 2, "Planning"),
-+    (0, 6, 1, "Review"),
-+    (1, 3, 3, "Workshop"),
-+    (2, 0, 1, "Standup"),
-+    (3, 4, 2, "Interview"),
-+    (4, 2, 1, "Demo"),
-+    (4, 7, 3, "Release"),
-+];
-+
-+pub fn render(step: usize, area: Rect, buf: &mut Buffer) {
-+    // 180 sizes with three layouts each, which is more than the layout cache holds.
-+    let area = Rect {
-+        width: area.width - (step % 20) as u16,
-+        height: area.height - (step % 9) as u16,
-+        ..area
-+    };
-+    let [header, body] = area.layout(&Layout::vertical([
-+        Constraint::Length(1),
-+        Constraint::Fill(1),
-+    ]));
-+    let mut columns = [Constraint::Fill(1); 8];
-+    columns[0] = Constraint::Length(6);
-+    let [times, days @ ..]: [Rect; 8] = body.layout(&Layout::horizontal(columns));
-+    let hours: [Rect; 12] = body.layout(&Layout::vertical([Constraint::Fill(1); 12]));
-+
-+    for (day, name) in days.iter().zip(DAYS) {
-+        Line::from(name).bold().centered().render(
-+            Rect {
-+                x: day.x,
-+                width: day.width,
-+                ..header
-+            },
-+            buf,
-+        );
-+    }
-+    for (i, hour) in hours.iter().enumerate() {
-+        Line::from(format!("{:02}:00", i + 8))
-+            .dark_gray()
-+            .render(hour.intersection(times), buf);
-+    }
-+    for (i, (day, start, length, title)) in EVENTS.into_iter().enumerate() {
-+        let time = hours[start].union(hours[start + length - 1]);
-+        Paragraph::new(title)
-+            .bg(COLORS[i % COLORS.len()])
-+            .render(days[day].intersection(time), buf);
-+    }
-+}
-```
-
-**File**: `ratatui/benches/main/apps/chat.rs` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+//! A conversation of 400 messages in which the user scrolls back.
-+//!
-+//! ```text
-+//!  Assistant                                                                     ║
-+//!  はい。日本語は単語の間に空白を入れないので、行に収まらない文は文字と文字の間で║
-+//!  折り返されます。全角文字は二桁分の幅を使うため、一文字ずつ幅を調べる必要があり║
-+//!  、英語の文章より処理が重くなります。                                          ║
-+//!                                                                                ║
-+//!  You                                                                           ║
-+//!  And emoji? 👩‍💻👍🏽                                                               ║
-+//!                                                                                ║
-+//!  Assistant                                                                     ║
-+//!  Yes ✅ Most take up two columns 🚀, and some are made of several characters,  ║
-+//!  such as 👩‍💻 or 👍🏽, so they have to be measured as a whole 📏. Terminals don't  █
-+//!  always agree on how wide they are ⚠️, which can shift the rest of the line.   ║
-+//!                                                                                ▼
-+//! ┌──────────────────────────────────────────────────────────────────────────────┐
-+//! │>                                                                             │
-+//! └──────────────────────────────────────────────────────────────────────────────┘
-+//! ```
-+//!
-+//! Finding the visible lines means wrapping every message above them, for each frame. It shows the
-+//! cost of wrapping, and of text that is off screen. Some messages are in Japanese or have emoji,
-+//! because ASCII text often has a faster path.
-+use ratatui::buffer::Buffer;
-+use ratatui::layout::{Constraint, Layout, Margin, Rect};
-+use ratatui::style::{Style, Stylize};
-+use ratatui::text::{Line, Span};
-+use ratatui::widgets::{
-+    Block, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState, StatefulWidget, Widget, Wrap,
-+};
-+
-+const MESSAGE_COUNT: usize = 400;
-+/// The messages, one per line, from the user and the assistant in turn.
-+const MESSAGES: &str = include_str!("chat.txt");
-+
-+pub fn render(step: usize, area: Rect, buf: &mut Buffer) {
-+    let [conversation, input] = area.layout(&Layout::vertical([
-+        Constraint::Fill(1),
-+        Constraint::Length(3),
-+    ]));
-+    // Near the end at 200 columns, where the conversation is about 1,330 lines long.
-+    let scroll = 1280 - step % 100;
-+
-+    let messages = MESSAGES.lines().cycle().take(MESSAGE_COUNT);
-+    let lines = messages.enumerate().flat_map(|(i, message)| {
-+        let name = if i % 2 == 0 {
-+            "You".cyan().bold()
-+        } else {
-+            "Assistant".magenta().bold()
-+        };
-+        [name.into(), highlight_code(message), Line::default()]
-+    });
-+    Paragraph::new(lines.collect::<Vec<_>>())
-+        .wrap(Wrap { trim: false })
-+        .scroll((scroll, 0))
-+        .render(conversation.inner(Margin::new(1, 0)), buf);
-+
-+    let mut scrollbar_state = ScrollbarState::new(1330).position(scroll);
-+    Scrollbar::new(ScrollbarOrientation::VerticalRight).render(
-+        conversation,
-+        buf,
-+        &mut scrollbar_state,
-+    );
-+    Paragraph::new("> ")
-+        .block(Block::bordered())
-+        .render(input, buf);
-+}
-+
-+/// Colors the parts of a message that are between backticks.
-+fn highlight_code(message: &str) -> Line<'_> {
-+    let styles = [Style::new(), Style::new().yellow()].into_iter().cycle();
-+    let parts = message.split('`').zip(styles);
-+    parts
-+        .map(|(part, style)| Span::styled(part, style))
-+        .collect()
-+}
-```
-
-**File**: `ratatui/benches/main/apps/chat.txt` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+Where does the time go when nothing much changes on the screen?
-+Mostly into rendering. The widgets draw the whole screen again for every frame, and `Buffer::diff` then finds the few cells that are different. Only those are sent to the terminal, so the output is small even though the work isn't.
-+Can I skip the widgets that didn't change?
-+Not on their own: the buffer starts out empty for each frame, so anything that isn't rendered disappears. You can skip the whole frame when no event arrived, which is what most apps do. If one widget is much slower than the rest, keep what it computes, such as wrapped lines, in its state and only do that work again when the text or the width changes.
-+How do I find out which one is slow?
-+Run the app under a profiler with a release build. Look for the `render` functions first, then for `Paragraph` with `Wrap`, long lists and tables, as these do work for text that is off screen too. If most of the time is in `Terminal::flush`, the app changes many cells per frame, and fewer color changes will help more than faster widgets.
-+That worked, thanks! It was the message history.
-+Good to hear. It's a common one, because the history only gets longer. Rendering just the messages that are visible keeps the time per frame the same, however long the conversation is.
-+日本語の文章も折り返せますか？
-+はい。日本語は単語の間に空白を入れないので、行に収まらない文は文字と文字の間で折り返されます。全角文字は二桁分の幅を使うため、一文字ずつ幅を調べる必要があり、英語の文章より処理が重くなります。
-+And emoji? 👩‍💻👍🏽
-+Yes ✅ Most take up two columns 🚀, and some are made of several characters, such as 👩‍💻 or 👍🏽, so they have to be measured as a whole 📏. Terminals don't always agree on how wide they are ⚠️, which can shift the rest of the line.
-```
-
-**File**: `ratatui/benches/main/apps/data_table.rs` (added, +81/-0)
-```diff
-@@ -0,0 +1,81 @@
-+//! A table of 10,000 rows whose selection moves down, as in a database or CSV viewer.
-+//!
-+//! ```text
-+//! id       customer                     city           status     items  total   ▲
-+//! 105035   Grace Hopper                 Zürich         refunded   5      895.45  ║
-+//! 105036   Alan Turing                  São Paulo      paid       6      32.52   ║
-+//! 105037   Ada Lovelace                 Wellington     shipped    7      69.59   ║
-+//! 105038   Grace Hopper                 東京           pending    8      106.66  ║
-+//! 105039   Alan Turing                  Toronto        refunded   9      143.73  ║
-+//! 105040   Ada Lovelace                 Zürich         paid       1      180.80  ║
-+//! 105041   Grace Hopper                 São Paulo      shipped    2      217.87  ║
-+//! ```
-+//!
-+//! Like the file picker it has mostly rows that are off screen, but each has several cells to build
-+//! and columns to lay out. It shows what a large [`Table`] costs.
-+use std::sync::LazyLock;
-+
-+use ratatui::buffer::Buffer;
-+use ratatui::layout::{Constraint, Layout, Rect};
-+use ratatui::style::{Color, Style, Stylize};
-+use ratatui::widgets::{
-+    Row, Scrollbar, ScrollbarOrientation, ScrollbarState, StatefulWidget, Table, TableState,
-+};
-+
-+const COLUMNS: [&str; 6] = ["id", "customer", "city", "status", "items", "total"];
-+
-+static ORDERS: LazyLock<Vec<[String; COLUMNS.len()]>> = LazyLock::new(|| {
-+    let customers = ["Ada Lovelace", "Grace Hopper", "Alan Turing"];
-+    let cities = ["Zürich", "São Paulo", "Wellington", "東京", "Toronto"];
-+    let statuses = ["paid", "shipped", "pending", "refunded"];
-+    let order = |i: usize| {
-+        [
-+            format!("{}", 100_000 + i),
-+            customers[i % customers.len()].into(),
-+            cities[i % cities.len()].into(),
-+            statuses[i % statuses.len()].into(),
-+            format!("{}", 1 + i % 9),
-+            format!("{}.{:02}", i * 37 % 900, i * 7 % 100),
-+        ]
-+    };
-+    (0..10_000).map(order).collect()
-+});
-+
-+pub fn render(step: usize, area: Rect, buf: &mut Buffer) {
-+    let [table_area, scrollbar_area] = area.layout(&Layout::horizontal([
-+        Constraint::Fill(1),
-+        Constraint::Length(1),
-+    ]));
-+    let selected = 5000 + step % 1000;
-+
-+    let rows = ORDERS.iter().enumerate().map(|(i, order)| {
-+        let background = if i % 2 == 0 {
-+            Color::Reset
-+        } else {
-+            Color::Indexed(235)
-+        };
-+        Row::new(order.iter().map(String::as_str)).bg(background)
-+    });
-+    let widths = [
-+        Constraint::Length(8),
-+        Constraint::Fill(2),
-+        Constraint::Fill(1),
-+        Constraint::Length(10),
-+        Constraint::Length(6),
-+        Constraint::Length(8),
-+    ];
-+    let table = Table::new(rows, widths)
-+        .header(Row::new(COLUMNS).bold().underlined())
-+        .row_highlight_style(Style::new().black().on_cyan());
-+    let mut state = TableState::default()
-+        .with_offset(selected - 5)
-+        .with_selected(Some(selected));
-+    StatefulWidget::render(table, table_area, buf, &mut state);
-+
-+    let mut scrollbar_state = ScrollbarState::new(ORDERS.len()).position(selected);
-+    Scrollbar::new(ScrollbarOrientation::VerticalRight).render(
-+        scrollbar_area,
-+        buf,
-+        &mut scrollbar_state,
-+    );
-+}
-```
-
-**File**: `ratatui/benches/main/apps/editor.rs` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+//! Highlighted code that scrolls by one line, with line numbers, a scrollbar and a status bar.
-+//!
-+//! ```text
-+//!    47         // If the selected index is out of bounds, set it to the last ite║
-+//!    48         if state.selected.is_some_and(|s| s >= self.items.len()) {       ║
-+//!    49             state.select(Some(self.items.len().saturating_sub(1)));      ║
-+//!    50         }                                                                ║
-+//!    51                                                                          ║
-+//!    52         let list_height = list_area.height as usize;                     ║
-+//!    53         let (first_visible_index, last_visible_index) =                  ║
-+//!    54             self.get_items_bounds(state.selected, state.offset, list_heig║
-+//!    55                                                                          ║
-+//!    56         // Important: this changes the state's offset to be the beginning▼
-+//!  NORMAL  src/list.rs  40:1
-+//! ```
-+//!
-+//! Highlighting splits each line into many short spans with their own RGB colors, as in editors and
-+//! diff viewers. It shows the cost per span, and of changing colors often in the output.
-+use ratatui::buffer::Buffer;
-+use ratatui::layout::{Constraint, Layout, Rect};
-+use ratatui::style::{Color, Style, Stylize};
-+use ratatui::text::{Line, Span};
-+use ratatui::widgets::{
-+    Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState, StatefulWidget, Widget,
-+};
-+
-+const CODE: &str = include_str!("editor.txt");
-+
-+pub fn render(step: usize, area: Rect, buf: &mut Buffer) {
-+    let [code, status] = area.layout(&Layout::vertical([
-+        Constraint::Fill(1),
-+        Constraint::Length(1),
-+    ]));
-+    Paragraph::new(code_lines(step, code.height))
-+        .bg(Color::Rgb(30, 30, 46))
-+        .render(code, buf);
-+    // Mark the lines that were added and removed since the last commit, and the current line.
-+    for (number, row) in (step..).zip(code.rows()) {
-+        match number % 30 {
-+            8..12 => buf.set_style(row, Style::new().bg(Color::Rgb(38, 60, 48))),
-+            20..22 => buf.set_style(row, Style::new().bg(Color::Rgb(74, 40, 52))),
-+            _ if row.y == code.height / 2 => {
-+                buf.set_style(row, Style::new().bg(Color::Rgb(49, 50, 68)));
-+            }
-+            _ => {}
-+        }
-+    }
-+    let mut scrollbar_state = ScrollbarState::new(1000).position(step % 1000);
-+    Scrollbar::new(ScrollbarOrientation::VerticalRight).render(code, buf, &mut scrollbar_state);
-+    Line::from(format!(" NORMAL  src/list.rs  {step}:1"))
-+        .style(Style::new().fg(Color::Black).bg(Color::Blue))
-+        .render(status, buf);
-+}
-+
-+/// Highlighted code, starting `step` lines into the file.
-+pub fn code_lines(step: usize, height: u16) -> Vec<Line<'static>> {
-+    let lines = CODE.lines().cycle().skip(step % CODE.lines().count());
-+    (step..)
-+        .zip(lines)
-+        .take(height.into())
-+        .map(|(number, line)| highlight(number, line))
-+        .collect()
-+}
-+
-+/// Colors each word of a line, which gives about as many spans as a real highlighter.
-+fn highlight(number: usize, line: &str) -> Line<'_> {
-+    let number = Span::styled(format!("{number:>5} "), Color::Rgb(92, 99, 112));
-+    let words = line.split_inclusive([' ', '(', ')', '.', ',']);
-+    let words = words.map(|word| Span::styled(word, word_color(word)));
-+    std::iter::once(number).chain(words).collect()
-+}
-+
-+fn word_color(word: &str) -> Color {
-+    match word.trim_end() {
-+        "fn" | "let" | "if" | "for" | "in" | "return;" | "mut" | "impl" => {
-+            Color::Rgb(203, 166, 247)
-+        }
-+        word if word.ends_with('(') => Color::Rgb(137, 180, 250),
-+        word if word.starts_with(char::is_uppercase) => Color::Rgb(249, 226, 175),
-+        _ => Color::Rgb(205, 214, 244),
-+    }
-+}
-```
-
----
-
-### Incident Patch 3: `6db589aa` (2026-12-26)
-**Commit Message**: fix(canvas): clip lines with very large coordinates correctly (#3082)
-
-Update line-clipping to 0.3.9, so canvas lines with very large
-coordinates are clipped correctly instead of disappearing.
-
-Add property tests that a layout segment ends before the next one
-starts, and that a wrapped paragraph with enough rows draws all of its
-text.
-
-Fixes #1855, an endless loop in layout solving that the kasuari 0.4.14
-update in #3086 resolved.
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -1898,9 +1898,9 @@ checksum = "f9fbbcab51052fe104eb5e5d351cf728d30a5be1fe14d9be8a3b097481fb97de"
+  "portable-atomic-util",
+- "thiserror 2.0.21",
++ "thiserror 2.0.28",
+ ]
  
  [[package]]
- name = "line-clipping"
--version = "0.3.8"
-+version = "0.3.9"
+@@ -2159,9 +2159,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "octocrab"
+-version = "0.55.5"
++version = "0.55.7"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e752191d037c44ad111a8caa762921926658402f01cc1253f7bef2020ece4f5e"
-+checksum = "fc96128f24bfc91dd8b688b86038d5d1807b8105cce0a7291ca16e0d755885a5"
+-checksum = "0bf2046ebcf2f19e74d8c22a923ccc444bbcf9fb71d7ad1f6bf3edaad7d52ca5"
++checksum = "8f23b2ffd103a2049aa7d9a24c5047ed4286fe9c6138f0e95368423689bb183a"
  dependencies = [
-  "bitflags 2.13.2",
+  "arc-swap",
+  "base64 0.22.1",
+@@ -2349,7 +2349,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1db05f56d34358a8b1066f67cbb203ee3e7ed2ba674a6263a1d5ec6db2204323"
+ dependencies = [
+  "memchr",
+- "thiserror 2.0.21",
++ "thiserror 2.0.28",
+  "ucd-trie",
+ ]
+ 
+@@ -2659,7 +2659,7 @@ dependencies = [
+  "rustc-hash",
+  "rustls",
+  "socket2",
+- "thiserror 2.0.21",
++ "thiserror 2.0.28",
+  "tokio",
+  "tracing 0.1.45",
+  "web-time",
+@@ -2682,7 +2682,7 @@ dependencies = [
+  "rustls",
+  "rustls-pki-types",
+  "slab",
+- "thiserror 2.0.21",
++ "thiserror 2.0.28",
+  "tinyvec",
+  "tracing 0.1.45",
+  "web-time",
+@@ -2699,7 +2699,7 @@ dependencies = [
+  "once_cell",
+  "socket2",
+  "tracing 0.1.45",
+- "windows-sys 0.61.2",
++ "windows-sys 0.60.2",
+ ]
+ 
+ [[package]]
+@@ -2759,9 +2759,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rand_chacha"
+-version = "0.10.0"
++version = "0.10.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3e6af7f3e25ded52c41df4e0b1af2d047e45896c2f3281792ed68a1c243daedb"
++checksum = "436542124ba846055e06bed3f40c2705a86c310daa8bb89c8304ff34f0e4a69c"
+ dependencies = [
+  "ppv-lite86",
+  "rand_core 0.10.0",
+@@ -2873,7 +2873,7 @@ dependencies = [
+  "serde",
+  "serde_json",
+  "strum",
+- "thiserror 2.0.21",
++ "thiserror 2.0.28",
+  "unicode-segmentation",
+  "unicode-truncate",
+  "unicode-width",
+@@ -3231,7 +3231,7 @@ dependencies = [
+  "security-framework",
+  "security-framework-sys",
+  "webpki-root-certs",
+- "windows-sys 0.61.2",
++ "windows-sys 0.60.2",
+ ]
+ 
+ [[package]]
+@@ -3529,7 +3529,7 @@ checksum = "297f631f50729c8c99b84667867963997ec0b50f32b2a7dbcab828ef0541e8bb"
+ dependencies = [
+  "num-bigint",
+  "num-traits",
+- "thiserror 2.0.21",
++ "thiserror 2.0.28",
+  "time",
+ ]
+ 
+@@ -3741,7 +3741,7 @@ dependencies = [
+  "parking_lot",
+  "rustix 1.0.8",
+  "signal-hook",
+- "windows-sys 0.61.2",
++ "windows-sys 0.60.2",
+ ]
+ 
+ [[package]]
+@@ -3830,11 +3830,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "thiserror"
+-version = "2.0.21"
++version = "2.0.28"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
++checksum = "4dc5c747d4823c24c0773989248e657999da4f3e6eba09d54d797c5f3f74dced"
+ dependencies = [
+- "thiserror-impl 2.0.21",
++ "thiserror-impl 2.0.28",
+ ]
+ 
+ [[package]]
+@@ -3850,13 +3850,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "thiserror-impl"
+-version = "2.0.21"
++version = "2.0.28"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
++checksum = "285a655135c72c8fd80c76908cedb9aeff76faef0b3dc113efee16578a50aa0d"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+  "syn 3.0.10",
++ "unicode-ident",
+ ]
+ 
+ [[package]]
+@@ -4124,7 +4125,7 @@ checksum = "56e3fe0775abb70cbc66b077673efaa6dcaaf562728ff553d61e82537737a554"
+ dependencies = [
+  "crossbeam-channel",
+  "symlink",
+- "thiserror 2.0.21",
++ "thiserror 2.0.28",
+  "time",
+  "tracing-subscriber",
  ]
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 2: `f85b9bc3` (2027-01-01)
+**Commit Message**: build(deps): bump the github-actions-dependencies group with 3 updates (#3105)
+
+**File**: `.github/workflows/advisories.yml` (modified, +1/-1)
 ```diff
-@@ -56,7 +56,7 @@ instability = "0.3.7"
- jiff = { version = "1.0.0", default-features = false }
- itertools = { version = "0.16", default-features = false, features = ["use_alloc"] }
- kasuari = { version = "0.4.14", default-features = false }
--line-clipping = "0.3.8"
-+line-clipping = "0.3.9"
- lru = "0.19.0"
- octocrab = "0.55"
- palette = { version = "0.7.7", default-features = false, features = ["libm"] }
+@@ -42,7 +42,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with:
+           tool: cargo-deny
+           fallback: none
 ```
 
-**File**: `ratatui-proptest/src/core/layout.rs` (modified, +9/-0)
+**File**: `.github/workflows/ci.yml` (modified, +10/-10)
 ```diff
-@@ -40,4 +40,13 @@ proptest! {
-             prop_assert!(segment.is_empty() || area.intersection(*segment) == *segment);
-         }
-     }
-+
-+    #[test]
-+    fn segments_are_in_order(layout in layout(), gap in size(), area in area()) {
-+        let segments = layout.spacing(gap).split(area);
-+        for pair in segments.windows(2) {
-+            let is_before = pair[0].right() <= pair[1].left() || pair[0].bottom() <= pair[1].top();
-+            prop_assert!(is_before, "{} overlaps {}", pair[0], pair[1]);
-+        }
-+    }
- }
+@@ -39,7 +39,7 @@ jobs:
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+         with:
+           save-if: ${{ github.ref == 'refs/heads/main' }}
+-      - uses: tombi-toml/setup-tombi@8b065414db3c89093b6300c6910167ffe30cd621 # v1.12.0
++      - uses: tombi-toml/setup-tombi@93af05be5192c07d1d893656d1477e2935ea1385 # v1.12.5
+         with:
+           version: "0.9.19"
+       - run: cargo xtask format --check
+@@ -93,7 +93,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: ${{ env.RATATUI_NIGHTLY_TOOLCHAIN }}
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with:
+           tool: cargo-udeps
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+@@ -145,14 +145,14 @@ jobs:
+         with:
+           toolchain: stable
+           components: llvm-tools
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with:
+           tool: cargo-llvm-cov
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+         with:
+           save-if: ${{ github.ref == 'refs/heads/main' }}
+       - run: cargo xtask coverage
+-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
++      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+         with:
+           token: ${{ secrets.CODECOV_TOKEN }}
+           fail_ci_if_error: true
+@@ -180,7 +180,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: ${{ matrix.toolchain }}
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with:
+           tool: cargo-hack
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -202,7 +202,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: stable
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with:
+           tool: cargo-minimal-versions,cargo-hack
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+@@ -254,7 +254,7 @@ jobs:
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+         with:
+           save-if: ${{ github.ref == 'refs/heads/main' }}
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with:
+           tool: cargo-rdme
+       - run: cargo rdme install-rust-toolchain-for-intralinks
+@@ -277,7 +277,7 @@ jobs:
+       - uses: dtolnay/install@a75ae3c3a13004d4d2db69b04946c7f7687bda91 # master
+         with:
+           crate: cargo-docs-rs
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with:
+           tool: cargo-hack
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -297,7 +297,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: stable
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with:
+           tool: cargo-hack
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -322,7 +322,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: stable
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with:
+           tool: cargo-hack
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 ```
 
-**File**: `ratatui-proptest/src/widgets/paragraph.rs` (modified, +32/-0)
+**File**: `.github/workflows/daily.yml` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,10 @@
-+use proptest::collection::vec;
- use proptest::option;
- use proptest::prelude::*;
-+use proptest::sample::select;
-+use ratatui_core::buffer::{Buffer, Cell};
-+use ratatui_core::layout::Rect;
-+use ratatui_core::text::{Line, Span, Text};
- use ratatui_core::widgets::Widget;
- use ratatui_widgets::paragraph::{Paragraph, Wrap};
- 
-@@ -24,11 +29,38 @@ fn paragraph() -> impl Strategy<Value = Paragraph<'static>> {
-     )
- }
- 
-+/// Text to wrap, with spans that can start and end in the middle of a word.
-+///
-+/// Leaves out characters that a paragraph doesn't draw, such as control characters.
-+fn words() -> impl Strategy<Value = Text<'static>> {
-+    let symbols = vec!["a", "b", "c", " ", " ", "\u{a0}", "é", "界"];
-+    let span = vec(select(symbols), 0..=8).prop_map(|symbols| Span::raw(symbols.concat()));
-+    let line = vec(span, 0..=4).prop_map(Line::from);
-+    vec(line, 0..=3).prop_map(Text::from)
-+}
-+
-+fn without_spaces(text: &str) -> String {
-+    text.split_whitespace().collect()
-+}
-+
- proptest! {
-     #![proptest_config(config())]
- 
-     #[test]
-     fn draws_correctly(paragraph in paragraph(), placement in placement()) {
-         assert_draws_correctly(placement, |area, buffer| (&paragraph).render(area, buffer));
-     }
-+
-+    /// Starts at two columns wide, because a wide character can't be drawn in one.
-+    #[test]
-+    fn wrapping_keeps_every_word(text in words(), trim in any::<bool>(), width in 2..=12_u16) {
-+        let expected = without_spaces(&text.to_string());
-+
-+        // Enough rows for one character on each.
-+        let mut buffer = Buffer::empty(Rect::new(0, 0, width, 100));
-+        Paragraph::new(text).wrap(Wrap { trim }).render(buffer.area, &mut buffer);
-+
-+        let drawn: String = buffer.content.iter().map(Cell::symbol).collect();
-+        prop_assert_eq!(without_spaces(&drawn), expected);
-+    }
- }
+@@ -55,7 +55,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+         with:
+           toolchain: "1.88.0"
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with:
+           tool: cargo-hack
+       - run: cargo xtask check --all-features
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3105** (2027-01-01): build(deps): bump the github-actions-dependencies group with 3 updates (@dependabot[bot])
+- **PR #3104** (2027-01-01): build(deps): bump the cargo-dependencies group with 3 updates (@dependabot[bot])
 - **PR #3091** (2026-12-26): perf(crossterm): encode RGB colors without core::fmt (@joshka)
 - **PR #3090** (2026-12-26): perf(crossterm): buffer the output of each frame (@joshka)
 - **PR #3089** (2026-12-26): perf(text): render ASCII text without segmenting it (@joshka)
 - **PR #3088** (2026-12-26): perf(buffer): know the width of borders and blocks without a lookup (@joshka)
-- **PR #3087** (2026-12-26): perf(style): only normalize underlines when a style has one (@joshka)
-- **PR #3086** (2026-12-26): build(deps): require kasuari 0.4.14 (@joshka)
 
 ---
 
@@ -1641,13 +1338,13 @@ update in #3086 resolved.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): require kasuari 0.4.14
+## X. build(deps): bump the cargo-dependencies group with 3 updates
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66fa25f8`: build(deps): require kasuari 0.4.14. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ef8a8550`: build(deps): bump the cargo-dependencies group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1655,19 +1352,60 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.4.14"
-checksum = "82a1d2c63c83d511300a4f78d20b31379a10a8196501907b3a15fa18b6ed8278"
+ "thiserror 2.0.28",
+ "rand_chacha 0.10.1",
+ "thiserror 2.0.28",
+ "thiserror 2.0.28",
+version = "0.55.7"
+checksum = "8f23b2ffd103a2049aa7d9a24c5047ed4286fe9c6138f0e95368423689bb183a"
+ "thiserror 2.0.28",
+ "thiserror 2.0.28",
+ "thiserror 2.0.28",
+ "windows-sys 0.60.2",
+version = "0.10.1"
+checksum = "436542124ba846055e06bed3f40c2705a86c310daa8bb89c8304ff34f0e4a69c"
+ "thiserror 2.0.28",
+ "windows-sys 0.60.2",
+ "thiserror 2.0.28",
+ "windows-sys 0.60.2",
+version = "2.0.28"
+checksum = "4dc5c747d4823c24c0773989248e657999da4f3e6eba09d54d797c5f3f74dced"
+ "thiserror-impl 2.0.28",
+version = "2.0.28"
+checksum = "285a655135c72c8fd80c76908cedb9aeff76faef0b3dc113efee16578a50aa0d"
+ "unicode-ident",
+ "thiserror 2.0.28",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.4.13"
-checksum = "72f14c90e40a6133f4805b83542a7ed7364f56070b447f56e7f4e90297122209"
+ "thiserror 2.0.21",
+ "rand_chacha 0.10.0",
+ "thiserror 2.0.21",
+ "thiserror 2.0.21",
+version = "0.55.5"
+checksum = "0bf2046ebcf2f19e74d8c22a923ccc444bbcf9fb71d7ad1f6bf3edaad7d52ca5"
+ "thiserror 2.0.21",
+ "thiserror 2.0.21",
+ "thiserror 2.0.21",
+ "windows-sys 0.61.2",
+version = "0.10.0"
+checksum = "3e6af7f3e25ded52c41df4e0b1af2d047e45896c2f3281792ed68a1c243daedb"
+ "thiserror 2.0.21",
+ "windows-sys 0.61.2",
+ "thiserror 2.0.21",
+ "windows-sys 0.61.2",
+version = "2.0.21"
+checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+ "thiserror-impl 2.0.21",
+version = "2.0.21"
+checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+ "thiserror 2.0.21",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66fa25f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ef8a8550` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

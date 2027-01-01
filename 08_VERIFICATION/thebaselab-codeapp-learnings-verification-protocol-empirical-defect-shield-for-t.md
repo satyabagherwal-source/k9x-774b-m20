@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T21:07:17.327Z",
+  "timestamp": "2027-01-01T21:27:54.660Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-thebaselab-codeapp-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [thebaselab-codeapp-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T21:07:17.327Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T21:27:54.660Z`  
 > **Learning ID**: `LEARN-EVO-thebaselab-codeapp-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md`  
 > **Source**: github ([https://github.com/thebaselab/codeapp](https://github.com/thebaselab/codeapp))  
-> **Source Version**: `5033a0d3`  
+> **Source Version**: `759f39d1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T21:06:24.025Z  
+> **Timestamp**: 2027-01-01T21:27:38.934Z  
 > **Learning ID**: `learn-github-thebaselab-codeapp`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/thebaselab/codeapp](https://github.com/thebaselab/codeapp))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T21:06:24.020Z  
+> **Harvest Timestamp**: 2027-01-01T21:27:38.927Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Building a full-fledged code editor for iPad
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4021 stars
+- **Stars / Engagement**: 4023 stars
 
 ---
 
@@ -782,93 +782,515 @@ NS_ASSUME_NONNULL_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c2572b8a` (2026-12-23)
-**Commit Message**: wasm: Address a race condition between worker and browser that freezes c program execution
+### Incident Patch 1: `05fa4f14` (2026-12-30)
+**Commit Message**: fix: Prevent unnecessary rename operation if the name hasn't changed
 
-Fix lost wakeups in WASM prompt bridge
-
-The worker posted prompt requests before waiting on buffer index 0,
-but empty stdin responses wrote no characters and left that index at 0.
-If the page notified the worker before it entered Atomics.wait, the
-notification was lost and the worker could sleep indefinitely.
-
-Use the final buffer slot as a dedicated completion flag. The page now
-sets this flag before notifying, and the worker waits on it instead of
-response data. Early responses therefore return "not-equal" from
-Atomics.wait, while normal notifications still wake the waiting worker.
-
-**File**: `LanguageResources/ClangLib/wasm-worker.html` (modified, +3/-1)
+**File**: `CodeApp/Views/ExplorerCell.swift` (modified, +4/-0)
 ```diff
-@@ -15,7 +15,9 @@
-                     for (var i=0, strLen=str.length; i<strLen; i++) {
-                         Atomics.store(int32, i, str.charCodeAt(i));
-                     }
--                    Atomics.notify(int32, 0, 1);
-+                    const readyIndex = int32.length - 1;
-+                    Atomics.store(int32, readyIndex, 1);
-+                    Atomics.notify(int32, readyIndex, 1);
-                     break;
-                 case "print":
-                     window.webkit.messageHandlers.aShell.postMessage('print:' + e.data[1]);
-```
-
-**File**: `LanguageResources/ClangLib/worker.js` (modified, +2/-1)
-```diff
-@@ -119,8 +119,9 @@ print_error = (m) => {
- prompt = (p) => {
-     const sab = new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT * 8192);
-     const int32 = new Int32Array(sab);
-+    const readyIndex = int32.length - 1;
-     postMessage(["prompt", p, sab]);
--    Atomics.wait(int32, 0, 0);
-+    Atomics.wait(int32, readyIndex, 0);
-     const firstZeroIndex = int32.indexOf(0);
-     return String.fromCharCode.apply(null, int32.subarray(0, firstZeroIndex));
- }
+@@ -41,6 +41,10 @@ private struct FileCell: View {
+     func onRename() {
+         focusedField = nil
+ 
++        if item.name.removingPercentEncoding! == newname {
++            return
++        }
++
+         Task {
+             do {
+                 try await App.renameFile(
 ```
 
 ---
 
-### Incident Patch 2: `9f2bee61` (2026-12-23)
-**Commit Message**: fix: remove a redundant iOS 16.0 check that causes a crash on Xcode 27
+### Incident Patch 2: `759f39d1` (2027-01-01)
+**Commit Message**: term: Fixes a few lifecycle issues
 
-**File**: `CodeApp/Views/TopBar.swift` (modified, +5/-12)
+**File**: `CodeApp/Managers/TerminalInstance.swift` (modified, +2/-7)
 ```diff
-@@ -44,20 +44,13 @@ struct TopBar: View {
-                 CompactEditorTabs()
-                     .frame(maxWidth: .infinity)
-             } else {
--                if #available(iOS 16.0, *) {
--                    ViewThatFits(in: .horizontal) {
--                        HStack {
--                            EditorTabs()
--                            Spacer()
--                        }
--                        CompactEditorTabs()
--                            .frame(maxWidth: .infinity)
--                    }
--                } else {
--                    ScrollView(.horizontal, showsIndicators: false) {
-+                ViewThatFits(in: .horizontal) {
-+                    HStack {
-                         EditorTabs()
-+                        Spacer()
-                     }
--                    Spacer()
-+                    CompactEditorTabs()
-+                        .frame(maxWidth: .infinity)
-                 }
-             }
+@@ -208,10 +208,7 @@ class TerminalInstance: NSObject, WKScriptMessageHandler, WKNavigationDelegate,
  
+     func executeScript(_ script: String) {
+         DispatchQueue.main.async {
+-            self.webView.evaluateJavaScript(script) { (result, error) in
+-                if result != nil { print(result as Any) }
+-                if error != nil { print(error as Any) }
+-            }
++            self.webView.evaluateJavaScript(script)
+         }
+     }
+ 
+@@ -417,7 +414,6 @@ class TerminalInstance: NSObject, WKScriptMessageHandler, WKNavigationDelegate,
+             configureCustomOptions()
+             isReady = true
+             syncTerminalSizeToServiceProvider()
+-            NotificationCenter.default.post(name: .terminalDidInitialize, object: self)
+         case "window.size.change":
+             let cols = result["Cols"] as! Int
+             let rows = result["Rows"] as! Int
+@@ -512,7 +508,7 @@ class TerminalInstance: NSObject, WKScriptMessageHandler, WKNavigationDelegate,
+             }
+             let contentManager = webView.configuration.userContentController
+             terminalMessageHandlerAdded = true
+-            contentManager.add(self, name: "toggleMessageHandler2")
++            contentManager.add(self, name: "terminalMessageHandler")
+         }
+     }
+ 
+@@ -680,5 +676,4 @@ extension TerminalInstance {
+ extension Notification.Name {
+     static let terminalControlReset = Notification.Name("terminalControlReset")
+     static let terminalAltReset = Notification.Name("terminalAltReset")
+-    static let terminalDidInitialize = Notification.Name("terminalDidInitialize")
+ }
+```
+
+**File**: `Dependencies/terminal.bundle/index.html` (modified, +30/-10)
+```diff
+@@ -4,7 +4,7 @@
+     <title>xterm</title>
+     <meta
+       name="viewport"
+-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
++      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no"
+     />
+     <link rel="stylesheet" href="./xterm.css" />
+     <script src="./xterm.js"></script>
+@@ -57,6 +57,7 @@
+ 
+       var activeLightTheme = defaultLightTheme;
+       var activeDarkTheme = defaultDarkTheme;
++      var isInitialized = false;
+ 
+       function base64ToString(string) {
+         return decodeURIComponent(escape(window.atob(string)));
+@@ -284,14 +285,14 @@
+         // Reset modifiers only if not locked, and notify Swift
+         if (wasControlActive && !controlLocked) {
+           controlActive = false;
+-          window.webkit.messageHandlers.toggleMessageHandler2.postMessage({
++          window.webkit.messageHandlers.terminalMessageHandler.postMessage({
+             Event: "ControlReset",
+             Generation: controlGeneration,
+           });
+         }
+         if (wasAltActive && !altLocked) {
+           altActive = false;
+-          window.webkit.messageHandlers.toggleMessageHandler2.postMessage({
++          window.webkit.messageHandlers.terminalMessageHandler.postMessage({
+             Event: "AltReset",
+             Generation: altGeneration,
+           });
+@@ -356,44 +357,63 @@
+ 
+       term.onData((data) => {
+         data = applyModifierStates(data);
+-        window.webkit.messageHandlers.toggleMessageHandler2.postMessage({
++        window.webkit.messageHandlers.terminalMessageHandler.postMessage({
+           Event: "Data",
+           Input: data,
+         });
+       });
+ 
+       function readLine(prompt) {
++        console.log("readLine called with prompt: ", prompt, "cols: ", term.cols, "rows: ", term.rows);
+         if (isReading) {
+           localEcho.abortRead();
+         }
+         isReading = true;
+         localEcho.read(prompt).then((input) => {
+           readLine("");
+-          window.webkit.messageHandlers.toggleMessageHandler2.postMessage({
++          window.webkit.messageHandlers.terminalMessageHandler.postMessage({
+             Event: "Return",
+             Input: input,
+           });
+         });
+       }
+ 
+       function sendInterrupt() {
+-        window.webkit.messageHandlers.toggleMessageHandler2.postMessage({
++        window.webkit.messageHandlers.terminalMessageHandler.postMessage({
+           Event: "Data",
+           Input: "\u0003",
+         });
+       }
+ 
+-      window.onresize = function (event) {
++      function fitAndReportTerminalStatusToNative() {
+         fitAddon.fit();
+-        window.webkit.messageHandlers.toggleMessageHandler2.postMessage({
++
++        window.webkit.messageHandlers.terminalMessageHandler.postMessage({
+           Event: "window.size.change",
+           Cols: term.cols,
+           Rows: term.rows,
+         });
++
++        if (!isInitialized && term.cols > 2 && term.rows > 2) {
++          isInitialized = true;
++          window.webkit.messageHandlers.terminalMessageHandler.postMessage({
++            Event: "Init",
++          });
++        }
++      }
++
++      window.onresize = function (event) {
++        fitAndReportTerminalStatusToNative();
+       };
+ 
+-      window.webkit.messageHandlers.toggleMessageHandler2.postMessage({
+-        Event: "Init",
++      window.onload = function (event) {
++        fitAndReportTerminalStatusToNative();
++      };
++
++      document.addEventListener("visibilitychange", () => {
++        if (document.visibilityState === "visible") {
++          fitAndReportTerminalStatusToNative();
++        }
+       });
+     </script>
+   </body>
+```
+
+**File**: `Extensions/TerminalService/TerminalExtension.swift` (modified, +0/-28)
+```diff
+@@ -84,11 +84,6 @@ private struct MultiTerminalView: View {
+     @EnvironmentObject var App: MainApp
+     @AppStorage("consoleFontSize") var consoleFontSize: Int = 14
+ 
+-    private func fitTerminalIfReady(_ terminal: TerminalInstance) {
+-        guard terminal.isReady else { return }
+-        terminal.executeScript("fitAddon.fit()")
+-    }
+-
+     var body: some View {
+         HStack(spacing: 0) {
+             ZStack {
+@@ -128,29 +123,6 @@ private struct MultiTerminalView: View {
+                     App.terminalManager.activeTerminal?.blur()
+                 }
+             )
+-            .onAppear(perform: {
+-                guard let terminal = App.terminalManager.activeTerminal else { return }
+-                // Allow WKWebView to get the correct frame size before calling fit
+-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+-                    fitTerminalIfReady(terminal)
+-                }
+-            })
+-            .onChange(of: App.terminalManager.activeTerminalId) { _ in
+-                guard let terminal = App.terminalManager.activeTerminal else {
+-                    return
+-                }
+-                fitTerminalIfReady(terminal)
+-            }
+-            .onReceive(
+-                NotificationCenter.default.publisher(for: .terminalDidInitialize),
+-                perform: { notification in
+-                    guard
+-                        let terminal = notification.object as? TerminalInstance,
+-                        terminal.id == App.terminalManager.activeTerminalId
+-                    else { return }
+-                    fitTerminalIfReady(terminal)
+-                }
+-            )
+ 
+             // Tab bar on the right (only show if more than one terminal)
+             if App.terminalManager.terminals.count > 1 {
+```
+
+---
+
+### Incident Patch 3: `769c0555` (2027-01-01)
+**Commit Message**: localization: update UI strings for multiple languages
+
+**File**: `CodeApp/Localization/fa.lproj/Localizable.strings` (modified, +16/-16)
+```diff
+@@ -596,19 +596,19 @@
+ "terminal.tab.kill_confirmation.kill" = "توقف";
+ "terminal.tab.kill_confirmation.message" = "این ترمینال یک فرایند در حال اجرا دارد. آیا از توقف آن مطمئن هستید؟";
+ 
+-"panel.maximize" = "Maximize Panel";
+-"panel.restore" = "Restore Panel";
+-"file.save_with_encoding" = "Save with Encoding";
+-"settings.editor.indentation" = "Indentation";
+-"settings.editor.indentation.automatic" = "Detect Automatically";
+-"settings.editor.indentation.spaces" = "Spaces";
+-"settings.editor.indentation.tabs" = "Tabs";
+-"settings.editor.rulers" = "Rulers";
+-"settings.editor.auto_save" = "Auto Save (local)";
+-"settings.editor.accept_suggestion_on_enter" = "Accept Suggestion on Enter";
+-"settings.themes.import" = "Import Theme";
+-"settings.themes.import.notes" = "Choose the JSON file of a VS Code theme. Touch and hold an imported theme to delete it.";
+-"errors.theme.invalid" = "This file is not a VS Code color theme.";
+-"errors.theme.name_taken" = "There is already a built-in theme with this name.";
+-"explorer.open_parent_folder" = "Open Parent Folder";
+-"explorer.refresh_folder" = "Refresh";
++"panel.maximize" = "بزرگ کردن پنل";
++"panel.restore" = "بازیابی پنل";
++"file.save_with_encoding" = "ذخیره با کدگذاری";
++"settings.editor.indentation" = "تورفتگی";
++"settings.editor.indentation.automatic" = "تشخیص خودکار";
++"settings.editor.indentation.spaces" = "فاصله‌ها";
++"settings.editor.indentation.tabs" = "Tabها";
++"settings.editor.rulers" = "خط‌کش‌ها";
++"settings.editor.auto_save" = "ذخیره خودکار (محلی)";
++"settings.editor.accept_suggestion_on_enter" = "پذیرش پیشنهاد با Enter";
++"settings.themes.import" = "وارد کردن پوسته";
++"settings.themes.import.notes" = "فایل JSON یک پوسته VS Code را انتخاب کنید. برای حذف یک پوسته واردشده، آن را لمس کنید و نگه دارید.";
++"errors.theme.invalid" = "این فایل یک پوسته رنگی VS Code نیست.";
++"errors.theme.name_taken" = "پوسته داخلی با همین نام از قبل وجود دارد.";
++"explorer.open_parent_folder" = "باز کردن پوشه والد";
++"explorer.refresh_folder" = "بازخوانی";
+```
+
+**File**: `CodeApp/Localization/fr.lproj/Localizable.strings` (modified, +16/-16)
+```diff
+@@ -739,19 +739,19 @@ sont sous licence [BSD-3-Clause License](https://en.wikipedia.org/wiki/BSD_licen
+ "terminal.tab.kill_confirmation.kill" = "Terminer";
+ "terminal.tab.kill_confirmation.message" = "Ce terminal exécute actuellement un processus. Êtes-vous sûr de vouloir le terminer ?";
+ 
+-"panel.maximize" = "Maximize Panel";
+-"panel.restore" = "Restore Panel";
+-"file.save_with_encoding" = "Save with Encoding";
+-"settings.editor.indentation" = "Indentation";
+-"settings.editor.indentation.automatic" = "Detect Automatically";
+-"settings.editor.indentation.spaces" = "Spaces";
+-"settings.editor.indentation.tabs" = "Tabs";
+-"settings.editor.rulers" = "Rulers";
+-"settings.editor.auto_save" = "Auto Save (local)";
+-"settings.editor.accept_suggestion_on_enter" = "Accept Suggestion on Enter";
+-"settings.themes.import" = "Import Theme";
+-"settings.themes.import.notes" = "Choose the JSON file of a VS Code theme. Touch and hold an imported theme to delete it.";
+-"errors.theme.invalid" = "This file is not a VS Code color theme.";
+-"errors.theme.name_taken" = "There is already a built-in theme with this name.";
+-"explorer.open_parent_folder" = "Open Parent Folder";
+-"explorer.refresh_folder" = "Refresh";
++"panel.maximize" = "Agrandir le panneau";
++"panel.restore" = "Restaurer le panneau";
++"file.save_with_encoding" = "Enregistrer avec l'encodage";
++"settings.editor.indentation" = "Retrait";
++"settings.editor.indentation.automatic" = "Détecter automatiquement";
++"settings.editor.indentation.spaces" = "Espaces";
++"settings.editor.indentation.tabs" = "Tabulations";
++"settings.editor.rulers" = "Règles";
++"settings.editor.auto_save" = "Enregistrement automatique (local)";
++"settings.editor.accept_suggestion_on_enter" = "Accepter la suggestion avec Entrée";
++"settings.themes.import" = "Importer un thème";
++"settings.themes.import.notes" = "Choisissez le fichier JSON d'un thème VS Code. Touchez longuement un thème importé pour le supprimer.";
++"errors.theme.invalid" = "Ce fichier n'est pas un thème de couleurs VS Code.";
++"errors.theme.name_taken" = "Il existe déjà un thème intégré portant ce nom.";
++"explorer.open_parent_folder" = "Ouvrir le dossier parent";
++"explorer.refresh_folder" = "Actualiser";
+```
+
+**File**: `CodeApp/Localization/ja.lproj/Localizable.strings` (modified, +16/-16)
+```diff
+@@ -704,19 +704,19 @@
+ "terminal.tab.kill_confirmation.kill" = "閉じる";
+ "terminal.tab.kill_confirmation.message" = "このターミナルは実行中のプロセスを持っています。本当に閉じますか?";
+ 
+-"panel.maximize" = "Maximize Panel";
+-"panel.restore" = "Restore Panel";
+-"file.save_with_encoding" = "Save with Encoding";
+-"settings.editor.indentation" = "Indentation";
+-"settings.editor.indentation.automatic" = "Detect Automatically";
+-"settings.editor.indentation.spaces" = "Spaces";
+-"settings.editor.indentation.tabs" = "Tabs";
+-"settings.editor.rulers" = "Rulers";
+-"settings.editor.auto_save" = "Auto Save (local)";
+-"settings.editor.accept_suggestion_on_enter" = "Accept Suggestion on Enter";
+-"settings.themes.import" = "Import Theme";
+-"settings.themes.import.notes" = "Choose the JSON file of a VS Code theme. Touch and hold an imported theme to delete it.";
+-"errors.theme.invalid" = "This file is not a VS Code color theme.";
+-"errors.theme.name_taken" = "There is already a built-in theme with this name.";
+-"explorer.open_parent_folder" = "Open Parent Folder";
+-"explorer.refresh_folder" = "Refresh";
++"panel.maximize" = "パネルを最大化";
++"panel.restore" = "パネルを元に戻す";
++"file.save_with_encoding" = "エンコードを指定して保存";
++"settings.editor.indentation" = "インデント";
++"settings.editor.indentation.automatic" = "自動検出";
++"settings.editor.indentation.spaces" = "スペース";
++"settings.editor.indentation.tabs" = "タブ";
++"settings.editor.rulers" = "ルーラー";
++"settings.editor.auto_save" = "自動保存（ローカル）";
++"settings.editor.accept_suggestion_on_enter" = "Enterキーで候補を確定";
++"settings.themes.import" = "テーマをインポート";
++"settings.themes.import.notes" = "インポートするVS CodeテーマのJSONファイルを選択してください。インポートしたテーマを削除するには長押しします。";
++"errors.theme.invalid" = "このファイルはVS Codeのカラーテーマではありません。";
++"errors.theme.name_taken" = "この名前の組み込みテーマは既に存在します。";
++"explorer.open_parent_folder" = "親フォルダーを開く";
++"explorer.refresh_folder" = "更新";
+```
+
+**File**: `CodeApp/Localization/ko.lproj/Localizable.strings` (modified, +16/-16)
+```diff
+@@ -701,19 +701,19 @@
+ "terminal.tab.kill_confirmation.kill" = "닫기";
+ "terminal.tab.kill_confirmation.message" = "이 터미널은 실행 중의 프로세스가 있습니다. 정말 닫으시겠습니까?";
+ 
+-"panel.maximize" = "Maximize Panel";
+-"panel.restore" = "Restore Panel";
+-"file.save_with_encoding" = "Save with Encoding";
+-"settings.editor.indentation" = "Indentation";
+-"settings.editor.indentation.automatic" = "Detect Automatically";
+-"settings.editor.indentation.spaces" = "Spaces";
+-"settings.editor.indentation.tabs" = "Tabs";
+-"settings.editor.rulers" = "Rulers";
+-"settings.editor.auto_save" = "Auto Save (local)";
+-"settings.editor.accept_suggestion_on_enter" = "Accept Suggestion on Enter";
+-"settings.themes.import" = "Import Theme";
+-"settings.themes.import.notes" = "Choose the JSON file of a VS Code theme. Touch and hold an imported theme to delete it.";
+-"errors.theme.invalid" = "This file is not a VS Code color theme.";
+-"errors.theme.name_taken" = "There is already a built-in theme with this name.";
+-"explorer.open_parent_folder" = "Open Parent Folder";
+-"explorer.refresh_folder" = "Refresh";
++"panel.maximize" = "패널 최대화";
++"panel.restore" = "패널 복원";
++"file.save_with_encoding" = "인코딩하여 저장";
++"settings.editor.indentation" = "들여쓰기";
++"settings.editor.indentation.automatic" = "자동 감지";
++"settings.editor.indentation.spaces" = "스페이스";
++"settings.editor.indentation.tabs" = "탭";
++"settings.editor.rulers" = "눈금자";
++"settings.editor.auto_save" = "자동 저장(로컬)";
++"settings.editor.accept_suggestion_on_enter" = "Enter 키로 제안 수락";
++"settings.themes.import" = "테마 가져오기";
++"settings.themes.import.notes" = "VS Code 테마의 JSON 파일을 선택하세요. 가져온 테마를 길게 눌러 삭제하세요.";
++"errors.theme.invalid" = "이 파일은 VS Code 색상 테마가 아닙니다.";
++"errors.theme.name_taken" = "이 이름을 가진 기본 제공 테마가 이미 있습니다.";
++"explorer.open_parent_folder" = "상위 폴더 열기";
++"explorer.refresh_folder" = "새로 고침";
+```
+
+**File**: `CodeApp/Localization/ru.lproj/Localizable.strings` (modified, +16/-16)
+```diff
+@@ -738,19 +738,19 @@
+ "terminal.tab.kill_confirmation.kill" = "Закрыть";
+ "terminal.tab.kill_confirmation.message" = "Этот терминал имеет запущенный процесс. Вы уверены, что хотите его закрыть?";
+ 
+-"panel.maximize" = "Maximize Panel";
+-"panel.restore" = "Restore Panel";
+-"file.save_with_encoding" = "Save with Encoding";
+-"settings.editor.indentation" = "Indentation";
+-"settings.editor.indentation.automatic" = "Detect Automatically";
+-"settings.editor.indentation.spaces" = "Spaces";
+-"settings.editor.indentation.tabs" = "Tabs";
+-"settings.editor.rulers" = "Rulers";
+-"settings.editor.auto_save" = "Auto Save (local)";
+-"settings.editor.accept_suggestion_on_enter" = "Accept Suggestion on Enter";
+-"settings.themes.import" = "Import Theme";
+-"settings.themes.import.notes" = "Choose the JSON file of a VS Code theme. Touch and hold an imported theme to delete it.";
+-"errors.theme.invalid" = "This file is not a VS Code color theme.";
+-"errors.theme.name_taken" = "There is already a built-in theme with this name.";
+-"explorer.open_parent_folder" = "Open Parent Folder";
+-"explorer.refresh_folder" = "Refresh";
++"panel.maximize" = "Развернуть панель";
++"panel.restore" = "Восстановить панель";
++"file.save_with_encoding" = "Сохранить в кодировке";
++"settings.editor.indentation" = "Отступы";
++"settings.editor.indentation.automatic" = "Определять автоматически";
++"settings.editor.indentation.spaces" = "Пробелы";
++"settings.editor.indentation.tabs" = "Табуляция";
++"settings.editor.rulers" = "Линейки";
++"settings.editor.auto_save" = "Автосохранение (локальное)";
++"settings.editor.accept_suggestion_on_enter" = "Принимать предложение по Enter";
++"settings.themes.import" = "Импортировать тему";
++"settings.themes.import.notes" = "Выберите JSON-файл темы VS Code. Нажмите и удерживайте импортированную тему, чтобы удалить её.";
++"errors.theme.invalid" = "Этот файл не является цветовой темой VS Code.";
++"errors.theme.name_taken" = "Встроенная тема с таким названием уже существует.";
++"explorer.open_parent_folder" = "Открыть родительскую папку";
++"explorer.refresh_folder" = "Обновить";
+```
+
+**File**: `CodeApp/Localization/tr.lproj/Localizable.strings` (modified, +16/-16)
+```diff
+@@ -703,19 +703,19 @@
+ "terminal.tab.kill_confirmation.kill" = "Sonlandır";
+ "terminal.tab.kill_confirmation.message" = "Bu terminalde çalışan bir işlem var. Gerçekten sonlandırmak istiyor musunuz?";
+ 
+-"panel.maximize" = "Maximize Panel";
+-"panel.restore" = "Restore Panel";
+-"file.save_with_encoding" = "Save with Encoding";
+-"settings.editor.indentation" = "Indentation";
+-"settings.editor.indentation.automatic" = "Detect Automatically";
+-"settings.editor.indentation.spaces" = "Spaces";
+-"settings.editor.indentation.tabs" = "Tabs";
+-"settings.editor.rulers" = "Rulers";
+-"settings.editor.auto_save" = "Auto Save (local)";
+-"settings.editor.accept_suggestion_on_enter" = "Accept Suggestion on Enter";
+-"settings.themes.import" = "Import Theme";
+-"settings.themes.import.notes" = "Choose the JSON file of a VS Code theme. Touch and hold an imported theme to delete it.";
+-"errors.theme.invalid" = "This file is not a VS Code color theme.";
+-"errors.theme.name_taken" = "There is already a built-in theme with this name.";
+-"explorer.open_parent_folder" = "Open Parent Folder";
+-"explorer.refresh_folder" = "Refresh";
++"panel.maximize" = "Paneli büyüt";
++"panel.restore" = "Paneli geri yükle";
++"file.save_with_encoding" = "Kodlamayla kaydet";
++"settings.editor.indentation" = "Girinti";
++"settings.editor.indentation.automatic" = "Otomatik algıla";
++"settings.editor.indentation.spaces" = "Boşluklar";
++"settings.editor.indentation.tabs" = "Sekmeler";
++"settings.editor.rulers" = "Cetveller";
++"settings.editor.auto_save" = "Otomatik kaydet (yerel)";
++"settings.editor.accept_suggestion_on_enter" = "Enter ile öneriyi kabul et";
++"settings.themes.import" = "Temayı içe aktar";
++"settings.themes.import.notes" = "VS Code temasının JSON dosyasını seçin. İçe aktarılan bir temayı silmek için ona dokunup basılı tutun.";
++"errors.theme.invalid" = "Bu dosya bir VS Code renk teması değil.";
++"errors.theme.name_taken" = "Bu ada sahip yerleşik bir tema zaten var.";
++"explorer.open_parent_folder" = "Üst klasörü aç";
++"explorer.refresh_folder" = "Yenile";
+```
+
+**File**: `CodeApp/Localization/zh-Hans.lproj/Localizable.strings` (modified, +16/-16)
+```diff
+@@ -693,19 +693,19 @@
+ "terminal.tab.kill_confirmation.kill" = "关闭";
+ "terminal.tab.kill_confirmation.message" = "此终端有正在运行的进程。您确定要关闭它吗?";
+ 
+-"panel.maximize" = "Maximize Panel";
+-"panel.restore" = "Restore Panel";
+-"file.save_with_encoding" = "Save with Encoding";
+-"settings.editor.indentation" = "Indentation";
+-"settings.editor.indentation.automatic" = "Detect Automatically";
+-"settings.editor.indentation.spaces" = "Spaces";
+-"settings.editor.indentation.tabs" = "Tabs";
+-"settings.editor.rulers" = "Rulers";
+-"settings.editor.auto_save" = "Auto Save (local)";
+-"settings.editor.accept_suggestion_on_enter" = "Accept Suggestion on Enter";
+-"settings.themes.import" = "Import Theme";
+-"settings.themes.import.notes" = "Choose the JSON file of a VS Code theme. Touch and hold an imported theme to delete it.";
+-"errors.theme.invalid" = "This file is not a VS Code color theme.";
+-"errors.theme.name_taken" = "There is already a built-in theme with this name.";
+-"explorer.open_parent_folder" = "Open Parent Folder";
+-"explorer.refresh_folder" = "Refresh";
++"panel.maximize" = "最大化面板";
++"panel.restore" = "还原面板";
++"file.save_with_encoding" = "使用编码保存";
++"settings.editor.indentation" = "缩进";
++"settings.editor.indentation.automatic" = "自动检测";
++"settings.editor.indentation.spaces" = "空格";
++"settings.editor.indentation.tabs" = "制表符";
++"settings.editor.rulers" = "标尺";
++"settings.editor.auto_save" = "自动保存（本地）";
++"settings.editor.accept_suggestion_on_enter" = "按 Enter 接受建议";
++"settings.themes.import" = "导入主题";
++"settings.themes.import.notes" = "选择 VS Code 主题的 JSON 文件。长按导入的主题即可删除。";
++"errors.theme.invalid" = "此文件不是 VS Code 颜色主题。";
++"errors.theme.name_taken" = "已存在同名的内置主题。";
++"explorer.open_parent_folder" = "打开上级文件夹";
++"explorer.refresh_folder" = "刷新";
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1368** (2026-12-30): feat(terminal): add exit command to close terminal instances (@NabilMx99)
+- **PR #1367** (2026-12-30): feat(themes): add GitHub Light Default theme (@NabilMx99)
 - **PR #1365** (closed): Clear stdin readability handler after extension command (@bummoblizard)
+- **PR #1364** (2026-12-30): feat(themes): add GitHub Dark Default theme (@NabilMx99)
+- **PR #1362** (2026-12-30): Fix a batch of open issues (editor, terminal, remote, themes) (@YONN2222)
 - **PR #1361** (2026-12-17): fix: use Docker icon for Docker files (@NabilMx99)
-- **PR #1360** (2026-12-17): feat(themes): add GitHub Dark Dimmed theme (@NabilMx99)
-- **PR #1354** (2026-11-05): Update localisation files for 1.12.4 (@bummoblizard)
-- **PR #1352** (2026-10-29): Fix pull overwriting local changes, npm run scripts and a few smaller bugs (@YONN2222)
-- **PR #1351** (2026-10-29): feat(localization): add Persian language support (@aliafshany)
 
 ---
 
@@ -888,33 +1310,34 @@ Atomics.wait, while normal notifications still wake the waiting worker.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wasm: Address a race condition between worker and browser that freezes c program
+## X. Prevent unnecessary rename operation if the name hasn't changed
 
 **RULE**:
-When implementing operations in `LanguageResources/ClangLib/wasm-worker.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thebaselab/codeapp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CodeApp/Views/ExplorerCell.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thebaselab/codeapp. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c2572b8a`: wasm: Address a race condition between worker and browser that freezes c program execution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `05fa4f14`: Prevent unnecessary rename operation if the name hasn't changed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `LanguageResources/ClangLib/wasm-worker.html`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CodeApp/Views/ExplorerCell.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-                    const readyIndex = int32.length - 1;
-                    Atomics.store(int32, readyIndex, 1);
-                    Atomics.notify(int32, readyIndex, 1);
+        if item.name.removingPercentEncoding! == newname {
+            return
+        }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-                    Atomics.notify(int32, 0, 1);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c2572b8a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `05fa4f14` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

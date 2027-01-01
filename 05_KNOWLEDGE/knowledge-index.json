@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T21:10:33.651Z",
+  "last_updated": "2027-01-01T21:27:55.872Z",
   "total_verified_learnings": 9470,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43994,
+  "total_items": 44000,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -290756,8 +290756,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "6db589aa",
-      "content_hash": "f57094a7160c8737fe3784172160909bf5488194cf2da3be087c5dd44ea1f3fe",
+      "source_version": "ef8a8550",
+      "content_hash": "9973eef14a45cfe31461540a8edb1b381a71e909ba38439110eaf6be6a0dfca0",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -290860,6 +290860,11 @@
           "number": 16081,
           "title": "build(deps): require kasuari 0.4.14",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17021,
+          "title": "build(deps): bump the cargo-dependencies group with 3 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290867,7 +290872,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T20:40:02.626Z",
+      "verified_at": "2027-01-01T21:27:34.394Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290909,10 +290914,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "6db589aa",
-      "content_hash": "49411c3a3132ed22c46b651bb42bc6d1e0518cae710a6b827bb2b3b7b3c67763",
+      "source_version": "ef8a8550",
+      "content_hash": "2e5f875c8844299075bc208b923f13e878e3861b30b5777c4ccf7e0f7c2cf2fc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T20:40:04.219Z"
+      "persisted_at": "2027-01-01T21:27:36.098Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -290921,10 +290926,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "6db589aa",
-      "content_hash": "4313ce1515dd311694864bffdd2887f1145c799dad221b8d4ab3441fc4fac08a",
+      "source_version": "ef8a8550",
+      "content_hash": "ee5c8206f344203a305a79152e748f1bc4b6918e97da9429ccdae3b85dbb9ed3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T20:40:04.698Z"
+      "persisted_at": "2027-01-01T21:27:36.736Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -290998,9 +291003,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "46dd18baac89448dd4c774b269037729ff9bd380e6f1e6866f857db6d89bdad1",
+      "content_hash": "885be28eb478b6d7d5c9686b48a9c1c3019810ea078d26949d8c1ad8685aefaf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T20:40:13.630Z"
+      "persisted_at": "2027-01-01T21:27:51.069Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -291010,9 +291015,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a82968292fe1cde11cc1eedbc130d3a32c867b52d3be6c6d193a88fa6ba89d3",
+      "content_hash": "6213b808f1f57fc8fbe2321f45ec7d71278506e56083fc680bf97870b51f6efb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T20:40:14.105Z"
+      "persisted_at": "2027-01-01T21:27:51.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -461576,7 +461581,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata",
       "source_version": "hf-sc117-qwen4-35b-a3b-abliterated-strata",
-      "content_hash": "cb63f908bfec0b47df032a41934faebd5303f77a726bee4225bd1c24061a30d4",
+      "content_hash": "e3b1f44f22e3a5cc622360d63f888337d385a9a07863879c8e2fe7ae8760539e",
       "dossier_path": "07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md",
       "promoted_rules": [],
@@ -461585,7 +461590,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T12:11:45.987Z",
+      "verified_at": "2027-01-01T21:27:31.889Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -461602,9 +461607,9 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen4-35B-A3B-abliterated-Strata Core Invariants",
       "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
       "source_version": "hf-sc117-qwen4-35b-a3b-abliterated-strata",
-      "content_hash": "1cb2585bc2042b99d9e0936d334948694aedb47e3e6eed79e5347c5e8e594a23",
+      "content_hash": "34f5550c65edf89eeae7c6ac515699a0d2834f8e53c7c7041a9d0091facc992c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T12:11:46.977Z"
+      "persisted_at": "2027-01-01T21:27:33.116Z"
     },
     "rule-12721": {
       "learning_id": "rule-12721",
@@ -461704,9 +461709,9 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings Core Invariants",
       "repository": "hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab1a98653479eae6e824bb183fc251c14fbf187e9fa3f946844eef2fe7b85341",
+      "content_hash": "3c02ce1dead4980c054ef550207545a471a33b51949464d23c9af34aaddbc2b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T12:11:58.611Z"
+      "persisted_at": "2027-01-01T21:27:52.680Z"
     },
     "candidate_directive-pseudos-match-parentless-elements-for-nth-n": {
       "item_id": "candidate_directive-pseudos-match-parentless-elements-for-nth-n",
@@ -539478,8 +539483,8 @@
       "slug": "thebaselab-codeapp",
       "platform": "github",
       "source_url": "https://github.com/thebaselab/codeapp",
-      "source_version": "5033a0d3",
-      "content_hash": "29efdd3d834c1f0fd03120d095739e7cf105d1bc1184b8864f8a17c3148d1658",
+      "source_version": "759f39d1",
+      "content_hash": "c713d9b7a65d9f47598c2ce7e2d8b851be73f9bf358523bac328a51c88ee00d1",
       "dossier_path": "07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md",
       "promoted_rules": [
@@ -539492,6 +539497,11 @@
           "number": 15962,
           "title": "Address a race condition between worker and browser that freezes c program",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17022,
+          "title": "Prevent unnecessary rename operation if the name hasn't changed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -539499,7 +539509,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T21:06:25.504Z",
+      "verified_at": "2027-01-01T21:27:40.798Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -539553,10 +539563,10 @@
       "relative_path": "08_VERIFICATION/thebaselab-codeapp-verification-protocol-empirical-defect-shield-for-thebaselab-.md",
       "title": "Verification Protocol: Empirical Defect Shield for thebaselab/codeapp",
       "repository": "thebaselab/codeapp",
-      "source_version": "5033a0d3",
-      "content_hash": "a5b88fd71a0fdbf0e2c75abb5a9834347feac64c83ca30638038dbe5aedeb450",
+      "source_version": "759f39d1",
+      "content_hash": "01de6b09fc73bff51f842890612590bf78cf32871de8c43f201ef125ba8b0f70",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T21:06:27.522Z"
+      "persisted_at": "2027-01-01T21:27:43.001Z"
     },
     "rule-14772": {
       "learning_id": "rule-14772",
@@ -539754,9 +539764,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for thebaselab-codeapp-learnings",
       "repository": "thebaselab-codeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f7282d52fdab4cdb5bb67da5a150bcee08ff8bd6a17701802e1e951843fc997",
+      "content_hash": "6bf6d33b0421cd002858e91e1401d6116dc9a83e83fd40b196687bade459e6f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T21:07:20.007Z"
+      "persisted_at": "2027-01-01T21:27:55.872Z"
     },
     "rule-14776": {
       "learning_id": "rule-14776",
@@ -621430,6 +621440,82 @@
       "content_hash": "330ec3b7f1a72916941d6eac395d464d47b85c6137df41f3d68948a3914cb75e",
       "domain_letter": "A",
       "persisted_at": "2027-01-01T20:52:24.540Z"
+    },
+    "rule-17021": {
+      "learning_id": "rule-17021",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17021,
+      "title": "build(deps): bump the cargo-dependencies group with 3 updates",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "ef8a8550",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T21:27:34.394Z"
+    },
+    "candidate_directive-build-deps-bump-the-cargo-dependencies-group-with-3-updates": {
+      "item_id": "candidate_directive-build-deps-bump-the-cargo-dependencies-group-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7VOH-build-deps-bump-the-cargo-dependencies-group-with-3-updates.md",
+      "title": "build(deps): bump the cargo-dependencies group with 3 updates",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b289d7f2cc797d2b9269c1d3c44c49d0875328d70b6e1da58e5806a434f25f06",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T21:27:50.562Z"
+    },
+    "rule-17022": {
+      "learning_id": "rule-17022",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17022,
+      "title": "Prevent unnecessary rename operation if the name hasn't changed",
+      "source_url": "https://github.com/thebaselab/codeapp",
+      "source_version": "759f39d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T21:27:40.798Z"
+    },
+    "candidate_directive-prevent-unnecessary-rename-operation-if-the-name-hasn-t-changed": {
+      "item_id": "candidate_directive-prevent-unnecessary-rename-operation-if-the-name-hasn-t-changed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7Z14-prevent-unnecessary-rename-operation-if-the-name-hasn-t-changed.md",
+      "title": "Prevent unnecessary rename operation if the name hasn't changed",
+      "repository": "thebaselab-codeapp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cd6033d804df8dbcba562ed973bb4da46618f45756ec1b50fd0fe4ffaa35c283",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T21:27:54.905Z"
+    },
+    "domain_intelligence-design-intelligence-thebaselab-codeapp-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-thebaselab-codeapp-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-thebaselab-codeapp-design-intelligence-thebaselab-codeapp-core-invariants.md",
+      "title": "Design Intelligence: thebaselab/codeapp Core Invariants",
+      "repository": "thebaselab/codeapp",
+      "source_version": "759f39d1",
+      "content_hash": "8294cd6520acc5225f440e2a90fbe65b0274f50df578ee15a10b5f2174a43745",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T21:27:42.534Z"
+    },
+    "domain_intelligence-design-intelligence-thebaselab-codeapp-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-thebaselab-codeapp-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-thebaselab-codeapp-learnings-design-intelligence-thebaselab-codeapp-learnings-co.md",
+      "title": "Design Intelligence: thebaselab-codeapp-learnings Core Invariants",
+      "repository": "thebaselab-codeapp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e9ce50df387c198d7f564c8399b65d646a40f2af4d00c9bd513e289f3ab37e9",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T21:27:55.421Z"
     }
   },
   "ai-builder-brain": {

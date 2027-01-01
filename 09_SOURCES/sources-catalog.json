@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "6db589aa",
+    "sourceVersion": "ef8a8550",
     "license": "MIT",
-    "contentHash": "f57094a7160c8737fe3784172160909bf5488194cf2da3be087c5dd44ea1f3fe",
-    "lastHarvestedAt": "2026-12-26T20:40:03.275Z",
+    "contentHash": "9973eef14a45cfe31461540a8edb1b381a71e909ba38439110eaf6be6a0dfca0",
+    "lastHarvestedAt": "2027-01-01T21:27:34.964Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
@@ -8423,10 +8423,10 @@
     "repository": "thebaselab/codeapp",
     "platform": "github",
     "sourceUrl": "https://github.com/thebaselab/codeapp",
-    "sourceVersion": "5033a0d3",
+    "sourceVersion": "759f39d1",
     "license": "MIT",
-    "contentHash": "29efdd3d834c1f0fd03120d095739e7cf105d1bc1184b8864f8a17c3148d1658",
-    "lastHarvestedAt": "2026-12-25T21:06:26.095Z",
+    "contentHash": "c713d9b7a65d9f47598c2ce7e2d8b851be73f9bf358523bac328a51c88ee00d1",
+    "lastHarvestedAt": "2027-01-01T21:27:41.450Z",
     "learningId": "learn-github-thebaselab-codeapp"
   },
   "callstack-react-native-builder-bob": {
@@ -14345,8 +14345,8 @@
     "sourceUrl": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata",
     "sourceVersion": "hf-sc117-qwen4-35b-a3b-abliterated-strata",
     "license": "Open-Source",
-    "contentHash": "cb63f908bfec0b47df032a41934faebd5303f77a726bee4225bd1c24061a30d4",
-    "lastHarvestedAt": "2026-12-18T12:11:46.451Z",
+    "contentHash": "e3b1f44f22e3a5cc622360d63f888337d385a9a07863879c8e2fe7ae8760539e",
+    "lastHarvestedAt": "2027-01-01T21:27:32.461Z",
     "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata"
   },
   "hf-dealignai-qwen4-35b-a3b-uncensored-gguf": {

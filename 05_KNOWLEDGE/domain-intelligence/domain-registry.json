@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T21:10:33.179Z",
-  "total_records": 5195,
+  "last_updated": "2027-01-01T21:27:55.421Z",
+  "total_records": 5197,
   "domains": {
     "A": {
       "total": 68,
@@ -1804,7 +1804,7 @@
       ]
     },
     "F": {
-      "total": 267,
+      "total": 269,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2072,7 +2072,9 @@
         "DOM-F-43214507",
         "domain_intelligence-design-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-core-invarian",
         "domain_intelligence-design-intelligence-typicode-kachi-core-invariants",
-        "domain_intelligence-design-intelligence-typicode-kachi-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-typicode-kachi-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-thebaselab-codeapp-core-invariants",
+        "domain_intelligence-design-intelligence-thebaselab-codeapp-learnings-core-invariants"
       ]
     },
     "G": {
@@ -28179,8 +28181,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "49411c3a3132ed22c46b651bb42bc6d1e0518cae710a6b827bb2b3b7b3c67763",
-      "created_at": "2026-12-26T20:40:04.219Z"
+      "content_hash": "2e5f875c8844299075bc208b923f13e878e3861b30b5777c4ccf7e0f7c2cf2fc",
+      "created_at": "2027-01-01T21:27:36.098Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -28188,8 +28190,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "46dd18baac89448dd4c774b269037729ff9bd380e6f1e6866f857db6d89bdad1",
-      "created_at": "2026-12-26T20:40:13.630Z"
+      "content_hash": "885be28eb478b6d7d5c9686b48a9c1c3019810ea078d26949d8c1ad8685aefaf",
+      "created_at": "2027-01-01T21:27:51.069Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -63573,8 +63575,8 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen4-35B-A3B-abliterated-Strata Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen4-35b-a3b-abliterated-strata-research-knowledge-intelligence-sc117-.md",
       "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
-      "content_hash": "1cb2585bc2042b99d9e0936d334948694aedb47e3e6eed79e5347c5e8e594a23",
-      "created_at": "2026-12-18T12:11:46.977Z"
+      "content_hash": "34f5550c65edf89eeae7c6ac515699a0d2834f8e53c7c7041a9d0091facc992c",
+      "created_at": "2027-01-01T21:27:33.116Z"
     },
     "DOM-D-3998706F": {
       "record_id": "DOM-D-3998706F",
@@ -63624,8 +63626,8 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings-research-knowledge-intellige.md",
       "repository": "hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings",
-      "content_hash": "ab1a98653479eae6e824bb183fc251c14fbf187e9fa3f946844eef2fe7b85341",
-      "created_at": "2026-12-18T12:11:58.611Z"
+      "content_hash": "3c02ce1dead4980c054ef550207545a471a33b51949464d23c9af34aaddbc2b2",
+      "created_at": "2027-01-01T21:27:52.680Z"
     },
     "domain_intelligence-technical-construction-intelligence-rehypejs-rehype-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rehypejs-rehype-core-invariants",
@@ -94993,6 +94995,24 @@
       "repository": "gocd-gocd-learnings",
       "content_hash": "330ec3b7f1a72916941d6eac395d464d47b85c6137df41f3d68948a3914cb75e",
       "created_at": "2027-01-01T20:52:24.540Z"
+    },
+    "domain_intelligence-design-intelligence-thebaselab-codeapp-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-thebaselab-codeapp-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: thebaselab/codeapp Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-thebaselab-codeapp-design-intelligence-thebaselab-codeapp-core-invariants.md",
+      "repository": "thebaselab/codeapp",
+      "content_hash": "8294cd6520acc5225f440e2a90fbe65b0274f50df578ee15a10b5f2174a43745",
+      "created_at": "2027-01-01T21:27:42.534Z"
+    },
+    "domain_intelligence-design-intelligence-thebaselab-codeapp-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-thebaselab-codeapp-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: thebaselab-codeapp-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-thebaselab-codeapp-learnings-design-intelligence-thebaselab-codeapp-learnings-co.md",
+      "repository": "thebaselab-codeapp-learnings",
+      "content_hash": "5e9ce50df387c198d7f564c8399b65d646a40f2af4d00c9bd513e289f3ab37e9",
+      "created_at": "2027-01-01T21:27:55.421Z"
     }
   }
 }

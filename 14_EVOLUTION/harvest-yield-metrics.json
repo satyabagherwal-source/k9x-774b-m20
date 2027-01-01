@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T21:10:14.417Z",
-  "total_cycles_completed": 21981,
-  "total_learnings_persisted": 21981,
-  "total_rules_promoted": 18396,
+  "last_updated": "2027-01-01T21:27:41.459Z",
+  "total_cycles_completed": 21984,
+  "total_learnings_persisted": 21984,
+  "total_rules_promoted": 18398,
   "history": [
-    {
-      "timestamp": "2027-01-01T01:34:39.248Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T01:34:44.898Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T01:53:02.244Z",
-      "repository": "Qwen/Qwen3-4B-Instruct-2507",
-      "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T01:53:05.581Z",
       "repository": "oxc-project/oxc",
@@ -1403,6 +1382,27 @@
       "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
       "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T21:27:32.470Z",
+      "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+      "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T21:27:34.973Z",
+      "repository": "ratatui/ratatui",
+      "learningId": "learn-github-ratatui-ratatui",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T21:27:41.459Z",
+      "repository": "thebaselab/codeapp",
+      "learningId": "learn-github-thebaselab-codeapp",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

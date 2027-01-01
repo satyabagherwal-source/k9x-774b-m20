@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-JJB5",
-    "timestamp": "2026-12-30T19:41:35.489Z",
-    "repository": "RediSearch/RediSearch",
-    "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "1c3d7fde939f30aae723a870236aec31937849de47de5d402abf553b2fa5c99a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-JL2X",
-    "timestamp": "2026-12-30T19:41:37.785Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "33ef1e6f1a437893f60ce20138ac536b7c9ebd69c745696cdbf3919bde26e9b8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-4BES",
-    "timestamp": "2026-12-30T19:57:45.028Z",
-    "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-    "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-    "contentHash": "147d1f9967420e4466791549700fd03f05b6211eff6ab2177d61de524d8c0d8b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-4DEW",
     "timestamp": "2026-12-30T19:57:47.624Z",
     "repository": "fallow-rs/fallow",
@@ -7492,6 +7447,51 @@
     "contentHash": "d4434f0ba0478131e9e550118b1b9434161eb98dd2a25f927336625237d8ad2e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-7HPH",
+    "timestamp": "2027-01-01T21:27:32.453Z",
+    "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
+    "contentHash": "e3b1f44f22e3a5cc622360d63f888337d385a9a07863879c8e2fe7ae8760539e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-7JN1",
+    "timestamp": "2027-01-01T21:27:34.957Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "9973eef14a45cfe31461540a8edb1b381a71e909ba38439110eaf6be6a0dfca0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-7ON6",
+    "timestamp": "2027-01-01T21:27:41.442Z",
+    "repository": "thebaselab/codeapp",
+    "learningId": "learn-github-thebaselab-codeapp",
+    "contentHash": "c713d9b7a65d9f47598c2ce7e2d8b851be73f9bf358523bac328a51c88ee00d1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

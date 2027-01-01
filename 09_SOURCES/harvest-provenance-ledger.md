@@ -23488,3 +23488,6 @@ Every entry in this ledger must capture:
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `8e8cb3ef` | Multi-dimensional audit evidence | 2027-01-01T20:51:39.387Z |
 | `learn-dom-d-cee95526` | `project://gocd-gocd` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md` | 2027-01-01T20:52:19.554Z |
 | `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf` | `https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2027-01-01T21:10:14.407Z |
+| `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata` | `https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata` | `hf-sc117-q` | Multi-dimensional audit evidence | 2027-01-01T21:27:32.461Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `ef8a8550` | Multi-dimensional audit evidence | 2027-01-01T21:27:34.964Z |
+| `learn-github-thebaselab-codeapp` | `https://github.com/thebaselab/codeapp` | `759f39d1` | Multi-dimensional audit evidence | 2027-01-01T21:27:41.450Z |
