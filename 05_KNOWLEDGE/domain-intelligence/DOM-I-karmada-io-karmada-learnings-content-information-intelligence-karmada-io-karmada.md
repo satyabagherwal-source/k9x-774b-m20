@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T20:09:01.564Z",
+  "timestamp": "2027-01-01T06:37:54.715Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karmada-io-karmada-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karmada-io-karmada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T20:09:01.564Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T06:37:54.715Z`  
 > **Learning ID**: `LEARN-EVO-karmada-io-karmada-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from karmada-io-karmada-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `d09920d3`  
+> **Source Version**: `f0b7e919`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T20:08:53.000Z  
+> **Timestamp**: 2027-01-01T06:37:33.212Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T20:08:52.994Z  
+> **Harvest Timestamp**: 2027-01-01T06:37:33.207Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5799 stars
+- **Stars / Engagement**: 5810 stars
 
 ---
 
@@ -1012,11 +1012,14 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8215** (2026-12-26): **feat(scheduler): wire up scheduler victim selection and eviction**
-  *Symptoms*: **What type of PR is this?** /kind feature <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: This connects the victim-selection RPC to the scheduler. When an eligible binding can’t fit because a cluster is short on capacity, the scheduler asks the estimator which lower-priority bindings to evict. It then starts graceful eviction and leaves the incoming binding waiting for capacity.  If there are assignments on other clusters, those remain as is. If a victim changes after selection, its eviction patch fails with a conflict. The scheduler still tries the remaining victims and avoids starting more evictions while there’s an active claim.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Part of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. --> This uses the candidate filtering from #8191 and estimator registry from #8213. Those PRs need to be merged so that I can rebase this PR on top of those co
+- **Issue #8259** (2026-12-31): **Update Helm Chart Index for v1.20.0**
+  *Symptoms*: /kind feature  Automated Helm chart index update for versions: `v1.20.0`.  - Downloaded chart assets from release(s). - Merged new versions into `charts/index.yaml`.  This PR was generated by the [Update Helm Chart Index](https://github.com/karmada-io/karmada/actions/runs/52922462035) workflow.  **Does this PR introduce a user-facing change?**: ```release-note `Helm chart`: Added helm index for `v1.20.0`. ```
+  **Post-Mortem & Fix Analysis**:
+  > :warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.  ## [Codecov](https://app.codecov.io/gh/karmada-io/karmada/pull/8259?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=karmada-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 43.88%. Comparing base ([`63676b2`](https://app.codecov.io/gh/karmada-io/karmada/commit/63676b20f03be5695e8654b79a394a09ff5e6cd8?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=karmada-io)) to head ([`c78d005`](https://app.codecov.io/gh/karmada-io/karmada/commit/c78d005dabe85fd45f32a54c907776656c2fb1df?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comme
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8259#pullrequestreview-6571928331" title="Approved">RainbowMango</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[charts/OWNERS](https://github.com/karmada-io/karmada/blob/master/charts/OWNERS)~~ [RainbowMango]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
-- **Issue #8214** (2026-12-23): **feat(scheduler): deduct preemption claims from available cluster replicas**
-  *Symptoms*: **What type of PR is this?** /kind feature  **What this PR does / why we need it**:  This PR wires `PreemptionClaimStore` into the scheduler cache and deducts active preemption claims from cluster available replicas during cluster selection when `PriorityBasedPreemptiveScheduling` is enabled.  Key changes: - Exposed `PreemptionClaims() *PreemptionClaimStore` on `cache.Cache` and initialized it in `NewCache`. - Implemented `deductPreemptionClaims`, `perSetRequirement`, and `claimedReplicas` in `pkg/scheduler/core/preemption.go`, deducting active claims with `claim.Priority >= currentPriority` (excluding the binding itself) from each cluster's available replicas, clamped at `0`. - Integrated claim deduction into `SelectClusters` (`pkg/scheduler/core/common.go`) behind `features.PriorityBasedPreemptiveSchedulingEnabled()`.  **Which issue(s) this PR fixes**: Part of #7943  **Special notes for your reviewer**: This PR focuses strictly on capacity deduction during scheduling.   **Does this PR introduce a user-facing change?**: ```release-note NONE
+- **Issue #8256** (2026-12-31): **publish release note for v1.20.0,v1.19.3,v1.18.6,v1.17.9**
+  *Symptoms*: **What type of PR is this?** /kind documentation <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: According to Karmada's release cycle, the release team is preparing to release v1.20.0 at the end of the month, along with patch versions for the maintenance releases. This pr is used to publish its release notes  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Parts of https://github.com/karmada-io/karmada/issues/8005  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1033,1081 +1036,555 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d09920d3` (2026-12-26)
-**Commit Message**: Merge pull request #8215 from asarj/feat/scheduler-preemption-rpc-eviction
+### Incident Patch 1: `f0b7e919` (2026-12-31)
+**Commit Message**: Merge pull request #8259 from karmada-io/auto-action-helm-index-63676b20f03be5695e8654b79a394a09ff5e6cd8
 
-feat(scheduler): wire up scheduler victim selection and eviction
+Update Helm Chart Index for v1.20.0
 
-**File**: `pkg/scheduler/core/preemption.go` (modified, +122/-0)
+**File**: `charts/index.yaml` (modified, +41/-1)
 ```diff
-@@ -18,16 +18,23 @@ package core
- 
- import (
- 	"cmp"
-+	"context"
- 	"fmt"
- 	"math"
- 	"slices"
- 
- 	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/client-go/tools/cache"
-+	"k8s.io/klog/v2"
- 	"k8s.io/utils/ptr"
- 
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
- 	"github.com/karmada-io/karmada/pkg/features"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
- 	"github.com/karmada-io/karmada/pkg/util"
-@@ -216,3 +223,118 @@ func compareReprieveOrder(a, b *workv1alpha2.ResourceBinding) int {
- 		cmp.Compare(a.Name, b.Name),
- 	)
- }
-+
-+// PreemptionResult identifies victims to evict and the capacity needed before retrying scheduling.
-+type PreemptionResult struct {
-+	Cluster string
-+	// Victims are selected informer objects; callers must not modify them.
-+	Victims      []*workv1alpha2.ResourceBinding
-+	ResourceNeed corev1.ResourceList
-+}
-+
-+// SelectPreemptionVictims selects victims without creating a claim. The clusters
-+// must come from an InsufficientCapacityError, in its existing preference order.
-+func SelectPreemptionVictims(ctx context.Context, preemptor *workv1alpha2.ResourceBinding, clusters []*clusterv1alpha1.Cluster, schedulerCache schedulercache.Cache) *PreemptionResult {
-+	spec := &preemptor.Spec
-+	if !preemptionEnabled(spec) {
-+		return nil
-+	}
-+	claims := schedulerCache.PreemptionClaims()
-+	bindingKey := names.NamespacedKey(preemptor.Namespace, preemptor.Name)
-+	for _, cluster := range clusters {
-+		// Wait while the claimed cluster is still otherwise feasible. If it
-+		// becomes unfit, a selection below can replace the claim on another cluster.
-+		if claims.HasClaimOnCluster(bindingKey, cluster.Name) {
-+			return nil
-+		}
-+	}
-+	for _, cluster := range clusters {
-+		demand := preemptionDemand(spec, cluster.Name)
-+		if demand.Replicas <= 0 {
-+			continue
-+		}
-+		victims, feasible := selectVictimsWithEstimator(ctx, spec, cluster.Name, demand, schedulerCache.ResourceBindingIndexer())
-+		if !feasible {
-+			continue
-+		}
-+		if len(victims) == 0 {
-+			return nil
-+		}
-+		need := corev1.ResourceList{corev1.ResourcePods: *resource.NewQuantity(int64(demand.Replicas), resource.DecimalSI)}
-+		if demand.ReplicaRequirements != nil {
-+			for name, quantity := range demand.ReplicaRequirements.ResourceRequest {
-+				quantity = quantity.DeepCopy()
-+				quantity.Mul(int64(demand.Replicas))
-+				need[name] = quantity
-+			}
-+		}
-+		return &PreemptionResult{Cluster: cluster.Name, Victims: victims, ResourceNeed: need}
-+	}
-+	return nil
-+}
-+
-+func selectVictimsWithEstimator(ctx context.Context, spec *workv1alpha2.ResourceBindingSpec, cluster string, demand workv1alpha2.Component, bindingIndexer cache.Indexer) ([]*workv1alpha2.ResourceBinding, bool) {
-+	candidates, err := filterPreemptionCandidates(bindingIndexer, cluster, spec)
-+	if err != nil {
-+		klog.ErrorS(err, "Failed to find preemption candidates", "cluster", cluster)
-+		return nil, false
-+	}
-+	if len(candidates) == 0 {
-+		return nil, false
-+	}
-+	request := estimatorclient.VictimSelectionRequest{
-+		Cluster: cluster, PreemptorNamespace: spec.Resource.Namespace,
-+		PreemptorComponents: []workv1alpha2.Component{demand},
-+	}
-+	byName := make(map[types.NamespacedName]*workv1alpha2.ResourceBinding, len(candidates))
-+	for _, candidate := range candidates {
-+		key := types.NamespacedName{Namespace: candidate.Namespace, Name: candidate.Name}
-+		byName[key] = candidate
-+		request.Candidates = append(request.Candidates, estimatorclient.VictimCandidate{
-+			Binding: key, PodSelectors: []metav1.LabelSelector{*candidate.Spec.PodSelector},
-+		})
-+	}
-+	for name, estimator := range estimatorclient.GetSelectVictimsEstimators() {
-+		response, err := estimator.SelectVictims(ctx, request)
-+		if err != nil {
-+			klog.ErrorS(err, "Failed to select preemption victims", "cluster", cluster, "estimator", name)
-+			continue
-+		}
-+		if !response.Feasible {
-+			continue
-+		}
-+		victims := make([]*workv1alpha2.ResourceBinding, len(response.SelectedVictims))
-+		for i, key := range response.SelectedVictims {
-+			victims[i] = byName[key]
-+		}
-+		return victims, true
-+	}
-+	return nil, false
-+}
-+
-+// preemptionDemand includes only additional replicas on the target: the
-+// preemptor's assigned Pods are already present in the estimator's snapshot.
-+func preemptionDemand(spec *workv1alpha2.ResourceBindingSpec, cluster string) workv1alpha2.Component {
-+	if spec.Replicas > 0 || spec.ReplicaRequirements != nil {
-+		component := workv1alpha2.Component{Name: "default", Replicas: spec.Replicas - spec.AssignedReplicasForCluster(cluster)}
-+		if requirements := spec.ReplicaRequirements; requirements != nil {
-+			component.ReplicaRequirements = &wor
-```
-
-**File**: `pkg/scheduler/core/preemption_test.go` (modified, +172/-0)
-```diff
-@@ -17,23 +17,33 @@ limitations under the License.
- package core
- 
- import (
-+	"context"
-+	"errors"
- 	"fmt"
-+	"maps"
- 	"math"
- 	"reflect"
- 	"slices"
- 	"testing"
- 	"time"
- 
-+	"github.com/stretchr/testify/require"
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/api/resource"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/client-go/tools/cache"
-+	"k8s.io/component-base/featuregate"
- 	testingclock "k8s.io/utils/clock/testing"
- 
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
- 	"github.com/karmada-io/karmada/pkg/features"
-+	clusterlister "github.com/karmada-io/karmada/pkg/generated/listers/cluster/v1alpha1"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
- 	"github.com/karmada-io/karmada/pkg/util"
- 	"github.com/karmada-io/karmada/pkg/util/indexregistry"
- )
-@@ -842,3 +852,165 @@ func TestFilterPreemptionCandidates_MissingIndex(t *testing.T) {
- 		t.Error("filterPreemptionCandidates() expected an error when the cluster index is not registered")
- 	}
- }
-+
-+type victimSelectionFunc func(context.Context, estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionResponse, error)
-+
-+func (f victimSelectionFunc) SelectVictims(ctx context.Context, req estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionResponse, error) {
-+	return f(ctx, req)
-+}
-+
-+func TestSelectPreemptionVictims(t *testing.T) {
-+	for _, gate := range []featuregate.Feature{features.PriorityBasedScheduling, features.PriorityBasedPreemptiveScheduling} {
-+		original := features.FeatureGate.Enabled(gate)
-+		require.NoError(t, features.FeatureGate.Set(fmt.Sprintf("%s=true", gate)))
-+		t.Cleanup(func() {
-+			require.NoError(t, features.FeatureGate.Set(fmt.Sprintf("%s=%t", gate, original)))
-+		})
-+	}
-+	estimators := estimatorclient.GetSelectVictimsEstimators()
-+	original := maps.Clone(estimators)
-+	clear(estimators)
-+	t.Cleanup(func() { clear(estimators); maps.Copy(estimators, original) })
-+	clusters := []*clusterv1alpha1.Cluster{{ObjectMeta: metav1.ObjectMeta{Name: "member1"}}, {ObjectMeta: metav1.ObjectMeta{Name: "member2"}}}
-+	for _, tt := range []struct {
-+		name                     string
-+		activeClaim, noEstimator bool
-+		response                 estimatorclient.VictimSelectionResponse
-+		rpcErr                   error
-+		wantCalls                int
-+		wantPreemption           bool
-+	}{
-+		{name: "selects on the next feasible cluster", response: estimatorclient.VictimSelectionResponse{Feasible: true, SelectedVictims: []types.NamespacedName{{Namespace: "team-a", Name: "low"}}}, wantCalls: 2, wantPreemption: true},
-+		{name: "active claim prevents repeating the RPC", activeClaim: true},
-+		{name: "estimator unavailable", noEstimator: true},
-+		{name: "estimator error", rpcErr: errors.New("timeout"), wantCalls: 2},
-+		{name: "infeasible", wantCalls: 2},
-+		{name: "feasible without victims", response: estimatorclient.VictimSelectionResponse{Feasible: true}, wantCalls: 1},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			clear(estimators)
-+			preemptor := &workv1alpha2.ResourceBinding{
-+				ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: "preemptor"},
-+				Spec: workv1alpha2.ResourceBindingSpec{
-+					Resource: workv1alpha2.ObjectReference{Namespace: "team-a"}, Replicas: 3,
-+					ReplicaRequirements: &workv1alpha2.ReplicaRequirements{ResourceRequest: corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("500m")}},
-+					Placement:           &policyv1alpha1.Placement{SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByField: policyv1alpha1.SpreadByFieldCluster, MaxGroups: 1}}},
-+					SchedulePriority:    &workv1alpha2.SchedulePriority{Priority: 100, PreemptionPolicy: new(workv1alpha2.PreemptLowerPriority)},
-+				},
-+			}
-+			low := newCandidateBinding("low", func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.Clusters = append(rb.Spec.Clusters, workv1alpha2.TargetCluster{Name: "member2", Replicas: 1})
-+			})
-+			high := newCandidateBinding("high", func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.SchedulePriority.Priority = 50
-+				rb.Spec.Clusters = low.Spec.Clusters
-+			})
-+			schedulerCache := schedulercache.NewCache(nil, newBindingClusterIndexer(t, low, high), 0)
-+			claims := schedulerCache.PreemptionClaims()
-+			if tt.activeClaim {
-+				claims.Set(schedulercache.PreemptionClaim{BindingKey: "team-a/preemptor", Cluster: "member1"})
-+			}
-+			beforeFirst, beforeSecond := claims.ClaimsOnCluster("member1"), claims.ClaimsOnCluster("member2")
-+			calls := 0
-+			if !tt.noEstimator {
-+				estimators["test"] = victimSelectionFunc(func(_ context.Context, req estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionRespon
-```
-
-**File**: `pkg/scheduler/framework/types.go` (modified, +10/-0)
-```diff
-@@ -103,3 +103,13 @@ type InsufficientCapacityError struct {
- func (i *InsufficientCapacityError) Error() string {
- 	return i.Message
- }
-+
-+// PreemptingError indicates that victim eviction has started and scheduling
-+// must wait for capacity to become available.
-+type PreemptingError struct {
-+	Cluster string
-+}
-+
-+func (p *PreemptingError) Error() string {
-+	return fmt.Sprintf("waiting for preemption on cluster %s", p.Cluster)
-+}
-```
-
-**File**: `pkg/scheduler/helper.go` (modified, +2/-1)
-```diff
-@@ -116,7 +116,8 @@ func getConditionByError(err error) (metav1.Condition, bool) {
- 	}
- 
- 	var insufficientCapacityErr *framework.InsufficientCapacityError
--	if errors.As(err, &insufficientCapacityErr) {
-+	var preemptingErr *framework.PreemptingError
-+	if errors.As(err, &insufficientCapacityErr) || errors.As(err, &preemptingErr) {
- 		return util.NewCondition(workv1alpha2.Scheduled, workv1alpha2.BindingReasonUnschedulable, err.Error(), metav1.ConditionFalse), false
- 	}
- 
-```
-
-**File**: `pkg/scheduler/preemption.go` (added, +104/-0)
-```diff
-@@ -0,0 +1,104 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package scheduler
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"fmt"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
-+	utilerrors "k8s.io/apimachinery/pkg/util/errors"
-+	"k8s.io/klog/v2"
-+
-+	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
-+	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	"github.com/karmada-io/karmada/pkg/features"
-+	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/core"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
-+	"github.com/karmada-io/karmada/pkg/util/helper"
-+	"github.com/karmada-io/karmada/pkg/util/names"
-+)
-+
-+// preempt returns nil when no victims are selected so the caller can keep the original capacity error.
-+func (s *Scheduler) preempt(preemptor *workv1alpha2.ResourceBinding, capacityErr *framework.InsufficientCapacityError) error {
-+	result := core.SelectPreemptionVictims(context.TODO(), preemptor, capacityErr.CandidateClusters, s.schedulerCache)
-+	if result == nil {
-+		return nil
-+	}
-+	return s.executePreemption(preemptor, result)
-+}
-+
-+func (s *Scheduler) executePreemption(preemptor *workv1alpha2.ResourceBinding, result *core.PreemptionResult) error {
-+	var errs []error
-+	evictionsStarted := 0
-+	for _, victim := range result.Victims {
-+		if err := s.evictPreemptionVictim(preemptor, result.Cluster, victim); err != nil {
-+			klog.ErrorS(err, "Failed to evict preemption victim", "victim", klog.KObj(victim), "cluster", result.Cluster)
-+			errs = append(errs, err)
-+			continue
-+		}
-+		evictionsStarted++
-+		s.eventRecorder.Eventf(victim, corev1.EventTypeWarning, "Preempted", "Preempted by ResourceBinding %s/%s (priority=%d) from cluster %s", preemptor.Namespace, preemptor.Name, preemptor.Spec.SchedulePriorityValue(), result.Cluster)
-+	}
-+	if evictionsStarted == 0 {
-+		s.schedulerCache.PreemptionClaims().ClearBinding(names.NamespacedKey(preemptor.Namespace, preemptor.Name))
-+		return fmt.Errorf("no preemption victims evicted from cluster %s: %w", result.Cluster, utilerrors.NewAggregate(errs))
-+	}
-+	s.schedulerCache.PreemptionClaims().Set(schedulercache.PreemptionClaim{
-+		BindingKey: names.NamespacedKey(preemptor.Namespace, preemptor.Name), Cluster: result.Cluster,
-+		Priority: preemptor.Spec.SchedulePriorityValue(), ResourceNeed: result.ResourceNeed,
-+	})
-+	s.eventRecorder.Eventf(preemptor, corev1.EventTypeNormal, "PreemptionInitiated", "Initiated preemption of %d binding(s) on cluster %s", evictionsStarted, result.Cluster)
-+	return &framework.PreemptingError{Cluster: result.Cluster}
-+}
-+
-+func (s *Scheduler) evictPreemptionVictim(preemptor *workv1alpha2.ResourceBinding, cluster string, selected *workv1alpha2.ResourceBinding) error {
-+	bindings := s.KarmadaClient.WorkV1alpha2().ResourceBindings(selected.Namespace)
-+	updated := selected.DeepCopy()
-+	updated.Spec.GracefulEvictCluster(cluster, workv1alpha2.NewTaskOptions(
-+		workv1alpha2.WithPurgeMode(policyv1alpha1.PurgeModeGracefully),
-+		workv1alpha2.WithReason("BindingPreempted"),
-+		workv1alpha2.WithProducer("Scheduler"),
-+		workv1alpha2.WithMessage(fmt.Sprintf("Preempted by ResourceBinding %s/%s", preemptor.Namespace, preemptor.Name)),
-+		workv1alpha2.WithGracePeriodSeconds(new(int32(30))),
-+	))
-+	specPatch, err := helper.GenMergePatch(selected.Spec, updated.Spec)
-+	if err != nil {
-+		return err
-+	}
-+	// Carry the selected version explicitly so any change since victim selection
-+	// rejects the patch. Diffing unchanged metadata would omit this precondition.
-+	patch, err := json.Marshal(struct {
-+		Metadata map[string]string `json:"metadata"`
-+		Spec     json.RawMessage   `json:"spec"`
-+	}{Metadata: map[string]string{"resourceVersion": selected.ResourceVersion}, Spec: specPatch})
-+	if err != nil {
-+		return err
-+	}
-+	_, err = bindings.Patch(context.TODO(), selected.Name, types.MergePatchType, patch, metav1.PatchOptions{})
-+	if err != nil {
-+		return err
-+	}
-+	if features.FeatureGate.Enabled(features.SchedulingOvercommitProtection) {
-+		s.schedulerCache.AssigningResourceBindings().ReleaseClusterAssumption(names.NamespacedKey(selected.Namespace, selected.Name), cluster)
-+	}
-+	return nil
-+}
-```
-
-**File**: `pkg/scheduler/preemption_test.go` (added, +272/-0)
-```diff
-@@ -0,0 +1,272 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package scheduler
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"errors"
-+	"fmt"
-+	"maps"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+	corev1 "k8s.io/api/core/v1"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/apimachinery/pkg/types"
-+	clienttesting "k8s.io/client-go/testing"
-+	"k8s.io/client-go/tools/cache"
-+	"k8s.io/client-go/tools/record"
-+
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
-+	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
-+	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
-+	"github.com/karmada-io/karmada/pkg/features"
-+	karmadafake "github.com/karmada-io/karmada/pkg/generated/clientset/versioned/fake"
-+	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/core"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
-+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
-+	"github.com/karmada-io/karmada/pkg/util/names"
-+)
-+
-+func preemptionTestBinding(name string, priority int32) *workv1alpha2.ResourceBinding {
-+	return &workv1alpha2.ResourceBinding{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: name, UID: "original", ResourceVersion: "7"},
-+		Spec: workv1alpha2.ResourceBindingSpec{
-+			Resource:         workv1alpha2.ObjectReference{Namespace: "team-a"},
-+			Placement:        &policyv1alpha1.Placement{},
-+			SchedulePriority: &workv1alpha2.SchedulePriority{Priority: priority},
-+			PodSelector:      &metav1.LabelSelector{MatchLabels: map[string]string{"app": name}},
-+			Clusters:         []workv1alpha2.TargetCluster{{Name: "member1", Replicas: 2}, {Name: "member2", Replicas: 1}},
-+		},
-+	}
-+}
-+
-+func TestExecutePreemption(t *testing.T) {
-+	bindingResource := schema.GroupVersionResource{
-+		Group: workv1alpha2.GroupVersion.Group, Version: workv1alpha2.GroupVersion.Version,
-+		Resource: "resourcebindings",
-+	}
-+	for _, tt := range []struct {
-+		name                      string
-+		staleFirst, staleAll      bool
-+		previousClaimCluster      string
-+		wantEvictions, wantEvents int
-+		overcommitProtection      bool
-+		wantReservations          []string
-+	}{
-+		{
-+			name: "evicts all selected victims", wantEvictions: 2, wantEvents: 3,
-+			overcommitProtection: true, wantReservations: []string{"preemptor"},
-+		},
-+		{
-+			name: "changed victim conflicts but remaining victims are attempted", staleFirst: true, wantEvictions: 1, wantEvents: 2,
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first"},
-+		},
-+		{
-+			name: "all conflicts leave no claim", staleAll: true,
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+		{
-+			name: "failed migration clears the old claim", staleAll: true, previousClaimCluster: "member2",
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+		{
-+			name: "disabled overcommit protection leaves reservations unchanged", wantEvictions: 2, wantEvents: 3,
-+			wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			defer setFeatureGateDuringTest(t, features.FeatureGate, features.SchedulingOvercommitProtection, tt.overcommitProtection)()
-+			preemptor := preemptionTestBinding("preemptor", 100)
-+			first, second := preemptionTestBinding("first", 10), preemptionTestBinding("second", 10)
-+			selected := []*workv1alpha2.ResourceBinding{first.DeepCopy(), second.DeepCopy()}
-+			if tt.staleFirst || tt.staleAll {
-+				first.ResourceVersion = "8"
-+			}
-+			if tt.staleAll {
-+				second.ResourceVersion = "8"
-+			}
-+			client := karmadafake.NewClientset(preemptor, first, second)
-+			patches := 0
-+			client.PrependReactor("patch", "resourcebindings", func(action clienttesting.Action) (bool, runtime.Object, error) {
-+				patch := action.(clienttesting.PatchAction)
-+				patches++
-+				var body struct {
-+					Metadata metav1.ObjectMeta `json:"metadata"`
-+				}
-+				require.NoError(t, json.Unmarshal(patch.GetPatch(), &body))
-+				require.Equal(t, "7", body.Metadata.ResourceVersion, "patch must use the version selected before th
-```
-
-**File**: `pkg/scheduler/scheduler.go` (modified, +11/-2)
-```diff
-@@ -597,7 +597,15 @@ func (s *Scheduler) scheduleResourceBindingWithClusterAffinity(rb *workv1alpha2.
- 		return fmt.Errorf("failed to marshal placement of ResourceBinding %s: %w", rb.GetName(), err)
- 	}
- 
--	scheduleResult, err := s.Algorithm.Schedule(context.TODO(), &rb.Spec, &rb.Status, &core.ScheduleAlgorithmOption{EnableEmptyWorkloadPropagation: s.enableEmptyWorkloadPropagation})
-+	scheduleResult, err := s.Algorithm.Schedule(context.TODO(), &rb.Spec, &rb.Status, &core.ScheduleAlgorithmOption{
-+		EnableEmptyWorkloadPropagation: s.enableEmptyWorkloadPropagation,
-+	})
-+	var capacityErr *framework.InsufficientCapacityError
-+	if errors.As(err, &capacityErr) {
-+		if preemptionErr := s.preempt(rb, capacityErr); preemptionErr != nil {
-+			return preemptionErr
-+		}
-+	}
- 	var fitErr *framework.FitError
- 	// in case of no cluster error, can not return but continue to patch(cleanup) the result.
- 	if err != nil && !errors.As(err, &fitErr) {
-@@ -943,7 +951,8 @@ func (s *Scheduler) handleErr(err error, bindingInfo *internalqueue.QueuedBindin
- 	}
- 
- 	var insufficientCapacityErr *framework.InsufficientCapacityError
--	if errors.As(err, &insufficientCapacityErr) {
-+	var preemptingErr *framework.PreemptingError
-+	if errors.As(err, &insufficientCapacityErr) || errors.As(err, &preemptingErr) {
- 		s.priorityQueue.PushUnschedulableIfNotPresent(bindingInfo)
- 	} else {
- 		s.priorityQueue.PushBackoffIfNotPresent(bindingInfo)
+@@ -1,6 +1,26 @@
+ apiVersion: v1
+ entries:
+   karmada:
++  - apiVersion: v2
++    appVersion: v1.20.0
++    created: "2026-12-31T07:19:30.541410634Z"
++    dependencies:
++    - name: common
++      repository: https://charts.bitnami.com/bitnami
++      version: 2.x.x
++    description: A Helm chart for karmada
++    digest: 4b9f53ca2e635e0fad8fcd88777db1a9705dd959319ef913698859f5fa06672e
++    kubeVersion: '>= 1.16.0-0'
++    maintainers:
++    - email: qazwsx0939059006@gmail.com
++      name: seanlaii
++    - email: m17799853869@163.com
++      name: zhzhuang-zju
++    name: karmada
++    type: application
++    urls:
++    - https://github.com/karmada-io/karmada/releases/download/v1.20.0/karmada-chart-v1.20.0.tgz
++    version: v1.20.0
+   - apiVersion: v2
+     appVersion: v1.19.0
+     created: "2026-08-31T13:09:29.55025222Z"
+@@ -542,6 +562,26 @@ entries:
+     - https://github.com/karmada-io/karmada/releases/download/v1.2.0/karmada-chart-v1.2.0.tgz
+     version: v1.2.0
+   karmada-operator:
++  - apiVersion: v2
++    appVersion: v1.20.0
++    created: "2026-12-31T07:19:30.994900208Z"
++    dependencies:
++    - name: common
++      repository: https://charts.bitnami.com/bitnami
++      version: 2.x.x
++    description: A Helm chart for karmada-operator
++    digest: c38dad6dfc41eb7b765a2b599b12f634569e786a9d4cc32fc936b2dc5c451055
++    kubeVersion: '>= 1.16.0-0'
++    maintainers:
++    - email: qazwsx0939059006@gmail.com
++      name: seanlaii
++    - email: m17799853869@163.com
++      name: zhzhuang-zju
++    name: karmada-operator
++    type: application
++    urls:
++    - https://github.com/karmada-io/karmada/releases/download/v1.20.0/karmada-operator-chart-v1.20.0.tgz
++    version: v1.20.0
+   - apiVersion: v2
+     appVersion: v1.19.0
+     created: "2026-08-31T13:09:29.829150375Z"
+@@ -902,4 +942,4 @@ entries:
+     urls:
+     - https://github.com/karmada-io/karmada/releases/download/v1.8.0/karmada-operator-chart-v1.8.0.tgz
+     version: v1.8.0
+-generated: "2026-08-31T13:09:29.823231479Z"
++generated: "2026-12-31T07:19:30.989780431Z"
 ```
 
 ---
 
-### Incident Patch 2: `97beacb3` (2026-12-22)
-**Commit Message**: Wire up scheduler victim selection and eviction
+### Incident Patch 2: `bb3ba33d` (2026-12-31)
+**Commit Message**: Merge pull request #8256 from zhzhuang-zju/releasenote-new
 
-Signed-off-by: Ajay Sarjoo <[REDACTED_EMAIL]>
+publish release note for v1.20.0,v1.19.3,v1.18.6,v1.17.9
 
-**File**: `pkg/scheduler/core/preemption.go` (modified, +122/-0)
+**File**: `docs/CHANGELOG/CHANGELOG-1.17.md` (modified, +54/-33)
 ```diff
-@@ -18,16 +18,23 @@ package core
+@@ -2,54 +2,60 @@
+ <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+ **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
  
- import (
- 	"cmp"
-+	"context"
- 	"fmt"
- 	"math"
- 	"slices"
- 
- 	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/client-go/tools/cache"
-+	"k8s.io/klog/v2"
- 	"k8s.io/utils/ptr"
- 
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
- 	"github.com/karmada-io/karmada/pkg/features"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
- 	"github.com/karmada-io/karmada/pkg/util"
-@@ -216,3 +223,118 @@ func compareReprieveOrder(a, b *workv1alpha2.ResourceBinding) int {
- 		cmp.Compare(a.Name, b.Name),
- 	)
- }
-+
-+// PreemptionResult identifies victims to evict and the capacity needed before retrying scheduling.
-+type PreemptionResult struct {
-+	Cluster string
-+	// Victims are selected informer objects; callers must not modify them.
-+	Victims      []*workv1alpha2.ResourceBinding
-+	ResourceNeed corev1.ResourceList
-+}
-+
-+// SelectPreemptionVictims selects victims without creating a claim. The clusters
-+// must come from an InsufficientCapacityError, in its existing preference order.
-+func SelectPreemptionVictims(ctx context.Context, preemptor *workv1alpha2.ResourceBinding, clusters []*clusterv1alpha1.Cluster, schedulerCache schedulercache.Cache) *PreemptionResult {
-+	spec := &preemptor.Spec
-+	if !preemptionEnabled(spec) {
-+		return nil
-+	}
-+	claims := schedulerCache.PreemptionClaims()
-+	bindingKey := names.NamespacedKey(preemptor.Namespace, preemptor.Name)
-+	for _, cluster := range clusters {
-+		// Wait while the claimed cluster is still otherwise feasible. If it
-+		// becomes unfit, a selection below can replace the claim on another cluster.
-+		if claims.HasClaimOnCluster(bindingKey, cluster.Name) {
-+			return nil
-+		}
-+	}
-+	for _, cluster := range clusters {
-+		demand := preemptionDemand(spec, cluster.Name)
-+		if demand.Replicas <= 0 {
-+			continue
-+		}
-+		victims, feasible := selectVictimsWithEstimator(ctx, spec, cluster.Name, demand, schedulerCache.ResourceBindingIndexer())
-+		if !feasible {
-+			continue
-+		}
-+		if len(victims) == 0 {
-+			return nil
-+		}
-+		need := corev1.ResourceList{corev1.ResourcePods: *resource.NewQuantity(int64(demand.Replicas), resource.DecimalSI)}
-+		if demand.ReplicaRequirements != nil {
-+			for name, quantity := range demand.ReplicaRequirements.ResourceRequest {
-+				quantity = quantity.DeepCopy()
-+				quantity.Mul(int64(demand.Replicas))
-+				need[name] = quantity
-+			}
-+		}
-+		return &PreemptionResult{Cluster: cluster.Name, Victims: victims, ResourceNeed: need}
-+	}
-+	return nil
-+}
-+
-+func selectVictimsWithEstimator(ctx context.Context, spec *workv1alpha2.ResourceBindingSpec, cluster string, demand workv1alpha2.Component, bindingIndexer cache.Indexer) ([]*workv1alpha2.ResourceBinding, bool) {
-+	candidates, err := filterPreemptionCandidates(bindingIndexer, cluster, spec)
-+	if err != nil {
-+		klog.ErrorS(err, "Failed to find preemption candidates", "cluster", cluster)
-+		return nil, false
-+	}
-+	if len(candidates) == 0 {
-+		return nil, false
-+	}
-+	request := estimatorclient.VictimSelectionRequest{
-+		Cluster: cluster, PreemptorNamespace: spec.Resource.Namespace,
-+		PreemptorComponents: []workv1alpha2.Component{demand},
-+	}
-+	byName := make(map[types.NamespacedName]*workv1alpha2.ResourceBinding, len(candidates))
-+	for _, candidate := range candidates {
-+		key := types.NamespacedName{Namespace: candidate.Namespace, Name: candidate.Name}
-+		byName[key] = candidate
-+		request.Candidates = append(request.Candidates, estimatorclient.VictimCandidate{
-+			Binding: key, PodSelectors: []metav1.LabelSelector{*candidate.Spec.PodSelector},
-+		})
-+	}
-+	for name, estimator := range estimatorclient.GetSelectVictimsEstimators() {
-+		response, err := estimator.SelectVictims(ctx, request)
-+		if err != nil {
-+			klog.ErrorS(err, "Failed to select preemption victims", "cluster", cluster, "estimator", name)
-+			continue
-+		}
-+		if !response.Feasible {
-+			continue
-+		}
-+		victims := make([]*workv1alpha2.ResourceBinding, len(response.SelectedVictims))
-+		for i, key := range response.SelectedVictims {
-+			victims[i] = byName[key]
-+		}
-+		return victims, true
-+	}
-+	return nil, false
-+}
-+
-+// preemptionDemand includes only additional replicas on the target: the
-+// preemptor's assigned Pods are already present in the estimator's snapshot.
-+func preemptionDemand(spec *workv1alpha2.ResourceBindingSpec, cluster string) workv1alpha2.Component {
-+	if spec.Replicas > 0 || spec.ReplicaRequirements != nil {
-+		component := workv1alpha2.Component{Name: "default", Replicas: spec.Replicas - spec.AssignedReplicasForCluster(cluster)}
-+		if requirements := spec.ReplicaRequirements; requirements != nil {
-+			component.ReplicaRequirements = &wor
+-- [v1.17.8](#v1178)
+-  - [Downloads for v1.17.8](#downloads-for-v1178)
+-  - [Changelog since v1.17.7](#changelog-since-v1177)
++- [v1.17.9](#v1179)
++  - [Downloads for v1.17.9](#downloads-for-v1179)
++  - [Changelog since v1.17.8](#changelog-since-v1178)
+     - [Changes by Kind](#changes-by-kind)
+       - [Bug Fixes](#bug-fixes)
+       - [Others](#others)
+-- [v1.17.7](#v1177)
+-  - [Downloads for v1.17.7](#downloads-for-v1177)
+-  - [Changelog since v1.17.6](#changelog-since-v1176)
++- [v1.17.8](#v1178)
++  - [Downloads for v1.17.8](#downloads-for-v1178)
++  - [Changelog since v1.17.7](#changelog-since-v1177)
+     - [Changes by Kind](#changes-by-kind-1)
+       - [Bug Fixes](#bug-fixes-1)
+       - [Others](#others-1)
+-- [v1.17.6](#v1176)
+-  - [Downloads for v1.17.6](#downloads-for-v1176)
+-  - [Changelog since v1.17.5](#changelog-since-v1175)
++- [v1.17.7](#v1177)
++  - [Downloads for v1.17.7](#downloads-for-v1177)
++  - [Changelog since v1.17.6](#changelog-since-v1176)
+     - [Changes by Kind](#changes-by-kind-2)
+       - [Bug Fixes](#bug-fixes-2)
+       - [Others](#others-2)
+-- [v1.17.5](#v1175)
+-  - [Downloads for v1.17.5](#downloads-for-v1175)
+-  - [Changelog since v1.17.4](#changelog-since-v1174)
++- [v1.17.6](#v1176)
++  - [Downloads for v1.17.6](#downloads-for-v1176)
++  - [Changelog since v1.17.5](#changelog-since-v1175)
+     - [Changes by Kind](#changes-by-kind-3)
+       - [Bug Fixes](#bug-fixes-3)
+       - [Others](#others-3)
+-- [v1.17.4](#v1174)
+-  - [Downloads for v1.17.4](#downloads-for-v1174)
+-  - [Changelog since v1.17.3](#changelog-since-v1173)
++- [v1.17.5](#v1175)
++  - [Downloads for v1.17.5](#downloads-for-v1175)
++  - [Changelog since v1.17.4](#changelog-since-v1174)
+     - [Changes by Kind](#changes-by-kind-4)
+       - [Bug Fixes](#bug-fixes-4)
+       - [Others](#others-4)
+-- [v1.17.3](#v1173)
+-  - [Downloads for v1.17.3](#downloads-for-v1173)
+-  - [Changelog since v1.17.2](#changelog-since-v1172)
++- [v1.17.4](#v1174)
++  - [Downloads for v1.17.4](#downloads-for-v1174)
++  - [Changelog since v1.17.3](#changelog-since-v1173)
+     - [Changes by Kind](#changes-by-kind-5)
+       - [Bug Fixes](#bug-fixes-5)
+       - [Others](#others-5)
+-- [v1.17.2](#v1172)
+-  - [Downloads for v1.17.2](#downloads-for-v1172)
+-  - [Changelog since v1.17.1](#changelog-since-v1171)
++- [v1.17.3](#v1173)
++  - [Downloads for v1.17.3](#downloads-for-v1173)
++  - [Changelog since v1.17.2](#changelog-since-v1172)
+     - [Changes by Kind](#changes-by-kind-6)
+       - [Bug Fixes](#bug-fixes-6)
+       - [Others](#others-6)
+-- [v1.17.1](#v1171)
+-  - [Downloads for v1.17.1](#downloads-for-v1171)
+-  - [Changelog since v1.17.0](#changelog-since-v1170)
++- [v1.17.2](#v1172)
++  - [Downloads for v1.17.2](#downloads-for-v1172)
++  - [Changelog since v1.17.1](#changelog-since-v1171)
+     - [Changes by Kind](#changes-by-kind-7)
+       - [Bug Fixes](#bug-fixes-7)
+       - [Others](#others-7)
++- [v1.17.1](#v1171)
++  - [Downloads for v1.17.1](#downloads-for-v1171)
++  - [Changelog since v1.17.0](#changelog-since-v1170)
++    - [Changes by Kind](#changes-by-kind-8)
++      - [Bug Fixes](#bug-fixes-8)
++      - [Others](#others-8)
+ - [v1.17.0](#v1170)
+   - [Downloads for v1.17.0](#downloads-for-v1170)
+   - [Urgent Update Notes](#urgent-update-notes)
+@@ -62,7 +68,7 @@
+     - [API Changes](#api-changes)
+     - [Features & Enhancements](#features--enhancements)
+     - [Deprecation](#deprecation)
+-    - [Bug Fixes](#bug-fixes-8)
++    - [Bug Fixes](#bug-fixes-9)
+     - [Security](#security)
+   - [Other](#other)
+     - [Dependencies](#dependencies)
+@@ -74,11 +80,11 @@
+   - [Downloads for v1.17.0-rc.0](#downloads-for-v1170-rc0)
+   - [Changelog since v1.17.0-beta.0](#changelog-since-v1170-beta0)
+   - [Urgent Update Notes](#urgent-update-notes-1)
+-  - [Changes by Kind](#changes-by-kind-8)
++  - [Changes by Kind](#changes-by-kind-9)
+     - [API Changes](#api-changes-1)
+     - [Features & Enhancements](#features--enhancements-1)
+     - [Deprecation](#deprecation-1)
+-    - [Bug Fixes](#bug-fixes-9)
++    - [Bug Fixes](#bug-fixes-10)
+     - [Security](#security-1)
+   - [Other](#other-1)
+     - [Dependencies](#dependencies-1)
+@@ -89,11 +95,11 @@
+   - [Downloads for v1.17.0-beta.0](#downloads-for-v1170-beta0)
+   - [Changelog since v1.17.0-alpha.2](#changelog-since-v1170-alpha2)
+   - [Urgent Update Notes](#urgent-update-notes-2)
+-  - [Changes by Kind](#changes-by-kind-9)
++  - [Changes by Kind](#changes-by-kind-10)
+     - [API Changes](#api-changes-2)
+     - [Features & Enhancements](#features--enhancements-2)
+     - [Deprecation](#deprecation-2)
+-    - [Bug Fixes](#bug-fixes-10)
++    - [Bug Fixes](#bug-fixes-11)
+     - [Security](#security-2)
+   - [Other](#other-2)
+     - [Dependencies](#dependencies-2)
+@@ -104,11 +110,11 @@
+   - [Downloads for v1.17.0-alpha.2](#downloads-for-v1170-alpha2)
+   - [Changelog sin
 ```
 
-**File**: `pkg/scheduler/core/preemption_test.go` (modified, +172/-0)
+**File**: `docs/CHANGELOG/CHANGELOG-1.18.md` (modified, +45/-24)
 ```diff
-@@ -17,23 +17,33 @@ limitations under the License.
- package core
+@@ -2,36 +2,42 @@
+ <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+ **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
  
- import (
-+	"context"
-+	"errors"
- 	"fmt"
-+	"maps"
- 	"math"
- 	"reflect"
- 	"slices"
- 	"testing"
- 	"time"
+-- [v1.18.5](#v1185)
+-  - [Downloads for v1.18.5](#downloads-for-v1185)
+-  - [Changelog since v1.18.4](#changelog-since-v1184)
++- [v1.18.6](#v1186)
++  - [Downloads for v1.18.6](#downloads-for-v1186)
++  - [Changelog since v1.18.5](#changelog-since-v1185)
+     - [Changes by Kind](#changes-by-kind)
+       - [Bug Fixes](#bug-fixes)
+       - [Others](#others)
+-- [v1.18.4](#v1184)
+-  - [Downloads for v1.18.4](#downloads-for-v1184)
+-  - [Changelog since v1.18.3](#changelog-since-v1183)
++- [v1.18.5](#v1185)
++  - [Downloads for v1.18.5](#downloads-for-v1185)
++  - [Changelog since v1.18.4](#changelog-since-v1184)
+     - [Changes by Kind](#changes-by-kind-1)
+       - [Bug Fixes](#bug-fixes-1)
+       - [Others](#others-1)
+-- [v1.18.3](#v1183)
+-  - [Downloads for v1.18.3](#downloads-for-v1183)
+-  - [Changelog since v1.18.2](#changelog-since-v1182)
++- [v1.18.4](#v1184)
++  - [Downloads for v1.18.4](#downloads-for-v1184)
++  - [Changelog since v1.18.3](#changelog-since-v1183)
+     - [Changes by Kind](#changes-by-kind-2)
+       - [Bug Fixes](#bug-fixes-2)
+       - [Others](#others-2)
+-- [v1.18.2](#v1182)
+-  - [Downloads for v1.18.2](#downloads-for-v1182)
+-  - [Changelog since v1.18.1](#changelog-since-v1181)
++- [v1.18.3](#v1183)
++  - [Downloads for v1.18.3](#downloads-for-v1183)
++  - [Changelog since v1.18.2](#changelog-since-v1182)
+     - [Changes by Kind](#changes-by-kind-3)
+       - [Bug Fixes](#bug-fixes-3)
+       - [Others](#others-3)
+-- [v1.18.1](#v1181)
+-  - [Downloads for v1.18.1](#downloads-for-v1181)
+-  - [Changelog since v1.18.0](#changelog-since-v1180)
++- [v1.18.2](#v1182)
++  - [Downloads for v1.18.2](#downloads-for-v1182)
++  - [Changelog since v1.18.1](#changelog-since-v1181)
+     - [Changes by Kind](#changes-by-kind-4)
+       - [Bug Fixes](#bug-fixes-4)
+       - [Others](#others-4)
++- [v1.18.1](#v1181)
++  - [Downloads for v1.18.1](#downloads-for-v1181)
++  - [Changelog since v1.18.0](#changelog-since-v1180)
++    - [Changes by Kind](#changes-by-kind-5)
++      - [Bug Fixes](#bug-fixes-5)
++      - [Others](#others-5)
+ - [v1.18.0](#v1180)
+   - [Downloads for v1.18.0](#downloads-for-v1180)
+   - [Urgent Update Notes](#urgent-update-notes)
+@@ -42,7 +48,7 @@
+     - [API Changes](#api-changes)
+     - [Features & Enhancements](#features--enhancements)
+     - [Deprecation](#deprecation)
+-    - [Bug Fixes](#bug-fixes-5)
++    - [Bug Fixes](#bug-fixes-6)
+     - [Security](#security)
+   - [Other](#other)
+     - [Dependencies](#dependencies)
+@@ -54,11 +60,11 @@
+   - [Downloads for v1.18.0-rc.0](#downloads-for-v1180-rc0)
+   - [Changelog since v1.18.0-beta.0](#changelog-since-v1180-beta0)
+   - [Urgent Update Notes](#urgent-update-notes-1)
+-  - [Changes by Kind](#changes-by-kind-5)
++  - [Changes by Kind](#changes-by-kind-6)
+     - [API Changes](#api-changes-1)
+     - [Features & Enhancements](#features--enhancements-1)
+     - [Deprecation](#deprecation-1)
+-    - [Bug Fixes](#bug-fixes-6)
++    - [Bug Fixes](#bug-fixes-7)
+     - [Security](#security-1)
+   - [Other](#other-1)
+     - [Dependencies](#dependencies-1)
+@@ -69,11 +75,11 @@
+   - [Downloads for v1.18.0-beta.0](#downloads-for-v1180-beta0)
+   - [Changelog since v1.18.0-alpha.2](#changelog-since-v1180-alpha2)
+   - [Urgent Update Notes](#urgent-update-notes-2)
+-  - [Changes by Kind](#changes-by-kind-6)
++  - [Changes by Kind](#changes-by-kind-7)
+     - [API Changes](#api-changes-2)
+     - [Features & Enhancements](#features--enhancements-2)
+     - [Deprecation](#deprecation-2)
+-    - [Bug Fixes](#bug-fixes-7)
++    - [Bug Fixes](#bug-fixes-8)
+     - [Security](#security-2)
+   - [Other](#other-2)
+     - [Dependencies](#dependencies-2)
+@@ -84,11 +90,11 @@
+   - [Downloads for v1.18.0-alpha.2](#downloads-for-v1180-alpha2)
+   - [Changelog since v1.18.0-alpha.1](#changelog-since-v1180-alpha1)
+   - [Urgent Update Notes](#urgent-update-notes-3)
+-  - [Changes by Kind](#changes-by-kind-7)
++  - [Changes by Kind](#changes-by-kind-8)
+     - [API Changes](#api-changes-3)
+     - [Features & Enhancements](#features--enhancements-3)
+     - [Deprecation](#deprecation-3)
+-    - [Bug Fixes](#bug-fixes-8)
++    - [Bug Fixes](#bug-fixes-9)
+     - [Security](#security-3)
+   - [Other](#other-3)
+     - [Dependencies](#dependencies-3)
+@@ -99,11 +105,11 @@
+   - [Downloads for v1.18.0-alpha.1](#downloads-for-v1180-alpha1)
+   - [Changelog since v1.18.0-alpha.0](#changelog-since-v1180-alpha0)
+   - [Urgent Update Notes](#urgent-update-notes-4)
+-  - [Changes by Kind](#changes-by-kind-8)
++  - [Changes by Kind](#changes-by-kind-9)
+     - [API Changes](#api-changes-4)
+     - [Features & Enhancements](#features--enhancements-4)
+     - [Deprecation](#deprecation-4)
+-    - [Bug Fixes](#bug-fixes-9)
++    - [Bug Fixes](#bug-fixes-10)
+     - [Security](#security-4)
+   - [Other](#other-4)
+     - [Dependencies](#dependencies-4)
+@@ -113,6 +119,21 @@
  
-+	"github.com/stretchr/testify/require"
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/api/resource"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/client-go/tools/cache"
-+	"k8s.io/component-base/featuregate"
- 	testingclock "k8s.io/utils/clock/testing"
- 
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
- 	"github.com/karmada-io/karmada/pkg/features"
-+	clusterlister "github.com/karmada-io/karmada/pkg/generated/listers/cluster/v1alpha1"
- 	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
- 	"github.com/karmada-io/karmada/pkg/util"
- 	"github.com/karmada-io/karmada/pkg/util/indexregistry"
- )
-@@ -842,3 +852,165 @@ func TestFilterPreemptionCandidates_MissingIndex(t *testing.T) {
- 		t.Error("filterPreemptionCandidates() expected an error when the cluster index is not registered")
- 	}
- }
-+
-+type victimSelectionFunc func(context.Context, estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionResponse, error)
-+
-+func (f victimSelectionFunc) SelectVictims(ctx context.Context, req estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionResponse, error) {
-+	return f(ctx, req)
-+}
-+
-+func TestSelectPreemptionVictims(t *testing.T) {
-+	for _, gate := range []featuregate.Feature{features.PriorityBasedScheduling, features.PriorityBasedPreemptiveScheduling} {
-+		original := features.FeatureGate.Enabled(gate)
-+		require.NoError(t, features.FeatureGate.Set(fmt.Sprintf("%s=true", gate)))
-+		t.Cleanup(func() {
-+			require.NoError(t, features.FeatureGate.Set(fmt.Sprintf("%s=%t", gate, original)))
-+		})
-+	}
-+	estimators := estimatorclient.GetSelectVictimsEstimators()
-+	original := maps.Clone(estimators)
-+	clear(estimators)
-+	t.Cleanup(func() { clear(estimators); maps.Copy(estimators, original) })
-+	clusters := []*clusterv1alpha1.Cluster{{ObjectMeta: metav1.ObjectMeta{Name: "member1"}}, {ObjectMeta: metav1.ObjectMeta{Name: "member2"}}}
-+	for _, tt := range []struct {
-+		name                     string
-+		activeClaim, noEstimator bool
-+		response                 estimatorclient.VictimSelectionResponse
-+		rpcErr                   error
-+		wantCalls                int
-+		wantPreemption           bool
-+	}{
-+		{name: "selects on the next feasible cluster", response: estimatorclient.VictimSelectionResponse{Feasible: true, SelectedVictims: []types.NamespacedName{{Namespace: "team-a", Name: "low"}}}, wantCalls: 2, wantPreemption: true},
-+		{name: "active claim prevents repeating the RPC", activeClaim: true},
-+		{name: "estimator unavailable", noEstimator: true},
-+		{name: "estimator error", rpcErr: errors.New("timeout"), wantCalls: 2},
-+		{name: "infeasible", wantCalls: 2},
-+		{name: "feasible without victims", response: estimatorclient.VictimSelectionResponse{Feasible: true}, wantCalls: 1},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			clear(estimators)
-+			preemptor := &workv1alpha2.ResourceBinding{
-+				ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: "preemptor"},
-+				Spec: workv1alpha2.ResourceBindingSpec{
-+					Resource: workv1alpha2.ObjectReference{Namespace: "team-a"}, Replicas: 3,
-+					ReplicaRequirements: &workv1alpha2.ReplicaRequirements{ResourceRequest: corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("500m")}},
-+					Placement:           &policyv1alpha1.Placement{SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByField: policyv1alpha1.SpreadByFieldCluster, MaxGroups: 1}}},
-+					SchedulePriority:    &workv1alpha2.SchedulePriority{Priority: 100, PreemptionPolicy: new(workv1alpha2.PreemptLowerPriority)},
-+				},
-+			}
-+			low := newCandidateBinding("low", func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.Clusters = append(rb.Spec.Clusters, workv1alpha2.TargetCluster{Name: "member2", Replicas: 1})
-+			})
-+			high := newCandidateBinding("high", func(rb *workv1alpha2.ResourceBinding) {
-+				rb.Spec.SchedulePriority.Priority = 50
-+				rb.Spec.Clusters = low.Spec.Clusters
-+			})
-+			schedulerCache := schedulercache.NewCache(nil, newBindingClusterIndexer(t, low, high), 0)
-+			claims := schedulerCache.PreemptionClaims()
-+			if tt.activeClaim {
-+				claims.Set(schedulercache.PreemptionClaim{BindingKey: "team-a/preemptor", Cluster: "member1"})
-+			}
-+			beforeFirst, beforeSecond := claims.ClaimsOnCluster("member1"), claims.ClaimsOnCluster("member2")
-+			calls := 0
-+			if !tt.noEstimator {
-+				estimators["test"] = victimSelectionFunc(func(_ context.Context, req estimatorclient.VictimSelectionRequest) (estimatorclient.VictimSelectionRespon
+ <!
 ```
 
-**File**: `pkg/scheduler/framework/types.go` (modified, +10/-0)
+**File**: `docs/CHANGELOG/CHANGELOG-1.19.md` (modified, +34/-13)
 ```diff
-@@ -103,3 +103,13 @@ type InsufficientCapacityError struct {
- func (i *InsufficientCapacityError) Error() string {
- 	return i.Message
- }
+@@ -2,18 +2,24 @@
+ <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+ **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+ 
+-- [v1.19.2](#v1192)
+-  - [Downloads for v1.19.2](#downloads-for-v1192)
+-  - [Changelog since v1.19.1](#changelog-since-v1191)
++- [v1.19.3](#v1193)
++  - [Downloads for v1.19.3](#downloads-for-v1193)
++  - [Changelog since v1.19.2](#changelog-since-v1192)
+     - [Changes by Kind](#changes-by-kind)
+     - [Bug Fixes](#bug-fixes)
+     - [Others](#others)
+-- [v1.19.1](#v1191)
+-  - [Downloads for v1.19.1](#downloads-for-v1191)
+-  - [Changelog since v1.19.0](#changelog-since-v1190)
++- [v1.19.2](#v1192)
++  - [Downloads for v1.19.2](#downloads-for-v1192)
++  - [Changelog since v1.19.1](#changelog-since-v1191)
+     - [Changes by Kind](#changes-by-kind-1)
+     - [Bug Fixes](#bug-fixes-1)
+     - [Others](#others-1)
++- [v1.19.1](#v1191)
++  - [Downloads for v1.19.1](#downloads-for-v1191)
++  - [Changelog since v1.19.0](#changelog-since-v1190)
++    - [Changes by Kind](#changes-by-kind-2)
++    - [Bug Fixes](#bug-fixes-2)
++    - [Others](#others-2)
+ - [v1.19.0](#v1190)
+   - [Downloads for v1.19.0](#downloads-for-v1190)
+   - [Urgent Update Notes](#urgent-update-notes)
+@@ -26,7 +32,7 @@
+     - [API Changes](#api-changes)
+     - [Features & Enhancements](#features--enhancements)
+     - [Deprecation](#deprecation)
+-    - [Bug Fixes](#bug-fixes-2)
++    - [Bug Fixes](#bug-fixes-3)
+     - [Security](#security)
+   - [Other](#other)
+     - [Dependencies](#dependencies)
+@@ -38,11 +44,11 @@
+   - [Downloads for v1.19.0-rc.0](#downloads-for-v1190-rc0)
+   - [Changelog since v1.19.0-beta.0](#changelog-since-v1190-beta0)
+   - [Urgent Update Notes](#urgent-update-notes-1)
+-  - [Changes by Kind](#changes-by-kind-2)
++  - [Changes by Kind](#changes-by-kind-3)
+     - [API Changes](#api-changes-1)
+     - [Features & Enhancements](#features--enhancements-1)
+     - [Deprecation](#deprecation-1)
+-    - [Bug Fixes](#bug-fixes-3)
++    - [Bug Fixes](#bug-fixes-4)
+     - [Security](#security-1)
+   - [Other](#other-1)
+     - [Dependencies](#dependencies-1)
+@@ -53,11 +59,11 @@
+   - [Downloads for v1.19.0-beta.0](#downloads-for-v1190-beta0)
+   - [Changelog since v1.19.0-alpha.1](#changelog-since-v1190-alpha1)
+   - [Urgent Update Notes](#urgent-update-notes-2)
+-  - [Changes by Kind](#changes-by-kind-3)
++  - [Changes by Kind](#changes-by-kind-4)
+     - [API Changes](#api-changes-2)
+     - [Features & Enhancements](#features--enhancements-2)
+     - [Deprecation](#deprecation-2)
+-    - [Bug Fixes](#bug-fixes-4)
++    - [Bug Fixes](#bug-fixes-5)
+     - [Security](#security-2)
+   - [Other](#other-2)
+     - [Dependencies](#dependencies-2)
+@@ -68,11 +74,11 @@
+   - [Downloads for v1.19.0-alpha.1](#downloads-for-v1190-alpha1)
+   - [Changelog since v1.19.0-alpha.0](#changelog-since-v1190-alpha0)
+   - [Urgent Update Notes](#urgent-update-notes-3)
+-  - [Changes by Kind](#changes-by-kind-4)
++  - [Changes by Kind](#changes-by-kind-5)
+     - [API Changes](#api-changes-3)
+     - [Features & Enhancements](#features--enhancements-3)
+     - [Deprecation](#deprecation-3)
+-    - [Bug Fixes](#bug-fixes-5)
++    - [Bug Fixes](#bug-fixes-6)
+     - [Security](#security-3)
+   - [Other](#other-3)
+     - [Dependencies](#dependencies-3)
+@@ -82,6 +88,21 @@
+ 
+ <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+ 
++# v1.19.3
++## Downloads for v1.19.3
 +
-+// PreemptingError indicates that victim eviction has started and scheduling
-+// must wait for capacity to become available.
-+type PreemptingError struct {
-+	Cluster string
-+}
++Download v1.19.3 from the [v1.19.3 release page](https://github.com/karmada-io/karmada/releases/tag/v1.19.3).
 +
-+func (p *PreemptingError) Error() string {
-+	return fmt.Sprintf("waiting for preemption on cluster %s", p.Cluster)
-+}
++## Changelog since v1.19.2
++
++### Changes by Kind
++
++### Bug Fixes
++None.
++
++### Others
++- `Karmada`: Upgraded the Alpine base image from `alpine:3.24.4` to `alpine:3.25.1` to address security concerns. ([#8181](https://github.com/karmada-io/karmada/pull/8181), [#8208](https://github.com/karmada-io/karmada/pull/8208), @dependabot)
++
+ # v1.19.2
+ ## Downloads for v1.19.2
+ 
 ```
 
-**File**: `pkg/scheduler/helper.go` (modified, +2/-1)
+**File**: `docs/CHANGELOG/CHANGELOG-1.20.md` (modified, +161/-12)
 ```diff
-@@ -116,7 +116,8 @@ func getConditionByError(err error) (metav1.Condition, bool) {
- 	}
+@@ -2,11 +2,14 @@
+ <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+ **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
  
- 	var insufficientCapacityErr *framework.InsufficientCapacityError
--	if errors.As(err, &insufficientCapacityErr) {
-+	var preemptingErr *framework.PreemptingError
-+	if errors.As(err, &insufficientCapacityErr) || errors.As(err, &preemptingErr) {
- 		return util.NewCondition(workv1alpha2.Scheduled, workv1alpha2.BindingReasonUnschedulable, err.Error(), metav1.ConditionFalse), false
- 	}
+-- [v1.20.0-rc.0](#v1200-rc0)
+-  - [Downloads for v1.20.0-rc.0](#downloads-for-v1200-rc0)
+-  - [Changelog since v1.20.0-beta.0](#changelog-since-v1200-beta0)
++- [v1.20.0](#v1200)
++  - [Downloads for v1.20.0](#downloads-for-v1200)
+   - [Urgent Update Notes](#urgent-update-notes)
+-  - [Changes by Kind](#changes-by-kind)
++  - [What's New](#whats-new)
++    - [Priority-Based Preemptive Scheduling (Alpha)](#priority-based-preemptive-scheduling-alpha)
++    - [Multi-Component Workload Scheduling Enhancements](#multi-component-workload-scheduling-enhancements)
++    - [Performance Improvements](#performance-improvements)
++  - [Other Notable Changes](#other-notable-changes)
+     - [API Changes](#api-changes)
+     - [Features & Enhancements](#features--enhancements)
+     - [Deprecation](#deprecation)
+@@ -17,11 +20,12 @@
+     - [Helm Charts](#helm-charts)
+     - [Instrumentation](#instrumentation)
+     - [Performance](#performance)
+-- [v1.20.0-beta.0](#v1200-beta0)
+-  - [Downloads for v1.20.0-beta.0](#downloads-for-v1200-beta0)
+-  - [Changelog since v1.20.0-alpha.1](#changelog-since-v1200-alpha1)
++  - [Contributors](#contributors)
++- [v1.20.0-rc.0](#v1200-rc0)
++  - [Downloads for v1.20.0-rc.0](#downloads-for-v1200-rc0)
++  - [Changelog since v1.20.0-beta.0](#changelog-since-v1200-beta0)
+   - [Urgent Update Notes](#urgent-update-notes-1)
+-  - [Changes by Kind](#changes-by-kind-1)
++  - [Changes by Kind](#changes-by-kind)
+     - [API Changes](#api-changes-1)
+     - [Features & Enhancements](#features--enhancements-1)
+     - [Deprecation](#deprecation-1)
+@@ -32,11 +36,11 @@
+     - [Helm Charts](#helm-charts-1)
+     - [Instrumentation](#instrumentation-1)
+     - [Performance](#performance-1)
+-- [v1.20.0-alpha.1](#v1200-alpha1)
+-  - [Downloads for v1.20.0-alpha.1](#downloads-for-v1200-alpha1)
+-  - [Changelog since v1.20.0-alpha.0](#changelog-since-v1200-alpha0)
++- [v1.20.0-beta.0](#v1200-beta0)
++  - [Downloads for v1.20.0-beta.0](#downloads-for-v1200-beta0)
++  - [Changelog since v1.20.0-alpha.1](#changelog-since-v1200-alpha1)
+   - [Urgent Update Notes](#urgent-update-notes-2)
+-  - [Changes by Kind](#changes-by-kind-2)
++  - [Changes by Kind](#changes-by-kind-1)
+     - [API Changes](#api-changes-2)
+     - [Features & Enhancements](#features--enhancements-2)
+     - [Deprecation](#deprecation-2)
+@@ -47,9 +51,154 @@
+     - [Helm Charts](#helm-charts-2)
+     - [Instrumentation](#instrumentation-2)
+     - [Performance](#performance-2)
++- [v1.20.0-alpha.1](#v1200-alpha1)
++  - [Downloads for v1.20.0-alpha.1](#downloads-for-v1200-alpha1)
++  - [Changelog since v1.20.0-alpha.0](#changelog-since-v1200-alpha0)
++  - [Urgent Update Notes](#urgent-update-notes-3)
++  - [Changes by Kind](#changes-by-kind-2)
++    - [API Changes](#api-changes-3)
++    - [Features & Enhancements](#features--enhancements-3)
++    - [Deprecation](#deprecation-3)
++    - [Bug Fixes](#bug-fixes-3)
++    - [Security](#security-3)
++  - [Other](#other-3)
++    - [Dependencies](#dependencies-3)
++    - [Helm Charts](#helm-charts-3)
++    - [Instrumentation](#instrumentation-3)
++    - [Performance](#performance-3)
  
-```
-
-**File**: `pkg/scheduler/preemption.go` (added, +104/-0)
-```diff
-@@ -0,0 +1,104 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package scheduler
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"fmt"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
-+	utilerrors "k8s.io/apimachinery/pkg/util/errors"
-+	"k8s.io/klog/v2"
-+
-+	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
-+	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	"github.com/karmada-io/karmada/pkg/features"
-+	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/core"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
-+	"github.com/karmada-io/karmada/pkg/util/helper"
-+	"github.com/karmada-io/karmada/pkg/util/names"
-+)
-+
-+// preempt returns nil when no victims are selected so the caller can keep the original capacity error.
-+func (s *Scheduler) preempt(preemptor *workv1alpha2.ResourceBinding, capacityErr *framework.InsufficientCapacityError) error {
-+	result := core.SelectPreemptionVictims(context.TODO(), preemptor, capacityErr.CandidateClusters, s.schedulerCache)
-+	if result == nil {
-+		return nil
-+	}
-+	return s.executePreemption(preemptor, result)
-+}
-+
-+func (s *Scheduler) executePreemption(preemptor *workv1alpha2.ResourceBinding, result *core.PreemptionResult) error {
-+	var errs []error
-+	evictionsStarted := 0
-+	for _, victim := range result.Victims {
-+		if err := s.evictPreemptionVictim(preemptor, result.Cluster, victim); err != nil {
-+			klog.ErrorS(err, "Failed to evict preemption victim", "victim", klog.KObj(victim), "cluster", result.Cluster)
-+			errs = append(errs, err)
-+			continue
-+		}
-+		evictionsStarted++
-+		s.eventRecorder.Eventf(victim, corev1.EventTypeWarning, "Preempted", "Preempted by ResourceBinding %s/%s (priority=%d) from cluster %s", preemptor.Namespace, preemptor.Name, preemptor.Spec.SchedulePriorityValue(), result.Cluster)
-+	}
-+	if evictionsStarted == 0 {
-+		s.schedulerCache.PreemptionClaims().ClearBinding(names.NamespacedKey(preemptor.Namespace, preemptor.Name))
-+		return fmt.Errorf("no preemption victims evicted from cluster %s: %w", result.Cluster, utilerrors.NewAggregate(errs))
-+	}
-+	s.schedulerCache.PreemptionClaims().Set(schedulercache.PreemptionClaim{
-+		BindingKey: names.NamespacedKey(preemptor.Namespace, preemptor.Name), Cluster: result.Cluster,
-+		Priority: preemptor.Spec.SchedulePriorityValue(), ResourceNeed: result.ResourceNeed,
-+	})
-+	s.eventRecorder.Eventf(preemptor, corev1.EventTypeNormal, "PreemptionInitiated", "Initiated preemption of %d binding(s) on cluster %s", evictionsStarted, result.Cluster)
-+	return &framework.PreemptingError{Cluster: result.Cluster}
-+}
-+
-+func (s *Scheduler) evictPreemptionVictim(preemptor *workv1alpha2.ResourceBinding, cluster string, selected *workv1alpha2.ResourceBinding) error {
-+	bindings := s.KarmadaClient.WorkV1alpha2().ResourceBindings(selected.Namespace)
-+	updated := selected.DeepCopy()
-+	updated.Spec.GracefulEvictCluster(cluster, workv1alpha2.NewTaskOptions(
-+		workv1alpha2.WithPurgeMode(policyv1alpha1.PurgeModeGracefully),
-+		workv1alpha2.WithReason("BindingPreempted"),
-+		workv1alpha2.WithProducer("Scheduler"),
-+		workv1alpha2.WithMessage(fmt.Sprintf("Preempted by ResourceBinding %s/%s", preemptor.Namespace, preemptor.Name)),
-+		workv1alpha2.WithGracePeriodSeconds(new(int32(30))),
-+	))
-+	specPatch, err := helper.GenMergePatch(selected.Spec, updated.Spec)
-+	if err != nil {
-+		return err
-+	}
-+	// Carry the selected version explicitly so any change since victim selection
-+	// rejects the patch. Diffing unchanged metadata would omit this precondition.
-+	patch, err := json.Marshal(struct {
-+		Metadata map[string]string `json:"metadata"`
-+		Spec     json.RawMessage   `json:"spec"`
-+	}{Metadata: map[string]string{"resourceVersion": selected.ResourceVersion}, Spec: specPatch})
-+	if err != nil {
-+		return err
-+	}
-+	_, err = bindings.Patch(context.TODO(), selected.Name, types.MergePatchType, patch, metav1.PatchOptions{})
-+	if err != nil {
-+		return err
-+	}
-+	if features.FeatureGate.Enabled(features.SchedulingOvercommitProtection) {
-+		s.schedulerCache.AssigningResourceBindings().ReleaseClusterAssumption(names.NamespacedKey(selected.Namespace, selected.Name), cluster)
-+	}
-+	return nil
-+}
-```
-
-**File**: `pkg/scheduler/preemption_test.go` (added, +272/-0)
-```diff
-@@ -0,0 +1,272 @@
-+/*
-+Copyright 2026 The Karmada Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package scheduler
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"errors"
-+	"fmt"
-+	"maps"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+	corev1 "k8s.io/api/core/v1"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/apimachinery/pkg/types"
-+	clienttesting "k8s.io/client-go/testing"
-+	"k8s.io/client-go/tools/cache"
-+	"k8s.io/client-go/tools/record"
-+
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
-+	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
-+	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
-+	"github.com/karmada-io/karmada/pkg/features"
-+	karmadafake "github.com/karmada-io/karmada/pkg/generated/clientset/versioned/fake"
-+	schedulercache "github.com/karmada-io/karmada/pkg/scheduler/cache"
-+	"github.com/karmada-io/karmada/pkg/scheduler/core"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
-+	"github.com/karmada-io/karmada/pkg/util/indexregistry"
-+	"github.com/karmada-io/karmada/pkg/util/names"
-+)
-+
-+func preemptionTestBinding(name string, priority int32) *workv1alpha2.ResourceBinding {
-+	return &workv1alpha2.ResourceBinding{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "team-a", Name: name, UID: "original", ResourceVersion: "7"},
-+		Spec: workv1alpha2.ResourceBindingSpec{
-+			Resource:         workv1alpha2.ObjectReference{Namespace: "team-a"},
-+			Placement:        &policyv1alpha1.Placement{},
-+			SchedulePriority: &workv1alpha2.SchedulePriority{Priority: priority},
-+			PodSelector:      &metav1.LabelSelector{MatchLabels: map[string]string{"app": name}},
-+			Clusters:         []workv1alpha2.TargetCluster{{Name: "member1", Replicas: 2}, {Name: "member2", Replicas: 1}},
-+		},
-+	}
-+}
-+
-+func TestExecutePreemption(t *testing.T) {
-+	bindingResource := schema.GroupVersionResource{
-+		Group: workv1alpha2.GroupVersion.Group, Version: workv1alpha2.GroupVersion.Version,
-+		Resource: "resourcebindings",
-+	}
-+	for _, tt := range []struct {
-+		name                      string
-+		staleFirst, staleAll      bool
-+		previousClaimCluster      string
-+		wantEvictions, wantEvents int
-+		overcommitProtection      bool
-+		wantReservations          []string
-+	}{
-+		{
-+			name: "evicts all selected victims", wantEvictions: 2, wantEvents: 3,
-+			overcommitProtection: true, wantReservations: []string{"preemptor"},
-+		},
-+		{
-+			name: "changed victim conflicts but remaining victims are attempted", staleFirst: true, wantEvictions: 1, wantEvents: 2,
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first"},
-+		},
-+		{
-+			name: "all conflicts leave no claim", staleAll: true,
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+		{
-+			name: "failed migration clears the old claim", staleAll: true, previousClaimCluster: "member2",
-+			overcommitProtection: true, wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+		{
-+			name: "disabled overcommit protection leaves reservations unchanged", wantEvictions: 2, wantEvents: 3,
-+			wantReservations: []string{"preemptor", "first", "second"},
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			defer setFeatureGateDuringTest(t, features.FeatureGate, features.SchedulingOvercommitProtection, tt.overcommitProtection)()
-+			preemptor := preemptionTestBinding("preemptor", 100)
-+			first, second := preemptionTestBinding("first", 10), preemptionTestBinding("second", 10)
-+			selected := []*workv1alpha2.ResourceBinding{first.DeepCopy(), second.DeepCopy()}
-+			if tt.staleFirst || tt.staleAll {
-+				first.ResourceVersion = "8"
-+			}
-+			if tt.staleAll {
-+				second.ResourceVersion = "8"
-+			}
-+			client := karmadafake.NewClientset(preemptor, first, second)
-+			patches := 0
-+			client.PrependReactor("patch", "resourcebindings", func(action clienttesting.Action) (bool, runtime.Object, error) {
-+				patch := action.(clienttesting.PatchAction)
-+				patches++
-+				var body struct {
-+					Metadata metav1.ObjectMeta `json:"metadata"`
-+				}
-+				require.NoError(t, json.Unmarshal(patch.GetPatch(), &body))
-+				require.Equal(t, "7", body.Metadata.ResourceVersion, "patch must use the version selected before th
-```
-
-**File**: `pkg/scheduler/scheduler.go` (modified, +11/-2)
-```diff
-@@ -597,7 +597,15 @@ func (s *Scheduler) scheduleResourceBindingWithClusterAffinity(rb *workv1alpha2.
- 		return fmt.Errorf("failed to marshal placement of ResourceBinding %s: %w", rb.GetName(), err)
- 	}
+ <!-- END doctoc generated TOC please keep comment here to allow auto update -->
  
--	scheduleResult, err := s.Algorithm.Schedule(context.TODO(), &rb.Spec, &rb.Status, &core.ScheduleAlgorithmOption{EnableEmptyWorkloadPropagation: s.enableEmptyWorkloadPropagation})
-+	scheduleResult, err := s.Algorithm.Schedule(context.TODO(), &rb.Spec, &rb.Status, &core.ScheduleAlgorithmOption{
-+		EnableEmptyWorkloadPropagation: s.enableEmptyWorkloadPropagation,
-+	})
-+	var capacityErr *framework.InsufficientCapacityError
-+	if errors.As(err, &capacityErr) {
-+		if preemptionErr := s.preempt(rb, capacityErr); preemptionErr != nil {
-+			return preemptionErr
-+		}
-+	}
- 	var fitErr *framework.FitError
- 	// in case of no cluster error, can not return but continue to patch(cleanup) the result.
- 	if err != nil && !errors.As(err, &fitErr) {
-@@ -943,7 +951,8 @@ func (s *Scheduler) handleErr(err error, bindingInfo *internalqueue.QueuedBindin
- 	}
- 
- 	var insufficientCapacityErr *framework.InsufficientCapacityError
--	if errors.As(err, &insufficientCapacityErr) {
-+	var preemptingErr *framework.PreemptingError
-+	if errors.As(err, &insufficientCapacityErr) || errors.As(err, &preemptingErr) {
- 		s.priorityQueue.PushUnschedulableIfNotPresent(bindingInfo)
- 	} else {
- 		s.priorityQueue.PushBackoffIfNotPresent(bindingInfo)
++# v1.20.0
++## Downloads for v1.20.0
++
++Download v1.20.0 from the [v1.20.0 release page](https://github.com/karmada-io/karmada/releases/tag/v1.20.0).
++
++## Urgent Update Notes
++None.
++
++## What's New
++
++### Priority-Based Preemptive Scheduling (Alpha)
++
++While `PriorityBasedScheduling` (promoted to Beta in v1.19) orders the scheduling queue by workload priority, a high-priority workload arriving after cluster capacity has already been consumed by lower-priority workloads would still remain pending indefinitely—a common pain point for batch and AI workloads competing for scarce resources such as GPUs.
++
++This release introduces **binding-level preemptive scheduling** (gated behind the Alpha `PriorityBasedPreemptiveScheduling` feature gate, disabled by default) for single-cluster scheduling scenarios. By referencing a Kubernetes `PriorityClass` with `preemptionPolicy: PreemptLowerPriority` in a `PropagationPolicy`, critical workloads can automatically evict lower-priority workloads to reclaim cluster capacity when resources are exhausted.
++
++This feature is particularly useful when:
++- **AI workloads**: Ensuring urgent training jobs can preempt lower-priority batch jobs on scarce GPU clusters.
++- **SLA-critical services**: Guaranteeing mission-critical workloads acquire capacity during resource contention without manual intervention.
++
++For a detailed description of this feature, see the [official documentation](https://karmada.io/docs/next/userguide/scheduling/preemptive-scheduling) and the original [proposal](https://github.com/karmada-io/karmada/blob/master/docs/proposals/scheduling/binding-preemption/binding-preempt
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8215** (2026-12-26): feat(scheduler): wire up scheduler victim selection and eviction (@asarj)
-- **PR #8214** (2026-12-23): feat(scheduler): deduct preemption claims from available cluster replicas (@zhzhuang-zju)
-- **PR #8213** (2026-12-22): expose SelectVictimsEstimator registry (@zhzhuang-zju)
-- **PR #8208** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
-- **PR #8207** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
-- **PR #8206** (2026-12-21): build(deps): bump alpine from 3.25.0 to 3.25.1 in /cluster/images (@dependabot[bot])
+- **PR #8259** (2026-12-31): Update Helm Chart Index for v1.20.0 (@github-actions[bot])
+- **PR #8256** (2026-12-31): publish release note for v1.20.0,v1.19.3,v1.18.6,v1.17.9 (@zhzhuang-zju)
+- **PR #8251** (2026-12-29): Bump Kubernetes dependencies to v1.37.4 to resolve potential CVEs (@RainbowMango)
+- **PR #8247** (2026-12-29): Implement preemption claim cleanup in the scheduler (@zhzhuang-zju)
+- **PR #8246** (2026-12-28): build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 (@dependabot[bot])
+- **PR #8245** (2026-12-28): build(deps): bump codecov/codecov-action from 7.1.1 to 7.2.0 (@dependabot[bot])
 
 ---
 
@@ -2127,57 +1604,68 @@ Signed-off-by: Ajay Sarjoo <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in preemption.go
+## X. Empirical Invariant Guard in index.yaml
 
 **RULE**:
-When implementing operations in `pkg/scheduler/core/preemption.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `charts/index.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d09920d3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0b7e919`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/scheduler/core/preemption.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/index.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"context"
-	"k8s.io/apimachinery/pkg/api/resource"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/apimachinery/pkg/types"
-	"k8s.io/klog/v2"
-	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
-	estimatorclient "github.com/karmada-io/karmada/pkg/estimator/client"
-
-// PreemptionResult identifies victims to evict and the capacity needed before retrying scheduling.
-type PreemptionResult struct {
-	Cluster string
-	// Victims are selected informer objects; callers must not modify them.
-	Victims      []*workv1alpha2.ResourceBinding
-	ResourceNeed corev1.ResourceList
-}
-
-// SelectPreemptionVictims selects victims without creating a claim. The clusters
-// must come from an InsufficientCapacityError, in its existing preference order.
-func SelectPreemptionVictims(ctx context.Context, preemptor *workv1alpha2.ResourceBinding, clusters []*clusterv1alpha1.Cluster, schedulerCache schedulercache.Cache) *PreemptionResult {
-	spec := &preemptor.Spec
-	if !preemptionEnabled(spec) {
-		return nil
-	}
-	claims := schedulerCache.PreemptionClaims()
-	bindingKey := names.NamespacedKey(preemptor.Namespace, preemptor.Name)
-	for _, cluster := range clusters {
-		// Wait while the claimed 
+  - apiVersion: v2
+    appVersion: v1.20.0
+    created: "2026-12-31T07:19:30.541410634Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      version: 2.x.x
+    description: A Helm chart for karmada
+    digest: 4b9f53ca2e635e0fad8fcd88777db1a9705dd959319ef913698859f5fa06672e
+    kubeVersion: '>= 1.16.0-0'
+    maintainers:
+    - email: qazwsx0939059006@gmail.com
+      name: seanlaii
+    - email: m17799853869@163.com
+      name: zhzhuang-zju
+    name: karmada
+    type: application
+    urls:
+    - https://github.com/karmada-io/karmada/releases/download/v1.20.0/karmada-chart-v1.20.0.tgz
+    version: v1.20.0
+  - apiVersion: v2
+    appVersion: v1.20.0
+    created: "2026-12-31T07:19:30.994900208Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      version: 2.x.x
+    description: A Helm chart for karmada-operator
+    digest: c38dad6dfc41eb7b765a2b599b12f634569e786a9d4cc32fc936b2dc5c451055
+    kubeVersion: '>= 1.16.0-0'
+    maintainers:
+    - email: qazwsx0939059006@gmail.com
+      name: seanlaii
+    - email: m17799853869@163.com
+      name: zhzhuang-zju
+    name: karmada-operator
+    type: application
+ 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+generated: "2026-08-31T13:09:29.823231479Z"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d09920d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0b7e919` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

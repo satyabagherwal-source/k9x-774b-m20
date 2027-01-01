@@ -23331,3 +23331,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sand-ai-magi-2-preview` | `https://huggingface.co/sand-ai/MAGI-2-preview` | `hf-sand-ai` | Multi-dimensional audit evidence | 2027-01-01T06:24:35.651Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `cab8beba` | Multi-dimensional audit evidence | 2027-01-01T06:24:51.875Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `658892b5` | Multi-dimensional audit evidence | 2027-01-01T06:24:53.660Z |
+| `learn-huggingface-llamaindex-ocria-1` | `https://huggingface.co/llamaindex/OCRia-1` | `hf-llamain` | Multi-dimensional audit evidence | 2027-01-01T06:37:24.628Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `3401fd7d` | Multi-dimensional audit evidence | 2027-01-01T06:37:26.257Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `f0b7e919` | Multi-dimensional audit evidence | 2027-01-01T06:37:35.015Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `34a617d8` | Multi-dimensional audit evidence | 2027-01-01T06:37:40.499Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `9a0c4aa7` | Multi-dimensional audit evidence | 2027-01-01T06:37:42.495Z |

@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-WFGI",
-    "timestamp": "2026-12-30T05:23:48.930Z",
-    "repository": "yazinsai/OpenOats",
-    "learningId": "learn-github-yazinsai-openoats",
-    "contentHash": "46e1de61535f3d45116155e340c8ff89bbcfe3e182f77416f7326cc0f85b9fc0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-WN0S",
-    "timestamp": "2026-12-30T05:23:58.732Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "24abac16768893d729d3d181af69adadd93515f8b0b34adbb747988fe4c52f49",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-EQZK",
-    "timestamp": "2026-12-30T05:38:03.680Z",
-    "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-    "contentHash": "9e76ef7f998af08eab8c55b8691796ab280e1b9695030c2893833ea8ca817804",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-EYB0",
-    "timestamp": "2026-12-30T05:38:13.164Z",
-    "repository": "Kianuni/Erosion-CN",
-    "learningId": "learn-github-kianuni-erosion-cn",
-    "contentHash": "dff41bd46b71df3156fab3ae3be41059e8ed13e4afcff0ed77aeddea56c5bc0a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-3XJV",
-    "timestamp": "2026-12-30T05:57:38.587Z",
-    "repository": "reflection/Beam-1.0-501B-A23B",
-    "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-    "contentHash": "3a30e9fa6ebe6e8862ea9911bed3908333627a5c544478795104f15c76d5fd9a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-4153",
     "timestamp": "2026-12-30T05:57:43.239Z",
     "repository": "tuist/tuist",
@@ -7490,6 +7415,81 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "2d43464ddcb3b018a6b62d7e0660374b44e1427bc3865363eae5aecfb8430b8f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-ERYN",
+    "timestamp": "2027-01-01T06:37:24.623Z",
+    "repository": "llamaindex/OCRia-1",
+    "learningId": "learn-huggingface-llamaindex-ocria-1",
+    "contentHash": "17c7fc52edd5147c735a9e8241fe74615514562084037945e66a1e99bfb476b1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-ET7W",
+    "timestamp": "2027-01-01T06:37:26.252Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "edffee0a747cc474e88d980c2ba561387d42ce34f29c0c069394deb0a5731937",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-EZZ6",
+    "timestamp": "2027-01-01T06:37:35.010Z",
+    "repository": "karmada-io/karmada",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "ad7768710cb4ab490b6bf3ff5e85f6fdb9936d42914a966f2904710d1a373e64",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-F47I",
+    "timestamp": "2027-01-01T06:37:40.494Z",
+    "repository": "ClickHouse/ClickHouse",
+    "learningId": "learn-github-clickhouse-clickhouse",
+    "contentHash": "6fd250ff378c62cc07fbb4ca7343e884353e7ac5b114a66e79878092947c2cec",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-F5QY",
+    "timestamp": "2027-01-01T06:37:42.490Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "ff8ddca58dc9f2c97bf7f16c5ccc785d59e898033f6b81d8ba4387618bd2420b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

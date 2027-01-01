@@ -23298,3 +23298,8 @@
 | `CYCLE-20270101-YAM2` | `2027-01-01T06:24:35.642Z` | `sand-ai/MAGI-2-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md` | Yes (`03cddb90...`) |
 | `CYCLE-20270101-YN4Q` | `2027-01-01T06:24:51.866Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16903` | Yes (`d5081af4...`) |
 | `CYCLE-20270101-YOIC` | `2027-01-01T06:24:53.652Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16904` | Yes (`2d43464d...`) |
+| `CYCLE-20270101-ERYN` | `2027-01-01T06:37:24.623Z` | `llamaindex/OCRia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-1-learnings.md` | Yes (`17c7fc52...`) |
+| `CYCLE-20270101-ET7W` | `2027-01-01T06:37:26.252Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`edffee0a...`) |
+| `CYCLE-20270101-EZZ6` | `2027-01-01T06:37:35.010Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16905` | Yes (`ad776871...`) |
+| `CYCLE-20270101-F47I` | `2027-01-01T06:37:40.494Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16906` | Yes (`6fd250ff...`) |
+| `CYCLE-20270101-F5QY` | `2027-01-01T06:37:42.490Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16907` | Yes (`ff8ddca5...`) |

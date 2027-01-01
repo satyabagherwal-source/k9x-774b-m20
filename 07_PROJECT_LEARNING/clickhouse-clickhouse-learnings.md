@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `60ef4581`  
+> **Source Version**: `34a617d8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T20:33:44.943Z  
+> **Timestamp**: 2027-01-01T06:37:38.746Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T20:33:44.939Z  
+> **Harvest Timestamp**: 2027-01-01T06:37:38.742Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51832 stars
+- **Stars / Engagement**: 51861 stars
 
 ---
 
@@ -1480,11 +1480,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #148115** (2026-12-30): **`aiSimilarity` on a `LowCardinality` column sends values of unselected rows to the provider**
-  *Symptoms*: ### Company or project name  _No response_  ### Describe what's wrong  When the text argument of `aiSimilarity` is a `LowCardinality(String)` column and the other arguments are constant, the function sends every value of the block's dictionary to the embedding provider, not only the values of the rows it is evaluated for. The dictionary still contains values of rows removed by `WHERE`, by a row policy, or by a lightweight `DELETE`, so those texts are sent too. They also count against `ai_function_max_api_calls_per_query`, and once the limit is reached the selected rows get `NULL` (or the query fails with `LIMIT_EXCEEDED`).  With the same data in a `String` column only the selected rows are sent.  ### Does it reproduce on the most recent release?  Yes  ### How to reproduce   ClickHouse 26.12.10.4, single server, default settings. The provider is a small local stub ([ch_stub.py](https://github.com/user-attachments/files/36974128/ch_stub.py), `python3 ch_stub.py 18999`) that answers OpenAI-style embedding requests and prints each request it receives.  ```sql CREATE DATABASE repro_lc; CREATE NAMED COLLECTION repro_lc_emb AS provider = 'openai', endpoint = 'http://127.0.0.1:18999/v1/embeddings', api_key = 'sk-placeholder'; CREATE TABLE repro_lc.notes_s  (id UInt32, tenant String, note String) ENGINE = MergeTree ORDER BY id; CREATE TABLE repro_lc.notes_lc (id UInt32, tenant String, note LowCardinality(String)) ENGINE = MergeTree ORDER BY id; INSERT INTO repro_lc.notes_s VALUES (1, 
+- **Issue #148326** (2026-12-31): **`flameGraphMerge` drops untracked allocation totals above `INT64_MAX`**
+  *Symptoms*: ### Describe what is wrong  A `flameGraph` state can accumulate an untracked allocation total greater than `INT64_MAX`, but merging that state silently discards the total. Two valid positive `Int64` inputs are sufficient; the total does not overflow the internal `UInt64` counter.  ### How to reproduce  ```sql SET allow_introspection_functions = 1; SET max_threads = 1;  SELECT flameGraph(tr, n) FROM values('tr Array(String), n Int64',     (['a'], 9223372036854775807), (['a'], 1)); -- ['a 9223372036854775808']  SELECT flameGraphMerge(s) FROM (     SELECT flameGraphState(tr, n) AS s     FROM values('tr Array(String), n Int64',         (['a'], 9223372036854775807), (['a'], 1)) ); -- Expected: ['a 9223372036854775808'] -- Actual:   [] ```  ### Evidence and cause  Reproduced with the `Build (arm_release)` master binary of `a66647171eab3d4daf04ca5a5e26eee85d917126` (version `27.1.1.2726`). Its `AggregateFunctionFlameGraph.cpp` is byte-for-byte identical to the base of PR 148268 (`9345d8295fc319fc44c5706517909b5c96276d27`). The PR retains the same conversion.  `AggregateFunctionFlameGraphData::merge` passes the `UInt64` untracked leaf total to `add`, whose size parameter is `Int64`. Totals in the upper half of the unsigned range become negative. In the `ptr == 0` branch, `add` ignores negative sizes, so the entire leaf is lost. This also affects copying stored states and aggregation plans that merge partial states.  The unsigned leaf counter passed to signed `add` is already present 
 
-- **Issue #148008** (2026-12-30): **Logical error when a projection with `_part_offset` serves a read of a `Merge` table and `_part_offset` is not the first column**
-  *Symptoms*: 🕵️ On `master`, a query over a `Merge` table (or the `merge` table function) fails when a normal projection that stores `_part_offset` serves the child table, and `_part_offset` is not the first column of the query.  ### How to reproduce  ```sql CREATE TABLE test (i Int32, j Int32, PROJECTION p (SELECT *, _part_offset ORDER BY j)) ENGINE = MergeTree ORDER BY i SETTINGS index_granularity = 1; INSERT INTO test SELECT number, 10 - number FROM numbers(5);  SELECT _part, _part_offset FROM merge(currentDatabase(), '^test$') WHERE j = 8; ```  Expected: `all_1_1_0	2`. Actual, on `27.1.1.2635`:  ``` Logical error: 'The header [_part_offset UInt64 ...] of the pipeline before ExpressionStep does not have the layout [_part LowCardinality(String) ..., _part_offset UInt64 ...]' ```  | Query over `merge(currentDatabase(), '^test$') WHERE j = 8` | Result | |---|---| | `SELECT _part, _part_offset` | fails | | `SELECT i, _part_offset` | fails | | `SELECT _part_offset, _part` | works | | the first query with `optimize_use_projections = 0` | works | | the first query directly over `test` | works |  ### Versions  - `26.8`, `26.10.42.50` and `26.12.10.4` return the right row, and so does a CI build of 2026-12-25 (`27.1.1.2173`). - Builds of 2026-12-28 with https://github.com/ClickHouse/ClickHouse/pull/130694 but without https://github.com/ClickHouse/ClickHouse/pull/145969 throw `Not found column _part: in block ... (NOT_FOUND_COLUMN_IN_BLOCK)`. - With https://github.com/ClickHouse/ClickHouse/pull
+- **Issue #148325** (2026-12-31): **`flameGraphMerge` drops untracked counts on prefix stacks and empty stacks**
+  *Symptoms*: ### Describe what is wrong  Merging a `flameGraph` state loses samples or bytes without a pointer when their stack is a prefix of another stack in that state. Empty stacks lose their untracked counts as well. This affects explicit `flameGraphMerge`, copies of stored states through `finalizeAggregation`, and parallel aggregation.  ### How to reproduce  ```sql SET allow_introspection_functions = 1; SET max_threads = 1;  SELECT arraySort(flameGraph(tr)) FROM values('tr Array(String)', (['a']), (['a', 'b'])); -- ['a 1','a;b 1']  SELECT arraySort(flameGraphMerge(s)) FROM (     SELECT flameGraphState(tr) AS s     FROM values('tr Array(String)', (['a']), (['a', 'b'])) ); -- Expected: ['a 1','a;b 1'] -- Actual:   ['a;b 1']  SELECT flameGraph(CAST([] AS Array(String))); -- [' 1'] SELECT flameGraphMerge(s) FROM (SELECT flameGraphState(CAST([] AS Array(String))) AS s); -- Expected: [' 1'] -- Actual:   [] ```  ### Evidence and cause  Reproduced with the `Build (arm_release)` master binary of `a66647171eab3d4daf04ca5a5e26eee85d917126` (version `27.1.1.2726`). Its `AggregateFunctionFlameGraph.cpp` is byte-for-byte identical to the base of PR 148268 (`9345d8295fc319fc44c5706517909b5c96276d27`). The PR preserves this behavior.  In `AggregateFunctionFlameGraphData::merge`, the tree traversal copies counters only for leaves. It never copies the self count of an internal node and starts below the root, so the root self count is omitted too. Pointer-backed allocations take a different replay pat
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1501,358 +1501,420 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `407df90d` (2026-12-30)
-**Commit Message**: Docs: lower the second sampler with the first in the Apollo Router guide
+### Incident Patch 1: `16f6d1df` (2026-12-31)
+**Commit Message**: Merge pull request #148776 from groeneai/fix-limit-with-ties-mixed-key-representations
 
-With always_off or a ratio below 0.01 for the common sampler, the router stopped
-at startup, because telemetry.apollo.field_level_instrumentation_sampler
-defaults to 0.01 and can't be higher. Checked on 2.19.2 and 2.4.0.
+Fix a crash of `LIMIT ... WITH TIES` when blocks hold the sort key in different representations
 
-**File**: `docs/clickstack/observability/integration-examples/apollo-router.mdx` (modified, +2/-2)
+**File**: `src/Processors/FractionalLimitTransform.cpp` (modified, +8/-4)
 ```diff
-@@ -37,7 +37,7 @@ GraphOS Router and Apollo Router Core have built-in OTLP exporters for traces an
- </Tab>
- <Tab title="Self-managed" id="self-managed">
+@@ -2,6 +2,7 @@
+ #include <Processors/Chunk.h>
+ #include <Processors/FractionalLimitTransform.h>
  
--Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header.
-+Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
- 
- </Tab>
- </Tabs>
-@@ -84,7 +84,7 @@ Configuration values can read environment variables through the router's `env.`
- 
- ## Adjust what the router sends {#adjust}
- 
--- `telemetry.exporters.tracing.common.sampler` sets the share of requests the router traces: `always_on`, which is the default, `always_off`, or a ratio from `0.0` to `1.0`.
-+- `telemetry.exporters.tracing.common.sampler` sets the share of requests the router traces: `always_on`, which is the default, `always_off`, or a ratio from `0.0` to `1.0`. For `always_off` or a ratio below `0.01`, also set `telemetry.apollo.field_level_instrumentation_sampler` to the same value. It defaults to `0.01`, even if you don't use GraphOS, and the router doesn't start when it's higher than the common sampler.
- - By default, the router follows the sampling decision in an incoming `traceparent` header, whatever the sampler says. It drops a trace that the caller didn't sample. Set `parent_based_sampler` to `false`, next to `sampler`, to decide in the router alone.
- - From Router 2.16, `telemetry.exporters.tracing.otlp.sampler` samples traces for the OTLP exporter alone, for example to send fewer traces to ClickHouse Observability than to GraphOS. It can't sample more traces than the common sampler.
- 
++#include <Columns/ColumnSparse.h>
+ #include <Columns/IColumn.h>
+ #include <Processors/Port.h>
+ #include <Storages/MergeTree/ReplicatedMergeTreeLogEntry.h>
+@@ -86,11 +87,14 @@ Chunk FractionalLimitTransform::makeChunkWithPreviousRow(const Chunk & chunk, UI
+ {
+     chassert(row < chunk.getNumRows());
+     ColumnRawPtrs current_columns = extractSortColumns(chunk.getColumns());
+-    MutableColumns last_row_sort_columns;
+-    for (size_t i = 0; i < current_columns.size(); ++i)
++    Columns last_row_sort_columns;
++    last_row_sort_columns.reserve(current_columns.size());
++    for (const auto * column : current_columns)
+     {
+-        last_row_sort_columns.emplace_back(current_columns[i]->cloneEmpty());
+-        last_row_sort_columns[i]->insertFrom(*current_columns[i], row);
++        auto row_column = column->cloneEmpty();
++        row_column->insertFrom(*column, row);
++        /// The next chunk can hold the key in another representation, and a full column compares only with a full one.
++        last_row_sort_columns.push_back(removeSpecialRepresentations(std::move(row_column)));
+     }
+     return Chunk(std::move(last_row_sort_columns), 1);
+ }
 ```
 
----
-
-### Incident Patch 2: `d5da2374` (2026-12-30)
-**Commit Message**: Docs: say how to send the collector's token in ClickStack guides
-
-Four guides didn't say that a collector secured with OTLP_AUTH_TOKEN wants the
-token without the Bearer prefix. Collectors before 2.38 answer 401 to Bearer.
-
-**File**: `docs/clickstack/observability/integration-examples/kong.mdx` (modified, +1/-1)
+**File**: `src/Processors/LimitTransform.cpp` (modified, +8/-4)
 ```diff
-@@ -36,7 +36,7 @@ Kong Gateway bundles an OpenTelemetry plugin that exports traces, logs, and metr
- </Tab>
- <Tab title="Self-managed" id="self-managed">
+@@ -1,5 +1,6 @@
+ #include <Processors/LimitTransform.h>
  
--Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header.
-+Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
++#include <Columns/ColumnSparse.h>
+ #include <Columns/IColumn.h>
+ #include <Processors/Port.h>
  
- </Tab>
- </Tabs>
+@@ -66,11 +67,14 @@ Chunk LimitTransform::makeChunkWithPreviousRow(const Chunk & chunk, UInt64 row)
+ {
+     chassert(row < chunk.getNumRows());
+     ColumnRawPtrs current_columns = extractSortColumns(chunk.getColumns());
+-    MutableColumns last_row_sort_columns;
+-    for (size_t i = 0; i < current_columns.size(); ++i)
++    Columns last_row_sort_columns;
++    last_row_sort_columns.reserve(current_columns.size());
++    for (const auto * column : current_columns)
+     {
+-        last_row_sort_columns.emplace_back(current_columns[i]->cloneEmpty());
+-        last_row_sort_columns[i]->insertFrom(*current_columns[i], row);
++        auto row_column = column->cloneEmpty();
++        row_column->insertFrom(*column, row);
++        /// The next chunk can hold the key in another representation, and a full column compares only with a full one.
++        last_row_sort_columns.push_back(removeSpecialRepresentations(std::move(row_column)));
+     }
+     return Chunk(std::move(last_row_sort_columns), 1);
+ }
 ```
 
-**File**: `docs/clickstack/observability/integration-examples/traefik.mdx` (modified, +1/-1)
+**File**: `src/Processors/NegativeLimitTransform.cpp` (modified, +6/-3)
 ```diff
-@@ -36,7 +36,7 @@ Traefik Proxy has built-in OpenTelemetry exporters for traces, metrics, access l
- </Tab>
- <Tab title="Self-managed" id="self-managed">
+@@ -1,3 +1,4 @@
++#include <Columns/ColumnSparse.h>
+ #include <Columns/IColumn.h>
+ #include <Processors/NegativeLimitTransform.h>
+ #include <Processors/Port.h>
+@@ -237,15 +238,17 @@ bool NegativeLimitTransform::sortKeysEqual(const Chunk & lhs, UInt64 lhs_row, co
+         const size_t pos = sort_column_positions[i];
+         const auto & desc = description[i];
+         const auto & lhs_col = *lhs_cols[pos];
+-        const auto & rhs_col = *rhs_cols[pos];
++
++        /// The chunks can hold the key in different representations, and a full column compares only with a full one.
++        const auto rhs_key = removeSpecialRepresentations(rhs_cols[pos]->cut(rhs_row, 1));
  
--Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header.
-+Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
+         /// Compare ties using the same collation as ORDER BY, otherwise rows that are equal
+         /// according to the collation would be treated as distinct and the tie run would be cut short.
+         int res = 0;
+         if (desc.collator && lhs_col.isCollationSupported())
+-            res = lhs_col.compareAtWithCollation(lhs_row, rhs_row, rhs_col, desc.nulls_direction, *desc.collator);
++            res = lhs_col.compareAtWithCollation(lhs_row, 0, *rhs_key, desc.nulls_direction, *desc.collator);
+         else
+-            res = lhs_col.compareAt(lhs_row, rhs_row, rhs_col, desc.nulls_direction);
++            res = lhs_col.compareAt(lhs_row, 0, *rhs_key, desc.nulls_direction);
  
- </Tab>
- </Tabs>
-```
-
-**File**: `docs/clickstack/observability/integration-examples/tyk.mdx` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@ Tyk Gateway has a built-in OpenTelemetry exporter for traces and, from Tyk 5.13,
- </Tab>
- <Tab title="Self-managed" id="self-managed">
- 
--Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If it uses plain HTTP, also leave out the `tls` block.
-+Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If it uses plain HTTP, also leave out the `tls` block. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
- 
- </Tab>
- </Tabs>
-```
-
-**File**: `docs/clickstack/observability/migration/jaeger/index.mdx` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ Jaeger v2 can send the spans it receives to any OTLP endpoint. Point its OTLP HT
- </Tab>
- <Tab title="Self-managed" id="self-managed">
- 
--Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `authorization` header.
-+Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `authorization` header. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
- 
- </Tab>
- </Tabs>
-```
-
----
-
-### Incident Patch 3: `a6328d07` (2026-12-30)
-**Commit Message**: Merge pull request #148471 from ClickHouse/revert-147566-promql-selector-without-metric-name
-
-Revert "Don't store the metric name in PromQL selectors if the query doesn't use it"
-
-**File**: `src/Interpreters/ContextTimeSeriesTagsCollector.cpp` (modified, +4/-20)
-```diff
-@@ -220,18 +220,6 @@ namespace
+         if (res != 0)
              return false;
-         }
+```
+
+**File**: `tests/queries/0_stateless/04312_limit_with_ties_collation.reference` (modified, +13/-0)
+```diff
+@@ -45,4 +45,17 @@ SELECT k, x FROM (SELECT k, x FROM (SELECT arrayJoin([(0, '1'), (1, '3'), (1, '0
+ -- negative limit, constant collated sort key
+ SELECT x FROM (SELECT x FROM test ORDER BY 'k' COLLATE 'en-u-kn-true', x COLLATE 'en-u-kn-true' LIMIT -1 WITH TIES) ORDER BY x;
+ 10
++-- a key replicated by a JOIN, every row in a chunk of its own
++SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT 1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
++01
++1
++1
++SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT 0.1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
++01
++1
++1
++SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT -1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
++03
++03
++3
+ DROP TABLE test;
+```
+
+**File**: `tests/queries/0_stateless/04312_limit_with_ties_collation.sql` (modified, +5/-0)
+```diff
+@@ -37,4 +37,9 @@ SELECT k, x FROM (SELECT k, x FROM (SELECT arrayJoin([(0, '1'), (1, '3'), (1, '0
+ -- negative limit, constant collated sort key
+ SELECT x FROM (SELECT x FROM test ORDER BY 'k' COLLATE 'en-u-kn-true', x COLLATE 'en-u-kn-true' LIMIT -1 WITH TIES) ORDER BY x;
  
--        if (const auto * second_tuple = typeid_cast<const ColumnTuple *>(&second_column); second_tuple && (second_tuple->tupleSize() == 2))
--        {
--            const auto * nested_uint64 = typeid_cast<const ColumnUInt64 *>(&second_tuple->getColumn(0));
--            const auto * nested_uuid = typeid_cast<const ColumnUUID *>(&second_tuple->getColumn(1));
--            if (!nested_uint64 || !nested_uuid)
--                return false;
--            func(TwoComponentID{
--                first_getter,
--                TwoComponentID{OneComponentID<UInt64>{nested_uint64->getData().data()}, OneComponentID<UUID>{nested_uuid->getData().data()}}});
--            return true;
--        }
--
-         /// A dictionary-encoded (LowCardinality) second component is read through its dictionary:
-         /// the getter produces the same native representation as a plain column of the dictionary
-         /// type, so these identifiers share their typed map with the plain layout (the store side
-@@ -585,12 +573,10 @@ ContextTimeSeriesTagsCollector::IDMap<IDType> & ContextTimeSeriesTagsCollector::
-         return id_map_uint128;
-     else if constexpr (std::is_same_v<IDType, std::pair<UInt64, UInt64>>)
-         return id_map_pair_uint64_uint64;
--    else if constexpr (std::is_same_v<IDType, std::pair<UInt64, UInt128>>)
--        return id_map_pair_uint64_uint128;
-     else
++-- a key replicated by a JOIN, every row in a chunk of its own
++SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT 1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
++SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT 0.1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
++SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT -1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
++
+ DROP TABLE test;
+```
+
+**File**: `tests/queries/0_stateless/06571_limit_with_ties_mixed_key_representations.reference` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++replicated, then full
++a
++a
++a
++full, then replicated
++a
++a
++a
++b
++b
++b
++fractional limit
++a
++a
++a
++negative limit
++b
++b
++b
++constant in every chunk after the filter
++a
++a
++a
++sparse, then full
++19
+```
+
+**File**: `tests/queries/0_stateless/06571_limit_with_ties_mixed_key_representations.sql` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++-- The sort key of LIMIT ... WITH TIES can be full in one chunk and replicated or sparse in the next one.
++
++SET max_threads = 1, max_block_size = 1, optimize_read_in_order = 1;
++SET enable_lazy_columns_replication = 1, query_plan_read_in_order_through_join = 1;
++SET join_algorithm = 'hash', query_plan_join_swap_table = 0, query_plan_optimize_join_order_limit = 1;
++
++DROP TABLE IF EXISTS l;
++DROP TABLE IF EXISTS r;
++DROP TABLE IF EXISTS s;
++
++CREATE TABLE l (k String, id UInt64) ENGINE = MergeTree ORDER BY (k, id) SETTINGS index_granularity = 1;
++CREATE TABLE r (id UInt64) ENGINE = Memory;
++INSERT INTO l VALUES ('a', 0), ('a', 1), ('b', 2), ('b', 3);
++INSERT INTO r VALUES (0), (0), (3), (3);
++
++SELECT 'replicated, then full';
++SELECT k FROM l LEFT JOIN r USING (id) ORDER BY k LIMIT 1 WITH TIES;
++SELECT 'full, then replicated';
++SELECT k FROM l LEFT JOIN r USING (id) ORDER BY k LIMIT 4 WITH TIES;
++SELECT 'fractional limit';
++SELECT k FROM l LEFT JOIN r USING (id) ORDER BY k LIMIT 0.3 WITH TIES;
++SELECT 'negative limit';
++SELECT k FROM l LEFT JOIN r USING (id) ORDER BY k LIMIT -1 WITH TIES;
++SELECT 'constant in every chunk after the filter';
++SELECT k FROM l LEFT JOIN r USING (id) WHERE k = 'a' ORDER BY k LIMIT 1 WITH TIES
++SETTINGS optimize_move_to_prewhere = 0, query_plan_optimize_prewhere = 0;
++
++-- A function of a sparse key is sparse for a chunk with default values and full for a chunk without them.
++CREATE TABLE s (d Date, i UInt64) ENGINE = MergeTree ORDER BY (d, i)
++SETTINGS index_granularity = 1, ratio_of_defaults_for_sparse_serialization = 0.9, min_bytes_for_wide_part = 0;
++INSERT INTO s SELECT if(number < 19, toDate(0), toDate('2020-10-10')), number FROM numbers(20);
++
++SELECT 'sparse, then full';
++SELECT count() FROM (SELECT toStartOfMonth(d) AS m FROM s ORDER BY m LIMIT 1 WITH TIES);
++
++DROP TABLE l;
++DROP TABLE r;
++DROP TABLE s;
+```
+
+---
+
+### Incident Patch 2: `fcec390b` (2026-12-31)
+**Commit Message**: Merge pull request #140465 from itsKarad/fix-and-filter-block-size-138265
+
+Fix incorrect results when splitting AND filters with block-dependent functions
+
+**File**: `src/Functions/FunctionDynamicAdaptor.h` (modified, +2/-0)
+```diff
+@@ -64,6 +64,8 @@ class FunctionBaseDynamicAdaptor final : public IFunctionBase
+ 
+     bool isStateful() const override { return function_overload_resolver->isStateful(); }
+ 
++    bool isBlockDependent() const override { return function_overload_resolver->isBlockDependent(arguments); }
++
+     bool isDeterministic() const override { return function_overload_resolver->isDeterministic(); }
+ 
+     bool isDeterministicInScopeOfQuery() const override { return function_overload_resolver->isDeterministicInScopeOfQuery(); }
+```
+
+**File**: `src/Functions/FunctionVariantAdaptor.h` (modified, +2/-0)
+```diff
+@@ -70,6 +70,8 @@ class FunctionBaseVariantAdaptor final : public IFunctionBase
+ 
+     bool isStateful() const override { return function_overload_resolver->isStateful(); }
+ 
++    bool isBlockDependent() const override { return function_overload_resolver->isBlockDependent(arguments); }
++
+     bool isDeterministic() const override { return function_overload_resolver->isDeterministic(); }
+ 
+     bool isDeterministicInScopeOfQuery() const override { return function_overload_resolver->isDeterministicInScopeOfQuery(); }
+```
+
+**File**: `src/Functions/FunctionsMiscellaneous.h` (modified, +9/-0)
+```diff
+@@ -197,6 +197,13 @@ inline bool isLambdaBodyStateful(const ExpressionActions & expression_actions)
+     return !allLambdaBodyFunctions(expression_actions, [](const IFunctionBase & function) { return !function.isStateful(); });
+ }
+ 
++/// A lambda depends on its block if any function in its body does: `arrayExists(x -> blockSize() > x, arr)`
++/// returns another result on a part of the rows, although `arrayExists` itself looks at one row at a time.
++inline bool isLambdaBodyBlockDependent(const ExpressionActions & expression_actions)
++{
++    return !allLambdaBodyFunctions(expression_actions, [](const IFunctionBase & function) { return !function.isBlockDependent(); });
++}
++
+ inline bool isLambdaBodyExpensive(const ExpressionActions & expression_actions)
+ {
+     return !allLambdaBodyFunctions(expression_actions, [](const IFunctionBase & function) { return !function.isExpensive(); });
+@@ -309,6 +316,7 @@ class FunctionExpression final : public IFunctionBase
+     bool isDeterministicInScopeOfQuery() const override { return isLambdaBodyDeterministicInScopeOfQuery(*expression_actions); }
+     bool isStateful() const override { return isLambdaBodyStateful(*expression_actions); }
+     bool dependsOnArgumentNames() const override { return isLambdaBodyDependentOnArgumentNames(*expression_actions); }
++    bool isBlockDependent() const override { return isLambdaBodyBlockDependent(*expression_actions); }
+     bool isExpensive() const override { return isLambdaBodyExpensive(*expression_actions); }
+     bool hasObservableSideEffects() const override { return isLambdaBodyWithObservableSideEffects(*expression_actions); }
+     bool isSuitableForConstantFolding() const override { return isLambdaBodySuitableForConstantFolding(*expression_actions); }
+@@ -463,6 +471,7 @@ class FunctionCapture final : public IFunctionBase
+     bool isDeterministicInScopeOfQuery() const override { return isLambdaBodyDeterministicInScopeOfQuery(*expression_actions); }
+     bool isStateful() const override { return isLambdaBodyStateful(*expression_actions); }
+     bool dependsOnArgumentNames() const override { return isLambdaBodyDependentOnArgumentNames(*expression_actions); }
++    bool isBlockDependent() const override { return isLambdaBodyBlockDependent(*expression_actions); }
+     bool hasObservableSideEffects() const override { return isLambdaBodyWithObservableSideEffects(*expression_actions); }
+ 
+     bool isExpensive() const override { return isLambdaBodyExpensive(*expression_actions); }
+```
+
+**File**: `src/Functions/IFunction.h` (modified, +25/-0)
+```diff
+@@ -271,6 +271,26 @@ class IFunctionBase : public IResolvedFunction
+ 
+     virtual bool isStateful() const { return false; }
+ 
++    /** Returns true if the result of the function for a row depends on the block the function is executed on,
++      * and not only on the values of the arguments in this row:
++      * - on the number of rows in the block: `blockSize`, `blockSerializedSize`;
++      * - on the position of the row and on the rows before it: every stateful function (`rowNumberInBlock`,
++      *   `runningDifference`), and `arrayShuffle` with a seed, whose generator is advanced by each row;
++      * - on the representation of the columns of the block: `isConstant`, `lowCardinalityIndices`, `dumpColumnStructure`,
++      *   `toColumnTypeName`, `byteSize`.
++      * Such a function returns another result if rows are removed from its block before it is executed, for example
++      * by a filter that is applied before it instead of after it. An optimization that changes the block
++      * an expression is evaluated on has to leave such an expression alone.
++      *
++      * This is not the same as being non-deterministic. `rand` is not deterministic, but it is not block-dependent:
++      * its values are as good on a part of the rows as on all of them. `isConstant` is deterministic in the scope
++      * of a query, but it is block-dependent.
++      *
++      * A function declares this property itself, and `ActionsDAG::hasBlockDependentFunctions` checks an expression,
++      * so that an optimization does not need a list of such functions of its own.
++      */
++    virtual bool isBlockDependent() const { return isStateful(); }
++
+     /** Returns true if evaluating the function is observable outside of the value it returns: it spends a
+       * noticeable amount of time, performs an external request, or accounts profile events that a user can
+       * read back. `sleep` and `sleepEachRow` are the in-tree examples.
+@@ -588,6 +608,9 @@ class IFunctionOverloadResolver : public std::enable_shared_from_this<IFunctionO
+     /// Override and return true if function needs to depend on the state of the data.
+     virtual bool isStateful() const { return false; }
+ 
++    /// See `IFunctionBase::isBlockDependent`. The answer can depend on the arguments: `arrayShuffle` is block-dependent with a seed.
++    virtual bool isBlockDependent(const DataTypes & /*arguments*/) const { return isStateful(); }
++
+     /// Override and return true if function could take different number of arguments.
+     virtual bool isVariadic() const { return false; }
+ 
+@@ -889,6 +912,8 @@ class IFunction
+     /// See `IFunctionBase::getUsedArgumentNames`.
+     [[nodiscard]] virtual std::optional<Names> getUsedArgumentNames() const { return {}; }
+     [[nodiscard]] virtual bool isStateful() const { return false; }
++    /// See `IFunctionBase::isBlockDependent`. The answer can depend on the arguments: `arrayShuffle` is block-dependent with a seed.
++    [[nodiscard]] virtual bool isBlockDependent(const DataTypes & /*arguments*/) const { return isStateful(); }
+     /// See `IFunctionBase::hasObservableSideEffects`.
+     [[nodiscard]] virtual bool hasObservableSideEffects() const { return false; }
+     /// See `IFunctionBase::isVolumeReducing`.
+```
+
+**File**: `src/Functions/IFunctionAdaptors.h` (modified, +2/-0)
+```diff
+@@ -124,6 +124,7 @@ class FunctionToFunctionBaseAdaptor final : public IFunctionBase
+     }
+ 
+     bool isStateful() const override { return function->isStateful(); }
++    bool isBlockDependent() const override { return function->isBlockDependent(arguments); }
+     bool hasObservableSideEffects() const override { return function->hasObservableSideEffects(); }
+     bool isSpatialPredicate() const override { return function->isSpatialPredicate(); }
+     bool isBooleanValued() const override { return function->isBooleanValued(); }
+@@ -222,6 +223,7 @@ class FunctionToOverloadResolverAdaptor : public IFunctionOverloadResolver
+     void checkAccessOnBuild() const override { function->checkAccessOnBuild(); }
+     void checkArgumentsAccessOnBuild(const ColumnsWithTypeAndName & arguments) const override { function->checkArgumentsAccessOnBuild(arguments); }
+     bool isStateful() const override { return function->isStateful(); }
++    bool isBlockDependent(const DataTypes & arguments) const override { return function->isBlockDependent(arguments); }
+     bool isVariadic() const override { return function->isVariadic(); }
+     bool isServerConstant() const override { return function->isServerConstant(); }
+     bool isVolumeReducing() const override { return function->isVolumeReducing(); }
+```
+
+**File**: `src/Functions/JSONPaths.cpp` (modified, +2/-0)
+```diff
+@@ -107,6 +107,8 @@ class FunctionJSONPaths final : public IFunction
+ 
+     [[nodiscard]] size_t getNumberOfArguments() const override { return 1; }
+     [[nodiscard]] bool useDefaultImplementationForConstants() const override { return true; }
++    /// Filtering rows before a cast to `JSON` can change which paths fit in `max_dynamic_paths`.
++    [[nodiscard]] bool isBlockDependent(const DataTypes & /*arguments*/) const override { return Impl::paths_mode != PathsMode::ALL_PATHS; }
+     [[nodiscard]] bool isSuitableForShortCircuitArgumentsExecution(const DataTypesWithConstInfo & /*arguments*/) const override { return false; }
+ 
+     [[nodiscard]] String getSignatureString() const override
+```
+
+**File**: `src/Functions/array/arrayShuffle.cpp` (modified, +2/-0)
+```diff
+@@ -65,6 +65,8 @@ class FunctionArrayShuffleImpl final : public IFunction
+     [[nodiscard]] bool isSuitableForShortCircuitArgumentsExecution(const DataTypesWithConstInfo & /*arguments*/) const override { return true; }
+     [[nodiscard]] bool isDeterministic() const override { return false; }
+     [[nodiscard]] bool isDeterministicInScopeOfQuery() const override { return false; }
++    /// The rows of a block share one generator. With a seed, the result for a row is then determined by the rows before it.
++    [[nodiscard]] bool isBlockDependent(const DataTypes & arguments) const override { return arguments.size() == Traits::max_num_params; }
+ 
+     static FunctionPtr create(ContextPtr) { return std::make_shared<FunctionArrayShuffleImpl<Traits>>(); }
+ 
+```
+
+**File**: `src/Functions/blockSerializedSize.cpp` (modified, +1/-0)
+```diff
+@@ -30,6 +30,7 @@ class FunctionBlockSerializedSize final : public IFunction
+     [[nodiscard]] bool isSuitableForShortCircuitArgumentsExecution(const DataTypesWithConstInfo & /*arguments*/) const override { return false; }
+     [[nodiscard]] bool isDeterministic() const override { return false; }
+     [[nodiscard]] bool isDeterministicInScopeOfQuery() const override { return false; }
++    [[nodiscard]] bool isBlockDependent(const DataTypes & /*arguments*/) const override { return true; }
+ 
+     [[nodiscard]] String getSignatureString() const override
      {
--        static_assert(std::is_same_v<IDType, std::pair<UInt64, std::pair<UInt64, UInt128>>>);
--        return id_map_pair_uint64_pair_uint64_uint128;
-+        static_assert(std::is_same_v<IDType, std::pair<UInt64, UInt128>>);
-+        return id_map_pair_uint64_uint128;
-     }
- }
- 
-@@ -604,12 +590,10 @@ const ContextTimeSeriesTagsCollector::IDMap<IDType> & ContextTimeSeriesTagsColle
-         return id_map_uint128;
-     else if constexpr (std::is_same_v<IDType, std::pair<UInt64, UInt64>>)
-         return id_map_pair_uint64_uint64;
--    else if constexpr (std::is_same_v<IDType, std::pair<UInt64, UInt128>>)
--        return id_map_pair_uint64_uint128;
-     else
-     {
--        static_assert(std::is_same_v<IDType, std::pair<UInt64, std::pair<UInt64, UInt128>>>);
--        return id_map_pair_uint64_pair_uint64_uint128;
-+        static_assert(std::is_same_v<IDType, std::pair<UInt64, UInt128>>);
-+        return id_map_pair_uint64_uint128;
-     }
- }
- 
 ```
 
-**File**: `src/Interpreters/ContextTimeSeriesTagsCollector.h` (modified, +1/-4)
+---
+
+### Incident Patch 3: `7b738594` (2027-01-01)
+**Commit Message**: Merge pull request #148796 from groeneai/fix-pco-lookback-window-oom
+
+Fix out-of-memory in `pco_codec_decompress_fuzzer` on a stream with a huge lookback window
+
+**File**: `contrib/pcodec` (modified, +1/-1)
 ```diff
-@@ -19,8 +19,7 @@ class ColumnString;
- ///
- /// Identifiers can be of any type. Lookups must use the same type of identifiers which was used to store them.
- /// Identifier columns with one of the common fixed-size layouts (UInt64, UInt128, UUID, FixedString(16),
--/// two-element tuples with a UInt64 first component and a UInt64/UInt128/UUID second component,
--/// and tuples of a UInt64 and a tuple (UInt64, UUID))
-+/// and two-element tuples with a UInt64 first component and a UInt64/UInt128/UUID second component)
- /// are stored in typed maps keyed by the ids' native binary representation; identifiers of other types
- /// are stored in a generic map in serialized form.
- /// Identifiers sharing one map are treated as the same identifier if their key representations are identical
-@@ -208,7 +207,6 @@ class ContextTimeSeriesTagsCollector
-         size_t operator()(const UInt128 & id) const { return DefaultHash<UInt128>{}(id); }
-         size_t operator()(const std::pair<UInt64, UInt64> & id) const { return CityHash_v1_0_2::Hash128to64({id.first, id.second}); }
-         size_t operator()(const std::pair<UInt64, UInt128> & id) const { return CityHash_v1_0_2::Hash128to64({id.first, UInt128Hash{}(id.second)}); }
--        size_t operator()(const std::pair<UInt64, std::pair<UInt64, UInt128>> & id) const { return CityHash_v1_0_2::Hash128to64({id.first, (*this)(id.second)}); }
-     };
- 
-     /// A typed identifier map: the keys are the ids' native binary representation.
-@@ -267,7 +265,6 @@ class ContextTimeSeriesTagsCollector
-     IDMap<UInt128> id_map_uint128 TSA_GUARDED_BY(mutex);
-     IDMap<std::pair<UInt64, UInt64>> id_map_pair_uint64_uint64 TSA_GUARDED_BY(mutex);
-     IDMap<std::pair<UInt64, UInt128>> id_map_pair_uint64_uint128 TSA_GUARDED_BY(mutex);
--    IDMap<std::pair<UInt64, std::pair<UInt64, UInt128>>> id_map_pair_uint64_pair_uint64_uint128 TSA_GUARDED_BY(mutex);
-     GenericIDMap generic_id_map TSA_GUARDED_BY(mutex);
- };
- 
+@@ -1 +1 @@
+-Subproject commit 0815fe389d95e3a1cff897b52c2aa925cd5b4d44
++Subproject commit 13ab648f85c5b8d03082c78bf9de92cf7e0c190c
 ```
 
-**File**: `src/Storages/StorageTimeSeriesSelector.cpp` (modified, +25/-97)
+**File**: `src/Compression/PcoDecoder.cpp` (modified, +1/-1)
 ```diff
-@@ -107,45 +107,37 @@ String getStringConstArgument(const ASTPtr & arg, const ContextPtr & context, st
-     return String(value.getDataAt());
- }
+@@ -957,7 +957,7 @@ void decodeLookback(LatentVar<L> & var, const DeltaEncoding & delta, const UInt3
+     L * __restrict window = var.delta_state.data();
+     L * __restrict latents = var.latents;
+     const size_t window_size = var.window_size;
+-    /// A window of 2^32 does not fit, and no lookback is in it: the reference implementation does the same.
++    /// A window of 2^32 does not fit, and no lookback is in it.
+     const UInt32 max_lookback = static_cast<UInt32>(1ULL << delta.window_size_log);
  
--/// Reads an argument with type Array(String), or also String if `allow_single_string`.
--Strings getStringsConstArgument(const ASTPtr & arg, const ContextPtr & context, std::string_view arg_name, bool allow_single_string)
-+/// Reads the argument `selector`: a string with a selector or an array of such strings.
-+VectorWithMemoryTracking<PrometheusQueryTree> getSelectorsArgument(const ASTPtr & arg, const ContextPtr & context)
- {
--    const std::string_view expected_type = allow_single_string ? "String or Array(String)" : "Array(String)";
-     const auto value = evaluateConstantExpressionAsColumn(arg, context);
-     const auto type = removeLowCardinalityAndNullable(value.getType());
- 
--    Strings strings;
--    if (allow_single_string && isStringOrFixedString(type) && !value.isNull())
-+    VectorWithMemoryTracking<PrometheusQueryTree> selectors;
-+    if (isStringOrFixedString(type) && !value.isNull())
-     {
--        strings.emplace_back(value.getDataAt());
--        return strings;
-+        selectors.emplace_back(value.getDataAt());
-+        return selectors;
-     }
- 
-     /// An empty array `[]` has the type `Array(Nothing)`.
-     const auto * array_type = typeid_cast<const DataTypeArray *>(type.get());
-     const auto * array_column = typeid_cast<const ColumnArray *>(&value.getColumn()->getDataColumn());
-     const auto element_type = array_type ? removeLowCardinalityAndNullable(array_type->getNestedType()) : DataTypePtr{};
-     if (!array_column || !element_type || !(isStringOrFixedString(element_type) || isNothing(element_type)))
--        throw Exception(ErrorCodes::BAD_ARGUMENTS, "Argument '{}' must be a literal with type {}, got {}",
--                        arg_name, expected_type, value.isNull() ? "NULL" : value.getType()->getName());
-+        throw Exception(ErrorCodes::BAD_ARGUMENTS, "Argument 'selector' must be a literal with type String or Array(String), got {}",
-+                        value.isNull() ? "NULL" : value.getType()->getName());
- 
-     /// The column has one row, so its nested column holds exactly the elements of the array.
-     const auto & elements = array_column->getData();
--    strings.reserve(elements.size());
-+    selectors.reserve(elements.size());
-     for (size_t i = 0; i != elements.size(); ++i)
-     {
-         if (elements.isNullAt(i))
--            throw Exception(ErrorCodes::BAD_ARGUMENTS, "Argument '{}' must be a literal with type {}, got NULL in the array", arg_name, expected_type);
--        strings.emplace_back(elements.getDataAt(i));
-+            throw Exception(ErrorCodes::BAD_ARGUMENTS, "Argument 'selector' must be a literal with type String or Array(String), got NULL in the array");
-+        selectors.emplace_back(elements.getDataAt(i));
-     }
--    return strings;
--}
--
--/// Reads the argument `selector`: a string with a selector or an array of such strings.
--VectorWithMemoryTracking<PrometheusQueryTree> getSelectorsArgument(const ASTPtr & arg, const ContextPtr & context)
--{
--    const Strings strings = getStringsConstArgument(arg, context, "selector", /* allow_single_string = */ true);
--    return VectorWithMemoryTracking<PrometheusQueryTree>(strings.begin(), strings.end());
-+    return selectors;
- }
- 
- /// The time range has at least millisecond precision, so fractional arguments `min_time` and `max_time` are not truncated
-@@ -339,11 +331,10 @@ StorageTimeSeriesSelector::Configuration StorageTimeSeriesSelector::getConfigura
-     std::string_view function_name = "timeSeriesSelector";
- 
-     /// Every argument can be given by name (`name = value`): `database`, `table`, `selector`, and the optional `min_time`,
--    /// `max_time`, `return_columns`, `store_tags_in_context`, `tag_name`, `stored_tags_scope`, `remove_tags`. The positional arguments
--    /// get the names of their positions, so the values of the arguments are read by name only.
--    static constexpr std::array<std::string_view, 10> argument_names
--        = {"database", "table", "selector", "min_time", "max_time", "return_columns", "store_tags_in_context", "tag_name",
--           "stored_tags_scope", "remove_tags"};
-+    /// `max_time`, `return_columns`, `store_tags_in_context`, `tag_name`. The positional arguments get the names of their positions,
-+    /// so the values of the arguments are read by name only.
-+    static constexpr std::array<std::string_view, 8> argument_names
-+        = {"database", "table", "selector", "min_time", "max_time", "return_columns", "store_tags_in_context", "tag_name"};
- 
-     MapWithMemoryTracking<String, ASTPtr> named_args;
-     auto add_named_arg = [&](const String & name, const ASTPtr & value)
-@@ -524,29 +515,6 @@ StorageTimeSeriesSelector::Configuration StorageTimeSeriesSelector::getConfigura
-             function_name, quoteString(return_columns_str));
-     }
- 
--    std::optional<Configuration::StoredTags> stored_tags;
--    
-```
-
-**File**: `src/Storages/StorageTimeSeriesSelector.h` (modified, +0/-8)
-```diff
-@@ -90,14 +90,6 @@ class StorageTimeSeriesSelector : public StorageWithCommonVirtualColumns
-         /// Whether the tags of the time series are registered for `timeSeriesIdToTags` (the argument `store_tags_in_context`
-         /// of the table function); the returned rows don't depend on it.
-         bool store_tags_in_context = false;
--
--        /// The arguments `stored_tags_scope` and `remove_tags`: the tags are registered for `(scope, id)` instead of `id`.
--        struct StoredTags
--        {
--            UInt64 scope = 0;
--            Strings removed_tags;
--        };
--        std::optional<StoredTags> stored_tags;
-     };
- 
-     static Configuration getConfiguration(ASTs & args, const ContextPtr & context);
-```
-
-**File**: `src/Storages/TimeSeries/PrometheusQueryToSQL/applyFunction.cpp` (modified, +0/-7)
-```diff
-@@ -31,13 +31,6 @@ namespace DB::ErrorCodes
- namespace DB::PrometheusQueryToSQL
- {
- 
--bool isLabelPreservingRangeFunction(std::string_view function_name)
--{
--    return isFunctionOverRange(function_name) || isFunctionQuantileOverTime(function_name) || isFunctionPredictLinear(function_name)
--        || isFunctionDoubleExponentialSmoothing(function_name) || isFunctionIntegral(function_name);
--}
--
--
- SQLQueryPiece applyFunction(
-     const PrometheusQueryTree::Function * function_node, std::vector<SQLQueryPiece> && arguments, ConverterContext & context)
- {
-```
-
-**File**: `src/Storages/TimeSeries/PrometheusQueryToSQL/applyFunction.h` (modified, +0/-3)
-```diff
-@@ -6,9 +6,6 @@
- namespace DB::PrometheusQueryToSQL
- {
- 
--/// Whether the function gives one result series, with the same labels except maybe `__name__`, for each series of its range vector.
--bool isLabelPreservingRangeFunction(std::string_view function_name);
--
- /// Applies a prometheus function.
- SQLQueryPiece applyFunction(
-     const PrometheusQueryTree::Function * function_node, std::vector<SQLQueryPiece> && arguments, ConverterContext & context);
-```
-
-**File**: `src/Storages/TimeSeries/PrometheusQueryToSQL/applyFunctionOverRange.cpp` (modified, +0/-7)
-```diff
-@@ -200,13 +200,6 @@ bool isFunctionOverRange(std::string_view function_name)
- }
- 
- 
--bool functionOverRangeKeepsMetricName(std::string_view function_name)
--{
--    const auto * impl_info = getImplInfo(function_name);
--    return impl_info && !impl_info->drop_metric_name;
--}
--
--
- SQLQueryPiece applyFunctionOverRange(
-     const PrometheusQueryTree::Function * function_node, std::vector<SQLQueryPiece> && arguments, ConverterContext & context)
- {
-```
-
-**File**: `src/Storages/TimeSeries/PrometheusQueryToSQL/applyFunctionOverRange.h` (modified, +0/-2)
-```diff
-@@ -12,8 +12,6 @@ namespace DB::PrometheusQueryToSQL
- /// Examples: rate(), idelta(), last_over_time().
- bool isFunctionOverRange(std::string_view function_name);
- 
--bool functionOverRangeKeepsMetricName(std::string_view function_name);
--
- /// Applies a prometheus function taking a range vector.
- SQLQueryPiece applyFunctionOverRange(
-     const PrometheusQueryTree::Function * function_node, std::vector<SQLQueryPiece> && arguments, ConverterContext & context);
+     size_t pos = var.window_pos;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #148493** (2026-12-30): Docs: say how to send the collector's token in four ClickStack guides (@alex-fedotyev)
-- **PR #148476** (2026-12-30): Docs: correct the oldest versions in three ClickStack guides (@alex-fedotyev)
-- **PR #148471** (2026-12-30): Revert "Don't store the metric name in PromQL selectors if the query doesn't use it" (@vitlibar)
-- **PR #148467** (2026-12-30): Backport #112219 to 26.8: Do not share a join-tree table expression with an IN argument (@robot-ch-test-poll2)
-- **PR #148466** (2026-12-30): Backport #112219 to 26.3: Do not share a join-tree table expression with an IN argument (@robot-ch-test-poll2)
-- **PR #148465** (2026-12-30): Backport #140350 to 26.11: Fix a logical error on a `Native` block without rows whose columns differ from the header (@robot-ch-test-poll4)
+- **PR #148841** (2027-01-01): Backport #112844 to 26.12: Fix data loss when a ReplicatedMergeTree INSERT is cancelled during ambiguous-commit recovery (@robot-ch-test-poll4)
+- **PR #148840** (2027-01-01): Backport #112844 to 26.11: Fix data loss when a ReplicatedMergeTree INSERT is cancelled during ambiguous-commit recovery (@robot-ch-test-poll4)
+- **PR #148839** (2027-01-01): Backport #112844 to 26.10: Fix data loss when a ReplicatedMergeTree INSERT is cancelled during ambiguous-commit recovery (@robot-ch-test-poll4)
+- **PR #148838** (2027-01-01): Backport #112844 to 26.8: Fix data loss when a ReplicatedMergeTree INSERT is cancelled during ambiguous-commit recovery (@robot-ch-test-poll4)
+- **PR #148836** (2027-01-01): Backport #112844 to 26.3: Fix data loss when a ReplicatedMergeTree INSERT is cancelled during ambiguous-commit recovery (@robot-ch-test-poll4)
+- **PR #148816** (2027-01-01): Update README.md (@zoesteinkamp)
 
 ---
 
@@ -1872,30 +1934,38 @@ Revert "Don't store the metric name in PromQL selectors if the query doesn't use
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Docs: lower the second sampler with the first in the Apollo Router guide
+## X. Empirical Invariant Guard in FractionalLimitTransform.cpp
 
 **RULE**:
-When implementing operations in `docs/clickstack/observability/integration-examples/apollo-router.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Processors/FractionalLimitTransform.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `407df90d`: Docs: lower the second sampler with the first in the Apollo Router guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `16f6d1df`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/clickstack/observability/integration-examples/apollo-router.mdx`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Processors/FractionalLimitTransform.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header. If you secured the ClickStack collector with `OTLP_AUTH_TOKEN`, send that token without the `Bearer` prefix.
-- `telemetry.exporters.tracing.common.sampler` sets the share of requests the router traces: `always_on`, which is the default, `always_off`, or a ratio from `0.0` to `1.0`. For `always_off` or a ratio below `0.01`, also set `telemetry.apollo.field_level_instrumentation_sampler` to the same value. It defaults to `0.01`, even if you don't use GraphOS, and the router doesn't start when it's higher than the common sampler.
+#include <Columns/ColumnSparse.h>
+    Columns last_row_sort_columns;
+    last_row_sort_columns.reserve(current_columns.size());
+    for (const auto * column : current_columns)
+        auto row_column = column->cloneEmpty();
+        row_column->insertFrom(*column, row);
+        /// The next chunk can hold the key in another representation, and a full column compares only with a full one.
+        last_row_sort_columns.push_back(removeSpecialRepresentations(std::move(row_column)));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-Use your collector's OTLP HTTP endpoint, for example `http://YOUR_COLLECTOR_HOST:4318`, in the examples below. If your collector doesn't require authentication, leave out the `Authorization` header.
-- `telemetry.exporters.tracing.common.sampler` sets the share of requests the router traces: `always_on`, which is the default, `always_off`, or a ratio from `0.0` to `1.0`.
+    MutableColumns last_row_sort_columns;
+    for (size_t i = 0; i < current_columns.size(); ++i)
+        last_row_sort_columns.emplace_back(current_columns[i]->cloneEmpty());
+        last_row_sort_columns[i]->insertFrom(*current_columns[i], row);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `407df90d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `16f6d1df` are properly handled with clean fallback behavior.

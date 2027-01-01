@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T06:25:04.897Z",
+  "last_updated": "2027-01-01T06:37:55.330Z",
   "total_records": 5139,
   "domains": {
     "A": {
@@ -21417,8 +21417,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "ea7a7d5c74493e1ae7cab3e79fa3cddacea5126592b55b604bfc33d7c6cc56d1",
-      "created_at": "2027-01-01T05:35:28.688Z"
+      "content_hash": "8daaee49d2dd612b06efdc0a8869f953fd650a3ad5b6c8129ab1fbab65ab9042",
+      "created_at": "2027-01-01T06:37:43.280Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -28246,8 +28246,8 @@
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "d72df213fa4a697ca9e80a6c44ac4621eeca982a50f8532549afa0fec933b13b",
-      "created_at": "2026-12-28T05:36:55.658Z"
+      "content_hash": "cc1f0ac2d1964ca9f127c1815bc6d202a10247ea3886156ad16e0cdd0fbaf579",
+      "created_at": "2027-01-01T06:37:35.880Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -28255,8 +28255,8 @@
       "title": "Content & Information Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-learnings-content-information-intelligence-karmada-io-karmada.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "302a3ff664b25cc25c3abed817a5fd3df137d8bd081fa29ace113b3f016f9985",
-      "created_at": "2026-12-26T20:09:02.333Z"
+      "content_hash": "516a3b64c545941806f1bcd5f09934d3b4073279ef7fd1b30f167cd363ce1198",
+      "created_at": "2027-01-01T06:37:55.330Z"
     },
     "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants",
@@ -41244,8 +41244,8 @@
       "title": "Research & Knowledge Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-erkamyaman-rust-anything-research-knowledge-intelligence-erkamyaman-rust-anythin.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "dbc297b22da788b556d8e424f07c4421f07636630161da5e2b19efc48ea90fe8",
-      "created_at": "2026-12-30T06:22:53.033Z"
+      "content_hash": "ac248253e6f09d143837895e0f4b68f8c80623043e663c81cf34ebe0934bf095",
+      "created_at": "2027-01-01T06:37:27.055Z"
     },
     "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-learnings-core-invarian",
@@ -41253,8 +41253,8 @@
       "title": "Research & Knowledge Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-erkamyaman-rust-anything-learnings-research-knowledge-intelligence-erkamyaman-ru.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "e042b32c1b28378089d8a5a26b11f7abb112d00a379d6d46ea010e9fa5453d79",
-      "created_at": "2026-12-30T06:23:13.034Z"
+      "content_hash": "c1d5ae573e3ab7741d94337ec09e67e51a5bf1682e88479124a022ee4818e2a8",
+      "created_at": "2027-01-01T06:37:48.559Z"
     },
     "DOM-D-DB0D402F": {
       "record_id": "DOM-D-DB0D402F",
@@ -43814,8 +43814,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "145049744a63e72a281392afc45ab381e92f7492bc12088c86ce3d2f3bd4cae6",
-      "created_at": "2026-12-30T20:33:47.527Z"
+      "content_hash": "b724b77d606163dccd317d6a506d322edd71cebe32f05b6cce63d4515e0f4120",
+      "created_at": "2027-01-01T06:37:41.391Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -48939,8 +48939,8 @@
       "title": "Research & Knowledge Intelligence: llamaindex/OCRia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-1-research-knowledge-intelligence-llamaindex-ocria-1-core-in.md",
       "repository": "llamaindex/OCRia-1",
-      "content_hash": "311e7cafd34d74546488e3eaa56deb04ce90b30324a611a9e29d90971fb8015c",
-      "created_at": "2026-12-18T00:12:39.146Z"
+      "content_hash": "512b378a47dd2670603743b23b4a3b0c064a79c87dbf04be76d53ac3950d726a",
+      "created_at": "2027-01-01T06:37:25.068Z"
     },
     "DOM-D-2C3FC3C9": {
       "record_id": "DOM-D-2C3FC3C9",
@@ -48990,8 +48990,8 @@
       "title": "Research & Knowledge Intelligence: hf-llamaindex-ocria-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-1-learnings-research-knowledge-intelligence-hf-llamaindex-oc.md",
       "repository": "hf-llamaindex-ocria-1-learnings",
-      "content_hash": "3add9eda32e05bf42f81fdd47e1a44193066d90a2ecf1c12d5f2e5a79656fcf0",
-      "created_at": "2026-12-18T00:13:00.977Z"
+      "content_hash": "ce10fda781535b9400d688ed4e7c6d7aa3200a10c6c142530354802d1dce7c2e",
+      "created_at": "2027-01-01T06:37:49.825Z"
     },
     "domain_intelligence-search-distribution-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-appwrite-appwrite-core-invariants",

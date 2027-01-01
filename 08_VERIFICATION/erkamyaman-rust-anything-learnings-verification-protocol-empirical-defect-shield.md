@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T06:23:12.481Z",
+  "timestamp": "2027-01-01T06:37:47.988Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T06:23:12.481Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T06:37:47.988Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `26cadcd5`  
+> **Source Version**: `3401fd7d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T06:22:50.945Z  
+> **Timestamp**: 2027-01-01T06:37:24.924Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,17 +42,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T06:22:50.941Z  
+> **Harvest Timestamp**: 2027-01-01T06:37:24.918Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `erkamyaman/rust-anything`
-- **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
+- **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Claude Code plugin and skill that also works in Codex and Cursor. Ports TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 18804 stars
+- **Stars / Engagement**: 19032 stars
 
 ---
 
@@ -1965,312 +1965,732 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60b9b7cc` (2026-12-29)
-**Commit Message**: Merge pull request #3186 from ShuaixinHuang/fix/ts-copy-back-regexp
+### Incident Patch 1: `5bd28526` (2026-12-31)
+**Commit Message**: Merge pull request #3334 from draarivpatel-ui/fix/record-node-26
 
-fix(ts): copy changed regular expressions back into mutated arguments
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -15,6 +15,10 @@
+ - PHP: `disk_free_space()`, `disk_total_space()`, `getrusage()`, `localeconv()`, `nl_langinfo()`, `PHP_OS`, `PHP_OS_FAMILY` and `PHP_BINARY` count as reading the environment, like `php_uname()`, so `bridge` keeps a function that uses one in PHP. The recording held this machine's value, such as the path of its PHP binary.
+ - `record` no longer fails as a whole when the original ends the process with the same message on two inputs in a row, such as Python's `sys.exit("bad input")` or Ruby's `abort("bad input")`. It names each of those inputs, as it already did for an exit without a message, and `--allow-dropped` keeps the rest.
+ - `app record` now reads `echo -e 'a\nb' | mytool` from documented examples as bash does, with its escapes and options. Record again to update the saved input.
++- TypeScript: `record`, `bench` and `go` run enums, namespaces, parameter properties, import
++  aliases and `<T>x` assertions on Node 26. Node 26 removed `--experimental-transform-types`, so
++  after Node reports strip-only syntax the imported TS files are transformed with oxc and the
++  original runs again. Node versions that still accept the flag keep the old path.
+ 
+ - `app record` now reads `printf '%s\n' one two | mytool` from documented examples. It also records CRLF, escaped backslashes and `%%` correctly in `printf` formats. Record again to update the saved input.
+ 
+```
+
+**File**: `Cargo.lock` (modified, +322/-0)
+```diff
+@@ -85,6 +85,12 @@ version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+ 
++[[package]]
++name = "base64"
++version = "0.23.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
++
+ [[package]]
+ name = "bitflags"
+ version = "2.13.2"
+@@ -110,6 +116,12 @@ dependencies = [
+  "serde_core",
+ ]
+ 
++[[package]]
++name = "bumpalo"
++version = "3.20.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
++
+ [[package]]
+ name = "bytecount"
+ version = "0.6.9"
+@@ -187,6 +199,15 @@ version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
+ 
++[[package]]
++name = "cobs"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
++dependencies = [
++ "thiserror",
++]
++
+ [[package]]
+ name = "colorchoice"
+ version = "1.0.5"
+@@ -304,6 +325,18 @@ version = "1.19.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
+ 
++[[package]]
++name = "embedded-io"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ef1a6892d9eef45c8fa6b9e0086428a2cca8491aca8f787c534a3d6d0bcb3ced"
++
++[[package]]
++name = "embedded-io"
++version = "0.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d"
++
+ [[package]]
+ name = "encoding_rs"
+ version = "0.8.44"
+@@ -363,6 +396,30 @@ version = "0.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+ 
++[[package]]
++name = "futures-core"
++version = "0.3.34"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
++
++[[package]]
++name = "futures-task"
++version = "0.3.34"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
++
++[[package]]
++name = "futures-util"
++version = "0.3.34"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
++dependencies = [
++ "futures-core",
++ "futures-task",
++ "pin-project-lite",
++ "slab",
++]
++
+ [[package]]
+ name = "globset"
+ version = "0.4.22"
+@@ -391,6 +448,12 @@ version = "0.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+ 
++[[package]]
++name = "hmac-sha1-compact"
++version = "1.1.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "761f7b552454df3a39facd848c99d59e54dc22f239195004081b2829a4e40674"
++
+ [[package]]
+ name = "hybrid-array"
+ version = "0.4.15"
+@@ -535,6 +598,18 @@ version = "1.0.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+ 
++[[package]]
++name = "js-sys"
++version = "0.3.108"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
++dependencies = [
++ "cfg-if",
++ "futures-util",
++ "tokio",
++ "wasm-bindgen",
++]
++
+ [[package]]
+ name = "json5"
+ version = "1.3.8"
+@@ -631,6 +706,21 @@ version = "1.70.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+ 
++[[package]]
++name = "oxc-browserslist"
++version = "5.0.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2cf994144da62c67756b21ca0de8e2a20291d461f93a623a8941b9d9e8ec8dc8"
++dependencies = [
++ "js-sys",
++ "libc",
++ "miniz_oxide",
++ "postcard",
++ "rustc-hash",
++ "serde",
++ "thiserror",
++]
++
+ [[package]]
+ name = "oxc_allocator"
+ version = "0.158.0"
+@@ -685,11 +775,48 @@ dependencies = [
+  "oxc_syntax",
+ ]
+ 
++[[package]]
++name = "oxc_codegen"
++version = "0.158.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4e96b922b09e06196c28df4bc860b692957246ebf705fe1f49198871e0c91d81"
++dependencies = [
++ "bitflags",
++ "cow-utils",
++ "oxc_allocator",
++ "oxc_ast",
++ "oxc_data_structures",
++ "oxc_ecmascript",
++ "oxc_index",
++ "oxc_semantic",
++ "oxc_span",
++ "oxc_str",
++ "oxc_syntax",
++ "rustc-hash",
++ "smallvec",
++]
++
++[[package]]
++name = "oxc_compat"
++version = "0.158.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4a664fbec0ceda1154dff4744b0b94c5a60191faddf14916f
+```
+
+**File**: `Cargo.toml` (modified, +3/-0)
+```diff
+@@ -37,9 +37,12 @@ json5 = "1.3"
+ oxc_allocator = "0.158"
+ oxc_ast = "0.158"
+ oxc_ast_visit = "0.158"
++oxc_codegen = { version = "0.158", default-features = false }
+ oxc_parser = "0.158"
++oxc_semantic = "0.158"
+ oxc_span = "0.158"
+ oxc_syntax = "0.158"
++oxc_transformer = "0.158"
+ percent-encoding = "2"
+ proc-macro2 = { version = "1", features = ["span-locations"] }
+ regex = "1"
+```
+
+**File**: `docs/how-it-works.md` (modified, +3/-1)
+```diff
+@@ -543,7 +543,9 @@ and keeps `owners.json` and `owners.lock`, so a build running at the time keeps
+ `record` runs TS sources as they are: a Node resolve hook follows bundler-style imports
+ (`./errors` to `./errors.ts`), `--resolve-from` supplies npm packages when the repo has none
+ installed, and TS that needs transforming (enums, parameter properties) is retried with
+-`--experimental-transform-types`.
++`--experimental-transform-types` where Node still accepts it. On newer Node versions without
++that flag, `record` and `bench` transform the imported TS files themselves and retry. Only files with
++TypeScript that Node cannot strip are replaced, so plain TypeScript files keep their line coverage.
+ 
+ ## What `analyze` looks at
+ 
+```
+
+**File**: `src/harness.rs` (modified, +188/-49)
+```diff
+@@ -1899,12 +1899,7 @@ fn record_node(
+         ),
+     )?;
+     let out = opts.crate_dir.join(CASES);
+-    // TS sources often import the way bundlers resolve (`./errors`, `./types`): a resolve hook
+-    // lets Node follow them, so the original runs as it is.
+-    let load = reach.map_or("", |_| crate::reach::LOAD_JS);
+-    std::fs::write(work.join("resolve.mjs"), format!("{RESOLVE_JS}{load}"))?;
+-    std::fs::write(work.join("register.mjs"), REGISTER_JS)?;
+-    let register = work.canonical()?.join("register.mjs");
++    let register = write_node_hooks(&work, reach)?;
+     let mut node_args: Vec<String> = strip_types_args().iter().map(|a| a.to_string()).collect();
+     node_args.push(format!("--import={}", file_url(&register)));
+     node_args.extend(opts.node_args.iter().cloned());
+@@ -1916,7 +1911,7 @@ fn record_node(
+                 .with_context(|| format!("resolving {}", dir.display()))
+         })
+         .transpose()?;
+-    let record = |transform: bool| {
++    let record = |transform: bool, transformed: Option<&Path>| {
+         record_cases(cases, &work, &out, "node", sandbox, |inputs, part| {
+             let mut cmd = Command::new("node");
+             if transform {
+@@ -1934,22 +1929,162 @@ fn record_node(
+             if let Some(dir) = &resolve_from {
+                 cmd.env("RUST_ANYTHING_RESOLVE_FROM", dir);
+             }
+-            match reach {
+-                Some(copies) => cmd.env(crate::reach::ENV, copies),
+-                None => cmd.env_remove(crate::reach::ENV),
+-            };
++            set_loaded_text(&mut cmd, reach, transformed);
+             crate::pin::apply(&mut cmd, opts.crate_dir)?;
+             crate::enable::original_only(&mut cmd, &Manifest::load(opts.crate_dir)?);
+             Ok(cmd)
+         })
+     };
+-    if let Err(error) = record(false) {
+-        if !format!("{error:#}").contains("ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX") {
+-            return Err(error);
++    let run = |transformed: Option<&Path>| match record(false, transformed) {
++        Err(error) if transform_flag().is_some() && only_strips_types(&error) => record(true, None),
++        result => result,
++    };
++    let entries = module_entries(manifest, cases);
++    with_ts_transforms(&work, manifest, entries, reach, run)?;
++    Ok(out)
++}
++
++/// Writes the hooks every run of a TS/JS original registers, and returns the file to `--import`.
++/// TS sources often import the way bundlers resolve (`./errors`, `./types`): a resolve hook lets
++/// Node follow them, so the original runs as it is.
++fn write_node_hooks(work: &Path, reach: Option<&Path>) -> Result<PathBuf> {
++    let load = if reach.is_some() || transform_flag().is_none() {
++        crate::reach::LOAD_JS
++    } else {
++        ""
++    };
++    std::fs::write(work.join("resolve.mjs"), format!("{RESOLVE_JS}{load}"))?;
++    std::fs::write(work.join("register.mjs"), REGISTER_JS)?;
++    Ok(work.canonical()?.join("register.mjs"))
++}
++
++/// Tells the load hook which files' text to replace: `reach`'s copies and the transformed ones.
++fn set_loaded_text(cmd: &mut Command, reach: Option<&Path>, transformed: Option<&Path>) {
++    for (name, map) in [(crate::reach::ENV, reach), (TS_TRANSFORMS_ENV, transformed)] {
++        match map {
++            Some(map) => cmd.env(name, map),
++            None => cmd.env_remove(name),
++        };
++    }
++}
++
++fn only_strips_types(error: &anyhow::Error) -> bool {
++    format!("{error:#}").contains("ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX")
++}
++
++/// Runs the original with `run`, and again with its TypeScript transformed here when this Node can
++/// only strip types and has no flag to do more. `run` gets the map of transformed files, if any.
++fn with_ts_transforms<T>(
++    work: &Path,
++    manifest: &Manifest,
++    entries: Vec<PathBuf>,
++    reach: Option<&Path>,
++    run: impl Fn(Option<&Path>) -> Result<T>,
++) -> Result<T> {
++    clear_ts_transforms(work)?;
++    match run(None) {
++        Err(error) if transform_flag().is_none() && only_strips_types(&error) => {}
++        result => return result,
++    }
++    let (map, failed) = prepare_ts_transforms(work, manifest, entries, reach)?;
++    run(Some(&map)).map_err(|error| {
++        if failed.is_empty() || !only_strips_types(&error) {
++            return error;
++        }
++        error.context(failed.join("\n"))
++    })
++}
++
++const TS_TRANSFORMS_ENV: &str = "RUST_ANYTHING_TS_TRANSFORMS";
++
++fn clear_ts_transforms(work: &Path) -> Result<()> {
++    let map = work.join("ts-transformed.json");
++    if map.exists() {
++        std::fs::remove_file(&map).with_context(|| format!("removing {}", map.display()))?;
++    }
++    let dir = work.join("ts-transformed");
++    if dir.exists() {
++        std::fs::remove_dir_all(&dir).with_context(|| format!("removing {}", dir.display()))?;
++    }
++    Ok(())
++}
++
++fn module_entries(manifest: &Manifest, cases: &[Value]) -> Vec<PathBuf> {
++    let mut files: std::collections::BTreeSet<PathBuf> = manifest
++        .exports
++        .iter()
++       
+```
+
+**File**: `src/reach/drivers.rs` (modified, +10/-3)
+```diff
+@@ -80,13 +80,20 @@ if (reachFiles) {
+ }
+ "#;
+ 
+-/// Added to Node's resolve hook: the copy's text for a file that has one.
++/// Added to Node's resolve hook: the copy's text for a file that has one. A transformed file's text
++/// goes in before Node looks at the file, as Node strips the types of a `.ts` file in a package
++/// without a "type" field to tell its format, and refuses the original there.
+ pub const LOAD_JS: &str = r#"
+ import { readFileSync } from 'node:fs'
+-const reachFiles = JSON.parse(readFileSync(process.env.RUST_ANYTHING_REACH, 'utf8'))
++const jsonMap = (env) => env ? JSON.parse(readFileSync(env, 'utf8')) : {}
++const reachFiles = jsonMap(process.env.RUST_ANYTHING_REACH)
++const transformedFiles = jsonMap(process.env.RUST_ANYTHING_TS_TRANSFORMS)
+ export async function load(url, context, next) {
++  const file = url.startsWith('file:') ? fileURLToPath(url) : undefined
++  const transformed = transformedFiles[file]
++  if (transformed !== undefined) return next(url, { ...context, source: readFileSync(transformed, 'utf8') })
+   const loaded = await next(url, context)
+-  const copy = url.startsWith('file:') ? reachFiles[fileURLToPath(url)] : undefined
++  const copy = reachFiles[file]
+   return copy !== undefined && loaded.source != null ? { ...loaded, source: copy } : loaded
+ }
+ "#;
+```
+
+**File**: `src/recording.rs` (modified, +19/-0)
+```diff
+@@ -1636,6 +1636,21 @@ fn percent(reached: u64, lines: u64) -> String {
+     format!("{}%", u128::from(reached) * 100 / u128::from(lines.max(1)))
+ }
+ 
++/// Original files whose source `record` replaced with its own transformed JavaScript. V8's
++/// offsets then describe the replacement, not the file they are reported for.
++fn rust_transformed_files(dir: &Path) -> Vec<std::path::PathBuf> {
++    let Some(work) = dir.parent() else {
++        return Vec::new();
++    };
++    let Ok(text) = std::fs::read_to_string(work.join("ts-transformed.json")) else {
++        return Vec::new();
++    };
++    let Ok(Value::Object(map)) = serde_json::from_str::<Value>(&text) else {
++        return Vec::new();
++    };
++    map.keys().map(std::path::PathBuf::from).collect()
++}
++
+ /// Line coverage of the unit's files from the V8 coverage Node writes to `dir`
+ /// (`NODE_V8_COVERAGE`). A line counts when it has code; it was reached when any of its code ran
+ /// in any of the record runs. Files Node transformed (not only stripped of types) are left out,
+@@ -1658,6 +1673,7 @@ pub fn node_coverage(dir: &Path, m: &Manifest) -> Result<Option<Value>> {
+     if reports.is_empty() {
+         return Ok(None);
+     }
++    let rust_transformed = rust_transformed_files(dir);
+     let mut files: Vec<std::path::PathBuf> =
+         crate::gate::with_local_imports(&m.root, &aliases, unit)
+             .into_iter()
+@@ -1669,6 +1685,9 @@ pub fn node_coverage(dir: &Path, m: &Manifest) -> Result<Option<Value>> {
+     let mut out = Vec::new();
+     let (mut total, mut total_reached) = (0u64, 0u64);
+     for path in files {
++        if rust_transformed.contains(&path) {
++            continue;
++        }
+         let file = path
+             .strip_prefix(&root)
+             .unwrap_or(&path)
+```
+
+**File**: `src/ts/mod.rs` (modified, +1/-0)
+```diff
+@@ -8,6 +8,7 @@ pub mod jsdoc;
+ pub mod require_path;
+ pub mod scan;
+ pub mod shape;
++pub mod transform;
+ pub mod tsconfig;
+ 
+ #[cfg(test)]
+```
+
+---
+
+### Incident Patch 2: `f082c7b0` (2026-12-31)
+**Commit Message**: Merge pull request #3339 from ShuaixinHuang/fix/curl-long-option-values
 
 **File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -18,6 +18,8 @@
+@@ -37,6 +37,8 @@
  
- - `js-compat` now expands `$&` to the match passed to `jsre::get_substitution`. It used to copy text from the input even when a custom `exec` returned a different match.
+ - `app record --http` no longer skips curl examples that group `-G` with other short flags, such as `curl -sG` or `curl -GsS`.
  
-+- TypeScript and JavaScript ports that change an argument in place now update nested regular expressions in the caller's objects, arrays and map values. The wrapper used to keep the old pattern even when the source or flags changed.
++- `app record --http` now records curl examples that use `=` to supply a long option's value, such as `--header='X-Tag: a=b'` or `--data-urlencode='q=a b'`. Record again to include these previously skipped examples.
 +
- ## 6.5.0 (2026-12-29)
+ - `app record --http` now reads curl form options such as `;FileName=Cover.jpg` and `;TYPE=image/jpeg` regardless of case. It could previously skip a file upload or send the options as part of a field's value. It also skips unsupported file lists instead of recording just the first file.
  
- - **Security:** `app capture --save-cases` skips a request or response that holds a private key block (`-----BEGIN ... PRIVATE KEY-----`, also inside JSON or a form) or a known access key format, even when no field name gives it away. Such a key used to be saved in the local case files as plain text. Reported by @rjaysolamo.
+ - `app record --http` resolves `.` and `..` in curl example paths unless the command uses `--path-as-is`. An example like `curl http://localhost/api/../version` could record a different route from the one curl requested.
 ```
 
-**File**: `docs/types.md` (modified, +11/-1)
+**File**: `docs/whole-apps.md` (modified, +4/-0)
 ```diff
-@@ -82,7 +82,17 @@ the marker `{"$regexp": {"source": "a+", "flags": "gi"}}`: in recordings (`cases
- JSON path of `index.cjs` and on the binary wire (as JSON text, tag 8), and `index.cjs` makes a
- `new RegExp(source, flags)` of a result. A `RegExp` inside a structured value reaches a port that
- takes `serde_json::Value` as that marker; `js::RegExp::from_value` reads it and `to_value` writes
--one. `lastIndex` and other own properties do not cross. A port that takes the user's pattern must
-+one. `lastIndex` and other own properties do not cross.
-+
-+When a port changes an argument in place, `index.cjs` compares a nested `RegExp` with the old
-+value at the same property, array index or `Map` key. If the source and flags match, it keeps
-+the caller's instance and its `lastIndex`. Otherwise it uses the decoded pattern.
-+
-+A string key still matches after decoding. An object key becomes a new object, so the wrapper
-+cannot find the old value by that key. Even an unchanged `RegExp` under it starts with
-+`lastIndex` set to zero.
-+
-+A port that takes the user's pattern must
- reproduce the original's engine on it (V8's syntax, its errors and its matching): `bridge` says so
- for each such parameter, and a [domain](../skills/rust-anything/languages/typescript.md#declare-the-domain)
- narrows what `record`, `fuzz` and `gate` draw for it.
+@@ -391,6 +391,10 @@ rust-anything app lift .
+   In a curl example, an explicit `-H` or `--header` for `User-Agent` or `Referer` takes
+   precedence over `-A` or `-e` in either order. For example, `-H 'User-Agent:' -A demo`
+   omits the header, while `-H 'User-Agent;' -A demo` sends an empty value.
++  For supported long curl options, you can separate the option and its value with
++  a space or an equals sign. For example, `--header='X-Tag: a=b' --data='item=a=b'`
++  sends the header `X-Tag: a=b` and the body `item=a=b`. An empty `--data=` sends
++  an empty value. With a short option like `-d=a=b`, the first `=` belongs to the data.
+   Both `--data-urlencode name@file` and `--data-urlencode @file` encode the file byte by byte,
+   so it need not be UTF-8. With `-G`, the encoded data goes in the query, even when short flags
+   are grouped. For example, `curl -sG --data-urlencode 'q=a b' http://localhost:8080/search`
 ```
 
-**File**: `src/codegen.rs` (modified, +61/-5)
+**File**: `src/http.rs` (modified, +54/-4)
 ```diff
-@@ -1989,7 +1989,7 @@ const fromUnits = (units) => {
- /// object (nested objects keep their identity where the shape did not change), what it printed
- /// goes to `process.stdout`, then the result is returned or the error thrown.
- const EFFECTS_CJS: &str = r#"const kindOf = v => Array.isArray(v) ? 'array' : v instanceof Map ? 'map' : v instanceof Set ? 'set'
--  : v instanceof Date ? 'date' : ArrayBuffer.isView(v) ? 'typed'
-+  : v instanceof Date ? 'date' : v instanceof RegExp ? 'regexp' : ArrayBuffer.isView(v) ? 'typed'
-   : v !== null && typeof v === 'object' ? 'object' : 'value'
- const merge = (old, fresh) => kindOf(old) !== 'value' && kindOf(old) === kindOf(fresh) && copyBack(old, fresh) ? old : fresh
- const copyBack = (target, source) => {
-@@ -2019,6 +2019,9 @@ const copyBack = (target, source) => {
-     case 'date':
-       target.setTime(source.getTime())
-       return true
-+    case 'regexp':
-+      // Reuse an unchanged pattern with its caller's lastIndex. Otherwise merge takes the new one.
-+      return target.source === source.source && target.flags === source.flags
-     case 'typed':
-       if (target.length !== source.length) return false
-       for (let i = 0; i < source.length; i++) target[i] = source[i]
-@@ -3558,6 +3561,54 @@ console.log(JSON.stringify(out))
+@@ -2173,10 +2173,16 @@ fn curl_example(line: &str, repo: &Path, doc_dir: &Path) -> Option<(Req, String)
+             let (flag, value) = rest.split_at(1);
+             attached = (!value.is_empty()).then(|| value.to_string());
+             arg = format!("-{flag}");
++        } else if arg.starts_with("--")
++            && let Some((flag, value)) = arg.split_once('=')
++        {
++            // In --data= the empty string is the value. In --data=a=b it is a=b.
++            attached = Some(value.to_owned());
++            arg.truncate(flag.len());
+         }
+         let mut next = || attached.take().or_else(|| args.next());
+         match arg.as_str() {
+-            "-X" | "--request" => method = Some(next()?),
++            "-X" | "--request" => method = Some(next().filter(|s| !s.is_empty())?),
+             "-H" | "--header" => {
+                 add_curl_header(&next()?, &mut headers, &mut removed)?;
+             }
+@@ -2247,8 +2253,10 @@ fn curl_example(line: &str, repo: &Path, doc_dir: &Path) -> Option<(Req, String)
+                 referer = Some(next()?);
+             }
+             "-u" | "--user" => login = Some(next()?),
+-            "-o" | "--output" | "-w" | "--write-out" | "-m" | "--max-time"
+-            | "--connect-timeout" => {
++            "-o" | "--output" | "-m" | "--max-time" | "--connect-timeout" => {
++                next().filter(|s| !s.is_empty())?;
++            }
++            "-w" | "--write-out" => {
+                 next()?;
+             }
+             "--silent"
+@@ -4546,6 +4554,42 @@ binary = true
          }
      }
  
 +    #[test]
-+    fn the_cjs_wrapper_copies_back_changed_regexes() {
-+        let m = fn_manifest(Kind::Napi, &["update"]);
-+        let api =
-+            parse_port("/// Port of `update`.\npub fn update(arg: &mut serde_json::Value) {\n}\n");
-+        let script = [
-+            "function load(require) {\n",
-+            &index_cjs(&m, &api),
-+            r#"
-+}
-+const assert = require('node:assert/strict')
-+const re = (source, flags) => ({ $regexp: { source, flags } })
-+load(() => ({ update: raw => {
-+  const value = JSON.parse(raw)
-+  value.patterns = [re('b', 'g'), re('a', 'i'), re('a', 'g'), {}, re('c', '')]
-+  value.rules.$map[0][1] = re('b', 'gi')
-+  value.rules.$map.reverse()
-+  return JSON.stringify({ after: { 0: value }, error: null, ret: null, stdout: '' })
-+} }))
-+const shared = /a/g
-+shared.lastIndex = 2
-+const patterns = [shared, shared, shared, /old/, {}]
-+const key = { id: 1 }
-+const rules = new Map([['changed', shared], ['same', shared], [key, shared]])
-+const arg = { patterns, rules }
-+module.exports.update(arg)
-+assert.equal(arg.rules, rules)
-+assert.deepEqual(rules.get('changed'), /b/gi)
-+assert.equal(rules.get('same'), shared)
-+// Decoding creates a new object key, so the old value cannot be found by identity.
-+const [decodedKey] = rules.keys()
-+assert.deepEqual(decodedKey, key)
-+assert.notEqual(decodedKey, key)
-+assert.deepEqual(rules.get(decodedKey), /a/g)
-+assert.equal(rules.get(decodedKey).lastIndex, 0)
-+assert.equal(arg.patterns, patterns)
-+assert.deepEqual(patterns[0], /b/g)
-+assert.deepEqual(patterns[1], /a/i)
-+assert.equal(patterns[2], shared)
-+assert.equal(shared.lastIndex, 2)
-+assert.deepEqual(patterns[3], {})
-+assert.deepEqual(patterns[4], /c/)
-+"#,
-+        ]
-+        .concat();
-+        check_cjs(&script);
++    fn curl_long_options_keep_the_value_after_the_first_equals_sign() {
++        let here = Path::new(".");
++        let request = |args: &str| {
++            parse_curl(
++                &format!("curl {args} http://localhost/x?item=a=b"),
++                here,
++                here,
++            )
++        };
++        let req =
++            request("--request=PUT --header='X-Tag: a=b' --data-urlencode='q=a b&c' --data=p=x=y")
++                .unwrap();
++        assert_eq!(req.method, "PUT");
++        assert_eq!(req.path, "/x?item=a=b");
++        assert_eq!(req.headers["X-Tag"], "a=b");
++        assert_eq!(req.body.as_deref(), Some("q=a+b%26c&p=x=y"));
++
++        // An empty value must not consume the next option or the URL.
++        let req = request("--data=p=1 --data= --data-urlencode='=x y'").unwrap();
++        assert_eq!(req.body.as_deref(), Some("p=1&&x+y"));
++        let req = request("-sG --data-urlencode='q=a b' --cookie=lang=en").unwrap();
++        assert_eq!(req.method, "GET");
++        assert_eq!(req.path, "/x?item=a=b&q=a+b");
++        assert_eq!(req.headers["Cookie"], "lang=en");
++        assert!(req.body.is_none());
++        assert!(request("--unsupported=value").is_none());
++        assert!(request("--request=").is_none());
++        assert!(request("--output=").is_none());
++        assert!(request("--max-time=").is_none());
++        assert!(request("--connect-timeout=").is_none());
++        assert!(request("--write-out=").is_some());
++        assert!(request("--data-binary=@../outside").is_none());
++        assert_eq!(request("-d=a=b").unwrap().body.as_deref(), Some("=a=b"));
 +    }
 +
      #[test]
-     fn the_cjs_codec_keeps_marker_shaped_data() {
-         let script = format!(
-@@ -3609,11 +3660,16 @@ assert(encode(/x/y) === '{"$regexp":{"source":"x","flags":"y"}}', 'RegExp marker
- assert(Buffer.isBuffer(round(Buffer.from('hi'))) && round(Buffer.from('hi')).toString() === 'hi', 'Buffer skips Buffer.prototype.toJSON')
- "#
-         );
--        let Ok(out) = std::process::Command::new("node")
--            .args(["-e", &script])
-+        check_cjs(&script);
-+    }
-+
-+    fn check_cjs(script: &str) {
-+        let out = match std::process::Command::new("node")
-+            .args(["-e", script])
-             .output()
--        else {
--            return;
-+        {
-+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return,
-+            result => result.unwrap(),
+     fn curl_user_becomes_a_basic_authorization_header() {
+         let here = Path::new(".");
+@@ -4557,7 +4601,13 @@ binary = true
+             let token = crate::nested::base64_encode(login.as_bytes(), false, true);
+             Some(Some(format!("Basic {token}")))
          };
-         assert!(
-             out.status.success(),
+-        for args in ["-u pen:red", "--user pen:red", "-upen:red", "-su pen:red"] {
++        for args in [
++            "-u pen:red",
++            "--user pen:red",
++            "--user=pen:red",
++            "-upen:red",
++            "-su pen:red",
++        ] {
+             assert_eq!(login(args), basic("pen:red"), "{args}");
+         }
+         assert_eq!(login("-u pen:red -H 'authorization: Bearer x'"), Some(None));
 ```
 
 ---
 
-### Incident Patch 2: `26cadcd5` (2026-12-29)
-**Commit Message**: Merge pull request #3199 from Valltron/fix/windows-reach-paths
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -23,6 +23,7 @@
- - Go: the JSON wrapper sends `[]byte` and `[]uint8` arguments as lists of numbers. A port that changed the slice in place or took a `uint64` alongside it used to receive a base64 string that Rust could not decode as `Vec<i64>`. The wrapper rejects overlapping byte slice arguments before calling Rust if the port can write to either one.
- 
- - On Windows, `record` and `gate` now follow absolute TypeScript and JavaScript imports with a drive letter. Changing a helper loaded by `require` could leave a recording looking current if none of the recorded cases ran the helper.
-+- On Windows, `record` now watches conditions in JavaScript, TypeScript and Python files so it can find inputs that trigger rare exceptions.
- 
- ## 6.5.0 (2026-12-29)
- 
-```
-
-**File**: `src/reach.rs` (modified, +4/-2)
-```diff
-@@ -296,6 +296,8 @@ impl Drop for Copies {
- }
- 
- fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
-+    // Match the paths returned by Node fileURLToPath and Python realpath on Windows.
-+    use crate::walk::Canonical;
-     let units: Vec<PathBuf> = m
-         .exports
-         .iter()
-@@ -305,7 +307,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
-         .collect::<std::collections::BTreeSet<_>>()
-         .into_iter()
-         .collect();
--    let root = m.root.canonicalize().unwrap_or_else(|_| m.root.clone());
-+    let root = m.root.canonical().unwrap_or_else(|_| m.root.clone());
-     let mut out = Copies {
-         sites: Vec::new(),
-         files: Vec::new(),
-@@ -315,7 +317,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
-     let mut map = serde_json::Map::new();
-     let mut paths: Vec<PathBuf> = harness::imported_closure(m, units)
-         .into_iter()
--        .map(|p| p.canonicalize().unwrap_or(p))
-+        .map(|p| p.canonical().unwrap_or(p))
-         .collect();
-     paths.sort();
-     paths.dedup();
-```
-
-**File**: `tests/reach.rs` (modified, +20/-0)
-```diff
-@@ -93,6 +93,26 @@ const FEE_PORT: &str = "pub fn fee(amount: f64) -> Result<f64, String> {\n    \
-     return Err(\"TypeError: frozen amount\".to_string());\n    }\n    \
-     Ok(if amount > 10000.0 { amount * 2.0 } else { 25.0 })\n}\n";
- 
-+#[test]
-+fn python_records_a_rare_exception() {
-+    if common::python().is_none() {
-+        return;
-+    }
-+    let u = unit(
-+        "reach-python-fee",
-+        "fee.py",
-+        "def fee(amount: int) -> int:\n    if amount > 500000 and amount % 9973 == 5:\n        raise TypeError('frozen amount')\n    return amount\n",
-+    );
-+    let reach = record(&u.dir, 20).reach.unwrap();
-+    assert_eq!(reach.complete(), Some(true), "{:?}", reach.lines());
-+    assert!(cases(&u.dir).iter().any(|c| {
-+        c["from"]["source"] == "search"
-+            && c["error"]
-+                .as_str()
-+                .is_some_and(|e| e.contains("frozen amount"))
-+    }));
-+}
-+
- #[test]
- fn a_port_without_a_rare_throw_on_one_line_fails_and_a_correct_one_passes() {
-     if !common::have("node") {
-```
-
----
-
-### Incident Patch 3: `c34b553d` (2026-12-29)
-**Commit Message**: Fix Windows path matching when recording JS and Python branch coverage
+### Incident Patch 3: `cd7fe835` (2026-12-31)
+**Commit Message**: Merge pull request #3338 from ShuaixinHuang/fix/ts-shadow-binding-collisions
 
 **File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -2,6 +2,8 @@
+@@ -51,6 +51,8 @@
  
- ## Unreleased
+ - `record --from-tests` now stores relative TS/JS test paths on Windows and decodes file URLs. A space or parenthesis in a path could leave an escaped or truncated filename in `cases.jsonl`.
  
-+- On Windows, `record` now watches conditions in JavaScript, TypeScript and Python files so it can find inputs that trigger rare exceptions.
++- TypeScript and JavaScript shadows could fail to load or throw during comparison when an export shared a name with an import or a global such as `createRequire`, `legacy0`, `Set` or `Object`. Regenerate the shadow to keep those names separate.
 +
- ## 6.5.0 (2026-12-29)
+ - TS/JS: `record`, `diff` and `shadow` now read stdout as one UTF-8 stream per call. Splitting a character across writes could make a correct port fail and a port printing replacement characters pass.
  
- - **Security:** `app capture --save-cases` skips a request or response that holds a private key block (`-----BEGIN ... PRIVATE KEY-----`, also inside JSON or a form) or a known access key format, even when no field name gives it away. Such a key used to be saved in the local case files as plain text. Reported by @rjaysolamo.
+ - Go: `shadow` now reports a mismatch when the port returns a different sentinel error with the same message. Regenerate the shadow package to pick up the check.
 ```
 
-**File**: `src/reach.rs` (modified, +4/-2)
+**File**: `docs/faq.md` (modified, +4/-0)
 ```diff
-@@ -289,6 +289,8 @@ impl Drop for Copies {
- }
+@@ -84,6 +84,10 @@ original throws, and needs a recorded failing case for every function that fails
  
- fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
-+    // Match the paths returned by Node fileURLToPath and Python realpath on Windows.
-+    use crate::walk::Canonical;
-     let units: Vec<PathBuf> = m
+ **Will my app's API change?** No. Callers import the same functions (or the shadow module, which
+ runs both and returns the original's result while you build confidence).
++If your TypeScript or JavaScript module exports a name the shadow uses internally,
++such as `createRequire` or `Set`, callers can still import it by that name.
++Regenerate older shadows if you see a duplicate declaration when loading them.
++
+ For TypeScript, JavaScript and Python functions that change arguments or print, `shadow`
+ runs the port on copies of the arguments. It preserves the distinction between a Node.js
+ `Buffer` and a plain `Uint8Array` when comparing the arguments after the call.
+```
+
+**File**: `src/shadow.rs` (modified, +103/-5)
+```diff
+@@ -460,17 +460,49 @@ pub fn shadow_with(crate_dir: &Path, out: Option<&Path>, mirror: &Mirror) -> Res
+         default_suffix += 1;
+         default_local = format!("raDefault{default_suffix}");
+     }
++    // A wrapper in module scope can hide a global even inside the helper closure.
++    // Keep the imports and the globals used by the shadow and CODEC_JS available.
++    let reserved = [
++        "console",
++        "createRequire",
++        "globalThis",
++        "process",
++        "structuredClone",
++        "undefined",
++        "Array",
++        "ArrayBuffer",
++        "BigInt",
++        "Buffer",
++        "DataView",
++        "Date",
++        "Error",
++        "JSON",
++        "Map",
++        "Math",
++        "Number",
++        "Object",
++        "Reflect",
++        "RegExp",
++        "Set",
++        "String",
++        "Uint8Array",
++        "WebAssembly",
++    ];
++    let imports: std::collections::HashSet<_> =
++        (0..files.len()).map(|i| format!("legacy{i}")).collect();
++    let conflicts = |name: &str| reserved.contains(&name) || imports.contains(name);
+     let mut aliases: std::collections::BTreeMap<&str, String> = Default::default();
+     let mut n = 0;
+     for name in manifest
          .exports
          .iter()
-@@ -298,7 +300,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
-         .collect::<std::collections::BTreeSet<_>>()
-         .into_iter()
-         .collect();
--    let root = m.root.canonicalize().unwrap_or_else(|_| m.root.clone());
-+    let root = m.root.canonical().unwrap_or_else(|_| m.root.clone());
-     let mut out = Copies {
-         sites: Vec::new(),
-         files: Vec::new(),
-@@ -308,7 +310,7 @@ fn copies(crate_dir: &Path, m: &Manifest) -> Result<Option<Copies>> {
-     let mut map = serde_json::Map::new();
-     let mut paths: Vec<PathBuf> = harness::imported_closure(m, units)
-         .into_iter()
--        .map(|p| p.canonicalize().unwrap_or(p))
-+        .map(|p| p.canonical().unwrap_or(p))
-         .collect();
-     paths.sort();
-     paths.dedup();
-```
-
-**File**: `tests/reach.rs` (modified, +20/-0)
-```diff
-@@ -93,6 +93,26 @@ const FEE_PORT: &str = "pub fn fee(amount: f64) -> Result<f64, String> {\n    \
-     return Err(\"TypeError: frozen amount\".to_string());\n    }\n    \
-     Ok(if amount > 10000.0 { amount * 2.0 } else { 25.0 })\n}\n";
+         .map(|f| f.name.as_str())
+         .chain(manifest.js_only.iter().map(|j| j.name.as_str()))
++        .chain(manifest.classes.iter().map(|c| c.name.as_str()))
+     {
+         let local = if name == "default" {
+             default_local.clone()
+-        } else if crate::ts::exports::valid_module_binding(name) {
++        } else if crate::ts::exports::valid_module_binding(name) && !conflicts(name) {
+             name.to_string()
+         } else {
+             n += 1;
+@@ -489,6 +521,19 @@ pub fn shadow_with(crate_dir: &Path, out: Option<&Path>, mirror: &Mirror) -> Res
+         }
+     };
  
-+#[test]
-+fn python_records_a_rare_exception() {
-+    if common::python().is_none() {
-+        return;
-+    }
-+    let u = unit(
-+        "reach-python-fee",
-+        "fee.py",
-+        "def fee(amount: int) -> int:\n    if amount > 500000 and amount % 9973 == 5:\n        raise TypeError('frozen amount')\n    return amount\n",
-+    );
-+    let reach = record(&u.dir, 20).reach.unwrap();
-+    assert_eq!(reach.complete(), Some(true), "{:?}", reach.lines());
-+    assert!(cases(&u.dir).iter().any(|c| {
-+        c["from"]["source"] == "search"
-+            && c["error"]
-+                .as_str()
-+                .is_some_and(|e| e.contains("frozen amount"))
-+    }));
-+}
++    let export_wrapper = |name: &str, local: &str| {
++        let export = export_as(name, local);
++        // Preserve the wrapper's inferred name without modifying forwarded values.
++        if conflicts(name) {
++            format!(
++                "Object.defineProperty({local}, 'name', {{ value: {} }})\n{export}",
++                serde_json::json!(name)
++            )
++        } else {
++            export
++        }
++    };
 +
- #[test]
- fn a_port_without_a_rare_throw_on_one_line_fails_and_a_correct_one_passes() {
-     if !common::have("node") {
+     let mut code = String::from(
+         "// Generated by rust-anything: runs the TS original and the Rust port side by side.\n\
+          // RUST_ANYTHING_MODE=old: original only. shadow (default): original result, Rust compared.\n\
+@@ -803,19 +848,20 @@ pub fn shadow_with(crate_dir: &Path, out: Option<&Path>, mirror: &Mirror) -> Res
+             name = f.name,
+         ));
+         if local != f.name {
+-            code.push_str(&export_as(&f.name, local));
++            code.push_str(&export_wrapper(&f.name, local));
+         }
+     }
+     for c in &manifest.classes {
+         let i = files.iter().position(|file| *file == c.file).unwrap_or(0);
++        let local = aliases[c.name.as_str()].as_str();
+         let methods: String = c
+             .methods
+             .iter()
+             .map(|m| format!("  {name}(...args: any[]): any {{\n    return this.#call('{name}', args)\n  }}\n", name = m.name))
+             .collect();
+         code.push_str(&format!(
+             "\n/** `{name}`: a TS instance and a Rust instance side by side; callers get the TS results. */\n\
+-             export class {name} {{\n\
++             {export}class {local} {{\n\
+              \x20 #legacy: any = null\n\
+              \x20 #native: any = null\n\
+              \x20 constructor(...args: any[]) {{\n\
+@@ -848,8 +894,12 @@ pub fn shadow_with(crate_dir: &Path, out: Option<&Path>, mirror: &Mirror) -> Res
+              \x20 }}\n\
+              }}\n",
+             name = c.name,
++            export = if local == c.name { "export " } else { "" },
+             shadow_helper = shadow_helper
+         ));
++        if local != c.name {
++            code.push_str(&export_wrapper(&c.name, local));
++        }
+     }
+     let defaults: Vec<&&str> = files
+         .iter()
+@@ -2154,6 +2204,9 @@ assert.equal(s.shadowStats.calls, 3)"#,
+                       export function same(a: string, b: string): boolean { return a.toLowerCase() === b.toLowerCase() }\n\
+                       export function check(s: string): boolean { return s.length > 0 }\n\
+                       export function WeakSet(x: number): number { return x + 1 }\n\
++                      export function createRequire(x: number): number { return x + 2 }\n\
++                      export function legacy0(x: number): number { return x + 3 }\n\
++                      export function raExport1(x: number): number { return x + 4 }\n\
+                       export function raShadow(s: string): string { return s.toUpperCase() }\n";
+         let (root, crate_dir) = bridged("codec-ts", "codec.ts", source);
+         let shadow = super::shadow(&crate_dir, None).unwrap();
+@@ -2162,7 +2215,8 @@ assert.equal(s.shadowStats.calls, 3)"#,
+         
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3199** (2026-12-29): Fix Windows path matching for JavaScript and Python branch coverage (@Valltron)
-- **PR #3198** (2026-12-29): fix(whole-app): see an Azure Functions project as a server (@x7)
-- **PR #3197** (2026-12-29): fix(whole-app): see a Quarkus app as a server (@x7)
-- **PR #3196** (2026-12-29): fix(whole-app): see a Tornado app as a server (@x7)
-- **PR #3195** (2026-12-29): fix(whole-app): see a Koa app as a server (@x7)
-- **PR #3194** (2026-12-29): fix(whole-app): see a gorilla mux router as a server (@x7)
+- **PR #3339** (2026-12-31): fix(http): record curl examples that use --option=value (@ShuaixinHuang)
+- **PR #3338** (2026-12-31): fix(shadow): keep TypeScript exports from hiding imports and globals (@ShuaixinHuang)
+- **PR #3337** (2026-12-31): fix(shadow): resolve TypeScript modules across drives and escape import paths (@ShuaixinHuang)
+- **PR #3336** (2026-12-31): fix(js): record typed array elements even with a custom iterator (@ShuaixinHuang)
+- **PR #3335** (2026-12-31): fix(shadow): keep Python comparisons separate from project exports (@ShuaixinHuang)
+- **PR #3334** (2026-12-31): Transform TypeScript when Node cannot (@draarivpatel-ui)
 
 ---
 
@@ -2296,7 +2716,7 @@ fix(ts): copy changed regular expressions back into mutated arguments
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60b9b7cc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5bd28526`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2304,8 +2724,10 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- TypeScript and JavaScript ports that change an argument in place now update nested regular expressions in the caller's objects, arrays and map values. The wrapper used to keep the old pattern even when the source or flags changed.
-
+- TypeScript: `record`, `bench` and `go` run enums, namespaces, parameter properties, import
+  aliases and `<T>x` assertions on Node 26. Node 26 removed `--experimental-transform-types`, so
+  after Node reports strip-only syntax the imported TS files are transformed with oxc and the
+  original runs again. Node versions that still accept the flag keep the old path.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2315,7 +2737,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60b9b7cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5bd28526` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

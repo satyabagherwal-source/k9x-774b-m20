@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "a29dcd17",
+    "sourceVersion": "9a0c4aa7",
     "license": "MIT",
-    "contentHash": "c1050f200ba4fa247b50e04ccddd69ffdbf48124e042713a29c9ea7e9835488e",
-    "lastHarvestedAt": "2027-01-01T05:35:27.706Z",
+    "contentHash": "ff8ddca58dc9f2c97bf7f16c5ccc785d59e898033f6b81d8ba4387618bd2420b",
+    "lastHarvestedAt": "2027-01-01T06:37:42.495Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "63676b20",
+    "sourceVersion": "f0b7e919",
     "license": "Apache-2.0",
-    "contentHash": "3253e839a735fd05e4b7a1ac840cebf843bc1b2fb1ee64cbbd505125fec43fb9",
-    "lastHarvestedAt": "2026-12-30T23:48:48.822Z",
+    "contentHash": "ad7768710cb4ab490b6bf3ff5e85f6fdb9936d42914a966f2904710d1a373e64",
+    "lastHarvestedAt": "2027-01-01T06:37:35.015Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "60ef4581",
+    "sourceVersion": "34a617d8",
     "license": "Apache-2.0",
-    "contentHash": "b76357f050d7e626c9f4e8693e8eb08f20e68f3fb964767659e9144b24c18a1c",
-    "lastHarvestedAt": "2026-12-30T20:33:46.707Z",
+    "contentHash": "6fd250ff378c62cc07fbb4ca7343e884353e7ac5b114a66e79878092947c2cec",
+    "lastHarvestedAt": "2027-01-01T06:37:40.499Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "26cadcd5",
+    "sourceVersion": "3401fd7d",
     "license": "MIT",
-    "contentHash": "31439d0be5cc1f00456b8dccbdca05e6de2c8ecb5e55efebdbb85ab43fc675fe",
-    "lastHarvestedAt": "2026-12-30T06:22:52.204Z",
+    "contentHash": "edffee0a747cc474e88d980c2ba561387d42ce34f29c0c069394deb0a5731937",
+    "lastHarvestedAt": "2027-01-01T06:37:26.257Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {
@@ -13555,8 +13555,8 @@
     "sourceUrl": "https://huggingface.co/llamaindex/OCRia-1",
     "sourceVersion": "hf-llamaindex-ocria-1",
     "license": "Open-Source",
-    "contentHash": "976f91ad6cf6c1c3c531b6a2c7a9d0b6793f913c86806505163d8cdec07a3a2d",
-    "lastHarvestedAt": "2026-12-18T00:12:38.716Z",
+    "contentHash": "17c7fc52edd5147c735a9e8241fe74615514562084037945e66a1e99bfb476b1",
+    "lastHarvestedAt": "2027-01-01T06:37:24.628Z",
     "learningId": "learn-huggingface-llamaindex-ocria-1"
   },
   "open-wa-wa-automate-nodejs": {
