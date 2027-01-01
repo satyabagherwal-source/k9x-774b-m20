@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T18:33:29.391Z",
+  "last_updated": "2027-01-01T18:54:09.583Z",
   "total_verified_learnings": 9470,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43956,
+  "total_items": 43962,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220383,8 +220383,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "158defe5",
-      "content_hash": "6369a4c4181bc71e68b4369bf9ff16fe0469aa2f57aac483f1c9d6b100c1b203",
+      "source_version": "2fee21e4",
+      "content_hash": "387a20f699236c2374b76042b9bcf0518a375013cf6253b7325934786de4219a",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -220617,6 +220617,11 @@
           "number": 16743,
           "title": "stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17007,
+          "title": "decode page token cursor kind via Rust Lance SSOT",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220624,7 +220629,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T06:40:31.563Z",
+      "verified_at": "2027-01-01T18:53:57.183Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220678,10 +220683,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "158defe5",
-      "content_hash": "94bcdd1129fd4155ca229914cb51f4394a647f77898239f821a0a7493214f8a7",
+      "source_version": "2fee21e4",
+      "content_hash": "6a9cfebf0aad20290f71fd6f4c401e30aecaab7364cd2f8a76f0cbc16f7d24ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T06:40:33.207Z"
+      "persisted_at": "2027-01-01T18:53:59.614Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -261252,8 +261257,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "002770a3",
-      "content_hash": "dae48efc5cacb42fecbb0ce000bfff8c6bf3b7ab29d335da6db616f10cabab7e",
+      "source_version": "60d63332",
+      "content_hash": "726e3c1caeec463d37e64ffe48b795443f8daef5093dd70eed576625b6cb0fbe",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -261436,6 +261441,11 @@
           "number": 16669,
           "title": "name the release that ships the `mirrord kill` fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17006,
+          "title": "replacing the license on a license server (INT-1491)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261443,7 +261453,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T19:26:02.121Z",
+      "verified_at": "2027-01-01T18:53:45.051Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261485,10 +261495,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "002770a3",
-      "content_hash": "f9bcd8f0315914cc41b8bb191d502cf3eb08cc1042764df59d176216bebca165",
+      "source_version": "60d63332",
+      "content_hash": "d1fef7aa06506e042dd72d90295bb6b0287b4dae7b8e1f2fc741f81531f1128a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T19:26:03.720Z"
+      "persisted_at": "2027-01-01T18:53:47.047Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -261497,10 +261507,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "002770a3",
-      "content_hash": "e4dcc890141f4ff7d06dab1a85586debf2c8d9aa553c84a0016780944432ea0c",
+      "source_version": "60d63332",
+      "content_hash": "3823b02da9179a1024355f85e3da288f7c6029013e3e43bf50ca25c88900758d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T19:26:04.226Z"
+      "persisted_at": "2027-01-01T18:53:47.654Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -261681,9 +261691,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d50012607fb178280cf8373730b62de1b31e0c6714445763e0f0dd9630de98b",
+      "content_hash": "1d39a0f535ff4dbc6bb5292db96cbe4e2a8803b445f9870bbe5feb0c7f1b5fc8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T19:26:09.195Z"
+      "persisted_at": "2027-01-01T18:54:04.758Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -261693,9 +261703,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "56a2e9a437c65720c49a7d0cb8907b59e2bf7a319eaa45fadf279ed9de1e5456",
+      "content_hash": "42287ec753a6775770067d47496920c5e02a6cf01aab7a15369d2349d51f6641",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T19:26:09.637Z"
+      "persisted_at": "2027-01-01T18:54:05.306Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -267827,10 +267837,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "6f56438d",
-      "content_hash": "78b9b653805ed182364b9cf9ed9ebe0d9fbdf0546ae93836300da68549ced545",
+      "source_version": "2fee21e4",
+      "content_hash": "4d067722ee9bb6c3f0bba40f4c41b6e0aee13d0c24fd5b99df680e8b8722c319",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T19:24:07.312Z"
+      "persisted_at": "2027-01-01T18:53:59.062Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -268101,9 +268111,9 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dba16f0b071b25136dee7146da0a27bcffb0361e0d52f36693eae39118ec995",
+      "content_hash": "0df951b8a35417f32af77106e8ac5389c03ff303743d1dc06fc27438d74614c4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T19:25:03.262Z"
+      "persisted_at": "2027-01-01T18:54:09.041Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings",
@@ -268125,9 +268135,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d0631bf93ae1fd1df30a32fc0311c39d8cb79a273faf85d09bad12151a4bb6b",
+      "content_hash": "d9f7fdb6f830397c5f5eaac3e48e1a79d0094dd809bdef7c72086aff51a0be7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T06:40:43.732Z"
+      "persisted_at": "2027-01-01T18:54:09.583Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -444230,7 +444240,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-      "content_hash": "b92249005018107e32af39941f638e0d16f524a1033b44277927592f57808494",
+      "content_hash": "44239f815f56fddf3df26857d503139d59258569057593257d7b9d171186f8b9",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md",
       "promoted_rules": [
@@ -444250,7 +444260,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T09:09:48.638Z",
+      "verified_at": "2027-01-01T18:53:41.786Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -444267,9 +444277,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-      "content_hash": "cda4478e347602d287319a1c58efbc6a7d4d8b159d0d8d8f43a817f247d99f70",
+      "content_hash": "225a1f0380d3655f351acf9d9c3dd36d449ecec01df41cdbbd8646fd251c15be",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T11:00:50.154Z"
+      "persisted_at": "2027-01-01T18:53:43.171Z"
     },
     "learn-huggingface-paddlepaddle-paddleocr-vl-1-8": {
       "learning_id": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
@@ -444442,9 +444452,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "85b8521e7217162f701891b6eb450cbafd45947804bf25dcc0fa91c1ec7ee6e1",
+      "content_hash": "896602e0dcfd2ce0cafeeb0b05813a2d8e021f5dce0a6c5f00d023a677092d1e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T11:01:38.615Z"
+      "persisted_at": "2027-01-01T18:54:06.488Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-paddlepaddle-paddleocr-vl-1-8-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-paddlepaddle-paddleocr-vl-1-8-learnings-core-",
@@ -620869,6 +620879,82 @@
       "content_hash": "0af6656c3f82ac8edd00b284b9fe5fce53361e47b90e4d083bf4d3f611a6239e",
       "domain_letter": "G",
       "persisted_at": "2027-01-01T18:33:28.240Z"
+    },
+    "rule-17006": {
+      "learning_id": "rule-17006",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17006,
+      "title": "replacing the license on a license server (INT-1491)",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "60d63332",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T18:53:45.051Z"
+    },
+    "candidate_directive-replacing-the-license-on-a-license-server-int-1491": {
+      "item_id": "candidate_directive-replacing-the-license-on-a-license-server-int-1491",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PQV9-replacing-the-license-on-a-license-server-int-1491.md",
+      "title": "replacing the license on a license server (INT-1491)",
+      "repository": "metalbear-co/mirrord",
+      "source_version": "60d63332",
+      "content_hash": "bf3c0e63486abe4bdcb721dae26e35f1a39bd7fbb1bbc72e17d3ead6b461e20c",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T18:53:46.438Z"
+    },
+    "rule-17007": {
+      "learning_id": "rule-17007",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17007,
+      "title": "decode page token cursor kind via Rust Lance SSOT",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "2fee21e4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T18:53:57.183Z"
+    },
+    "candidate_directive-decode-page-token-cursor-kind-via-rust-lance-ssot": {
+      "item_id": "candidate_directive-decode-page-token-cursor-kind-via-rust-lance-ssot",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q056-decode-page-token-cursor-kind-via-rust-lance-ssot.md",
+      "title": "decode page token cursor kind via Rust Lance SSOT",
+      "repository": "lancedb/lancedb",
+      "source_version": "2fee21e4",
+      "content_hash": "c4e110244e00b16d59dab2c9253c328b7771103b64bb9b3f430f08f5da2d2dbc",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T18:53:58.459Z"
+    },
+    "candidate_directive-docs-replacing-the-license-on-a-license-server-int-1491": {
+      "item_id": "candidate_directive-docs-replacing-the-license-on-a-license-server-int-1491",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q4IR-docs-replacing-the-license-on-a-license-server-int-1491.md",
+      "title": "docs: replacing the license on a license server (INT-1491)",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3f4918f1fc1d4683d89cc596f8f19a36567de3791b81d48746e1c5da48891f0c",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T18:54:04.132Z"
+    },
+    "candidate_directive-nodejs-decode-page-token-cursor-kind-via-rust-lance-ssot": {
+      "item_id": "candidate_directive-nodejs-decode-page-token-cursor-kind-via-rust-lance-ssot",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q7UF-nodejs-decode-page-token-cursor-kind-via-rust-lance-ssot.md",
+      "title": "nodejs): decode page token cursor kind via Rust Lance SSOT",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c4c6fec4db02429d83155fddebf044ee162d340a2780708723d33e71566edee8",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T18:54:08.440Z"
     }
   },
   "ai-builder-brain": {

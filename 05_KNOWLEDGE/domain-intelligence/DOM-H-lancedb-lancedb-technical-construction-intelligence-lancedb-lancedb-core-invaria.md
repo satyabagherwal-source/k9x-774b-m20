@@ -4,24 +4,24 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "6f56438d",
+  "source_version": "2fee21e4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T19:24:06.795Z",
+  "timestamp": "2027-01-01T18:53:58.458Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `6f56438d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T19:24:06.795Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `2fee21e4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T18:53:58.458Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb/lancedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T19:24:03.679Z  
+> **Harvest Timestamp**: 2027-01-01T18:53:55.223Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12170 stars
+- **Stars / Engagement**: 12181 stars
 
 ---
 
@@ -1693,11 +1693,11 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7703** (2026-12-29): **fix(rust): use reqwest for OpenAI embeddings to remove eventsource-stream**
+  *Symptoms*: The [cargo-deny failure](https://github.com/lancedb/lancedb/actions/runs/52575559130/job/162678672949) reproduces on `6f56438d8865a99262ac935a24ba9e31c7d39bc0` with the current advisory database. [RUSTSEC-2026-0733](https://rustsec.org/advisories/RUSTSEC-2026-0733) has no patched release. Even `async-openai` 0.43 enables `eventsource-stream` through its embedding feature.  LanceDB only needs a JSON POST to `/embeddings`. Using the existing reqwest client dependency removes the streaming parser while retaining the public API, custom endpoints, organization headers and exponential backoff for temporary rate limits. Exhausted quotas still fail immediately.  `cargo deny check advisories bans licenses sources` now passes with the existing policy. The OpenAI tests exercise the HTTP exchange against a mock server, including both kinds of HTTP 429 response.
+
 - **Issue #7700** (2026-12-29): **fix(sql): include Flight SQL endpoint and sql_host_override in connection errors**
   *Symptoms*: ## Summary  Closes [ENT-3809](https://linear.app/lancedb/issue/ENT-3809/python-sdk-sql-on-a-remote-connection-without-sql-host-override-fails).  When a remote connection is opened with `host_override` only (without `sql_host_override`) and SQL execution cannot reach or complete the Flight SQL handshake on the derived `port + 1` endpoint, the SDK previously surfaced an opaque `SQL error (request_id=...): transport error` or `SQL query submission timed out` message that named neither Flight SQL, the attempted endpoint URI, nor `sql_host_override`.  ### Changes  - Track on `SqlTarget` whether the normalized Flight SQL endpoint was derived from `host_override` or set explicitly via `sql_host_override`, and retain it on `SqlConnection`. - Append a second-line `Attempted Flight SQL endpoint: <uri> ...` diagnostic on:   - Channel connect timeouts and transport errors (`connect_channel`).   - `check_connection` silent-reply timeouts and client-side transport `Unavailable` statuses.   - `StreamingQuery::open` initial `DoGet`/`DoExchange` submission timeouts and client-side transport/non-gRPC `tonic::Status` failures (identified via `std::error::Error::source(status).is_some()` and absence of server metadata, leaving server-sent gRPC errors untouched). - Clarify `resolve_sql_host_override` `InvalidInput` messages to state that SQL uses Flight SQL and requires `sql_host_override` while preserving existing message substrings and Function-registration endpoint hints. - Add Rust and Python
-
-- **Issue #7693** (2026-12-29): **fix(rust): verify cached RTE shard writer freshness on peer takeover**
-  *Symptoms*: ## Summary  Closes OSS-4436. Follow-up to #7691 (OSS-4156), addressing the cached-writer peer-takeover case noted in review.  Previously, an Embedded RTE `Table` handle with an open cached `ShardWriter` continued serving its local in-memory memtables and manifest even after a peer handle claimed a newer writer epoch for that shard. On both single-shard and multi-shard RTE tables, queries on the original handle missed rows acknowledged by the successor until the cached writer was explicitly closed or replaced.  ## What Changed  - **Single-`HEAD` freshness probe (`ShardWriterEntry::verify_not_peer_fenced`)**:   - Within `MAX_FRESHNESS_PROBE_AGE` (1h, matching Lance's `ShardManifestStore` `MAX_POSITION_AGE`, well inside the 24h `MIN_PRUNE_AGE`), probes `manifest(v + 1)` via a single `Storage::stat` (`HEAD`) call (0 manifest `GET`/`LIST`, 0 `wal/` reads on the uncontended hot path).   - On `Ok` (either peer takeover or concurrent own-writer flush), missing manifest, or expired freshness window, falls back to `writer.check_fenced()` to disambiguate.   - On transient probe errors, fails closed. - **Peer-fenced fallback validation (`validate_peer_fallback` & `select_live_shard_for_read`)**:   - Keeps the fenced entry in `ShardWriterCache` with a `SeqCst` `peer_fenced` latch so ordinary writes continue failing with fencing rather than silently reopening and stealing the epoch back.   - Under `durable_write = false`, uses Dekker-ordered `in_flight_non_durable_writes` admission trackin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1714,1613 +1714,559 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a904d4a9` (2026-12-28)
-**Commit Message**: fix(rte): recover unflushed MemWAL shards on cold-start embedded reads (#7691)
-
-Closes #7051 · [OSS-4156](https://linear.app/lancedb/issue/OSS-4156)
+### Incident Patch 1: `2fee21e4` (2026-12-31)
+**Commit Message**: refactor(nodejs): decode page token cursor kind via Rust Lance SSOT (#7735)
 
 ## Summary
 
-Fixes missing acknowledged rows on the first cold read of an Embedded
-RTE (`enable_rte`) table after an ungraceful writer termination
-(`SIGKILL` / fresh process) before flush.
+- Remove the hand-rolled TypeScript `lpt1.` base64url/JSON parser
+(`inspectPageTokenCursorKind`) from `nodejs/lancedb/query.ts`.
+- Add an internal, non-exported napi helper
+`inspect_page_token_cursor_kind` (`PageTokenCursorInspection`) in
+`nodejs/src/table.rs` that delegates directly to canonical
+`lance::dataset::scanner::decode_page_token`, conservatively mapping
+non-`VectorFrontier` / non-`FtsSearchAfter` `CursorState` variants
+(including any future `#[non_exhaustive]` variants) to `"incompatible"`
+and preserving Rust's `"Invalid page token: ..."` diagnostic in
+`errorMessage`.
+- Preserve all existing pre-inspection guards (`Enterprise` vector
+`unsupported`, `Enterprise` auto + `trackTotalHits`
+`UnsupportedMetadataError`, `Embedded` hybrid vector `unsupported`),
+valid-token error precedence, and public package export boundaries (zero
+new public Rust or `@lancedb/lancedb` JS/TS exports; zero
+wire/token-format changes).
+- Add Rust unit tests in `nodejs/src/table.rs` (using workspace `base64`
+dev-dependency) and Node.js integration/unit tests in
+`nodejs/__test__/pagination.test.ts`.
 
-Previously, `lancedb::table::query::lsm::build_read_context` only read
-committed SSTables from the shard manifest when no live in-process
-`ShardWriter` was cached in `table_writer_cache`, causing acknowledged
-unflushed WAL rows to be invisible until a subsequent write triggered
-writer takeover.
+Linear: OSS-
 
-### Key Changes
-
-1. **Read-Only Cold-Start WAL Recovery
-(`rust/lancedb/src/table/query/lsm.rs`)**:
-- Uses the additive, strictly read-only, non-fencing recovery API merged
-in
-[`lance-format/lance#14118`](https://github.com/lance-format/lance/pull/14118)
-(`DatasetMemWalExt::recover_mem_wal_shards_read_only`, available via
-Lance `v17.0.0-beta.6`) inside `build_read_context` for shards without a
-live cached in-process writer.
-- Reconstructs query-scoped `InMemoryMemTables` without opening a
-`ShardWriter`, bumping `writer_epoch`, claiming leases, or performing
-a
-
-**File**: `rust/lancedb/src/table/merge/lsm.rs` (modified, +40/-2)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -701,6 +701,32 @@ impl ShardWriterCache {
-         }
-     }
- 
-+    /// Return the shard id of the currently cached open writer for `dir_id`, or
-+    /// `None` if no writer is cached, the cached writer belongs to another
-+    /// `dir_id`, or the cached entry is already closed (preserving any
-+    /// `check_replaced` error for [`Self::read_snapshot`]).
-+    #[allow(clippy::redundant_pub_crate)]
-+    pub(crate) async fn cached_shard_id(&self, dir_id: &str) -> Option<Uuid> {
-+        let (shard_id, entry) = {
-+            let guard = self.slot.read().await;
-+            let (shard_id, entry) = guard.as_ref().filter(|(_, e)| e.dir_id == dir_id)?;
-+            (*shard_id, entry.clone())
-+        };
-+        if entry.is_closed().await {
-+            return None;
-+        }
-+        Some(shard_id)
-+    }
-+
-+    #[cfg(test)]
-+    #[allow(clippy::redundant_pub_crate)]
-+    pub(crate) async fn evict_slot_without_closing(&self) -> Option<(Uuid, EvictedShardWriter)> {
-+        let mut guard = self.slot.write().await;
-+        guard
-+            .take()
-+            .map(|(shard_id, entry)| (shard_id, EvictedShardWriter(entry)))
-+    }
-+
-     /// Snapshot the cached writer's shard for the RTE read path: its shard id,
-     /// authoritative in-memory manifest, and active + frozen memtable refs.
-     /// Returns `None` when no writer is currently cached (e.g. nothing has been
-@@ -748,6 +774,16 @@ impl ShardWriterCache {
-     }
- }
- 
-+#[cfg(test)]
-+pub(crate) struct EvictedShardWriter(Arc<ShardWriterEntry>);
-+
-+#[cfg(test)]
-+impl EvictedShardWriter {
-+    pub(crate) async fn close(self) -> Result<()> {
-+        self.0.close().await
-+    }
-+}
-+
- /// The dataset to open a writer on for a write that was planned on `dataset`.
- ///
- /// Reading the input can take long, and `drop_index` finds no writer to refresh
-@@ -1312,7 +1348,7 @@ fn encode_scalar(array: &dyn Array, row: usize) -> Result<Vec<u8>> {
- }
- 
- /// Deterministic shard id for a bucket index.
--fn bucket_shard_id(bucket: u32) -> Uuid {
-+pub(crate) fn bucket_shard_id(bucket: u32) -> Uuid {
-     Uuid::new_v5(&SHARD_NAMESPACE, format!("bucket-{}", bucket).as_bytes())
- }
- 
-@@ -1340,7 +1376,9 @@ fn default_mem_wal_hnsw_params() -> HnswBuildParams {
- ///
- /// Unknown or unparsable keys are ignored; absent keys keep the
- /// [`ShardWriterConfig`] default. The shard id is set by `mem_wal_writer_builder`.
--fn shard_writer_config_from_defaults(defaults: &HashMap<String, String>) -> ShardWriterConfig {
-+pub(crate) fn shard_writer_config_from_defaults(
-+    defaults: &HashMap<String, String>,
-+) -> ShardWriterConfig {
-     let mut config = ShardWriterConfig::default().with_shard_spec_id(SHARDING_SPEC_ID);
-     let bool_of = |key: &str| defaults.get(key).and_then(|s| s.parse::<bool>().ok());
-     let usize_of = |key: &str| defaults.get(key).and_then(|s| s.parse::<usize>().ok());
+@@ -6356,6 +6356,7 @@ dependencies = [
+  "async-trait",
+  "aws-lc-rs",
+  "aws-lc-sys",
++ "base64 0.22.1",
+  "chrono",
+  "env_logger",
+  "futures",
 ```
 
-**File**: `rust/lancedb/src/table/query/lsm.rs` (modified, +133/-49)
+**File**: `nodejs/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -36,7 +36,8 @@ use futures::{StreamExt, TryStreamExt, stream};
- use lance::Dataset;
- use lance::dataset::mem_wal::scanner::{InMemoryMemTableRef, InMemoryMemTables};
- use lance::dataset::mem_wal::{
--    DatasetMemWalExt, LsmScanner, ShardManifestStore, ShardSnapshot, ShardWriterConfig,
-+    DatasetMemWalExt, LsmScanner, ReadOnlyRecoveryOptions, ShardManifestStore, ShardSnapshot,
-+    ShardWriterConfig,
- };
- use lance_index::mem_wal::{MemWalIndexDetails, ShardManifest};
- use uuid::Uuid;
-@@ -46,6 +47,7 @@ use crate::DistanceType;
- use crate::error::{Error, Result};
- use crate::expr::resolve_filter_expr;
- use crate::query::{DEFAULT_TOP_K, QueryFilter, QueryRequest, Select, VectorQueryRequest};
-+use crate::table::merge::lsm::shard_writer_config_from_defaults;
- use crate::utils::default_vector_column;
+@@ -51,6 +51,7 @@ napi-build = "2.3.1"
  
- /// Over-fetch factor for the LSM vector/FTS arms. With the default of `1.0` a
-@@ -367,64 +369,146 @@ async fn build_read_context(
-         ));
-     }
- 
--    let mut snapshots: Vec<ShardSnapshot> = if shard_ids.is_empty() {
--        Vec::new()
--    } else {
--        // Use the dataset's own object store (not `ObjectStore::from_uri`, which
--        // builds a fresh registry and would miss `memory://` and custom-registered
--        // stores). The base path matches `list_mem_wal_latest_shard_ids`.
--        let store = dataset.storage(None).await?;
--        let base_path = dataset.branch_location().path;
--        let scan_batch_size = ShardWriterConfig::default().manifest_scan_batch_size;
--        let io_parallelism = store.io_parallelism();
--
--        // `.buffered` keeps snapshot order and first-error order aligned with
--        // the sorted shard ID list while bounding concurrent shard fetches.
--        stream::iter(shard_ids)
--            .map(|shard_id| {
--                let store = store.clone();
--                let base_path = &base_path;
--                let dir_id = &details.dir_id;
--                let exclude = &exclude;
--                async move {
--                    let manifest_store = ShardManifestStore::new(
--                        store,
--                        base_path,
--                        dir_id,
--                        shard_id,
--                        scan_batch_size,
--                    );
--                    let manifest = manifest_store.latest().await?;
--                    Ok::<_, Error>(manifest.map(|m| snapshot_from_manifest(shard_id, &m, exclude)))
--                }
--            })
--            .buffered(io_parallelism)
--            .try_collect::<Vec<_>>()
--            .await?
--            .into_iter()
--            .flatten()
--            .collect()
--    };
-+    if wal_only {
-+        let snapshots: Vec<ShardSnapshot> = if shard_ids.is_empty() {
-+            Vec::new()
-+        } else {
-+            // Use the dataset's own object store (not `ObjectStore::from_uri`, which
-+            // builds a fresh registry and would miss `memory://` and custom-registered
-+            // stores). The base path matches `list_mem_wal_latest_shard_ids`.
-+            let store = dataset.storage(None).await?;
-+            let base_path = dataset.branch_location().path;
-+            let scan_batch_size = ShardWriterConfig::default().manifest_scan_batch_size;
-+            let io_parallelism = store.io_parallelism();
-+
-+            // `.buffered` keeps snapshot order and first-error order aligned with
-+            // the sorted shard ID list while bounding concurrent shard fetches.
-+            stream::iter(shard_ids)
-+                .map(|shard_id| {
-+                    let store = store.clone();
-+                    let base_path = &base_path;
-+                    let dir_id = &details.dir_id;
-+                    let exclude = &exclude;
-+                    async move {
-+                        let manifest_store = ShardManifestStore::new(
-+                            store,
-+                            base_path,
-+                            dir_id,
-+                            shard_id,
-+                            scan_batch_size,
-+                        );
-+                        let manifest = manifest_store.latest().await?;
-+                        Ok::<_, Error>(
-+                            manifest.map(|m| snapshot_from_manifest(shard_id, &m, exclude)),
-+                        )
-+                    }
-+                })
-+                .buffered(io_parallelism)
-+                .try_collect::<Vec<_>>()
-+                .await?
-+                .into_iter()
-+                .flatten()
-+                .collect()
-+        };
-+        return Ok((snapshots, in_memory));
-+    }
- 
--    // Overlay the live writer only after the on-disk reads have finished.
--    if !wal_only
--        && let Some((id, manifest, memtables)) = writer.read_snapshot(&details.dir_id).await?
--    {
-+    let writer_config = shard_writer_config_from_defaults(&details.writer_config_defaults);
-+    let table_budget = writer_config.max_unflushed_memtable_bytes;
-+    let recovery_options = ReadOnlyRecove
+ [dev-dependencies]
+ # Standalone Rust test binaries have no Node host to resolve Node-API symbols.
++base64.workspace = true
+ napi = { workspace = true, features = ["dyn-symbols"] }
+ lance.workspace = true
+ tempfile.workspace = true
 ```
 
-**File**: `rust/lancedb/src/table/query/lsm/manifest_io_tests.rs` (modified, +592/-0)
+**File**: `nodejs/__test__/pagination.test.ts` (modified, +327/-0)
 ```diff
-@@ -248,3 +248,595 @@ async fn multi_shard_query_samples_writer_after_other_manifest_reads() {
-     );
-     assert!(snapshots.iter().all(|s| !s.sstables.is_empty()));
- }
+@@ -13,6 +13,7 @@ import {
+   PaginationError,
+   QueryPage,
+   type Table,
++  UnsupportedMetadataError,
+   connect,
+ } from "../lancedb";
+ 
+@@ -910,6 +911,332 @@ describe("Cursor pagination", () => {
+ 
+     void PagedEmbedding;
+   });
 +
-+#[tokio::test]
-+async fn multi_shard_query_handles_cached_shard_switch_from_a_to_b() {
-+    let (_dir, db, details, _) = seed_bucketed_rte_table(2).await;
-+    let tracker =
-+        ManifestIoTracker::new(mem_wal_dir_name(&details.dir_id), Duration::from_millis(20));
-+    let table = open_table_with_tracker(&db, tracker.clone(), Some(2)).await;
-+    let schema = id_value_schema();
-+
-+    // Open cached writer for Shard A (via id=3) and write a durable row + delete
-+    // any base row routed to Shard A (e.g., find a base row id in {0, 1} routed to A
-+    // or insert id=4 then delete id=4 in Shard A, plus insert id=3 -> 30).
-+    let mut merge = table.merge_insert(&[]);
-+    merge
-+        .when_matched_update_all(None)
-+        .when_not_matched_insert_all();
-+    merge
-+        .execute(Box::new(RecordBatchIterator::new(
-+            vec![Ok(id_value_batch(schema.clone(), vec![3], vec![30]))],
-+            schema.clone(),
-+        )))
-+        .await
-+        .unwrap();
-+
-+    let native = table.as_native().unwrap();
-+    let ds = native.dataset.get().await.unwrap();
-+    let shard_a = native
-+        .dataset
-+        .shard_writer()
-+        .cached_shard_id(&details.dir_id)
-+        .await
-+        .expect("shard A writer must be cached");
-+
-+    // Pick a key that routes to a DIFFERENT shard B, and also a second key
-+    // routed to shard A that we insert into base or delete via shard A's writer
-+    // so we verify tombstones in A are preserved across the A->B switch.
-+    let route_to_shard = |candidate: i32| {
-+        let probe_batch = id_value_batch(schema.clone(), vec![candidate], vec![candidate]);
-+        let routed = lance::dataset::mem_wal::evaluate_sharding_spec(
-+            &probe_batch,
-+            &details.sharding_specs[0],
-+            ds.schema(),
-+        )
-+        .unwrap();
-+        let derived = arrow_array::cast::as_primitive_array::<arrow_array::types::Int32Type>(
-+            routed.column(0).as_ref(),
-+        )
-+        .value(0);
-+        crate::table::merge::lsm::bucket_shard_id(u32::try_from(derived).unwrap())
-+    };
-+    let mut deleted_base_key_a = None;
-+    for candidate in 4..100i32 {
-+        if route_to_shard(candidate) == shard_a {
-+            deleted_base_key_a = Some(candidate);
-+            break;
-+        }
-+    }
-+    if let Some(del_key) = deleted_base_key_a {
-+        // Seed `del_key` in shard A then tombstone it so we verify the tombstone
-+        // survives the cached shard switch from A to B.
-+        let mut seed_del = table.merge_insert(&[]);
-+        seed_del
-+            .when_matched_update_all(None)
-+            .when_not_matched_insert_all();
-+        seed_del
-+            .execute(Box::new(RecordBatchIterator::new(
-+                vec![Ok(id_value_batch(schema.clone(), vec![del_key], vec![777]))],
-+                schema.clone(),
-+            )))
-+            .await
-+            .unwrap();
-+        table.delete(&format!("id = {del_key}")).await.unwrap();
-+    }
-+
-+    let shard_ids = ds.list_mem_wal_latest_shard_ids().await.unwrap();
-+    assert_eq!(shard_ids.len(), 3);
-+    let (key_b, shard_b) = (100..200i32)
-+        .map(|candidate| (candidate, route_to_shard(candidate)))
-+        .find(|(_, target)| *target != shard_a)
-+        .expect("must find key routing to shard B != shard A");
-+
-+    // Start `build_read_context` which skips cached `shard_a` and starts reading
-+    // the other shards from storage.
-+    tracker.reset();
-+    let mut read = Box::pin(build_read_context(native, &ds, &details, &[]));
-+    std::future::poll_fn(|cx| {
-+        assert!(read.as_mut().poll(cx).is_pending());
-+        if tracker.manifest_reads() > 0 {
-+            std::task::Poll::Ready(())
-+        } else {
-+            std::task::Poll::Pending
-+        }
-+    })
-+    .await;
-+
-+    // While storage recovery is in flight: close shard A (flushing it) and open
-+    // shard B as the new cached writer!
-+    table.close_rte_writers().await.unwrap();
-+    let mut merge_b = table.merge_insert(&[]);
-+    merge_b
-+        .when_matched_update_all(None)
-+        .when_not_matched_insert_all();
-+    merge_b
-+        .execute(Box::new(RecordBatchIterator::new(
-+            vec![Ok(id_value_batch(schema.clone(), vec![key_b], vec![999]))],
-+            schema,
-+        )))
-+        .await
-+        .unwrap();
-+    assert_eq!(
-+        native
-+            .dataset
-+            .shard_writer()
-+            .cached_shard_id(&details.dir_id)
-+            .await,
-+        Some(shard_b)
++  it("delegates cursor-kind inspection to Rust SSOT, preserves pre-inspection guards, and hides internal napi exports", async () => {
++    const arrow = await import("apache-arrow");
++    const publicExports = await import("../lancedb");
++    const { LanceSchema, getRegistry, register, TextEmbeddingFunction } =
++      await import("../lancedb/embedding");
++    const { createAutoQuery, createEmbeddingQuery } = await import(
++      "../lancedb/query"
 +    );
 +
-+    // Query MUST recover skipped shard A via ID-specific fallback AND overlay shard B!
-+    let (snapshots, mem) = read.await.unwrap();
-+    assert!(
-+        snapshots.iter().any(|s| s.shard_id == shard_a),
-+        "skipped shard A must be recovered after cached writer switched to shard B"
++    // Internal napi cursor-inspection plumbing must never leak into the public API.
++    expect("inspectPageTokenCursorKind" in publicExports).toBe(false);
++    expect("PageTokenCursorInspection" in publicExports).toBe(false);
++
++    const dir = tmp.dirSync({ unsafeCleanup: true }).name;
++    const db = await connect(dir);
++    const fnName = `ssot_cursor_${Date.now()}`;
++    @register(fnName)
++    class SsotCursorEmbedding extends TextEmbeddingFunction {
++      ndims(): number {
++        return 2;
++      }
++      async generateEmbeddings(texts: string[]): Promise<number[][]> {
++        return texts.map((_, i) => [1.0, i * 0.1]);
++      }
++      override async computeQueryEmbeddings(_data: string): Promise<number[]> {
++        return [1.0, 0.0];
++      }
++    }
++
++    const fn = getRegistry().get(fnName)!.create();
++    const embSchema = LanceSchema({
++      id: new arrow.Int32(),
++      text: fn.sourceField(new arrow.Utf8()),
++      vector: fn.vectorField(),
++    });
++    const embTable = await db.createTable(
++      "ssot_cursor_table",
++      [
++        { id: 1, text: "alpha one" },
++        { id: 2, text: "alpha two" },
++        { id: 3, text: "alpha three" },
++      ],
++      { schema: embSchema },
 +    );
-+    ass
-```
-
-**File**: `rust/lancedb/tests/rte_cold_read_recovery.rs` (added, +746/-0)
-```diff
-@@ -0,0 +1,746 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// SPDX-FileCopyrightText: Copyright The LanceDB Authors
++    await embTable.createIndex("text", { config: Index.fts() });
 +
-+//! End-to-end tests for Embedded LanceDB RTE cold-start read-only WAL recovery
-+//! (lancedb/lancedb#7051 / OSS-4156).
++    const vectorPage = await embTable
++      .search("alpha", "vector")
++      .paginate(1)
++      .toPage();
++    const ftsPage = await embTable
++      .query()
++      .fullTextSearch("alpha", { columns: "text" })
++      .paginate(1)
++      .toPage();
++    const scanPage = await embTable.query().paginate(1).toPage();
 +
-+use std::collections::BTreeMap;
-+use std::io::{BufRead, BufReader};
-+use std::process::{Command, Stdio};
-+use std::sync::Arc;
++    const vectorToken = vectorPage.nextPageToken!;
++    const ftsToken = ftsPage.nextPageToken!;
++    const scanToken = scanPage.nextPageToken!;
++    expect(vectorToken).toBeDefined();
++    expect(ftsToken).toBeDefined();
++    expect(scanToken).toBeDefined();
 +
-+use arrow_array::{
-+    FixedSizeListArray, Float32Array, Int32Array, RecordBatch, RecordBatchIterator, StringArray,
-+};
-+use arrow_schema::{DataType, Field, Schema};
-+use futures::TryStreamExt;
-+use lance::dataset::mem_wal::DatasetMemWalExt;
-+use lance_arrow::FixedSizeListArrayExt;
-+use lance_index::scalar::FullTextSearchQuery;
-+use lancedb::connect;
-+use lancedb::index::Index;
-+use lancedb::index::scalar::FtsIndexBuilder;
-+use lancedb::index::vector::IvfFlatIndexBuilder;
-+use lancedb::query::{ExecutableQuery, QueryBase};
-+use lancedb::table::RTEWriteSpec;
-+
-+const CHILD_MODE_ENV: &str = "LANCEDB_TEST_RTE_SIGKILL_CHILD_MODE";
-+const CHILD_DB_ENV: &str = "LANCEDB_TEST_RTE_SIGKILL_DB_DIR";
-+
-+fn id_text_schema() -> Arc<Schema> {
-+    Arc::new(Schema::new(vec![
-+        Field::new("id", DataType::Int32, false),
-+        Field::new("text", DataType::Utf8, true),
-+    ]))
-+}
-+
-+fn id_text_batch(rows: &[(i32, &str)]) -> RecordBatch {
-+    RecordBatch::try_new(
-+        id_text_schema(),
-+        vec![
-+            Arc::new(Int32Array::from_iter_values(rows.iter().map(|r| r.0))),
-+            Arc::new(StringArray::from_iter_values(rows.iter().map(|r| r.1))),
-+        ],
-+    )
-+    .unwrap()
-+}
-+
-+fn id_vec_text_schema(dim: i32) -> Arc<Schema> {
-+    Arc::new(Schema::new(vec![
-+        Field::new("id", DataType::Int32, false),
-+        Field::new(
-+            "vector",
-+            DataType::FixedSizeList(Arc::new(Field::new("item", DataType::Float32, true)), dim),
-+            true,
++    // 1. Enterprise AutoQuery continuation: valid fts_search_after dispatches FTS
++    //    directly via table.query().fullTextSearch(...) without snapshot/schema calls,
++    //    while valid vector_frontier fails closed as unsupported with 0 embedding calls.
++    const enterpriseSchemaIpc = Buffer.from(
++      arrow.tableToIPC(
++        new arrow.Table(
++          new arrow.Schema([new arrow.Field("id", new arrow.Int32())]),
 +        ),
-+        Field::new("text", DataType::Utf8, true),
-+    ]))
-+}
-+
-+fn id_vec_text_batch(dim: i32, rows: &[(i32, Vec<f32>, &str)]) -> RecordBatch {
-+    let flat: Vec<f32> = rows.iter().flat_map(|r| r.1.iter().copied()).collect();
-+    let vec_arr = FixedSizeListArray::try_new_from_values(Float32Array::from(flat), dim).unwrap();
-+    RecordBatch::try_new(
-+        id_vec_text_schema(dim),
-+        vec![
-+            Arc::new(Int32Array::from_iter_values(rows.iter().map(|r| r.0))),
-+            Arc::new(vec_arr),
-+            Arc::new(StringArray::from_iter_values(rows.iter().map(|r| r.2))),
-+        ],
-+    )
-+    .unwrap()
-+}
-+
-+async fn collect_id_text(batches: Vec<RecordBatch>) -> BTreeMap<i32, String> {
-+    let mut map = BTreeMap::new();
-+    for batch in batches {
-+        let ids = batch
-+            .column_by_name("id")
-+            .unwrap()
-+            .as_any()
-+            .downcast_ref::<Int32Array>()
-+            .unwrap();
-+        let texts = batch
-+            .column_by_name("text")
-+            .unwrap()
-+            .as_any()
-+            .downcast_ref::<StringArray>()
-+            .unwrap();
-+        for i in 0..batch.num_rows() {
-+            let prev = map.insert(ids.value(i), texts.value(i).to_string());
-+            assert!(prev.is_none(), "duplicate id {}", ids.value(i));
-+        }
-+    }
-+    map
-+}
-+
-+/// Child helper invoked via `Command::new(current_exe())` for true multi-process
-+/// `SIGKILL` crash testing.
-+#[tokio::test]
-+async fn rte_sigkill_child_helper() {
-+    let Ok(mode) = std::env::var(CHILD_MODE_ENV) else {
-+        return;
-+    };
-+    let db_dir = std::env::var(CHILD_DB_ENV).expect("db dir env");
-+    let db = connect(&db_dir).execute().await.unwrap();
-+
-+    match mode.as_str() {
-+        "insert_before_kill" => {
-+            // RTE table with durable unflushed merge_insert.
-+            let table = db.open_table("rte_crash").execute().await.unwrap();
-+            let mut merge = table.merge_insert(&[]);
-+            merge
-+                .when_matched_update_all(None)
-+                .when_not_matched_insert_all();
-+            merge
-+                .execute(Box::new(RecordBatchIterator::new(
-+                    vec![Ok(id_text_batch(&[(2, "unflushed_durable")]))],
-+                    id_text_schema(),
-+                )))
-+                .await
-+                .unwrap();
-+
-+            // Flushed RTE control table.
-+            let flushed = db.open_table("rte_flushed").execute().await.unwrap();
-+            let mut merge_f = flushed.merge_insert(&[]);
-+            merge_f
-+                .when_matched_update_all(None)
-+                .when_not_matched_insert_all();
-+            merge_f
-+                .execute(Box::new(RecordBatchIterator::new(
-+                    vec![Ok(id_text_batch(&[(2, "flushed_ok")]))],
-+                    id_text_schema(),
-+                )))
-+                .await
-+                .unwrap();
-+            flushed.close_rte_writers().await.unwrap();
-+
-+            // Signal parent that durable writes succeeded, then park until SIGKILL.
-+            println!("CHILD_READY"
-```
-
----
-
-### Incident Patch 2: `6f56438d` (2026-12-29)
-**Commit Message**: fix(sql): include Flight SQL endpoint and sql_host_override in connection errors (#7700)
-
-## Summary
-
-Closes
-[ENT-3809](https://linear.app/lancedb/issue/ENT-3809/python-sdk-sql-on-a-remote-connection-without-sql-host-override-fails).
-
-When a remote connection is opened with `host_override` only (without
-`sql_host_override`) and SQL execution cannot reach or complete the
-Flight SQL handshake on the derived `port + 1` endpoint, the SDK
-previously surfaced an opaque `SQL error (request_id=...): transport
-error` or `SQL query submission timed out` message that named neither
-Flight SQL, the attempted endpoint URI, nor `sql_host_override`.
-
-### Changes
-
-- Track on `SqlTarget` whether the normalized Flight SQL endpoint was
-derived from `host_override` or set explicitly via `sql_host_override`,
-and retain it on `SqlConnection`.
-- Append a second-line `Attempted Flight SQL endpoint: <uri> ...`
-diagnostic on:
-  - Channel connect timeouts and transport errors (`connect_channel`).
-- `check_connection` silent-reply timeouts and client-side transport
-`Unavailable` statuses.
-- `StreamingQuery::open` initial `DoGet`/`DoExchange` submission
-timeouts and client-side transport/non-gRPC `tonic::Status
-
-**File**: `python/python/tests/test_sql.py` (modified, +106/-0)
-```diff
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: Apache-2.0
- # SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
-+import socket
- import threading
- from datetime import timedelta
- from uuid import UUID
-@@ -783,3 +784,108 @@ async def test_namespace_sql_execution_controls_are_forwarded(method):
-         cancel_on_drop=True,
-     )
-     assert native.options == [(timedelta(seconds=30), timedelta(seconds=5), True)]
-+
-+
-+def test_execute_query_derived_endpoint_connect_error_names_override():
-+    # Hold the derived port open without listening so another process cannot
-+    # claim it. Connecting either fails immediately (refused) or times out.
-+    with socket.socket() as sql_socket:
-+        sql_socket.bind(("127.0.0.1", 0))
-+        sql_port = sql_socket.getsockname()[1]
-+        rest_port = sql_port - 1
-+        db = lancedb.connect(
-+            "db://smoke",
-+            api_key="test-key",
-+            host_override=f"http://127.0.0.1:{rest_port}",
-+            client_config={"timeout_config": {"connect_timeout": 5}},
-+        )
-+        with pytest.raises(RuntimeError) as exc_info:
-+            db.execute_query("CREATE DATABASE IF NOT EXISTS smoke")
-+
-+    message = str(exc_info.value)
-+    assert f"http://127.0.0.1:{sql_port}" in message
-+    assert "Flight SQL" in message
-+    assert "sql_host_override" in message
-+    assert "Public SQL" not in message
-+
-+
-+def test_execute_query_derived_endpoint_silent_listener_names_override():
-+    stop = threading.Event()
-+    held = []
-+    listener = socket.socket()
-+    listener.bind(("127.0.0.1", 0))
-+    listener.listen(4)
-+    listener.settimeout(0.1)
-+    sql_port = listener.getsockname()[1]
-+    rest_port = sql_port - 1
-+
-+    def accept_silently():
-+        while not stop.is_set():
-+            try:
-+                conn, _ = listener.accept()
-+                held.append(conn)
-+            except TimeoutError:
-+                continue
-+            except OSError:
-+                break
-+
-+    worker = threading.Thread(target=accept_silently, daemon=True)
-+    worker.start()
-+    try:
-+        db = lancedb.connect(
-+            "db://smoke",
-+            api_key="test-key",
-+            host_override=f"http://127.0.0.1:{rest_port}",
-+            client_config={"timeout_config": {"connect_timeout": 5}},
-+        )
-+        with pytest.raises(RuntimeError) as exc_info:
-+            db.execute_query(
-+                "CREATE DATABASE IF NOT EXISTS smoke",
-+                read_timeout=timedelta(milliseconds=300),
-+            )
-+    finally:
-+        stop.set()
-+        listener.close()
-+        worker.join(timeout=2)
-+        for conn in held:
-+            conn.close()
-+
-+    message = str(exc_info.value)
-+    assert "SQL query submission timed out" in message
-+    assert f"http://127.0.0.1:{sql_port}" in message
-+    assert "Flight SQL" in message
-+    assert "sql_host_override" in message
-+    assert "Public SQL" not in message
-+
-+
-+def test_execute_query_without_sql_host_override_succeeds_on_derived_port():
-+    flight = pytest.importorskip("pyarrow.flight")
-+    batch = pa.record_batch({"ok": [1]})
-+
-+    class EchoServer(flight.FlightServerBase):
-+        def do_get(self, context, ticket):
-+            return flight.RecordBatchStream(pa.Table.from_batches([batch]))
-+
-+    with EchoServer("grpc://127.0.0.1:0") as server:
-+        db = lancedb.connect(
-+            "db://smoke",
-+            api_key="test-key",
-+            host_override=f"http://127.0.0.1:{server.port - 1}",
-+        )
-+        result = db.execute_query("CREATE DATABASE IF NOT EXISTS smoke").read_all()
-+        assert result.to_pydict() == {"ok": [1]}
-+
-+
-+def test_execute_query_https_host_override_names_flight_sql_override():
-+    db = lancedb.connect(
-+        "db://smoke",
-+        api_key="test-key",
-+        host_override="https://127.0.0.1:10024",
-+    )
-+    with pytest.raises(ValueError) as exc_info:
-+        db.execute_query("CREATE DATABASE IF NOT EXISTS smoke")
-+
-+    message = str(exc_info.value)
-+    assert "Flight SQL" in message
-+    assert "sql_host_override" in message
-+    assert "Public SQL" not in message
-```
-
-**File**: `rust/lancedb/src/remote/sql.rs` (modified, +65/-8)
-```diff
-@@ -103,6 +103,17 @@ struct SqlConnection {
-     // install a per-call interceptor that records whether a request was dispatched.
-     channel: Channel,
-     client: FlightServiceClient<Channel>,
-+    target: SqlTarget,
-+}
-+
-+impl SqlConnection {
-+    fn endpoint_context(&self, endpoint_hint: &str) -> String {
-+        endpoint_connection_context(&self.target, endpoint_hint)
-+    }
-+
-+    fn status_error(&self, request_id: &str, status: &tonic::Status, endpoint_hint: &str) -> Error {
-+        sql_connection_status_error(request_id, status, &self.target, endpoint_hint)
-+    }
- }
- 
- struct ResultEndpointStream {
-@@ -238,13 +249,13 @@ impl SqlClient {
-                 &request_id,
-                 format!(
-                     "SQL server accepted the connection but sent no reply within {reply_timeout:?}{}",
--                    self.inner.endpoint_hint
-+                    connection.endpoint_context(self.inner.endpoint_hint)
-                 ),
-             )
-         })?;
-         match reply {
-             Err(status) if status.code() == tonic::Code::Unavailable => {
--                Err(sql_status_error(&request_id, &status))
-+                Err(connection.status_error(&request_id, &status, self.inner.endpoint_hint))
-             }
-             _ => Ok(()),
-         }
-@@ -775,7 +786,11 @@ impl SqlClientInner {
-                         .await?;
-                 let client = FlightServiceClient::new(channel.clone())
-                     .max_decoding_message_size(MAX_SQL_MESSAGE_SIZE);
--                Ok::<_, Error>(SqlConnection { channel, client })
-+                Ok::<_, Error>(SqlConnection {
-+                    channel,
-+                    client,
-+                    target,
-+                })
-             })
-             .await
-     }
-@@ -1814,6 +1829,7 @@ fn query_expiration(poll_info: &PollInfo) -> Result<Option<chrono::DateTime<chro
- struct SqlTarget {
-     uri: String,
-     tls: bool,
-+    derived_from_host_override: bool,
- }
- 
- fn resolve_sql_host_override(
-@@ -1826,7 +1842,7 @@ fn resolve_sql_host_override(
-     }
-     let host_override = host_override.ok_or_else(|| Error::InvalidInput {
-         message: format!(
--            "sql_host_override is required when the SQL service endpoint cannot be derived from host_override{endpoint_hint}"
-+            "SQL uses Flight SQL; sql_host_override is required when the Flight SQL endpoint cannot be derived from host_override{endpoint_hint}"
-         ),
-     })?;
-     let parsed = url::Url::parse(host_override).map_err(|err| Error::InvalidInput {
-@@ -1835,7 +1851,7 @@ fn resolve_sql_host_override(
-     if parsed.scheme() != "http" {
-         return Err(Error::InvalidInput {
-             message: format!(
--                "sql_host_override is required for TLS or non-HTTP host overrides{endpoint_hint}"
-+                "SQL uses Flight SQL; sql_host_override is required for TLS or non-HTTP host overrides{endpoint_hint}"
-             ),
-         });
-     }
-@@ -1844,7 +1860,7 @@ fn resolve_sql_host_override(
-         Some(u16::MAX) => {
-             return Err(Error::InvalidInput {
-                 message: format!(
--                    "sql_host_override is required when host_override uses port 65535{endpoint_hint}"
-+                    "SQL uses Flight SQL; sql_host_override is required when host_override uses port 65535{endpoint_hint}"
-                 ),
-             });
-         }
-@@ -1854,6 +1870,7 @@ fn resolve_sql_host_override(
-     Ok(SqlTarget {
-         uri: endpoint_uri("http", parsed.host_str().unwrap(), port),
-         tls: false,
-+        derived_from_host_override: true,
-     })
- }
- 
-@@ -1890,6 +1907,7 @@ fn normalize_sql_host_override(uri: &str) -> Result<SqlTarget> {
-             port,
-         ),
-         tls,
-+        derived_from_host_override: false,
-     })
- }
- 
-@@ -1935,6 +1953,42 @@ fn endpoint_uri(scheme: &str, host: &str, port: u16) -> String {
-     }
- }
- 
-+fn endpoint_connection_context(target: &SqlTarget, endpoint_hint: &str) -> String {
-+    if target.derived_from_host_override {
-+        format!(
-+            "\nAttempted Flight SQL endpoint: {} (derived from host_override because sql_host_override was not set). \
-+             SQL uses Flight SQL; pass sql_host_override with your Flight SQL endpoint URI \
-+             (for example, \"grpc://<host>:10025\" or \"grpc+tls://<host>:10026\").{endpoint_hint}",
-+            target.uri
-+        )
-+    } else {
-+        format!(
-+            "\nAttempted Flight SQL endpoint: {} (from sql_host_override).{endpoint_hint}",
-+            target.uri
-+        )
-+    }
-+}
-+
-+fn sql_connection_status_error(
-+    request_id: &str,
-+    status: &tonic::Status,
-+    target: &SqlTarget,
-+    endpoint_hint: &str,
-+) -> Error {
-+    let mut error = sql_status_error(request_id, status);
-+    if std::error::Error::source(status).is_some()
-+        && let Error::Sql {
-+            message, metadata, ..
-+        } = &mut error
-+        && metadata.server.is_none()
-+        && metadata.error_cod
-```
-
-**File**: `rust/lancedb/src/remote/sql/stream.rs` (modified, +10/-2)
-```diff
-@@ -193,8 +193,16 @@ impl StreamingQuery {
-             client.set_execution_timeout(&mut request);
-             tokio::time::timeout(read_timeout, flight.do_get(request)).await
-         }
--        .map_err(|_| sql_error(&request_id, "SQL query submission timed out"))?
--        .map_err(|error| sql_status_error(&request_id, &error))?;
-+        .map_err(|_| {
-+            sql_error(
-+                &request_id,
-+                format!(
-+                    "SQL query submission timed out{}",
-+                    connection.endpoint_context(client.endpoint_hint)
-+                ),
-+            )
-+        })?
-+        .map_err(|error| connection.status_error(&request_id, &error, client.endpoint_hint))?;
-         let response_job_id = super::sql_job_id_from_metadata(response.metadata());
-         let negotiated = response
-             .metadata()
-```
-
-**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +246/-2)
-```diff
-@@ -2640,27 +2640,31 @@ fn normalizes_supported_uris() {
-         SqlTarget {
-             uri: "http://localhost:10025".to_string(),
-             tls: false,
-+            derived_from_host_override: false,
-         }
-     );
-     assert_eq!(
-         normalize_sql_host_override("grpcs://example.com").unwrap(),
-         SqlTarget {
-             uri: "https://example.com:10026".to_string(),
-             tls: true,
-+            derived_from_host_override: false,
-         }
-     );
-     assert_eq!(
-         normalize_sql_host_override("grpc://[::1]:10025").unwrap(),
-         SqlTarget {
-             uri: "http://[::1]:10025".to_string(),
-             tls: false,
-+            derived_from_host_override: false,
-         }
-     );
-     assert_eq!(
-         normalize_sql_host_override("https://example.com:443").unwrap(),
-         SqlTarget {
-             uri: "https://example.com:443".to_string(),
-             tls: true,
-+            derived_from_host_override: false,
-         }
-     );
- }
-@@ -2672,13 +2676,15 @@ fn derives_plaintext_endpoint_from_host_override() {
-         SqlTarget {
-             uri: "http://localhost:10025".to_string(),
-             tls: false,
-+            derived_from_host_override: true,
-         }
-     );
-     assert_eq!(
-         resolve_sql_host_override(Some("http://localhost:80"), None, "").unwrap(),
-         SqlTarget {
-             uri: "http://localhost:81".to_string(),
-             tls: false,
-+            derived_from_host_override: true,
-         }
-     );
- }
-@@ -2688,7 +2694,21 @@ fn rejects_unsafe_or_ambiguous_endpoints() {
-     assert!(normalize_sql_host_override("ftp://localhost").is_err());
-     assert!(normalize_sql_host_override("grpc://user@localhost").is_err());
-     assert!(normalize_sql_host_override("grpc://localhost/path").is_err());
--    assert!(resolve_sql_host_override(Some("https://localhost"), None, "").is_err());
-+    for host_override in [
-+        None,
-+        Some("https://localhost"),
-+        Some("http://localhost:65535"),
-+    ] {
-+        let error = resolve_sql_host_override(host_override, None, "").unwrap_err();
-+        assert!(matches!(error, Error::InvalidInput { .. }), "{error}");
-+        let message = error.to_string();
-+        assert!(message.contains("Flight SQL"), "{message}");
-+        assert!(
-+            message.contains("sql_host_override is required"),
-+            "{message}"
-+        );
-+        assert!(!message.contains("Public SQL"), "{message}");
-+    }
- }
- 
- #[test]
-@@ -6030,7 +6050,17 @@ async fn check_sql_connection_requires_a_reply_from_the_server() {
-         "{:?}",
-         started.elapsed()
-     );
--    assert!(error.to_string().contains("sent no reply"), "{error}");
-+    let error_message = error.to_string();
-+    assert!(error_message.contains("sent no reply"), "{error_message}");
-+    assert!(
-+        error_message.contains(&format!("http://{silent}")),
-+        "{error_message}"
++        "stream",
++      ),
 +    );
-+    assert!(error_message.contains("Flight SQL"), "{error_message}");
-+    assert!(
-+        error_message.contains("from sql_host_override"),
-+        "{error_message}"
-+    );
-     accept.abort();
- 
-     // A live server passes even though it does not implement ListActions.
-@@ -6057,3 +6087,217 @@ async fn check_sql_connection_requires_a_reply_from_the_server() {
-     shutdown_tx.send(()).unwrap();
-     server.await.unwrap().unwrap();
- }
-+
-+#[tokio::test]
-+async fn sql_endpoint_connect_failure_names_attempted_uri_and_override() {
-+    // Bind without listening so another process cannot claim the port while
-+    // connecting fails immediately (refused) or times out on platforms that drop.
-+    let reserved = tokio::net::TcpSocket::new_v4().unwrap();
-+    reserved.bind("127.0.0.1:0".parse().unwrap()).unwrap();
-+    let sql_port = reserved.local_addr().unwrap().port();
-+    let rest_port = sql_port - 1;
-+    let expected_uri = format!("http://127.0.0.1:{sql_port}");
-+
-+    let config = ClientConfig {
-+        timeout_config: crate::remote::client::TimeoutConfig {
-+            connect_timeout: Some(Duration::from_secs(2)),
-+            ..Default::default()
-+        },
-+        ..Default::default()
++    let enterpriseQueryCalls = 0;
++    let enterpriseSnapshotCalls = 0;
++    let enterpriseSchemaForTokenCalls = 0;
++    const ftsDispatches: Array<{ query: string; columns: string[] | null }> =
++      [];
++    const dispatchedPageSizes: number[] = [];
++    const dispatchedTokens: string[] = [];
++    const enterpriseMock = {
++      isNative: () => false,
++      querySnapshot: async () => {
++        enterpriseSnapshotCalls += 1;
++        throw new Error("querySnapshot must not be called on continuation");
++      },
++      schema: async () => enterpriseSchemaIpc,
++      schemaForPageToken: async () => {
++        enterpriseSchemaForTokenCalls += 1;
++        throw new Error("schemaForPageToken must not be called on Enterprise");
++      },
++      query: () => {
++        enterpriseQueryCalls += 1;
++        return {
++          fullTextSearch: (fts: {
++            query: string;
++            columns: string[] | null;
++          }) => {
++            ftsDispatches.push(fts);
++          },
++          paginate: (size: number) => {
++            dispatchedPageSizes.push(size);
++          },
++          pageToken: (tok: string) => {
++            dispatchedTokens.push(tok);
++          },
++          executePageWithMetadata: async () => ({
++            nextBatch: async () => null,
++            totalHits: () => null,
++            nextPageToken: () => null,
++            schema: () => enterpriseSchemaIpc,
++            close: async () => {
++              // Mock stream has no native resources to release.
++            },
++          }),
++        };
++      },
 +    };
 +
-+    let derived_client = SqlClient::new(
-+        "smoke".into(),
-+        None,
-+        "test-key".into(),
-+        Some(format!("http://127.0.0.1:{rest_port}")),
-+        None,
-+        config.clone(),
-+    );
-+    let error = derived_client
-+        .execute(ExecuteQueryRequest::new(
-+            "CREATE DATABASE IF NOT EXISTS smoke",
-+        ))
-+        .await
-+        .unwrap_err();
-+    assert!(matches!(error, Error::Runtime { .. }), "{error}");
-+    let message = error.to_string();
-+    assert!(message.contains(&expected_uri), "{message}");
-+    assert!(message.contains("Flight SQL"), "{message}");
-+    assert!(message.contains("sql_host_override"), "{message}");
-+    assert!(!message.contains("Public SQL"), "{message}");
-+
-+    let explicit_client = SqlClient::new(
-+        "smoke".into(),
-+        None,
-+        "test-
++    let enterpriseEmbedCalls = 0;
++    const entFtsPage = await createAutoQuery(
++      enterpriseMock as never,
++      "alpha",
++      ["text"],
++      async () => {
++        enterpriseEmbedCalls += 1;
++        return { column: "vector", vector: [1, 0] };
++      },
++    )
++      .paginate(1, { pageToken: ftsToken })
++      .toPage();
++    expect(entFtsP
 ```
 
----
-
-### Incident Patch 3: `a1e6ff13` (2026-12-29)
-**Commit Message**: fix(rust): verify cached RTE shard writer freshness on peer takeover (#7693)
-
-## Summary
-
-Closes OSS-4436. Follow-up to #7691 (OSS-4156), addressing the
-cached-writer peer-takeover case noted in review.
-
-Previously, an Embedded RTE `Table` handle with an open cached
-`ShardWriter` continued serving its local in-memory memtables and
-manifest even after a peer handle claimed a newer writer epoch for that
-shard. On both single-shard and multi-shard RTE tables, queries on the
-original handle missed rows acknowledged by the successor until the
-cached writer was explicitly closed or replaced.
-
-## What Changed
-
-- **Single-`HEAD` freshness probe
-(`ShardWriterEntry::verify_not_peer_fenced`)**:
-- Within `MAX_FRESHNESS_PROBE_AGE` (1h, matching Lance's
-`ShardManifestStore` `MAX_POSITION_AGE`, well inside the 24h
-`MIN_PRUNE_AGE`), probes `manifest(v + 1)` via a single `Storage::stat`
-(`HEAD`) call (0 manifest `GET`/`LIST`, 0 `wal/` reads on the
-uncontended hot path).
-- On `Ok` (either peer takeover or concurrent own-writer flush), missing
-manifest, or expired freshness window, falls back to
-`writer.check_fenced()` to disambiguate.
-  - On transient probe errors, fails closed.
-- **Peer-fenced fall
-
-**File**: `rust/lancedb/src/table/lsm_manifest_io_test_utils.rs` (modified, +327/-16)
+**File**: `nodejs/lancedb/query.ts` (modified, +5/-39)
 ```diff
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: Apache-2.0
- // SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
--use std::collections::HashMap;
-+use std::collections::{HashMap, VecDeque};
- use std::fmt;
- use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
- use std::sync::{Arc, Mutex};
-@@ -21,19 +21,67 @@ use lance_io::storage::{
-     PaginatedListOptions, PaginatedListResult, PutMultipartOptions, PutOptions, PutPayload,
-     PutResult, RenameOptions, StorageBackend,
- };
-+use tokio::sync::Notify;
- use uuid::Uuid;
- 
- use crate::table::RTEWriteSpec;
- use crate::{Connection, Table, connect};
- 
-+#[derive(Debug, Clone)]
-+pub(super) struct PauseHandle {
-+    arrived: Arc<Notify>,
-+    release: Arc<Notify>,
-+    fail_on_release: Arc<AtomicBool>,
-+}
-+
-+impl PauseHandle {
-+    fn new() -> Self {
-+        Self {
-+            arrived: Arc::new(Notify::new()),
-+            release: Arc::new(Notify::new()),
-+            fail_on_release: Arc::new(AtomicBool::new(false)),
-+        }
-+    }
-+
-+    pub(super) async fn wait_arrived(&self) {
-+        self.arrived.notified().await;
-+    }
-+
-+    pub(super) fn release(&self) {
-+        self.release.notify_one();
-+    }
-+
-+    pub(super) fn release_with_error(&self) {
-+        self.fail_on_release.store(true, Ordering::SeqCst);
-+        self.release.notify_one();
-+    }
-+
-+    async fn pause(&self) -> bool {
-+        self.arrived.notify_one();
-+        self.release.notified().await;
-+        self.fail_on_release.load(Ordering::SeqCst)
-+    }
-+}
-+
- #[derive(Debug)]
- pub(super) struct ManifestIoTracker {
-     mem_wal_dir: String,
-     delay: Duration,
-     manifest_reads: AtomicUsize,
-+    manifest_heads: AtomicUsize,
-+    manifest_body_reads: AtomicUsize,
-+    wal_reads: AtomicUsize,
-+    shard_manifest_heads: Mutex<HashMap<Uuid, usize>>,
-+    shard_manifest_body_reads: Mutex<HashMap<Uuid, usize>>,
-+    shard_wal_reads: Mutex<HashMap<Uuid, usize>>,
-     in_flight_shards: Mutex<HashMap<Uuid, usize>>,
-     peak_in_flight_shards: AtomicUsize,
-     fail_shards: Mutex<HashMap<Uuid, Duration>>,
-+    fail_shard_body_reads: Mutex<HashMap<Uuid, Duration>>,
-+    pause_heads: Mutex<HashMap<Uuid, VecDeque<PauseHandle>>>,
-+    pause_body_reads: Mutex<HashMap<Uuid, VecDeque<PauseHandle>>>,
-+    pause_wal_reads: Mutex<HashMap<Uuid, VecDeque<PauseHandle>>>,
-+    pause_wal_puts: Mutex<HashMap<Uuid, VecDeque<PauseHandle>>>,
-     fail_writes: AtomicBool,
+@@ -43,6 +43,7 @@ import {
+   Table as NativeTable,
+   TakeQuery as NativeTakeQuery,
+   VectorQuery as NativeVectorQuery,
++  inspectPageTokenCursorKind,
+ } from "./native";
+ import {
+   QueryPage,
+@@ -2481,41 +2482,6 @@ async function snapshotEmbeddingRoute(
+   };
  }
  
-@@ -43,15 +91,32 @@ impl ManifestIoTracker {
-             mem_wal_dir,
-             delay,
-             manifest_reads: AtomicUsize::new(0),
-+            manifest_heads: AtomicUsize::new(0),
-+            manifest_body_reads: AtomicUsize::new(0),
-+            wal_reads: AtomicUsize::new(0),
-+            shard_manifest_heads: Mutex::new(HashMap::new()),
-+            shard_manifest_body_reads: Mutex::new(HashMap::new()),
-+            shard_wal_reads: Mutex::new(HashMap::new()),
-             in_flight_shards: Mutex::new(HashMap::new()),
-             peak_in_flight_shards: AtomicUsize::new(0),
-             fail_shards: Mutex::new(HashMap::new()),
-+            fail_shard_body_reads: Mutex::new(HashMap::new()),
-+            pause_heads: Mutex::new(HashMap::new()),
-+            pause_body_reads: Mutex::new(HashMap::new()),
-+            pause_wal_reads: Mutex::new(HashMap::new()),
-+            pause_wal_puts: Mutex::new(HashMap::new()),
-             fail_writes: AtomicBool::new(false),
-         })
+-type PageTokenCursorKind =
+-  | "vector_frontier"
+-  | "fts_search_after"
+-  | "incompatible"
+-  | "invalid";
+-
+-function inspectPageTokenCursorKind(pageToken: string): PageTokenCursorKind {
+-  if (!pageToken.startsWith("lpt1.")) {
+-    return "invalid";
+-  }
+-  const encoded = pageToken.slice("lpt1.".length);
+-  if (encoded.length === 0) {
+-    return "invalid";
+-  }
+-  try {
+-    const json = Buffer.from(encoded, "base64url").toString("utf8");
+-    const parsed = JSON.parse(json) as {
+-      v?: unknown;
+-      cursor?: { kind?: unknown };
+-    };
+-    if (parsed?.v !== 1 || typeof parsed?.cursor?.kind !== "string") {
+-      return "invalid";
+-    }
+-    if (parsed.cursor.kind === "vector_frontier") {
+-      return "vector_frontier";
+-    }
+-    if (parsed.cursor.kind === "fts_search_after") {
+-      return "fts_search_after";
+-    }
+-    return "incompatible";
+-  } catch {
+-    return "invalid";
+-  }
+-}
+-
+ async function resolvePinnedEmbeddingMetadata(
+   table: NativeTable,
+   pageToken: string,
+@@ -2562,7 +2528,7 @@ export function createAutoQuery(
+     checkDeadline();
+     const pageToken = pagination?.pageToken;
+     if (pageToken !== undefined) {
+-      const kind = inspectPageTokenCursorKind(pageToken);
++      const { kind, errorMessage } = inspectPageTokenCursorKind(pageToken);
+       if (kind === "fts_search_after") {
+         // Continuations must not resolve a fresh latest snapshot or re-route to
+         // vector search based on newer schema metadata; keep the table handle's
+@@ -2599,7 +2565,7 @@ export function createAutoQuery(
+           { code: "query_mismatch" },
+         );
+       }
+-      throw new PaginationError("Invalid page token", {
++      throw new PaginationError(errorMessage ?? "Invalid page token", {
+         code: "invalid_token",
+       });
      }
- 
-     pub(super) fn reset(&self) {
-         self.manifest_reads.store(0, Ordering::SeqCst);
-+        self.manifest_heads.store(0, Ordering::SeqCst);
-+        self.manifest_body_reads.store(0, Ordering::SeqCst);
-+        self.wal_reads.store(0, Ordering::SeqCst);
-+        self.shard_manifest_heads.lock().unwrap().clear();
-+        self.shard_manifest_body_reads.lock().unwrap().clear();
-+        self.shard_wal_reads.lock().unwrap().clear();
-         self.peak_in_flight_shards.store(0, Ordering::SeqCst);
-         self.in_flight_shards.lock().unwrap().clear();
-     }
-@@ -60,6 +125,45 @@ impl ManifestIoTracker {
-         self.manifest_reads.load(Ordering::SeqCst)
-     }
- 
-+    pub(super) fn manifest_heads(&self) -> usize {
-+        self.manifest_heads.load(Ordering::SeqCst)
-+    }
-+
-+    pub(super) fn manifest_body_reads(&self) -> usize {
-+        self.manifest_body_reads.load(Ordering::SeqCst)
-+    }
-+
-+    pub(super) fn wal_reads(&self) -> usize {
-+        self.wal_reads.load(Ordering::SeqCst)
-+    }
-+
-+    pub(super) fn manifest_heads_for(&self, shard_id: Uuid) -> usize {
-+        self.shard_manifest_heads
-+            .lock()
-+            .unwrap()
-+            .get(&shard_id)
-+            .copied()
-+            .unwrap_or(0)
-+    }
-+
-+    pub(super) fn manifest_body_reads_for(&self, shard_id: Uuid) -> usize {
-+        self.shard_manifest_body_reads
-+            .lock()
-+            .unwrap()
-+            .get(&shard_id)
-+            .copied()
-+            .unwrap_or(0)
-+    }
-+
-+    pub(super) fn wal_reads_for(&self, shard_id: Uuid) -> usiz
+@@ -2667,9 +2633,9 @@ export function createEmbeddingQuery(
+             { code: "unsupported" },
+           );
+         }
+-        const kind = inspectPageTokenCursorKind(pageToken);
++        const { kind, errorMessage } = inspectPageTokenCursorKind(pageToken);
+         if (kind === "invalid") {
+-          throw new PaginationError("Invalid page token", {
++          throw new PaginationError(errorMessage ?? "Invalid page token", {
+             code: "invalid_token",
+           });
+         }
 ```
 
-**File**: `rust/lancedb/src/table/merge/lsm.rs` (modified, +461/-26)
+**File**: `nodejs/src/table.rs` (modified, +231/-1)
 ```diff
-@@ -17,8 +17,9 @@
- //! dataset, and [`close_rte_writers`] closes it.
- 
- use std::collections::HashMap;
--use std::sync::Arc;
--use std::time::Duration;
-+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-+use std::sync::{Arc, Mutex as StdMutex};
-+use std::time::{Duration, Instant};
- 
- use arrow_array::cast::AsArray;
- use arrow_array::types::{
-@@ -30,15 +31,18 @@ use datafusion_physical_plan::SendableRecordBatchStream;
- use futures::{StreamExt, TryStreamExt, stream};
- use lance::Dataset;
- use lance::dataset::mem_wal::scanner::InMemoryMemTables;
-+use lance::dataset::mem_wal::util::{manifest_filename, shard_manifest_path};
- use lance::dataset::mem_wal::{
-     DatasetMemWalExt, ShardManifestStore, ShardWriter, ShardWriterConfig, WalTailer,
-     evaluate_sharding_spec, validate_maintained_indexes_with,
- };
- use lance::index::DatasetIndexExt;
- use lance_arrow::json::{convert_json_columns, has_arrow_json_fields};
-+use lance_core::FenceReason;
- use lance_core::datatypes::{Schema as LanceSchema, SchemaCompareOptions};
- use lance_index::mem_wal::{MemWalIndexDetails, ShardManifest, ShardingField, ShardingSpec};
- use lance_index::vector::hnsw::builder::HnswBuildParams;
-+use lance_io::storage::{Path as ObjectPath, Storage};
- use tokio::sync::RwLock;
- use uuid::Uuid;
- 
-@@ -455,6 +459,69 @@ impl std::fmt::Debug for ShardWriterCache {
+@@ -350,6 +350,59 @@ impl StagedWrite {
      }
  }
  
-+/// How long a single-`HEAD` freshness probe on `manifest(v + 1)` may be trusted
-+/// without falling back to a full `writer.check_fenced()` scan. Matches Lance's
-+/// `ShardManifestStore` `MAX_POSITION_AGE` (1h), leaving a 23h safety margin
-+/// before `MIN_PRUNE_AGE` (24h).
-+const MAX_FRESHNESS_PROBE_AGE: Duration = Duration::from_secs(60 * 60);
-+
-+/// Outcome of sampling a cached [`ShardWriterEntry`] for an RTE read.
-+enum EntrySnapshot {
-+    Live(InMemoryMemTables, Option<Box<ShardManifest>>),
-+    PeerFenced,
-+    Closed,
-+}
-+
-+/// RAII guard tracking in-flight non-durable memtable writes for Dekker
-+/// coordination against `peer_fenced` read fallback validation.
-+struct InFlightWriteGuard<'a>(&'a AtomicUsize);
-+
-+impl<'a> InFlightWriteGuard<'a> {
-+    fn enter(counter: &'a AtomicUsize) -> Self {
-+        counter.fetch_add(1, Ordering::SeqCst);
-+        Self(counter)
-+    }
-+}
-+
-+impl Drop for InFlightWriteGuard<'_> {
-+    fn drop(&mut self) {
-+        self.0.fetch_sub(1, Ordering::SeqCst);
-+    }
-+}
-+
-+/// Observe any terminal poison latched on `writer` in O(1) without iterating
-+/// frozen memtables or scanning pending WAL batches.
++/// Result of inspecting a pagination token's cursor kind via Lance's canonical
++/// `decode_page_token` decoder.
 +///
-+/// Call 1 acquires and releases `state.read()`, serializing after any active
-+/// SSTable flush failure publishing under `state.write()`. Call 2's
-+/// `wal_flusher.check_poisoned()?` is the poison-observation boundary
-+/// `t_poison_obs`.
-+async fn observe_terminal_poison(writer: &ShardWriter) -> lance::Result<()> {
-+    if !writer.config().enable_memtable {
-+        return Ok(());
-+    }
-+    writer.active_memtable_ref().await?;
-+    writer.active_memtable_ref().await?;
-+    Ok(())
++/// Internal helper consumed by `nodejs/lancedb/query.ts` (not re-exported from
++/// the public `@lancedb/lancedb` package entrypoint).
++#[napi(object)]
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct PageTokenCursorInspection {
++    #[napi(ts_type = "'vector_frontier' | 'fts_search_after' | 'incompatible' | 'invalid'")]
++    pub kind: String,
++    pub error_message: Option<String>,
 +}
 +
-+/// Verify that `writer` has no disallowed terminal poison at `t_poison_obs`.
-+async fn check_terminal_poison(
-+    writer: &ShardWriter,
-+    context: &str,
-+    allow_peer_fenced: bool,
-+) -> Result<()> {
-+    match observe_terminal_poison(writer).await {
-+        Ok(()) => Ok(()),
-+        Err(e) if allow_peer_fenced && e.fence_reason() == Some(FenceReason::PeerClaimedEpoch) => {
-+            Ok(())
-+        }
-+        Err(e) => Err(Error::Runtime {
-+            message: format!("{context}: {e}"),
-+        }),
-+    }
-+}
-+
- struct ShardWriterEntry {
-     /// The `dir_id` of the MemWAL the writer was opened for. Another process
-     /// can drop and re-initialize the MemWAL under this one, leaving the cached
-@@ -464,6 +531,22 @@ struct ShardWriterEntry {
-     /// writer was opened. A writer keeps writing these columns for its lifetime.
-     schema: LanceSchema,
-     version: u64,
-+    /// Object store backing this shard's MemWAL manifest directory (matches
-+    /// `ShardWriter::open_with_dataset`).
-+    storage: Arc<Storage>,
-+    /// Shard manifest directory path (`_mem_wal/{dir_id}/{shard_id}/manifest`).
-+    manifest_dir: ObjectPath,
-+    /// Latched to `true` (`SeqCst`) as soon as a peer epoch takeover is
-+    /// observed. Blocks further write admission; recovery eligibility is
-+    /// validated separately via [`Self::validate_peer_fallback`].
-+    peer_fenced: AtomicBool,
-+    /// Number of admitted non-durable memtable writes currently in flight.
-+    in_flight_non_durable_writes: AtomicUsize,
-+    /// Monotonic timestamp at which the writer's manifest version was last
-+    /// confirmed to be the shard tip (conservative lower bound).
-+    confirmed_at: StdMutex<Instant>,
-+    #[cfg(test)]
-+    force_probe_expired: AtomicBool,
-     inner: RwLock<Option<ShardWriter>>,
-     /// Coordinates RTE writes against deletes on this shard writer:
-     /// - `put` (`merge_insert`) takes a shared read guard so concurrent upserts
-@@ -475,16 +558,57
-```
-
-**File**: `rust/lancedb/src/table/query/lsm.rs` (modified, +21/-17)
-```diff
-@@ -420,14 +420,14 @@ async fn build_read_context(
-         .with_writer_options(writer_config.into())
-         .with_max_resident_bytes(table_budget);
- 
--    // Peek which shard (if any) is currently owned by a live cached writer so
--    // we skip redundant storage WAL replay for it; verify after sampling the
--    // writer below that the live writer actually supplied that exact shard's
--    // manifest, falling back to storage recovery if the writer closed or
--    // switched to another shard while the other shards were being recovered.
-+    // Unified live-shard selection and pre-recovery validation: if the cached
-+    // writer has not observed peer fencing, skip redundant storage WAL replay
-+    // for its shard (sampling and validating it in `read_snapshot` below); if
-+    // peer fencing was already observed, validate fallback eligibility strictly
-+    // before including the shard in storage recovery.
-     let skipped_live_shard = writer
--        .cached_shard_id(&details.dir_id)
--        .await
-+        .select_live_shard_for_read(&details.dir_id)
-+        .await?
-         .filter(|id| shard_ids.binary_search(id).is_ok());
- 
-     let shards_to_recover: Vec<Uuid> = shard_ids
-@@ -479,24 +479,28 @@ async fn build_read_context(
-     }
- 
-     // If we skipped a shard expecting the live writer to supply it, and that
--    // writer closed or switched to a different shard before `read_snapshot`,
--    // recover the skipped shard read-only under the remaining table budget.
-+    // writer closed, was peer-fenced, or switched to a different shard before
-+    // `read_snapshot`, recover the skipped shard read-only under the remaining
-+    // table budget, then run a final post-recovery poison check before returning.
-     if let Some(skipped_id) = skipped_live_shard
-         && !live_supplied_skipped_manifest
--        && let Some(rec) = dataset
-+    {
-+        if let Some(rec) = dataset
-             .recover_mem_wal_shard_read_only(
-                 skipped_id,
-                 recovery_options.with_max_resident_bytes(table_budget.saturating_sub(used_bytes)),
-             )
-             .await?
--    {
--        upsert_snapshot(
--            &mut snapshots,
--            snapshot_from_manifest(skipped_id, &rec.manifest, &exclude),
--        );
--        if let Some(mem) = rec.in_memory {
--            in_memory.entry(skipped_id).or_insert(mem);
-+        {
-+            upsert_snapshot(
-+                &mut snapshots,
-+                snapshot_from_manifest(skipped_id, &rec.manifest, &exclude),
-+            );
-+            if let Some(mem) = rec.in_memory {
-+                in_memory.entry(skipped_id).or_insert(mem);
++/// Classify a pagination token's cursor kind using Lance's canonical
++/// `decode_page_token` SSOT decoder.
++///
++/// Internal helper consumed by `nodejs/lancedb/query.ts` (not re-exported from
++/// the public `@lancedb/lancedb` package entrypoint).
++#[napi(catch_unwind)]
++pub fn inspect_page_token_cursor_kind(page_token: String) -> PageTokenCursorInspection {
++    match lance::dataset::scanner::decode_page_token(&page_token) {
++        Ok(Some(tok)) => {
++            let kind = match tok.cursor {
++                lance::dataset::scanner::CursorState::VectorFrontier(_) => "vector_frontier",
++                lance::dataset::scanner::CursorState::FtsSearchAfter { .. } => "fts_search_after",
++                lance::dataset::scanner::CursorState::ScanKeyset(_)
++                | lance::dataset::scanner::CursorState::OrderKeyset { .. }
++                | lance::dataset::scanner::CursorState::RankedWindowHandle { .. } => "incompatible",
++                // CursorState is #[non_exhaustive]; conservatively classify unknown
++                // future variants as incompatible so callers fail closed with query_mismatch.
++                _ => "incompatible",
++            };
++            PageTokenCursorInspection {
++                kind: kind.to_string(),
++                error_message: None,
 +            }
-         }
-+        writer.check_post_recovery_poison(&details.dir_id).await?;
-     }
- 
-     Ok((snapshots, in_memory))
-```
-
-**File**: `rust/lancedb/src/table/query/lsm/manifest_io_tests.rs` (modified, +1136/-7)
-```diff
-@@ -130,11 +130,14 @@ async fn single_writer_rte_query_skips_active_shard_manifest_disk_read() {
-         build_read_context(table.as_native().unwrap(), &dataset, &details, &[])
-             .await
-             .unwrap();
--    assert_eq!(tracker.manifest_reads(), 0);
-+    assert_eq!(tracker.manifest_heads(), 1);
-+    assert_eq!(tracker.manifest_body_reads(), 0);
-+    assert_eq!(tracker.wal_reads(), 0);
-     assert_eq!(live_snapshots.len(), 1);
-     assert_eq!(live_mem.len(), 1);
- 
--    // Public query path also avoids reading the active shard manifest from storage.
-+    // Public query path also avoids reading the active shard manifest body or WAL from storage,
-+    // issuing only a single HEAD freshness probe on manifest(v + 1).
-     tracker.reset();
-     let batches: Vec<RecordBatch> = table
-         .query()
-@@ -146,7 +149,9 @@ async fn single_writer_rte_query_skips_active_shard_manifest_disk_read() {
-         .unwrap();
-     let total_rows: usize = batches.iter().map(RecordBatch::num_rows).sum();
-     assert_eq!(total_rows, 2);
--    assert_eq!(tracker.manifest_reads(), 0);
-+    assert_eq!(tracker.manifest_heads(), 1);
-+    assert_eq!(tracker.manifest_body_reads(), 0);
-+    assert_eq!(tracker.wal_reads(), 0);
- 
-     // Closing the cached writer forces the next read context to load from storage.
-     table.close_rte_writers().await.unwrap();
-@@ -155,7 +160,7 @@ async fn single_writer_rte_query_skips_active_shard_manifest_disk_read() {
-         build_read_context(table.as_native().unwrap(), &dataset, &details, &[])
-             .await
-             .unwrap();
--    assert!(tracker.manifest_reads() >= 1);
-+    assert!(tracker.manifest_body_reads() >= 1);
-     assert!(disk_mem.is_empty());
-     assert_eq!(disk_snapshots.len(), 1);
-     assert_eq!(disk_snapshots[0].shard_id, live_snapshots[0].shard_id);
-@@ -749,14 +754,19 @@ async fn multi_shard_live_writer_skips_storage_replay_for_own_shard() {
-         .await
-         .unwrap();
- 
--    // Inject a failure on `own_shard` manifest reads — if `build_read_context`
--    // tried to read `own_shard` from storage instead of skipping it, this would fail!
--    tracker.fail_shard_after(own_shard, Duration::ZERO);
-+    // Inject a failure on `own_shard` manifest body/list reads while allowing the
-+    // single HEAD freshness probe to succeed — if `build_read_context` tried to
-+    // recover `own_shard` from storage instead of skipping it, this would fail!
-+    tracker.reset();
-+    tracker.fail_shard_body_reads_after(own_shard, Duration::ZERO);
-     let (snapshots, mem) = build_read_context(native, &ds, &details, &[])
-         .await
-         .unwrap();
-     assert_eq!(snapshots.len(), 3);
-     assert!(mem.contains_key(&own_shard));
-+    assert_eq!(tracker.manifest_heads_for(own_shard), 1);
-+    assert_eq!(tracker.manifest_body_reads_for(own_shard), 0);
-+    assert_eq!(tracker.wal_reads_for(own_shard), 0);
- }
- 
- #[tokio::test]
-@@ -840,3 +850,1122 @@ async fn build_read_context_applies_unversioned_writer_config_defaults_geometry(
- 
-     table.close_rte_writers().await.unwrap();
- }
-+
-+async fn upsert_id_value(
-+    table: &crate::Table,
-+    schema: std::sync::Arc<arrow_schema::Schema>,
-+    ids: Vec<i32>,
-+    values: Vec<i32>,
-+) -> crate::Result<()> {
-+    let mut merge = table.merge_insert(&[]);
-+    merge
-+        .when_matched_update_all(None)
-+        .when_not_matched_insert_all();
-+    merge
-+        .execute(Box::new(RecordBatchIterator::new(
-+            vec![Ok(id_value_batch(schema.clone(), ids, values))],
-+            schema,
-+        )))
-+        .await?;
-+    Ok(())
-+}
-+
-+async fn query_id_values(
-+    table: &crate::Table,
-+) -> crate::Result<std::collections::BTreeMap<i32, i32>> {
-+    let batches: Vec<RecordBatch> = table.query().execute().await?.try_collect().await?;
-+    let mut rows = std::collections::BTreeMap::new();
-+    for batch in batches {
-+        let ids = batch
-+            .column_by_name("id")
-+            .unwrap()
-+            .as_any()
-+            .downcast_ref::<arrow_array::Int32Array>()
-+            .unwrap();
-+        let vals = batch
-+            .column_by_name("value")
-+            .unwrap()
-+            .as_any()
-+            .downcast_ref::<arrow_array::Int32Array>()
-+            .unwrap();
-+        for i in 0..batch.num_rows() {
-+            rows.insert(ids.value(i), vals.value(i));
 +        }
++        Ok(None) => PageTokenCursorInspection {
++            kind: "invalid".to_string(),
++            error_message: Some(
++                lancedb::query::PaginationError::InvalidPageToken {
++                    message: "page_token must not be empty".to_string(),
++                }
++                .to_string(),
++            ),
++        },
++        Err(err) => PageTokenCursorInspection {
++            kind: "invalid".to_string(),
++            error_message: Some(lancedb::query::PaginationError::from(err).to_string()),
++        },
 +    }
-+    Ok(rows)
 +}
 +
-+async fn setup_tracked_unsharded_table(
-+    defaults: &[(&str, &str)],
-+) -> (
-+    tempfile::TempDir,
-+    crate::Connection,
-+    crate::Table,
-+    std::sync::Arc<ManifestIoTracker>,
-+    MemWalIndexDetails,
-+) {
-+    let dir = tempfile::tempdir().unwrap();
-+    let db = connect(dir.path().to_str().unwrap())
-+        .execute()
-+        .await
-+        .unwrap();
-+    let schema = id_value_schema();
-+    let setup = db
-+        .create_table("items", id_value_batch(schema, vec![1], vec![10]))
-+        .execute()
-+        .await
-+        .unwrap();
-+    setup.set_unenforced_primary_key(["id"]).await.unw
+ #[napi]
+ pub struct Table {
+     // We keep a duplicate of the table name so we can use it for error
+@@ -3704,7 +3757,7 @@ fn parse_cleanup_options(
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{IndexConfig, from_tag_hint};
++    use super::{IndexConfig, from_tag_hint, inspect_page_token_cursor_kind};
+ 
+     #[test]
+     fn from_tag_hint_uses_escaped_javascript_string_literals() {
+@@ -3840,4 +3893,181 @@ mod tests {
+             Some(0)
+         );
+     }
++
++    fn make_raw_lpt1_token(json: &serde_json::Value) -> String {
++        use base64::Engine as _;
++
++        format!(
++            "lpt1.{}",
++            base64::engine::general_purpose::URL_SAFE_NO_PAD
++                .encode(serde_json::to_vec(json).unwrap())
++        )
++    }
++
++    #[test]
++    fn test_inspect_page_token_cursor_kind_valid_variants() {
++        use lance::dataset::SnapshotIdentity;
++        use lance::dataset::scanner::{
++            CursorState, EncodedSortKey, PageTokenV1, ScanResumePoint,
++            VECTOR_COMPUTE_PROFILE_CANONICAL_F32_X8_NO_FMA, VectorFrontierCursor,
++            VectorPaginationMode, encode_page_token,
++        };
++
++        let snap = SnapshotIdentity::parse(&format!("v1:{}", "a".repeat(64))).unwrap();
++        let query_fp = "b".repeat(64);
++        let cases = [
++            (
++                CursorState::VectorFrontier(Box::new(VectorFrontierCursor {
++                    compute_profile: VECTOR_COMPUTE_PROFILE_CANONICAL_F32_X8_NO_FMA,
++                    mode: VectorPaginationMode::ProgressiveRelaxed.as_wire_u8(),
++                    active_start: 0,
++                    active_end: 1,
++                    main_score_key: 0,
++                    main_row_id: 1,
++                    catchup_start: None,
++                    catchup_score_key: None,
++                    catchup_row_id: None,
++                    flat_exhausted: false,
++                    frontier_emitted: 1,
++                    band_start_emitted: None,
++                    band_size: None,
++                    band_last_exact_key: None,
++                    band_last_exact_row_id: None,
++                    exhausted_b64: String::new(),
++                    prefetch_chunk_id: None,
++                    prefetch_offset: None,
++                })),
++                "vector_frontier",
++            ),
++            (
++                CursorState::FtsSearchAfter {
++                    score_bits: 1.5_f32.to_bits(),
++                    row_addr: 42,
++                },
++                "fts_search_after",
++            ),
++            (
++ 
 ```
 
-**File**: `rust/lancedb/tests/rte_cold_read_recovery.rs` (modified, +174/-0)
+---
+
+### Incident Patch 2: `ce34cede` (2026-12-31)
+**Commit Message**: refactor(rust): replace obsolete MatchQuery clone-and-compare shim with exhaustive destructuring (#7734)
+
+## Summary
+
+- Replace the pre-`v17.0.0-beta.7` clone-and-compare shim in
+`unsupported_namespace_match_feature`
+(`rust/lancedb/src/table/query.rs`) with exhaustive borrowed
+`MatchQuery` field destructuring now that Lance `v17.0.0-beta.8` exposes
+`MatchQuery::last_as_prefix` directly.
+- Replace the matching pre-`v17.0.0-beta.7` JSON deserialization shim in
+`test_namespace_query_prefix_match_preserves_local_semantics` with
+`MatchQuery::new(...).with_last_as_prefix(true)`.
+- Preserve the existing local-routing fallback for `last_as_prefix`
+(since `lance-namespace-reqwest-client 0.13.0` still does not expose
+`last_as_prefix` on the wire) and preserve the exact unsupported-feature
+check order (`document_granularity`, automatic `fuzziness: None`, then
+`last_as_prefix`).
+
+Linear: OSS-4490
+
+## Verification
+
+- `cargo fmt --check`
+- `cargo clippy -p lancedb --all-targets --all-features -- -D warnings`
+- `cargo test -p lancedb --lib --
+table::query::tests::test_namespace_query_unsupported_fts_features_fall_back_locally
+table::query::tests::test_namespace_fts_operators_and_unbounded_counts
+
+
+**File**: `rust/lancedb/src/table/query.rs` (modified, +22/-45)
 ```diff
-@@ -744,3 +744,177 @@ async fn cold_read_legacy_unversioned_writer_config_defaults_recovers_cleanly()
-     );
-     writer_handle.close_rte_writers().await.unwrap();
+@@ -2302,26 +2302,24 @@ pub(crate) async fn count_rows_via_namespace(
  }
-+
-+async fn upsert_id_text(table: &lancedb::Table, rows: &[(i32, &str)]) {
-+    let mut merge = table.merge_insert(&[]);
-+    merge
-+        .when_matched_update_all(None)
-+        .when_not_matched_insert_all();
-+    merge
-+        .execute(Box::new(RecordBatchIterator::new(
-+            vec![Ok(id_text_batch(rows))],
-+            id_text_schema(),
-+        )))
-+        .await
-+        .unwrap();
-+}
-+
-+/// Gatekeeper reproducer from lancedb#7691: on a multi-shard bucketed RTE table,
-+/// after a peer handle takes over `first`'s cached shard and appends an unflushed
-+/// row, queries on `first` must observe all acknowledged rows (4 == 4) while
-+/// `first` remains write-fenced and `second` stays live.
-+#[tokio::test]
-+async fn cached_writer_multi_shard_after_peer_takeover() {
-+    use lance::dataset::mem_wal::evaluate_sharding_spec;
-+
-+    let dir = tempfile::tempdir().unwrap();
-+    let db = connect(dir.path().to_str().unwrap())
-+        .execute()
-+        .await
-+        .unwrap();
-+    let first = db
-+        .create_table("items", id_text_batch(&[(0, "base")]))
-+        .execute()
-+        .await
-+        .unwrap();
-+    first.set_unenforced_primary_key(["id"]).await.unwrap();
-+    first
-+        .enable_rte(RTEWriteSpec::bucket("id", 4))
-+        .await
-+        .unwrap();
-+
-+    let ds = lance::Dataset::open(&format!("{}/items.lance", dir.path().display()))
-+        .await
-+        .unwrap();
-+    let details = ds.mem_wal_index_details().await.unwrap().unwrap();
-+    let bucket = |id: i32| {
-+        let routed = evaluate_sharding_spec(
-+            &id_text_batch(&[(id, "probe")]),
-+            &details.sharding_specs[0],
-+            ds.schema(),
-+        )
-+        .unwrap();
-+        routed
-+            .column(0)
-+            .as_any()
-+            .downcast_ref::<Int32Array>()
-+            .unwrap()
-+            .value(0)
-+    };
-+    let other_key = (2..100).find(|id| bucket(*id) != bucket(1)).unwrap();
-+    let successor_key = (2..100).find(|id| bucket(*id) == bucket(1)).unwrap();
-+    let fenced_write_key = (successor_key + 1..200)
-+        .find(|id| bucket(*id) == bucket(1))
-+        .unwrap();
-+
-+    upsert_id_text(&first, &[(1, "first_row")]).await;
-+
-+    let other = db.open_table("items").execute().await.unwrap();
-+    upsert_id_text(&other, &[(other_key, "other_shard")]).await;
-+    other.close_rte_writers().await.unwrap();
-+
-+    let second = db.open_table("items").execute().await.unwrap();
-+    upsert_id_text(&second, &[(successor_key, "successor_row")]).await;
-+
-+    assert_eq!(second.count_rows(None).await.unwrap(), 4);
-+    let fresh = db.open_table("items").execute().await.unwrap();
-+    assert_eq!(fresh.count_rows(None).await.unwrap(), 4);
-+
-+    // Original handle with a fenced cached ShardWriter must see all 4 rows
-+    // on both its first and subsequent queries.
-+    assert_eq!(first.count_rows(None).await.unwrap(), 4);
-+    let batches: Vec<RecordBatch> = first
-+        .query()
-+        .execute()
-+        .await
-+        .unwrap()
-+        .try_collect()
-+        .await
-+        .unwrap();
-+    assert_eq!(
-+        collect_id_text(batches).await,
-+        BTreeMap::from([
-+            (0, "base".to_string()),
-+            (1, "first_row".to_string()),
-+            (other_key, "other_shard".to_string()),
-+            (successor_key, "successor_row".to_string()),
-+        ])
-+    );
-+
-+    // `first` must remain write-fenced rather than silently stealing the epoch back.
-+    let mut fenced_merge = first.merge_insert(&[]);
-+    fenced_merge
-+        .when_matched_update_all(None)
-+        .when_not_matched_insert_all();
-+    fenced_merge
-+        .execute(Box::new(RecordBatchIterator::new(
-+            vec![Ok(id_text_batch(&[(fenced_write_key, "must_fail")]))],
-+            id_text_schema(),
-+        )))
-+        .await
-+        .expect_err("fenced original handle must reject writes");
-+
-+    // `second` must still own the shard and accept another write cleanly.
-+    upsert_id_text(&second, &[(fenced_write_key, "second_still_live")]).await;
-+    assert_eq!(first.count_rows(None).await.unwrap(), 5);
-+    second.close_rte_writers().await.unwrap();
-+}
-+
-+/// Single-shard fast path analog of `cached_writer_multi_shard_after_peer_takeover`.
-+#[tokio::test]
-+async fn cached_writer_single_shard_after_peer_takeover() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let db = connect(dir.path().to_str().unwrap())
-+        .execute()
-+        .await
-+        .unwrap();
-+    let first = db
-+        .create_table("items", id_text_batch(&[(1, "base"), (2, "base2")]))
-+        .execute()
-+        .await
-+        .unwrap();
-+    first.set_unenforced_primary_key(["id"]).await.unwrap();
-+    first.enable_rte(RTEWriteSpec::unsharded()).await.unwrap();
-+
-+    upsert_id_text(&first, &[(3, "from_first")]).await;
-+
-+    let sec
+ 
+ fn unsupported_namespace_match_feature(match_query: &MatchQuery) -> Option<&'static str> {
+-    if match_query.document_granularity.is_some() {
++    let MatchQuery {
++        column: _,
++        terms: _,
++        boost: _,
++        fuzziness,
++        max_expansions: _,
++        operator: _,
++        prefix_length: _,
++        last_as_prefix,
++        document_granularity,
++    } = match_query;
++    if document_granularity.is_some() {
+         return Some("document_granularity");
+     }
+-    if match_query.fuzziness.is_none() {
++    if fuzziness.is_none() {
+         return Some("automatic fuzziness");
+     }
+-    // Reconstruct the subset of MatchQuery fields representable by namespace
+-    // QueryTable pushdown (`document_granularity` is already `None` here).
+-    // Newer Lance MatchQuery options (such as `last_as_prefix: true` from
+-    // lance#12853) compare unequal without referencing version-specific struct
+-    // fields, falling back to local execution instead of silently dropping the
+-    // option during JSON conversion into `lance_namespace_models::MatchQuery`.
+-    let supported = MatchQuery::new(match_query.terms.clone())
+-        .with_column(match_query.column.clone())
+-        .with_boost(1.0)
+-        .with_fuzziness(match_query.fuzziness)
+-        .with_max_expansions(match_query.max_expansions)
+-        .with_operator(match_query.operator)
+-        .with_prefix_length(match_query.prefix_length);
+-    if match_query.clone().with_boost(1.0) != supported {
++    if *last_as_prefix {
+         return Some("last_as_prefix");
+     }
+     None
+@@ -3633,7 +3631,7 @@ mod tests {
+         use crate::index::{Index, scalar::FtsIndexBuilder};
+         use lance_index::scalar::FullTextSearchQuery;
+         use lance_index::scalar::inverted::query::{
+-            BooleanQuery, BoostQuery, MultiMatchQuery, Occur,
++            BooleanQuery, BoostQuery, MultiMatchQuery, Occur, Operator,
+         };
+ 
+         // Plain-string normalization remains intact for default MatchQuery.
+@@ -3644,34 +3642,13 @@ mod tests {
+         assert!(plain_req.string_query.is_some());
+         assert!(plain_req.structured_query.is_none());
+ 
+-        // Construct a prefix MatchQuery via JSON so the test compiles against
+-        // both pre-#12853 Lance (`17.0.0-beta.2`) and `lance >= #12853`.
+-        let prefix_mq: MatchQuery = serde_json::from_value(serde_json::json!({
+-            "terms": "lazy wal",
+-            "column": "text",
+-            "operator": "And",
+-            "last_as_prefix": true,
+-        }))
+-        .unwrap();
+-        let default_prefix_mq: MatchQuery = serde_json::from_value(serde_json::json!({
+-            "terms": "wal",
+-            "column": "text",
+-            "last_as_prefix": true,
+-        }))
+-        .unwrap();
+-        let supports_prefix = serde_json::to_value(&prefix_mq)
+-            .unwrap()
+-            .get("last_as_prefix")
+-            == Some(&serde_json::Value::Bool(true));
+-        if std::env::var_os("LANCEDB_REQUIRE_LANCE_PREFIX_SUPPORT").is_some() {
+-            assert!(
+-                supports_prefix,
+-                "expected linked Lance commit to preserve MatchQuery::last_as_prefix"
+-            );
+-        }
+-        if !supports_prefix {
+-            return;
+-        }
++        let prefix_mq = MatchQuery::new("lazy wal".to_string())
++            .with_column(Some("text".to_string()))
++            .with_operator(Operator::And)
++            .with_last_as_prefix(true);
++        let default_prefix_mq = MatchQuery::new("wal".to_string())
++            .with_column(Some("text".to_string()))
++            .with_last_as_prefix(true);
+ 
+         // Plain-string default fields + `last_as_prefix: true` must NOT normalize to StringFtsQuery,
+         // and all top-level + nested forms must route to local execution.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7700** (2026-12-29): fix(sql): include Flight SQL endpoint and sql_host_override in connection errors (@BubbleCal)
-- **PR #7698** (2026-12-29): chore: update lance dependency to v17.0.0-beta.7 (@lancedb-robot)
-- **PR #7693** (2026-12-29): fix(rust): verify cached RTE shard writer freshness on peer takeover (@BubbleCal)
-- **PR #7692** (2026-12-28): test(python): allow deferred Table docs in the Function API reference check (@Xuanwo)
-- **PR #7691** (2026-12-28): fix(rte): recover unflushed MemWAL shards on cold-start embedded reads (@BubbleCal)
-- **PR #7689** (2026-12-28): docs: hold the table-returning Function sections until the feature set is complete (@LuQQiu)
+- **PR #7747** (closed): docs(python): correct default model name of ColbertReranker (@PidgeonLover69)
+- **PR #7735** (2026-12-31): refactor(nodejs): decode page token cursor kind via Rust Lance SSOT (@BubbleCal)
+- **PR #7734** (2026-12-31): refactor(rust): replace obsolete MatchQuery clone-and-compare shim with exhaustive destructuring (@BubbleCal)
+- **PR #7733** (2026-12-31): ci: stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC (@BubbleCal)
+- **PR #7732** (2026-12-31): refactor(lancedb): consolidate local CommitHandler forwarding in listing_staging (@BubbleCal)
+- **PR #7731** (closed): chore(deps): bump the cargo group across 1 directory with 25 updates (@dependabot[bot])
 
 ---
 
@@ -3340,63 +2286,31 @@ manifest, or expired freshness window, falls back to
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rte): recover unflushed MemWAL shards on cold-start embedded reads
+## X. nodejs): decode page token cursor kind via Rust Lance SSOT
 
 **RULE**:
-When implementing operations in `rust/lancedb/src/table/merge/lsm.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a904d4a9`: rte): recover unflushed MemWAL shards on cold-start embedded reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2fee21e4`: nodejs): decode page token cursor kind via Rust Lance SSOT. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/table/merge/lsm.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Return the shard id of the currently cached open writer for `dir_id`, or
-    /// `None` if no writer is cached, the cached writer belongs to another
-    /// `dir_id`, or the cached entry is already closed (preserving any
-    /// `check_replaced` error for [`Self::read_snapshot`]).
-    #[allow(clippy::redundant_pub_crate)]
-    pub(crate) async fn cached_shard_id(&self, dir_id: &str) -> Option<Uuid> {
-        let (shard_id, entry) = {
-            let guard = self.slot.read().await;
-            let (shard_id, entry) = guard.as_ref().filter(|(_, e)| e.dir_id == dir_id)?;
-            (*shard_id, entry.clone())
-        };
-        if entry.is_closed().await {
-            return None;
-        }
-        Some(shard_id)
-    }
-
-    #[cfg(test)]
-    #[allow(clippy::redundant_pub_crate)]
-    pub(crate) async fn evict_slot_without_closing(&self) -> Option<(Uuid, EvictedShardWriter)> {
-        let mut guard = self.slot.write().await;
-        guard
-            .take()
-            .map(|(shard_id, entry)| (shard_id, EvictedShardWriter(entry)))
-    }
-
-#[cfg(test)]
-pub(crate) struct EvictedShardWriter(Arc<ShardWriterEntry>);
-
-#[cfg(test)]
-impl EvictedShardWriter {
-    pub(crate) async fn close
+ "base64 0.22.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn bucket_shard_id(bucket: u32) -> Uuid {
-fn shard_writer_config_from_defaults(defaults: &HashMap<String, String>) -> ShardWriterConfig {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a904d4a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2fee21e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T18:32:38.978Z",
+  "last_updated": "2027-01-01T18:53:57.923Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4642,14 +4642,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "dae48efc5cacb42fecbb0ce000bfff8c6bf3b7ab29d335da6db616f10cabab7e",
-      "verified_at": "2026-12-30T19:26:02.680Z",
+      "content_hash": "726e3c1caeec463d37e64ffe48b795443f8daef5093dd70eed576625b6cb0fbe",
+      "verified_at": "2027-01-01T18:53:45.872Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T19:26:02.680Z"
+      "last_updated": "2027-01-01T18:53:45.872Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -11197,14 +11197,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "6369a4c4181bc71e68b4369bf9ff16fe0469aa2f57aac483f1c9d6b100c1b203",
-      "verified_at": "2026-12-31T06:40:32.054Z",
+      "content_hash": "387a20f699236c2374b76042b9bcf0518a375013cf6253b7325934786de4219a",
+      "verified_at": "2027-01-01T18:53:57.922Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T06:40:32.054Z"
+      "last_updated": "2027-01-01T18:53:57.922Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -21412,14 +21412,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-      "content_hash": "b92249005018107e32af39941f638e0d16f524a1033b44277927592f57808494",
-      "verified_at": "2026-12-18T09:09:49.196Z",
+      "content_hash": "44239f815f56fddf3df26857d503139d59258569057593257d7b9d171186f8b9",
+      "verified_at": "2027-01-01T18:53:42.508Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T09:09:49.196Z"
+      "last_updated": "2027-01-01T18:53:42.508Z"
     },
     "PaddlePaddle/PaddleOCR-VL-1.8": {
       "repository": "PaddlePaddle/PaddleOCR-VL-1.8",

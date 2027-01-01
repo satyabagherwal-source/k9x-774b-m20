@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "002770a3",
+    "sourceVersion": "60d63332",
     "license": "MIT",
-    "contentHash": "dae48efc5cacb42fecbb0ce000bfff8c6bf3b7ab29d335da6db616f10cabab7e",
-    "lastHarvestedAt": "2026-12-30T19:26:02.668Z",
+    "contentHash": "726e3c1caeec463d37e64ffe48b795443f8daef5093dd70eed576625b6cb0fbe",
+    "lastHarvestedAt": "2027-01-01T18:53:45.857Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "158defe5",
+    "sourceVersion": "2fee21e4",
     "license": "Apache-2.0",
-    "contentHash": "6369a4c4181bc71e68b4369bf9ff16fe0469aa2f57aac483f1c9d6b100c1b203",
-    "lastHarvestedAt": "2026-12-31T06:40:32.044Z",
+    "contentHash": "387a20f699236c2374b76042b9bcf0518a375013cf6253b7325934786de4219a",
+    "lastHarvestedAt": "2027-01-01T18:53:57.907Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -14165,8 +14165,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "b92249005018107e32af39941f638e0d16f524a1033b44277927592f57808494",
-    "lastHarvestedAt": "2026-12-18T09:09:49.184Z",
+    "contentHash": "44239f815f56fddf3df26857d503139d59258569057593257d7b9d171186f8b9",
+    "lastHarvestedAt": "2027-01-01T18:53:42.493Z",
     "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf"
   },
   "hf-paddlepaddle-paddleocr-vl-1.8": {

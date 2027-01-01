@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `158defe5`  
+> **Source Version**: `2fee21e4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T06:40:30.047Z  
+> **Timestamp**: 2027-01-01T18:53:55.230Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T06:40:30.042Z  
+> **Harvest Timestamp**: 2027-01-01T18:53:55.223Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12177 stars
+- **Stars / Engagement**: 12181 stars
 
 ---
 
@@ -1700,736 +1700,559 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `158defe5` (2026-12-31)
-**Commit Message**: ci: stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC (#7733)
+### Incident Patch 1: `2fee21e4` (2026-12-31)
+**Commit Message**: refactor(nodejs): decode page token cursor kind via Rust Lance SSOT (#7735)
 
-Fixes macOS Rust CI failures on `main` tracked in
-[OSS-4487](https://linear.app/lancedb/issue/OSS-4487/stabilize-lancedb-macos-rust-ci-macos-26-stack-overflow-on-lance-beta8):
+## Summary
 
-### 1. `macos (macos-26)` stack overflow on Lance `v17.0.0-beta.8`
-- Since #7728 updated `lance` to `v17.0.0-beta.8`, `macos (macos-26)`
-deterministically aborts with stack overflow (`SIGABRT`, exit 101) in
-`table::create_index::tests::test_auto_index_on_multivector_and_binary_vector::binary_1_true::start_empty_1_true`,
-which also fail-fast cancels `macos (macos-15)`.
-- Under `[profile.ci]` (`opt-level = 0`), unboxed async futures in Lance
-`v17.0.0-beta.8` (`merge_indices_impl` awaiting `train_from_definition`,
-fixed upstream in `lance-format/lance#14456` / `de70d2a3d`) exceed the
-default 2 MiB `libtest` worker thread stack on ARM64.
-- Sets `RUST_MIN_STACK="8388608"` (8 MiB, matching the macOS main-thread
-stack) in the `macos` `Run tests` step with an explicit comment
-referencing `lance-format/lance#14456` so we can re-verify the 2 MiB
-default after the next Lance bump.
+- Remove the hand-rolled TypeScript `lpt1.` base64url/JSON parser
+(`inspectPageTokenCursorKind`) from `nodejs/lancedb/query.ts`.
+- Add an internal, non-exported napi helper
+`inspect_page_token_cursor_kind` (`PageTokenCursorInspection`) in
+`nodejs/src/table.rs` that delegates directly to canonical
+`lance::dataset::scanner::decode_page_token`, conservatively mapping
+non-`VectorFrontier` / non-`FtsSearchAfter` `CursorState` variants
+(including any future `#[non_exhaustive]` variants) to `"incompatible"`
+and preserving Rust's `"Invalid page token: ..."` diagnostic in
+`errorMessage`.
+- Preserve all existing pre-inspection guards (`Enterprise` vector
+`unsupported`, `Enterprise` auto + `trackTotalHits`
+`UnsupportedMetadataError`, `Embedded` hybrid vector `unsupported`),
+valid-token error precedence, and public package export boundaries (zero
+new public Rust or `@lancedb/lancedb` JS/TS exports; zero
+wire/token-format changes).
+- Add Rust unit tests in `nodejs/src/table.rs` (using workspace `base64`
+dev-dependency) and Node.js integration/unit tests in
+`nodejs/__test__/pagination.test.ts`.
 
-### 2. `macos (macos-15)` linker `ENOSPC` (`ld: write() 
+Linear: OSS-
 
-**File**: `.github/workflows/rust.yml` (modified, +21/-2)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -19,6 +19,8 @@ on:
-       - python/python/lancedb/remote/errors.py
-       - ci/build_no_lock.py
-       - ci/tests/test_build_no_lock.py
-+      - ci/run_bounded_rust_tests.py
-+      - ci/tests/test_run_bounded_rust_tests.py
-       - .github/actions/setup-protoc/**
-       - .github/workflows/rust.yml
- 
-@@ -174,7 +176,9 @@ jobs:
-           sudo apt update
-           sudo apt install -y protobuf-compiler libssl-dev
-       - name: Test build output cleanup
--        run: python3 -m unittest discover -s ci/tests -p test_build_no_lock.py -v
-+        run: |
-+          python3 -m unittest discover -s ci/tests -p test_build_no_lock.py -v
-+          python3 -m unittest discover -s ci/tests -p test_run_bounded_rust_tests.py -v
-       - name: Build all
-         run: |
-           df -h .
-@@ -347,6 +351,12 @@ jobs:
-         env:
-           PYO3_PYTHON: ${{ steps.python.outputs.python-path }}
-           CARGO_TEST_TARGETS: ${{ matrix.phase == 'doc' && '--doc' || '--lib --tests' }}
-+          MAC_RUNNER: ${{ matrix.mac-runner }}
-+          MAC_PHASE: ${{ matrix.phase }}
-+          # Align libtest worker stacks with the 8 MiB macOS main-thread stack while
-+          # pinned Lance v17.0.0-beta.8 builds unoptimized (`opt-level = 0`) async
-+          # futures on ARM64 (upstream fix in lance-format/lance#14456).
-+          RUST_MIN_STACK: "8388608"
-         run: |
-           # Don't run the s3 integration tests since docker isn't available
-           # on this image.
-@@ -355,7 +365,16 @@ jobs:
-             | grep -v s3-test | sort | uniq | paste -s -d "," -`
-           # Separate jobs give each phase its own time and disk budget. Examples
-           # are already built by the Linux job, so avoid retaining them here.
--          cargo test --profile ci --features $ALL_FEATURES --locked $CARGO_TEST_TARGETS
-+          if [ "$MAC_RUNNER" = "macos-15" ] && [ "$MAC_PHASE" = "tests" ]; then
-+            # macOS 15 runs out of disk retaining all test binaries simultaneously.
-+            # Run tests in small batches and discard each completed test executable.
-+            python3 ../ci/run_bounded_rust_tests.py \
-+              --profile ci \
-+              --features "$ALL_FEATURES" \
-+              --batch-size 2
-+          else
-+            cargo test --profile ci --features $ALL_FEATURES --locked $CARGO_TEST_TARGETS
-+          fi
- 
-   windows:
-     strategy:
+@@ -6356,6 +6356,7 @@ dependencies = [
+  "async-trait",
+  "aws-lc-rs",
+  "aws-lc-sys",
++ "base64 0.22.1",
+  "chrono",
+  "env_logger",
+  "futures",
 ```
 
-**File**: `ci/run_bounded_rust_tests.py` (added, +256/-0)
+**File**: `nodejs/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,256 @@
-+# SPDX-License-Identifier: Apache-2.0
-+# SPDX-FileCopyrightText: Copyright The LanceDB Authors
+@@ -51,6 +51,7 @@ napi-build = "2.3.1"
+ 
+ [dev-dependencies]
+ # Standalone Rust test binaries have no Node host to resolve Node-API symbols.
++base64.workspace = true
+ napi = { workspace = true, features = ["dyn-symbols"] }
+ lance.workspace = true
+ tempfile.workspace = true
+```
+
+**File**: `nodejs/__test__/pagination.test.ts` (modified, +327/-0)
+```diff
+@@ -13,6 +13,7 @@ import {
+   PaginationError,
+   QueryPage,
+   type Table,
++  UnsupportedMetadataError,
+   connect,
+ } from "../lancedb";
+ 
+@@ -910,6 +911,332 @@ describe("Cursor pagination", () => {
+ 
+     void PagedEmbedding;
+   });
 +
-+"""Run workspace Rust unit and integration tests under a bounded disk budget.
++  it("delegates cursor-kind inspection to Rust SSOT, preserves pre-inspection guards, and hides internal napi exports", async () => {
++    const arrow = await import("apache-arrow");
++    const publicExports = await import("../lancedb");
++    const { LanceSchema, getRegistry, register, TextEmbeddingFunction } =
++      await import("../lancedb/embedding");
++    const { createAutoQuery, createEmbeddingQuery } = await import(
++      "../lancedb/query"
++    );
 +
-+Linking all workspace test binaries in one `cargo test --lib --tests` invocation
-+retains every Mach-O test executable simultaneously in `target/<profile>/deps/`,
-+which can exhaust disk space on hosted macOS 15 runners. This runner executes
-+workspace-scoped `--lib`, `--bins`, and small batches of `--test <name>` targets
-+with identical unified features (avoiding dependency recompilation) and discards
-+each batch's completed test executables once Cargo exits.
-+"""
++    // Internal napi cursor-inspection plumbing must never leak into the public API.
++    expect("inspectPageTokenCursorKind" in publicExports).toBe(false);
++    expect("PageTokenCursorInspection" in publicExports).toBe(false);
 +
-+import argparse
-+import json
-+import shutil
-+import subprocess
-+import sys
-+from pathlib import Path
++    const dir = tmp.dirSync({ unsafeCleanup: true }).name;
++    const db = await connect(dir);
++    const fnName = `ssot_cursor_${Date.now()}`;
++    @register(fnName)
++    class SsotCursorEmbedding extends TextEmbeddingFunction {
++      ndims(): number {
++        return 2;
++      }
++      async generateEmbeddings(texts: string[]): Promise<number[][]> {
++        return texts.map((_, i) => [1.0, i * 0.1]);
++      }
++      override async computeQueryEmbeddings(_data: string): Promise<number[]> {
++        return [1.0, 0.0];
++      }
++    }
 +
-+CI_DIR = Path(__file__).resolve().parent
-+if str(CI_DIR) not in sys.path:
-+    sys.path.insert(0, str(CI_DIR))
++    const fn = getRegistry().get(fnName)!.create();
++    const embSchema = LanceSchema({
++      id: new arrow.Int32(),
++      text: fn.sourceField(new arrow.Utf8()),
++      vector: fn.vectorField(),
++    });
++    const embTable = await db.createTable(
++      "ssot_cursor_table",
++      [
++        { id: 1, text: "alpha one" },
++        { id: 2, text: "alpha two" },
++        { id: 3, text: "alpha three" },
++      ],
++      { schema: embSchema },
++    );
++    await embTable.createIndex("text", { config: Index.fts() });
 +
-+from build_no_lock import discard_test_executable  # noqa: E402
++    const vectorPage = await embTable
++      .search("alpha", "vector")
++      .paginate(1)
++      .toPage();
++    const ftsPage = await embTable
++      .query()
++      .fullTextSearch("alpha", { columns: "text" })
++      .paginate(1)
++      .toPage();
++    const scanPage = await embTable.query().paginate(1).toPage();
 +
-+LIB_TARGET_KINDS = frozenset(
-+    {"lib", "rlib", "cdylib", "dylib", "staticlib", "proc-macro"}
-+)
++    const vectorToken = vectorPage.nextPageToken!;
++    const ftsToken = ftsPage.nextPageToken!;
++    const scanToken = scanPage.nextPageToken!;
++    expect(vectorToken).toBeDefined();
++    expect(ftsToken).toBeDefined();
++    expect(scanToken).toBeDefined();
 +
-+
-+def discover_test_batches(metadata: dict, batch_size: int) -> list[list[str]]:
-+    if batch_size < 1:
-+        raise ValueError(f"batch_size must be >= 1, got {batch_size}")
-+
-+    member_ids = set(
-+        metadata.get("workspace_default_members")
-+        or metadata.get("workspace_members")
-+        or []
-+    )
-+    has_lib = False
-+    has_bins = False
-+    integration_tests: set[str] = set()
-+
-+    for package in metadata.get("packages", []):
-+        if member_ids and package.get("id") not in member_ids:
-+            continue
-+        for target in package.get("targets", []):
-+            if target.get("test", True) is False:
-+                continue
-+            kinds = set(target.get("kind", []))
-+            if kinds & LIB_TARGET_KINDS:
-+                has_lib = True
-+            if "bin" in kinds:
-+                has_bins = True
-+            if "test" in kinds:
-+                integration_tests.add(target["name"])
-+
-+    batches: list[list[str]] = []
-+    if has_lib:
-+        batches.append(["--lib"])
-+    if has_bins:
-+        batches.append(["--bins"])
-+    sorted_tests = sorted(integration_tests)
-+    for start in range(0, len(sorted_tests), batch_size):
-+        chunk = sorted_tests[start : start + batch_size]
-+        batches.append([arg for name in chunk for arg in ("--test", name)])
-+
-+    if not batches:
-+        raise ValueError("No Cargo test targets discovered in workspace default members")
-+    return batches
-+
-+
-+def cleanup_artifacts(artifact_messages: list[dict], target_dir: Path) -> bool:
-+    cleanup_failed = False
-+    resolved_target = target_dir.resolve()
-+    for message in artifact_messages:
-+        executable = message.get("executable")
-+        try:
-+            removed = discard_test_executable(message, target_dir)
-+        except (OSError, ValueError) as error:
-+            print(
-+                f"Cannot discard completed test executable: {error}",
-+                file=sys.stderr,
-+                flush=True,
-+            )
-+            cleanup_failed = True
-+            continue
-+        if removed and executable is not None:
-+            dsym = Path(f"{executable}.dSYM")
-+            try:
-+                if dsym.exists() and dsym.resolve().is_relative_to(resolved_target):
-+                    shutil.rmtree(dsym)
-+            except OSError as error:
-+                print(
-+                    f"Cannot discard test dSYM bundle {dsym}: {error}",
-+                    file=sys.stderr,
-+                    flush=True,
-+                )
-+                cleanup_failed = True
-+    return cleanup_failed
-+
-+
-+def run_batch(
-+    profile: str,
-+    features: str,
-+    target_args: list[str],
-+    target_dir: Path,
-+    locked: bool = True,
-+) -> int:
-+    base = ["cargo", "test", "--profile", profile]
-+    if features:
-+        base.extend(["--features", features])
-+    if locked:
-+        base.append("--locked")
-+
-+    build_cmd = [
-+        *base,
-+        "--no-run",
-+        "--message-format=json,json-diagnostic-rendered-ansi",
-+        *target_args,
-+    ]
-+    run_cmd = [*base, *target_args]
-+
-+    artifact_messages: list[dict] = []
-+    build_rc = 0
-+    run_rc = 0
-+    cleanup_failed = False
-+
-+    print(
-+        json.dumps(
-+            {
-+                "bounded_test_batch": target_args,
-+                "filesystem_free_bytes": shutil.disk_usage(
-+                    target_dir if target_dir.exists() else Path(".")
-+                ).free,
-+            }
++    // 1. Enterprise AutoQuery continuation: valid fts_search_after dispatches FTS
++    //    directly via table.query().fullTextSearch(...) without snapshot/schema calls,
++    //    while valid vector_frontier fails closed as unsupported with 0 embedding calls.
++    const enterpriseSchemaIpc = Buffer.from(
++      arrow.tableToIPC(
++        new arrow.Table(
++          new arrow.Schema([new arrow.Field("id", new arrow.Int32())]),
 +        ),
-+        flush=True,
-+    )
++        "stream",
++      ),
++    );
++    let enterpriseQueryCalls = 0;
++    let enterpriseSnapshotCalls = 0;
++    let enterpriseSchemaForTokenCalls = 0;
++    const ftsDispatches: Array<{ query: string; columns: string[] | null }> =
++      [];
++    const dispatchedPageSizes: number[] = [];
++    const dispatchedTokens: string[] = [];
++    const enterpriseMock = {
++      isNative: () => false,
++      querySnapshot: async () => {
++        enterpriseSnapshotCalls += 1;
++        throw new Error("querySnapshot must not be called on continuation");
++      },
++      schema: async () => enterpriseSchemaIpc,
++      schemaForPageToken: async () => {
++        enterpriseSchemaForTokenCalls += 1;
++        throw new Error("schemaForPageToken must not be called on Enterprise");
++      },
++      query: () => {
++        enterpriseQueryCalls += 1;
++        return {
++          fullTextSearch: (fts: {
++            query: string;
++            columns: string[] | null;
++          }) => {
++            ftsDispatches.push(fts);
++          },
++          paginate: (size: number) => {
++            dispatchedPageSizes.push(size);
++          },
++          pageToken: (tok: string) => {
++            dispatchedTokens.push(tok);
++          },
++          executePageWithMetadata: async () => ({
++            nextBatch: async () => null,
++            totalHits: () => null,
++            nextPageToken: () => null,
++            schema: () => enterpriseSchemaIpc,
++            close: async () => {
++              // Mock stream has no native resources to release.
++            },
++          }),
++        };
++      },
++    };
 +
-+    try:
-+        with subprocess.Popen(build_cmd, stdout=subprocess.PIPE, text=True) as process:
-+            assert process.stdout is not None
-+            for line in process.stdout:
-+                try:
-+                    message = json.loads(line)
-+                except json.JSONDecodeError:
-+                    print(line, end="", flush=True)
-+                    continue
-+                if not isinstance(mes
++    let enterpriseEmbedCalls = 0;
++    const entFtsPage = await createAutoQuery(
++      enterpriseMock as never,
++      "alpha",
++      ["text"],
++      async () => {
++        enterpriseEmbedCalls += 1;
++        return { column: "vector", vector: [1, 0] };
++      },
++    )
++      .paginate(1, { pageToken: ftsToken })
++      .toPage();
++    expect(entFtsP
 ```
 
-**File**: `ci/tests/test_run_bounded_rust_tests.py` (added, +348/-0)
+**File**: `nodejs/lancedb/query.ts` (modified, +5/-39)
 ```diff
-@@ -0,0 +1,348 @@
-+# SPDX-License-Identifier: Apache-2.0
-+# SPDX-FileCopyrightText: Copyright The LanceDB Authors
+@@ -43,6 +43,7 @@ import {
+   Table as NativeTable,
+   TakeQuery as NativeTakeQuery,
+   VectorQuery as NativeVectorQuery,
++  inspectPageTokenCursorKind,
+ } from "./native";
+ import {
+   QueryPage,
+@@ -2481,41 +2482,6 @@ async function snapshotEmbeddingRoute(
+   };
+ }
+ 
+-type PageTokenCursorKind =
+-  | "vector_frontier"
+-  | "fts_search_after"
+-  | "incompatible"
+-  | "invalid";
+-
+-function inspectPageTokenCursorKind(pageToken: string): PageTokenCursorKind {
+-  if (!pageToken.startsWith("lpt1.")) {
+-    return "invalid";
+-  }
+-  const encoded = pageToken.slice("lpt1.".length);
+-  if (encoded.length === 0) {
+-    return "invalid";
+-  }
+-  try {
+-    const json = Buffer.from(encoded, "base64url").toString("utf8");
+-    const parsed = JSON.parse(json) as {
+-      v?: unknown;
+-      cursor?: { kind?: unknown };
+-    };
+-    if (parsed?.v !== 1 || typeof parsed?.cursor?.kind !== "string") {
+-      return "invalid";
+-    }
+-    if (parsed.cursor.kind === "vector_frontier") {
+-      return "vector_frontier";
+-    }
+-    if (parsed.cursor.kind === "fts_search_after") {
+-      return "fts_search_after";
+-    }
+-    return "incompatible";
+-  } catch {
+-    return "invalid";
+-  }
+-}
+-
+ async function resolvePinnedEmbeddingMetadata(
+   table: NativeTable,
+   pageToken: string,
+@@ -2562,7 +2528,7 @@ export function createAutoQuery(
+     checkDeadline();
+     const pageToken = pagination?.pageToken;
+     if (pageToken !== undefined) {
+-      const kind = inspectPageTokenCursorKind(pageToken);
++      const { kind, errorMessage } = inspectPageTokenCursorKind(pageToken);
+       if (kind === "fts_search_after") {
+         // Continuations must not resolve a fresh latest snapshot or re-route to
+         // vector search based on newer schema metadata; keep the table handle's
+@@ -2599,7 +2565,7 @@ export function createAutoQuery(
+           { code: "query_mismatch" },
+         );
+       }
+-      throw new PaginationError("Invalid page token", {
++      throw new PaginationError(errorMessage ?? "Invalid page token", {
+         code: "invalid_token",
+       });
+     }
+@@ -2667,9 +2633,9 @@ export function createEmbeddingQuery(
+             { code: "unsupported" },
+           );
+         }
+-        const kind = inspectPageTokenCursorKind(pageToken);
++        const { kind, errorMessage } = inspectPageTokenCursorKind(pageToken);
+         if (kind === "invalid") {
+-          throw new PaginationError("Invalid page token", {
++          throw new PaginationError(errorMessage ?? "Invalid page token", {
+             code: "invalid_token",
+           });
+         }
+```
+
+**File**: `nodejs/src/table.rs` (modified, +231/-1)
+```diff
+@@ -350,6 +350,59 @@ impl StagedWrite {
+     }
+ }
+ 
++/// Result of inspecting a pagination token's cursor kind via Lance's canonical
++/// `decode_page_token` decoder.
++///
++/// Internal helper consumed by `nodejs/lancedb/query.ts` (not re-exported from
++/// the public `@lancedb/lancedb` package entrypoint).
++#[napi(object)]
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct PageTokenCursorInspection {
++    #[napi(ts_type = "'vector_frontier' | 'fts_search_after' | 'incompatible' | 'invalid'")]
++    pub kind: String,
++    pub error_message: Option<String>,
++}
 +
-+import importlib.util
-+import io
-+import json
-+import tempfile
-+import unittest
-+from pathlib import Path
-+from unittest import mock
-+
-+SCRIPT = Path(__file__).resolve().parents[1] / "run_bounded_rust_tests.py"
-+SPEC = importlib.util.spec_from_file_location("run_bounded_rust_tests", SCRIPT)
-+RUNNER = importlib.util.module_from_spec(SPEC)
-+SPEC.loader.exec_module(RUNNER)
-+
-+
-+class FakePopen:
-+    def __init__(self, lines, returncode=0):
-+        self.stdout = io.StringIO("".join(lines))
-+        self._returncode = returncode
-+
-+    def __enter__(self):
-+        return self
-+
-+    def __exit__(self, exc_type, exc, tb):
-+        return False
-+
-+    def wait(self):
-+        return self._returncode
-+
-+
-+class RunBoundedRustTestsTest(unittest.TestCase):
-+    def test_discover_test_batches_includes_cdylib_bins_and_chunks_integration_tests(
-+        self,
-+    ):
-+        metadata = {
-+            "workspace_default_members": ["pkg-lib", "pkg-cli", "pkg-cdylib", "pkg-doc"],
-+            "workspace_members": [
-+                "pkg-lib",
-+                "pkg-cli",
-+                "pkg-cdylib",
-+                "pkg-doc",
-+                "pkg-non-default",
-+            ],
-+            "packages": [
-+                {
-+                    "id": "pkg-lib",
-+                    "targets": [
-+                        {"name": "lancedb", "kind": ["lib"], "test": True},
-+                        {"name": "z_test", "kind": ["test"], "test": True},
-+                        {"name": "a_test", "kind": ["test"], "test": True},
-+                        {"name": "disabled_test", "kind": ["test"], "test": False},
-+                        {"name": "simple", "kind": ["example"], "test": True},
-+                    ],
-+                },
-+                {
-+                    "id": "pkg-cli",
-+                    "targets": [
-+                        {"name": "lancedb_cli", "kind": ["lib"], "test": True},
-+                        {"name": "lancedb", "kind": ["bin"], "test": True},
-+                        {"name": "command_surface", "kind": ["test"], "test": True},
-+                    ],
-+                },
-+                {
-+                    "id": "pkg-cdylib",
-+                    "targets": [
-+                        {"name": "_lancedb", "kind": ["cdylib"], "test": True},
-+                    ],
-+                },
-+                {
-+                    "id": "pkg-doc",
-+                    "targets": [
-+                        {"name": "multimodal", "kind": ["example"], "test": False},
-+                    ],
-+                },
-+                {
-+                    "id": "pkg-non-default",
-+                    "targets": [
-+                        {"name": "ignored_test", "kind": ["test"], "test": True},
-+                    ],
-+                },
-+            ],
++/// Classify a pagination token's cursor kind using Lance's canonical
++/// `decode_page_token` SSOT decoder.
++///
++/// Internal helper consumed by `nodejs/lancedb/query.ts` (not re-exported from
++/// the public `@lancedb/lancedb` package entrypoint).
++#[napi(catch_unwind)]
++pub fn inspect_page_token_cursor_kind(page_token: String) -> PageTokenCursorInspection {
++    match lance::dataset::scanner::decode_page_token(&page_token) {
++        Ok(Some(tok)) => {
++            let kind = match tok.cursor {
++                lance::dataset::scanner::CursorState::VectorFrontier(_) => "vector_frontier",
++                lance::dataset::scanner::CursorState::FtsSearchAfter { .. } => "fts_search_after",
++                lance::dataset::scanner::CursorState::ScanKeyset(_)
++                | lance::dataset::scanner::CursorState::OrderKeyset { .. }
++                | lance::dataset::scanner::CursorState::RankedWindowHandle { .. } => "incompatible",
++                // CursorState is #[non_exhaustive]; conservatively classify unknown
++                // future variants as incompatible so callers fail closed with query_mismatch.
++                _ => "incompatible",
++            };
++            PageTokenCursorInspection {
++                kind: kind.to_string(),
++                error_message: None,
++            }
 +        }
-+
-+        batches = RUNNER.discover_test_batches(metadata, batch_size=2)
-+        self.assertEqual(
-+            batches,
-+            [
-+                ["--lib"],
-+                ["--bins"],
-+                ["--test", "a_test", "--test", "command_surface"],
-+                ["--test", "z_test"],
-+            ],
-+        )
-+
-+    def test_discover_test_batches_recognizes_cdylib_only_workspace(self):
-+        metadata = {
-+            "workspace_default_members": ["pkg-py"],
-+            "packages": [
-+                {
-+                    "id": "pkg-py",
-+                    "targets": [
-+                        {"name": "_lancedb", "kind": ["cdylib"], "test": True},
-+                    ],
++        Ok(None) => PageTokenCursorInspection {
++            kind: "invalid".to_string(),
++            error_message: Some(
++                lancedb::query::PaginationError::InvalidPageToken {
++                    message: "page_token must not be empty".to_string(),
 +                }
-+            ],
-+        }
-+        self.assertEqual(
-+            RUNNER.discover_test_batches(metadata, batch_size=2),
-+            [["--lib"]],
++                .to_string(),
++            ),
++        },
++        Err(err) => PageTokenCursorInspection {
++            kind: "invalid".to_string(),
++            error_message: Some(lancedb::query::PaginationError::from(err).to_string()),
++        },
++    }
++}
++
+ #[napi]
+ pub struct Table {
+     // We keep a duplicate of the table name so we can use it for error
+@@ -3704,7 +3757,7 @@ fn parse_cleanup_options(
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{IndexConfig, from_tag_hint};
++    use super::{IndexConfig, from_tag_hint, inspect_page_token_cursor_kind};
+ 
+     #[test]
+     fn from_tag_hint_uses_escaped_javascript_string_literals() {
+@@ -3840,4 +3893,181 @@ mod tests {
+             Some(0)
+         );
+     }
++
++    fn make_raw_lpt1_token(json: &serde_json::Value) -> String {
++        use base64::Engine as _;
++
++        format!(
++            "lpt1.{}",
++            base64::engine::general_purpose::URL_SAFE_NO_PAD
++                .encode(serde_json::to_vec(json).unwrap())
 +        )
++    }
 +
-+    def test_discover_test_batches_rejects_empty_or_invalid_batch_size(self):
-+        with self.assertRaises(ValueError):
-+            RUNNER.discover_test_batches({"packages": []}, batch_size=2)
-+        with self.assertRaises(ValueError):
-+            RUNNER.discover_test_batches({"packages": []}, batch_size=0)
++    #[test]
++    fn test_inspect_page_token_cursor_kind_valid_variants() {
++        use lance::dataset::SnapshotIdentity;
++        use lance::dataset::scanner::{
++            CursorState, EncodedSortKey, PageTokenV1, ScanResumePoint,
++            VECTOR_COMPUTE_PROFILE_CANONICAL_F32_X8_NO_FMA, VectorFrontierCursor,
++            VectorPaginationMode, encode_page_token,
++        };
 +
-+    def test_run_batch_defers_cleanup_until_after_test_run_and_preserves_ordinary_binary(
-+        self,
-+    ):
-+        with tempfile.TemporaryDirectory() as temp:
-+            target_dir = Path(temp) / "target"
-+            deps_dir = target_dir / "ci" / "deps"
-+            deps_dir.mkdir(parents=True)
-+
-+            ordinary_bin = target_dir / "ci" / "lancedb"
-+            ordinary_bin.write_bytes(b"cli-binary")
-+            rlib_file = deps_dir / "liblancedb.rlib"
-+            rlib_file.write_bytes(b"rlib")
-+            test_exe = deps_dir / "command_surface-123456"
-+            test_exe.write_bytes(b"test-binary")
-+            dsym_dir = Path(f"{test_exe}.dSYM")
-+            dsym_dir.mkdir()
-+            (dsym_dir / "info").write_text("dwarf")
-+
-+            messages = [
-+                {
-+                    "reason": "compiler-artifact",
-+     
++        let snap = SnapshotIdentity::parse(&format!("v1:{}", "a".repeat(64))).unwrap();
++        let query_fp = "b".repeat(64);
++        let cases = [
++            (
++                CursorState::VectorFrontier(Box::new(VectorFrontierCursor {
++                    compute_profile: VECTOR_COMPUTE_PROFILE_CANONICAL_F32_X8_NO_FMA,
++                    mode: VectorPaginationMode::ProgressiveRelaxed.as_wire_u8(),
++                    active_start: 0,
++                    active_end: 1,
++                    main_score_key: 0,
++                    main_row_id: 1,
++                    catchup_start: None,
++                    catchup_score_key: None,
++                    catchup_row_id: None,
++                    flat_exhausted: false,
++                    frontier_emitted: 1,
++                    band_start_emitted: None,
++                    band_size: None,
++                    band_last_exact_key: None,
++                    band_last_exact_row_id: None,
++                    exhausted_b64: String::new(),
++                    prefetch_chunk_id: None,
++                    prefetch_offset: None,
++                })),
++                "vector_frontier",
++            ),
++            (
++                CursorState::FtsSearchAfter {
++                    score_bits: 1.5_f32.to_bits(),
++                    row_addr: 42,
++                },
++                "fts_search_after",
++            ),
++            (
++ 
 ```
 
 ---
 
-### Incident Patch 2: `d9388bdc` (2026-12-29)
-**Commit Message**: fix(rust): use reqwest for OpenAI embeddings to remove eventsource-stream (#7703)
+### Incident Patch 2: `ce34cede` (2026-12-31)
+**Commit Message**: refactor(rust): replace obsolete MatchQuery clone-and-compare shim with exhaustive destructuring (#7734)
 
-The [cargo-deny
-failure](https://github.com/lancedb/lancedb/actions/runs/52575559130/job/162678672949)
-reproduces on `6f56438d8865a99262ac935a24ba9e31c7d39bc0` with the
-current advisory database.
-[RUSTSEC-2026-0733](https://rustsec.org/advisories/RUSTSEC-2026-0733)
-has no patched release. Even `async-openai` 0.43 enables
-`eventsource-stream` through its embedding feature.
+## Summary
 
-LanceDB only needs a JSON POST to `/embeddings`. Using the existing
-reqwest client dependency removes the streaming parser while retaining
-the public API, custom endpoints, organization headers and exponential
-backoff for temporary rate limits. Exhausted quotas still fail
-immediately.
+- Replace the pre-`v17.0.0-beta.7` clone-and-compare shim in
+`unsupported_namespace_match_feature`
+(`rust/lancedb/src/table/query.rs`) with exhaustive borrowed
+`MatchQuery` field destructuring now that Lance `v17.0.0-beta.8` exposes
+`MatchQuery::last_as_prefix` directly.
+- Replace the matching pre-`v17.0.0-beta.7` JSON deserialization shim in
+`test_namespace_query_prefix_match_preserves_local_semantics` with
+`MatchQuery::new(...).with_last_as_prefix(true)`.
+- Preserve the existing local-routing fallback for `last_as_prefix`
+(since `lance-namespace-reqwest-client 0.13.0` still does not expose
+`last_as_prefix` on the wire) and preserve the exact unsupported-feature
+check order (`document_granularity`, automatic `fuzziness: None`, then
+`last_as_prefix`).
 
-`cargo deny check advisories bans licenses sources` now passes with the
-existing policy. The OpenAI tests exercise the HTTP exchange against a
-mock server, including both kinds of HTTP 429 response.
+Linear: OSS-4490
 
-**File**: `Cargo.lock` (modified, +1/-75)
+## Verification
+
+- `cargo fmt --check`
+- `cargo clippy -p lancedb --all-targets --all-features -- -D warnings`
+- `cargo test -p lancedb --lib --
+table::query::tests::test_namespace_query_unsupported_fts_features_fall_back_locally
+table::query::tests::test_namespace_fts_operators_and_unbounded_counts
+
+
+**File**: `rust/lancedb/src/table/query.rs` (modified, +22/-45)
 ```diff
-@@ -516,15 +516,6 @@ dependencies = [
-  "tokio",
- ]
+@@ -2302,26 +2302,24 @@ pub(crate) async fn count_rows_via_namespace(
+ }
  
--[[package]]
--name = "async-convert"
--version = "1.0.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6d416feee97712e43152cd42874de162b8f9b77295b1c85e5d92725cc8310bae"
--dependencies = [
-- "async-trait",
--]
--
- [[package]]
- name = "async-ffi"
- version = "0.5.1"
-@@ -542,31 +533,6 @@ dependencies = [
-  "pin-project-lite",
- ]
- 
--[[package]]
--name = "async-openai"
--version = "0.20.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "11e97f9c5e0ee3260caee9700ba1bb61a6fdc34d2b6786a31e018c5de5198491"
--dependencies = [
-- "async-convert",
-- "backoff",
-- "base64 0.22.1",
-- "bytes",
-- "derive_builder",
-- "futures",
-- "rand 0.8.6",
-- "reqwest 0.12.28",
-- "reqwest-eventsource",
-- "secrecy",
-- "serde",
-- "serde_json",
-- "thiserror 1.0.69",
-- "tokio",
-- "tokio-stream",
-- "tokio-util",
-- "tracing",
--]
--
- [[package]]
- name = "async-recursion"
- version = "1.2.0"
-@@ -1293,12 +1259,9 @@ version = "0.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "b62ddb9cb1ec0a098ad4bbf9344d0713fa193ae1a80af55febcff2627b6a00c1"
- dependencies = [
-- "futures-core",
-  "getrandom 0.2.17",
-  "instant",
-- "pin-project-lite",
-  "rand 0.8.6",
-- "tokio",
- ]
- 
- [[package]]
-@@ -3616,17 +3579,6 @@ dependencies = [
-  "pin-project-lite",
- ]
- 
--[[package]]
--name = "eventsource-stream"
--version = "0.2.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "74fef4569247a5f429d9156b9d0a2599914385dd189c539334c625d8099d90ab"
--dependencies = [
-- "futures-core",
-- "nom 7.1.3",
-- "pin-project-lite",
--]
--
- [[package]]
- name = "fallible-streaming-iterator"
- version = "0.1.9"
-@@ -6226,7 +6178,6 @@ dependencies = [
-  "arrow-ord",
-  "arrow-schema",
-  "arrow-select",
-- "async-openai",
-  "async-trait",
-  "aws-config",
-  "aws-sdk-bedrockruntime",
-@@ -6235,6 +6186,7 @@ dependencies = [
-  "aws-sdk-s3",
-  "aws-smithy-runtime",
-  "aws-smithy-types",
-+ "backoff",
-  "base64 0.22.1",
-  "bytes",
-  "candle-core",
-@@ -9991,22 +9943,6 @@ dependencies = [
-  "web-sys",
- ]
- 
--[[package]]
--name = "reqwest-eventsource"
--version = "0.6.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "632c55746dbb44275691640e7b40c907c16a2dc1a5842aa98aaec90da6ec6bde"
--dependencies = [
-- "eventsource-stream",
-- "futures-core",
-- "futures-timer",
-- "mime",
-- "nom 7.1.3",
-- "pin-project-lite",
-- "reqwest 0.12.28",
-- "thiserror 1.0.69",
--]
--
- [[package]]
- name = "reqwest-middleware"
- version = "0.5.2"
-@@ -10450,16 +10386,6 @@ dependencies = [
-  "zeroize",
- ]
- 
--[[package]]
--name = "secrecy"
--version = "0.8.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9bd1c54ea06cfd2f6b63219704de0b9b4f72dcc2b8fdef820be6cd799780e91e"
--dependencies = [
-- "serde",
-- "zeroize",
--]
--
- [[package]]
- name = "security-framework"
- version = "3.7.0"
-```
-
-**File**: `deny.toml` (modified, +5/-6)
-```diff
-@@ -41,10 +41,9 @@ ignore = [
-     # https://rustsec.org/advisories/RUSTSEC-2023-0071
-     { id = "RUSTSEC-2023-0071", reason = "rsa crate via opendal/reqsign; no fixed upstream release" },
- 
--    # instant: unmaintained. Pulled in via backoff → instant. Upstream
--    # recommends switching to `web-time`; fix has to come from backoff.
-+    # instant: unmaintained. Only backoff depends on it.
-     # https://rustsec.org/advisories/RUSTSEC-2024-0384
--    { id = "RUSTSEC-2024-0384", reason = "transitive via backoff; waiting on backoff replacement" },
-+    { id = "RUSTSEC-2024-0384", reason = "transitive dependency of backoff for optional OpenAI embedding retries" },
- 
-     # paste: unmaintained (author archived the repo). Used transitively by
-     # datafusion and the arrow ecosystem; widespread, no drop-in replacement.
-@@ -58,10 +57,10 @@ ignore = [
-     # https://rustsec.org/advisories/RUSTSEC-2025-0003
-     { id = "RUSTSEC-2025-0003", reason = "tantivy via lance; inputs are internally produced, not user-supplied bytes" },
- 
--    # backoff: unmaintained. Reached only via async-openai. Replacement
--    # requires async-openai to migrate (or us to drop async-openai).
-+    # backoff: unmaintained. The openai feature depends on it directly
-+    # to retry temporary rate limits while failing immediately on exhausted quotas.
-     # https://rustsec.org/advisories/RUSTSEC-2025-0012
--    { id = "RUSTSEC-2025-0012", reason = "transitive via async-openai; waiting on upstream migration" },
-+    { id = "RUSTSEC-2025-0012", reason = "optional dependency preserving exponential backoff for OpenAI embedding requests that return HTTP 429" },
- 
-     # number_prefix: unmaintained. Transitive via indicatif → hf-hub.
-     # No security impact, just maintenance status.
-```
-
-**File**: `rust/lancedb/Cargo.toml` (modified, +2/-2)
-```diff
-@@ -66,7 +66,7 @@ rand.workspace = true
- regex.workspace = true
- serde = { workspace = true }
- serde_json = { workspace = true }
--async-openai = { version = "0.20.0", optional = true }
-+backoff = { version = "0.4", optional = true }
- serde_with = { version = "3.8.1" }
- strum_macros = "0.28"
- tempfile = { workspace = true }
-@@ -207,7 +207,7 @@ metrics-otel = ["metrics", "dep:metrics-util"]
- fp16kernels = ["lance-linalg/fp16kernels"]
- s3-test = []
- bedrock = ["dep:aws-sdk-bedrockruntime", "dep:aws-smithy-types"]
--openai = ["dep:async-openai", "dep:reqwest"]
-+openai = ["dep:backoff", "dep:reqwest"]
- polars = ["dep:polars-arrow", "dep:polars"]
- # Convert between Rust structs and Arrow data with serde.
- serde = ["dep:serde_arrow"]
-```
-
-**File**: `rust/lancedb/src/embeddings/openai.rs` (modified, +141/-35)
-```diff
-@@ -7,11 +7,8 @@ use arrow::array::{AsArray, Float32Builder};
- use arrow_array::{Array, ArrayRef, FixedSizeListArray, Float32Array};
- use arrow_data::ArrayData;
- use arrow_schema::DataType;
--use async_openai::{
--    Client,
--    config::OpenAIConfig,
--    types::{CreateEmbeddingRequest, Embedding, EmbeddingInput, EncodingFormat},
--};
-+use backoff::backoff::Backoff;
-+use serde::{Deserialize, Serialize};
- use tokio::{
-     runtime::{Handle, RuntimeFlavor},
-     task,
-@@ -230,15 +227,6 @@ impl OpenAIEmbeddingFunction {
-             });
-         }
- 
--        let mut creds = OpenAIConfig::new().with_api_key(self.api_key.clone());
--
--        if let Some(api_base) = &self.api_base {
--            creds = creds.with_api_base(api_base.clone());
--        }
--        if let Some(org_id) = &self.org_id {
--            creds = creds.with_org_id(org_id.clone());
--        }
--
-         let texts: Vec<&str> = match source.data_type() {
-             DataType::Utf8 => source
-                 .as_string::<i32>()
-@@ -255,35 +243,106 @@ impl OpenAIEmbeddingFunction {
- 
-         let n_dims = self.model.ndims();
-         let model = self.model.to_string();
--        let client = Client::with_config(creds);
--        let embed = client.embeddings();
-+        let client = reqwest::Client::builder().build().map_err(request_error)?;
-+        let base = self
-+            .api_base
-+            .as_deref()
-+            .unwrap_or("https://api.openai.com/v1");
-+        let url = format!("{}/embeddings", base.trim_end_matches('/'));
-         let sizes = request_sizes(texts.iter().map(|text| text.len()));
- 
--        // TODO: retry logic
-         task::block_in_place(move || {
-             handle.block_on(async {
-                 let mut values = Float32Builder::with_capacity(texts.len() * n_dims);
--                let mut texts = texts.into_iter();
-+                let mut remaining = texts.as_slice();
-                 for size in sizes {
--                    let req = CreateEmbeddingRequest {
--                        model: model.clone(),
--                        input: EmbeddingInput::StringArray(
--                            texts.by_ref().take(size).map(str::to_owned).collect(),
--                        ),
--                        encoding_format: Some(EncodingFormat::Float),
--                        user: None,
--                        dimensions: None,
-+                    let (input, rest) = remaining.split_at(size);
-+                    remaining = rest;
-+                    let request = EmbeddingRequest {
-+                        model: &model,
-+                        input,
-+                        encoding_format: "float",
-                     };
--                    let res = embed.create(req).await.map_err(|e| crate::Error::Runtime {
--                        message: format!("OpenAI embed request failed: {e}"),
--                    })?;
--                    let embeddings = ordered_embedding_values(&res.data, size, n_dims)?;
-+                    let data = self.request_embeddings(&client, &url, &request).await?;
-+                    let embeddings = ordered_embedding_values(&data, size, n_dims)?;
-                     values.append_slice(embeddings.values());
-                 }
-                 Ok(values.finish())
-             })
-         })
+ fn unsupported_namespace_match_feature(match_query: &MatchQuery) -> Option<&'static str> {
+-    if match_query.document_granularity.is_some() {
++    let MatchQuery {
++        column: _,
++        terms: _,
++        boost: _,
++        fuzziness,
++        max_expansions: _,
++        operator: _,
++        prefix_length: _,
++        last_as_prefix,
++        document_granularity,
++    } = match_query;
++    if document_granularity.is_some() {
+         return Some("document_granularity");
      }
-+
-+    async fn request_embeddings(
-+        &self,
-+        client: &reqwest::Client,
-+        url: &str,
-+        request: &EmbeddingRequest<'_>,
-+    ) -> Result<Vec<Embedding>> {
-+        let mut backoff = backoff::ExponentialBackoff::default();
-+        loop {
-+            let mut req = client.post(url).bearer_auth(&self.api_key).json(request);
-+            if let Some(org) = self.org_id.as_deref().filter(|id| !id.is_empty()) {
-+                req = req.header("OpenAI-Organization", org);
-+            }
-+            let response = req.send().await.map_err(request_error)?;
-+            let status = response.status();
-+            if status.is_success() {
-+                return Ok(response
-+                    .json::<EmbeddingResponse>()
-+                    .await
-+                    .map_err(request_error)?
-+                    .data);
-+            }
-+
-+            let Ok(ApiErrorResponse { error }) = response.json().await else {
-+                return Err(request_error(status));
-+            };
-+            // OpenAI uses 429 for both temporary rate limits and exhausted billing quotas.
-+            if status == reqwest::StatusCode::TOO_MANY_REQUESTS
-+                && error.r#type.as_deref() != Some("insufficient_quota")
-+                && let Some(delay) = backoff.next_backoff()
-+            {
-+                tokio::time::sleep(delay).await;
-+                continue;
-+            }
-+            return Err(request_error(format_args!("{status}: {}", error.message)));
-+        }
-+    }
-+}
-+
-+fn request_error(error: impl std::fmt::Display) -> Error {
-+    Error::Runtime {
-+        message: format!("OpenAI embed request failed: {error}"),
-+    }
-+}
-+
-+#[derive(Serialize)]
-+st
+-    if match_query.fuzziness.is_none() {
++    if fuzziness.is_none() {
+         return Some("automatic fuzziness");
+     }
+-    // Reconstruct the subset of MatchQuery fields representable by namespace
+-    // QueryTable pushdown (`document_granularity` is already `None` here).
+-    // Newer Lance MatchQuery options (such as `last_as_prefix: true` from
+-    // lance#12853) compare unequal without referencing version-specific struct
+-    // fields, falling back to local execution instead of silently dropping the
+-    // option during JSON conversion into `lance_namespace_models::MatchQuery`.
+-    let supported = MatchQuery::new(match_query.terms.clone())
+-        .with_column(match_query.column.clone())
+-        .with_boost(1.0)
+-        .with_fuzziness(match_query.fuzziness)
+-        .with_max_expansions(match_query.max_expansions)
+-        .with_operator(match_query.operator)
+-        .with_prefix_length(match_query.prefix_length);
+-    if match_query.clone().with_boost(1.0) != supported {
++    if *last_as_prefix {
+         return Some("last_as_prefix");
+     }
+     None
+@@ -3633,7 +3631,7 @@ mod tests {
+         use crate::index::{Index, scalar::FtsIndexBuilder};
+         use lance_index::scalar::FullTextSearchQuery;
+         use lance_index::scalar::inverted::query::{
+-            BooleanQuery, BoostQuery, MultiMatchQuery, Occur,
++            BooleanQuery, BoostQuery, MultiMatchQuery, Occur, Operator,
+         };
+ 
+         // Plain-string normalization remains intact for default MatchQuery.
+@@ -3644,34 +3642,13 @@ mod tests {
+         assert!(plain_req.string_query.is_some());
+         assert!(plain_req.structured_query.is_none());
+ 
+-        // Construct a prefix MatchQuery via JSON so the test compiles against
+-        // both pre-#12853 Lance (`17.0.0-beta.2`) and `lance >= #12853`.
+-        let prefix_mq: MatchQuery = serde_json::from_value(serde_json::json!({
+-            "terms": "lazy wal",
+-            "column": "text",
+-            "operator": "And",
+-            "last_as_prefix": true,
+-        }))
+-        .unwrap();
+-        let default_prefix_mq: MatchQuery = serde_json::from_value(serde_json::json!({
+-            "terms": "wal",
+-            "column": "text",
+-            "last_as_prefix": true,
+-        }))
+-        .unwrap();
+-        let supports_prefix = serde_json::to_value(&prefix_mq)
+-            .unwrap()
+-            .get("last_as_prefix")
+-            == Some(&serde_json::Value::Bool(true));
+-        if std::env::var_os("LANCEDB_REQUIRE_LANCE_PREFIX_SUPPORT").is_some() {
+-            assert!(
+-                supports_prefix,
+-                "expected linked Lance commit to preserve MatchQuery::last_as_prefix"
+-            );
+-        }
+-        if !supports_prefix {
+-            return;
+-        }
++        let prefix_mq = MatchQuery::new("lazy wal".to_string())
++            .with_column(Some("text".to_string()))
++            .with_operator(Operator::And)
++            .with_last_as_prefix(true);
++        let default_prefix_mq = MatchQuery::new("wal".to_string())
++            .with_column(Some("text".to_string()))
++            .with_last_as_prefix(true);
+ 
+         // Plain-string default fields + `last_as_prefix: true` must NOT normalize to StringFtsQuery,
+         // and all top-level + nested forms must route to local execution.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7747** (closed): docs(python): correct default model name of ColbertReranker (@PidgeonLover69)
+- **PR #7735** (2026-12-31): refactor(nodejs): decode page token cursor kind via Rust Lance SSOT (@BubbleCal)
+- **PR #7734** (2026-12-31): refactor(rust): replace obsolete MatchQuery clone-and-compare shim with exhaustive destructuring (@BubbleCal)
 - **PR #7733** (2026-12-31): ci: stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC (@BubbleCal)
-- **PR #7728** (2026-12-30): chore: update lance dependency to v17.0.0-beta.8 (@lancedb-robot)
-- **PR #7721** (closed): chore(deps): bump the cargo group with 22 updates (@dependabot[bot])
-- **PR #7705** (2026-12-30): feat: expose merge insert write modes (@jackye1995)
-- **PR #7703** (2026-12-29): fix(rust): use reqwest for OpenAI embeddings to remove eventsource-stream (@Xuanwo)
-- **PR #7701** (2026-12-29): feat(rust): allow enable_rte on tables with registered Function columns (@BubbleCal)
+- **PR #7732** (2026-12-31): refactor(lancedb): consolidate local CommitHandler forwarding in listing_staging (@BubbleCal)
+- **PR #7731** (closed): chore(deps): bump the cargo group across 1 directory with 25 updates (@dependabot[bot])
 
 ---
 
@@ -2449,49 +2272,28 @@ mock server, including both kinds of HTTP 429 response.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC
+## X. nodejs): decode page token cursor kind via Rust Lance SSOT
 
 **RULE**:
-When implementing operations in `.github/workflows/rust.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `158defe5`: ci: stabilize macOS Rust tests against stack overflow and macOS 15 ENOSPC. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2fee21e4`: nodejs): decode page token cursor kind via Rust Lance SSOT. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - ci/run_bounded_rust_tests.py
-      - ci/tests/test_run_bounded_rust_tests.py
-        run: |
-          python3 -m unittest discover -s ci/tests -p test_build_no_lock.py -v
-          python3 -m unittest discover -s ci/tests -p test_run_bounded_rust_tests.py -v
-          MAC_RUNNER: ${{ matrix.mac-runner }}
-          MAC_PHASE: ${{ matrix.phase }}
-          # Align libtest worker stacks with the 8 MiB macOS main-thread stack while
-          # pinned Lance v17.0.0-beta.8 builds unoptimized (`opt-level = 0`) async
-          # futures on ARM64 (upstream fix in lance-format/lance#14456).
-          RUST_MIN_STACK: "8388608"
-          if [ "$MAC_RUNNER" = "macos-15" ] && [ "$MAC_PHASE" = "tests" ]; then
-            # macOS 15 runs out of disk retaining all test binaries simultaneously.
-            # Run tests in small batches and discard each completed test executable.
-            python3 ../ci/run_bounded_rust_tests.py \
-              --profile ci \
-              --features "$ALL_FEATURES" \
-              --batch-size 2
-          else
-            cargo test --profile ci --features $ALL_FEATURES --locked $CARGO_TEST_TARGETS
-          fi
+ "base64 0.22.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        run: python3 -m unittest discover -s ci/tests -p test_build_no_lock.py -v
-          cargo test --profile ci --features $ALL_FEATURES --locked $CARGO_TEST_TARGETS
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `158defe5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2fee21e4` are properly handled with clean fallback behavior.

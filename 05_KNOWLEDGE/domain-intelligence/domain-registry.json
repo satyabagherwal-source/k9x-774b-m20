@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T18:33:28.826Z",
+  "last_updated": "2027-01-01T18:54:09.041Z",
   "total_records": 5190,
   "domains": {
     "A": {
@@ -22179,8 +22179,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "f9bcd8f0315914cc41b8bb191d502cf3eb08cc1042764df59d176216bebca165",
-      "created_at": "2026-12-30T19:26:03.720Z"
+      "content_hash": "d1fef7aa06506e042dd72d90295bb6b0287b4dae7b8e1f2fc741f81531f1128a",
+      "created_at": "2027-01-01T18:53:47.047Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -22206,8 +22206,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "2d50012607fb178280cf8373730b62de1b31e0c6714445763e0f0dd9630de98b",
-      "created_at": "2026-12-30T19:26:09.195Z"
+      "content_hash": "1d39a0f535ff4dbc6bb5292db96cbe4e2a8803b445f9870bbe5feb0c7f1b5fc8",
+      "created_at": "2027-01-01T18:54:04.758Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -23684,8 +23684,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "78b9b653805ed182364b9cf9ed9ebe0d9fbdf0546ae93836300da68549ced545",
-      "created_at": "2026-12-29T19:24:07.312Z"
+      "content_hash": "4d067722ee9bb6c3f0bba40f4c41b6e0aee13d0c24fd5b99df680e8b8722c319",
+      "created_at": "2027-01-01T18:53:59.062Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -23745,8 +23745,8 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-learnings-technical-construction-intelligence-lancedb-lancedb-le.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "6dba16f0b071b25136dee7146da0a27bcffb0361e0d52f36693eae39118ec995",
-      "created_at": "2026-12-29T19:25:03.262Z"
+      "content_hash": "0df951b8a35417f32af77106e8ac5389c03ff303743d1dc06fc27438d74614c4",
+      "created_at": "2027-01-01T18:54:09.041Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants",
@@ -59660,8 +59660,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-research-knowledge-intelligence-atom.md",
       "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-      "content_hash": "cda4478e347602d287319a1c58efbc6a7d4d8b159d0d8d8f43a817f247d99f70",
-      "created_at": "2026-12-09T11:00:50.154Z"
+      "content_hash": "225a1f0380d3655f351acf9d9c3dd36d449ecec01df41cdbbd8646fd251c15be",
+      "created_at": "2027-01-01T18:53:43.171Z"
     },
     "domain_intelligence-research-knowledge-intelligence-paddlepaddle-paddleocr-vl-1-8-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-paddlepaddle-paddleocr-vl-1-8-core-invariants",
@@ -59729,8 +59729,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings-research-knowledge-intelli.md",
       "repository": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
-      "content_hash": "85b8521e7217162f701891b6eb450cbafd45947804bf25dcc0fa91c1ec7ee6e1",
-      "created_at": "2026-12-09T11:01:38.615Z"
+      "content_hash": "896602e0dcfd2ce0cafeeb0b05813a2d8e021f5dce0a6c5f00d023a677092d1e",
+      "created_at": "2027-01-01T18:54:06.488Z"
     },
     "DOM-D-30DE7831": {
       "record_id": "DOM-D-30DE7831",

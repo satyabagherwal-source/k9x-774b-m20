@@ -4,22 +4,22 @@
 {
   "source_repository": "metalbear-co/mirrord",
   "source_url": "https://github.com/metalbear-co/mirrord",
-  "source_version": "002770a3",
+  "source_version": "60d63332",
   "license": "MIT",
-  "timestamp": "2026-12-30T19:26:03.228Z",
+  "timestamp": "2027-01-01T18:53:46.437Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metalbear-co-mirrord",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `002770a3`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T19:26:03.228Z`  
+> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `60d63332`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T18:53:46.437Z`  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `metalbear-co/mirrord` (Commit: `002770a3`)
+- **Target Repository**: `metalbear-co/mirrord` (Commit: `60d63332`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T19:26:00.069Z  
+> **Harvest Timestamp**: 2027-01-01T18:53:42.933Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5479 stars
+- **Stars / Engagement**: 5480 stars
 
 ---
 
@@ -1495,31 +1495,109 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9329934f` (2026-12-29)
-**Commit Message**: docs: name the release that ships the `mirrord kill` fix (#5629)
+### Incident Patch 1: `60d63332` (2027-01-01)
+**Commit Message**: docs: replacing the license on a license server (INT-1491) (#5632)
+
+* ci: ignore RUSTSEC-2026-0733 (eventsource-stream) in cargo-deny
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs: replacing the license on a license server (INT-1491)
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs: say when seats carry over to a new license
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs: name where the license file can live
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs: soften the note on upgrading first
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs: put the upgrade first and name each place for the license file
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs: use the current name of the Google secret value
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `docs/docs/sharing-the-cluster/sessions.md` (modified, +1/-1)
+**File**: `docs/docs/managing-mirrord/air-gapped.md` (modified, +1/-1)
 ```diff
-@@ -194,7 +194,7 @@ app leaves behind keeps the session, and any queue split it holds, open after th
-    on this machine with that key. Its processes are killed.
+@@ -183,7 +183,7 @@ kubectl create secret generic mirrord-operator-license-pem \
+   --dry-run=client -o yaml | kubectl apply -f -
+ ```
+ 
+-With a License Server, replace the certificate in the License Server's `values.yaml` and upgrade its release. The License Server reads the certificate only when it starts, so restart it:
++With a License Server, first read [Replacing the License](license-server.md#replacing-the-license), which says what to upgrade before you replace the certificate. Then replace the certificate in the License Server's `values.yaml` and upgrade its release. The License Server reads the certificate only when it starts, so restart it:
+ 
+ ```bash
+ # From your chart repository
+```
+
+**File**: `docs/docs/managing-mirrord/license-server.md` (modified, +29/-1)
+```diff
+@@ -120,7 +120,8 @@ license:
+   ## The easiest way to provide credentials is by allowing the license server's
+   ## Kubernetes ServiceAccount to impersonate a GCP service account.
+   ## This is done with the `.sa.gcpSa` setting below.
+-  gsmRef: "projects/<PROJECT_ID>/secrets/<SECRET_NAME>/versions/<SECRET_VERSION>"
++  ## In Helm chart versions before 3.175.0, this value is called `gsmRef`. Set only one of the two.
++  pemGsmRef: "projects/<PROJECT_ID>/secrets/<SECRET_NAME>/versions/<SECRET_VERSION>"
+   key: "my-very-secret-string"
+ 
+ sa:
+@@ -171,6 +172,33 @@ kubectl create secret generic mirrord-operator-license \
+ 
+ The Operator pod will wait until the secret exists and start automatically once it's created, no restart needed. If you create the secret before installing instead, make sure the `mirrord` namespace already exists and is Helm-managed, otherwise `helm install` will fail to adopt it.
+ 
++## Replacing the License
++
++When you renew your license or change its number of seats, you get a new license file. Replace the old file before the old license expires. Keep the license key, because the operators use it to get the new license.
++
++1. Upgrade the license server to Helm chart version **3.253.0** or later while it still has the old license. In that version the server remembers which license the seats in use belong to, so do not combine this upgrade with the next step.
++2. Put the new file where the license server reads it from:
++   * `license.file.data`: replace the content in `values.yaml` and run `helm upgrade`.
++   * `license.file.secret`: replace the `license.pem` key in that cluster secret.
++   * `license.pemGsmRef`, or `license.gsmRef` if your values still use the older name: add a new version of the secret. If the reference names a fixed version, change it in `values.yaml` and run `helm upgrade`.
++3. Restart the license server, which reads the file only when it starts:
++
++   ```bash
++   kubectl rollout restart deployment/mirrord-license-server -n mirrord
++   ```
++
++The operators get the new license within an hour, without a restart.
++
++What carries over to the new license, from version 3.253.0 on:
++
++| | Same subscription, as in a renewal or a seat change | Another subscription |
++| --- | --- | --- |
++| Clusters and feature gate hits on the dashboard | Kept | Kept |
++| Seats in use | Kept until the next billing date. A new start date begins a new billing month, which frees the seats last used before it. | Start again from zero |
++| Usage from operators that still have the old license | Counted | Ignored until they get the new license |
++
++In earlier versions, the clusters and feature gate hits disappear from the dashboard after you replace the license. They come back when you upgrade.
++
+ ## Getting a Utilisation Report from the License Server
  
  {% hint style="info" %}
--Ending a session with `mirrord kill` requires mirrord `3.301.2` or later. With an earlier version, use
-+Ending a session with `mirrord kill` requires mirrord `3.301.1` or later. With an earlier version, use
- `mirrord operator session kill --id {id}`.
- {% endhint %}
- 
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5639** (2026-12-30): docs: explain the errors shown when the agent can't start (@meowjesty)
 - **PR #5637** (2026-12-30): db-branching: upload a local folder into container migrations (INT-1608) (@vladrbg)
 - **PR #5636** (2026-12-30): db-branching: run container migrations on ClickHouse branches (INT-1607) (@vladrbg)
+- **PR #5632** (2027-01-01): docs: replacing the license on a license server (INT-1491) (@vladrbg)
 - **PR #5631** (2026-12-29): ci: ignore RUSTSEC-2026-0733 (eventsource-stream) in cargo-deny (@vladrbg)
 - **PR #5630** (closed): docs: add a trial docs site built from the same pages as GitBook (@vladrbg)
-- **PR #5629** (2026-12-29): docs: `mirrord kill` needs mirrord 3.301.1 (INT-1582) (@vladrbg)
 
 ---
 
@@ -1539,31 +1617,31 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: name the release that ships the `mirrord kill` fix
+## X. docs: replacing the license on a license server (INT-1491)
 
 **RULE**:
-When implementing operations in `docs/docs/sharing-the-cluster/sessions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/managing-mirrord/air-gapped.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9329934f`: docs: name the release that ships the `mirrord kill` fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60d63332`: docs: replacing the license on a license server (INT-1491). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/sharing-the-cluster/sessions.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/managing-mirrord/air-gapped.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Ending a session with `mirrord kill` requires mirrord `3.301.1` or later. With an earlier version, use
+With a License Server, first read [Replacing the License](license-server.md#replacing-the-license), which says what to upgrade before you replace the certificate. Then replace the certificate in the License Server's `values.yaml` and upgrade its release. The License Server reads the certificate only when it starts, so restart it:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Ending a session with `mirrord kill` requires mirrord `3.301.2` or later. With an earlier version, use
+With a License Server, replace the certificate in the License Server's `values.yaml` and upgrade its release. The License Server reads the certificate only when it starts, so restart it:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9329934f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60d63332` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

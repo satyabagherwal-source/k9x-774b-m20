@@ -23461,3 +23461,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored` | `https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2027-01-01T18:32:20.528Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `2126b119` | Multi-dimensional audit evidence | 2027-01-01T18:32:38.966Z |
 | `learn-dom-d-a0671b87` | `project://hf-pewdsiepie-ajax-9b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-gguf-learnings.md` | 2027-01-01T18:33:22.315Z |
+| `learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2027-01-01T18:53:42.493Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `60d63332` | Multi-dimensional audit evidence | 2027-01-01T18:53:45.857Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `2fee21e4` | Multi-dimensional audit evidence | 2027-01-01T18:53:57.907Z |
