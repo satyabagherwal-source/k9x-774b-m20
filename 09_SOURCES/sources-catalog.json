@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "4a04b70c",
+    "sourceVersion": "51311a57",
     "license": "Apache-2.0",
-    "contentHash": "ddbae5adfc38bcbcbe2f1cc406c4a6eb8846cae33cf0dfc0e00233471b2a79fa",
-    "lastHarvestedAt": "2027-01-01T08:38:16.166Z",
+    "contentHash": "cfa92270197f3c99c9bb481d0aadfed100618a918e8cda5b0587183c90bf44e6",
+    "lastHarvestedAt": "2027-01-01T10:05:14.898Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -13735,8 +13735,8 @@
     "sourceUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
     "sourceVersion": "hf-sliderforthewin-looped-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "36f9d1edcd8cf53b917a15ae95f995e8f5086f8302a152fc7025fb7b71c246d0",
-    "lastHarvestedAt": "2026-12-18T03:08:30.554Z",
+    "contentHash": "af31fabac15bb8d8284778e08f897a7d46a95321d2a2a80f986d9a818b509480",
+    "lastHarvestedAt": "2027-01-01T10:05:10.636Z",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b"
   },
   "hf-ibm-granite-granite-docling-v2-2b": {

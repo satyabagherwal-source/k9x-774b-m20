@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T09:45:54.500Z",
+  "updated_at": "2027-01-01T10:06:42.231Z",
   "stats": {
-    "total_discovered": 25322,
+    "total_discovered": 25323,
     "approved_pending_harvest": 24084,
     "harvested_count": 0,
-    "rejected_count": 1238,
+    "rejected_count": 1239,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24072,
+      "COMMUNITY_AND_EXPERT": 24073,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -548454,6 +548454,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
         "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-10BDC5A54DAC": {
+      "id": "SRC-10BDC5A54DAC",
+      "url": "http://127.0.0.1:3000/mcp",
+      "title": "http://127.0.0.1:3000/mcp",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-01T10:06:42.231Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
+        "fileName": "nucleoidai-nucleoid-learnings.md"
       }
     }
   }

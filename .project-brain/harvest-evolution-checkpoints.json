@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T09:45:56.526Z",
+  "last_updated": "2027-01-01T10:06:51.594Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2027-01-01T04:59:26.435Z",
+      "processed_at": "2027-01-01T10:06:48.275Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,9 +773,9 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2027-01-01T08:42:59.281Z",
+      "processed_at": "2027-01-01T10:06:41.950Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "tableproapp-tablepro-learnings.md": {
       "processed_at": "2027-01-01T09:45:53.990Z",
@@ -4138,8 +4138,8 @@
       "staged_for_review": 0
     },
     "hf-sliderforthewin-looped-qwen3.8-27b-learnings.md": {
-      "processed_at": "2026-12-18T03:08:52.227Z",
-      "promoted_canonical": 0,
+      "processed_at": "2027-01-01T10:06:39.531Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "hf-ibm-granite-granite-docling-v2-2b-learnings.md": {
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15282,
-  "total_canonical_promoted": 1328,
-  "total_staged_for_review": 11314
+  "total_dossiers_evaluated": 15285,
+  "total_canonical_promoted": 1330,
+  "total_staged_for_review": 11315
 }

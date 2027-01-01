@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T09:45:15.009Z",
+  "last_updated": "2027-01-01T10:05:14.909Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ddbae5adfc38bcbcbe2f1cc406c4a6eb8846cae33cf0dfc0e00233471b2a79fa",
-      "verified_at": "2027-01-01T08:38:16.179Z",
+      "content_hash": "cfa92270197f3c99c9bb481d0aadfed100618a918e8cda5b0587183c90bf44e6",
+      "verified_at": "2027-01-01T10:05:14.908Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T08:38:16.179Z"
+      "last_updated": "2027-01-01T10:05:14.908Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -20767,14 +20767,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
-      "content_hash": "36f9d1edcd8cf53b917a15ae95f995e8f5086f8302a152fc7025fb7b71c246d0",
-      "verified_at": "2026-12-18T03:08:30.575Z",
+      "content_hash": "af31fabac15bb8d8284778e08f897a7d46a95321d2a2a80f986d9a818b509480",
+      "verified_at": "2027-01-01T10:05:10.646Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T03:08:30.575Z"
+      "last_updated": "2027-01-01T10:05:10.646Z"
     },
     "ibm-granite/granite-docling-v2-2b": {
       "repository": "ibm-granite/granite-docling-v2-2b",

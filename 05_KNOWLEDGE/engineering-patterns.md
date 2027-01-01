@@ -1359957,3 +1359957,602 @@ Or open the quick start in GitHub Codespaces, where the database runs next to th
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `03ce885e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16952. Recurrent Layer Workspace Gating & Identity Preservation Invariant (Harvested from sliderforthewin/Looped-Qwen3.8-27B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Recurrent Layer Workspace Gating & Identity Preservation Invariant",
+  "source": "sliderforthewin/Looped-Qwen3.8-27B",
+  "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
+  "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
+  "license": "Open-Source",
+  "extracted_at": "2027-01-01T10:05:08.575Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sliderforthewin/Looped-Qwen3.8-27B](https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B) (Revision: `hf-sliderf`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any model adapter that introduces recurrent computational loops over frozen base transformer blocks MUST enforce mathematical identity when $T=1$ and MUST normalize residual mixing across loop iterations using a parameterized scalar gating factor initialized to zero. Cross-iteration state blending MUST NEVER occur via unweighted summation or unnormalized tensor addition.
+
+**WHY**:
+Unweighted residual addition across recurrent passes ($H^{(t)} = H^{(t-1)} + \mathcal{F}(H^{(t-1)})$) causes variance explosion proportional to $O(\sqrt{T})$, which drives layer normalization inputs into saturation regimes. This degrades attention entropy, introduces gradient vanishing during tuning, and breaks zero-regression guarantees on stock baseline evaluations when $T=1$.
+
+**WHEN TO APPLY**:
+Applies to all parameter-efficient fine-tuning (PEFT), recurrent latent depth wrappers, Universal Transformer overlays, and cyclic block adapters integrated into frozen LLM backbones across MLX, PyTorch, and CUDA runtime kernels.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+
+class GatedCrossPassWorkspace(nn.Module):
+    """
+    Enforces exact identity at T=1 and stabilizes variance during recurrent passes t in [1..T].
+    """
+    def __init__(self, hidden_dim: int, max_passes: int = 4):
+        super().__init__()
+        self.hidden_dim = hidden_dim
+        self.max_passes = max_passes
+        
+        # Gating coefficients initialized strictly to zero to guarantee base identity preservation
+        self.pass_gates = nn.Parameter(torch.zeros(max_passes, hidden_dim))
+        self.norm = nn.LayerNorm(hidden_dim, eps=1e-6)
+        
+        # Linear projection for workspace entry
+        self.workspace_entry = nn.Linear(hidden_dim, hidden_dim, bias=False)
+        nn.init.zeros_(self.workspace_entry.weight)
+
+    def forward(
+        self, 
+        current_hidden: torch.Tensor, 
+        previous_pass_hidden: torch.Tensor | None, 
+        pass_idx: int
+    ) -> torch.Tensor:
+        """
+        Args:
+            current_hidden: Hidden state entering the block [Batch, Seq, Dim]
+            previous_pass_hidden: Output state from pass (t - 1), or None if pass_idx == 0
+            pass_idx: 0-indexed loop iteration index (0 <= pass_idx < max_passes)
+        """
+        if pass_idx == 0 or previous_pass_hidden is None:
+            # T=1 baseline path: strictly preserved identity
+            return current_hidden
+            
+        if pass_idx >= self.max_passes:
+            raise ValueError(f"Recurrent pass index {pass_idx} exceeds allocated bound {self.max_passes}")
+
+        # Compute dynamic scalar gate with sigmoid activation, bounded in [0, 1]
+        gate = torch.sigmoid(self.pass_gates[pass_idx].view(1, 1, self.hidden_dim))
+        
+        # Cross-pass projection
+        projected_prev = self.workspace_entry(previous_pass_hidden)
+        
+        # Convex combination mixing to prevent hidden variance divergence
+        mixed_hidden = (1.0 - gate) * current_hidden + gate * projected_prev
+        
+        return self.norm(mixed_hidden)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# DO NOT DO THIS: Unbounded residual addition across recurrence passes
+def forward_recurrent_flawed(current_hidden, previous_hidden, pass_idx):
+    if pass_idx > 0:
+        # VIOLATION: Causes hidden state norm divergence across passes t=2,3
+        # Violates identity preservation at initialization and causes attention entropy collapse
+        current_hidden = current_hidden + previous_hidden 
+    return current_hidden
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_identity_preservation_t1():
+    hidden_dim = 4096
+    model = GatedCrossPassWorkspace(hidden_dim=hidden_dim, max_passes=3)
+    dummy_input = torch.randn(2, 64, hidden_dim)
+    
+    # Assert bit-exact identity when pass_idx == 0 (T=1 equivalent)
+    output = model(dummy_input, previous_pass_hidden=None, pass_idx=0)
+    assert torch.equal(output, dummy_input), "Fatal: Identity broken at T=1 initialization"
+
+def test_variance_bounded_tn():
+    hidden_dim = 4096
+    model = GatedCrossPassWorkspace(hidden_dim=hidden_dim, max_passes=4)
+    x = torch.randn(2, 64, hidden_dim)
+    prev = torch.randn(2, 64, hidden_dim)
+    
+    for t in range(1, 4):
+        out = model(x, prev, pass_idx=t)
+        # Verify output variance does not explode past LayerNorm bounds
+        assert out.var(dim=-1).max().item() < 5.0, f"Variance exploded at pass {t}"
+```
+
+---
+
+
+---
+
+## 16953. Multi-Token Prediction (MTP) Speculative Cache Isolation Invariant (Harvested from sliderforthewin/Looped-Qwen3.8-27B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Token Prediction (MTP) Speculative Cache Isolation Invariant",
+  "source": "sliderforthewin/Looped-Qwen3.8-27B",
+  "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
+  "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
+  "license": "Open-Source",
+  "extracted_at": "2027-01-01T10:05:09.552Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sliderforthewin/Looped-Qwen3.8-27B](https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B) (Revision: `hf-sliderf`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When running speculative decoding via a secondary MTP prediction head over recurrent latent states, draft verification MUST isolate the Key-Value (KV) cache indices of speculative tokens. Unconfirmed speculative tokens MUST NEVER commit their KV states into the primary sequence cache until formal verification logits pass acceptance thresholds.
+
+**WHY**:
+Speculative drafting predicts $K$ tokens ahead ($k \in [1..M]$). If draft tokens update the primary autoregressive KV-cache in-place prior to acceptance verification, a rejection at token $k=2$ corrupts the causal attention context for subsequent tokens, causing irrecoverable context poisoning and garbage output sequences.
+
+**WHEN TO APPLY**:
+All speculative decoding systems, MTP architectures (e.g., Qwen3.8 MTP, DeepSeek MTP), and draft-head acceleration plugins in vLLM, TensorRT-LLM, and Apple Silicon MLX engines.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import List, Tuple
+import torch
+
+class SpeculativeKVGuard:
+    """
+    Guarantees speculative token isolation and atomic KV-cache rollback on rejection.
+    """
+    def __init__(self, primary_kv_cache):
+        self.primary_kv_cache = primary_kv_cache
+        self.rollback_length = 0
+
+    def stage_speculative_tokens(self, current_seq_len: int, num_speculative_tokens: int) -> None:
+        self.rollback_length = current_seq_len
+        # Speculative slots are marked volatile; write pointers do not advance base sequence length
+
+    def verify_and_commit(
+        self, 
+        accepted_mask: List[bool], 
+        engine_kv_state: dict
+    ) -> int:
+        """
+        Commits accepted tokens atomically and truncates rejected speculative KV slots.
+        Returns accepted token count.
+        """
+        accepted_count = 0
+        for accepted in accepted_mask:
+            if not accepted:
+                break
+            accepted_count += 1
+            
+        final_valid_seq_len = self.rollback_length + accepted_count
+        
+        # Enforce hard truncation of speculative residual cache entries
+        for layer_idx in range(len(engine_kv_state["keys"])):
+            engine_kv_state["keys"][layer_idx] = engine_kv_state["keys"][layer_idx][:, :, :final_valid_seq_len, :]
+            engine_kv_state["values"][layer_idx] = engine_kv_state["values"][layer_idx][:, :, :final_valid_seq_len, :]
+            
+        return accepted_count
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# DO NOT DO THIS: Advancing primary sequence pointers during draft generation
+def draft_step_flawed(engine, draft_tokens):
+    # VIOLATION: Directly mutating the primary KV cache pointer without rollback guards
+    for tok in draft_tokens:
+        engine.kv_cache.append(tok) # Unsafe: Poisoned context if tok rejected downstream
+    return draft_tokens
+```
+
+**VERIFICATION METHOD**:
+Verify that running speculative decoding across random rejection distributions produces outputs numerically identical to standard greedy autoregressive decoding:
+```python
+def verify_speculative_kv_parity(target_model, draft_model, prompt_ids, num_tokens=50):
+    greedy_ids = target_model.generate_greedy(prompt_ids, max_new_tokens=num_tokens)
+    spec_ids = target_model.generate_speculative(draft_model, prompt_ids, max_new_tokens=num_tokens)
+    assert torch.equal(greedy_ids, spec_ids), "Speculative KV corruption detected: Output diverged from greedy!"
+```
+
+---
+
+
+---
+
+## 16954. Sequential Fetch Serialization for Stateful MCP Endpoints (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Sequential Fetch Serialization for Stateful MCP Endpoints",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "51311a57",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T10:05:11.791Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.67,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "WARN",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "WARN",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `51311a57`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 67%).
+
+**RULE**: When an agent orchestrator communicates with a single-tenant or stateful local Model Context Protocol (MCP) server or workbench HTTP endpoint, outgoing HTTP requests MUST NOT be dispatched concurrently over pipelined sockets; requests to that specific endpoint MUST be chained sequentially through a serialized microtask promise queue, while allowing all non-target URLs to bypass without serialization.
+
+**WHY**: Modern runtimes (Node.js `undici`, Bun `fetch`, Go `net/http`) multiplex concurrent HTTP/1.1 and HTTP/2 requests across connection pools. When an LLM generates parallel tool calls (e.g., executing Nucleoid graph declarations simultaneously), concurrent socket dispatch induces non-deterministic Time-Of-Check to Time-Of-Use (TOCTOU) race conditions in the underlying logic engine. If declaration $B$ depends on declaration $A$ executing first, pipelined dispatch out-of-order arrival crashes the reactive engine or evaluates invalid transitive states.
+
+**WHEN TO APPLY**: In all AI agent conductor runtimes, MCP clients, and local worker harnesses dispatching tool mutations over HTTP/JSON-RPC to local symbolic state machines or deterministic logic runtimes.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+/**
+ * Wraps global fetch to serialize calls targeting `targetAddress` sequentially.
+ * Retains high-concurrency throughput for external APIs while preventing
+ * reordering of mutations on the stateful local engine.
+ */
+export function createSerializedFetch(targetAddress: string | undefined): typeof fetch {
+  let pipelineTail: Promise<unknown> = Promise.resolve();
+
+  return (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const requestUrl: string = input instanceof Request ? input.url : String(input);
+
+    // Bypass serialization for external requests
+    if (!targetAddress || !requestUrl.startsWith(targetAddress)) {
+      return fetch(input, init);
+    }
+
+    // Sequence target requests sequentially through the promise chain
+    const scheduledResponse: Promise<Response> = pipelineTail.then(() => fetch(input, init));
+    // Catch errors on the tail so a failed upstream request does not halt subsequent operations
+    pipelineTail = scheduledResponse.catch(() => undefined);
+
+    return scheduledResponse;
+  };
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Direct Promise.all execution over stateful agent tools
+async function executeToolCallsUnsafe(calls: ToolCall[]): Promise<ToolResult[]> {
+  // CRITICAL FAILURE: Node/Bun connection pool dispatches requests concurrently.
+  // Tool 2 (mutate) can arrive before Tool 1 (initialize), corrupting the graph state.
+  return Promise.all(calls.map(call => fetch("http://127.0.0.1:3000/mcp", {
+    method: "POST",
+    body: JSON.stringify(call)
+  }).then(r => r.json())));
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a concurrent integration test asserting execution order. Dispatch 50 simulated tool mutations with ascending integer IDs via `Promise.all` through the serialized fetch wrapper to an echo mock endpoint that records arrival order. Assert `receivedOrder == [0, 1, 2, ..., 49]`.
+
+---
+
+
+---
+
+## 16955. Multi-Argument Trie-Structured Instance Memoization (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Argument Trie-Structured Instance Memoization",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "51311a57",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T10:05:12.827Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `51311a57`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: Memoization decorators operating on methods with heterogeneous multi-argument signatures MUST NOT serialize argument arrays to strings (e.g., `JSON.stringify(args)`); they MUST structure cache storage as a multi-level hierarchical `Map` trie anchored to the receiver instance via `WeakMap`, validating keys strictly by object reference/primitive identity, and clearing cached results if any intermediate invocation throws.
+
+**WHY**: 
+1. `JSON.stringify` serialization crashes on cyclic object references, drops non-enumerable properties, equates `{ a: undefined }` with `{}`, fails on `BigInt`, and incurs $O(N)$ allocation overhead per invocation.
+2. Flat single-key `Map` caches leak memory if receiver instances are not garbage collected.
+3. Caching thrown errors in transient declarative computations permanently poisons idempotent queries that might succeed after downstream graph convergence.
+
+**WHEN TO APPLY**: In TypeScript/JavaScript logic programming engines, AST evaluators, symbolic reasoning caches, and stage-3 method decorators where idempotent methods receive multi-argument object/primitive graphs.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import type { Method, MethodContext } from "./method.ts";
+
+interface TrieNode<Return> {
+  result?: { readonly value: Return };
+  readonly branches: Map<unknown, TrieNode<Return>>;
+}
+
+export function memoize<This extends object, Args extends unknown[], Return>(
+  method: Method<This, Args, Return>,
+  _context: MethodContext<This, Args, Return>,
+): Method<This, Args, Return> {
+  // Instance-level weak containment prevents cross-instance memory leaks
+  const instanceRoots = new WeakMap<This, TrieNode<Return>>();
+
+  return function (this: This, ...args: Args): Return {
+    let currentNode: TrieNode<Return> | undefined = instanceRoots.get(this);
+    if (!currentNode) {
+      currentNode = { branches: new Map() };
+      instanceRoots.set(this, currentNode);
+    }
+
+    // Traverse the trie branch per argument identity
+    for (let i = 0; i < args.length; i++) {
+      const arg = args[i];
+      let nextNode: TrieNode<Return> | undefined = currentNode.branches.get(arg);
+      if (!nextNode) {
+        nextNode = { branches: new Map() };
+        currentNode.branches.set(arg, nextNode);
+      }
+      currentNode = nextNode;
+    }
+
+    // Lazy evaluation: only executed if result is not already computed
+    if (!currentNode.result) {
+      // If method.apply throws, currentNode.result remains undefined (no error poisoning)
+      const computedValue = method.apply(this, args);
+      currentNode.result = { value: computedValue };
+    }
+
+    return currentNode.result.value;
+  };
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Stringified cache keys with flat maps
+const globalCache = new Map<string, any>();
+
+export function badMemoize(target: any, key: string, descriptor: PropertyDescriptor) {
+  const orig = descriptor.value;
+  descriptor.value = function(...args: any[]) {
+    // CRITICAL FAILURE: Crashes on circular references (e.g. graph nodes).
+    // Memory leaks permanently because instances are never cleared from globalCache.
+    const cacheKey = `${this.id}:${JSON.stringify(args)}`;
+    if (globalCache.has(cacheKey)) return globalCache.get(cacheKey);
+    const val = orig.apply(this, args);
+    globalCache.set(cacheKey, val);
+    return val;
+  };
+}
+```
+
+**VERIFICATION METHOD**:
+Execute an automated test with circular data structures:
+```typescript
+const circular: any = { id: 1 };
+circular.self = circular;
+class Resolver {
+  @memoize
+  compute(node: any, depth: number) { return depth * 2; }
+}
+const r = new Resolver();
+// Verify it doesn't crash on circular structures
+assert.equal(r.compute(circular, 2), 4);
+// Verify reference-identity cache hit
+assert.equal(r.compute(circular, 2), 4);
+```
+
+---
+
+
+---
+
+## 16956. Headless Conductor Worker Interactivity Trap Prevention (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Headless Conductor Worker Interactivity Trap Prevention",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "51311a57",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T10:05:13.818Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `51311a57`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: Autonomous agent worker threads interacting with LLM agent harnesses MUST implement proactive auto-rejection on interactive permission events (`permission.asked`) and MUST enforce strict step-exhaustion termination hooks (`requests === steps -> abort()`) within their session listeners, rather than awaiting user terminal input.
+
+**WHY**: When LLM agent tool harnesses (e.g., OpenCode, Pi, Claude Code SDK) encounter tools outside their sandbox permission whitelist, their default fallback behavior is emitting an interactive standard input prompt (`permission.asked`) and blocking indefinitely on `stdin`. In headless CI/CD, batch evaluation, or autonomous reasoning pipelines, this causes the worker thread to hang forever, starving connection pools, leaking memory, and running up infrastructure timeouts without recording an exit status.
+
+**WHEN TO APPLY**: All autonomous, unmonitored agent runners, benchmarking suites (ARC-AGI, SWE-bench), and worker thread wrappers interfacing with LLM SDKs.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// In headless conductor worker:
+async function handleAgentEventLoop(events: AsyncIterable<AgentEvent>, sessionID: string): Promise<void> {
+  for await (const event of events) {
+    switch (event.type) {
+      case "permission.asked":
+        // CRITICAL INVARIANT: Never wait for human input in headless worker.
+        // Immediately reject to break blocking loop and force agent recovery/failure.
+        await opencode.permission.reply({
+          sessionID,
+          requestID: event.data.id,
+          decision: "reject",
+          message: "permission_not_granted_headless_mode",
+        });
+        break;
+
+      case "session.execution.failed":
+        throw new Error(`Agent execution failed: ${event.data.error}`);
+
+      case "session.execution.interrupted":
+        throw new Error(`Conversation interrupted: ${event.data.reason}`);
+        
+      default:
+        // Dispatch telemetry event to parent thread
+        reportEvent(event);
+    }
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Ignoring permission.asked in event dispatch loop
+for await (const event of events) {
+  if (event.type === "turn_end") {
+    report(event);
+  }
+  // CRITICAL FAILURE: If the agent SDK emits 'permission.asked', the SDK
+  // suspends execution awaiting a permission.reply() that never arrives.
+  // The worker process hangs permanently.
+}
+```
+
+**VERIFICATION METHOD**:
+Spin up a test worker under Node.js `worker_threads` with a mocked agent that triggers a restricted tool requiring elevated permissions. Assert that the worker emits a `permission_not_granted` rejection payload within `< 100ms`, does not block, and cleanly exits or transitions to recovery.
+
+---

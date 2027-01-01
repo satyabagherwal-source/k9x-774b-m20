@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T09:45:55.646Z",
-  "total_records": 5162,
+  "last_updated": "2027-01-01T10:06:50.461Z",
+  "total_records": 5166,
   "domains": {
     "A": {
       "total": 66,
@@ -2813,7 +2813,7 @@
       ]
     },
     "H": {
-      "total": 1427,
+      "total": 1430,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4241,7 +4241,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigaam-v4-learnings-core-invarian",
         "DOM-H-D6C00C8D",
         "domain_intelligence-technical-construction-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-inva",
-        "domain_intelligence-technical-construction-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learni"
+        "domain_intelligence-technical-construction-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learni",
+        "domain_intelligence-technical-construction-intelligence-sliderforthewin-looped-qwen3-8-27b-core-inva",
+        "DOM-H-38990171",
+        "domain_intelligence-technical-construction-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learni"
       ]
     },
     "I": {
@@ -4680,7 +4683,7 @@
       ]
     },
     "K": {
-      "total": 442,
+      "total": 443,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5123,7 +5126,8 @@
         "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-learnings-core-invariants",
         "DOM-K-B20F1360",
         "DOM-K-CA60B1CF",
-        "DOM-K-EDB4EA88"
+        "DOM-K-EDB4EA88",
+        "DOM-K-D352F963"
       ]
     },
     "L": {
@@ -18925,8 +18929,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "30d8fe925613102ad151edc31edd1b2dcc3e58dc01cdb83782895ff489ddd9e8",
-      "created_at": "2027-01-01T08:38:17.252Z"
+      "content_hash": "a2ddc8248ad8958c0b8a3b087cf7d1d0655324cd5d437589f958a52af4964129",
+      "created_at": "2027-01-01T10:05:16.515Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18985,8 +18989,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "134f82caa4906ddae4c2956ba0a6197251df4cd66232e2a75a0ecef8d7d8ed1f",
-      "created_at": "2027-01-01T08:43:04.222Z"
+      "content_hash": "6e04899861c2368cfe3baf00f807178199d0db53a82cbb6bc288be43a33a43a8",
+      "created_at": "2027-01-01T10:06:44.363Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -26333,8 +26337,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "6521729d19262cd887ec18fb66824d6d1698b44bb6a27160b55116f1420194b6",
-      "created_at": "2027-01-01T04:59:28.741Z"
+      "content_hash": "629d819c19cc2e540cecf206de07daebde7a815cedee81459d3b9c6c993f44fb",
+      "created_at": "2027-01-01T10:06:50.461Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -94440,6 +94444,108 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-01T09:45:53.914Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sliderforthewin-looped-qwen3-8-27b-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sliderforthewin-looped-qwen3-8-27b-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sliderforthewin/Looped-Qwen3.8-27B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-sliderforthewin-looped-qwen3-8-27b-technical-construction-intelligence-slider.md",
+      "repository": "sliderforthewin/Looped-Qwen3.8-27B",
+      "content_hash": "4e550145b83845ef532baf887f97f2d83e82cabee395877b23495f771f415451",
+      "created_at": "2027-01-01T10:05:11.418Z"
+    },
+    "DOM-K-D352F963": {
+      "record_id": "DOM-K-D352F963",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Cross-Pass State Divergence in Recurrent Workspace (BUG-LOOP-01)",
+      "content": "Recurrent computation across transformer blocks requires convex residual gating or explicit cross-pass layer normalization; standard residual summation diverges when depth scales dynamically at inference.",
+      "content_hash": "e27fc13c0a35c35b1a70daaa8495856822f959c5654c9cd3bc1e193cba2ab9ce",
+      "summary": "The cross-pass mixer used an additive residual connection without scaling down the antecedent states:\n  $$H^{(t)} = H^{(t-1)} + \\text{LoRA}( -> Recurrent computation across transformer blocks requires convex residual gating or explicit cross-pass layer normalization; standard residua",
+      "provenance": {
+        "source_uri": "project://hf-sliderforthewin-looped-qwen3.8-27b/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T10:05:20.530Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sliderforthewin-looped-qwen3.8-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Referenced in benchmark logs (`assets/charts/01_hero_benchmark_comparison.png`), and solved via `LoopCD-Hidden` (Loop Context Distillation for Hidden States) architecture overlay."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T10:05:54.755Z"
+    },
+    "DOM-H-38990171": {
+      "record_id": "DOM-H-38990171",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Speculative MTP Context Pointer Drift on Apple Silicon MLX (BUG-LOOP-02)",
+      "content": "Autoregressive accelerators using unified memory abstractions require explicit synchronous truncation (`mx.eval`) on speculative rollback to prevent phantom memory reads across divergent generation branches.",
+      "content_hash": "a8b7a9273b387b453a9b3f011dabe677f1f1f25feffbe140934c468ffbc282c5",
+      "summary": "Unified memory buffers in MLX require explicit slice resetting (`cache = cache[..., :valid_len, :]`) because dynamic tensor operations do no -> Autoregressive accelerators using unified memory abstractions require explicit synchronous truncation (`mx.eval`) on speculative rollback to",
+      "provenance": {
+        "source_uri": "project://hf-sliderforthewin-looped-qwen3.8-27b/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T10:05:20.530Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sliderforthewin-looped-qwen3.8-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Described in release notes for `v3.1.2`: *\"Calibrated BF16 MTP... achieves 3.57 accepted draft tokens/round (36.7 tok/s vs 37.1 tok/s stock single-stream on Apple M5 Max)\"*."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T10:06:39.461Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learni": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learni",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-sliderforthewin-looped-qwen3.8-27b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-sliderforthewin-looped-qwen3-8-27b-learnings-technical-construction-intellige.md",
+      "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
+      "content_hash": "118396acbdbf29bebdfafc1ce50aaed3cf46eaa745fb0d9142d15f3ae1f461a9",
+      "created_at": "2027-01-01T10:06:41.172Z"
     }
   }
 }

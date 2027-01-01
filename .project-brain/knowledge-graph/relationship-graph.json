@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-01T09:45:53.985Z",
+  "updated_at": "2027-01-01T10:06:39.525Z",
   "statistics": {
-    "total_nodes": 1348,
-    "total_edges": 463,
+    "total_nodes": 1350,
+    "total_edges": 465,
     "domain_distribution": {
       "D": 621,
       "M": 1,
-      "H": 367,
+      "H": 368,
       "J": 46,
-      "K": 125,
+      "K": 126,
       "L": 43,
       "G": 1,
       "F": 88,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 445,
+      "CONSTRAINED_BY_ARCHITECTURE": 447,
       "VERIFIED_BY_TEST": 11,
       "STYLED_BY_DESIGN": 7
     }
@@ -30038,6 +30038,52 @@
       ],
       "created_at": "2027-01-01T09:45:53.985Z",
       "updated_at": "2027-01-01T09:45:53.985Z"
+    },
+    "DOM-K-D352F963": {
+      "id": "DOM-K-D352F963",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Cross-Pass State Divergence in Recurrent Workspace (BUG-LOOP-01)",
+      "summary": "The cross-pass mixer used an additive residual connection without scaling down the antecedent states:\n  $$H^{(t)} = H^{(t-1)} + \\text{LoRA}( -> Recurrent computation across transformer blocks requires convex residual gating or explicit cross-pass layer normalization; standard residua",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-sliderforthewin-looped-qwen3.8-27b/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T10:05:20.530Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sliderforthewin-looped-qwen3.8-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2027-01-01T10:05:54.816Z",
+      "updated_at": "2027-01-01T10:05:54.816Z"
+    },
+    "DOM-H-38990171": {
+      "id": "DOM-H-38990171",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Speculative MTP Context Pointer Drift on Apple Silicon MLX (BUG-LOOP-02)",
+      "summary": "Unified memory buffers in MLX require explicit slice resetting (`cache = cache[..., :valid_len, :]`) because dynamic tensor operations do no -> Autoregressive accelerators using unified memory abstractions require explicit synchronous truncation (`mx.eval`) on speculative rollback to",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-sliderforthewin-looped-qwen3.8-27b/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T10:05:20.530Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sliderforthewin-looped-qwen3.8-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "M"
+      ],
+      "created_at": "2027-01-01T10:06:39.525Z",
+      "updated_at": "2027-01-01T10:06:39.525Z"
     }
   },
   "edges": [
@@ -34670,6 +34716,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-L-2253C389 [L] with Domain G",
       "created_at": "2027-01-01T09:29:57.450Z"
+    },
+    {
+      "id": "EDGE-931F485C2A1C",
+      "sourceId": "DOM-K-D352F963",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-D352F963 [K] with Domain G",
+      "created_at": "2027-01-01T10:05:54.816Z"
+    },
+    {
+      "id": "EDGE-85D6463FAA92",
+      "sourceId": "DOM-H-38990171",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-38990171 [H] with Domain M",
+      "created_at": "2027-01-01T10:06:39.525Z"
     }
   ]
 }

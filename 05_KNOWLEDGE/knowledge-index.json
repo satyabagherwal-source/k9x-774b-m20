@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T09:45:56.111Z",
+  "last_updated": "2027-01-01T10:06:51.238Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43788,
+  "total_items": 43801,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb39a21b1a74def70216a2f7c14123b05876bd66e4affb10ab67df0c853518df",
+      "content_hash": "811ae7c68ceb76acc473443f0e3bcef75ae5ce6476ae57a3161136b3cfc66598",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T04:59:29.193Z"
+      "persisted_at": "2027-01-01T10:06:50.879Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3756390eaa8d7c0a8f210fcc601ee75b2b0834cb1f686e242d7966d99326eda9",
+      "content_hash": "9959d46a655d3d083dd8dfd68df26065781055f3de14bd18449c4a80b4bdf853",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T04:59:29.583Z"
+      "persisted_at": "2027-01-01T10:06:51.238Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -240674,8 +240674,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "4a04b70c",
-      "content_hash": "ddbae5adfc38bcbcbe2f1cc406c4a6eb8846cae33cf0dfc0e00233471b2a79fa",
+      "source_version": "51311a57",
+      "content_hash": "cfa92270197f3c99c9bb481d0aadfed100618a918e8cda5b0587183c90bf44e6",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242023,6 +242023,21 @@
           "number": 16930,
           "title": "Add ARC dataset for puzzle 60b61512",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16954,
+          "title": "Sequential Fetch Serialization for Stateful MCP Endpoints",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16955,
+          "title": "Multi-Argument Trie-Structured Instance Memoization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16956,
+          "title": "Headless Conductor Worker Interactivity Trap Prevention",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242030,7 +242045,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T08:38:15.623Z",
+      "verified_at": "2027-01-01T10:05:14.463Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242084,10 +242099,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4a04b70c",
-      "content_hash": "ccc13a9f11217792ab6c689e6ec9112a407176122ab767bab7054ed8e6ff3c29",
+      "source_version": "51311a57",
+      "content_hash": "865644c07e85152bc4322329c08b1cf99ed180ccb93b97b11aeedd2a7ed09779",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T08:38:18.588Z"
+      "persisted_at": "2027-01-01T10:05:17.474Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243853,9 +243868,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "08bc511b9030e85927cb99afc60b187fb7f79799258aaa084ffc20d365ae406e",
+      "content_hash": "6046836617a57443a43adabdaee8a642148a89c7b762e9e780efa3841c140d65",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T08:43:05.576Z"
+      "persisted_at": "2027-01-01T10:06:47.787Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244450,10 +244465,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4a04b70c",
-      "content_hash": "30d8fe925613102ad151edc31edd1b2dcc3e58dc01cdb83782895ff489ddd9e8",
+      "source_version": "51311a57",
+      "content_hash": "a2ddc8248ad8958c0b8a3b087cf7d1d0655324cd5d437589f958a52af4964129",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T08:38:17.252Z"
+      "persisted_at": "2027-01-01T10:05:16.515Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244475,9 +244490,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "134f82caa4906ddae4c2956ba0a6197251df4cd66232e2a75a0ecef8d7d8ed1f",
+      "content_hash": "6e04899861c2368cfe3baf00f807178199d0db53a82cbb6bc288be43a33a43a8",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T08:43:04.222Z"
+      "persisted_at": "2027-01-01T10:06:44.363Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -278290,9 +278305,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6521729d19262cd887ec18fb66824d6d1698b44bb6a27160b55116f1420194b6",
+      "content_hash": "629d819c19cc2e540cecf206de07daebde7a815cedee81459d3b9c6c993f44fb",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T04:59:28.741Z"
+      "persisted_at": "2027-01-01T10:06:50.461Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -349115,10 +349130,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4a04b70c",
-      "content_hash": "7512609b24f3b97d82a8669a4c1a842afddef8d2784733f5de1a16d6e4e05e4a",
+      "source_version": "51311a57",
+      "content_hash": "aa940b8b23ba7b1954f58773818f6ac1bae26c175ff0e15afa2aea0ca2005859",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T08:38:18.198Z"
+      "persisted_at": "2027-01-01T10:05:17.151Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -349128,9 +349143,9 @@
       "title": "Agent Contract: nucleoidai-nucleoid-learnings Autonomous Specialist Persona",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "03844d859adabeb50ef84a01e3ddc777b20212d1ca5ac135f5f8a6bfd17a84a4",
+      "content_hash": "a2f4a8f46a6a90d5eb32e039b3d5b477d768134b8f045e7accbfed9de8d5b672",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T08:43:05.149Z"
+      "persisted_at": "2027-01-01T10:06:47.134Z"
     },
     "rule-9878": {
       "learning_id": "rule-9878",
@@ -379557,10 +379572,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4a04b70c",
-      "content_hash": "370b54b8653b055dd2195c5ed4126a6d993d3f497e61fb0bc56a11dd6ba4ea62",
+      "source_version": "51311a57",
+      "content_hash": "45b82f2b4ea90c217f527deca878e32cf76e6a6205acddb1257dd602b9512414",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T08:38:17.705Z"
+      "persisted_at": "2027-01-01T10:05:16.856Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -412273,16 +412288,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
       "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
-      "content_hash": "36f9d1edcd8cf53b917a15ae95f995e8f5086f8302a152fc7025fb7b71c246d0",
+      "content_hash": "af31fabac15bb8d8284778e08f897a7d46a95321d2a2a80f986d9a818b509480",
       "dossier_path": "07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 16952,
+          "title": "Recurrent Layer Workspace Gating & Identity Preservation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16953,
+          "title": "Multi-Token Prediction (MTP) Speculative Cache Isolation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T03:08:30.117Z",
+      "verified_at": "2027-01-01T10:05:10.200Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -539958,13 +539984,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-sliderforthewin-looped-qwen",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings-verification-protocol-empirica.md",
-      "title": "Verification Protocol: Empirical Defect Shield for hf-sliderforthewin-looped-qwen4-35b-a3b-learnings",
-      "repository": "hf-sliderforthewin-looped-qwen4-35b-a3b-learnings",
+      "relative_path": "08_VERIFICATION/hf-sliderforthewin-looped-qwen3-8-27b-learnings-verification-protocol-empirical-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-sliderforthewin-looped-qwen3.8-27b-learnings",
+      "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d3d40218f3d9d76458ccb00ab83cd584dc157487ab1269b1e54633971fa436d",
+      "content_hash": "aa8b1d495f32708af57abba4f184105398d540429c70cbbe5423d3edbda07130",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T11:09:33.628Z"
+      "persisted_at": "2027-01-01T10:06:41.592Z"
     },
     "candidate_directive-ctmap-fix-shutdown-behavior-for-fakegcrunner-s-observe": {
       "item_id": "candidate_directive-ctmap-fix-shutdown-behavior-for-fakegcrunner-s-observe",
@@ -550394,9 +550420,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a15103a91779d26ebcdc28a62672a4d57fa1b846f135e703d76574c4108caf62",
+      "content_hash": "cd45cc2a0176b66129de41265a18f2c5f366bd6112f2322ebcad093e75b246e8",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T08:43:04.722Z"
+      "persisted_at": "2027-01-01T10:06:44.779Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -602737,13 +602763,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WTPC-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-W3H4-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa20138f06191c3a302efcd505971d5b0bf11dd601c2ffdd0cfb4ee75fc8884e",
+      "content_hash": "ba2a1f26ca675b7ce42a1a1ca8bfc412d5523b26ffcf685219ad4738fa7a593d",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T04:59:28.225Z"
+      "persisted_at": "2027-01-01T10:06:50.009Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -618393,6 +618419,172 @@
       "content_hash": "5794673427604155b379daaa0541d27aa25303b6c6c9e09b6dfe73aed73119fe",
       "domain_letter": "K",
       "persisted_at": "2027-01-01T09:45:55.181Z"
+    },
+    "rule-16952": {
+      "learning_id": "rule-16952",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16952,
+      "title": "Recurrent Layer Workspace Gating & Identity Preservation Invariant",
+      "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
+      "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:05:10.200Z"
+    },
+    "rule-16953": {
+      "learning_id": "rule-16953",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16953,
+      "title": "Multi-Token Prediction (MTP) Speculative Cache Isolation Invariant",
+      "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
+      "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:05:10.200Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sliderforthewin-looped-qwen3-8-27b-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-sliderforthewin-looped-qwen3-8-27b-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-sliderforthewin-looped-qwen3-8-27b-technical-construction-intelligence-slider.md",
+      "title": "Technical Construction Intelligence: sliderforthewin/Looped-Qwen3.8-27B Core Invariants",
+      "repository": "sliderforthewin/Looped-Qwen3.8-27B",
+      "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
+      "content_hash": "4e550145b83845ef532baf887f97f2d83e82cabee395877b23495f771f415451",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T10:05:11.418Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-sliderforthewin-looped-qwen3-8": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sliderforthewin-looped-qwen3-8",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-sliderforthewin-looped-qwen3-8-27b-verification-protocol-empirical-defect-shi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for sliderforthewin/Looped-Qwen3.8-27B",
+      "repository": "sliderforthewin/Looped-Qwen3.8-27B",
+      "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
+      "content_hash": "f3b9dfd5144e385d49e6d475285fe776f8e7bf98f7ed2219afabf39f8fe63e6e",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T10:05:11.812Z"
+    },
+    "rule-16954": {
+      "learning_id": "rule-16954",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16954,
+      "title": "Sequential Fetch Serialization for Stateful MCP Endpoints",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "51311a57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:05:14.463Z"
+    },
+    "rule-16955": {
+      "learning_id": "rule-16955",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16955,
+      "title": "Multi-Argument Trie-Structured Instance Memoization",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "51311a57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:05:14.463Z"
+    },
+    "rule-16956": {
+      "learning_id": "rule-16956",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16956,
+      "title": "Headless Conductor Worker Interactivity Trap Prevention",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "51311a57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:05:14.463Z"
+    },
+    "candidate_directive-sequential-fetch-serialization-for-stateful-mcp-endpoints": {
+      "item_id": "candidate_directive-sequential-fetch-serialization-for-stateful-mcp-endpoints",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VY2J-sequential-fetch-serialization-for-stateful-mcp-endpoints.md",
+      "title": "Sequential Fetch Serialization for Stateful MCP Endpoints",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c5d4a1e01f0f63f117e160b2f3f7903f4e2bbb2460133fa271c3259b8df07c38",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T10:06:43.005Z"
+    },
+    "candidate_directive-multi-argument-trie-structured-instance-memoization": {
+      "item_id": "candidate_directive-multi-argument-trie-structured-instance-memoization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VY2K-multi-argument-trie-structured-instance-memoization.md",
+      "title": "Multi-Argument Trie-Structured Instance Memoization",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "95d39a1bea5df569fccbb1527a345d0a2ca6dd02c99a41950809f66789e6e75f",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T10:06:43.453Z"
+    },
+    "candidate_directive-headless-conductor-worker-interactivity-trap-prevention": {
+      "item_id": "candidate_directive-headless-conductor-worker-interactivity-trap-prevention",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VY2K-headless-conductor-worker-interactivity-trap-prevention.md",
+      "title": "Headless Conductor Worker Interactivity Trap Prevention",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e8e26c427f8649648b5f398b4f398d21c66193d4840b63c89f68aab3e90bd9c",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T10:06:43.918Z"
+    },
+    "candidate_directive-recurrent-layer-workspace-gating-identity-preservation-invariant": {
+      "item_id": "candidate_directive-recurrent-layer-workspace-gating-identity-preservation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VVXK-recurrent-layer-workspace-gating-identity-preservation-invariant.md",
+      "title": "Recurrent Layer Workspace Gating & Identity Preservation Invariant",
+      "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d138be17bc2dee1588d21eb40e2ce5e67dd399d4eb4faf017b73cb80a143265",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T10:06:40.233Z"
+    },
+    "candidate_directive-multi-token-prediction-mtp-speculative-cache-isolation-invariant": {
+      "item_id": "candidate_directive-multi-token-prediction-mtp-speculative-cache-isolation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VVXK-multi-token-prediction-mtp-speculative-cache-isolation-invariant.md",
+      "title": "Multi-Token Prediction (MTP) Speculative Cache Isolation Invariant",
+      "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f459dd3bcad5b2975baa42cddf8bc44fb862eeb9cc5d18f0fb69993faffc8d6b",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T10:06:40.700Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learni": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learni",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-sliderforthewin-looped-qwen3-8-27b-learnings-technical-construction-intellige.md",
+      "title": "Technical Construction Intelligence: hf-sliderforthewin-looped-qwen3.8-27b-learnings Core Invariants",
+      "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "118396acbdbf29bebdfafc1ce50aaed3cf46eaa745fb0d9142d15f3ae1f461a9",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T10:06:41.172Z"
     }
   },
   "ai-builder-brain": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T09:45:15.006Z",
-  "total_cycles_completed": 21879,
-  "total_learnings_persisted": 21879,
-  "total_rules_promoted": 18327,
+  "last_updated": "2027-01-01T10:05:14.905Z",
+  "total_cycles_completed": 21881,
+  "total_learnings_persisted": 21881,
+  "total_rules_promoted": 18332,
   "history": [
-    {
-      "timestamp": "2026-12-31T15:47:11.956Z",
-      "repository": "yvgude/lean-ctx",
-      "learningId": "learn-github-yvgude-lean-ctx",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T15:48:57.369Z",
-      "repository": "IFM/PAN2",
-      "learningId": "learn-huggingface-ifm-pan2",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T16:09:57.538Z",
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
@@ -1403,6 +1389,20 @@
       "repository": "ccore/Inkling-2-Mini-3D-Coder",
       "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T10:05:10.643Z",
+      "repository": "sliderforthewin/Looped-Qwen3.8-27B",
+      "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T10:05:14.905Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

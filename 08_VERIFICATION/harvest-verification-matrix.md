@@ -23346,3 +23346,7 @@
 | `CYCLE-20270101-3M7X` | `2027-01-01T09:44:41.277Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16951` | Yes (`43f3f63a...`) |
 | `CYCLE-20270101-4C8I` | `2027-01-01T09:45:14.994Z` | `ccore/Inkling-2-Mini-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md` | Yes (`2e012686...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T09:45:53.990Z` | `tableproapp-tablepro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-EDB4EA88` [Domain K] | Yes (`5a87022f...`) |
+| `CYCLE-20270101-TYSK` | `2027-01-01T10:05:10.628Z` | `sliderforthewin/Looped-Qwen3.8-27B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16952, Rule 16953` | Yes (`af31faba...`) |
+| `CYCLE-20270101-U22Z` | `2027-01-01T10:05:14.891Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16954, Rule 16955, Rule 16956` | Yes (`cfa92270...`) |
+| `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T10:05:54.823Z` | `hf-sliderforthewin-looped-qwen3.8-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-D352F963` [Domain K] | Yes (`e27fc13c...`) |
+| `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T10:06:39.531Z` | `hf-sliderforthewin-looped-qwen3.8-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-38990171` [Domain H] | Yes (`a8b7a927...`) |

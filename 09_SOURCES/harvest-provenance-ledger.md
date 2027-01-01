@@ -23379,3 +23379,7 @@ Every entry in this ledger must capture:
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `8cb11d1a` | Multi-dimensional audit evidence | 2027-01-01T09:44:41.283Z |
 | `learn-huggingface-ccore-inkling-2-mini-3d-coder` | `https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder` | `hf-ccore-i` | Multi-dimensional audit evidence | 2027-01-01T09:45:14.999Z |
 | `learn-dom-k-edb4ea88` | `project://tableproapp-tablepro` | `f3d95625` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md` | 2027-01-01T09:45:53.990Z |
+| `learn-huggingface-sliderforthewin-looped-qwen3-8-27b` | `https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B` | `hf-sliderf` | Multi-dimensional audit evidence | 2027-01-01T10:05:10.636Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `51311a57` | Multi-dimensional audit evidence | 2027-01-01T10:05:14.898Z |
+| `learn-dom-k-d352f963` | `project://hf-sliderforthewin-looped-qwen3.8-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | 2027-01-01T10:05:54.823Z |
+| `learn-dom-h-38990171` | `project://hf-sliderforthewin-looped-qwen3.8-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | 2027-01-01T10:06:39.531Z |
