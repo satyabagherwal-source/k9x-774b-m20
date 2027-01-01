@@ -25594,5 +25594,20 @@
     "downloads": 65,
     "qualityScore": 1695,
     "discoveredAt": "2027-01-01T14:02:20.384Z"
+  },
+  {
+    "name": "kachi",
+    "fullName": "typicode/kachi",
+    "url": "https://github.com/typicode/kachi",
+    "type": "github",
+    "domain": "fullstack-ui",
+    "description": "A design system in plain CSS, checked, with typed React components",
+    "stars": 1646,
+    "forks": 58,
+    "openIssues": 2,
+    "language": "JavaScript",
+    "qualityScore": 994,
+    "verifiedOrg": false,
+    "discoveredAt": "2027-01-01T14:46:06.550Z"
   }
 ]

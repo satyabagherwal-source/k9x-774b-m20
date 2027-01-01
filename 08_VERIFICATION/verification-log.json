@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-78OV",
-    "timestamp": "2026-12-30T13:56:06.463Z",
-    "repository": "facebook/stem-fission",
-    "learningId": "learn-huggingface-facebook-stem-fission",
-    "contentHash": "ef7657fafc5c63ccf598473354c9c3c00496dc52821d3da53867bf46eb98da45",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-7ARC",
-    "timestamp": "2026-12-30T13:56:09.144Z",
-    "repository": "XHToken/Spark-X2.6-4B-GGUF",
-    "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-    "contentHash": "d52c68fb8a303325a2763e88cb6bb0f7223d9bd99ef2c134274848627f09c2ba",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-7HIY",
-    "timestamp": "2026-12-30T13:56:17.914Z",
-    "repository": "react/react-native",
-    "learningId": "learn-github-react-react-native",
-    "contentHash": "7024c3d54135713efcedb821338c675778b27f259dd824912142c590362efc53",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-7MI6",
     "timestamp": "2026-12-30T13:56:24.366Z",
     "repository": "citusdata/citus",
@@ -7492,6 +7447,51 @@
     "contentHash": "adf54f6e92be02e1235b18d4d9ad0a2a01c736308fadef12283f3d40d8cd6455",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-ZAZL",
+    "timestamp": "2027-01-01T14:49:15.873Z",
+    "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
+    "contentHash": "5d16f245e626f4b2f34eb27defb371e576bd5553d31c3da6bceb46a8ad66cc4a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-ZBCQ",
+    "timestamp": "2027-01-01T14:49:16.346Z",
+    "repository": "typicode/kachi",
+    "learningId": "learn-github-typicode-kachi",
+    "contentHash": "0ad1fc212cf1c8bec3db85c42edacf50ea9aa53dd5eebf9a20698d844fd5efa5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-ZP0H",
+    "timestamp": "2027-01-01T14:49:34.049Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "3436d20fbf2446fa072b8c7221ca635670433b2f1e12b4773f846ea13fb94421",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

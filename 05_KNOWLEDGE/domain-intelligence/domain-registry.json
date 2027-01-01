@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T14:24:17.572Z",
-  "total_records": 5177,
+  "last_updated": "2027-01-01T14:49:43.308Z",
+  "total_records": 5179,
   "domains": {
     "A": {
       "total": 66,
@@ -1798,7 +1798,7 @@
       ]
     },
     "F": {
-      "total": 265,
+      "total": 267,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2064,7 +2064,9 @@
         "domain_intelligence-design-intelligence-apache-pinot-learnings-core-invariants",
         "domain_intelligence-design-intelligence-ibm-granite-granite-docling-v2-2b-core-invariants",
         "DOM-F-43214507",
-        "domain_intelligence-design-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-core-invarian"
+        "domain_intelligence-design-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-core-invarian",
+        "domain_intelligence-design-intelligence-typicode-kachi-core-invariants",
+        "domain_intelligence-design-intelligence-typicode-kachi-learnings-core-invariants"
       ]
     },
     "G": {
@@ -18940,8 +18942,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "a99942d5472b58f4fe465620a0ce4d462ca4e3c7575d62fcd76b8013681eead1",
-      "created_at": "2027-01-01T11:40:56.496Z"
+      "content_hash": "6b05f56a246ea5a2519a4c7d782f43ea5d076f8302bd109ab785ee607a16fa0e",
+      "created_at": "2027-01-01T14:49:34.837Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19000,8 +19002,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "940108c9954b3aa2bb907618610702744dcc13316e223934380917c93b4b2802",
-      "created_at": "2027-01-01T11:41:15.172Z"
+      "content_hash": "c325347260d6f08fa4697feb92f4fbc7f7a14692e981aa2c6664f4c5d22c5c86",
+      "created_at": "2027-01-01T14:49:43.308Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -55792,8 +55794,8 @@
       "title": "Research & Knowledge Intelligence: oracomputing/Inkling-2-Mini-Ora-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oracomputing-inkling-2-mini-ora-gguf-research-knowledge-intelligence-oracompu.md",
       "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
-      "content_hash": "e9eeb04d602be423ae7fb2d5ecd2c7e552c8cd9d90e65fe7c06445e598353673",
-      "created_at": "2026-12-18T05:41:51.609Z"
+      "content_hash": "586a17c76f306c52d59d61296e25a77dec4b9711eedfd6ec604ecda7fc93569d",
+      "created_at": "2027-01-01T14:49:16.351Z"
     },
     "DOM-D-0C2C90F0": {
       "record_id": "DOM-D-0C2C90F0",
@@ -55843,8 +55845,8 @@
       "title": "Research & Knowledge Intelligence: hf-oracomputing-inkling-2-mini-ora-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oracomputing-inkling-2-mini-ora-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-oracomputing-inkling-2-mini-ora-gguf-learnings",
-      "content_hash": "3a9e199a3d71c453d8fb9f96a1e223b154cb07cd6707efe155b003272fb11d35",
-      "created_at": "2026-12-18T05:42:06.047Z"
+      "content_hash": "a8e74f9c88dbecc20d863bb9c814a925e3e699026622fe780b33c7ac9b96aa88",
+      "created_at": "2027-01-01T14:49:40.795Z"
     },
     "DOM-D-FB0E7299": {
       "record_id": "DOM-D-FB0E7299",
@@ -94747,6 +94749,24 @@
       "repository": "hf-agnes-ai-agnes-3.1-pro-learnings",
       "content_hash": "b371d7634c4ff9f17cd180b5e1fcf0388ec77fc3f75b60b8b8dcfb48035508a8",
       "created_at": "2027-01-01T14:05:30.005Z"
+    },
+    "domain_intelligence-design-intelligence-typicode-kachi-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-typicode-kachi-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: typicode/kachi Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-typicode-kachi-design-intelligence-typicode-kachi-core-invariants.md",
+      "repository": "typicode/kachi",
+      "content_hash": "1e57921fa2dc1cb8172de489d2bae8d7079b190961728d242e3b798c232f278d",
+      "created_at": "2027-01-01T14:49:17.190Z"
+    },
+    "domain_intelligence-design-intelligence-typicode-kachi-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-typicode-kachi-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: typicode-kachi-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-typicode-kachi-learnings-design-intelligence-typicode-kachi-learnings-core-invar.md",
+      "repository": "typicode-kachi-learnings",
+      "content_hash": "47ee62acf837c24d0932b79ee40253f936901f8608a0d18c4fed85ff6f69f15f",
+      "created_at": "2027-01-01T14:49:39.649Z"
     }
   }
 }

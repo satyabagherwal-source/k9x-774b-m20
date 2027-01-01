@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T14:24:18.548Z",
-  "total_verified_learnings": 9467,
+  "last_updated": "2027-01-01T14:49:43.908Z",
+  "total_verified_learnings": 9468,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43872,
+  "total_items": 43881,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240679,8 +240679,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "a75c9d62",
-      "content_hash": "01d1b978b4b93729327cd9e5100adb752876e72bf795fc2fcbac3dcb417e8856",
+      "source_version": "7a08f5c1",
+      "content_hash": "3436d20fbf2446fa072b8c7221ca635670433b2f1e12b4773f846ea13fb94421",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242053,6 +242053,11 @@
           "number": 16973,
           "title": "Add ARC dataset for puzzle 7c008303",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16980,
+          "title": "Add ARC dataset for puzzle ae4f1146",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242060,7 +242065,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T13:21:09.396Z",
+      "verified_at": "2027-01-01T14:49:33.645Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242114,10 +242119,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a75c9d62",
-      "content_hash": "bee4239f4ea09ac007db99a2bfe9200a20c308f353a9fb52333cac4bab54f211",
+      "source_version": "7a08f5c1",
+      "content_hash": "1f61ac925b7eb2e11ff675349bf4985c2db2c3589e3c5331fec223667127e288",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T13:21:11.409Z"
+      "persisted_at": "2027-01-01T14:49:35.507Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243888,9 +243893,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "bece5ba816333ee04ed6814f60ec0028f0d649b54ce7abee3e3384cc19724dc2",
+      "content_hash": "0ae7f800eb9233fb24a92fb60a235e3213eb3918e6cfbabd39c8219e2110d2c7",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T13:21:18.409Z"
+      "persisted_at": "2027-01-01T14:49:43.908Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244485,10 +244490,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ba638148",
-      "content_hash": "a99942d5472b58f4fe465620a0ce4d462ca4e3c7575d62fcd76b8013681eead1",
+      "source_version": "7a08f5c1",
+      "content_hash": "6b05f56a246ea5a2519a4c7d782f43ea5d076f8302bd109ab785ee607a16fa0e",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T11:40:56.496Z"
+      "persisted_at": "2027-01-01T14:49:34.837Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244510,9 +244515,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "940108c9954b3aa2bb907618610702744dcc13316e223934380917c93b4b2802",
+      "content_hash": "c325347260d6f08fa4697feb92f4fbc7f7a14692e981aa2c6664f4c5d22c5c86",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T11:41:15.172Z"
+      "persisted_at": "2027-01-01T14:49:43.308Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -379632,10 +379637,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a75c9d62",
-      "content_hash": "264a3c5597609f852625d19b3dd7c00803bf4e773edb578d21b7c58e92aa9ff1",
-      "domain_letter": "F",
-      "persisted_at": "2027-01-01T13:21:11.105Z"
+      "source_version": "7a08f5c1",
+      "content_hash": "c39e543e4673699a4094152d88f7686ed32b5ac014eccd34cb658dbc539ae51a",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T14:49:35.225Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -420850,9 +420855,9 @@
       "title": "Research & Knowledge Intelligence: oracomputing/Inkling-2-Mini-Ora-GGUF Core Invariants",
       "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
       "source_version": "hf-oracomputing-inkling-2-mini-ora-gguf",
-      "content_hash": "e9eeb04d602be423ae7fb2d5ecd2c7e552c8cd9d90e65fe7c06445e598353673",
+      "content_hash": "586a17c76f306c52d59d61296e25a77dec4b9711eedfd6ec604ecda7fc93569d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T05:41:51.609Z"
+      "persisted_at": "2027-01-01T14:49:16.351Z"
     },
     "rule-11667": {
       "learning_id": "rule-11667",
@@ -420888,9 +420893,9 @@
       "title": "Research & Knowledge Intelligence: hf-oracomputing-inkling-2-mini-ora-gguf-learnings Core Invariants",
       "repository": "hf-oracomputing-inkling-2-mini-ora-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a9e199a3d71c453d8fb9f96a1e223b154cb07cd6707efe155b003272fb11d35",
+      "content_hash": "a8e74f9c88dbecc20d863bb9c814a925e3e699026622fe780b33c7ac9b96aa88",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T05:42:06.047Z"
+      "persisted_at": "2027-01-01T14:49:40.795Z"
     },
     "rule-11668": {
       "learning_id": "rule-11668",
@@ -550511,9 +550516,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e0f87ba5a0d27c38da597c8f188cf9479e6e15ee1b38dc136285dafd6f2a631",
-      "domain_letter": "F",
-      "persisted_at": "2027-01-01T13:21:18.107Z"
+      "content_hash": "af25ca619da6be94fddcf43ccdc1455346471109217c9aad6f8d425553cfd372",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T14:49:43.631Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -619632,6 +619637,139 @@
       "content_hash": "0d90c66f41960c926a01e24be1dc22af68357a0054f1a060df16fcc1137c0366",
       "domain_letter": "G",
       "persisted_at": "2027-01-01T14:24:12.876Z"
+    },
+    "learn-github-typicode-kachi": {
+      "learning_id": "learn-github-typicode-kachi",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "typicode/kachi",
+      "repository": "typicode/kachi",
+      "slug": "typicode-kachi",
+      "platform": "github",
+      "source_url": "https://github.com/typicode/kachi",
+      "source_version": "811d3adc",
+      "content_hash": "0ad1fc212cf1c8bec3db85c42edacf50ea9aa53dd5eebf9a20698d844fd5efa5",
+      "dossier_path": "07_PROJECT_LEARNING/typicode-kachi-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/typicode-kachi-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16979,
+          "title": "The name of a @keyframes or a @property is declared once in the design system, a",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2027-01-01T14:49:15.842Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16979": {
+      "learning_id": "rule-16979",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16979,
+      "title": "The name of a @keyframes or a @property is declared once in the design system, a",
+      "source_url": "https://github.com/typicode/kachi",
+      "source_version": "811d3adc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T14:49:15.842Z"
+    },
+    "candidate_directive-the-name-of-a-keyframes-or-a-property-is-declared-once-in-the-design-system-a": {
+      "item_id": "candidate_directive-the-name-of-a-keyframes-or-a-property-is-declared-once-in-the-design-system-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZT1G-the-name-of-a-keyframes-or-a-property-is-declared-once-in-the-design-system-a.md",
+      "title": "The name of a @keyframes or a @property is declared once in the design system, a",
+      "repository": "typicode-kachi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e26150e4eb536f12469a27a45947e6d7aa2a1e5eb9f17054b33e7b7c5e6910c",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T14:49:39.269Z"
+    },
+    "domain_intelligence-design-intelligence-typicode-kachi-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-typicode-kachi-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-typicode-kachi-design-intelligence-typicode-kachi-core-invariants.md",
+      "title": "Design Intelligence: typicode/kachi Core Invariants",
+      "repository": "typicode/kachi",
+      "source_version": "811d3adc",
+      "content_hash": "1e57921fa2dc1cb8172de489d2bae8d7079b190961728d242e3b798c232f278d",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T14:49:17.190Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-typicode-kachi": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typicode-kachi",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/typicode-kachi-verification-protocol-empirical-defect-shield-for-typicode-kachi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for typicode/kachi",
+      "repository": "typicode/kachi",
+      "source_version": "811d3adc",
+      "content_hash": "84b7c89143854cfe379459279cd4cda37212b23bb09ef90f8b9c8c94cc14b788",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T14:49:17.530Z"
+    },
+    "rule-16980": {
+      "learning_id": "rule-16980",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16980,
+      "title": "Add ARC dataset for puzzle ae4f1146",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "7a08f5c1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T14:49:33.645Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-ae4f1146": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-ae4f1146",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZVVD-add-arc-dataset-for-puzzle-ae4f1146.md",
+      "title": "Add ARC dataset for puzzle ae4f1146",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "63cd49579b7a3b15695353d5c173b6d64d990f6316b6ec7c61659ae455970755",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T14:49:42.937Z"
+    },
+    "domain_intelligence-design-intelligence-typicode-kachi-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-typicode-kachi-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-typicode-kachi-learnings-design-intelligence-typicode-kachi-learnings-core-invar.md",
+      "title": "Design Intelligence: typicode-kachi-learnings Core Invariants",
+      "repository": "typicode-kachi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "47ee62acf837c24d0932b79ee40253f936901f8608a0d18c4fed85ff6f69f15f",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T14:49:39.649Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-typicode-kachi-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typicode-kachi-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/typicode-kachi-learnings-verification-protocol-empirical-defect-shield-for-typic.md",
+      "title": "Verification Protocol: Empirical Defect Shield for typicode-kachi-learnings",
+      "repository": "typicode-kachi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5645d57a90d7d88bdfa031bf602b3ad88049ce0ba4b42952bdd07500e20c935e",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T14:49:39.985Z"
     }
   },
   "ai-builder-brain": {

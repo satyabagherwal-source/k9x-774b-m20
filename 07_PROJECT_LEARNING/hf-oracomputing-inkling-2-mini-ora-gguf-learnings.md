@@ -3,7 +3,7 @@
 > **Source Version**: `hf-oracomput`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T05:41:50.492Z  
+> **Timestamp**: 2027-01-01T14:49:14.913Z  
 > **Learning ID**: `learn-huggingface-oracomputing-inkling-2-mini-ora-gguf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF](https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T05:41:50.360Z  
+> **Harvest Timestamp**: 2027-01-01T14:49:14.907Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 46964 downloads | 292 likes
+- **Stars / Engagement**: 40640 downloads | 303 likes
 
 ---
 

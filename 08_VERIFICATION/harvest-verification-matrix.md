@@ -23385,3 +23385,6 @@
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T14:05:29.151Z` | `hf-agnes-ai-agnes-3.1-pro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-09465F7A` [Domain D] | Yes (`e5cb0f24...`) |
 | `CYCLE-20270101-2W4F` | `2027-01-01T14:24:03.615Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16978` | Yes (`b86a2b0d...`) |
 | `CYCLE-20270101-2ZEB` | `2027-01-01T14:24:07.859Z` | `Ekam/Libra-TTS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md` | Yes (`adf54f6e...`) |
+| `CYCLE-20270101-ZAZL` | `2027-01-01T14:49:15.873Z` | `oracomputing/Inkling-2-Mini-Ora-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | Yes (`5d16f245...`) |
+| `CYCLE-20270101-ZBCQ` | `2027-01-01T14:49:16.346Z` | `typicode/kachi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16979` | Yes (`0ad1fc21...`) |
+| `CYCLE-20270101-ZP0H` | `2027-01-01T14:49:34.049Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16980` | Yes (`3436d20f...`) |

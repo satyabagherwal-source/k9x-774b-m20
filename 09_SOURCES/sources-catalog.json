@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a75c9d62",
+    "sourceVersion": "7a08f5c1",
     "license": "Apache-2.0",
-    "contentHash": "01d1b978b4b93729327cd9e5100adb752876e72bf795fc2fcbac3dcb417e8856",
-    "lastHarvestedAt": "2027-01-01T13:21:09.920Z",
+    "contentHash": "3436d20fbf2446fa072b8c7221ca635670433b2f1e12b4773f846ea13fb94421",
+    "lastHarvestedAt": "2027-01-01T14:49:34.056Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -13905,8 +13905,8 @@
     "sourceUrl": "https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF",
     "sourceVersion": "hf-oracomputing-inkling-2-mini-ora-gguf",
     "license": "Open-Source",
-    "contentHash": "5aae56126a88f5c8e1fe8a266d37362bbf76c9acfadd9ef79e1ba7fbac0f1bad",
-    "lastHarvestedAt": "2026-12-18T05:41:51.256Z",
+    "contentHash": "5d16f245e626f4b2f34eb27defb371e576bd5553d31c3da6bceb46a8ad66cc4a",
+    "lastHarvestedAt": "2027-01-01T14:49:15.887Z",
     "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf"
   },
   "erkamyaman-unslop-anything": {
@@ -15938,5 +15938,15 @@
     "contentHash": "fb23f293ae25ad7838b4d70c5f3c720cca87df70764b76bf368f7020a8444241",
     "lastHarvestedAt": "2027-01-01T14:04:37.859Z",
     "learningId": "learn-huggingface-agnes-ai-agnes-3-1-pro"
+  },
+  "typicode-kachi": {
+    "repository": "typicode/kachi",
+    "platform": "github",
+    "sourceUrl": "https://github.com/typicode/kachi",
+    "sourceVersion": "811d3adc",
+    "license": "MIT",
+    "contentHash": "0ad1fc212cf1c8bec3db85c42edacf50ea9aa53dd5eebf9a20698d844fd5efa5",
+    "lastHarvestedAt": "2027-01-01T14:49:16.353Z",
+    "learningId": "learn-github-typicode-kachi"
   }
 }

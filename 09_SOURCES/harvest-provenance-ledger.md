@@ -23418,3 +23418,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-09465f7a` | `project://hf-agnes-ai-agnes-3.1-pro` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-pro-learnings.md` | 2027-01-01T14:05:29.151Z |
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `aef32b75` | Multi-dimensional audit evidence | 2027-01-01T14:24:03.622Z |
 | `learn-huggingface-ekam-libra-tts` | `https://huggingface.co/Ekam/Libra-TTS` | `hf-ekam-li` | Multi-dimensional audit evidence | 2027-01-01T14:24:07.865Z |
+| `learn-huggingface-oracomputing-inkling-2-mini-ora-gguf` | `https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF` | `hf-oracomp` | Multi-dimensional audit evidence | 2027-01-01T14:49:15.887Z |
+| `learn-github-typicode-kachi` | `https://github.com/typicode/kachi` | `811d3adc` | Multi-dimensional audit evidence | 2027-01-01T14:49:16.353Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7a08f5c1` | Multi-dimensional audit evidence | 2027-01-01T14:49:34.056Z |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T14:24:07.873Z",
-  "total_cycles_completed": 21913,
-  "total_learnings_persisted": 21913,
-  "total_rules_promoted": 18354,
+  "last_updated": "2027-01-01T14:49:34.062Z",
+  "total_cycles_completed": 21916,
+  "total_learnings_persisted": 21916,
+  "total_rules_promoted": 18356,
   "history": [
-    {
-      "timestamp": "2026-12-31T19:25:10.921Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T19:40:30.845Z",
-      "repository": "KORMo-VL/KORMo-Web-11B",
-      "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T19:40:49.497Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T19:55:04.765Z",
       "repository": "briaai/RMBG-3.0",
@@ -1403,6 +1382,27 @@
       "repository": "Ekam/Libra-TTS",
       "learningId": "learn-huggingface-ekam-libra-tts",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T14:49:15.934Z",
+      "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+      "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T14:49:16.362Z",
+      "repository": "typicode/kachi",
+      "learningId": "learn-github-typicode-kachi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T14:49:34.062Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
