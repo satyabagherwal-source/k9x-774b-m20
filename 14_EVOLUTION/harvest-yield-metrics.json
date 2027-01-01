@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T20:36:49.949Z",
-  "total_cycles_completed": 21976,
-  "total_learnings_persisted": 21976,
-  "total_rules_promoted": 18394,
+  "last_updated": "2027-01-01T20:51:39.394Z",
+  "total_cycles_completed": 21980,
+  "total_learnings_persisted": 21980,
+  "total_rules_promoted": 18396,
   "history": [
-    {
-      "timestamp": "2027-01-01T01:17:05.520Z",
-      "repository": "citusdata/citus",
-      "learningId": "learn-github-citusdata-citus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T01:17:09.119Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T01:34:28.223Z",
-      "repository": "Lakonik/pi-H3",
-      "learningId": "learn-huggingface-lakonik-pi-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T01:34:31.880Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T01:34:36.350Z",
       "repository": "CrossPaste/crosspaste-desktop",
@@ -1402,6 +1374,34 @@
       "timestamp": "2027-01-01T20:36:49.949Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T20:51:24.627Z",
+      "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T20:51:27.044Z",
+      "repository": "zeronsh/zeron",
+      "learningId": "learn-github-zeronsh-zeron",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T20:51:35.149Z",
+      "repository": "gocd/gocd",
+      "learningId": "learn-github-gocd-gocd",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T20:51:39.394Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

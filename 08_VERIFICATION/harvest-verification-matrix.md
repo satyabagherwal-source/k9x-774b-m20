@@ -23449,3 +23449,8 @@
 | `CYCLE-20270101-DXI5` | `2027-01-01T20:36:33.629Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`b476c1c1...`) |
 | `CYCLE-20270101-E2NM` | `2027-01-01T20:36:40.306Z` | `touchlab/SKIE` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17017` | Yes (`bc4bf5b5...`) |
 | `CYCLE-20270101-EA34` | `2027-01-01T20:36:49.936Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17018` | Yes (`6a8c7182...`) |
+| `CYCLE-20270101-X0ZN` | `2027-01-01T20:51:24.611Z` | `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md` | Yes (`5b88aa74...`) |
+| `CYCLE-20270101-X2UT` | `2027-01-01T20:51:27.029Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17019` | Yes (`a323ad29...`) |
+| `CYCLE-20270101-X93Z` | `2027-01-01T20:51:35.135Z` | `gocd/gocd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gocd-gocd-learnings.md` | Yes (`88429d53...`) |
+| `CYCLE-20270101-XCDV` | `2027-01-01T20:51:39.379Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17020` | Yes (`ea3725ff...`) |
+| `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T20:52:19.554Z` | `gocd-gocd` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CEE95526` [Domain D] | Yes (`f765044f...`) |

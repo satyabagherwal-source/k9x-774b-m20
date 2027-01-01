@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T20:37:02.429Z",
-  "total_records": 5192,
+  "last_updated": "2027-01-01T20:52:24.540Z",
+  "total_records": 5195,
   "domains": {
     "A": {
-      "total": 66,
+      "total": 68,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -72,7 +72,9 @@
         "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-core-invariants",
         "domain_intelligence-human-need-intelligence-pierridotite-mobile-agent-testers-learnings-core-invaria",
         "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-core-invariants",
-        "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-learnings-core-invariant"
+        "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-learnings-core-invariant",
+        "domain_intelligence-human-need-intelligence-gocd-gocd-core-invariants",
+        "domain_intelligence-human-need-intelligence-gocd-gocd-learnings-core-invariants"
       ]
     },
     "B": {
@@ -157,7 +159,7 @@
       ]
     },
     "D": {
-      "total": 1626,
+      "total": 1627,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1784,7 +1786,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-pro-learnings-core-invaria",
         "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-gguf-core-invariants",
         "DOM-D-A0671B87",
-        "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-gguf-learnings-core-invari"
+        "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-gguf-learnings-core-invari",
+        "DOM-D-CEE95526"
       ]
     },
     "E": {
@@ -14478,8 +14481,8 @@
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "4244d863b13c5ccc2a7d114b1f8605a53fd8b329dc4bbd82500919577e1a8aa7",
-      "created_at": "2026-12-31T09:12:20.296Z"
+      "content_hash": "9587241547e741fc65bf4179c1fb8473fae23083a7b89347fbe9332119b59ed7",
+      "created_at": "2027-01-01T20:51:40.175Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian",
@@ -28095,8 +28098,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "f3a31052b874108271ef2017d182b9b02e54d2c213b60be1d8555f04d402ef8d",
-      "created_at": "2026-12-28T21:16:16.959Z"
+      "content_hash": "948a88739463ad7e8e5e21574c75b27d2e9cb4de443ab3945b0ecb8ad80bd42b",
+      "created_at": "2027-01-01T20:51:27.830Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -28122,8 +28125,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "525822277b75a31dc636482589402858b235d1e97aa6f2c6108a2bb3978812c8",
-      "created_at": "2026-12-28T21:16:36.811Z"
+      "content_hash": "2ede8f6b6a1897105daf161778d00a8687c4a0b88b4a6249a23839855ee51453",
+      "created_at": "2027-01-01T20:51:44.888Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -62673,8 +62676,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-research-knowledge-intelligence-ista-d.md",
       "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-      "content_hash": "72b3b0211846a81f924008f844b90c618a012266a380db94289b09394887ca3e",
-      "created_at": "2026-12-18T11:28:39.671Z"
+      "content_hash": "01cea1904214291ee38d056d49cd4a88e68f605ec127828403095ea46bd52246",
+      "created_at": "2027-01-01T20:51:25.050Z"
     },
     "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants",
@@ -62733,8 +62736,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings-research-knowledge-intellige.md",
       "repository": "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings",
-      "content_hash": "f9370092ad22b5e66cd21618219db592bc4535809f83f41eac036fc4e09cb20c",
-      "created_at": "2026-12-18T11:29:01.650Z"
+      "content_hash": "5d4ef4cb757ae02032e306d6b350c24ec53f7a84815f49f0485f98119ed584db",
+      "created_at": "2027-01-01T20:51:46.350Z"
     },
     "domain_intelligence-technical-construction-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -94930,6 +94933,66 @@
       "repository": "touchlab-skie-learnings",
       "content_hash": "3de00283c88c6ed59067f1269e9a8f6604a0e979ef90470465af9bb624e63ff0",
       "created_at": "2027-01-01T20:37:02.429Z"
+    },
+    "domain_intelligence-human-need-intelligence-gocd-gocd-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-gocd-gocd-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: gocd/gocd Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-gocd-gocd-human-need-intelligence-gocd-gocd-core-invariants.md",
+      "repository": "gocd/gocd",
+      "content_hash": "ca6504a2c265e1b4e42aae99dce5886f2d1ae26468fa81e6392dac4c55971589",
+      "created_at": "2027-01-01T20:51:35.598Z"
+    },
+    "DOM-D-CEE95526": {
+      "record_id": "DOM-D-CEE95526",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): gocd/gocd",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  \n> **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  \n> **Source Version**: `eb19b3cc`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **Timesta",
+      "content_hash": "f765044f2f12b8bde266bd174659b158816fafa249e43d2b438d2b4826c88e2b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  \n> **Source**: github ([https://github.com/gocd/gocd](https -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  \n> **Source**: github ([https://github.com/gocd/gocd](https",
+      "provenance": {
+        "source_uri": "project://gocd-gocd/gocd-gocd-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T20:51:46.707Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (gocd-gocd)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of gocd-gocd"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T20:52:19.471Z"
+    },
+    "domain_intelligence-human-need-intelligence-gocd-gocd-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-gocd-gocd-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: gocd-gocd-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-gocd-gocd-learnings-human-need-intelligence-gocd-gocd-learnings-core-invariants.md",
+      "repository": "gocd-gocd-learnings",
+      "content_hash": "330ec3b7f1a72916941d6eac395d464d47b85c6137df41f3d68948a3914cb75e",
+      "created_at": "2027-01-01T20:52:24.540Z"
     }
   }
 }

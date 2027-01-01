@@ -23482,3 +23482,8 @@ Every entry in this ledger must capture:
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `5328c6bb` | Multi-dimensional audit evidence | 2027-01-01T20:36:33.637Z |
 | `learn-github-touchlab-skie` | `https://github.com/touchlab/SKIE` | `2dca9836` | Multi-dimensional audit evidence | 2027-01-01T20:36:40.312Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `17a7a9ec` | Multi-dimensional audit evidence | 2027-01-01T20:36:49.942Z |
+| `learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2027-01-01T20:51:24.619Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `fd70631a` | Multi-dimensional audit evidence | 2027-01-01T20:51:27.037Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `eb19b3cc` | Multi-dimensional audit evidence | 2027-01-01T20:51:35.142Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `8e8cb3ef` | Multi-dimensional audit evidence | 2027-01-01T20:51:39.387Z |
+| `learn-dom-d-cee95526` | `project://gocd-gocd` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md` | 2027-01-01T20:52:19.554Z |

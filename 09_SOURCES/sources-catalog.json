@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "77a11caf",
+    "sourceVersion": "fd70631a",
     "license": "MIT",
-    "contentHash": "f7a428ddd406414e395dc3463f041d80b5ff286e1f2f8ea978b7c63ce49e0d1c",
-    "lastHarvestedAt": "2026-12-28T21:16:16.154Z",
+    "contentHash": "a323ad291e2ae0c388f872495dd06047d6c22167f604ead788b05b16a6422a3f",
+    "lastHarvestedAt": "2027-01-01T20:51:27.037Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "c2265959",
+    "sourceVersion": "eb19b3cc",
     "license": "Apache-2.0",
-    "contentHash": "254bafb7db73402497f0a7c92d1ac63592c9a0cddb19252373cea6fb6f022462",
-    "lastHarvestedAt": "2026-12-31T13:23:55.962Z",
+    "contentHash": "88429d536eb07a49a17cec812d11d7b35c842bcbd78ae419bbe940ac2d9da16f",
+    "lastHarvestedAt": "2027-01-01T20:51:35.142Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "45d255d8",
+    "sourceVersion": "8e8cb3ef",
     "license": "Apache-2.0",
-    "contentHash": "5aa940608b9505507f7af2f701c16d76abd67ec5cb049bca8dac7947a0d361f9",
-    "lastHarvestedAt": "2026-12-31T09:12:19.200Z",
+    "contentHash": "ea3725ff0958a25a5dd282ce4c2640653573dbc11b89e602723c6316f2db43cc",
+    "lastHarvestedAt": "2027-01-01T20:51:39.387Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -14275,8 +14275,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "3713dae43f6d749e2e4f5578c4ded43a74e277b7565bf341dd3ac557627b55ac",
-    "lastHarvestedAt": "2026-12-18T11:28:39.146Z",
+    "contentHash": "5b88aa748a1e88560761cd2397da8da02560b2b1dea13b6c7f82ef832762221e",
+    "lastHarvestedAt": "2027-01-01T20:51:24.619Z",
     "learningId": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf"
   },
   "rlaope-oh-my-hermes": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `c2265959`  
+> **Source Version**: `eb19b3cc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T13:23:54.089Z  
+> **Timestamp**: 2027-01-01T20:51:34.173Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T13:23:54.084Z  
+> **Harvest Timestamp**: 2027-01-01T20:51:34.168Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7448 stars
+- **Stars / Engagement**: 7449 stars
 
 ---
 
@@ -880,508 +880,634 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a0d9e2f` (2026-12-27)
-**Commit Message**: fix: wait for config to be migrated before using it from newly loaded plugins
+### Incident Patch 1: `eb19b3cc` (2027-01-01)
+**Commit Message**: chore: drop building Ubuntu 22.04 agent images
 
-Plugins load on a background thread during startup. Initializing config repositories for a newly loaded plugin reads the config, which
-could load it from disk at the same time as the main thread was migrating it. If the config did not yet have a serverId, each thread
-generated its own, and the server could fail to start.
+It's time. Builds keep failing due to libc issues, wastes too much of my time, and EOL is soon.
 
-The existing check that config was loaded did not work, as listeners are notified of an empty placeholder config when they register.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-
-**File**: `server/src/main/java/com/thoughtworks/go/config/CachedGoConfig.java` (modified, +16/-2)
+**File**: `buildSrc/src/main/groovy/com/thoughtworks/go/build/docker/Distro.groovy` (modified, +0/-1)
 ```diff
-@@ -33,6 +33,7 @@
- 
- import java.util.ArrayList;
- import java.util.List;
-+import java.util.concurrent.CompletableFuture;
- 
- import static com.thoughtworks.go.server.service.GoConfigService.INVALID_CRUISE_CONFIG_XML;
- import static com.thoughtworks.go.util.ExceptionUtils.bomb;
-@@ -49,6 +50,7 @@ public class CachedGoConfig {
-     private final MaintenanceModeService maintenanceModeService;
-     private final ServerHealthService serverHealthService;
-     private final List<ConfigChangedListener> listeners = new ArrayList<>();
-+    private final CompletableFuture<Void> configMigrated = new CompletableFuture<>();
-     private volatile CruiseConfig currentConfig;
-     private volatile CruiseConfig currentConfigForEdit;
-     private volatile CruiseConfig mergedCurrentConfigForEdit;
-@@ -138,9 +140,21 @@ public synchronized ConfigSaveState writeFullConfigWithLock(FullConfigUpdateComm
-         return saveResult.getConfigSaveState();
-     }
- 
--    public synchronized void upgradeConfig() {
-+    public synchronized void tryMigrateConfig() {
-+        // if migration fails, the migrator logs the error and shuts down the server
-         GoConfigHolder goConfigHolder = goConfigMigrator.migrate();
--        saveValidConfigToCacheAndNotifyConfigChangeListeners(goConfigHolder);
-+        if (goConfigHolder != null) {
-+            saveValidConfigToCacheAndNotifyConfigChangeListeners(goConfigHolder);
-+            configMigrated.complete(null);
-+        }
-+    }
-+
-+    /**
-+     * Blocks until config has been migrated during startup. Must not be called by the thread which migrates config,
-+     * including from config listeners.
-+     */
-+    public void awaitConfigMigration() {
-+        configMigrated.join();
-     }
- 
-     public synchronized ConfigSaveState writeWithLock(UpdateConfigCommand updateConfigCommand) {
-```
-
-**File**: `server/src/main/java/com/thoughtworks/go/config/GoConfigDao.java` (modified, +4/-0)
-```diff
-@@ -112,6 +112,10 @@ public GoConfigValidity checkConfigFileValid() {
-         return cachedConfigService.checkConfigFileValid();
-     }
- 
-+    public void awaitConfigMigration() {
-+        cachedConfigService.awaitConfigMigration();
-+    }
-+
-     public void registerListener(ConfigChangedListener listener) {
-         cachedConfigService.registerListener(listener);
-     }
-```
-
-**File**: `server/src/main/java/com/thoughtworks/go/server/initializers/ApplicationInitializer.java` (modified, +1/-1)
-```diff
-@@ -145,7 +145,7 @@ public void onApplicationEvent(ContextRefreshedEvent contextRefreshedEvent) {
- 
-             AgentXmlToDBMigration.dataSource = dataSource;
- 
--            cachedGoConfig.upgradeConfig();
-+            cachedGoConfig.tryMigrateConfig();
-             cachedGoConfig.loadConfigIfNull();
-             goConfigService.initialize();
-             entityHashingService.initialize();
-```
-
-**File**: `server/src/main/java/com/thoughtworks/go/server/service/ConfigRepositoryInitializer.java` (modified, +11/-35)
-```diff
-@@ -16,7 +16,6 @@
- 
- package com.thoughtworks.go.server.service;
- 
--import com.thoughtworks.go.config.CruiseConfig;
- import com.thoughtworks.go.config.GoConfigRepoConfigDataSource;
- import com.thoughtworks.go.config.materials.MaterialConfigs;
- import com.thoughtworks.go.config.materials.Materials;
-@@ -26,7 +25,6 @@
- import com.thoughtworks.go.domain.materials.Material;
- import com.thoughtworks.go.domain.materials.MaterialConfig;
- import com.thoughtworks.go.domain.materials.Modification;
--import com.thoughtworks.go.listener.ConfigChangedListener;
- import com.thoughtworks.go.plugin.infra.PluginChangeListener;
- import com.thoughtworks.go.plugin.infra.PluginManager;
- import com.thoughtworks.go.plugin.infra.plugininfo.GoPluginDescriptor;
-@@ -38,46 +36,32 @@
- import org.springframework.stereotype.Service;
- 
- import java.io.File;
--import java.util.concurrent.ConcurrentLinkedQueue;
--import java.util.concurrent.atomic.AtomicBoolean;
- 
- import static com.thoughtworks.go.plugin.domain.common.PluginConstants.CONFIG_REPO_EXTENSION;
- 
- /**
-  * Understands initializing config repositories. Loads the configurations from the last checked out modification on server startup.
-  */
- @Service
--public class ConfigRepositoryInitializer implements ConfigChangedListener, PluginChangeListener {
-+public class ConfigRepositoryInitializer implements PluginChangeListener {
-     private static final Logger LOGGER = LoggerFactory.getLogger(ConfigRepositoryInitializer.class);
- 
-     private final PluginManager pluginManager;
-     private final ConfigRepoService configRepoService;
-     private final MaterialRepository materialRepository;
-     private final GoConfigRepoConfigDataSource goConfigRepoConfigDataSource;
--
--    private final AtomicBoolean isConfigLoaded = new AtomicBoolean(false);
--
--    // list of config repo plugins which are loaded, but not yet processed. Once processed, these plugins will be removed from the list.
--    private final ConcurrentLinkedQueue<String> pluginsQueue = new ConcurrentLinkedQueue<>();
-+    private final GoConfigService goConfigService;
- 
-     @Autowired
-     public ConfigRepositoryInitializer(PluginManager pluginManager, ConfigRepoService configRepoService, MaterialRepository materialRepository, GoConfigRepoConfigDataSource goConfigRepoConfigDataSource, GoConfigService goConfigService, SystemEnvironment systemEnvironment) {
-         this.pluginManager = pluginManager;
-         this.configRepoService = configRepoService;
-         this.materialRepository = materialRepository;
-         this.goConfigRepoConfigDataSource = goConfigRepoConfigDataSource;
-+        this.goConfigService = goConfigService;
- 
-         if (systemEnvironment.shouldInitializeConfigRepositoriesOnStartup()) {
-             this.pluginManager.addPluginChangeListener(this);
--            goConfigService.register(this);
--        }
--    }
--
--    @Override
--    public void onConfigChange(CruiseConfig newCruiseConfig) {
--        // mark config loaded only once!
--        if (this.isConfigLoaded.compareAndSet(false, true)) {
--            this.initializeConfigRepositories();
-         }
-     }
- 
-@@ -87,8 +71,8 @@ public void pluginLoaded(GoPluginDescriptor pluginDescriptor) {
-         boolean isConfigRepoPlugin = pluginManager.isPluginOfType(CONFIG_REPO_EXTENSION, pluginId);
- 
-         if (isConfigRepoPlugin) {
--            pluginsQueue.add(pluginId);
--            this.initializeConfigRepositories();
-+            goConfigService.awaitConfigMigration();
-+            initializeConfigRepositories(pluginId);
-         }
-     }
- 
-@@ -97,20 +81,12 @@ public void pluginUnLoaded(GoPluginDescriptor pluginDescriptor) {
-         //do nothing
-     }
- 
--    private void initializeConfigRepositories() {
--        // do nothing if the cruise config is not loaded yet..
--        if (!this.isConfigLoaded.get()) {
--            return;
--        }
--
--        for (String pluginId; (pluginId = pluginsQueue.poll()) != null; ) {
--            LOGGER.info("[Config Repository Initializer] Start initializing the config repositories for plugin '{}' ", pluginId);
--            String finalPluginId = pluginId;
--            this.configRepoService.getConfigRepos().stream()
--                    .filter(configRepoConfig -> configRepoConfig.getPluginId().equalsIgnoreCase(finalPluginId))
--                    .forEach(this::initializeConfigRepository);
--            LOGGER.info("[Config Repository Initializer] Done initializing the config repositories for plugin '{}' ", pluginId);
--        }
-+    private void initializeConfigRepositories(String pluginId) {
-+        LOGGER.info("[Config Repository Initializer] Start initializing the config repositories for plugin '{}' ", pluginId);
-+        this.configRepoService.getConfigRepos().stream()
-+                .filter(configRepoConfig -> configRepoConfig.getPluginId().equalsIgnoreCase(pluginId))
-+                .forEach(this::initializeConfigRepository);
-+        LOGGER.info("[Config Repository Initializer] Done initializing the config repositorie
-```
-
-**File**: `server/src/main/java/com/thoughtworks/go/server/service/ElasticAgentInformationMigratorImpl.java` (modified, +2/-0)
-```diff
-@@ -72,6 +72,8 @@ private boolean migrate(GoPluginDescriptor pluginDescriptor) {
-             return true;
-         }
- 
-+        goConfigService.awaitConfigMigration();
-+
-         LOG.debug("Migrating elastic agent configurations for plugin with id: '{}'", pluginId);
-         Plugin plugin = pluginSqlMapDao.findPlugin(pluginId);
-         String pluginConfiguration = plugin.getConfiguration();
-```
-
-**File**: `server/src/main/java/com/thoughtworks/go/server/service/GoConfigService.java` (modified, +4/-0)
-```diff
-@@ -142,6 +142,10 @@ public CruiseConfig getCurrentConfig() {
-         return cruiseConfig();
-     }
- 
-+    public void awaitConfigMigration() {
-+        goConfigDao.awaitConfigMigration();
-+    }
-+
-     public CruiseConfig getConfigForEditing() {
-         return goConfigDao.loadForEditing();
-     }
-```
-
-**File**: `server/src/test/java/com/thoughtworks/go/config/CachedGoConfigTest.java` (modified, +18/-4)
-```diff
-@@ -28,6 +28,8 @@
- import org.mockito.Mock;
- import org.mockito.junit.jupiter.MockitoExtension;
- 
-+import java.time.Duration;
-+
- import static com.thoughtworks.go.config.CaseInsensitiveString.cis;
- import static org.assertj.core.api.Assertions.assertThat;
- import static org.mockito.Mockito.*;
-@@ -181,14 +183,26 @@ public void shouldUpdateCachesPostWriteFullConfigWithLock() {
-     }
- 
-     @Test
--    public void shouldUpgradeConfigFile() {
--        cachedGoConfig.upgradeConfig();
-+    public void shouldMigrateConfigFile() {
-+        cachedGoConfig.tryMigrateConfig();
- 
-         verify(goConfigMigrator).migrate();
-     }
- 
-     @Test
--    public void shouldUpdateCachesPostConfigUpgrade() {
-+    public void shouldOnlyStopWaitingForMigrationOnceItSucceeds() throws Exception {
-+        Thread waiter = Thread.startVirtualThread(cachedGoConfig::awaitConfigMigration);
-+
-+        cachedGoConfig.tryMigrateConfig();
-+        assertThat(waiter.join(Duration.ofMillis(100))).isFalse();
-+
-+        when(goConfigMigrator.migrate()).thenReturn(configHolder);
-+        cachedGoConfig.tryMigrateConfig();
-+        assertThat(waiter.join(Duration.ofSeconds(10))).isTrue();
-+    }
-+
-+    @Test
-+    public void shouldUpdateCachesPostConfigMigration() {
-         BasicCruiseConfig config = mock(BasicCruiseConfig.class);
-         BasicCruiseConfig configForEdit = mock(BasicCruiseConfig.class);
-         BasicCruiseConfig mergedConfigForEdit = mock(BasicCruiseConfig.class);
-@@ -197,7 +211,7 @@ public void shouldUpdateCachesPostConfigUpgrade() {
- 
-         when(goConfigMigrator.migrate()).thenReturn(goConfigHolder);
- 
--        cachedGoConfig.upgradeConfig();
-+        cachedGoConfig.tryMigrateConfig();
- 
-         assertThat(cachedGoConfig.currentConfig()).isEqualTo(config);
-         assertThat(cachedGoConfig.loadForEditing()).isEqualTo(configForEdit);
-```
-
-**File**: `server/src/test/java/com/thoughtworks/go/server/initializers/ApplicationInitializerTest.java` (modified, +1/-1)
-```diff
-@@ -163,7 +163,7 @@ public void shouldRunConfigCipherUpdaterBeforeInitializationOfOtherConfigRelated
-         InOrder inOrder = inOrder(configElementImplementationRegistrar, configRepository, goFileConfigDataSource, cachedGoConfig, goConfigService);
-         inOrder.verify(configElementImplementationRegistrar).initialize();
-         inOrder.verify(configRepository).initialize();
--        inOrder.verify(cachedGoConfig).upgradeConfig();
-+        inOrder.verify(cachedGoConfig).tryMigrateConfig();
-         inOrder.verify(cachedGoConfig).loadConfigIfNull();
-         inOrder.verify(goConfigService).initialize();
-     }
-```
-
----
-
-### Incident Patch 2: `4f6fad5a` (2026-12-31)
-**Commit Message**: fix: keep locks on config repository pipelines when the server restarts
-
-Config repositories load after the main config, so their pipelines looked deleted during startup and had their locks released. Now only pipelines which have been seen in config since startup are treated as deleted.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-
-**File**: `server/src/main/java/com/thoughtworks/go/server/service/PipelineLockService.java` (modified, +8/-1)
-```diff
-@@ -15,6 +15,7 @@
-  */
- package com.thoughtworks.go.server.service;
- 
-+import com.thoughtworks.go.config.CaseInsensitiveString;
- import com.thoughtworks.go.config.CruiseConfig;
- import com.thoughtworks.go.config.PipelineConfig;
- import com.thoughtworks.go.domain.Pipeline;
-@@ -32,6 +33,8 @@
- import org.springframework.transaction.support.TransactionSynchronization;
- 
- import java.util.List;
-+import java.util.Set;
-+import java.util.concurrent.ConcurrentHashMap;
- import java.util.concurrent.CopyOnWriteArrayList;
- 
- import static com.thoughtworks.go.config.CaseInsensitiveString.cis;
-@@ -45,6 +48,7 @@ public class PipelineLockService implements ConfigChangedListener {
-     private final GoConfigService goConfigService;
-     private final PipelineStateDao pipelineStateDao;
-     private final List<PipelineLockStatusChangeListener> listeners = new CopyOnWriteArrayList<>();
-+    private final Set<CaseInsensitiveString> pipelinesSeenInConfig = ConcurrentHashMap.newKeySet();
- 
-     @Autowired
-     public PipelineLockService(GoConfigService goConfigService, PipelineStateDao pipelineStateDao) {
-@@ -61,6 +65,7 @@ protected EntityConfigChangedListener<PipelineConfig> pipelineConfigChangedListe
-         return new EntityConfigChangedListener<>() {
-             @Override
-             public void onEntityConfigChange(PipelineConfig pipelineConfig) {
-+                pipelinesSeenInConfig.add(pipelineConfig.name());
-                 for (String lockedPipeline : pipelineStateDao.lockedPipelines()) {
-                     if (pipelineConfig.name().equals(cis(lockedPipeline)) && !pipelineConfig.isLockable()) {
-                         unlock(lockedPipeline);
-@@ -113,8 +118,10 @@ public boolean canScheduleStageInPipeline(PipelineIdentifier pipeline) {
- 
+@@ -189,7 +189,6 @@ enum Distro implements DistroBehavior {
      @Override
-     public void onConfigChange(CruiseConfig newCruiseConfig) {
-+        pipelinesSeenInConfig.addAll(newCruiseConfig.getAllPipelineNames());
-         for (String lockedPipeline : pipelineStateDao.lockedPipelines()) {
--            if (!newCruiseConfig.hasPipelineNamed(cis(lockedPipeline)) || !newCruiseConfig.isPipelineLockable(lockedPipeline)) {
-+            // pipelines not seen since startup may be from config repositories which have not loaded yet
-+            if (pipelinesSeenInConfig.contains(cis(lockedPipeline)) && !(newCruiseConfig.hasPipelineNamed(cis(lockedPipeline)) && newCruiseConfig.isPipelineLockable(lockedPipeline))) {
-                 unlock(lockedPipeline);
-             }
-         }
-```
-
-**File**: `server/src/test/java/com/thoughtworks/go/server/service/PipelineLockServiceTest.java` (modified, +25/-0)
-```diff
-@@ -23,6 +23,8 @@
- import com.thoughtworks.go.domain.Pipeline;
- import com.thoughtworks.go.domain.PipelineState;
- import com.thoughtworks.go.domain.StageIdentifier;
-+import com.thoughtworks.go.helper.GoConfigMother;
-+import com.thoughtworks.go.helper.PipelineConfigMother;
- import com.thoughtworks.go.helper.PipelineMother;
- import com.thoughtworks.go.listener.ConfigChangedListener;
- import com.thoughtworks.go.listener.EntityConfigChangedListener;
-@@ -149,15 +151,37 @@ public void shouldUnlockAnyCurrentlyLockedPipelinesThatAreNoLongerLockable() {
-         when(cruiseConfig.isPipelineLockable("mingle")).thenReturn(true);
-         when(cruiseConfig.hasPipelineNamed(cis("twist"))).thenReturn(true);
-         when(cruiseConfig.isPipelineLockable("twist")).thenReturn(false);
-+        when(cruiseConfig.getAllPipelineNames()).thenReturn(List.of(cis("mingle"), cis("twist")));
- 
-         pipelineLockService.onConfigChange(cruiseConfig);
- 
-         verify(pipelineStateDao, never()).unlockPipeline(eq("mingle"), any());
-         verify(pipelineStateDao).unlockPipeline(eq("twist"), any());
-     }
- 
-+    @Test
-+    public void shouldNotUnlockPipelinesNotSeenInConfigSinceStartup() {
-+        when(pipelineStateDao.lockedPipelines()).thenReturn(List.of("mingle"));
-+
-+        pipelineLockService.onConfigChange(new BasicCruiseConfig());
-+
-+        verify(pipelineStateDao, never()).unlockPipeline(any(), any());
-+    }
-+
-+    @Test
-+    public void shouldUnlockPipelineAddedIndividuallyWhenItNoLongerExists() {
-+        EntityConfigChangedListener<PipelineConfig> changedListener = getPipelineConfigEntityConfigChangedListener();
-+        changedListener.onEntityConfigChange(PipelineConfigMother.pipelineConfig("mingle"));
-+        when(pipelineStateDao.lockedPipelines()).thenReturn(List.of("mingle"));
-+
-+        pipelineLockService.onConfigChange(new BasicCruiseConfig());
-+
-+        verify(pipelineStateDao).unlockPipeline(eq("mingle"), any());
-+    }
-+
-     @Test
-     public void shouldUnlockAnyCurrentlyLockedPipelinesThatNoLongerExist() {
-+        pipelineLockService.onConfigChange(GoConfigMother.configWithPipelines("mingle", "twist"));
-         CruiseConfig cruiseConfig = mock(BasicCruiseConfig.class);
- 
-         when(pipelineStateDao.lockedPipelines()).thenReturn(List.of("mingle", "twist"));
-@@ -284,6 +308,7 @@ public void shouldNotNotifyListenersIfUnlockFails() {
- 
-     @Test
-     public void shouldNotifyListenersAfterPipelineIsUnlockedUponConfigChange() {
-+        pipelineLockService.onConfigChange(GoConfigMother.configWithPipelines("pipeline1"));
-         PipelineLockStatusChangeListener lockStatusChangeListener = mock(PipelineLockStatusChangeListener.class);
-         CruiseConfig cruiseConfig = mock(BasicCruiseConfig.class);
- 
+     List<DistroVersion> getSupportedVersions() {
+       [ // See https://endoflife.date/ubuntu "Maintenance & Security Support"
+-        new DistroVersion(version: '22.04', releaseName: '22.04', eolDate: parseDate('2027-04-01')),
+         new DistroVersion(version: '24.04', releaseName: '24.04', eolDate: parseDate('2029-05-31')),
+         new DistroVersion(version: '26.04', releaseName: '26.04', eolDate: parseDate('2031-05-31')),
+       ]
 ```
 
 ---
 
-### Incident Patch 3: `32c83826` (2026-12-31)
-**Commit Message**: fix(ui): omit cleared material names from pipeline saves (#14881)
+### Incident Patch 2: `b1bfd85e` (2027-01-01)
+**Commit Message**: build: stop packaging nokogiri with the server (#14970)
 
-* Omit cleared material names from pipeline saves
+Co-authored-by: Claude Code <[REDACTED_EMAIL]>
 
-Clearing an optional material name in the pipeline editor should remove it,
-not send it as an empty string for server validation. Keep nonempty names.
-Add a regression against the pipeline update payload for named SVN and Git materials.
+**File**: `build-platform/dependency-check-suppress.xml` (modified, +8/-30)
+```diff
+@@ -426,41 +426,19 @@
+     <vulnerabilityName regex="true">.*</vulnerabilityName>
+   </suppress>
+ 
+-  <suppress>
+-    <notes><![CDATA[
+-    Suppress false positives from nokogiri-java via embedded xercesImpl-2.12.2.jar which claim something specify to JBoss
+-    at https://nvd.nist.gov/vuln/detail/CVE-2017-7503 and a somewhat vaguely defined possible threading deadlock at
+-    https://nvd.nist.gov/vuln/detail/CVE-2017-10355 that doesn't appear to be legitimately tagged or exploitable based
+-    on conversation at https://github.com/dependency-check/DependencyCheck/issues/4614
+-    ]]></notes>
+-    <packageUrl regex="true">^pkg:maven/xerces/xercesImpl@.*$</packageUrl>
+-    <cve>CVE-2017-7503</cve>
+-    <cve>CVE-2017-10355</cve>
+-  </suppress>
+-  <suppress>
++  <suppress base="true"> <!-- base avoids failing the build as unused when there are no current issues -->
+     <notes><![CDATA[
+-    Suppress false positives from nokogiri-java via embedded neko-htmlunit-2.63.0.jar pending https://github.com/sparklemotion/nokogiri/issues/2565
+-    and corresponding release of nokogiri. The issues highlighted here appear to affect only htmlunit, not neko-htmlunit however
+-    due to them sharing a CPE are grouped here. https://github.com/dependency-check/DependencyCheck/issues/5656#issuecomment-1846504862 has
+-    an assessment so GoCD is not believed to be affected by the suppressed CVEs, even if it did use nokogiri via JRuby to parse malicious HTML
+-    which it is understood it does not.
++    Nokogiri is only used by tests and is not packaged with GoCD, but remains in Gemfile.lock as a dependency of actionpack
+     ]]></notes>
+-    <packageUrl regex="true">^pkg:maven/net\.sourceforge\.htmlunit/neko-htmlunit@.*$</packageUrl>
+-    <cve>CVE-2023-2798</cve>
+-    <cve>CVE-2023-26119</cve>
+-    <cve>CVE-2023-49093</cve>
+-    <cve>CVE-2024-23635</cve>
+-    <cve>CVE-2026-104828</cve>
++    <packageUrl regex="true">^pkg:gem/nokogiri@.*$</packageUrl>
++    <vulnerabilityName regex="true">.*</vulnerabilityName>
+   </suppress>
+-  <suppress>
++  <suppress base="true"> <!-- base avoids failing the build as unused when there are no current issues -->
+     <notes><![CDATA[
+-    Suppress false positives from nokogiri-java via embedded xalan and xalan's embedded BCEL. We do not rely on Nokogiri to do any XSLT
+-    transforms via Ruby code. xalan-2.7.3.jar (shaded: org.apache.bcel:bcel:6.7.0)
++    Suppress issues in jars embedded within Nokogiri, which is not packaged with GoCD (see above)
+     ]]></notes>
+-    <packageUrl regex="true">^pkg:maven/org\.apache\.bcel/bcel@.*$</packageUrl>
+-    <cve>CVE-2026-94114</cve>
+-    <cve>CVE-2026-105111</cve>
+-    <cve>CVE-2026-138277</cve>
++    <filePath regex="true">^.*/gems/nokogiri-[^/]+/.*$</filePath>
++    <vulnerabilityName regex="true">.*</vulnerabilityName>
+   </suppress>
+ 
+   <suppress>
+```
 
-* refactor: remove redundant clean-up of empty material names and destinations
+**File**: `server/build.gradle` (modified, +1/-0)
+```diff
+@@ -504,6 +504,7 @@ def configureWar = tasks.register('configureWar') {
+       exclude("**/rails/gems/jruby/*/bin/")
+       exclude("**/rails/gems/jruby/*/bundler/")
+       exclude("**/rails/gems/jruby/*/cache/")
++      exclude("**/rails/gems/jruby/*/gems/nokogiri-*/") // Only used by tests, but Bundler requires its gemspec for actionpack
+       new JsonSlurper().parse(findGemsToNotPack.outputs.files.singleFile).each { gem ->
+         theSpec.exclude("**/rails/gems/jruby/*/gems/${gem}")
+         theSpec.exclude("**/rails/gems/jruby/*/specifications/${gem}.gemspec")
+```
 
-MaterialAttributes.toJSON() now omits both when empty.
+**File**: `server/src/main/webapp/WEB-INF/rails/.bundle/vendor/rails-html-sanitizer-stub/lib/rails-html-sanitizer.rb` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++#
++# Copyright Thoughtworks, Inc.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++#
++
++module Rails
++  module HTML
++    class Sanitizer
++      def self.best_supported_vendor
++        self
++      end
++    end
++  end
++  HTML4 = HTML
++end
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/.bundle/vendor/rails-html-sanitizer-stub/rails-html-sanitizer.gemspec` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++#
++# Copyright Thoughtworks, Inc.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++#
++
++Gem::Specification.new do |s|
++  s.name     = 'rails-html-sanitizer'
++  s.version  = '1.99.0'
++  s.summary  = 'Stubbed rails-html-sanitizer gem used to satisfy actionpack/actionview dependencies'
++  s.authors  = ['GoCD Team']
++  s.email    = ['go-cd-dev@googlegroups.com']
++  s.homepage = "https://github.com/gocd/gocd"
++  s.licenses = ["Apache-2.0"]
++
++  s.files         = ['lib/rails-html-sanitizer.rb']
++  s.require_paths = ['lib']
++end
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile` (modified, +1/-0)
+```diff
+@@ -6,6 +6,7 @@ platforms :jruby do
+ 
+   gem 'railties', RAILS_VERSION
+   gem 'irb', path: '.bundle/vendor/irb-stub', require: false # Stub 'irb' from railties; since we should not need it.
++  gem 'rails-html-sanitizer', path: '.bundle/vendor/rails-html-sanitizer-stub', require: false # Stub to avoid loofah/nokogiri; since we do not use `sanitize` helpers.
+   gem 'activesupport', RAILS_VERSION
+   gem 'actionpack', RAILS_VERSION
+   gem 'actionview', RAILS_VERSION
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +7/-10)
+```diff
+@@ -3,6 +3,11 @@ PATH
+   specs:
+     irb (1.99.0)
+ 
++PATH
++  remote: .bundle/vendor/rails-html-sanitizer-stub
++  specs:
++    rails-html-sanitizer (1.99.0)
++
+ GEM
+   remote: https://rubygems.org/
+   specs:
+@@ -52,7 +57,6 @@ GEM
+       xpath (~> 3.2)
+     concurrent-ruby (1.3.8)
+     connection_pool (3.0.3)
+-    crass (1.0.10)
+     dartsass-sprockets (3.2.1)
+       railties (>= 4.0.0)
+       sassc-embedded (~> 1.80.1)
+@@ -77,9 +81,6 @@ GEM
+     json (3.3.2)
+     json (3.3.2-java)
+     logger (1.7.0)
+-    loofah (2.25.3)
+-      crass (~> 1.0.2)
+-      nokogiri (>= 1.19.5)
+     matrix (0.4.3)
+     mini_mime (1.1.5)
+     minitest (5.27.0)
+@@ -106,9 +107,6 @@ GEM
+       activesupport (>= 5.0.0)
+       minitest
+       nokogiri (>= 1.6)
+-    rails-html-sanitizer (1.7.2)
+-      loofah (~> 2.25, >= 2.25.3)
+-      nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
+     railties (8.1.4.1)
+       actionpack (= 8.1.4.1)
+       activesupport (= 8.1.4.1)
+@@ -182,6 +180,7 @@ DEPENDENCIES
+   irb!
+   minitest (< 6)
+   rails-controller-testing
++  rails-html-sanitizer!
+   railties (~> 8.1.0)
+   rspec-rails
+   rspec_junit_formatter
+@@ -200,7 +199,6 @@ CHECKSUMS
+   capybara (3.40.0) sha256=42dba720578ea1ca65fd7a41d163dd368502c191804558f6e0f71b391054aeef
+   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
+   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
+-  crass (1.0.10) sha256=2265b74cc2ed5ebce23a0253fc51041ed37049bd48ad9669d330fd1b036306f1
+   dartsass-sprockets (3.2.1) sha256=5163c59d155bfb834e2554bec00e2ff9ab97ad3ea82545cbacf650cf0469f3c3
+   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
+   drb (2.3.2) sha256=14c535ddc25c0a3eebace5b61d30697bd55762d6accf53fa95bca18109e318ef
+@@ -214,7 +212,6 @@ CHECKSUMS
+   json (3.3.2) sha256=c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759
+   json (3.3.2-java) sha256=cb1441ff39f3cf94715ace7b8413f87a2c2e9273cb709f5686c11138162b28bb
+   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+-  loofah (2.25.3) sha256=545f14eef0cc2a7de80df560530d593232b7c07e515c5c4e37532d9cb5b0185c
+   matrix (0.4.3) sha256=a0d5ab7ddcc1973ff690ab361b67f359acbb16958d1dc072b8b956a286564c5b
+   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
+   minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
+@@ -229,7 +226,7 @@ CHECKSUMS
+   rackup (2.3.1) sha256=6c79c26753778e90983761d677a48937ee3192b3ffef6bc963c0950f94688868
+   rails-controller-testing (1.0.5) sha256=741448db59366073e86fc965ba403f881c636b79a2c39a48d0486f2607182e94
+   rails-dom-testing (2.3.0) sha256=8acc7953a7b911ca44588bf08737bc16719f431a1cc3091a292bca7317925c1d
+-  rails-html-sanitizer (1.7.2) sha256=a21ef45b7a6639fc8e2282473c547514cb86ae271616162a946bf89148fa2424
++  rails-html-sanitizer (1.99.0)
+   railties (8.1.4.1) sha256=ff2ef4b5a62cbc89811f88be11c776e2ed71b14dd012eae6a494d37994aa9782
+   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+   regexp_parser (2.14.0) sha256=60e5a6d8b164c8d679f4526682ebcba51d6c8e2cd0f372d2999885d46704c476
+```
+
+---
+
+### Incident Patch 3: `ee0f4615` (2027-01-01)
+**Commit Message**: fix: log out deleted users consistently (#14969)
+
+* fix: log out deleted users consistently
 
 Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
-* refactor: check for empty material destinations in the same way as names
+* refactor: return Optional when finding users rather than NullUser or null
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+* refactor: let UserService handle users which don't exist
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+* refactor: clarify name of enabled user
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+* refactor: use Optionals in a functional style
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+* test: use AssertJ assertions for Optional users
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+* refactor: return early when user is missing or disabled
 
 Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Chad Wilson <[REDACTED_EMAIL]>
 Co-authored-by: Claude Code <[REDACTED_EMAIL]>
 
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/materials/types.ts` (modified, +7/-13)
+**File**: `api/api-notification-filter-v2/src/main/java/com/thoughtworks/go/apiv2/notificationfilter/NotificationFilterControllerV2.java` (modified, +8/-4)
 ```diff
-@@ -143,17 +143,7 @@ export class Material extends ValidatableMixin {
-   }
+@@ -93,8 +93,7 @@ public void setupRoutes(GlobalExceptionMapper exceptionMapper) {
+     }
  
-   toApiPayload() {
--    const raw = JsonUtils.toSnakeCasedObject(this);
--
--    if (!raw.attributes.name) {
--      delete raw.attributes.name; // collapse empty string as undefined to avoid blowing up
--    }
--
--    if (!raw.attributes.destination) {
--      delete raw.attributes.destination; // collapse empty string as undefined to avoid blowing up
--    }
--
--    return raw;
-+    return JsonUtils.toSnakeCasedObject(this);
-   }
+     public String index(Request request, Response response) throws IOException {
+-        User user = userService.findUserByName(currentUsernameString());
+-        List<NotificationFilter> notificationFilters = user.getNotificationFilters();
++        List<NotificationFilter> notificationFilters = currentUserFilters();
  
-   pacConfigFiles(pluginId: string) {
-@@ -263,9 +253,13 @@ export abstract class MaterialAttributes extends ValidatableMixin {
-   }
+         return writerForTopLevelObject(request, response, writer -> NotificationFiltersRepresenter.toJSON(writer, notificationFilters));
+     }
+@@ -154,8 +153,7 @@ public EntityType getEntityType() {
  
-   toJSON() {
--    const serialized  = _.assign({}, this);
-+    const serialized: Partial<this> = _.assign({}, this);
-+    if (!this.name()) {
-+      delete serialized.name;
+     @Override
+     public NotificationFilter doFetchEntityFromConfig(String id) {
+-        return userService.findUserByName(currentUsernameString())
+-            .getNotificationFilters()
++        return currentUserFilters()
+             .stream()
+             .filter(filter -> parseIdToLong(id) == filter.getId())
+             .findFirst()
+@@ -181,6 +179,12 @@ private long parseIdToLong(String id) {
+         }
+     }
+ 
++    private List<NotificationFilter> currentUserFilters() {
++        return userService.findUserByNameOptional(currentUsernameString())
++            .map(User::getNotificationFilters)
++            .orElse(List.of());
 +    }
 +
-     const destination = _.get(serialized, "destination") as Stream<string> | undefined;
--    if (_.isEmpty(destination) || _.isEmpty(destination())) {
-+    if (!destination || !destination()) {
-       // @ts-ignore
-       delete serialized.destination; // collapse empty string as undefined to avoid blowing up
-     }
+     private void canConfigureNotificationFilters(Request request, Response response) {
+         if (!goConfigService.isSmtpEnabled()) {
+             throw new BadRequestException("SMTP settings are currently not configured. Ask your administrator to configure SMTP settings.");
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/pipeline_configs/spec/pipeline_config_spec.ts` (modified, +13/-1)
+**File**: `api/api-notification-filter-v2/src/test/groovy/com/thoughtworks/go/apiv2/notificationfilter/NotificationFilterControllerV2Test.groovy` (modified, +6/-6)
 ```diff
-@@ -17,7 +17,7 @@
- import {SparkRoutes} from "helpers/spark_routes";
- import {EnvironmentVariable, EnvironmentVariables} from "models/environment_variables/types";
- import {Filter} from "models/maintenance_mode/material";
--import {GitMaterialAttributes, Material, PluggableScmMaterialAttributes} from "models/materials/types";
-+import {GitMaterialAttributes, Material, PluggableScmMaterialAttributes, SvnMaterialAttributes} from "models/materials/types";
- import {Job} from "models/pipeline_configs/job";
- import {PipelineParameter} from "models/pipeline_configs/parameter";
- import {Materials, PipelineConfig, Timer, TrackingTool} from "models/pipeline_configs/pipeline_config";
-@@ -29,6 +29,18 @@ describe("PipelineConfig model", () => {
-                                          new GitMaterialAttributes(undefined, true, "https://github.com/gocd/gocd"))];
-   const defaultStages    = [new Stage("stage1", [new Job("job1", [new ExecTask("echo", [])])])];
+@@ -91,7 +91,7 @@ class NotificationFilterControllerV2Test implements SecurityServiceTrait, Contro
+       def filterTwo = new NotificationFilter("up43", "Stage_2", StageEvent.Fails, false)
+       filterTwo.setId(201L)
+       def notificationFilters = List.of(filterOne, filterTwo)
+-      when(userService.findUserByName(currentUsernameString())).thenReturn(user)
++      when(userService.findUserByNameOptional(currentUsernameString())).thenReturn(Optional.of(user))
+       when(user.getNotificationFilters()).thenReturn(notificationFilters)
  
-+  it("should omit a cleared material name when saving a pipeline", () => {
-+    const svn = new SvnMaterialAttributes("old-name", true, "https://example.com/svn");
-+    const git = new GitMaterialAttributes("keep-name", true, "https://example.com/repo");
-+    const config = new PipelineConfig("pipeline", [new Material("svn", svn), new Material("git", git)], defaultStages);
-+
-+    svn.name("");
-+
-+    const [svnPayload, gitPayload] = config.toPutApiPayload().materials;
-+    expect(Object.keys(svnPayload.attributes)).not.toContain("name");
-+    expect(gitPayload.attributes.name).toBe("keep-name");
-+  });
-+
-   it("should include a name", () => {
-     let pip = new PipelineConfig("name", defaultMaterials, defaultStages).withGroup("foo");
-     expect(pip.isValid()).toBe(true);
+       getWithApiHeader(controller.controllerBasePath())
+@@ -105,7 +105,7 @@ class NotificationFilterControllerV2Test implements SecurityServiceTrait, Contro
+     void 'should not error out when SMTP is not configured'() {
+       def user = mock(User)
+       when(goConfigService.isSmtpEnabled()).thenReturn(false)
+-      when(userService.findUserByName(currentUsernameString())).thenReturn(user)
++      when(userService.findUserByNameOptional(currentUsernameString())).thenReturn(Optional.of(user))
+       when(user.getNotificationFilters()).thenReturn([])
+ 
+       getWithApiHeader(controller.controllerBasePath())
+@@ -147,7 +147,7 @@ class NotificationFilterControllerV2Test implements SecurityServiceTrait, Contro
+       def filterTwo = new NotificationFilter("up43", "Stage_2", StageEvent.Fails, false)
+       filterTwo.setId(201L)
+       def notificationFilters = List.of(filterOne, filterTwo)
+-      when(userService.findUserByName(currentUsernameString())).thenReturn(user)
++      when(userService.findUserByNameOptional(currentUsernameString())).thenReturn(Optional.of(user))
+       when(user.getNotificationFilters()).thenReturn(notificationFilters)
+ 
+       getWithApiHeader(controller.controllerPath(200))
+@@ -165,7 +165,7 @@ class NotificationFilterControllerV2Test implements SecurityServiceTrait, Contro
+       def filterTwo = new NotificationFilter("up43", "Stage_2", StageEvent.Fails, false)
+       filterTwo.setId(201L)
+       def notificationFilters = List.of(filterOne, filterTwo)
+-      when(userService.findUserByName(currentUsernameString())).thenReturn(user)
++      when(userService.findUserByNameOptional(currentUsernameString())).thenReturn(Optional.of(user))
+       when(user.getNotificationFilters()).thenReturn(notificationFilters)
+ 
+       getWithApiHeader(controller.controllerPath(202))
+@@ -183,7 +183,7 @@ class NotificationFilterControllerV2Test implements SecurityServiceTrait, Contro
+       def filterTwo = new NotificationFilter("up43", "Stage_2", StageEvent.Fails, false)
+       filterTwo.setId(201L)
+       def notificationFilters = List.of(filterOne, filterTwo)
+-      when(userService.findUserByName(currentUsernameString())).thenReturn(user)
++      when(userService.findUserByNameOptional(currentUsernameString())).thenReturn(Optional.of(user))
+       when(user.getNotificationFilters()).thenReturn(notificationFilters)
+       when(goConfigService.isSmtpEnabled()).thenReturn(false)
+ 
+@@ -459,7 +459,7 @@ class NotificationFilterControllerV2Test implements SecurityServiceTrait, Contro
+     @Test
+     void 'should not error out when SMTP is not configured'() {
+       def user = mock(User)
+-      when(userService.findUserByName(currentUsernameString())).thenReturn(user)
++      when(userService.findUserByNameOptional(currentUsernameString())).thenReturn(Optional.of(user))
+       when(goConfigService.isSmtpEnabled()).thenReturn(false)
+ 
+       deleteWithApiHeader(controller.controllerPath(100))
+```
+
+**File**: `api/api-users-v3/src/main/java/com/thoughtworks/go/apiv3/users/UsersControllerV3.java` (modified, +1/-11)
+```diff
+@@ -26,9 +26,6 @@
+ import com.thoughtworks.go.apiv3.users.representers.UserRepresenter;
+ import com.thoughtworks.go.apiv3.users.representers.UsersRepresenter;
+ import com.thoughtworks.go.config.RolesConfig;
+-import com.thoughtworks.go.config.exceptions.EntityType;
+-import com.thoughtworks.go.config.exceptions.RecordNotFoundException;
+-import com.thoughtworks.go.domain.NullUser;
+ import com.thoughtworks.go.domain.User;
+ import com.thoughtworks.go.server.domain.Username;
+ import com.thoughtworks.go.server.service.RoleConfigService;
+@@ -108,10 +105,6 @@ public String show(Request req, Response res) throws IOException {
+         String loginName = req.params("login_name");
+         User user = userService.findUserByName(loginName);
+ 
+-        if (user.equals(new NullUser())) {
+-            throw new RecordNotFoundException(EntityType.User, loginName);
+-        }
+-
+         UserToRepresent toRepresent = getUserToRepresent(user, roleConfigService.getRolesForUser(List.of(user.getUsername())));
+         return writerForTopLevelObject(req, res, writer -> UserRepresenter.toJSON(writer, toRepresent));
+     }
+@@ -120,7 +113,7 @@ public String create(Request req, Response res) throws IOException {
+         HttpLocalizedOperationResult result = new HttpLocalizedOperationResult();
+         User user = buildUserEntityFromRequestBody(req, false);
+ 
+-        if (!userService.findUserByName(user.getName()).equals(new NullUser())) {
++        if (userService.findUserByNameOptional(user.getName()).isPresent()) {
+             throw haltBecauseEntityAlreadyExists(jsonWriter(user, new HashMap<>()), "User", user.getName());
+         }
+ 
+@@ -134,9 +127,6 @@ public String patchUser(Request req, Response res) throws IOException {
+         User userFromRequest = buildUserEntityFromRequestBody(req, true);
+ 
+         User existingUser = userService.findUserByName(username);
+-        if (existingUser.equals(new NullUser())) {
+-            throw new RecordNotFoundException(EntityType.User, username);
+-        }
+ 
+         if (isRenameAttempted(req, userFromRequest)) {
+             throw haltBecauseRenameOfEntityIsNotSupported("User");
+```
+
+**File**: `api/api-users-v3/src/test/groovy/com/thoughtworks/go/apiv3/users/UsersControllerV3Test.groovy` (modified, +6/-6)
+```diff
+@@ -15,13 +15,14 @@
+  */
+ package com.thoughtworks.go.apiv3.users
+ 
++import com.thoughtworks.go.config.exceptions.EntityType
++import com.thoughtworks.go.config.exceptions.RecordNotFoundException
+ import com.thoughtworks.go.api.SecurityTestTrait
+ import com.thoughtworks.go.api.spring.ApiAuthorizationHelper
+ import com.thoughtworks.go.apiv3.users.model.UserToRepresent
+ import com.thoughtworks.go.apiv3.users.representers.UserRepresenter
+ import com.thoughtworks.go.apiv3.users.representers.UsersRepresenter
+ import com.thoughtworks.go.config.RolesConfig
+-import com.thoughtworks.go.domain.NullUser
+ import com.thoughtworks.go.domain.User
+ import com.thoughtworks.go.helper.UsersMother
+ import com.thoughtworks.go.i18n.LocalizedMessage
+@@ -174,9 +175,8 @@ class UsersControllerV3Test implements SecurityServiceTrait, ControllerTrait<Use
+         def expectedUser = new User(username)
+         expectedUser.setDisplayName(username)
+ 
+-        when(userService.findUserByName(username))
+-          .thenReturn(new NullUser())
+-          .thenReturn(expectedUser)
++        when(userService.findUserByNameOptional(username)).thenReturn(Optional.empty())
++        when(userService.findUserByName(username)).thenReturn(expectedUser)
+ 
+         postWithApiHeader(controller.controllerPath(), jsonPayload)
+ 
+@@ -195,7 +195,7 @@ class UsersControllerV3Test implements SecurityServiceTrait, ControllerTrait<Use
+         login_name: username
+       ]
+ 
+-      when(userService.findUserByName(username)).thenReturn(new User(username))
++      when(userService.findUserByNameOptional(username)).thenReturn(Optional.of(new User(username)))
+ 
+       postWithApiHeader(controller.controllerPath(), jsonPayload)
+ 
+@@ -269,7 +269,7 @@ class UsersControllerV3Test implements SecurityServiceTrait, ControllerTrait<Use
+         login_name: "new-username"
+       ]
+ 
+-      when(userService.findUserByName(username)).thenReturn(new NullUser())
++      when(userService.findUserByName(username)).thenThrow(new RecordNotFoundException(EntityType.User, username))
+       patchWithApiHeader(controller.controllerPath(username), jsonPayload)
+ 
+       assertThatResponse()
+```
+
+**File**: `server/src/main/java/com/thoughtworks/go/domain/NullUser.java` (removed, +0/-23)
+```diff
+@@ -1,23 +0,0 @@
+-/*
+- * Copyright Thoughtworks, Inc.
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *     http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package com.thoughtworks.go.domain;
+-
+-public class NullUser extends User {
+-    public NullUser() {
+-        super("", "", "", false);
+-    }
+-
+-}
+```
+
+**File**: `server/src/main/java/com/thoughtworks/go/server/caching/GoCache.java` (modified, +1/-10)
+```diff
+@@ -15,7 +15,6 @@
+  */
+ package com.thoughtworks.go.server.caching;
+ 
+-import com.thoughtworks.go.domain.NullUser;
+ import com.thoughtworks.go.domain.PersistentObject;
+ import com.thoughtworks.go.server.transaction.TransactionSynchronizationManager;
+ import net.sf.ehcache.Ehcache;
+@@ -101,22 +100,14 @@ public List<String> getKeys() {
+     }
+ 
+     private void logUnsavedPersistentObjectInteraction(Object value, String message) {
+-        if (value instanceof PersistentObject persistent && isMissingId(persistent)) {
++        if (value instanceof PersistentObject persistent && !persistent.hasId()) {
+             String msg = String.format(message, persistent);
+             IllegalStateException exception = new IllegalStateException();
+             LOGGER.error(msg, exception);
+             throw bomb(msg, exception);
+         }
+     }
+ 
+-    private boolean isMissingId(PersistentObject persistentObject) {
+-        return !persistentObject.hasId() && !isNullObject(persistentObject);
+-    }
+-
+-    private static boolean isNullObject(PersistentObject persistentObject) {
+-        return NullUser.class == persistentObject.getClass();
+-    }
+-
+     public <T> T get(String key) {
+         if (doNotServeForTransaction()) {
+             return null;
+```
+
+**File**: `server/src/main/java/com/thoughtworks/go/server/dao/UserDao.java` (modified, +3/-2)
+```diff
+@@ -19,11 +19,12 @@
+ import com.thoughtworks.go.domain.Users;
+ 
+ import java.util.List;
++import java.util.Optional;
+ 
+ public interface UserDao {
+     void saveOrUpdate(User user);
+ 
+-    User findUser(String name);
++    Optional<User> findUser(String name);
+ 
+     Users findNotificationSubscribingUsers();
+ 
+@@ -35,7 +36,7 @@ public interface UserDao {
+ 
+     List<User> enabledUsers();
+ 
+-    User load(long id);
++    Optional<User> load(long id);
+ 
+     boolean deleteUser(String username, String byWhom);
+ 
+```
+
+**File**: `server/src/main/java/com/thoughtworks/go/server/dao/UserSqlMapDao.java` (modified, +9/-15)
+```diff
+@@ -17,7 +17,6 @@
+ 
+ import com.thoughtworks.go.config.exceptions.EntityType;
+ import com.thoughtworks.go.config.exceptions.RecordNotFoundException;
+-import com.thoughtworks.go.domain.NullUser;
+ import com.thoughtworks.go.domain.User;
+ import com.thoughtworks.go.domain.Users;
+ import com.thoughtworks.go.server.exceptions.UserEnabledException;
+@@ -33,6 +32,7 @@
+ 
+ import java.util.ArrayList;
+ import java.util.List;
++import java.util.Optional;
+ 
+ import static org.apache.commons.lang3.StringUtils.isBlank;
+ import static org.hibernate.criterion.Restrictions.*;
+@@ -65,14 +65,11 @@ protected void doInTransactionWithoutResult(TransactionStatus status) {
+     }
+ 
+     @Override
+-    public User findUser(final String userName) {
+-        return transactionTemplate.execute(transactionStatus -> {
+-            User user = (User) sessionFactory.getCurrentSession()
+-                .createCriteria(User.class)
+-                .add(eq("name", userName))
+-                .setCacheable(true).uniqueResult();
+-            return user == null ? new NullUser() : user;
+-        });
++    public Optional<User> findUser(final String userName) {
++        return Optional.ofNullable((User) transactionTemplate.execute(transactionStatus -> sessionFactory.getCurrentSession()
++            .createCriteria(User.class)
++            .add(eq("name", userName))
++            .setCacheable(true).uniqueResult()));
+     }
+ 
+     @SuppressWarnings("unchecked")
+@@ -121,17 +118,14 @@ public List<User> enabledUsers() {
+     }
+ 
+     @Override
+-    public User load(final long id) {
+-        return (User) transactionTemplate.execute(transactionStatus -> sessionFactory.getCurrentSession().get(User.class, id));
++    public Optional<User> load(final long id) {
++        return Optional.ofNullable((User) transactionTemplate.execute(transactionStatus -> sessionFactory.getCurrentSession().get(User.class, id)));
+     }
+ 
+     @Override
+     public boolean deleteUser(final String username, String byWhom) {
+         return transactionTemplate.execute(status -> {
+-            User user = findUser(username);
+-            if (user instanceof NullUser) {
+-                throw new RecordNotFoundException(EntityType.User, username);
+-            }
++            User user = findUser(username).orElseThrow(() -> new RecordNotFoundException(EntityType.User, username));
+             if (user.isEnabled()) {
+                 throw new UserEnabledException();
+             }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14970** (2027-01-01): build: stop packaging nokogiri with the server (@chadlwilson)
+- **PR #14969** (2027-01-01): fix: log out deleted users consistently (@chadlwilson)
+- **PR #14968** (2027-01-01): build(deps): upgrade JRuby to 10.1.3.1 / Ruby 4.0 (@chadlwilson)
+- **PR #14966** (2026-12-31): [post-release] Bump up GoCD Version to 27.1.0 (@gocd-ci-user)
 - **PR #14964** (2026-12-31): test: wait for all schedule checks to finish when auto-scheduling pipelines (@chadlwilson)
-- **PR #14960** (closed): build(deps-ui): bump ws from 8.23.1 to 8.23.4 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14959** (2026-12-31): fix: log out deleted users instead of failing with a 500 (@costajohnt)
-- **PR #14957** (2026-12-30): build(deps): bump com.bucket4j:bucket4j_jdk17-core from 8.23.0 to 8.24.0 (@dependabot[bot])
-- **PR #14953** (2026-12-29): perf: avoid reading pipeline locks when finding stage history (@chadlwilson)
-- **PR #14950** (2026-12-29): test: load Rails routes before running specs (@chadlwilson)
+- **PR #14963** (2026-12-31): fix: keep Perforce checkouts within their working directory (@chadlwilson)
 
 ---
 
@@ -1395,50 +1521,3 @@ Co-authored-by: Claude Code <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. wait for config to be migrated before using it from newly loaded plugins
-
-**RULE**:
-When implementing operations in `server/src/main/java/com/thoughtworks/go/config/CachedGoConfig.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `2a0d9e2f`: wait for config to be migrated before using it from newly loaded plugins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/java/com/thoughtworks/go/config/CachedGoConfig.java`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```java
-// Verified production-grade fix pattern:
-import java.util.concurrent.CompletableFuture;
-    private final CompletableFuture<Void> configMigrated = new CompletableFuture<>();
-    public synchronized void tryMigrateConfig() {
-        // if migration fails, the migrator logs the error and shuts down the server
-        if (goConfigHolder != null) {
-            saveValidConfigToCacheAndNotifyConfigChangeListeners(goConfigHolder);
-            configMigrated.complete(null);
-        }
-    }
-
-    /**
-     * Blocks until config has been migrated during startup. Must not be called by the thread which migrates config,
-     * including from config listeners.
-     */
-    public void awaitConfigMigration() {
-        configMigrated.join();
-```
-
-**NEGATIVE CONSTRAINT**:
-```java
-// Induced defect failure mode:
-    public synchronized void upgradeConfig() {
-        saveValidConfigToCacheAndNotifyConfigChangeListeners(goConfigHolder);
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a0d9e2f` are properly handled with clean fallback behavior.

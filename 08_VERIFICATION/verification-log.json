@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-8SIO",
-    "timestamp": "2026-12-30T19:05:14.592Z",
-    "repository": "zulip/zulip",
-    "learningId": "learn-github-zulip-zulip",
-    "contentHash": "0ea69bc1c5bca592e5c28c11b8cd6539bc6b299c74508129b0ad6c73b3432b34",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-8TK6",
-    "timestamp": "2026-12-30T19:05:15.942Z",
-    "repository": "goharbor/harbor",
-    "learningId": "learn-github-goharbor-harbor",
-    "contentHash": "8180b2c449952ac6276e9dd2e4ce7d7e5b4cc9e877aecc71eb4771a1cb72bcea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-ZESP",
-    "timestamp": "2026-12-30T19:25:56.521Z",
-    "repository": "Pika-Labs/Pika-H3-Flex",
-    "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
-    "contentHash": "583fe6073ad02204183de8cf539fef3f35e7459227bad4e0d38b27edf018dd11",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-ZJJ8",
-    "timestamp": "2026-12-30T19:26:02.660Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "dae48efc5cacb42fecbb0ce000bfff8c6bf3b7ab29d335da6db616f10cabab7e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-J737",
     "timestamp": "2026-12-30T19:41:19.651Z",
     "repository": "LiquidAI/LFM3-Audio-2B",
@@ -7490,6 +7430,66 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "6a8c71824bd9a72249b73d6792cde73e2284721fba6e933cc43866f55a4b0635",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-X0ZN",
+    "timestamp": "2027-01-01T20:51:24.611Z",
+    "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
+    "contentHash": "5b88aa748a1e88560761cd2397da8da02560b2b1dea13b6c7f82ef832762221e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-X2UT",
+    "timestamp": "2027-01-01T20:51:27.029Z",
+    "repository": "zeronsh/zeron",
+    "learningId": "learn-github-zeronsh-zeron",
+    "contentHash": "a323ad291e2ae0c388f872495dd06047d6c22167f604ead788b05b16a6422a3f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-X93Z",
+    "timestamp": "2027-01-01T20:51:35.135Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "88429d536eb07a49a17cec812d11d7b35c842bcbd78ae419bbe940ac2d9da16f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-XCDV",
+    "timestamp": "2027-01-01T20:51:39.379Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "ea3725ff0958a25a5dd282ce4c2640653573dbc11b89e602723c6316f2db43cc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
