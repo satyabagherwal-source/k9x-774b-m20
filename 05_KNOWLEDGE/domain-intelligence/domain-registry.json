@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T07:10:55.802Z",
+  "last_updated": "2027-01-01T07:26:35.565Z",
   "total_records": 5145,
   "domains": {
     "A": {
@@ -18908,8 +18908,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "d2d801d46db121719b3321c72e58bf3734982d0a920ffe109de28841c01b6324",
-      "created_at": "2027-01-01T05:14:03.469Z"
+      "content_hash": "db640d9747efe6eb363103d122db3b8c99600b9442f005642ab011293cb3a03d",
+      "created_at": "2027-01-01T07:26:26.360Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -49872,8 +49872,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.2-Design Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-2-design-research-knowledge-intelligence-inclusionai.md",
       "repository": "inclusionAI/Ming-Image-0.2-Design",
-      "content_hash": "0330d000475a4d86fa729984c3e5b3d4210dec5e6e253b843b435f1c17840366",
-      "created_at": "2026-12-18T00:50:15.925Z"
+      "content_hash": "a207c86dc6760aa7577f4f958001d4497e579b223505c9e1bef8075e530459f6",
+      "created_at": "2027-01-01T07:26:09.554Z"
     },
     "DOM-F-B48FD193": {
       "record_id": "DOM-F-B48FD193",
@@ -49929,8 +49929,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.2-design-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-2-design-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-inclusionai-ming-image-0.2-design-learnings",
-      "content_hash": "f2b2b248fd8df99ca86e40bcb464a173dd5fead0c2e986117cf5831c6acd594b",
-      "created_at": "2026-12-18T00:50:35.426Z"
+      "content_hash": "144c12cc00888f96a9660bd4ba8409c200d97a08acfe4b7cbaff5e5b802bb61a",
+      "created_at": "2027-01-01T07:26:33.555Z"
     },
     "domain_intelligence-architecture-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-abue-ammar-tinycast-core-invariants",
@@ -56331,8 +56331,8 @@
       "title": "Technical Construction Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-technical-construction-intelligence-el4cteo-fast-anything-.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "f6a18c41e94aa5441135670c6ee20caa105f34a5fbd4053c123ebb961c151333",
-      "created_at": "2026-12-25T09:35:37.913Z"
+      "content_hash": "c57dc0b4db8b129a1b04906fa398da49ea4ad0bfe9a60520ad47792523f30a77",
+      "created_at": "2027-01-01T07:26:11.244Z"
     },
     "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria",
@@ -56340,8 +56340,8 @@
       "title": "Technical Construction Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-learnings-technical-construction-intelligence-el4cteo-fast.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "5c320a7c2578ddb37685ce26ae601fef42407130527f95ac9994ccb81303b408",
-      "created_at": "2026-12-25T09:36:08.090Z"
+      "content_hash": "c6aa217aad2292e07a198461adc0308e8365efe79c395495b0da5586b177589d",
+      "created_at": "2027-01-01T07:26:32.032Z"
     },
     "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",
@@ -92546,8 +92546,8 @@
       "title": "Human & Need Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-open-source-legal-opencontracts-human-need-intelligence-open-source-legal-openco.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "8113ce2281f922be538e5e3f446904be9d28a8ce9e8adc034356acd3739069c6",
-      "created_at": "2026-12-30T21:20:51.055Z"
+      "content_hash": "cfb053ed7fbf3af7733bab5a80a182272c7511e05fdd5e7635b97d796a43c499",
+      "created_at": "2027-01-01T07:26:23.647Z"
     },
     "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-learnings-core-invariant": {
       "record_id": "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-learnings-core-invariant",
@@ -92555,8 +92555,8 @@
       "title": "Human & Need Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-open-source-legal-opencontracts-learnings-human-need-intelligence-open-source-le.md",
       "repository": "open-source-legal-opencontracts-learnings",
-      "content_hash": "7be0aea3f68c0008d8be0b8e8294d27cdf90af08fdea29ca0fa5af432cf7afc8",
-      "created_at": "2026-12-30T21:20:58.313Z"
+      "content_hash": "0efd9ad318a49654e301cd436265458051134521a7afce5784e3379d66da0fd3",
+      "created_at": "2027-01-01T07:26:35.565Z"
     },
     "DOM-J-E85E7523": {
       "record_id": "DOM-J-E85E7523",

@@ -23312,3 +23312,7 @@
 | `CYCLE-20270101-KEYS` | `2027-01-01T07:09:47.332Z` | `ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16913, Rule 16914` | Yes (`f75e9f0f...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T07:10:16.783Z` | `apache-maka` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-A342E3B7` [Domain F] | Yes (`8d561f81...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T07:10:51.891Z` | `hf-ista-daslab-inkling-2-mini-gsq-rco-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-C6FE5A57` [Domain L] | Yes (`0dac2196...`) |
+| `CYCLE-20270101-5GD6` | `2027-01-01T07:26:08.922Z` | `inclusionAI/Ming-Image-0.2-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.2-design-learnings.md` | Yes (`549a3e15...`) |
+| `CYCLE-20270101-5HDN` | `2027-01-01T07:26:10.235Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16915` | Yes (`c5e1b3d8...`) |
+| `CYCLE-20270101-5QUI` | `2027-01-01T07:26:22.506Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16916` | Yes (`e28b95f3...`) |
+| `CYCLE-20270101-5T1N` | `2027-01-01T07:26:25.355Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16917` | Yes (`4bf159e6...`) |

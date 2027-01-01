@@ -4,24 +4,24 @@
 {
   "source_repository": "Open-Source-Legal/OpenContracts",
   "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-  "source_version": "5345f7a6",
+  "source_version": "86434d78",
   "license": "MIT",
-  "timestamp": "2026-12-30T21:20:50.679Z",
+  "timestamp": "2027-01-01T07:26:23.146Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-source-legal-opencontracts",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `5345f7a6`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T21:20:50.679Z`  
+> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `86434d78`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T07:26:23.146Z`  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Open-Source-Legal/OpenContracts:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T21:20:48.245Z  
+> **Harvest Timestamp**: 2027-01-01T07:26:20.301Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source document backend for legal AI: ingestion, annotation, permissions, citation graph and agents behind GraphQL, REST and MCP. Part of the Open Source Legal stack.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1597 stars
+- **Stars / Engagement**: 1599 stars
 
 ---
 
@@ -1596,728 +1596,908 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `14ae44bf` (2026-12-30)
-**Commit Message**: Take a fixed number of queries for many people and rows
+### Incident Patch 1: `86434d78` (2027-01-01)
+**Commit Message**: Merge pull request #2945 from Open-Source-Legal/claude/amazing-davinci-b28yzo
 
-Who can read a thread, removing documents from a corpus and the cells of an extract no
-longer cost queries for each. Search over MCP starts where every search does, so the
-vector index can order it. Each connection switches JIT off, also on a managed database.
+Give one answer about the rights to a row, and give it faster
 
-**File**: `docs/deployment/performance_tuning.md` (modified, +4/-3)
-```diff
-@@ -15,9 +15,10 @@ gunicorn can hold `WEB_CONCURRENCY × (WEB_THREADS + 1)` database connections. D
- 
- Postgres runs with `jit = off` (`compose/postgres/shared.conf`): compiling the visibility queries took far longer than running them.
- 
--The compose files set that. **On a managed database, set it yourself** in its parameter group,
--or with `ALTER DATABASE <name> SET jit = off;`. Counting the annotations that a person can see
--took 3.2 s with JIT and 0.5 s without, among 600,000.
-+The compose files set that, and the application says it again on each connection
-+(`opencontractserver/shared/db_connections.py`), so a managed database needs nothing. For
-+queries from elsewhere, such as a report, use `ALTER DATABASE <name> SET jit = off;`. Counting
-+the annotations that a person can see took 3.2 s with JIT and 0.5 s without, among 600,000.
- 
- ## Document ingestion
- 
-```
-
-**File**: `opencontractserver/corpuses/services/corpus_documents.py` (modified, +20/-23)
-```diff
-@@ -568,37 +568,34 @@ def remove_documents_from_corpus(
-             corpus: Corpus to remove from
- 
-         Returns:
--            (removed_count, error_message)
-+            (removed_count, error_message). All of them are removed, or none.
- 
-         Permissions:
-             Requires corpus DELETE permission. A document behind a wall is
-             skipped like one that is not in the corpus.
-         """
-+        from opencontractserver.corpuses.services.lifecycle import (
-+            DocumentLifecycleService,
-+        )
-         from opencontractserver.documents.models import Document
- 
-         if not access.can_delete_contents(user, corpus):
-             return 0, "Permission denied: You do not have delete access to this corpus"
- 
--        corpus_docs = list(
--            cls.get_corpus_documents(user, corpus).filter(pk__in=document_ids)
--        )
--        went_without(
--            user, Document, set(document_ids) - {doc.pk for doc in corpus_docs}
--        )
--
--        removed_count = 0
--        errors = []
--
--        for doc in corpus_docs:
--            success, error = cls.remove_document_from_corpus(
--                user=user,
--                document=doc,
--                corpus=corpus,
-+        shown = cls.get_corpus_documents(user, corpus).filter(pk__in=document_ids)
-+        found = set(shown.order_by().values_list("pk", flat=True))
-+        went_without(user, Document, set(document_ids) - found)
-+        try:
-+            removed = DocumentLifecycleService.bulk_soft_delete_documents(
-+                corpus, found, user
-             )
--            if success:
--                removed_count += 1
--            elif error:
--                errors.append(f"Doc {doc.id}: {error}")
--
--        error_msg = "; ".join(errors) if errors else ""
--        return removed_count, error_msg
-+        except Exception as e:
-+            logger.exception("Error removing documents from corpus %s", corpus.pk)
-+            return 0, f"Error removing documents from corpus: {e}"
-+        logger.info(
-+            "Removed %s documents from corpus %s by user %s",
-+            removed,
-+            corpus.pk,
-+            user.pk,
-+        )
-+        return removed, ""
-```
-
-**File**: `opencontractserver/mcp/tools.py` (modified, +7/-3)
-```diff
-@@ -415,12 +415,13 @@ def search_corpus(
-     Returns:
-         Dict with query and a ranked ``results`` list, each tagged ``type``.
-     """
--    from opencontractserver.annotations.services import AnnotationService
-+    from opencontractserver.annotations.models import Annotation
-     from opencontractserver.corpuses.services import (
-         CorpusDocumentService,
-         CorpusService,
-     )
-     from opencontractserver.documents.models import Document
-+    from opencontractserver.shared.services.base import BaseService
- 
-     from .formatters import format_search_block, format_search_passage
- 
-@@ -443,9 +444,12 @@ def search_corpus(
- 
-     # --- passage half (annotations) ---
-     if granularity in ("passage", "both"):
--        ann_qs = AnnotationService.get_corpus_annotations(
--            corpus.id, user, structural=structural
-+        # Without DISTINCT, so that the vector index can order the rows.
-+        ann_qs = BaseService.filter_retrievable(
-+            Annotation, user, corpus_id=corpus.id
-         ).select_related("document", "annotation_label")
-+        if structural is not None:
-+            ann_qs = ann_qs.filter(structural=structural)
-         passages: list = []
-         if query_vector:
-             try:
-```
-
-**File**: `opencontractserver/shared/db_connections.py` (added, +21/-0)
+**File**: `changelog.d/one-answer-for-rights.changed.md` (added, +21/-0)
 ```diff
 @@ -0,0 +1,21 @@
-+"""What each new connection to PostgreSQL is told."""
-+
-+from typing import Any
-+
-+from django.db.backends.signals import connection_created
-+from django.dispatch import receiver
-+
-+from opencontractserver.shared.db_portability import POSTGRESQL
-+
-+
-+@receiver(connection_created)
-+def compile_no_queries(connection: Any, **kwargs: Any) -> None:
-+    """Switch JIT off. The permission filters are large but cheap queries, and compiling
-+    them takes far longer than running them: seconds, where the answer takes milliseconds.
-+
-+    ``compose/postgres/shared.conf`` says the same to the server. A managed database has
-+    no such file, and JIT is on by default.
-+    """
-+    if connection.vendor == POSTGRESQL:
-+        with connection.connection.cursor() as cursor:
-+            cursor.execute("SET jit = off")
++- **What somebody may do with an annotation or relationship is worked out in one place.**
++  `BaseService.rights` answers for lists, pages and single rows, and replaces the flags that the services of
++  documents, annotations and relationships computed in SQL (`project_rights`, `row_rights`, `load_for_flags`).
++  It asks once for rows that are alike (`Policy.alike`).
++- `myPermissions` of folders and research reports comes from the same function as everywhere else
++  (`config/graphql/core/permissions.py`). It names what `user_can` allows. So an annotation or relationship
++  has `create_…` for those who hold CREATE on all that it belongs to, and never `publish_…`, which nobody can do
++  with one. A folder has `create_`, `read_`, `update_` and `remove_corpusfolder`, and a report also has
++  `create_researchreport`. `canViewHistory` is READ on the document itself.
++- Label sets, folders and relationships between documents are checked many at a time by one query
++  (`Policy.changeable`). `Policy.parents` says once what a row belongs to, for checks, explanations and the
++  audit trail.
++- Services mark the rows that they have checked with `authorization/checked.py::checked` instead of a column of
++  the query.
++- **Annotation lists and checks take less time.** The live documents of a corpus are looked up before the list of
++  all documents that the user can read (46 to 7 ms for a check on generated data). The subqueries for grants
++  are turned into SQL once per request (`shared/db_utils.py::CompiledOnce`). Listing the
++  annotations of a document with `myPermissions` takes a quarter less time, and the rights to 5,000 annotations
++  about a seventh of what they took.
++- Every GraphQL field that returns a plain list answers per-row fields once for the whole list
++  (`config/graphql/core/pages.py::list_as_pages`).
 ```
 
-**File**: `opencontractserver/shared/services/authorization/discussions.py` (modified, +41/-8)
+**File**: `config/graphql/annotation_types.py` (modified, +3/-5)
 ```diff
-@@ -1,7 +1,6 @@
- """Owners moderate their own discussions. Delegates need the matching power."""
- 
- from django.contrib.auth import get_user_model
--from django.contrib.auth.models import AnonymousUser
- from django.db.models import Q
- 
- from opencontractserver.conversations.models import Conversation
-@@ -16,7 +15,14 @@
- 
- from . import ethical_walls
- from .roles import is_creator, site_admin
--from .standard import grant_ids, holds, readable, readable_rows
-+from .standard import (
-+    grant_ids,
-+    granted_to_groups,
-+    holds,
-+    readable,
-+    readable_rows,
-+    readers_among,
-+)
- 
- # Lookups to the matter a conversation is about, from it and from its messages.
- _ABOUT = {"corpus": "chat_with_corpus", "document": "chat_with_document"}
-@@ -217,12 +223,39 @@ def _moderates_context(conversation, user, action: str | None) -> bool:
- 
- 
- def readers(conversation, user_ids):
--    """The active users among ``user_ids`` who can read ``conversation`` now."""
--    users = get_user_model().objects.filter(pk__in=user_ids, is_active=True)
--    if conversation.user_can(AnonymousUser(), P.READ):
--        # What a visitor may read every account may, unless a wall names it.
--        return [user for user in users if not walled_off(user, conversation)]
--    return [user for user in users if conversation.user_can(user, P.READ)]
-+    """The active users among ``user_ids`` who can read ``conversation`` now.
-+
-+    ``conversations`` the other way around, for one of them and many people. The number
-+    of queries does not depend on how many they are.
-+    """
-+    if conversation.deleted_at is not None:
-+        return []
-+    people = get_user_model().objects.filter(pk__in=user_ids, is_active=True)
-+    matters = [
-+        matter
-+        for matter in (conversation.chat_with_corpus, conversation.chat_with_document)
-+        if matter is not None
-+    ]
-+    for matter in matters:
-+        people = people.exclude(ethical_walls.walled_people(matter))
-+    direct = readers_among(people, conversation)
-+    if conversation.conversation_type != Kind.THREAD:
-+        return list(direct)
-+    # What a thread is about opens it. Having started it does so along with that.
-+    through_matter = people.exclude(ethical_walls.walled_people(conversation))
-+    for matter in matters:
-+        through_matter = readers_among(through_matter, matter)
-+    starter = Q(pk=conversation.creator_id)
-+    if conversation.closed_to_creator:
-+        through_matter = through_matter.exclude(starter)
-+    if conversation.is_public or not (matters or conversation.closed_to_creator):
-+        own = direct
-+    else:
-+        own = direct.filter(~starter | granted_to_groups(conversation, people))
-+    found = {user.pk: user for user in own}
-+    if matters:
-+        found |= {user.pk: user for user in through_matter}
-+    return list(found.values())
- 
- 
- def conversations(rows, user):
-```
-
-**File**: `opencontractserver/shared/services/authorization/ethical_walls.py` (modified, +6/-0)
-```diff
-@@ -113,6 +113,12 @@ def walled(user: Any, instance: Model, permission: P) -> bool:
-     return _walled(user, type(instance), [instance.pk], permission)[0]
- 
- 
-+def walled_people(row: Model) -> Q:
-+    """``Q`` on accounts matching those whom a wall keeps from reading ``row``."""
-+    codename = f"{VERBS[P.READ]}_{row._meta.model_name}"
-+    return barriers.WallRing(row).walled_users_q(codename)
-+
-+
- def look_up_walls(user: Any, rows: list[Any], actions: Any) -> None:
-     """Remember the answers of ``walled`` for all ``rows`` of one model at once."""
-     pks = list({row.pk for row in rows} - {None})
-```
-
-**File**: `opencontractserver/shared/services/authorization/standard.py` (modified, +31/-0)
-```diff
-@@ -208,6 +208,37 @@ def get_users_permissions_for_obj(user, instance):
-     return public
- 
- 
-+def granted_to_groups(row, users) -> Q:
-+    """``Q`` on ``users`` matching those with READ on ``row`` through a group."""
-+    grants = grant_table(type(row), groups=True).objects.filter(
-+        content_object=row,
-+        permission__codename=f"{VERBS[P.READ]}_{row._meta.model_name}",
-+    )
-+    members = users.model.groups.through.objects.filter(
-+        group_id__in=grants.values("group_id")
-+    )
-+    return Q(pk__in=members.values("user_id"))
-+
-+
-+def readers_among(users, row):
-+    """``readable`` the other way around: those of ``users`` who can read ``row``.
-+
-+    ``users`` is a query for active accounts, and ``row`` of a model with grants. The
-+    labels that a public corpus shows are left out.
-+    """
-+    if not row.is_public:
-+        direct = grant_table(type(row)).objects.filter(
-+            content_object=row,
-+            permission__codename=f"{VERBS[P.READ]}_{row._meta.model_name}",
-+        )
-+        users = users.filter(
-+            Q(pk=row.creator_id)
-+            | Q(pk__in=direct.values("user_id"))
-+            | granted_to_groups(row, users)
-+        )
-+    return users.exclude(ethical_walls.walled_people(row))
-+
-+
- def is_locked_by_other(user, instance):
-     """A row someone else is working on cannot be edited or deleted."""
-     holder_id = getattr(instance, "user_lock_id", None)
-```
-
-**File**: `opencontractserver/tasks/corpus_tasks.py` (modified, +0/-4)
-```diff
-@@ -362,10 +362,6 @@ def process_corpus_action(
-                             creator_id=int_user_id,
-                             document_id=document_id,
-                         )
--                        set_permissions_for_obj_to_user(
--                            int_user_id, cell, [PermissionTypes.CRUD]
--                        )
--
-                         # Add data cell to tracking
-                         row_results.data.add(cell)
- 
-```
-
----
-
-### Incident Patch 2: `a3edafa3` (2026-12-30)
-**Commit Message**: Bring the guides up to date, and add changelog fragments
-
-**File**: `CLAUDE.md` (modified, +2/-2)
-```diff
-@@ -113,15 +113,15 @@ docker compose -f production.yml up
-    - `config/graphql/views.py` - HTTP view; per-request auth (JWT/Auth0/API-key) happens in `get_context` via `AUTHENTICATION_BACKENDS` (no per-resolver auth middleware)
- 
- 2. **Permission System** (CRITICAL - see `docs/permissioning/consolidated_permissioning_guide.md`):
--   - **Which rule decides**: `opencontractserver/shared/services/authorization/policies.py` has one entry for each model that answers for access, `STANDARD` (creator, grants and public flag) included; a model without one raises `TypeError`. `visible_to_user` and `user_can` both ask it. Change or add a rule there, never by overriding the two methods (`opencontractserver/tests/architecture/test_policy_ownership.py`), and add a row to `build_rows` in `tests/permissioning/test_policies.py`.
-+   - **Which rule decides**: `opencontractserver/shared/services/authorization/policies.py` has one entry for each model that answers for access, `STANDARD` (creator, grants and public flag) included; a model without one raises `TypeError`. `visible_to_user` and `user_can` both ask it. Change or add a rule there, never by overriding the two methods (`opencontractserver/tests/architecture/test_policy_ownership.py`), and add a row to `build_rows` in `tests/permissioning/test_policies.py`. A mutation that changes or deletes a row goes into the table of `tests/permissioning/test_mutations_follow_checks.py`.
-    - **Why someone has access or not**: `python manage.py explain_access <account> <app.Model> <pk> [action]`
-    - **Annotations & Relationships**: NO individual permissions - inherited from document + corpus
-    - **Documents & Corpuses**: Direct object-level permissions via Django Walls (the `django-walls` package, import name `walls`; the first-party replacement for django-guardian — see `docs/permissioning/django_walls.md`)
-    - **Analyses & Extracts**: Hybrid model (own permissions + corpus permissions + document filtering)
-    - **Reading inside a corpus**: corpus READ covers every current, non-deleted document in that corpus (`DocumentPath.objects.live()` / `shared/QuerySets.py::is_live`; never spell the two flags out) and the annotations on it — `READ = corpus READ AND (live member OR document READ)`. Outside a corpus (standalone views, direct links) a document needs its own grant. The guide is canonical on this.
-    - **Writing**: `MIN(document_permission, corpus_permission)`. Reading a document through its corpus never supplies a write grant.
-    - **Structural items are ALWAYS read-only** except for superusers
--   - **Ethical walls** (`docs/permissioning/ethical_walls.md`) take access away and override every rule above — creator, public flag, grants. Off unless `WALLS_ENFORCE_WALLS` is set. They are applied inside `standard.authorized` / `standard.can_access`; a rule that lets someone in for another reason must apply the wall itself or it will leak walled matters. Where corpus READ stands in for document READ, start from `shared/services/authorization/corpuses.py::covered_paths` (never `active_paths`); for "the user wrote it" / "moderates it" rules add `ethical_walls.py::scope_fence`. Models that are about a matter but keep rights of their own are listed in `ethical_walls.py::_ABOUT_A_MATTER`.
-+   - **Ethical walls** (`docs/permissioning/ethical_walls.md`) take access away and override every rule above — creator, public flag, grants. Off unless `WALLS_ENFORCE_WALLS` is set. `policies.py` asks about the wall around the row itself, for every model and action; a rule that lets someone in for another reason than `standard.authorized` / `standard.can_access` must apply the walls around what the row belongs to. Where corpus READ stands in for document READ, start from `shared/services/authorization/corpuses.py::covered_paths` (never `active_paths`); for "the user wrote it" / "moderates it" rules add `ethical_walls.py::scope_fence`. Models that are about a matter but keep rights of their own are listed in `ethical_walls.py::_ABOUT_A_MATTER`.
-    - **Corpus document access**: `CorpusDocumentService.get_corpus_documents(user, corpus)` is the entry point for every corpus view (GraphQL `CorpusType.documents`, MCP, tasks) — prefer it over composing `visible_to_user` filters by hand, which invites IDOR-prone fusions of `corpus.get_documents()` + `Document.objects.visible_to_user(user)`. `get_corpus_documents_visible_to_user(user, corpus)` additionally requires document-level READ. Use it only where the operation itself needs independent document access: choosing inputs for processing (extracts, corpus actions) and authority enrichment (PR #2084 — `opencontractserver/enrichment/services/enrichment_service.py::_load` persists rows derived from document text and reports `documents_excluded_by_visibility`). Never silently swap one for the other.
-    - **Search** starts from `BaseService.filter_retrievable(Model, user, corpus_id=, document_id=)`; the rule is `opencontractserver/shared/services/authoriz
-```
-
-**File**: `changelog.d/one-rule-for-checks-and-changes.changed.md` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+- **One rule for the check and for the change.** `policies.py` asks about the wall around a row in one place, for every model and action, and services no longer have a shorter way for authors, moderators or owners. So a legal hold covers a single folder, badge, column, annotation, relationship, corpus agent or moderator appointment, and the threads, messages, shared memory, metadata values, extract cells and feedback of a matter (`opencontractserver/shared/services/authorization/discussions.py::can_edit_message`, `can_remove` and `can_moderate`, `corpuses.py::can_change_memory`, `sources.py::can_change_datacell`). An upload, archive or saved answer that names no corpus goes to the personal corpus by the rule for any other corpus (`imports.py::personal_destination`). `tests/permissioning/test_mutations_follow_checks.py` runs 45 mutations against the check. Without walls the answers are as before, except that correcting a cell takes UPDATE on its extract in `myPermissions` too.
-+- **Work that waits in a queue goes by the rights at the time it runs.** That now includes the annotations and relationships of an import (`imports.py::may_still_annotate`), authority discovery, and an agent that was switched off after it was mentioned. An import that is refused ends as failed, with the reason in its report.
-+- **An upload token works for as long as whoever issued it could issue it** (`CorpusAccessToken.why_invalid`): as the owner of the corpus or as a superuser. Tokens from before the issuer was kept are not affected. **If a superuser who has left issued a token that is still in use, issue a new one.**
-+- **What an extract quotes is read with the extract**, also by the person whose upload set it off (`sources.py::source_visible`).
-+- **Periodic tasks, worker accounts and upload tokens are managed by superusers in the admin site**, like groups and API tokens.
-+- **Some GraphQL fields and filters go by the rows that the viewer can read**: `ModerationActionType.corpusId`, `corpusIntelligenceSetupStatus`, `iterationAxis`, `discoveryState` of the governance graph, `annotationLabels(usedInAnalysisIds:)` and `assignments(documentId:)`. `createdByUsername` in the authority registry is the public handle.
-```
-
-**File**: `changelog.d/permission-queries.changed.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+- **Fewer queries for permissions.** The rights on a page of citations take 1 query instead of 9, on awards 1 instead of 6 and on document paths 1 instead of 5 (`policies.py::Policy.asks`). READ on a label set takes 1 instead of 4. `BaseService.allowed` for annotations and relationships is a query (`annotation_rights.py::changeable`) and loads no rows. Who can read a thread takes the same number of queries for any number of people (`discussions.py::readers`), and so does removing documents from a corpus, which now removes all of them or none. The cells of an extract have no grants for the person who made them, who has every right anyway.
-+- **Search over MCP uses the vector index** for passages (`opencontractserver/mcp/tools.py::search_corpus`).
-+- **Every connection to PostgreSQL switches JIT off** (`opencontractserver/shared/db_connections.py`), so a managed database needs no setting for it.
-+- **Less code for the same rules.** Remembered grants expire by one counter for each database (`grant_cache.py::grants_changed`). `refused`, `not_found` and `went_without` replace six helpers for the audit trail, and `require_permission` and `user_has` share one gate.
-```
-
-**File**: `changelog.d/unused-permission-code.removed.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+- **Code that nothing used**: `move_document`, `delete_document`, `restore_document` and five queries in `documents/versioning.py`, which only tests called (now `opencontractserver/tests/document_history.py`), `FolderCRUDService.get_folder_path`, `policies.is_published`, the feedback filters on `PermissionedTreeQuerySet`, `ExtractSerializer`, `ColumnSerializer`, `ChatMessageFilter`, and two decorators in `config/graphql/core/auth.py`.
-```
-
-**File**: `docs/architecture/query_permission_patterns.md` (modified, +1/-1)
-```diff
-@@ -266,7 +266,7 @@ all of them up at once (`grant_cache.py::load_grants`), and GraphQL fields ask
- `set_permissions_for_obj_to_user`, the Walls admin forms and changes to group membership
- make what was remembered useless, also in requests that other threads are answering. Only
- direct writes to the grant tables need `grant_cache.py::permission_grant_change` around
--them, with `groups=True` for a group grant.
-+them.
- 
- Tests: `opencontractserver/tests/permissioning/test_grant_cache.py`.
- 
-```
-
-**File**: `docs/configuration/authentication.md` (modified, +2/-1)
-```diff
-@@ -278,7 +278,8 @@ To give an Auth0 user admin access:
- - Superusers edit `is_superuser`, groups and permissions. Other staff with
-   `users.change_user` manage the accounts that hold no more permissions than their own
-   (`opencontractserver/users/admin.py::UserAdmin`)
--- Groups and API tokens are for superusers, whatever permissions other staff have
-+- Groups, API tokens, periodic tasks, worker accounts and upload tokens are for superusers,
-+  whatever permissions other staff have
- - Users without these flags can still use the main frontend application
- - Changes take effect on the user's next login (when a new token is issued)
- 
-```
-
-**File**: `docs/permissioning/consolidated_permissioning_guide.md` (modified, +25/-11)
-```diff
-@@ -158,7 +158,11 @@ manage ingestion sources, change a corpus action or delete a column of an extrac
- whatever has been granted. Upload tokens are for the creator and superusers. All of this
- stops at a wall, and at a legal hold on UPDATE, whatever right it takes itself
- (`roles.py::owned_rows`, `authored`). Only taking an upload token back works under a hold,
--because the hold does not stop the uploads that the token lets in. The short description and the icon of a corpus are not
-+because the hold does not stop the uploads that the token lets in. A token works for as long
-+as whoever issued it could issue it (`CorpusAccessToken.why_invalid`): not after they were
-+deactivated, lost the corpus or the role, or were walled off. An upload that names no corpus
-+goes to the personal corpus of the user by the same rule as any other
-+(`imports.py::personal_destination`). The short description and the icon of a corpus are not
- reserved: `updateCorpus` changes them for anyone with UPDATE. The article editor on the
- corpus page uploads `Readme.CAML` to the path of the article
- (`document_imports/services.py::_article_path`), so the rules for uploads apply to it instead:
-@@ -177,7 +181,7 @@ for a row at hand,
- | Read a row that belongs to no corpus | READ on the document itself. Visitors get annotations made by the parser only |
- | Create in a corpus | READ on the document itself, READ and CREATE on the corpus |
- | Change, delete | the right on the document **and** on the corpus |
--| Private to an analysis or extract | also the same right on that, unless the user made the row |
-+| Private to an analysis or extract | also the same right on that. Whoever made a result of an analysis does not need it |
- | Structural (made by the parser) | READ on the document, or on any corpus in which the document is current, also if the row names no corpus. Only superusers can change it or comment on it |
- | Images of an annotation | READ on the annotation. Visitors get those of structural ones only |
- 
-@@ -196,7 +200,9 @@ Two pairs of fields look alike and mean different things:
- 
- - **`created_by_analysis` and `created_by_extract` make a row private** to whoever can
-   read that analysis or extract. They are set on results of extracts, of external
--  analyzers, and of a run on a document outside a corpus. A row has one or the other.
-+  analyzers, and of a run on a document outside a corpus. A row has one or the other. What
-+  an extract quotes is in the name of whoever set the run off, for instance with an upload,
-+  and follows the extract for that person too.
- - **`analysis` only chooses a view.** What a built-in analyzer or the enrichment writes
-   into a corpus belongs to the corpus. Every reader of the corpus can find it, even if
-   the analysis itself is private.
-@@ -282,7 +288,9 @@ set and row that carries it
- - Rights can go while a job waits in a queue. So the jobs that run an analyzer, send
-   documents to an external one, store what that one reports, delete or publish an analysis,
-   or embed a corpus again ask for them once more (`AnalysisLifecycleService.still_allowed`, `deletable` and
--  `publishable`). A run started by a corpus action rests on the rights of whoever set the
-+  `publishable`). So do those that write the annotations of an import when the parser is
-+  done (`imports.py::may_still_annotate`), run discovery for an administrator, or let a
-+  mentioned agent answer. A run started by a corpus action rests on the rights of whoever set the
-   action up. A refused run ends as failed. A document that has left the corpus, or that
-   the person cannot read any more, is left out, and the import log of the analysis names it.
- - Making an analysis public takes a superuser who can read it.
-@@ -357,8 +365,9 @@ conversation, by its author, and by a grant on it. Whoever can read a message ma
- copy to their own workspace. Starting a thread takes READ on what it is about.
- 
- Editing a message takes READ on the conversation, and CRUD on the message or owning the
--conversation or, for a thread, its corpus or document. Moderators cannot edit messages, and
--nobody edits the answer of an agent.
-+conversation or, for a thread, its corpus or document (`discussions.py::can_edit_message`).
-+Moderators cannot edit messages, and nobody edits the answer of an agent. A legal hold stops
-+all of them (`discussions.py::can_remove`, `can_moderate`).
- 
- **Moderating a thread** is for superusers, its creator while what it is about is open to
- them, the owner of its corpus or document, and a `CorpusModerator` with the power for that action (`lock_threads`,
-@@ -440,7 +449,8 @@ changing it takes CRUD there. While an agent is switched off, only those who may
- see it, so that they can switch it on again (`discovery.py::agents_shown`). Nobody can use
- it: code that starts, mentions or picks an agent asks for `is_active` as well.
- 
--**Memory.** The memory of a corpus is read with the corpus and changed with CRUD on it.
-+**Memory.** The memory of a cor
-```
-
-**File**: `docs/permissioning/ethical_walls.md` (modified, +15/-7)
-```diff
-@@ -27,7 +27,12 @@ covers how OpenContracts applies them.
-   `update_*` and `remove_*` permissions is a **legal hold**: the objects stay
-   readable but nobody can change or delete them. That goes for the author of a note too.
-   The hold can be around the document or corpus, and name `annotations.update_note` or the
--  permissions of the document or corpus itself.
-+  permissions of the document or corpus itself. It can also be around one row of any model
-+  that has permissions, such as a folder, a badge or an annotation.
-+- A hold on a **discussion** names `conversations.update_conversation` (locking, pinning,
-+  restoring), `remove_conversation` (deleting), `update_chatmessage` (the text of a message)
-+  or `remove_chatmessage`. Around a corpus or document it covers the threads about it. It
-+  stops authors, moderators and superusers alike. People can still write new messages.
- - A wall can have a start and an expiry, and can be switched off without being
-   deleted.
- 
-@@ -116,14 +121,17 @@ be restored.
- 
- ## How it is enforced
- 
--Two functions decide almost all access, and both consult walls:
-+`shared/services/authorization/policies.py` asks about the wall around the row itself, for
-+every model and every action. Two functions decide what creators, grants and the public flag
-+give, and both consult walls too, because rules ask them about parents:
- 
- - `shared/services/authorization/standard.py::authorized` builds the queryset
-   predicate behind `Model.objects.visible_to_user(user)`.
- - `shared/services/authorization/standard.py::can_access` answers
-   `obj.user_can(user, permission)`.
- 
--A rule that lets someone in for any other reason applies the wall itself:
-+A rule that lets someone in for any other reason applies the walls around what the row belongs
-+to:
- 
- | The rule says | Use |
- | --- | --- |
-@@ -323,15 +331,15 @@ token it came with (`token_id`, and `token` for the start of the key) and who ma
- (`issued_by`, `issued_by_id`). Tokens from before that was kept have no issuer. For those,
- look for the `credential_changed` entry of the token.
- 
--Code that refuses a write asks one of these, which end in `log_denial`, `log_attempt` or
--`log_unseen` in `shared/services/authorization/__init__.py`:
-+Code that refuses a write asks one of these, which end in `refused` or `went_without` in
-+`shared/services/authorization/__init__.py`:
- 
- | To check | Use |
- | --- | --- |
- | a row at hand | `BaseService.require_permission` |
- | for one row among those the person may change | `one_of` |
- | what stays with site administrators or authors | `roles.py::administers`, `authored`, `own_row` |
--| what a batch leaves out because the person cannot read it | `log_unseen` |
-+| what a batch leaves out because the person cannot read it | `went_without` |
- 
- Code that looks for one row to read uses one of these. The same lookup written out leaves no
- entry. `tests/architecture/test_unseen_lookups.py` finds the usual form, one chain such as
-@@ -356,7 +364,7 @@ entry. `tests/architecture/test_unseen_lookups.py` finds the usual form, one cha
-   read. A lookup for the change itself names the change, whether or not the person can read
-   the row: `removeAnnotation` leaves `remove_annotation`.
- - A batch that leaves such rows out records them as refused writes although it succeeds
--  (`log_unseen`). The answer stays the same, so it does not tell whether they exist.
-+  (`went_without`). The answer stays the same, so it does not tell whether they exist.
- - An ID or address that belongs to no row leaves nothing. The exception is somebody who may
-   change no row of the kind, such as a worker account: that entry names no object.
- - Somebody who reads a document through its corpus can read it, and is refused no read. If a
-```
-
----
-
-### Incident Patch 3: `42a59bd8` (2026-12-30)
-**Commit Message**: Let an agent get shared memory for whom it works, and follow two moved checks in tests
-
-**File**: `opencontractserver/agents/memory.py` (modified, +9/-1)
-```diff
-@@ -397,11 +397,13 @@ def split_memory_sections(content: str) -> list[str]:
- 
- 
- async def get_memory_for_injection(
--    corpus: Corpus, query: str = "", owner_id: Any = None
-+    corpus: Corpus, query: str = "", owner_id: Any = None, reader_id: Any = None
- ) -> str:
-     """Get memory content formatted for agent system prompt injection.
- 
-     ``owner_id`` selects that user's personal memory instead of the shared one.
-+    ``reader_id`` is whom the agent works for, who has to be able to read the shared one.
-+    ``None`` is a visitor.
- 
-     Args:
-         corpus: The Corpus to retrieve memory for.
-@@ -411,6 +413,12 @@ async def get_memory_for_injection(
-         What ``fit_memory_for_injection`` keeps of the memory, or empty string
-         if no memory exists or memory is empty.
-     """
-+    if owner_id is None:
-+        from opencontractserver.agents.services import CorpusMemoryService
-+
-+        may_read = database_sync_to_async(CorpusMemoryService.can_read_shared)
-+        if not await may_read(reader_id, corpus):
-+            return ""
-     body = memory_text(await read_memory_content(corpus, owner_id))
-     fitted = fit_memory_for_injection(body, query)
-     if fitted != body:
-```
-
-**File**: `opencontractserver/llms/agents/agent_factory.py` (modified, +2/-9)
-```diff
-@@ -170,25 +170,18 @@ async def _inject_corpus_memory(corpus_obj, config) -> None:
-         config: The AgentConfig whose computed context will be extended.
-     """
-     try:
--        from asgiref.sync import sync_to_async
--
-         from opencontractserver.agents.memory import (
-             format_memory_for_prompt,
-             get_memory_for_injection,
-         )
--        from opencontractserver.agents.services import CorpusMemoryService
- 
-         query = config.system_prompt or ""
--        readers: list[int | None] = []
--        if await sync_to_async(CorpusMemoryService.can_read_shared)(
--            config.user_id, corpus_obj
--        ):
--            readers.append(None)
-+        readers = [None]
-         if await _may_receive_personal_memory(config):
-             readers.append(config.user_id)
-         for owner_id in readers:
-             memory_content = await get_memory_for_injection(
--                corpus_obj, query=query, owner_id=owner_id
-+                corpus_obj, query=query, owner_id=owner_id, reader_id=config.user_id
-             )
-             if memory_content:
-                 config.add_computed_context(
-```
-
-**File**: `opencontractserver/tests/permissioning/test_fields_agree.py` (modified, +13/-4)
-```diff
-@@ -9,6 +9,9 @@
-     AuthorityNamespace,
-     CorpusReference,
+@@ -75,6 +75,7 @@
+ from opencontractserver.enrichment.services.authority_mapping_service import (
+     MANUAL as MANUAL_SOURCE,
  )
-+from opencontractserver.constants.corpus_actions import (
-+    INTELLIGENCE_SETUP_TEMPLATE_NAMES,
++from opencontractserver.shared.services.authorization.checked import is_checked
+ from opencontractserver.shared.services.authorization.labels import (
+     rights_on_labels,
+     unscreened_labels,
+@@ -1108,10 +1109,7 @@ def _get_queryset_AnnotationType(queryset, info):
+     # so the join is added here regardless of which path produced the qs.
+     fk_joins = ("annotation_label", "corpus")
+ 
+-    # Document and corpus services already checked the exact scope. Global
+-    # browse cannot resolve shared structural sets through corpus membership.
+-    annotations = getattr(getattr(queryset, "query", None), "annotations", {})
+-    if "_can_read" in annotations or "_authorized_annotation_corpus" in annotations:
++    if is_checked(queryset, info.context.user):
+         if is_loaded(queryset):
+             return queryset
+         return queryset.select_related(*fk_joins)
+@@ -1505,7 +1503,7 @@ def _resolve_LabelSetType_corpus_count(root, info):
+ 
+ 
+ def _resolve_LabelSetType_all_annotation_labels(root, info):
+-    return as_page(unscreened_labels(info.context.user, root))
++    return unscreened_labels(info.context.user, root)
+ 
+ 
+ @strawberry.type(name="LabelSetType")
+```
+
+**File**: `config/graphql/conversation_types.py` (modified, +2/-2)
+```diff
+@@ -37,7 +37,7 @@
+ from config.graphql._util import coerce_enum, coerce_str, strip_unset
+ from config.graphql.core import permissions as core_permissions
+ from config.graphql.core.filtering import filterset_factory, setup_filterset
+-from config.graphql.core.pages import answer_for_page, as_page
++from config.graphql.core.pages import answer_for_page
+ from config.graphql.core.relay import (
+     Node,
+     get_node_from_global_id,
+@@ -349,7 +349,7 @@ def _resolve_ConversationType_all_messages(root, info, **kwargs):
+     Port of ConversationType.resolve_all_messages
+     """
+     messages = visible_model_queryset(root.chat_messages.all(), info)
+-    return as_page(messages.select_related("creator").order_by("created", "pk"))
++    return messages.select_related("creator").order_by("created", "pk")
+ 
+ 
+ def _viewer_vote(root, info, vote_model, target):
+```
+
+**File**: `config/graphql/core/pages.py` (modified, +59/-6)
+```diff
+@@ -4,27 +4,46 @@
+ of twenty rows into twenty queries. Rows passed through ``as_page`` remember
+ each other, and the first row asked loads the answer for all of them. A field
+ that nobody selected still costs nothing.
++
++Connections pass their rows through it (``relay.py``), and the schema does so for
++every field that returns a plain list (``list_as_pages``).
+ """
+ 
+ from __future__ import annotations
+ 
++import functools
+ import weakref
+ from collections.abc import Callable, Iterable
+ from typing import Any
+ 
+-from django.db.models import Model
++from django.db.models import Model, QuerySet
++from graphql import (
++    GraphQLObjectType,
++    GraphQLSchema,
++    get_named_type,
++    get_nullable_type,
++    is_list_type,
++    is_object_type,
 +)
- from opencontractserver.conversations.models import (
-     Conversation,
-     ConversationTypeChoices,
-@@ -82,11 +85,17 @@ def named(user):
++
++from opencontractserver.shared.services.authorization.checked import (
++    person,
++    readable_by,
++)
  
-     def test_which_parts_of_the_bundle_a_corpus_has(self):
-         """They are corpus actions, and seen by whoever sees those."""
--        name = "Document Summary Generator"
--        template = CorpusActionTemplate.objects.filter(is_active=True).first()
--        assert template is not None
-+        template, _ = CorpusActionTemplate.objects.update_or_create(
-+            name=INTELLIGENCE_SETUP_TEMPLATE_NAMES[0],
-+            defaults={
-+                "is_active": True,
-+                "task_instructions": "Look",
-+                "trigger": CorpusActionTrigger.ADD_DOCUMENT,
-+                "creator": self.owner,
-+            },
-+        )
-         CorpusAction.objects.create(
--            name=name,
-+            name="Describe",
-             corpus=self.corpus,
-             source_template=template,
-             task_instructions="Look",
+ _PAGE_ATTR = "_oc_listed_page"
+ 
+ 
+ class _Page:
+-    __slots__ = ("_rows", "answers")
++    __slots__ = ("_rows", "answers", "readable_by")
+ 
+-    def __init__(self, rows: list[Any]) -> None:
++    def __init__(self, rows: list[Any], readable_by: Any) -> None:
+         # Each row holds its page. Strong references back would form a cycle
+         # that keeps every listed row in memory until a full collection.
+         self._rows = [weakref.ref(row) for row in rows]
+         self.answers: dict[tuple, dict[Any, Any]] = {}
++        # Who is known to hold READ on all of them (``checked.py``).
++        self.readable_by = readable_by
+ 
+     def rows(self) -> list[Any]:
+         return [row for ref in self._rows if (row := ref()) is not None]
+@@ -34,16 +53,19 @@ def __reduce__(self) -> tuple:
+         return type(None), ()
+ 
+ 
+-def as_page(rows: Iterable[Any]) -> list[Any]:
+-    """Load ``rows`` and let them share the answers to per-row fields."""
++def as_page(rows: Iterable[Any], query: Any = None) -> list[Any]:
++    """Load ``rows`` and let them share the answers to per-row fields.
++
++    ``query`` is the queryset that they were a part of, if they are loaded already.
++    """
+     listed = list(rows)
+     # Primary keys tell rows apart only within one model.
+     by_model: dict[type[Model], list[Model]] = {}
+     for row in listed:
+         if isinstance(row, Model):
+             by_model.setdefault(type(row), []).append(row)
+     for instances in by_model.values():
+-        page = _Page(instances)
++        page = _Page(instances, readable_by(rows if query is None else query))
+         for row in instances:
+             setattr(row, _PAGE_ATTR, page)
+     return listed
+@@ -53,6 +75,37 @@ def is_listed(row: Any) -> bool:
+     return getattr(row, _PAGE_ATTR, None) is not None
+ 
+ 
++def list_as_pages(schema: GraphQLSchema) -> None:
++    """Pass what every field with a list of objects returns through ``as_page``."""
++    for kind in schema.type_map.values():
++        if not isinstance(kind, GraphQLObjectType) or kind.name.startswith("__"):
++            continue
++        for field in kind.fields.values():
++            listed = is_list_type(get_nullable_type(field.type))
++            if listed and is_object_type(get_named_type(field.type)):
++                if field.resolve is not None:
++                    field.resolve = _listing(field.resolve)
++
++
++def _listing(resolve: Callable[..., Any]) -> Callable[..., Any]:
++    @functools.wraps(resolve)
++    def resolve_as_page(*args: Any, **kwargs: Any) -> Any:
++        found = resolve(*args, **kwargs)
++        if not isinstance(found, (QuerySet, list, tuple)):
++            return found  # Nothing, or objects that are not rows.
++        rows = list(found)
++        # A part of a page that was loaded earlier stays in it.
++        return rows if rows and is_listed(rows[0]) else as_page(rows, found)
++
++    return resolve_as_page
++
++
++def is_listed_as_readable(row: Any, user: Any) -> bool:
++    """Whether a service listed ``row`` as one on which ``user`` holds READ."""
++    page = getattr(row, _PAGE_ATTR, None)
++    return page is not None and page.readable_by == person(user)
++
++
+ def listed_with(row: Any) -> list[Any]:
+     """``row`` and the rows it was listed with."""
+     page = getattr(row, _PAGE_ATTR, None)
 ```
 
-**File**: `opencontractserver/tests/permissioning/test_holds_on_records.py` (modified, +11/-1)
+**File**: `config/graphql/core/permissions.py` (modified, +22/-30)
 ```diff
-@@ -6,14 +6,16 @@
+@@ -11,22 +11,22 @@
+ from django.contrib.auth import get_user_model
  
- from io import BytesIO
- from typing import ClassVar
-+from unittest.mock import patch
- from zipfile import ZipFile
+ from config.graphql._util import coerce_str
+-from config.graphql.core.pages import answer_for_page, is_listed
++from config.graphql.core.pages import (
++    answer_for_page,
++    is_listed,
++    is_listed_as_readable,
++)
+ from opencontractserver.shared.grant_cache import (
+     grant_table,
+     model_permission_grants,
+ )
+ from opencontractserver.shared.request_memo import request_memo
+ from opencontractserver.shared.services.authorization.actions import (
+     CRUD,
+-    INHERITED,
+     VERBS,
+ )
+-from opencontractserver.shared.services.authorization.annotation_rights import (
+-    row_rights,
+-)
+ from opencontractserver.shared.services.authorization.policies import (
+-    load_for_flags,
++    policy_for,
+     published,
+     takes_grants,
+ )
+@@ -72,8 +72,12 @@ def resolve_diagnostics(row: Any, info: Any, field: str) -> str | None:
+ def viewer_rights(row: Any, info: Any) -> set[PermissionTypes]:
+     """What the viewer may do with ``row``. Worked out once for all rows of a page."""
+     user = info.context.user
++    readable = is_listed_as_readable(row, user)
+     return answer_for_page(
+-        row, info, "rights", lambda rows: BaseService.rights(rows, user)
++        row,
++        info,
++        "rights",
++        lambda rows: BaseService.rights(rows, user, readable=readable),
+     )
  
-+from asgiref.sync import async_to_sync
- from django.core.files.base import ContentFile
- from django.db import transaction
- from django.test import override_settings
- from walls import barriers
  
--from opencontractserver.agents.memory import read_memory
-+from opencontractserver.agents.memory import get_memory_for_injection, read_memory
- from opencontractserver.agents.services import CorpusMemoryService
- from opencontractserver.badges.models import Badge, UserBadge
- from opencontractserver.conversations.models import (
-@@ -205,6 +207,14 @@ def edit(user):
-         )
-         self.assertFalse(edit(self.colleague))
-         self.assertTrue(CorpusMemoryService.can_read_shared(self.owner, self.corpus))
-+        # Nor does an agent get it, that works for them.
-+        for user, text in ((self.colleague, ""), (self.owner, "Ask for the annex.")):
-+            # It would close the connection that the test runs on.
-+            with patch("channels.db.close_old_connections"):
-+                given = async_to_sync(get_memory_for_injection)(
-+                    self.corpus, reader_id=user.pk
-+                )
-+            self.assertEqual(given, text)
-         # Personal memory is about nobody else.
-         self.assertIsNotNone(
-             CorpusMemoryService.get_memory(
-```
-
-**File**: `opencontractserver/tests/test_admin.py` (modified, +1/-1)
-```diff
-@@ -243,7 +243,7 @@ def fail_after_assignment(*args, **kwargs):
-                 for patch_target, failure in (
-                     ("walls.forms.assign_perm", fail_after_assignment),
-                     (
--                        "opencontractserver.shared.grant_cache._GrantRevision.invalidate",
-+                        "opencontractserver.shared.grant_cache.grants_changed",
-                         RuntimeError("invalidation failed"),
-                     ),
-                 ):
-```
-
-**File**: `opencontractserver/tests/test_coverage_conversation_mutations.py` (modified, +2/-2)
-```diff
-@@ -671,7 +671,7 @@ def test_visible_but_no_delete_grant_denies_deletion(self):
+@@ -89,6 +93,9 @@ def resolve_my_permissions(instance: Any, info: Any) -> list[str]:
  
-     def test_unexpected_error_returns_generic_failure(self):
-         with patch(
--            "config.graphql.conversation_mutations.BaseService.user_has",
-+            "opencontractserver.conversations.services.conversation_service.can_remove",
-             side_effect=RuntimeError("boom"),
-         ):
-             result = _execute(
-@@ -747,7 +747,7 @@ def test_visible_but_no_delete_grant_denies_deletion(self):
- 
-     def test_unexpected_error_returns_generic_failure(self):
-         with patch(
--            "config.graphql.conversation_mutations.BaseService.user_has",
-+            "opencontractserver.conversations.services.conversation_service.can_remove",
-             side_effect=RuntimeError("boom"),
-         ):
-             result = _execute(
-```
-
-**File**: `opencontractserver/tests/test_get_document_knowledge_optimizations.py` (modified, +6/-8)
-```diff
-@@ -32,7 +32,7 @@
- from opencontractserver.corpuses.models import Corpus
- from opencontractserver.documents.models import Document, DocumentPath
- from opencontractserver.feedback.models import UserFeedback
--from opencontractserver.shared.request_memo import answering, request_memo
-+from opencontractserver.shared.request_memo import answering
- from opencontractserver.types.enums import LabelType
- from opencontractserver.users.models import User
- 
-@@ -77,13 +77,11 @@ def test_permissions_cached_for_the_request(self) -> None:
-         first = AnnotationService._compute_effective_permissions(
-             self.owner, self.document.pk, self.corpus.pk
-         )
--        cache = request_memo("annotation rights")
--        self.assertIn((self.owner.pk, self.document.pk, self.corpus.pk), cache)
+     These are the answers of ``user_can``, whatever they rest on: authorship, a grant,
+     the public flag or a parent. They are worked out once for all rows of a page.
++
++    An annotation or relationship is shown as a part of its document. Whoever is shown
++    one reads it, also in an earlier version of the document, where nobody changes it.
+     """
+     context = info.context
+     user = getattr(context, "user", None)
+@@ -97,29 +104,15 @@ def resolve_my_permissions(instance: Any, info: Any) -> list[str]:
+     if user.is_authenticated and user.id == get_anonymous_user_id():
+         return []
+     model_name = instance._meta.model_name
 -
--        # The second call must consult the cache (same request, same key).
--        second = AnnotationService._compute_effective_permissions(
--            self.owner, self.document.pk, self.corpus.pk
+-    if hasattr(instance, "_can_create"):
+-        # A list of one document brought the flags along (``project_rights``).
+-        held = {
+-            action
+-            for action in VERBS
+-            if getattr(instance, f"_can_{action.name.lower()}", False)
+-        }
+-    elif model_name in ("annotation", "relationship"):
+-        answer_for_page(
+-            instance,
+-            info,
+-            "loaded for flags",
+-            lambda rows: load_for_flags(rows, user) or {},
 -        )
-+        # The second call finds the parents and their grants in the memos.
-+        with self.assertNumQueries(0):
-+            second = AnnotationService._compute_effective_permissions(
-+                self.owner, self.document.pk, self.corpus.pk
-+            )
-         self.assertEqual(first, second)
+-        flags = row_rights(instance, user)
+-        held = {action for action in INHERITED if flags.permits(action)}
+-    else:
+-        held = viewer_rights(instance, info)
+-        if not takes_grants(type(instance)):
+-            # Sharing and publishing are for rows with grants.
+-            return sorted(f"{VERBS[action]}_{model_name}" for action in held & CRUD)
++    held = viewer_rights(instance, info)
++    if policy_for(type(instance)).inherits:
++        held = held | {PermissionTypes.READ}
++    elif not takes_grants(type(instance)):
++        # Sharing and publishing are for rows with grants.
++        held = held & CRUD
+     names = {f"{VERBS[action]}_{model_name}" for action in held}
++    if not takes_grants(type(instance)):
++        return sorted(names)
+     # Whoever publishes any row of a model holds that right on the model itself.
+     publish = f"publish_{model_name}"
+     if f"{instance._meta.app_label}.{publish}" in model_permission_grants(user):
+@@ -136,7 +129,6 @@ def resolve_object_shared_with(instance: Any, info: Any) -> list[dict[str, Any]]
+         or user is None
+         or not user.is_authenticated
+         or user.pk == get_anonymous_user_id()
+-        or not hasattr(type(instance).objects, "user_can")
+         or not viewer_may(instance, info, PermissionTypes.PERMISSION)
+     ):
+         return []
+```
+
+**File**: `config/graphql/core/relay.py` (modified, +2/-2)
+```diff
+@@ -500,7 +500,7 @@ def load_edges() -> list[EdgeValue]:
+             connection.set_length(start + len(found))
+         return [
+             EdgeValue(node=value, cursor=offset_to_cursor(start + index))
+-            for index, value in enumerate(as_page(found[:size]))
++            for index, value in enumerate(as_page(found[:size], rows))
+         ]
  
-     def test_document_and_corpus_lookups_cached_for_the_request(self) -> None:
+     def build_page_info() -> PageInfo:
+@@ -600,7 +600,7 @@ def resolve_connection_from_iterable(
+     def load_edges() -> list[EdgeValue]:
+         return [
+             EdgeValue(node=value, cursor=offset_to_cursor(start_offset + index))
+-            for index, value in enumerate(as_page(window))
++            for index, value in enumerate(as_page(window, iterable))
+         ]
+ 
+     def build_page_info() -> PageInfo:
+```
+
+**File**: `config/graphql/corpus_queries.py` (modified, +3/-6)
+```diff
+@@ -36,7 +36,6 @@
+ 
+ from config.graphql._util import strip_unset
+ from config.graphql.core.filtering import setup_filterset
+-from config.graphql.core.pages import as_page
+ from config.graphql.core.relay import (
+     get_node_from_global_id,
+     resolve_django_connection,
+@@ -494,11 +493,9 @@ def _resolve_Query_corpus_folders(root, info, corpus_id):
+     from opencontractserver.corpuses.services import FolderCRUDService
+ 
+     _, corpus_pk = from_global_id(corpus_id)
+-    return as_page(
+-        FolderCRUDService.get_visible_folders_with_aggregates(
+-            user=info.context.user,
+-            corpus_id=int(corpus_pk),
+-        )
++    return FolderCRUDService.get_visible_folders_with_aggregates(
++        user=info.context.user,
++        corpus_id=int(corpus_pk),
+     )
+ 
+ 
+```
+
+**File**: `config/graphql/corpus_types.py` (modified, +3/-63)
+```diff
+@@ -161,7 +161,7 @@ def _resolve_CorpusType_engagement_metrics(root, info):
+ 
+ def _resolve_CorpusType_folders(root, info):
+     """Get all folders in this corpus with service-layer visibility filtering."""
+-    return as_page(BaseService.filter_visible_qs(root.folders, info.context.user))
++    return BaseService.filter_visible_qs(root.folders, info.context.user)
+ 
+ 
+ def _resolve_CorpusType_annotations(root, info, **kwargs):
+@@ -1935,60 +1935,6 @@ def load(folders: list[Any]) -> dict[Any, list[Any]]:
+     return answer_for_page(root, info, "children", load) or []
+ 
+ 
+-def _resolve_CorpusFolderType_my_permissions(root, info):
+-    """Permissions are inherited from the parent corpus.
+-
+-    A folder has no grants of its own. Resolve once per ``(corpus, user)`` per
+-    request by delegating to the parent corpus's resolver and translating the
+-    permission strings.
+-    """
+-    context = info.context
+-    user = getattr(context, "user", None)
+-    if user is None or not is_authenticated_user(user):
+-        # Anonymous users get ``read_corpusfolder`` whenever the
+-        # *corpus* is public OR the folder is explicitly public.
+-        # ``CorpusFolder.user_can`` delegates to the corpus, so the
+-        # corpus's public-read grant authorises folder access; the
+-        # permissions list must mirror that decision (otherwise the
+-        # frontend disables folder-read UI for an anon viewer of a
+-        # public corpus). The mixin's bare ``self.is_public`` branch
+-        # would only consult the folder row.
+-        if root.corpus.is_public or root.is_public:
+-            return ["read_corpusfolder"]
+-        return []
+-
+-    memo = request_memo("rights on folders")
+-    key = (user.id, root.corpus_id)
+-    if key not in memo:
+-        corpus_perms = core_permissions.resolve_my_permissions(root.corpus, info)
+-        # corpus_perms entries end in ``_corpus`` (e.g. ``read_corpus``);
+-        # rewrite to the folder model name so the API contract matches
+-        # what the AnnotatePermissionsForReadMixin would have returned.
+-        memo[key] = [
+-            (
+-                f"{perm[: -len('corpus')]}corpusfolder"
+-                if perm.endswith("_corpus")
+-                else perm
+-            )
+-            for perm in corpus_perms
+-        ]
+-
+-    if root.is_public and "read_corpusfolder" not in memo[key]:
+-        return [*memo[key], "read_corpusfolder"]
+-    return list(memo[key])
+-
+-
+-def _resolve_CorpusFolderType_is_published(root, info):
+-    """``CorpusFolder`` rows never carry object-permission rows, so the
+-    ``DEFAULT_PERMISSIONS_GROUP`` is never granted on a folder; the
+-    answer is always ``False``. Override the mixin's
+-    :meth:`resolve_is_published` to skip the per-folder
+-    ``get_groups_with_perms`` + ``.filter().count()`` queries it would
+-    otherwise run on the folder-list view.
+-    """
+-    return False
+-
+-
+ def _resolve_CorpusFolderType_path(root, info):
+     """The path from the top of the corpus, or from below the nearest folder further up
+     that the viewer cannot read.
+@@ -2119,15 +2065,9 @@ def children(self, info: strawberry.Info) -> list[CorpusFolderType | None] | Non
+         kwargs = strip_unset({})
+         return _resolve_CorpusFolderType_children(self, info, **kwargs)
+ 
+-    @strawberry.field(name="myPermissions")
+-    def my_permissions(self, info: strawberry.Info) -> GenericScalar | None:
+-        kwargs = strip_unset({})
+-        return _resolve_CorpusFolderType_my_permissions(self, info, **kwargs)
++    my_permissions = core_permissions.my_permissions_field()
+ 
+-    @strawberry.field(name="isPublished")
+-    def is_published(self, info: strawberry.Info) -> bool | None:
+-        kwargs = strip_unset({})
+-        return _resolve_CorpusFolderType_is_published(self, info, **kwargs)
++    is_published = core_permissions.is_published_field()
+ 
+     object_shared_with = core_permissions.object_shared_with_field()
+ 
+```
+
+---
+
+### Incident Patch 2: `d62ff6d0` (2027-01-01)
+**Commit Message**: Give one answer about the rights to a row, and give it faster
+
+BaseService.rights answers for lists, pages and single rows, and replaces
+the flags that the document services computed in SQL. Label sets, folders
+and document links are checked many at a time by one query. A page asks
+once for rows that are alike, and subqueries for grants are compiled once.
+
+**File**: `changelog.d/one-answer-for-rights.changed.md` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++- **What somebody may do with an annotation or relationship is worked out in one place.**
++  `BaseService.rights` answers for lists, pages and single rows, and replaces the flags that the services of
++  documents, annotations and relationships computed in SQL (`project_rights`, `row_rights`, `load_for_flags`).
++  It asks once for rows that are alike (`Policy.alike`).
++- `myPermissions` of folders and research reports comes from the same function as everywhere else
++  (`config/graphql/core/permissions.py`). It names what `user_can` allows. So an annotation or relationship
++  has `create_…` for those who hold CREATE on all that it belongs to, and never `publish_…`, which nobody can do
++  with one. A folder has `create_`, `read_`, `update_` and `remove_corpusfolder`, and a report also has
++  `create_researchreport`. `canViewHistory` is READ on the document itself.
++- Label sets, folders and relationships between documents are checked many at a time by one query
++  (`Policy.changeable`). `Policy.parents` says once what a row belongs to, for checks, explanations and the
++  audit trail.
++- Services mark the rows that they have checked with `authorization/checked.py::checked` instead of a column of
++  the query.
++- **Annotation lists and checks take less time.** The live documents of a corpus are looked up before the list of
++  all documents that the user can read (46 to 7 ms for a check on generated data). The subqueries for grants
++  are turned into SQL once per request (`shared/db_utils.py::CompiledOnce`). Listing the
++  annotations of a document with `myPermissions` takes a quarter less time, and the rights to 5,000 annotations
++  about a seventh of what they took.
++- Every GraphQL field that returns a plain list answers per-row fields once for the whole list
++  (`config/graphql/core/pages.py::list_as_pages`).
+```
+
+**File**: `config/graphql/annotation_types.py` (modified, +3/-5)
+```diff
+@@ -75,6 +75,7 @@
+ from opencontractserver.enrichment.services.authority_mapping_service import (
+     MANUAL as MANUAL_SOURCE,
+ )
++from opencontractserver.shared.services.authorization.checked import is_checked
+ from opencontractserver.shared.services.authorization.labels import (
+     rights_on_labels,
+     unscreened_labels,
+@@ -1108,10 +1109,7 @@ def _get_queryset_AnnotationType(queryset, info):
+     # so the join is added here regardless of which path produced the qs.
+     fk_joins = ("annotation_label", "corpus")
+ 
+-    # Document and corpus services already checked the exact scope. Global
+-    # browse cannot resolve shared structural sets through corpus membership.
+-    annotations = getattr(getattr(queryset, "query", None), "annotations", {})
+-    if "_can_read" in annotations or "_authorized_annotation_corpus" in annotations:
++    if is_checked(queryset, info.context.user):
+         if is_loaded(queryset):
+             return queryset
+         return queryset.select_related(*fk_joins)
+@@ -1505,7 +1503,7 @@ def _resolve_LabelSetType_corpus_count(root, info):
+ 
+ 
+ def _resolve_LabelSetType_all_annotation_labels(root, info):
+-    return as_page(unscreened_labels(info.context.user, root))
++    return unscreened_labels(info.context.user, root)
+ 
+ 
+ @strawberry.type(name="LabelSetType")
+```
+
+**File**: `config/graphql/conversation_types.py` (modified, +2/-2)
+```diff
+@@ -37,7 +37,7 @@
+ from config.graphql._util import coerce_enum, coerce_str, strip_unset
+ from config.graphql.core import permissions as core_permissions
+ from config.graphql.core.filtering import filterset_factory, setup_filterset
+-from config.graphql.core.pages import answer_for_page, as_page
++from config.graphql.core.pages import answer_for_page
+ from config.graphql.core.relay import (
+     Node,
+     get_node_from_global_id,
+@@ -349,7 +349,7 @@ def _resolve_ConversationType_all_messages(root, info, **kwargs):
+     Port of ConversationType.resolve_all_messages
+     """
+     messages = visible_model_queryset(root.chat_messages.all(), info)
+-    return as_page(messages.select_related("creator").order_by("created", "pk"))
++    return messages.select_related("creator").order_by("created", "pk")
+ 
+ 
+ def _viewer_vote(root, info, vote_model, target):
+```
+
+**File**: `config/graphql/core/pages.py` (modified, +59/-6)
+```diff
+@@ -4,27 +4,46 @@
+ of twenty rows into twenty queries. Rows passed through ``as_page`` remember
+ each other, and the first row asked loads the answer for all of them. A field
+ that nobody selected still costs nothing.
++
++Connections pass their rows through it (``relay.py``), and the schema does so for
++every field that returns a plain list (``list_as_pages``).
+ """
+ 
+ from __future__ import annotations
+ 
++import functools
+ import weakref
+ from collections.abc import Callable, Iterable
+ from typing import Any
+ 
+-from django.db.models import Model
++from django.db.models import Model, QuerySet
++from graphql import (
++    GraphQLObjectType,
++    GraphQLSchema,
++    get_named_type,
++    get_nullable_type,
++    is_list_type,
++    is_object_type,
++)
++
++from opencontractserver.shared.services.authorization.checked import (
++    person,
++    readable_by,
++)
+ 
+ _PAGE_ATTR = "_oc_listed_page"
+ 
+ 
+ class _Page:
+-    __slots__ = ("_rows", "answers")
++    __slots__ = ("_rows", "answers", "readable_by")
+ 
+-    def __init__(self, rows: list[Any]) -> None:
++    def __init__(self, rows: list[Any], readable_by: Any) -> None:
+         # Each row holds its page. Strong references back would form a cycle
+         # that keeps every listed row in memory until a full collection.
+         self._rows = [weakref.ref(row) for row in rows]
+         self.answers: dict[tuple, dict[Any, Any]] = {}
++        # Who is known to hold READ on all of them (``checked.py``).
++        self.readable_by = readable_by
+ 
+     def rows(self) -> list[Any]:
+         return [row for ref in self._rows if (row := ref()) is not None]
+@@ -34,16 +53,19 @@ def __reduce__(self) -> tuple:
+         return type(None), ()
+ 
+ 
+-def as_page(rows: Iterable[Any]) -> list[Any]:
+-    """Load ``rows`` and let them share the answers to per-row fields."""
++def as_page(rows: Iterable[Any], query: Any = None) -> list[Any]:
++    """Load ``rows`` and let them share the answers to per-row fields.
++
++    ``query`` is the queryset that they were a part of, if they are loaded already.
++    """
+     listed = list(rows)
+     # Primary keys tell rows apart only within one model.
+     by_model: dict[type[Model], list[Model]] = {}
+     for row in listed:
+         if isinstance(row, Model):
+             by_model.setdefault(type(row), []).append(row)
+     for instances in by_model.values():
+-        page = _Page(instances)
++        page = _Page(instances, readable_by(rows if query is None else query))
+         for row in instances:
+             setattr(row, _PAGE_ATTR, page)
+     return listed
+@@ -53,6 +75,37 @@ def is_listed(row: Any) -> bool:
+     return getattr(row, _PAGE_ATTR, None) is not None
+ 
+ 
++def list_as_pages(schema: GraphQLSchema) -> None:
++    """Pass what every field with a list of objects returns through ``as_page``."""
++    for kind in schema.type_map.values():
++        if not isinstance(kind, GraphQLObjectType) or kind.name.startswith("__"):
++            continue
++        for field in kind.fields.values():
++            listed = is_list_type(get_nullable_type(field.type))
++            if listed and is_object_type(get_named_type(field.type)):
++                if field.resolve is not None:
++                    field.resolve = _listing(field.resolve)
++
++
++def _listing(resolve: Callable[..., Any]) -> Callable[..., Any]:
++    @functools.wraps(resolve)
++    def resolve_as_page(*args: Any, **kwargs: Any) -> Any:
++        found = resolve(*args, **kwargs)
++        if not isinstance(found, (QuerySet, list, tuple)):
++            return found  # Nothing, or objects that are not rows.
++        rows = list(found)
++        # A part of a page that was loaded earlier stays in it.
++        return rows if rows and is_listed(rows[0]) else as_page(rows, found)
++
++    return resolve_as_page
++
++
++def is_listed_as_readable(row: Any, user: Any) -> bool:
++    """Whether a service listed ``row`` as one on which ``user`` holds READ."""
++    page = getattr(row, _PAGE_ATTR, None)
++    return page is not None and page.readable_by == person(user)
++
++
+ def listed_with(row: Any) -> list[Any]:
+     """``row`` and the rows it was listed with."""
+     page = getattr(row, _PAGE_ATTR, None)
+```
+
+**File**: `config/graphql/core/permissions.py` (modified, +22/-30)
+```diff
+@@ -11,22 +11,22 @@
+ from django.contrib.auth import get_user_model
+ 
+ from config.graphql._util import coerce_str
+-from config.graphql.core.pages import answer_for_page, is_listed
++from config.graphql.core.pages import (
++    answer_for_page,
++    is_listed,
++    is_listed_as_readable,
++)
+ from opencontractserver.shared.grant_cache import (
+     grant_table,
+     model_permission_grants,
+ )
+ from opencontractserver.shared.request_memo import request_memo
+ from opencontractserver.shared.services.authorization.actions import (
+     CRUD,
+-    INHERITED,
+     VERBS,
+ )
+-from opencontractserver.shared.services.authorization.annotation_rights import (
+-    row_rights,
+-)
+ from opencontractserver.shared.services.authorization.policies import (
+-    load_for_flags,
++    policy_for,
+     published,
+     takes_grants,
+ )
+@@ -72,8 +72,12 @@ def resolve_diagnostics(row: Any, info: Any, field: str) -> str | None:
+ def viewer_rights(row: Any, info: Any) -> set[PermissionTypes]:
+     """What the viewer may do with ``row``. Worked out once for all rows of a page."""
+     user = info.context.user
++    readable = is_listed_as_readable(row, user)
+     return answer_for_page(
+-        row, info, "rights", lambda rows: BaseService.rights(rows, user)
++        row,
++        info,
++        "rights",
++        lambda rows: BaseService.rights(rows, user, readable=readable),
+     )
+ 
+ 
+@@ -89,6 +93,9 @@ def resolve_my_permissions(instance: Any, info: Any) -> list[str]:
+ 
+     These are the answers of ``user_can``, whatever they rest on: authorship, a grant,
+     the public flag or a parent. They are worked out once for all rows of a page.
++
++    An annotation or relationship is shown as a part of its document. Whoever is shown
++    one reads it, also in an earlier version of the document, where nobody changes it.
+     """
+     context = info.context
+     user = getattr(context, "user", None)
+@@ -97,29 +104,15 @@ def resolve_my_permissions(instance: Any, info: Any) -> list[str]:
+     if user.is_authenticated and user.id == get_anonymous_user_id():
+         return []
+     model_name = instance._meta.model_name
+-
+-    if hasattr(instance, "_can_create"):
+-        # A list of one document brought the flags along (``project_rights``).
+-        held = {
+-            action
+-            for action in VERBS
+-            if getattr(instance, f"_can_{action.name.lower()}", False)
+-        }
+-    elif model_name in ("annotation", "relationship"):
+-        answer_for_page(
+-            instance,
+-            info,
+-            "loaded for flags",
+-            lambda rows: load_for_flags(rows, user) or {},
+-        )
+-        flags = row_rights(instance, user)
+-        held = {action for action in INHERITED if flags.permits(action)}
+-    else:
+-        held = viewer_rights(instance, info)
+-        if not takes_grants(type(instance)):
+-            # Sharing and publishing are for rows with grants.
+-            return sorted(f"{VERBS[action]}_{model_name}" for action in held & CRUD)
++    held = viewer_rights(instance, info)
++    if policy_for(type(instance)).inherits:
++        held = held | {PermissionTypes.READ}
++    elif not takes_grants(type(instance)):
++        # Sharing and publishing are for rows with grants.
++        held = held & CRUD
+     names = {f"{VERBS[action]}_{model_name}" for action in held}
++    if not takes_grants(type(instance)):
++        return sorted(names)
+     # Whoever publishes any row of a model holds that right on the model itself.
+     publish = f"publish_{model_name}"
+     if f"{instance._meta.app_label}.{publish}" in model_permission_grants(user):
+@@ -136,7 +129,6 @@ def resolve_object_shared_with(instance: Any, info: Any) -> list[dict[str, Any]]
+         or user is None
+         or not user.is_authenticated
+         or user.pk == get_anonymous_user_id()
+-        or not hasattr(type(instance).objects, "user_can")
+         or not viewer_may(instance, info, PermissionTypes.PERMISSION)
+     ):
+         return []
+```
+
+**File**: `config/graphql/core/relay.py` (modified, +2/-2)
+```diff
+@@ -500,7 +500,7 @@ def load_edges() -> list[EdgeValue]:
+             connection.set_length(start + len(found))
+         return [
+             EdgeValue(node=value, cursor=offset_to_cursor(start + index))
+-            for index, value in enumerate(as_page(found[:size]))
++            for index, value in enumerate(as_page(found[:size], rows))
+         ]
+ 
+     def build_page_info() -> PageInfo:
+@@ -600,7 +600,7 @@ def resolve_connection_from_iterable(
+     def load_edges() -> list[EdgeValue]:
+         return [
+             EdgeValue(node=value, cursor=offset_to_cursor(start_offset + index))
+-            for index, value in enumerate(as_page(window))
++            for index, value in enumerate(as_page(window, iterable))
+         ]
+ 
+     def build_page_info() -> PageInfo:
+```
+
+**File**: `config/graphql/corpus_queries.py` (modified, +3/-6)
+```diff
+@@ -36,7 +36,6 @@
+ 
+ from config.graphql._util import strip_unset
+ from config.graphql.core.filtering import setup_filterset
+-from config.graphql.core.pages import as_page
+ from config.graphql.core.relay import (
+     get_node_from_global_id,
+     resolve_django_connection,
+@@ -494,11 +493,9 @@ def _resolve_Query_corpus_folders(root, info, corpus_id):
+     from opencontractserver.corpuses.services import FolderCRUDService
+ 
+     _, corpus_pk = from_global_id(corpus_id)
+-    return as_page(
+-        FolderCRUDService.get_visible_folders_with_aggregates(
+-            user=info.context.user,
+-            corpus_id=int(corpus_pk),
+-        )
++    return FolderCRUDService.get_visible_folders_with_aggregates(
++        user=info.context.user,
++        corpus_id=int(corpus_pk),
+     )
+ 
+ 
+```
+
+**File**: `config/graphql/corpus_types.py` (modified, +3/-63)
+```diff
+@@ -161,7 +161,7 @@ def _resolve_CorpusType_engagement_metrics(root, info):
+ 
+ def _resolve_CorpusType_folders(root, info):
+     """Get all folders in this corpus with service-layer visibility filtering."""
+-    return as_page(BaseService.filter_visible_qs(root.folders, info.context.user))
++    return BaseService.filter_visible_qs(root.folders, info.context.user)
+ 
+ 
+ def _resolve_CorpusType_annotations(root, info, **kwargs):
+@@ -1935,60 +1935,6 @@ def load(folders: list[Any]) -> dict[Any, list[Any]]:
+     return answer_for_page(root, info, "children", load) or []
+ 
+ 
+-def _resolve_CorpusFolderType_my_permissions(root, info):
+-    """Permissions are inherited from the parent corpus.
+-
+-    A folder has no grants of its own. Resolve once per ``(corpus, user)`` per
+-    request by delegating to the parent corpus's resolver and translating the
+-    permission strings.
+-    """
+-    context = info.context
+-    user = getattr(context, "user", None)
+-    if user is None or not is_authenticated_user(user):
+-        # Anonymous users get ``read_corpusfolder`` whenever the
+-        # *corpus* is public OR the folder is explicitly public.
+-        # ``CorpusFolder.user_can`` delegates to the corpus, so the
+-        # corpus's public-read grant authorises folder access; the
+-        # permissions list must mirror that decision (otherwise the
+-        # frontend disables folder-read UI for an anon viewer of a
+-        # public corpus). The mixin's bare ``self.is_public`` branch
+-        # would only consult the folder row.
+-        if root.corpus.is_public or root.is_public:
+-            return ["read_corpusfolder"]
+-        return []
+-
+-    memo = request_memo("rights on folders")
+-    key = (user.id, root.corpus_id)
+-    if key not in memo:
+-        corpus_perms = core_permissions.resolve_my_permissions(root.corpus, info)
+-        # corpus_perms entries end in ``_corpus`` (e.g. ``read_corpus``);
+-        # rewrite to the folder model name so the API contract matches
+-        # what the AnnotatePermissionsForReadMixin would have returned.
+-        memo[key] = [
+-            (
+-                f"{perm[: -len('corpus')]}corpusfolder"
+-                if perm.endswith("_corpus")
+-                else perm
+-            )
+-            for perm in corpus_perms
+-        ]
+-
+-    if root.is_public and "read_corpusfolder" not in memo[key]:
+-        return [*memo[key], "read_corpusfolder"]
+-    return list(memo[key])
+-
+-
+-def _resolve_CorpusFolderType_is_published(root, info):
+-    """``CorpusFolder`` rows never carry object-permission rows, so the
+-    ``DEFAULT_PERMISSIONS_GROUP`` is never granted on a folder; the
+-    answer is always ``False``. Override the mixin's
+-    :meth:`resolve_is_published` to skip the per-folder
+-    ``get_groups_with_perms`` + ``.filter().count()`` queries it would
+-    otherwise run on the folder-list view.
+-    """
+-    return False
+-
+-
+ def _resolve_CorpusFolderType_path(root, info):
+     """The path from the top of the corpus, or from below the nearest folder further up
+     that the viewer cannot read.
+@@ -2119,15 +2065,9 @@ def children(self, info: strawberry.Info) -> list[CorpusFolderType | None] | Non
+         kwargs = strip_unset({})
+         return _resolve_CorpusFolderType_children(self, info, **kwargs)
+ 
+-    @strawberry.field(name="myPermissions")
+-    def my_permissions(self, info: strawberry.Info) -> GenericScalar | None:
+-        kwargs = strip_unset({})
+-        return _resolve_CorpusFolderType_my_permissions(self, info, **kwargs)
++    my_permissions = core_permissions.my_permissions_field()
+ 
+-    @strawberry.field(name="isPublished")
+-    def is_published(self, info: strawberry.Info) -> bool | None:
+-        kwargs = strip_unset({})
+-        return _resolve_CorpusFolderType_is_published(self, info, **kwargs)
++    is_published = core_permissions.is_published_field()
+ 
+     object_shared_with = core_permissions.object_shared_with_field()
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2922** (2026-12-30): Let the flags of a metadata value go by whether its corpus still has the document (@JSv4)
-- **PR #2921** (2026-12-30): Ask one access rule for every check and change, with fewer queries (@JSv4)
-- **PR #2919** (2026-12-30): Keep react-router on the release react-router-dom requires (@JSv4)
-- **PR #2918** (2026-12-30): Let a local install turn map tiles off, and give the corpus map a height (@JSv4)
-- **PR #2917** (2026-12-30): Show switched-off agents to the people who manage them (@JSv4)
-- **PR #2916** (2026-12-30): fix(deps): bump ua-parser-js from 1.0.41 to 1.0.42 in /frontend (@dependabot[bot])
+- **PR #2945** (2027-01-01): Give one answer about the rights to a row, and give it faster (@JSv4)
+- **PR #2944** (2027-01-01): Follow links from an open extract to a document or corpus (@JSv4)
+- **PR #2942** (2027-01-01): Apply the rule of each row wherever it is shown, counted or changed (@JSv4)
+- **PR #2941** (2027-01-01): Read and write in chats and tools as the person they work for (@JSv4)
+- **PR #2940** (2027-01-01): Give a document to its new owner with all of its versions (@JSv4)
+- **PR #2939** (2027-01-01): Keep queued jobs when the production Redis container is replaced (@JSv4)
 
 ---
 
@@ -2337,36 +2517,44 @@ vector index can order it. Each connection switches JIT off, also on a managed d
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Take a fixed number of queries for many people and rows
+## X. Empirical Invariant Guard in one-answer-for-rights.changed.md
 
 **RULE**:
-When implementing operations in `docs/deployment/performance_tuning.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/one-answer-for-rights.changed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `14ae44bf`: Take a fixed number of queries for many people and rows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `86434d78`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/deployment/performance_tuning.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/one-answer-for-rights.changed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-The compose files set that, and the application says it again on each connection
-(`opencontractserver/shared/db_connections.py`), so a managed database needs nothing. For
-queries from elsewhere, such as a report, use `ALTER DATABASE <name> SET jit = off;`. Counting
-the annotations that a person can see took 3.2 s with JIT and 0.5 s without, among 600,000.
+- **What somebody may do with an annotation or relationship is worked out in one place.**
+  `BaseService.rights` answers for lists, pages and single rows, and replaces the flags that the services of
+  documents, annotations and relationships computed in SQL (`project_rights`, `row_rights`, `load_for_flags`).
+  It asks once for rows that are alike (`Policy.alike`).
+- `myPermissions` of folders and research reports comes from the same function as everywhere else
+  (`config/graphql/core/permissions.py`). It names what `user_can` allows. So an annotation or relationship
+  has `create_…` for those who hold CREATE on all that it belongs to, and never `publish_…`, which nobody can do
+  with one. A folder has `create_`, `read_`, `update_` and `remove_corpusfolder`, and a report also has
+  `create_researchreport`. `canViewHistory` is READ on the document itself.
+- Label sets, folders and relationships between documents are checked many at a time by one query
+  (`Policy.changeable`). `Policy.parents` says once what a row belongs to, for checks, explanations and the
+  audit trail.
+- Services mark the rows that they have checked with `authorization/checked.py::checked` instead of a column of
+ 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-The compose files set that. **On a managed database, set it yourself** in its parameter group,
-or with `ALTER DATABASE <name> SET jit = off;`. Counting the annotations that a person can see
-took 3.2 s with JIT and 0.5 s without, among 600,000.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `14ae44bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `86434d78` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

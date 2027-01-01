@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T07:09:47.343Z",
-  "total_cycles_completed": 21852,
-  "total_learnings_persisted": 21852,
-  "total_rules_promoted": 18290,
+  "last_updated": "2027-01-01T07:26:25.369Z",
+  "total_cycles_completed": 21856,
+  "total_learnings_persisted": 21856,
+  "total_rules_promoted": 18293,
   "history": [
-    {
-      "timestamp": "2026-12-31T13:03:01.239Z",
-      "repository": "Edge0/Edge0-145B-NVFP4",
-      "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T13:03:04.067Z",
-      "repository": "ntex-rs/ntex",
-      "learningId": "learn-github-ntex-rs-ntex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T13:03:17.081Z",
-      "repository": "lioensky/VCPToolBox",
-      "learningId": "learn-github-lioensky-vcptoolbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T13:23:47.722Z",
-      "repository": "Xudong-Huang/may",
-      "learningId": "learn-github-xudong-huang-may",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T13:23:55.969Z",
       "repository": "gocd/gocd",
@@ -1403,6 +1375,34 @@
       "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
       "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T07:26:08.936Z",
+      "repository": "inclusionAI/Ming-Image-0.2-Design",
+      "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T07:26:10.250Z",
+      "repository": "EL4CTEO/fast-anything",
+      "learningId": "learn-github-el4cteo-fast-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T07:26:22.627Z",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "learningId": "learn-github-open-source-legal-opencontracts",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T07:26:25.369Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

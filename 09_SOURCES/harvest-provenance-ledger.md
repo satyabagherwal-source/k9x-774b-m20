@@ -23345,3 +23345,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2027-01-01T07:09:47.337Z |
 | `learn-dom-f-a342e3b7` | `project://apache-maka` | `b35c77a7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md` | 2027-01-01T07:10:16.783Z |
 | `learn-dom-l-c6fe5a57` | `project://hf-ista-daslab-inkling-2-mini-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md` | 2027-01-01T07:10:51.891Z |
+| `learn-huggingface-inclusionai-ming-image-0-2-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.2-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2027-01-01T07:26:08.928Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `90168251` | Multi-dimensional audit evidence | 2027-01-01T07:26:10.241Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `86434d78` | Multi-dimensional audit evidence | 2027-01-01T07:26:22.564Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4263e046` | Multi-dimensional audit evidence | 2027-01-01T07:26:25.361Z |
