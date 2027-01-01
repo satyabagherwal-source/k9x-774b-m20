@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T18:53:57.917Z",
-  "total_cycles_completed": 21958,
-  "total_learnings_persisted": 21958,
-  "total_rules_promoted": 18383,
+  "last_updated": "2027-01-01T19:11:31.415Z",
+  "total_cycles_completed": 21961,
+  "total_learnings_persisted": 21961,
+  "total_rules_promoted": 18385,
   "history": [
-    {
-      "timestamp": "2027-01-01T00:04:12.120Z",
-      "repository": "thinkingmachines/Inkling-2-Mini",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T00:04:24.083Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T00:04:30.761Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T00:22:47.533Z",
       "repository": "unsloth/Inkling-2-Mini-GGUF",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T18:53:57.917Z",
       "repository": "lancedb/lancedb",
       "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T19:11:20.639Z",
+      "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T19:11:28.265Z",
+      "repository": "jellyfin/Swiftfin",
+      "learningId": "learn-github-jellyfin-swiftfin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T19:11:31.415Z",
+      "repository": "infracost/infracost",
+      "learningId": "learn-github-infracost-infracost",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

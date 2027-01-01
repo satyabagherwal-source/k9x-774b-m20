@@ -23464,3 +23464,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2027-01-01T18:53:42.493Z |
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `60d63332` | Multi-dimensional audit evidence | 2027-01-01T18:53:45.857Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `2fee21e4` | Multi-dimensional audit evidence | 2027-01-01T18:53:57.907Z |
+| `learn-huggingface-paddlepaddle-paddleocr-vl-1-8` | `https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8` | `hf-paddlep` | Multi-dimensional audit evidence | 2027-01-01T19:11:20.631Z |
+| `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `677a2cc1` | Multi-dimensional audit evidence | 2027-01-01T19:11:28.257Z |
+| `learn-github-infracost-infracost` | `https://github.com/infracost/infracost` | `b9f2148d` | Multi-dimensional audit evidence | 2027-01-01T19:11:31.408Z |

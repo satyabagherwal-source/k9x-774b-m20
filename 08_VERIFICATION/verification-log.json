@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-TV8P",
-    "timestamp": "2026-12-30T17:57:39.049Z",
-    "repository": "NervJS/taro",
-    "learningId": "learn-github-nervjs-taro",
-    "contentHash": "44e148d511b8426d1264a24e16b81730ae1255a07804ef29041a8fcae8e6dc76",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-CR2O",
-    "timestamp": "2026-12-30T18:12:20.112Z",
-    "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-    "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-    "contentHash": "55f2399bde69c42f90ab7219e90a8da4d8e6fbfd09f34c69388ae032960de2c7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-CT15",
-    "timestamp": "2026-12-30T18:12:22.649Z",
-    "repository": "watchexec/watchexec",
-    "learningId": "learn-github-watchexec-watchexec",
-    "contentHash": "1393a7e282ec2d0688f2e289d314ca1e847e8fd23ac0652ec7369259b02f438c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-ZJBV",
     "timestamp": "2026-12-30T18:30:03.163Z",
     "repository": "mistralai/Mistral-Large-4-1T-A52B",
@@ -7490,6 +7445,51 @@
     "repository": "lancedb/lancedb",
     "learningId": "learn-github-lancedb-lancedb",
     "contentHash": "387a20f699236c2374b76042b9bcf0518a375013cf6253b7325934786de4219a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-CCA8",
+    "timestamp": "2027-01-01T19:11:20.624Z",
+    "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
+    "contentHash": "32755ec5df73479f087dcd836402809dba07befdcb3fc1876e54f6375acbd4df",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-CI62",
+    "timestamp": "2027-01-01T19:11:28.250Z",
+    "repository": "jellyfin/Swiftfin",
+    "learningId": "learn-github-jellyfin-swiftfin",
+    "contentHash": "10dd042071f048f3b28b4e7ef36ac60f1c43657f6c43fb1077ec287981cbacac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-CKLM",
+    "timestamp": "2027-01-01T19:11:31.402Z",
+    "repository": "infracost/infracost",
+    "learningId": "learn-github-infracost-infracost",
+    "contentHash": "a88559bd7f51c6fd7cd204d81a3fb7eba18b7b94f23a2d7285c7f3018300de51",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

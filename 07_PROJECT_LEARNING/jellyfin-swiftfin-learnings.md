@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source**: github ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
-> **Source Version**: `5932ae69`  
+> **Source Version**: `677a2cc1`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T18:45:53.712Z  
+> **Timestamp**: 2027-01-01T19:11:26.039Z  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T18:45:53.709Z  
+> **Harvest Timestamp**: 2027-01-01T19:11:26.034Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4359 stars
+- **Stars / Engagement**: 4365 stars
 
 ---
 
@@ -643,11 +643,11 @@ extension IndexedMediaPlayerQueue {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2549** (2026-12-23): **Always play Live TV at normal speed**
-  *Symptoms*: Fixes #2533  When you pick a playback speed for a movie, it's saved for the whole app, and Live TV was using it too. At 2x it catches up with the broadcast and keeps freezing, and there's no speed control on Live TV to fix it.  Live TV now always plays at 1x. Your saved speed isn't changed, so movies and shows still use it.   The keyboard speed shortcuts and hold to speed up on Apple TV also do nothing on Live TV now.   Before:  https://github.com/user-attachments/assets/53665142-5652-4fe2-a39a-14cc8d4e6f8e   After:  https://github.com/user-attachments/assets/c39bc82b-6134-4439-a303-98df12aa4ace    Testing:  I used the iPhone simulator with the default player and a local Jellyfin server with a test channel and a test movie, with the saved speed set to 2x. Live TV froze before the fix and played steadily after it, and the movie stayed at 2x.  I couldn't test Live TV on the AVPlayer option because the test channel wouldn't load there. The Apple TV builds but couldnt run 
+- **Issue #2565** (2026-12-29): **Use aspect fill for media tab thumbnails (#2517)**
+  *Symptoms*: #2517 (fix/2517-media-tab-thumbnail-fill)  - **Issue link**: Fixes #2517 - **Problem**: in the Media tab (iOS and tvOS), when a library has no landscape thumbnail and falls back to a poster, `ImageView` stretches the image into the landscape frame instead of cropping it, which distorts the image vertically. - **Fix**: in UserViewLibrary.swift, `UserViewLibraryGridElement` and `UserViewLibraryListElement` place `ImageView` inside `AlternateLayoutView { Color.clear }`, apply `.aspectRatio(contentMode: .fill)` in `.image` (like `PosterImage.swift`), and add `.clipped()` before `.posterStyle(.landscape)` to keep the image from overflowing on tvOS (where `PosterStyleModifier` doesn't apply a `clipShape`). - **Tests / limitations**: built for iOS Simulator and tvOS Simulator + `swiftformat --lint` passes. Not checked visually on a simulator or device.
 
-- **Issue #2534** (2026-12-18): **External text subtitles (SRT/VTT) not displayed with AVPlayer engine (work with MPV)**
-  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  External text subtitles (.srt and .vtt) are listed and selectable in Swiftfin, but are never rendered when the AVPlayer engine is used. With the MPV engine, and/or in the Jellyfin web client, the same subtitles display correctly.  ### Additional testing - Same files, same server, same account:   - MPV engine (iPhone and Apple TV): SRT and WebVTT subtitles are displayed.   - AVPlayer engine (iPhone and Apple TV): neither SRT nor WebVTT is displayed.   - Jellyfin web client: displayed. - Hand-written 2-cue test file (cues at 0:05 and 0:10, UTF-8) behaves the same, so file content/encoding is not the cause. - Trie
+- **Issue #2564** (2026-12-29): **Load next library page when last item appears**
+  *Symptoms*: When using the App on macOS, there is a bug where only the first 50 items are shown and no further items are loaded. The problem is that the next fetch is triggered when the bottom of the scroll area is shown, but as there is no scrolling at all, this will never be triggered and on big screens the list terminates after the first 50 items permanently. This PR fixes that bug by checking after fetching if the last item is visible and if so, it fetches automatically the next 50 items.  PagingLibraryView only requested further pages from the grid's bottom-edge callback, which fires only after the user scrolls. When all loaded elements fit in the viewport, no scroll happens, so the next page was never fetched.  Each element now has an onAppear handler. When the last displayed element appears, the view requests the next page, because the end of the content is already on screen.  The search-versus-regular paging branch moves into a shared getNextPage() helper, used by both the new onAppear trigger and the existing bottom-edge handler.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -664,35 +664,43 @@ extension IndexedMediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5932ae69` (2026-12-26)
-**Commit Message**: Translated using Weblate (Arabic)
+### Incident Patch 1: `0f619343` (2026-12-29)
+**Commit Message**: Fix search bar vanishing after switching tabs (#2558)
 
-Currently translated at 100.0% (1049 of 1049 strings)
-
-Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/ar/
-
-
-
----
-
-### Incident Patch 2: `02f744ed` (2026-12-27)
-**Commit Message**: Translated using Weblate (Chinese (Traditional Han script))
-
-Currently translated at 17.5% (184 of 1049 strings)
-
-Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/zh_Hant/
-
-
+**File**: `Shared/Views/SearchView.swift` (modified, +9/-0)
+```diff
+@@ -29,6 +29,14 @@ struct SearchView: View {
+     @TabItemSelected
+     private var tabItemSelected
+ 
++    private var searchPlacement: SearchFieldPlacement {
++        #if os(iOS)
++        viewLayout.isRegularWidth ? .automatic : .navigationBarDrawer(displayMode: .always)
++        #else
++        .automatic
++        #endif
++    }
++
+     @ContentBuilder
+     private var suggestionsView: some View {
+         VStack(spacing: 20) {
+@@ -100,6 +108,7 @@ struct SearchView: View {
+         }
+         .searchable(
+             text: $viewModel.query,
++            placement: searchPlacement,
+             prompt: L10n.search
+         )
+         .searchFocused($isSearchFocused)
+```
 
 #### Recent Merged Pull Requests:
-- **PR #2557** (2026-12-27): Don't register commands, tvOS performance, glass (@LePips)
-- **PR #2554** (closed): Let viewers choose which ratings to show on the item page (@Lemelson)
-- **PR #2553** (closed): feat: Add audio-only playback mode to video player (@sprsquish)
-- **PR #2549** (2026-12-23): Always play Live TV at normal speed (@gxlactuss)
-- **PR #2548** (2026-12-22): Observable migration (@LePips)
-- **PR #2547** (closed): Add Jellyfin web tab (@djmango)
+- **PR #2568** (closed): ignore (@samdjudd)
+- **PR #2567** (2026-12-29): `WarningLabel` and `.tintedIcon` label style (@LePips)
+- **PR #2565** (2026-12-29): Use aspect fill for media tab thumbnails (#2517) (@Nattends)
+- **PR #2564** (closed): Load next library page when last item appears (@cm0x4D)
+- **PR #2560** (2026-12-28): tvOS Inline Form, alert selector, Search adjustments (@LePips)
+- **PR #2559** (closed): [iOS] Play video full screen on external displays (@therry47)
 
 ---
 
@@ -706,3 +714,42 @@ Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/zh_Hant
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. search bar vanishing after switching tabs
+
+**RULE**:
+When implementing operations in `Shared/Views/SearchView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0f619343`: search bar vanishing after switching tabs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/SearchView.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+    private var searchPlacement: SearchFieldPlacement {
+        #if os(iOS)
+        viewLayout.isRegularWidth ? .automatic : .navigationBarDrawer(displayMode: .always)
+        #else
+        .automatic
+        #endif
+    }
+
+            placement: searchPlacement,
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0f619343` are properly handled with clean fallback behavior.

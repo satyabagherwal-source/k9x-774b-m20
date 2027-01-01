@@ -4863,10 +4863,10 @@
     "repository": "infracost/infracost",
     "platform": "github",
     "sourceUrl": "https://github.com/infracost/infracost",
-    "sourceVersion": "5179e435",
+    "sourceVersion": "b9f2148d",
     "license": "Apache-2.0",
-    "contentHash": "0a582deef0f253d383e8a659236c54deaa9691814381a32114e0b7649c905f96",
-    "lastHarvestedAt": "2026-12-21T23:05:20.514Z",
+    "contentHash": "a88559bd7f51c6fd7cd204d81a3fb7eba18b7b94f23a2d7285c7f3018300de51",
+    "lastHarvestedAt": "2027-01-01T19:11:31.408Z",
     "learningId": "learn-github-infracost-infracost"
   },
   "apache-shardingsphere": {
@@ -8333,10 +8333,10 @@
     "repository": "jellyfin/Swiftfin",
     "platform": "github",
     "sourceUrl": "https://github.com/jellyfin/Swiftfin",
-    "sourceVersion": "5932ae69",
+    "sourceVersion": "677a2cc1",
     "license": "MPL-2.0",
-    "contentHash": "d5971fa5ffdbb4236ddef60a01117faa2c2e607a9fed873acb0dbce83b9c19ae",
-    "lastHarvestedAt": "2026-12-28T18:45:54.851Z",
+    "contentHash": "10dd042071f048f3b28b4e7ef36ac60f1c43657f6c43fb1077ec287981cbacac",
+    "lastHarvestedAt": "2027-01-01T19:11:28.257Z",
     "learningId": "learn-github-jellyfin-swiftfin"
   },
   "sergdort-moderncleanarchitectureswiftui": {
@@ -14175,8 +14175,8 @@
     "sourceUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
     "sourceVersion": "hf-paddlepaddle-paddleocr-vl-1.8",
     "license": "Open-Source",
-    "contentHash": "2389f6575312ee16823e8f0bbca778efbad5412dc775938b18019fe43737f74a",
-    "lastHarvestedAt": "2026-12-18T09:23:37.853Z",
+    "contentHash": "32755ec5df73479f087dcd836402809dba07befdcb3fc1876e54f6375acbd4df",
+    "lastHarvestedAt": "2027-01-01T19:11:20.631Z",
     "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8"
   },
   "outsourc-e-hermes-workspace": {

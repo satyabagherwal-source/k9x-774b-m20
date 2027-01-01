@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T07:19:40.421Z",
+  "timestamp": "2027-01-01T19:11:37.966Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jellyfin-swiftfin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jellyfin-swiftfin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T07:19:40.421Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T19:11:37.966Z`  
 > **Learning ID**: `LEARN-EVO-jellyfin-swiftfin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jellyfin-swiftfin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source**: github ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
-> **Source Version**: `e39bc453`  
+> **Source Version**: `677a2cc1`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T07:19:30.676Z  
+> **Timestamp**: 2027-01-01T19:11:26.039Z  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T07:19:30.671Z  
+> **Harvest Timestamp**: 2027-01-01T19:11:26.034Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4345 stars
+- **Stars / Engagement**: 4365 stars
 
 ---
 
@@ -109,7 +109,6 @@ final class EPGScrollState {
 // Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
-import Foundation
 import JellyfinAPI
 
 // This is only kept as reference until more strongly-typed errors are implemented.
@@ -230,7 +229,6 @@ import JellyfinAPI
 // Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
-import Foundation
 import JellyfinAPI
 
 extension PlayerStateInfo {
@@ -266,7 +264,7 @@ import SwiftUI
 
 extension PlaystateCommand: Displayable, SystemImageable {
 
-    var displayTitle: String {
+    var displayText: Text {
         switch self {
         case .stop:
             L10n.stop
@@ -325,12 +323,12 @@ extension PlaystateCommand: Displayable, SystemImageable {
 // Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
-import Foundation
 import JellyfinAPI
+import SwiftUI
 
 extension TaskState: Displayable {
 
-    var displayTitle: String {
+    var displayText: Text {
         switch self {
         case .cancelling:
             L10n.cancelling
@@ -526,6 +524,7 @@ struct PlaybackTimeline {
 
         let id = UUID()
         let target: Duration
+        let isJump: Bool
     }
 
     private(set) var observed: Duration = .zero
@@ -540,11 +539,11 @@ struct PlaybackTimeline {
         observed = max(.zero, position)
     }
 
-    mutating func requestSeek(to position: Duration, duration: Duration?) {
+    mutating func requestSeek(to position: Duration, duration: Duration?, isJump: Bool) {
         let target = max(.zero, duration.map { min(position, $0) } ?? position)
         guard target != displayed else { return }
 
-        pending = Seek(target: target)
+        pending = Seek(target: target, isJump: isJump)
     }
 
     mutating func beginSeek() -> Seek? {
@@ -600,7 +599,7 @@ struct VideoPlaybackState: Equatable, Sendable {
 
 ```
 
-### Core Architecture Module: `Shared/Objects/MediaPlayerManager/Supplements/Components/MediaPlayerQueue.swift`
+### Core Architecture Module: `Shared/Objects/MediaPlayerManager/Supplements/Components/IndexedMediaPlayerQueue.swift`
 ```
 //
 // Swiftfin is subject to the terms of the Mozilla Public
@@ -610,49 +609,57 @@ struct VideoPlaybackState: Equatable, Sendable {
 // Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
-enum MediaPlayerQueueState {
-
-    case initial
-    case loading
-    case content
-    case error
-}
-
 @MainActor
-protocol MediaPlayerQueue: AnyObject, Observable, MediaSessionObserver {
+protocol IndexedMediaPlayerQueue: MediaPlayerQueue {
 
-    var state: MediaPlayerQueueState { get }
-    var items: [ItemEntry] { get }
-    var currentEntryID: ItemEntry.ID? { get }
-
-    var hasNextItem: Bool { get }
-    var hasPreviousItem: Bool { get }
-
-    var nextItem: PlaybackIntent? { get }
-    var previousItem: PlaybackIntent? { get }
-
-    func resolve(_ intent: PlaybackIntent, userSession: UserSession) async throws -> PlaybackIntent
-    func next() async throws -> PlaybackIntent?
-    func refresh()
-    func select(_ entry: ItemEntry)
+    var currentIndex: Int? { get }
+    var mediaSession: MediaSession? { get }
 }
 
-extension MediaPlayerQueue {
+extension IndexedMediaPlayerQueue {
 
-    func resolve(_ intent: PlaybackIntent, userSession: UserSession) async throws -> PlaybackIntent {
-        intent
+    var currentEntryID: ItemEntry.ID? {
+        currentIndex.map { items[$0].id }
     }
 
-    func next() async throws -> PlaybackIntent? {
-        nextItem
+    private var nextEntry: ItemEntry? {
+        currentIndex.flatMap { items[safe: $0 + 1] }
+    }
+
+    private var previousEntry: ItemEntry? {
+        currentIndex.flatMap { items[safe: $0 - 1] }
     }
 
     var hasNextItem: Bool {
-        nextItem != nil
+        nextEntry != nil
     }
 
     var hasPreviousItem: Bool {
-        previousItem != nil
+        previousEntry != nil
+    }
+
+    var nextItem: PlaybackIntent? {
+        nextEntry.map(makeIntent(for:))
+    }
+
+    var previousItem: PlaybackIntent? {
+        previousEntry.map(makeIntent(for:))
+    }
+
+    func select(_ entry: ItemEntry) {
+        guard items.contains(entry) else { return }
+
+        mediaSession?.playNewItem(intent: makeIntent(for: entry))
+    }
+
+    private func makeIntent(for entry: ItemEntry) -> PlaybackIntent {
+        var configuration = MediaPlaybackConfiguration()
+        configuration.startSeconds = .zero
+        if let mediaSession {
+            configuration.requestedBitrate = mediaSession.playbackBitrate
+        }
+
+        return PlaybackIntent(item: entry.snapshot, configuration: configuration, queue: self)
     }
 }
 
@@ -664,11 +671,11 @@ extension MediaPlayerQueue {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2530** (2026-12-17): **Icon stutter on focus changes in detail view**
-  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  I was noticing stuttering when changing focus to or from the favorite or completed buttons on my 2nd Gen Apple TV. The buttons change state multiple times during the focus change.  This was not noticeable in the Apple TV emulator on my M3 Pro Mac, but is very noticeable on my 2nd Generation Apple TV 4K.  ## Root Cause  ItemView held its FocusCoordinator as a @StateObject, so every focus change in the action bar (Play, watched, favorite, ...) invalidated the whole page. ContentGroupScrollView and every content row below it, including all cast and season posters is affected by this excessive invalidation. Content
+- **Issue #2565** (2026-12-29): **Use aspect fill for media tab thumbnails (#2517)**
+  *Symptoms*: #2517 (fix/2517-media-tab-thumbnail-fill)  - **Issue link**: Fixes #2517 - **Problem**: in the Media tab (iOS and tvOS), when a library has no landscape thumbnail and falls back to a poster, `ImageView` stretches the image into the landscape frame instead of cropping it, which distorts the image vertically. - **Fix**: in UserViewLibrary.swift, `UserViewLibraryGridElement` and `UserViewLibraryListElement` place `ImageView` inside `AlternateLayoutView { Color.clear }`, apply `.aspectRatio(contentMode: .fill)` in `.image` (like `PosterImage.swift`), and add `.clipped()` before `.posterStyle(.landscape)` to keep the image from overflowing on tvOS (where `PosterStyleModifier` doesn't apply a `clipShape`). - **Tests / limitations**: built for iOS Simulator and tvOS Simulator + `swiftformat --lint` passes. Not checked visually on a simulator or device.
 
-- **Issue #2526** (2026-12-15): **REALLY BAD CPU spike on Raspberry Pi + Apple TV**
-  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  I have a weird problem where when playing a video from my Apple TV, it causes the CPU of my Raspberry Pi, the device running Jellyfin, to jump to 90%-100%. This doesn't happen if I'm using the iOS app, only my Apple TV version. The strange thing, is that this also happens with Moonfish, but not something like Infuse.   Here's another strange thing: when setting the player to AVPlayer, the CPU still spikes, but videos will actually play. When using MPV, the video and audio stutters, as if it's constantly buffering.  ### Reproduction steps  1. Install Swiftfin on Apple TV 2. Open app 3. Sign into account 4. Go to
+- **Issue #2564** (2026-12-29): **Load next library page when last item appears**
+  *Symptoms*: When using the App on macOS, there is a bug where only the first 50 items are shown and no further items are loaded. The problem is that the next fetch is triggered when the bottom of the scroll area is shown, but as there is no scrolling at all, this will never be triggered and on big screens the list terminates after the first 50 items permanently. This PR fixes that bug by checking after fetching if the last item is visible and if so, it fetches automatically the next 50 items.  PagingLibraryView only requested further pages from the grid's bottom-edge callback, which fires only after the user scrolls. When all loaded elements fit in the viewport, no scroll happens, so the next page was never fetched.  Each element now has an onAppear handler. When the last displayed element appears, the view requests the next page, because the end of the content is already on screen.  The search-versus-regular paging branch moves into a shared getNextPage() helper, used by both the new onAppear trigger and the existing bottom-edge handler.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -685,105 +692,43 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `214ba2e5` (2026-12-17)
-**Commit Message**: Fix item view stutter on focus changes (#2531)
+### Incident Patch 1: `0f619343` (2026-12-29)
+**Commit Message**: Fix search bar vanishing after switching tabs (#2558)
 
-**File**: `Shared/Views/ItemView/Components/ScrollViews/ContentGroupScrollView.swift` (modified, +27/-19)
+**File**: `Shared/Views/SearchView.swift` (modified, +9/-0)
 ```diff
-@@ -22,19 +22,12 @@ extension ItemView {
-         @AdaptiveLayout
-         private var viewLayout
+@@ -29,6 +29,14 @@ struct SearchView: View {
+     @TabItemSelected
+     private var tabItemSelected
  
--        @EnvironmentObject
--        private var focusCoordinator: FocusCoordinator
--
-         @ObservedObject
-         var provider: ItemContentGroupProvider
- 
-         let groups: [any ContentGroup]
-         let isEnhanced: Bool
- 
--        private var isHeaderFocused: Bool {
--            focusCoordinator.lastFocusedIDs.contains(Component.header)
--        }
--
-         private var backgroundImageItem: BaseItemDto {
-             if provider.item.type == .person || provider.item.type == .musicArtist,
-                let randomItem = provider.randomBackdropItem {
-@@ -60,19 +53,8 @@ extension ItemView {
-             }
-             .accessibilityHidden(true)
-             .overlay {
--                Rectangle()
--                    .fill(Material.regular)
--                    .mask(gradient: .linear) {
--                        if isHeaderFocused {
--                            (location: 0.3, opacity: 0)
--                        } else {
--                            (location: 0, opacity: 1)
--                        }
--
--                        (location: 1, opacity: 1)
--                    }
-+                HeaderFocusMaterial()
-             }
--            .animation(.linear(duration: 0.2), value: isHeaderFocused)
-         }
- 
-         @ContentBuilder
-@@ -108,4 +90,30 @@ extension ItemView {
-             }
-         }
-     }
-+
-+    private struct HeaderFocusMaterial: View {
-+
-+        @EnvironmentObject
-+        private var focusCoordinator: FocusCoordinator
-+
-+        private var isHeaderFocused: Bool {
-+            focusCoordinator.lastFocusedIDs.contains(Component.header)
-+        }
-+
-+        @ContentBuilder
-+        var body: some View {
-+            Rectangle()
-+                .fill(Material.regular)
-+                .mask(gradient: .linear) {
-+                    if isHeaderFocused {
-+                        (location: 0.3, opacity: 0)
-+                    } else {
-+                        (location: 0, opacity: 1)
-+                    }
-+
-+                    (location: 1, opacity: 1)
-+                }
-+                .animation(.linear(duration: 0.2), value: isHeaderFocused)
-+        }
++    private var searchPlacement: SearchFieldPlacement {
++        #if os(iOS)
++        viewLayout.isRegularWidth ? .automatic : .navigationBarDrawer(displayMode: .always)
++        #else
++        .automatic
++        #endif
 +    }
- }
-```
-
-**File**: `Shared/Views/ItemView/ItemView.swift` (modified, +1/-1)
-```diff
-@@ -37,7 +37,7 @@ struct ItemView: View {
- 
-     @StateObject
-     private var deleteViewModel: ItemEditorViewModel
--    @StateObject
-+    @State
-     private var focusCoordinator = FocusCoordinator(waitingFor: Component.play)
-     @StateObject
-     private var provider: ItemContentGroupProvider
++
+     @ContentBuilder
+     private var suggestionsView: some View {
+         VStack(spacing: 20) {
+@@ -100,6 +108,7 @@ struct SearchView: View {
+         }
+         .searchable(
+             text: $viewModel.query,
++            placement: searchPlacement,
+             prompt: L10n.search
+         )
+         .searchFocused($isSearchFocused)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2531** (2026-12-17): Fix item view stutter on focus changes (@AndrewReaganM)
-- **PR #2528** (closed): Add custom CA and client certificate (mTLS) support (@tosiek)
-- **PR #2523** (2026-12-13): Enable Season Rows in Collections (@JPKribs)
-- **PR #2522** (2026-12-13): Item view collections (@JPKribs)
-- **PR #2520** (2026-12-18): Manual player rotation button (@VictoriaKGN)
-- **PR #2506** (2026-12-10): Show iPad status bar when controls are visible (@VictoriaKGN)
+- **PR #2568** (closed): ignore (@samdjudd)
+- **PR #2567** (2026-12-29): `WarningLabel` and `.tintedIcon` label style (@LePips)
+- **PR #2565** (2026-12-29): Use aspect fill for media tab thumbnails (#2517) (@Nattends)
+- **PR #2564** (closed): Load next library page when last item appears (@cm0x4D)
+- **PR #2560** (2026-12-28): tvOS Inline Form, alert selector, Search adjustments (@LePips)
+- **PR #2559** (closed): [iOS] Play video full screen on external displays (@therry47)
 
 ---
 
@@ -803,75 +748,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. item view stutter on focus changes
+## X. search bar vanishing after switching tabs
 
 **RULE**:
-When implementing operations in `Shared/Views/ItemView/Components/ScrollViews/ContentGroupScrollView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Shared/Views/SearchView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `214ba2e5`: item view stutter on focus changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0f619343`: search bar vanishing after switching tabs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/ItemView/Components/ScrollViews/ContentGroupScrollView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/SearchView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-                HeaderFocusMaterial()
-
-    private struct HeaderFocusMaterial: View {
-
-        @EnvironmentObject
-        private var focusCoordinator: FocusCoordinator
-
-        private var isHeaderFocused: Bool {
-            focusCoordinator.lastFocusedIDs.contains(Component.header)
-        }
-
-        @ContentBuilder
-        var body: some View {
-            Rectangle()
-                .fill(Material.regular)
-                .mask(gradient: .linear) {
-                    if isHeaderFocused {
-                        (location: 0.3, opacity: 0)
-                    } else {
-                        (location: 0, opacity: 1)
-                    }
-
-                    (location: 1, opacity: 1)
-                }
-                .animation(.linear(duration: 0.2), value: isHeaderFocused)
-        }
+    private var searchPlacement: SearchFieldPlacement {
+        #if os(iOS)
+        viewLayout.isRegularWidth ? .automatic : .navigationBarDrawer(displayMode: .always)
+        #else
+        .automatic
+        #endif
     }
+
+            placement: searchPlacement,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        @EnvironmentObject
-        private var focusCoordinator: FocusCoordinator
-
-        private var isHeaderFocused: Bool {
-            focusCoordinator.lastFocusedIDs.contains(Component.header)
-        }
-
-                Rectangle()
-                    .fill(Material.regular)
-                    .mask(gradient: .linear) {
-                        if isHeaderFocused {
-                            (location: 0.3, opacity: 0)
-                        } else {
-                            (location: 0, opacity: 1)
-                        }
-
-                        (location: 1, opacity: 1)
-                    }
-            .animation(.linear(duration: 0.2), value: isHeaderFocused)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `214ba2e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0f619343` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

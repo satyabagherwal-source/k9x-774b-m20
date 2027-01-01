@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T18:54:02.653Z",
-    "lastVerified": "2027-01-01T18:54:02.653Z",
+    "lastChecked": "2027-01-01T19:11:35.944Z",
+    "lastVerified": "2027-01-01T19:11:35.944Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -155,9 +155,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2027-01-01T09:26:11.862Z",
+    "lastChecked": "2027-01-01T19:11:26.392Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2027-01-01T09:26:11.862Z"
+    "lastVerified": "2027-01-01T19:11:26.392Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -280,9 +280,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T17:57:34.008Z",
+    "lastChecked": "2027-01-01T19:11:31.823Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T17:57:34.008Z"
+    "lastVerified": "2027-01-01T19:11:31.823Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2058,17 +2058,17 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-31T06:58:17.857Z",
+    "lastChecked": "2027-01-01T19:11:29.120Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-31T06:58:17.857Z"
+    "lastVerified": "2027-01-01T19:11:29.120Z"
   },
   "unhappychoice-gitlogue": {
     "name": "gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T19:41:15.705Z",
-    "lastVerified": "2026-12-30T19:41:15.705Z",
+    "lastChecked": "2027-01-01T19:11:16.432Z",
+    "lastVerified": "2027-01-01T19:11:16.432Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-unhappychoice-gitlogue",
@@ -5059,11 +5059,21 @@
     "lastVerified": "2026-12-31T11:29:05.531Z"
   },
   "infracost-infracost": {
-    "name": "infracost",
+    "name": "infracost/infracost",
     "officialUrl": "https://github.com/infracost/infracost",
-    "lastChecked": "2026-12-31T11:29:07.775Z",
-    "revisionIdentifier": "5179e435",
-    "lastVerified": "2026-12-31T11:29:07.775Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2027-01-01T19:11:29.180Z",
+    "lastVerified": "2027-01-01T19:11:29.180Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-infracost-infracost",
+    "contentHash": "a88559bd7f51c6fd7cd204d81a3fb7eba18b7b94f23a2d7285c7f3018300de51",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
@@ -9855,14 +9865,14 @@
     "officialUrl": "https://github.com/jellyfin/Swiftfin",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-28T18:45:53.709Z",
-    "lastVerified": "2026-12-28T18:45:53.709Z",
+    "lastChecked": "2027-01-01T19:11:26.034Z",
+    "lastVerified": "2027-01-01T19:11:26.034Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-jellyfin-swiftfin",
-    "contentHash": "d5971fa5ffdbb4236ddef60a01117faa2c2e607a9fed873acb0dbce83b9c19ae",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "10dd042071f048f3b28b4e7ef36ac60f1c43657f6c43fb1077ec287981cbacac",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -16456,6 +16466,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
     "contentHash": "44239f815f56fddf3df26857d503139d59258569057593257d7b9d171186f8b9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-paddlepaddle-paddleocr-vl-1.8": {
+    "name": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "officialUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T19:11:19.311Z",
+    "lastVerified": "2027-01-01T19:11:19.311Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
+    "contentHash": "32755ec5df73479f087dcd836402809dba07befdcb3fc1876e54f6375acbd4df",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

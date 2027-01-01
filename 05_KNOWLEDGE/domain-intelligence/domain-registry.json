@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T18:54:09.041Z",
+  "last_updated": "2027-01-01T19:11:41.321Z",
   "total_records": 5190,
   "domains": {
     "A": {
@@ -40338,8 +40338,8 @@
       "title": "Content & Information Intelligence: infracost/infracost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-infracost-infracost-content-information-intelligence-infracost-infracost-core-in.md",
       "repository": "infracost/infracost",
-      "content_hash": "9db9fdaba03e0ab0dbc719bb4ad2fd4d3aa556e5b5394d728c94cc7070c9401d",
-      "created_at": "2026-12-03T13:17:42.420Z"
+      "content_hash": "4898d9156af8a24d49f4fc27734a10bcb4aa45c8c5ce3f751e600ecb66ead4d9",
+      "created_at": "2027-01-01T19:11:32.408Z"
     },
     "domain_intelligence-content-information-intelligence-infracost-infracost-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-infracost-infracost-learnings-core-invariants",
@@ -40347,8 +40347,8 @@
       "title": "Content & Information Intelligence: infracost-infracost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-infracost-infracost-learnings-content-information-intelligence-infracost-infraco.md",
       "repository": "infracost-infracost-learnings",
-      "content_hash": "fd3f7be59c8164bf940a46b7cb1f2bac8c8f85ccfd38b688cc4b35f30b7b91d3",
-      "created_at": "2026-12-03T13:18:24.871Z"
+      "content_hash": "1fcad7c59ea1b3aa2cafef7e203620939d4f63769007f602931323819720088f",
+      "created_at": "2027-01-01T19:11:41.321Z"
     },
     "domain_intelligence-design-intelligence-a2ui-project-a2ui-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-a2ui-project-a2ui-core-invariants",
@@ -59669,8 +59669,8 @@
       "title": "Research & Knowledge Intelligence: PaddlePaddle/PaddleOCR-VL-1.8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-paddlepaddle-paddleocr-vl-1-8-research-knowledge-intelligence-paddlepaddle-pa.md",
       "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
-      "content_hash": "fdf101e3d98cf967e6ba8f54e2bf9b472c4857ae5b93f083986a28ec3e3d237b",
-      "created_at": "2026-12-18T09:23:38.201Z"
+      "content_hash": "d048e140f5127872009deb25ce2da92aa71a1f249f0403fd48f8a91c2d25e0ae",
+      "created_at": "2027-01-01T19:11:21.171Z"
     },
     "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants",
@@ -59780,8 +59780,8 @@
       "title": "Research & Knowledge Intelligence: hf-paddlepaddle-paddleocr-vl-1.8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-paddlepaddle-paddleocr-vl-1-8-learnings-research-knowledge-intelligence-hf-pa.md",
       "repository": "hf-paddlepaddle-paddleocr-vl-1.8-learnings",
-      "content_hash": "f3a12be70e3562de0384a3285187eb6d9f293e4bb8c60aa179449f0c11ddebf7",
-      "created_at": "2026-12-18T09:23:55.126Z"
+      "content_hash": "1ce448ccef365abb0d442e34426bbba75cfcc4642f4e1c6871973900cc66f292",
+      "created_at": "2027-01-01T19:11:36.802Z"
     },
     "DOM-D-6C9D3464": {
       "record_id": "DOM-D-6C9D3464",
@@ -68502,8 +68502,8 @@
       "title": "Architecture Intelligence: jellyfin/Swiftfin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jellyfin-swiftfin-architecture-intelligence-jellyfin-swiftfin-core-invariants.md",
       "repository": "jellyfin/Swiftfin",
-      "content_hash": "cba406df18e76d69fd112e99d9a9c2db445accb38d0542bafe102b0a5782bc34",
-      "created_at": "2026-12-18T07:19:33.064Z"
+      "content_hash": "31fb11e78836a5b83ac11e853b5bf058c885c708cefd085c4a0fafb50d055453",
+      "created_at": "2027-01-01T19:11:29.316Z"
     },
     "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-learnings-core-invariants",
@@ -68511,8 +68511,8 @@
       "title": "Architecture Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jellyfin-swiftfin-learnings-architecture-intelligence-jellyfin-swiftfin-learning.md",
       "repository": "jellyfin-swiftfin-learnings",
-      "content_hash": "50eef229f3e279682eb99d0f4283e83cf60da4500d5176ac6f093e4298fac726",
-      "created_at": "2026-12-18T07:19:40.897Z"
+      "content_hash": "5ebfa51f860a19f972e17ef771996f80739bde670aa9f709b0a475a181230066",
+      "created_at": "2027-01-01T19:11:38.727Z"
     },
     "DOM-H-F8D1EDC7": {
       "record_id": "DOM-H-F8D1EDC7",

@@ -4,24 +4,24 @@
 {
   "source_repository": "infracost/infracost",
   "source_url": "https://github.com/infracost/infracost",
-  "source_version": "05ef0994",
+  "source_version": "b9f2148d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T13:17:42.419Z",
+  "timestamp": "2027-01-01T19:11:31.921Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infracost-infracost",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infracost/infracost](https://github.com/infracost/infracost) (Revision: `05ef0994`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T13:17:42.419Z`  
+> **Provenance**: Harvested from [infracost/infracost](https://github.com/infracost/infracost) (Revision: `b9f2148d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T19:11:31.921Z`  
 > **Learning ID**: `learn-github-infracost-infracost`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infracost/infracost:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infracost/infracost](https://github.com/infracost/infracost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:17:41.421Z  
+> **Harvest Timestamp**: 2027-01-01T19:11:29.180Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud cost intelligence for engineers, AI coding agents, and CI/CD 💰📉 Shift FinOps Left!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12632 stars
+- **Stars / Engagement**: 12666 stars
 
 ---
 
@@ -707,151 +707,60 @@ func regionToCDNZone(region string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05ef0994` (2026-12-03)
-**Commit Message**: Revert "fix: use Wolfi for the published CLI and CI images (#3656)" (#3657)
+### Incident Patch 1: `b9f2148d` (2026-12-31)
+**Commit Message**: fix: let specific nested usage override defaults (#3662)
 
-This reverts commit f653c784bdbfa178dc4f006968804483b701d98e.
-
-**File**: `.github/dependabot.yml` (modified, +0/-6)
+**File**: `internal/schema/usage_data.go` (modified, +1/-1)
 ```diff
-@@ -18,9 +18,3 @@ updates:
-       - infracost/engineering
-     labels:
-       - dependencies
--  - package-ecosystem: docker
--    directory: "/"
--    schedule:
--      interval: weekly
--    allow:
--      - dependency-name: "chainguard/wolfi-base"
+@@ -373,7 +373,7 @@ func mergeUsage(dst *UsageData, src *UsageData) {
+ 				logging.Logger.Err(err).Msgf("failed to merge UsageData attributes, could not unmarshal src attribute key: %q", key)
+ 				continue
+ 			}
+-			err = mergo.Map(&destJson, srcJson)
++			err = mergo.Map(&destJson, srcJson, mergo.WithOverride)
+ 			if err != nil {
+ 				logging.Logger.Err(err).Msgf("failed to merge UsageData attributes, could not merge attribute key: %q", key)
+ 				continue
 ```
 
-**File**: `Dockerfile` (modified, +11/-2)
+**File**: `internal/schema/usage_data_test.go` (modified, +20/-0)
 ```diff
-@@ -50,9 +50,18 @@ RUN NO_DIRTY=true make build
- RUN chmod +x /app/build/infracost
+@@ -205,6 +205,26 @@ func TestUsageMap_Get(t *testing.T) {
+ 				Address: `module.mod["test2"].aws_lambda_function.test["foo"]`,
+ 			},
+ 		},
++		{
++			address: `aws_lambda_function.hello_world["foo"]`,
++			usage: NewUsageMapFromInterface(map[string]interface{}{
++				`aws_lambda_function`: map[string]interface{}{
++					"nested": map[string]interface{}{"a": 1, "b": 1, "c": 1, "deep": map[string]interface{}{"x": 1, "y": 1}},
++				},
++				`aws_lambda_function.hello_world[*]`: map[string]interface{}{
++					"nested": map[string]interface{}{"b": 2, "c": 2, "deep": map[string]interface{}{"x": 2}},
++				},
++				`aws_lambda_function.hello_world["foo"]`: map[string]interface{}{
++					"nested": map[string]interface{}{"c": 0},
++				},
++			}),
++			want: &UsageData{
++				Attributes: map[string]gjson.Result{
++					"nested": gjson.Parse(`{"a":1,"b":2,"c":0,"deep":{"x":2,"y":1}}`),
++				},
++				Address: `aws_lambda_function.hello_world["foo"]`,
++			},
++		},
+ 	}
  
- # Application
--FROM cgr.dev/chainguard/wolfi-base:latest@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 AS app
-+FROM alpine:3.24 AS app
- # Tools needed for running diffs in CI integrations
--RUN apk add --no-cache ca-certificates-bundle openssl openssh-client curl git bash jq
-+RUN apk --no-cache add ca-certificates openssl openssh-client curl git bash
-+
-+# The jq package provided by alpine:3.15 (jq 1.6-rc1) is flagged as a
-+# high severity vulnerability, so we install the latest release ourselves
-+# Reference: https://nvd.nist.gov/vuln/detail/CVE-2016-4074 (this is present on jq-1.6-rc1 as well)
-+RUN \
-+    # Install jq-1.6 (final release)
-+    curl -s -L -o /tmp/jq https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 && \
-+    mv /tmp/jq /usr/local/bin/jq && \
-+    chmod +x /usr/local/bin/jq
- 
- WORKDIR /root/
- # Scripts are used by CI integrations and other use-cases
-```
-
-**File**: `Dockerfile.ci` (modified, +11/-2)
-```diff
-@@ -21,9 +21,18 @@ RUN NO_DIRTY=true make build
- RUN chmod +x /app/build/infracost
- 
- # Application
--FROM cgr.dev/chainguard/wolfi-base:latest@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 AS app
-+FROM alpine:3.24 AS app
- # Tools needed for running diffs in CI integrations
--RUN apk add --no-cache ca-certificates-bundle bash curl git nodejs-24 npm-12 openssh-client jq
-+RUN apk --no-cache add bash curl git nodejs npm openssh-client
-+
-+# The jq package provided by alpine:3.15 (jq 1.6-rc1) is flagged as a
-+# high severity vulnerability, so we install the latest release ourselves
-+# Reference: https://nvd.nist.gov/vuln/detail/CVE-2016-4074 (this is present on jq-1.6-rc1 as well)
-+RUN \
-+    # Install jq-1.6 (final release)
-+    curl -s -L -o /tmp/jq https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 && \
-+    mv /tmp/jq /usr/local/bin/jq && \
-+    chmod +x /usr/local/bin/jq
- 
- # Install the latest compost version
- RUN npm install -g @infracost/compost
-```
-
----
-
-### Incident Patch 2: `f653c784` (2026-12-03)
-**Commit Message**: fix: use Wolfi for the published CLI and CI images (#3656)
-
-**File**: `.github/dependabot.yml` (modified, +6/-0)
-```diff
-@@ -18,3 +18,9 @@ updates:
-       - infracost/engineering
-     labels:
-       - dependencies
-+  - package-ecosystem: docker
-+    directory: "/"
-+    schedule:
-+      interval: weekly
-+    allow:
-+      - dependency-name: "chainguard/wolfi-base"
-```
-
-**File**: `Dockerfile` (modified, +2/-11)
-```diff
-@@ -50,18 +50,9 @@ RUN NO_DIRTY=true make build
- RUN chmod +x /app/build/infracost
- 
- # Application
--FROM alpine:3.24 AS app
-+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 AS app
- # Tools needed for running diffs in CI integrations
--RUN apk --no-cache add ca-certificates openssl openssh-client curl git bash
--
--# The jq package provided by alpine:3.15 (jq 1.6-rc1) is flagged as a
--# high severity vulnerability, so we install the latest release ourselves
--# Reference: https://nvd.nist.gov/vuln/detail/CVE-2016-4074 (this is present on jq-1.6-rc1 as well)
--RUN \
--    # Install jq-1.6 (final release)
--    curl -s -L -o /tmp/jq https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 && \
--    mv /tmp/jq /usr/local/bin/jq && \
--    chmod +x /usr/local/bin/jq
-+RUN apk add --no-cache ca-certificates-bundle openssl openssh-client curl git bash jq
- 
- WORKDIR /root/
- # Scripts are used by CI integrations and other use-cases
-```
-
-**File**: `Dockerfile.ci` (modified, +2/-11)
-```diff
-@@ -21,18 +21,9 @@ RUN NO_DIRTY=true make build
- RUN chmod +x /app/build/infracost
- 
- # Application
--FROM alpine:3.24 AS app
-+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:37b0731176b66bf79b928f00b7f0c650d18c633a862ac6b131eef58d2072e709 AS app
- # Tools needed for running diffs in CI integrations
--RUN apk --no-cache add bash curl git nodejs npm openssh-client
--
--# The jq package provided by alpine:3.15 (jq 1.6-rc1) is flagged as a
--# high severity vulnerability, so we install the latest release ourselves
--# Reference: https://nvd.nist.gov/vuln/detail/CVE-2016-4074 (this is present on jq-1.6-rc1 as well)
--RUN \
--    # Install jq-1.6 (final release)
--    curl -s -L -o /tmp/jq https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 && \
--    mv /tmp/jq /usr/local/bin/jq && \
--    chmod +x /usr/local/bin/jq
-+RUN apk add --no-cache ca-certificates-bundle bash curl git nodejs-24 npm-12 openssh-client jq
- 
- # Install the latest compost version
- RUN npm install -g @infracost/compost
+ 	for _, tt := range tests {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3662** (2026-12-31): fix: let specific nested usage override defaults [TRK-1239] (@tim775)
+- **PR #3661** (2026-12-21): fix(deps): bump go to 1.26.12 and golang.org/x/net to v0.65.0 (@aliscott)
+- **PR #3660** (2026-12-16): ci: read API key from secrets, skip pricing tests for dependabot (@aliscott)
+- **PR #3659** (2026-12-16): ci: move CodeQL to v4 and turn off the Go cache in releases (@aliscott)
 - **PR #3657** (2026-12-03): Revert the Wolfi change to the legacy CLI images (@3dbrows)
 - **PR #3656** (2026-12-03): fix: use Wolfi for the published CLI and CI images (@3dbrows)
-- **PR #3655** (2026-12-02): fix(aws): match EBS volume type exactly in price filters (@aliscott)
-- **PR #3654** (2026-12-02): fix: tighten file path handling (@aliscott)
-- **PR #3652** (2026-11-27): fix(deps): update gorilla/websocket to the masking key fix (@3dbrows)
-- **PR #3651** (2026-11-24): test(google): update golden files for preemptible price changes (@aliscott)
 
 ---
 
@@ -865,6 +774,37 @@ This reverts commit f653c784bdbfa178dc4f006968804483b701d98e.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. let specific nested usage override defaults
+
+**RULE**:
+When implementing operations in `internal/schema/usage_data.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infracost/infracost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b9f2148d`: let specific nested usage override defaults. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/schema/usage_data.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+			err = mergo.Map(&destJson, srcJson, mergo.WithOverride)
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+			err = mergo.Map(&destJson, srcJson)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b9f2148d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

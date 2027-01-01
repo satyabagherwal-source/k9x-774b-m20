@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T18:54:08.440Z",
+  "last_updated": "2027-01-01T19:11:40.830Z",
   "directives": [
     {
       "id": "CD-001",
@@ -214593,6 +214593,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-01",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-CPTB",
+      "directive_title": "search bar vanishing after switching tabs",
+      "source_repo": "jellyfin-swiftfin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CPTB-search-bar-vanishing-after-switching-tabs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-CRVH",
+      "directive_title": "let specific nested usage override defaults",
+      "source_repo": "infracost-infracost-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CRVH-let-specific-nested-usage-override-defaults.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-6BD540",
+      "directive_title": "search bar vanishing after switching tabs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jellyfin-swiftfin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6BD540-search-bar-vanishing-after-switching-tab.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-2E469D",
+      "directive_title": "let specific nested usage override defaults",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "infracost-infracost",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2E469D-let-specific-nested-usage-override-defau.md",
+      "staged_date": "2027-01-01"
     }
   ]
 }
