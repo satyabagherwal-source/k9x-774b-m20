@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T19:11:42.210Z",
+  "last_updated": "2027-01-01T19:30:52.254Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T17:20:32.180Z",
@@ -448,8 +448,8 @@
       "staged_for_review": 1
     },
     "fallow-rs-fallow-learnings.md": {
-      "processed_at": "2026-12-30T19:58:35.591Z",
-      "promoted_canonical": 1,
+      "processed_at": "2027-01-01T19:30:44.243Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "crosspaste-crosspaste-desktop-learnings.md": {
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2027-01-01T17:04:59.103Z",
+      "processed_at": "2027-01-01T19:30:48.025Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4408,8 +4408,8 @@
       "staged_for_review": 1
     },
     "hf-ai-coustics-quail-voice-focus-learnings.md": {
-      "processed_at": "2026-12-18T09:46:16.526Z",
-      "promoted_canonical": 2,
+      "processed_at": "2027-01-01T19:30:46.755Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "igorescodro-alkaa-learnings.md": {
@@ -5603,7 +5603,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15366,
+  "total_dossiers_evaluated": 15369,
   "total_canonical_promoted": 1334,
-  "total_staged_for_review": 11367
+  "total_staged_for_review": 11369
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T19:11:31.420Z",
+  "last_updated": "2027-01-01T19:30:38.834Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "d966b5ad8cdee4ccc97a4bbb63cbb3397d7e3f5f03bb9156e005a63f6a20bc22",
-      "verified_at": "2027-01-01T18:17:16.543Z",
+      "content_hash": "9ec0706a4582822cd19c63c519a1b732b62f555afc8112b6d83a584642fc39f2",
+      "verified_at": "2027-01-01T19:30:38.833Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T18:17:16.543Z"
+      "last_updated": "2027-01-01T19:30:38.833Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4897,14 +4897,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "e01d8a7fc131f9debe8769fc6c515f0f79ff97e9b7889e0af994be0fb06cde63",
-      "verified_at": "2026-12-30T19:57:47.759Z",
+      "content_hash": "76d027489fa32cb70b24e17533b81927a39001b4bf2132f61b9f2a9c3cc0e6c4",
+      "verified_at": "2027-01-01T19:30:24.980Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T19:57:47.759Z"
+      "last_updated": "2027-01-01T19:30:24.980Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -21472,14 +21472,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-coustics-quail-voice-focus",
-      "content_hash": "bf7fe893370183495612faf9a4abd87403f8e37e663022938fdbfab72ca200bd",
-      "verified_at": "2026-12-18T09:44:38.420Z",
+      "content_hash": "7b6448b12786078990c88e75a185387d56f673d49deaa1992b98a426af8cc6bc",
+      "verified_at": "2027-01-01T19:30:20.771Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T09:44:38.420Z"
+      "last_updated": "2027-01-01T19:30:20.771Z"
     },
     "NeuralNomadsAI/CodeNomad": {
       "repository": "NeuralNomadsAI/CodeNomad",

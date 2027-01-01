@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T19:11:35.944Z",
-    "lastVerified": "2027-01-01T19:11:35.944Z",
+    "lastChecked": "2027-01-01T19:30:43.846Z",
+    "lastVerified": "2027-01-01T19:30:43.846Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -266,9 +266,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2027-01-01T09:44:32.034Z",
+    "lastChecked": "2027-01-01T19:30:26.984Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2027-01-01T09:44:32.034Z"
+    "lastVerified": "2027-01-01T19:30:26.984Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -341,12 +341,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T18:17:13.959Z",
-    "lastVerified": "2027-01-01T18:17:13.959Z",
+    "lastChecked": "2027-01-01T19:30:36.347Z",
+    "lastVerified": "2027-01-01T19:30:36.347Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "d966b5ad8cdee4ccc97a4bbb63cbb3397d7e3f5f03bb9156e005a63f6a20bc22",
+    "contentHash": "9ec0706a4582822cd19c63c519a1b732b62f555afc8112b6d83a584642fc39f2",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -2129,12 +2129,12 @@
     "lastVerified": "2027-01-01T17:20:16.876Z"
   },
   "oceanbase-oceanbase": {
-    "name": "oceanbase/oceanbase",
+    "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-31T07:17:35.969Z",
-    "lastVerified": "2026-12-31T07:17:35.969Z",
+    "lastChecked": "2027-01-01T19:30:29.489Z",
+    "lastVerified": "2027-01-01T19:30:29.489Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oceanbase-oceanbase",
@@ -2143,7 +2143,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "233f8f9f"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -2244,14 +2245,14 @@
     "officialUrl": "https://github.com/fallow-rs/fallow",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T19:57:46.665Z",
-    "lastVerified": "2026-12-30T19:57:46.665Z",
+    "lastChecked": "2027-01-01T19:30:22.255Z",
+    "lastVerified": "2027-01-01T19:30:22.255Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "e01d8a7fc131f9debe8769fc6c515f0f79ff97e9b7889e0af994be0fb06cde63",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 22,
+    "contentHash": "76d027489fa32cb70b24e17533b81927a39001b4bf2132f61b9f2a9c3cc0e6c4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5109,9 +5110,9 @@
   "encoredev-encore": {
     "name": "encore",
     "officialUrl": "https://github.com/encoredev/encore",
-    "lastChecked": "2026-12-31T11:44:03.570Z",
+    "lastChecked": "2027-01-01T19:30:24.488Z",
     "revisionIdentifier": "60eb09d2",
-    "lastVerified": "2026-12-31T11:44:03.570Z"
+    "lastVerified": "2027-01-01T19:30:24.488Z"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -9887,9 +9888,9 @@
   "sergdort-moderncleanarchitectureswiftui": {
     "name": "ModernCleanArchitectureSwiftUI",
     "officialUrl": "https://github.com/sergdort/ModernCleanArchitectureSwiftUI",
-    "lastChecked": "2026-12-28T19:02:49.350Z",
+    "lastChecked": "2027-01-01T19:30:22.038Z",
     "revisionIdentifier": "4fd07daa",
-    "lastVerified": "2026-12-28T19:02:49.350Z"
+    "lastVerified": "2027-01-01T19:30:22.038Z"
   },
   "searchsolved-search-solved-public-seo": {
     "name": "search-solved-public-seo",
@@ -16483,6 +16484,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
     "contentHash": "32755ec5df73479f087dcd836402809dba07befdcb3fc1876e54f6375acbd4df",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ai-coustics-quail-voice-focus": {
+    "name": "ai-coustics/quail-voice-focus",
+    "officialUrl": "https://huggingface.co/ai-coustics/quail-voice-focus",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T19:30:19.316Z",
+    "lastVerified": "2027-01-01T19:30:19.316Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
+    "contentHash": "7b6448b12786078990c88e75a185387d56f673d49deaa1992b98a426af8cc6bc",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

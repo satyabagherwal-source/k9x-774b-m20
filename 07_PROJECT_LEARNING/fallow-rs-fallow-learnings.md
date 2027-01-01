@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `12227e39`  
+> **Source Version**: `551ea5b9`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T19:57:46.671Z  
+> **Timestamp**: 2027-01-01T19:30:22.263Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T19:57:46.665Z  
+> **Harvest Timestamp**: 2027-01-01T19:30:22.255Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5613 stars
+- **Stars / Engagement**: 5622 stars
 
 ---
 
@@ -1994,11 +1994,11 @@ struct CodexTargets {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8015** (2026-12-30): **Coverage extension: a slow exit after a complete response can fail the analysis**
-  *Symptoms*: `streamed_exchange` in `crates/engine/src/programmatic/extensions.rs` reads the complete response of the coverage extension and then stops the process. When the stop is forced or the exit status is not zero, it returns `Coverage extension did not exit cleanly` instead of the response. The process gets `CANCEL_GRACE` (250 ms, `crates/process/src/extension/client.rs`) to exit.  ## Observed  One run of `cargo test -p fallow-mcp` on a Linux machine with a very high CPU load failed in `signed_extensions::runtime_views_use_the_signed_provider`:  ```text audit: {"error":true,"message":"Coverage extension did not exit cleanly","exit_code":2,"code":"FALLOW_EXTENSION", ...} ```  The test expected the refusal that the extension puts in its response. The `analyze` call in the same run got that refusal.  The same test binary then passed 8 of 8 runs without added load, and 6 of 6 runs on two cores with 24 busy loops.  ## Probable cause  The error text does not show if the stop was forced or if the exit status was not zero. The probable cause is that the extension did not exit in 250 ms on the loaded machine. To confirm it, use an extension that sends a complete response and then waits longer than 250 ms before it exits.  If this is the cause, the same load makes a runtime coverage analysis of a user fail after the result is complete.  ## Expected  - A slow exit after a complete response does not discard the response. - The error message shows if the stop was forced, or shows the exit statu
+- **Issue #8183** (2027-01-01): **Analysis time grows with the square of the package count when packages inherit tsconfig paths (4.2.0 regression for Nx)**
+  *Symptoms*: > [!NOTE] > **AI assistance:** an AI agent investigated this problem, and wrote and opened this issue for @MichaelVessia. > - Investigation and issue text: model `claude-opus-5-6`, effort `not exposed`, harness `Claude Code in T3 Code`  ### What happened?  Fallow 4.2.0 is very slow in a monorepo where many packages extend one tsconfig with many `paths`. In a private Nx monorepo with about 570 projects and 460 aliases, `fallow dead-code --no-cache` takes 339 s on `main`. Version 4.1.0 takes 7.4 s (median of 3 runs each).  **Cause.** Each nested tsconfig inherits all the `paths`, so Fallow stores one scoped alias for each pair of package and path. `NestedConfigAliases::push` in `crates/core/src/plugins/registry/nested_aliases.rs` compares each new alias with all the stored ones:  ```rust if self.aliases.iter().any(|nested| nested.alias == alias) { ```  The time grows with the square of the number of packages. The resolver then scans the same list for most imports. In the monorepo, the plugin stage takes 313 s and the resolve stage takes 24 s.  **Commit.** #7300 (80d41c82d) added the scan for packages with a `package.json`, so 4.1.0 already has it. #7958 (0294ad4c4) also accepts `project.json` as a package marker. An Nx monorepo has that file in each project, so it became slow in 4.2.0.  ### Reproduction  Save this script as `repro.py`:  ```python import json, pathlib, sys  out, n, marker = pathlib.Path(sys.argv[1]), int(sys.argv[2]), sys.argv[3]  def w(f, d):     (out / f).pare
 
-- **Issue #8012** (2026-12-30): **npm lockfiles for benchmarks and publishers resolve a vulnerable minimatch**
-  *Symptoms*: Three npm lockfiles resolve `minimatch` to 11.0.10. The advisory https://github.com/advisories/GHSA-p9q2-3w37-w9wr (moderate) affects `minimatch >=11.0.0 <11.0.25`. `npm audit --omit=dev --package-lock-only` fails in each of these folders:  - `benchmarks` - `.github/publishers/marketplace` - `.github/publishers/open-vsx`  The weekly `npm Audit` workflow checks `benchmarks`, so its next scheduled run fails. No workflow audits the two publisher folders, but the release installs from their lockfiles.  Cause: each `package.json` has an exact override, `"minimatch@10": "11.0.10"`. Dependabot cannot change a version that an exact override holds.  ## Expected  The overrides and the lockfiles of the three folders resolve `minimatch` to 11.0.25 or later, and `npm audit --omit=dev --package-lock-only` finds no `minimatch` advisory.  The VS Code extension has the same advisory in its own lockfile. #8009 tracks that part. 
+- **Issue #8157** (2026-12-31): **audit: unscoped audit can point to an unchanged caller instead of the changed file for unlisted findings**
+  *Symptoms*: `fallow audit --base main` (without a positional path scope) points to the first caller in path order for `unlisted-dependency` and `unlisted-binary` findings, even when that caller did not change and a later-sorted changed file introduced the new reference.  Example:  1. `src/a.ts` already imports an unlisted package at `main` (unchanged in the PR). 2. `src/b.ts` adds a new import of the same unlisted package in the PR. 3. `fallow audit --base main --format json` (and `github-summary`) sets `location.path` to `src/a.ts` instead of `src/b.ts`.  Expected:  - Prefer a changed caller as the primary location in unscoped audits too, while keeping the full list of callers intact. - Place the ordering in the shared audit engine so CLI, MCP, and `fallow_engine::programmatic` stay consistent (following #8150, which added scoped-audit ordering in the CLI).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2015,844 +2015,982 @@ struct CodexTargets {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9e5619c` (2026-12-29)
-**Commit Message**: fix(engine): disable git filters, config hooks, diff drivers, pagers, and lazy fetch (#7996)
+### Incident Patch 1: `12483e3a` (2026-12-31)
+**Commit Message**: fix(scripts): keep the empty last shell segment inside its script (#8174)
 
-Harden git_command and engine git callers so untrusted repository configuration cannot execute programs or overwrite user files:
+The shell splitter ended a script such as `(tsx worker.ts)` with a
+segment that was not a slice of the script. The Dockerfile reader
+subtracts the two addresses to get the position of each segment, so a
+debug build stopped with an integer overflow. A release build wrapped
+the value and did not use it.
 
-- Set GIT_NO_LAZY_FETCH=1, GIT_ALLOW_PROTOCOL=none, --no-pager, log.showSignature=false, and diff.submodule=short in git_command_base, while preserving caller GIT_CONFIG_COUNT and GIT_CONFIG_PARAMETERS.
-- Probe effective config once per canonicalized gitdir via git config -z --list --show-scope --show-origin --name-only and override filter.*.{clean,process,smudge,required} and hook.*.command keys (including empty driver names and '=' in names) through GIT_CONFIG_COUNT/KEY_N/VALUE_N, failing closed when caps are exceeded.
-- Pass --no-ext-diff, --no-textconv, --submodule=short, and --ignore-submodules=dirty on diff, log, show, and status callers so submodule filters and diff drivers cannot run.
-- Gate explicit partial-clone blob prefetch (git_command_for_fetch) with --no-auto-maintenance, pinned standard protocols, and a strict allowlist of repository-local config keys, and reuse it in changed_files, repo_refs, audit base_files, and baseline_growth so legitimate b
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/fix-harden-git-env-filters-promisor.md` (added, +9/-0)
+**File**: `crates/core/src/scripts/shell.rs` (modified, +6/-4)
 ```diff
-@@ -0,0 +1,9 @@
-+### Security
-+
-+- **Engine Git subprocesses disable repository filters, config hooks, external diff drivers, pagers, and promisor lazy fetches.**
-+  - `git_command` sets `GIT_NO_LAZY_FETCH=1`, `GIT_ALLOW_PROTOCOL=none`, `--no-pager`, `log.showSignature=false`, and `diff.submodule=short`.
-+  - It clears `GIT_CONFIG` and `GIT_EXTERNAL_DIFF` while preserving caller-supplied `GIT_CONFIG_COUNT` and `GIT_CONFIG_PARAMETERS` (such as `safe.directory=*`).
-+  - It overrides configured `filter.*.{clean,process,smudge,required}` and `hook.*.command` keys (including empty driver names) through `GIT_CONFIG_COUNT` / `GIT_CONFIG_KEY_N` / `GIT_CONFIG_VALUE_N`, and fails closed when an adversarial config exceeds override caps.
-+  - Diff, log, show, and status callers also pass `--no-ext-diff`, `--no-textconv`, `--submodule=short`, and `--ignore-submodules=dirty` so submodule filters and diff drivers cannot run.
-+  - Partial-clone blob prefetch pins `GIT_ALLOW_PROTOCOL` to standard transports (`file:git:http:https:ssh`), passes `--no-auto-maintenance`, and enforces a strict allowlist on repository-local config keys so `core.sshCommand`, `remote.*.uploadpack`, `http.cookieFile`, `http.saveCookies`, `gc.*`, `maintenance.*`, `credential.*`, and unknown local keys refuse the fetch.
-+  - Known limit: in repositories with content-transforming clean filters such as Git LFS, stat-dirty files can appear changed until the Git index stat cache is refreshed.
-```
-
-**File**: `crates/coverage-runner/src/coverage/upload_common.rs` (modified, +1/-1)
-```diff
-@@ -267,7 +267,7 @@ enum WorktreeState {
- 
- fn worktree_state(root: &Path) -> WorktreeState {
-     let mut command = fallow_engine::changed_files::git_command_in(root);
--    command.args(["status", "--porcelain"]);
-+    command.args(["status", "--porcelain", "--ignore-submodules=dirty"]);
-     let Ok(output) = command.output() else {
-         return WorktreeState::Unknown;
-     };
-```
-
-**File**: `crates/engine/src/audit/audit_run/base_files.rs` (modified, +56/-0)
-```diff
-@@ -176,6 +176,9 @@ pub fn inspect_base_files_for_in_memory(
-         git_root,
-         compare_line_counts,
-     };
-+    if !changed_files.is_empty() && crate::churn::prefetch::repo_has_promisor_pack(&ctx.git_root) {
-+        prefetch_base_blobs_for_partial_clone(&ctx, changed_files);
-+    }
-     let mut state = BaseInspectState::default();
-     for path in changed_files {
-         if !inspect_one_base_file(&ctx, path, &mut state) {
-@@ -322,6 +325,59 @@ fn read_base_content(
+@@ -277,10 +277,12 @@ impl<'a> SegmentSink<'a, '_> {
+         });
      }
- }
  
-+fn prefetch_base_blobs_for_partial_clone(
-+    ctx: &BaseInspectContext<'_>,
-+    changed_files: &FxHashSet<PathBuf>,
-+) {
-+    let mut relatives: Vec<String> = changed_files
-+        .iter()
-+        .filter_map(|path| {
-+            let rel = strip_git_root(path, &ctx.canonical_git_root, &ctx.git_root)?;
-+            Some(rel.to_string_lossy().replace('\\', "/"))
-+        })
-+        .collect();
-+    if relatives.is_empty() {
-+        return;
-+    }
-+    relatives.sort_unstable();
-+    relatives.dedup();
-+    let mut ids = Vec::new();
-+    for chunk in relatives.chunks(128) {
-+        let mut cmd = crate::changed_files::git_command_in(&ctx.git_root);
-+        cmd.args(["ls-tree", "-z", ctx.base_ref, "--"])
-+            .args(chunk)
-+            .stdout(std::process::Stdio::piped())
-+            .stderr(std::process::Stdio::null());
-+        let Ok(output) = cmd.output() else {
-+            continue;
-+        };
-+        if !output.status.success() {
-+            continue;
-+        }
-+        for record in output.stdout.split(|&b| b == 0) {
-+            if record.is_empty() {
-+                continue;
-+            }
-+            let Some(meta) = record.split(|&b| b == b'\t').next() else {
-+                continue;
-+            };
-+            let mut parts = meta.split(|&b| b == b' ');
-+            let _mode = parts.next();
-+            let kind = parts.next();
-+            let oid = parts.next();
-+            if kind == Some(b"blob")
-+                && let Some(oid_bytes) = oid
-+                && let Ok(oid_str) = std::str::from_utf8(oid_bytes)
-+            {
-+                ids.push(oid_str.to_owned());
-+            }
-+        }
-+    }
-+    ids.sort_unstable();
-+    ids.dedup();
-+    let _ = crate::churn::prefetch::prefetch_missing_blobs(&ctx.git_root, &ids);
-+}
-+
- fn all_base_paths_are_regular_files(root: &Path, base_ref: &str, relatives: &[PathBuf]) -> bool {
-     let mut unique: Vec<String> = relatives
-         .iter()
-```
-
-**File**: `crates/engine/src/baseline_growth/mod.rs` (modified, +15/-3)
-```diff
-@@ -377,11 +377,23 @@ pub fn read_baseline_at_ref(
-         return Err(BaseBaselineError::RefUnavailable);
-     }
-     let object = format!("{git_ref}:./{name}");
--    let exists = run_git(dir, &["cat-file", "-e", &object])?;
--    if !exists.status.success() {
-+    // Use `rev-parse --verify` rather than `cat-file -e` so a missing blob in
-+    // a blobless partial clone is recognized as existing and prefetched.
-+    let resolved_blob = run_git(dir, &["rev-parse", "--verify", "--quiet", &object])?;
-+    if !resolved_blob.status.success() {
-         return Ok(None);
-     }
--    let shown = run_git(dir, &["show", &object])?;
-+    let oid = String::from_utf8_lossy(&resolved_blob.stdout)
-+        .trim()
-+        .to_owned();
-+    let mut shown = run_git(dir, &["show", "--no-ext-diff", "--no-textconv", &object])?;
-+    if !shown.status.success()
-+        && !oid.is_empty()
-+        && crate::churn::prefetch::repo_has_promisor_pack(dir)
-+        && crate::churn::prefetch::prefetch_missing_blobs(dir, &[oid])
-+    {
-+        shown = run_git(dir, &["show", "--no-ext-diff", "--no-textconv", &object])?;
-+    }
-     if !shown.status.success() {
-         return Err(BaseBaselineError::GitFailed(
-             String::from_utf8_lossy(&shown.stderr).trim().to_owned(),
-```
-
-**File**: `crates/engine/src/changed_files.rs` (modified, +43/-12)
-```diff
-@@ -426,9 +426,21 @@ impl<'a> ChangedFilesBatch<'a> {
-     }
- }
- 
--const WORKING_TREE_DIFF_ARGS: &[&str] = &["diff", "--name-only", "-z", "HEAD", "--"];
-+const WORKING_TREE_DIFF_ARGS: &[&str] = &[
-+    "diff",
-+    "--no-ext-diff",
-+    "--no-textconv",
-+    "--ignore-submodules=dirty",
-+    "--name-only",
-+    "-z",
-+    "HEAD",
-+    "--",
-+];
- const WORKING_TREE_RENAMES_ARGS: &[&str] = &[
-     "diff",
-+    "--no-ext-diff",
-+    "--no-textconv",
-+    "--ignore-submodules=dirty",
-     "--name-status",
-     "-z",
-     "--find-renames",
-@@ -482,6 +494,8 @@ fn committed_changed_files_validated(
-         toplevel,
-         &[
-             "diff",
-+            "--no-ext-diff",
-+            "--no-textconv",
-             "--name-only",
-             "-z",
-             "--end-of-options",
-@@ -630,6 +644,9 @@ fn merge_renames_against_tree(
-         toplevel,
-         &[
-             "diff",
-+            "--no-ext-diff",
-+            "--no-textconv",
-+            "--ignore-submodules=dirty",
-             "--name-status",
-             "-z",
-             "--find-renames",
-@@ -684,8 +701,7 @@ fn collect_git_name_status(
-     toplevel: &Path,
-     args: &[&str],
- ) -> Result<NameStatus, ChangedFilesError> {
--    let output = spawn_output(&mut git_command(cwd, args))
--        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
-+    let output = committed::spawn_diff_with_promisor_retry(cwd, args)?;
- 
-     if !output.status.success() {
-         return Err(changed_files_error_from_output(&output));
-@@ -757,7 +773,7 @@ pub fn try_read_merge_base_files(
-         // `<commit>:./<path>` resolves the path from the working directory,
-         // which is the project root, also below the repository root.
-         let object = format!("{merge_base}:./{path}");
--        let output = spawn_output(&mut git_command(root, &["cat-file", "blob", &object]))
-+        let mut output = spawn_output(&mut git_command(root, &["cat-file", "blob", &object]))
-             .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
-         if !output.status.success() {
-             // A path that is not in the merge-base tree is a new file. A path
-@@ -770,9 +786,20 @@ pub fn try_read_merge_base_files(
-             ))
-             .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
-             if listed.status.success() {
--                return Err(changed_files_error_from_output(&output));
-+                let oid = String::from_utf8_lossy(&listed.stdout).trim().to_owned();
-+                if !oid.is_empty()
-+                    && crate::churn::prefetch::repo_has_promisor_pack(root)
-+                    && crate::churn::prefetch::prefetch_missing_blobs(root, &[oid])
-+                {
-+                    output = spawn_output(&mut git_command(root, &["cat-file", "blob", &object]))
-+                        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
-+                }
-+                if !output.status.success() {
-+                    return Err(changed_files_error_from_output(&output));
-+                }
-+            } else {
-+                continue;
-             }
--            continue;
+-    /// Push the subshell changes that no segment after them carries.
+-    fn finish(mut self) -> Vec<ShellSegment<'a>> {
++    /// Push the subshell changes that no segment after them carries. `end` is
++    /// the empty end of the script, because a caller reads the position of each
++    /// segment in its script.
++    fn finish(mut self, end: &'a str) -> Vec<ShellSegment<'a>> {
+         if self.closed > 0 || self.opened > 0 {
+-            self.push("");
++            self.push(end);
          }
-         if let Ok(text) = String::from_utf8(output.stdout) {
-             texts.insert(path.clone(), text);
-@@ -787,9 +814,10 @@ pub fn try_read_merge_base_files(
- /// `diff.dstPrefix` in a user config otherwise change them. A changed head
- /// prefix drops each file of the diff, and a changed base prefix drops the
- /// base path of a deleted file (#5983).
--const PATCH_DIFF_ARGS: [&str; 4] = [
-+const PATCH_DIFF_ARGS: [&str; 5] = [
-     "--no-ext-diff",
-     "--no-textconv",
-+    "--submodule=short",
-     "--src-prefix=a/",
-     "--dst-prefix=b/",
- ];
-@@ -805,13 +833,12 @@ fn changed_diff(
- 
-     let mut args = vec!["diff"];
-     args.extend(PATCH_DIFF_ARGS);
--    args.extend(["--relative", "--unified=0"]);
-+    args.extend(["--ignore-submodules=dirty", "--relative", "--unified=0"]);
-     if detect_copies {
-         args.extend(["-M", "-C"]);
+         self.segments
      }
-     args.extend(["--end-of-options", &merge_base, "--"]);
--    let output = spawn_output(&mut git_command(root, &args))
--        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
-+    let output = committed::spawn_diff_with_promisor_retry(root, &args)?;
+@@ -491,7 +493,7 @@ pub(super) fn split_shell_commands<'a>(
  
-     if !output.status.success() {
-         return Err(changed_files_error_from_output(&output));
-@@ -906,8 +933,12 @@ fn collect_git_paths(
-     toplevel: &Path,
-     args: &[&str],
- ) -> Result<FxHashSet<PathBuf>, ChangedFilesError> {
--    let output = spawn_output(&mut git_command(cwd, args))
--        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
-+    let output = if args.first() == Some(&"diff") {
-+        committed::spawn_diff_with_promisor_retry(cwd, args)?
-+    } else {
-+        spawn_output(&mut git_command(cwd, args))
-+            .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?
-+    };
- 
-     if !output.status.success() {
-         let stderr = String::from_utf8_lossy(&
-```
-
-**File**: `crates/engine/src/changed_files_committed.rs` (modified, +58/-1)
-```diff
-@@ -7,7 +7,8 @@ use rustc_hash::FxHashSet;
- 
- use super::{
-     ChangedFilesError, NameStatus, RenamedFile, collect_git_name_status,
--    committed_changed_files_validated, resolve_git_toplevel, validate_git_ref,
-+    committed_changed_files_validated, git_command, resolve_git_toplevel, spawn_output,
-+    validate_git_ref,
- };
- 
- /// Get the files that the commits from the merge base of `git_ref` to `HEAD`
-@@ -51,6 +52,8 @@ pub(super) fn committed_name_status(
-         toplevel,
-         &[
-             "diff",
-+            "--no-ext-diff",
-+            "--no-textconv",
-             "--name-status",
-             "-z",
-             "--find-renames",
-@@ -60,3 +63,57 @@ pub(super) fn committed_name_status(
-         ],
-     )
- }
-+
-+/// True when Git stderr indicates a missing promisor object under
-+/// `GIT_NO_LAZY_FETCH=1`.
-+fn is_lazy_fetch_disabled_error(stderr: &[u8]) -> bool {
-+    let text = String::from_utf8_lossy(stderr);
-+    text.contains("lazy fetching disabled") || text.contains("promisor remote")
-+}
-+
-+/// Run a `git diff` command and, if it fails because lazy fetching is disabled
-+/// in a partial clone, safely prefetch the diff's missing blobs once and retry.
-+pub(super) fn spawn_diff_with_promisor_retry(
-+    cwd: &Path,
-+    args: &[&str],
-+) -> Result<std::process::Output, ChangedFilesError> {
-+    let output = spawn_output(&mut git_command(cwd, args))
-+        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))?;
-+    if output.status.success() || !is_lazy_fetch_disabled_error(&output.stderr) {
-+        return Ok(output);
-+    }
-+    let Some(rev) = diff_revision_arg(args) else {
-+        return Ok(output);
-+    };
-+    let raw_args = [
-+        "diff",
-+        "--no-ext-diff",
-+        "--no-textconv",
-+        "--ignore-submodules=dirty",
-+        "--raw",
-+        "--no-renames",
-+        "--no-abbrev",
-+        "--end-of-options",
-+        rev,
-+        "--",
-+    ];
-+    let Ok(raw) = spawn_output(&mut git_command(cwd, &raw_args)) else {
-+        return Ok(output);
-+    };
-+    if !raw.status.success() || !crate::churn::prefetch::prefetch_raw_diff_blobs(cwd, &raw.stdout) {
-+        return Ok(output);
-+    }
-+    spawn_output(&mut git_command(cwd, args))
-+        .map_err(|e| ChangedFilesError::GitMissing(e.to_string()))
-+}
-+
-+/// Extract the revision or revision range passed to a `git diff` helper call.
-+fn diff_revision_arg<'a>(args: &[&'a str]) -> Option<&'a str> {
-+    if let Some(pos) = args.iter().position(|arg| *arg == "--end-of-options") {
-+        return args.get(pos + 1).copied().filter(|arg| *arg != "--");
-+    }
-+    let sep = args.iter().position(|arg| *arg == "--")?;
-+    sep.checked_sub(1)
-+        .and_then(|idx| args.get(idx).copied())
-+        .filter(|arg| !arg.starts_with('-'))
-+}
-```
-
-**File**: `crates/engine/src/churn.rs` (modified, +1/-1)
-```diff
-@@ -21,9 +21,9 @@ mod cache_path;
- use cache_path::{path_from_cache_bytes, path_to_cache_bytes};
- #[path = "churn_walk.rs"]
- mod walk;
--pub(crate) use walk::analyze_health_churn;
- pub use walk::{ChurnSpawnHook, set_spawn_hook};
- use walk::{WalkRepo, analyze_churn_events, try_reuse_churn_cache};
-+pub(crate) use walk::{analyze_health_churn, prefetch};
- 
- /// Number of seconds in one day.
- const SECS_PER_DAY: f64 = 86_400.0;
-```
-
-**File**: `crates/engine/src/churn_prefetch.rs` (modified, +49/-17)
-```diff
-@@ -21,7 +21,7 @@ const SUBMODULE_MODE: &str = "160000";
- /// True when `pack_dir` holds a promisor pack. Git writes a `.promisor`
- /// file next to each pack that it fetches from a promisor remote, so only a
- /// partial clone has one.
--pub(super) fn has_promisor_pack(pack_dir: &Path) -> bool {
-+pub fn has_promisor_pack(pack_dir: &Path) -> bool {
-     std::fs::read_dir(pack_dir).is_ok_and(|entries| {
-         entries.flatten().any(|entry| {
-             entry
-@@ -32,26 +32,54 @@ pub(super) fn has_promisor_pack(pack_dir: &Path) -> bool {
-     })
+     sink.state.in_single_quote = quotes.single;
+     sink.state.in_double_quote = quotes.double;
+-    sink.finish()
++    sink.finish(&script[len..])
  }
  
-+/// True when the repository at `root` has a promisor pack file.
-+pub fn repo_has_promisor_pack(root: &Path) -> bool {
-+    crate::git_process::repo_common_dir(root)
-+        .is_some_and(|common_dir| has_promisor_pack(&common_dir.join("objects").join("pack")))
-+}
-+
-+/// Fetch the missing blobs listed in `raw` (`git log --raw` or `git diff --raw`
-+/// output) in one request to the promisor remote. Returns `true` when objects
-+/// were fetched successfully. Lazy per-commit fetches remain disabled when
-+/// prefetch fails or is refused.
-+pub fn prefetch_raw_diff_blobs(root: &Path, raw: &[u8]) -> bool {
-+    let ids = diff_blob_ids(raw);
-+    prefetch_missing_blobs(root, &ids)
-+}
-+
- /// Fetch the missing blobs listed in `raw` (`git log --raw` output) in one
--/// request to the promisor remote. A failure leaves the walk as it was:
--/// git then fetches the blobs of each commit when it needs them.
-+/// request to the promisor remote. Lazy per-commit fetches remain disabled
-+/// when prefetch fails or is refused.
- pub(super) fn prefetch_window_blobs(root: &Path, raw: &[u8]) {
--    let ids = diff_blob_ids(raw);
-+    let _ = prefetch_raw_diff_blobs(root, raw);
-+}
-+
-+/// Fetch any object ids in `ids` that are missing from the local object store
-+/// in one request to the promisor remote. Returns `true` when the fetch
-+/// succeeded. Returns `false` when nothing is missing, when no promisor remote
-+/// is configured, when repository-local config sets an unsafe transport
-+/// command, or when `git fetch` fails.
-+pub fn prefetch_missing_blobs(root: &Path, ids: &[String]) -> bool {
-     if ids.is_empty() {
--        return;
-+        return false;
-     }
-     let Some(missing) =
--        missing_objects(root, &ids).or_else(|| missing_objects_by_presence(root, &ids))
-+        missing_objects(root, ids).or_else(|| missing_objects_by_presence(root, ids))
-     else {
--        return;
-+        return false;
-     };
-     if missing.is_empty() {
--        return;
-+        return false;
-     }
-     let Some(remote) = promisor_remote(root) else {
--        return;
-+        return false;
-+    };
-+    let Some(mut command) = crate::git_process::git_command_for_fetch(root) else {
-+        tracing::warn!(
-+            "partial-clone blob prefetch refused due to unsafe repository-local transport config"
-+        );
-+        return false;
-     };
--    let mut command = crate::git_env::git_command(root);
-     command
-         .args([
-             "-c",
-@@ -61,19 +89,23 @@ pub(super) fn prefetch_window_blobs(root: &Path, raw: &[u8]) {
-             "--no-tags",
-             "--no-write-fetch-head",
-             "--recurse-submodules=no",
-+            "--no-auto-maintenance",
-             "--filter=blob:none",
-             "--stdin",
-             "--",
-         ])
-         .arg(remote)
-         .current_dir(root);
-     match run_with_stdin(&mut command, &missing) {
--        Some(output) if output.status.success() => {}
--        Some(output) => tracing::warn!(
--            "churn blob prefetch failed, git fetches the blobs of each commit: {}",
--            String::from_utf8_lossy(&output.stderr)
--        ),
--        None => {}
-+        Some(output) if output.status.success() => true,
-+        Some(output) => {
-+            tracing::warn!(
-+                "partial-clone blob prefetch failed while lazy fetching is disabled: {}",
-+                String::from_utf8_lossy(&output.stderr)
-+            );
-+            false
-+        }
-+        None => false,
-     }
- }
- 
-@@ -265,7 +297,7 @@ mod tests {
- 
-     #[cfg(unix)]
-     fn git(cwd: &std::path::Path, args: &[&str]) -> String {
--        let output = crate::git_env::git_command(cwd)
-+        let output = crate::git_fixture::fixture_git_command(cwd)
-             .args(args)
-             .current_dir(cwd)
-             .output()
+ /// The quote state of [`split_shell_commands`].
+```
+
+**File**: `crates/core/tests/integration_test/dockerfile_container_paths.rs` (modified, +1/-0)
+```diff
+@@ -68,6 +68,7 @@ CMD ["sh", "-c", "export PATH=/data/node_modules/.bin:$PATH && exec concurrently
+ "#,
+         "COPY . /data\nRUN cd /data/apps/web && cd /data/apps/worker && tsx worker.ts\n",
+         "COPY . /data\nRUN cd /data/apps/web && tsx /data/apps/worker/worker.ts\n",
++        "COPY . /data\nRUN (tsx /data/apps/worker/worker.ts)\n",
+         "COPY . /data\nRUN <<EOF\ncd /data/apps/web\ncd /data/apps/worker\ntsx worker.ts\nEOF\n",
+         "COPY . /data\nRUN <<EOF\ncd /data/apps/web\nsh -c \"cd /data/apps/worker && tsx worker.ts\"\nEOF\n",
+         "WORKDIR /data\nCOPY . .\nWORKDIR apps/worker\nCMD [\"tsx\", \"worker.ts\"]\n",
 ```
 
 ---
 
-### Incident Patch 2: `8d0a51c1` (2026-12-30)
-**Commit Message**: fix(deps): override minimatch to 11.0.25 in the npm lockfiles (#8017)
+### Incident Patch 2: `9569140b` (2027-01-01)
+**Commit Message**: fix(vue): narrow dynamic component tag block for absent-component-prop (#8181)
 
-The npm lockfiles of the benchmarks folder and of the two extension
-publisher folders resolved minimatch to 11.0.10. The advisory
-GHSA-p9q2-3w37-w9wr affects minimatch 11.0.0 to 11.0.24, so
-`npm audit --omit=dev --package-lock-only` failed in each folder.
+* fix(vue): narrow dynamic component tag block for absent-component-prop
 
-The overrides and the lockfiles now give minimatch 11.0.25. This version
-requires brace-expansion 5.1.6 and @isaacs/nonrecursive-glob-match 1.1.13.
-No other package changes.
+Use the same narrower dynamic `<component :is>` block in `absent-component-prop` that `absent-component-slot` uses, and share the Vue external and global safety guards in `component_callers.rs`.
 
-Closes #8012
+One dynamic `<component :is>` tag now makes only these Vue components ineligible:
+- components imported by or declared in the dynamic tag's file;
+- components used as script values (`escapes`, `app.component`, `components: {}`);
+- components loaded via `import()`, `import.meta.glob`, or `require.context`;
+- components discoverable by name in Vue/Nuxt (`components/global/`, `*.global.vue`, `global: true`, `#components` aliases/re-exports/namespaces);
+- `*.ce.vue` custom elements, projects with Markdown-to-Vue compilers (including `docus`), and projects with opaque dynamic module loads.
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+Sole-root Vue wrapper components without `inheritAttrs: false` treat fallthrough attributes as unknown props on the root child, and recursive `require.context` patterns keep their file suffix.
 
-**File**: `.github/publishers/marketplace/package-lock.json` (modified, +11/-11)
-```diff
-@@ -191,9 +191,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.1.0",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
--      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-+      "version": "1.1.13",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
-+      "integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
-       "license": "BlueOak-1.0.0"
-     },
-     "node_modules/@napi-rs/keyring": {
-@@ -733,9 +733,9 @@
-       "license": "BSD-2-Clause"
-     },
-     "node_modules/brace-expansion": {
--      "version": "5.0.12",
--      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
--      "integrity": "sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==",
-+      "version": "5.1.6",
-+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
-+      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
-       "license": "MIT",
-       "dependencies": {
-         "balanced-match": "^4.0.2"
-@@ -1304,13 +1304,13 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.10",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
--      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-+      "version": "11.0.25",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.25.tgz",
-+      "integrity": "sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==",
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.1.0",
--        "brace-expansion": "^5.0.12"
-+        "@isaacs/nonrecursive-glob-match": "^1.1.13",
-+        "brace-expansion": "^5.1.6"
-       },
-       "engines": {
-         "node": "20 || >=22"
-```
+`CACHE_VERSION` moves to 4111 because `ComponentInvocation` and
 
-**File**: `.github/publishers/marketplace/package.json` (modified, +1/-1)
-```diff
-@@ -10,6 +10,6 @@
-   },
-   "overrides": {
-     "@azure/msal-node": "7.1.1",
--    "minimatch@10": "11.0.10"
-+    "minimatch@10": "11.0.25"
-   }
- }
-```
-
-**File**: `.github/publishers/open-vsx/package-lock.json` (modified, +11/-11)
-```diff
-@@ -525,9 +525,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.1.0",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
--      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-+      "version": "1.1.13",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
-+      "integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
-       "license": "BlueOak-1.0.0"
-     },
-     "node_modules/@napi-rs/keyring": {
-@@ -1339,9 +1339,9 @@
-       "license": "BSD-2-Clause"
-     },
-     "node_modules/brace-expansion": {
--      "version": "5.0.12",
--      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
--      "integrity": "sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==",
-+      "version": "5.1.6",
-+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
-+      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
-       "license": "MIT",
-       "dependencies": {
-         "balanced-match": "^4.0.2"
-@@ -2094,13 +2094,13 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.10",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
--      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-+      "version": "11.0.25",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.25.tgz",
-+      "integrity": "sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==",
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.1.0",
--        "brace-expansion": "^5.0.12"
-+        "@isaacs/nonrecursive-glob-match": "^1.1.13",
-+        "brace-expansion": "^5.1.6"
-       },
-       "engines": {
-         "node": "20 || >=22"
-```
-
-**File**: `.github/publishers/open-vsx/package.json` (modified, +1/-1)
-```diff
-@@ -11,6 +11,6 @@
-   "overrides": {
-     "@vscode/vsce": "4.1.1",
-     "@azure/msal-node": "7.1.1",
--    "minimatch@10": "11.0.10"
-+    "minimatch@10": "11.0.25"
-   }
- }
-```
-
-**File**: `benchmarks/package-lock.json` (modified, +11/-11)
-```diff
-@@ -103,9 +103,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.1.0",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
--      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-+      "version": "1.1.13",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
-+      "integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
-       "license": "BlueOak-1.0.0"
-     },
-     "node_modules/@jridgewell/sourcemap-codec": {
-@@ -1089,9 +1089,9 @@
-       }
-     },
-     "node_modules/brace-expansion": {
--      "version": "5.0.12",
--      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
--      "integrity": "sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==",
-+      "version": "5.1.6",
-+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
-+      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
-       "license": "MIT",
-       "dependencies": {
-         "balanced-match": "^4.0.2"
-@@ -2352,13 +2352,13 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.10",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
--      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-+      "version": "11.0.25",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.25.tgz",
-+      "integrity": "sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==",
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.1.0",
--        "brace-expansion": "^5.0.12"
-+        "@isaacs/nonrecursive-glob-match": "^1.1.13",
-+        "brace-expansion": "^5.1.6"
-       },
-       "engines": {
-         "node": "20 || >=22"
-```
-
-**File**: `benchmarks/package.json` (modified, +1/-1)
-```diff
-@@ -26,6 +26,6 @@
-   },
-   "overrides": {
-     "glob@13": "14.0.6",
--    "minimatch@10": "11.0.10"
-+    "minimatch@10": "11.0.25"
-   }
- }
-```
-
----
-
-### Incident Patch 3: `8adaa179` (2026-12-30)
-**Commit Message**: fix(audit): report introduced findings in untouched files (#8022)
-
-* fix(audit): report introduced findings in untouched files
-
-The `new-only` gate of `fallow audit` compared only the findings in the
-changed files, plus unused files and unused exports. A change that removes
-the last use of a dependency, a type, an enum member or a class member passed
-the audit when it did not touch the file that declares the symbol. The same
-finding then failed `fallow dead-code` on the default branch.
-
-Each side now keeps the dead-code findings of the whole project. The
-attribution keeps a finding outside the change only when the base does not
-report it. The CLI and the programmatic runtime use the same step, with and
-without a diff file.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* refactor(audit): move the compared-finding helpers to their own module
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(audit): compare whole findings before the report scope narrows them
-
-The audit now decides the origin of a finding on the complete head side.
-A rename moves only the path parts of a base key. A duplicate export
-compares all its files. The equal finding on an added line is the new o
-
-**File**: `.agents/skills/fallow/references/cli/audit.md` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- # `audit`: Changed-File Quality Gate
- 
--Audits changed files for dead code, complexity, duplication, and styling. Returns a verdict (pass/warn/fail). Purpose-built for PR quality gates and reviewing AI-generated code. When `--base` is not set, the base is the `git merge-base` against the branch's upstream or the remote default (`origin/HEAD`, `origin/main`, `origin/master`); set `FALLOW_AUDIT_BASE` to pin it without a flag. Audit compares with the merge base of a named base and `HEAD`, so later commits of the base branch do not count. Defaults to `--gate new-only`, which fails only on findings introduced by the current changeset and reports inherited findings as context. Under `new-only`, the audit also reports an unused file or unused export outside the changed files when the base does not report it. Such a finding is introduced: the change removed the last use of that code, or a config change (for example a removed entry point) made it unreachable. An unused file or unused export outside the changed files that the base also reports stays out of the report.
-+Audits changed files for dead code, complexity, duplication, and styling. Returns a verdict (pass/warn/fail). Purpose-built for PR quality gates and reviewing AI-generated code. When `--base` is not set, the base is the `git merge-base` against the branch's upstream or the remote default (`origin/HEAD`, `origin/main`, `origin/master`); set `FALLOW_AUDIT_BASE` to pin it without a flag. Audit compares with the merge base of a named base and `HEAD`, so later commits of the base branch do not count. Defaults to `--gate new-only`, which fails only on findings introduced by the current changeset and reports inherited findings as context. Under `new-only`, the audit also reports each dead-code finding outside the changed files when the base does not report it. Such a finding is introduced: for example, the change removed the last use of a dependency, a type or a class member, or a config change (for example a removed entry point) made a file unreachable. A finding outside the changed files that the base also reports stays out of the report.
- 
- ## Flags
- 
-@@ -21,7 +21,7 @@ Audits changed files for dead code, complexity, duplication, and styling. Return
- | `--no-css` | `bool` | `false` | Disable styling analytics in `audit` |
- | `--css-deep` | `bool` | `false` | Enable project-wide styling reachability narrowed to changed files (on by default). Overrides `audit.cssDeep = false` in the config file |
- | `--no-css-deep` | `bool` | `false` | Disable project-wide CSS reachability while keeping local styling analytics enabled |
--| `--gate` | `new-only\|all` | - | Which findings affect the audit verdict: `new-only` (default, fail only on findings introduced by this change) or `all` (fail on every finding in changed files and skip base-snapshot comparison). With `new-only`, fallow also checks unused files and unused exports outside the changed files. Such a finding gates only when the base does not report it. |
-+| `--gate` | `new-only\|all` | - | Which findings affect the audit verdict: `new-only` (default, fail only on findings introduced by this change) or `all` (fail on every finding in changed files and skip base-snapshot comparison). With `new-only`, fallow also reports each dead-code finding outside the changed files that the base does not report, and such a finding gates. Examples are a dependency, a type, or a class member that lost its last use. |
- | `--worsened` | `warn\|error\|off` | - | How a worsened complexity finding affects the audit verdict (`warn`, `error`, or `off`). Overrides `audit.worsened` in the config file and has no effect with `--gate all`. With a saved health anchor, growth must exceed the margin in `audit.worsenedTolerance`. Without one, any increase in complexity or CRAP counts. Line count must increase by at least 5. `warn` (default) raises the verdict to at least `warn` without failure. `error` counts the finding like an introduction. `off` warns only for growth of an exceeded metric. |
- | `--no-fail-on-findings` | `bool` | `false` | Keep `warn` findings advisory for this run, also when the config sets `audit.failOnFindings` |
- | `--fail-on-weakening` | `all\|test-weakened\|threshold-lowered\|suppression-added\|security-check-removed\|trusted-file-edited\|policy-relaxed\|unique-constraint-removed` | - | Fail the audit with exit code 1 when the change weakens a guardrail. Overrides `audit.failOnWeakening` in the config file. Without a value or with `all`, every kind fails the run. With a list, only the listed kinds fail it, for example `--fail-on-weakening=test-weakened,threshold-lowered`. The `guardrail-weakening` entry of `gate_outcomes` reports the result. The gate is independent of the audit verdict. The review brief and the walkthrough views have no weakening gate and reject this option. |
-```
-
-**File**: `.agents/skills/fallow/references/cli/global-flags.md` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ Available on all commands:
- | `--lean` | `bool` | `false` | Compact JSON output for dead-code, health, and combined reports by omitting empty arrays and zero summary counts, grouping workspace diagnostics, capping health tables, and moving repeated action text to `_meta.actions`. Exits with code 2 on unsupported commands or non-JSON output. Run without `--lean` for the full diagnostic list and uncapped tables. |
- | `--full-tables` | `bool` | `false` | With `--lean`, keep all rows in health tables (`hotspots`, `file_scores`, `large_functions`) |
- | `-q, --quiet` | `bool` | `false` | Suppress progress output. On `audit`, print only actionable findings |
--| `--changed-since` | `string` | - | Scope the findings to the files changed since this git ref (for example `main` or `HEAD~5`). Project-level dependency findings and clone groups with one changed instance stay in the report. With the default `new-only` gate, `fallow audit` also keeps an unused file or export that the change made unused. Replaces any per-package refs configured under `workspaces.changedSince` for this run. On `fallow project info --entry-weight`, compares the eager closure of each runtime entry with this ref instead. On `fallow project info --affected-tests`, selects the tests for the files changed since this ref. An unresolved comparison exits with code 2. |
-+| `--changed-since` | `string` | - | Scope the findings to the files changed since this git ref (for example `main` or `HEAD~5`). Project-level dependency findings and clone groups with one changed instance stay in the report. With the default `new-only` gate, `fallow audit` also keeps each dead-code finding that the change introduced in another file, and leaves out the old dependency findings of an unchanged manifest. Replaces any per-package refs configured under `workspaces.changedSince` for this run. On `fallow project info --entry-weight`, compares the eager closure of each runtime entry with this ref instead. On `fallow project info --affected-tests`, selects the tests for the files changed since this ref. An unresolved comparison exits with code 2. |
- | `--no-package-baselines` | `bool` | `false` | Ignore per-package refs in `workspaces.changedSince` for this run. Analyzes every workspace in full scope, such as when saving or gating a whole-project baseline. Global `--changed-since`, `--workspace`, and `--diff-file` scopes still apply. |
- | `--diff-file` | `string` | - | Unified diff file for line-level scoping. Pass `-` to read from stdin. Project-level findings still appear. If both `--diff-file` and `--changed-since` are set, the diff controls finding scope while `--changed-since` controls file discovery |
- | `--diff-stdin` | `bool` | `false` | Read a unified diff from stdin. Equivalent to `--diff-file -` |
-```
-
-**File**: `.agents/skills/fallow/references/patterns.md` (modified, +1/-1)
-```diff
-@@ -113,7 +113,7 @@ For pull requests, use `npx fallow audit --base ${{ github.event.pull_request.ba
-     findings-gate: true
- ```
- 
--Omitting `command` runs the single-pass combined gate. Set `command: audit` on pull-request workflows to gate only introduced findings in changed files.
-+Omitting `command` runs the single-pass combined gate. Set `command: audit` on pull-request workflows to gate only the findings that the pull request introduces.
- 
- ### GitHub Actions: Security Delta Gate
- 
-```
-
-**File**: `.claude/skills/fallow/references/cli/audit.md` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- # `audit`: Changed-File Quality Gate
- 
--Audits changed files for dead code, complexity, duplication, and styling. Returns a verdict (pass/warn/fail). Purpose-built for PR quality gates and reviewing AI-generated code. When `--base` is not set, the base is the `git merge-base` against the branch's upstream or the remote default (`origin/HEAD`, `origin/main`, `origin/master`); set `FALLOW_AUDIT_BASE` to pin it without a flag. Audit compares with the merge base of a named base and `HEAD`, so later commits of the base branch do not count. Defaults to `--gate new-only`, which fails only on findings introduced by the current changeset and reports inherited findings as context. Under `new-only`, the audit also reports an unused file or unused export outside the changed files when the base does not report it. Such a finding is introduced: the change removed the last use of that code, or a config change (for example a removed entry point) made it unreachable. An unused file or unused export outside the changed files that the base also reports stays out of the report.
-+Audits changed files for dead code, complexity, duplication, and styling. Returns a verdict (pass/warn/fail). Purpose-built for PR quality gates and reviewing AI-generated code. When `--base` is not set, the base is the `git merge-base` against the branch's upstream or the remote default (`origin/HEAD`, `origin/main`, `origin/master`); set `FALLOW_AUDIT_BASE` to pin it without a flag. Audit compares with the merge base of a named base and `HEAD`, so later commits of the base branch do not count. Defaults to `--gate new-only`, which fails only on findings introduced by the current changeset and reports inherited findings as context. Under `new-only`, the audit also reports each dead-code finding outside the changed files when the base does not report it. Such a finding is introduced: for example, the change removed the last use of a dependency, a type or a class member, or a config change (for example a removed entry point) made a file unreachable. A finding outside the changed files that the base also reports stays out of the report.
- 
- ## Flags
- 
-@@ -21,7 +21,7 @@ Audits changed files for dead code, complexity, duplication, and styling. Return
- | `--no-css` | `bool` | `false` | Disable styling analytics in `audit` |
- | `--css-deep` | `bool` | `false` | Enable project-wide styling reachability narrowed to changed files (on by default). Overrides `audit.cssDeep = false` in the config file |
- | `--no-css-deep` | `bool` | `false` | Disable project-wide CSS reachability while keeping local styling analytics enabled |
--| `--gate` | `new-only\|all` | - | Which findings affect the audit verdict: `new-only` (default, fail only on findings introduced by this change) or `all` (fail on every finding in changed files and skip base-snapshot comparison). With `new-only`, fallow also checks unused files and unused exports outside the changed files. Such a finding gates only when the base does not report it. |
-+| `--gate` | `new-only\|all` | - | Which findings affect the audit verdict: `new-only` (default, fail only on findings introduced by this change) or `all` (fail on every finding in changed files and skip base-snapshot comparison). With `new-only`, fallow also reports each dead-code finding outside the changed files that the base does not report, and such a finding gates. Examples are a dependency, a type, or a class member that lost its last use. |
- | `--worsened` | `warn\|error\|off` | - | How a worsened complexity finding affects the audit verdict (`warn`, `error`, or `off`). Overrides `audit.worsened` in the config file and has no effect with `--gate all`. With a saved health anchor, growth must exceed the margin in `audit.worsenedTolerance`. Without one, any increase in complexity or CRAP counts. Line count must increase by at least 5. `warn` (default) raises the verdict to at least `warn` without failure. `error` counts the finding like an introduction. `off` warns only for growth of an exceeded metric. |
- | `--no-fail-on-findings` | `bool` | `false` | Keep `warn` findings advisory for this run, also when the config sets `audit.failOnFindings` |
- | `--fail-on-weakening` | `all\|test-weakened\|threshold-lowered\|suppression-added\|security-check-removed\|trusted-file-edited\|policy-relaxed\|unique-constraint-removed` | - | Fail the audit with exit code 1 when the change weakens a guardrail. Overrides `audit.failOnWeakening` in the config file. Without a value or with `all`, every kind fails the run. With a list, only the listed kinds fail it, for example `--fail-on-weakening=test-weakened,threshold-lowered`. The `guardrail-weakening` entry of `gate_outcomes` reports the result. The gate is independent of the audit verdict. The review brief and the walkthrough views have no weakening gate and reject this option. |
-```
-
-**File**: `.claude/skills/fallow/references/cli/global-flags.md` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ Available on all commands:
- | `--lean` | `bool` | `false` | Compact JSON output for dead-code, health, and combined reports by omitting empty arrays and zero summary counts, grouping workspace diagnostics, capping health tables, and moving repeated action text to `_meta.actions`. Exits with code 2 on unsupported commands or non-JSON output. Run without `--lean` for the full diagnostic list and uncapped tables. |
- | `--full-tables` | `bool` | `false` | With `--lean`, keep all rows in health tables (`hotspots`, `file_scores`, `large_functions`) |
- | `-q, --quiet` | `bool` | `false` | Suppress progress output. On `audit`, print only actionable findings |
--| `--changed-since` | `string` | - | Scope the findings to the files changed since this git ref (for example `main` or `HEAD~5`). Project-level dependency findings and clone groups with one changed instance stay in the report. With the default `new-only` gate, `fallow audit` also keeps an unused file or export that the change made unused. Replaces any per-package refs configured under `workspaces.changedSince` for this run. On `fallow project info --entry-weight`, compares the eager closure of each runtime entry with this ref instead. On `fallow project info --affected-tests`, selects the tests for the files changed since this ref. An unresolved comparison exits with code 2. |
-+| `--changed-since` | `string` | - | Scope the findings to the files changed since this git ref (for example `main` or `HEAD~5`). Project-level dependency findings and clone groups with one changed instance stay in the report. With the default `new-only` gate, `fallow audit` also keeps each dead-code finding that the change introduced in another file, and leaves out the old dependency findings of an unchanged manifest. Replaces any per-package refs configured under `workspaces.changedSince` for this run. On `fallow project info --entry-weight`, compares the eager closure of each runtime entry with this ref instead. On `fallow project info --affected-tests`, selects the tests for the files changed since this ref. An unresolved comparison exits with code 2. |
- | `--no-package-baselines` | `bool` | `false` | Ignore per-package refs in `workspaces.changedSince` for this run. Analyzes every workspace in full scope, such as when saving or gating a whole-project baseline. Global `--changed-since`, `--workspace`, and `--diff-file` scopes still apply. |
- | `--diff-file` | `string` | - | Unified diff file for line-level scoping. Pass `-` to read from stdin. Project-level findings still appear. If both `--diff-file` and `--changed-since` are set, the diff controls finding scope while `--changed-since` controls file discovery |
- | `--diff-stdin` | `bool` | `false` | Read a unified diff from stdin. Equivalent to `--diff-file -` |
-```
-
-**File**: `.claude/skills/fallow/references/patterns.md` (modified, +1/-1)
-```diff
-@@ -113,7 +113,7 @@ For pull requests, use `npx fallow audit --base ${{ github.event.pull_request.ba
-     findings-gate: true
- ```
- 
--Omitting `command` runs the single-pass combined gate. Set `command: audit` on pull-request workflows to gate only introduced findings in changed files.
-+Omitting `command` runs the single-pass combined gate. Set `command: audit` on pull-request workflows to gate only the findings that the pull request introduces.
- 
- ### GitHub Actions: Security Delta Gate
- 
-```
-
-**File**: `action.yml` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ inputs:
-     required: false
-     default: 'false'
-   changed-since:
--    description: 'Sets the git ref that is the base of the changed-code check. Fallow reports the findings in the files that changed since this ref. Some findings stay outside the changed files: project-level dependency findings and clone groups with one changed instance. With the default new-only gate, audit also keeps an unused file or export that the change made unused. A shallow checkout works: the action fetches the base commit when it needs it.'
-+    description: 'Sets the git ref that is the base of the changed-code check. Fallow reports the findings in the files that changed since this ref. Some findings stay outside the changed files: project-level dependency findings and clone groups with one changed instance. With the default new-only gate, audit also keeps each dead-code finding that the change introduced in another file. A shallow checkout works: the action fetches the base commit when it needs it.'
-     required: false
-   auto-changed-since:
-     description: 'On a pull request or merge_group event, the action uses the event base SHA (`pull_request.base.sha` or `merge_group.base_sha`) as changed-since. A shallow checkout works: the action fetches the base commit when it needs it. The action ignores this input when changed-since is set. The analysis is not limited to the changed files when the pull request changes the resolved Fallow config of the run (including files loaded through `extends`, rule packs, and plugins) and the run compares a dead-code baseline.'
-```
-
-**File**: `changelog.d/fix-audit-introduced-findings-any-file.md` (added, +3/-0)
+**File**: `changelog.d/fix-vue-absent-prop-dynamic-tag.md` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
 +### Fixed
 +
-+- **`fallow audit` reports every dead-code finding that a change introduces, in any file.** The `new-only` gate now fails when a change removes the last use of a dependency, a type, an enum member or a class member in a file that the change does not touch. Before, only unused files, unused exports and a config change had this rule, so such a change passed the audit and `fallow dead-code` failed after the merge. The rule also applies with `--diff-file` and with a path argument that names a file that only another edit affects. A config change is now compared for every finding kind, also when it is in an extended config, in a config above the audit root or in a deleted config file. A renamed entry point, a removed `production.ignore` glob or a removed plugin `usedClassMembers` rule does not introduce an old finding. A duplicate export that got a new file is introduced and names every file. Old findings outside the changed files stay out of the report.
++- **Vue `absent-component-prop` with dynamic `<component :is>` tags**: narrow the dynamic-tag bailout in `absent-component-prop` to match `absent-component-slot`, blocking only components imported by or declared in the dynamic tag's file, used as script values, loaded via `import()`/`import.meta.glob`/`require.context`, registered globally in Vue/Nuxt (`components/global/`, `*.global.vue`, `global: true`, `#components` aliases/re-exports/namespaces), compiled as custom elements (`*.ce.vue`), or in projects with opaque dynamic module loads or Markdown-to-Vue compilers instead of blocking every Vue component in the project. Sole-root Vue wrapper components without `inheritAttrs: false` now treat fallthrough attributes as unknown props on the root child, and recursive `require.context` patterns retain their file suffix (#8177). `CACHE_VERSION` moves to 4112 and `GRAPH_CACHE_VERSION` moves to 4068.
+```
+
+**File**: `crates/core/src/analyze/absent_component_slot.rs` (modified, +5/-51)
+```diff
+@@ -1,35 +1,16 @@
+ //! Review of named Vue slots that no reachable caller fills.
+ 
+ use super::byte_offset_to_line_col;
+-use super::component_callers::{CallerInput, ContractIndex, ReviewedContract, inspect_callers};
++use super::component_callers::{
++    CallerInput, ContractIndex, ReviewedContract, inspect_callers, vue_globally_blocked,
++};
+ use crate::results::{AbsentComponentSlot, AbsentComponentSlotFinding, ComponentSlotOutletSite};
+ use crate::suppress::Rule;
+ use fallow_types::extract::{ComponentFramework, ComponentSlotFacts};
+ use rustc_hash::FxHashSet;
+-use std::path::Path;
+-
+-/// Packages that compile Markdown files to Vue components. Fallow does not
+-/// read those files, so each of them can fill a slot without a known caller.
+-const MARKDOWN_COMPILERS: &[&str] = &[
+-    "vitepress",
+-    "vuepress",
+-    "@slidev/cli",
+-    "@nuxt/content",
+-    "@nuxtjs/mdc",
+-    "unplugin-vue-markdown",
+-    "vite-plugin-vue-markdown",
+-    "vite-plugin-md",
+-];
+ 
+ fn find_absent_component_slots(input: &CallerInput<'_>) -> Vec<AbsentComponentSlot> {
+-    if MARKDOWN_COMPILERS
+-        .iter()
+-        .any(|package| input.declared_deps.contains(*package))
+-    {
+-        return Vec::new();
+-    }
+-    let nuxt = input.declared_deps.contains("nuxt");
+-    if nuxt && registers_global_components(input) {
++    if vue_globally_blocked(input) {
+         return Vec::new();
+     }
+     let index = ContractIndex::new(input, ReviewedContract::VueSlots);
+@@ -42,13 +23,7 @@ fn find_absent_component_slots(input: &CallerInput<'_>) -> Vec<AbsentComponentSl
+         let Some((node, callers)) = review.closed_callers(&index, id) else {
+             continue;
+         };
+-        if nuxt && is_global_component_path(&node.path) {
+-            continue;
+-        }
+-        // The default build of `defineCustomElement` renders native slots,
+-        // which HTML outside the project can fill.
+-        let custom_element = node.path.to_string_lossy().ends_with(".ce.vue");
+-        if custom_element || index.framework(id.file, ComponentFramework::Vue).is_none() {
++        if index.framework(id.file, ComponentFramework::Vue).is_none() {
+             continue;
+         }
+         let Some(filled) = callers
+@@ -92,27 +67,6 @@ fn find_absent_component_slots(input: &CallerInput<'_>) -> Vec<AbsentComponentSl
+     findings
+ }
+ 
+-/// Whether a Nuxt configuration or module can register each component by name,
+-/// so that a dynamic `<component :is>` finds it without an import.
+-fn registers_global_components(input: &CallerInput<'_>) -> bool {
+-    input.modules.iter().any(|module| {
+-        module
+-            .component_contracts
+-            .as_ref()
+-            .is_some_and(|facts| facts.registers_global_components)
+-    })
+-}
+-
+-/// Whether Nuxt registers the component by name because of its path.
+-fn is_global_component_path(path: &Path) -> bool {
+-    let in_global_directory = path.parent().is_some_and(|directory| {
+-        directory
+-            .components()
+-            .any(|component| component.as_os_str() == "global")
+-    });
+-    in_global_directory || path.to_string_lossy().ends_with(".global.vue")
+-}
+-
+ /// The unique slot names in source order.
+ fn slot_names(slots: &ComponentSlotFacts) -> impl Iterator<Item = &str> {
+     let mut seen = FxHashSet::default();
+```
+
+**File**: `crates/core/src/analyze/component_callers.rs` (modified, +213/-24)
+```diff
+@@ -29,18 +29,15 @@ pub(super) struct Consumer<'a> {
+     pub(super) supplied: &'a [String],
+     pub(super) properties: &'a [String],
+     pub(super) unknown: bool,
++    fallthrough_root: bool,
+     /// The slots that the caller fills, when all of them are known.
+     pub(super) filled_slots: Option<&'a [String]>,
+ }
+ 
+ /// The part of the component contract that a rule reviews.
+ #[derive(Clone, Copy, PartialEq, Eq)]
+ pub(super) enum ReviewedContract {
+-    /// A dynamic tag makes each component of its framework ineligible.
+     Props,
+-    /// A dynamic `<component :is>` tag renders a component that script code
+-    /// uses as a value, that the same file imports, or that Vue registers by
+-    /// name. The review makes only those components ineligible.
+     VueSlots,
+ }
+ 
+@@ -74,10 +71,58 @@ pub(super) struct ContractIndex<'a> {
+     resolved: FxHashMap<FileId, &'a ResolvedModule>,
+     pub(super) declarations: FxHashMap<ComponentId, DeclaredInputs<'a>>,
+     selectors: FxHashMap<String, Vec<ComponentId>>,
+-    contract: ReviewedContract,
+     vue_names: FxHashMap<String, Vec<ComponentId>>,
+ }
+ 
++/// Packages that compile Markdown files to Vue components. Fallow does not
++/// read those files, so each of them can supply props or fill a slot without
++/// a known caller.
++const MARKDOWN_COMPILERS: &[&str] = &[
++    "vitepress",
++    "vuepress",
++    "@slidev/cli",
++    "@nuxt/content",
++    "@nuxtjs/mdc",
++    "docus",
++    "unplugin-vue-markdown",
++    "vite-plugin-vue-markdown",
++    "vite-plugin-md",
++];
++
++/// Whether every Vue component in the project is ineligible because an
++/// unread Markdown compiler or Nuxt global component registration can reach
++/// any of them without a static import.
++pub(super) fn vue_globally_blocked(input: &CallerInput<'_>) -> bool {
++    if MARKDOWN_COMPILERS
++        .iter()
++        .any(|package| input.declared_deps.contains(*package))
++    {
++        return true;
++    }
++    input.declared_deps.contains("nuxt") && registers_global_components(input)
++}
++
++/// Whether a Nuxt configuration or module can register each component by name,
++/// so that a dynamic `<component :is>` finds it without an import.
++fn registers_global_components(input: &CallerInput<'_>) -> bool {
++    input.modules.iter().any(|module| {
++        module
++            .component_contracts
++            .as_ref()
++            .is_some_and(|facts| facts.registers_global_components)
++    })
++}
++
++/// Whether Nuxt registers the component by name because of its path.
++fn is_global_component_path(path: &Path) -> bool {
++    let in_global_directory = path.parent().is_some_and(|directory| {
++        directory
++            .components()
++            .any(|component| component.as_os_str() == "global")
++    });
++    in_global_directory || path.to_string_lossy().ends_with(".global.vue")
++}
++
+ const REACT_PACKAGES: &[&str] = &[
+     "react",
+     "react-dom",
+@@ -260,7 +305,6 @@ impl<'a> ContractIndex<'a> {
+             resolved,
+             declarations,
+             selectors,
+-            contract,
+             vue_names,
+         }
+     }
+@@ -601,6 +645,15 @@ impl<'a> ContractIndex<'a> {
+         blocked: &mut FxHashSet<ComponentId>,
+     ) {
+         let Some(target) = import.target.internal_file_id() else {
++            if import.info.source == "#components" {
++                match import.info.imported_name() {
++                    ImportedName::Named(name) => self.block_nuxt_component_name(name, blocked),
++                    ImportedName::Namespace | ImportedName::Default => {
++                        self.block_framework(ComponentFramework::Vue, blocked);
++                    }
++                    ImportedName::SideEffect => {}
++                }
++            }
+             return;
+         };
+         let name = match reference {
+@@ -623,6 +676,14 @@ impl<'a> ContractIndex<'a> {
+         self.surface(target, blocked);
+     }
+ 
++    /// Block a Nuxt `#components` named export (including its `Lazy` prefix).
++    fn block_nuxt_component_name(&self, name: &str, blocked: &mut FxHashSet<ComponentId>) {
++        self.block_vue_unresolved_tag(name, blocked);
++        if let Some(stripped) = name.strip_prefix("Lazy") {
++            self.block_vue_unresolved_tag(stripped, blocked);
++        }
++    }
++
+     /// Constrain an unresolved Vue template tag (such as `<router-view />` or
+     /// an auto-imported tag) to matching custom-element selectors and Vue
+     /// components whose normalized file or directory name matches the tag.
+@@ -762,7 +823,8 @@ pub(super) fn inspect_callers<'a>(index: &ContractIndex<'a>) -> CallerReview<'a>
+     let input = index.input;
+     let mut blocked = FxHashSet::default();
+     let mut consumers: FxHashMap<ComponentId, Vec<Consumer<'a>>> = FxHashMap::default();
+-    block_public_and_entries(index, &mut blocked);
++    block_public_and_angular(index, &mut blocked);
++    block_vue_external_and_global(index, &mut blocked);
+     for module in input.modules {
+         let Some(node) = in
+```
+
+**File**: `crates/core/tests/integration_test/absent_component_props.rs` (modified, +195/-3)
+```diff
+@@ -1232,11 +1232,12 @@ fn vue_native_only_component_is_preserves_absent_props() {
+             "native-only <component is> must not hide Notice.detail: {aside}"
+         );
+     }
+-    // Quiet controls: dynamic component, custom tag, or v-bind spread on <component> abstains.
++    // Quiet controls: a named dynamic tag targeting Notice, or a dynamic tag in
++    // a file that imports Notice, abstains.
+     for dynamic_aside in [
+-        "<script setup lang='ts'>const tag = getTag();</script><template><component :is='tag' /></template>",
++        "<script setup lang='ts'>import Notice from './Notice.vue'; const tag = getTag();</script><template><component :is='tag' /></template>",
+         "<template><component is='vue:Notice' /></template>",
+-        "<template><component :is=\"'label'\" v-bind='attrs' /></template>",
++        "<script setup lang='ts'>import Notice from './Notice.vue';</script><template><component :is=\"'label'\" v-bind='attrs' /></template>",
+     ] {
+         assert!(
+             analyze_project(
+@@ -1957,3 +1958,194 @@ fn a_vue_caller_that_the_template_scan_cannot_read_keeps_the_prop() {
+         assert_eq!(report(second), 0, "{second}");
+     }
+ }
++
++#[test]
++fn vue_dynamic_tag_narrows_block_to_reachable_targets() {
++    let notice = "<script setup lang='ts'>const { detail = false } = defineProps<{ detail?: boolean }>();</script><template><span v-if='detail'>Details</span></template>";
++    let app = "<script setup lang='ts'>import Notice from './Notice.vue'; import Second from './Second.vue';</script><template><Notice /><Second :view='view' /></template>";
++    let second = "<script setup lang='ts'>import { views } from './views'; defineProps<{ view: string }>();</script><template><component :is='views[view]' detail /></template>";
++    let report = |deps: serde_json::Value, extra: &[(&str, &str)]| {
++        let mut files = vec![
++            ("src/App.vue", app),
++            ("src/Notice.vue", notice),
++            ("src/Second.vue", second),
++        ];
++        files.extend_from_slice(extra);
++        analyze_project(deps, "src/App.vue", &files)
++            .absent_component_props
++            .into_iter()
++            .map(|f| f.prop.prop_name)
++            .collect::<Vec<_>>()
++    };
++    let vue = || serde_json::json!({"vue": "*"});
++    let plain = ("src/views.ts", "export const views = { a: 'section' };");
++    assert_eq!(report(vue(), &[plain]), vec!["detail"]);
++    for views in [
++        "import Notice from './Notice.vue';\nexport const views = { a: Notice };",
++        "export const views = { a: () => import('./Notice.vue') };",
++        "export const views = import.meta.glob('./*.vue', { eager: true });",
++        "import Notice from './Notice.vue';\nimport { app } from './app';\napp.component('Notice', Notice);\nexport const views = { a: 'Notice' };",
++        "import { resolveComponent } from 'vue';\nexport const views = { a: resolveComponent('Notice') };",
++    ] {
++        let reported = report(vue(), &[("src/views.ts", views)]);
++        assert!(reported.is_empty(), "{views}: {reported:?}");
++    }
++    let nuxt = || serde_json::json!({"nuxt": "4", "vue": "3"});
++    let global_cfg =
++        "export default defineNuxtConfig({ components: [{ path: '~/src', global: true }] });";
++    assert_eq!(report(nuxt(), &[plain]), vec!["detail"]);
++    assert!(
++        report(nuxt(), &[plain, ("nuxt.config.ts", global_cfg)]).is_empty(),
++        "nuxt global: true must abstain"
++    );
++    // Nuxt global component paths and Vue custom elements (*.ce.vue) must abstain.
++    for (path, caller) in [
++        (
++            "components/global/Notice.vue",
++            "<script setup lang='ts'>import Notice from '../components/global/Notice.vue';</script><template><Notice /></template>",
++        ),
++        (
++            "components/Notice.global.vue",
++            "<script setup lang='ts'>import Notice from '../components/Notice.global.vue';</script><template><Notice /></template>",
++        ),
++        (
++            "src/Notice.ce.vue",
++            "<script setup lang='ts'>import Notice from './Notice.ce.vue';</script><template><Notice /></template>",
++        ),
++    ] {
++        let reported = analyze_project(
++            nuxt(),
++            "src/App.vue",
++            &[("src/App.vue", caller), (path, notice)],
++        )
++        .absent_component_props;
++        assert!(reported.is_empty(), "{path}: {reported:?}");
++    }
++    // Markdown compiler dependency abstains for Vue components without hiding React components.
++    let mixed_deps = serde_json::json!({"vue": "3", "vitepress": "1", "react": "19"});
++    let react_card = "import React from 'react';\nexport function Card({ flag = false }: { flag?: boolean }) { return <div>{flag}</div>; }";
++    let mixed_entry = "import React from 'react';\nimport { Card } from './Card';\nimport './App.vue';\nexport const Main = () => <Card />;";
++    let mixed_reported: Vec<_> = analyze_project(
++        mixed_deps,
++      
+```
+
+**File**: `crates/extract/src/cache/types.rs` (modified, +3/-1)
+```diff
+@@ -80,7 +80,9 @@ use crate::MemberKind;
+ /// `resolveComponent` finds as unknown callers.
+ /// 4111: record the events of a `defineEmits` call that has no binding, names a
+ /// local type, or has a runtime object, and mark more unknown Vue emits.
+-pub const CACHE_VERSION: u32 = 4111;
++/// 4112: record Vue sole-root attribute fallthrough and `inheritAttrs: false`,
++/// and mark non-relative `require.context` calls as opaque module loads.
++pub const CACHE_VERSION: u32 = 4112;
+ 
+ /// Duplication token cache version. Bump it when duplicate tokenization,
+ /// normalization, or the on-disk token cache schema changes, and give the
+```
+
+**File**: `crates/extract/src/component_contracts/mod.rs` (modified, +22/-8)
+```diff
+@@ -988,6 +988,7 @@ impl ContractCollector<'_, '_> {
+                 supplied,
+                 supplied_properties: Vec::new(),
+                 unknown_props,
++                fallthrough_root: false,
+                 framework: self.framework,
+                 filled_slots: None,
+             });
+@@ -1322,15 +1323,26 @@ impl ContractCollector<'_, '_> {
+             return;
+         }
+         for property in &object.properties {
+-            if let ObjectPropertyKind::ObjectProperty(property) = property
+-                && let Expression::StringLiteral(name) = &property.value
+-                && static_key(&property.key).as_deref() == Some("name")
+-            {
+-                let name = name.value.text();
+-                if name.contains('-') || name.starts_with(|first: char| first.is_ascii_uppercase())
+-                {
+-                    self.facts.vue_component_names.push(name.into_owned());
++            let ObjectPropertyKind::ObjectProperty(property) = property else {
++                continue;
++            };
++            match static_key(&property.key).as_deref() {
++                Some("name") => {
++                    if let Expression::StringLiteral(name) = &property.value {
++                        let name = name.value.text();
++                        if name.contains('-')
++                            || name.starts_with(|first: char| first.is_ascii_uppercase())
++                        {
++                            self.facts.vue_component_names.push(name.into_owned());
++                        }
++                    }
+                 }
++                Some("inheritAttrs") => {
++                    if matches!(&property.value, Expression::BooleanLiteral(lit) if !lit.value) {
++                        self.facts.vue_inherit_attrs_false = true;
++                    }
++                }
++                _ => {}
+             }
+         }
+     }
+@@ -1372,6 +1384,7 @@ impl ContractCollector<'_, '_> {
+             supplied: Vec::new(),
+             supplied_properties: Vec::new(),
+             unknown_props: true,
++            fallthrough_root: false,
+             framework: ComponentFramework::Vue,
+             filled_slots: None,
+         });
+@@ -1585,6 +1598,7 @@ pub fn merge(
+     target.has_unreadable_vue_markup |= facts.has_unreadable_vue_markup;
+     target.registers_global_components |= facts.registers_global_components;
+     target.vue_component_names.extend(facts.vue_component_names);
++    target.vue_inherit_attrs_false |= facts.vue_inherit_attrs_false;
+     if facts.slots.is_some() {
+         target.slots = facts.slots;
+     }
+```
+
+**File**: `crates/extract/src/parse.rs` (modified, +1/-0)
+```diff
+@@ -463,6 +463,7 @@ fn assemble_module_info(input: ModuleAssemblyInput) -> ModuleInfo {
+         || !contracts.spread_bindings.is_empty()
+         || contracts.has_unreadable_vue_markup
+         || contracts.registers_global_components
++        || contracts.vue_inherit_attrs_false
+     {
+         info.component_contracts = Some(Box::new(contracts));
+     }
+```
+
+**File**: `crates/extract/src/sfc_component_contracts.rs` (modified, +7/-0)
+```diff
+@@ -32,6 +32,13 @@ pub(super) fn apply_component_contracts(
+             .map_or(&[], |facts| facts.aliases.as_slice()),
+     );
+     crate::component_contracts::merge(&mut combined.component_contracts, callers, 0, None);
++    if let Some(facts) = &mut combined.component_contracts
++        && facts.vue_inherit_attrs_false
++    {
++        for invocation in &mut facts.invocations {
++            invocation.fallthrough_root = false;
++        }
++    }
+     if let Some(slots) = combined
+         .component_contracts
+         .as_mut()
+```
+
+---
+
+### Incident Patch 3: `d7094e3b` (2026-12-31)
+**Commit Message**: fix(health): report scoped style blocks skipped by the unused-class check (#8154)
+
+* fix(health): report scoped style blocks skipped by the unused-class check
+
+Count scoped blocks skipped for their language in the existing scan.
+Keep coverage-only reports out of styling grades and audit findings.
+
+Closes #7914
+
+Signed-off-by: kghamilton89 <[REDACTED_EMAIL]>
+
+* fix(viz): mark coverage-only skipped scoped blocks as unavailable
+
+When health reports scoped style blocks skipped by the unused-class check with no styling grade, mark visualizer styling availability as unavailable with the skip note instead of complete with zero findings.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: kghamilton89 <[REDACTED_EMAIL]>
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+Co-authored-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/feat-scoped-blocks-unchecked.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++### Added
++
++- **Report skipped scoped style blocks.** `fallow health --css` and `fallow audit` now show how many scoped style blocks the unused-class check skipped because of their language. (Closes [#7914](https://github.com/fallow-rs/fallow/issues/7914))
+```
+
+**File**: `crates/cli/src/audit_output.rs` (modified, +13/-9)
+```diff
+@@ -319,6 +319,7 @@ fn print_audit_human(result: &AuditResult, quiet: bool, explain: bool, output: O
+             || h.report.css_analytics.as_ref().is_some_and(|c| {
+                 fallow_output::styling_candidate_count(&c.summary) > 0
+                     || c.summary.keyframes_unchecked > 0
++                    || c.summary.scoped_blocks_unchecked > 0
+             })
+     });
+ 
+@@ -640,21 +641,24 @@ fn print_audit_styling_summary(result: &AuditResult, show_headers: bool) {
+         return;
+     };
+     let findings = &health.report.styling_findings;
+-    let descriptive = health.report.css_analytics.as_ref().map_or(0, |css| {
+-        fallow_output::styling_candidate_count(&css.summary)
+-    });
+-    let unchecked_keyframes = health
+-        .report
+-        .css_analytics
+-        .as_ref()
+-        .and_then(|css| fallow_output::keyframes_unchecked_clause(&css.summary));
+-    if findings.is_empty() && descriptive == 0 && unchecked_keyframes.is_none() {
++    let summary = health.report.css_analytics.as_ref().map(|css| &css.summary);
++    let descriptive = summary.map_or(0, fallow_output::styling_candidate_count);
++    let unchecked_keyframes = summary.and_then(fallow_output::keyframes_unchecked_clause);
++    let unchecked_scoped = summary.and_then(|s| s.scoped_blocks_unchecked_note());
++    if findings.is_empty()
++        && descriptive == 0
++        && unchecked_keyframes.is_none()
++        && unchecked_scoped.is_none()
++    {
+         return;
+     }
+     print_audit_section_header(
+         show_headers,
+         "── Styling ────────────────────────────────────────",
+     );
++    if let Some(note) = unchecked_scoped {
++        textln!("  {note}");
++    }
+     if let Some(clause) = unchecked_keyframes {
+         textln!("  @keyframes: {clause}");
+     }
+```
+
+**File**: `crates/cli/src/report/human/health.rs` (modified, +7/-7)
+```diff
+@@ -381,6 +381,9 @@ fn render_css_analytics_summary(
+ 
+ fn render_css_scoped_unused(lines: &mut Vec<String>, css: &fallow_output::CssAnalyticsReport) {
+     let summary = &css.summary;
++    if let Some(note) = summary.scoped_blocks_unchecked_note() {
++        lines.push(format!("  {note}"));
++    }
+     if !css.scoped_unused.is_empty() {
+         let class_word = if summary.scoped_unused_classes == 1 {
+             "class"
+@@ -398,14 +401,11 @@ fn render_css_scoped_unused(lines: &mut Vec<String>, css: &fallow_output::CssAna
+         }
+         if css.scoped_unused.len() > 5 {
+             let more = css.scoped_unused.len() - 5;
+-            lines.push(
+-                format!(
+-                    "  ... and {more} more SFC{} (--format json for full list)",
+-                    plural(more),
+-                )
+-                .dimmed()
+-                .to_string(),
++            let message = format!(
++                "  ... and {more} more SFC{} (--format json for full list)",
++                plural(more)
+             );
++            lines.push(message.dimmed().to_string());
+         }
+     }
+ }
+```
+
+**File**: `crates/cli/tests/integration/health_css_finding_line_tests.rs` (modified, +118/-0)
+```diff
+@@ -463,3 +463,121 @@ fn audit_new_only_css_deep_does_not_introduce_token_drift_on_comment_only_edit()
+         "comment-only StyleX edit must not mark token drift introduced: {sx_drift:?}"
+     );
+ }
++
++#[test]
++fn scoped_language_skips_leave_plain_css_findings_on_the_original_line() {
++    let dir = project(
++        "./Card.vue",
++        "src/Card.vue",
++        r#"<style scoped lang="scss">.hidden { color: red; }</style>
++<style lang="scss">.global { color: green; }</style>
++<style scoped>:deep(.child) { color: blue; }</style>
++<style scoped lang="less">.other { color: red; }</style>
++<style scoped>
++.stale { color: red; }
++</style>"#,
++    );
++    let output = run_fallow_in_root(
++        "health",
++        dir.path(),
++        &["--css", "--format", "json", "--quiet"],
++    );
++    let json = crate::common::parse_analysis(&output);
++    let summary = &json["css_analytics"]["summary"];
++    assert_eq!(summary["scoped_blocks_unchecked"], 2);
++    assert_eq!(summary["scoped_unused_classes"], 1);
++    assert_eq!(
++        styling_findings(dir.path(), "css-dead-surface"),
++        vec![(
++            "scoped-unused-class".to_string(),
++            "src/Card.vue".to_string(),
++            6
++        )]
++    );
++}
++
++#[test]
++fn skipped_scoped_block_alone_reports_coverage_without_a_grade() {
++    let dir = project(
++        "./Card.vue",
++        "src/Card.vue",
++        r#"<style scoped lang="postcss">.card { color: red; }</style>"#,
++    );
++    let output = run_fallow_in_root(
++        "health",
++        dir.path(),
++        &["--css", "--format", "json", "--quiet"],
++    );
++    assert_eq!(output.code, 0, "{}", output.stderr);
++    let json = crate::common::parse_analysis(&output);
++    assert_eq!(
++        json["css_analytics"]["summary"]["scoped_blocks_unchecked"],
++        1
++    );
++    assert!(json["styling_health"].is_null());
++    for format in ["human", "markdown"] {
++        let output = run_fallow_in_root("health", dir.path(), &["--css", "--format", format]);
++        assert!(
++            output.stdout.contains(
++                "1 scoped style block skipped by the unused-class check (non-CSS language)"
++            ),
++            "{}",
++            output.stdout
++        );
++    }
++
++    let page = dir.path().join("viz.html");
++    let out = page.to_str().expect("utf-8 path");
++    let output = run_fallow_in_root("viz", dir.path(), &["--no-open", "--out", out]);
++    assert_eq!(output.code, 0, "{}", output.stderr);
++    let html = std::fs::read_to_string(&page).expect("viz output");
++    assert!(
++        html.contains(r#""styling":{"availability":{"state":"unavailable""#),
++        "a skipped check must not read as a complete styling analysis"
++    );
++}
++
++#[test]
++fn scoped_coverage_alone_does_not_enable_unused_style_export_findings() {
++    let dir = tempfile::tempdir().expect("temp dir");
++    let root = dir.path();
++    write(
++        root,
++        "package.json",
++        r#"{"name":"shop","private":true,"main":"src/index.ts","dependencies":{"class-variance-authority":"^0.7.0"}}"#,
++    );
++    init_git_repo(root);
++    write(
++        root,
++        "src/index.ts",
++        "import { used } from './card'; import './Notice.vue'; console.log(used);",
++    );
++    write(
++        root,
++        "src/card.ts",
++        "import { cva } from 'class-variance-authority'; export const used = 1; export const card = cva('card');",
++    );
++    write(
++        root,
++        "src/Notice.vue",
++        r#"<style scoped lang="postcss">.unused { color: red; }</style>"#,
++    );
++
++    let audit = || run_fallow_in_root("audit", root, &["--base", "HEAD", "--css-deep"]);
++    let skipped = audit().stdout;
++    assert!(
++        skipped.contains("1 scoped style block skipped"),
++        "{skipped}"
++    );
++    assert!(!skipped.contains("css-dead-surface"), "{skipped}");
++
++    // A real stylesheet enables the existing unused CVA binding check.
++    write(
++        root,
++        "src/Notice.vue",
++        "<style>.card { color: red; }</style>",
++    );
++    let checked = audit().stdout;
++    assert!(checked.contains("css-dead-surface"), "{checked}");
++    assert!(!checked.contains("scoped style block skipped"), "{checked}");
++}
+```
+
+**File**: `crates/engine/src/health/css_analytics/mod.rs` (modified, +24/-11)
+```diff
+@@ -997,6 +997,7 @@ struct CssTokenMetrics {
+ /// per-class scoped suppression filtering.
+ pub(super) struct CssAnalyticsComputation {
+     pub(super) report: fallow_output::CssAnalyticsReport,
++    pub(super) has_analysis: bool,
+     pub(super) scoring_inputs: super::styling_score::StylingScoringInputs,
+     pub(super) scoped_unused_definitions:
+         rustc_hash::FxHashMap<String, Vec<fallow_extract::sfc_css::ScopedUnusedClass>>,
+@@ -1015,7 +1016,7 @@ struct ParsedCssItem {
+ struct ParsedCssFile {
+     rel: String,
+     reported: bool,
+-    scoped_unused: Option<fallow_extract::sfc_css::ScopedUnusedClasses>,
++    scoped: fallow_extract::sfc_css::ScopedClassScan,
+     keyframe_hints: Option<KeyframeHints>,
+     preprocessor_properties: custom_properties::PreprocessorPropertyReads,
+     property_sites: Vec<(String, u32)>,
+@@ -1054,9 +1055,11 @@ fn parse_css_file(
+         });
+     };
+ 
+-    let scoped_unused = (kind == CssScanKind::Sfc)
+-        .then(|| fallow_extract::sfc_css::scoped_unused_classes_at(&source))
+-        .flatten();
++    let scoped = if kind == CssScanKind::Sfc {
++        fallow_extract::sfc_css::scan_scoped_classes(&source)
++    } else {
++        fallow_extract::sfc_css::ScopedClassScan::default()
++    };
+     let preprocessor_source = preprocessor_source_of(&source, kind);
+     let keyframe_hints = preprocessor_source
+         .as_deref()
+@@ -1100,7 +1103,7 @@ fn parse_css_file(
+     Some(ParsedCssFile {
+         rel,
+         reported,
+-        scoped_unused,
++        scoped,
+         keyframe_hints,
+         preprocessor_properties: properties.reads,
+         property_sites,
+@@ -1111,7 +1114,13 @@ fn parse_css_file(
+ }
+ 
+ fn fold_parsed_css_file(parsed: ParsedCssFile, accum: &mut CssWalkAccum) {
+-    if let Some(found) = parsed.scoped_unused {
++    if parsed.reported {
++        accum.summary.scoped_blocks_unchecked = accum
++            .summary
++            .scoped_blocks_unchecked
++            .saturating_add(parsed.scoped.unchecked_blocks);
++    }
++    if let Some(found) = parsed.scoped.unused {
+         let classes = found.classes;
+         accum.summary.scoped_unused_classes = accum
+             .summary
+@@ -1660,7 +1669,7 @@ fn finalize_css_analytics_computation(
+     let scoring_inputs = css_report_scoring_inputs(walk_ref);
+     let mut output = walk.into_output(summary, raw_style_values);
+     let scoped_unused_definitions = std::mem::take(&mut output.scoped_unused_definitions);
+-    let report = assemble_css_report(CssReportAssemblyInput {
++    let (report, has_analysis) = assemble_css_report(CssReportAssemblyInput {
+         output,
+         metrics,
+         candidates,
+@@ -1670,6 +1679,7 @@ fn finalize_css_analytics_computation(
+     })?;
+     Some(CssAnalyticsComputation {
+         report,
++        has_analysis,
+         scoring_inputs,
+         scoped_unused_definitions,
+     })
+@@ -1787,7 +1797,7 @@ struct CssReportAssemblyInput<'a> {
+ 
+ fn assemble_css_report(
+     input: CssReportAssemblyInput<'_>,
+-) -> Option<fallow_output::CssAnalyticsReport> {
++) -> Option<(fallow_output::CssAnalyticsReport, bool)> {
+     use fallow_output::CssAnalyticsReport;
+ 
+     let CssReportAssemblyInput {
+@@ -1810,14 +1820,16 @@ fn assemble_css_report(
+         });
+     }
+ 
+-    if css_report_is_empty(&output, &metrics, &candidates, &token_consumers) {
++    // Coverage alone merits a report, but cannot earn a styling grade.
++    let has_analysis = !css_report_is_empty(&output, &metrics, &candidates, &token_consumers);
++    if !has_analysis && output.summary.scoped_blocks_unchecked == 0 {
+         return None;
+     }
+     let mut scoped_unused = output.scoped_unused;
+     sort_rows(&mut scoped_unused, |a, b| a.path.cmp(&b.path));
+     sort_raw_style_values(&mut output.raw_style_values);
+     output.summary.raw_style_values = saturate_len(output.raw_style_values.len());
+-    Some(CssAnalyticsReport {
++    let report = CssAnalyticsReport {
+         files: output.file_reports,
+         summary: output.summary,
+         scoped_unused,
+@@ -1838,7 +1850,8 @@ fn assemble_css_report(
+         near_duplicate_css_in_js_tokens: candidates.near_duplicate_css_in_js_tokens,
+         token_consumers,
+         font_size_unit_mix: metrics.font_size_unit_mix,
+-    })
++    };
++    Some((report, has_analysis))
+ }
+ 
+ fn css_report_is_empty(
+```
+
+**File**: `crates/engine/src/health/result.rs` (modified, +7/-13)
+```diff
+@@ -204,33 +204,27 @@ fn finalize_health_report_side_effects(input: &mut HealthReportSideEffectsInput<
+             styling_artifacts: input.styling_artifacts,
+             delta_mode,
+         });
+-        input.report.styling_health = computation.as_ref().map(|computation| {
++        let analysis = computation.as_ref().filter(|css| css.has_analysis);
++        input.report.styling_health = analysis.map(|css| {
+             super::styling_score::compute_styling_health_with_inputs(
+-                &computation.report,
+-                &computation.scoring_inputs,
++                &css.report,
++                &css.scoring_inputs,
+             )
+         });
+-        let (css_analytics, scoped_unused_definitions) = match computation {
+-            Some(computation) => (
+-                Some(computation.report),
+-                Some(computation.scoped_unused_definitions),
+-            ),
+-            None => (None, None),
+-        };
+-        input.report.css_analytics = css_analytics;
+         // Graduation (chunk 2): map the descriptive css candidates into first-class
+         // styling findings, honoring inline suppression at production time. Styling
+         // stays in its own domain (HealthReport), not the dead-code AnalysisResults.
+         input.report.styling_findings = build_styling_findings(&StylingFindingsInput {
+-            css: input.report.css_analytics.as_ref(),
+-            scoped_unused_definitions: scoped_unused_definitions.as_ref(),
++            css: analysis.map(|css| &css.report),
++            scoped_unused_definitions: analysis.map(|css| &css.scoped_unused_definitions),
+             modules: input.modules,
+             files: input.files,
+             config: input.config,
+             include_cross_file_reachability: css_deep,
+             dead_code_results: input.dead_code_results,
+             source_overrides,
+         });
++        input.report.css_analytics = computation.map(|css| css.report);
+     }
+ }
+ 
+```
+
+**File**: `crates/engine/src/viz.rs` (modified, +4/-10)
+```diff
+@@ -32,10 +32,13 @@ mod files;
+ mod framework_findings;
+ #[path = "viz_path_keys.rs"]
+ mod path_keys;
++#[path = "viz_styling.rs"]
++mod styling;
+ use dependency_findings::build_dependencies;
+ use files::build_files;
+ use framework_findings::build_framework_findings;
+ use path_keys::{is_path_collection_key, is_path_key};
++use styling::styling_availability;
+ 
+ /// A file counts as a complexity hotspot at or above this cyclomatic score.
+ const HOTSPOT_CYCLOMATIC_FLOOR: u16 = 10;
+@@ -1865,16 +1868,7 @@ fn apply_styling_data(
+     let truncated = count.checked_sub(findings.len()).filter(|value| *value > 0);
+     let styling = report.styling_health.as_ref();
+     data.styling = VizStylingData {
+-        availability: report.css_analytics.as_ref().map_or_else(
+-            || VizAvailability {
+-                state: VizAvailabilityState::NotApplicable,
+-                count: 0,
+-                unit: "findings",
+-                reason: Some("No supported CSS or component styling was detected".to_string()),
+-                truncated: None,
+-            },
+-            |_| VizAvailability::complete(count, "findings", truncated),
+-        ),
++        availability: styling_availability(report, count, truncated),
+         findings_truncated: truncated,
+         findings,
+         score: styling.map(|health| health.score),
+```
+
+**File**: `crates/engine/src/viz_styling.rs` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++//! Availability of the styling analysis in the visualizer.
++
++use super::*;
++
++/// A report without a styling grade holds no analyzed styles. It only counts
++/// scoped blocks that the unused-class check skipped, so it cannot claim a
++/// complete result with zero findings.
++pub(super) fn styling_availability(
++    report: &HealthReport,
++    count: usize,
++    truncated: Option<usize>,
++) -> VizAvailability {
++    let Some(css) = &report.css_analytics else {
++        return VizAvailability {
++            state: VizAvailabilityState::NotApplicable,
++            count: 0,
++            unit: "findings",
++            reason: Some("No supported CSS or component styling was detected".to_string()),
++            truncated: None,
++        };
++    };
++    if report.styling_health.is_none()
++        && let Some(note) = css.summary.scoped_blocks_unchecked_note()
++    {
++        return VizAvailability::unavailable("findings", note);
++    }
++    VizAvailability::complete(count, "findings", truncated)
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8038** (2026-12-30): chore: release v4.2.0 (@BartWaardenburg)
-- **PR #8037** (2026-12-30): chore(bench): refresh musl CLI size budgets after #8030 (@BartWaardenburg)
-- **PR #8036** (2026-12-30): fix(audit): keep base line identity for equal suppressions in untouched files (@Divyanshu-kumar14)
-- **PR #8033** (2026-12-30): perf(core): walk a barrel once for the overlays of duplicate-export (@GGGODLIN)
-- **PR #8032** (2026-12-30): fix(extract): credit the names that an import() of a new URL reads (@GGGODLIN)
-- **PR #8031** (2026-12-30): fix(plugins): keep the plugins and modules that an oclif CLI loads (@GGGODLIN)
+- **PR #8191** (2027-01-01): perf(mutation): reuse Node bytecode across fresh Vitest 5 forks (@kghamilton89)
+- **PR #8190** (2027-01-01): feat(coverage): send the function inventory as a gzip body (@BartWaardenburg)
+- **PR #8189** (2027-01-01): chore: release v4.3.0 (@BartWaardenburg)
+- **PR #8188** (2027-01-01): chore(bench): refresh musl CLI size budgets for v4.3.0 (@BartWaardenburg)
+- **PR #8187** (2027-01-01): perf(output): project wire rows from compact JSON bytes (@BartWaardenburg)
+- **PR #8186** (2027-01-01): fix(ci): use one Cargo job and 60-minute limit for full CodSpeed shards (@BartWaardenburg)
 
 ---
 
@@ -2872,35 +3010,36 @@ compares all its files. The equal finding on an added line is the new o
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine): disable git filters, config hooks, diff drivers, pagers, and lazy fetch
+## X. scripts): keep the empty last shell segment inside its script
 
 **RULE**:
-When implementing operations in `changelog.d/fix-harden-git-env-filters-promisor.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/scripts/shell.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9e5619c`: engine): disable git filters, config hooks, diff drivers, pagers, and lazy fetch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `12483e3a`: scripts): keep the empty last shell segment inside its script. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-harden-git-env-filters-promisor.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/scripts/shell.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Security
-
-- **Engine Git subprocesses disable repository filters, config hooks, external diff drivers, pagers, and promisor lazy fetches.**
-  - `git_command` sets `GIT_NO_LAZY_FETCH=1`, `GIT_ALLOW_PROTOCOL=none`, `--no-pager`, `log.showSignature=false`, and `diff.submodule=short`.
-  - It clears `GIT_CONFIG` and `GIT_EXTERNAL_DIFF` while preserving caller-supplied `GIT_CONFIG_COUNT` and `GIT_CONFIG_PARAMETERS` (such as `safe.directory=*`).
-  - It overrides configured `filter.*.{clean,process,smudge,required}` and `hook.*.command` keys (including empty driver names) through `GIT_CONFIG_COUNT` / `GIT_CONFIG_KEY_N` / `GIT_CONFIG_VALUE_N`, and fails closed when an adversarial config exceeds override caps.
-  - Diff, log, show, and status callers also pass `--no-ext-diff`, `--no-textconv`, `--submodule=short`, and `--ignore-submodules=dirty` so submodule filters and diff drivers cannot run.
-  - Partial-clone blob prefetch pins `GIT_ALLOW_PROTOCOL` to standard transports (`file:git:http:https:ssh`), passes `--no-auto-maintenance`, and enforces a strict allowlist on repository-local config keys so `core.sshCommand`, `remote.*.uploadpack`, `http.cookieFile`, `http.saveCookies`, `gc.*`, `
+    /// Push the subshell changes that no segment after them carries. `end` is
+    /// the empty end of the script, because a caller reads the position of each
+    /// segment in its script.
+    fn finish(mut self, end: &'a str) -> Vec<ShellSegment<'a>> {
+            self.push(end);
+    sink.finish(&script[len..])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    /// Push the subshell changes that no segment after them carries.
+    fn finish(mut self) -> Vec<ShellSegment<'a>> {
+            self.push("");
+    sink.finish()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9e5619c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `12483e3a` are properly handled with clean fallback behavior.

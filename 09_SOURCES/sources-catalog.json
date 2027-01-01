@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "25b2b78c",
+    "sourceVersion": "ebdf4efa",
     "license": "Apache-2.0",
-    "contentHash": "d966b5ad8cdee4ccc97a4bbb63cbb3397d7e3f5f03bb9156e005a63f6a20bc22",
-    "lastHarvestedAt": "2027-01-01T18:17:16.530Z",
+    "contentHash": "9ec0706a4582822cd19c63c519a1b732b62f555afc8112b6d83a584642fc39f2",
+    "lastHarvestedAt": "2027-01-01T19:30:38.820Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "12227e39",
+    "sourceVersion": "551ea5b9",
     "license": "MIT",
-    "contentHash": "e01d8a7fc131f9debe8769fc6c515f0f79ff97e9b7889e0af994be0fb06cde63",
-    "lastHarvestedAt": "2026-12-30T19:57:47.631Z",
+    "contentHash": "76d027489fa32cb70b24e17533b81927a39001b4bf2132f61b9f2a9c3cc0e6c4",
+    "lastHarvestedAt": "2027-01-01T19:30:24.966Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -14195,8 +14195,8 @@
     "sourceUrl": "https://huggingface.co/ai-coustics/quail-voice-focus",
     "sourceVersion": "hf-ai-coustics-quail-voice-focus",
     "license": "Open-Source",
-    "contentHash": "bf7fe893370183495612faf9a4abd87403f8e37e663022938fdbfab72ca200bd",
-    "lastHarvestedAt": "2026-12-18T09:44:38.408Z",
+    "contentHash": "7b6448b12786078990c88e75a185387d56f673d49deaa1992b98a426af8cc6bc",
+    "lastHarvestedAt": "2027-01-01T19:30:20.757Z",
     "learningId": "learn-huggingface-ai-coustics-quail-voice-focus"
   },
   "neuralnomadsai-codenomad": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T18:33:22.460Z",
+  "updated_at": "2027-01-01T19:30:44.538Z",
   "stats": {
-    "total_discovered": 25418,
-    "approved_pending_harvest": 24170,
+    "total_discovered": 25419,
+    "approved_pending_harvest": 24171,
     "harvested_count": 0,
     "rejected_count": 1248,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24164,
+      "COMMUNITY_AND_EXPERT": 24165,
       "OFFICIAL_DOCUMENTATION": 724,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -550496,6 +550496,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-gguf-learnings.md",
         "fileName": "hf-pewdsiepie-ajax-9b-gguf-learnings.md"
+      }
+    },
+    "SRC-6E165B132FE4": {
+      "id": "SRC-6E165B132FE4",
+      "url": "https://github.com/fallow-rs/fallow/issues/7914",
+      "title": "https://github.com/fallow-rs/fallow/issues/7914",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T19:30:44.538Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
       }
     }
   }

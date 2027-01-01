@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T19:11:41.321Z",
+  "last_updated": "2027-01-01T19:30:51.003Z",
   "total_records": 5190,
   "domains": {
     "A": {
@@ -18953,8 +18953,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "2a318c12699c44f32dd2e4bbbb966992d7993f4e57928d5628de49c79fe91da9",
-      "created_at": "2027-01-01T18:17:17.643Z"
+      "content_hash": "a64997bcc0410594dcdcde4475e4ffe5fb52dabffa50702e0647856df8aad55f",
+      "created_at": "2027-01-01T19:30:39.937Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19013,8 +19013,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "3fef9c2e470eff9c32239d03381c9ba364b78e63f39ced3343fea9b4f2033403",
-      "created_at": "2027-01-01T17:05:02.057Z"
+      "content_hash": "d4fdcd11d8fc208e1a82a739e907237da050a0daf636e2fe48e3657dac4e5469",
+      "created_at": "2027-01-01T19:30:51.003Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -53342,8 +53342,8 @@
       "title": "Architecture Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-architecture-intelligence-fallow-rs-fallow-core-invariants.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "ca7becc8f484fadaa72ac6b9dbe06b2302c0484e37efd5bb225ce85a09e5d7e1",
-      "created_at": "2026-12-14T23:09:15.611Z"
+      "content_hash": "4c740f1165ccc7fcabff51e61253d90cf39437ffa7531528d47ec9151091bec4",
+      "created_at": "2027-01-01T19:30:26.167Z"
     },
     "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants",
@@ -53351,8 +53351,8 @@
       "title": "Architecture Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-learnings-architecture-intelligence-fallow-rs-fallow-learnings-.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "6eb562eb42bee799b24a237181d49f49788bc325ddc80082c4c0824db8b098f4",
-      "created_at": "2026-12-14T23:10:11.478Z"
+      "content_hash": "bd07e28351a07829b0bdd6091458a95e4565543f4b7147bed4c0b6d7f9c47a1d",
+      "created_at": "2027-01-01T19:30:45.845Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants",
@@ -60072,8 +60072,8 @@
       "title": "Research & Knowledge Intelligence: ai-coustics/quail-voice-focus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-coustics-quail-voice-focus-research-knowledge-intelligence-ai-coustics-qua.md",
       "repository": "ai-coustics/quail-voice-focus",
-      "content_hash": "8bd3f5d62de0019c6d4d35eada899fe06bbd6aabab7f64c0e0b5070f65271f0f",
-      "created_at": "2026-12-09T16:14:26.695Z"
+      "content_hash": "083dd123b02d3fe9d3bb88b94a1275849d9392613fbe080ce06eb6002aa694df",
+      "created_at": "2027-01-01T19:30:21.403Z"
     },
     "DOM-E-2813242A": {
       "record_id": "DOM-E-2813242A",
@@ -60129,8 +60129,8 @@
       "title": "Research & Knowledge Intelligence: hf-ai-coustics-quail-voice-focus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-coustics-quail-voice-focus-learnings-research-knowledge-intelligence-hf-ai.md",
       "repository": "hf-ai-coustics-quail-voice-focus-learnings",
-      "content_hash": "b96f54955b018da64b98fa9039dcea3c8899981b059ef8666b4b83981576cec5",
-      "created_at": "2026-12-09T16:14:46.016Z"
+      "content_hash": "986be675af06a01960f1383140212f7ff7a4fbcc44e2acf3f39947a83ca3f872",
+      "created_at": "2027-01-01T19:30:47.457Z"
     },
     "domain_intelligence-design-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-automattic-harper-core-invariants",

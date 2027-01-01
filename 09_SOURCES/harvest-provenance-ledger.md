@@ -23467,3 +23467,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-paddlepaddle-paddleocr-vl-1-8` | `https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8` | `hf-paddlep` | Multi-dimensional audit evidence | 2027-01-01T19:11:20.631Z |
 | `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `677a2cc1` | Multi-dimensional audit evidence | 2027-01-01T19:11:28.257Z |
 | `learn-github-infracost-infracost` | `https://github.com/infracost/infracost` | `b9f2148d` | Multi-dimensional audit evidence | 2027-01-01T19:11:31.408Z |
+| `learn-huggingface-ai-coustics-quail-voice-focus` | `https://huggingface.co/ai-coustics/quail-voice-focus` | `hf-ai-cous` | Multi-dimensional audit evidence | 2027-01-01T19:30:20.757Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `551ea5b9` | Multi-dimensional audit evidence | 2027-01-01T19:30:24.966Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ebdf4efa` | Multi-dimensional audit evidence | 2027-01-01T19:30:38.820Z |

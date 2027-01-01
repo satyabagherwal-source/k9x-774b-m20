@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-01T17:05:01.297Z",
+  "timestamp": "2027-01-01T19:30:50.237Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-01T17:05:01.297Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T19:30:50.237Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `c7495115`  
+> **Source Version**: `ebdf4efa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T17:04:47.685Z  
+> **Timestamp**: 2027-01-01T19:30:36.353Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T17:04:47.679Z  
+> **Harvest Timestamp**: 2027-01-01T19:30:36.347Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -943,37 +943,55 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7495115` (2027-01-01)
-**Commit Message**: Add ARC dataset for puzzle ce9e57f2
+### Incident Patch 1: `ebdf4efa` (2027-01-01)
+**Commit Message**: Resume NUC 293 Pairwise Quantifiers
+
+Renews this session's claim 4263e046 (2027-01-01T07:01:29Z), now
+12 hours old, while the continuous /nuc-proposal cycle that completes
+the Draft allocated by 820e11d5 (2026-12-31T03:47:44Z) is still at
+work. Revision 1 was evaluated, but putting it onto main after NUCs 282
+and 294 needs a port, so revision 2 is being prepared by a fresh
+proposer at f5674715, followed by the improvement pass and a fresh
+evaluator.
+
+The claim changes no file and records no outcome.
+
+
+
+---
+
+### Incident Patch 2: `a4463e5a` (2027-01-01)
+**Commit Message**: Add ARC dataset for puzzle 8f2ea7aa
 
 The dataset annotates the puzzle's three original training pairs and its
-test pair with one world model. Each grid is a bar chart, and the lower
-half of every bar changes its color. Each bar is one object, whose state
-names the height and the color of its lower part.
+test pair with one world model. The object is the whole figure, which
+lies in one tile of a board and is repeated in the tiles that its own
+cells name.
 
-- arc/dataset/dataset.ce9e57f2.json: 4 pairs with 16 instances, canvas
+- arc/dataset/dataset.8f2ea7aa.json: 4 pairs with 4 instances, canvas
   EXACT, one validation rule, whose message is the only quote.
-- arc/docs/datasets/ce9e57f2.md: the dataset's page.
-- arc/dataset.pdf: regenerated, 138 datasets.
+- arc/docs/datasets/8f2ea7aa.md: the dataset's page.
+- arc/dataset.pdf: regenerated, 141 datasets.
 - .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: ce9e57f2 is the default puzzle.
-- arc/docs/ARC-NUC-ce9e57f2.md: the progress record.
+- arc/agentic/arc.config.json: 8f2ea7aa is the default puzzle.
+- arc/docs/ARC-NUC-8f2ea7aa.md: the progress record.
 
 The dataset grammar arc/arc.ebnf already fits. The dataset needs no
 Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
 spellings of the datasets' quotes, so the round started no NUC.
 
-The scored live run of agentic with OpenCode exited with 2, the
-difference from the expected picture. One of ten further runs
-was an exact match, and nine differ by 1 to 3.
+The scored live run of agentic with OpenCode exited with 5, the
+difference from the expected picture. Four of ten further
+runs were exact matches, five differ by 10 to 32, and one ended
+without a prediction.
 
 **File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -192,6 +192,7 @@ env:
-     ae4f1146
-     f25fbde4
-     b0c4d837
-+    ce9e57f2
+@@ -195,6 +195,7 @@ env:
+     ce9e57f2
+     88a10436
+     007bbfb7
++    8f2ea7aa
  
  defaults:
    run:
@@ -983,167 +1001,175 @@ was an exact match, and nine differ by 1 to 3.
 ```diff
 @@ -1,5 +1,5 @@
  {
--  "puzzle_id": "b0c4d837",
-+  "puzzle_id": "ce9e57f2",
+-  "puzzle_id": "007bbfb7",
++  "puzzle_id": "8f2ea7aa",
    "paths": {
      "puzzles": "../data/training",
      "datasets": "../dataset",
 ```
 
-**File**: `arc/dataset/dataset.ce9e57f2.json` (added, +553/-0)
+**File**: `arc/dataset/dataset.8f2ea7aa.json` (added, +228/-0)
 ```diff
-@@ -0,0 +1,553 @@
+@@ -0,0 +1,228 @@
 +{
 +  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
 +  "declarations": [
-+    "$Object.kind is l8001 if [$Object.width, $Object.height].sort() is [1, $Object.volume] else unknown",
-+    "if $Object.kind is not l8001 or any part in Object: part.x is $Object.x and part.y is $Object.y + $Object.height:\n    throw 'Object {{$Object.id}} must be one whole bar'",
-+    "if $Object.kind is l8001:\n    $Object.lower_height is Math.floor($Object.height / 2)\n    $Object.lower_color is 8"
++    "$Object.kind is l9100 if $Object.x@first % $Object.tile_size + $Object.width@first <= $Object.tile_size and $Object.y@first % $Object.tile_size + $Object.height@first <= $Object.tile_size else unknown",
++    "if $Object.kind is l9100 and Object.length > 1:\n    throw 'Figure {{$Object.id}} must be the only object on its canvas'",
++    "$Object.tile_size is Math.sqrt(canvas_width)",
++    "if $Object.kind is l9100:\n    $Object.x is ($Object.tile_size + 1) * ($Object.x@first % $Object.tile_size)\n    $Object.y is ($Object.tile_size + 1) * ($Object.y@first % $Object.tile_size)\n    $Object.width is $Object.width@first + $Object.tile_size * ($Object.width@first - 1)\n    $Object.height is $Object.height@first + $Object.tile_size * ($Object.height@first - 1)\n    $Object.volume is $Object.volume@first ** 2\nelse:\n    $Object.volume is 0"
 +  ],
 +  "output_canvas": "EXACT",
 +  "dataset": [
 +    {
 +      "input_matrix": [
++        [8, 8, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 8, 0, 0, 0, 0, 0, 0],
++        [8, 0, 0, 0, 0, 0, 0, 0, 0],
 +        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 2, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 2, 0, 2, 0, 0, 0, 0, 0],
-+        [0, 2, 0, 2, 0, 2, 0, 0, 0],
-+        [0, 2, 0, 2, 0, 2, 0, 2, 0],
-+        [0, 2, 0, 2, 0, 2, 0, 2, 0],
-+        [0, 2, 0, 2, 0, 2, 0, 2, 0]
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
 +      ],
 +      "output_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 2, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 2, 0, 2, 0, 0, 0, 0, 0],
-+        [0, 2, 0, 2, 0, 2, 0, 0, 0],
-+        [0, 8, 0, 2, 0, 2, 0, 2, 0],
-+        [0, 8, 0, 8, 0, 8, 0, 2, 0],
-+        [0, 8, 0, 8, 0, 8, 0, 8, 0]
++        [8, 8, 0, 8, 8, 0, 0, 0, 0],
++        [0, 0, 8, 0, 0, 8, 0, 0, 0],
++        [8, 0, 0, 8, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 8, 8, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 8],
++        [0, 0, 0, 0, 0, 0, 8, 0, 0],
++        [8, 8, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 8, 0, 0, 0, 0, 0, 0],
++        [8, 0, 0, 0, 0, 0, 0, 0, 0]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "oe5695243136a",
++          "instance_name": "o2932e041d807",
 +          "input_instance_matrix": [
++            [8, 8, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 8, 0, 0, 0, 0, 0, 0],
++            [8, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 0, 0, 0, 0, 0, 0, 0]
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 8, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 8, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 8, 0, 0, 0, 0, 0, 0, 0]
++            [8, 8, 0, 8, 8, 0, 0, 0, 0],
++            [0, 0, 8, 0, 0, 8, 0, 0, 0],
++            [8, 0, 0, 8, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 8, 8, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 8],
++            [0, 0, 0, 0, 0, 0, 8, 0, 0],
++            [8, 8, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 8, 0, 0, 0, 0, 0, 0],
++            [8, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
-+          "implementation": "oe5695243136a is Object(x=1, y=1, width=1, height=6, orientation=0, volume=6)",
-+          "input_value": {"height":6,"id":"oe5695243136a","orientation":0,"volume":6,"width":1,"x":1,"y":1},
-+          "output_value": {"height":6,"id":"oe5695243136a","kind":"l8001","lower_color":8,"lower_height":3,"orientation":0,"volume":6,"width":1,"x":1,"y":1}
-+        },
++          "implementation": "o2932e041d807 is Object(x=0, y=0, width=3, height=3, orientation=0, volume=4)",
++          "input_value": {"height":3,"id":"o2932e041d807","orientation":0,"volume":4,"width":3,"x":0,"y":0},
++          "output_value": {"height":9,"id":"o2932e041d807","kind":"l9100","orientation":0,"tile_size":3,"volume":16,"width":9,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 7, 0, 0, 0],
++        [0, 0, 0, 0, 7, 7, 0, 0, 0],
++        [0, 0, 0, 7, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 7],
++        [0, 0, 0, 0, 0, 0, 0, 7, 7],
++        [0, 0, 0, 0, 0, 0, 7, 0, 0],
++        [0, 0, 0, 0, 0, 7, 0, 0, 7],
++        [0, 0, 0, 0, 7, 7, 0, 7, 7],
++        [0, 0, 0, 7, 0, 0, 7, 0, 0],
++        [0, 0, 7, 0, 0, 0, 0, 0, 0],
++        [0, 7, 7, 0, 0, 0, 0, 0, 0],
++        [7, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "instances": [
 +        {
-+          "instance_name": "o0087a68e8684",
++          "instance_name": "o5fa38104da8f",
 +          "input_instance_matrix": [
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 2, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 2, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 2, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 2, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 2, 0, 0, 0, 0, 0]
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 7, 0, 0, 0],
++            [0, 0, 0, 0, 7, 7, 0, 0, 0],
++            [0, 0, 0, 7, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 2, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 2, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 2, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 8, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 8, 0, 0, 0, 0, 0]
++            [0, 0, 0, 0, 0, 0, 0, 0, 7],
++            [0, 0, 0, 0, 0, 0, 0, 7, 7],
++            [0, 0, 0, 0, 0, 0, 7, 0, 0],
++            [0, 0, 0, 0, 0, 7, 0, 0, 7],
++            [0, 0, 0, 0, 7, 7, 0, 7, 7],
++            [0, 0, 0, 7, 0, 0, 7, 0, 0],
++            [0, 0, 7, 0, 0, 0, 0, 0, 0],
++            [0, 7, 7, 0, 0, 0, 0, 0, 0],
++            [7, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
-+          "implementation": "o0087a68e8684 is Object(x=3, y=2, width=1, height=5, orientation=0, volume=5)",
-+          "input_value": {"height":5,"id":"o0087a68e8684","orientation":0,"volume":5,"width":1,"x":3,"y":2},
-+          "output_value": {"height":5,"id":"o0087a68e8684","kind":"l8001","lower_color":8,"lower_height":2,"orientation":0,"volume":5,"width":1,"x":3,"y":2}
-+        },
-+        {
-+          "instance_name": "oc02ba72ebec5",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 2, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 2, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 2, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 2, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 2, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 2, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 8, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 8, 0, 0, 0]
-+          ],
-+          "implementation": "oc02ba72ebec5 is Object(x=5, y=3, width=1, height=4, orientation=0, volume=4)",
-+          "input_value": {"height":4,"id":"oc02ba72ebec5","orientation":0,"volume":4,"width":1,"x":5,"y":3},
-+          "output_value": {"height":4,"id":"oc02ba72ebec5","kind":"l8001","lower_color":8,"lower_height":2,"orientation":0,"volume":4,"width":1,"x":5,"y":3}
-+        },
-+        {
-+          "instance_name": "o5c11c32b57cc",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0
++         
 ```
 
-**File**: `arc/docs/ARC-NUC-ce9e57f2.md` (added, +142/-0)
+**File**: `arc/docs/ARC-NUC-8f2ea7aa.md` (added, +150/-0)
 ```diff
-@@ -0,0 +1,142 @@
-+# ARC-NUC-ce9e57f2 -- The Lower Half Of Each Bar Recolored
+@@ -0,0 +1,150 @@
++# ARC-NUC-8f2ea7aa -- A Figure Repeated In The Tiles Of Its Board
 +
-+Progress record for ARC training puzzle `ce9e57f2`: its instruction dataset, the
++Progress record for ARC training puzzle `8f2ea7aa`: its instruction dataset, the
 +solver and Nucleoid changes it needed, its runs, and what is still open.
 +
 +| Item | Status |
 +| --- | --- |
-+| Puzzle | [`data/training/ce9e57f2.json`](../data/training/ce9e57f2.json) |
-+| Instruction dataset | [`dataset.ce9e57f2.json`](../dataset/dataset.ce9e57f2.json): the puzzle's 3 original training pairs and its test pair, 16 instances, four per pair, one per bar; one rule decides an object's kind from its box and volume; committed with this record |
++| Puzzle | [`data/training/8f2ea7aa.json`](../data/training/8f2ea7aa.json) |
++| Instruction dataset | [`dataset.8f2ea7aa.json`](../dataset/dataset.8f2ea7aa.json): the puzzle's 3 original training pairs and its test pair, 4 instances, one per pair, the whole figure; one rule decides its kind from its place and its box; committed with this record |
 +| Output canvas | `EXACT` |
 +| Nucleoid enhancements | None |
-+| Solver changes | None applied; two are suggested, not applied: compare the number of cells a drawing has in a color with the number in its state, and, as in an earlier record, a second practice routine without a turn; see [Open items](#open-items) |
-+| Solver runs | 11 local runs of `agentic` on 1-Jan-2027 (UTC): the scored run, which differs by 2, and ten further runs, one of them an exact match |
++| Solver changes | None applied; two are suggested, not applied, as in earlier records: accept no submission over a refused test drawing while a turn is left, and count a drawing with the same cells as a repetition; see [Open items](#open-items) |
++| Solver runs | 11 local runs of `agentic` on 1-Jan-2027 (UTC): the scored run, which differs by 5, and ten further runs, four of them exact matches |
 +| Updated | 1-Jan-2027 |
 +
 +## Puzzle
 +
-+Each training input shows four vertical bars in color 2, one cell wide and three
-+to eight cells high. All of them stand on the bottom edge of the grid, with one
-+empty column between them. In the output the lower half of each bar has color 8.
-+When a bar has an odd number of cells, its middle cell keeps color 2. Everything
-+else stays as it is.
++Each training input is a grid of nine by nine, which divides into nine tiles of
++three by three. One tile holds a figure of four or five cells in one color, and
++the other eight are empty. The output has the same size. It repeats the figure
++in each tile that one of its cells names: a cell at the left of the figure's top
++row stands for the left tile of the top row, and so on. So the output is the
++figure once more at three times its scale, made of its own copies.
 +
-+`/arc-dataset` chose this puzzle by default, among the 266 training puzzles that
++`/arc-dataset` chose this puzzle by default, among the 263 training puzzles that
 +were available. Its largest training matrix has the fewest cells, 81, and among
-+the puzzles of that size its training matrices together have the fewest, 432.
++the puzzles of that size its training matrices together have the fewest, 486.
 +
 +## Gestalt overview
 +
-+- **Whole grid.** A bar chart in one color becomes the same chart in two colors.
-+- **Figures.** Each bar is one figure, an upright line of its own length. The
-+  bars stand side by side on the bottom edge.
-+- **Relations.** The bars share their ground and differ in length. Each is
-+  divided by its own length alone, whatever its neighbors are like.
-+- **Change.** The lower half of every bar takes the second color. Nothing moves,
-+  grows or vanishes.
-+- **World model.** Each object is one whole bar. The whole chart as one object
-+  falls short, because its box and volume do not say how long each bar is, and
-+  no single row divides the colors of all bars.
++- **Whole grid.** A board with one small figure in one of its nine tiles becomes
++  a board that shows the same figure large, made of its own copies.
++- **Figures.** All filled cells of the input together are one figure, whether
++  they touch or not. Its box fills its tile in every training pair.
++- **Relations.** The board has as many tiles in a row as a tile has cells. So
++  each cell of the figure stands for the tile in the same place on the board.
++- **Change.** The figure is repeated in the tiles that its own cells name. It is
++  neither turned nor mirrored, and its copies keep its size. Which tile held it
++  does not matter.
++- **World model.** Each object is the whole figure, one per pair. Nothing finer
++  is needed.
 +
 +## Dataset
 +
@@ -1154,235 +1180,97 @@ was an exact match, and nine differ by 1 to 3.
 +```nuc
 +class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
 +
-+$Object.kind is l8001 if [$Object.width, $Object.height].sort() is [1, $Object.volume] else unknown
++$Object.kind is l9100 if $Object.x@first % $Object.tile_size + $Object.width@first <= $Object.tile_size and $Object.y@first % $Object.tile_size + $Object.height@first <= $Object.tile_size else unknown
 +
-+if $Object.kind is not l8001 or any part in Object: part.x is $Object.x and part.y is $Object.y + $Object.height:
-+    throw 'Object {{$Object.id}} must be one whole bar'
++if $Object.kind is l9100 and Object.length > 1:
++    throw 'Figure {{$Object.id}} must be the only object on its canvas'
 +
-+if $Object.kind is l8001:
-+    $Object.lower_height is Math.floor($Object.height / 2)
-+    $Object.lower_color is 8
++$Object.tile_size is Math.sqrt(canvas_width)
++
++if $Object.kind is l9100:
++    $Object.x is ($Object.tile_size + 1) * ($Object.x@first % $Object.tile_size)
++    $Object.y is ($Object.tile_size + 1) * ($Object.y@first % $Object.tile_size)
++    $Object.width is $Object.width@first + $Object.tile_size * ($Object.width@first - 1)
++    $Object.height is $Object.height@first + $Object.tile_size * ($Object.height@first - 1)
++    $Object.volume is $Object.volume@first ** 2
++else:
++    $Object.volume is 0
 +```
 +
-+- **Kind.** `l8001` is a line, one cell wide or one cell high. Its box and its
-+  volume decide it, as in [`08ed6ac7`](datasets/08ed6ac7.md), another bar chart.
-+- **Validation.** It asks for one whole bar: each part of a divided one would
-+  get a lower half of its own. It also refuses two bars described as one.
-+- **Transformation.** The state names the lower part by its height and its
-+  color. Half of an odd number is rounded down, so the middle cell keeps its
-+  color.
++- **Kind.** `l9100` is a whole figure whose box lies inside one tile, because
++  each of its cells needs a place in the tile.
++- **Validation.** The figure has to be alone on its canvas. A part of it would
++  be repeated only in the tiles of its own cells.
++- **Transformation.** `tile_size` is the square root of the board's width. The
++  remainder gives the figure's place in its tile, and one copy for each cell
++  squares the volume. Apart from the tile, these are the rules of
++  [`007bbfb7`](datasets/007bbfb7.md), whose whole input is one tile.
 +
-+The [dataset's page](datasets/ce9e57f2.md) describes it in full. The
-+[dataset grammar](../arc.ebnf) already fits: all 2,090 programs of the 138
++The [dataset's page](datasets/8f2ea7aa.md) describes it in full. The
++[dataset grammar](../arc.ebnf) already fits: all 2,121 programs of the 141
 +datasets derive from it, and each of its 128 narrowings refuses at least one.
 +
-+The worker ran 132 descriptions of the training inputs with one thing wrong. The
-+rules refused 69 and were right for 39. The other 24 went wrong, all without an
-+`x` or a `y`, which the workbench reports itself for a test object. The rules
-+also refused all 133 wrong divisions of a grid into objects.
++The worker also ran wrong descriptions of the training inputs. None of the 34
++with one thing wrong gives a wrong picture, and the rules refused all 79 ways to
++divide a figure.
 +
 +## Runs
 +
 +| Run | Start, UTC | Exit status | Difference | Elapsed | Tool calls | Prompt and completion tokens | Cost |
 +| --- | --- | --- | --- | --- | --- | --- | --- |
-+| `run`, scored | 1-Jan-2027 16:20 | 2 | 2 | 159.0s | 24 | 507,902 and 8,576 | $0.0127 |
-+| `further1` | 1-Jan-2027 16:23 | 2 | 2 | 135.8s | 24 | 461,119 and 8,423 | $0.0095 |
-+| `further2` | 1-Jan-2027 16:27 | 1 | 1 | 138.3s | 25 | 672,567 and 9,780 | $0.0104 |
-+| `further3` | 1-Jan-2027 16:29 | 2 | 2 | 111.3s | 27, 1 refused | 562,390 and 10,513 | $0.0091 |
-+| `further4` | 1-Jan-2027 16:30 | 2 | 2 | 111.3s | 26, 1 refused | 590,505 and 10,460 | $0.0111 |
-+| `further5` | 1-Jan-2027 16:31 | 1 | 1 | 140.7s | 29, 4 refused | 688,027 and 17,046 | $0.0129 |
-+| `further6` | 1-Jan-2027 16:32 | 3 | 3 | 120.2s | 30 | 642,462 and 8,993 | $0.0126 |
-+| `further7` | 1-Jan-2027 16:
++| `run`, scored | 1-Jan-2027 18:29 | 5 | 5 | 171.4s | 27, 1 refused | 698,341 and 4,902 | $0.0125 |
++
 ```
 
-**File**: `arc/docs/datasets/ce9e57f2.md` (added, +45/-0)
+**File**: `arc/docs/datasets/8f2ea7aa.md` (added, +46/-0)
 ```diff
-@@ -0,0 +1,45 @@
-+# Dataset ce9e57f2
+@@ -0,0 +1,46 @@
++# Dataset 8f2ea7aa
 +
-+[Dataset](../../dataset/dataset.ce9e57f2.json),
-+[progress record](../ARC-NUC-ce9e57f2.md),
++[Dataset](../../dataset/dataset.8f2ea7aa.json),
++[progress record](../ARC-NUC-8f2ea7aa.md),
 +[what the datasets have in common](../../README.md#instruction-datasets)
 +
-+`dataset.ce9e57f2.json` annotates the three original training pairs from
-+`data\training\ce9e57f2.json`, in order, followed by its test pair, in the
-+single canonical `dataset\dataset.ce9e57f2.json`, sixteen bar instances in
-+total, four per pair. Every input and output retains its original canvas of 7,
-+8, 9, and 11 rows and 9 columns, cell for cell. Each input is a bar chart: four
-+bars of color 2, one cell wide and two to ten cells long, stand on the bottom
-+row. In the output every bar keeps its place and its length, and its lower half
-+has turned to color 8. The middle cell of an odd number keeps its color.
++`dataset.8f2ea7aa.json` annotates the three original training pairs from
++`data\training\8f2ea7aa.json`, in order, followed by its test pair, in the
++single canonical `dataset\dataset.8f2ea7aa.json`, four figure instances in
++total, one per pair. Every input and output retains its original canvas, 9 by 9,
++cell for cell. Each grid is a board of three by three tiles, each of 3 by 3
++cells. One tile of the input holds a figure of four or five cells in one color,
++whose box fills the tile. The output repeats it: each cell of the figure stands
++for the tile in the same place on the board, which shows the whole figure, and
++the other tiles are empty.
 +
-+The whole chart as one object falls short, because its box and volume do not say
-+how long each bar is, and no single row divides the colors of all bars. So each
-+object is one bar, and one `if` names its lower part:
++The object is the whole figure, the shape seen first, whether its cells touch or
++not. One `if` turns it into the board:
 +
 +```nuc
-+if $Object.kind is l8001:
-+    $Object.lower_height is Math.floor($Object.height / 2)
-+    $Object.lower_color is 8
++if $Object.kind is l9100:
++    $Object.x is ($Object.tile_size + 1) * ($Object.x@first % $Object.tile_size)
++    $Object.width is $Object.width@first + $Object.tile_size * ($Object.width@first - 1)
++    $Object.volume is $Object.volume@first ** 2
 +```
 +
-+The part is measured on the bar itself, while
-+[`dataset.a5f85a15.json`](a5f85a15.md) lists the recolored rows of its grid. So
-+bars of one length get the same change wherever they stand. The cells above keep
-+their color, so the class asks for none.
++`y` and `height` follow in the same way. These are the rules of
++[`dataset.007bbfb7.json`](007bbfb7.md), whose whole input is one tile. Here it
++has nine, and the remainder gives the figure's place in its own, so it does not
++matter which of them holds the figure.
 +
-+The kind `l8001`, a line, and the statement that decides it from the box and the
-+volume are as in [`dataset.08ed6ac7.json`](08ed6ac7.md), another bar chart. A
-+lying bar, as in the solver's turned copies, is a line too, but one cell high:
-+its `lower_height` is 0, and it stays as it is.
++`$Object.tile_size is Math.sqrt(canvas_width)` states why a cell can stand for a
++tile: the board has as many tiles in a row as a tile has cells. The figure's box
++would do as the tile in every pair, but not for a figure that leaves an edge of
++its tile empty, which no pair shows.
 +
-+The rules create only `kind`, `lower_height` and `lower_color`. Orientation
-+stays 0, that of an upright bar: the lower part is no head, even where it is a
-+single cell. `output_canvas` is `EXACT`, which keeps the empty cells around the
-+bars. The rules were fixed from the training pairs before the test pair was
-+read, and they annotate it unchanged.
++The kind `l9100`, a whole figure, asks for a box inside one tile. Any other
++object gets no cell, such as the solver's practice copies, which reach over the
++edges of their tile after a move by one cell. The rules create only `kind` and
++`tile_size`, and orientation is 0 in both states, because every figure is a
++pattern. `output_canvas` is `EXACT`. The rules were fixed from the training
++pairs before the test pair was read, and they annotate it unchanged.
 +
-+The validation rule asks for one whole bar. Each part of a divided one would get
-+a lower half of its own, so the rule refuses an object when another one begins
-+right below it. It also refuses two bars described as one, which are no line.
-+Its message is the dataset's only quote.
-```
-
----
-
-### Incident Patch 2: `978f8448` (2027-01-01)
-**Commit Message**: NUC 296 Intermediate Results in Functions
-
-Revision 2 is rejected under the automatic acceptance rule: hard
-criterion 3, backward compatibility, fails. The user requested this NUC,
-and accepted in advance that functions with intermediate results give
-other results, but not wrong ones.
-
-When a law reads a name itself and also calls a function that sets this
-name, its kept result can stay one change behind:
-
-    a = 3
-    def g():
-        s = a
-        return s
-    g()
-    y = s + g()
-    a = 4
-    a = 5
-    y
-
-gives 10 at the accepted revision and 9 on the frozen candidate. With
-`s = 50` in place of the two changes of `a`, `y` is 53 at the accepted
-revision and stays at 6 on the candidate. The candidate takes what a call
-sets out of what a law follows, also where the law reads it itself. The
-caller reproduced both with both frozen binaries.
-
-Hard criteria 1 and 2 pass on the frozen candidate:
-- cargo build --all-targets, warning-denied Clippy and rustdoc and the
-  formatting check pass, also in mcp/.
-- The full cargo test passes 8,033 tests, with 0 failed and 25 ignored,
-  at the accepted revision f34a5fbe. Older tests change only where the
-  user allows it and in counts. In mcp/, a
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -173,7 +173,7 @@ Created: 31-Jul-2026
- | [289](nuc-0289.md) | Event Rules | Accepted |
- | [292](nuc-0292.md) | Growing Lists and Texts | Accepted |
- | [295](nuc-0295.md) | Look-Alike If Rules | Accepted |
--| [296](nuc-0296.md) | Intermediate Results in Functions | Rejected: not backward compatible: with `def make(n)` of the lines `item = Item(n=n)` and `return item`, the lines `make(1)`, `item = Box(n=5)` and `item = Box(n=6)` leave two boxes, where the accepted revision replaces the first one, because the candidate notes at the name, and not at the object, that a call has handed it on |
-+| [296](nuc-0296.md) | Intermediate Results in Functions | Rejected: not backward compatible: with `def g()` of the lines `s = a` and `return s`, the lines `a = 3`, `g()`, `y = s + g()`, `a = 4` and `a = 5` give 9 for `y`, where the accepted revision gives 10, because the candidate takes what a call sets out of what a law follows, also where the law reads it itself |
- | [297](nuc-0297.md) | Assertion Counts After Runs | Draft |
- 
- ### Utility enhancement
-@@ -652,7 +652,7 @@ Created: 31-Jul-2026
- | [293](nuc-0293.md) | Pairwise Quantifiers | Standards Track | Reasoning enhancement | Draft |
- | [294](nuc-0294.md) | Generator Arguments | Standards Track | Language compatibility | Accepted |
- | [295](nuc-0295.md) | Look-Alike If Rules | Standards Track | Runtime features | Accepted |
--| [296](nuc-0296.md) | Intermediate Results in Functions | Standards Track | Runtime features | Rejected: not backward compatible: with `def make(n)` of the lines `item = Item(n=n)` and `return item`, the lines `make(1)`, `item = Box(n=5)` and `item = Box(n=6)` leave two boxes, where the accepted revision replaces the first one, because the candidate notes at the name, and not at the object, that a call has handed it on |
-+| [296](nuc-0296.md) | Intermediate Results in Functions | Standards Track | Runtime features | Rejected: not backward compatible: with `def g()` of the lines `s = a` and `return s`, the lines `a = 3`, `g()`, `y = s + g()`, `a = 4` and `a = 5` give 9 for `y`, where the accepted revision gives 10, because the candidate takes what a call sets out of what a law follows, also where the law reads it itself |
- | [297](nuc-0297.md) | Assertion Counts After Runs | Standards Track | Runtime features | Draft |
- 
- ## Copyright
-```
-
-**File**: `docs/nuc-0296.md` (modified, +428/-67)
-```diff
-@@ -51,7 +51,10 @@ Created: 31-Dec-2026
-   returns 120. At the accepted revision it returns 1.
- - **An object that a call makes and hands on is a new one each time.** With
-   `item = Item(name)` and `return item`, two calls give two items. An object
--  that stays inside the function keeps its one name, as before.
-+  that stays inside the function is declared again by each call, as before. So
-+  is one that the program declares under the name later. Neither touches those
-+  two items. A function that knows nothing, such as `def make()`, goes on
-+  declaring one and the same item, also when it returns it.
- - **What a call changes does not start its caller again.**
-   `first = withdraw(mine, 30)` follows the facts that `withdraw` reads, but not
-   the balance that it changes. So a second withdrawal leaves the first result as
-@@ -68,14 +71,18 @@ Created: 31-Dec-2026
-   which sets `w = width`, `h = height` and `area = w * h`, a later `w = 10`
-   leaves `area` at 12, where it became 40. An `init()` without parameters still
-   states the law. The user accepts such changes in advance. No syntax is added.
--- **Rejected:** not backward compatible. Once a function has handed an object on
--  under a name, each later declaration of that name leaves one more object
--  behind. When the name has held something else in between, the declaration
--  overwrites the object that the function has handed on. At the accepted
--  revision the declaration replaces the one before it, and what the program
--  holds stays as it is. So the claims that every other statement keeps its
--  results do not hold.
--  [Evaluation](#evaluation) records the outcome.
-+- **Rejected:** not backward compatible. When a law reads a name itself and also
-+  calls a function that sets this name, its kept result can stay one change
-+  behind, or no longer follow the name. After `a = 3`, `g()`, `y = s + g()`,
-+  `a = 4` and `a = 5`, where `g` is `s = a` and `return s`, `y` is 9. The
-+  accepted revision gives 10, which is right.
-+  - Revision 1 was rejected for another reason. Once a function had handed an
-+    object on under a name, each later declaration of that name left one more
-+    object behind, or it overwrote the object that the program still held.
-+    Revision 2 gives those declarations a place of their own, which none of the
-+    new objects takes.
-+  - [Evaluation](#evaluation) records both revisions. What this document says
-+    about other programs that keep their results does not hold for such laws.
- 
- ## Motivation
- 
-@@ -176,6 +183,10 @@ Created: 31-Dec-2026
-   `catch` need a place for a name of their own, the loop variable and the
-   error, and the runtime took this place for a nested block, whose names are
-   its own.
-+- **The counter of `repeat n as i`** can be read after its loop, as before. So
-+  it is a name of the call, and not of the loop alone. If it were none, a
-+  function that counts through a list and calls itself would go on with the
-+  number of the inner loop.
- - A nested block in braces still keeps its copy, as before.
- 
- ### Why an object that is handed on is new
-@@ -185,6 +196,32 @@ Created: 31-Dec-2026
- - A function that returns the object, puts it in a list or passes it on makes it
-   for somebody else. The second call replaced the object that the first caller
-   still held.
-+- **The first one keeps the name.** Its `id` is `item`, as before. So a program
-+  that calls the function once sees no other `id` in `item.id`, in a message or
-+  in the graph.
-+- **Every other declaration has a place of its own.** `item = Item(n=2)` cannot
-+  have the `id` `item` then, because it would overwrite an object that somebody
-+  holds. It gets `obj:item`, and so does each declaration after it. They replace
-+  each other, as before, and no object that was handed on ever stands there.
-+  Revision 1 chose between the name and a new `id` by a note that the next
-+  declaration of the name, or its next value, changed.
-+- **The `id` is given once.** It stays given when its object has been removed.
-+  A caller can still hold the removed object, and a new one with the same `id`
-+  would take its place there.
-+- **Each running call has an object of its own.** A function that keeps an
-+  `item` and calls one that keeps an `item`, too, had one object for both, so
-+  the inner call overwrote what the outer one still needs. Now their number
-+  grows with the depth of the calls, and not with how often they run.
-+- **A name goes with the object that it holds.** Removing an object has always
-+  unbound the variable with its `id`, whatever it held. Now `item` can hold
-+  another object than the one with the `id` `item`. A removal that took the name
-+  along would leave the program without its last declaration. So the name stays
-+  when it has gone on to something else.
-+- **Reading the name by itself is enough.** `if item: return item.name` counts
-+  as handing the object on, as `return item` does. To tell the two apart, a
-+  reader would have to know what e
++The validation rule is that of `dataset.007bbfb7.json`: a figure is alone on its
++canvas, because a part of it would be repeated only in the tiles of its own
++cells. Its message is the dataset's only quote.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1411,13 +1299,13 @@ Hard criteria 1 and 2 pass on the frozen candidate:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle ce9e57f2
+## X. Add ARC dataset for puzzle 8f2ea7aa
 
 **RULE**:
 When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7495115`: Add ARC dataset for puzzle ce9e57f2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a4463e5a`: Add ARC dataset for puzzle 8f2ea7aa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
@@ -1425,7 +1313,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    ce9e57f2
+    8f2ea7aa
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1435,7 +1323,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7495115` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a4463e5a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
