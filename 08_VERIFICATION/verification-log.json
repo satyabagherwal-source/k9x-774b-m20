@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-I1RN",
-    "timestamp": "2026-12-30T21:04:24.947Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "89cfd25cab8e798d3b6f67209deaf2c8ac097933fd685dab5bd98c4cb7876e80",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-2TWO",
-    "timestamp": "2026-12-30T21:20:34.536Z",
-    "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
-    "contentHash": "2372f6f42760f223d90cf1f9dcdff10de910bcc47254c6b0eec4db7544c2a9e3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-31Z9",
     "timestamp": "2026-12-30T21:20:44.997Z",
     "repository": "fission/fission",
@@ -7492,6 +7462,36 @@
     "contentHash": "3cca650c8890715e1e93faec4fc054be24ff370f015b82d70d772983d8cf6fcd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-YI3X",
+    "timestamp": "2027-01-01T23:40:31.149Z",
+    "repository": "Alissonerdx/MAGI-2-ComfyUI",
+    "learningId": "learn-huggingface-alissonerdx-magi-2-comfyui",
+    "contentHash": "63209a5e2d9f34c57655aa4c2f07b7d79e8e9d4b09247215239bc8139676361c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-YKFF",
+    "timestamp": "2027-01-01T23:40:34.155Z",
+    "repository": "jesdga/Qwen4-35B-A3B-Basalt",
+    "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
+    "contentHash": "e874848f518854223bbe52361cdd38ef5c0fac7da7ed8b8112937833ac77654e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

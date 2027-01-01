@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T23:23:22.278Z",
-    "lastVerified": "2027-01-01T23:23:22.278Z",
+    "lastChecked": "2027-01-01T23:40:44.833Z",
+    "lastVerified": "2027-01-01T23:40:44.833Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,9 +280,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T22:31:40.945Z",
+    "lastChecked": "2027-01-01T23:40:44.819Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T22:31:40.945Z"
+    "lastVerified": "2027-01-01T23:40:44.819Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1524,9 +1524,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2027-01-01T15:27:49.981Z",
+    "lastChecked": "2027-01-01T23:40:39.770Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2027-01-01T15:27:49.981Z"
+    "lastVerified": "2027-01-01T23:40:39.770Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -3101,9 +3101,9 @@
   "milvus-io-bootcamp": {
     "name": "bootcamp",
     "officialUrl": "https://github.com/milvus-io/bootcamp",
-    "lastChecked": "2026-12-31T12:47:46.496Z",
+    "lastChecked": "2027-01-01T23:40:42.310Z",
     "revisionIdentifier": "b2be8cc8",
-    "lastVerified": "2026-12-31T12:47:46.496Z"
+    "lastVerified": "2027-01-01T23:40:42.310Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -6122,9 +6122,9 @@
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
     "officialUrl": "https://github.com/pytest-dev/pytest-testinfra",
-    "lastChecked": "2026-12-31T16:26:07.536Z",
+    "lastChecked": "2027-01-01T23:40:37.517Z",
     "revisionIdentifier": "9f940906",
-    "lastVerified": "2026-12-31T16:26:07.536Z"
+    "lastVerified": "2027-01-01T23:40:37.517Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -10174,9 +10174,9 @@
   "rickclephas-kmp-nativecoroutines": {
     "name": "KMP-NativeCoroutines",
     "officialUrl": "https://github.com/rickclephas/KMP-NativeCoroutines",
-    "lastChecked": "2026-12-28T22:39:24.393Z",
+    "lastChecked": "2027-01-01T23:40:35.074Z",
     "revisionIdentifier": "fb166e0b",
-    "lastVerified": "2026-12-28T22:39:24.393Z"
+    "lastVerified": "2027-01-01T23:40:35.074Z"
   },
   "aliarifsoydas-sitemap-checker": {
     "name": "sitemap-checker",
@@ -16772,6 +16772,40 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
     "contentHash": "6411fc07f0ae420961e6280bfff751672db49bc8e803379bf2f1480feb533fbd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-alissonerdx-magi-2-comfyui": {
+    "name": "Alissonerdx/MAGI-2-ComfyUI",
+    "officialUrl": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T23:40:29.793Z",
+    "lastVerified": "2027-01-01T23:40:29.793Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-alissonerdx-magi-2-comfyui",
+    "contentHash": "63209a5e2d9f34c57655aa4c2f07b7d79e8e9d4b09247215239bc8139676361c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-jesdga-qwen4-35b-a3b-basalt": {
+    "name": "jesdga/Qwen4-35B-A3B-Basalt",
+    "officialUrl": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T23:40:32.837Z",
+    "lastVerified": "2027-01-01T23:40:32.837Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
+    "contentHash": "e874848f518854223bbe52361cdd38ef5c0fac7da7ed8b8112937833ac77654e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -14505,8 +14505,8 @@
     "sourceUrl": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
     "sourceVersion": "hf-jesdga-qwen4-35b-a3b-basalt",
     "license": "Open-Source",
-    "contentHash": "8776f42392388ea550eb9bfcaab0c12e19b10d750d18d73d7e1889effb1158c0",
-    "lastHarvestedAt": "2026-12-18T14:57:01.013Z",
+    "contentHash": "e874848f518854223bbe52361cdd38ef5c0fac7da7ed8b8112937833ac77654e",
+    "lastHarvestedAt": "2027-01-01T23:40:34.162Z",
     "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt"
   },
   "mengangs-ipadn": {
@@ -15958,5 +15958,15 @@
     "contentHash": "903fb7ef644332ecb50a286c6c5c5c8b793a7656cfc40d920a8616096a011757",
     "lastHarvestedAt": "2027-01-01T18:32:17.792Z",
     "learningId": "learn-huggingface-pewdsiepie-ajax-9b-gguf"
+  },
+  "hf-alissonerdx-magi-2-comfyui": {
+    "repository": "Alissonerdx/MAGI-2-ComfyUI",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI",
+    "sourceVersion": "hf-alissonerdx-magi-2-comfyui",
+    "license": "Open-Source",
+    "contentHash": "63209a5e2d9f34c57655aa4c2f07b7d79e8e9d4b09247215239bc8139676361c",
+    "lastHarvestedAt": "2027-01-01T23:40:31.156Z",
+    "learningId": "learn-huggingface-alissonerdx-magi-2-comfyui"
   }
 }

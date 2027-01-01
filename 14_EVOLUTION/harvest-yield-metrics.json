@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T23:23:17.190Z",
-  "total_cycles_completed": 22004,
-  "total_learnings_persisted": 22004,
+  "last_updated": "2027-01-01T23:40:34.171Z",
+  "total_cycles_completed": 22006,
+  "total_learnings_persisted": 22006,
   "total_rules_promoted": 18411,
   "history": [
-    {
-      "timestamp": "2027-01-01T03:38:41.896Z",
-      "repository": "Aleph-Alpha/Bienenelfe-1.1",
-      "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T03:38:43.752Z",
-      "repository": "apache/arrow",
-      "learningId": "learn-github-apache-arrow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T03:38:57.573Z",
       "repository": "ytsaurus/ytsaurus",
@@ -1403,6 +1389,20 @@
       "repository": "xerj-org/xerj",
       "learningId": "learn-github-xerj-org-xerj",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:40:31.165Z",
+      "repository": "Alissonerdx/MAGI-2-ComfyUI",
+      "learningId": "learn-huggingface-alissonerdx-magi-2-comfyui",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:40:34.171Z",
+      "repository": "jesdga/Qwen4-35B-A3B-Basalt",
+      "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

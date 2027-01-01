@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-01T22:16:40.713Z",
+  "updated_at": "2027-01-01T23:41:27.086Z",
   "statistics": {
-    "total_nodes": 1356,
-    "total_edges": 467,
+    "total_nodes": 1357,
+    "total_edges": 468,
     "domain_distribution": {
-      "D": 624,
+      "D": 625,
       "M": 1,
       "H": 369,
       "J": 46,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 449,
+      "CONSTRAINED_BY_ARCHITECTURE": 450,
       "VERIFIED_BY_TEST": 11,
       "STYLED_BY_DESIGN": 7
     }
@@ -30218,6 +30218,29 @@
       ],
       "created_at": "2027-01-01T22:16:40.713Z",
       "updated_at": "2027-01-01T22:16:40.713Z"
+    },
+    "DOM-D-B96F3318": {
+      "id": "DOM-D-B96F3318",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Alissonerdx/MAGI-2-ComfyUI",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-alissonerdx-magi-2-comfyui-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-alissonerdx-magi-2-comfyui-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-alissonerdx-magi-2-comfyui/hf-alissonerdx-magi-2-comfyui-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T23:40:45.109Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-alissonerdx-magi-2-comfyui)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2027-01-01T23:41:27.085Z",
+      "updated_at": "2027-01-01T23:41:27.085Z"
     }
   },
   "edges": [
@@ -34890,6 +34913,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-A0671B87 [D] with Domain M",
       "created_at": "2027-01-01T18:33:22.308Z"
+    },
+    {
+      "id": "EDGE-2050DF096E65",
+      "sourceId": "DOM-D-B96F3318",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-B96F3318 [D] with Domain M",
+      "created_at": "2027-01-01T23:41:27.085Z"
     }
   ]
 }

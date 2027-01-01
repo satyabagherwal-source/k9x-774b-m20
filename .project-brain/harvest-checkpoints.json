@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T23:23:17.195Z",
+  "last_updated": "2027-01-01T23:40:34.176Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -21952,14 +21952,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
-      "content_hash": "8776f42392388ea550eb9bfcaab0c12e19b10d750d18d73d7e1889effb1158c0",
-      "verified_at": "2026-12-18T14:57:01.034Z",
+      "content_hash": "e874848f518854223bbe52361cdd38ef5c0fac7da7ed8b8112937833ac77654e",
+      "verified_at": "2027-01-01T23:40:34.175Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T14:57:01.034Z"
+      "last_updated": "2027-01-01T23:40:34.175Z"
     },
     "mengangs/ipadn": {
       "repository": "mengangs/ipadn",
@@ -24135,6 +24135,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2027-01-01T18:32:17.804Z"
+    },
+    "Alissonerdx/MAGI-2-ComfyUI": {
+      "repository": "Alissonerdx/MAGI-2-ComfyUI",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-alissonerdx-magi-2-comfyui",
+      "content_hash": "63209a5e2d9f34c57655aa4c2f07b7d79e8e9d4b09247215239bc8139676361c",
+      "verified_at": "2027-01-01T23:40:31.170Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2027-01-01T23:40:31.170Z"
     }
   },
   "repos": {

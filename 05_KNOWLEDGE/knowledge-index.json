@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T23:23:30.933Z",
-  "total_verified_learnings": 9470,
+  "last_updated": "2027-01-01T23:41:35.061Z",
+  "total_verified_learnings": 9471,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44032,
+  "total_items": 44035,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf9f253046ec4a0610b72eb16b7780a9c7983bea6691e4de35d973e26d7cebb0",
+      "content_hash": "6bd595a44a6d2847aa400db3ec723d0c52b65edf318d95829d4eaf283e3fe7c2",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T22:49:16.454Z"
+      "persisted_at": "2027-01-01T23:41:34.630Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "08e3be824c8a2e2190a1c265e70e166b1072648b4a36b6b08dba3538acda3953",
+      "content_hash": "5f669448e368f300d41bcc10164161ef023aa4cc05e2665baf4a666d8d0214fe",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T22:49:16.854Z"
+      "persisted_at": "2027-01-01T23:41:35.061Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -278565,9 +278565,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f6349c2de3ce7b341c1f7bf58434fbd55a97b4d83bafaf7d6c049a5ffea75a7",
+      "content_hash": "1850ee523723351b4b25d3de40414ece3fb60f34ae332a07e9054b8f6bd80b79",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T22:49:15.989Z"
+      "persisted_at": "2027-01-01T23:41:34.131Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -474788,7 +474788,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
       "source_version": "hf-jesdga-qwen4-35b-a3b-basalt",
-      "content_hash": "8776f42392388ea550eb9bfcaab0c12e19b10d750d18d73d7e1889effb1158c0",
+      "content_hash": "e874848f518854223bbe52361cdd38ef5c0fac7da7ed8b8112937833ac77654e",
       "dossier_path": "07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md",
       "promoted_rules": [],
@@ -474797,7 +474797,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T14:57:00.560Z",
+      "verified_at": "2027-01-01T23:40:33.527Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -474814,9 +474814,9 @@
       "title": "Research & Knowledge Intelligence: jesdga/Qwen4-35B-A3B-Basalt Core Invariants",
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",
       "source_version": "hf-jesdga-qwen4-35b-a3b-basalt",
-      "content_hash": "5cef5a4c15b1e67ae9a4102422b27db5686d0d62472837a43a60dbaf29773972",
+      "content_hash": "7aac6a3541c6442956aa41549ee022caec3e9705557d0d9679b0f6028c27a8f6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T14:57:01.519Z"
+      "persisted_at": "2027-01-01T23:40:34.951Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jesdga-qwen4-35b-a3b-basalt-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jesdga-qwen4-35b-a3b-basalt-learnings-core-in",
@@ -474826,9 +474826,9 @@
       "title": "Research & Knowledge Intelligence: hf-jesdga-qwen4-35b-a3b-basalt-learnings Core Invariants",
       "repository": "hf-jesdga-qwen4-35b-a3b-basalt-learnings",
       "source_version": "HEAD",
-      "content_hash": "e29990a9b08c087148193f380fc7c28709e77ef89bfd579ecdd961ed3efeabe8",
+      "content_hash": "629ace41d713a1cf45b2f5daf58a4f268d4b6735526f45c10ccccabe8ab77e42",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T14:57:13.179Z"
+      "persisted_at": "2027-01-01T23:41:29.447Z"
     },
     "rule-13073": {
       "learning_id": "rule-13073",
@@ -603129,13 +603129,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4KWA-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZUA7-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "471785c3a818b85f6709f7de007af4a7b41613ffa6ff72f42f0c9dbd6571ecc6",
+      "content_hash": "52b392bef2e5e02c86b5af13687f07eabd60c77e2dc26509ab0068a9ee0cd192",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T22:49:15.467Z"
+      "persisted_at": "2027-01-01T23:41:33.584Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -621991,6 +621991,57 @@
       "content_hash": "92f485900521f5b2fc7978218ddaa6c13c3a9d3a4f3ed958c4afe00c4d27610f",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T23:23:24.845Z"
+    },
+    "learn-huggingface-alissonerdx-magi-2-comfyui": {
+      "learning_id": "learn-huggingface-alissonerdx-magi-2-comfyui",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Alissonerdx/MAGI-2-ComfyUI",
+      "repository": "Alissonerdx/MAGI-2-ComfyUI",
+      "slug": "hf-alissonerdx-magi-2-comfyui",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI",
+      "source_version": "hf-alissonerdx-magi-2-comfyui",
+      "content_hash": "63209a5e2d9f34c57655aa4c2f07b7d79e8e9d4b09247215239bc8139676361c",
+      "dossier_path": "07_PROJECT_LEARNING/hf-alissonerdx-magi-2-comfyui-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-alissonerdx-magi-2-comfyui-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2027-01-01T23:40:30.597Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-alissonerdx-magi-2-comfyui-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-magi-2-comfyui-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alissonerdx-magi-2-comfyui-research-knowledge-intelligence-alissonerdx-magi-2.md",
+      "title": "Research & Knowledge Intelligence: Alissonerdx/MAGI-2-ComfyUI Core Invariants",
+      "repository": "Alissonerdx/MAGI-2-ComfyUI",
+      "source_version": "hf-alissonerdx-magi-2-comfyui",
+      "content_hash": "11b4aa4c15190e0a1d1fa477b68d856cce8a2f82f7afdae37fb9b2f75e78b18f",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T23:40:31.780Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-alissonerdx-magi-2-comfyui-learnings-core-inv": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-alissonerdx-magi-2-comfyui-learnings-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alissonerdx-magi-2-comfyui-learnings-research-knowledge-intelligence-hf-aliss.md",
+      "title": "Research & Knowledge Intelligence: hf-alissonerdx-magi-2-comfyui-learnings Core Invariants",
+      "repository": "hf-alissonerdx-magi-2-comfyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e763ef05c2b6c8f8ed514cf0d6f56b5e02c3d575d2cee9585937260c4ab022d6",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T23:41:28.103Z"
     }
   },
   "ai-builder-brain": {

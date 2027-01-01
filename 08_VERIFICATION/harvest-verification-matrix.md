@@ -23479,3 +23479,6 @@
 | `CYCLE-20270101-C0AG` | `2027-01-01T23:23:01.624Z` | `CohereLabs/cohere-transcribe-2.0-nano` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-nano-learnings.md` | Yes (`6411fc07...`) |
 | `CYCLE-20270101-C2TG` | `2027-01-01T23:23:04.900Z` | `orf/gping` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17034` | Yes (`ab08048f...`) |
 | `CYCLE-20270101-CCAE` | `2027-01-01T23:23:17.174Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17035` | Yes (`3cca650c...`) |
+| `CYCLE-20270101-YI3X` | `2027-01-01T23:40:31.149Z` | `Alissonerdx/MAGI-2-ComfyUI` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-magi-2-comfyui-learnings.md` | Yes (`63209a5e...`) |
+| `CYCLE-20270101-YKFF` | `2027-01-01T23:40:34.155Z` | `jesdga/Qwen4-35B-A3B-Basalt` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md` | Yes (`e874848f...`) |
+| `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T23:41:27.093Z` | `hf-alissonerdx-magi-2-comfyui` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B96F3318` [Domain D] | Yes (`b1c7ec4f...`) |

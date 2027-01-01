@@ -25621,5 +25621,17 @@
     "downloads": 574,
     "qualityScore": 2544,
     "discoveredAt": "2027-01-01T18:30:02.565Z"
+  },
+  {
+    "name": "Alissonerdx/MAGI-2-ComfyUI",
+    "fullName": "Alissonerdx/MAGI-2-ComfyUI",
+    "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Alissonerdx/MAGI-2-ComfyUI (274 likes, 0 downloads)",
+    "likes": 274,
+    "downloads": 0,
+    "qualityScore": 2740,
+    "discoveredAt": "2027-01-01T23:38:16.134Z"
   }
 ]

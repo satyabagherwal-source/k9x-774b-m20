@@ -23512,3 +23512,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-coherelabs-cohere-transcribe-2-0-nano` | `https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano` | `hf-coherel` | Multi-dimensional audit evidence | 2027-01-01T23:23:01.632Z |
 | `learn-github-orf-gping` | `https://github.com/orf/gping` | `a5823154` | Multi-dimensional audit evidence | 2027-01-01T23:23:04.907Z |
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `6998b050` | Multi-dimensional audit evidence | 2027-01-01T23:23:17.181Z |
+| `learn-huggingface-alissonerdx-magi-2-comfyui` | `https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI` | `hf-alisson` | Multi-dimensional audit evidence | 2027-01-01T23:40:31.156Z |
+| `learn-huggingface-jesdga-qwen4-35b-a3b-basalt` | `https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt` | `hf-jesdga-` | Multi-dimensional audit evidence | 2027-01-01T23:40:34.162Z |
+| `learn-dom-d-b96f3318` | `project://hf-alissonerdx-magi-2-comfyui` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-alissonerdx-magi-2-comfyui-learnings.md` | 2027-01-01T23:41:27.093Z |
