@@ -3,7 +3,7 @@
 > **Source Version**: `hf-sc117-qwe`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T11:50:09.578Z  
+> **Timestamp**: 2027-01-01T21:10:13.116Z  
 > **Learning ID**: `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T11:50:09.433Z  
+> **Harvest Timestamp**: 2027-01-01T21:10:13.005Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 8330856 downloads | 1530 likes
+- **Stars / Engagement**: 14189170 downloads | 2396 likes
 
 ---
 

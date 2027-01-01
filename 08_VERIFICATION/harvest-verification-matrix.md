@@ -23454,3 +23454,4 @@
 | `CYCLE-20270101-X93Z` | `2027-01-01T20:51:35.135Z` | `gocd/gocd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gocd-gocd-learnings.md` | Yes (`88429d53...`) |
 | `CYCLE-20270101-XCDV` | `2027-01-01T20:51:39.379Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17020` | Yes (`ea3725ff...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T20:52:19.554Z` | `gocd-gocd` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CEE95526` [Domain D] | Yes (`f765044f...`) |
+| `CYCLE-20270101-L8QN` | `2027-01-01T21:10:14.399Z` | `SC117/Qwen4-35B-A3B-abliterated-UD-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md` | Yes (`d4434f0b...`) |

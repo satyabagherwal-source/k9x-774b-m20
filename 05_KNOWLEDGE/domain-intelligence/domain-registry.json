@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T20:52:24.540Z",
+  "last_updated": "2027-01-01T21:10:33.179Z",
   "total_records": 5195,
   "domains": {
     "A": {
@@ -26366,8 +26366,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "2e2619c5f1d7db74152d7f98301b578911a0cce752ece4fcb91122a740614d49",
-      "created_at": "2027-01-01T20:20:01.427Z"
+      "content_hash": "9bbcf944e5e0f8ff3b28b1fa8d8092aa9e9db96f3bc0834d824f821c71933b3a",
+      "created_at": "2027-01-01T21:10:29.498Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -62959,8 +62959,8 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen4-35B-A3B-abliterated-UD-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-research-knowledge-intelligence-sc117.md",
       "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
-      "content_hash": "7048279a66f1cc9aaaf52a640daa7e934b5c3de81430161e68cd56333761a488",
-      "created_at": "2026-12-18T11:50:11.178Z"
+      "content_hash": "6048583188063077454070f502c5ce4906464d008caf3a3b152277b6d2fca03c",
+      "created_at": "2027-01-01T21:10:15.042Z"
     },
     "domain_intelligence-content-information-intelligence-streetwriters-notesnook-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-streetwriters-notesnook-core-invariants",
@@ -63019,8 +63019,8 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings",
-      "content_hash": "4073f9e4b94bb163ccbfe6faaf32d5e33a0fe0b134796a539104fcb802ab4579",
-      "created_at": "2026-12-18T11:50:27.784Z"
+      "content_hash": "0a50830ea0c571bd3751d0a69926796f0d7f2c34adb1ebf4b2fd588c202bb87b",
+      "created_at": "2027-01-01T21:10:26.532Z"
     },
     "domain_intelligence-content-information-intelligence-streetwriters-notesnook-learnings-core-invarian": {
       "record_id": "domain_intelligence-content-information-intelligence-streetwriters-notesnook-learnings-core-invarian",
@@ -92237,8 +92237,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "dd26cf98454a9b0fa87dd2e413b4d8b7b2edf9b7486909dbd549d34b4f39978b",
-      "created_at": "2027-01-01T16:15:14.377Z"
+      "content_hash": "a8141c03d9e9cbd6a3d0863aab1e50680026ac49bf88821f5fa5250207c69bbb",
+      "created_at": "2027-01-01T21:10:33.179Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
