@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-01T00:57:48.648Z",
+  "updated_at": "2027-01-01T03:25:58.670Z",
   "statistics": {
-    "total_nodes": 1338,
+    "total_nodes": 1339,
     "total_edges": 461,
     "domain_distribution": {
       "D": 620,
       "M": 1,
-      "H": 364,
+      "H": 365,
       "J": 46,
       "K": 123,
       "L": 40,
@@ -29816,6 +29816,28 @@
       ],
       "created_at": "2027-01-01T00:57:48.647Z",
       "updated_at": "2027-01-01T00:57:48.647Z"
+    },
+    "DOM-H-561FDA9A": {
+      "id": "DOM-H-561FDA9A",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Correct random permutations of length two in the async executor",
+      "summary": "Prevents defects observed in production commit `6bc25a48`: Correct random permutations of length two in the async executor. Unvalidated exec -> When implementing operations in `crates/polars-async/src/executor/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://pola-rs-polars/pola-rs-polars-learnings.md",
+        "source_version": "9527cc06",
+        "observed_at": "2027-01-01T03:25:09.691Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (pola-rs-polars)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2027-01-01T03:25:58.669Z",
+      "updated_at": "2027-01-01T03:25:58.669Z"
     }
   },
   "edges": [

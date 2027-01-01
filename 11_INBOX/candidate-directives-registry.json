@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T03:10:44.778Z",
+  "last_updated": "2027-01-01T03:26:04.009Z",
   "directives": [
     {
       "id": "CD-001",
@@ -212325,6 +212325,37 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4A2C9F-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-KM2R",
+      "directive_title": "Correct random permutations of length two in the async executor",
+      "source_repo": "pola-rs-polars-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KM2R-correct-random-permutations-of-length-two-in-the-async-executor.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KPGP",
+      "directive_title": "write seccomp profiles only when kubelet is enabled",
+      "source_repo": "siderolabs-talos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KPGP-write-seccomp-profiles-only-when-kubelet-is-enabled.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F93327",
+      "directive_title": "write seccomp profiles only when kubelet is enabled",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "siderolabs-talos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F93327-write-seccomp-profiles-only-when-kubelet.md",
       "staged_date": "2027-01-01"
     }
   ]

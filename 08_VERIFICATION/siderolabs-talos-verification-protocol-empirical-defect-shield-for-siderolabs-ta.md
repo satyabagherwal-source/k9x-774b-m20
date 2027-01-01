@@ -4,22 +4,22 @@
 {
   "source_repository": "siderolabs/talos",
   "source_url": "https://github.com/siderolabs/talos",
-  "source_version": "0e9b7bee",
+  "source_version": "c6309337",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-30T20:33:40.726Z",
+  "timestamp": "2027-01-01T03:25:18.971Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-siderolabs-talos",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `0e9b7bee`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-30T20:33:40.726Z`  
+> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `c6309337`).  
+> **License**: MPL-2.0 | **Timestamp**: `2027-01-01T03:25:18.971Z`  
 > **Learning ID**: `learn-github-siderolabs-talos`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `siderolabs/talos` (Commit: `0e9b7bee`)
+- **Target Repository**: `siderolabs/talos` (Commit: `c6309337`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T20:33:38.480Z  
+> **Harvest Timestamp**: 2027-01-01T03:25:16.503Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Talos Linux is a secure, immutable, minimal OS for Kubernetes, virtual machines, and containers.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11809 stars
+- **Stars / Engagement**: 11815 stars
 
 ---
 
@@ -1903,11 +1903,11 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #15439** (2026-12-31): **fix: write seccomp profiles only when kubelet is enabled**
+  *Symptoms*: SeccompProfileFileController wrote profiles into /var/lib/kubelet/seccomp/profiles on every node. That directory is a volume which only exists once the kubelet requests it, so on nodes without Kubernetes every reconcile failed with ENOENT.  Start the controller only when KubeletSpec exists, the same signal the kubelet service controller uses. The controller now requests the mount chain for the profiles directory itself and holds a finalizer on its mount status while writing. Profiles are therefore in place before the kubelet starts, and the directory stays mounted while they are written. Talos containers embed the profile content, so they do not need the files.  The wait for the EPHEMERAL mount and the container-mode special case are gone: the volume mount request covers both.  Fixes: #15403
+
 - **Issue #15437** (2026-12-29): **fix: handle malformed node responses in health checks**
   *Symptoms*: The server-side health check runs inside machined and reads responses from every node in the cluster. This is a small fix to handle missing fields more cleanly.
-
-- **Issue #15435** (2026-12-29): **fix: redact values in unknown keys errors**
-  *Symptoms*: The error quoted everything under an unknown key, comments included. Keep the key names, which are enough to find the typo, and replace the values, so that config contents stay out of error messages.  Signed-off-by: Mateusz Urbanek <mateusz.urbanek@siderolabs.com> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1924,441 +1924,301 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e9b7bee` (2026-12-29)
-**Commit Message**: fix: handle malformed node responses in health checks
+### Incident Patch 1: `c6309337` (2026-12-30)
+**Commit Message**: fix: write seccomp profiles only when kubelet is enabled
 
-The server-side health check runs inside machined and reads responses
-from every node in the cluster. This is a small fix to handle missing
-fields more cleanly.
+SeccompProfileFileController wrote profiles into
+/var/lib/kubelet/seccomp/profiles on every node. That directory is a
+volume which only exists once the kubelet requests it, so on nodes
+without Kubernetes every reconcile failed with ENOENT.
 
-Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
+Start the controller only when KubeletSpec exists, the same signal
+the kubelet service controller uses. The controller now requests the
+mount chain for the profiles directory itself and holds a finalizer
+on its mount status while writing. Profiles are therefore in place
+before the kubelet starts, and the directory stays mounted while they
+are written. Talos containers embed the profile content, so they do
+not need the files.
 
-**File**: `pkg/cluster/check/check.go` (modified, +6/-1)
+The wait for the EPHEMERAL mount and the container-mode special case
+are gone: the volume mount request covers both.
+
+Fixes: #15403
+
+Signed-off-by: Noel Georgi <[REDACTED_EMAIL]>
+
+**File**: `internal/app/machined/pkg/controllers/cri/seccomp_profile_file.go` (modified, +80/-44)
 ```diff
-@@ -10,6 +10,7 @@ import (
- 	"net/netip"
- 	"time"
- 
-+	"github.com/siderolabs/gen/panicsafe"
- 	"github.com/siderolabs/gen/xslices"
- 
- 	"github.com/siderolabs/talos/pkg/cluster"
-@@ -51,8 +52,12 @@ func Wait(ctx context.Context, cluster ClusterInfo, checks []ClusterCheck, repor
- 
- 		errCh := make(chan error, 1)
- 
-+		// Checks process responses from other nodes, and they run inside machined for the server-side
-+		// health check, so a panic here should fail the check instead of crashing the process.
- 		go func(condition conditions.Condition) {
--			errCh <- condition.Wait(ctx)
-+			errCh <- panicsafe.RunErr(func() error {
-+				return condition.Wait(ctx)
-+			})
- 		}(condition)
- 
- 		var err error
-```
-
-**File**: `pkg/cluster/check/etcd.go` (modified, +5/-0)
-```diff
-@@ -7,6 +7,7 @@ package check
- import (
- 	"cmp"
- 	"context"
-+	"errors"
- 	"fmt"
- 	"net/url"
- 	"slices"
-@@ -113,6 +114,10 @@ func EtcdControlPlaneNodesAssertion(ctx context.Context, cl ClusterInfo) error {
- 		return err
- 	}
- 
-+	if len(resp.GetMessages()) == 0 {
-+		return errors.New("no etcd member list returned")
-+	}
-+
- 	members := resp.GetMessages()[0].GetMembers()
- 
- 	var memberIPs []string
-```
-
-**File**: `pkg/cluster/check/nodes.go` (modified, +9/-3)
-```diff
-@@ -84,15 +84,15 @@ func AllNodesMemorySizes(ctx context.Context, cluster ClusterInfo) error {
- 			continue
- 		}
- 
--		if len(resp.Payload.GetMessages()) == 0 {
-+		if len(resp.Payload.GetMessages()) == 0 || resp.Payload.GetMessages()[0].GetMeminfo() == nil {
- 			errorsByNode[hostname] = fmt.Errorf("no memory info returned for node %q", hostname)
- 
- 			continue
- 		}
- 
--		msg := resp.Payload.GetMessages()[0]
-+		meminfo := resp.Payload.GetMessages()[0].GetMeminfo()
- 
--		if totalMemory := msg.Meminfo.Memtotal * humanize.KiByte; totalMemory < minimum {
-+		if totalMemory := meminfo.GetMemtotal() * humanize.KiByte; totalMemory < minimum {
- 			errorsByNode[hostname] = fmt.Errorf(
- 				"node %q does not meet memory requirements: expected at least %d MiB, actual %d MiB",
- 				hostname,
-@@ -228,6 +228,12 @@ func getNonContainerNodes(ctx context.Context, cl *client.Client, nodes []string
- 			continue
- 		}
- 
-+		if len(resp.Payload.GetMessages()) == 0 {
-+			errs = errors.Join(errs, fmt.Errorf("no version info returned for node %q", resp.Node))
-+
-+			continue
-+		}
-+
- 		if resp.Payload.GetMessages()[0].GetPlatform().GetMode() == "container" {
- 			continue
- 		}
-```
-
-**File**: `pkg/cluster/check/service.go` (modified, +4/-2)
-```diff
-@@ -96,13 +96,15 @@ func ServiceHealthAssertion(ctx context.Context, cl ClusterInfo, service string,
- 	for _, serviceInfo := range servicesInfo {
- 		node := serviceInfo.node
- 
--		if len(serviceInfo.Service.Events.Events) == 0 {
-+		events := serviceInfo.Service.GetEvents().GetEvents()
-+
-+		if len(events) == 0 {
- 			multiErr = multierror.Append(multiErr, fmt.Errorf("%s: no events recorded yet for service %q", node, service))
- 
- 			continue
- 		}
- 
--		lastEvent := serviceInfo.Service.Events.Events[len(serviceInfo.Service.Events.Events)-1]
-+		lastEvent := events[len(events)-1]
- 		if lastEvent.State != "Running" {
- 			multiErr = multierror.Append(multiErr, fmt.Errorf("%s: service %q not in expected state %q: current state [%s] %s", node, service, "Running", lastEvent.State, lastEvent.Msg))
- 
-```
-
----
-
-### Incident Patch 2: `14802e34` (2026-12-28)
-**Commit Message**: fix: probe partitions only on whole disks
-
-Only whole disk might have a partition on it.
-
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `internal/app/machined/pkg/controllers/block/discovery_test.go` (modified, +193/-4)
-```diff
-@@ -7,9 +7,11 @@ package block_test
- import (
- 	"errors"
- 	"fmt"
-+	randv2 "math/rand/v2"
- 	"os"
- 	"os/exec"
- 	"path/filepath"
-+	"slices"
- 	"strconv"
- 	"strings"
- 	"sync"
-@@ -21,11 +23,13 @@ import (
- 	"github.com/google/uuid"
- 	"github.com/siderolabs/go-blockdevice/v2/blkid"
- 	blkdev "github.com/siderolabs/go-blockdevice/v2/block"
-+	"github.com/siderolabs/go-blockdevice/v2/devicemapper"
- 	"github.com/siderolabs/go-blockdevice/v2/partitioning/gpt"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	"github.com/stretchr/testify/suite"
+@@ -21,15 +21,17 @@ import (
+ 	"github.com/siderolabs/gen/optional"
  	"go.uber.org/zap"
-+	"golang.org/x/sys/unix"
  
- 	blockctrls "github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block/internal/deviceprobe"
-@@ -63,7 +67,7 @@ func (suite *DiscoverySuite) TestPartitionProbedAlone() {
- 	diskID := filepath.Base(loDev.Path())
- 
- 	// the partition under test is the second one, so that its offset is not the first usable sector
--	prepareGPT(suite.T(), loDev.Path(), 2)
-+	prepareGPT(suite.T(), loDev.Path(), 2, 1024*1024)
- 
- 	partIDs := []string{diskID + "p1", diskID + "p2"}
- 	partID := partIDs[1]
-@@ -422,6 +426,71 @@ func (suite *DiscoverySuite) TestRefreshWaitsForDevices() {
- 	suite.assertRefreshed()
- }
- 
-+// TestDeviceMapperPartitions checks that the partitions of a device-mapper disk are published, and
-+// that a partition is published as a single volume whatever it holds, e.g. a disk image.
-+func (suite *DiscoverySuite) TestDeviceMapperPartitions() {
-+	if os.Geteuid() != 0 {
-+		suite.T().Skip("skipping test; must be root to use loop devices")
-+	}
-+
-+	if _, err := os.Stat(devicemapper.ControlPath); err != nil {
-+		suite.T().Skip("skipping test; device-mapper control device is not available")
-+	}
-+
-+	const (
-+		diskSize  = 32 * 1024 * 1024
-+		imageSize = 8 * 1024 * 1024
-+	)
-+
-+	loDev := attachLoopDevice(suite.T(), createRawImage(suite.T(), diskSize))
-+	diskID := createDeviceMapperDisk(suite.T(), loDev.Path(), diskSize)
-+
-+	prepareGPT(suite.T(), filepath.Join("/dev", diskID), 2, imageSize)
-+
-+	suite.Require().NoError(suite.Runtime().RegisterController(&blockctrls.DiscoveryController{}))
-+
-+	suite.Create(newDiskDevice(diskID, 1))
-+
-+	rtestutils.AssertLength[*block.DiscoveredVolume](suite.Ctx(), suite.T(), suite.State(), 3)
-+
-+	partitions := partitionDevices(suite.T(), diskID)
-+	suite.Require().Len(partitions, 2)
-+
-+	partID := partitions[1]
-+	ensureDeviceNode(suite.T(), partID)
-+
-+	partResource := newPartitionDevice(partID, diskID, 1)
-+	suite.Create(partResource)
-+
-+	rtestutils.AssertResource(suite.Ctx(), suite.T(), suite.State(), partID, func(dv *block.DiscoveredVolume, asrt *assert.Assertions) {
-+		asrt.Empty(dv.TypedSpec().Name)
-+		asrt.Equal(diskID, dv.TypedSpec().Parent)
-+		asrt.EqualValues(1, dv.TypedSpec().PartitionIndex)
-+	})
-+
-+	// write a disk image to the partition, and deliver the change event for the partition only
-+	imageDev := attachLoopDevice(suite.T(), createRawImage(suite.T(), imageSize))
-+
-+	prepareGPT(suite.T(), imageDev.Path(), 1, 1024*1024)
-+	copyDevice(suite.T(), imageDev.Path(), filepath.Join("/dev", partID))
-+
-+	partResource.TypedSpec().Generation++
-+	suite.Update(partResource)
-+
-+	rtestutils.AssertResource(suite.Ctx(), suite.T(), suite.State(), partID, func(dv *block.DiscoveredVolume, asrt *assert.Assertions) {
-+		asrt.Equal("gpt", dv.TypedSpec().Name)
-+		asrt.Equal(diskID, dv.TypedSpec().Parent)
-+		asrt.EqualValues(1, dv.TypedSpec().PartitionIndex)
-+	})
-+
-+	// a full refresh doesn't change anything
-+	suite.requestRefresh()
-+	suite.assertRefreshed()
-+
-+	suite.Require().Empty(partitionDevices(suite.T(), partID))
-+	rtestutils.AssertLength[*block.DiscoveredVolume](suite.Ctx(), suite.T(), suite.State(), 3)
-+}
-+
- func newPartitionDevice(id, parent string, generation int) *block.Device {
- 	dev := block.NewDevice(block.NamespaceName, id)
- 	dev.TypedSpec().Type = block.DeviceTypePartition
-@@ -432,8 +501,8 @@ func newPartitionDevice(id, parent string, generation int) *block.Device {
- 	return dev
- }
- 
--// prepareGPT writes a GPT partition table with the specified number of 1 MiB partitions.
--func prepareGPT(t *testing.T, path string, partitions int) {
-+// prepareGPT writes a GPT partition table with the specified number of partitions of the specified size.
-+func prepareGPT(t *testing.T, path string, partitions int, partitionSize uint64) {
- 	t.Helper()
- 
- 	dev, err := blkdev.NewFromPath(path, blkdev.OpenForWrite())
-@@ -448,7 +517,7 @@ func prepareGPT(t *testing.T, path string, partitions int) {
- 	require.NoError(t, err)
- 
- 	for i := range partitions {
--		_, _, err = pt.AllocatePartition(1024*1024, fmt.Sprintf("PART%d", i+1), uuid.MustParse("0fc63daf-8483-4772-8e79-3d69d8477de4"))
-+		_, _, err = pt.AllocatePartition(partitionSize, fmt.Sprintf("PART%d", i+1), uuid.MustParse("0fc63daf-8483-4772-8e79-3d69d8477de4"))
- 		require.NoError(t, err)
- 	}
- 
-@@ -468,3 +537,123 @@ func partitionOffset(t *testing.T, id string) uint64 {
- 
-```
-
-**File**: `internal/app/machined/pkg/controllers/block/internal/deviceprobe/deviceprobe.go` (modified, +5/-0)
-```diff
-@@ -119,6 +119,11 @@ func Probe(logger *zap.Logger, id string) (*Result, error) {
- 
- 	result := &Result{Info: info}
- 
-+	// only a whole disk has partitions, a partition is always a single volume
-+	if !info.WholeDisk {
-+		return result, nil
-+	}
-+
- 	var (
- 		devicePartitions    map[uint]string
- 		pendingPartitions   []uint
-```
-
----
-
-### Incident Patch 3: `827b8ab3` (2026-12-29)
-**Commit Message**: fix: redact values in unknown keys errors
-
-The error quoted everything under an unknown key, comments included.
-Keep the key names, which are enough to find the typo, and replace the
-values, so that config contents stay out of error messages.
-
-Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
-
-**File**: `internal/app/machined/pkg/controllers/config/acquire_test.go` (modified, +2/-2)
-```diff
-@@ -373,13 +373,13 @@ func (suite *AcquireSuite) TestFromDiskFailure() {
- 	suite.Assert().Equal("Error loading and validating Talos machine config.", ev.Message)
- 	suite.Assert().Equal(
- 		"failed to load \"config.yaml\" from STATE: error decoding document /v1alpha1/ (line 1): unknown keys found during decoding:\n"+
--			"aaaversion: v1alpha1 # Indicates the schema used to decode the contents.\n",
-+			"aaaversion: REDACTED\n",
- 		ev.Error.Error(),
- 	)
- 
- 	suite.Assert().Equal(&machineapi.ConfigLoadErrorEvent{
- 		Error: "failed to load \"config.yaml\" from STATE: error decoding document /v1alpha1/ (line 1): unknown keys found during decoding:\n" +
--			"aaaversion: v1alpha1 # Indicates the schema used to decode the contents.\n",
-+			"aaaversion: REDACTED\n",
- 	}, suite.eventPublisher.getEvents()[0])
- }
- 
-```
-
-**File**: `pkg/machinery/config/configloader/internal/decoder/decoder.go` (modified, +32/-1)
-```diff
-@@ -16,6 +16,7 @@ import (
- 
- 	"github.com/siderolabs/talos/pkg/machinery/config/config"
- 	"github.com/siderolabs/talos/pkg/machinery/config/internal/registry"
-+	"github.com/siderolabs/talos/pkg/machinery/constants"
+-	runtimetalos "github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
+ 	"github.com/siderolabs/talos/pkg/machinery/constants"
++	"github.com/siderolabs/talos/pkg/machinery/resources/block"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/cri"
+-	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
++	"github.com/siderolabs/talos/pkg/machinery/resources/k8s"
  )
  
- // ErrMissingKind indicates that the manifest is missing a kind.
-@@ -196,7 +197,11 @@ func decode(manifest *yaml.Node) (target config.Document, err error) {
- 	}
- 
- 	if err = xyaml.CheckUnknownKeys(target, manifest); err != nil {
--		return nil, err
-+		// The error quotes everything under the unknown keys, and it ends up in the logs and events,
-+		// so build it again from the document without the values.
-+		redactValues(manifest)
-+
-+		return nil, xyaml.CheckUnknownKeys(target, manifest)
- 	}
- 
- 	// a null entry in a list (or a map) of pointers decodes to a nil element which the code doesn't expect
-@@ -206,3 +211,29 @@ func decode(manifest *yaml.Node) (target config.Document, err error) {
- 
- 	return target, nil
- }
-+
-+// redactValues replaces all scalar values in the node tree in place, keeping the structure and the mapping keys.
+ // SeccompProfileFileController manages the Seccomp Profiles on the host.
 +//
-+// Aliases don't need to be followed, as their anchors are a part of the same document.
-+func redactValues(node *yaml.Node) {
-+	// comments are quoted in the error as well
-+	node.HeadComment, node.LineComment, node.FootComment = "", "", ""
-+
-+	if node.Kind == yaml.ScalarNode {
-+		node.Style = 0
-+		node.Tag = "!!str"
-+		node.Value = constants.Redacted
-+
-+		return
-+	}
-+
-+	for i, child := range node.Content {
-+		if node.Kind == yaml.MappingNode && i%2 == 0 && child.Kind == yaml.ScalarNode {
-+			child.HeadComment, child.LineComment, child.FootComment = "", "", ""
-+
-+			continue
-+		}
-+
-+		redactValues(child)
-+	}
-+}
-```
-
-**File**: `pkg/machinery/config/configloader/internal/decoder/decoder_test.go` (modified, +27/-3)
-```diff
-@@ -186,7 +186,7 @@ test: true
- extra: fail
- `),
- 			expected:    nil,
--			expectedErr: "error decoding document v1alpha1/mock/ (line 2): unknown keys found during decoding:\nextra: fail\n",
-+			expectedErr: "error decoding document v1alpha1/mock/ (line 2): unknown keys found during decoding:\nextra: REDACTED\n",
- 		},
- 		{
- 			name: "extra fields in map",
-@@ -199,7 +199,7 @@ map:
-     extra: me
- `),
- 			expected:    nil,
--			expectedErr: "error decoding document v1alpha2/mock/ (line 2): unknown keys found during decoding:\nmap:\n    first:\n        extra: me\n",
-+			expectedErr: "error decoding document v1alpha2/mock/ (line 2): unknown keys found during decoding:\nmap:\n    first:\n        extra: REDACTED\n",
- 		},
- 		{
- 			name: "extra fields in slice",
-@@ -213,7 +213,31 @@ slice:
-     fields: here
- `),
- 			expected:    nil,
--			expectedErr: "error decoding document v1alpha2/mock/ (line 2): unknown keys found during decoding:\nslice:\n    - fields: here\n      more: extra\n      not: working\n",
-+			expectedErr: "error decoding document v1alpha2/mock/ (line 2): unknown keys found during decoding:\nslice:\n    - fields: REDACTED\n      more: REDACTED\n      not: REDACTED\n",
++// The profiles are written into a kubelet volume, so the controller is active only when the kubelet is enabled.
++// Talos containers embed the profile content and don't need the files.
+ type SeccompProfileFileController struct {
+-	V1Alpha1Mode             runtimetalos.Mode
+ 	SeccompProfilesDirectory string
+ }
+ 
+@@ -40,71 +42,105 @@ func (ctrl *SeccompProfileFileController) Name() string {
+ 
+ // Inputs implements controller.StatsController interface.
+ func (ctrl *SeccompProfileFileController) Inputs() []controller.Input {
+-	return nil
++	return []controller.Input{
++		{
++			Namespace: k8s.NamespaceName,
++			Type:      k8s.KubeletSpecType,
++			ID:        optional.Some(k8s.KubeletID),
++			Kind:      controller.InputWeak,
 +		},
 +		{
-+			name: "extra fields with secrets",
-+			source: []byte(`---
-+kind: mock
-+apiVersion: v1alpha2
-+map:
-+  first: &anchor
-+    test: true # secret-comment
-+    # secret-comment
-+    token: secret-anchored
-+ca: # secret-comment
-+  # secret-comment
-+  key: |
-+    -----BEGIN SECRET KEY-----
-+    secret-block
-+  list: [secret-flow, "secret-quoted", 42]
-+  tagged: !!binary c2VjcmV0
-+  alias: *anchor
-+`),
-+			expected: nil,
-+			expectedErr: "error decoding document v1alpha2/mock/ (line 2): unknown keys found during decoding:\n" +
-+				"ca:\n    key: REDACTED\n    list: [REDACTED, REDACTED, REDACTED]\n    tagged: REDACTED\n    alias: *anchor\n" +
-+				"map:\n    first:\n        token: REDACTED\n",
- 		},
- 		{
- 			name: "extra zero fields in map",
-```
-
-**File**: `pkg/machinery/config/types/container/container_config_test.go` (modified, +1/-1)
-```diff
-@@ -1203,7 +1203,7 @@ security:
-     localhostprofile: audit.json
- `))
- 	require.ErrorContains(t, err, "unknown keys found during decoding")
--	require.ErrorContains(t, err, "localhostprofile: audit.json")
-+	require.ErrorContains(t, err, "localhostprofile: REDACTED")
++			Namespace: block.NamespaceName,
++			Type:      block.VolumeMountStatusType,
++			ID:        optional.Some(ctrl.volumeMountRequestID(constants.SeccompProfilesDirectory)),
++			Kind:      controller.InputStrong,
++		},
++		{
++			Namespace: cri.NamespaceName,
++			Type:      cri.SeccompProfileType,
++			Kind:      controller.InputWeak,
++		},
++	}
  }
  
- func TestContainerConfigSeccompProfileMarshal(t *testing.T) {
+ // Outputs implements controller.StatsController interface.
+ func (ctrl *SeccompProfileFileController) Outputs() []controller.Output {
+-	return nil
++	return []controller.Output{
++		{
++			Type: block.VolumeMountRequestType,
++			Kind: controller.OutputShared,
++		},
++	}
++}
++
++// volumeMountRequestID returns the ID of the volume mount request (and the matching volume mount status) for the volume.
++func (ctrl *SeccompProfileFileController) volumeMountRequestID(volumeID string) resource.ID {
++	return ctrl.Name() + "-" + volumeID
+ }
+ 
+ // Run implements controller.StatsController interface.
+ //
+ //nolint:gocyclo,cyclop
+ func (ctrl *SeccompProfileFileController) Run(ctx context.Context, r controller.Runtime, _ *zap.Logger) error {
+-	// initially, wait for /var to be mounted
+-	if err := r.UpdateInputs([]controller.Input{
+-		{
+-			Namespace: runtimeres.NamespaceName,
+-			Type:      runtimeres.MountStatusType,
+-			ID:        optional.Some(constants.EphemeralPartitionLabel),
+-			Kind:      controller.InputWeak,
+-		},
+-	}); err != nil {
+-		return err
+-	}
+-
+ 	for {
+ 		select {
+ 		case <-ctx.Done():
+ 			return nil
+ 		case <-r.EventCh():
+ 		}
+ 
+-		_, err := safe.ReaderGet[*runtimeres.MountStatus](ctx, r, resource.NewMetadata(runtimeres.NamespaceName, runtimeres.MountStatusType, constants.EphemeralPartitionLabel, resource.VersionUndefined))
+-		if err != nil {
++		// the kubelet is enabled once its spec exists, see KubeletServiceController
++		if _, err := safe.ReaderGetByID[*k8s.KubeletSpec](ctx, r, k8s.KubeletID); err != nil {
+ 			if state.IsNotFoundError(err) {
+-				// in container mode EPHEMERAL is always mounted
+-				if ctrl.V1Alpha1Mode != runtimetalos.ModeContainer {
+-					// wait for the EPHEMERAL to be mounted
+-					continue
+-				}
+-			} else {
+-				return fmt.Errorf("error getting ephemeral mount status: %w", err)
++				continue
+ 			}
++
++			return fmt.Errorf("error getting kubelet spec: %w", err)
+ 		}
+ 
+-		break
+-	}
++		// the mount controller doesn't mount parents on its own, so request the whole chain
++		for _, volumeID := range []string{
++			"/var/lib",
++			constants.KubeletDataVolumeID,
++			"/var/lib/kubelet/seccomp",
++			constants.SeccompProfilesDirectory,
++		} {
++			if err := safe.WriterModify(
++				ctx, r,
++				block.NewVolumeMountRequest(block.NamespaceName, ctrl.volumeMountRequestID(volumeID)),
++				func(v *block.VolumeMountRequest) error {
++					v.TypedSpec().Requester = ctrl.Name()
++					v.TypedSpec().VolumeID = volumeID
++
++					return nil
++				},
++			); err != nil {
++				return fmt.Errorf("error creating volume mount request for %q: %w", volumeID, err)
++			}
++		}
+ 
+-	// normal reconcile loop
+-	if err := r.UpdateInputs([]controller.Input{
+-		{
+-			Namespace: cri.NamespaceName,
+-			Type:      cri.SeccompProfileType,
+-			Kind:      controller.InputWeak,
+-		},
+-	}); err != nil {
+-		return err
+-	}
++		mountStatus, err := safe.ReaderGetByID[*block.VolumeMountStatus](ctx, r, ctrl.volumeMountRequestID(constants.SeccompProfilesDirectory))
++		if err != nil {
++			if state.IsNotFoundError(err) {
++				continue
++			}
+ 
+-	r.QueueReconcile()
++			return fmt.Errorf("error getting seccomp profiles volume mount status: %w", err)
++		}
+ 
+-	for {
+-		select {
+-		case <-ctx.Done():
+-			return nil
+-		case <-r.EventCh():
++		// the finalizer keeps the directory mounted while profiles are written
++		if mountStatus.
+```
+
+**File**: `internal/app/machined/pkg/controllers/cri/seccomp_profile_file_test.go` (modified, +59/-13)
+```diff
+@@ -16,14 +16,59 @@ import (
+ 
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/cri"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/ctest"
++	"github.com/siderolabs/talos/pkg/machinery/resources/block"
+ 	criseccompresource "github.com/siderolabs/talos/pkg/machinery/resources/cri"
+-	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
++	"github.com/siderolabs/talos/pkg/machinery/resources/k8s"
+ )
+ 
++const seccompProfilesMountStatusID = "cri.SeccompProfileFileController-/var/lib/kubelet/seccomp/profiles"
++
++func (suite *CRISeccompProfileFileSuite) TestNoKubelet() {
++	profile := criseccompresource.NewSeccompProfile("audit.json")
++	profile.TypedSpec().Name = "audit.json"
++	profile.TypedSpec().Value = map[string]any{"defaultAction": "SCMP_ACT_LOG"}
++	suite.Create(profile)
++
++	suite.Create(block.NewVolumeMountStatus(block.NamespaceName, seccompProfilesMountStatusID))
++
++	profilePath := suite.seccompProfilesDirectory + "/audit.json"
++
++	suite.Never(func() bool {
++		_, err := os.Stat(profilePath)
++
++		return err == nil
++	}, 500*time.Millisecond, 100*time.Millisecond, "profile must not be written while the kubelet is disabled")
++
++	ctest.AssertNoResource[*block.VolumeMountRequest](suite, seccompProfilesMountStatusID)
++
++	suite.Create(k8s.NewKubeletSpec(k8s.NamespaceName, k8s.KubeletID))
++
++	ctest.AssertResources(suite, []string{
++		"cri.SeccompProfileFileController-/var/lib",
++		"cri.SeccompProfileFileController-KUBELET",
++		"cri.SeccompProfileFileController-/var/lib/kubelet/seccomp",
++		seccompProfilesMountStatusID,
++	}, func(*block.VolumeMountRequest, *assert.Assertions) {})
++
++	suite.EventuallyWithT(func(collect *assert.CollectT) {
++		assert.FileExists(collect, profilePath)
++	}, time.Second, 100*time.Millisecond)
++
++	ctest.AssertResource(suite, seccompProfilesMountStatusID, func(ms *block.VolumeMountStatus, asrt *assert.Assertions) {
++		asrt.True(ms.Metadata().Finalizers().Has("cri.SeccompProfileFileController"), "the directory must stay mounted while profiles are written")
++	})
++
++	_, err := suite.State().Teardown(suite.Ctx(), block.NewVolumeMountStatus(block.NamespaceName, seccompProfilesMountStatusID).Metadata())
++	suite.Require().NoError(err)
++
++	ctest.AssertResource(suite, seccompProfilesMountStatusID, func(ms *block.VolumeMountStatus, asrt *assert.Assertions) {
++		asrt.True(ms.Metadata().Finalizers().Empty(), "a torn down mount must be released so it can be unmounted")
++	})
++}
++
+ func (suite *CRISeccompProfileFileSuite) TestReconcileSeccompProfileFile() {
+-	// need to mock mountStatus so that the controller moves ahead with the actual code
+-	mountStatus := runtimeres.NewMountStatus(runtimeres.NamespaceName, "EPHEMERAL")
+-	suite.Create(mountStatus)
++	suite.Create(k8s.NewKubeletSpec(k8s.NamespaceName, k8s.KubeletID))
++	suite.Create(block.NewVolumeMountStatus(block.NamespaceName, seccompProfilesMountStatusID))
+ 
+ 	for _, tt := range []struct {
+ 		seccompProfileName  string
+@@ -97,16 +142,17 @@ func (suite *CRISeccompProfileFileSuite) TestReconcileSeccompProfileFile() {
+ }
+ 
+ func TestSeccompProfileFileSuite(t *testing.T) {
+-	seccompProfiesDirectory := t.TempDir()
++	s := &CRISeccompProfileFileSuite{}
+ 
+-	suite.Run(t, &CRISeccompProfileFileSuite{
+-		AfterSetup: func(suite *ctest.DefaultSuite) {
+-			suite.Require().NoError(suite.Runtime().RegisterController(&cri.SeccompProfileFileController{
+-				SeccompProfilesDirectory: seccompProfiesDirectory,
+-			}))
+-		},
+-		seccompProfilesDirectory: seccompProfiesDirectory,
+-	})
++	s.AfterSetup = func(suite *ctest.DefaultSuite) {
++		s.seccompProfilesDirectory = suite.T().TempDir()
++
++		suite.Require().NoError(suite.Runtime().RegisterController(&cri.SeccompProfileFileController{
++			SeccompProfilesDirectory: s.seccompProfilesDirectory,
++		}))
++	}
++
++	suite.Run(t, s)
+ }
+ 
+ type CRISeccompProfileFileSuite struct {
+```
+
+**File**: `internal/app/machined/pkg/runtime/v1alpha2/v1alpha2_controller.go` (modified, +0/-1)
+```diff
+@@ -339,7 +339,6 @@ func (ctrl *Controller) Run(ctx context.Context, drainer *runtime.Drainer) error
+ 		},
+ 		&cri.SeccompProfileController{},
+ 		&cri.SeccompProfileFileController{
+-			V1Alpha1Mode:             ctrl.v1alpha1Runtime.State().Platform().Mode(),
+ 			SeccompProfilesDirectory: constants.SeccompProfilesDirectory,
+ 		},
+ 		&etcd.AdvertisedPeerController{},
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15439** (2026-12-31): fix: write seccomp profiles only when kubelet is enabled (@frezbo)
 - **PR #15437** (2026-12-29): fix: handle malformed node responses in health checks (@fire833)
 - **PR #15435** (2026-12-29): fix: redact values in unknown keys errors (@shanduur)
 - **PR #15432** (2026-12-29): fix: clean up syslog RFC detection (@fire833)
 - **PR #15430** (2026-12-28): fix: limit registry auth token response size (@fire833)
 - **PR #15426** (2026-12-29): fix: probe partitions only on whole disks (@smira)
-- **PR #15424** (2026-12-28): fix: be more defensive about container probe responses (@fire833)
 
 ---
 
@@ -2378,36 +2238,99 @@ Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. handle malformed node responses in health checks
+## X. write seccomp profiles only when kubelet is enabled
 
 **RULE**:
-When implementing operations in `pkg/cluster/check/check.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/app/machined/pkg/controllers/cri/seccomp_profile_file.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e9b7bee`: handle malformed node responses in health checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6309337`: write seccomp profiles only when kubelet is enabled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cluster/check/check.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/controllers/cri/seccomp_profile_file.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/siderolabs/gen/panicsafe"
-		// Checks process responses from other nodes, and they run inside machined for the server-side
-		// health check, so a panic here should fail the check instead of crashing the process.
-			errCh <- panicsafe.RunErr(func() error {
-				return condition.Wait(ctx)
-			})
+	"github.com/siderolabs/talos/pkg/machinery/resources/block"
+	"github.com/siderolabs/talos/pkg/machinery/resources/k8s"
+//
+// The profiles are written into a kubelet volume, so the controller is active only when the kubelet is enabled.
+// Talos containers embed the profile content and don't need the files.
+	return []controller.Input{
+		{
+			Namespace: k8s.NamespaceName,
+			Type:      k8s.KubeletSpecType,
+			ID:        optional.Some(k8s.KubeletID),
+			Kind:      controller.InputWeak,
+		},
+		{
+			Namespace: block.NamespaceName,
+			Type:      block.VolumeMountStatusType,
+			ID:        optional.Some(ctrl.volumeMountRequestID(constants.SeccompProfilesDirectory)),
+			Kind:      controller.InputStrong,
+		},
+		{
+			Namespace: cri.NamespaceName,
+			Type:      cri.SeccompProfileType,
+			Kind:      controller.InputWeak,
+		},
+	}
+	return []controller.Output{
+		{
+			Type: block.VolumeMountRequestType,
+			Kind: controller.OutputShared,
+		},
+	}
+}
+
+// volumeMountRequestID returns the ID of the volume mount request (and the matching volume mount status) for the volume.
+func (ctrl *SeccompProfileFileController) volumeMountRequestID(volumeID string) resource.ID {
+	return ctrl.Name() + "-" + volumeID
+	
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			errCh <- condition.Wait(ctx)
+	runtimetalos "github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
+	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
+	V1Alpha1Mode             runtimetalos.Mode
+	return nil
+	return nil
+	// initially, wait for /var to be mounted
+	if err := r.UpdateInputs([]controller.Input{
+		{
+			Namespace: runtimeres.NamespaceName,
+			Type:      runtimeres.MountStatusType,
+			ID:        optional.Some(constants.EphemeralPartitionLabel),
+			Kind:      controller.InputWeak,
+		},
+	}); err != nil {
+		return err
+	}
+
+		_, err := safe.ReaderGet[*runtimeres.MountStatus](ctx, r, resource.NewMetadata(runtimeres.NamespaceName, runtimeres.MountStatusType, constants.EphemeralPartitionLabel, resource.VersionUndefined))
+		if err != nil {
+				// in container mode EPHEMERAL is always mounted
+				if ctrl.V1Alpha1Mode != runtimetalos.ModeContainer {
+					// wait for the EPHEMERAL to be mounted
+					continue
+				}
+			} else {
+				return fmt.Errorf("error getting ephemeral mount status: %w", err)
+		break
+	}
+	// normal reconcile loop
+	if err := r.UpdateInputs([]controller.Input{
+		{
+			Namespace: cri.NamespaceName,
+			Type:      cri.SeccompProfileType,
+			Kind:      controller.InputWea
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e9b7bee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6309337` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

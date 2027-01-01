@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T03:10:34.627Z",
-  "total_cycles_completed": 21801,
-  "total_learnings_persisted": 21801,
-  "total_rules_promoted": 18255,
+  "last_updated": "2027-01-01T03:25:18.547Z",
+  "total_cycles_completed": 21804,
+  "total_learnings_persisted": 21804,
+  "total_rules_promoted": 18257,
   "history": [
-    {
-      "timestamp": "2026-12-31T06:25:59.484Z",
-      "repository": "midudev/preguntas-entrevista-react",
-      "learningId": "learn-github-midudev-preguntas-entrevista-react",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T06:40:16.840Z",
-      "repository": "Scantist/GLM-5.3-SLIM-GGUF",
-      "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T06:40:28.724Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T06:40:32.051Z",
       "repository": "lancedb/lancedb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T03:10:34.627Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T03:25:08.218Z",
+      "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+      "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T03:25:11.795Z",
+      "repository": "pola-rs/polars",
+      "learningId": "learn-github-pola-rs-polars",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T03:25:18.547Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T03:10:45.176Z",
-  "total_records": 5136,
+  "last_updated": "2027-01-01T03:26:04.454Z",
+  "total_records": 5137,
   "domains": {
     "A": {
       "total": 66,
@@ -2803,7 +2803,7 @@
       ]
     },
     "H": {
-      "total": 1416,
+      "total": 1417,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4220,7 +4220,8 @@
         "domain_intelligence-technical-construction-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-c",
         "domain_intelligence-technical-construction-intelligence-hf-huggingfacetb-smolvlm2-256m-video-instruc",
         "domain_intelligence-technical-construction-intelligence-angelslim-hy4-flash-gguf-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-i"
+        "domain_intelligence-technical-construction-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-i",
+        "DOM-H-561FDA9A"
       ]
     },
     "I": {
@@ -15841,8 +15842,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "70c34392b79ddc68a3c5c099bc1b4063ad5c87e537b4919b1db94db9c634698f",
-      "created_at": "2026-12-30T20:33:41.167Z"
+      "content_hash": "c0434e1ebc318b022c81cf424b0f8b99d22a0eaac42fffd24d9abd52ffa37920",
+      "created_at": "2027-01-01T03:25:19.381Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -15963,8 +15964,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "bcaf7b33a02f78e7d86f35c2ed79b8b6b77b5a8137bb192d0c6e6e1224f39294",
-      "created_at": "2026-12-29T11:29:28.689Z"
+      "content_hash": "457f73a06d675b83f1262a8b4be6ef3da9f4225c2d9efd91d0e2b941ce9976b0",
+      "created_at": "2027-01-01T03:26:04.454Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -20018,8 +20019,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "d82f42a314e7ba19d6f66aab3f3db741941ddd7f479dcd21e2a914552879f1bd",
-      "created_at": "2026-12-30T03:13:50.644Z"
+      "content_hash": "ab358ab49dc8e8f608d5d315c773e27a85685c269964a95c8c2888bb54ab7af3",
+      "created_at": "2027-01-01T03:25:12.640Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -20036,8 +20037,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "de88f66a7099f1e251a57e4aff5f40f8e9d41fde25fa3d45b39dd03ec7268c1b",
-      "created_at": "2026-12-30T03:14:10.293Z"
+      "content_hash": "8e443aaa2f1b55f2b6ae7d11424476c8b97ffa69b6f195440c4b54f1b6e907fc",
+      "created_at": "2027-01-01T03:26:00.068Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -44834,8 +44835,8 @@
       "title": "Research & Knowledge Intelligence: nari-labs/Qwen3.8-27B-NariQ-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nari-labs-qwen3-8-27b-nariq-gguf-research-knowledge-intelligence-nari-labs-qw.md",
       "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-      "content_hash": "67f8586042674297a5a204c5c1569e58af1e41e7a796ead7e05f2ad22f63465b",
-      "created_at": "2026-12-17T21:19:24.654Z"
+      "content_hash": "385378ffb2ba318188a7dbebf09afa3b049db26cb33f2e30246ec64d4a2d7e1f",
+      "created_at": "2027-01-01T03:25:08.638Z"
     },
     "DOM-D-07A2BC67": {
       "record_id": "DOM-D-07A2BC67",
@@ -44885,8 +44886,8 @@
       "title": "Research & Knowledge Intelligence: hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nari-labs-qwen3-8-27b-nariq-gguf-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings",
-      "content_hash": "9188532c4786536848aac01340adbff7c3a3c19c216befd3584a641b209182de",
-      "created_at": "2026-12-17T21:19:45.828Z"
+      "content_hash": "4b98706cbb1688cad46eda5ee360d0441627490f469dbed2e79cdc2af1c46952",
+      "created_at": "2027-01-01T03:26:01.501Z"
     },
     "domain_intelligence-research-knowledge-intelligence-gluesql-gluesql-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-gluesql-gluesql-core-invariants",
@@ -93890,6 +93891,48 @@
       "repository": "hf-riverai-org-river-1-base-learnings",
       "content_hash": "e69edcfe8a4d1580cecf6a997db15f8a53eca03c9b7ae84d9c53b0031fec0bb8",
       "created_at": "2027-01-01T00:57:49.393Z"
+    },
+    "DOM-H-561FDA9A": {
+      "record_id": "DOM-H-561FDA9A",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "Correct random permutations of length two in the async executor",
+      "content": "When implementing operations in `crates/polars-async/src/executor/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "ecd44da2974dfb99071db98f38d6fa9696f088339149a8025801c3d8d3de6880",
+      "summary": "Prevents defects observed in production commit `6bc25a48`: Correct random permutations of length two in the async executor. Unvalidated exec -> When implementing operations in `crates/polars-async/src/executor/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "provenance": {
+        "source_uri": "project://pola-rs-polars/pola-rs-polars-learnings.md",
+        "source_version": "9527cc06",
+        "observed_at": "2027-01-01T03:25:09.691Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (pola-rs-polars)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of pola-rs-polars"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T03:25:58.595Z"
     }
   }
 }

@@ -23291,3 +23291,7 @@ Every entry in this ledger must capture:
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `2d6f191b` | Multi-dimensional audit evidence | 2027-01-01T02:55:52.167Z |
 | `learn-huggingface-llamaindex-ocria-nano-1` | `https://huggingface.co/llamaindex/OCRia-nano-1` | `hf-llamain` | Multi-dimensional audit evidence | 2027-01-01T03:10:17.872Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `796872c7` | Multi-dimensional audit evidence | 2027-01-01T03:10:34.620Z |
+| `learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf` | `https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF` | `hf-nari-la` | Multi-dimensional audit evidence | 2027-01-01T03:25:08.209Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `9527cc06` | Multi-dimensional audit evidence | 2027-01-01T03:25:11.788Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `c6309337` | Multi-dimensional audit evidence | 2027-01-01T03:25:18.539Z |
+| `learn-dom-h-561fda9a` | `project://pola-rs-polars` | `9527cc06` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pola-rs-polars-learnings.md` | 2027-01-01T03:25:58.677Z |

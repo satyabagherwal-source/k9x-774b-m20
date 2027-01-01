@@ -23258,3 +23258,7 @@
 | `CYCLE-20270101-HVFJ` | `2027-01-01T02:55:52.159Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16880` | Yes (`b5af9df0...`) |
 | `CYCLE-20270101-0FEV` | `2027-01-01T03:10:17.863Z` | `llamaindex/OCRia-nano` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md` | Yes (`06f1cfbe...`) |
 | `CYCLE-20270101-0SC5` | `2027-01-01T03:10:34.613Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16881` | Yes (`dce17df0...`) |
+| `CYCLE-20270101-JICT` | `2027-01-01T03:25:08.141Z` | `nari-labs/Qwen3.8-27B-NariQ-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings.md` | Yes (`45d13b2b...`) |
+| `CYCLE-20270101-JL5W` | `2027-01-01T03:25:11.780Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16882` | Yes (`dd5a58ea...`) |
+| `CYCLE-20270101-JQDG` | `2027-01-01T03:25:18.532Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16883` | Yes (`a446f06a...`) |
+| `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T03:25:58.677Z` | `pola-rs-polars` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-561FDA9A` [Domain H] | Yes (`ecd44da2...`) |

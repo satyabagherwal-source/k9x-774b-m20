@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T03:10:34.631Z",
+  "last_updated": "2027-01-01T03:25:18.550Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11122,14 +11122,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "f4b5ba1306bb48428aac87f80e9966cb8a3859ad4b52e066140e3073c6c354b2",
-      "verified_at": "2026-12-30T20:33:40.317Z",
+      "content_hash": "a446f06a0a1f36032b5a3d1c83574a5c96f7e00547d02bb4a6b982943f7e9d12",
+      "verified_at": "2027-01-01T03:25:18.550Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T20:33:40.317Z"
+      "last_updated": "2027-01-01T03:25:18.550Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -11662,14 +11662,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "9de24639b000c614859d5e55829abb48e3e6d1e3ff554f0d1e1dcf529baaa7db",
-      "verified_at": "2026-12-30T03:13:49.800Z",
+      "content_hash": "dd5a58ea432da3e589cabfe59eb8eefcd8d2e7d8599f5da838e8308cfe541c82",
+      "verified_at": "2027-01-01T03:25:11.799Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T03:13:49.800Z"
+      "last_updated": "2027-01-01T03:25:11.799Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
@@ -20122,14 +20122,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-      "content_hash": "cb25374a73383845065867532d29f961ed091b23750579393fd4fbff40289c67",
-      "verified_at": "2026-12-17T21:19:24.314Z",
+      "content_hash": "45d13b2b1ff0b298b628026991e4c2a3eea99af900a7e5b530a6c111a41b5b3a",
+      "verified_at": "2027-01-01T03:25:08.221Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:19:24.314Z"
+      "last_updated": "2027-01-01T03:25:08.221Z"
     },
     "NihilDigit/piko": {
       "repository": "NihilDigit/piko",

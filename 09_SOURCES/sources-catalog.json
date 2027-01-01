@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "0e9b7bee",
+    "sourceVersion": "c6309337",
     "license": "MPL-2.0",
-    "contentHash": "f4b5ba1306bb48428aac87f80e9966cb8a3859ad4b52e066140e3073c6c354b2",
-    "lastHarvestedAt": "2026-12-30T20:33:40.308Z",
+    "contentHash": "a446f06a0a1f36032b5a3d1c83574a5c96f7e00547d02bb4a6b982943f7e9d12",
+    "lastHarvestedAt": "2027-01-01T03:25:18.539Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "0a14e573",
+    "sourceVersion": "9527cc06",
     "license": "MIT",
-    "contentHash": "9de24639b000c614859d5e55829abb48e3e6d1e3ff554f0d1e1dcf529baaa7db",
-    "lastHarvestedAt": "2026-12-30T03:13:49.789Z",
+    "contentHash": "dd5a58ea432da3e589cabfe59eb8eefcd8d2e7d8599f5da838e8308cfe541c82",
+    "lastHarvestedAt": "2027-01-01T03:25:11.788Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -13335,8 +13335,8 @@
     "sourceUrl": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF",
     "sourceVersion": "hf-nari-labs-qwen3.8-27b-nariq-gguf",
     "license": "Open-Source",
-    "contentHash": "cb25374a73383845065867532d29f961ed091b23750579393fd4fbff40289c67",
-    "lastHarvestedAt": "2026-12-17T21:19:24.299Z",
+    "contentHash": "45d13b2b1ff0b298b628026991e4c2a3eea99af900a7e5b530a6c111a41b5b3a",
+    "lastHarvestedAt": "2027-01-01T03:25:08.209Z",
     "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf"
   },
   "nihildigit-piko": {

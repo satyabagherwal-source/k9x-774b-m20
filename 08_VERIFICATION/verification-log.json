@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-9HTE",
-    "timestamp": "2026-12-30T02:18:01.202Z",
-    "repository": "kirillzyusko/react-native-keyboard-controller",
-    "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
-    "contentHash": "63e9272360e6fdc514d16b806c9baf234d324c4dcc22339492f5b0dd4d77cc44",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-9IND",
-    "timestamp": "2026-12-30T02:18:02.281Z",
-    "repository": "crossplane/crossplane",
-    "learningId": "learn-github-crossplane-crossplane",
-    "contentHash": "f962d737b77344e5975ddb3a992f302b81d40c8c8a4514a7c4cb1287a00196b6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-4YRK",
-    "timestamp": "2026-12-30T02:42:29.504Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "ce827af0335d272f7f613e7a089826c23304a5c07e088221ac8bf7f9def3aebb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-50RD",
     "timestamp": "2026-12-30T02:42:32.089Z",
     "repository": "expressjs/express",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "dce17df00c9618862c455ef66600601e143b271d25aa3c8ac5899dbb8aba9a2c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-JICT",
+    "timestamp": "2027-01-01T03:25:08.141Z",
+    "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+    "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
+    "contentHash": "45d13b2b1ff0b298b628026991e4c2a3eea99af900a7e5b530a6c111a41b5b3a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-JL5W",
+    "timestamp": "2027-01-01T03:25:11.780Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "dd5a58ea432da3e589cabfe59eb8eefcd8d2e7d8599f5da838e8308cfe541c82",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-JQDG",
+    "timestamp": "2027-01-01T03:25:18.532Z",
+    "repository": "siderolabs/talos",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "a446f06a0a1f36032b5a3d1c83574a5c96f7e00547d02bb4a6b982943f7e9d12",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

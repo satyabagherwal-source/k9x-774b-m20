@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T03:14:09.746Z",
+  "timestamp": "2027-01-01T03:25:59.382Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pola-rs-polars-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pola-rs-polars-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T03:14:09.746Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T03:25:59.382Z`  
 > **Learning ID**: `LEARN-EVO-pola-rs-polars-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pola-rs-polars-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source**: github ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
-> **Source Version**: `0a14e573`  
+> **Source Version**: `9527cc06`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T03:13:47.911Z  
+> **Timestamp**: 2027-01-01T03:25:09.691Z  
 > **Learning ID**: `learn-github-pola-rs-polars`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T03:13:47.790Z  
+> **Harvest Timestamp**: 2027-01-01T03:25:09.686Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40947 stars
+- **Stars / Engagement**: 40956 stars
 
 ---
 
@@ -1725,13 +1725,13 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #31918** (2026-12-30): **Iceberg merge-on-read MERGE misses a conflict if its source reads the target through ATTACH**
+  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the latest version of Polars.  ### Reproducible example  ```python import json import tempfile import threading from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer  import polars as pl from pyiceberg.catalog.sql import SqlCatalog  d = tempfile.mkdtemp() catalog = SqlCatalog("lake", uri=f"sqlite:///{d}/c.db", warehouse=f"file://{d}") rows = pl.DataFrame({"k": [1, 3]}).to_arrow() catalog.create_namespace("ns") properties = {"format-version": "2", "write.merge.mode": "merge-on-read"} catalog.create_table("ns.t", rows.schema, properties=properties).append(rows)   # A minimal REST catalog over the same table. class Rest(BaseHTTPRequestHandler):     def do_GET(self):         answer = {"defaults": {}, "overrides": {}}         if "/tables/" in self.path:             t = catalog.load_table("ns.t")             metadata = json.loads(t.io.new_input(t.metadata_location).open().read())             answer = {"metadata-location": t.metadata_location, "metadata": metadata}         self.send_response(200)         self.end_headers()         self.wfile.write(json.dumps(answer).encode())      def log_message(self, *args):         pass   server = ThreadingHTTPServer(("127.0.0.1", 0), Rest) threading.Thread(target=server.serve_forever, daemon=True).start()  ctx = pl.SQLContext() ctx.register_catalog("lake", catalog) ctx.execute(f"ATTACH 'w' AS c (TYPE iceberg, UR
+
 - **Issue #31818** (2026-12-29): **collect_batches hides an engine panic and returns partial data, which sink_delta commits**
   *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import polars as pl  n = 100_003 # Only the last row makes the engine panic. width = pl.when(pl.col("i") == n - 1).then(2**63 - 1).otherwise(1) lf = pl.LazyFrame({"i": range(n)}).select("i", s=pl.col("i").cast(pl.String).str.zfill(width))  print(sum(df.height for df in lf.collect_batches(chunk_size=10_000)))  # no error, rows missing lf.collect(engine="streaming")  # PanicException ```  The first statement prints `0` or `10000`, depending on timing, instead of raising. The second one raises:  ``` pyo3_runtime.PanicException: Formatting argument out of range ```  ### Log output  ```shell polars-stream: running sink_batches in subgraph polars-stream: running select in subgraph polars-stream: running in-memory-source in subgraph  thread 'async-executor-12' (1307699) panicked at crates/polars-ops/src/chunked_array/strings/pad.rs:53:13: Formatting argument out of range ```  ### Issue description  If the streaming engine panics while `collect_batches` runs, the iterator ends as if the query were complete. The panic is printed to `stderr`, but the caller gets part of the rows and no exception.  **Delta:** `sink_delta` writes through `collect_batches` for `mode="merge"`, and when `delta_write_options` are given. It then commits the incomplete data and reports suc
   **Post-Mortem & Fix Analysis**:
   > Reproduced both behaviours. The root cause is that `collect_batches` runs the streaming engine inside a worker and the panic in the worker is only printed to stderr, never surfaced to the Python iterator. `sink_delta`'s `merge` and the `delta_write_options` path then commit whatever rows made it through before the panic.  Two concrete fixes, in order of impact:  1. In `collect_batches`, wrap the worker that drives the streaming pipeline so a panic is captured (e.g. via `std::panic::catch_unwind` or by checking the bridge's error channel on each `__next__`) and re-raised as a `ComputeError` from the iterator. This single change fixes `collect_batches`, `sink_delta` (both `merge` and `overwrite` with `delta_write_options`), and the disk-spill case in #31578 you mentioned — `collect` already raises, so `collect_batches` should be a strict superset.  2. Independently, `sink_delta` shouldn't commit until the iterator has signalled clean completion. Even with (1), a half-written commit could
-
-- **Issue #31762** (2026-12-24): **Streaming `over` uses quadratic memory with `implode(maintain_order=False)`**
-  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import resource  import polars as pl  maintain_order = False  # with True, the peak memory increases by only ~15 MiB n, groups = 40_000, 10  lf = pl.LazyFrame({"x": pl.repeat(1.0, n, eager=True)}).with_columns(g=pl.int_range(n) % groups) query = lf.select(pl.col("x").implode(maintain_order=maintain_order).list.sum().over("g"))  before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss query.collect(engine="streaming") after = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss print(pl.__version__, (after - before) // 1024, "MiB") ```   ### Log output  ```shell  ```  ### Issue description  Increase of the peak memory for a column of 40,000 `Float64` values (0.3 MB), on Linux with 16 threads:  | Polars | `maintain_order=True` | `maintain_order=False` | |---|---:|---:| | 1.39.3 | 13 MiB | 13 MiB | | 1.40.0 | 13 MiB | ~2,900 MiB | | 1.44.2 | 12 MiB | ~3,000 MiB | | 2.2.0 | 15 MiB | 1,242 MiB |  Doubling `n` in the example roughly quadruples the increase (Polars 2.2.0, `maintain_order=False`):  | `n` | 10,000 | 20,000 | 40,000 | 80,000 | |---|---:|---:|---:|---:| | Increase | 93 MiB | 324 MiB | 1,241 MiB | 4,908 MiB |  Parallelism is not the cause: on 2.2.0, the increase is practically the same with `POLARS_MAX_THREADS=1`.  Only the streaming engine is affec
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1748,815 +1748,403 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f8569f4` (2026-12-29)
-**Commit Message**: fix: Raise in `collect_batches` if the engine panics instead of returning partial data (#31825)
+### Incident Patch 1: `6bc25a48` (2026-12-31)
+**Commit Message**: fix: Correct random permutations of length two in the async executor (#31614)
 
-**File**: `crates/polars-lazy/src/frame/mod.rs` (modified, +12/-5)
+**File**: `crates/polars-async/src/executor/mod.rs` (modified, +17/-3)
 ```diff
-@@ -776,7 +776,7 @@ impl LazyFrame {
-         let ldf = self.sink_batches(
-             PlanCallback::new(move |df| {
-                 // Stop if receiver has closed.
--                let send_result = send.send(Ok(df));
-+                let send_result = send.send(Ok(Ok(df)));
-                 Ok(send_result.is_err())
-             }),
-             maintain_order,
-@@ -785,8 +785,11 @@ impl LazyFrame {
-         let runner = move || {
-             // We use spawn_blocking here as it has a high blocking thread pool limit.
-             polars_core::runtime::ASYNC.spawn_blocking(move || {
--                if let Err(e) = ldf.collect_with_engine(engine) {
--                    runner_send.send(Err(e)).ok();
-+                let run = std::panic::AssertUnwindSafe(|| ldf.collect_with_engine(engine));
-+                match std::panic::catch_unwind(run) {
-+                    Ok(Ok(_)) => {},
-+                    Ok(Err(e)) => drop(runner_send.send(Ok(Err(e)))),
-+                    Err(panic) => drop(runner_send.send(Err(panic))),
-                 }
-             });
-         };
-@@ -2457,7 +2460,8 @@ fn to_planned_query(node: Node, ir_arena: &Arena<IR>, expr_arena: &Arena<AExpr>)
- }
+@@ -639,7 +639,8 @@ pub fn block_in_place<R, F: FnOnce() -> R>(f: F) -> R {
  
- pub struct CollectBatches {
--    recv: Receiver<PolarsResult<DataFrame>>,
-+    /// Holds a panic of the query as `Err`. The query is complete only when it ends without one.
-+    recv: Receiver<std::thread::Result<PolarsResult<DataFrame>>>,
-     runner: Option<Box<dyn FnOnce() + Send + 'static>>,
- }
+ fn random_permutation<R: Rng>(len: u32, rng: &mut R) -> impl Iterator<Item = u32> {
+     let modulus = len.next_power_of_two();
+-    let halfwidth = modulus.trailing_zeros() / 2;
++    // The xorshift is only invertible for a shift of at least 1.
++    let shift = (modulus.trailing_zeros() / 2).max(1);
+     let mask = modulus - 1;
+     let displace_zero = rng.random::<u32>();
+     let odd1 = rng.random::<u32>() | 1;
+@@ -651,7 +652,7 @@ fn random_permutation<R: Rng>(len: u32, rng: &mut R) -> impl Iterator<Item = u32
+             // Invertible permutation on [0, modulus).
+             i = i.wrapping_add(displace_zero);
+             i = i.wrapping_mul(odd1);
+-            i ^= (i & mask) >> halfwidth;
++            i ^= (i & mask) >> shift;
+             i = i.wrapping_mul(odd2);
+             i & mask
+         })
+@@ -675,7 +676,7 @@ mod tests {
  
-@@ -2475,6 +2479,9 @@ impl Iterator for CollectBatches {
+     use parking_lot::Mutex;
  
-     fn next(&mut self) -> Option<Self::Item> {
-         self.start();
--        self.recv.recv().ok()
-+        match self.recv.recv().ok()? {
-+            Ok(batch) => Some(batch),
-+            Err(panic) => std::panic::resume_unwind(panic),
-+        }
+-    use super::{TaskPriority, task_scope};
++    use super::{TaskPriority, random_permutation, task_scope};
+ 
+     struct SetOnDrop<'a>(&'a AtomicBool);
+ 
+@@ -729,4 +730,17 @@ mod tests {
+         assert!(sibling_cancelled.load(Ordering::SeqCst));
+         assert_eq!(*outcome.lock(), Some(true));
      }
- }
-```
-
-**File**: `crates/polars-python/src/lazyframe/general.rs` (modified, +10/-2)
-```diff
-@@ -22,7 +22,7 @@ use polars_plan::dsl::dsl_resolver::DslResolver;
- use polars_plan::plans::{AExpr, HintIR, IR, Sorted};
- use polars_utils::arena::{Arena, Node};
- use polars_utils::python_function::PythonObject;
--use pyo3::exceptions::{PyTypeError, PyValueError};
-+use pyo3::exceptions::{PyKeyboardInterrupt, PyTypeError, PyValueError};
- use pyo3::prelude::*;
- use pyo3::pybacked::PyBackedStr;
- use pyo3::types::{PyCapsule, PyDict, PyDictMethods, PyList, PyMapping};
-@@ -1771,7 +1771,15 @@ impl PyCollectBatches {
- 
-     fn __next__(slf: PyRef<'_, Self>, py: Python) -> PyResult<Option<PyDataFrame>> {
-         let inner = Arc::clone(&slf.inner);
--        py.enter_polars(|| PolarsResult::Ok(inner.lock().next().transpose()?.map(PyDataFrame::new)))
-+        let batch = py.enter_polars(|| {
-+            PolarsResult::Ok(inner.lock().next().transpose()?.map(PyDataFrame::new))
-+        });
-+        if matches!(&batch, Err(e) if e.is_instance_of::<PyKeyboardInterrupt>(py)) {
-+            // Consume the signal that Python still has pending, which would otherwise raise a
-+            // second KeyboardInterrupt. This runs signal handlers, so no locks may be held here.
-+            py.check_signals()?;
++
++    #[test]
++    fn random_permutation_visits_each_index_once() {
++        use rand::SeedableRng;
++        use rand::rngs::SmallRng;
++
++        let mut rng = SmallRng::seed_from_u64(0);
++        for len in 0..=129 {
++            let mut indices: Vec<u32> = random_permutation(len, &mut rng).collect();
++            indices.sort_unstable();
++            assert!(indices.into_iter().eq(0..len), "len = {len}");
 +        }
-+        batch
-     }
- 
-     #[allow(unused_variables)]
-```
-
-**File**: `py-polars/tests/unit/io/test_collect_batches.py` (modified, +29/-0)
-```diff
-@@ -7,6 +7,7 @@
- import pytest
- 
- import polars as pl
-+from polars.exceptions import PanicException
- from polars.testing import assert_frame_equal
- 
- if TYPE_CHECKING:
-@@ -48,6 +49,34 @@ def test_collect_batches() -> None:
-     assert_frame_equal(pl.concat(frames), df)
- 
- 
-+def _panics_on_last_row(n_rows: int) -> pl.LazyFrame:
-+    def f(s: pl.Series) -> pl.Series:
-+        if s[-1] == n_rows - 1:
-+            # Raising this from Python panics in Rust.
-+            msg = "engine panic"
-+            raise PanicException(msg)
-+        return s
-+
-+    return pl.LazyFrame({"a": range(n_rows)}).select(
-+        pl.col("a").map_batches(f, return_dtype=pl.Int64, is_elementwise=True)
-+    )
-+
-+
-+@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
-+@pytest.mark.parametrize("lazy", [True, False])
-+def test_collect_batches_raises_panic_31818(engine: EngineType, lazy: bool) -> None:
-+    lf = _panics_on_last_row(10_000)
-+    with pytest.raises(PanicException, match="engine panic"):
-+        for _ in lf.collect_batches(engine=engine, chunk_size=100, lazy=lazy):
-+            pass
-+
-+
-+def test_collect_batches_arrow_c_stream_raises_panic_31818() -> None:
-+    pa = pytest.importorskip("pyarrow")
-+    with pytest.raises(OSError, match="engine panic"):
-+        pa.table(_panics_on_last_row(10_000).collect_batches(chunk_size=100))
-+
-+
- def test_chunk_size() -> None:
-     df = pl.DataFrame({"a": range(113)})
- 
-```
-
-**File**: `py-polars/tests/unit/io/test_delta.py` (modified, +46/-2)
-```diff
-@@ -9,7 +9,7 @@
- from datetime import UTC, date, datetime
- from decimal import Decimal
- from pathlib import Path
--from typing import TYPE_CHECKING, Any
-+from typing import TYPE_CHECKING, Any, Literal
- 
- import pyarrow as pa
- import pytest
-@@ -22,7 +22,7 @@
- import polars as pl
- from polars._plr import PyLazyFrame
- from polars._utils.wrap import wrap_ldf
--from polars.exceptions import ArgumentRemovedError, ComputeError
-+from polars.exceptions import ArgumentRemovedError, ComputeError, PanicException
- from polars.io.cloud._utils import NoPickleOption
- from polars.io.cloud.credential_provider._builder import (
-     _init_credential_provider_builder,
-@@ -607,6 +607,50 @@ def test_write_delta_with_merge_and_no_table(tmp_path: Path) -> None:
-         )
- 
- 
-+@pytest.mark.write_disk
-+@pytest.mark.parametrize("mode", ["merge", "overwrite"])
-+def test_sink_delta_does_not_commit_after_panic_31818(
-+    tmp_path: Path, mode: Literal["merge", "overwrite"]
-+) -> None:
-+    def f(s: pl.Series) -> pl.Series:
-+        if s[-1] == 9_999:
-+            # Raising this from Python panics in Rust.
-+            msg = "engine panic"
-+            raise PanicException(msg)
-+        return s
-+
-+    lf = pl.LazyFrame({"a": range(10_000)}).select(
-+        pl.col("a").map_batches(f, return_dtype=pl.Int64, is_elementwise=True)
-+    )
-+    df = pl.DataFrame({"a": [-1, -2]})
-+    df.write_delta(tmp_path)
-+
-+    def write() -> None:
-+        if mode == "merge":
-+            lf.sink_delta(
-+                tmp_path,
-+                mode="merge",
-+                delta_merge_options={
-+                    "predicate": "s.a = t.a",
-+                    "source_alias": "s",
-+                    "target_alias": "t",
-+                },
-+            ).when_not_matched_insert_all().execute()
-+        else:
-+            # With `delta_write_options`, deltalake writes instead of the native sink.
-+            lf.sink_delta(
-+                tmp_path,
-+                mode="overwrite",
-+                delta_write_options={"commit_properties": None},
-+            )
-+
-+    with pytest.raises(Exception, match="engine panic"):
-+        write()
-+
-+    assert DeltaTable(tmp_path).version() == 0
-+    assert_frame_equal(pl.read_delta(tmp_path), df)
-+
-+
- @pytest.mark.write_disk
- def test_write_delta_with_merge(tmp_path: Path) -> None:
-     df = pl.DataFrame({"a": [1, 2, 3]})
-```
-
-**File**: `py-polars/tests/unit/ooc/test_ooc.py` (modified, +3/-0)
-```diff
-@@ -87,3 +87,6 @@ def test_ooc_min_free_disk_aborts_query(
-     q = pl.LazyFrame({"a": range(100_000)}).sort("a", descending=True)
-     with pytest.raises(pl.exceptions.ComputeError, match="out of disk space"):
-         q.collect(engine="streaming")
-+    with pytest.raises(pl.exceptions.ComputeError, match="out of disk space"):
-+        for _ in q.collect_batches(engine="streaming"):
-+            pass
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `0a14e573` (2026-12-29)
-**Commit Message**: fix(python): Don't load Iceberg tables with PyIceberg on every scan (#31895)
+### Incident Patch 2: `4c0e7fbf` (2026-12-31)
+**Commit Message**: fix(python): Better handle `Categorical` with categories in comparisons, `describe` and Iceberg sinks (#31117)
 
-**File**: `py-polars/src/polars/io/iceberg/_dataset.py` (modified, +3/-1)
+**File**: `py-polars/src/polars/io/iceberg/_sink.py` (modified, +1/-1)
 ```diff
-@@ -688,7 +688,9 @@ def to_dataset_scan(
-         iceberg_filter: str | None = None,
-     ) -> tuple[LazyFrame, str] | None:
-         """Construct a LazyFrame scan."""
--        _record_read(self.table.get().metadata.table_uuid)
-+        # Loads the table with PyIceberg, so only if a statement asks for it.
-+        if _TABLE_READS:
-+            _record_read(self.table.get().metadata.table_uuid)
-         names = self._file_position_names() or ()
-         # Computed by the scan, not read from the table.
-         if names:
-```
-
----
-
-### Incident Patch 3: `157999df` (2026-12-29)
-**Commit Message**: fix: Renew vended storage credentials during Iceberg table maintenance (#31629)
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `py-polars/src/polars/io/iceberg/_credentials.py` (modified, +142/-10)
-```diff
-@@ -4,6 +4,7 @@
- 
- import hashlib
- import pickle
-+import threading
- import time
- from typing import TYPE_CHECKING, Any, Final, Literal
- 
-@@ -22,7 +23,10 @@
-     _reusable_catalog,
- )
- from polars.io.iceberg._plugin import (
-+    _ADLS_SAS_TOKEN,
-+    _AZURE_SCHEMES,
-     _PROPERTY_SCHEMES,
-+    _S3_CLIENT_PROPERTIES,
-     _account_sas_properties,
-     _catalog_storage_options,
-     _is_credential_key,
-@@ -46,6 +50,10 @@
- # The catalog is asked again this long after a failed renewal, or one that gave
- # expired credentials.
- _RETRY_SECONDS = 10
-+# A renewing FileIO looks at most this often whether its credentials are expiring:
-+# a catalog that cannot renew them is not asked at every use. Sooner if they expire
-+# before that.
-+_FILE_IO_CHECK_SECONDS = 10
- 
- # Vended credentials that the catalog renews, by FileIO property prefix: object
- # store key → the key the credential provider returns it under
-@@ -313,22 +321,29 @@ def _now() -> float:
-     return time.time()
- 
- 
--def refresh_file_io(
--    tbl: pyiceberg.table.Table, current: pyiceberg.table.Table | None = None
-+def renew_file_io(
-+    tbl: pyiceberg.table.Table,
-+    current: pyiceberg.table.Table | None = None,
-+    *,
-+    force: bool = False,
- ) -> None:
-     """
-     Give `tbl` a FileIO with newly vended credentials, if its own are expiring.
- 
-     For the PyIceberg side of a sink (manifests, cleanup), which may run long after
-     the table was loaded. Best effort: on failure, the FileIO is left as it is.
--    `current` is the table as loaded just now, if the caller has it.
-+    `current` is the table as loaded just now, if the caller has it. With `force`,
-+    credentials that expire are renewed also if they are not expiring yet: before a
-+    step that cannot renew them underway.
-+
-+    Only the credentials change: the FileIO is also left as it is if the new one is
-+    of another type or reaches another object store. Files listed with the one may
-+    be deleted with the other.
-     """
-     expires_at = _expires_at(tbl.io.properties, _table_location(tbl))
--    if (
--        not _reloadable(tbl)
--        or expires_at is None
--        or expires_at - _RENEW_BEFORE_EXPIRY_SECONDS > _now()
--    ):
-+    if not _reloadable(tbl) or expires_at is None:
-+        return
-+    if not force and expires_at - _RENEW_BEFORE_EXPIRY_SECONDS > _now():
-         return
-     if current is None:
-         try:
-@@ -340,5 +355,122 @@ def refresh_file_io(
+@@ -1861,7 +1861,7 @@ def convert(
                  )
-             return
-     # Not those of a table dropped and created again.
--    if current.metadata.table_uuid == tbl.metadata.table_uuid:
--        tbl.io = current.io
-+    if current.metadata.table_uuid != tbl.metadata.table_uuid:
-+        return
-+    if not _same_store(tbl.io, current.io, _table_location(tbl)):
-+        if verbose():
-+            eprint(
-+                "iceberg: the table's storage credentials are not renewed: the "
-+                "catalog now gives another FileIO or object store"
-+            )
-+        return
-+    tbl.io = current.io
+                 return None
+             return DecimalType(dtype.precision, dtype.scale), dtype
+-        if dtype in (pl.String, pl.Categorical, pl.Enum):
++        if dtype.base_type() in (pl.String, pl.Categorical, pl.Enum):
+             return StringType(), pl.String()
+         if dtype == pl.Binary:
+             return BinaryType(), pl.Binary()
+```
+
+**File**: `py-polars/src/polars/lazyframe/frame.py` (modified, +1/-1)
+```diff
+@@ -1172,7 +1172,7 @@ def skip_minmax(dt: PolarsDataType) -> bool:
+             return (
+                 dt.is_nested()
+                 or dt.is_extension()
+-                or dt in (Categorical, Enum, Null, Object, Unknown)
++                or dt.base_type() in (Categorical, Enum, Null, Object, Unknown)
+             )
+ 
+         # determine which columns will produce std/mean/percentile/etc
+```
+
+**File**: `py-polars/src/polars/series/series.py` (modified, +3/-1)
+```diff
+@@ -784,7 +784,9 @@ def _comp(self, other: Any, op: ComparisonOperator) -> Series:
+             assert f is not None
+             return self._from_pyseries(f(td))
+ 
+-        elif self.dtype in [Categorical, Enum] and not isinstance(other, Series):
++        elif isinstance(self.dtype, (Categorical, Enum)) and not is_sequence(
++            other, include_series=True
++        ):
+             other = Series([other])
+ 
+         elif isinstance(other, date) and self.dtype == Date:
+```
+
+**File**: `py-polars/tests/unit/dataframe/test_describe.py` (modified, +30/-0)
+```diff
+@@ -137,6 +137,36 @@ def test_df_describe_nested() -> None:
+     assert_frame_equal(result, expected)
+ 
+ 
++@pytest.mark.parametrize(
++    "dtype",
++    [
++        pl.Categorical(),
++        pl.Categorical(pl.Categories.random()),
++        pl.Enum(["usd", "eur"]),
++    ],
++)
++def test_df_describe_categorical(dtype: pl.DataType) -> None:
++    df = pl.DataFrame({"e": pl.Series(["usd", "eur", None], dtype=dtype)})
++    result = df.describe()
++    expected = pl.DataFrame(
++        {
++            "statistic": [
++                "count",
++                "null_count",
++                "mean",
++                "std",
++                "min",
++                "25%",
++                "50%",
++                "75%",
++                "max",
++            ],
++            "e": ["2", "1", None, None, None, None, None, None, None],
++        }
++    )
++    assert_frame_equal(result, expected)
 +
 +
-+def _same_store(old: Any, new: Any, location: str) -> bool:
-+    """Whether FileIO `new` reaches the object store of `old`, at `location`."""
-+    return type(new) is type(old) and _store_properties(
-+        old.properties, location
-+    ) == _store_properties(new.properties, location)
+ def test_df_describe_custom_percentiles() -> None:
+     df = pl.DataFrame({"numeric": [1, 2, 1, None]})
+     result = df.describe(percentiles=(0.2, 0.4, 0.5, 0.6, 0.8))
+```
+
+**File**: `py-polars/tests/unit/datatypes/test_categorical.py` (modified, +28/-5)
+```diff
+@@ -6,6 +6,7 @@
+ import re
+ from typing import TYPE_CHECKING
+ 
++import numpy as np
+ import pyarrow as pa
+ import pyarrow.parquet as pq
+ import pytest
+@@ -296,10 +297,20 @@ def test_compare_categorical(
+         (pl.Series.ne_missing, pl.Series([True, True, False, True, False, True])),
+     ],
+ )
++@pytest.mark.parametrize(
++    "dtype",
++    [
++        pl.Categorical(),
++        pl.Categorical(pl.Categories.random()),
++        pl.Enum(["a", "b", "c"]),
++    ],
++)
+ def test_compare_categorical_single(
+-    op: Callable[[pl.Series, pl.Series], pl.Series], expected: pl.Series
++    op: Callable[[pl.Series, pl.Series], pl.Series],
++    expected: pl.Series,
++    dtype: pl.DataType,
+ ) -> None:
+-    s = pl.Series([None, "a", "b", "c", "b", "a"], dtype=pl.Categorical)
++    s = pl.Series([None, "a", "b", "c", "b", "a"], dtype=dtype)
+     s2 = "b"
+ 
+     assert_series_equal(op(s, s2), expected)  # type: ignore[arg-type]
+@@ -318,17 +329,29 @@ def test_compare_categorical_single(
+         (pl.Series.eq_missing, pl.Series([False, False, False, False, False, False])),
+     ],
+ )
++@pytest.mark.parametrize(
++    "dtype", [pl.Categorical(), pl.Categorical(pl.Categories.random())]
++)
+ def test_compare_categorical_single_non_existent(
+-    op: Callable[[pl.Series, pl.Series], pl.Series], expected: pl.Series
++    op: Callable[[pl.Series, pl.Series], pl.Series],
++    expected: pl.Series,
++    dtype: pl.DataType,
+ ) -> None:
+-    s = pl.Series([None, "a", "b", "c", "b", "a"], dtype=pl.Categorical)
++    s = pl.Series([None, "a", "b", "c", "b", "a"], dtype=dtype)
+     s2 = "d"
+     assert_series_equal(op(s, s2), expected)  # type: ignore[arg-type]
+-    s_cat = pl.Series(["d"], dtype=pl.Categorical)
++    s_cat = pl.Series(["d"], dtype=dtype)
+     assert_series_equal(op(s, s_cat), expected)
+     assert_series_equal(op(s, s_cat.cast(pl.String)), expected)
+ 
+ 
++@pytest.mark.parametrize("values", [["a", "x"], ("a", "x"), np.array(["a", "x"])])
++def test_compare_categorical_with_sequence(values: object) -> None:
++    s = pl.Series(["a", "b"], dtype=pl.Categorical(pl.Categories.random()))
++    assert_series_equal(s == values, pl.Series([True, False]))
++    assert_series_equal(s != values, pl.Series([False, True]))
 +
 +
-+def _store_properties(properties: Mapping[str, Any], location: str) -> dict[str, Any]:
-+    """
-+    The FileIO properties of `location`'s cloud, without those the catalog renews.
+ @pytest.mark.parametrize(
+     ("op", "expected"),
+     [
+```
+
+**File**: `py-polars/tests/unit/io/test_iceberg.py` (modified, +6/-0)
+```diff
+@@ -2160,6 +2160,12 @@ def test_sink_iceberg_create_if_not_exists_dtypes(
+         "dec": ([D("1.25")], pl.Decimal(38, 2), "decimal(38, 2)", pl.Decimal(38, 2)),
+         "str": (["x"], pl.String(), "string", pl.String()),
+         "cat": (["x"], pl.Categorical(), "string", pl.String()),
++        "cat_own": (
++            ["x"],
++            pl.Categorical(pl.Categories.random()),
++            "string",
++            pl.String(),
++        ),
+         "enum": (["x"], pl.Enum(["x", "y"]), "string", pl.String()),
+         "bin": ([b"x"], pl.Binary(), "binary", pl.Binary()),
+         "date": ([date(2020, 1, 1)], pl.Date(), "date", pl.Date()),
+```
+
+---
+
+### Incident Patch 3: `45260b91` (2026-12-30)
+**Commit Message**: fix(python): Detect that an Iceberg MERGE reads its target through an attached catalog (#31919)
+
+**File**: `crates/polars-cli/src/iceberg.rs` (modified, +3/-1)
+```diff
+@@ -10,7 +10,9 @@ pub(crate) fn register() {
+     static REGISTERED: Once = Once::new();
+     REGISTERED.call_once(|| {
+         let is_set = TableFormat::Iceberg.set_fns(TableFormatFns {
+-            open: |table, snapshot_id, options| open_table(&PLUGIN_V2, table, snapshot_id, options),
++            open: |table, snapshot_id, options| {
++                open_table(&PLUGIN_V2, table, snapshot_id, options, |_| Ok(()))
++            },
+             pruning_filter,
+         });
+         assert!(is_set, "another function opens Iceberg tables");
+```
+
+**File**: `crates/polars-iceberg-host/src/name_mapping.rs` (modified, +1/-0)
+```diff
+@@ -63,6 +63,7 @@ pub(crate) struct TableMetadata {
+     /// The current schema. Files of format version 1 can have this one only.
+     schema: Option<Box<RawValue>>,
+     current_schema_id: Option<i32>,
++    pub(crate) table_uuid: Option<String>,
+ }
+ 
+ #[derive(Deserialize)]
+```
+
+**File**: `crates/polars-iceberg-host/src/table.rs` (modified, +14/-0)
+```diff
+@@ -158,14 +158,19 @@ struct OpenTable {
+     storage: StorageOptions,
+     metadata_cache: Option<ScopedMetadataCache>,
+     storage_hint: Option<&'static str>,
++    on_scan: OnScanFn,
+ }
+ 
++/// Called with the UUID of a table for each scan of it.
++pub type OnScanFn = fn(&str) -> PolarsResult<()>;
 +
-+    That is all that tells where a path of the table is: the endpoint, the storage
-+    account. Not the properties of the catalog itself (e.g. its own token).
-+    """
-+    from polars.io.iceberg._dataset import ICEBERG_TO_OBJECT_STORE_CONFIG_KEY_MAP
-+
-+    scheme = _url_scheme(location)
-+    prefixes = tuple(p for p, schemes in _PROPERTY_SCHEMES.items() if scheme in schemes)
-+    renewable = _RENEWABLE_CREDENTIAL_KEYS.get(_credential_prefix(location), {})
-+
-+    def renewed(key: str) -> bool:
-+        # Per-account SAS tokens and expiries are named after the account's host.
-+        if key.startswith(f"{_ADLS_SAS_TOKEN}.") or "expires-at" in key:
-+            return True
-+        key = _S3_CLIENT_PROPERTIES.get(key, key)
-+        return ICEBERG_TO_OBJECT_STORE_CONFIG_KEY_MAP.get(key) in renewable
-+
-+    if scheme in _AZURE_SCHEMES:
-+        # PyIceberg sets it in the properties of a FileIO at its first use: a FileIO
-+        # just loaded does not have it yet.
-+        account = _default_adls_account_name(properties, location)
-+        properties = {"adls.account-name": account, **properties}
-+
-+    # Empty values are unset, as in PyIceberg.
-+    return {
-+        k: v
-+        for k, v in properties.items()
-+        if k.startswith(prefixes) and v not in ("", None) and not renewed(k)
+ /// Opens an Iceberg table at the snapshot if given, else at the current one. Blocking.
+ pub fn open_table(
+     plugin: &'static iceberg_v2::Plugin,
+     table: &PinnedTable,
+     snapshot_id: Option<i64>,
+     options: &TableOpenOptions,
++    on_scan: OnScanFn,
+ ) -> PolarsResult<Arc<dyn TableScanProvider>> {
+     let PinnedTable::Iceberg {
+         metadata_location,
+@@ -221,6 +226,7 @@ pub fn open_table(
+         storage,
+         metadata_cache,
+         storage_hint,
++        on_scan,
+     }))
+ }
+ 
+@@ -256,6 +262,14 @@ impl TableScanProvider for OpenTable {
+         true
+     }
+ 
++    fn on_scan(&self) -> PolarsResult<()> {
++        // A table of format version 1 can have none.
++        match &self.table.metadata.table_uuid {
++            Some(table_uuid) => (self.on_scan)(table_uuid),
++            None => Ok(()),
++        }
 +    }
 +
-+
-+def _default_adls_account_name(properties: Mapping[str, Any], location: str) -> str:
-+    """
-+    The account PyIceberg accesses if the properties have no `adls.account-name`.
-+
+     fn plan(&self, request: &ScanRequest) -> PolarsResult<ScanResponse> {
+         let names = |columns: Option<&[PlSmallStr]>| {
+             columns.map(|columns| columns.iter().map(|name| name.to_string()).collect())
 ```
 
-**File**: `py-polars/src/polars/io/iceberg/_maintenance.py` (modified, +25/-15)
+**File**: `crates/polars-iceberg-host/tests/open_table.rs` (modified, +1/-1)
 ```diff
-@@ -109,6 +109,7 @@ def rewrite_manifests(
-     from pyiceberg.exceptions import CommitFailedException, CommitStateUnknownException
-     from pyiceberg.table import Table
+@@ -25,7 +25,7 @@ fn metadata_file_overwritten_after_open() {
+             cloud_options,
+             ..Default::default()
+         };
+-        let provider = open_table(&PLUGIN_V2, &table, None, &options).unwrap();
++        let provider = open_table(&PLUGIN_V2, &table, None, &options, |_| Ok(())).unwrap();
+         std::fs::write(&path, metadata.replace("\"k\"", "\"l\"")).unwrap();
  
-+    from polars.io.iceberg._credentials import renewing_file_io
-     from polars.io.iceberg._sink import (
-         _SINK_UUID_PROPERTY,
-         _AlreadyCommitted,
-@@ -161,7 +162,8 @@ def rewrite_manifests(
-         table.name(),
-         table.metadata,
-         table.metadata_location,
--        table.io,
-+        # Vended credentials may expire while the manifests are read and written.
-+        renewing_file_io(table),
-         catalog,  # type: ignore[arg-type]
-         table.config,
-     )
-@@ -721,7 +723,7 @@ def rewrite_data_files(
-     from pyiceberg.table import Table
- 
-     from polars.io.iceberg._cache import commit_file_io, release_commit_file_io
--    from polars.io.iceberg._credentials import refresh_file_io
-+    from polars.io.iceberg._credentials import renewing_file_io
-     from polars.io.iceberg._delete import _candidate_tasks, _WriteBase
-     from polars.io.iceberg._planning import plan_files
-     from polars.io.iceberg._sink import (
-@@ -780,29 +782,27 @@ def rewrite_data_files(
-     state = IcebergSinkState.new(table, storage_options=storage_options)
-     sink_uuid = state.sink_uuid_str
-     catalog = _SinkCatalog(table.catalog, sink_uuid, verbose=False)
-+    # Vended credentials may expire while the groups are written, and while the
-+    # commit rewrites the manifests of the removed files.
-+    commit_io = commit_file_io(renewing_file_io(table))
-     # the commit's base: the snapshot planned on, also if `table` is refreshed
-     wrapped = Table(
-         table.name(),
-         table.metadata,
-         table.metadata_location,
--        table.io,
-+        commit_io,
-         catalog,  # type: ignore[arg-type]
-         table.config,
-     )
-     written: list[tuple[list[_IcebergSinkedFile], int | None]] = []
-     producers: list[Any] = []
-     landed = False
--    commit_io = table.io
-     try:
-         # one by one: a failed group keeps the earlier ones' files for the cleanup
-         written.extend(
-             _write_group(table, group, binpack, storage_options, sink_uuid)
-             for group in groups
-         )
--        # vended credentials may have expired while the groups were written
--        refresh_file_io(table)
--        commit_io = commit_file_io(table.io)
--        wrapped.io = commit_io
-         with _replace_transaction(wrapped, sink_uuid, replace, "main") as tx:
-             _assert_replace_base(tx, replace)
-             added = [
-@@ -1290,6 +1290,7 @@ def _delete_expired_files(
-     from pyiceberg.utils.properties import property_as_bool
- 
-     from polars._warnings import issue_warning
-+    from polars.io.iceberg._credentials import renewing_file_io
- 
-     def keep_files(reason: str) -> ExpiredFiles:
-         issue_warning(
-@@ -1315,7 +1316,8 @@ def keep_files(reason: str) -> ExpiredFiles:
-     ]
-     if not removed:
-         return ExpiredFiles()
--    io = table.io
-+    # Vended credentials may expire while manifests are read and files are deleted.
-+    io = renewing_file_io(table)
-     executor = ExecutorFactory.get_or_create()
- 
-     # Kept: the names of kept manifest lists, manifests and statistics.
-@@ -1559,6 +1561,7 @@ def remove_orphan_files(
-     """
-     from polars._warnings import issue_warning
-     from polars.exceptions import InvalidOperationError
-+    from polars.io.iceberg._credentials import renewing_file_io
- 
-     _refuse_without_gc(table.metadata, name, _ORPHANS_REFUSED)
-     _refuse_refs_loading(table, name, _ORPHANS_REFUSED)
-@@ -1573,21 +1576,25 @@ def remove_orphan_files(
-         raise InvalidOperationError(msg)
-     table_location = table.location().rstrip("/")
-     root = table_location if location is None else location.rstrip("/")
--    _check_location(table.io, root, table_location, name)
-+    # Vended credentials may expire during the run. The listing and the deletes use
-+    # the filesystem of the FileIO itself: `renewed()`.
-+    io = renewing_file_io(table)
-+    _check_location(io.renewed(), root, table_location, name)
- 
-     before = table.metadata
-     # The files referenced before the listing must all be in it.
-     referenced = _readable_references(table, name)
-     referenced_location = table.metadata_location
-     try:
--        listed = _list_files(table.io, root)
-+        # The listing cannot renew them underway: it fails if it outlasts them.
-+        listed = _list_files(io.renewed(force=True), root)
-     except NotImplementedError:
-         raise
-     except Exception as error:
-         msg = f"{_ORPHANS_REFUSED.format(name)}: listing '{root}' failed ({error})"
-         raise InvalidOperationError(msg) from error
-     _check_listing(
--        table.io,
-+        io.renewed(),
-         listed,
-         referenced,
-         table.metadata_location,
-@@ -1609,7 +1616,7 @@ def remove_orphan_files(
-             referenced = referenced | _readable_references(current_tab
+         assert!(provider.schema().contains("k"));
 ```
 
-**File**: `py-polars/src/polars/io/iceberg/_sink.py` (modified, +4/-4)
+**File**: `crates/polars-plan/src/dsl/file_scan/table_dataset.rs` (modified, +5/-0)
 ```diff
-@@ -2771,12 +2771,12 @@ def commit(self, sinked_files: list[_IcebergSinkedFile]) -> pl.DataFrame:
-         if verbose:
-             eprint(f"IcebergSinkState[commit]: mode: '{self.mode}'")
+@@ -39,6 +39,11 @@ pub trait TableScanProvider: Send + Sync {
+     /// Whether a scan may have tight statistics, to answer aggregates from.
+     fn has_tight_statistics(&self) -> bool;
  
--        from polars.io.iceberg._credentials import refresh_file_io
-+        from polars.io.iceberg._credentials import renew_file_io
- 
-         table = self.table()
-         # The manifests are written with the table's FileIO, whose vended credentials
-         # may have expired while the data was written.
--        refresh_file_io(table)
-+        renew_file_io(table)
- 
-         try:
-             self._commit(table, sinked_files, verbose=verbose)
-@@ -3428,14 +3428,14 @@ def _may_have_landed(self, *, missing_table: bool = False) -> bool:
-         """
-         from pyiceberg.exceptions import NoSuchTableError
- 
--        from polars.io.iceberg._credentials import refresh_file_io
-+        from polars.io.iceberg._credentials import renew_file_io
- 
-         table = self.table()
-         try:
-             current = table.catalog.load_table(table.name())
-             if _landed(current, table, self.sink_uuid_str):
-                 return True
--            refresh_file_io(table, current)
-+            renew_file_io(table, current)
-         except NoSuchTableError:
-             return missing_table
-         except Exception:
++    /// Called for each scan of the table in a query, also if it reuses an earlier plan.
++    fn on_scan(&self) -> PolarsResult<()> {
++        Ok(())
++    }
++
+     /// Plans a scan. Blocking.
+     fn plan(&self, request: &ScanRequest) -> PolarsResult<ScanResponse>;
+ }
 ```
 
-**File**: `py-polars/tests/unit/io/test_iceberg.py` (modified, +185/-7)
+**File**: `crates/polars-plan/src/plans/optimizer/expand_datasets.rs` (modified, +1/-0)
 ```diff
-@@ -6664,35 +6664,213 @@ def test_sink_iceberg_commit_renews_file_io(
- 
-     # The table's FileIO is kept while its credentials are valid.
-     file_io = tbl.io
--    credentials.refresh_file_io(tbl)
-+    credentials.renew_file_io(tbl)
-     assert tbl.io is file_io
- 
-+    # Unless the caller cannot renew them underway.
-+    credentials.renew_file_io(tbl, force=True)
-+    assert tbl.io is not file_io
-+    file_io = tbl.io
-+
-     # A catalog that cannot be reached leaves it as it is.
-     clock.now = now + 3600
-     load_table = catalog.load_table
-     plmonkeypatch.setattr(catalog, "load_table", lambda identifier: 1 / 0)
--    credentials.refresh_file_io(tbl)
-+    credentials.renew_file_io(tbl)
-     assert tbl.io is file_io
- 
-     # A table the caller loaded already is not loaded again.
-     catalog.properties.update(_gcs_vended_properties("t2", now + 7200))
--    credentials.refresh_file_io(tbl, load_table(tbl.name()))
-+    credentials.renew_file_io(tbl, load_table(tbl.name()))
-     assert tbl.io.properties["gcs.oauth2.token"] == "t2"
- 
-     plmonkeypatch.setattr(catalog, "load_table", load_table)
-     clock.now = now + 7200
-     catalog.properties.update(_gcs_vended_properties("t3", now + 9000))
--    credentials.refresh_file_io(tbl)
-+    credentials.renew_file_io(tbl)
-     assert tbl.io.properties["gcs.oauth2.token"] == "t3"
- 
-+    # Only the credentials are renewed: a FileIO of another object store or type
-+    # is not taken over. Files listed with the one may be deleted with the other.
-+    file_io = tbl.io
-+    clock.now = now + 9000
-+    catalog.properties.update(_gcs_vended_properties("t4", now + 9900))
-+    for key, value in (
-+        ("gcs.service.host", "http://other:4443"),
-+        ("py-io-impl", "pyiceberg.io.fsspec.FsspecFileIO"),
-+    ):
-+        catalog.properties[key] = value
-+        assert load_table(tbl.name()).io.properties["gcs.oauth2.token"] == "t4"
-+        credentials.renew_file_io(tbl)
-+        assert tbl.io is file_io
-+        del catalog.properties[key]
-+    # Properties of the catalog itself may change.
-+    catalog.properties.update(
-+        {**_gcs_vended_properties("t5", now + 9900), "token": "new"}
-+    )
-+    credentials.renew_file_io(tbl)
-+    assert tbl.io.properties["gcs.oauth2.token"] == "t5"
-+
-     # The sink does so before it commits: manifests are written with the FileIO.
--    refreshed: list[pyiceberg.table.Table] = []
--    plmonkeypatch.setattr(credentials, "refresh_file_io", refreshed.append)
-+    renewed: list[pyiceberg.table.Table] = []
-+    plmonkeypatch.setattr(credentials, "renew_file_io", renewed.append)
-     tbl, _ = new_iceberg_table(
-         tmp_path / "b", schema=IcebergSchema(NestedField(1, "a", LongType()))
-     )
-     pl.LazyFrame({"a": [1]}).sink_iceberg(tbl, mode="append")
--    assert [t is tbl for t in refreshed] == [True]
-+    assert [t is tbl for t in renewed] == [True]
-+
-+
-+@pytest.mark.write_disk
-+def test_renewing_file_io(tmp_path: Path, plmonkeypatch: PlMonkeyPatch) -> None:
-+    import polars.io.iceberg._credentials as credentials
-+
-+    now = int(datetime.now().timestamp())
-+    clock = _fixed_clock(plmonkeypatch, now)
-+    tbl, catalog = _vended_table(
-+        tmp_path, _gcs_vended_properties("t1", now + 3600), "gs"
-+    )
-+    loaded = tbl.io
-+    file_io = credentials.renewing_file_io(tbl)
-+
-+    def token() -> str:
-+        return str(file_io.renewed().properties["gcs.oauth2.token"])
-+
-+    # The table's own FileIO, while its credentials are valid.
-+    assert file_io.renewed() is loaded
-+
-+    # Renewed on use, before they expire.
-+    catalog.properties.update(_gcs_vended_properties("t2", now + 7200))
-+    clock.now = now + 3600 - 30
-+    assert token() == "t2"
-+    assert file_io.properties["gcs.oauth2.token"] == "t2"
-+    assert file_io.renewed() is tbl.io
-+
-+    # A catalog that cannot be reached is asked again after a while, not at every use.
-+    clock.now = now + 7200 - 30
-+    loads: list[Any] = []
-+    load_table = catalog.load_table
-+
-+    def unreachable(identifier: Any) -> Any:
-+        loads.append(identifier)
-+        raise ConnectionError
-+
-+    plmonkeypatch.setattr(catalog, "load_table", unreachable)
-+    assert token() == "t2"
-+    assert token() == "t2"
-+    assert len(loads) == 1
-+    clock.now += 10
-+    assert token() == "t2"
-+    assert len(loads) == 2
-+
-+    # But again once the credentials expire, if that is sooner: the catalog may be
-+    # back by then.
-+    clock.now = now + 7200 - 4
-+    assert token() == "t2"
-+    assert len(loads) == 3
-+    clock.now = now + 7200 - 1
-+    assert token() == "t2"
-+    assert len(loads) == 3
-+    clock.now = now + 7200
-+    assert token() == "t2"
-+    assert len(loads) == 4
-+
-+    # A failure that takes long is not repeated at every use: the wait starts after
-+    # the attempt.
-+    def slow(identifier: Any) -> Any:
-+        clock.now += 30
-+        return unreachable(identifier)
-+
-+    plmonkeypatch.setattr(catalog, "load_table", slow)
-+    clock.now += 10
-+    assert tok
+@@ -934,6 +934,7 @@ fn to_dataset_scan(
+ ) -> PolarsResult<Option<(DslPlan, PlSmallStr)>> {
+     match dataset {
+         Dataset::Table(table) => {
++            table.open()?.on_scan()?;
+             // An open table never changes.
+             if existing_resolved_version_key.is_some() {
+                 return Ok(None);
 ```
 
-**File**: `py-polars/tests/unit/sql/test_catalogs.py` (modified, +185/-0)
+**File**: `crates/polars-python/src/io/iceberg_plugin/mod.rs` (modified, +11/-1)
 ```diff
-@@ -9835,6 +9835,41 @@ def unreferenced_avro_files(catalog: CountingCatalog, *identifier: str) -> set[s
+@@ -92,12 +92,22 @@ fn capsule_of<'a, 'py>(capsule: &'a Bound<'py, PyAny>) -> PyResult<&'a Bound<'py
+ pub(crate) fn register_table_open() {
+     let _ = polars_plan::dsl::TableFormat::Iceberg.set_fns(polars_plan::dsl::TableFormatFns {
+         open: |table, snapshot_id, options| {
+-            polars_iceberg_host::open_table(v2_plugin()?, table, snapshot_id, options)
++            polars_iceberg_host::open_table(v2_plugin()?, table, snapshot_id, options, record_read)
+         },
+         pruning_filter: polars_iceberg_host::pruning_filter,
+     });
  }
  
- 
-+def renewed_at_every_use(monkeypatch: pytest.MonkeyPatch) -> list[tuple[Any, bool]]:
-+    """
-+    Give a table a new FileIO at every use of its renewing FileIO.
++/// Records the scan of an attached table, as Python does for the tables it reads.
++fn record_read(table_uuid: &str) -> PolarsResult<()> {
++    polars_utils::python_stack::attach(|py| {
++        py.import("polars.io.iceberg._dataset")
++            .and_then(|module| module.call_method1("_record_native_read", (table_uuid,)))
++            .map(|_| ())
++            .map_err(|e| polars_err!(ComputeError: "{}", e))
++    })
++}
 +
-+    Returns the FileIOs given, each with whether its renewal was forced.
-+    """
-+    import polars.io.iceberg._credentials as credentials
-+
-+    renewals: list[tuple[Any, bool]] = []
-+    monkeypatch.setattr(credentials, "_FILE_IO_CHECK_SECONDS", 0)
-+
-+    def renew_file_io(tbl: Any, current: Any = None, *, force: bool = False) -> None:
-+        tbl.io = type(tbl.io)(tbl.io.properties)
-+        renewals.append((tbl.io, force))
-+
-+    monkeypatch.setattr(credentials, "renew_file_io", renew_file_io)
-+    return renewals
-+
-+
-+def recorded_avro_reads(monkeypatch: pytest.MonkeyPatch) -> list[Any]:
-+    """The FileIOs that manifest lists and manifests are read with, at each read."""
-+    from pyiceberg.io.pyarrow import PyArrowFileIO
-+
-+    read_with: list[Any] = []
-+    new_input = PyArrowFileIO.new_input
-+
-+    def recording_new_input(self: Any, location: str) -> Any:
-+        if location.endswith(".avro"):
-+            read_with.append(self)
-+        return new_input(self, location)
-+
-+    monkeypatch.setattr(PyArrowFileIO, "new_input", recording_new_input)
-+    return read_with
-+
-+
- @pytest.mark.write_disk
- @pytest.mark.parametrize(
-     "statement",
-@@ -9868,6 +9903,35 @@ def test_call_rewrite_manifests(lake: CountingCatalog, statement: str) -> None:
-     assert ctx.execute(query, eager=True).item() == 3
+ /// The `iceberg.v2` plugin of the installed `polars_iceberg`, kept after it loads.
+ fn v2_plugin() -> PolarsResult<&'static iceberg_v2::Plugin> {
+     static PLUGIN: std::sync::OnceLock<&'static iceberg_v2::Plugin> = std::sync::OnceLock::new();
+```
+
+**File**: `py-polars/src/polars/io/iceberg/_dataset.py` (modified, +6/-0)
+```diff
+@@ -109,6 +109,12 @@ def _record_read(table_uuid: UUID) -> None:
+         reads.add(table_uuid)
  
  
-+@pytest.mark.write_disk
-+def test_call_rewrite_manifests_renews_storage_credentials(
-+    lake: CountingCatalog, monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    from pyiceberg.io.pyarrow import PyArrowFileIO
-+
-+    ctx = lake_ctx(lake)
-+    ctx.execute("INSERT INTO lineitem VALUES (3, 'c')")
-+    renewals = renewed_at_every_use(monkeypatch)
-+    written_with: list[Any] = []
-+    new_output = PyArrowFileIO.new_output
-+
-+    def recording_new_output(self: Any, location: str) -> Any:
-+        if location.endswith(".avro"):
-+            written_with.append(self)
-+        return new_output(self, location)
-+
-+    monkeypatch.setattr(PyArrowFileIO, "new_output", recording_new_output)
-+
-+    res = ctx.execute("CALL lake.system.rewrite_manifests('lineitem')", eager=True)
-+
-+    assert_frame_equal(res, pl.DataFrame([[2], [1]], schema=MANIFEST_COUNTS))
-+    # Vended credentials may expire while manifests are read and written: the new
-+    # manifest is written with renewed ones, and so is the manifest list after it.
-+    assert len(written_with) == 2
-+    assert {id(io) for io in written_with} <= {id(io) for io, _ in renewals}
-+    assert written_with[0] is not written_with[1]
++def _record_native_read(table_uuid: str) -> None:
++    """As `_record_read`, called from Rust for a table of an attached catalog."""
++    if _TABLE_READS:
++        _record_read(uuid.UUID(table_uuid))
 +
 +
- @pytest.mark.write_disk
- def test_call_rewrite_manifests_specs_and_partitions(lake: CountingCatalog) -> None:
-     ctx = lake_ctx(lake)
-@@ -9990,6 +10054,45 @@ def test_call_expire_snapshots(lake: CountingCatalog, tmp_path: Path) -> None:
-         ctx.execute(f"SELECT * FROM lineitem FOR VERSION AS OF {old[0]}", eager=True)
- 
- 
-+@pytest.mark.write_disk
-+def test_call_expire_snapshots_renews_storage_credentials(
-+    lake: CountingCatalog, monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    from pyiceberg.io.pyarrow import PyArrowFileIO
-+
-+    ctx = lake_ctx(lake)
-+    ctx.execute("INSERT INTO lineitem VALUES (3, 'c')")
-+    ctx.execute("DELETE FROM lineitem WHERE k = 1")
-+    renewals = renewed_at_every_use(monkeypatch)
-+    read_with = recorded_avro_reads(monkeypatch)
-+    deleted_with: list[Any] = []
-+    delete = PyArrowFileIO.delete
-+
-+    def recording_delete(self: Any, location: Any) -> None:
-+        deleted_with.append(self)
-+        delete(self, location)
-+
-+    monkeypatch.setattr(PyArrowFileIO, "delete", recording_delete)
-+
-+    res = ctx.execute(
-+        f"CALL lake.system.expire_snapshots(table => 'lineitem', older_than => {LATER})",
-+        eager=True,
-+    )
-+
-+    # A data file, a manifest and two manifest lists.
-+    assert sum(res.row(0)) == 4
-+    # Vended credentials may expire during the cleanup, long after the table was
-+    # loaded: each delete uses the table's FileIO as renewed by then.
-+    renewed = {id(io) for io, _ in renewals}
-+    assert len(deleted_with) == 4
-+    assert len({id(io) for io in deleted_with}) == 4
-+    assert {id(io) for io in deleted_with} <= renewed
-+    # So does each read of a manifest list or manifest before them.
-+    assert read_with
-+    assert len({id(io) for io in read_with}) == len(read_with)
-+    assert {id(io) for io in read_with} <= renewed
-+
-+
- @pytest.mark.write_disk
- def test_call_expire_snapshots_retention(lake: CountingCatalog) -> None:
-     ctx = lake_ctx(lake)
-@@ -10752,6 +10855,54 @@ def test_call_remove_orphan_files_delete_fails(
-     assert stray.exists()
- 
- 
-+@pytest.mark.write_disk
-+def test_call_remove_orphan_files_renews_storage_credentials(
-+    lake: CountingCatalog, monkeypatch: pytest.
+ # Iceberg v3 row lineage columns, with their reserved field IDs.
+ ROW_ID = "_row_id"
+ LAST_UPDATED_SEQUENCE_NUMBER = "_last_updated_sequence_number"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31895** (2026-12-29): fix(python): Don't load Iceberg tables with PyIceberg on every scan (@kdn36)
-- **PR #31892** (2026-12-29): docs: Add the polars CLI to the installation page (@kdn36)
-- **PR #31880** (2026-12-29): perf: Read Iceberg deletion vectors without a HEAD request (@kdn36)
-- **PR #31872** (2026-12-29): feat: Support TRANSLATE in SQL (@kdn36)
-- **PR #31863** (2026-12-28): feat: Read the SQL clock in UTC and return CURRENT_TIMESTAMP with time zone UTC (@ritchie46)
-- **PR #31862** (2026-12-28): feat: Support timestamps of different time zones in SQL operations (@ritchie46)
+- **PR #31937** (2026-12-31): perf: Speed up grouped `join_asof` on numeric keys with many chunks (@ritchie46)
+- **PR #31936** (closed): feat(python): Plan Iceberg expire_snapshots and remove_orphan_files to run elsewhere (@lun3x)
+- **PR #31933** (2026-12-31): perf: Push implicit anti joins below joins and semi/anti joins below cross joins (@ritchie46)
+- **PR #31928** (2026-12-31): feat: Support a catalogs file in SQL ATTACH (@kdn36)
+- **PR #31925** (2026-12-31): perf: Avoid expanding numeric lists in `Struct` zips with a fragmented mask (@alexander-beedie)
+- **PR #31919** (2026-12-30): fix(python): Detect that an Iceberg MERGE reads its target through an attached catalog (@kdn36)
 
 ---
 
@@ -2576,46 +2164,49 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Raise in `collect_batches` if the engine panics instead of returning partial dat
+## X. Correct random permutations of length two in the async executor
 
 **RULE**:
-When implementing operations in `crates/polars-lazy/src/frame/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-async/src/executor/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f8569f4`: Raise in `collect_batches` if the engine panics instead of returning partial data. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6bc25a48`: Correct random permutations of length two in the async executor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-lazy/src/frame/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-async/src/executor/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                let send_result = send.send(Ok(Ok(df)));
-                let run = std::panic::AssertUnwindSafe(|| ldf.collect_with_engine(engine));
-                match std::panic::catch_unwind(run) {
-                    Ok(Ok(_)) => {},
-                    Ok(Err(e)) => drop(runner_send.send(Ok(Err(e)))),
-                    Err(panic) => drop(runner_send.send(Err(panic))),
-    /// Holds a panic of the query as `Err`. The query is complete only when it ends without one.
-    recv: Receiver<std::thread::Result<PolarsResult<DataFrame>>>,
-        match self.recv.recv().ok()? {
-            Ok(batch) => Some(batch),
-            Err(panic) => std::panic::resume_unwind(panic),
+    // The xorshift is only invertible for a shift of at least 1.
+    let shift = (modulus.trailing_zeros() / 2).max(1);
+            i ^= (i & mask) >> shift;
+    use super::{TaskPriority, random_permutation, task_scope};
+
+    #[test]
+    fn random_permutation_visits_each_index_once() {
+        use rand::SeedableRng;
+        use rand::rngs::SmallRng;
+
+        let mut rng = SmallRng::seed_from_u64(0);
+        for len in 0..=129 {
+            let mut indices: Vec<u32> = random_permutation(len, &mut rng).collect();
+            indices.sort_unstable();
+            assert!(indices.into_iter().eq(0..len), "len = {len}");
         }
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                let send_result = send.send(Ok(df));
-                if let Err(e) = ldf.collect_with_engine(engine) {
-                    runner_send.send(Err(e)).ok();
-    recv: Receiver<PolarsResult<DataFrame>>,
-        self.recv.recv().ok()
+    let halfwidth = modulus.trailing_zeros() / 2;
+            i ^= (i & mask) >> halfwidth;
+    use super::{TaskPriority, task_scope};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f8569f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6bc25a48` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
