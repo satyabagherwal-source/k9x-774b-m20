@@ -4,22 +4,22 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "21d700c7",
+  "source_version": "08ed12a4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T14:15:52.062Z",
+  "timestamp": "2027-01-01T01:34:45.476Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `21d700c7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T14:15:52.062Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `08ed12a4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T01:34:45.476Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `StarRocks/starrocks` (Commit: `21d700c7`)
+- **Target Repository**: `StarRocks/starrocks` (Commit: `08ed12a4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T14:15:49.693Z  
+> **Harvest Timestamp**: 2027-01-01T01:34:42.485Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12384 stars
+- **Stars / Engagement**: 12387 stars
 
 ---
 
@@ -1825,286 +1825,585 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3270f834` (2026-12-30)
-**Commit Message**: [BugFix] Do not leak the StarOSAgent read lock when locking runs out of memory (#88958)
+### Incident Patch 1: `6482163c` (2026-12-31)
+**Commit Message**: [BugFix] Walk each view body and look up each table's policies once in the planner lock walk (#89121)
 
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Signed-off-by: Planck Li <[REDACTED_EMAIL]>
+Co-authored-by: Planck Li <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/lake/StarOSAgent.java` (modified, +8/-3)
+**File**: `fe/fe-core/src/main/java/com/starrocks/authorization/ranger/RangerStarRocksAccessRequest.java` (modified, +1/-1)
 ```diff
-@@ -70,7 +70,8 @@
- import java.util.Map;
- import java.util.Optional;
- import java.util.Set;
--import java.util.concurrent.locks.ReentrantReadWriteLock;
-+import java.util.concurrent.locks.ReadWriteLock;
-+import java.util.concurrent.locks.StampedLock;
- import java.util.stream.Collectors;
- import javax.annotation.Nullable;
- import javax.validation.constraints.NotNull;
-@@ -94,7 +95,11 @@ public class StarOSAgent {
-     protected Map<String, Long> workerToId;
-     // The value of this map is the id of backends or compute nodes
-     protected Map<Long, Long> workerToNode;
--    protected ReentrantReadWriteLock rwLock;
-+    // Not a ReentrantReadWriteLock: its readLock().lock() counts the reader first and allocates the thread's hold counter
-+    // afterwards. An OutOfMemoryError in between leaves a read lock that nobody owns and nobody can release, and every
-+    // writer, then every reader, waits forever. StampedLock allocates nothing once the lock is taken.
-+    // It is not reentrant: never take this lock while holding it.
-+    protected final ReadWriteLock rwLock;
+@@ -43,7 +43,7 @@ public static RangerStarRocksAccessRequest createAccessRequest(RangerAccessResou
+         request.setClusterName("starrocks");
+         request.setAccessTime(new Date());
  
-     // NOTE: a simple record to return shard group infos and next shard group id when listing shard groups.
-     // This is used to avoid the difficulty of mocking an interface with returned type of `Pair`, throwing
-@@ -106,7 +111,7 @@ public StarOSAgent() {
-         serviceId = "";
-         workerToId = Maps.newHashMap();
-         workerToNode = Maps.newHashMap();
--        rwLock = new ReentrantReadWriteLock();
-+        rwLock = new StampedLock().asReadWriteLock();
+-        LOG.debug("RangerStarRocksAccessRequest | " + request);
++        LOG.debug("RangerStarRocksAccessRequest | {}", request);
+ 
+         return request;
      }
- 
-     public boolean init(StarManagerServer server) {
 ```
 
----
-
-### Incident Patch 2: `f59c769d` (2026-12-30)
-**Commit Message**: [BugFix][CVE] Upgrade gcs-connector to 3.0.25 for CVE-2026-102554 and CVE-2025-55163 (#88648)
-
-Signed-off-by: James Lamb <[REDACTED_EMAIL]>
-
-**File**: `fe/build.gradle.kts` (modified, +1/-1)
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/PlannerMetaLocker.java` (modified, +17/-1)
 ```diff
-@@ -54,7 +54,7 @@ subprojects {
-         set("dnsjava.version", "3.6.3")
-         set("fastutil.version", "8.5.15")
-         set("fluss.version", "1.0.0")
--        set("gcs.connector.version", "hadoop3-2.2.26")
-+        set("gcs.connector.version", "3.0.25")
-         set("grpc.version", "1.76.0")
-         set("hadoop.version", "3.4.3")
-         set("hbase.version", "2.6.2")
+@@ -16,6 +16,7 @@
+ import com.google.common.base.Preconditions;
+ import com.google.common.base.Strings;
+ import com.google.common.collect.Maps;
++import com.google.common.collect.Sets;
+ import com.starrocks.catalog.Column;
+ import com.starrocks.catalog.Database;
+ import com.starrocks.catalog.InternalCatalog;
+@@ -649,6 +650,16 @@ private static class TableCollector extends AstTraverser<Void, Void> {
+         private int resolvedDepth = 0;
+         // The views whose bodies are being walked, so that a definition rewritten into a cycle cannot recurse forever
+         private final Set<Long> expandingViews = new HashSet<>();
++        // A table's policies read the same tables at every reference to it, so they are looked up
++        // once. A view body is walked once under each value of the inherited policy rewrite: bodies
++        // rather than views, because the pre-pass resolves external tables only so many views deep,
++        // and the body of a reference past that depth has them unresolved where the body of a
++        // shallower reference to the same view does not. Without these, the bodies the pre-pass
++        // filed for a view, one per reference, were walked at each reference, at every level of
++        // nesting, with a Ranger lookup per column at each external table reached.
++        private final Set<TableName> policiesWalked = new HashSet<>();
++        private final Set<QueryStatement> viewBodiesWalked = Sets.newIdentityHashSet();
++        private final Set<QueryStatement> viewBodiesWalkedRewritten = Sets.newIdentityHashSet();
+         // The CTE names of the with clauses in scope, innermost first. A table of the same name stays unlocked only
+         // where the analyzer would read the CTE instead, never more: that would leave a table it reads unlocked.
+         private final Deque<Set<String>> cteNames = new ArrayDeque<>();
+@@ -965,6 +976,9 @@ private void visitViewBody(View view, boolean rewrittenByPolicy) {
+          * The analyzer does not apply policies to what a policy reads, so neither does this.
+          */
+         private void visitPolicyBodies(TableName name, Table table) {
++            if (!policiesWalked.add(name)) {
++                return;
++            }
+             List<Expr> bodies = new ArrayList<>();
+             try {
+                 // The analyzer's own lookup is the one that counts (and, under Ranger, the one audited).
+@@ -1050,7 +1064,9 @@ private void visitExternalTablePolicies(TableRelation node) {
+             try {
+                 // The bodies the pre-pass parsed for this view, which expansion will take.
+                 List<QueryStatement> bodies = session.getPreResolvedState().viewBodies().peek(view);
+-                visitOutsideTheStatement(rewrittenByPolicy, () -> bodies.forEach(this::visit));
++                Set<QueryStatement> walked = rewrittenByPolicy ? viewBodiesWalkedRewritten : viewBodiesWalked;
++                List<QueryStatement> unwalked = bodies.stream().filter(walked::add).toList();
++                visitOutsideTheStatement(rewrittenByPolicy, () -> unwalked.forEach(this::visit));
+             } finally {
+                 expandingViews.remove(view.getId());
+             }
 ```
 
-**File**: `fe/fe-core/build.gradle.kts` (modified, +8/-1)
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/NestedViewPolicyWalkTest.java` (added, +101/-0)
 ```diff
-@@ -101,7 +101,14 @@ dependencies {
-     implementation("com.github.luben:zstd-jni")
-     implementation("com.github.oshi:oshi-core")
-     implementation("com.github.seancfoley:ipaddress")
--    implementation("com.google.cloud.bigdataoss:gcs-connector")
-+    // Upstream gcs-connector sets createDependencyReducedPom=false, so its POM still
-+    // declares unshaded compile dependencies even when consuming the shaded jar.
-+    implementation("com.google.cloud.bigdataoss:gcs-connector") {
-+        artifact {
-+            classifier = "shaded"
+@@ -0,0 +1,101 @@
++// Copyright 2021-present StarRocks, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package com.starrocks.sql;
++
++import com.starrocks.catalog.View;
++import com.starrocks.qe.ConnectContext;
++import com.starrocks.sql.analyzer.PlannerMetaLocker;
++import com.starrocks.sql.analyzer.PreResolvedViewBodies;
++import com.starrocks.sql.ast.QueryStatement;
++import com.starrocks.sql.ast.StatementBase;
++import com.starrocks.sql.plan.PlanTestBase;
++import mockit.Invocation;
++import mockit.Mock;
++import mockit.MockUp;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.Assertions;
++import org.junit.jupiter.api.Test;
++
++import java.util.List;
++import java.util.concurrent.atomic.AtomicBoolean;
++import java.util.concurrent.atomic.AtomicLong;
++
++/**
++ * Before the lock is taken, the planner walks the statement for what the policies of its external
++ * tables read (PlannerMetaLocker#addTablesReadByExternalTablePolicies), following each view
++ * reference into every body the pre-pass filed for the view, one per reference to it in the
++ * statement. Walking all of those at each reference, and again at each level of nesting, grew
++ * faster than the references: five levels of a view named twice in the next one walked over a
++ * million bodies for 63 references. The walk is to reach no more view references than the
++ * statement has. That each table's policies are looked up once is tested in
++ * WholePhaseLockPolicyTest#testLockSetLooksPoliciesUpOncePerTable.
++ */
++public class NestedViewPolicyWalkTest extends PlanTestBase {
++    private static final int DEPTH = 5;
++    // pw_vk names pw_v(k-1) twice: 2^(DEPTH+1) - 1 view references in all
++    private static final int REFERENCES = (1 << (DEPTH + 1)) - 1;
++
++    @AfterEach
++    public void dropViews() throws Exception {
++        for (int depth = DEPTH; depth >= 0; depth--) {
++            try {
++                starRocksAssert.dropView("test.pw_v" + depth);
++            } catch (Exception ignored) {
++                // created by the test
++            }
 +        }
-+        isTransitive = false
 +    }
-     implementation("com.google.code.findbugs:jsr305")
-     implementation("com.google.code.gson:gson")
-     implementation("com.google.guava:guava")
++
++    @Test
++    public void testWalkReachesEachViewReferenceOnceWithoutPerReferenceBodies() throws Exception {
++        AtomicBoolean inWalk = new AtomicBoolean();
++        AtomicLong viewBodyLookups = new AtomicLong();
++        Thread planner = Thread.currentThread();
++        new MockUp<PlannerMetaLocker>() {
++            @Mock
++            public void addTablesReadByExternalTablePolicies(Invocation invocation, ConnectContext session,
++                                                             StatementBase statement) {
++                inWalk.set(true);
++                try {
++                    invocation.proceed(session, statement);
++                } finally {
++                    inWalk.set(false);
++                }
++            }
++        };
++        // The walk asks for the bodies of a view at each reference it reaches.
++        new MockUp<PreResolvedViewBodies>() {
++            @Mock
++            public List<QueryStatement> peek(Invocation invocation, View view) {
++                if (inWalk.get() && Thread.currentThread() == planner) {
++                    viewBodyLookups.incrementAndGet();
++                }
++                return invocation.proceed(view);
++            }
++        };
++
++        starRocksAssert.withView("CREATE VIEW test.pw_v0 AS SELECT v1 FROM test.t0");
++        for (int depth = 1; depth <= DEPTH; depth++) {
++            starRocksAssert.withView(String.format("CREATE VIEW test.pw_v%d AS SELECT v1 FROM test.pw_v%d "
++                    + "UNION ALL SELECT v1 FROM test.pw_v%d", depth, depth - 1, depth - 1));
++        }
++        viewBodyLookups.set(0);
++        String plan = getFragmentPlan("SELECT v1 FROM test.pw_v" + DEPTH);
++        assertContains(plan, "UNION");
++        Assertions.assertTrue(viewBodyLookups.get() > 0, "the walk did not follow any view: not testing it");
++        Assertions.assertTrue(viewBodyLookups.get() <= REFERENCES,
++                "the walk reached " + viewBodyLookups.get() + " view references for " + REFERENCES);
++    }
++}
 ```
 
-**File**: `fe/pom.xml` (modified, +11/-1)
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/WholePhaseLockPolicyTest.java` (modified, +43/-0)
 ```diff
-@@ -60,7 +60,7 @@ under the License.
-         <zookeeper.version>3.9.7</zookeeper.version>
-         <orc.version>1.9.1</orc.version>
-         <hadoop.version>3.4.3</hadoop.version>
--        <gcs.connector.version>3.0.13</gcs.connector.version>
-+        <gcs.connector.version>3.0.25</gcs.connector.version>
-         <antlr.version>4.9.3</antlr.version>
-         <skip.plugin>false</skip.plugin>
-         <hudi.version>1.0.2</hudi.version>
-@@ -1255,11 +1255,19 @@ under the License.
-             </dependency>
- 
-             <!-- https://mvnrepository.com/artifact/com.google.cloud.bigdataoss/gcs-connector -->
-+            <!-- Upstream gcs-connector sets createDependencyReducedPom=false, so its POM still
-+                 declares unshaded compile dependencies even when consuming the shaded jar. -->
-             <dependency>
-                 <groupId>com.google.cloud.bigdataoss</groupId>
-                 <artifactId>gcs-connector</artifactId>
-                 <version>${gcs.connector.version}</version>
-                 <classifier>shaded</classifier>
-+                <exclusions>
-+                    <exclusion>
-+                        <groupId>*</groupId>
-+                        <artifactId>*</artifactId>
-+                    </exclusion>
-+                </exclusions>
-             </dependency>
- 
-             <!-- https://mvnrepository.com/artifact/com.fasterxml.uuid/java-uuid-generator -->
-@@ -1926,6 +1934,8 @@ under the License.
-                                         <exclude>org.apache.commons:commons-lang3:[,3.18.0)</exclude>
-                                         <!-- zstd-jni below 1.6.0-1 is affected by CVE-2026-124851 -->
-                                         <exclude>com.github.luben:zstd-jni:[,1.6.0-1)</exclude>
-+                                        <!-- gcs-connector below 3.0.25 embeds vulnerable Guava (CVE-2026-102554) and gRPC (CVE-2025-55163) -->
-+                                        <exclude>com.google.cloud.bigdataoss:gcs-connector:[,3.0.25)</exclude>
-                                         <!-- JSP engine, unused by FE; 9.0.93 carries CVE-2025-55754/CVE-2025-52434 -->
-                                         <exclude>org.apache.tomcat:*</exclude>
-                                         <exclude>org.apache.tomcat.embed:*</exclude>
-```
-
-**File**: `java-extensions/pom.xml` (modified, +11/-1)
-```diff
-@@ -47,7 +47,7 @@
-         <protobuf-java.version>3.25.5</protobuf-java.version>
-         <nimbusds.version>9.37.2</nimbusds.version>
-         <commons-io.version>2.14.0</commons-io.version>
--        <gcs.connector.version>3.0.13</gcs.connector.version>
-+        <gcs.connector.version>3.0.25</gcs.connector.version>
-         <slf4j.version>1.7.36</slf4j.version>
-         <arrow.version>18.0.0</arrow.version>
-         <jackson.version>2.21.8</jackson.version>
-@@ -493,11 +493,19 @@
-                 <version>${hadoop.version}</version>
-             </dependency>
- 
-+            <!-- Upstream gcs-connector sets createDependencyReducedPom=false, so its POM still
-+                 declares unshaded compile dependencies even when consuming the shaded jar. -->
-             <dependency>
-                 <groupId>com.google.cloud.bigdataoss</groupId>
-                 <artifactId>gcs-connector</artifactId>
-                 <version>${gcs.connector.version}</version>
-                 <classifier>shaded</classifier>
-+                <exclusions>
-+                    <exclusion>
-+                        <groupId>*</groupId>
-+                        <artifactId>*</artifactId>
-+                    </exclusion>
-+                </exclusions>
-             </dependency>
-             <!-- hadoop -->
- 
-@@ -839,6 +847,8 @@
-                                         <exclude>org.apache.commons:commons-lang3:[,3.18.0)</exclude>
-                                         <!-- zstd-jni below 1.6.0-1 is affected by CVE-2026-124851 -->
-                                         <exclude>com.github.luben:zstd-jni:[,1.6.0-1)</exclude>
-+                                        <!-- gcs-connector below 3.0.25 embeds vulnerable Guava (CVE-2026-102554) and gRPC (CVE-2025-55163) -->
-+                                        <exclude>com.google.cloud.bigdataoss:gcs-connector:[,3.0.25)</exclude>
-                                         <!-- ships jquery 1.4.2 (CVE-2011-4969 etc.); only avro-mapred's
-                                              unused tether feature references it -->
-                                         <exclude>org.apache.avro:avro-ipc</exclude>
-```
-
-**File**: `trivy.yaml` (modified, +0/-3)
-```diff
-@@ -19,14 +19,11 @@ scan:
-     - "**/spark-core_2.12-3.5.7.jar"
-     # tencent cos_api
-     - "**/cos_api-bundle-5.6.137.2.jar"
--    # gcs connector hadoop3
--    - "**/gcs-connector-hadoop3-2.2.26-shaded.jar"
-     # parquet hadoop bundle
-     - "**/parquet-hadoop-bundle-1.18.1.jar"
-     # from fe and java extension
-     - "**/parquet-jackson-1.18.1.jar"
-     # temporary: bundled Guava (CVE-2026-102554); remove after upstream upgrades
--    - "**/gcs-connector-3.0.13-shaded.jar"
-     - "**/hadoop-shaded-guava-1.5.0.jar"
-     - "**/hbase-shaded-miscellaneous-4.1.10.jar"
-     - "**/iceberg-bundled-guava-1.12.0.jar"
+@@ -241,4 +241,47 @@ public void copyOnlyForQuery(Invocation invocation, OlapTable copy) {
+                     "once for the lock set, once by the analyzer: " + key + " in " + lookups);
+         }
+     }
++
++    /**
++     * What a policy reads depends on the table, not on the reference: the lock-set walk looks a table's policies up
++     * once however many times the statement reaches it, through Ranger a lookup per column each time. The analyzer
++     * still applies them at every reference.
++     */
++    @Test
++    public void testLockSetLooksPoliciesUpOncePerTable() throws Exception {
++        Thread planner = Thread.currentThread();
++        Map<String, Integer> lookups = new ConcurrentHashMap<>();
++        new MockUp<Authorizer>() {
++            @Mock
++            public Expr getRowAccessPolicy(Invocation invocation, ConnectContext session, TableName name) {
++                if (Thread.currentThread() == planner) {
++                    lookups.merge("analyzer:" + name.getTbl(), 1, Integer::sum);
++                }
++                return invocation.proceed(session, name);
++            }
++
++            @Mock
++            public Expr getRowAccessPolicyWithoutAudit(Invocation invocation, ConnectContext session, TableName name) {
++                if (Thread.currentThread() == planner) {
++                    lookups.merge("lockSet:" + name.getTbl(), 1, Integer::sum);
++                }
++                return invocation.proceed(session, name);
++            }
++        };
++        starRocksAssert.withView("CREATE VIEW test.v_policy_lock_2 AS "
++                + "SELECT * FROM " + VIEW + " UNION ALL SELECT * FROM " + VIEW);
++        starRocksAssert.withView("CREATE VIEW test.v_policy_lock_4 AS "
++                + "SELECT * FROM test.v_policy_lock_2 UNION ALL SELECT * FROM test.v_policy_lock_2");
++        try {
++            connectContext.getSessionVariable().setCboUseDBLock(true);
++            planWithPolicies("SELECT * FROM test.v_policy_lock_4");
++        } finally {
++            starRocksAssert.dropView("test.v_policy_lock_4");
++            starRocksAssert.dropView("test.v_policy_lock_2");
++        }
++        Assertions.assertEquals(1, lookups.getOrDefault("lockSet:t_policy_lock", 0), lookups.toString());
++        Assertions.assertEquals(4, lookups.getOrDefault("analyzer:t_policy_lock", 0), lookups.toString());
++        Assertions.assertTrue(pruned.contains("t_map"), "the policy's mapping table was not planned: " + pruned);
++        Assertions.assertTrue(prunedWithoutLock.isEmpty(), "planned on without its read lock: " + prunedWithoutLock);
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 3: `e9f94e94` (2026-12-30)
-**Commit Message**: [BugFix][CVE] Bump mssql-jdbc to 12.4.3.jre11 for CVE-2025-59250 (#88607)
+### Incident Patch 2: `9ebdd8dc` (2027-01-01)
+**Commit Message**: [BugFix] Fix BE crash of corr and covar_samp over NOT NULL columns when aggregation spills (#89242)
 
-Signed-off-by: James Lamb <[REDACTED_EMAIL]>
+Signed-off-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
-**File**: `docs/en/data_source/catalog/jdbc_catalog.md` (modified, +1/-1)
+**File**: `be/src/exprs/agg/nullable_aggregate.h` (modified, +9/-0)
 ```diff
-@@ -146,7 +146,7 @@ PROPERTIES
-     "user"="root",
-     "password"="changeme",
-     "jdbc_uri"="jdbc:sqlserver://127.0.0.1:1433;databaseName=MyDatabase;",
--    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.2.jre11/mssql-jdbc-12.4.2.jre11.jar",
-+    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.3.jre11/mssql-jdbc-12.4.3.jre11.jar",
-     "driver_class"="com.microsoft.sqlserver.jdbc.SQLServerDriver"
- );
- -- ClickHouse
-```
-
-**File**: `docs/ja/data_source/catalog/jdbc_catalog.md` (modified, +1/-1)
-```diff
-@@ -146,7 +146,7 @@ PROPERTIES
-     "user"="root",
-     "password"="changeme",
-     "jdbc_uri"="jdbc:sqlserver://127.0.0.1:1433;databaseName=MyDatabase;",
--    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.2.jre11/mssql-jdbc-12.4.2.jre11.jar",
-+    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.3.jre11/mssql-jdbc-12.4.3.jre11.jar",
-     "driver_class"="com.microsoft.sqlserver.jdbc.SQLServerDriver"
- );
- -- ClickHouse
-```
-
-**File**: `docs/zh/data_source/catalog/jdbc_catalog.md` (modified, +1/-1)
-```diff
-@@ -147,7 +147,7 @@ PROPERTIES
-     "user"="root",
-     "password"="changeme",
-     "jdbc_uri"="jdbc:sqlserver://127.0.0.1:1433;databaseName=MyDatabase;",
--    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.2.jre11/mssql-jdbc-12.4.2.jre11.jar",
-+    "driver_url"="https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/12.4.3.jre11/mssql-jdbc-12.4.3.jre11.jar",
-     "driver_class"="com.microsoft.sqlserver.jdbc.SQLServerDriver"
- );
- -- ClickHouse
-```
-
-**File**: `fe/build.gradle.kts` (modified, +1/-1)
-```diff
-@@ -133,7 +133,7 @@ subprojects {
-             implementation("com.google.guava:guava:33.7.2-jre")
-             implementation("com.google.protobuf:protobuf-java:${project.ext["protobuf-java.version"]}")
-             implementation("com.google.protobuf:protobuf-java-util:${project.ext["protobuf-java.version"]}")
--            implementation("com.microsoft.sqlserver:mssql-jdbc:12.4.2.jre11")
-+            implementation("com.microsoft.sqlserver:mssql-jdbc:12.4.3.jre11")
-             implementation("com.mockrunner:mockrunner-jdbc:1.0.1")
-             implementation("com.nimbusds:nimbus-jose-jwt:${project.ext["nimbusds.version"]}")
-             implementation("com.ning:compress-lzf:1.2.0")
-```
-
-**File**: `fe/pom.xml` (modified, +5/-2)
-```diff
-@@ -1411,11 +1411,11 @@ under the License.
-                 <version>19.18.0.0</version>
-             </dependency>
+@@ -23,6 +23,7 @@
+ #include <arm_neon.h>
+ #endif
  
--            <!-- https://mvnrepository.com/artifact/com.microsoft.sqlserver/mssql-jdbc/12.4.2.jre11 -->
-+            <!-- https://mvnrepository.com/artifact/com.microsoft.sqlserver/mssql-jdbc/12.4.3.jre11 -->
-             <dependency>
-                 <groupId>com.microsoft.sqlserver</groupId>
-                 <artifactId>mssql-jdbc</artifactId>
--                <version>12.4.2.jre11</version>
-+                <version>12.4.3.jre11</version>
-             </dependency>
++#include <algorithm>
+ #include <utility>
+ #include <vector>
  
-             <!-- https://mvnrepository.com/artifact/com.mockrunner/mockrunner-jdbc -->
-@@ -1954,6 +1954,9 @@ under the License.
-                                         <exclude>org.apache.kudu:kudu-client:[,1.18.3)</exclude>
-                                         <!-- assertj-core below 3.27.7 is affected by CVE-2026-24400 (XXE in XML assertions) -->
-                                         <exclude>org.assertj:assertj-core:[,3.27.7)</exclude>
-+                                        <!-- mssql-jdbc 12.4.0..12.4.2 is affected by CVE-2025-59250 (TLS hostname validation bypass;
-+                                             omitted from GHSA-m494-w24q-6f7w Maven ranges so automated scanners miss versions below 12.4.3.jre11) -->
-+                                        <exclude>com.microsoft.sqlserver:mssql-jdbc:[,12.4.3.jre11)</exclude>
-                                     </excludes>
-                                 </bannedDependencies>
-                             </rules>
+@@ -1165,6 +1166,14 @@ class NullableAggregateFunctionVariadic final
+ 
+     void convert_to_serialize_format(FunctionContext* ctx, const Columns& src, size_t chunk_size,
+                                      MutableColumnPtr& dst) const override {
++        // For the case that input is non-nullable but output is nullable, the serialized output type
++        // is non-nullable, because only the state of input needs to be serialized.
++        if (!dst->is_nullable()) {
++            DCHECK(std::none_of(src.begin(), src.end(), [](const auto& column) { return column->is_nullable(); }));
++            this->nested_function->convert_to_serialize_format(ctx, src, chunk_size, dst);
++            return;
++        }
++
+         auto* dst_nullable_column = down_cast<NullableColumn*>(dst.get());
+ 
+         // dst's null_column, initial with false.
+```
+
+**File**: `be/test/exprs/agg/covariance_test.cpp` (modified, +26/-0)
+```diff
+@@ -571,4 +571,30 @@ TEST_F(CovarianceTest, serialized_state_after_batch_update) {
+     }
+ }
+ 
++// A one-phase aggregation that spills runs the nullable function, because its result may be NULL, but creates a
++// non-nullable intermediate column when the arguments are NOT NULL.
++TEST_F(CovarianceTest, convert_to_non_nullable_serialize_column) {
++    const std::vector<double> xs = {1, 2, 4, 7, 11};
++    const std::vector<double> ys = {3, 1, 5, 9, 2};
++    const auto x_chunks = to_chunks<DoubleColumn>(xs, false);
++    const auto y_chunks = to_chunks<DoubleColumn>(ys, false);
++    const Columns src = {x_chunks[0], y_chunks[0]};
++    for (const auto& name : kFunctions) {
++        SCOPED_TRACE(name);
++        const auto* func = get_aggregate_function(name, TYPE_DOUBLE, TYPE_DOUBLE, true);
++        MutableColumnPtr dst = ColumnHelper::create_column(TypeDescriptor(TYPE_VARBINARY), false);
++        func->convert_to_serialize_format(_ctx, src, xs.size(), dst);
++        ASSERT_FALSE(dst->is_nullable());
++        ASSERT_EQ(xs.size(), dst->size());
++
++        auto merged = ManagedAggrState::create(_ctx, func);
++        for (size_t i = 0; i < xs.size(); ++i) {
++            func->merge(_ctx, dst.get(), merged->state(), i);
++        }
++        const auto result = finalize(func, merged->state());
++        ASSERT_TRUE(result.has_value());
++        EXPECT_NEAR(reference(name, xs, ys).value(), *result, 1e-12);
++    }
++}
++
+ } // namespace starrocks
+```
+
+**File**: `test/sql/test_spill/R/test_spill_agg_not_null_covariance` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++-- name: test_spill_agg_not_null_covariance
++CREATE TABLE t1 (
++    g INT NOT NULL,
++    a DOUBLE NOT NULL,
++    b DOUBLE NOT NULL
++) DUPLICATE KEY(g) DISTRIBUTED BY HASH(g) BUCKETS 1 PROPERTIES('replication_num' = '1');
++-- result:
++-- !result
++INSERT INTO t1 SELECT generate_series % 50000, generate_series, generate_series * 2 FROM TABLE(generate_series(1, 200000));
++-- result:
++-- !result
++set enable_spill=false;
++-- result:
++-- !result
++set new_planner_agg_stage=1;
++-- result:
++-- !result
++set pipeline_dop=1;
++-- result:
++-- !result
++select count(*), count(x), round(sum(x)), count(y), round(sum(y) / 1000000) from (select g, corr(a, b) x, covar_samp(a, b) y from t1 group by g) t;
++-- result:
++50000	50000	50000	50000	416666667
++-- !result
++set enable_spill=true;
++-- result:
++-- !result
++set spill_mode='force';
++-- result:
++-- !result
++set enable_agg_spill_preaggregation=true;
++-- result:
++-- !result
++set spill_mem_table_size=1048576;
++-- result:
++-- !result
++set spill_partitionwise_agg=false;
++-- result:
++-- !result
++select count(*), count(x), round(sum(x)) from (select g, corr(a, b) x from t1 group by g) t;
++-- result:
++50000	50000	50000
++-- !result
++select count(*), count(x), round(sum(x) / 1000000) from (select g, covar_samp(a, b) x from t1 group by g) t;
++-- result:
++50000	50000	416666667
++-- !result
++set spill_partitionwise_agg=true;
++-- result:
++-- !result
++select count(*), count(x), round(sum(x)) from (select g, corr(a, b) x from t1 group by g) t;
++-- result:
++50000	50000	50000
++-- !result
++select count(*), count(x), round(sum(x) / 1000000) from (select g, covar_samp(a, b) x from t1 group by g) t;
++-- result:
++50000	50000	416666667
++-- !result
+\ No newline at end of file
+```
+
+**File**: `test/sql/test_spill/T/test_spill_agg_not_null_covariance` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++-- name: test_spill_agg_not_null_covariance
++-- corr and covar_samp may return NULL even for NOT NULL arguments, while their intermediate column is not nullable.
++CREATE TABLE t1 (
++    g INT NOT NULL,
++    a DOUBLE NOT NULL,
++    b DOUBLE NOT NULL
++) DUPLICATE KEY(g) DISTRIBUTED BY HASH(g) BUCKETS 1 PROPERTIES('replication_num' = '1');
++INSERT INTO t1 SELECT generate_series % 50000, generate_series, generate_series * 2 FROM TABLE(generate_series(1, 200000));
++
++set enable_spill=false;
++set new_planner_agg_stage=1;
++set pipeline_dop=1;
++select count(*), count(x), round(sum(x)), count(y), round(sum(y) / 1000000) from (select g, corr(a, b) x, covar_samp(a, b) y from t1 group by g) t;
++
++set enable_spill=true;
++set spill_mode='force';
++set enable_agg_spill_preaggregation=true;
++set spill_mem_table_size=1048576;
++set spill_partitionwise_agg=false;
++select count(*), count(x), round(sum(x)) from (select g, corr(a, b) x from t1 group by g) t;
++select count(*), count(x), round(sum(x) / 1000000) from (select g, covar_samp(a, b) x from t1 group by g) t;
++set spill_partitionwise_agg=true;
++select count(*), count(x), round(sum(x)) from (select g, corr(a, b) x from t1 group by g) t;
++select count(*), count(x), round(sum(x) / 1000000) from (select g, covar_samp(a, b) x from t1 group by g) t;
+```
+
+---
+
+### Incident Patch 3: `08ed12a4` (2027-01-01)
+**Commit Message**: [BugFix] Check statistics commands on external tables against their own catalog (#89249)
+
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/Authorizer.java` (modified, +12/-2)
+```diff
+@@ -177,8 +177,13 @@ public static void checkTableAction(ConnectContext context, String db, String ta
+ 
+     public static void checkTableAction(ConnectContext context, String catalog, String db,
+                                         String table, PrivilegeType privilegeType) throws AccessDeniedException {
++        checkTableAction(context, catalog, db, table, null, privilegeType);
++    }
++
++    private static void checkTableAction(ConnectContext context, String catalog, String db, String table,
++                                         Table resolvedTable, PrivilegeType privilegeType) throws AccessDeniedException {
+         TableName tableName = new TableName(catalog, db, table);
+-        if (isInsertIntoSomethingThatIsNotATable(context, tableName, privilegeType, null)) {
++        if (isInsertIntoSomethingThatIsNotATable(context, tableName, privilegeType, resolvedTable)) {
+             return;
+         }
+         // Selected with the caller's catalog name rather than the normalized one on tableName: under
+@@ -324,7 +329,12 @@ private static void doCheckTableLikeObject(ConnectContext context, String dbName
+                 if (privilegeType == null) {
+                     checkAnyActionOnTable(context, new TableName(tbl.getCatalogName(), dbName, tbl.getName()));
+                 } else {
+-                    checkTableAction(context, dbName, tbl.getName(), privilegeType);
++                    // A table created with ENGINE=HIVE and the like lives in default_catalog, but reports the
++                    // resource mapping catalog behind it, which is no name to authorize against.
++                    String catalog = CatalogMgr.isExternalCatalog(tbl.getCatalogName()) ? tbl.getCatalogName()
++                            : InternalCatalog.DEFAULT_INTERNAL_CATALOG_NAME;
++                    checkTableAction(context, catalog, dbName, tbl.getName(),
++                            tbl instanceof Table table ? table : null, privilegeType);
+                 }
+                 break;
+             case MATERIALIZED_VIEW:
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/AuthorizerStmtVisitor.java` (modified, +6/-0)
+```diff
+@@ -1289,6 +1289,12 @@ public Void visitAnalyzeStatement(AnalyzeStmt statement, ConnectContext context)
+ 
+     @Override
+     public Void visitCreateAnalyzeJobStatement(CreateAnalyzeJobStmt statement, ConnectContext context) {
++        if (!statement.isNative()) {
++            // An external job always names one table, and its ids mean nothing to the internal catalog.
++            Authorizer.checkActionForAnalyzeStatement(context,
++                    new TableName(statement.getCatalogName(), statement.getDbName(), statement.getTableName()));
++            return null;
++        }
+         Set<TableName> tableNames = AnalyzerUtils.getAllTableNamesForAnalyzeJobStmt(statement.getDbId(), statement.getTableId());
+         tableNames.forEach(tableName -> Authorizer.checkActionForAnalyzeStatement(context, tableName));
+         return null;
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/analyzer/ExternalStatsPrivilegeTest.java` (added, +215/-0)
+```diff
+@@ -0,0 +1,215 @@
++// Copyright 2021-present StarRocks, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package com.starrocks.sql.analyzer;
++
++import com.starrocks.authorization.AccessController;
++import com.starrocks.authorization.PrivilegeType;
++import com.starrocks.catalog.InternalCatalog;
++import com.starrocks.catalog.Table;
++import com.starrocks.catalog.TableName;
++import com.starrocks.catalog.UserIdentity;
++import com.starrocks.common.FeConstants;
++import com.starrocks.qe.ConnectContext;
++import com.starrocks.qe.DDLStmtExecutor;
++import com.starrocks.qe.StmtExecutor;
++import com.starrocks.server.CatalogMgr;
++import com.starrocks.server.GlobalStateMgr;
++import com.starrocks.sql.ast.KillAnalyzeStmt;
++import com.starrocks.sql.plan.ConnectorPlanTestBase;
++import com.starrocks.statistic.ExternalAnalyzeStatus;
++import com.starrocks.statistic.StatsConstants;
++import com.starrocks.utframe.StarRocksAssert;
++import com.starrocks.utframe.UtFrameUtils;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.Assertions;
++import org.junit.jupiter.api.BeforeAll;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.function.Executable;
++import org.mockito.Mockito;
++
++import java.time.LocalDateTime;
++import java.util.List;
++import java.util.Map;
++
++/**
++ * The statistics commands on an external table must be authorized against that table, not against whatever
++ * default_catalog holds under the same database and table name.
++ */
++public class ExternalStatsPrivilegeTest {
++    private static final String TABLE = "hive0.tpch.customer";
++    private static final long ANALYZE_ID = 99112233L;
++    private static final List<String> STATEMENTS = List.of(
++            "ANALYZE TABLE " + TABLE,
++            "CREATE ANALYZE TABLE " + TABLE,
++            "DROP STATS " + TABLE,
++            "ANALYZE TABLE " + TABLE + " DROP HISTOGRAM ON c_custkey");
++
++    private static ConnectContext root;
++    private static ConnectContext user;
++    private static StarRocksAssert starRocksAssert;
++
++    @BeforeAll
++    public static void beforeClass() throws Exception {
++        FeConstants.runningUnitTest = true;
++        UtFrameUtils.createMinStarRocksCluster();
++        root = UtFrameUtils.initCtxForNewPrivilege(UserIdentity.ROOT);
++        starRocksAssert = new StarRocksAssert(root);
++        ConnectorPlanTestBase.mockHiveCatalog(root);
++        asRoot("CREATE USER u1");
++        asRoot("GRANT USAGE ON CATALOG hive0 TO u1");
++        user = UtFrameUtils.initCtxForNewPrivilege(UserIdentity.createAnalyzedUserIdentWithIp("u1", "%"));
++
++        GlobalStateMgr.getCurrentState().getAnalyzeMgr().addAnalyzeStatus(new ExternalAnalyzeStatus(ANALYZE_ID,
++                "hive0", "tpch", "customer", "customer", List.of(), StatsConstants.AnalyzeType.FULL,
++                StatsConstants.ScheduleType.ONCE, Map.of(), LocalDateTime.now()));
++    }
++
++    @AfterEach
++    public void tearDown() throws Exception {
++        root.setThreadLocalInfo();
++        if (GlobalStateMgr.getCurrentState().getLocalMetastore().getDb("tpch") != null) {
++            starRocksAssert.dropDatabase("tpch");
++        }
++    }
++
++    private static void asRoot(String sql) throws Exception {
++        root.setThreadLocalInfo();
++        DDLStmtExecutor.execute(UtFrameUtils.parseStmtWithNewParser(sql, root), root);
++    }
++
++    private static void changePrivilege(String catalog, String sql) throws Exception {
++        root.setCurrentCatalog(catalog);
++        try {
++            asRoot(sql);
++        } finally {
++            root.setCurrentCatalog(InternalCatalog.DEFAULT_INTERNAL_CATALOG_NAME);
++        }
++    }
++
++    private static void check(String sql) throws Exception {
++        user.setThreadLocalInfo();
++        Authorizer.check(UtFrameUtils.parseStmtWithNewParser(sql, user), user);
++    }
++
++    private static void checkKill() {
++        user.setThreadLocalInfo();
++        new StmtExecutor(user, new KillAnalyzeStmt(ANALYZE_ID)).checkPrivilegeForKillAnalyzeStmt(user, ANALYZE_ID);
++    }
++
++    private static Executable denied(String name, String privilege, Executable action) {
++        return () -> {
++            Exception e = Assertions.assertThrows(Exception.class, action, name);
++            Assertions.assertTrue(e.getMessage().contains("Access denied") && e.getMessage().contains(privilege),
++                    name + ": " + e.getMessage());
++        };
++    }
++
++    private static void assertAllDeni
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #89032** (2026-12-30): [BugFix] Fix wrong results and BE crash when UNNEST output type differs from its input array (backport #89023) (@mergify[bot])
-- **PR #89031** (2026-12-30): [BugFix] Fix wrong results and BE crash when UNNEST output type differs from its input array (backport #89023) (@mergify[bot])
-- **PR #89030** (2026-12-30): [BugFix] Fix wrong results and BE crash when UNNEST output type differs from its input array (backport #89023) (@mergify[bot])
-- **PR #89023** (2026-12-30): [BugFix] Fix wrong results and BE crash when UNNEST output type differs from its input array (@starrocks-bot[bot])
-- **PR #89021** (2026-12-30): [BugFix] Create no directory marker for a query's remote spill on S3 (backport #88976) (@mergify[bot])
-- **PR #89019** (2026-12-30): Resolve sync conflicts for #89015 (@GavinMar)
+- **PR #89274** (2027-01-01): [BugFix] Keep non-PK lake compaction inputs adjacent around a split rowset (backport #89245) (@mergify[bot])
+- **PR #89263** (2027-01-01): [BugFix] Fix wrong results of null-safe scalar subquery comparison, push down below outer joins and COUNT(*) with HAVING on lake tables (backport #89237) (@mergify[bot])
+- **PR #89249** (2027-01-01): [BugFix] Check statistics commands on external tables against their own catalog (@starrocks-bot[bot])
+- **PR #89247** (2027-01-01): [Enhancement] Do not copy the Hive partition value map for every partition predicate (@starrocks-bot[bot])
+- **PR #89246** (2027-01-01): [Enhancement] Honor Iceberg write.distribution-mode=range in INSERT (@starrocks-bot[bot])
+- **PR #89245** (2027-01-01): [BugFix] Keep non-PK lake compaction inputs adjacent around a split rowset (@starrocks-bot[bot])
 
 ---
 
@@ -2124,40 +2423,31 @@ Signed-off-by: James Lamb <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Do not leak the StarOSAgent read lock when locking runs out of memory
+## X. [BugFix] Walk each view body and look up each table's policies once in the plann
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/lake/StarOSAgent.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/authorization/ranger/RangerStarRocksAccessRequest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3270f834`: [BugFix] Do not leak the StarOSAgent read lock when locking runs out of memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6482163c`: [BugFix] Walk each view body and look up each table's policies once in the planner lock walk. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/lake/StarOSAgent.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/authorization/ranger/RangerStarRocksAccessRequest.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import java.util.concurrent.locks.ReadWriteLock;
-import java.util.concurrent.locks.StampedLock;
-    // Not a ReentrantReadWriteLock: its readLock().lock() counts the reader first and allocates the thread's hold counter
-    // afterwards. An OutOfMemoryError in between leaves a read lock that nobody owns and nobody can release, and every
-    // writer, then every reader, waits forever. StampedLock allocates nothing once the lock is taken.
-    // It is not reentrant: never take this lock while holding it.
-    protected final ReadWriteLock rwLock;
-        rwLock = new StampedLock().asReadWriteLock();
+        LOG.debug("RangerStarRocksAccessRequest | {}", request);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import java.util.concurrent.locks.ReentrantReadWriteLock;
-    protected ReentrantReadWriteLock rwLock;
-        rwLock = new ReentrantReadWriteLock();
+        LOG.debug("RangerStarRocksAccessRequest | " + request);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3270f834` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6482163c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

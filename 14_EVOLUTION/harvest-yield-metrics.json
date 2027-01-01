@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T01:17:09.119Z",
-  "total_cycles_completed": 21778,
-  "total_learnings_persisted": 21778,
-  "total_rules_promoted": 18240,
+  "last_updated": "2027-01-01T01:34:44.898Z",
+  "total_cycles_completed": 21783,
+  "total_learnings_persisted": 21783,
+  "total_rules_promoted": 18244,
   "history": [
-    {
-      "timestamp": "2026-12-31T04:15:49.242Z",
-      "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
-      "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T04:16:04.874Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T04:31:24.883Z",
-      "repository": "baidu/ERNIE-5.5-Flash-Base",
-      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T04:31:42.386Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T04:44:14.501Z",
-      "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
-      "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T04:44:16.843Z",
       "repository": "ejbills/DockDoor",
@@ -1402,6 +1367,41 @@
       "timestamp": "2027-01-01T01:17:09.119Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T01:34:28.223Z",
+      "repository": "Lakonik/pi-H3",
+      "learningId": "learn-huggingface-lakonik-pi-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T01:34:31.880Z",
+      "repository": "biomejs/biome",
+      "learningId": "learn-github-biomejs-biome",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T01:34:36.350Z",
+      "repository": "CrossPaste/crosspaste-desktop",
+      "learningId": "learn-github-crosspaste-crosspaste-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T01:34:39.248Z",
+      "repository": "pingcap/tidb",
+      "learningId": "learn-github-pingcap-tidb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T01:34:44.898Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

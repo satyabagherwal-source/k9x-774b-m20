@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Lakonik/pi-H3",
   "source_version": "hf-lakonik-pi-h3",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T19:45:55.742Z",
+  "timestamp": "2027-01-01T01:34:28.789Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-lakonik-pi-h3",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Lakonik/pi-H3](https://huggingface.co/Lakonik/pi-H3) (Revision: `hf-lakonik`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T19:45:55.742Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T01:34:28.789Z`  
 > **Learning ID**: `learn-huggingface-lakonik-pi-h3`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-lakonik-pi-h3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Lakonik/pi-H3](https://huggingface.co/Lakonik/pi-H3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T19:45:53.974Z  
+> **Harvest Timestamp**: 2027-01-01T01:34:26.805Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 328654 downloads | 408 likes
+- **Stars / Engagement**: 346841 downloads | 426 likes
 
 ---
 

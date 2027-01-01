@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T01:17:21.523Z",
+  "last_updated": "2027-01-01T01:35:06.995Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -453,7 +453,7 @@
       "staged_for_review": 1
     },
     "crosspaste-crosspaste-desktop-learnings.md": {
-      "processed_at": "2026-12-27T23:52:14.660Z",
+      "processed_at": "2027-01-01T01:34:55.961Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1423,7 +1423,7 @@
       "staged_for_review": 0
     },
     "biomejs-biome-learnings.md": {
-      "processed_at": "2026-12-30T01:13:51.319Z",
+      "processed_at": "2027-01-01T01:34:49.756Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3708,7 +3708,7 @@
       "staged_for_review": 1
     },
     "hf-lakonik-pi-h3-learnings.md": {
-      "processed_at": "2026-12-17T19:46:19.512Z",
+      "processed_at": "2027-01-01T01:34:54.728Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15195,
+  "total_dossiers_evaluated": 15198,
   "total_canonical_promoted": 1321,
-  "total_staged_for_review": 11260
+  "total_staged_for_review": 11262
 }

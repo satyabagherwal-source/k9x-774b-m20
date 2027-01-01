@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T01:17:09.125Z",
+  "last_updated": "2027-01-01T01:34:44.903Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7957,14 +7957,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "5aae9131c6c79b0617a99e930fbc5551e021600f626de879db23617ef54fb9f8",
-      "verified_at": "2026-12-30T14:15:51.589Z",
+      "content_hash": "ff52ca04066cc2891eaeb8cc2181a94372c6feae844f9f17f9293bbc7a25bbd6",
+      "verified_at": "2027-01-01T01:34:44.902Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T14:15:51.589Z"
+      "last_updated": "2027-01-01T01:34:44.902Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -10702,14 +10702,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "58097d714e02bf5edb73e1aae4621a380808add7ce1173730858e2f8ae7a8c54",
-      "verified_at": "2026-12-30T18:30:15.916Z",
+      "content_hash": "e104a5b4e8e96a1ef68aa2a496f517b97728e39d5b02bffe07b3db1ef7981b1f",
+      "verified_at": "2027-01-01T01:34:39.252Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T18:30:15.916Z"
+      "last_updated": "2027-01-01T01:34:39.252Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -11452,14 +11452,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
-      "content_hash": "2f72329ed7a49f74ae0a0001af413c6eb39428af3e049ee45a9cb0324d39aeb7",
-      "verified_at": "2026-12-27T23:52:01.785Z",
+      "content_hash": "4a54f87b5a5e6c5a752dc35c69ea1ce84b8f4f385805fb9880bee4bee6c2e728",
+      "verified_at": "2027-01-01T01:34:36.354Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T23:52:01.785Z"
+      "last_updated": "2027-01-01T01:34:36.354Z"
     },
     "infiniflow/infinity": {
       "repository": "infiniflow/infinity",
@@ -11512,14 +11512,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "7cb9089faf51fb39adc95e048aa720a0a4a4e3bc5c49b97d7f2b102a15bc1464",
-      "verified_at": "2026-12-30T01:13:34.688Z",
+      "content_hash": "7d1c623e75647f1380b4ad4eb2e7fa6c47cb54b3baccc4f0344e4454b6be0071",
+      "verified_at": "2027-01-01T01:34:31.887Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T01:13:34.688Z"
+      "last_updated": "2027-01-01T01:34:31.887Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",
@@ -19882,14 +19882,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lakonik-pi-h3",
-      "content_hash": "97f09c7188a630080a0f0ce52725ba804aae3893a175a632a96d5ee8597ceace",
-      "verified_at": "2026-12-17T19:45:55.276Z",
+      "content_hash": "9361661ea0094e49c7148758e2b6be2d879c3ffc89fce97dc2ff816b25519a94",
+      "verified_at": "2027-01-01T01:34:28.228Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T19:45:55.276Z"
+      "last_updated": "2027-01-01T01:34:28.228Z"
     },
     "abue-ammar/tinycast": {
       "repository": "abue-ammar/tinycast",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T03:04:32.072Z",
+  "timestamp": "2027-01-01T01:34:53.135Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-biomejs-biome-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [biomejs-biome-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T03:04:32.072Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T01:34:53.135Z`  
 > **Learning ID**: `LEARN-EVO-biomejs-biome-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from biomejs-biome-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source**: github ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
-> **Source Version**: `1d7f6a4f`  
+> **Source Version**: `e2e4c252`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T03:04:17.558Z  
+> **Timestamp**: 2027-01-01T01:34:29.055Z  
 > **Learning ID**: `learn-github-biomejs-biome`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T03:04:17.551Z  
+> **Harvest Timestamp**: 2027-01-01T01:34:29.046Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26532 stars
+- **Stars / Engagement**: 26634 stars
 
 ---
 
@@ -310,6 +310,116 @@ where
 pub fn count_lines_in_file<L: Language>(
     node: &SyntaxNode<L>,
     is_eof_token: impl Fn(&SyntaxToken<L>) -> bool
+```
+
+### Core Architecture Module: `crates/biome_bench_utils/src/lib.rs`
+```
+use camino::{Utf8Path, Utf8PathBuf};
+use owo_colors::OwoColorize;
+use owo_colors::colors::*;
+use std::env;
+use std::hash::{DefaultHasher, Hash, Hasher};
+use std::path::PathBuf;
+use std::str::FromStr;
+
+#[derive(Hash)]
+pub struct BenchCase {
+    code: String,
+    id: String,
+    path: Utf8PathBuf,
+}
+
+fn calculate_hash<T: Hash>(t: &T) -> u64 {
+    let mut s = DefaultHasher::new();
+    t.hash(&mut s);
+    s.finish()
+}
+
+impl BenchCase {
+    pub fn try_from(file_url: &str) -> Result<Self, String> {
+        let url = url::Url::from_str(file_url).map_err(err_to_string)?;
+        let filename = url
+            .path_segments()
+            .ok_or_else(|| "lib url has no segments".to_string())?
+            .next_back()
+            .ok_or_else(|| "lib url has no segments".to_string())
+            // cache the file name to avoid to save files that have the same name, but they come from different repos
+            .map(|filename| {
+                let filename_path = PathBuf::from(filename);
+
+                let file_stem = filename_path.file_stem().unwrap().to_str().unwrap();
+                let file_extension = if filename.ends_with(".d.ts") {
+                    "d.ts"
+                } else {
+                    filename_path.extension().unwrap().to_str().unwrap()
+                };
+
+                format!("{file_stem}_{}.{file_extension}", calculate_hash(&file_url))
+            })?;
+
+        let path = Utf8Path::new(
+            &env::var("CARGO_MANIFEST_DIR")
+                .unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_owned()),
+        )
+        .ancestors()
+        .nth(2)
+        .unwrap()
+        .join("target")
+        .join(filename.clone());
+
+        let content = std::fs::read_to_string(&path)
+            .map_err(err_to_string)
+            .or_else(|_| {
+                println!("[{filename}] - Downloading [{file_url}] to [{path}]");
+                match ureq::get(file_url).call() {
+                    Ok(response) => {
+                        let mut reader = response.into_body().into_reader();
+
+                        let mut writer = std::fs::File::create(&path).map_err(err_to_string)?;
+                        if let Err(err) = std::io::copy(&mut reader, &mut writer) {
+                            drop(writer);
+                            std::fs::remove_file(&path).ok();
+                            return Err(err_to_string(err));
+                        }
+                        std::fs::read_to_string(&path).map_err(err_to_string)
+                    }
+                    Err(e) => Err(err_to_string(e)),
+                }
+            });
+
+        content.map(|code| {
+            println!("[{}] - using [{}]", filename.clone().fg::<Red>(), path);
+            Self {
+                id: filename.clone(),
+                code,
+                path,
+            }
+        })
+    }
+
+    pub fn filename(&self) -> &str {
+        &self.id
+    }
+
+    pub fn path(&self) -> &Utf8Path {
+        self.path.as_path()
+    }
+
+    pub fn code(&self) -> &str {
+        &self.code
+    }
+
+    pub fn extension(&self) -> &str {
+        self.path
+            .extension()
+            .expect("Expected test case to have extension")
+    }
+}
+
+pub fn err_to_string<E: std::fmt::Debug>(e: E) -> String {
+    format!("{e:?}")
+}
+
 ```
 
 ### Core Architecture Module: `crates/biome_console/src/utils.rs`
@@ -887,55 +997,20 @@ impl FormatNodeRule<CssContainerScrollStateAndQuery> for FormatCssContainerScrol
 
 ```
 
-### Core Architecture Module: `crates/biome_css_formatter/src/css/auxiliary/container_scroll_state_in_parens.rs`
-```
-use crate::prelude::*;
-use biome_css_syntax::{CssContainerScrollStateInParens, CssContainerScrollStateInParensFields};
-use biome_formatter::{format_args, write};
-#[derive(Debug, Clone, Default)]
-pub(crate) struct FormatCssContainerScrollStateInParens;
-impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrollStateInParens {
-    fn fmt_fields(
-        &self,
-        node: &CssContainerScrollStateInParens,
-        f: &mut CssFormatter,
-    ) -> FormatResult<()> {
-        let CssContainerScrollStateInParensFields {
-            l_paren_token,
-            query,
-            r_paren_token,
-        } = node.as_fields();
-
-        write!(
-            f,
-            [group(&format_args![
-                l_paren_token.format(),
-                &soft_block_indent(&query.format()),
-                r_paren_token.format()
-            ])]
-        )
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13851** (2026-12-24): **perf(analyze): compare rule names before group names**
-  *Symptoms*: ## Summary This refactor simply places the rule name comparison before the group comparison. It lets this condition fail faster, and generally improves performance the more rules are enabled.  Very small change.  implemented by Opus 5.6  ## Test Plan green ci  ## Docs
+- **Issue #13969** (2026-12-31): **fix(format/css): prevent hang on syntax errors in comma-separated values**
+  *Symptoms*: ## Summary fixes #13957  implemented by Opus 5.6  ## Test Plan snapshots  ## Docs
   **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: 525245a43fa788242aceeeb71554cde47746902d  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/dyc3/perf-rule-filter-name-first?filename=.changeset/ninety-mails-pay.md&value=---%0A%0A---%0A%0Aperf(analyze)%3A%20compare%20rule%20names%20before%20group%20names%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13851?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <a href="https://app.coderabbit.ai/change-stack/biomej
+  > ### 🦋 Changeset detected  Latest commit: a4851e48f901a80fa20a5bfc51b771ce285b9650  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13969?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <picture><source media="(prefers-color-scheme: dark)" 
 
-- **Issue #13844** (2026-12-23): **chore: deny bot agent authorship**
-  *Symptoms*: <!--   IMPORTANT!!   If you generated this PR with the help of any AI assistance, please disclose it in the PR.   https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice -->  <!-- 	Thanks for submitting a Pull Request! We appreciate you spending the time to work on these changes. 	Please provide enough information so that others can review your PR. 	Once created, your PR will be automatically labeled according to changed files. 	Learn more about contributing: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md -->  ## Summary  This PR updates AGENTS.md so that coding agents don't add their co-authorship to the commits  <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve?-->  <!-- Link any relevant issues if necessary or include a transcript of any Discord discussion. -->  <!-- If you create a user-facing change, please write a changeset: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#writing-a-changeset (your changeset is often a good starting point for this summary as well) -->  ## Test Plan  N/A  <!-- What demonstrates that your implementation is correct? -->  ## Docs  N/a  <!-- If you're submitting a new rule or action (or an option for them), the documentation is part of the code. Make sure rules and actions have example usages, and that all options are documented. -->  <!-- For other features, please submit a documentation PR to the `next` branch of our website: https://githu
-  **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: 57ed85ce6546ceb9a2fb0daa3a21dce9eb8d5b39  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/chore/agents-skills?filename=.changeset/spicy-pans-grow.md&value=---%0A%0A---%0A%0Achore%3A%20deny%20bot%20authorship%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13844?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <strong>Merge Risk:</strong> <strong><picture><img src
+- **Issue #13967** (2026-12-31): **fix(glob): strip leading ./ after negation in NormalizedGlob 🤖🤖🤖**
+  *Symptoms*: `NormalizedGlob` stripped a leading `./` from the whole pattern string, so for a negated pattern like `!./dist/**` the `./` sits after the `!` and was never stripped. The resulting glob never matches relative paths, so the exclusion silently did nothing — and `biome migrate` generates exactly this `!./...` form from eslintignore files.  This splits off the `!`/`!!` prefix before stripping `./`, and updates the migrate snapshot (`!./src` becomes `!src`). A changeset is included.  Tests: `cargo test -p biome_glob` passes (11 unit + 15 doc tests). Clippy was not run locally (the pinned toolchain has no clippy component in my environment) and the migrate snapshot tests were not run locally, so CI is the full check.  Disclosure: this change was prepared by an automated agent with AI assistance, as noted in the title; it was verified locally as described.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -952,711 +1027,941 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe187124` (2026-12-23)
-**Commit Message**: fix(lint): refine matching and fixes in useNullishCoalescing (#13260)
+### Incident Patch 1: `e8497964` (2026-12-31)
+**Commit Message**: fix(format/css): prevent hang on syntax errors in comma-separated values (#13969)
 
-**File**: `.changeset/fix-use-nullish-coalescing-matching.md` (added, +5/-0)
+**File**: `.changeset/hot-plums-move.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed [`useNullishCoalescing`](https://biomejs.dev/linter/rules/use-nullish-coalescing/) to recognize the checks it reports through optional chaining, bracket access, parentheses, and type assertions, such as `a?.b != null ? a.b : c`, to skip subjects that contain a call, and to withhold fixes that would drop comments or break the code.
++Fixed [#13957](https://github.com/biomejs/biome/issues/13957): the CSS formatter no longer hangs when [`formatWithErrors`](https://biomejs.dev/reference/configuration/#formatterformatwitherrors) is enabled and a comma-separated value contains a syntax error, such as `a { background: url("a.png", red; }`. Biome now keeps the invalid declaration as written and formats the rest of the file.
 ```
 
-**File**: `crates/biome_js_analyze/src/lint/nursery/use_nullish_coalescing.rs` (modified, +506/-388)
+**File**: `crates/biome_css_formatter/src/utils/component_value_list/comma_groups.rs` (modified, +6/-0)
 ```diff
-@@ -1,23 +1,29 @@
--use crate::{JsRuleAction, services::typed::Typed, utils::is_node_equal};
-+use crate::{
-+    JsRuleAction,
-+    services::typed::Typed,
-+    utils::same_reference::{is_equivalent_assignment, is_equivalent_reference, is_same_reference},
-+};
- use biome_analyze::{
-     FixKind, Rule, RuleDiagnostic, RuleDomain, RuleSource, context::RuleContext, declare_lint_rule,
- };
- use biome_console::markup;
- use biome_diagnostics::Severity;
- use biome_js_factory::make;
- use biome_js_syntax::{
--    AnyJsAssignment, AnyJsAssignmentPattern, AnyJsExpression, AnyJsStatement, JsAssignmentExpression,
--    JsAssignmentOperator,
--    JsBinaryOperator,
--    JsCallArgumentList, JsCallArguments, JsCallExpression, JsConditionalExpression,
--    JsDoWhileStatement, JsForStatement, JsIfStatement, JsLogicalExpression, JsLogicalOperator,
--    JsParenthesizedExpression, JsSyntaxKind, JsUnaryOperator, JsWhileStatement, OperatorPrecedence,
--    T, static_value::StaticValue,
-+    AnyJsAssignment, AnyJsAssignmentPattern, AnyJsExpression, AnyJsStatement,
-+    JsAssignmentExpression, JsAssignmentOperator, JsBinaryOperator, JsCallArgumentList,
-+    JsCallArguments, JsCallExpression, JsConditionalExpression, JsDoWhileStatement,
-+    JsExpressionStatement, JsForStatement, JsIfStatement, JsInExpression, JsLanguage,
-+    JsLogicalExpression, JsLogicalOperator, JsParenthesizedExpression, JsSyntaxNode, JsSyntaxToken,
-+    JsUnaryOperator, JsWhileStatement, OperatorPrecedence, T, TsAsAssignment, TsAsExpression,
-+    TsInstantiationExpression, TsNonNullAssertionAssignment, TsNonNullAssertionExpression,
-+    TsSatisfiesAssignment, TsSatisfiesExpression, TsTypeAssertionAssignment,
-+    TsTypeAssertionExpression, static_value::StaticValue,
- };
- use biome_js_type_info::{IgnoredPrimitiveTypes, InferredType};
- use biome_rowan::{
--    AstNode, AstNodeList, BatchMutationExt, TextRange, declare_node_union,
--    trim_leading_trivia_pieces,
-+    AstNode, AstNodeList, AstSeparatedList, BatchMutationExt, SyntaxKindSet, SyntaxTriviaPiece,
-+    TextRange, TriviaPieceKind, declare_node_union, trim_leading_trivia_pieces,
- };
- use biome_rule_options::use_nullish_coalescing::UseNullishCoalescingOptions;
+@@ -154,6 +154,12 @@ impl CommaGroupsWriter<'_> {
+             } else {
+                 groups.entry(&group_separator, &group(&formatted_group));
+             }
++
++            // Formatting an entry is what advances the cursor. The builder skips
++            // entries after a failure, so continuing would never end the loop.
++            if groups.has_error() {
++                break;
++            }
+         }
  
-@@ -26,10 +32,10 @@ declare_lint_rule! {
-     ///
-     /// `??` only checks for `null` and `undefined`, while `||` checks for any falsy value
-     /// including `0`, `''`, and `false`. The rule reports `||` and `||=` when type analysis
--    /// shows the left operand is possibly nullish, and ternary expressions that compare a
--    /// value with `null` or `undefined` to pick a fallback. A strict comparison with only
--    /// one of `null` and `undefined` is reported only when the value cannot hold the other
--    /// one.
-+    /// shows the left operand is possibly nullish. It also reports ternary expressions that
-+    /// compare a value with `null` or `undefined` to pick a fallback. A strict comparison
-+    /// with only one of `null` and `undefined` is reported only when the value cannot hold
-+    /// the other one.
-     ///
-     /// ## Examples
-     ///
-@@ -60,8 +66,8 @@ declare_lint_rule! {
-     /// const value = x == null ? 'default' : x;
-     /// ```
-     ///
--    /// An `if` statement that only assigns to a nullish variable is also reported,
--    /// since it can be rewritten as `??=`.
-+    /// An `if` statement that checks whether a variable or property is nullish and only
-+    /// assigns to it is also reported, since it can be rewritten as `??=`.
-     ///
-     /// ```ts,expect_diagnostic,file=invalid-if-assignment.ts
-     /// declare let a: { x: string } | null;
-@@ -90,11 +96,12 @@ declare_lint_rule! {
-     ///
-     /// ## Options
-     ///
--    /// ### ignoreConditionalTests
-+    /// ### `ignoreConditionalTests`
-+    ///
-+    /// Default: `true`
-     ///
--    /// By default, Biome ignores `||` expressions inside the test of an `if`, `while`,
--    /// `for`, or `do-while` statement or of a ternary expression. Set this to `false` to
--    /// report them. Default: `true`.
-+    /// Ignore `||` and `||=` used as the test of an `if`, `while`, `for`, or `do-while`
-+    /// statement or of a ternary expression. Set this to `false` to report them.
-     ///
-     /// ```json,options
-     /// {
-@@ -120,11 +127,12 @@ declare_lint_rule! {
-     /// while (cond || 'fallback') {}
-     /// ```
-     ///
--    /// ### ignoreTernaryTests
-+    /// ### `ignoreTernaryTests`
-+    ///
-+    /// Default: `false`
-     ///
--    /// By default, Biome reports ternary expressions that compare a value with `null` or
--    /// `undefined` and can be replaced with `??`. Set this to `true` to ignore them.
--    /// Default: `false`.
-+    /// Ignore ternary expressions that compare a value with `null` or `undefined` and can be
-+    /// replaced with `??`.
-     ///
-     /// ```json,options
-     /// {
-@@ -150,11 +158,12 @@ declare_lint_rule! {
-     /// const value = x !== null ? x : 'default';
-     /// ```
-     ///
--    /// ### ignoreMixedLogicalExpressions
-+    /// ### `ignoreMixedLogica
+         groups.finish()?;
 ```
 
-**File**: `crates/biome_js_analyze/src/utils/same_reference.rs` (modified, +246/-31)
+**File**: `crates/biome_css_formatter/tests/specs/css/verbatim-recovery-comma-groups.css` (added, +7/-0)
 ```diff
-@@ -1,6 +1,6 @@
- use biome_js_syntax::{
-     AnyJsAssignment, AnyJsExpression, AnyJsLiteralExpression, AnyJsMemberExpression, AnyJsName,
--    AnyJsTemplateElement, JsNumberLiteralExpression,
-+    AnyJsOptionalChainExpression, AnyJsTemplateElement, JsNumberLiteralExpression,
-     numbers::{canonicalize_js_bigint_literal, parse_js_number_with_single_rounding},
-     unescape_js_string,
- };
-@@ -12,16 +12,98 @@ use biome_rowan::{AstNode, Text, TokenText};
- /// Parentheses and the TypeScript syntax removed by [`AnyJsExpression::omit_type_wrappers`]
- /// are ignored, so `f<T>` matches `f`. Properties are compared by name,
- /// so `a.b`, `a["b"]`, and ``a[`b`]`` match, and so do `a[0]` and `a["0"]`. Optional
--/// chaining (`?.`) must appear at the same places on both sides.
-+/// chaining (`?.`) must appear at the same places on both sides, and so must parentheses that
-+/// end an optional chain: `(a?.b).c` doesn't match `a?.b.c`, since it throws when `a` is
-+/// nullish.
- ///
- /// Calls never match, since each call can return a different value. Regular expression
- /// literals never match, since each one creates a new object.
- ///
- /// Returns `None` if the syntax tree is incomplete.
- pub(crate) fn is_same_reference(left: AnyJsExpression, right: AnyJsExpression) -> Option<bool> {
--    let mut expressions = vec![(left, right)];
-+    are_same_references(vec![(left, right, OptionalChaining::MustMatch)])
+@@ -0,0 +1,7 @@
++a{font-family:if(style(--x: 1) Arial),serif;}
++a{color:--value(--color-*),red;}
++a{color:blue,--value(--color-*),red;}
++a{grid-template-columns:--value(--color-*),1fr,2fr;}
++a{color:--value(--color-*)/* boundary */blue,red;}
++.following{color:red;}
++a{background:url("a.png",red;}
+```
+
+**File**: `crates/biome_css_formatter/tests/specs/css/verbatim-recovery-comma-groups.css.snap` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++---
++source: crates/biome_formatter_test/src/snapshot_builder.rs
++info: css/verbatim-recovery-comma-groups.css
++---
++
++# Input
++
++```css
++a{font-family:if(style(--x: 1) Arial),serif;}
++a{color:--value(--color-*),red;}
++a{color:blue,--value(--color-*),red;}
++a{grid-template-columns:--value(--color-*),1fr,2fr;}
++a{color:--value(--color-*)/* boundary */blue,red;}
++.following{color:red;}
++a{background:url("a.png",red;}
++
++```
++
++
++# Formatted
++
++```css
++a {
++	font-family:if(style(--x: 1) Arial),serif;
++}
++a {
++	color:--value(--color-*),red;
++}
++a {
++	color:blue,--value(--color-*),red;
++}
++a {
++	grid-template-columns:--value(--color-*),1fr,2fr;
++}
++a {
++	color:--value(--color-*)/* boundary */blue,red;
++}
++.following {
++	color: red;
++}
++a {
++	background:url("a.png",red;
 +}
 +
-+/// Returns whether `left` and `right` read the same value, like [`is_same_reference`], but
-+/// optional chaining may appear at different places, so `a?.b.c`, `a.b?.c`, `(a?.b).c`, and
-+/// `a.b.c` all match. Computed properties are still compared like [`is_same_reference`], so
-+/// `a[b?.c]` doesn't match `a[b.c]`.
-+///
-+/// Returns `None` if the syntax tree is incomplete.
-+pub(crate) fn is_equivalent_reference(
-+    left: AnyJsExpression,
-+    right: AnyJsExpression,
-+) -> Option<bool> {
-+    are_same_references(vec![(left, right, OptionalChaining::Ignored)])
-+}
++```
+```
+
+**File**: `crates/biome_formatter/src/builders.rs` (modified, +5/-0)
+```diff
+@@ -3155,6 +3155,11 @@ impl<'a, 'buf, Context: FormatContext> FillBuilder<'a, 'buf, Context> {
+         self
+     }
+ 
++    /// Returns `true` if writing an entry failed. The builder ignores all entries added after a failure.
++    pub fn has_error(&self) -> bool {
++        self.result.is_err()
++    }
 +
-+/// Returns whether `expression` reads the variable or property that `target` assigns,
-+/// comparing them like [`is_equivalent_reference`].
-+///
-+/// Parentheses and TypeScript syntax around `target` are ignored, so `(a.b as T) = c` assigns
-+/// the property that `a?.b` reads. Targets other than a variable or a property, such as
-+/// destructuring patterns, never match.
-+///
-+/// Returns `None` if the syntax tree is incomplete.
-+pub(crate) fn is_equivalent_assignment(
-+    target: AnyJsAssignment,
-+    expression: AnyJsExpression,
-+) -> Option<bool> {
-+    let expression = expression.omit_type_wrappers()?;
+     /// Finishes the output and returns any error encountered
+     pub fn finish(&mut self) -> FormatResult<()> {
+         self.result
+```
+
+---
+
+### Incident Patch 2: `e2e4c252` (2026-12-31)
+**Commit Message**: fix(lint): accept type assertions wrapped in satisfies in useExplicitType (#13894)
+
+**File**: `.changeset/frank-baths-relax.md` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++---
++"@biomejs/biome": patch
++---
 +
-+    let (target_object, target_key, member) = match (
-+        target.omit_type_wrappers()?,
-+        &expression,
-+        AnyJsMemberExpression::cast_ref(expression.syntax()),
-+    ) {
-+        (
-+            AnyJsAssignment::JsIdentifierAssignment(target),
-+            AnyJsExpression::JsIdentifierExpression(expression),
-+            _,
-+        ) => {
-+            return Some(
-+                target.name_token().ok()?.text_trimmed()
-+                    == expression.name().ok()?.value_token().ok()?.text_trimmed(),
++Fixed [#13830](https://github.com/biomejs/biome/issues/13830): [`useExplicitType`](https://biomejs.dev/linter/rules/use-explicit-type/) no longer reports a type assertion that is wrapped in `satisfies`. The rule now accepts `as const satisfies T` wherever it accepts `as const`. An arrow function that returns a parenthesized `as const` assertion, such as `() => (x as const)`, is no longer reported either. A `satisfies` expression without a type assertion is still reported.
++
++```ts
++// No longer reported
++export const options = { retries: 2 } as const satisfies Options;
++const createOptions = () => ({ retries: 2 }) as const satisfies Options;
++```
+```
+
+**File**: `crates/biome_js_analyze/src/lint/nursery/use_explicit_type.rs` (modified, +10/-4)
+```diff
+@@ -572,13 +572,15 @@ impl Rule for UseExplicitType {
+     }
+ }
+ 
+-/// Checks if an arrow function immediately returns an `as const` value.
++/// Checks if an arrow function immediately returns an `as const` value, possibly wrapped in
++/// `satisfies`.
+ ///
+ /// # Examples
+ ///
+ /// ```typescript
+ /// const func = (value: number) => ({ foo: 'bar', value }) as const;
+ /// const func = () => x as const;
++/// const func = () => x as const satisfies Type;
+ /// ```
+ fn is_direct_const_assertion_in_arrow_functions(func: &AnyJsFunction) -> bool {
+     let AnyJsFunction::JsArrowFunctionExpression(arrow_func) = func else {
+@@ -589,7 +591,7 @@ fn is_direct_const_assertion_in_arrow_functions(func: &AnyJsFunction) -> bool {
+         return false;
+     };
+ 
+-    let AnyJsExpression::TsAsExpression(ts_expr) = expr else {
++    let Some(AnyJsExpression::TsAsExpression(ts_expr)) = expr.omit_satisfies() else {
+         return false;
+     };
+ 
+@@ -1085,9 +1087,13 @@ fn is_allowed_in_untyped_expression(expr: &AnyJsExpression, allow_placeholders:
+     );
+     let is_trivial_rhs = expr.has_trivially_inferrable_type()
+         || matches!(
+-            expr,
++            // A cast wrapped in `satisfies` still sets the type. `satisfies` alone doesn't,
++            // because the type is still inferred from the expression it checks.
++            expr.clone().omit_satisfies(),
+             // Casts are already fine, no less clear than annotations.
+-            AnyJsExpression::TsAsExpression(_) | AnyJsExpression::TsTypeAssertionExpression(_)
++            Some(
++                AnyJsExpression::TsAsExpression(_) | AnyJsExpression::TsTypeAssertionExpression(_)
++            )
+         );
+ 
+     if matches!(
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useExplicitType/invalid.ts` (modified, +9/-0)
+```diff
+@@ -158,3 +158,12 @@ const wrapped = {
+ [function () {}, () => {}];
+ 
+ function greetUser(name, greeting = 'Hello'): string { return `${greeting}, ${name}`; }
++
++// `satisfies` without a type assertion
++type SatisfiesOptions = { m?: number; t?: number };
++export const objectSatisfies = { m: 19_456, t: 2 } satisfies SatisfiesOptions;
++export const literalSatisfies = "B" satisfies "A" | "B";
++export const identifierSatisfies = someVariable satisfies SatisfiesOptions;
++export const nestedSatisfies = { inner: someVariable satisfies SatisfiesOptions };
++const arrowSatisfies = (value: number) => ({ type: "X", value }) satisfies Action;
++const arrowAssertionSatisfies = (value: number) => ({ type: "X", value }) as Action satisfies Action;
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useExplicitType/invalid.ts.snap` (modified, +147/-0)
+```diff
+@@ -165,6 +165,15 @@ const wrapped = {
+ 
+ function greetUser(name, greeting = 'Hello'): string { return `${greeting}, ${name}`; }
+ 
++// `satisfies` without a type assertion
++type SatisfiesOptions = { m?: number; t?: number };
++export const objectSatisfies = { m: 19_456, t: 2 } satisfies SatisfiesOptions;
++export const literalSatisfies = "B" satisfies "A" | "B";
++export const identifierSatisfies = someVariable satisfies SatisfiesOptions;
++export const nestedSatisfies = { inner: someVariable satisfies SatisfiesOptions };
++const arrowSatisfies = (value: number) => ({ type: "X", value }) satisfies Action;
++const arrowAssertionSatisfies = (value: number) => ({ type: "X", value }) as Action satisfies Action;
++
+ ```
+ 
+ _Note: The parser emitted 1 diagnostics which are not shown here._
+@@ -1178,6 +1187,7 @@ invalid.ts:160:20 lint/nursery/useExplicitType ━━━━━━━━━━━
+   > 160 │ function greetUser(name, greeting = 'Hello'): string { return `${greeting}, ${name}`; }
+         │                    ^^^^
+     161 │ 
++    162 │ // `satisfies` without a type assertion
+   
+   i Declaring the type makes the code self-documented and can speed up TypeScript type checking.
+   
+@@ -1189,3 +1199,140 @@ invalid.ts:160:20 lint/nursery/useExplicitType ━━━━━━━━━━━
+   
+ 
+ ```
++
++```
++invalid.ts:164:14 lint/nursery/useExplicitType ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  × The variable doesn't have a type defined.
++  
++    162 │ // `satisfies` without a type assertion
++    163 │ type SatisfiesOptions = { m?: number; t?: number };
++  > 164 │ export const objectSatisfies = { m: 19_456, t: 2 } satisfies SatisfiesOptions;
++        │              ^^^^^^^^^^^^^^^
++    165 │ export const literalSatisfies = "B" satisfies "A" | "B";
++    166 │ export const identifierSatisfies = someVariable satisfies SatisfiesOptions;
++  
++  i Declaring the type makes the code self-documented and can speed up TypeScript type checking.
++  
++  i Add a type to the variable.
++  
++  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/2017 for more information or to report possible bugs.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++
++```
++
++```
++invalid.ts:165:14 lint/nursery/useExplicitType ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  × The variable doesn't have a type defined.
++  
++    163 │ type SatisfiesOptions = { m?: number; t?: number };
++    164 │ export const objectSatisfies = { m: 19_456, t: 2 } satisfies SatisfiesOptions;
++  > 165 │ export const literalSatisfies = "B" satisfies "A" | "B";
++        │              ^^^^^^^^^^^^^^^^
++    166 │ export const identifierSatisfies = someVariable satisfies SatisfiesOptions;
++    167 │ export const nestedSatisfies = { inner: someVariable satisfies SatisfiesOptions };
++  
++  i Declaring the type makes the code self-documented and can speed up TypeScript type checking.
++  
++  i Add a type to the variable.
++  
++  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/2017 for more information or to report possible bugs.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++
++```
++
++```
++invalid.ts:166:14 lint/nursery/useExplicitType ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  × The variable doesn't have a type defined.
++  
++    164 │ export const objectSatisfies = { m: 19_456, t: 2 } satisfies SatisfiesOptions;
++    165 │ export const literalSatisfies = "B" satisfies "A" | "B";
++  > 166 │ export const identifierSatisfies = someVariable satisfies SatisfiesOptions;
++        │              ^^^^^^^^^^^^^^^^^^^
++    167 │ export const nestedSatisfies = { inner: someVariable satisfies SatisfiesOptions };
++    168 │ const arrowSatisfies = (value: number) => ({ type: "X", value }) satisfies Action;
++  
++  i Declaring the type makes the code self-documented and can speed up TypeScript type checking.
++  
++  i Add a type to the variable.
++  
++  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/2017 for more information or to report possible bugs.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++
++```
++
++```
++invalid.ts:167:14 lint/nursery/useExplicitType ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  × The variable doesn't have a type defined.
++  
++    165 │ export const literalSatisfies = "B" satisfies "A" | "B";
++    166 │ export const identifierSatisfies = someVariable satisfies SatisfiesOptions;
++  > 167 │ export 
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useExplicitType/valid.ts` (modified, +14/-0)
+```diff
+@@ -42,6 +42,7 @@ export default function (): void {}
+ // check direct var assertions
+ var func = (value: number) => ({ foo: "bar", value }) as const;
+ var func = () => x as const;
++var func = () => (x as const);
+ 
+ // check allow expressions
+ node.addEventListener("click", () => {});
+@@ -298,3 +299,16 @@ const setup = (config = DEFAULT_CONFIG): void => {};
+ function fetchData(attempts = MAX_ATTEMPTS): void {}
+ const process = (value = someVariable): void => {};
+ 
++
++// type assertions wrapped in `satisfies`
++type SatisfiesOptions = { m?: number; t?: number };
++export const constSatisfies = { m: 19_456, t: 2 } as const satisfies SatisfiesOptions;
++export const tupleSatisfies = ["a", "b"] as const satisfies readonly string[];
++export const repeatedSatisfies = { m: 1 } as const satisfies SatisfiesOptions satisfies object;
++export const parenthesizedSatisfies = ({ m: 1 } as const) satisfies SatisfiesOptions;
++export const assertionSatisfies = someFunc() as SatisfiesOptions satisfies object;
++export const castSatisfies = <SatisfiesOptions>someFunc() satisfies object;
++export const nestedSatisfies = { inner: someVariable as const satisfies SatisfiesOptions };
++var arrowConstSatisfies = (value: number) => ({ foo: "bar", value }) as const satisfies object;
++var arrowRepeatedSatisfies = () => x as const satisfies object satisfies unknown;
++var arrowParenthesizedSatisfies = (value: number) => ({ foo: "bar", value } as const satisfies object);
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useExplicitType/valid.ts.snap` (modified, +14/-0)
+```diff
+@@ -48,6 +48,7 @@ export default function (): void {}
+ // check direct var assertions
+ var func = (value: number) => ({ foo: "bar", value }) as const;
+ var func = () => x as const;
++var func = () => (x as const);
+ 
+ // check allow expressions
+ node.addEventListener("click", () => {});
+@@ -305,6 +306,19 @@ function fetchData(attempts = MAX_ATTEMPTS): void {}
+ const process = (value = someVariable): void => {};
+ 
+ 
++// type assertions wrapped in `satisfies`
++type SatisfiesOptions = { m?: number; t?: number };
++export const constSatisfies = { m: 19_456, t: 2 } as const satisfies SatisfiesOptions;
++export const tupleSatisfies = ["a", "b"] as const satisfies readonly string[];
++export const repeatedSatisfies = { m: 1 } as const satisfies SatisfiesOptions satisfies object;
++export const parenthesizedSatisfies = ({ m: 1 } as const) satisfies SatisfiesOptions;
++export const assertionSatisfies = someFunc() as SatisfiesOptions satisfies object;
++export const castSatisfies = <SatisfiesOptions>someFunc() satisfies object;
++export const nestedSatisfies = { inner: someVariable as const satisfies SatisfiesOptions };
++var arrowConstSatisfies = (value: number) => ({ foo: "bar", value }) as const satisfies object;
++var arrowRepeatedSatisfies = () => x as const satisfies object satisfies unknown;
++var arrowParenthesizedSatisfies = (value: number) => ({ foo: "bar", value } as const satisfies object);
++
+ ```
+ 
+ _Note: The parser emitted 2 diagnostics which are not shown here._
+```
+
+**File**: `crates/biome_js_syntax/src/expr_ext.rs` (modified, +39/-0)
+```diff
+@@ -1477,6 +1477,22 @@ impl AnyJsExpression {
+         Some(self)
+     }
+ 
++    /// Removes parentheses and `satisfies` operators.
++    ///
++    /// Keeps the other wrappers that [`Self::omit_type_wrappers`] removes, such as `as` and
++    /// `<T>value`.
++    ///
++    /// Returns `None` if the syntax tree is incomplete.
++    pub fn omit_satisfies(mut self) -> Option<Self> {
++        loop {
++            self = match self {
++                Self::JsParenthesizedExpression(expression) => expression.expression().ok()?,
++                Self::TsSatisfiesExpression(expression) => expression.expression().ok()?,
++                expression => return Some(expression),
++            };
++        }
++    }
++
+     /// Returns the expression that produces the value of `self`, looking through everything
+     /// that [`Self::omit_type_wrappers`] removes and through sequence expressions.
+     ///
+@@ -2997,6 +3013,29 @@ mod test {
+         }
+     }
+ 
++    #[test]
++    fn omit_satisfies() {
++        const CASES: &[(&str, &str)] = &[
++            ("a;", "a"),
++            ("((a));", "a"),
++            ("(a satisfies T);", "a"),
++            ("(((a satisfies T)) satisfies U);", "a"),
++            ("(a as T satisfies U);", "a as T"),
++            ("((<T>a) satisfies U);", "<T>a"),
++            ("(a! satisfies T);", "a!"),
++            ("(a satisfies T as U);", "a satisfies T as U"),
++            ("(a satisfies T).b;", "(a satisfies T).b"),
++        ];
++        for (source, expected) in CASES {
++            let expression = extract_ts_expression(source).omit_satisfies().unwrap();
++            assert_eq!(
++                expression.syntax().text_trimmed(),
++                *expected,
++                "Unexpected result for: {source}"
 +            );
 +        }
-+        (AnyJsAssignment::JsStaticMemberAssignment(target), _, Some(member)) => (
-+            target.object().ok()?,
-+            name_key(target.member().ok()?)?,
-+            member,
-+        ),
-+        (AnyJsAssignment::JsComputedMemberAssignment(target), _, Some(member)) => (
-+            target.object().ok()?,
-+            computed_key(target.member().ok()?)?,
-+            member,
-+        ),
-+        _ => return Some(false),
-+    };
-+
-+    let mut expressions = vec![(
-+        target_object,
-+        member.object().ok()?,
-+        OptionalChaining::Ignored,
-+    )];
-+    if !push_same_key(target_key, member_key(&member)?, &mut expressions) {
-+        return Some(false);
 +    }
-+    are_same_references(expressions)
-+}
- 
--    while let Some((left, right)) = expressions.pop() {
-+#[derive(Clone, Copy, Eq, PartialEq)]
-+enum OptionalChaining {
-+    /// `?.` must appear at the same places on both sides.
-+    MustMatch,
-+    /// `?.` may appear anywhere on either side.
-+    Ignored,
-+}
 +
-+/// Returns whether every pair in `expressions` reads the same value, comparing optional
-+/// chaining as the pair specifies, or `None` if the syntax tree is incomplete.
-+fn are_same_references(
-+    mut expressions: Vec<(AnyJsExpression, AnyJsExpression, OptionalChaining)>,
-+) -> Option<bool> {
-+    while let Some((left, right, optional_chaining)) = expressions.pop() {
-         let left = left.omit_type_wrappers()?;
-         let right = right.omit_type_wrappers()?;
- 
-@@ -53,13 +135,18 @@ pub(crate) fn is_same_reference(left: AnyJsExpression, right: AnyJsExpression) -
-                 ) else {
-                     return Some(false);
-                 };
--                if is_optional_member(&left) != is_optional_member(&right) {
-+                let (left_object, right_object) = (left.object().ok()?, right.object(
+     #[test]
+     fn inner_expression() {
+         const CASES: &[(&str, &str)] = &[
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useNullishCoalescing/commentTrivia.ts` (modified, +37/-0)
+---
+
+### Incident Patch 3: `884f3884` (2026-12-31)
+**Commit Message**: fix(lint/noConditionalExpect): report expect in a function nested in a condition (#13923)
+
+**File**: `.changeset/ready-dancers-draw.md` (added, +15/-0)
 ```diff
-@@ -33,3 +33,40 @@ const t2 = /* check */ checked === null ? 'fallback' : checked;
- 
- declare const negated: string | null;
- const t3 = negated === null ? /* fallback */ 'default' : /* value */ negated;
+@@ -0,0 +1,15 @@
++---
++"@biomejs/biome": patch
++---
 +
-+// Ternary with comments in dropped parts: no fix
-+declare const dropped: string | null;
-+const t4 = dropped !== null ? dropped /* after value */ : 'y';
-+const t5 = dropped /* in test */ !== null ? dropped : 'y';
-+const t6 = dropped !== null ? dropped
-+	// before colon
-+	: 'y';
++Fixed [#13921](https://github.com/biomejs/biome/issues/13921): [`noConditionalExpect`](https://biomejs.dev/linter/rules/no-conditional-expect/) now reports an `expect()` call inside a function that is nested in a condition of a test. The following code is now reported:
 +
-+// Comments in the test, around `?`, or inside the kept branch: no fix
-+declare const dropped1: string | null;
-+declare const dropped2: string | null | undefined;
-+const t7 = dropped1 == null /* c */ ? 'y' : dropped1;
-+const t8 = dropped1 == null ? 'y' /* c */ : dropped1;
-+const t9 = dropped1 != null ? (/* c */ dropped1) : 'y';
-+const t10 = dropped2 !== null /* c */ && dropped2 !== undefined ? dropped2 : 'y';
-+const t11 = dropped1 != null
-+	// c
-+	? dropped1 : 'y';
-+
-+// Ternary with a trailing line comment and no semicolon
-+declare const trailing: string | null;
-+const t12 = trailing !== null ? trailing : 'y' // keep me
-+
-+// Comments before the test and before the present branch
-+declare const lead: string | null;
-+const t13 = /* lead */ lead !== null ? /* present */ lead : 'd';
-+
-+// `if` statement with comments around it: comments are kept
-+declare let ifTrivia: string | null;
-+/* before */ if (ifTrivia == null) { ifTrivia = 'a'; } // after
-+
-+// `if` statement with a comment in the test: no fix
-+if (ifTrivia /* c */ == null) { ifTrivia = 'b'; }
-+
-+// `if` statement with a comment before the body: no fix
-+if (ifTrivia == null) /* c */ { ifTrivia = 'c'; }
++```js
++test("loads the items", () => {
++  if (ready) {
++    [1, 2].forEach((n) => {
++      expect(load(n)).toBe(n);
++    });
++  }
++});
++```
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useNullishCoalescing/commentTrivia.ts.snap` (modified, +336/-0)
+**File**: `crates/biome_js_analyze/src/lint/suspicious/no_conditional_expect.rs` (modified, +46/-20)
 ```diff
-@@ -40,6 +40,43 @@ const t2 = /* check */ checked === null ? 'fallback' : checked;
- declare const negated: string | null;
- const t3 = negated === null ? /* fallback */ 'default' : /* value */ negated;
+@@ -7,7 +7,8 @@ use biome_js_syntax::{AnyJsFunctionBoundary, JsCallExpression, JsSyntaxKind};
+ use biome_rowan::AstNode;
+ use biome_rule_options::no_conditional_expect::NoConditionalExpectOptions;
  
-+// Ternary with comments in dropped parts: no fix
-+declare const dropped: string | null;
-+const t4 = dropped !== null ? dropped /* after value */ : 'y';
-+const t5 = dropped /* in test */ !== null ? dropped : 'y';
-+const t6 = dropped !== null ? dropped
-+	// before colon
-+	: 'y';
+-use crate::frameworks::playwright::is_expect_call;
++use crate::frameworks::playwright::{find_member_in_chain, is_expect_call};
++use crate::frameworks::unit_tests::TestBlockKind;
+ 
+ declare_lint_rule! {
+     /// Disallow conditional `expect()` calls inside tests.
+@@ -146,36 +147,61 @@ fn is_top_level_expect_call(call: &JsCallExpression) -> bool {
+     true
+ }
+ 
+-/// Checks if the expect call is inside a conditional context.
+-/// Returns Some(reason) if conditional, None otherwise.
++/// Returns the kind of conditional code that makes `call` run only sometimes,
++/// or `None` if `call` isn't inside conditional code.
++///
++/// Inside a test, every condition between `call` and the test counts, even
++/// when a function sits between them. Outside a test, only the conditions in
++/// the function that contains `call` count.
+ fn is_in_conditional_context(call: &JsCallExpression) -> Option<&'static str> {
++    let mut left_function = false;
++    // The innermost condition around a function that contains `call`.
++    let mut outer_condition = None;
 +
-+// Comments in the test, around `?`, or inside the kept branch: no fix
-+declare const dropped1: string | null;
-+declare const dropped2: string | null | undefined;
-+const t7 = dropped1 == null /* c */ ? 'y' : dropped1;
-+const t8 = dropped1 == null ? 'y' /* c */ : dropped1;
-+const t9 = dropped1 != null ? (/* c */ dropped1) : 'y';
-+const t10 = dropped2 !== null /* c */ && dropped2 !== undefined ? dropped2 : 'y';
-+const t11 = dropped1 != null
-+	// c
-+	? dropped1 : 'y';
+     for ancestor in call.syntax().ancestors().skip(1) {
+-        match ancestor.kind() {
+-            // Direct conditional statements
+-            JsSyntaxKind::JS_IF_STATEMENT => return Some("if statement"),
+-            JsSyntaxKind::JS_CONDITIONAL_EXPRESSION => return Some("ternary expression"),
+-            JsSyntaxKind::JS_CASE_CLAUSE | JsSyntaxKind::JS_DEFAULT_CLAUSE => {
+-                return Some("switch case");
++        let condition = match ancestor.kind() {
++            JsSyntaxKind::JS_IF_STATEMENT => "if statement",
++            JsSyntaxKind::JS_CONDITIONAL_EXPRESSION => "ternary expression",
++            JsSyntaxKind::JS_CASE_CLAUSE | JsSyntaxKind::JS_DEFAULT_CLAUSE => "switch case",
++            JsSyntaxKind::JS_LOGICAL_EXPRESSION => "logical expression",
++            // `call` doesn't run unless the `try` block throws.
++            JsSyntaxKind::JS_CATCH_CLAUSE => "catch clause",
++            JsSyntaxKind::JS_CALL_EXPRESSION if left_function => {
++                // A condition around a test decides whether the test is
++                // declared, not whether its assertions run.
++                if JsCallExpression::cast(ancestor).is_some_and(|test| is_test_declaration(&test))
++                {
++                    return outer_condition;
++                }
++                continue;
+             }
+-
+-            // Logical expressions that short-circuit
+-            JsSyntaxKind::JS_LOGICAL_EXPRESSION => return Some("logical expression"),
+-
+-            // Catch clauses — expect() won't run if the error isn't thrown
+-            JsSyntaxKind::JS_CATCH_CLAUSE => return Some("catch clause"),
+-
+-            // Stop at function boundaries (the test callback)
+-            _ if AnyJsFunctionBoundary::can_cast(ancestor.kind()) => {
+-                break;
++            kind if AnyJsFunctionBoundary::can_cast(kind) => {
++                left_function = true;
++                continue;
+             }
++            _ => continue,
++        };
+ 
+-            _ => {}
++        if !left_function {
++            return Some(condition);
+         }
++        outer_condition.get_or_insert(condition);
+     }
+ 
+     None
+ }
+ 
++/// Returns `true` if `call` declares a test, such as `it()`, `test.only()`,
++/// or `test.each(table)()`.
++fn is_test_declaration(call: &JsCallExpression) -> bool {
++    TestBlockKind::from_call_expression(call) == Some(TestBlockKind::Test)
++        // Playwright's `test.step()` runs inside a test, so a condition around
++        // it applies to the assertions in the step.
++        && !call
++            .callee()
++            .is_ok_and(|callee| find_member_in_chain(&callee, |name| name == "step"))
++}
 +
-+// Ternary with a trailing line comment and no semicolon
-+declare const trailing: string | null;
-+const t12 = trailing !== null ? trailing : 'y' // keep me
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/suspicious/noConditionalExpect/invalid/conditional.js` (modified, +91/-0)
+```diff
+@@ -95,3 +95,94 @@ test("catch clause", async ({ page }) => {
+         await expect(page).toHaveTitle("Title");
+     }
+ });
 +
-+// Comments before the test and before the present branch
-+declare const lead: string | null;
-+const t13 = /* lead */ lead !== null ? /* present */ lead : 'd';
++// A function nested in a condition
++test("callback inside if", () => {
++    if (someCondition) {
++        [1, 2].forEach((n) => {
++            expect(load(n)).toBe(n);
++        });
++    }
++});
 +
-+// `if` statement with comments around it: comments are kept
-+declare let ifTrivia: string | null;
-+/* before */ if (ifTrivia == null) { ifTrivia = 'a'; } // after
++test("callback inside logical and", () => {
++    someCondition && items.forEach((item) => {
++        expect(item).toBeDefined();
++    });
++});
 +
-+// `if` statement with a comment in the test: no fix
-+if (ifTrivia /* c */ == null) { ifTrivia = 'b'; }
++test("callback inside ternary", () => {
++    someCondition ? items.forEach((item) => expect(item).toBeDefined()) : null;
++});
 +
-+// `if` statement with a comment before the body: no fix
-+if (ifTrivia == null) /* c */ { ifTrivia = 'c'; }
++test("callback inside switch case", () => {
++    switch (value) {
++        case "a":
++            items.forEach((item) => {
++                expect(item).toBeDefined();
++            });
++            break;
++    }
++});
++
++test("callback inside catch clause", async () => {
++    try {
++        await load();
++    } catch (e) {
++        items.forEach((item) => {
++            expect(item).toBeDefined();
++        });
++    }
++});
++
++test("callback inside a callback inside if", () => {
++    if (someCondition) {
++        groups.forEach((group) => {
++            group.items.forEach((item) => {
++                expect(item).toBeDefined();
++            });
++        });
++    }
++});
++
++test("function declaration inside if", () => {
++    if (someCondition) {
++        function check(value) {
++            expect(value).toBeDefined();
++        }
++        check(1);
++    }
++});
++
++test("step inside if", async ({ page }) => {
++    if (someCondition) {
++        await test.step("check the title", async () => {
++            await expect(page).toHaveTitle("Title");
++        });
++    }
++});
++
++it.each([1, 2])("callback inside if in a table test", (n) => {
++    if (someCondition) {
++        items.forEach((item) => {
++            expect(item).toBe(n);
++        });
++    }
++});
++
++test.each`
++    value
++    ${1}
++`("callback inside if in a template table test", ({ value }) => {
++    if (someCondition) {
++        items.forEach((item) => {
++            expect(item).toBe(value);
++        });
++    }
++});
++
++test("argument of a test call inside if", () => {
++    if (someCondition) {
++        test.skip(expect(value).toBe(1), "Reason");
++    }
++});
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/suspicious/noConditionalExpect/invalid/conditional.js.snap` (modified, +299/-0)
+```diff
+@@ -102,6 +102,97 @@ test("catch clause", async ({ page }) => {
+     }
+ });
+ 
++// A function nested in a condition
++test("callback inside if", () => {
++    if (someCondition) {
++        [1, 2].forEach((n) => {
++            expect(load(n)).toBe(n);
++        });
++    }
++});
++
++test("callback inside logical and", () => {
++    someCondition && items.forEach((item) => {
++        expect(item).toBeDefined();
++    });
++});
++
++test("callback inside ternary", () => {
++    someCondition ? items.forEach((item) => expect(item).toBeDefined()) : null;
++});
++
++test("callback inside switch case", () => {
++    switch (value) {
++        case "a":
++            items.forEach((item) => {
++                expect(item).toBeDefined();
++            });
++            break;
++    }
++});
++
++test("callback inside catch clause", async () => {
++    try {
++        await load();
++    } catch (e) {
++        items.forEach((item) => {
++            expect(item).toBeDefined();
++        });
++    }
++});
++
++test("callback inside a callback inside if", () => {
++    if (someCondition) {
++        groups.forEach((group) => {
++            group.items.forEach((item) => {
++                expect(item).toBeDefined();
++            });
++        });
++    }
++});
++
++test("function declaration inside if", () => {
++    if (someCondition) {
++        function check(value) {
++            expect(value).toBeDefined();
++        }
++        check(1);
++    }
++});
++
++test("step inside if", async ({ page }) => {
++    if (someCondition) {
++        await test.step("check the title", async () => {
++            await expect(page).toHaveTitle("Title");
++        });
++    }
++});
++
++it.each([1, 2])("callback inside if in a table test", (n) => {
++    if (someCondition) {
++        items.forEach((item) => {
++            expect(item).toBe(n);
++        });
++    }
++});
++
++test.each`
++    value
++    ${1}
++`("callback inside if in a template table test", ({ value }) => {
++    if (someCondition) {
++        items.forEach((item) => {
++            expect(item).toBe(value);
++        });
++    }
++});
++
++test("argument of a test call inside if", () => {
++    if (someCondition) {
++        test.skip(expect(value).toBe(1), "Reason");
++    }
++});
 +
  ```
  
  # Diagnostics
-@@ -349,6 +386,7 @@ commentTrivia.ts:35:12 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━
-   > 35 │ const t3 = negated === null ? /* fallback */ 'default' : /* value */ negated;
-        │            ^^^^^^^^^^^^^^^^
-     36 │ 
-+    37 │ // Ternary with comments in dropped parts: no fix
+@@ -403,3 +494,211 @@ conditional.js:95:15 lint/suspicious/noConditionalExpect ━━━━━━━
    
-   i A ternary expression that checks for null or undefined does what ?? does, but ?? is shorter and easier to read.
-   
-@@ -363,6 +401,304 @@ commentTrivia.ts:35:12 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━
-     35    │ - const·t3·=·negated·===·null·?·/*·fallback·*/·'default'·:·/*·value·*/·negated;
-        35 │ + const·t3·=·/*·value·*/·negated·??·/*·fallback·*/·'default';
-     36 36 │   
-+    37 37 │   // Ternary with comments in dropped parts: no fix
+ 
+ ```
++
++```
++conditional.js:103:13 lint/suspicious/noConditionalExpect ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  ! Unexpected conditional expect() call.
++  
++    101 │     if (someCondition) {
++    102 │         [1, 2].forEach((n) => {
++  > 103 │             expect(load(n)).toBe(n);
++        │             ^^^^^^^^^^^^^^^^^^^^^^^
++    104 │         });
++    105 │     }
++  
++  i This expect() is inside a if statement, which means it may not always run.
++  
++  i Consider using test.skip() to conditionally skip the test, or restructure to avoid conditional expectations.
 +  
 +
 +```
 +
 +```
-+commentTrivia.ts:39:12 lint/nursery/useNullishCoalescing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++conditional.js:110:9 lint/suspicious/noConditionalExpect ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 +
-+  i Prefer ?? over a ternary expression checking for nullish.
++  ! Unexpected conditional expect() call.
 +  
-+    37 │ // Ternary with comments in dropped parts: no fix
-+    38 │ declare const dropped: string | null;
-+  > 39 │ const t4 = dropped !== null ? dropped /* after value */ : 'y';
-+       │            ^^^^^^^^^^^^^^^^
-+    40 │ const t5 = dropped /* in test */ !== null ? dropped : 'y';
-+    41 │ const t6 = dropped !== null ? dropped
++    108 │ test("callback inside logical and", () => {
++    109 │     someCondition && items.forEach((item) => {
++  > 110 │         expect(item).toBeDefined();
++        │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
++    111 │     });
++    112 │ });
 +  
-+  i A ternary expression that checks for null or undefined does what ?? does, but ?? is shorter and easier to read.
++  i This expect() is inside a logical expression, which means it may not always run.
 +  
-+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  i Consider using test.skip() to conditionally skip the test, or restructure to avoid conditional expectations.
 +  
 +
 +```
 +
 +```
-+commentTrivia.ts:40:12 lint/nursery/useNullishCoalescing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++conditional.js:115:45 lint/suspicious/noConditionalExpect ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 +
-+  i Prefer ?? over a ternary expression checking for nullish.
++  ! Unexpected conditional expect() call.
 +  
-+    38 │ declare const dropped: string | null;
-+    39 │ const t4 = dropped !== null ? dropped /* after value */ : 'y';
-+  > 40 │ const t5 = dropped /* in test */ !== null ? dropped : 'y';
-+       │            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    41 │ const t6 = dropped !== null ? dropped
-+    42 │ 	// before colon
++    114 │ test("callback inside ternary", () => {
++  > 115 │     someCondition ? items.forEach((item) => expect(item).toBeDefined()) : null;
++        │                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
++    116 │ });
++    117 │ 
 +  
-+  i A ternary expression that checks for null or undefined does what ?? does, but ?? is shorter and easier to read.
++  i This expect() is inside a ternary expression, which means it may not always run.
 +  
-+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  i Consider using test.skip() to conditionally skip the test, or restructure to avoid conditional expectations.
 +  
 +
 +```
 +
 +```
-+commentTrivia.ts:41:12 lint/nursery/useNullishCoalescing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++conditional.js:122:17 lint/suspicious/noConditionalExpect ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 +
-+  i Prefer ?? over a ternary expression checking for nullish.
++  ! Unexpected conditional expect() call.
 +  
-+    39 │ const t4 = dropped !== null ? dropped /* after value */ : 'y';
-+    40 │ const t5 = dropped /* in test */ !== null ? dropped : 'y';
-+  > 41 │ const t6 = dropped !== null ? dropped
-+       │            ^^^^^^^^^^^^^^^^
-+    42 │ 	// before colon
-+    43 │ 	: 'y';
++    120 │         case "a":
++    121 │             items.forEach((item) => {
++  > 122 │                 expect(item).toBeDefined();
++        │                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
++    123 │             });
++    124 │             break;
 +  
-+  i A ternary expression that checks for null or undef
++  i This expect() is inside a switch case, which means it may not always run.
++  
++  i Consider using test.skip() to conditionally skip the test, or restructure to avoid conditional expectations.
++  
++
++```
++
++```
++conditional.js:133:13 lint/suspicious/noConditionalExpect ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  ! Unexpected conditional expect() call.
++  
++    131 │     } catch (e) {
++    132 │         items.forEach((item) => {
++  > 133 │  
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useNullishCoalescing/ifStatementAsi.ts` (added, +29/-0)
+**File**: `crates/biome_js_analyze/tests/specs/suspicious/noConditionalExpect/valid/unconditional.js` (modified, +41/-0)
 ```diff
-@@ -0,0 +1,29 @@
-+/* should generate diagnostics */
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
+@@ -63,3 +63,44 @@ test("unconditional .rejects.not", async ({ page }) => {
+ test("unconditional expect.soft with .not", async ({ page }) => {
+     await expect.soft(element).not.toBeHidden();
+ });
 +
-+type Holder = { bar?: string | null };
-+declare const obj: unknown;
-+declare function log(): () => unknown;
-+declare let target: string | null;
++// A function nested in a test, without a condition
++test("callback with expect", () => {
++    [1, 2].forEach((n) => {
++        expect(load(n)).toBe(n);
++    });
++});
 +
-+// A fix starting with `(` would continue the previous statement: no fix
-+log()
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
++// A condition around the test doesn't make its expect conditional
++if (someCondition) {
++    test("test inside if", () => {
++        expect(1).toBe(1);
++    });
 +
-+// Parentheses around the target are removed, so the fix starts with the name
-+log()
-+if (target == null) (target) = 'x'
++    describe("suite inside if", () => {
++        beforeEach(() => {
++            expect(setUp()).toBe(true);
++        });
 +
-+// Previous statement ends with `;`
-+log();
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
++        it("callback with expect", () => {
++            [1, 2].forEach((n) => {
++                expect(load(n)).toBe(n);
++            });
++        });
++    });
 +
-+// First statement of a block
-+{
-+	if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
++    it.each([1, 2])("table test inside if", (n) => {
++        [1, 2].forEach((m) => {
++            expect(m).toBe(n);
++        });
++    });
 +}
 +
-+// After the closing brace of a block: no fix
-+{
-+}
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
++someCondition && test("test inside logical and", () => {
++    expect(1).toBe(1);
++});
++
++// A condition around a function that isn't in a test
++const check = someCondition
++    ? (value) => expect(value).toBe(1)
++    : (value) => expect(value).toBe(2);
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useNullishCoalescing/ifStatementAsi.ts.snap` (added, +197/-0)
+**File**: `crates/biome_js_analyze/tests/specs/suspicious/noConditionalExpect/valid/unconditional.js.snap` (modified, +41/-0)
 ```diff
-@@ -0,0 +1,197 @@
-+---
-+source: crates/biome_js_analyze/tests/spec_tests.rs
-+expression: ifStatementAsi.ts
-+---
-+# Input
-+```ts
-+/* should generate diagnostics */
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+
-+type Holder = { bar?: string | null };
-+declare const obj: unknown;
-+declare function log(): () => unknown;
-+declare let target: string | null;
-+
-+// A fix starting with `(` would continue the previous statement: no fix
-+log()
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+
-+// Parentheses around the target are removed, so the fix starts with the name
-+log()
-+if (target == null) (target) = 'x'
-+
-+// Previous statement ends with `;`
-+log();
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+
-+// First statement of a block
-+{
-+	if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+}
-+
-+// After the closing brace of a block: no fix
-+{
-+}
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+
-+```
-+
-+# Diagnostics
-+```
-+ifStatementAsi.ts:2:1 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use ??= instead of an if statement for nullish assignment.
-+  
-+    1 │ /* should generate diagnostics */
-+  > 2 │ if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    3 │ 
-+    4 │ type Holder = { bar?: string | null };
-+  
-+  i This if statement only assigns when the variable is nullish, which ??= expresses directly.
-+  
-+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
-+  
-+  i Safe fix: Replace the if statement with ??=.
-+  
-+     1  1 │   /* should generate diagnostics */
-+     2    │ - if·((obj·as·Holder).bar·==·null)·(obj·as·Holder).bar·=·'x'
-+        2 │ + (obj·as·Holder).bar·??=·'x';
-+     3  3 │   
-+     4  4 │   type Holder = { bar?: string | null };
-+  
-+
-+```
-+
-+```
-+ifStatementAsi.ts:11:1 lint/nursery/useNullishCoalescing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use ??= instead of an if statement for nullish assignment.
-+  
-+     9 │ // A fix starting with `(` would continue the previous statement: no fix
-+    10 │ log()
-+  > 11 │ if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    12 │ 
-+    13 │ // Parentheses around the target are removed, so the fix starts with the name
-+  
-+  i This if statement only assigns when the variable is nullish, which ??= expresses directly.
-+  
-+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
-+  
-+
-+```
-+
-+```
-+ifStatementAsi.ts:15:1 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use ??= instead of an if statement for nullish assignment.
-+  
-+    13 │ // Parentheses around the target are removed, so the fix starts with the name
-+    14 │ log()
-+  > 15 │ if (target == null) (target) = 'x'
-+       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    16 │ 
-+    17 │ // Previous statement ends with `;`
-+  
-+  i This if statement only assigns when the variable is nullish, which ??= expresses directly.
-+  
-+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
-+  
-+  i Safe fix: Replace the if statement with ??=.
-+  
-+    13 13 │   // Parentheses around the target are removed, so the fix starts with the name
-+    14 14 │   log()
-+    15    │ - if·(target·==·null)·(target)·=·'x'
-+       15 │ + target·??=·'x';
-+    16 16 │   
-+    17 17 │   // Previous statement ends with `;`
-+  
-+
-+```
-+
-+```
-+ifStatementAsi.ts:19:1 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use ??= instead of an if statement for nullish assignment.
-+  
-+    17 │ // Previous statement ends with `;`
-+    18 │ log();
-+  > 19 │ if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    20 │ 
-+    21 │ // First statement of a block
-+  
-+  i This if statement only assigns when the variable is nullish, which ??= expresses directly.
-+  
-+  i This rule is still being ac
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useNullishCoalescing/ifStatementInvalid.ts` (modified, +88/-7)
-```diff
-@@ -65,25 +65,106 @@ if (rec3[ 'a' ] == null) {
- 	rec3['a'] = 1;
- }
+@@ -70,4 +70,45 @@ test("unconditional expect.soft with .not", async ({ page }) => {
+     await expect.soft(element).not.toBeHidden();
+ });
  
--// Calls in the subject: no fix
--declare function getRec(): { a: number | null };
--if (getRec().a == null) {
--	getRec().a = 1;
-+// Optional chaining in the test
-+declare let maybeRec: { a: string | null } | null;
-+if (maybeRec?.a == null) {
-+	maybeRec.a = 'default';
- }
- 
--if (getRec()['a'] == null) {
--	getRec()['a'] = 1;
-+// Static member test and computed member target
-+declare let mixedAccess: { a: number | null };
-+if (mixedAccess.a == null) {
-+	mixedAccess['a'] = 1;
- }
- 
--// `||=` body: only the `||=` is reported
-+// Parentheses around the test, the assignment, and the target
-+declare let wrapped: string | null;
-+if (((wrapped == null))) {
-+	wrapped = 'default';
-+}
-+if (wrapped == null) {
-+	((wrapped)) = 'default';
-+}
-+if (wrapped == null) {
-+	(wrapped = 'default');
-+}
++// A function nested in a test, without a condition
++test("callback with expect", () => {
++    [1, 2].forEach((n) => {
++        expect(load(n)).toBe(n);
++    });
++});
 +
-+// Parentheses around the target keep an anonymous function or class unnamed, so the fix
-+// keeps them
-+declare let unnamedFunction: (() => void) | null;
-+if (unnamedFunction == null) (unnamedFunction) = function () {};
-+if (unnamedFunction == null) (unnamedFunction) = () => {};
-+declare let unnamedClass: (new () => object) | null;
-+if (unnamedClass == null) (unnamedClass) = class {};
++// A condition around the test doesn't make its expect conditional
++if (someCondition) {
++    test("test inside if", () => {
++        expect(1).toBe(1);
++    });
 +
-+// A named function keeps its own name, so the parentheses go
-+declare let namedFunction: (() => void) | null;
-+if (namedFunction == null) (namedFunction) = function named() {};
++    describe("suite inside if", () => {
++        beforeEach(() => {
++            expect(setUp()).toBe(true);
++        });
 +
-+// Type assertion around the subject
-+declare let asserted: string | null;
-+if ((asserted as string | null) == null) {
-+	asserted = 'default';
++        it("callback with expect", () => {
++            [1, 2].forEach((n) => {
++                expect(load(n)).toBe(n);
++            });
++        });
++    });
++
++    it.each([1, 2])("table test inside if", (n) => {
++        [1, 2].forEach((m) => {
++            expect(m).toBe(n);
++        });
++    });
 +}
 +
-+// Compound check mixing strict and loose comparisons
-+declare let mixedCompound: string | null | undefined;
-+if (mixedCompound === null || mixedCompound == undefined) {
-+	mixedCompound = 'default';
-+}
++someCondition && test("test inside logical and", () => {
++    expect(1).toBe(1);
++});
 +
-+// `??=` body
-+declare let nullishAssign: { x: number } | null;
-+if (nullishAssign == null) {
-+	nullishAssign ??= makeObj();
-+}
++// A condition around a function that isn't in a test
++const check = someCondition
++    ? (value) => expect(value).toBe(1)
++    : (value) => expect(value).toBe(2);
 +
-+// `||=` body: reported by the `if` and by the `||=`
- declare let assign: { x: number } | null;
- if (!assign) {
- 	assign ||= makeObj();
- }
- 
-+// `else if`, labeled `if`, and unbraced `if` in a loop
-+declare let elseIfValue: string | null;
-+declare let labeled: string | null;
-+declare let inLoop: string | null;
-+declare const cond: boolean;
-+declare const items: string[];
-+if (cond) {
-+} else if (elseIfValue == null) {
-+	elseIfValue = 'default';
-+}
-+label: if (labeled == null) {
-+	labeled = 'default';
-+}
-+for (const item of items) if (inLoop == null) inLoop = item;
-+
- // Inner comment in the body: no fix
- declare let commented: string | null;
- if (commented == null) {
- 	// keep me
- 	commented = 'default';
- }
-+
-+// Type wrappers around the assigned target, which the fix keeps
-+declare let bangTarget: string | null;
-+if (bangTarget == null) bangTarget! = 'default';
-+
-+declare let castTarget: string | null;
-+if (castTarget == null) (castTarget as string | null) = 'default';
-+
-+// Type wrapper around the assignment, which the fix would drop: no fix
-+declare let castStatement: string | null;
-+if (castStatement == null) (castStatement = 'default') as string;
-+
-+declare let satisfiesStatement: string | null;
-+if (satisfiesStatement == null) (satisfiesStatement = 'default') satisfies string;
-+
-+// Type wrappers in a test that relies on the type of the value: no fix
-+declare let castFalsy: { a: string } | null;
-+if (!(castFalsy as { a: string } | null)) castFalsy = { a: '' };
-+
-+declare let castStrict: string | null;
-+if ((castStrict as string | null) === null) castStrict = 'default';
-+
+ ```
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13851** (2026-12-24): perf(analyze): compare rule names before group names (@dyc3)
-- **PR #13844** (2026-12-23): chore: deny bot agent authorship (@ematipico)
-- **PR #13843** (2026-12-23): chore: update sponsors (@ematipico)
-- **PR #13842** (closed): feat(lint): rename misspelled attributes in useValidAriaProps (@yfeng1714)
-- **PR #13840** (closed): fix(noUnknownAttribute): recognize Popover API attributes by default (@baisiqi6)
-- **PR #13833** (closed): fix(biome_js_analyze): unwrap satisfies expressions in useExplicitType (@k1yr5)
+- **PR #13969** (2026-12-31): fix(format/css): prevent hang on syntax errors in comma-separated values (@dyc3)
+- **PR #13967** (closed): fix(glob): strip leading ./ after negation in NormalizedGlob 🤖🤖🤖 (@baimocn)
+- **PR #13965** (closed): fix(yaml_parser): allow tabs as flow collection separation 🤖🤖🤖 (@nihar777)
+- **PR #13958** (closed): fix(css_formatter): break comma-group loop on format error (@Gwsq)
+- **PR #13938** (closed): fix(lint): report reassignments to destructured parameters in noParam… (@cnwanyan)
+- **PR #13924** (2026-12-31): fix(lint): check .each tests in useExpect and noSkippedTests (@dyc3)
 
 ---
 
@@ -1676,16 +1981,16 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lint): refine matching and fixes in useNullishCoalescing
+## X. format/css): prevent hang on syntax errors in comma-separated values
 
 **RULE**:
-When implementing operations in `.changeset/fix-use-nullish-coalescing-matching.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/hot-plums-move.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe187124`: lint): refine matching and fixes in useNullishCoalescing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e8497964`: format/css): prevent hang on syntax errors in comma-separated values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/fix-use-nullish-coalescing-matching.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/hot-plums-move.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
@@ -1694,7 +1999,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 "@biomejs/biome": patch
 ---
 
-Fixed [`useNullishCoalescing`](https://biomejs.dev/linter/rules/use-nullish-coalescing/) to recognize the checks it reports through optional chaining, bracket access, parentheses, and type assertions, such as `a?.b != null ? a.b : c`, to skip subjects that contain a call, and to withhold fixes that would drop comments or break the code.
+Fixed [#13957](https://github.com/biomejs/biome/issues/13957): the CSS formatter no longer hangs when [`formatWithErrors`](https://biomejs.dev/reference/configuration/#formatterformatwitherrors) is enabled and a comma-separated value contains a syntax error, such as `a { background: url("a.png", red; }`. Biome now keeps the invalid declaration as written and formats the rest of the file.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1704,7 +2009,7 @@ Fixed [`useNullishCoalescing`](https://biomejs.dev/linter/rules/use-nullish-coal
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe187124` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e8497964` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T01:17:20.643Z",
+  "last_updated": "2027-01-01T01:35:06.171Z",
   "total_records": 5136,
   "domains": {
     "A": {
@@ -15184,8 +15184,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "229db349a28e14f2e121dbaca261aa8e016a2b18684a76a149f90c0b8ca5f0e5",
-      "created_at": "2026-12-30T18:30:17.032Z"
+      "content_hash": "738ede575abb0b45d321de900abc49cad99f3c0e4b8d61a1fef8001265fa05bd",
+      "created_at": "2027-01-01T01:34:40.373Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -19697,8 +19697,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "65a62b6cfd7a792954b5a47093a828150deb319f92a62d65a8ed0c86b5f4c585",
-      "created_at": "2026-12-29T02:03:34.771Z"
+      "content_hash": "3887ae1612c83c4d24ddccf4d4b7bad54516150f3bac655192e60a8635a754ca",
+      "created_at": "2027-01-01T01:34:45.974Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -33380,8 +33380,8 @@
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "repository": "CrossPaste/crosspaste-desktop",
-      "content_hash": "a0035ad297565994036e75ca001c75570fd5322f74fa189bb6c68ed1daedbf7f",
-      "created_at": "2026-12-27T23:52:02.784Z"
+      "content_hash": "a5c061e42919121d43960b84ba2f168632f6407fe98f99441677143e8e9f2952",
+      "created_at": "2027-01-01T01:34:37.770Z"
     },
     "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants",
@@ -33543,8 +33543,8 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-learnings-architecture-intelligence-crosspaste-cro.md",
       "repository": "crosspaste-crosspaste-desktop-learnings",
-      "content_hash": "4a1053a7eba9c8e4bcf9b6687bae67fd222bebe0f4219a5c8bae3fb059525acd",
-      "created_at": "2026-12-27T23:52:16.021Z"
+      "content_hash": "5302a2f0e3be659b0af77218706a687324f7a8f609bdba19338758d32a9f7a91",
+      "created_at": "2027-01-01T01:35:06.171Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants",
@@ -42204,8 +42204,8 @@
       "title": "Research & Knowledge Intelligence: Lakonik/pi-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lakonik-pi-h3-research-knowledge-intelligence-lakonik-pi-h3-core-invariants.md",
       "repository": "Lakonik/pi-H3",
-      "content_hash": "3c7af9034538f227808098dcba70682055c854b22a42244dfa85bc97ba8e04c4",
-      "created_at": "2026-12-17T19:45:55.743Z"
+      "content_hash": "667db0223f028cce6beb9e6bdbd68cf10a480e7fbf15396d1e6e142671bcf6c5",
+      "created_at": "2027-01-01T01:34:28.790Z"
     },
     "DOM-D-1DB76912": {
       "record_id": "DOM-D-1DB76912",
@@ -42255,8 +42255,8 @@
       "title": "Research & Knowledge Intelligence: hf-lakonik-pi-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lakonik-pi-h3-learnings-research-knowledge-intelligence-hf-lakonik-pi-h3-lear.md",
       "repository": "hf-lakonik-pi-h3-learnings",
-      "content_hash": "1eadf3bb14f61c1496bbb05d25354cf188bbadb78c818d8f70d8ddb36e07fc7e",
-      "created_at": "2026-12-17T19:46:20.099Z"
+      "content_hash": "57fdb1378386a2890a90a1cff58aa1727e42460334c88133f7b27690b5316c7b",
+      "created_at": "2027-01-01T01:34:55.421Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants",
@@ -86785,8 +86785,8 @@
       "title": "Quality & Verification Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-biomejs-biome-quality-verification-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "3d42f3c6ab478cd77f7bdc26774ff675ae5121240471394ca38ae891586492c6",
-      "created_at": "2026-12-25T03:04:21.170Z"
+      "content_hash": "4033aaef01f9301e5a5ba851a3794a518bc25bcc03db1e513849769f136a80fe",
+      "created_at": "2027-01-01T01:34:33.187Z"
     },
     "domain_intelligence-quality-verification-intelligence-biomejs-biome-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-biomejs-biome-learnings-core-invariants",
@@ -86794,8 +86794,8 @@
       "title": "Quality & Verification Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-biomejs-biome-learnings-quality-verification-intelligence-biomejs-biome-learning.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "8b812ba4141b80094c3d0de78344ac884f847da8858cadc92c3bca9d540f79c5",
-      "created_at": "2026-12-25T03:04:32.875Z"
+      "content_hash": "e9856aa135ffadf8cedad62fc8684cee0a208c9781b6d8341ddfd266ef667f02",
+      "created_at": "2027-01-01T01:34:53.867Z"
     },
     "DOM-H-EC602C09": {
       "record_id": "DOM-H-EC602C09",

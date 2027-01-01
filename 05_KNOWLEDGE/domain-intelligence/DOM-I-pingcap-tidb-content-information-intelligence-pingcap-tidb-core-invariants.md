@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "b1e30973",
+  "source_version": "fca17545",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T18:30:16.437Z",
+  "timestamp": "2027-01-01T01:34:39.873Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `b1e30973`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T18:30:16.437Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `fca17545`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T01:34:39.873Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T18:30:13.205Z  
+> **Harvest Timestamp**: 2027-01-01T01:34:36.361Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40900 stars
+- **Stars / Engagement**: 40908 stars
 
 ---
 
@@ -1940,11 +1940,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75909** (2026-12-30): **mvservice: use the session time zone for the history heartbeat cutoff**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75284  Problem Summary:  MV refresh and materialized view log purge history store heartbeats as `DATETIME(6)` values in the SQL session time zone. History GC computes the 24-hour cutoff from the current TSO, but restricted SQL formats the resulting Go time in the process time zone without an offset. When the process uses UTC+8 and the history session uses UTC, GC can mark a job as `orphaned` after just 16 hours without a heartbeat. Reversing the time zones delays the transition by 8 hours.  ### What changed and how does it work?  Compute the cutoff once from the current TSO and convert it to the history GC session's time zone before passing it to both updates. This keeps the existing 24-hour timeout and the TSO-based retention checks unchanged.  Extend the history GC test to check the cutoff passed to both updates for a UTC+8 session. With `TZ=UTC`, the test failed before the fix because the SQL argument represented midnight instead of 08:00 in the session time zone.  ### Check List  Tests <!-- A
+- **Issue #76083** (2026-12-31): **executor: optimize single-column integer key comparisons in Hash Join v1**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #75496  Problem Summary:  Hash Join v1 calls `codec.EqualChunkRow` for each candidate match during probing. For a single integer key, repeatedly checking the key types and comparing the encoded bytes adds unnecessary overhead.  ### What changed and how does it work?  Introduce a fast path for single-column integer join keys with the same signedness on both sides.  The eligibility check is performed once during initialization and cached in the build-side `HashContext` for all probe workers.  For eligible keys, `matchJoinKey` checks the NULL flags and compares non-NULL values directly using `GetInt64`. This preserves the existing equality semantics while avoiding the overhead of the generic comparison path.  Mixed signedness, composite keys, non-integer keys, and null-aware joins continue to use `codec.EqualChunkRow`.  **Benchmark results**  TPC-DS Q95 (SF50, Azure), averaged over four paired runs after warm-up. Both builds used TiDB `b12d7453` and Go 1.27.3. Th
 
-- **Issue #75907** (2026-12-30): **parser, executor, privilege: strictly validate caching_sha2_password and tidb_sm3_password hash format**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75906  Problem Summary:  Previously, `caching_sha2_password` and `tidb_sm3_password` hash validation in DDL (`encodedPassword`) and pre-auth (`UserPrivileges.isValidHash`) only checked the total length (`70`), and `auth.CheckHashingPassword` skipped checks for the leading `$`, exact 3-digit hex iteration count (`> 0`), and exact 63-byte salt+digest payload. Malformed hashes could be stored in `mysql.user`, trigger panics (0 rounds, negative rounds, multiplication overflow, short salt slice out of bounds), or cause excessive CPU work from unbounded iteration counts.  ### What changed and how does it work?  1. `pkg/parser/auth/caching_sha2.go`:    - Added `parseHashingPasswordHash` using `bytes.SplitN(pwhash, []byte("$"), 5)` to enforce:      - 4 parts with empty leading part (`pwhash[0] == '$'`).      - Digest type `"A"` (used by both `caching_sha2_password` and `tidb_sm3_password`).      - Iteration field length strictly 3 bytes, parsed with `strconv.ParseUint(..., 16, 64)` and required to be `> 
+- **Issue #76073** (2026-12-31): **planner: fix index merge handle columns (#65798) | tidb-test=pr/2878**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #65791, ref #71480  Problem Summary: An ordered IndexMerge on a clustered integer primary key can fail with error 1105 when the SELECT list omits the primary key. The table scan provides the primary key, but the reader tries to resolve _tidb_rowid.  ### What changed and how does it work?  Cherry-pick #65798 (d5750a8d036820249646bd74e818376bc83edc5f). In this branch the physical table scan and index scan helpers still live in find_best_task.go. Recover the original clustered handle after column pruning in both scan paths and look up the index scan handle by column ID.  Port the upstream regression to the 8.5 test package. Also extend TestIndexMergeWithOrderProperty with overlapping ordered scans that project only the sort key. This test reproduced the missing _tidb_rowid error before the fix and now returns the two smallest keys via IndexMerge.  Local checks passed for eight planner tests, five IndexMerge integration suites (773 cases), 36 clustered-key query variants and make lint.  ### Check List  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1961,887 +1961,1553 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8faa1251` (2026-12-29)
-**Commit Message**: planner: fix nil pointer panic in join reorder with forced non-cartesian join(#69986) (#70395)
+### Incident Patch 1: `4c2696b3` (2026-12-31)
+**Commit Message**: executor: fix deadlock in parallel HashAggExec.Close() when finalOutputCh is full (#75922)
 
-close pingcap/tidb#69986
+close pingcap/tidb#75910
 
-**File**: `pkg/planner/core/casetest/rule/BUILD.bazel` (modified, +1/-1)
+**File**: `pkg/executor/aggregate/BUILD.bazel` (modified, +8/-3)
 ```diff
-@@ -22,7 +22,7 @@ go_test(
-     ],
-     data = glob(["testdata/**"]),
+@@ -44,11 +44,14 @@ go_library(
+ go_test(
+     name = "aggregate_test",
+     timeout = "short",
+-    srcs = ["agg_spill_test.go"],
++    srcs = [
++        "agg_hash_close_test.go",
++        "agg_spill_test.go",
++    ],
++    embed = [":aggregate"],
      flaky = True,
--    shard_count = 35,
-+    shard_count = 36,
+-    shard_count = 6,
++    shard_count = 13,
      deps = [
+-        ":aggregate",
          "//pkg/config",
-         "//pkg/domain",
+         "//pkg/executor/aggfuncs",
+         "//pkg/executor/internal/exec",
+@@ -65,7 +68,9 @@ go_test(
+         "//pkg/util/execdetails",
+         "//pkg/util/memory",
+         "//pkg/util/mock",
++        "//pkg/util/sqlkiller",
+         "@com_github_pingcap_failpoint//:failpoint",
+         "@com_github_stretchr_testify//require",
++        "@com_github_twmb_murmur3//:murmur3",
+     ],
+ )
 ```
 
-**File**: `pkg/planner/core/casetest/rule/rule_cdc_join_reorder_test.go` (modified, +15/-0)
+**File**: `pkg/executor/aggregate/agg_hash_close_test.go` (added, +507/-0)
 ```diff
-@@ -290,12 +290,27 @@ func TestDPJoinReorder(tt *testing.T) {
- 			tk.MustQuery("EXPLAIN FORMAT='plan_tree' " + sql).Check(testkit.Rows(output[i].Plan...))
- 
- 			dpResult := testdata.ConvertRowsToStrings(tk.MustQuery(sql).Rows())
-+			// Both algorithms share the final tree construction, so also check the expected rows.
-+			require.Equalf(t, output[i].Result, dpResult, "unexpected result for case[%d]: %s", i, sql)
- 			require.Equalf(t, greedyResults[i], dpResult,
- 				"DP result differs from greedy baseline for case[%d]: %s", i, sql)
- 		}
- 	})
- }
- 
-+func TestIssue69986(t *testing.T) {
-+	tk := testkit.NewTestKit(t, testkit.CreateMockStore(t))
-+	tk.MustExec("use test")
-+	tk.MustExec("set tidb_opt_enable_advanced_join_reorder = 1")
-+	tk.MustExec("create table t0(c0 int)")
-+	tk.MustExec("create table t1(c0 int)")
-+	tk.MustExec("create view v0 as select 1 as c0 from t0, t1")
-+	for _, threshold := range []string{"0", "10"} {
-+		tk.MustExec("set tidb_opt_join_reorder_threshold = " + threshold)
-+		tk.MustQuery("select t0.c0 from v0, t1 left join t0 on t1.c0 = t0.c0").Check(testkit.Rows())
+@@ -0,0 +1,507 @@
++// Copyright 2026 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package aggregate
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"testing/synctest"
++	"time"
++
++	"github.com/pingcap/tidb/pkg/config"
++	"github.com/pingcap/tidb/pkg/executor/aggfuncs"
++	"github.com/pingcap/tidb/pkg/executor/internal/exec"
++	"github.com/pingcap/tidb/pkg/expression"
++	"github.com/pingcap/tidb/pkg/parser/mysql"
++	"github.com/pingcap/tidb/pkg/types"
++	"github.com/pingcap/tidb/pkg/util/chunk"
++	"github.com/pingcap/tidb/pkg/util/memory"
++	"github.com/pingcap/tidb/pkg/util/mock"
++	"github.com/pingcap/tidb/pkg/util/sqlkiller"
++	"github.com/stretchr/testify/require"
++	"github.com/twmb/murmur3"
++)
++
++type testCallbackAction struct {
++	memory.BaseOOMAction
++	onExceed func()
++}
++
++func (a *testCallbackAction) Action(*memory.Tracker) { a.onExceed() }
++func (*testCallbackAction) GetPriority() int64       { return memory.DefPanicPriority }
++
++type errChildExec struct {
++	exec.BaseExecutor
++	err   error
++	calls atomic.Int32
++}
++
++func (e *errChildExec) Next(_ context.Context, _ *chunk.Chunk) error {
++	e.calls.Add(1)
++	return e.err
++}
++
++func newTestHashAggExec(t *testing.T, ctx *mock.Context, memTracker *memory.Tracker, children ...exec.Executor) *HashAggExec {
++	t.Helper()
++	spillHelper, err := newSpillHelper(memTracker, nil, nil, nil, nil)
++	require.NoError(t, err)
++	return &HashAggExec{
++		BaseExecutor:      exec.NewBaseExecutor(ctx, nil, 0, children...),
++		memTracker:        memTracker,
++		inputCh:           make(chan *HashAggInput, 1),
++		finishCh:          make(chan struct{}, 1),
++		finalOutputCh:     make(chan *AfFinalResult, 2),
++		partialInputChs:   []chan *chunk.Chunk{make(chan *chunk.Chunk, 1)},
++		partialOutputChs:  []chan aggfuncs.AggPartialResultMapper{make(chan aggfuncs.AggPartialResultMapper, 1)},
++		inflightChunkSync: &sync.WaitGroup{},
++		spillHelper:       spillHelper,
 +	}
 +}
 +
- func TestOrderAwareJoinReorderPushSelection(tt *testing.T) {
- 	testkit.RunTestUnderCascades(tt, func(t *testing.T, tk *testkit.TestKit, cascades, caller string) {
- 		prepareOrderAwareJoinReorderTables(tk)
-```
-
-**File**: `pkg/planner/core/casetest/rule/testdata/cdc_join_reorder_suite_in.json` (modified, +8/-1)
-```diff
-@@ -302,7 +302,14 @@
-       // RIGHT JOIN + INNER: similar non-inner edge handling.
-       "SELECT * FROM t1 RIGHT JOIN t2 ON t1.a = t2.a JOIN t3 ON t2.a = t3.a ORDER BY t2.a",
-       // 4-table LEFT + INNER + LEFT chain.
--      "SELECT * FROM t1 LEFT JOIN t2 ON t1.a = t2.a JOIN t3 ON t1.a = t3.a LEFT JOIN t4 ON t3.a = t4.a ORDER BY t1.a"
-+      "SELECT * FROM t1 LEFT JOIN t2 ON t1.a = t2.a JOIN t3 ON t1.a = t3.a LEFT JOIN t4 ON t3.a = t4.a ORDER BY t1.a",
++func requireNotReady[T any](t *testing.T, ch <-chan T, msg string) {
++	t.Helper()
++	select {
++	case <-ch:
++		require.Fail(t, msg)
++	default:
++	}
++}
 +
-+      // =============================================
-+      // Group 5: makeBushyTree dead end
-+      // =============================================
-+      // Fragments have no connecting edge and cartesian fallback is blocked:
-+      // The nine rows in v0 each produce NULL, 1 and 2 from the left join (#69986).
-+      "SELECT /*+ set_var(tidb_opt_cartesian_join_order_threshold=0) */ t1.a FROM (SELECT 1 AS a FROM t1, t2) v0, t2 LEFT JOIN t1 ON t2.a = t1.a ORDER BY t1.a"
-     ]
-   }
- ]
++func TestHashAggCloseUnblocksFullFinalOutputCh(t *testing.T) {
++	ctx := mock.NewContext()
++	synctest.Test(t, func(t *testing.T) {
++		child := &errChildExec{BaseExecutor: exec.NewBaseExecutor(ctx, nil, 0), err: errors.New("child err")}
++		e := newTestHashAggExec(t, ctx, memory.NewTracker(-1, -1), child)
++		e.parallelExecValid = true
++		e.prepared.Store(true)
++
++		inputChk := chunk.NewChunkWithCapacity([]*types.FieldType{types.NewFieldType(mysql.TypeLonglong)}, 1)
++		e.memTracker.Consume(inputChk.MemoryUsage())
++		e.inputCh <- &HashAggInput{chk: inputChk, giveBackCh: e.partialInputChs[0]}
++
++		for range cap(e.finalOutputCh) {
++			e.finalOutputCh <- &AfFinalResult{err: errors.New("filled")}
++		}
++
++		var fetcherWG, partialWG sync.WaitGroup
++		fetcherWG.Add(1)
++		partialWG.Add(1)
++
++		fetcherExited := make(chan struct{})
++		go func() {
++			defer close(fetcherExited)
++			e.fetchChildData(context.Background(), &fetcherWG)
++		}()
++		// Let fetchChildData call child.Next() and block on full finalOutputCh before worker.processError sets spillHelper's error flag.
++		synctest.Wait()
++
++		worker := HashAggPartialWorker{
++			baseHashAggWorker: newBaseHashAggWorker(e.finishCh, nil, 32, e.memTracker),
++			globalOutputCh:    e.finalOutputCh,
++			spillHelper:       e.spillHelper,
++		}
++		workerExited := make(chan struct{})
++		go func() {
++			defer func() {
++				close(workerExited)
++				partialWG.Done()
++			}()
++			worker.processError(errors.New("worker err"))
++		}()
++
++		go e.waitPartialWorkerAndCloseOutputChs(&partialWG)
++		go e.waitAllWorkersAndCloseFinalOutputCh(&fetcherWG, &partialWG)
++
++		synctest.Wait()
++		requireNotReady(t, fetcherExited, "fetcher should remain blocked on full finalOutputCh before Close")
++		requireNotReady(t, workerExited, "worker should remain blocked on full finalOutputCh before Close")
++
++		closeDone := make(chan error, 1)
++		go func() { closeDone <- e.Close() }()
++
++		deadline := time.After(5 * time.Second)
++		for _, ch := range []chan struct{}{fetcherExited, workerExited} {
++			select {
++			case <-ch:
++			case <-deadline:
++				require.Fail(t, "worker remained blocked after HashAggExec.Close()")
++			}
++		}
++		select {
++		case err := <-closeDone:
++			require.NoError(t, err)
++		case <-deadline:
++			require.Fail(t, "HashAggExec.Close() deadlocked while finalOutputCh was full")
++		}
++		synctest.Wait()
++		requi
 ```
 
-**File**: `pkg/planner/core/casetest/rule/testdata/cdc_join_reorder_suite_out.json` (modified, +47/-0)
+**File**: `pkg/executor/aggregate/agg_hash_executor.go` (modified, +55/-20)
 ```diff
-@@ -1605,6 +1605,53 @@
-           "1 10 1 100 1 1000 1 10000",
-           "3 30 <nil> <nil> 3 3000 <nil> <nil>"
-         ]
-+      },
-+      {
-+        "SQL": "SELECT /*+ set_var(tidb_opt_cartesian_join_order_threshold=0) */ t1.a FROM (SELECT 1 AS a FROM t1, t2) v0, t2 LEFT JOIN t1 ON t2.a = t1.a ORDER BY t1.a",
-+        "Plan": [
-+          "Sort root  test.t1.a",
-+          "└─HashJoin root  CARTESIAN inner join",
-+          "  ├─HashJoin(Build) root  left outer join, left side:TableReader, equal:[eq(test.t2.a, test.t1.a)]",
-+          "  │ ├─TableReader(Build) root  data:Selection",
-+          "  │ │ └─Selection cop[tikv]  not(isnull(test.t1.a))",
-+          "  │ │   └─TableFullScan cop[tikv] table:t1 keep order:false",
-+          "  │ └─TableReader(Probe) root  data:TableFullScan",
-+          "  │   └─TableFullScan cop[tikv] table:t2 keep order:false",
-+          "  └─HashJoin(Probe) root  CARTESIAN inner join",
-+          "    ├─TableReader(Build) root  data:TableFullScan",
-+          "    │ └─TableFullScan cop[tikv] table:t2 keep order:false",
-+          "    └─TableReader(Probe) root  data:TableFullScan",
-+          "      └─TableFullScan cop[tikv] table:t1 keep order:false"
-+        ],
-+        "Result": [
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "2",
-+          "2",
-+          "2",
-+          "2",
-+          "2",
-+          "2",
-+          "2",
-+          "2",
-+          "2"
-+        ]
-       }
-     ]
-   }
-```
-
-**File**: `pkg/planner/core/casetest/rule/testdata/cdc_join_reorder_suite_xut.json` (modified, +47/-0)
-```diff
-@@ -1605,6 +1605,53 @@
-           "1 10 1 100 1 1000 1 10000",
-           "3 30 <nil> <nil> 3 3000 <nil> <nil>"
-         ]
-+      },
-+      {
-+        "SQL": "SELECT /*+ set_var(tidb_opt_cartesian_join_order_threshold=0) */ t1.a FROM (SELECT 1 AS a FROM t1, t2) v0, t2 LEFT JOIN t1 ON t2.a = t1.a ORDER BY t1.a",
-+        "Plan": [
-+          "Sort root  test.t1.a",
-+          "└─HashJoin root  CARTESIAN inner join",
-+          "  ├─HashJoin(Build) root  left outer join, left side:TableReader, equal:[eq(test.t2.a, test.t1.a)]",
-+          "  │ ├─TableReader(Build) root  data:Selection",
-+          "  │ │ └─Selection cop[tikv]  not(isnull(test.t1.a))",
-+          "  │ │   └─TableFullScan cop[tikv] table:t1 keep order:false",
-+          "  │ └─TableReader(Probe) root  data:TableFullScan",
-+          "  │   └─TableFullScan cop[tikv] table:t2 keep order:false",
-+          "  └─HashJoin(Probe) root  CARTESIAN inner join",
-+          "    ├─TableReader(Build) root  data:TableFullScan",
-+          "    │ └─TableFullScan cop[tikv] table:t2 keep order:false",
-+          "    └─TableReader(Probe) root  data:TableFullScan",
-+          "      └─TableFullScan cop[tikv] table:t1 keep order:false"
-+        ],
-+        "Result": [
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "<nil>",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "1",
-+          "2",
-+          "2",
-+          "2",
-+          "2",
-+          "2",
-+          "2",
-+          "2",
-+          "2",
-+          "2"
-+        ]
-       }
-     ]
-   }
-```
-
-**File**: `pkg/planner/core/joinorder/BUILD.bazel` (modified, +2/-1)
-```diff
-@@ -38,9 +38,10 @@ go_test(
-     ],
-     embed = [":joinorder"],
-     flaky = True,
--    shard_count = 3,
-+    shard_count = 5,
-     deps = [
-         "//pkg/domain",
-+        "//pkg/planner/core/base",
-         "//pkg/planner/core/operator/logicalop",
-         "//pkg/planner/property",
-         "//pkg/planner/util/coretestsdk",
-```
-
-**File**: `pkg/planner/core/joinorder/join_order.go` (modified, +12/-23)
-```diff
-@@ -965,13 +965,9 @@ func buildBushyTreeFromDP(ctx base.PlanContext, detector *ConflictDetector, leav
- 	return makeBushyTree(ctx, detector, forest, vertexHints, false)
+@@ -206,13 +206,13 @@ func (e *HashAggExec) Close() error {
+ 			close(e.finalOutputCh)
+ 		}
+ 		close(e.finishCh)
++		channel.Clear(e.finalOutputCh)
+ 		for _, ch := range e.partialOutputChs {
+ 			channel.Clear(ch)
+ 		}
+ 		for _, ch := range e.partialInputChs {
+ 			channel.Clear(ch)
+ 		}
+-		channel.Clear(e.finalOutputCh)
+ 		e.executed.Store(false)
+ 		if e.memTracker != nil {
+ 			if e.memTracker.BytesConsumed() < 0 {
+@@ -460,6 +460,23 @@ func (e *HashAggExec) Next(ctx context.Context, req *chunk.Chunk) error {
+ 	return e.parallelExec(ctx, req)
  }
  
--// makeJoinWithDetector is for the final bushy-tree stitching stage.
--//
--// We keep it separate from checkConnectionAndMakeJoin() because that helper is
--// designed for search-time candidate enumeration, where nil means "skip this
--// candidate". Here we are no longer searching: we must connect the remaining
--// groups deterministically, preferring real edges and otherwise creating an
--// explicit cartesian edge through ConflictDetector.
-+// makeJoinWithDetector joins two fragments during final bushy-tree construction.
-+// It returns (nil, nil) if no edge connects them and the detector cannot add
-+// a cartesian edge. The caller must abandon this candidate in that case.
- func makeJoinWithDetector(detector *ConflictDetector, left, right *Node, vertexHints map[int]*JoinMethodHint) (*Node, error) {
- 	checkResult, err := detector.CheckConnection(left, right)
- 	if err != nil {
-@@ -980,29 +976,19 @@ func makeJoinWithDetector(detector *ConflictDetector, left, right *Node, vertexH
- 	if !checkResult.Connected() {
- 		checkResult = detector.TryCreateCartesianCheckResult(left, right)
- 		if checkResult == nil {
--			return nil, errors.New("failed to construct bushy tree: no valid join edge found")
-+			return nil, nil
++func (e *HashAggExec) shouldStop() bool {
++	if e.spillHelper.checkError() {
++		return true
++	}
++	select {
++	case <-e.finishCh:
++		return true
++	default:
++	}
++	if err := e.HandleSQLKillerSignal(); err != nil {
++		e.spillHelper.setError()
++		sendResultToFinalOutputCh(e.finalOutputCh, e.finishCh, &AfFinalResult{err: err})
++		return true
++	}
++	return false
++}
++
+ func (e *HashAggExec) fetchChildData(ctx context.Context, waitGroup *sync.WaitGroup) {
+ 	var (
+ 		input *HashAggInput
+@@ -470,19 +487,20 @@ func (e *HashAggExec) fetchChildData(ctx context.Context, waitGroup *sync.WaitGr
+ 
+ 	defer func() {
+ 		if r := recover(); r != nil {
+-			recoveryHashAgg(e.finalOutputCh, r)
++			e.spillHelper.setError()
++			recoveryHashAgg(e.finalOutputCh, e.finishCh, r)
+ 		}
+ 
+ 		// Wait for the finish of all partial workers
+ 		e.inflightChunkSync.Wait()
+ 
+-		if !e.spillHelper.isNoSpill() && !e.spillHelper.checkError() {
++		if !e.spillHelper.isNoSpill() && !e.shouldStop() {
+ 			// Spill the remaining data
+-			e.spill()
+-
+-			for i := range e.partialWorkers {
+-				e.spillHelper.addListInDisks(e.partialWorkers[i].spilledChunksIO)
+-				e.partialWorkers[i].spilledChunksIO = e.partialWorkers[i].spilledChunksIO[:0]
++			if err := e.spill(); err == nil && !e.shouldStop() {
++				for i := range e.partialWorkers {
++					e.spillHelper.addListInDisks(e.partialWorkers[i].spilledChunksIO)
++					e.partialWorkers[i].spilledChunksIO = e.partialWorkers[i].spilledChunksIO[:0]
++				}
+ 			}
+ 		}
+ 
+@@ -491,8 +509,11 @@ func (e *HashAggExec) fetchChildData(ctx context.Context, waitGroup *sync.WaitGr
+ 		for i := range e.partialWorkers {
+ 			if len(e.partialWorkers[i].spilledChunksIO) > 0 {
+ 				for _, disk := range e.partialWorkers[i].spilledChunksIO {
+-					disk.Close()
++					if disk != nil {
++						disk.Close()
++					}
+ 				}
++				e.partialWorkers[i].spilledChunksIO = e.partialWorkers[i].spilledChunksIO[:0]
+ 			}
+ 		}
+ 
+@@ -514,14 +535,19 @@ func (e *HashAggExec) fetchChildData(ctx context.Context, waitGroup *sync.WaitGr
+ 		}
+ 
+ 		mSize := chk.MemoryUsage()
++		if e.shouldStop() {
++			e.memTracker.Consume(-mSize)
++			return
++		}
+ 		err = exec.Next(ctx, e.Children(0), chk)
+ 		if err != nil {
+-			e.finalOutputCh <- &AfFinalResult{err: err}
++			e.spillHelper.setError()
++			sendResultToFinalOutputCh(e.finalOutputCh, e.finishCh, &AfFinalResult{err: err})
+ 			e.memTracker.Consume(-mSize)
+ 			return
+ 		}
+ 
+-		if chk.NumRows() == 0 {
++		if chk.NumRows() == 0 || e.shouldStop() {
+ 			e.memTracker.Consume(-mSize)
+ 			return
+ 		}
+@@ -531,15 +557,14 @@ func (e *HashAggExec) fetchChildData(ctx context.Context, waitGroup *sync.WaitGr
+ 		e.inflightChunkSync.Add(1)
+ 		input.giveBackCh <- chk
+ 
+-		if hasError := e.spillIfNeed(); hasError {
+-			e.memTracker.Consume(-mSize)
++		if e.spillIfNeed() {
+ 			return
+ 		}
+ 	}
+ }
+ 
+ func (e *HashAggExec) spillIfNeed() bool {
+-	if e.spillHelper.checkError() {
++	if e.shouldStop() {
+ 		return true
+ 	}
+ 
+@@ -549,28 +574,38 @@ func (e *HashAggExec) spillIfNeed() bool {
+ 
+ 	// Wait for the finish of all partial workers
+ 	e.inflightChunkSync.Wait()
+-	e.spill()
+-	return false
++	if e.shouldStop() {
++		return true
++	}
++	return e.spill() != nil || e.shouldStop()
+ }
+ 
+-func (e *HashAggExec) spill() {
++func (e *HashAggExec) spill() error {
+ 	e.spillHelper.setInSpilling()
+ 	defer e.spillHelper.setSpillTriggered()
+ 
+ 	spillWaiter := &sync.WaitGroup{}
+ 	spillWaiter.Add(len(e.partialWorkers))
++	var (
++		firstErrOnce sync.Once
++		firstErr     error
++	)
+ 
+ 	for i := range e.partialWorkers {
+ 		go func(worker *HashAggPartialWorker) {
+ 			defer spillWaiter.Done()
+-			err := worker.spillDataToDisk()
+-			if err != nil {
+-				worker.processError(err)
++			if err := worker.spillDataToDisk(); err != nil {
++				firstErrOnce.Do(func() {
++					firstErr = err
++					e.spillHelper.setError()
++					sendResultToFinalOutputCh(e.finalOutputCh, e.finishCh, &AfFinalResult{err: err})
++				})
+ 			}
+ 		}(&e.partialWorkers[i])
+ 	}
+ 
+ 	spillWaiter.Wait()
++	return firstErr
+ }
+ 
+ func (e *HashAggExec) waitPartialWorkerAndCloseOutputChs(waitGroup *sync.WaitGroup) {
+```
+
+**File**: `pkg/executor/aggregate/agg_hash_final_worker.go` (modified, +18/-10)
+```diff
+@@ -142,7 +142,9 @@ func (w *HashAggFinalWorker) generateResultAndSend(sctx sessionctx.Context, resu
+ 		}
+ 
+ 		if result.IsFull() {
+-			w.outputCh <- &AfFinalResult{chk: result, giveBackCh: w.finalResultHolderCh}
++			if !sendResultToFinalOutputCh(w.outputCh, w.finishCh, &AfFinalResult{chk: result, giveBackCh: w.finalResultHolderCh}) {
++				return nil
++			}
+ 			result, finished = w.receiveFinalResultHolder()
+ 			if finished {
+ 				return nil
+@@ -156,7 +158,7 @@ func (w *HashAggFinalWorker) sendFinalResult(sctx sessionctx.Context) {
+ 	waitStart := time.Now()
+ 	result, finished := w.receiveFinalResultHolder()
+ 	updateWaitTime(w.stats, waitStart)
+-	if finished {
++	if finished || w.checkFinishChClosed() {
+ 		return
+ 	}
+ 
+@@ -166,7 +168,7 @@ func (w *HashAggFinalWorker) sendFinalResult(sctx sessionctx.Context) {
+ 	updateExecTime(w.stats, execStart)
+ 	if w.spillHelper.isSpilledChunksIOEmpty() {
+ 		if err := w.generateResultAndSend(sctx, result); err != nil {
+-			w.outputCh <- &AfFinalResult{err: err}
++			sendResultToFinalOutputCh(w.outputCh, w.finishCh, &AfFinalResult{err: err})
+ 			return
+ 		}
+ 	} else {
+@@ -183,13 +185,16 @@ func (w *HashAggFinalWorker) sendFinalResult(sctx sessionctx.Context) {
+ 				break
+ 			}
+ 			if err := w.generateResultAndSend(sctx, result); err != nil {
+-				w.outputCh <- &AfFinalResult{err: err}
++				sendResultToFinalOutputCh(w.outputCh, w.finishCh, &AfFinalResult{err: err})
+ 				return
+ 			}
  		}
  	}
  
- 	return detector.MakeJoin(checkResult, vertexHints)
+-	w.outputCh <- &AfFinalResult{chk: result, giveBackCh: w.finalResultHolderCh}
++	if w.checkFinishChClosed() {
++		return
++	}
++	sendResultToFinalOutputCh(w.outputCh, w.finishCh, &AfFinalResult{chk: result, giveBackCh: w.finalResultHolderCh})
  }
  
- // makeBushyTree connects the remaining nodes into a bushy tree.
--//
--// `fastPath` controls how each pairwise merge is performed:
--//   - true: build a pure cartesian join directly with newCartesianJoin(),
--//     without consulting the ConflictDetector. In this mode, only Node.p is
--//     valid; the other fields are not initialized. This should be used only
--//     in the final step of bushy-tree construction.
--//   - false: use makeJoinWithDetector(), which prefers a real edge selected
--//     through the ConflictDetector and falls back to an explicit cartesian
--//     edge only if no real edge exists. This path returns a fully initialized
--//     *Node.
--//
--// NOTE: The `true` branch currently serves only the greedy algorithm's final
--// stitching step, where the caller reads only root.p. It does not populate
--// metadata such as usedEdges. If future callers need bitSet/cumCost/usedEdges,
--// this branch must be extended to build a fully initialized Node.
-+// With fastPath enabled, it builds cartesian joins directly and only Node.p
-+// is valid. Otherwise it uses the detector and preserves the node metadata.
-+// If a pair cannot be legally joined, it returns (nil, nil) so the caller
-+// can try another candidate or fall back to the original join order.
-+// Errors from checking or building a join are propagated.
- func makeBushyTree(ctx base.PlanContext, detector *ConflictDetector, cartesianNodes []*Node, vertexHints map[int]*JoinMethodHint, fastPath bool) (*Node, error) {
- 	var iterNodes []*Node
- 	var err error
-@@ -1023,6 +1009,9 @@ func makeBushyTree(ctx base.PlanContext, detector *ConflictDetector, cartesianNo
- 			if err != nil {
- 				return nil, err
- 			}
-+			if newJoin == nil {
-+				return nil, nil
-+			}
- 			iterNodes = append(iterNodes, newJoin)
+ func (w *HashAggFinalWorker) restoreDataFromDisk(sctx sessionctx.Context) (eof bool, hasError bool) {
+@@ -200,7 +205,7 @@ func (w *HashAggFinalWorker) restoreDataFromDisk(sctx sessionctx.Context) (eof b
+ 	w.spillHelper.memTracker.Consume(-w.restoredAggResultMapperMem)
+ 	w.partialResultMap, w.restoredAggResultMapperMem, err = w.getInputFromDisk(sctx)
+ 	if err != nil {
+-		w.outputCh <- &AfFinalResult{err: err}
++		sendResultToFinalOutputCh(w.outputCh, w.finishCh, &AfFinalResult{err: err})
+ 		return false, true
+ 	}
+ 
+@@ -228,14 +233,17 @@ func (w *HashAggFinalWorker) run(ctx sessionctx.Context, waitGroup *sync.WaitGro
+ 
+ 	intestBeforeFinalWorkerStart()
+ 
++	if w.checkFinishChClosed() || w.spillHelper.checkError() {
++		return
++	}
++
+ 	if w.spillHelper.isSpilledChunksIOEmpty() {
+ 		err := w.consumeIntermData(ctx)
+ 		if err != nil {
+-			w.outputCh <- &AfFinalResult{err: err}
++			sendResultToFinalOutputCh(w.outputCh, w.finishCh, &AfFinalResult{err: err})
+ 			return
  		}
- 		cartesianNodes = iterNodes
+-	} else {
+-		if w.spillHelper.checkError() {
++		if w.checkFinishChClosed() {
+ 			return
+ 		}
+ 	}
+@@ -244,7 +252,7 @@ func (w *HashAggFinalWorker) run(ctx sessionctx.Context, waitGroup *sync.WaitGro
+ 
+ func (w *HashAggFinalWorker) cleanup(start time.Time, waitGroup *sync.WaitGroup) {
+ 	if r := recover(); r != nil {
+-		recoveryHashAgg(w.outputCh, r)
++		recoveryHashAgg(w.outputCh, w.finishCh, r)
+ 	}
+ 	updateWorkerTime(w.stats, start)
+ 	waitGroup.Done()
 ```
 
-**File**: `pkg/planner/core/joinorder/join_order_test.go` (modified, +72/-0)
+**File**: `pkg/executor/aggregate/agg_hash_partial_worker.go` (modified, +68/-25)
 ```diff
-@@ -18,11 +18,13 @@ import (
- 	"testing"
+@@ -25,9 +25,12 @@ import (
+ 	"github.com/pingcap/tidb/pkg/executor/aggfuncs"
+ 	"github.com/pingcap/tidb/pkg/expression"
+ 	"github.com/pingcap/tidb/pkg/sessionctx"
++	"github.com/pingcap/tidb/pkg/util"
+ 	"github.com/pingcap/tidb/pkg/util/chunk"
+ 	"github.com/pingcap/tidb/pkg/util/hack"
++	"github.com/pingcap/tidb/pkg/util/logutil"
+ 	"github.com/twmb/murmur3"
++	"go.uber.org/zap"
+ )
  
- 	"github.com/pingcap/tidb/pkg/domain"
-+	"github.com/pingcap/tidb/pkg/planner/core/base"
- 	"github.com/pingcap/tidb/pkg/planner/core/operator/logicalop"
- 	"github.com/pingcap/tidb/pkg/planner/property"
- 	"github.com/pingcap/tidb/pkg/planner/util/coretestsdk"
- 	"github.com/pingcap/tidb/pkg/sessionctx/stmtctx"
- 	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
-+	"github.com/pingcap/tidb/pkg/util/intset"
+ // SpillChunkSizeThreshold describes the threshold that a chunk needs to be spilled.
+@@ -89,8 +92,7 @@ func (w *HashAggPartialWorker) getChildInput() (*chunk.Chunk, bool) {
+ }
+ 
+ func (w *HashAggPartialWorker) fetchChunkAndProcess(ctx sessionctx.Context, hasError *bool, needShuffle *bool) bool {
+-	if w.spillHelper.checkError() {
+-		*hasError = true
++	if w.shouldStop() {
+ 		return false
+ 	}
+ 
+@@ -100,7 +102,19 @@ func (w *HashAggPartialWorker) fetchChunkAndProcess(ctx sessionctx.Context, hasE
+ 		return false
+ 	}
+ 
+-	defer w.inflightChunkSync.Done()
++	if w.shouldStop() {
++		w.memTracker.Consume(-chk.MemoryUsage())
++		w.inflightChunkSync.Done()
++		return false
++	}
++
++	succeeded := false
++	defer func() {
++		if !succeeded {
++			w.spillHelper.setError()
++		}
++		w.inflightChunkSync.Done()
++	}()
+ 	updateWaitTime(w.stats, waitStart)
+ 
+ 	w.intestDuringPartialWorkerRun()
+@@ -124,6 +138,7 @@ func (w *HashAggPartialWorker) fetchChunkAndProcess(ctx sessionctx.Context, hasE
+ 	*needShuffle = true
+ 
+ 	w.intestDuringPartialWorkerRun()
++	succeeded = true
+ 	return true
+ }
+ 
+@@ -172,17 +187,30 @@ func intestBeforePartialWorkerRun() {
+ 	})
+ }
+ 
++func (w *HashAggPartialWorker) shouldStop() bool {
++	return w.checkFinishChClosed() || w.spillHelper.checkError()
++}
++
++func (w *HashAggPartialWorker) checkSpillStop() (bool, error) {
++	if w.shouldStop() {
++		return true, nil
++	}
++	if w.ctx != nil {
++		if err := w.ctx.GetSessionVars().SQLKiller.HandleSignal(); err != nil {
++			return true, err
++		}
++	}
++	return false, nil
++}
++
+ func (w *HashAggPartialWorker) finalizeWorkerProcess(needShuffle bool, finalConcurrency int, hasError bool) {
+ 	// Consume all chunks to avoid hang of fetcher
+-	for range w.inputCh {
++	for chk := range w.inputCh {
++		w.memTracker.Consume(-chk.MemoryUsage())
+ 		w.inflightChunkSync.Done()
+ 	}
+ 
+-	if w.checkFinishChClosed() {
+-		return
+-	}
+-
+-	if hasError {
++	if hasError || w.shouldStop() {
+ 		return
+ 	}
+ 
+@@ -198,7 +226,9 @@ func (w *HashAggPartialWorker) run(ctx sessionctx.Context, waitGroup *sync.WaitG
+ 
+ 	defer func() {
+ 		if r := recover(); r != nil {
+-			recoveryHashAgg(w.globalOutputCh, r)
++			hasError = true
++			w.spillHelper.setError()
++			recoveryHashAgg(w.globalOutputCh, w.finishCh, r)
+ 		}
+ 
+ 		w.finalizeWorkerProcess(needShuffle, finalConcurrency, hasError)
+@@ -311,20 +341,24 @@ func (w *HashAggPartialWorker) prepareForSpill() {
+ 
+ func (w *HashAggPartialWorker) spillDataToDisk() error {
+ 	err := w.spillDataToDiskImpl()
+-	if err == nil {
++	if err == nil && !w.shouldStop() {
+ 		err = failpointError()
+ 	}
+ 	return err
+ }
+ 
+-func (w *HashAggPartialWorker) spillDataToDiskImpl() error {
++func (w *HashAggPartialWorker) spillDataToDiskImpl() (err error) {
+ 	if len(w.partialResultsMap) == 0 {
+ 		return nil
+ 	}
+ 
+ 	defer func() {
+ 		if r := recover(); r != nil {
+-			recoveryHashAgg(w.globalOutputCh, r)
++			err = util.GetRecoverError(r)
++			logutil.BgLogger().Warn("parallel hash aggregation panicked during spill", zap.Error(err), zap.Stack("stack"))
++		}
++		if w.tmpChkForSpill != nil {
++			w.tmpChkForSpill.Reset()
+ 		}
+ 		for i := range w.partitionedKeysBuf {
+ 			clear(w.partitionedKeysBuf[i])
+@@ -341,6 +375,10 @@ func (w *HashAggPartialWorker) spillDataToDiskImpl() error {
+ 		w.partialResultsMapMem.Store(0)
+ 	}()
+ 
++	if stop, err := w.checkSpillStop(); stop {
++		return err
++	}
++
+ 	w.prepareForSpill()
+ 	for _, partialResultsMap := range w.partialResultsMap {
+ 		for key := range partialResultsMap.M {
+@@ -349,6 +387,9 @@ func (w *HashAggPartialWorker) spillDataToDiskImpl() error {
+ 		}
+ 
+ 		for partitionNum, keys := range w.partitionedKeysBuf {
++			if stop, err := w.checkSpillStop(); stop {
++				return err
++			}
+ 			for _, key := range keys {
+ 				partialResults := partialResultsMap.M[key]
+ 
+@@ -362,15 +403,14 @@ func (w *HashAggPartialWorker) spillDataToDiskImpl() error {
+ 
+ 				// Spill data when the tmp chunk is full or its memory usage exceeds the threshold.
+ 				if CheckChunkSpill(w.tmpChkForSpill) {
+-					if err := w.spilledChunksIO[partitionNum].Add(w.tmpChkForSpill); err != nil {
++					if stop, err := w.spillTmpChkToDisk(partitionNum); stop {
+ 						return err
+ 					}
+-					w.tmpChkForSpill.Reset()
+ 				}
+ 			}
+ 
+ 			// Flush before reusing the tmp chunk for another partition.
+-			if err := w.spillRemainingDataToDisk(partitionNum); err != nil {
++			if stop, err := w.spillTmpChkToDisk(partitionNum); stop {
+ 				return err
+ 			}
+ 			clear(keys)
+@@ -380,20 +420,23 @@ func (w *HashAggPartialWorker) spillDataToDiskImpl() error {
+ 	return nil
+ }
+ 
+-// The tmp chunk may not be full, so we need to manually trigger the spill action.
+-func 
+```
+
+**File**: `pkg/executor/aggregate/agg_spill_test.go` (modified, +96/-0)
+```diff
+@@ -43,6 +43,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/util/execdetails"
+ 	"github.com/pingcap/tidb/pkg/util/memory"
+ 	"github.com/pingcap/tidb/pkg/util/mock"
++	"github.com/pingcap/tidb/pkg/util/sqlkiller"
  	"github.com/stretchr/testify/require"
  )
  
-@@ -131,3 +133,73 @@ func TestArmGreedyOutputRowsRound(t *testing.T) {
- 	sc.MarkAlternativeLogicalPlanGreedyOutputRows()
- 	require.Equal(t, stmtctx.AlternativeRoundActive, sc.AlternativeLogicalPlanGreedyOutputRows)
+@@ -927,3 +928,98 @@ func TestCheckChunkSpill(t *testing.T) {
+ 		require.False(t, aggregate.CheckChunkSpill(chk))
+ 	})
  }
 +
-+// TestMakeJoinWithDetectorDeadEnd verifies that makeJoinWithDetector
-+// returns (nil, nil) when two nodes have no connecting edge — neither
-+// a real join edge nor a valid cartesian fallback.
-+// Returning an error in this case would incorrectly abort the caller's
-+// plan construction, discarding partial results already computed by the
-+// earlier optimization phase.
-+func TestMakeJoinWithDetectorDeadEnd(t *testing.T) {
-+	detector := &ConflictDetector{
-+		allInnerJoin:  false,
-+		innerEdges:    []*edge{},
-+		nonInnerEdges: []*edge{},
-+	}
-+
-+	left := &Node{
-+		bitSet:    intset.NewFastIntSet(0),
-+		usedEdges: map[uint64]struct{}{},
-+	}
-+	right := &Node{
-+		bitSet:    intset.NewFastIntSet(1),
-+		usedEdges: map[uint64]struct{}{},
-+	}
-+
-+	result, err := makeJoinWithDetector(detector, left, right, nil)
-+	require.NoError(t, err,
-+		"makeJoinWithDetector must not return an error when fragments can't connect")
-+	require.Nil(t, result,
-+		"makeJoinWithDetector must return nil result when no connecting edge exists and allInnerJoin=false")
++type panicOnExceedAction struct {
++	memory.BaseOOMAction
++	msg     string
++	trigger atomic.Int32
 +}
 +
-+// TestMakeBushyTreeDeadEnd verifies that makeBushyTree returns (nil, nil)
-+// when forest fragments cannot be pairwise stitched — real edges do not span
-+// the current subset S and cartesian fallback is disabled by allInnerJoin=false.
-+func TestMakeBushyTreeDeadEnd(t *testing.T) {
-+	ctx := coretestsdk.MockContext()
-+	t.Cleanup(func() {
-+		domain.GetDomain(ctx).StatsHandle().Close()
++func (a *panicOnExceedAction) Action(*memory.Tracker) {
++	a.trigger.Add(1)
++	panic(a.msg)
++}
++
++func (*panicOnExceedAction) GetPriority() int64 {
++	return memory.DefPanicPriority
++}
++
++func TestParallelHashAggSpillPanicAndKillNoDeadlock(t *testing.T) {
++	cases := []struct {
++		name               string
++		partialConcurrency int
++		finalConcurrency   int
++	}{
++		{name: "partial_gt_final", partialConcurrency: 8, finalConcurrency: 2},
++		{name: "partial_eq_final", partialConcurrency: 8, finalConcurrency: 8},
++	}
++
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Cleanup(config.RestoreFunc())
++			config.UpdateGlobal(func(conf *config.Config) {
++				conf.TempStoragePath = t.TempDir()
++			})
++			testFuncName := util.GetFunctionName()
++
++			ctx := mock.NewContext()
++			initCtx(ctx, new(testutil.MockActionOnExceed), 256*1024, 32)
++			ctx.GetSessionVars().MemTracker.IsRootTrackerOfSess = true
++			ctx.GetSessionVars().MemTracker.Killer = &ctx.GetSessionVars().SQLKiller
++			ctx.GetSessionVars().SQLKiller.ConnID.Store(1)
++
++			const quotaErrMsg = "Out Of Quota For Local Temporary Space!"
++			diskPanicAction := &panicOnExceedAction{msg: quotaErrMsg}
++			diskQuotaTracker := memory.NewTracker(memory.LabelForGlobalStorage, 1)
++			diskQuotaTracker.SetActionOnExceed(diskPanicAction)
++			ctx.GetSessionVars().StmtCtx.DiskTracker = memory.NewTracker(memory.LabelForSQLText, -1)
++			ctx.GetSessionVars().StmtCtx.DiskTracker.AttachTo(diskQuotaTracker)
++
++			col0, col1 := generateData(100000, 50000)
++			dataSource := buildMockDataSource(getMockDataSourceParameters(ctx), col0, col1)
++			aggExec := buildHashAggExecutor(t, ctx, dataSource, testFuncName)
++			require.NoError(t, ctx.GetSessionVars().SetSystemVar(vardef.TiDBHashAggPartialConcurrency, fmt.Sprintf("%d", tc.partialConcurrency)))
++			require.NoError(t, ctx.GetSessionVars().SetSystemVar(vardef.TiDBHashAggFinalConcurrency, fmt.Sprintf("%d", tc.finalConcurrency)))
++
++			dataSource.PrepareChunks()
++			tmpCtx := context.Background()
++			require.NoError(t, aggExec.Open(tmpCtx))
++
++			chk := exec.NewFirstChunk(aggExec)
++			nextDone := make(chan error, 1)
++			go func() {
++				nextDone <- aggExec.Next(tmpCtx, chk)
++			}()
++			var err error
++			select {
++			case err = <-nextDone:
++			case <-time.After(10 * time.Second):
++				require.Fail(t, "HashAggExec.Next() timed out waiting for spill panic error")
++			}
++			require.Error(t, err)
++			require.Contains(t, err.Error(), quotaErrMsg)
++
++			// Simulate a delay before Close() (e.g., upper executors unwinding) while KILL arrives.
++			time.Sleep(50 * time.Millisecond)
++			ctx.GetSessionVars().SQLKiller.SendKillSignal(sqlkiller.QueryInterrupted)
++			time.Sleep(20 * time.Millisecond)
++
++			closeDone := make(chan error, 1)
++			go func() {
++				closeDone <- aggExec.Close()
++			}()
++
++			select {
++			case closeErr := <-closeDone:
++				require.NoError(t, closeErr)
++			case <-time.After(10 * time.Second):
++				require.Fail(t, "HashAggExec.Close() deadlocked after spill panic and kill")
++			}
++
++			require.False(t, aggExec.IsInvalidMemoryUsageTrackingForTest())
++			// After the first spill round panics, fetchChildData must stop rather than spilling repeatedly.
++			require.LessOrEqual(t, int(diskPanicAction.trigger.Load()), tc.partialConcurrency)
++			util.CheckNoLeakFiles(t, testFuncName)
++		})
++	}
++}
+```
+
+**File**: `pkg/executor/aggregate/agg_util.go` (modified, +11/-2)
+```diff
+@@ -87,9 +87,18 @@ func closeBaseExecutor(b *exec.BaseExecutor) {
+ 	}
+ }
+ 
+-func recoveryHashAgg(output chan *AfFinalResult, r any) {
++func sendResultToFinalOutputCh(output chan<- *AfFinalResult, finishCh <-chan struct{}, res *AfFinalResult) bool {
++	select {
++	case output <- res:
++		return true
++	case <-finishCh:
++		return false
++	}
++}
++
++func recoveryHashAgg(output chan<- *AfFinalResult, finishCh <-chan struct{}, r any) {
+ 	err := util.GetRecoverError(r)
+-	output <- &AfFinalResult{err: err}
++	sendResultToFinalOutputCh(output, finishCh, &AfFinalResult{err: err})
+ 	logutil.BgLogger().Warn("parallel hash aggregation panicked", zap.Error(err), zap.Stack("stack"))
+ }
+ 
+```
+
+---
+
+### Incident Patch 2: `1bbbb9ec` (2026-12-31)
+**Commit Message**: tests: stabilize flaky multi-node regression tests (#75576)
+
+ref pingcap/tidb#75564
+
+**File**: `pkg/config/config.toml.example` (modified, +2/-0)
+```diff
+@@ -130,6 +130,8 @@ enable-enum-length-limit = true
+ 
+ # enable-global-kill is used to control global kill feature. When it is enabled, connection ID is globally unique and KILL
+ # command can be forwarded to the right TiDB instance to execute.
++# During rolling upgrades, incompatible versions reject cross-version KILL with a warning.
++# Check SHOW WARNINGS and run KILL on the target instance until both instances are upgraded.
+ enable-global-kill = true
+ 
+ # disaggregated-tiflash indicates whether TiDB is in disaggregated tiflash mode, if true, MPP will runs on tiflash_compute nodes.
+```
+
+**File**: `pkg/config/config.toml.nextgen.example` (modified, +2/-0)
+```diff
+@@ -147,6 +147,8 @@ enable-enum-length-limit = true
+ 
+ # enable-global-kill is used to control global kill feature. When it is enabled, connection ID is globally unique and KILL
+ # command can be forwarded to the right TiDB instance to execute.
++# During rolling upgrades, incompatible versions reject cross-version KILL with a warning.
++# Check SHOW WARNINGS and run KILL on the target instance until both instances are upgraded.
+ enable-global-kill = true
+ 
+ # disaggregated-tiflash indicates whether TiDB is in disaggregated tiflash mode, if true, MPP will runs on tiflash_compute nodes.
+```
+
+**File**: `pkg/domain/domain.go` (modified, +24/-0)
+```diff
+@@ -1459,6 +1459,20 @@ func (do *Domain) SysProcTracker() sysproctrack.Tracker {
+ 	return &do.sysProcesses
+ }
+ 
++// HasSysProcess reports whether the internal process is currently tracked.
++func (do *Domain) HasSysProcess(id uint64) bool {
++	s := &do.sysProcesses
++	s.mu.RLock()
++	defer s.mu.RUnlock()
++	_, ok := s.procMap[id]
++	return ok
++}
++
++// KillSysProcessWithContext reports whether a tracked process was signaled.
++func (do *Domain) KillSysProcessWithContext(ctx context.Context, id uint64) (bool, error) {
++	return do.sysProcesses.killSysProcess(ctx, id)
++}
++
+ // DDLNotifier returns the DDL notifier.
+ func (do *Domain) DDLNotifier() *notifier.DDLNotifier {
+ 	return do.ddlNotifier
+@@ -3299,11 +3313,21 @@ func (s *SysProcesses) GetSysProcessList() map[uint64]*sessmgr.ProcessInfo {
+ 
+ // KillSysProcess kills sys process with specified ID
+ func (s *SysProcesses) KillSysProcess(id uint64) {
++	_, _ = s.killSysProcess(context.Background(), id)
++}
++
++func (s *SysProcesses) killSysProcess(ctx context.Context, id uint64) (bool, error) {
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
++	// A remote KILL can expire while waiting for the process lock.
++	if err := ctx.Err(); err != nil {
++		return false, err
++	}
+ 	if proc, ok := s.procMap[id]; ok {
+ 		proc.GetSessionVars().SQLKiller.SendKillSignal(sqlkiller.QueryInterrupted)
++		return true, nil
+ 	}
++	return false, nil
+ }
+ 
+ // StartMVService starts background MV maintenance and cross-server DDL notifications.
+```
+
+**File**: `pkg/domain/domain_test.go` (modified, +40/-0)
+```diff
+@@ -332,6 +332,46 @@ func mockFactory() (pools.Resource, error) {
+ 	return nil, errors.New("mock factory should not be called")
+ }
+ 
++func TestKillSysProcessCanceledWhileWaitingForLock(t *testing.T) {
++	store, err := mockstore.NewMockStore()
++	require.NoError(t, err)
++	defer func() { require.NoError(t, store.Close()) }()
++	dom := NewDomain(store, 80*time.Millisecond, 0, 0, mockFactory)
++	defer dom.Close()
++	proc := mock.NewContext()
++	const id = 123
++	require.NoError(t, dom.sysProcesses.Track(id, proc))
++	defer dom.sysProcesses.UnTrack(id)
++
++	ctx, cancel := context.WithCancel(t.Context())
++	defer cancel()
++	done := make(chan struct{})
++	var killed bool
++	var killErr error
++	func() {
++		mu := dom.sysProcesses.mu
++		mu.RLock()
++		defer mu.RUnlock()
++		go func() {
++			killed, killErr = dom.KillSysProcessWithContext(ctx, id)
++			close(done)
++		}()
++		// With our read lock held, another reader can only be blocked by a queued writer.
++		require.Eventually(t, func() bool {
++			if !mu.TryRLock() {
++				return true
++			}
++			mu.RUnlock()
++			return false
++		}, 5*time.Second, time.Millisecond)
++		cancel()
++	}()
++	<-done
++	require.ErrorIs(t, killErr, context.Canceled)
++	require.False(t, killed)
++	require.NoError(t, proc.GetSessionVars().SQLKiller.HandleSignal())
++}
++
+ func TestAdvancedSysSessionPoolUsesDomainBoundFactory(t *testing.T) {
+ 	store, err := mockstore.NewMockStore()
+ 	require.NoError(t, err)
+```
+
+**File**: `pkg/domain/infosync/info.go` (modified, +1/-0)
+```diff
+@@ -357,6 +357,7 @@ func SetKeyspaceConfig(ctx context.Context, keyspaceName string, config pdhttp.U
+ 
+ // GetAllServerInfo gets all servers static information from etcd.
+ func GetAllServerInfo(ctx context.Context) (map[string]*serverinfo.ServerInfo, error) {
++	failpoint.InjectCall("beforeGetAllServerInfo", ctx)
+ 	is, err := getGlobalInfoSyncer()
+ 	if err != nil {
+ 		return nil, err
+```
+
+**File**: `pkg/executor/BUILD.bazel` (modified, +4/-0)
+```diff
+@@ -74,6 +74,7 @@ go_library(
+         "projection.go",
+         "recommend_index.go",
+         "reload_expr_pushdown_blacklist.go",
++        "remote_kill.go",
+         "replace.go",
+         "revoke.go",
+         "sample.go",
+@@ -334,6 +335,7 @@ go_library(
+         "@com_github_pingcap_kvproto//pkg/deadlock",
+         "@com_github_pingcap_kvproto//pkg/diagnosticspb",
+         "@com_github_pingcap_kvproto//pkg/encryptionpb",
++        "@com_github_pingcap_kvproto//pkg/errorpb",
+         "@com_github_pingcap_kvproto//pkg/kvrpcpb",
+         "@com_github_pingcap_kvproto//pkg/metapb",
+         "@com_github_pingcap_kvproto//pkg/resource_manager",
+@@ -592,6 +594,7 @@ go_test(
+         "//pkg/util/disk",
+         "//pkg/util/etcd",
+         "//pkg/util/execdetails",
++        "//pkg/util/globalconn",
+         "//pkg/util/hint",
+         "//pkg/util/intest",
+         "//pkg/util/logutil",
+@@ -626,6 +629,7 @@ go_test(
+         "@com_github_pingcap_kvproto//pkg/coprocessor",
+         "@com_github_pingcap_kvproto//pkg/diagnosticspb",
+         "@com_github_pingcap_kvproto//pkg/encryptionpb",
++        "@com_github_pingcap_kvproto//pkg/errorpb",
+         "@com_github_pingcap_kvproto//pkg/keyspacepb",
+         "@com_github_pingcap_kvproto//pkg/kvrpcpb",
+         "@com_github_pingcap_kvproto//pkg/meta_storagepb",
+```
+
+**File**: `pkg/executor/coprocessor.go` (modified, +21/-0)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	"github.com/pingcap/errors"
+ 	"github.com/pingcap/failpoint"
+ 	"github.com/pingcap/kvproto/pkg/coprocessor"
++	"github.com/pingcap/kvproto/pkg/errorpb"
+ 	"github.com/pingcap/kvproto/pkg/tikvpb"
+ 	"github.com/pingcap/tidb/pkg/executor/internal/exec"
+ 	"github.com/pingcap/tidb/pkg/infoschema"
+@@ -70,6 +71,16 @@ func NewCoprocessorDAGHandler(sctx sessionctx.Context) *CoprocessorDAGHandler {
+ 
+ // HandleRequest handles the coprocessor request.
+ func (h *CoprocessorDAGHandler) HandleRequest(ctx context.Context, req *coprocessor.Request) (resp *coprocessor.Response) {
++	if req.GetTp() == kv.ReqTypeTiDBKill {
++		// The first attempt may already have interrupted the target query.
++		if req.GetContext().GetIsRetryRequest() {
++			return h.buildErrorResponse(errors.NewNoStackError("remote KILL retry is not supported; the first attempt's outcome is unknown"))
++		}
++		if err := handleRemoteKillRequest(ctx, h.sctx, req.GetData()); err != nil {
++			return h.buildErrorResponse(err)
++		}
++		return &coprocessor.Response{}
++	}
+ 	ctx = copHandlerCtx(ctx, req)
+ 
+ 	e, err := h.buildDAGExecutor(ctx, req)
+@@ -166,6 +177,8 @@ func (h *CoprocessorDAGHandler) buildResponseAndSendToStream(chk *chunk.Chunk, t
+ 	return nil
+ }
+ 
++var errLegacyKill = errors.NewNoStackError("legacy KILL is unsupported across versions. Run KILL on the target TiDB instance")
++
+ func (h *CoprocessorDAGHandler) buildDAGExecutor(ctx context.Context, req *coprocessor.Request) (exec.Executor, error) {
+ 	if req.GetTp() != kv.ReqTypeDAG {
+ 		return nil, errors.Errorf("unsupported request type %d", req.GetTp())
+@@ -175,6 +188,9 @@ func (h *CoprocessorDAGHandler) buildDAGExecutor(ctx context.Context, req *copro
+ 	if err != nil {
+ 		return nil, errors.Trace(err)
+ 	}
++	if len(req.Ranges) == 0 && len(dagReq.Executors) == 1 && dagReq.Executors[0].GetTp() == tipb.ExecType_TypeKill {
++		return nil, errLegacyKill
++	}
+ 
+ 	if dagReq.User != nil {
+ 		pm := privilege.GetPrivilegeManager(h.sctx)
+@@ -273,6 +289,11 @@ func (h *CoprocessorDAGHandler) buildStreamResponse(chunk *tipb.Chunk) *coproces
+ }
+ 
+ func (*CoprocessorDAGHandler) buildErrorResponse(err error) *coprocessor.Response {
++	if err == errLegacyKill {
++		// TiDB v8.5.6 panics when logging OtherError for a task without ranges.
++		// A message-only RegionError is returned to the TiDB caller without retries.
++		return &coprocessor.Response{RegionError: &errorpb.Error{Message: err.Error()}}
++	}
+ 	return &coprocessor.Response{
+ 		OtherError: errors.ErrorStack(err),
+ 	}
+```
+
+**File**: `pkg/executor/coprocessor_test.go` (modified, +164/-0)
+```diff
+@@ -16,22 +16,31 @@ package executor
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
+ 	"testing"
+ 
+ 	"github.com/pingcap/failpoint"
+ 	"github.com/pingcap/kvproto/pkg/coprocessor"
++	"github.com/pingcap/kvproto/pkg/errorpb"
+ 	"github.com/pingcap/kvproto/pkg/kvrpcpb"
+ 	"github.com/pingcap/kvproto/pkg/tikvpb"
+ 	"github.com/pingcap/tidb/pkg/executor/internal/exec"
+ 	"github.com/pingcap/tidb/pkg/infoschema"
++	"github.com/pingcap/tidb/pkg/keyspace"
+ 	"github.com/pingcap/tidb/pkg/kv"
+ 	"github.com/pingcap/tidb/pkg/meta/metadef"
+ 	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/parser/auth"
++	"github.com/pingcap/tidb/pkg/privilege"
++	"github.com/pingcap/tidb/pkg/session/sessmgr"
+ 	"github.com/pingcap/tidb/pkg/util"
++	"github.com/pingcap/tidb/pkg/util/globalconn"
+ 	"github.com/pingcap/tidb/pkg/util/mock"
++	"github.com/pingcap/tidb/pkg/util/sem"
+ 	"github.com/pingcap/tipb/go-tipb"
+ 	"github.com/stretchr/testify/require"
++	"github.com/tikv/client-go/v2/tikv"
+ )
+ 
+ type coprocessorTestStream struct {
+@@ -45,6 +54,161 @@ func (s *coprocessorTestStream) Send(resp *coprocessor.Response) error {
+ 	return s.sendErr
+ }
+ 
++func TestLegacyKillDAGIsRejected(t *testing.T) {
++	builder := infoschema.NewBuilder(nil, 0, nil, infoschema.NewData(), false)
++	require.NoError(t, builder.InitWithDBInfos(nil, nil, nil, nil, 0))
++	sctx := mock.NewContext()
++	sctx.SetInfoSchema(builder.Build(0))
++	dag := &tipb.DAGRequest{Executors: []*tipb.Executor{{
++		Tp: tipb.ExecType_TypeKill, Kill: &tipb.Kill{},
++	}}}
++	send := func(ranges ...*coprocessor.KeyRange) *coprocessor.Response {
++		t.Helper()
++		data, err := dag.Marshal()
++		require.NoError(t, err)
++		return NewCoprocessorDAGHandler(sctx).HandleRequest(context.Background(), &coprocessor.Request{
++			Tp: kv.ReqTypeDAG, Context: &kvrpcpb.Context{}, Data: data, Ranges: ranges,
++		})
++	}
++	for _, query := range []bool{true, false} {
++		dag.Executors[0].Kill.Query = query
++		resp := send()
++		require.Empty(t, resp.OtherError)
++		require.Equal(t, &errorpb.Error{Message: errLegacyKill.Error()}, resp.RegionError)
++	}
++	// Only the rangeless, single-executor request needs the compatibility response.
++	resp := send(&coprocessor.KeyRange{})
++	require.Nil(t, resp.RegionError)
++	require.Contains(t, resp.OtherError, "exec type TypeKill")
++
++	// A preceding plan must not mask the unsupported executor error.
++	query := "ADMIN RELOAD BINDINGS"
++	dag.Executors = append([]*tipb.Executor{{
++		Tp: tipb.ExecType_TypeBroadcastQuery, BroadcastQuery: &tipb.BroadcastQuery{Query: &query},
++	}}, dag.Executors...)
++	resp = send()
++	require.Nil(t, resp.RegionError)
++	require.Contains(t, resp.OtherError, "exec type TypeKill")
++}
++
++type remoteKillTestManager struct {
++	sessmgr.Manager
++	target *auth.UserIdentity
++	killed bool
++}
++
++func (*remoteKillTestManager) ServerID() uint64 { return 1 }
++
++type remoteKillTestStore struct{ kv.Storage }
++
++func (remoteKillTestStore) GetCodec() tikv.Codec { return keyspace.CodecV1 }
++
++func TestRemoteKillRequest(t *testing.T) {
++	sctx := mock.NewContext()
++	sctx.Store = remoteKillTestStore{}
++	manager := &remoteKillTestManager{target: &auth.UserIdentity{AuthUsername: "app", AuthHostname: "%"}}
++	sctx.SetSessionManager(manager)
++	handler := NewCoprocessorDAGHandler(sctx)
++	conn := globalconn.GCID{ServerID: manager.ServerID(), LocalConnID: 1}
++	keyspaceID := uint32(sctx.GetStore().GetCodec().GetKeyspaceID())
++	otherKeyspaceID := keyspaceID ^ 1
++	authorization := remoteKillAuthorization{
++		ConnID: conn.ToConnID(), Query: true, IssuerAuthUsername: "app", IssuerAuthHostname: "%",
++	}
++	for _, tc := range []struct {
++		name       string
++		version    uint8
++		keyspaceID *uint32
++		retry      bool
++		wantErr    string
++	}{
++		{name: "current version", version: 1, keyspaceID: &keyspaceID},
++		{name: "unknown version", version: 2, keyspaceID: &keyspaceID, wantErr: "unsupported remote KILL authorization version"},
++		{name: "missing keyspace", version: 1, wantErr: "invalid remote KILL authorization"},
++		{name: "other keyspace", version: 1, keyspaceID: &otherKeyspaceID, wantErr: "invalid remote KILL authorization"},
++		{name: "retry", version: 1, keyspaceID: &keyspaceID, retry: true, wantErr: "remote KILL retry is not supported"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			data, err := json.Marshal(struct {
++				Version       uint8
++				KeyspaceID    *uint32
++				Authorization remoteKillAuthorization
++			}{tc.version, tc.keyspaceID, authorization})
++			require.NoError(t, err)
++			manager.killed = false
++			resp := handler.HandleRequest(context.Background(), &coprocessor.Request{
++				Tp: kv.ReqTypeTiDBKill, Context: &kvrpcpb.Context{IsRetryRequest: tc.retry}, Data: data,
++			})
++			require.Nil(t, resp.RegionError)
++			if tc.wantErr != "" {
++				require.Contains(t, resp.OtherError, tc.wantErr)
++				require.False(t, manager.killed)
++				return
++			}
++			require.Empty(t, resp.OtherError)
++			require.True(t, manager.killed)
++		})
++	}
++
++	t.Run("legacy token", func(t *
+```
+
+---
+
+### Incident Patch 3: `aad66c6b` (2026-12-31)
+**Commit Message**: table: fix missed duplicates after a delete during fast ADD UNIQUE INDEX (#75742)
+
+ref pingcap/tidb#74427
+
+**File**: `pkg/ddl/tests/indexmerge/merge_test.go` (modified, +9/-0)
+```diff
+@@ -349,9 +349,18 @@ func TestAddIndexMergeDeleteUniqueOnWriteOnly(t *testing.T) {
+ 			assert.NoError(t, err)
+ 			_, err = tk1.Exec("delete from t where b = 7;")
+ 			assert.NoError(t, err)
++			// The delete of (1, 1) must not hide the pending insert of (1, 8).
++			_, err = tk1.Exec("insert into t values (1, 8)")
++			assert.NoError(t, err)
++			_, err = tk1.Exec("delete from t where b = 1")
++			assert.NoError(t, err)
++			_, err = tk1.Exec("insert ignore into t values (1, 9)")
++			assert.NoError(t, err)
++			assert.Zero(t, tk1.Session().AffectedRows())
+ 		}
+ 	})
+ 	tk.MustExec("alter table t add unique index idx(a);")
++	tk.MustQuery("select b from t where a = 1").Check(testkit.Rows("8"))
+ 	tk.MustExec("admin check table t;")
+ }
+ 
+```
+
+**File**: `pkg/table/tables/index.go` (modified, +88/-20)
+```diff
+@@ -799,49 +799,64 @@ func FetchDuplicatedHandleForTempIndexKey(ctx context.Context, tempKey kv.Key,
+ 		dupHandle, err = fetchOriginDuplicatedHandle(ctx, tempKey, txn)
+ 		return dupHandle, nil, err
+ 	}
+-	tempVal, err := tablecodec.DecodeTempIndexValue(tempRawVal)
+-	if err != nil {
+-		return nil, tempRawVal, err
++	dupHandle, err = resolveTempIndexOwner(ctx, tempKey, txn, readerTempKeyVer, tempRawVal)
++	return dupHandle, tempRawVal, err
++}
++
++func resolveTempIndexOwner(ctx context.Context, tempKey kv.Key, txn kv.Transaction,
++	readerTempKeyVer byte, tempRawVal []byte) (kv.Handle, error) {
++	// Decode into contiguous storage to avoid a heap allocation per operation.
++	tempVal := make([]tablecodec.TempIndexValueElem, 0, 8)
++	for len(tempRawVal) > 0 {
++		var elem tablecodec.TempIndexValueElem
++		var err error
++		tempRawVal, err = elem.DecodeOne(tempRawVal)
++		if err != nil {
++			return nil, err
++		}
++		tempVal = append(tempVal, elem)
+ 	}
+-	curElem := tempVal.Current()
++	curElem := &tempVal[len(tempVal)-1]
+ 	normalKeyIsCurrent := curElem.KeyVer == tablecodec.TempIndexKeyTypeMerge ||
+ 		(curElem.KeyVer == tablecodec.TempIndexKeyTypeDelete && readerTempKeyVer == tablecodec.TempIndexKeyTypeMerge)
+ 	if curElem.Delete || normalKeyIsCurrent {
+ 		originHandle, err := fetchOriginDuplicatedHandle(ctx, tempKey, txn)
+-		if err != nil || originHandle == nil {
+-			return nil, tempRawVal, err
++		if err != nil {
++			return nil, err
+ 		}
+ 		if !curElem.Delete {
+ 			// Temporary INSERTs can survive merge, while Inapplicable writers change only the normal key.
+-			return originHandle, tempRawVal, nil
++			return originHandle, nil
++		}
++		if originHandle == nil {
++			return findPendingTempIndexInsert(tempVal, originHandle, readerTempKeyVer)
+ 		}
+ 		if originHandle.Equal(curElem.Handle) {
+ 			if normalKeyIsCurrent {
+ 				// Merge-state deletes remove the normal key. A double-writing
+ 				// reader can also trust pre-reorg deletes because a rollback from
+ 				// Running never advances to ReadyToMerge or Merging.
+-				return originHandle, tempRawVal, nil
++				return originHandle, nil
+ 			}
+ 			// Running deletes, including rollback d markers, can leave a stale normal key.
+-			return nil, tempRawVal, nil
++			return findPendingTempIndexInsert(tempVal, originHandle, readerTempKeyVer)
+ 		}
+ 		// A newer delete for another handle does not supersede this owner's history.
+ 		// Its row may still exist after moving to a different indexed value.
+ 		for i := len(tempVal) - 2; i >= 0; i-- {
+-			elem := tempVal[i]
+-			handle := elem.Handle
++			elem := &tempVal[i]
+ 			if !elem.Delete {
+-				handle, err = tablecodec.DecodeHandleInIndexValue(elem.Value)
++				elem.Handle, err = tablecodec.DecodeHandleInIndexValue(elem.Value)
+ 				if err != nil {
+-					return nil, tempRawVal, err
++					return nil, err
+ 				}
+ 			}
+-			if !originHandle.Equal(handle) {
++			if !originHandle.Equal(elem.Handle) {
+ 				continue
+ 			}
+ 			if elem.Delete && elem.KeyVer != tablecodec.TempIndexKeyTypeMerge &&
+ 				(elem.KeyVer != tablecodec.TempIndexKeyTypeDelete || readerTempKeyVer != tablecodec.TempIndexKeyTypeMerge) {
+-				return nil, tempRawVal, nil
++				return findPendingTempIndexInsert(tempVal, originHandle, readerTempKeyVer)
+ 			}
+ 			break
+ 		}
+@@ -850,15 +865,68 @@ func FetchDuplicatedHandleForTempIndexKey(ctx context.Context, tempKey kv.Key,
+ 		recPrefix := tablecodec.GenTableRecordPrefix(tableID)
+ 		rowKey := tablecodec.EncodeRecordKey(recPrefix, originHandle)
+ 		rowVal, err := getKeyInTxn(ctx, txn, rowKey)
+-		if err != nil || rowVal == nil {
+-			return nil, tempRawVal, err
++		if err != nil {
++			return nil, err
++		}
++		if rowVal == nil {
++			return findPendingTempIndexInsert(tempVal, originHandle, readerTempKeyVer)
+ 		}
+ 		// The row exists. This is the duplicated key.
+-		return originHandle, tempRawVal, nil
++		return originHandle, nil
+ 	}
+ 	// The value in temp index is not the delete marker.
+-	h, err := tablecodec.DecodeHandleInIndexValue(curElem.Value)
+-	return h, tempRawVal, err
++	return tablecodec.DecodeHandleInIndexValue(curElem.Value)
++}
++
++// Before merge, a delete can hide another handle's pending insert when the
++// normal key is absent or stale. Older merge workers can leave the same
++// history after a normal-only writer has already freed the key.
++func findPendingTempIndexInsert(history []tablecodec.TempIndexValueElem, staleOwner kv.Handle, readerTempKeyVer byte) (kv.Handle, error) {
++	if len(history) == 1 ||
++		(readerTempKeyVer != tablecodec.TempIndexKeyTypeDelete && readerTempKeyVer != tablecodec.TempIndexKeyTypeBackfill) {
++		return nil, nil
++	}
++
++	var overwritten *kv.HandleMap
++	for i := len(history) - 1; i >= 0; i-- {
++		elem := &history[i]
++		if elem.Handle == nil {
++			var err error
++			elem.Handle, err = tablecodec.DecodeHandleInIndexValue(elem.Value)
++			if err != nil {
++				return nil, err
++			}
++		}
++		// Double writes supersede earlier puts just like deletes.
++		if elem.Delete || elem.KeyVer == tablecodec.TempIndexKeyTypeMerge {
++			if over
+```
+
+**File**: `pkg/table/tables/index_test.go` (modified, +94/-1)
+```diff
+@@ -719,6 +719,87 @@ func TestUniqueIndexMergeDeleteMarkerSameHandle(t *testing.T) {
+ 		})
+ 	}
+ 
++	t.Run("pending insert behind another handle's delete", func(t *testing.T) {
++		store := testkit.CreateMockStore(t)
++		txn, err := store.Begin()
++		require.NoError(t, err)
++		defer func() { require.NoError(t, txn.Rollback()) }()
++		_, err = runningIdx.Create(ctx, txn, value, h2, nil)
++		require.NoError(t, err)
++		require.NoError(t, runningIdx.Delete(ctx, txn, value, h1))
++		dupHandle, err := runningIdx.Create(ctx, txn, value, kv.IntHandle(3), nil)
++		require.ErrorIs(t, err, kv.ErrKeyExists)
++		require.Equal(t, h2, dupHandle)
++
++		// A legacy merge can leave the same history after the normal key is freed.
++		indexKey, _, err := mergingIdx.GenIndexKey(mockCtx.ErrCtx(), time.UTC, value, h2, nil)
++		require.NoError(t, err)
++		_, tempKey, ver := tables.GenTempIdxKeyByState(mergingIdx.Meta(), indexKey)
++		dupHandle, _, err = tables.FetchDuplicatedHandleForTempIndexKey(context.Background(), tempKey, txn, ver)
++		require.NoError(t, err)
++		require.Nil(t, dupHandle)
++
++		require.NoError(t, runningIdx.Delete(ctx, txn, value, h2))
++		_, err = runningIdx.Create(ctx, txn, value, kv.IntHandle(3), nil)
++		require.NoError(t, err)
 +	})
 +
-+	detector := &ConflictDetector{
-+		allInnerJoin: false,
-+		innerEdges: []*edge{
-+			{tes: intset.NewFastIntSet(0, 1), idx: 0, joinType: base.InnerJoin, skipRules: false},
-+			{
-+				tes:           intset.NewFastIntSet(0, 1, 2, 3),
-+				idx:           2,
-+				joinType:      base.InnerJoin,
-+				skipRules:     false,
-+				leftVertexes:  intset.NewFastIntSet(0, 1),
-+				rightVertexes: intset.NewFastIntSet(2, 3),
-+			},
-+		},
-+		nonInnerEdges: []*edge{
-+			{tes: intset.NewFastIntSet(2, 3), idx: 1, joinType: base.LeftOuterJoin, skipRules: false,
-+				leftVertexes: intset.NewFastIntSet(2), rightVertexes: intset.NewFastIntSet(3)},
-+		},
++	h3, h4 := kv.IntHandle(3), kv.IntHandle(4)
++	for _, tc := range []struct {
++		name      string
++		puts      []kv.Handle
++		deletes   []kv.Handle
++		rowExists bool
++		want      kv.Handle
++	}{
++		{"latest delete removes normal owner", []kv.Handle{h2}, []kv.Handle{h1}, false, h2},
++		{"earlier delete moves normal owner", []kv.Handle{h2}, []kv.Handle{h1, h3}, true, h2},
++		{"normal owner's row is missing", []kv.Handle{h2}, []kv.Handle{h3}, false, h2},
++		{"live normal owner takes precedence", []kv.Handle{h2}, []kv.Handle{h3}, true, h1},
++		{"missing row's own put is stale", []kv.Handle{h1}, []kv.Handle{h3}, false, nil},
++		{"latest pending put wins", []kv.Handle{h2, h3}, []kv.Handle{h1}, false, h3},
++		{"older put survives a later owner's delete", []kv.Handle{h2, h3}, []kv.Handle{h3, h1}, false, h2},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			store := testkit.CreateMockStore(t)
++			txn, err := store.Begin()
++			require.NoError(t, err)
++			defer func() { require.NoError(t, txn.Rollback()) }()
++			for _, h := range tc.puts {
++				_, err = runningIdx.Create(ctx, txn, value, h, nil, table.DupKeyCheckSkip)
++				require.NoError(t, err)
++			}
++			for _, h := range tc.deletes {
++				require.NoError(t, runningIdx.Delete(ctx, txn, value, h))
++			}
++			// Backfill ingests h1 from its snapshot after the temporary writes.
++			_, err = inapplicableIdx.Create(ctx, txn, value, h1, nil)
++			require.NoError(t, err)
++			if tc.rowExists {
++				rowKey := tablecodec.EncodeRecordKey(tablecodec.GenTableRecordPrefix(tblInfo.ID), h1)
++				require.NoError(t, txn.GetMemBuffer().Set(rowKey, []byte{1}))
++			}
++
++			dupHandle, err := runningIdx.Create(ctx, txn, value, h4, nil)
++			if tc.want == nil {
++				require.NoError(t, err)
++				require.Nil(t, dupHandle)
++				return
++			}
++			require.ErrorIs(t, err, kv.ErrKeyExists)
++			require.Equal(t, tc.want, dupHandle)
++			if tc.want != h1 {
++				dupHandle, err = deleteOnlyIdx.Create(ctx, txn, value, h4, nil)
++				require.ErrorIs(t, err, kv.ErrKeyExists)
++				require.Equal(t, tc.want, dupHandle)
++
++				dupHandle, err = mergingIdx.Create(ctx, txn, value, h4, nil)
++				require.NoError(t, err)
++				require.Nil(t, dupHandle)
++			}
++		})
 +	}
 +
-+	forest := []*Node{
-+		{bitSet: intset.NewFastIntSet(2, 3), usedEdges: map[uint64]struct{}{1: {}}},
-+		{bitSet: intset.NewFastIntSet(0), usedEdges: map[uint64]struct{}{}},
-+		{bitSet: intset.NewFastIntSet(1), usedEdges: map[uint64]struct{}{}},
-+	}
+ 	t.Run("rollback delete-only marker frees the old value for a running reader", func(t *testing.T) {
+ 		store := testkit.CreateMockStore(t)
+ 		txn, err := store.Begin()
+@@ -1233,7 +1314,7 @@ func TestGlobalUniqueIndexDeleteGuardPartitionID(t *testing.T) {
+ 			idxInfo.ID = 1
+ 			idxInfo.GlobalIndexVersion = globalVer
+ 			idxInfo.State = model.StateWriteReorganization
+-			idxInfo.BackfillState = model.BackfillStateReadyToMerge
++			idxInfo.BackfillState = model.BackfillStateRunning
+ 
+ 			mockCtx := mock.NewContext()
+ 			store := testkit.CreateMockStore(t)
+@@ -1251,7 +1332,19 @@ func TestGlobalUniqueIndexDeleteGuardPartitionID(t *testing.T) {
+ 			originVal, err := idxP1.GenIndexValue(mockCtx.ErrCtx(), time.UTC, true, false, vals, h, nil, nil)
+ 			require.NoError(t, err)
+ 
++			// A temporary delete in p0 must not hide p1's pending insert with the same inner handle.
++			pendingTxn, err := store.Begin()
++			require.NoError(t, err)
++			_, err = idxP1.Create(mockCtx.GetTableCtx(), pendingTxn, vals, h, nil)
++			require.NoError(t, err)
++			require.NoError(t, idxP0.Delete(mockCtx.GetTableCtx(), pendingTxn, vals, h))
++			dupHandle, err := idxP0.Create(mockCtx.GetTableCtx(), pendingTxn, vals, h, nil)
++			require.ErrorIs(t, err, kv.ErrKeyExists)
++			require.Equal(t, kv.NewPartitionHandle(p1ID, h), dupHandle)
++			require.NoError(t, pendingTxn.Rollback())
 +
-+	result, err := makeBushyTree(ctx, detector, forest, nil, false)
-+	require.NoError(t, err,
-+		"makeBushyTree must not return an error when forest fragments can't connect")
-+	require.Nil(t, result,
-+		"makeBushyTree must return nil when forest fragments have a dead end")
-+}
+ 			// Seed p1's backfilled entry into the normal index.
++			idxInfo.BackfillState = model.BackfillStateReadyToMerge
+ 			seedTxn, err := store.Begin()
+ 			require.NoError(t, err)
+ 			require.NoError(t, seedT
 ```
 
----
-
-### Incident Patch 2: `06b0dc99` (2026-12-30)
-**Commit Message**: tools: add revert-red check for regression test verification (#75649)
-
-close pingcap/tidb#75644
-
-**File**: `build/nogo_config.json` (modified, +1/-0)
+**File**: `tests/realtikvtest/addindextest3/BUILD.bazel` (modified, +1/-1)
 ```diff
-@@ -343,6 +343,7 @@
-       "/cgo/": "ignore cgo code",
-       "/rules_go_work-*": "ignore generated code",
-       "tools/check/ut.go": "ignore tools/check code",
-+      "tools/check/revertred/main.go": "ignore tools/check code",
-       "cmd/mirror": "ignore cmd/mirror code",
-       "tools/check/xprog/xprog.go": "ignore tools/check code",
-       "cmd/pluginpkg/pluginpkg.go": "ignore cmd/pluginpkg code",
+@@ -11,7 +11,7 @@ go_test(
+         "temp_index_test.go",
+     ],
+     flaky = True,
+-    shard_count = 43,
++    shard_count = 44,
+     deps = [
+         "//pkg/config",
+         "//pkg/config/kerneltype",
 ```
 
-**File**: `tools/check/revert-red-check.sh` (added, +62/-0)
+**File**: `tests/realtikvtest/addindextest3/ingest_test.go` (modified, +52/-14)
 ```diff
-@@ -0,0 +1,62 @@
-+#!/usr/bin/env bash
-+# Copyright 2026 PingCAP, Inc.
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#     http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
+@@ -953,33 +953,35 @@ func TestAddIndexBackfillLostTempIndexValues(t *testing.T) {
+ 	tk1 := testkit.NewTestKit(t, store)
+ 	tk1.MustExec("use addindexlit;")
+ 
+-	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeAddIndexScan", func() {
++	var beforeScanErr, beforeMergeErr error
++	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeAddIndexScan", sync.OnceFunc(func() {
+ 		_, err := tk1.Exec("insert into t values (2, 0);")
+ 		assert.NoError(t, err)
+ 		_, err = tk1.Exec("delete from t where id = 1;")
+ 		assert.NoError(t, err)
+-		_, err = tk1.Exec("insert into t values (3, 0);")
+-		assert.NoError(t, err)
++		// Deleting row 1 must not hide row 2's pending insert for b = 0.
++		_, beforeScanErr = tk1.Exec("insert into t values (3, 0);")
+ 		_, err = tk1.Exec("delete from t where id = 2;")
+ 		assert.NoError(t, err)
+-	})
++		// Reuse the original handle so the backfill scan includes it.
++		_, err = tk1.Exec("insert into t values (1, 0);")
++		assert.NoError(t, err)
++	}))
+ 
+ 	beforeIngestOnce := sync.Once{}
+ 	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/ingest/beforeBackendIngest", func() {
+ 		beforeIngestOnce.Do(func() {
+-			_, err := tk1.Exec("insert into t(id) values (4);")
++			// The insert must preserve the delete so merge can remove the backfilled key for row 1.
++			_, err := tk1.Exec("delete from t where id = 1;")
+ 			assert.NoError(t, err)
+-			_, err = tk1.Exec("delete from t where id = 3;")
++			_, err = tk1.Exec("insert into t(id) values (4);")
+ 			assert.NoError(t, err)
+ 		})
+ 	})
+-	var rows [][]any
+ 	beforeMergeOnce := sync.Once{}
+ 	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeBackfillMerge", func() {
+ 		beforeMergeOnce.Do(func() {
+-			rows = tk1.MustQuery("select * from t use index();").Rows()
+-			_, err := tk1.Exec("insert into t values (3, 0);")
+-			assert.NoError(t, err)
++			_, beforeMergeErr = tk1.Exec("insert into t values (3, 0);")
+ 		})
+ 	})
+ 
+@@ -988,13 +990,49 @@ func TestAddIndexBackfillLostTempIndexValues(t *testing.T) {
+ 		require.NoError(t, failpoint.Disable("github.com/pingcap/tidb/pkg/ddl/skipReorgWorkForTempIndex"))
+ 	})
+ 
+-	tk.MustGetErrMsg("alter table t add unique index idx(b);", "[kv:1062]Duplicate entry '0' for key 't.idx'")
+-	require.Len(t, rows, 1)
+-	require.Equal(t, rows[0][0].(string), "4")
+-
++	tk.MustExec("alter table t add unique index idx(b);")
++	const duplicateErr = "[kv:1062]Duplicate entry '0' for key 't.idx'"
++	require.EqualError(t, beforeScanErr, duplicateErr)
++	require.EqualError(t, beforeMergeErr, duplicateErr)
++	tk.MustQuery("select * from t force index(idx);").Check(testkit.Rows("4 0"))
+ 	tk.MustExec("admin check table t;")
+ }
+ 
++func TestAddIndexDoubleWritePreservesPendingInsert(t *testing.T) {
++	if kerneltype.IsNextGen() {
++		t.Skip("DXF is always enabled on nextgen")
++	}
++	store := realtikvtest.CreateMockStoreAndSetup(t)
++	tk := testkit.NewTestKit(t, store)
++	tk.MustExec("drop database if exists addindexlit")
++	tk.MustExec("create database addindexlit")
++	tk.MustExec("use addindexlit")
++	tk.MustExec("set global tidb_ddl_enable_fast_reorg = on")
++	tk.MustExec("set global tidb_enable_dist_task = 0")
++	tk.MustExec("create table t(id int primary key, b int not null)")
++	tk.MustExec("insert into t values (1, 0)")
 +
-+set -euo pipefail
++	tk1 := testkit.NewTestKit(t, store)
++	tk1.MustExec("use addindexlit")
++	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeGetChunk", sync.OnceFunc(func() {
++		// The scan snapshot includes row 1, but even a partial ingest cannot have written its key yet.
++		_, err := tk1.Exec("insert into t values (4, 0)")
++		assert.NoError(t, err)
++		_, err = tk1.Exec("delete from t where id = 1")
++		assert.NoError(t, err)
++	}))
++	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeBackfillMerge", sync.OnceFunc(func() {
++		// The delete matches the backfilled owner, so ReadyToMerge accepts this double write.
++		_, err := tk1.Exec("insert into t values (3, 0)")
++		assert.NoError(t, err)
++	}))
++	testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/skipReorgWorkForTempIndex", "return(false)")
 +
-+usage() {
-+	cat <<'EOF'
-+Usage: tools/check/revert-red-check.sh [revertred flags...]
-+
-+Verify that changed/added regression tests in a diff fail when production code
-+changes are reverted to the base revision (Revert-Red gate).
-+
-+Defaults:
-+  --base "${PULL_BASE_SHA:-HEAD~1}"
-+  --head "${PULL_PULL_SHA:-HEAD}"
-+  --tags "intest"
-+
-+Exit codes:
-+  0  PASS (REVERT-RED verified) or SKIP
-+  1  FAIL (FAKE-GREEN: changed tests still passed without the production fix)
-+  2  ERROR (invalid arguments, git/build setup failure, or HEAD test failure)
-+
-+Examples:
-+  tools/check/revert-red-check.sh --base origin/master --head HEAD
-+  tools/check/revert-red-check.sh --base "$PULL_BASE_SHA" --head "$PULL_PULL_SHA" --pkgs pkg/ddl,pkg/infoschema
-+EOF
++	// Merge must still see row 4's pending insert conflicting with row 3's normal entry.
++	tk.MustGetErrMsg("alter table t add unique index idx(b)", "[kv:1062]Duplicate entry '0' for key 't.idx'")
++	tk.MustQuery("select * from t order by id").Check(testkit.Rows("3 0", "4 0"))
 +}
 +
-+for arg in "$@"; do
-+	case "$arg" in
-+		-h|--help)
-+			usage
-+			exit 0
-+			;;
-+	esac
-+done
-+
-+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-+repo_root="$(cd "${script_dir}/../.." && pwd)"
-+
-+tmp_dir="$(mktemp -d)"
-+trap 'rm -rf "${tmp_dir}"' EXIT
-+
-+cd "${repo_root}"
-+go build -o "${tmp_dir}/revertred" ./tools/check/revertred
-+set +e
-+"${tmp_dir}/revertred" --repo "${repo_root}" "$@"
-+rc=$?
-+set -e
-+exit "${rc}"
-```
-
-**File**: `tools/check/revertred/BUILD.bazel` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
-+
-+go_library(
-+    name = "revertred_lib",
-+    srcs = ["main.go"],
-+    importpath = "github.com/pingcap/tidb/tools/check/revertred",
-+    visibility = ["//visibility:private"],
-+)
-+
-+go_binary(
-+    name = "revertred",
-+    embed = [":revertred_lib"],
-+    visibility = ["//visibility:public"],
-+)
-+
-+go_test(
-+    name = "revertred_test",
-+    timeout = "short",
-+    srcs = ["main_test.go"],
-+    embed = [":revertred_lib"],
-+    flaky = True,
-+    shard_count = 8,
-+)
-```
-
-**File**: `tools/check/revertred/main.go` (added, +1537/-0)
-```diff
-@@ -0,0 +1,1537 @@
-+// Copyright 2026 PingCAP, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package main
-+
-+import (
-+	"bytes"
-+	"context"
-+	"encoding/json"
-+	"errors"
-+	"flag"
-+	"fmt"
-+	"go/ast"
-+	"go/build"
-+	"go/parser"
-+	"go/token"
-+	"io"
-+	"os"
-+	"os/exec"
-+	"path"
-+	"path/filepath"
-+	"regexp"
-+	"runtime"
-+	"sort"
-+	"strconv"
-+	"strings"
-+	"time"
-+)
-+
-+type verdictKind string
-+
-+const (
-+	verdictPass           verdictKind = "PASS"
-+	verdictFail           verdictKind = "FAIL"
-+	verdictSkip           verdictKind = "SKIP"
-+	verdictError          verdictKind = "ERROR"
-+	pkgOutcomePass        string      = "PASS"
-+	pkgOutcomePartialPass string      = "PARTIAL_PASS"
-+	pkgOutcomeRed         string      = "RED"
-+	pkgOutcomeCompileErr  string      = "COMPILE_COUPLED"
-+	pkgOutcomeSetupFail   string      = "SETUP_FAIL"
-+	pkgOutcomeNoTestsRan  string      = "NO_TESTS_RAN"
-+	pkgOutcomeUnknownFail string      = "UNKNOWN_FAIL"
-+)
-+
-+type diffPlan struct {
-+	prodRestore []string // files to checkout from base (modified, deleted, or old path of rename)
-+	prodRemove  []string // files to delete when reverting to base (added, or new path of rename)
-+	prodAll     []string // all non-test .go paths in head/base for failpoint diff scan
-+	testFiles   []string // non-deleted *_test.go files in head
-+}
-+
-+type hunkChanges struct {
-+	modified    []int // lines added or modified in head (count > 0)
-+	pureDeletes []int // anchor line in head for pure deletions (count == 0)
-+}
-+
-+type goTestEvent struct {
-+	Action  string `json:"Action"`
-+	Package string `json:"Package"`
-+	Test    string `json:"Test"`
-+	Output  string `json:"Output"`
-+}
-+
-+type pkgBaseResult struct {
-+	Pkg          string
-+	Tests        []string
-+	Outcome      string
-+	FailedTests  []string
-+	RanTests     []string
-+	PassedTests  []string
-+	SkippedTests []string
-+	CompileLines []string
-+	TailOutput   string
-+	Duration     time.Duration
-+}
-+
-+type verdict struct {
-+	Kind   verdictKind
-+	Reason string
-+	Detail string
-+}
-+
-+type options struct {
-+	repo            string
-+	base            string
-+	head            string
-+	tags            string
-+	pkgs            string
-+	timeout         time.Duration
-+	skipHead        bool
-+	enableFailpoint bool
-+}
-+
-+var (
-+	reHunk      = regexp.MustCompile(`^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@`)
-+	reFailpoint = regexp.MustCompile(`failpoint\.Inject(?:Call)?\s*\(\s*"([^"]+)"`)
-+)
-+
-+var gitOverrideEnvKeys = map[string]bool{
-+	"GIT_DIR":                          true,
-+	"GIT_WORK_TREE":                    true,
-+	"GIT_INDEX_FILE":                   true,
-+	"GIT_COMMON_DIR":                   true,
-+	"GIT_OBJECT_DIRECTORY":             true,
-+	"GIT_ALTERNATE_OBJECT_DIRECTORIES": true,
-+	"GIT_PREFIX":                       true,
-+	"GIT_SUPER_PREFIX":                 true,
-+}
-+
-+func main() {
-+	var opts options
-+	flag.StringVar(&opts.repo, "repo", ".", "Path to git repository")
-+	flag.StringVar(&opts.base, "base", firstNonEmpty(os.Getenv("PULL_BASE_SHA"), "HEAD~1"), "Base git revision")
-+	flag.StringVar(&opts.head, "head", firstNonEmpty(os.Getenv("PULL_PULL_SHA"), "HEAD"), "Head git revision")
-+	flag.StringVar(&opts.tags, "tags", "intest", "Go build tags passed to go test")
-+	flag.StringVar(&opts.pkgs, "pkgs", "", "Optional comma-separated package paths to restrict checks")
-+	flag.DurationVar(&opts.timeout, "timeout", 2*time.Minute, "Per-package go test timeout")
-+	flag.BoolVar(&opts.skipHead, "skip-head", false, "Skip running target tests on HEAD before reverting production files")
-+	flag.BoolVar(&opts.enableFailpoint, "enable-failpoint", false, "Run make failpoint-enable in the temporary worktree before testing")
-+	flag.Parse()
-+
-+	code := runCLI(opts, os.Stdout, os.Stderr)
-+	os.Exit(code)
-+}
-+
-+func firstNonEmpty(values ...string) string {
-+	for _, v := range values {
-+		if strings.TrimSpace(v) != "" {
-+			return strings.TrimSpace(v)
-+		}
-+	}
-+	return ""
-+}
-+
-+func runCLI(opts options, stdout, stderr io.Writer) int {
-+	repoAbs, err := filepath.Abs(opts.repo)
-+	if err != nil {
-+		fmt.Fprintf(stderr, "resolve repo path: %v\n", err)
-+		return 2
-+	}
-+
-+	baseSHA, err := gitOutput(repoAbs, "rev-parse", "--verify", opts.base+"^{commit}")
-+	if err != nil {
-+		fmt.Fprintf(stderr, "resolve base revision %q: %v\n", opts.base, err)
-+		return 2
-+	}
-+	headSHA, err := gitOutput(repoAbs, "rev-parse", "--verify", opts.head+"^{commit}")
-+	if err != nil {
-+		fmt.Fprintf(stderr, "resolve head revision %q: %v\n", opts.head, err)
-+
-```
-
-**File**: `tools/check/revertred/main_test.go` (added, +767/-0)
-```diff
-@@ -0,0 +1,767 @@
-+// Copyright 2026 PingCAP, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package main
-+
-+import (
-+	"bytes"
-+	"go/build"
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"reflect"
-+	"runtime"
-+	"strings"
-+	"testing"
-+	"time"
-+)
-+
-+func TestParseDiffStatusZ(t *testing.T) {
-+	raw := bytes.Join([][]byte{
-+		[]byte("M"), []byte("pkg/ddl/index.go"),
-+		[]byte("M"), []byte("pkg/ddl/café.go"),
-+		[]byte("A"), []byte("pkg/ddl/new_helper.go"),
-+		[]byte("D"), []byte("pkg/ddl/old_helper.go"),
-+		[]byte("R100"), []byte("pkg/ddl/before.go"), []byte("pkg/ddl/after.go"),
-+		[]byte("M"), []byte("pkg/ddl/café_test.go"),
-+		[]byte("D"), []byte("pkg/ddl/deleted_test.go"),
-+		[]byte("M"), []byte("README.md"),
-+	}, []byte{0})
-+
-+	plan := parseDiffStatusZ(raw)
-+	wantRestore := []string{"pkg/ddl/before.go", "pkg/ddl/café.go", "pkg/ddl/index.go", "pkg/ddl/old_helper.go"}
-+	wantRemove := []string{"pkg/ddl/after.go", "pkg/ddl/new_helper.go"}
-+	wantTests := []string{"pkg/ddl/café_test.go"}
-+
-+	if !reflect.DeepEqual(plan.prodRestore, wantRestore) {
-+		t.Fatalf("prodRestore = %v, want %v", plan.prodRestore, wantRestore)
-+	}
-+	if !reflect.DeepEqual(plan.prodRemove, wantRemove) {
-+		t.Fatalf("prodRemove = %v, want %v", plan.prodRemove, wantRemove)
-+	}
-+	if !reflect.DeepEqual(plan.testFiles, wantTests) {
-+		t.Fatalf("testFiles = %v, want %v", plan.testFiles, wantTests)
-+	}
-+}
-+
-+func TestParseHunkChangesAndWholeTestDeletion(t *testing.T) {
-+	diff := strings.Join([]string{
-+		"@@ -10,0 +11,3 @@",
-+		"+line1",
-+		"+line2",
-+		"+line3",
-+		"@@ -20 +23 @@",
-+		"-old",
-+		"+new",
-+		"@@ -30,2 +10,0 @@",
-+		"-del1",
-+		"-del2",
-+	}, "\n")
-+
-+	hc := parseHunkChanges(diff)
-+	if !reflect.DeepEqual(hc.modified, []int{11, 12, 13, 23}) {
-+		t.Fatalf("modified = %v, want [11 12 13 23]", hc.modified)
-+	}
-+	if !reflect.DeepEqual(hc.pureDeletes, []int{10}) {
-+		t.Fatalf("pureDeletes = %v, want [10]", hc.pureDeletes)
-+	}
-+
-+	// Verify deleting a whole TestDeleted right after TestExisting's closing '}' (line 10)
-+	// does NOT select TestExisting, whereas deleting a line inside TestExisting (line 9) DOES.
-+	dir := t.TempDir()
-+	path := filepath.Join(dir, "sample_test.go")
-+	src := `package sample
-+
-+import "testing"
-+
-+func TestMain(m *testing.M) {}
-+
-+func TestExisting(t *testing.T) {
-+	// line 8
-+	// line 9
-+}
-+`
-+	if err := os.WriteFile(path, []byte(src), 0o644); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	tags := buildTagSet("intest")
-+	tests, _, err := extractChangedTestsFromFile(path, hunkChanges{pureDeletes: []int{10}}, tags)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if len(tests) != 0 {
-+		t.Fatalf("expected deletion after closing brace not to select TestExisting, got %v", tests)
-+	}
-+
-+	tests, _, err = extractChangedTestsFromFile(path, hunkChanges{pureDeletes: []int{9}}, tags)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if !reflect.DeepEqual(tests, []string{"TestExisting"}) {
-+		t.Fatalf("expected deletion inside body to select TestExisting, got %v", tests)
-+	}
-+
-+	// Deleting the first statement in TestExisting anchors on the opening line (line 7).
-+	tests, _, err = extractChangedTestsFromFile(path, hunkChanges{pureDeletes: []int{7}}, tags)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if !reflect.DeepEqual(tests, []string{"TestExisting"}) {
-+		t.Fatalf("expected deletion on opening line to select TestExisting, got %v", tests)
-+	}
-+}
-+
-+func TestBuildConstraintEvaluation(t *testing.T) {
-+	dir := t.TempDir()
-+	longHeader := strings.Repeat("// Copyright license header padding line for >512 bytes.\n", 15)
-+	tags := buildTagSet("intest")
-+
-+	// 1. //go:build realtikv after a >512-byte license header must be skipped when realtikv tag is absent.
-+	rtPath := filepath.Join(dir, "rt_test.go")
-+	rtSrc := longHeader + "\n//go:build realtikv\n\npackage sample\nimport \"testing\"\nfunc TestRT(t *testing.T) {}\n"
-+	if err := os.WriteFile(rtPath, []byte(rtSrc), 0o644); err != nil {
-+		t.Fatal(err)
-+	}
-+	tests, skipped, err := extractChangedTestsFromFile(rtPath, hunkChanges{modified: []int{21}}, tags)
-+	if err != nil || !skipped || len(tests) != 0 {
-+		t.Fatalf("expected realtikv after long header to skip, got tests=%v skipped=%v err=%v", tests, skipped, err)
-+	}
-+
-+	// 1b. //go:build realtikv MUST still be skipped even when --tags includes realtikv.
-+	rtTags := buildTagSet("intest,realtikv")
-+	tests, skipped, err = extractChangedTestsFromFile(rtPath, hunkChanges{modified: []int{21}}, rtTags)
-+	if err != nil || !skipped || len(tests) != 0 {
-+		t.Fata
-```
-
----
-
-### Incident Patch 3: `ac246024` (2026-12-30)
-**Commit Message**: *: update client-go for graceful BatchCommands reconnects and bounded RPC error labels (#75851)
-
-ref pingcap/tidb#75747
-
-**File**: `DEPS.bzl` (modified, +4/-4)
-```diff
-@@ -4107,8 +4107,8 @@ def go_deps():
-         name = "com_github_pingcap_kvproto",
-         build_file_proto_mode = "disable_global",
-         importpath = "github.com/pingcap/kvproto",
--        sum = "h1:+qYWHA5QW97kec7OPvaNiJLiyDGtnFpzTgHHBVp035A=",
--        version = "v0.0.0-20261210054847-a97a75c2105a",
-+        sum = "h1:qZ/jn4hBKUq9N3mcnenhPldnBWb/88BuBYILU/7CWIM=",
-+        version = "v0.0.0-20261222034430-337d4a9121e7",
-     )
-     go_repository(
-         name = "com_github_pingcap_log",
-@@ -4892,8 +4892,8 @@ def go_deps():
-         build_tags = ["nextgen", "intest"],
-         build_file_proto_mode = "disable_global",
-         importpath = "github.com/tikv/client-go/v2",
--        sum = "h1:tFRUwVCvbQdDC3+Ssn1PmEqwgiaAj2yjYSFVuMCCX4M=",
--        version = "v2.0.8-0.20261222063527-2acc03cda986",
-+        sum = "h1:/3X1PTdVuvVKY1CYtZnojbpIA4ZGHNBT9cBGf2CIW6c=",
-+        version = "v2.0.8-0.20261230044629-bc42b92c6fb5",
-     )
-     go_repository(
-         name = "com_github_tikv_pd_client",
-```
-
-**File**: `go.mod` (modified, +2/-2)
-```diff
-@@ -103,7 +103,7 @@ require (
- 	github.com/pingcap/errors v0.11.5-0.20260508054701-306e305bcf41
- 	github.com/pingcap/failpoint v0.0.0-20240528011301-b51a646c7c86
- 	github.com/pingcap/fn v1.0.0
--	github.com/pingcap/kvproto v0.0.0-20261210054847-a97a75c2105a
-+	github.com/pingcap/kvproto v0.0.0-20261222034430-337d4a9121e7
- 	github.com/pingcap/log v1.1.1-0.20261007233122-0034994d1a22
- 	github.com/pingcap/metering_sdk v0.0.0-20261118092607-18aaee053664
- 	github.com/pingcap/sysutil v1.0.1-0.20240311050922-ae81ee01f3a5
-@@ -128,7 +128,7 @@ require (
- 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.142
- 	github.com/tiancaiamao/appdash v0.0.0-20181126055449-889f96f722a2
- 	github.com/tiancaiamao/gp v0.0.0-20221230034425-4025bc8a4d4a
--	github.com/tikv/client-go/v2 v2.0.8-0.20261222063527-2acc03cda986
-+	github.com/tikv/client-go/v2 v2.0.8-0.20261230044629-bc42b92c6fb5
- 	github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb
- 	github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c
- 	github.com/twmb/murmur3 v1.1.6
-```
-
-**File**: `go.sum` (modified, +4/-4)
-```diff
-@@ -2214,8 +2214,8 @@ github.com/pingcap/fn v1.0.0/go.mod h1:u9WZ1ZiOD1RpNhcI42RucFh/lBuzTu6rw88a+oF2Z
- github.com/pingcap/goleveldb v0.0.0-20191226122134-f82aafb29989 h1:surzm05a8C9dN8dIUmo4Be2+pMRb6f55i+UIYrluu2E=
- github.com/pingcap/goleveldb v0.0.0-20191226122134-f82aafb29989/go.mod h1:O17XtbryoCJhkKGbT62+L2OlrniwqiGLSqrmdHCMzZw=
- github.com/pingcap/kvproto v0.0.0-20191211054548-3c6b38ea5107/go.mod h1:WWLmULLO7l8IOcQG+t+ItJ3fEcrL5FxF0Wu+HrMy26w=
--github.com/pingcap/kvproto v0.0.0-20261210054847-a97a75c2105a h1:+qYWHA5QW97kec7OPvaNiJLiyDGtnFpzTgHHBVp035A=
--github.com/pingcap/kvproto v0.0.0-20261210054847-a97a75c2105a/go.mod h1:qG7j7SYAf4RELZLKRljP02ivjFhr0gJL7ii1t13Js+k=
-+github.com/pingcap/kvproto v0.0.0-20261222034430-337d4a9121e7 h1:qZ/jn4hBKUq9N3mcnenhPldnBWb/88BuBYILU/7CWIM=
-+github.com/pingcap/kvproto v0.0.0-20261222034430-337d4a9121e7/go.mod h1:qG7j7SYAf4RELZLKRljP02ivjFhr0gJL7ii1t13Js+k=
- github.com/pingcap/log v0.0.0-20210625125904-98ed8e2eb1c7/go.mod h1:8AanEdAHATuRurdGxZXBz0At+9avep+ub7U1AGYLIMM=
- github.com/pingcap/log v1.1.0/go.mod h1:DWQW5jICDR7UJh4HtxXSM20Churx4CQL0fwL/SoOSA4=
- github.com/pingcap/log v1.1.1-0.20261007233122-0034994d1a22 h1:roxS/6JKWcGS+hyfe5pioftbUmeTKbPkDBY67d7THIU=
-@@ -2418,8 +2418,8 @@ github.com/tidwall/pretty v1.2.1 h1:qjsOFOWWQl+N3RsoF5/ssm1pHmJJwhjlSbZ51I6wMl4=
- github.com/tidwall/pretty v1.2.1/go.mod h1:ITEVvHYasfjBbM0u2Pg8T2nJnzm8xPwvNhhsoaGGjNU=
- github.com/tidwall/sjson v1.2.5 h1:kLy8mja+1c9jlljvWTlSazM7cKDRfJuR/bOJhcY5NcY=
- github.com/tidwall/sjson v1.2.5/go.mod h1:Fvgq9kS/6ociJEDnK0Fk1cpYF4FIW6ZF7LAe+6jwd28=
--github.com/tikv/client-go/v2 v2.0.8-0.20261222063527-2acc03cda986 h1:tFRUwVCvbQdDC3+Ssn1PmEqwgiaAj2yjYSFVuMCCX4M=
--github.com/tikv/client-go/v2 v2.0.8-0.20261222063527-2acc03cda986/go.mod h1:I9iRAd//OCwKDMRinkq4r/N5I2oN88hy+vUyQWVlKrA=
-+github.com/tikv/client-go/v2 v2.0.8-0.20261230044629-bc42b92c6fb5 h1:/3X1PTdVuvVKY1CYtZnojbpIA4ZGHNBT9cBGf2CIW6c=
-+github.com/tikv/client-go/v2 v2.0.8-0.20261230044629-bc42b92c6fb5/go.mod h1:pZZHIKz1udIi5wjRfnI1HVXk0+JGF1QYAEeI78Vnguw=
- github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb h1:R0Ijy0sooyj8RzU0f8L0KfZ2raeI3rlXD+irzkPy4kE=
- github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb/go.mod h1:AY8E4YgwG2LwpGeunktleUptZ22HVPT32YuA+bwsz9c=
- github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c h1:d/FUP8GD4QiY/rdFzZmBu3KqL9eBNVzMu7W/5pGkaMM=
+ func TestAddIndexInsertSameOriginIndexValue(t *testing.T) {
+ 	if kerneltype.IsNextGen() {
+ 		t.Skip("DXF is always enabled on nextgen")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #75909** (2026-12-30): mvservice: use the session time zone for the history heartbeat cutoff (@windtalker)
-- **PR #75907** (2026-12-30): parser, executor, privilege: strictly validate caching_sha2_password and tidb_sm3_password hash format (@YangKeao)
-- **PR #75862** (2026-12-30): [release-nextgen-202609] domain: trigger topology sync immediately on server label update (@ti-chi-bot[bot])
-- **PR #75861** (2026-12-30): [release-nextgen-202603] domain: trigger topology sync immediately on server label update (@ti-chi-bot[bot])
-- **PR #75851** (2026-12-30): *: update client-go for graceful BatchCommands reconnects and bounded RPC error labels (@lcwangchao)
-- **PR #75841** (2026-12-30): executor: enforce session write restrictions for materialized view statements (@windtalker)
+- **PR #76083** (2026-12-31): executor: optimize single-column integer key comparisons in Hash Join v1 (@gengliqi)
+- **PR #76073** (2026-12-31): planner: fix index merge handle columns (#65798) | tidb-test=pr/2878 (@AilinKid)
+- **PR #76070** (2026-12-31): ddl: retry PD errors during the write-only step of DROP PARTITION (@D3Hunter)
+- **PR #76055** (2026-12-31): session: reject IS_FREE_LOCK() and IS_USED_LOCK() in diagnostic mode (@qw4990)
+- **PR #76001** (closed): planner, expression: support FTS_SCORE() for full-text queries (@JinheLin)
+- **PR #75979** (2026-12-31): [release-8.5] planner: ignore local temporary tables for statements on normal objects (@ti-chi-bot[bot])
 
 ---
 
@@ -2861,31 +3527,40 @@ ref pingcap/tidb#75747
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. planner: fix nil pointer panic in join reorder with forced non-cartesian join
+## X. executor: fix deadlock in parallel HashAggExec.Close() when finalOutputCh is ful
 
 **RULE**:
-When implementing operations in `pkg/planner/core/casetest/rule/BUILD.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/executor/aggregate/BUILD.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8faa1251`: planner: fix nil pointer panic in join reorder with forced non-cartesian join. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c2696b3`: executor: fix deadlock in parallel HashAggExec.Close() when finalOutputCh is full. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/planner/core/casetest/rule/BUILD.bazel`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/aggregate/BUILD.bazel`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    shard_count = 36,
+    srcs = [
+        "agg_hash_close_test.go",
+        "agg_spill_test.go",
+    ],
+    embed = [":aggregate"],
+    shard_count = 13,
+        "//pkg/util/sqlkiller",
+        "@com_github_twmb_murmur3//:murmur3",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    shard_count = 35,
+    srcs = ["agg_spill_test.go"],
+    shard_count = 6,
+        ":aggregate",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8faa1251` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c2696b3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-BQDG",
-    "timestamp": "2026-12-30T00:27:47.140Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "16991979a2671460e49e90f48a3ce250f78d4bc638654503bf6dbc1112329d70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-U1RR",
-    "timestamp": "2026-12-30T00:42:01.719Z",
-    "repository": "Saffsanity/sill",
-    "learningId": "learn-github-saffsanity-sill",
-    "contentHash": "36829268471b5b77b20191da8c92dd43e4e2ec2c0145e9e562f0daa6a7d44268",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-U3W2",
-    "timestamp": "2026-12-30T00:42:04.466Z",
-    "repository": "aquasecurity/trivy",
-    "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "9b55b22eac1d9b3ea971300f4a90e01f74526f25cc9b52df95f239d8d4ab1453",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-FRX1",
-    "timestamp": "2026-12-30T00:58:55.381Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "8069cf01298e7c9fff0ce75e99710ada1296e625f246e1a6e1ec0b7eed1145fd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-FWB7",
-    "timestamp": "2026-12-30T00:59:01.075Z",
-    "repository": "gauthierpiarrette/highball",
-    "learningId": "learn-github-gauthierpiarrette-highball",
-    "contentHash": "bd9cab92986e73a74aa2e2506d40abc6c882f91b25cc781c8ccf81108024990b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-FYL1",
     "timestamp": "2026-12-30T00:59:04.021Z",
     "repository": "pulumi/pulumi",
@@ -7490,6 +7415,81 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "2d83739743757286d65156afddebe664215beda12ea37fe2cb784f5d3d406b54",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-L6VS",
+    "timestamp": "2027-01-01T01:34:28.120Z",
+    "repository": "Lakonik/pi-H3",
+    "learningId": "learn-huggingface-lakonik-pi-h3",
+    "contentHash": "9361661ea0094e49c7148758e2b6be2d879c3ffc89fce97dc2ff816b25519a94",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-L9RR",
+    "timestamp": "2027-01-01T01:34:31.863Z",
+    "repository": "biomejs/biome",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "7d1c623e75647f1380b4ad4eb2e7fa6c47cb54b3baccc4f0344e4454b6be0071",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-LD7Z",
+    "timestamp": "2027-01-01T01:34:36.335Z",
+    "repository": "CrossPaste/crosspaste-desktop",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "4a54f87b5a5e6c5a752dc35c69ea1ce84b8f4f385805fb9880bee4bee6c2e728",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-LFGD",
+    "timestamp": "2027-01-01T01:34:39.229Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "e104a5b4e8e96a1ef68aa2a496f517b97728e39d5b02bffe07b3db1ef7981b1f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-LJTE",
+    "timestamp": "2027-01-01T01:34:44.882Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "ff52ca04066cc2891eaeb8cc2181a94372c6feae844f9f17f9293bbc7a25bbd6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

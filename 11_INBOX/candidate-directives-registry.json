@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T01:17:20.107Z",
+  "last_updated": "2027-01-01T01:35:05.682Z",
   "directives": [
     {
       "id": "CD-001",
@@ -212028,6 +212028,68 @@
       "source_repo": "microsoft-react-native-windows",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2C20AB-reactnativeisland-double-surface-start-a.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-LQDC",
+      "directive_title": "format/css): prevent hang on syntax errors in comma-separated values",
+      "source_repo": "biomejs-biome-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LQDC-format-css-prevent-hang-on-syntax-errors-in-comma-separated-values.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-LZV4",
+      "directive_title": ":bug: Harden v3.0.1 config recovery, SQLite pool, native formats sync, SMAppServ",
+      "source_repo": "crosspaste-crosspaste-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LZV4-bug-harden-v3-0-1-config-recovery-sqlite-pool-native-formats-sync-smappserv.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-LFY9",
+      "directive_title": "fix deadlock in parallel HashAggExec.Close() when finalOutputCh is ful",
+      "source_repo": "pingcap/tidb",
+      "source_commit": "fca17545",
+      "staged_file": "11_INBOX/candidate-directives/CD-LFY9-fix-deadlock-in-parallel-hashaggexec-close-when-finaloutputch-is-ful.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-LK9V",
+      "directive_title": "[BugFix] Walk each view body and look up each table's policies once in the plann",
+      "source_repo": "StarRocks/starrocks",
+      "source_commit": "08ed12a4",
+      "staged_file": "11_INBOX/candidate-directives/CD-LK9V-bugfix-walk-each-view-body-and-look-up-each-table-s-policies-once-in-the-plann.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F024F7",
+      "directive_title": "format/css): prevent hang on syntax errors in comma-separated values",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "biomejs-biome",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F024F7-format-css-prevent-hang-on-syntax-errors.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-D16262",
+      "directive_title": ":bug: Harden v3.0.1 config recovery, SQLite pool, native formats sync, SMAppServ",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crosspaste-crosspaste-desktop",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D16262--bug-harden-v3-0-1-config-recovery-sqlit.md",
       "staged_date": "2027-01-01"
     }
   ]

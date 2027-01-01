@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T01:17:21.113Z",
+  "last_updated": "2027-01-01T01:35:06.616Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43578,
+  "total_items": 43586,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227559,8 +227559,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "b1e30973",
-      "content_hash": "58097d714e02bf5edb73e1aae4621a380808add7ce1173730858e2f8ae7a8c54",
+      "source_version": "fca17545",
+      "content_hash": "e104a5b4e8e96a1ef68aa2a496f517b97728e39d5b02bffe07b3db1ef7981b1f",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -227763,6 +227763,11 @@
           "number": 16658,
           "title": "fix nil pointer panic in join reorder with forced non-cartesian join",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16869,
+          "title": "fix deadlock in parallel HashAggExec.Close() when finalOutputCh is ful",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227770,7 +227775,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T18:30:15.221Z",
+      "verified_at": "2027-01-01T01:34:38.602Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227812,10 +227817,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "b1e30973",
-      "content_hash": "229db349a28e14f2e121dbaca261aa8e016a2b18684a76a149f90c0b8ca5f0e5",
+      "source_version": "fca17545",
+      "content_hash": "738ede575abb0b45d321de900abc49cad99f3c0e4b8d61a1fef8001265fa05bd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-30T18:30:17.032Z"
+      "persisted_at": "2027-01-01T01:34:40.373Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -227824,10 +227829,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "9446c338",
-      "content_hash": "4fbfb4d3ad2875067966b008f30f5206ebcc441ab2b778db085490e71c66dda1",
+      "source_version": "fca17545",
+      "content_hash": "116705e03fae57ae5d1cbc105db0ba0e41a2253bfd9842e6edc8525a572645a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T08:59:31.398Z"
+      "persisted_at": "2027-01-01T01:34:40.823Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -245502,8 +245507,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "9a64530b",
-      "content_hash": "7cb9089faf51fb39adc95e048aa720a0a4a4e3bc5c49b97d7f2b102a15bc1464",
+      "source_version": "e2e4c252",
+      "content_hash": "7d1c623e75647f1380b4ad4eb2e7fa6c47cb54b3baccc4f0344e4454b6be0071",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -245676,6 +245681,11 @@
           "number": 16523,
           "title": "reject reversed bounds in random()",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16867,
+          "title": "format/css): prevent hang on syntax errors in comma-separated values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245683,7 +245693,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T01:13:34.179Z",
+      "verified_at": "2027-01-01T01:34:31.123Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245737,10 +245747,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "9a64530b",
-      "content_hash": "551e6af7a68cc09fc7862ae601e95ce4a7dd393173479d7a66df10516a8bde8b",
+      "source_version": "e2e4c252",
+      "content_hash": "a33075e971fff09b837984684c6e5cd6d748867c769724c601a761a47dacbbfb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T01:13:35.867Z"
+      "persisted_at": "2027-01-01T01:34:33.683Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -246018,9 +246028,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "b344f7787ab1ff29dde3bd0f7878175a4d1a1297b23d767535e84e7a68341909",
+      "content_hash": "475af9cfa1a6b0c9556512fb429bbf5d0e80d80d4b83c7f7e2965304f2a7e353",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T01:13:53.780Z"
+      "persisted_at": "2027-01-01T01:34:54.306Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -248232,8 +248242,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "fbea5e43",
-      "content_hash": "c689467795ffc60b6317c6a4ca3bc687d931c32876b78b286e7acb72cb9bf961",
+      "source_version": "08ed12a4",
+      "content_hash": "ff52ca04066cc2891eaeb8cc2181a94372c6feae844f9f17f9293bbc7a25bbd6",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -248456,6 +248466,11 @@
           "number": 16352,
           "title": "[BugFix] Fix the profile of a failed query saying Finished or Running",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16870,
+          "title": "[BugFix] Walk each view body and look up each table's policies once in the plann",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248463,7 +248478,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T02:03:33.060Z",
+      "verified_at": "2027-01-01T01:34:44.274Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248505,10 +248520,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "fbea5e43",
-      "content_hash": "65a62b6cfd7a792954b5a47093a828150deb319f92a62d65a8ed0c86b5f4c585",
+      "source_version": "08ed12a4",
+      "content_hash": "3887ae1612c83c4d24ddccf4d4b7bad54516150f3bac655192e60a8635a754ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T02:03:34.771Z"
+      "persisted_at": "2027-01-01T01:34:45.974Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -248517,10 +248532,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "fbea5e43",
-      "content_hash": "f5b5a9d9105b1e2a2b43fe33d3f8c3f473bd9e8f278a37832ca483a08174000f",
+      "source_version": "08ed12a4",
+      "content_hash": "837f63cab2c2398d0a199adbd73c432d3dc0e7957279140b466dc0d7ed99ee20",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T02:03:35.341Z"
+      "persisted_at": "2027-01-01T01:34:46.417Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -264237,8 +264252,8 @@
       "slug": "crosspaste-crosspaste-desktop",
       "platform": "github",
       "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-      "source_version": "7fe2bbd4",
-      "content_hash": "2f72329ed7a49f74ae0a0001af413c6eb39428af3e049ee45a9cb0324d39aeb7",
+      "source_version": "b89e94af",
+      "content_hash": "4a54f87b5a5e6c5a752dc35c69ea1ce84b8f4f385805fb9880bee4bee6c2e728",
       "dossier_path": "07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
       "promoted_rules": [
@@ -264336,6 +264351,11 @@
           "number": 16209,
           "title": ":bug: enforce enableEncryptSync across all paired sync routes with client retry",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16868,
+          "title": ":bug: Harden v3.0.1 config recovery, SQLite pool, native formats sync, SMAppServ",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264343,7 +264363,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T23:52:01.236Z",
+      "verified_at": "2027-01-01T01:34:35.727Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264458,9 +264478,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crosspaste-crosspaste-desktop-learnings",
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "1269589f1b83273ced67ecaa8926bdc04e241a098d8db060651982da1422130b",
+      "content_hash": "ff427ad7bd82456d02a3be7b73d1ed808dc2566bcd4188453aa930c85205342f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T23:52:16.789Z"
+      "persisted_at": "2027-01-01T01:35:06.616Z"
     },
     "learn-github-1jehuang-jcode": {
       "learning_id": "learn-github-1jehuang-jcode",
@@ -316085,10 +316105,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "repository": "CrossPaste/crosspaste-desktop",
-      "source_version": "7fe2bbd4",
-      "content_hash": "a0035ad297565994036e75ca001c75570fd5322f74fa189bb6c68ed1daedbf7f",
+      "source_version": "b89e94af",
+      "content_hash": "a5c061e42919121d43960b84ba2f168632f6407fe98f99441677143e8e9f2952",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T23:52:02.784Z"
+      "persisted_at": "2027-01-01T01:34:37.770Z"
     },
     "rule-9168": {
       "learning_id": "rule-9168",
@@ -316300,9 +316320,9 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a1053a7eba9c8e4bcf9b6687bae67fd222bebe0f4219a5c8bae3fb059525acd",
+      "content_hash": "5302a2f0e3be659b0af77218706a687324f7a8f609bdba19338758d32a9f7a91",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T23:52:16.021Z"
+      "persisted_at": "2027-01-01T01:35:06.171Z"
     },
     "rule-9173": {
       "learning_id": "rule-9173",
@@ -350515,7 +350535,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Lakonik/pi-H3",
       "source_version": "hf-lakonik-pi-h3",
-      "content_hash": "97f09c7188a630080a0f0ce52725ba804aae3893a175a632a96d5ee8597ceace",
+      "content_hash": "9361661ea0094e49c7148758e2b6be2d879c3ffc89fce97dc2ff816b25519a94",
       "dossier_path": "07_PROJECT_LEARNING/hf-lakonik-pi-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lakonik-pi-h3-learnings.md",
       "promoted_rules": [],
@@ -350524,7 +350544,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T19:45:54.711Z",
+      "verified_at": "2027-01-01T01:34:27.557Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -350541,9 +350561,9 @@
       "title": "Research & Knowledge Intelligence: Lakonik/pi-H3 Core Invariants",
       "repository": "Lakonik/pi-H3",
       "source_version": "hf-lakonik-pi-h3",
-      "content_hash": "3c7af9034538f227808098dcba70682055c854b22a42244dfa85bc97ba8e04c4",
+      "content_hash": "667db0223f028cce6beb9e6bdbd68cf10a480e7fbf15396d1e6e142671bcf6c5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T19:45:55.743Z"
+      "persisted_at": "2027-01-01T01:34:28.790Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lakonik-pi-h3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-lakonik-pi-h3-learnings-core-invariants",
@@ -350553,9 +350573,9 @@
       "title": "Research & Knowledge Intelligence: hf-lakonik-pi-h3-learnings Core Invariants",
       "repository": "hf-lakonik-pi-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "1eadf3bb14f61c1496bbb05d25354cf188bbadb78c818d8f70d8ddb36e07fc7e",
+      "content_hash": "57fdb1378386a2890a90a1cff58aa1727e42460334c88133f7b27690b5316c7b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T19:46:20.099Z"
+      "persisted_at": "2027-01-01T01:34:55.421Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants",
@@ -577976,10 +577996,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-biomejs-biome-quality-verification-intelligence-biomejs-biome-core-invariants.md",
       "title": "Quality & Verification Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "1d7f6a4f",
-      "content_hash": "3d42f3c6ab478cd77f7bdc26774ff675ae5121240471394ca38ae891586492c6",
+      "source_version": "e2e4c252",
+      "content_hash": "4033aaef01f9301e5a5ba851a3794a518bc25bcc03db1e513849769f136a80fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:04:21.170Z"
+      "persisted_at": "2027-01-01T01:34:33.187Z"
     },
     "rule-15852": {
       "learning_id": "rule-15852",
@@ -578027,9 +578047,9 @@
       "title": "Quality & Verification Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b812ba4141b80094c3d0de78344ac884f847da8858cadc92c3bca9d540f79c5",
+      "content_hash": "e9856aa135ffadf8cedad62fc8684cee0a208c9781b6d8341ddfd266ef667f02",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:04:32.875Z"
+      "persisted_at": "2027-01-01T01:34:53.867Z"
     },
     "candidate_directive-xr-crash-when-the-app-closes-or-relaunches-on-a-headset": {
       "item_id": "candidate_directive-xr-crash-when-the-app-closes-or-relaunches-on-a-headset",
@@ -615312,6 +615332,110 @@
       "content_hash": "a1ae8f96794f1f886894d4ee87a4ef36aa4b96815837129125129d1c20080b6e",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T01:17:20.107Z"
+    },
+    "rule-16867": {
+      "learning_id": "rule-16867",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16867,
+      "title": "format/css): prevent hang on syntax errors in comma-separated values",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "e2e4c252",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T01:34:31.123Z"
+    },
+    "candidate_directive-format-css-prevent-hang-on-syntax-errors-in-comma-separated-values": {
+      "item_id": "candidate_directive-format-css-prevent-hang-on-syntax-errors-in-comma-separated-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LQDC-format-css-prevent-hang-on-syntax-errors-in-comma-separated-values.md",
+      "title": "format/css): prevent hang on syntax errors in comma-separated values",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "deedd0292f385288da1d44e83b79a0f4222852e7f784e7c7545a41da202a8ca3",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T01:34:53.377Z"
+    },
+    "rule-16868": {
+      "learning_id": "rule-16868",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16868,
+      "title": ":bug: Harden v3.0.1 config recovery, SQLite pool, native formats sync, SMAppServ",
+      "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
+      "source_version": "b89e94af",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T01:34:35.727Z"
+    },
+    "candidate_directive-bug-harden-v3-0-1-config-recovery-sqlite-pool-native-formats-sync-smappserv": {
+      "item_id": "candidate_directive-bug-harden-v3-0-1-config-recovery-sqlite-pool-native-formats-sync-smappserv",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LZV4-bug-harden-v3-0-1-config-recovery-sqlite-pool-native-formats-sync-smappserv.md",
+      "title": ":bug: Harden v3.0.1 config recovery, SQLite pool, native formats sync, SMAppServ",
+      "repository": "crosspaste-crosspaste-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a39bed607e0a45bd76eeb8216f680f9a21414afc496c47491a2bf86fdde0137",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T01:35:05.682Z"
+    },
+    "rule-16869": {
+      "learning_id": "rule-16869",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16869,
+      "title": "fix deadlock in parallel HashAggExec.Close() when finalOutputCh is ful",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "fca17545",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T01:34:38.602Z"
+    },
+    "candidate_directive-fix-deadlock-in-parallel-hashaggexec-close-when-finaloutputch-is-ful": {
+      "item_id": "candidate_directive-fix-deadlock-in-parallel-hashaggexec-close-when-finaloutputch-is-ful",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LFY9-fix-deadlock-in-parallel-hashaggexec-close-when-finaloutputch-is-ful.md",
+      "title": "fix deadlock in parallel HashAggExec.Close() when finalOutputCh is ful",
+      "repository": "pingcap/tidb",
+      "source_version": "fca17545",
+      "content_hash": "8914d919c8d74c6a748884b7c2e3429552fbcf1aa60bc99334b9fb406a4e832e",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T01:34:39.875Z"
+    },
+    "rule-16870": {
+      "learning_id": "rule-16870",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16870,
+      "title": "[BugFix] Walk each view body and look up each table's policies once in the plann",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "08ed12a4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T01:34:44.274Z"
+    },
+    "candidate_directive-bugfix-walk-each-view-body-and-look-up-each-table-s-policies-once-in-the-plann": {
+      "item_id": "candidate_directive-bugfix-walk-each-view-body-and-look-up-each-table-s-policies-once-in-the-plann",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LK9V-bugfix-walk-each-view-body-and-look-up-each-table-s-policies-once-in-the-plann.md",
+      "title": "[BugFix] Walk each view body and look up each table's policies once in the plann",
+      "repository": "StarRocks/starrocks",
+      "source_version": "08ed12a4",
+      "content_hash": "e81da2958e63937a52c518398f73fe860d648b744558665a26c539d0d7e44574",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T01:34:45.477Z"
     }
   },
   "ai-builder-brain": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "CrossPaste/crosspaste-desktop",
   "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-  "source_version": "7fe2bbd4",
+  "source_version": "b89e94af",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-27T23:52:02.310Z",
+  "timestamp": "2027-01-01T01:34:37.193Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crosspaste-crosspaste-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `7fe2bbd4`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-27T23:52:02.310Z`  
+> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `b89e94af`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2027-01-01T01:34:37.193Z`  
 > **Learning ID**: `learn-github-crosspaste-crosspaste-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `CrossPaste/crosspaste-desktop` (Commit: `7fe2bbd4`)
+- **Target Repository**: `CrossPaste/crosspaste-desktop` (Commit: `b89e94af`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T23:51:59.252Z  
+> **Harvest Timestamp**: 2027-01-01T01:34:33.549Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cross-device clipboard sync for macOS, Windows & Linux — end-to-end encrypted, LAN-only, no cloud. OCR, CLI and MCP server built in.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2813 stars
+- **Stars / Engagement**: 2824 stars
 
 ---
 
@@ -61,6 +61,7 @@ use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 
 use crosspaste_ui_core::{AppHost, SyncStatus, UiError};
+use tracing::{error, info, warn};
 
 /// High-level host lifecycle state presented to the GTK shell.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -222,9 +223,17 @@ impl<H: LifecycleHost> AppLifecycleController<H> {
                     };
 
                     if should_discard {
+                        info!(
+                            "Discarding newly started host because shutdown was already requested"
+                        );
                         started.shutdown();
                         on_state(HostLifecycleState::Stopped);
                     } else {
+                        info!(
+                            app_instance_id = %app_instance_id,
+                            ?sync_status,
+                            "Linux host lifecycle transitioned to Running"
+                        );
                         on_state(HostLifecycleState::Running {
                             sync_status,
                             app_instance_id,
@@ -232,6 +241,10 @@ impl<H: LifecycleHost> AppLifecycleController<H> {
                     }
                 }
                 Err(UiError::AlreadyRunning { running_pid }) => {
+                    warn!(
+                        ?running_pid,
+                        "Another CrossPaste instance is already running"
+                    );
                     state
                         .lock()
                         .unwrap_or_else(|poisoned| poisoned.into_inner())
@@ -239,6 +252,7 @@ impl<H: LifecycleHost> AppLifecycleController<H> {
                     on_state(HostLifecycleState::AlreadyRunning { running_pid });
                 }
                 Err(err) => {
+                    error!(error = %err, "Linux host startup failed");
                     state
                         .lock()
                         .unwrap_or_else(|poisoned| poisoned.into_inner())
@@ -341,23 +355,7 @@ mod tests {
         }
 
         fn shutdown(&self) {
-            self.shutdown_called.store(true, Ordering::SeqCst);
-        }
-    }
-
-    fn wait_for_states(
-        states: &Arc<(Mutex<Vec<HostLifecycleState>>, Condvar)>,
-        predicate: impl Fn(&[HostLifecycleState]) -> bool,
-    ) -> Vec<HostLifecycleState> {
-        let deadline = Instant::now() + Duration::from_secs(3);
-        let mut guard = states.0.lock().unwrap();
-        while !predicate(&guard) {
-            let remaining = deadline.saturating_duration_since(Instant::now());
-            assert!(
-                !remaining.is_zero(),
-                "timed out waiting for states: {guard:?}"
-            );
-            guard = states.1.wait_timeout(guard, remaining).unwrap
+            self.shutdown_cal
 ```
 
 ### Core Architecture Module: `apps/linux/src/ui/main_window/lifecycle.rs`
@@ -400,22 +398,12 @@ impl MainWindowController {
             .borrow_mut()
             .navigate_and_clear_stack(route, None);
         self.on_route_changed(prev_route, route, trigger);
-        self.account_check_session_if_due();
-        let show_removed = {
-            let store = self.stores.account.borrow();
-            let snap = store.snapshot();
-            !snap.signed_in && snap.removed_from_account
-        };
-        if show_removed && self.active_app_modal.borrow().is_none() {
-            self.open_app_modal(ActiveAppModal::AccountRemovedNotice);
-        }
 
         if let Some(token) = activation_token {
             self.window.set_startup_id(&token);
         }
         self.window.set_visible(true);
         self.window.present();
-        self.render_devices_modal();
         if self.always_on_top.get() {
             self.apply_x11_always_on_top();
         }
@@ -442,7 +430,6 @@ impl MainWindowController {
         }
         self.window.set_visible(true);
         self.window.present();
-        self.render_devices_modal();
         if self.always_on_top.get() {
             self.apply_x11_always_on_top();
         }
@@ -578,15 +565,6 @@ impl MainWindowController {
             self.reschedule_notification_time_refresh();
         }
 
-        // Entering/leaving Account resets and refreshes page-scoped account & device details.
-        if prev == MainWindowRoute::Account && next != MainWindowRoute::Account {
-            self.account_reset_page_state();
-        }
-        let is_signed_in = self.stores.account.borrow().snapshot().signed_in;
-        if next == MainWindowRoute::Account && is_signed_in {
-            self.account_reset_and_refresh_page();
-        }
-
         self.render_all();
     }
 
@@ -594,26 +572,15 @@ impl MainWindowController {
         self.stop_pairing_code_session();
         self.stop_storage_stats_refresh();
         self.stop_notification_time_refresh();
-        self.stop_account_resend_countdown_timer();
-        if self.router.borrow().current_route() == MainWindowRoute::Account {
-            self.account_reset_page_state();
-        }
         self.stores
             .settings
             .borrow_mut()
             .set_pending_mcp_copy(false);
         self.cancel_pending_share_action();
         self.end_search_height_preview();
-        let taken_modal = self.active_app_modal.borrow_mut().take();
-        if let Some(modal) = taken_modal {
-            if matches!(modal, ActiveAppModal::AccountSignIn)
-                && self.stores.account.borrow_mut().close_sign_in_modal()
-            {
-                self.account_cancel_pending_sign_in();
-            }
+        if self.active_app_modal.borrow_mut().take().is_some() {
             self.run_app_modal_cleanup();
             self.active_set_shortcut_modal.borrow_mut().take();
-            self.active_account_sign_in_modal.borrow_mut().take();
             self.rendered_app_modal_seq.set(None);
             if self.active_pairing_modal.borrow().is_none()
                 && self.active_devices_dialog.borrow().is_none()
@@ -621,7 +588,36 @@ impl MainWindowController {
                 clear_box(&self.devices_modal_host);
                 self.devices_modal_open.set(false);
                 self.devices_modal_host.set_visible(false);
-                self.main_ro
+                self.main_row.set_can_focus(true);
+                self.main_row.set_can_target(true);
+            }
+        }
+    }
+
+    /// Returns true when the Main Window is hidden and has no mounted page UI, so background
+    /// store events skip building GTK widget trees until the window is presented.
+    pub(super) fn should_skip_background_render(&self) -> bool {
+        !self.window.is_visible() && !self.has_rendered_ui.get()
+    }
+
+    /// Unmounts the rendered sidebar/content widget trees and reclaims freed allocator pages
+    /// when the Main Window closes/hides so QR surfaces and settings pages do not stay resident.
+    pub(super) fn teardown_hidden_ui(&self) {
+        if let Some(src) = self.pairing_countdown_source.borrow_mut().take() {
+            src.remove();
+        }
+        self.active_token_popup.borrow_mut().take();
+        clear_box(&self.token_overlay_host);
+        self.token_overlay_host.set_visible(false);
+        self.active_storage_stats_table.borrow_mut().take();
+        self.active_storage_counters.borrow_mut().take();
+        self.active_network_counters.borrow_mut().take();
+        self.active_mcp_page.borrow_mut().take();
+        self.active_notification_center.borrow_mut().take();
+        self.active_pairing_code_view.borrow_mut().take();
+        self.active_transfer_bottom_bar.borrow_mut().take();
+        self.active_export_chips.borrow_mut().take();
+        clear_box(&self.conte
 ```
 
 ### Core Architecture Module: `apps/linux/src/ui/main_window/render.rs`
@@ -1527,12 +1523,12 @@ public enum TrayIconLoader {
 @MainActor
 public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemValidation {
     private let launchOptions: LaunchOptions
+    private var launchedAsLoginItem = false
     private let lifecycle: AppLifecycleController
     private let localeStore: LocaleStore
     private let settingsStore: SettingsStore
     private let shortcutsStore: ShortcutsStore
     private let devicesStore: DevicesStore
-    private let accountStore: AccountStore
     private let storageStore: StorageStore
     private let notificationStore: NotificationStore
     private let updateStore: UpdateCheckStore
@@ -1543,6 +1539,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
     private let pastePanelController: PastePanelWindowController
     private let fallbackHUD: FallbackHUD
     private let networkMonitor = MacOSNetworkStateMonitor()
+    private let accessibilityPermissionChecker: AccessibilityPermissionChecking = SystemAccessibilityChecker()
     private let pasteKeystrokeDispatcher: PasteKeystrokeDispatching = SystemPasteKeystrokeDispatcher()
     private let dropIngestQueue = DispatchQueue(
         label: "com.crosspaste.macos.drop-ingest",
@@ -1558,6 +1555,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
     private var statusMenu: NSMenu?
     private var trayMenuItemsByEntry: [TrayMenuEntry: NSMenuItem] = [:]
     private var signalSources: [DispatchSourceSignal] = []
+    private let perfRunner = PerfScenarioRunner.fromEnvironment()
 
     public init(launchOptions: LaunchOptions) {
         self.launchOptions = launchOptions
@@ -1567,7 +1565,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         self.settingsStore = SettingsStore(localeStore: localeStore)
         self.shortcutsStore = ShortcutsStore(localeStore: localeStore)
         self.devicesStore = DevicesStore()
-        self.accountStore = AccountStore(localeStore: localeStore)
         self.storageStore = StorageStore()
         self.notificationStore = NotificationStore()
         self.updateStore = UpdateCheckStore()
@@ -1584,7 +1581,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
             settingsStore: settingsStore,
             shortcutsStore: shortcutsStore,
             devicesStore: devicesStore,
-            accountStore: accountStore,
             storageStore: storageStore,
             notificationStore: notificationStore,
             updateStore: updateStore,
@@ -1601,9 +1597,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         self.localeStore.onLocaleChanged = { [weak self] _ in
             self?.refreshLocalizedMenuTitles()
             self?.store.refreshRelativeTimes()
-            self?.notificationStore.refreshSavedNotificationsLocalizationAndTimes()
-        }
-        self.setti
+            self?.notificationStore.refre
 ```
 
 ### Core Architecture Module: `apps/macos/Sources/CrossPasteCore/Controllers/AppLifecycleController.swift`
@@ -1669,15 +1663,25 @@ public final class AppLifecycleController: @unchecked Sendable {
             } catch let error as CrossPasteError {
                 switch error {
                 case let .AlreadyRunning(runningPid):
+                    ShellLogger.info(
+                        "AppLifecycleController",
+                        "Another CrossPaste instance is already running (pid=\(runningPid ?? "unknown"))"
+                    )
                     Task { @MainActor in
                         completion(.alreadyRunning(runningPid: runningPid))
                     }
                 default:
+                    let message = Self.describe(error)
+                    ShellLogger.error("AppLifecycleController", "AppHost start failed: \(message)")
                     Task { @MainActor in
-                        completion(.failed(message: Self.describe(error)))
+                        completion(.failed(message: message))
                     }
                 }
             } catch {
+                ShellLogger.error(
+                    "AppLifecycleController",
+                    "Unexpected AppHost start error: \(error.localizedDescription)"
+                )
                 Task { @MainActor in
                     completion(.failed(message: error.localizedDescription))
                 }
@@ -1714,7 +1718,10 @@ public final class AppLifecycleController: @unchecked Sendable {
             hostToStop.shutdown()
             semaphore.signal()
         }
-        _ = semaphore.wait(timeout: .now() + .seconds(10))
+        let waitResult = semaphore.wait(timeout: .now() + .seconds(10))
+        if waitResult == .timedOut {
+            ShellLogger.warn("AppLifecycleController", "Timed out waiting 10s for AppHost shutdown")
+        }
     }
 
     public static func describe(_ error: CrossPasteError) -> String {
@@ -1986,6 +1993,65 @@ public final class BubbleWindowController: NSObject, NSWindowDelegate {
             localeStor
 ```
 
+### Core Architecture Module: `apps/macos/Sources/CrossPasteCore/Controllers/DirectCliRunner.swift`
+```
+import CrossPasteFFI
+import Darwin
+import Foundation
+
+/// Dispatches direct CLI host modes (`--headless`, hidden `send-file`) before AppKit /
+/// `NSApplication.shared` initialization so the thin macOS `crosspaste-cli` binary can `exec`
+/// `CrossPaste` without bundling a duplicate copy of `crosspaste-app`.
+public enum DirectCliRunner {
+    public enum DirectCommand: Equatable, Sendable {
+        case headless
+        case sendFile(pasteId: Int64, peerId: String)
+        case invalidSendFileUsage
+    }
+
+    /// Parses direct CLI modes from `CommandLine.arguments`, or returns `nil` for normal GUI launch.
+    public static func parse(arguments: [String]) -> DirectCommand? {
+        let args = Array(arguments.dropFirst())
+        if args == ["--headless"] {
+            return .headless
+        }
+        if args.first == "send-file" {
+            guard args.count == 3,
+                  let pasteId = Int64(args[1]),
+                  pasteId > 0,
+                  !args[2].trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            else {
+                return .invalidSendFileUsage
+            }
+            return .sendFile(pasteId: pasteId, peerId: args[2])
+        }
+        return nil
+    }
+
+    /// Runs a direct CLI mode and terminates the process if `arguments` match one; otherwise
+    /// returns so the caller proceeds with normal GUI startup.
+    public static func exitIfDirectCommand(arguments: [String]) {
+        guard let command = parse(arguments: arguments) else {
+            return
+        }
+        switch command {
+        case .headless:
+            Darwin.exit(CrossPasteFFI.cliRunHeadless())
+        case let .sendFile(pasteId, peerId):
+            Darwin.exit(CrossPasteFFI.cliRunSendFile(pasteId: pasteId, peerId: peerId))
+        case .invalidSendFileUsage:
+            fputs(
+                "Error: usage: crosspaste send-file <paste-id> <peer-id>\n"
+                    + "Run the headless service first and wait for the target device to connect.\n",
+                stderr
+            )
+            Darwin.exit(2)
+        }
+    }
+}
+
+```
+
 ### Core Architecture Module: `apps/macos/Sources/CrossPasteCore/Controllers/FallbackHUD.swift`
 ```
 import AppKit
@@ -2071,251 +2137,6 @@ public final class FallbackHUD {
 
 ```
 
-### Core Architecture Module: `apps/macos/Sources/CrossPasteCore/Controllers/FloatingPanelController.swift`
-```
-import AppKit
-import Carbon.HIToolbox
-import Combine
-import CrossPasteFFI
-import QuartzCore
-import SwiftUI
-
-/// Actions routed from panel-level keyboard shortcuts.
-public enum PanelKeyShortcutAction: Equatable, Sendable {
-    case quickPaste(index: Int)
-    case selectNext
-    case selectPrev
-    case openDetail
-    case deleteSelected
-}
-
-/// Pure shortcut router for the bottom search panel so modifier masking (including Caps Lock),
-/// text-editing focus protection (`⌘⌫`), IME composition, and sheet/popover priority can be
-/// verified directly in unit tests.
-public enum PanelKeyShortcutRouter {
-    /// Only the four shortcut modifiers matter; `.capsLock`, `.numericPad`, `.function`, etc. are ignored.
-    public static let relevantModifiers: NSEvent.ModifierFlags = [.control, .option, .shift, .command]
-
-    public static func shouldShowTop9Badges(modifierFlags: NSEvent.ModifierFlags) -> Bool {
-        modifierFlags.intersection(relevantModifiers) == .control
-    }
-
-    public static func route(
-        modifierFlags: NSEvent.ModifierFlags,
-        keyCode: UInt16,
-        charactersIgnoringModifiers: String?,
-        isEditingText: Bool,
-        hasMarkedText: Bool,
-        hasAttachedSheet: Bool,
-        isPanelKeyWindow: Bool
-    ) -> PanelKeyShortcutAction? {
-        guard isPanelKeyWindow, !hasAttachedSheet, !hasMarkedText else {
-            return nil
-        }
-
-        let mods = modifierFlags.intersection(relevantModifiers)
-
-        if mods == .control,
-           let chars = charactersIgnoringModifiers,
-           let digit = Int(chars),
-           (1...9).contains(digit)
-        {
-            return .quickPaste(index: digit - 1)
-        }
-
-        if mods == .control, let chars = charactersIgnoringModifiers?.lowercased() {
-            if chars == "n" {
-                return .selectNext
-            }
-            if chars == "p" {
-                return .selectPrev
-            }
-        }
-
-        if mods == .command, charactersIgnoringModifiers?.lowercased() == "y" {
-            return .openDetail
-        }
-
-        // Never intercept Cmd+Backspace while a text field (search box or tag popover) is active.
-        if mods == .command, keyCode == 51, !isEditingText {
-            return .deleteSelected
-        }
-
-        return nil
-    }
-}
-
-/// Non-activating floating NSPanel configured at initialization with the public `.nonactivatingPanel`
-/// style mask so it can accept keyboard input and IME composition without activating the host app.
-public final class CrossPastePanel: NSPanel {
-    private static let backdropLayerIdentifier = NSUserInterfaceItemIdentifier("CrossPasteBackgroundLayer")
-
-    private let backdropContainer: NSView
-    public private(set) var appliedBackdropIsDark: Bool?
-
-    public init(contentRect: NSRect) {
-        self.backdropContainer = NSView(frame: NSRect(origin: .zero, size: contentRect.size))
-        self.backdropContainer.autoresizingMask = [.width, .height]
-        self.backdropContainer.wantsLayer = true
-        self.backdropContainer.layer?.backgroundColor = NSColor.clear.cgColor
-
-        super.init(
-            contentRect: contentRect,
-            styleMask: [.nonactivatingPanel, .borderless],
-            backing: .buffered,
-            defer: true
-        )
-        isFloatingPanel = true
-        // Match Kotlin MacosApi.swift (`CGWindowLevelForKey(.popUpMenuWindow)`), keeping the
-        // bottom-docked search window above the Dock and regular windows.
-        level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.popUpMenuWindow)))
-        isMovableByWindowBackground = false
-        hidesOnDeactivate = false
-        isReleasedWhenClosed = false
-        backgroundColor = .clear
-        isOpaque = false
-        hasShadow = true
-        autorecalculatesKeyViewLoop = false
-        collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
-        contentView = backdropContainer
-    }
-
-    public override var canBecomeKey: Bool { true }
-    public override var canBecomeMain: Bool { false }
-
-    /// Preserve the exact bottom-docked, full-width frame requested by the controller without
-    /// AppKit shifting it off the bottom/left screen edge.
-    public override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect {
-        frameRect
-    }
-
-    /// Installs the SwiftUI hosting view above the native glass/blur backdrop layer.
-    public func installHostedView(_ hosting: NSView) {
-        if contentView !== backdropContainer {
-            contentView = backdropContainer
-        }
-        hosting.wantsLayer = true
-        hosting.layer?.backgroundColor = NSColor.clear.cgColor
-        hosting.autoresizingMask = [.width, .height]
-        hosting.frame = backdropContainer.bounds
-        if hosting.superview !== backdropContainer {
-            backdropContainer.addSubview(hosting)
-        }
-    }
-
-    /// Applies the Kotlin-parity macOS acrylic/Liquid Glass backdrop (`MacosApi.swift`):
-    /// `.vibrantLight` / `.vibrantDark` window appearance paired with `NSGlassEffectView` on
-    /// macOS 26+ (arm64) or `NSVisualEffectView` (`.behindWindow`, `.active`) fallback.
-    public func applyAcrylicBackdrop(isDark: Bool) {
-        let hasBackdrop = backdropContainer.subviews.contains { $0.identifier == Self.backdropLayerIdentifier }
-        guard appliedBackdropIsDark != isDark || !hasBackdrop else { return }
-
-        appliedBackdropIsDark = isDark
-        appearance = nil
-        appearance = NSAppearance(named: isDark ? .vibrantDark : .vibrantLight)
-
-        backdropContainer.subviews
-            .filter { $0.identifier == Self.backdropLayerIdentifier }
-            .forEach { $0.removeFromSuperview() }
-
-        let backdropView = makeBackdropView(bounds: backdropContainer.bounds)
-        backdropView.identifier = Self.backdropLayerIdentifier
-        if let firstSubview = backdropContainer.subviews.first {
-            backdropContainer.addSubview(backdropView, positioned: .below, relativeTo: firstSubview)
-        } else {
-            backdropContainer.addSubview(backdropView)
-        }
-    }
-
-    public func removeBackdrop() {
-        appliedBackdropIsDark = nil
-        backdropContainer.subviews
-            .filter { $0.identifier == Self.backdropLayerIdentifier }
-            .forEach { $0.removeFromSuperview() }
-    }
-
-    private func makeBackdropView(bounds: NSRect) -> NSView {
-        #if arch(arm64)
-        if #available(macOS 26.0, *),
-           let glassContainerType = NSClassFromString("NSGlassEffectContainerView") as? NSView.Type,
-           let glassViewType = NSClassFromString("NSGlassEffectView") as? NSView.Type
-        {
-            let glassContainer = glassContainerType.init(frame: bounds)
-            glassContainer.autoresizingMask = [.width, .height]
-
-            let glassView = glassViewType.init(frame: glassContainer.bounds)
-            glassView.autoresizingMask = [.width, .height]
-            if glassView.responds(to: NSSelectorFromString("setCornerRadius:")) {
-                glassView.setValue(CGFloat(0), forKey: "cornerRadius")
-            }
-
-            glassContainer.addSubview(glassView)
-            return glassContainer
-        }
-        #endif
-
-        let blurView = NSVisualEffectView(frame: bounds)
-        blurView.autoresizingMask = [.width, .height]
-        blurView.blendingMode = .behindWindow
-        blurView.state = .active
-        if let specificMaterial = NSVisualEffectView.Material(rawValue: 26) {
-            blurView.material = specificMaterial
-        } else {
-            blurView.material = .hudWindow
-        }
-        return blurView
-    }
-}
-
-@MainActor
-public final class FloatingPanelController: NSObject, NSWindowDelegate {
-    public let store: HistoryStore
-    public var statusItemScreenFrameProvider: (() -> NSRect?)?
-    public var onOpenSettings: (() -> Void)?
-    public var onOpenTutorial: (() -> Void)?
-    public private(set) var showTutorialButton: Bool = false
-
-    /// Search panel always reopens at the latest items (index 0), so tear down hidden UI and
-    /// transient caches immediately on the next main-actor turn after `hidePanel` without waiting.
-    public nonisolated static let defaultIdleTeardownDelaySeconds: TimeInterval = 0
-
-    private let lifecycle: AppLifecycleController
-    private let notificationStore: NotificationStore?
-    private let pluginsStore: PluginsStore?
-    private let pasteController: PasteActionController
-    private let permissionChecker: AccessibilityPermissionChecking
-    private let fallbackHUD: FallbackHUD
-    private let idleTeardownDelaySeconds: TimeInterval
-    private var panel: CrossPastePanel?
-    private var lastPanelFrame: NSRect
-    private let bubbleController: BubbleWindowController
-
-    private var hostingView: NSHostingView<HistoryPanelView>?
-    private var idleTeardownTask: Task<Void, Never>?
-    private var isShowingHeightPreview = false
-    private var previousApp: NSRunningApplication?
-    private var outsideClickMonitor: Any?
-    private var localKeyMonitor: Any?
-    private var localFlagsMonitor: Any?
-    private var localScrollMonitor: Any?
-    private var systemThemeObserver: NSObjectProtocol?
-    private var systemAppearanceCancellable: AnyCancellable?
-    private var focusToken: Int = 0
-    private let typeFilterMenuPresenter = TypeFilterMenuPresenter()
-    private var latestSearchFieldFrame: CGRect = .zero
-    private var zoneBeforeTypeMenu: SearchFocusZone = .pasteList
-    private var activeBubblePasteId: Int64?
-    private var cardCenterXResolver: (@MainActor (Int64) -> CGFloat?)?
-    private var wheelScrollTranslator = HorizontalWheelScrollTranslator()
-    private let smoothWheelAnimator = SmoothHorizontalWheelAnimator()
-
-    /// Controls whether bare Escape dismisses the search window (default `true`; wired by
-    /// `AppDelegate` to reflect whether `hide_window` is bound to `Esc`).
-    public var isEscapeHideEnabled: () -> Bool = { true }
-
-    /// Resolves the configured system paste keystroke + display label from `Shortcut
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2343,1345 +2164,1682 @@ public final class FloatingPanelController: NSObject, NSWindowDelegate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb6f2695` (2026-12-26)
-**Commit Message**: :bug: enforce enableEncryptSync across all paired sync routes with client retry (#5478)
+### Incident Patch 1: `624a4bf0` (2026-12-31)
+**Commit Message**: :bug: Harden v3.0.1 config recovery, SQLite pool, native formats sync, SMAppService UI, and Windows drag-drop (#5533)
 
-Enforce the enableEncryptSync channel policy uniformly across all paired sync and pull endpoints while preserving legacy v3 client compatibility.
+Harden five high-complexity v3.0.1 regression surfaces identified during regression auditing:
 
-- Add shared routing auth helpers (AuthorizedIconPull, PairedChannelContext, enforce_receive_channel, bounded drain_rejected_body) and enforce enableEncryptSync across POST /sync/paste, POST /sync/file/push, POST /sync/paste/push/complete, POST /sync/icon/push/{source}, and GET /pull/icon/{source}.
-- Drain rejected plaintext request bodies only after peer/session validation with bounded O(1) memory and timeout so HTTP/1.1 clients reliably receive 400 DECRYPT_FAIL before TCP close.
-- Share per-peer encrypted-sync caching on PasteClient and align HTTP and WebSocket delivery paths (including HTTP-to-WS fallback and cached reverse WS) with #5355 encrypted retry.
-- Export ProtectedPaired route metadata from net::tls and add an exhaustive table-driven security policy test covering all ProtectedPaired routes plus large-body retry and WS wire tests.
+- **Cross-process config locking & atomic recovery**: close the lock-gap when recovering or resetting corrupt/missing primary & backup JSON files (`AtomicJsonFile::load_or_recover_or_reset`), and offload blocking config mutations/reads in CLI routing and mDNS resolution onto `spawn_blocking`.
+- **SQLite single-writer + read pool lifecycle**: set `busy_timeout` before `journal_mode=WAL`, guard against `rusqlite` `rollback_hook` use-after-free on drop with uncommitted transactions, cache negative peer key lookups in `SecureStore`, offload async pairing/sync DB work without splitting `complete_trust` on cancellation, drain exclusive `Database` handles via `Arc::try_unwrap` before storage migration, and guard `AppHost` synchronous DB paths with `storage_lifecycle_lock`.
+- **Office / WPS / iWork native formats sync & playback**: reject/sanitize unsyncable mixed companion representations consistently across sync, pull, and archive import (and preserve live extension WS pulls du
 
-**File**: `crates/crosspaste-app/src/net/client_api/pull.rs` (modified, +73/-47)
+**File**: `apps/macos/Sources/CrossPasteCore/Stores/SettingsStore.swift` (modified, +26/-0)
 ```diff
-@@ -1,7 +1,6 @@
- //! Paste-record and file chunk requests from Kotlin `PullClientApi`.
+@@ -31,6 +31,7 @@ public final class SettingsStore: ObservableObject {
+     private var appliedHostRevision: UInt64 = 0
+     private var appliedNetworkInterfacesRevision: UInt64 = 0
+     private var hasStartedCliStartupProbe: Bool = false
++    private var lastErrorWasLaunchAtLogin: Bool = false
  
--use std::collections::HashSet;
--use std::sync::{Arc, Mutex};
-+use std::sync::Arc;
- use std::time::Duration;
+     public init(
+         initialSnapshot: SettingsSnapshot = SettingsStore.defaultSnapshot(),
+@@ -129,6 +130,7 @@ public final class SettingsStore: ObservableObject {
+         self.isAttached = true
+         self.appliedHostRevision = 0
+         self.lastErrorMessage = nil
++        self.lastErrorWasLaunchAtLogin = false
+         if let initial = try? host.currentSettings() {
+             applySnapshot(initial, enforceMonotonicRevision: true)
+         }
+@@ -242,16 +244,40 @@ public final class SettingsStore: ObservableObject {
+         do {
+             let next = try host.updateSettings(patch: patch)
+             lastErrorMessage = nil
++            lastErrorWasLaunchAtLogin = false
+             applySnapshot(next, enforceMonotonicRevision: true)
+             return true
+         } catch {
+             let message = CrossPasteErrorFormatter.describe(error)
+             ShellLogger.warn("SettingsStore", "Failed to update settings: \(message)")
+             lastErrorMessage = message
++            lastErrorWasLaunchAtLogin = patch.enableAutoStartUp != nil
+             return false
+         }
+     }
  
- use crosspaste_core::dto::pull::{FILE_PULL_PATH, ICON_PULL_PREFIX, PullFileRequest};
-@@ -24,10 +23,6 @@ pub struct PullClientApi {
-     paste_client: Arc<PasteClient>,
-     encrypt_sync: bool,
-     config_manager: Option<Arc<crate::config::ConfigManager>>,
--    /// Peers that rejected an unencrypted pull with `DECRYPT_FAIL` because their local
--    /// `enableEncryptSync` requires encrypted transport (Kotlin `#5355`). Cached per peer so
--    /// subsequent pulls/file chunks skip the plaintext round-trip.
--    encrypted_peers: Mutex<HashSet<String>>,
++    /// Reconciles `enableAutoStartUp` against live macOS `SMAppService.mainApp.status` off the
++    /// main thread so changes made in System Settings > General > Login Items & Extensions (such
++    /// as approving a `RequiresApproval` login item or manually toggling CrossPaste) reflect
++    /// immediately when Settings opens or the app returns to the foreground.
++    public func refreshLaunchAtLogin() {
++        guard let host else { return }
++        let previousEnabled = snapshot.enableAutoStartUp
++        DispatchQueue.global(qos: .utility).async { [weak self] in
++            guard let next = try? host.refreshLaunchAtLogin() else { return }
++            Task { @MainActor [weak self] in
++                guard let self else { return }
++                self.applySnapshot(next, enforceMonotonicRevision: true)
++                if self.lastErrorWasLaunchAtLogin
++                    && (next.enableAutoStartUp || next.enableAutoStartUp != previousEnabled)
++                {
++                    self.lastErrorMessage = nil
++                    self.lastErrorWasLaunchAtLogin = false
++                }
++            }
++        }
++    }
++
+     /// Runs a settings update off the main thread (used for operations that perform socket bind/stop
+     /// such as toggling or rebinding the local MCP server) and publishes the result on `@MainActor`.
+     public func updateAsync(
+```
+
+**File**: `apps/macos/Sources/CrossPasteCore/Views/MainWindow/MainWindowView.swift` (modified, +1/-1)
+```diff
+@@ -314,7 +314,7 @@ public struct MainWindowView: View {
+                     Text(errorMessage)
+                         .font(theme.font(size: 12))
+                         .foregroundStyle(theme.onErrorContainer)
+-                        .lineLimit(2)
++                        .fixedSize(horizontal: false, vertical: true)
+                     Spacer()
+                     Button {
+                         settingsStore.lastErrorMessage = nil
+```
+
+**File**: `apps/macos/Sources/CrossPasteCore/Views/MainWindow/Settings/SettingsRootView.swift` (modified, +6/-0)
+```diff
+@@ -101,6 +101,12 @@ struct SettingsRootView: View {
+             .padding(.horizontal, CrossPasteUISize.medium)
+             .padding(.bottom, CrossPasteUISize.medium)
+         }
++        .onAppear {
++            settingsStore.refreshLaunchAtLogin()
++        }
++        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
++            settingsStore.refreshLaunchAtLogin()
++        }
+     }
+ 
+     /// 1:1 visual match with Kotlin `LanguageSettingItemView.kt`: a standard list row with
+```
+
+**File**: `apps/macos/Tests/CrossPasteTests/Phase4ParityTests.swift` (modified, +182/-1)
+```diff
+@@ -222,10 +222,191 @@ final class Phase4ParityTests: XCTestCase {
+         XCTAssertNotNil(store.lastErrorMessage)
+         XCTAssertFalse(store.isShowingInstallCliPrompt(hasBlockingModal: false))
+     }
++
++    func testRefreshLaunchAtLoginReconcilesStateAndClearsLaunchAtLoginError() async {
++        let host = FailingSettingsProbeHost()
++        let initial = SettingsStore.defaultSnapshot()
++        let disabledSnap = SettingsSnapshot(
++            revision: 1,
++            appVersion: initial.appVersion,
++            languageCode: initial.languageCode,
++            font: initial.font,
++            themeMode: initial.themeMode,
++            enableAutoStartUp: false,
++            autoDownloadUpdate: initial.autoDownloadUpdate,
++            enableDebugMode: initial.enableDebugMode,
++            searchWindowHeight: initial.searchWindowHeight,
++            enableSearchWindowAnimation: initial.enableSearchWindowAnimation,
++            searchWindowCoverTaskbar: initial.searchWindowCoverTaskbar,
++            showDockIcon: initial.showDockIcon,
++            showPastePanelButton: initial.showPastePanelButton,
++            pastePanelButtonSize: initial.pastePanelButtonSize,
++            enablePasteboardListening: initial.enablePasteboardListening,
++            pastePrimaryTypeOnly: initial.pastePrimaryTypeOnly,
++            legacySoftwareCompatibility: initial.legacySoftwareCompatibility,
++            enableUrlPreview: initial.enableUrlPreview,
++            enableSoundEffect: initial.enableSoundEffect,
++            sourceExclusions: initial.sourceExclusions,
++            sourceExclusionPatterns: initial.sourceExclusionPatterns,
++            enableRecordText: initial.enableRecordText,
++            enableRecordUrl: initial.enableRecordUrl,
++            enableRecordHtml: initial.enableRecordHtml,
++            enableRecordRtf: initial.enableRecordRtf,
++            enableRecordImage: initial.enableRecordImage,
++            enableRecordFile: initial.enableRecordFile,
++            enableRecordColor: initial.enableRecordColor,
++            maxNonFilePasteSizeMib: initial.maxNonFilePasteSizeMib,
++            maxBackupFileSizeMib: initial.maxBackupFileSizeMib,
++            largeFileDestinationPath: initial.largeFileDestinationPath,
++            resolvedLargeFileDestinationPath: initial.resolvedLargeFileDestinationPath,
++            port: initial.port,
++            enableDiscovery: initial.enableDiscovery,
++            useNetworkInterfaces: initial.useNetworkInterfaces,
++            unresolvedLegacyNetworkInterfaces: initial.unresolvedLegacyNetworkInterfaces,
++            enableEncryptSync: initial.enableEncryptSync,
++            enableClipboardRelay: initial.enableClipboardRelay,
++            enableAutoPastePull: initial.enableAutoPastePull,
++            enableAutoPullWriteClipboard: initial.enableAutoPullWriteClipboard,
++            enableRemoteShowPairingCode: initial.enableRemoteShowPairingCode,
++            enableSyncText: initial.enableSyncText,
++            enableSyncUrl: initial.enableSyncUrl,
++            enableSyncHtml: initial.enableSyncHtml,
++            enableSyncRtf: initial.enableSyncRtf,
++            enableSyncImage: initial.enableSyncImage,
++            enableSyncFile: initial.enableSyncFile,
++            enableSyncColor: initial.enableSyncColor,
++            enabledSyncFileSizeLimit: initial.enabledSyncFileSizeLimit,
++            maxSyncFileSizeMib: initial.maxSyncFileSizeMib,
++            useDefaultStoragePath: initial.useDefaultStoragePath,
++            storagePath: initial.storagePath,
++            effectiveStoragePath: initial.effectiveStoragePath,
++            enableExpirationCleanup: initial.enableExpirationCleanup,
++            imageCleanTimeIndex: initial.imageCleanTimeIndex,
++            fileCleanTimeIndex: initial.fileCleanTimeIndex,
++            enableThresholdCleanup: initial.enableThresholdCleanup,
++            maxStorageMib: initial.maxStorageMib,
++            cleanupPercentage: initial.cleanupPercentage,
++            showTutorial: initial.showTutorial,
++            lastSeenChangelogVersion: initial.lastSeenChangelogVersion,
++            showChangelogBadge: initial.showChangelogBadge,
++            ocrLanguage: initial.ocrLanguage,
++            useManualProxy: initial.useManualProxy,
++            proxyType: initial.proxyType,
++            proxyHost: initial.proxyHost,
++            proxyPort: initial.proxyPort,
++            showGrantAccessibility: initial.showGrantAccessibility,
++            showInstallCliPrompt: initial.showInstallCliPrompt,
++            enableMcpServer: initial.enableMcpServer,
++            mcpServerPort: initial.mcpServerPort
++        )
++        let enabledSnap = SettingsSnapshot(
++            revision: 2,
++            appVersion: initial.appVersion,
++            languageCode: initial.languageCode,
++            font: initial.font,
++            themeMode: initial.themeMode,
++            enableAutoStartUp: true,
++            autoDownloadUpdate: initial.autoDownloadUpdate,
++     
+```
+
+**File**: `apps/macos/Tests/CrossPasteTests/TestHostDefaults.swift` (modified, +3/-0)
+```diff
+@@ -27,4 +27,7 @@ extension AppHostProtocol {
+     public func dismissNetworkWarning() throws {}
+     public func openNetworkSettings() throws {}
+     public func releaseIdleMemory() {}
++    public func refreshLaunchAtLogin() throws -> SettingsSnapshot {
++        try currentSettings()
++    }
+ }
+```
+
+**File**: `apps/windows/src/CrossPaste.Core/Bridges/ICrossPasteHost.cs` (modified, +3/-0)
+```diff
+@@ -53,6 +53,7 @@ public interface ICrossPasteHost : IDisposable
+     ILocaleSubscriptionHandle SubscribeLocale(LocaleListener listener);
+ 
+     SettingsSnapshot CurrentSettings();
++    SettingsSnapshot RefreshLaunchAtLogin();
+     SettingsSnapshot UpdateSettings(SettingsPatch patch);
+     ISettingsSubscriptionHandle SubscribeSettings(SettingsListener listener);
+     NetworkInterfacesSnapshot CurrentNetworkInterfaces();
+@@ -221,6 +222,8 @@ public ILocaleSubscriptionHandle SubscribeLocale(LocaleListener listener)
+ 
+     public SettingsSnapshot CurrentSettings() => _inner.CurrentSettings();
+ 
++    public SettingsSnapshot RefreshLaunchAtLogin() => _inner.RefreshLaunchAtLogin();
++
+     public SettingsSnapshot UpdateSettings(SettingsPatch patch) => _inner.UpdateSettings(patch);
+ 
+     public ISettingsSubscriptionHandle SubscribeSettings(SettingsListener listener)
+```
+
+**File**: `apps/windows/src/CrossPaste.Windows/Controllers/AppShellCoordinator.cs` (modified, +2/-1)
+```diff
+@@ -1089,9 +1089,10 @@ private void HandleMainWindowDroppedPayload(DroppedPastePayload payload)
+             {
+                 _ = host.ConsumeDroppedContent(payload);
+             }
+-            catch
++            catch (Exception ex)
+             {
+                 // Ignore drop ingestion errors while host is transitioning or shutting down.
++                ShellLogger.Warn("AppShellCoordinator", $"Dropped content ingestion failed: {ex.Message}");
+             }
+         });
+     }
+```
+
+**File**: `apps/windows/src/CrossPaste.Windows/Views/MainWindow/CrossPasteMainWindow.DragDrop.cs` (modified, +40/-20)
+```diff
+@@ -182,19 +182,21 @@ private UIElement BuildDragTargetOverlay(bool onImportPage)
+ 
+     private async void RootGrid_Drop(object sender, DragEventArgs e)
+     {
+-        SetDragTargetOverlayVisible(false);
+-
+-        if (_storageStore.IsImporting || HasActiveModal || !SupportsAnyDropFormat(e.DataView))
+-        {
+-            return;
+-        }
+-
+-        var onImportPage = _router.CurrentRoute == MainWindowRoute.ImportData;
+-        var sourceAppName = ResolveDropSourceAppName();
+-        var dataView = e.DataView;
+-        var deferral = e.GetDeferral();
++        DragOperationDeferral? deferral = null;
+         try
+         {
++            SetDragTargetOverlayVisible(false);
++
++            if (_storageStore.IsImporting || HasActiveModal || !SupportsAnyDropFormat(e.DataView))
++            {
++                return;
++            }
++
++            var onImportPage = _router.CurrentRoute == MainWindowRoute.ImportData;
++            var sourceAppName = ResolveDropSourceAppName();
++            var dataView = e.DataView;
++            deferral = e.GetDeferral();
++
+             var filePaths = new List<string>();
+             if (dataView.Contains(StandardDataFormats.StorageItems))
+             {
+@@ -209,9 +211,10 @@ private async void RootGrid_Drop(object sender, DragEventArgs e)
+                         }
+                     }
+                 }
+-                catch
++                catch (Exception ex)
+                 {
+                     // Ignore inaccessible dropped storage items.
++                    ShellLogger.Debug("CrossPasteMainWindow", $"RootGrid_Drop storage items read failed: {ex.Message}");
+                 }
+             }
+ 
+@@ -252,9 +255,10 @@ private async void RootGrid_Drop(object sender, DragEventArgs e)
+                         }
+                     }
+                 }
+-                catch
++                catch (Exception ex)
+                 {
+                     // Ignore unreadable bitmap streams.
++                    ShellLogger.Debug("CrossPasteMainWindow", $"RootGrid_Drop bitmap read failed: {ex.Message}");
+                 }
+             }
+ 
+@@ -265,9 +269,10 @@ private async void RootGrid_Drop(object sender, DragEventArgs e)
+                 {
+                     html = MainWindowDropHelper.UnwrapCfHtml(await dataView.GetHtmlFormatAsync());
+                 }
+-                catch
++                catch (Exception ex)
+                 {
+                     // Ignore malformed HTML payloads.
++                    ShellLogger.Debug("CrossPasteMainWindow", $"RootGrid_Drop HTML read failed: {ex.Message}");
+                 }
+             }
+ 
+@@ -282,9 +287,10 @@ private async void RootGrid_Drop(object sender, DragEventArgs e)
+                         rtf = rawRtf;
+                     }
+                 }
+-                catch
++                catch (Exception ex)
+                 {
+                     // Ignore malformed RTF payloads.
++                    ShellLogger.Debug("CrossPasteMainWindow", $"RootGrid_Drop RTF read failed: {ex.Message}");
+                 }
+             }
+ 
+@@ -295,9 +301,10 @@ private async void RootGrid_Drop(object sender, DragEventArgs e)
+                 {
+                     url = MainWindowDropHelper.NormalizeDroppedUrl(await dataView.GetWebLinkAsync());
+                 }
+-                catch
++                catch (Exception ex)
+                 {
+                     // Ignore invalid web links.
++                    ShellLogger.Debug("CrossPasteMainWindow", $"RootGrid_Drop web link read failed: {ex.Message}");
+                 }
+             }
+ 
+@@ -312,9 +319,10 @@ private async void RootGrid_Drop(object sender, DragEventArgs e)
+                         text = rawText;
+                     }
+                 }
+-                catch
++                catch (Exception ex)
+                 {
+                     // Ignore unreadable plain text.
++                    ShellLogger.Debug("CrossPasteMainWindow", $"RootGrid_Drop text read failed: {ex.Message}");
+                 }
+             }
+ 
+@@ -345,13 +353,25 @@ private async void RootGrid_Drop(object sender, DragEventArgs e)
+                     break;
+             }
+         }
+-        catch
++        catch (Exception ex)
+         {
+-            // Ignore malformed or inaccessible drop payloads.
++            // Swallow transient teardown or malformed drop payload failures so an async void
++            // drop handler can never crash the WinUI process.
++            ShellLogger.Warn("CrossPasteMainWindow", $"RootGrid_Drop failed: {ex.Message}");
+         }
+         finally
+         {
+-            deferral.Complete();
++            if (deferral is not null)
++            {
++                try
++                {
++                    deferral.Complete();
++                }
++                catch (Exception ex)
++                {
++                    ShellLogger.Debug("CrossPasteMainWindow", $"RootGrid_Drop deferral completion failed: {ex.Message}");
++                }
++            }
+         }
+  
+```
+
+---
+
+### Incident Patch 2: `5c9bc24a` (2026-12-31)
+**Commit Message**: :bug: Harden crosspaste-plugin command path, env inheritance, manifest loading, and openUrl boundaries (#5532)
+
+Harden local process-plugin runtime security boundaries in `crates/crosspaste-plugin` (with shared helpers in `crosspaste-core` and aligned validation in `crosspaste-ui-core`):
+
+- Confine relative plugin executables strictly within non-symlink plugin directories via lexical and canonical checks (blocking `..` traversal, symlink escapes, UNC/device paths, and Windows rooted/drive-relative paths) while preserving Unix `argv[0]` for contained internal symlinks and Windows `PATHEXT` fallback.
+- Filter inherited plugin subprocess environment variables through an explicit cross-platform allowlist (preserving `PATH`, `HOME`/`USERPROFILE`, locale/`LC_*`, proxy/CA, desktop/XDG, Windows runtime essentials, and `CROSSPASTE_USER_DATA_DIR`) instead of forwarding arbitrary host credentials or runtime-injection hooks.
+- Enforce strict `http://`/`https://` `openUrl` validation (`crosspaste_core::net::url_validity::is_valid_http_url` and `crosspaste_plugin::validate_open_url`) directly at the `crosspaste-plugin` boundary and align `crosspaste_ui_core::plugins::normalize_open_url` onto the
+
+**File**: `crates/crosspaste-core/src/file_utils.rs` (modified, +126/-4)
+```diff
+@@ -118,6 +118,80 @@ fn is_windows_device_namespace(path: &Path) -> bool {
+     )
  }
  
- impl PullClientApi {
-@@ -36,7 +31,6 @@ impl PullClientApi {
-             paste_client,
-             encrypt_sync,
-             config_manager: None,
--            encrypted_peers: Mutex::default(),
++fn strip_trailing_path_separators(path: &Path) -> std::path::PathBuf {
++    match (path.parent(), path.file_name()) {
++        (Some(parent), Some(name)) => parent.join(name),
++        _ => path.to_path_buf(),
++    }
++}
++
++/// Reads a regular, non-symlink UTF-8 file up to `max_bytes`, rejecting symlinks, directories,
++/// FIFOs, device nodes, Windows device-namespace paths, and oversized files.
++pub fn read_regular_file_to_string_bounded(path: &Path, max_bytes: u64) -> io::Result<String> {
++    if is_windows_device_namespace(path) {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidInput,
++            format!("Special files are not supported: {}", path.display()),
++        ));
++    }
++    let clean_path = strip_trailing_path_separators(path);
++    let metadata = fs::symlink_metadata(&clean_path)?;
++    let file_type = metadata.file_type();
++    if file_type.is_symlink() {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidInput,
++            format!("Symbolic links are not supported: {}", path.display()),
++        ));
++    }
++    if !file_type.is_file() {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidInput,
++            format!("Special files are not supported: {}", path.display()),
++        ));
++    }
++    if metadata.len() > max_bytes {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidData,
++            format!(
++                "File '{}' ({} bytes) exceeds maximum allowed size ({max_bytes} bytes)",
++                path.display(),
++                metadata.len()
++            ),
++        ));
++    }
++    let file = open_regular_file_no_follow(&clean_path)?;
++    let open_meta = file.metadata()?;
++    if !open_meta.file_type().is_file() {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidInput,
++            format!("Special files are not supported: {}", path.display()),
++        ));
++    }
++    if open_meta.len() > max_bytes {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidData,
++            format!(
++                "File '{}' ({} bytes) exceeds maximum allowed size ({max_bytes} bytes)",
++                path.display(),
++                open_meta.len()
++            ),
++        ));
++    }
++    let mut buf = Vec::with_capacity((open_meta.len() as usize).min(64 * 1024));
++    let mut limited = io::Read::take(file, max_bytes.saturating_add(1));
++    io::Read::read_to_end(&mut limited, &mut buf)?;
++    if (buf.len() as u64) > max_bytes {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidData,
++            format!(
++                "File '{}' exceeds maximum allowed size ({max_bytes} bytes)",
++                path.display()
++            ),
++        ));
++    }
++    String::from_utf8(buf).map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error))
++}
++
+ /// Bounded, symlink-rejecting variant of [`get_file_info_tree`] for local-IPC/MCP inputs.
+ ///
+ /// Rejects symbolic links and special files (FIFOs, device nodes, sockets) both at the root and
+@@ -136,10 +210,7 @@ pub fn get_file_info_tree_bounded(
+     }
+     // Strip trailing path separators so POSIX `lstat` does not dereference a trailing-slash
+     // symlink (e.g. `/tmp/link_to_dir/`).
+-    let root = match (path.parent(), path.file_name()) {
+-        (Some(parent), Some(name)) => parent.join(name),
+-        _ => path.to_path_buf(),
+-    };
++    let root = strip_trailing_path_separators(path);
+     let mut walk = BoundedTreeWalk {
+         limits,
+         entries: 0,
+@@ -672,4 +743,55 @@ mod tests {
+             assert!(!fifo_handle.metadata().unwrap().file_type().is_file());
          }
      }
- 
-@@ -51,26 +45,44 @@ impl PullClientApi {
-             .map_or(self.encrypt_sync, |m| m.current().sync.enable_encrypt_sync)
++
++    #[test]
++    fn read_regular_file_to_string_bounded_enforces_size_and_file_type_limits() {
++        let dir = tempfile::tempdir().unwrap();
++        let file = dir.path().join("small.json");
++        fs::write(&file, "hello").unwrap();
++        assert_eq!(
++            read_regular_file_to_string_bounded(&file, 5).unwrap(),
++            "hello"
++        );
++        assert_eq!(
++            read_regular_file_to_string_bounded(&file, 4)
++                .unwrap_err()
++                .kind(),
++            io::ErrorKind::InvalidData
++        );
++
++        let subdir = dir.path().join("dir");
++        fs::create_dir(&subdir).unwrap();
++        assert_eq!(
++            read_regular_file_to_string_bounded(&subdir, 1024)
++                .unwrap_err()
++                .kind(),
++            io::ErrorKind::InvalidInput
++        );
++
++        #[cfg(unix)]
++        {
++            let link = dir.path().join("link.json");
++            std::os::unix::fs::symlink(&file, &link).unwrap();
++            assert_eq!(
++                read_regular_file_to_string_bounded(&link, 1024)
++                    .unwrap_err()
++                    .kind(),
++                io::ErrorKind::InvalidInput
++            );
++
++            let fifo = dir.pa
+```
+
+**File**: `crates/crosspaste-core/src/net/url_validity.rs` (modified, +92/-1)
+```diff
+@@ -58,9 +58,47 @@ pub fn is_valid_url(value: &str) -> bool {
      }
+ }
  
--    fn should_encrypt(&self, peer: &str) -> bool {
--        if self.paste_client.peer_uses_tls(peer) {
--            return false;
--        }
--        self.encrypt_sync() || crate::concurrency::lock(&self.encrypted_peers).contains(peer)
-+    fn should_encrypt(&self, peer: &str, use_tls: bool) -> bool {
-+        !use_tls && (self.encrypt_sync() || self.paste_client.peer_requires_encrypt_sync(peer))
++/// Strict `http://` / `https://` URL validator enforcing RFC 2396 character safety, explicit
++/// `http://` or `https://` scheme, non-empty authority (rejecting empty/backslash/dot hosts like
++/// `https:///etc/passwd` or `http://../x`), and valid host syntax.
++pub fn is_valid_http_url(value: &str) -> bool {
++    if value.is_empty() || !has_valid_syntax(value) {
++        return false;
++    }
++    let Some((scheme, rest)) = value.split_once("://") else {
++        return false;
++    };
++    if !scheme.eq_ignore_ascii_case("http") && !scheme.eq_ignore_ascii_case("https") {
++        return false;
++    }
++    // Reject empty authority (`https:///path`, `http://`, `https://?q`, `https://#frag`) that
++    // WHATWG URL parsing would otherwise normalize by turning the first path segment into a host.
++    if rest.is_empty() || rest.starts_with(['/', '\\', '?', '#']) {
++        return false;
++    }
++    let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
++    if authority.is_empty() || authority.starts_with('@') || authority.starts_with(':') {
++        return false;
++    }
++    let Ok(parsed) = Url::parse(value) else {
++        return false;
++    };
++    if !matches!(parsed.scheme(), "http" | "https") {
++        return false;
++    }
++    match parsed.host() {
++        Some(url::Host::Domain(domain)) => {
++            let normalized = domain.strip_suffix('.').unwrap_or(domain);
++            !normalized.is_empty() && !normalized.split('.').any(str::is_empty)
++        }
++        Some(url::Host::Ipv4(_) | url::Host::Ipv6(_)) => true,
++        None => false,
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+-    use super::is_valid_url;
++    use super::{is_valid_http_url, is_valid_url};
+ 
+     /// The checks the `url` crate does not make: only the shipped protocols are URLs, and RFC
+     /// 2396's character rules hold everywhere (the crate would percent-encode the offenders).
+@@ -86,4 +124,57 @@ mod tests {
+         assert!(is_valid_url("file:///tmp/a.txt"));
+         assert!(is_valid_url("mailto:someone@example.com"));
      }
- 
-     fn remember_encrypted_peer(&self, peer: &str) {
--        crate::concurrency::lock(&self.encrypted_peers).insert(peer.to_owned());
-+        self.paste_client.remember_peer_requires_encrypt_sync(peer);
-     }
- 
-     fn is_decrypt_fail(error: &ClientApiError) -> bool {
-         error.error_code() == Some(Code::DECRYPT_FAIL.code())
-     }
- 
-+    fn resolve_retry_result<T>(
-+        &self,
-+        peer: &str,
-+        first_err: ClientApiError,
-+        retry: ClientApiResult<T>,
-+    ) -> ClientApiResult<T> {
-+        match retry {
-+            Ok(value) => {
-+                self.remember_encrypted_peer(peer);
-+                Ok(value)
-+            }
-+            Err(ClientApiError::EncryptFail) => Err(first_err),
-+            Err(err) => {
-+                if !Self::is_decrypt_fail(&err) {
-+                    self.remember_encrypted_peer(peer);
-+                }
-+                Err(err)
-+            }
++
++    #[test]
++    fn strict_http_url_validator_accepts_only_well_formed_http_and_https_urls() {
++        for valid in [
++            "https://crosspaste.com",
++            "https://crosspaste.com/docs?q=a%20b#top",
++            "http://example.com",
++            "HTTP://example.com",
++            "http://localhost:3000/dashboard",
++            "http://127.0.0.1:8080/health",
++            "http://[::1]:8080/health",
++            "https://example.com./path",
++            "https://例子.中国/路径",
++            "https://en.wikipedia.org/wiki/Rust_(programming_language)",
++        ] {
++            assert!(is_valid_http_url(valid), "expected valid: {valid:?}");
++        }
++
++        for rejected in [
++            "",
++            "crosspaste.com",
++            "file:///etc/passwd",
++            "javascript:alert(1)",
++            "data:text/html,hi",
++            "ftp://example.com/a",
++            "mailto:a@b.com",
++            "smb://host/share",
++            "http:example.com",
++            "https://",
++            "https:///etc/passwd",
++            "https://?q=1",
++            "https://#frag",
++            "https://@example.com",
++            "https://:80/foo",
++            "https://../etc/passwd",
++            "https://./etc/passwd",
++            "https://a..b/path",
++            "https://.example.com/path",
++            "https://example.com/\nfoo",
++            "https://example.com/a\x00b",
++            "https://example.com/a\tb",
++            "https://example.com/a b",
++            "https://example.com\\..\\secret",
++            "https://example.com:65536/",
++            "https://example.com/%zz",
++            " https://example.com",
++        ] {
++            assert!(
++                !is_valid_http_url(rejected),
++                "expected rejected: {rejected:?}"
++            );
 +        }
 +    }
-+
-     async fn send_file_chunk(
-         &self,
-         request: &PullFileRequest,
-         peer: &str,
--        address: &HostAndPort,
-+        url: &str,
-         secure: bool,
-     ) -> ClientApiResult<crate::net::paste_client::PasteResponse> {
-         let target = Target {
-@@ -82,11 +94,7 @@ impl PullClientApi {
-                 .post_json(
-                     request,
-                     Some(target),
--                    &self.paste_client.peer_url(
--                        peer,
--                        address,
--                        FILE_PULL_PATH.trim_start_matches('/'),
--                    ),
-+                    url,
-                     CHUNK_TIMEOUT,
-                     HeaderMap::new(),
-                     Some(if target.secure {
-@@ -107,15 +115,13 @@ impl PullClientApi {
-         expected_size: usize,
-     ) -> ClientApiResult<Vec<u8>> {
-         let use_tls = self.paste_client.peer_uses_tls(peer);
--        let encrypted = self.should_encrypt(peer);
--        let response = match self
--            .send_file_chunk(request, peer, address, encrypted)
--            .await
--        {
-+        let url = address.url_for_tls(FILE_PULL_PATH.trim_start_matches('/'), use_tls);
-+        let encrypted = self.should_encrypt(peer, use_tls);
-+        let response = match self.send_file_chunk(request, peer, &url, encrypted).await {
-             Ok(response) => response,
-             Err(err) if !use_tls && !encrypted && Self::is_decrypt_fail(&err) => {
--                self.remember_encrypted_peer(peer);
--                self.send_file_chunk(request, peer, address, true).await?
-+                let retry = self.send_file_chunk(request, peer, &url, true).await;
-+                self.resolve_retry_result(peer, err, retry)?
-             }
-             Err(err) => return Err(err),
+ }
+```
+
+**File**: `crates/crosspaste-plugin/src/bundled.rs` (modified, +26/-6)
+```diff
+@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
+ 
+ /// Lists the bundled plugin directories already copied once; the scanner ignores plain files.
+ pub const INSTALLED_MARKER: &str = ".bundled";
++const MAX_BUNDLED_MARKER_BYTES: u64 = 64 * 1024;
+ 
+ /// One file embedded inside a bundled sample plugin.
+ pub struct BundledPluginFile {
+@@ -60,15 +61,26 @@ impl BundledPluginInstaller {
+ 
+     fn try_install(&self) -> std::io::Result<()> {
+         let marker = self.plugins_dir.join(INSTALLED_MARKER);
+-        let mut installed: BTreeSet<String> = if marker.exists() {
+-            std::fs::read_to_string(&marker)?
++        let mut installed: BTreeSet<String> = match std::fs::symlink_metadata(&marker) {
++            Ok(meta) => {
++                if meta.file_type().is_symlink() {
++                    return Err(std::io::Error::new(
++                        std::io::ErrorKind::InvalidInput,
++                        "bundled plugin marker must not be a symbolic link",
++                    ));
++                }
++                crosspaste_core::file_utils::read_regular_file_to_string_bounded(
++                    &marker,
++                    MAX_BUNDLED_MARKER_BYTES,
++                )?
+                 .lines()
+                 .map(str::trim)
+                 .filter(|line| !line.is_empty())
+                 .map(str::to_owned)
+                 .collect()
+-        } else {
+-            BTreeSet::new()
++            }
++            Err(error) if error.kind() == std::io::ErrorKind::NotFound => BTreeSet::new(),
++            Err(error) => return Err(error),
          };
-@@ -137,33 +143,53 @@ impl PullClientApi {
-         Ok(response.body)
-     }
  
--    pub async fn pull_icon(
-+    async fn send_icon_pull(
-         &self,
--        source: &str,
-+        url: Url,
-         peer: &str,
--        address: &HostAndPort,
--    ) -> ClientApiResult<Vec<u8>> {
--        let mut url = Url::parse(&self.paste_client.peer_url(
--            peer,
--            address,
--            ICON_PULL_PREFIX.trim_matches('/'),
--        ))
--        .map_err(|error| ClientApiError::with_code(Code::PULL_ICON_TASK_FAIL, error.to_string()))?;
--        url.path_segments_mut()
--            .map_err(|()| ClientApiError::with_code(Code::PULL_ICON_TASK_FAIL, "Invalid icon URL"))?
--            .push(sou
+         let pending: Vec<&BundledPlugin> = BUNDLED_PLUGINS
+@@ -82,13 +94,21 @@ impl BundledPluginInstaller {
+         std::fs::create_dir_all(&self.plugins_dir)?;
+         for plugin in &pending {
+             let target = self.plugins_dir.join(plugin.directory);
+-            // A folder the user already has under this name is theirs; leave it alone.
+-            if !target.exists() {
++            // A folder (or link) the user already has under this name is theirs; leave it alone.
++            if target.symlink_metadata().is_err() {
+                 copy_plugin(plugin, &target)?;
+             }
+             installed.insert(plugin.directory.to_owned());
+         }
+ 
++        if let Ok(meta) = std::fs::symlink_metadata(&marker)
++            && meta.file_type().is_symlink()
++        {
++            return Err(std::io::Error::new(
++                std::io::ErrorKind::InvalidInput,
++                "bundled plugin marker must not be a symbolic link",
++            ));
++        }
+         let marker_contents = installed.into_iter().collect::<Vec<_>>().join("\n");
+         std::fs::write(&marker, marker_contents)?;
+         Ok(())
 ```
 
-**File**: `crates/crosspaste-app/src/net/client_api/push.rs` (modified, +166/-84)
+**File**: `crates/crosspaste-plugin/src/compatibility.rs` (modified, +70/-6)
 ```diff
-@@ -1,8 +1,10 @@
- //! Kotlin `PushClientApi` for preparing, uploading and completing a file push.
+@@ -5,6 +5,7 @@ use std::collections::HashSet;
  
-+use std::future::Future;
- use std::sync::Arc;
- use std::time::Duration;
+ use crosspaste_core::platform::Platform;
  
-+use axum::body::Bytes;
- use crosspaste_core::dto::push::{
-     FILE_PUSH_PATH, ICON_PUSH_PREFIX, PUSH_COMPLETE_PATH, PUSH_PREPARE_PATH, PushCompleteResponse,
-     PushPrepareResponse, headers,
-@@ -50,6 +52,49 @@ impl PushClientApi {
-             .map_or(self.encrypt_sync, |m| m.current().sync.enable_encrypt_sync)
++use super::executor::{CommandExecutableKind, classify_command_executable};
+ use super::manifest::{PluginManifest, PluginOutput};
+ 
+ pub const RUNTIME_PROCESS: &str = "process";
+@@ -96,15 +97,33 @@ pub fn check_plugin_compatibility(
+     {
+         return Some(PluginProblem::UnsupportedArch(arch));
+     }
+-    if platform.command.is_empty()
+-        || platform
+-            .command
+-            .first()
+-            .is_some_and(|arg0| arg0.trim().is_empty())
+-    {
++    let Some(arg0) = platform.command.first() else {
+         return Some(PluginProblem::InvalidManifest(format!(
+             "platforms.{platform_key}.command is empty"
+         )));
++    };
++    match classify_command_executable(arg0) {
++        Ok(CommandExecutableKind::AbsoluteUnix) if platform_key == "windows" => {
++            return Some(PluginProblem::InvalidManifest(format!(
++                "platforms.{platform_key}.command has invalid executable: POSIX absolute path on Windows"
++            )));
++        }
++        Ok(CommandExecutableKind::AbsoluteWindows) if platform_key != "windows" => {
++            return Some(PluginProblem::InvalidManifest(format!(
++                "platforms.{platform_key}.command has invalid executable: Windows drive path on {platform_key}"
++            )));
++        }
++        Ok(_) => {}
++        Err(reason) => {
++            return Some(PluginProblem::InvalidManifest(format!(
++                "platforms.{platform_key}.command: {reason}"
++            )));
++        }
++    }
++    if platform.command[1..].iter().any(|arg| arg.contains('\0')) {
++        return Some(PluginProblem::InvalidManifest(format!(
++            "platforms.{platform_key}.command contains NUL byte"
++        )));
+     }
+     if let Some(min_app_version) = &manifest.min_app_version {
+         let required = parse_lenient_semver(min_app_version);
+@@ -524,6 +543,51 @@ mod tests {
+                     },
+                 )]);
+             }),
++            make(|m| {
++                m.platforms = HashMap::from([(
++                    "macos".to_owned(),
++                    PluginPlatform {
++                        command: vec!["../escape/evil.sh".to_owned()],
++                        ..Default::default()
++                    },
++                )]);
++            }),
++            make(|m| {
++                m.platforms = HashMap::from([(
++                    "macos".to_owned(),
++                    PluginPlatform {
++                        command: vec!["bin/../../evil.sh".to_owned()],
++                        ..Default::default()
++                    },
++                )]);
++            }),
++            make(|m| {
++                m.platforms = HashMap::from([(
++                    "macos".to_owned(),
++                    PluginPlatform {
++                        command: vec![r"\\attacker\share\evil.exe".to_owned()],
++                        ..Default::default()
++                    },
++                )]);
++            }),
++            make(|m| {
++                m.platforms = HashMap::from([(
++                    "macos".to_owned(),
++                    PluginPlatform {
++                        command: vec![r"C:\Windows\System32\cmd.exe".to_owned()],
++                        ..Default::default()
++                    },
++                )]);
++            }),
++            make(|m| {
++                m.platforms = HashMap::from([(
++                    "macos".to_owned(),
++                    PluginPlatform {
++                        command: vec![".".to_owned()],
++                        ..Default::default()
++                    },
++                )]);
++            }),
+             make(|m| {
+                 m.actions = vec![PluginAction {
+                     id: " ".to_owned(),
+```
+
+**File**: `crates/crosspaste-plugin/src/executor.rs` (modified, +817/-47)
+```diff
+@@ -1,7 +1,7 @@
+ //! Port of Kotlin `com.crosspaste.plugin.ProcessPluginExecutor`.
+ 
+ use std::collections::HashMap;
+-use std::path::Path;
++use std::path::{Path, PathBuf};
+ use std::process::Stdio;
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, Mutex};
+@@ -99,13 +99,8 @@ impl ProcessPluginExecutor {
+             });
+         }
+ 
+-        let resolved = resolve_plugin_command(directory, command);
+-        let Some((program, args)) = resolved.split_first() else {
+-            return Err(std::io::Error::new(
+-                std::io::ErrorKind::InvalidInput,
+-                "plugin command is empty",
+-            ));
+-        };
++        require_real_plugin_directory(directory)?;
++        let resolved = resolve_plugin_command_spec(directory, command)?;
+ 
+         let mut env: HashMap<String, String> = std::env::vars().collect();
+         configure_plugin_environment(
+@@ -116,8 +111,12 @@ impl ProcessPluginExecutor {
+             &self.extra_path_dirs,
+         );
+ 
+-        let mut cmd = Command::new(program);
+-        cmd.args(args)
++        let mut cmd = Command::new(&resolved.program);
++        #[cfg(unix)]
++        if let Some(arg0) = &resolved.invocation_arg0 {
++            cmd.arg0(arg0);
++        }
++        cmd.args(&resolved.args)
+             .current_dir(directory)
+             .env_clear()
+             .envs(env)
+@@ -355,39 +354,477 @@ impl PipeCapture {
+     }
+ }
+ 
+-/// A relative executable containing a path separator (`./tool`, `bin\tool.exe`) resolves against the
+-/// plugin directory; bare names (`powershell`) keep the PATH lookup, and arguments resolve through
+-/// the working directory.
+-pub fn resolve_plugin_command(directory: &Path, command: &[String]) -> Vec<String> {
++/// Lexical classification of a manifest's `command[0]` executable string.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(crate) enum CommandExecutableKind {
++    /// Bare executable name resolved on `PATH` (e.g. `python3`, `powershell`).
++    Bare,
++    /// Absolute POSIX path (e.g. `/usr/bin/osascript`, `/bin/sh`).
++    AbsoluteUnix,
++    /// Absolute Windows drive path (e.g. `C:\Windows\System32\cmd.exe`).
++    AbsoluteWindows,
++    /// Normalized relative path segments under the plugin directory (e.g. `["bin", "tool"]`).
++    Relative(Vec<String>),
++}
++
++/// Validates and classifies `executable` (`command[0]`) lexically so both manifest validation and
++/// execution enforce the exact same boundary:
++/// - Rejects empty/blank strings, leading/trailing whitespace, control characters, `.`/`..`,
++///   any `..` traversal segment, UNC/device/double-slash paths (`\\...`, `//...`), Windows
++///   rooted-relative (`\...`) and drive-relative (`C:foo`) paths, trailing separators, and
++///   colons outside a Windows drive prefix.
++/// - Preserves bare `PATH` commands, local absolute paths, and clean relative paths inside the
++///   plugin directory.
++pub(crate) fn classify_command_executable(
++    executable: &str,
++) -> Result<CommandExecutableKind, String> {
++    if executable.is_empty() || executable.trim().is_empty() {
++        return Err("command executable is empty".to_owned());
++    }
++    if executable.trim() != executable {
++        return Err("command executable must not have leading or trailing whitespace".to_owned());
++    }
++    if executable.chars().any(char::is_control) {
++        return Err("command executable must not contain control characters".to_owned());
++    }
++    if executable.starts_with("\\\\") || executable.starts_with("//") {
++        return Err("UNC and device paths are not allowed as command executable".to_owned());
++    }
++
++    let bytes = executable.as_bytes();
++    let has_drive_prefix = bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':';
++    if has_drive_prefix {
++        if !bytes.get(2).is_some_and(|b| *b == b'\\' || *b == b'/') {
++            return Err("drive-relative command paths are not allowed".to_owned());
++        }
++        if executable.ends_with(['/', '\\']) {
++            return Err("command executable must refer to a file, not a directory".to_owned());
++        }
++        let rest = &executable[3..];
++        let mut has_normal = false;
++        for segment in rest.split(['/', '\\']) {
++            if segment == ".." {
++                return Err("command executable must not contain '..' path segments".to_owned());
++            }
++            if segment.contains(':') {
++                return Err(
++                    "command executable must not contain ':' outside drive prefix".to_owned(),
++                );
++            }
++            if !segment.is_empty() && segment != "." {
++                has_normal = true;
++            }
++        }
++        if !has_normal {
++            return Err("command executable has no file component".to_owned());
++        }
++        return Ok(CommandExecutableKind::AbsoluteWindows);
++    }
++
++    if let Some(rest) = executable.strip_prefix('/') {
++        if executable.ends_with('/') {
++            return Er
+```
+
+**File**: `crates/crosspaste-plugin/src/lib.rs` (modified, +4/-2)
+```diff
+@@ -23,9 +23,11 @@ pub use executor::{
+     resolve_plugin_command,
+ };
+ pub use manifest::{PluginAction, PluginManifest, PluginOutput, PluginPlatform};
+-pub use repository::{LocalPlugin, MANIFEST_FILE_NAME, PluginEnableApproval, PluginRepository};
++pub use repository::{
++    LocalPlugin, MANIFEST_FILE_NAME, MAX_MANIFEST_BYTES, PluginEnableApproval, PluginRepository,
++};
+ pub use requirements::{find_missing_executables, plugin_extra_path_dirs};
+ pub use runner::{
+     PluginExecutionOutcome, PluginFailureKind, PluginPasteInputDto, PluginPasteSink,
+-    PluginRunContext, ProcessPluginRunner, build_paste_input_dto,
++    PluginRunContext, ProcessPluginRunner, build_paste_input_dto, validate_open_url,
+ };
+```
+
+**File**: `crates/crosspaste-plugin/src/repository.rs` (modified, +159/-2)
+```diff
+@@ -10,10 +10,13 @@ use crosspaste_storage::plugin::{PluginState, PluginStateDao};
+ use tokio::sync::{Mutex, watch};
+ 
+ use super::compatibility::{PluginEnvironment, PluginProblem, check_plugin_compatibility};
++use super::executor::is_symlink_or_reparse_point;
+ use super::manifest::{PluginManifest, PluginPlatform};
+ use super::requirements::{find_missing_executables, plugin_extra_path_dirs};
+ 
+ pub const MANIFEST_FILE_NAME: &str = "manifest.json";
++/// Hard byte cap for reading `manifest.json` during background repository scanning.
++pub const MAX_MANIFEST_BYTES: u64 = 1024 * 1024;
+ 
+ /// Exact manifest properties the user reviewed and confirmed in the enable dialog.
+ ///
+@@ -266,7 +269,32 @@ fn scan_plugins(
+         Ok(entries) => entries
+             .filter_map(Result::ok)
+             .map(|entry| entry.path())
+-            .filter(|path| std::fs::metadata(path).is_ok_and(|meta| meta.is_dir()))
++            .filter(|path| {
++                let Some(file_name) = path.file_name() else {
++                    return false;
++                };
++                let Ok(meta) = std::fs::symlink_metadata(path) else {
++                    return false;
++                };
++                if is_symlink_or_reparse_point(&meta) {
++                    tracing::warn!(
++                        path = %path.display(),
++                        "Ignoring symbolic link or reparse point in plugins directory"
++                    );
++                    return false;
++                }
++                if !meta.is_dir() {
++                    return false;
++                }
++                if !is_valid_plugin_directory_name(file_name) {
++                    tracing::warn!(
++                        name = %file_name.to_string_lossy(),
++                        "Ignoring hidden or abnormal plugin directory"
++                    );
++                    return false;
++                }
++                true
++            })
+             .collect(),
+         Err(error) => {
+             if error.kind() != std::io::ErrorKind::NotFound {
+@@ -323,9 +351,18 @@ fn scan_plugins(
+         .collect()
+ }
+ 
++fn is_valid_plugin_directory_name(name: &std::ffi::OsStr) -> bool {
++    let Some(text) = name.to_str() else {
++        return false;
++    };
++    !text.is_empty() && !text.starts_with('.') && !text.chars().any(char::is_control)
++}
++
+ fn read_manifest(directory: &Path) -> Result<PluginManifest, String> {
+     let path = directory.join(MANIFEST_FILE_NAME);
+-    let text = std::fs::read_to_string(&path).map_err(|error| error.to_string())?;
++    let text =
++        crosspaste_core::file_utils::read_regular_file_to_string_bounded(&path, MAX_MANIFEST_BYTES)
++            .map_err(|error| error.to_string())?;
+     serde_json::from_str(&text).map_err(|error| error.to_string())
+ }
+ 
+@@ -658,4 +695,124 @@ mod tests {
+         repo.reload().await;
+         assert_eq!(repo.current_plugins()[0].missing_requirements, vec!["jq"]);
+     }
++
++    #[tokio::test]
++    async fn oversized_manifest_is_rejected_without_loading_into_memory() {
++        let dir = tempfile::tempdir().unwrap();
++        let plugins_dir = dir.path().join("plugins");
++        let huge_dir = plugins_dir.join("huge");
++        std::fs::create_dir_all(&huge_dir).unwrap();
++        let oversized = " ".repeat((MAX_MANIFEST_BYTES as usize) + 16);
++        std::fs::write(huge_dir.join(MANIFEST_FILE_NAME), oversized).unwrap();
++
++        let dao = Arc::new(PluginStateDao::new(Arc::new(
++            Database::open_in_memory().unwrap(),
++        )));
++        let repo = make_repo(dir.path(), dao, Arc::new(|_| Vec::new()));
++        let plugins = repo.reload().await;
++        assert_eq!(plugins.len(), 1);
++        assert!(plugins[0].manifest.is_none());
++        assert!(matches!(
++            plugins[0].problem,
++            Some(PluginProblem::InvalidManifest(_))
++        ));
++    }
++
++    #[tokio::test]
++    async fn scanner_ignores_hidden_and_abnormal_directories() {
++        let dir = tempfile::tempdir().unwrap();
++        let plugins_dir = dir.path().join("plugins");
++        write_plugin(
++            &plugins_dir,
++            "good",
++            "com.example.good",
++            "1.0.0",
++            &[],
++            "macos",
++        );
++        write_plugin(
++            &plugins_dir,
++            ".git",
++            "com.example.git",
++            "1.0.0",
++            &[],
++            "macos",
++        );
++        #[cfg(unix)]
++        {
++            write_plugin(
++                &plugins_dir,
++                "bad\nname",
++                "com.example.ctrl",
++                "1.0.0",
++                &[],
++                "macos",
++            );
++        }
++
++        let dao = Arc::new(PluginStateDao::new(Arc::new(
++            Database::open_in_memory().unwrap(),
++        )));
++        let repo = make_repo(dir.path(), dao, Arc::new(|_| Vec::new()));
++        let plugins = repo.reload().await;
++        let names: Vec<String> = plugins.iter().map(LocalPlugin::directory_nam
+```
+
+**File**: `crates/crosspaste-plugin/src/requirements.rs` (modified, +74/-0)
+```diff
+@@ -71,6 +71,9 @@ pub fn find_missing_executables(
+     requires
+         .iter()
+         .filter(|name| {
++            if !is_safe_requirement_entry(name) {
++                return true;
++            }
+             let candidates: Vec<PathBuf> = if name.contains('/') || name.contains('\\') {
+                 vec![PathBuf::from(name.as_str())]
+             } else {
+@@ -114,6 +117,45 @@ pub fn find_missing_executables(
+         .collect()
+ }
+ 
++/// Validates a `manifest.platforms.<os>.requires` entry before touching the filesystem so
++/// background scanning of disabled plugins cannot probe UNC/SMB shares, Win32 device paths,
++/// or CWD-relative traversal paths.
++fn is_safe_requirement_entry(name: &str) -> bool {
++    if name.is_empty()
++        || name.trim() != name
++        || name.chars().any(char::is_control)
++        || name == "."
++        || name == ".."
++        || name.starts_with("\\\\")
++        || name.starts_with("//")
++    {
++        return false;
++    }
++    if !name.contains('/') && !name.contains('\\') {
++        return !name.contains(':');
++    }
++    if name.ends_with(['/', '\\']) {
++        return false;
++    }
++    let path = Path::new(name);
++    if !path.is_absolute() {
++        return false;
++    }
++    for component in path.components() {
++        match component {
++            std::path::Component::ParentDir => return false,
++            std::path::Component::Prefix(prefix)
++                if !matches!(prefix.kind(), std::path::Prefix::Disk(_)) =>
++            {
++                return false;
++            }
++            _ => {}
++        }
++    }
++    // Reject `..` segments even across mixed separators on Unix.
++    !name.split(['/', '\\']).any(|segment| segment == "..")
++}
++
+ fn is_executable_file(path: &Path, is_windows: bool) -> bool {
+     let Ok(meta) = std::fs::metadata(path) else {
+         return false;
+@@ -248,4 +290,36 @@ mod tests {
+             find_missing_executables(&["工具".to_owned(), "不存在".to_owned()], &env, true, &[]);
+         assert_eq!(missing, vec!["不存在"]);
+     }
++
++    #[test]
++    fn unsafe_requirement_entries_are_rejected_without_filesystem_probing() {
++        let dir = tempfile::tempdir().unwrap();
++        create_file(dir.path(), "tool", true);
++        let env = HashMap::from([("PATH".to_owned(), dir.path().to_string_lossy().into_owned())]);
++
++        let bad_entries: Vec<String> = [
++            "",
++            " ",
++            ".",
++            "..",
++            "../tool",
++            "./tool",
++            "bin/tool",
++            r"\\attacker.invalid\share\tool.exe",
++            "//attacker.invalid/share/tool",
++            r"\\.\pipe\crosspaste",
++            r"\\?\C:\Windows\System32\cmd.exe",
++            r"C:tool.exe",
++            r"\Windows\System32\cmd.exe",
++            "tool\0evil",
++            "tool\nevil",
++            "tool:ads",
++        ]
++        .into_iter()
++        .map(str::to_owned)
++        .collect();
++
++        let missing = find_missing_executables(&bad_entries, &env, cfg!(windows), &[]);
++        assert_eq!(missing, bad_entries);
++    }
+ }
+```
+
+---
+
+### Incident Patch 3: `8e94df97` (2026-12-30)
+**Commit Message**: :bug: Harden QR-v3 slot revocation, disable undisplayed legacy tokens, and reject IPv4-mapped IPv6 hosts (#5508)
+
+Harden three QR-v3 pairing security surfaces without altering frozen wire schemas or golden vectors:
+
+- Close QR-v3 slot revocation TOCTOU windows across `qr/intent`, `proof`, and `commit`:
+  - Track `QrTokenService` generation in `ActiveQrSecret` and `PairingSession.qr_generation`, and maintain bounded per-generation revocation (`BoundedTokenSet`) and proof-failure (`BoundedFailureMap`) maps cleared on `stop()`/`start()`, while allowing already-opened sessions to survive natural 30s+5s grace expiry.
+  - Re-verify slot permission after inserting into `PairingSessionStore` (`create_acceptor_qr_session`), guard `PeerAlreadyActive` replacement with `cancel_pre_commit_if` under the existing session gate so `Committing` sessions are never aborted, check permission around `handle_proof_with_tls` / `complete_proof`, and atomically claim single-winner commit ownership via `begin_commit_if` + `try_claim_qr_commit` on `PeerConfirmed -> Committing` while preserving idempotent `Committing`/`Trusted` retries.
+- Stop issuing or accepting undisplayed 6-digit `legacy_token` in `QrPaylo
+
+**File**: `crates/crosspaste-app/src/pairing/protocol_service/acceptor.rs` (modified, +193/-22)
+```diff
+@@ -22,7 +22,7 @@ use super::{PairingProtocolV3Service, hex, short_id};
+ use crate::net::sync_api::MAX_TRANSPORT_VERSION;
+ use crate::pairing::DEFAULT_QR_SESSION_TTL_MILLIS;
+ use crate::pairing::acceptance_window::ProofAttempt;
+-use crate::pairing::qr_token_service::ActiveQrSecret;
++use crate::pairing::qr_token_service::{ActiveQrSecret, QrSessionDenial};
+ use crate::pairing::rate_limiter::PairingAttemptSource;
+ use crate::pairing::receipt_cache::{Lookup, Record};
+ use crate::pairing::session::{PairingMode, PairingSession};
+@@ -148,6 +148,7 @@ impl PairingProtocolV3Service {
+                 role: PakeRole::Acceptor,
+                 mode: PairingMode::ManualPin,
+                 qr_token_id: None,
++                qr_generation: None,
+                 request_id: hex(&intent.request_id),
+                 peer_app_instance_id: intent.initiator_app_instance_id.clone(),
+                 peer_display_name: intent.initiator_display_name.clone(),
+@@ -319,6 +320,13 @@ impl PairingProtocolV3Service {
+         ) && let Some(runtime) = self.runtime(&duplicate.session_id)
+         {
+             verify_session_tls_binding(duplicate.peer_tls_spki_sha256, observed_client_spki)?;
++            if duplicate.mode == PairingMode::Qr
++                && let Err(code) = self.check_qr_session_permit(&duplicate)
++            {
++                self.cancel_disallowed_qr_session(&duplicate.session_id)
++                    .await;
++                return Err(code);
++            }
+             return Ok(runtime.current_offer.lock().await.clone());
+         }
+         // Key rate limiting by verified signing-key fingerprint + IP + global quota (never by a
+@@ -341,7 +349,7 @@ impl PairingProtocolV3Service {
+         .await
      }
  
-+    fn should_encrypt(&self, peer: &str, use_tls: bool) -> bool {
-+        !use_tls && (self.encrypt_sync() || self.paste_client.peer_requires_encrypt_sync(peer))
-+    }
-+
-+    fn is_decrypt_fail(error: &ClientApiError) -> bool {
-+        error.error_code() == Some(Code::DECRYPT_FAIL.code())
-+    }
-+
-+    /// Executes a push HTTP call and, if a legacy v3 peer rejects an unencrypted request with
-+    /// `DECRYPT_FAIL` because its local `enableEncryptSync` is enabled (`#5355`), retries once
-+    /// with encryption and caches the peer on [`PasteClient`].
-+    async fn send_with_encrypt_retry<T, F, Fut>(
-+        &self,
-+        peer: &str,
-+        use_tls: bool,
-+        mut send: F,
-+    ) -> ClientApiResult<T>
-+    where
-+        F: FnMut(bool) -> Fut,
-+        Fut: Future<Output = ClientApiResult<T>>,
-+    {
-+        let encrypted = self.should_encrypt(peer, use_tls);
-+        match send(encrypted).await {
-+            Ok(value) => Ok(value),
-+            Err(err) if !use_tls && !encrypted && Self::is_decrypt_fail(&err) => {
-+                match send(true).await {
-+                    Ok(value) => {
-+                        self.paste_client.remember_peer_requires_encrypt_sync(peer);
-+                        Ok(value)
+-    async fn create_acceptor_qr_session(
++    pub(super) async fn create_acceptor_qr_session(
+         self: &Arc<Self>,
+         intent: &PairingQrIntentV3,
+         intent_hash: &[u8; 32],
+@@ -371,6 +379,7 @@ impl PairingProtocolV3Service {
+         let mut replaced_peer_session = false;
+         let mut session_id_collisions = 0;
+         loop {
++            self.check_qr_slot_permit(&slot.qr_token_id, slot.generation)?;
+             let session_id_bytes = random_bytes(SESSION_ID_SIZE);
+             let session_id = hex(&session_id_bytes);
+             let acceptor_nonce = random_bytes(NONCE_SIZE);
+@@ -395,6 +404,7 @@ impl PairingProtocolV3Service {
+                 role: PakeRole::Acceptor,
+                 mode: PairingMode::Qr,
+                 qr_token_id: Some(slot.qr_token_id),
++                qr_generation: Some(slot.generation),
+                 request_id: hex(&intent.request_id),
+                 peer_app_instance_id: intent.initiator_app_instance_id.clone(),
+                 peer_display_name: intent.initiator_display_name.clone(),
+@@ -430,6 +440,15 @@ impl PairingProtocolV3Service {
+                 PairingSessionCreateResult::Created(_) => {
+                     let offer = material.offer.clone();
+                     self.register_qr_acceptor_runtime(&session_id, material.offer);
++                    // Post-insert re-check closes the TOCTOU window against concurrent
++                    // `consume_and_rotate`, proof-failure rotation, and `stop()`/`start()`.
++                    if let Err(code) = self.check_qr_slot_permit(&slot.qr_token_id, slot.generation)
++                    {
++                        self.session_store.cancel_pre_commit(&session_id).await;
++                        self.cleanup_runtime(&session_id);
++                        self.session_store.remove_terminal(&session_id);
++                        return Err(code);
 +                    }
-+                    Err(ClientApiError::EncryptFail) => Err(err),
-+                    Err(retry_err) => {
-+                        if !Self::is_decrypt_fail(&retry_err) {
-+                            self.paste_client.remember_peer_requires_encrypt_sync(peer);
-+                        }
-+                        Err(retry_err)
+                     self.ensure_maintenance();
+                     tracing::info!(
+                         "pairing v3 QR session created session={} peerKey={} tlsBound={}",
+@@ -441,6 +460,13 @@ impl PairingProtocolV3Service {
+                 }
+                 PairingSessionCreateResult::Duplicate(existing) => {
+                     verify_session_tls_binding(existing.peer_tls_spki_sha256, bound_client_spki)?;
++                    if existing.mode == PairingMode::Qr
++                        && let Err(code) = self.check_qr_session_permit(&existing)
++                    {
++                        self.cancel_disallowed_qr_session(&existing.session_id)
++                            .await;
++                        return Err(code);
 +                    }
-+                }
+                     return match self.runtime(&existing.session_id) {
+                         Some(runtime) => Ok(runtime.current_offer.lock().await.clone()),
+                         None => Err(PairingInvalidState),
+@@ -450,13 +476,49 @@ impl PairingProtocolV3Service {
+                     if replaced_peer_session {
+                         return Err(PairingInvalidState);
+                     }
+-                    tracing::info!(
+-                        "pairing v3 QR replacing stale session={}",
+-                        short_id(&existing.session_id)
+-                    );
+
+```
+
+**File**: `crates/crosspaste-app/src/pairing/protocol_service/initiator.rs` (modified, +2/-0)
+```diff
+@@ -119,6 +119,7 @@ impl PairingProtocolV3Service {
+             role: PakeRole::Initiator,
+             mode: PairingMode::ManualPin,
+             qr_token_id: None,
++            qr_generation: None,
+             request_id: hex(&intent.request_id),
+             peer_app_instance_id: target_app_instance_id.to_owned(),
+             peer_display_name: target_display_name.to_owned(),
+@@ -315,6 +316,7 @@ impl PairingProtocolV3Service {
+             role: PakeRole::Initiator,
+             mode: PairingMode::Qr,
+             qr_token_id: Some(uri.qr_token_id),
++            qr_generation: None,
+             request_id: hex(&intent.request_id),
+             peer_app_instance_id: uri.app_instance_id.clone(),
+             peer_display_name: uri
+```
+
+**File**: `crates/crosspaste-app/src/pairing/protocol_service/mod.rs` (modified, +11/-0)
+```diff
+@@ -112,6 +112,13 @@ pub enum PairingV3RefreshResult {
+     NetworkError(ClientApiError),
+ }
+ 
++#[cfg(test)]
++pub(super) struct TestCommitPause {
++    pub(super) session_id: String,
++    pub(super) entered: Arc<tokio::sync::Notify>,
++    pub(super) release: Arc<tokio::sync::Notify>,
++}
++
+ pub struct PairingProtocolV3Service {
+     app_info: AppInfo,
+     transport: Arc<dyn PairingV3Transport>,
+@@ -133,6 +140,8 @@ pub struct PairingProtocolV3Service {
+     acceptor_runtimes: Mutex<HashMap<String, Arc<AcceptorRuntime>>>,
+     initiator_runtimes: Mutex<HashMap<String, Arc<InitiatorRuntime>>>,
+     maintenance_task: Mutex<Option<JoinHandle<()>>>,
++    #[cfg(test)]
++    after_begin_commit_pause: Mutex<Option<TestCommitPause>>,
+ }
+ 
+ impl PairingProtocolV3Service {
+@@ -169,6 +178,8 @@ impl PairingProtocolV3Service {
+             acceptor_runtimes: Mutex::default(),
+             initiator_runtimes: Mutex::default(),
+             maintenance_task: Mutex::default(),
++            #[cfg(test)]
++            after_begin_commit_pause: Mutex::default(),
+         }
+     }
+ 
+```
+
+**File**: `crates/crosspaste-app/src/pairing/protocol_service/state_machine.rs` (modified, +1/-0)
+```diff
+@@ -837,6 +837,7 @@ mod tests {
+             role: PakeRole::Acceptor,
+             mode: crate::pairing::session::PairingMode::ManualPin,
+             qr_token_id: None,
++            qr_generation: None,
+             request_id: "req".into(),
+             peer_app_instance_id: "initiator".into(),
+             peer_display_name: "Phone".into(),
+```
+
+**File**: `crates/crosspaste-app/src/pairing/protocol_service/tests.rs` (modified, +941/-0)
+```diff
+@@ -1059,3 +1059,944 @@ async fn start_pairing_advertises_configured_local_display_name() {
+     let acceptor_session = acceptor.session_store().get(&session_id).expect("session");
+     assert_eq!(acceptor_session.peer_display_name, "DESKTOP-OFFICE");
+ }
++
++struct QrAcceptorFixture {
++    acceptor: Arc<PairingProtocolV3Service>,
++    qr_service: Arc<QrTokenService>,
++    secure_io: Arc<crosspaste_storage::secure::SqlSecureDao>,
++}
++
++fn qr_acceptor_fixture(lifetime_millis: i64, grace_millis: i64) -> QrAcceptorFixture {
++    use crosspaste_core::platform::Platform;
++    use crosspaste_crypto::pairing::key_fingerprint;
++    use crosspaste_storage::Database;
++    use crosspaste_storage::secure::SqlSecureDao;
++
++    use crate::app_info_factory::create_app_info;
++    use crate::endpoint_info_factory::EndpointInfoFactory;
++    use crate::net::network_interface::{
++        DiscoverySelection, NetworkInterfaceInfo, NetworkInterfaceService,
++    };
++    use crate::net::sync_info_factory::SyncInfoFactory;
++    use crate::pairing::acceptance_window::WindowOpenSource;
++    use crate::pairing::qr_token_service::QrTokenService;
++
++    let clock = crate::pairing::system_clock();
++    let secure_io = Arc::new(SqlSecureDao::new(Arc::new(
++        Database::open_in_memory().unwrap(),
++    )));
++    let acceptor_keys = Arc::new(SecureKeyPair::generate());
++    let sign_fp = key_fingerprint::sha256(&acceptor_keys.sign_public_key_bytes());
++    let interfaces = Arc::new(NetworkInterfaceService::with_enumerate(
++        DiscoverySelection {
++            enable_discovery: true,
++            network_interfaces: Vec::new(),
++        },
++        Box::new(|| {
++            vec![NetworkInterfaceInfo {
++                name: "en0".into(),
++                host_address: "192.168.1.42".into(),
++                network_prefix_length: 24,
++                is_likely_virtual: false,
++                kind: Default::default(),
++            }]
++        }),
++    ));
++    let (_port_tx, port_rx) = tokio::sync::watch::channel(13129u16);
++    let endpoint = EndpointInfoFactory::new(
++        port_rx,
++        Platform {
++            name: Platform::MACOS.into(),
++            arch: "aarch64".into(),
++            bit_mode: 64,
++            version: "15.0".into(),
++        },
++    );
++    let sync_info_factory = Arc::new(SyncInfoFactory::new(
++        create_app_info(ACCEPTOR_ID.into()),
++        endpoint,
++    ));
++    let qr_service = Arc::new(
++        QrTokenService::with_lifetime(
++            interfaces,
++            sync_info_factory,
++            lifetime_millis,
++            clock.clone(),
++        )
++        .with_grace_millis(grace_millis)
++        .with_sign_key_fingerprint(sign_fp),
++    );
++    let window = Arc::new(PairingAcceptanceWindow::with_defaults(clock.clone()));
++    window.open(WindowOpenSource::Local, 60_000);
++    let acceptor = Arc::new(
++        PairingProtocolV3Service::new(
++            AppInfo {
++                app_instance_id: ACCEPTOR_ID.into(),
++                app_version: "3.0.0".into(),
++                app_revision: "Unknown".into(),
++                user_name: "Acceptor".into(),
++                pairing_version: Some(3),
++                max_transport_version: None,
++                tls_cert_spki_sha256: None,
++            },
++            Arc::new(PeerTransport::default()),
++            Arc::new(Spake2PakeProvider::new()),
++            Arc::new(PairingReceiptCache::with_defaults(clock.clone())),
++            Arc::new(PairingRateLimiter::with_defaults(clock.clone())),
++            Arc::new(SecureStore::new(acceptor_keys, secure_io.clone())),
++            Arc::new(PairingSessionStore::with_defaults(clock.clone())),
++            window,
++            Arc::new(|| true),
++            PairingV3Timings::default(),
++            clock,
++        )
++        .with_qr_token_service(qr_service.clone()),
++    );
++    QrAcceptorFixture {
++        acceptor,
++        qr_service,
++        secure_io,
++    }
++}
++
++async fn wait_for_next_qr_slot(
++    qr_service: &QrTokenService,
++    previous: Option<[u8; QR_TOKEN_ID_SIZE]>,
++) -> crate::pairing::qr_token_service::ActiveQrSecret {
++    let mut rx = qr_service.subscribe();
++    tokio::time::timeout(Duration::from_secs(2), async {
++        loop {
++            if let Some(slot) = qr_service.current_qr_slot_for_test()
++                && previous.is_none_or(|prev| slot.qr_token_id != prev)
++            {
++                return slot;
 +            }
-+            Err(err) => Err(err),
++            rx.changed().await.unwrap();
++        }
++    })
++    .await
++    .expect("active QR slot")
++}
++
++struct QrPeerHelper {
++    id: String,
++    keys: Arc<SecureKeyPair>,
++    pake_provider: Arc<Spake2PakeProvider>,
++}
++
++impl QrPeerHelper {
++    fn new(id: &str) -> Self {
++        Self {
++            id: id.into(),
++            keys: Arc::new(SecureKeyPair::generate()),
++            pake_provider: Arc::new(Spake2PakeProvider::new()),
 +        }
 +    }
 +
-     #[cfg(test)]
-     pub(crate) fn with_chunk_timeout(mut self, timeout: Duration) -> Self {
-         self.chunk_timeout = timeout;
-@@ -82,21 +127,29 @@ impl PushClientApi {
-         {
-             request_headers.insert(RELAY_SEEN_HEADER, value);
-         }
--        request_json(
--            self.paste_client
--                .post_push_json(
--                    paste,
--                    self.target(peer),
--                    &self.paste_client.peer_url(
--                        peer,
--                        address,
--                        PUSH_PREPARE_PATH.trim_start_matches('/'),
--                    ),
--                    DEFAULT_TIMEOUT,
--                    request_headers,
-+        let use_tls = self.paste_client.peer_uses_tls(peer);
-+        let url = address.url_for_tls(PUSH_PREPARE_PATH.trim_start_matches('/'), use_tls);
-+        self.send_with_encrypt_retry(peer, use_tls, |secure| {
-+            let headers = request_headers.clone();
-+            let url = url.clone();
-+            async move {
-+                request_json(
-+                    self.paste_client
-+                        .post_push_json(
-+                            paste,
-+                            Target {
-+                                app_instance_id: peer,
-+                                secure,
-+                            },
-+                            &url,
-+                            DEFAULT_TIMEOUT,
-+                            headers,
-+                        )
-+                        .await,
-                 )
--                .await,
--        )
-+            }
-+        })
-+        .await
-     }
- 
-     pub async fn push_chunk(
-@@ -109,22 +162,32 @@ impl PushClientApi {
-     ) -> ClientApiResult<()> {
-         let mut request_headers = session_headers(session)?;
-         request_headers.insert(headers::CHUNK_INDEX, index.into());
--        request_unit(
--            self.paste_client
--                .post_binary(
--                    bytes,
--                    "application/octet-stream",
--                    self.target(peer),
--                    &self.paste_client.peer_url(
--                        peer,
--                        address,
--                        FILE_PUSH_PATH.trim_start_matches('/'),
--                    ),
--                    self.chunk_timeout,
--                    request_headers,
-+        let use_tls = self.paste_client.peer_uses_tls(peer);
-+        let url = address.url_for_tls(FILE_PUSH_PATH.trim_start_matches('/'), use_tls);
-+        let payload = Bytes::from(bytes);
-+        self.send_with_encrypt_retry(peer, use_tls, |secure| {
-+            let headers = request_headers.clone();
-+            let url = url.clone();
-+            let payload = payload.clone();
-+            async move {
-+                requ
++    fn signed_qr_intent(
++        &self,
++        qr_token_id: [u8; QR_TOKEN_ID_
 ```
 
-**File**: `crates/crosspaste-app/src/net/paste_client.rs` (modified, +62/-10)
+**File**: `crates/crosspaste-app/src/pairing/qr_token_service.rs` (modified, +558/-68)
 ```diff
-@@ -19,13 +19,15 @@
- //! caller do; the largest is a 16 MiB file chunk.
+@@ -3,15 +3,19 @@
+ //!
+ //! While active (the Pairing Code page is visible), each 30-second rotation generates:
+ //! - a 6-digit legacy bearer token (`0..1_000_000`) for backward-compatible `POST /sync/trust`
+-//!   during Phase 1 / Phase 2;
++//!   only when rendering [`QrPayloadFormat::LegacyBase64`] (disabled in
++//!   [`QrPayloadFormat::PairingV3Uri`] mode so no undisplayed 6-digit token is accepted);
+ //! - an 8-byte `qr_token_id` (`qid`) and a 128-bit CSPRNG `qr_secret` (`s`, 22-char Base64URL)
+ //!   backing `POST /sync/pairing/v3/qr/intent` (SPAKE2/P-256 + optional TLS v4 SPKI pinning).
+ //!
+ //! Normal 30-second rotations move the outgoing slot into a short 5-second `grace_slot` so scans
+ //! near the countdown boundary succeed without spurious failures. Completing a QR-v3 commit or
+-//! exhausting a slot's proof-failure threshold immediately drops the slot without grace and
+-//! rotates a fresh QR code. Stopping the service immediately clears and zeroizes all slots.
++//! exhausting a slot's proof-failure threshold immediately drops the slot without grace, records
++//! its `qr_token_id` in the bounded revocation set for the current generation, and rotates a fresh
++//! QR code. Stopping the service immediately clears and zeroizes all slots, bumps the generation,
++//! and clears the revocation set.
  
- use std::borrow::Cow;
--use std::collections::HashMap;
-+use std::collections::{HashMap, HashSet};
- use std::future::Future;
- use std::net::{IpAddr, SocketAddr};
- use std::pin::Pin;
++use std::collections::{HashMap, HashSet, VecDeque};
  use std::sync::{Arc, Mutex};
  use std::time::Duration;
  
-+use axum::body::Bytes;
+@@ -40,6 +44,11 @@ pub const QR_GRACE_MILLIS: i64 = 5 * 1000;
+ /// Consecutive QR-v3 proof failures against one QR slot before it is rotated immediately.
+ pub const MAX_QR_SLOT_PROOF_FAILURES: u32 = 3;
+ 
++/// Maximum number of explicitly revoked `qr_token_id` entries retained for the active
++/// `QrTokenService` generation (FIFO eviction prevents unbounded growth while covering every
++/// concurrent session within the 60-second QR session TTL).
++const MAX_REVOKED_QR_TOKENS: usize = 256;
 +
- use crosspaste_core::dto::pull::{FILE_PULL_PATH, ICON_PULL_PREFIX};
- use crosspaste_core::dto::push::{
-     FILE_PUSH_PATH, ICON_PUSH_PREFIX, PUSH_COMPLETE_PATH, PUSH_PREPARE_PATH,
-@@ -139,6 +141,10 @@ pub struct PasteClient {
-     unpinned_tls_client: reqwest::Client,
-     dns_resolver: Arc<DnsResolverFn>,
-     peer_tls_clients: Mutex<PeerTlsPool>,
-+    /// Legacy v3 peers that rejected an unencrypted request with `DECRYPT_FAIL` because their
-+    /// local `enableEncryptSync` requires encrypted transport (Kotlin `#5355`). Shared across
-+    /// pull, push, and live paste delivery so all routes skip extra plaintext round-trips.
-+    encrypted_peers: Mutex<HashSet<String>>,
+ /// Environment variable allowing developers/testers to opt into `crosspaste://pair?v=1&...`
+ /// QR output during Phase 1 (`CROSSPASTE_QR_FORMAT=uri`). Default stays `LegacyBase64`.
+ pub const ENV_QR_FORMAT: &str = "CROSSPASTE_QR_FORMAT";
+@@ -73,6 +82,16 @@ pub struct QrTokenState {
+     pub expires_at: i64,
  }
  
- impl PasteClient {
-@@ -178,6 +184,7 @@ impl PasteClient {
-                 revision,
-                 clients: HashMap::new(),
-             }),
-+            encrypted_peers: Mutex::default(),
-         }
-     }
- 
-@@ -344,6 +351,18 @@ impl PasteClient {
-         to.url_for_tls(path, self.peer_uses_tls(peer_app_instance_id))
-     }
- 
-+    /// Returns whether `peer_app_instance_id` previously required application-layer encryption on
-+    /// a non-TLS v3 transport (`#5355`).
-+    pub(crate) fn peer_requires_encrypt_sync(&self, peer_app_instance_id: &str) -> bool {
-+        lock(&self.encrypted_peers).contains(peer_app_instance_id)
-+    }
++/// Why an active or in-flight QR-v3 session is no longer permitted to proceed.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum QrSessionDenial {
++    /// The local Pairing Code QR screen is currently closed.
++    Inactive,
++    /// The QR slot was explicitly revoked (commit consumption or repeated proof failures) or
++    /// belongs to an earlier `QrTokenService` generation.
++    SlotInvalidated,
++}
 +
-+    /// Remembers that `peer_app_instance_id` requires application-layer encryption on non-TLS
-+    /// transports so subsequent pull, push, and live paste calls skip the plaintext round-trip.
-+    pub(crate) fn remember_peer_requires_encrypt_sync(&self, peer_app_instance_id: &str) {
-+        lock(&self.encrypted_peers).insert(peer_app_instance_id.to_owned());
-+    }
-+
-     /// Evicts any pooled pinned-TLS HTTP clients for `peer_app_instance_id` immediately so rotated
-     /// pins never reuse connections opened under a previous server SPKI.
-     pub(crate) fn invalidate_peer_tls_pool(&self, peer_app_instance_id: &str) {
-@@ -508,7 +527,7 @@ impl PasteClient {
-             .timeout(timeout);
-         self.send(
-             request,
--            Some((json, "application/json")),
-+            Some((Bytes::from(json), "application/json")),
-             target,
-             use_tls,
-             response_limit,
-@@ -526,6 +545,28 @@ impl PasteClient {
-         url: &str,
-         timeout: Duration,
-         headers: HeaderMap,
-+    ) -> ClientApiResult<PasteResponse> {
-+        self.post_binary_bytes(
-+            Bytes::from(bytes),
-+            content_type,
-+            target,
-+            url,
-+            timeout,
-+            headers,
-+        )
-+        .await
-+    }
-+
-+    /// Reference-counted counterpart to [`Self::post_binary`] so encrypted retry paths can resend
-+    /// large file chunks without copying the payload buffer.
-+    pub(crate) async fn post_binary_bytes(
-+        &self,
-+        bytes: Bytes,
-+        content_type: &'static str,
-+        target: Target<'_>,
-+        url: &str,
-+        timeout: Duration,
-+        headers: HeaderMap,
-     ) -> ClientApiResult<PasteResponse> {
-         let (client, resolved_url, use_tls) = self.select_client_and_url(url, Some(target))?;
-         let request = client
-@@ -558,8 +599,14 @@ impl PasteClient {
-         })?;
-         let client = self.plaintext_client_for_probe(resolved)?;
-         let request = client.post(url).headers(headers).timeout(timeout);
--        self.send(request, Some((json, "application/json")), None, false, None)
--            .await
-+        self.send(
-+            request,
-+            Some((Bytes::from(json), "application/json")),
-+            None,
-+            false,
-+            None,
-+        )
-+        .await
-     }
- 
-     pub async fn get(
-@@ -1007,7 +1054,7 @@ impl PasteClient {
-     async fn send(
-         &self,
-         mut request: RequestBuilder,
--        body: Option<(Vec<u8>, &'static str)>,
-+        body: Option<(Bytes, &'static str)>,
-         target: Option<Target<'_>>,
-         use_tls: bool,
-         response_limit: Option<usize>,
-@@ -1022,11 +1069,16 @@ impl PasteClient {
-             }
-         }
-         if let Some((bytes, content_type)) = body {
--            let (body, content_type) = match &processor {
--                Some(processor) => (processor.encrypt(&bytes), "application/json"),
--                None => (bytes, content_type),
--            };
--            request = request.header(CONTENT_TYPE, content_type).body(body);
-+            match &processor {
-+                Some(processor) => {
-+                    request = request
-+                        .header(CONTENT_TYPE, "application/json")
-+                        .body(processor.encrypt(&bytes));
-+       
-```
-
-**File**: `crates/crosspaste-app/src/net/tls/mod.rs` (modified, +28/-18)
-```diff
-@@ -40,7 +40,7 @@ pub use server_config::build_server_config;
- 
- /// Classification of LAN sync routes for transport security enforcement.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
--enum RoutePolicy {
-+pub(crate) enum RoutePolicy {
-     /// Discovery and pre-pairing routes: allowed over plaintext and anonymous/self-signed TLS.
-     PublicDualStack,
-     /// TLS certificate bootstrap routes: TLS only (`426 Upgrade Required` on plaintext).
-@@ -54,7 +54,29 @@ enum RoutePolicy {
-     ProtectedPaired,
+ /// Active QR-v3 secret snapshot returned to `PairingProtocolV3Service` when matching an inbound
+ /// `POST /sync/pairing/v3/qr/intent`.
+ #[derive(Clone)]
+@@ -82,29 +101,99 @@ pub struct ActiveQrSecret {
+     pub tls_spki_bound: bool,
+     pub expires_at: i64,
+     pub expires_at_mono: tokio::time::Instant,
++    pub generation: u64,
  }
  
--fn classify_route(path: &str) -> RoutePolicy {
-+/// Exact paths classified as [`RoutePolicy::ProtectedPaired`]. Exposed to security policy tests
-+/// so every protected route is verified exhaustively.
-+pub(crate) const PROTECTED_PAIRED_EXACT_PATHS: &[&str] = &[
-+    "/sync/heartbeat",
-+    "/sync/heartbeat/syncInfo",
-+    "/sync/control/challenge",
-+    "/sync/control/notifyExit",
-+    "/sync/control/notifyRemove",
-+    PUSH_PREPARE_PATH,
-+    FILE_PUSH_PATH,
-+    PUSH_COMPLETE_PATH,
-+    "/pull/paste",
-+    "/pull/pasteBatch",
-+    "/pull/pasteBatchById",
-+    FILE_PULL_PATH,
-+    "/ws/sync",
-+];
-+
-+/// Path prefixes classified as [`RoutePolicy::ProtectedPaired`].
-+pub(crate) const PROTECTED_PAIRED_PREFIXES: &[&str] =
-+    &[ENDPOINT_PROOF_PREFIX, ICON_PUSH_PREFIX, ICON_PULL_PREFIX];
-+
-+pub(crate) fn classify_route(path: &str) -> RoutePolicy {
-     match path {
-         "/sync/telnet"
-         | "/sync/syncInfo"
-@@ -67,22 +89,10 @@ fn classify_route(path: &str) -> RoutePolicy {
-         | "/sync/pairing/v3/cancel" => RoutePolicy::PublicDualStack,
-         TLS_BOOTSTRAP_CHALLENGE_PATH | TLS_BOOTSTRAP_CONFIRM_PATH => RoutePolicy::TlsBootstrapOnly,
-         "/sync/notifyExit" | "/sync/notifyRemove" => RoutePolicy::LegacyUnauthenticatedNotice,
--        "/sync/heartbeat"
--        | "/sync/heartbeat/syncInfo"
--        | "/sync/control/challenge"
--        | "/sync/control/notifyExit"
--        | "/sync/control/notifyRemove"
--        | PUSH_PREPARE_PATH
--        | FILE_PUSH_PATH
--        | PUSH_COMPLETE_PATH
--        | "/pull/paste"
--        | "/pull/pasteBatch"
--        | "/pull/pasteBatchById"
--        | FILE_PULL_PATH
--        | "/ws/sync" => RoutePolicy::ProtectedPaired,
--        _ if path.starts_with(ENDPOINT_PROOF_PREFIX)
--            || path.starts_with(ICON_PUSH_PREFIX)
--            || path.starts_with(ICON_PULL_PREFIX) =>
-+        _ if PROTECTED_PAIRED_EXACT_PATHS.contains(&path)
-+            || PROTECTED_PAIRED_PREFIXES
-+                .iter()
-+                .any(|prefix| path.starts_with(prefix)) =>
-         {
-             RoutePolicy::ProtectedPaired
-         }
-```
-
-**File**: `crates/crosspaste-app/src/net/tls/tests.rs` (modified, +1042/-13)
-```diff
-@@ -155,6 +155,8 @@ struct DualStackServer {
-     server: PasteServer,
-     secure_store: Arc<SecureStore>,
-     sync_manager: Arc<crate::sync::sync_manager::SyncManager>,
-+    paste_dao: Arc<SqlPasteDao>,
-+    paths: Arc<UserDataPathProvider>,
-     server_spki: SpkiSha256,
-     port: u16,
-     addr: SocketAddr,
-@@ -178,9 +180,10 @@ impl DualStackServer {
-             Arc::new(PasteClient::new(SERVER_ID.into(), secure_store.clone())),
-         ));
-         let (pairing_service, _, _) = service(SERVER_ID, Options::default(), transport);
--        let sync = crate::routing::sync::test_support::fixture_with_pairing(
-+        let sync = crate::routing::sync::test_support::fixture_with_pairing_and_db(
-             SERVER_ID,
-             secure_store.clone(),
-+            db.clone(),
-             true,
-             true,
-             pairing_service.acceptance_window().clone(),
-@@ -201,18 +204,21 @@ impl DualStackServer {
-             )
-             .with_encrypt_sync(true),
-         );
--        let paste = Arc::new(PasteRouting::new(
--            SERVER_ID.into(),
--            sync.routing.sync_manager.clone(),
--            paste_dao.clone(),
--            8,
--            Arc::new(PushSessionManager::new(
--                paste_dao,
--                paths,
--                secure_store.secure_key_pair().clone(),
--                &AppConfig::default(),
--            )),
--        ));
-+        let paste = Arc::new(
-+            PasteRouting::new(
-+                SERVER_ID.into(),
-+                sync.routing.sync_manager.clone(),
-+                paste_dao.clone(),
-+                8,
-+                Arc::new(PushSessionManager::new(
-+                    paste_dao.clone(),
-+                    paths.clone(),
-+                    secure_store.secure_key_pair().clone(),
-+                    &AppConfig::default(),
-+                )),
-+            )
-+            .with_encrypt_sync(true),
-+        );
-         let ws_connector = WsClientConnector::new(
-             sync.routing.app_info.clone(),
-             secure_store.clone(),
-@@ -257,6 +263,8 @@ impl DualStackServer {
-             server,
-             secure_store,
-             sync_manager,
-+            paste_dao,
-+            paths,
-             server_spki,
-             port,
-             addr: SocketAddr::from(([127, 0, 0, 1], port)),
-@@ -1223,3 +1231,1024 @@ async fn upgraded_websocket_holds_connection_permit_until_closed() {
- 
-     server.stop().await;
+ struct QrSlot {
+-    legacy_token: i32,
++    legacy_token: Option<i32>,
+     qr_token_id: [u8; QR_TOKEN_ID_LEN],
+     qr_secret: Zeroizing<String>,
+     tls_spki_bound: bool,
+     expires_at: i64,
+     expires_at_mono: tokio::time::Instant,
+     grace_until_mono: Option<tokio::time::Instant>,
+-    proof_failures: u32,
+     qr_uri: Option<String>,
  }
-+
-+/// Exhaustive table-driven security policy test covering every single `ProtectedPaired` route
-+/// classified by `net::tls::classify_route` (both exact paths and path prefixes) under
-+/// `enable_encrypt_sync = true`:
-+/// 1. Completeness: the table covers 100% of `PROTECTED_PAIRED_EXACT_PATHS` and
-+///    `PROTECTED_PAIRED_PREFIXES`.
-+/// 2. Ratcheted v4 peer over plaintext -> `426 Upgrade Required` (`UNTRUSTED_IDENTITY`).
-+/// 3. Anonymous TLS (no client cert) -> `401 Unauthorized` (`UNTRUSTED_IDENTITY`).
-+/// 4. Impersonating mTLS (`PEER_A_ID` cert claiming `PEER_B_ID`) -> `400 NOT_MATCH_APP_INSTANCE_ID`.
-+/// 5. Legacy v3 peer over plaintext WITHOUT `secure: 1` -> `400 DECRYPT_FAIL` on all data-plane
-+///    and authenticated control routes, ignored on `heartbeat/syncInfo`, rejected on unauthenticated
-+///    `/ws/sync`, and allowed on liveness/challenge/proof routes.
-+/// 6. Legacy v3 peer over plaintext WITH `secure: 1` (valid ECDH ciphertext) -> accepted (`200`).
-+/// 7. Authenticated v4 mTLS peer over HTTPS WITHOUT `secure: 1` -> accepted (`200`, no AES header).
-+#[tokio::test]
-+async fn protected_paired_routes_security_policy_table() {
-+    use std::collections::BTreeSet;
-+
-+    use crosspaste_core::dto::pull::{FILE_PULL_PATH, ICON_PULL_PREFIX, PullFileRequest};
-+    use crosspaste_core::dto::push::{
-+        FILE_PUSH_PATH, ICON_PUSH_PREFIX, PUSH_COMPLETE_PATH, PUSH_PREPARE_PATH,
-+        PushCompleteResponse, PushPrepareResponse, headers as push_headers,
-+    };
-+    use crosspaste_core::paste::{
-+        FileInfoTree, PasteData, PasteItem, PasteType, create, paste_state,
-+    };
-+    use crosspaste_storage::paste::SourceIcon;
-+
-+    use crate::net::sync_api::ENDPOINT_PROOF_PREFIX;
-+    use crate::net::tls::{
-+        PROTECTED_PAIRED_EXACT_PATHS, PROTECTED_PAIRED_PREFIXES, RoutePolicy, classify_route,
-+    };
-+
-+    #[derive(Clone, Copy)]
-+    enum Method {
-+        Get,
-+        Post,
-+        Ws,
-+    }
-+
-+    #[derive(Clone, Copy, PartialEq, Eq)]
-+    enum V3PlaintextPolicy {
-+        /// Must be rejected with `400 DECRYPT_FAIL` when `enable_encrypt_sync = true`.
-+        RejectDecryptFail,
-+        /// `POST /sync/heartbeat/syncInfo`: acknowledged with version without mutating peer state.
-+        IgnoreSyncInfoMutation,
-+        /// Non-confidential liveness/proof/challenge routes allowed over legacy v3 plaintext.
-+        AllowPlaintext,
-+        /// WebSocket without `authVersion=1` is rejected before upgrade.
-+        RejectUnauthenticatedWs,
-+    }
-+
-+    struct RouteCase {
-+        
-```
-
-**File**: `crates/crosspaste-app/src/routing/auth.rs` (added, +277/-0)
-```diff
-@@ -0,0 +1,277 @@
-+//! Shared channel-authorization extractors for paired LAN sync routes.
-+//!
-+//! Enforces target identity, `enableEncryptSync` transport confidentiality (reusing
-+//! `AuthorizedPull` semantics: mTLS authenticated as `caller`, or `secure: 1` on legacy v3
-+//! plaintext transport), and paired peer / direction permissions consistently across pull, paste,
-+//! and push endpoints.
-+
-+use std::sync::Arc;
-+use std::time::Duration;
-+
-+use axum::body::Body;
-+use axum::extract::{FromRequestParts, Request};
-+use axum::http::HeaderValue;
-+use axum::http::request::Parts;
-+use axum::response::Response;
-+use crosspaste_core::exception::StandardErrorCode;
-+use futures_util::StreamExt;
-+
-+use crate::net::paste_client::{HEADER_SECURE, HEADER_TARGET_APP_INSTANCE_ID};
-+use crate::net::plugin::encrypted_http_body::request_ciphertext_limit;
-+use crate::net::response::{AppInstanceId, fail_response};
-+use crate::net::tls::TransportContext;
-+use crate::sync::sync_manager::SyncManager;
-+
-+/// Maximum time spent draining a rejected unencrypted body from an already-authorized peer/session
-+/// before returning `400 DECRYPT_FAIL` so HTTP/1.1 does not trigger TCP RST mid-upload.
-+const REJECTED_BODY_DRAIN_TIMEOUT: Duration = Duration::from_secs(2);
-+
-+/// State interface shared by paired route groups (`PullRouting`, `PasteRouting`).
-+pub(crate) trait PairedRoutingState: Send + Sync {
-+    fn app_instance_id(&self) -> &str;
-+    fn require_encrypt_sync(&self) -> bool;
-+    fn sync_manager(&self) -> &SyncManager;
-+}
-+
-+#[derive(Clone, Copy)]
-+enum TargetHeaderMode {
-+    Required,
-+    /// Kotlin `PullClientApi` omits `targetAppInstanceId` on `GET /pull/icon/{source}`; reject
-+    /// only when present and mismatched.
-+    Optional,
-+}
-+
-+#[derive(Clone, Copy)]
-+enum PeerPermission {
-+    /// Peer must exist in `SyncManager`; `allow_send`/`allow_receive` is not re-checked
-+    /// (used for mid-session push chunks and completion authorized by a session token).
-+    PairedOnly,
-+    /// Peer must exist and have `allow_send == true`.
-+    AllowSend,
-+}
-+
-+/// Drains a rejected plaintext request body in O(1) memory (bounded by the route's ciphertext
-+/// limit and [`REJECTED_BODY_DRAIN_TIMEOUT`]) before returning `400 DECRYPT_FAIL`. This prevents
-+/// HTTP/1.1 from closing a socket with unread bytes in the kernel receive buffer (which emits TCP
-+/// RST and can hide `DECRYPT_FAIL` from large-body clients retrying under `#5355`).
-+pub(crate) async fn drain_rejected_body(body: Body, path: &str) {
-+    let max_bytes = request_ciphertext_limit(path).max(0) as u64;
-+    let mut stream = body.into_data_stream();
-+    let mut drained: u64 = 0;
-+    let _ = tokio::time::timeout(REJECTED_BODY_DRAIN_TIMEOUT, async {
-+        while let Some(frame) = stream.next().await {
-+            let Ok(frame) = frame else {
-+                break;
-+            };
-+            drained = drained.saturating_add(frame.len() as u64);
-+            if drained > max_bytes {
-+                break;
-+            }
+ 
+ impl QrSlot {
+-    fn to_active_secret(&self) -> ActiveQrSecret {
++    fn to_active_secret(&self, generation: u64) -> ActiveQrSecret {
+         ActiveQrSecret {
+             qr_token_id: self.qr_token_id,
+             secret: self.qr_secret.clone(),
+             tls_spki_bound: self.tls_spki_bound,
+             expires_at: self.expires_at,
+             expires_at_mono: self.expires_at_mono,
++            generation,
 +        }
-+    })
-+    .await;
++    }
 +}
 +
-+/// Pre-parsed channel authorization context for body-bearing paired POST routes (`POST /sync/paste`,
-+/// `POST /sync/file/push`, `POST /sync/icon/push/{source}`). Lets routes drain a rejected
-+/// unencrypted body *only* after confirming the caller is an authorized paired peer/session while
-+/// still rejecting unauthenticated/invalid requests with zero body reads.
-+pub(crate) struct PairedChannelContext {
-+    pub peer: String,
-+    pub encrypt_satisfied: bool,
-+    pub paired: bool,
-+    pub allow_receive: bool,
++#[derive(Default)]
++struct BoundedTokenSet {
++    order: VecDeque<[u8; QR_TOKEN_ID_LEN]>,
++    set: HashSet<[u8; QR_TOKEN_ID_LEN]>,
 +}
 +
-+impl<S: PairedRoutingState> FromRequestParts<Arc<S>> for PairedChannelContext {
-+    type Rejection = Response;
++impl BoundedTokenSet {
++    fn contains(&self, token_id: &[u8; QR_TOKEN_ID_LEN]) -> bool {
++        self.set.contains(token_id)
++    }
 +
-+    async fn from_request_parts(
-+        parts: &mut Parts,
-+        state: &Arc<S>,
-+    ) -> Result<Self, Self::Rejection> {
-+        let AppInstanceId(peer) = AppInstanceId::from_request_parts(parts, state).await?;
-+        let target_ok = parts
-+            .headers
-+            .get(HEADER_TARGET_APP_INSTANCE_ID)
-+            .and_then(|value| value.to_str().ok())
-+            == Some(state.app_instance_id());
-+        if !target_ok {
-+            return Err(fail_response(StandardErrorCode::NOT_MATCH_APP_INSTANCE_ID));
++    fn insert(&mut self, token_id: [u8; QR_TOKEN_ID_LEN]) {
++        if !self.set.insert(token_id) {
++            return;
 +        }
-+        let encrypt_satisfied =
-+            is_encrypt_sync_satisfied(parts, &peer, state.require_encrypt_sync());
-+        let (paired, allow_receive) = match state.sync_manager().get_sync_handler(&peer) {
-+            Some(handler) => (true, handler.current_sync_runtime_info().allow_receive),
-+            None => (false, false),
-+        };
-+        Ok(Self {
-+            peer,
-+            encrypt_satisfied,
-+            paired,
-+            allow_receive,
-+        })
-+    }
-+}
-+
-+/// Enforces `enableEncryptSync` + paired peer + `allow_receive` for body-bearing receive routes
-+/// (`POST /sync/paste`, `POST /sync/icon/push/{source}`), draining the body in O(1) memory before
-+/// replying `DECRYPT_FAIL` only when the caller is a paired peer
-```
-
-**File**: `crates/crosspaste-app/src/routing/mod.rs` (modified, +1/-0)
-```diff
-@@ -8,6 +8,7 @@ use tokio::sync::oneshot;
- 
- use crate::concurrency::lock;
- 
-+pub(crate) mod auth;
- pub mod control_challenge_store;
- pub mod pairing_v3;
- pub mod paste;
-```
-
-**File**: `crates/crosspaste-app/src/routing/paste/mod.rs` (modified, +35/-18)
-```diff
-@@ -12,11 +12,9 @@ use crosspaste_core::exception::StandardErrorCode;
- use crosspaste_core::paste::PasteData;
- use crosspaste_storage::paste::SqlPasteDao;
- 
--use crate::net::paste_client::HEADER_TARGET_APP_INSTANCE_ID;
- use crate::net::plugin::server_encryption::{ReceiveError, receive_body};
--use crate::net::response::{
--    AppInstanceId, fail_response, fail_response_with, receive_json, success_response,
--};
-+use crate::net::response::{fail_response, fail_response_with, receive_json, success_response};
-+use crate::routing::auth::{PairedChannelContext, PairedRoutingState, enforce_receive_channel};
- use crate::sync::paste_pull_service::PastePullService;
- use crate::sync::paste_receive::{bind_peer, non_file_limit_bytes, store_live};
- use crate::sync::paste_sync_service::{PasteSyncService, RELAY_SEEN_HEADER};
-@@ -29,6 +27,7 @@ pub struct PasteRouting {
-     pub(super) push_sessions: Arc<PushSessionManager>,
-     pub(super) paste_dao: Arc<SqlPasteDao>,
-     max_non_file_bytes: i64,
-+    enable_encrypt_sync: bool,
-     config_manager: Option<Arc<crate::config::ConfigManager>>,
-     paste_sync: Option<Arc<PasteSyncService>>,
-     pub(super) file_pull: Option<Arc<PastePullService>>,
-@@ -48,12 +47,18 @@ impl PasteRouting {
-             paste_dao,
-             push_sessions,
-             max_non_file_bytes: non_file_limit_bytes(max_non_file_paste_size),
-+            enable_encrypt_sync: false,
-             config_manager: None,
-             paste_sync: None,
-             file_pull: None,
-         }
-     }
- 
-+    pub fn with_encrypt_sync(mut self, enabled: bool) -> Self {
-+        self.enable_encrypt_sync = enabled;
-+        self
-+    }
-+
-     pub fn with_config_manager(
-         mut self,
-         config_manager: Arc<crate::config::ConfigManager>,
-@@ -62,6 +67,14 @@ impl PasteRouting {
-         self
-     }
- 
-+    pub(super) fn require_encrypt_sync(&self) -> bool {
-+        self.config_manager
-+            .as_ref()
-+            .map_or(self.enable_encrypt_sync, |m| {
-+                m.current().sync.enable_encrypt_sync
-+            })
-+    }
-+
-     fn live_max_non_file_bytes(&self) -> i64 {
-         self.config_manager
-             .as_ref()
-@@ -80,6 +93,20 @@ impl PasteRouting {
-     }
- }
- 
-+impl PairedRoutingState for PasteRouting {
-+    fn app_instance_id(&self) -> &str {
-+        &self.app_instance_id
-+    }
-+
-+    fn require_encrypt_sync(&self) -> bool {
-+        self.require_encrypt_sync()
-+    }
-+
-+    fn sync_manager(&self) -> &SyncManager {
-+        &self.sync_manager
-+    }
-+}
-+
- pub fn paste_routing(routing: Arc<PasteRouting>) -> Router {
-     Router::new()
-         .route(
-@@ -92,23 +119,13 @@ pub fn paste_routing(routing: Arc<PasteRouting>) -> Router {
- 
- async fn sync_paste(
-     State(routing): State<Arc<PasteRouting>>,
--    AppInstanceId(peer): AppInstanceId,
-+    ctx: PairedChannelContext,
-     request: Request,
- ) -> Response {
--    let target = request
--        .headers()
--        .get(HEADER_TARGET_APP_INSTANCE_ID)
--        .and_then(|value| value.to_str().ok());
--    if target != Some(routing.app_instance_id.as_str()) {
--        return fail_response(StandardErrorCode::NOT_MATCH_APP_INSTANCE_ID);
--    }
--    let Some(handler) = routing.sync_manager.get_sync_handler(&peer) else {
--        return fail_response(StandardErrorCode::NOT_FOUND_APP_INSTANCE_ID);
-+    let (peer, request) = match enforce_receive_channel(ctx, request).await {
-+        Ok(authorized) => authorized,
-+        Err(response) => return response,
-     };
--    if !handler.current_sync_runtime_info().allow_receive {
--        return fail_response(StandardErrorCode::SYNC_NOT_ALLOW_RECEIVE_BY_USER);
--    }
--
-     let headers = request.headers().clone();
-     let push_mode = headers
-         .get(push_headers::SYNC_MODE)
-```
-
----
-
-### Incident Patch 2: `648b1204` (2026-12-27)
-**Commit Message**: :memo: add AGENTS.md symlink and document security and utility invariants (#5482)
-
-Add an AGENTS.md -> CLAUDE.md symlink and document durable engineering invariants in CLAUDE.md covering Rust utility crate reuse, protected LAN data-plane route auth and enableEncryptSync (preserving legacy v3 control exceptions), bounded clipboard reads and ImageIO pixel caps, UI-thread serialization for non-blocking account FFI commands, and Cloud API contract alignment.
-
-**File**: `AGENTS.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+CLAUDE.md
-\ No newline at end of file
-```
-
-**File**: `CLAUDE.md` (modified, +5/-0)
-```diff
-@@ -15,6 +15,11 @@ CrossPaste Desktop — a native Rust core with SwiftUI + AppKit (macOS), WinUI 3
- - **Keep version-controlled documentation durable and timeless.** Committed docs (`docs/`, `doc/`, `README*.md`, `CLAUDE.md`) exist to help contributors understand the architecture, wire/UI contracts, release process, and usage. Never commit ephemeral AI working notes, task/parity checklists, implementation plans, progress trackers, release-drill playbooks, or dated verification logs to Git; keep them under `/ai/` (gitignored) or outside the repository.
- - Struct field order is wire order. Do not reorder fields of serialized types.
- - Port the Kotlin tests that cover logic (not just serialization) as Rust unit tests.
-+- **Reuse existing Rust utility modules before writing new helpers.** Legacy Kotlin `com.crosspaste.utils` is archived on `archive/kotlin-v2`; check `crates/crosspaste-core/src/` (`time`, `text`, `file_utils`, `file_name_normalizer`, `codec`, `html`, `rtf`, `net`) and `crates/crosspaste-app/src/` (`striped_mutex`, `concurrency`, `persist`) first.
-+- **Enforce pairing credentials and `enableEncryptSync` across protected LAN data-plane routes.** All protected LAN pull, paste, push, icon, and WebSocket routes must verify both a live `SyncHandler` and real pairing credentials (authenticated mTLS peer identity or persisted ECDH public key in `SecureStore`) and enforce `enableEncryptSync` on non-mTLS v3 peers (never trusting a spoofed `secure: 1` header over unauthenticated TLS); legacy v3 control routes under `ProtectedPaired` (heartbeat, endpoint proof, control challenge) retain their documented plaintext compatibility exceptions in the route security matrix. Update the exhaustive route security matrix tests in `crates/crosspaste-app/src/net/tls/tests.rs` whenever adding or modifying a protected route.
-+- **Keep clipboard reads and image decoding strictly bounded.** Enforce byte caps before copying native clipboard payloads (`PasteboardReadOptions` and bounded platform readers across macOS, Windows, and Linux), and validate image header pixel counts (`MAX_PIXELS`) before decoding pixels to guard against OOM and decompression bombs.
-+- **Serialize non-blocking account FFI commands on the UI thread.** Invoke non-blocking account state/cancellation FFI calls (`account_cancel_pending_sign_in`, `account_reset_page_state`, `account_refresh_page`, `account_begin_sign_in_attempt`, etc.) synchronously on the UI thread across macOS, Windows, and Linux shells so background worker threads cannot reorder UI intent.
-+- **Keep Cloud API contracts aligned.** Treat `crosspaste-cloud/docs/openapi.yaml` and `crates/crosspaste-app/src/account/{client,types}.rs` (`https://api.crosspastecloud.com`) as authoritative whenever evolving account or sync endpoints.
- - **macOS and Windows UI/runtime builds are verified locally, not automatically in CI.** GitHub's macOS and Windows runners are too expensive for automatic per-commit/per-PR runs; the maintainer runs macOS builds on a real Mac and Windows builds/tests on the LAN Windows machine (`win-test`). Never add automatic `push`/`pull_request` macOS or Windows runner jobs to CI (keep any Windows workflow `workflow_dispatch`-only), and never treat their absence as a review blocker. By the same token, verify platform-specific code locally (on this Mac, via `win-test`, or with `cargo check`/`cargo clippy --target <triple> --all-targets`), not by adding an automatic CI job.
- 
- ## Commands
-```
-
----
-
-### Incident Patch 3: `1030a1ea` (2026-12-27)
-**Commit Message**: :bug: track Wayland clipboard echoes in FIFO queue and guard inline read-back (#5480)
-
-Fixes the Linux Wayland clipboard echo tracking and inline read-back race condition ([Desktop P1-10]):
-
-- Replaced single-boolean `awaiting_own_echo` / single `current_own_source_id` echo tracking in `crates/crosspaste-platform/src/linux/wayland.rs` with a bounded FIFO `SelectionEchoTracker` (`VecDeque<PendingOwnEcho>`, `MAX_PENDING_OWN_ECHOES = 32`) tagged with per-write unique internal echo-token MIMEs so external offers with identical public MIMEs never drain pending own echoes, and cleaned up cancelled entries in `on_source_cancelled`.
-- Guarded `handle_read_mime` inline read-back via `ActiveSelection` so memory payloads are served only when the active selection precisely matches both `expected_change_count` and `current_own_source_id`, preventing `source_2` data from ever responding to `source_1` or external selection MIMEs.
-- Propagated `own_write_origin_change_count` from Wayland resyncs through `Pasteboard` / `LinuxPasteboard` to `PasteboardService` so `owner_change_count` and `current_paste_id` rebind cleanly after intervening external events without blocking clipboard queries when no ca
-
-**File**: `crates/crosspaste-app/src/paste/pasteboard_service/mod.rs` (modified, +47/-7)
-```diff
-@@ -96,6 +96,10 @@ pub struct PasteboardService {
-     /// `CurrentPaste`, additionally bound to the clipboard's `change_count` so external copies,
-     /// pre-launch content, or excluded/concealed copies never resolve to a stale history row).
-     current_paste: Arc<Mutex<Option<(i64, i64)>>>,
-+    /// `(write_change_count, paste_id)` of CrossPaste's most recent successful `write()`, kept
-+    /// across transient intervening external events so a delayed Wayland own-write echo resync can
-+    /// rebind `owner_change_count` and `current_paste` to the new monotonic `change_count`.
-+    last_own_write: Mutex<Option<(i64, Option<i64>)>>,
-     /// Conflated one-slot queue for incoming remote pastes (Kotlin `Channel.CONFLATED`).
-     remote_write_slot: Mutex<Option<PasteData>>,
-     remote_write_notify: Notify,
-@@ -201,6 +205,7 @@ impl PasteboardService {
-             write_lock: tokio::sync::Mutex::new(()),
-             owner_change_count: Mutex::new(None),
-             current_paste: Arc::new(Mutex::new(None)),
-+            last_own_write: Mutex::new(None),
-             remote_write_slot: Mutex::new(None),
-             remote_write_notify: Notify::new(),
-             peer_catalog: None,
-@@ -398,13 +403,28 @@ impl PasteboardService {
-             .current_paste
-             .lock()
-             .unwrap_or_else(|poisoned| poisoned.into_inner());
--        let (recorded_change_count, paste_id) = recorded?;
--        let live_change_count = blocking(&self.pasteboard, |p| p.change_count()).await;
--        if live_change_count == recorded_change_count {
--            Some(paste_id)
--        } else {
--            None
-+        let last_own_write = *crate::concurrency::lock(&self.last_own_write);
-+        if recorded.is_none() && !matches!(last_own_write, Some((_, Some(_)))) {
-+            return None;
-+        }
-+        let (live_change_count, resynced_origin) = blocking(&self.pasteboard, |p| {
-+            let live = p.change_count();
-+            let origin = p.own_write_origin_change_count(live);
-+            (live, origin)
-+        })
-+        .await;
-+        if let Some((recorded_change_count, paste_id)) = recorded
-+            && live_change_count == recorded_change_count
++        if self.order.len() >= MAX_REVOKED_QR_TOKENS
++            && let Some(evicted) = self.order.pop_front()
 +        {
-+            return Some(paste_id);
-         }
-+        if let Some(origin_count) = resynced_origin
-+            && let Some((write_count, Some(paste_id))) = last_own_write
-+            && origin_count == write_count
-+        {
-+            return Some(paste_id);
++            self.set.remove(&evicted);
 +        }
-+        None
-     }
- 
-     /// Writes a single [`PasteItem`] to the clipboard (Kotlin `tryWritePasteboard(pasteItem)`).
-@@ -485,6 +505,8 @@ impl PasteboardService {
-                 *crate::concurrency::lock(&self.owner_change_count) = Some(new_change_count);
-                 *crate::concurrency::lock(&self.current_paste) =
-                     paste_id.map(|id| (new_change_count, id));
-+                *crate::concurrency::lock(&self.last_own_write) =
-+                    Some((new_change_count, paste_id));
-                 true
-             }
-             None => {
-@@ -632,7 +654,16 @@ impl PasteboardService {
-         let (change, first_change, is_own_write) = {
-             let _guard = self.write_lock.lock().await;
-             let known = self.change_count.load(Ordering::Relaxed);
--            let change = blocking(&self.pasteboard, move |p| p.change(known)).await;
-+            let (change, resynced_origin) = blocking(&self.pasteboard, move |p| {
-+                let change = p.change(known);
-+                let origin = if change.change_count != known {
-+                    p.own_write_origin_change_count(change.change_count)
-+                } else {
-+                    None
-+                };
-+                (change, origin)
-+            })
-+            .await;
-             if change.change_count == known {
-                 return None;
-             }
-@@ -646,8 +677,17 @@ impl PasteboardService {
- 
-             let is_own_write = {
-                 let mut owner = crate::concurrency::lock(&self.owner_change_count);
-+                let last_write = *crate::concurrency::lock(&self.last_own_write);
-                 if *owner == Some(change.change_count) {
-                     true
-+                } else if let Some(origin) = resynced_origin
-+                    && let Some((write_count, paste_id)) = last_write
-+                    && origin == write_count
-+                {
-+                    *owner = Some(change.change_count);
-+                    *crate::concurrency::lock(&self.current_paste) =
-+                        paste_id.map(|id| (change.change_count, id));
-+                    true
-                 } else {
-                     *owner = None;
-                     let mut current = crate::concurrency::lock(&self.current_paste);
++        self.order.push_back(token_id);
++    }
++
++    fn clear(&mut self) {
++        self.order.clear();
++        self.set.clear();
++    }
++}
++
++#[derive(Default)]
++struct BoundedFailureMap {
++    order: VecDeque<[u8; QR_TOKEN_ID_LEN]>,
++    counts: HashMap<[u8; QR_TOKEN_ID_LEN], u32>,
++}
++
++impl BoundedFailureMap {
++    fn get(&self, token_id: &[u8; QR_TOKEN_ID_LEN]) -> u32 {
++        self.counts.get(token_id).copied().unwrap_or(0)
++    }
++
++    fn increment(&mut self, token_id: [u8; QR_TOKEN_ID_LEN]) -> u32 {
++        if let Some(count) = self.counts.get_mut(&token_id) {
++            *count = count.sa
 ```
 
-**File**: `crates/crosspaste-app/src/paste/pasteboard_service/tests.rs` (modified, +76/-0)
+**File**: `crates/crosspaste-app/src/pairing/session.rs` (modified, +3/-0)
 ```diff
-@@ -122,6 +122,7 @@ struct FakePasteboard {
- #[derive(Default)]
- struct FakeState {
-     change_count: i64,
-+    own_write_origin_change_count: Option<i64>,
-     remote: Option<RemoteSource>,
-     concealed: bool,
-     from_crosspaste: bool,
-@@ -149,6 +150,18 @@ impl FakePasteboard {
-     fn copy(&self, text: &str) {
-         let mut state = self.state.lock().unwrap();
-         state.change_count += 1;
-+        state.own_write_origin_change_count = None;
-+        state.contents = Some(PasteboardContents {
-+            representations: vec![Representation::Text(text.into())],
-+        });
-+    }
-+
-+    fn resync_own_write_echo(&self, origin_change_count: i64, text: &str) {
-+        let mut state = self.state.lock().unwrap();
-+        state.change_count += 1;
-+        state.own_write_origin_change_count = Some(origin_change_count);
-+        state.from_crosspaste = true;
-+        state.concealed = false;
-         state.contents = Some(PasteboardContents {
-             representations: vec![Representation::Text(text.into())],
-         });
-@@ -160,6 +173,15 @@ impl Pasteboard for FakePasteboard {
-         self.state.lock().unwrap().change_count
-     }
- 
-+    fn own_write_origin_change_count(&self, live_change_count: i64) -> Option<i64> {
-+        let state = self.state.lock().unwrap();
-+        if state.change_count == live_change_count {
-+            state.own_write_origin_change_count
-+        } else {
-+            None
-+        }
-+    }
-+
-     fn change(&self, known: i64) -> PasteboardChange {
-         let mut state = self.state.lock().unwrap();
-         if std::mem::take(&mut state.panic_once) {
-@@ -262,6 +284,7 @@ impl Pasteboard for FakePasteboard {
-             return None;
-         }
-         state.change_count += 1;
-+        state.own_write_origin_change_count = None;
-         state.from_crosspaste = local_only;
-         state.concealed = false;
-         state.contents = Some(contents.clone());
-@@ -1056,6 +1079,59 @@ async fn current_paste_id_tracks_live_clipboard_and_clears_on_external_or_skippe
-     assert_eq!(f.service.current_paste_id().await, Some(first_id));
- }
- 
-+#[tokio::test(flavor = "multi_thread")]
-+async fn current_paste_id_rebinds_after_intervening_external_event_and_own_echo_resync() {
-+    let f = fixture(RECORD_PRE_LAUNCH, r#"["1Password"]"#);
-+
-+    // Capture a stored history record.
-+    f.pasteboard.copy("history-item");
-+    assert!(poll(&f, false).await);
-+    let history_id = f.dao.get_latest_loaded_paste_data().unwrap().unwrap().id;
-+    let history_paste = f.dao.get_loaded_paste_data(history_id).unwrap().unwrap();
-+
-+    // Write the stored paste back to the clipboard (records write_change_count + history_id).
-+    assert!(
-+        f.service
-+            .try_write_pasteboard(&history_paste, true, None)
-+            .await
-+    );
-+    let write_count = f.pasteboard.change_count();
-+    assert_eq!(f.service.current_paste_id().await, Some(history_id));
-+    assert!(f.service.is_owner());
-+
-+    // An already-queued external selection arrives before our Wayland echo; polling clears
-+    // ownership and `current_paste` for the intervening external event.
-+    {
-+        let mut state = f.pasteboard.state.lock().unwrap();
-+        state.from_crosspaste = false;
-+        state.app = Some("1Password".into());
-+    }
-+    f.pasteboard.copy("intervening-external");
-+    assert!(!poll(&f, false).await);
-+    assert_eq!(f.service.current_paste_id().await, None);
-+    assert!(!f.service.is_owner());
-+
-+    // Our delayed Wayland echo arrives and resyncs snapshot metadata under a new monotonic
-+    // change_count while carrying `own_write_origin_change_count = Some(write_count)`.
-+    f.pasteboard
-+        .resync_own_write_echo(write_count, "history-item");
-+
-+    // Even before the poll wakes up, `current_paste_id` resolves back to `history_id`.
-+    assert_eq!(f.service.current_paste_id().await, Some(history_id));
-+
-+    // Polling observes the resynced own echo as our own write (no duplicate capture), restores
-+    // ownership, and rebinds `current_paste` to the new change_count.
-+    assert!(!poll(&f, false).await);
-+    assert!(f.service.is_owner());
-+    assert_eq!(f.service.current_paste_id().await, Some(history_id));
-+
-+    // A subsequent genuine external copy clears `own_write_origin_change_count` and invalidates
-+    // `current_paste_id` again.
-+    f.pasteboard.state.lock().unwrap().from_crosspaste = false;
-+    f.pasteboard.copy("later-external");
-+    assert_eq!(f.service.current_paste_id().await, None);
-+}
-+
- #[tokio::test(flavor = "multi_thread")]
- async fn duplicate_image_copy_keeps_current_paste_id_bound_to_kept_record() {
-     let dir = tempfile::tempdir().unwrap();
+@@ -36,6 +36,9 @@ pub struct PairingSession {
+     pub mode: PairingMode,
+     /// Present for [`PairingMode::Qr`] sessions: the 8-byte `qid` bound into `negotiated_capabilities`.
+     pub qr_token_id: Option<[u8; QR_TOKEN_ID_SIZE]>,
++    /// Present for acceptor-role [`PairingMode::Qr`] sessions: the `QrTokenService` generation
++    /// that issued `qr_token_id`, used to reject sessions across stop/restart cycles.
++    pub qr_generation: Option<u64>,
+     pub request_id: String,
+     pub peer_app_instance_id: String,
+     pub peer_display_name: String,
 ```
 
-**File**: `crates/crosspaste-platform/src/linux/pasteboard.rs` (modified, +12/-0)
+**File**: `crates/crosspaste-app/src/pairing/session_store/engine.rs` (modified, +1/-0)
 ```diff
-@@ -227,6 +227,18 @@ impl Pasteboard for LinuxPasteboard {
-             .change_count()
-     }
- 
-+    fn own_write_origin_change_count(&self, live_change_count: i64) -> Option<i64> {
-+        self.maybe_fallback_to_x11();
-+        let guard = self.active.read().unwrap_or_else(|e| e.into_inner());
-+        let offset = guard.change_count_offset;
-+        let live_raw = live_change_count.checked_sub(offset)?;
-+        let origin_raw = match &guard.backend {
-+            Backend::Wayland(w) => w.own_write_origin_change_count(live_raw)?,
-+            Backend::X11(_) => return None,
-+        };
-+        Some(offset.saturating_add(origin_raw))
-+    }
-+
-     fn change(&self, known: i64) -> PasteboardChange {
-         self.maybe_fallback_to_x11();
-         let guard = self.active.read().unwrap_or_else(|e| e.into_inner());
-```
-
-**File**: `crates/crosspaste-platform/src/linux/wayland.rs` (modified, +834/-82)
-```diff
-@@ -4,7 +4,7 @@
- //! Pure Rust (`wayland-client` without the C `system` feature), so no `libwayland-client`
- //! development headers are required at build time or runtime.
- 
--use std::collections::HashMap;
-+use std::collections::{HashMap, VecDeque};
- use std::io::{self, Read, Write};
- use std::os::fd::{AsFd, AsRawFd, FromRawFd, OwnedFd, RawFd};
- use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
-@@ -44,10 +44,24 @@ const SEND_STALL_TIMEOUT: Duration = Duration::from_secs(10);
- const CMD_TIMEOUT: Duration = Duration::from_secs(2);
- const MAX_READ_BYTES: usize = 64 * 1024 * 1024;
- const MAX_CONCURRENT_SENDS: usize = 32;
-+const MAX_PENDING_OWN_ECHOES: usize = 32;
-+const WAYLAND_ECHO_TOKEN_MIME_PREFIX: &str = "application/x-crosspaste-wayland-echo-";
-+
-+fn make_echo_token_mime(seq: u64) -> String {
-+    format!(
-+        "{WAYLAND_ECHO_TOKEN_MIME_PREFIX}{}-{seq}",
-+        std::process::id()
-+    )
-+}
-+
-+fn is_echo_token_mime(mime: &str) -> bool {
-+    normalize_mime(mime).starts_with(WAYLAND_ECHO_TOKEN_MIME_PREFIX)
-+}
- 
- #[derive(Debug, Clone, Default)]
- pub(crate) struct WaylandSnapshotMeta {
-     pub change_count: i64,
-+    pub own_write_origin_change_count: Option<i64>,
-     pub from_crosspaste: bool,
-     pub concealed: bool,
-     pub mime_types: Vec<String>,
-@@ -221,6 +235,15 @@ impl WaylandBackend {
-             .change_count
-     }
- 
-+    pub(crate) fn own_write_origin_change_count(&self, live_change_count: i64) -> Option<i64> {
-+        let guard = self.meta.lock().unwrap_or_else(|e| e.into_inner());
-+        if guard.change_count == live_change_count {
-+            guard.own_write_origin_change_count
-+        } else {
-+            None
-+        }
-+    }
-+
-     pub(crate) fn change(&self, known: i64) -> PasteboardChange {
-         let guard = self.meta.lock().unwrap_or_else(|e| e.into_inner());
-         if guard.change_count == known {
-@@ -377,7 +400,265 @@ impl ActiveOffer {
- struct StoredSource {
-     payloads: HashMap<String, Arc<Vec<u8>>>,
-     mime_set: Vec<String>,
-+}
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+struct PendingOwnEcho<Id = ObjectId> {
-+    source_id: Id,
-+    echo_token_mime: String,
-+    normalized_mimes: Vec<String>,
-     local_only: bool,
-+    write_change_count: i64,
-+}
-+
-+impl<Id> PendingOwnEcho<Id> {
-+    fn new(
-+        source_id: Id,
-+        echo_token_mime: String,
-+        mime_set: &[String],
-+        local_only: bool,
-+        write_change_count: i64,
-+    ) -> Self {
-+        Self {
-+            source_id,
-+            echo_token_mime: normalize_mime(&echo_token_mime),
-+            normalized_mimes: mime_set.iter().map(|m| normalize_mime(m)).collect(),
-+            local_only,
-+            write_change_count,
-+        }
-+    }
-+
-+    fn matches_subset_mimes(
-+        &self,
-+        offered_normalized: &[String],
-+        offered_from_crosspaste: bool,
-+    ) -> bool {
-+        if self.local_only != offered_from_crosspaste {
-+            return false;
-+        }
-+        if self.normalized_mimes.is_empty() {
-+            return false;
-+        }
-+        self.normalized_mimes
-+            .iter()
-+            .all(|m| offered_normalized.contains(m))
-+    }
-+
-+    fn matches_exact_mimes(
-+        &self,
-+        offered_normalized: &[String],
-+        offered_from_crosspaste: bool,
-+    ) -> bool {
-+        if !self.matches_subset_mimes(offered_normalized, offered_from_crosspaste) {
-+            return false;
-+        }
-+        offered_normalized
-+            .iter()
-+            .all(|m| self.normalized_mimes.contains(m))
-+    }
-+}
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+enum ActiveSelection<Id = ObjectId> {
-+    Empty,
-+    OwnSource { source_id: Id, change_count: i64 },
-+    ExternalOffer { offer_id: Id, change_count: i64 },
-+}
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+enum SelectionEchoOutcome<Id = ObjectId> {
-+    OwnEcho {
-+        source_id: Id,
-+        write_change_count: i64,
-+        needs_meta_resync: bool,
-+    },
-+    External,
-+}
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+enum ReadMimeTarget<'a, Id = ObjectId> {
-+    InlineOwn(&'a Id),
-+    ExternalOffer(&'a Id),
-+    Unavailable,
-+}
-+
-+/// Tracks CrossPaste's in-flight Wayland selection echoes in FIFO order and guards inline
-+/// read-back so `handle_read_mime` only serves memory payloads when the active selection matches
-+/// `current_own_source_id`.
-+struct SelectionEchoTracker<Id = ObjectId> {
-+    pending_own_echoes: VecDeque<PendingOwnEcho<Id>>,
-+    current_own_source_id: Option<Id>,
-+    active_selection: ActiveSelection<Id>,
-+}
-+
-+impl<Id> Default for SelectionEchoTracker<Id> {
-+    fn default() -> Self {
-+        Self {
-+            pending_own_echoes: VecDeque::new(),
-+            current_own_source_id: None,
-+            active_selection: ActiveSelection::Empty,
-+        }
-+    }
-+}
-+
-+impl<Id: Clone + PartialEq> SelectionEchoTracker<Id> {
-+    fn record_own_write(
-+        &mut self,
-+        source_id: Id,
-+        echo_token_mime: String,
-+        mime_set: &[Strin
-```
-
-**File**: `crates/crosspaste-platform/src/pasteboard.rs` (modified, +10/-0)
-```diff
-@@ -188,6 +188,16 @@ pub trait Pasteboard: Send + Sync {
-     /// The change counter alone.
-     fn change_count(&self) -> i64;
- 
-+    /// When a backend resyncs an in-flight own write after an intervening external selection and
-+    /// advances `change_count`, returns the original `change_count` returned by
-+    /// [`Pasteboard::write`] for `live_change_count`.
-+    ///
-+    /// Upper layers use this to rebind ownership and `current_paste_id` to `live_change_count`
-+    /// while keeping `change_count` monotonic and rejecting stale external reads.
-+    fn own_write_origin_change_count(&self, _live_change_count: i64) -> Option<i64> {
-+        None
-+    }
-+
-     /// The change counter, with the markers scanned when it differs from `known`.
-     fn change(&self, known: i64) -> PasteboardChange;
- 
+@@ -373,6 +373,7 @@ mod tests {
+             role: PakeRole::Acceptor,
+             mode: crate::pairing::session::PairingMode::ManualPin,
+             qr_token_id: None,
++            qr_generation: None,
+             request_id: format!("req-{id}"),
+             peer_app_instance_id: format!("peer-{id}"),
+             peer_display_name: format!("Device {id}"),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5487** (2026-12-27): :sparkles: Add cloud sync storage v11, pasteUuid wire support, CloudEnvelope v1/v2, and content key store (@guiyanakuang)
-- **PR #5486** (2026-12-27): :hammer: Consolidate sync target planning, remote paste ingest, and DeviceUiModel (@guiyanakuang)
-- **PR #5485** (2026-12-27): :wrench: Ignore local Claude workspace files in .gitignore and .dockerignore (@guiyanakuang)
-- **PR #5484** (2026-12-27): feat: add Stage 4 plugin account bridge and CrossMouse discovery prompts (@guiyanakuang)
-- **PR #5483** (2026-12-27): :bug: harden export/import against symlinks, ZIP bombs, and unbounded lines (@guiyanakuang)
-- **PR #5482** (2026-12-27): :memo: add AGENTS.md symlink and document security and utility invariants (@guiyanakuang)
+- **PR #5537** (2027-01-01): :construction_worker: Trim unused Windows App SDK 1.8 AI/ML/Widgets/DWrite DLLs via modular packages (@guiyanakuang)
+- **PR #5536** (2026-12-31): :hammer: Split large shell files across Linux, Windows, and macOS (@guiyanakuang)
+- **PR #5535** (2026-12-31): :hammer: Backport sync target planner, remote paste ingest, and DeviceUiModel (#5486) (@guiyanakuang)
+- **PR #5534** (2026-12-31): :bug: Exclude Store MSIX from GitHub Releases and fix Linux Bubble Editor initial focus (@guiyanakuang)
+- **PR #5533** (2026-12-31): :bug: Harden v3.0.1 config recovery, SQLite pool isolation, Office native formats sync, SMAppService UI sync, and Windows drag-drop handlers (@guiyanakuang)
+- **PR #5532** (2026-12-31): :bug: Harden crosspaste-plugin command path, env inheritance, manifest loading, and openUrl boundaries (@guiyanakuang)
 
 ---
 
@@ -3701,87 +3859,50 @@ Fixes the Linux Wayland clipboard echo tracking and inline read-back race condit
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. :bug: enforce enableEncryptSync across all paired sync routes with client retry
+## X. :bug: Harden v3.0.1 config recovery, SQLite pool, native formats sync, SMAppServ
 
 **RULE**:
-When implementing operations in `crates/crosspaste-app/src/net/client_api/pull.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/macos/Sources/CrossPasteCore/Stores/SettingsStore.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb6f2695`: :bug: enforce enableEncryptSync across all paired sync routes with client retry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `624a4bf0`: :bug: Harden v3.0.1 config recovery, SQLite pool, native formats sync, SMAppService UI, and Windows drag-drop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/crosspaste-app/src/net/client_api/pull.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/macos/Sources/CrossPasteCore/Stores/SettingsStore.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::sync::Arc;
-    fn should_encrypt(&self, peer: &str, use_tls: bool) -> bool {
-        !use_tls && (self.encrypt_sync() || self.paste_client.peer_requires_encrypt_sync(peer))
-        self.paste_client.remember_peer_requires_encrypt_sync(peer);
-    fn resolve_retry_result<T>(
-        &self,
-        peer: &str,
-        first_err: ClientApiError,
-        retry: ClientApiResult<T>,
-    ) -> ClientApiResult<T> {
-        match retry {
-            Ok(value) => {
-                self.remember_encrypted_peer(peer);
-                Ok(value)
-            }
-            Err(ClientApiError::EncryptFail) => Err(first_err),
-            Err(err) => {
-                if !Self::is_decrypt_fail(&err) {
-                    self.remember_encrypted_peer(peer);
-                }
-                Err(err)
-            }
-        }
-    }
-
-        url: &str,
-                    url,
-        let url = address.url_for_tls(FILE_PULL_PATH.trim_start_matches('/'), use_tls);
-        let encrypted = self.should_encrypt(peer, use_tls);
-        let response = match self.send_file_chunk(request, peer, &url, encrypted).await {
-                let retry = self.send_file_chunk(request, peer, &url, true).await;
+    private var lastErrorWasLaunchAtLogin: Bool = false
+        self.lastErrorWasLaunchAtLogin = false
+            lastErrorWasLaunchAtLogin = false
+            lastErrorWasLaunchAtLogin = patch.enableAutoStartUp != nil
+    /// Reconciles `enableAutoStartUp` against live macOS `SMAppService.mainApp.status` off the
+    /// main thread so changes made in System Settings > General > Login Items & Extensions (such
+    /// as approving a `RequiresApproval` login item or manually toggling CrossPaste) reflect
+    /// immediately when Settings opens or the app returns to the foreground.
+    public func refreshLaunchAtLogin() {
+        guard let host else { return }
+        let previousEnabled = snapshot.enableAutoStartUp
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            guard let next = try? host.refreshLaunchAtLogin() else { return }
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.applySnapshot(next, enforceMonotonicRevision: true)
+                if self.lastErrorWasLaunchAtLogin
+                    && (next.enableAutoStartUp || next.enableAutoStartUp != previousEnabled)
+                {
       
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::collections::HashSet;
-use std::sync::{Arc, Mutex};
-    /// Peers that rejected an unencrypted pull with `DECRYPT_FAIL` because their local
-    /// `enableEncryptSync` requires encrypted transport (Kotlin `#5355`). Cached per peer so
-    /// subsequent pulls/file chunks skip the plaintext round-trip.
-    encrypted_peers: Mutex<HashSet<String>>,
-            encrypted_peers: Mutex::default(),
-    fn should_encrypt(&self, peer: &str) -> bool {
-        if self.paste_client.peer_uses_tls(peer) {
-            return false;
-        }
-        self.encrypt_sync() || crate::concurrency::lock(&self.encrypted_peers).contains(peer)
-        crate::concurrency::lock(&self.encrypted_peers).insert(peer.to_owned());
-        address: &HostAndPort,
-                    &self.paste_client.peer_url(
-                        peer,
-                        address,
-                        FILE_PULL_PATH.trim_start_matches('/'),
-                    ),
-        let encrypted = self.should_encrypt(peer);
-        let response = match self
-            .send_file_chunk(request, peer, address, encrypted)
-            .await
-        {
-                self.remember_encrypted_peer(peer);
-                self.send
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb6f2695` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `624a4bf0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
