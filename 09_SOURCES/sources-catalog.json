@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "9a0c4aa7",
+    "sourceVersion": "2126b119",
     "license": "MIT",
-    "contentHash": "ff8ddca58dc9f2c97bf7f16c5ccc785d59e898033f6b81d8ba4387618bd2420b",
-    "lastHarvestedAt": "2027-01-01T06:37:42.495Z",
+    "contentHash": "80372be0f7ac27c851e568b408bfd276f22b536fc667b9dfa26e40009bf6830e",
+    "lastHarvestedAt": "2027-01-01T18:32:38.966Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -14155,8 +14155,8 @@
     "sourceUrl": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
     "sourceVersion": "hf-openuncensored-qwen4-35b-a3b-uncensored",
     "license": "Open-Source",
-    "contentHash": "6cd91f254dbfbb8371ea558a6bf579dcbf5c667dff3df4b6c01857206db8876f",
-    "lastHarvestedAt": "2026-12-18T08:46:51.239Z",
+    "contentHash": "e9de39a09ab7bb64a80141f30f799b98ddc4c380d034dd2e7270c8461ccbbe98",
+    "lastHarvestedAt": "2027-01-01T18:32:20.528Z",
     "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored"
   },
   "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf": {
@@ -15948,5 +15948,15 @@
     "contentHash": "0ad1fc212cf1c8bec3db85c42edacf50ea9aa53dd5eebf9a20698d844fd5efa5",
     "lastHarvestedAt": "2027-01-01T14:49:16.353Z",
     "learningId": "learn-github-typicode-kachi"
+  },
+  "hf-pewdsiepie-ajax-9b-gguf": {
+    "repository": "pewdsiepie/Ajax-9B-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/pewdsiepie/Ajax-9B-GGUF",
+    "sourceVersion": "hf-pewdsiepie-ajax-9b-gguf",
+    "license": "Open-Source",
+    "contentHash": "903fb7ef644332ecb50a286c6c5c5c8b793a7656cfc40d920a8616096a011757",
+    "lastHarvestedAt": "2027-01-01T18:32:17.792Z",
+    "learningId": "learn-huggingface-pewdsiepie-ajax-9b-gguf"
   }
 }

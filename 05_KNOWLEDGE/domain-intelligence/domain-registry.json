@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T18:17:30.598Z",
-  "total_records": 5187,
+  "last_updated": "2027-01-01T18:33:28.826Z",
+  "total_records": 5190,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1623,
+      "total": 1626,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1781,7 +1781,10 @@
         "DOM-D-63E92EC5",
         "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-pro-core-invariants",
         "DOM-D-09465F7A",
-        "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-pro-learnings-core-invaria"
+        "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-pro-learnings-core-invaria",
+        "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-gguf-core-invariants",
+        "DOM-D-A0671B87",
+        "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-gguf-learnings-core-invari"
       ]
     },
     "E": {
@@ -21465,8 +21468,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "8daaee49d2dd612b06efdc0a8869f953fd650a3ad5b6c8129ab1fbab65ab9042",
-      "created_at": "2027-01-01T06:37:43.280Z"
+      "content_hash": "a01d0b73b52c89a9cfb10a91302bf1751a874df78985174fba5256dd5d2ecd39",
+      "created_at": "2027-01-01T18:32:40.016Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -31077,8 +31080,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "09ea11d62690a9d906555152459ea00ba360a9b14147ad3de96176459ec87b50",
-      "created_at": "2027-01-01T05:35:37.703Z"
+      "content_hash": "11a56ac489c9e96739d73524cea7f3833d17c06ad526e5fc5729ba2328fdaf29",
+      "created_at": "2027-01-01T18:33:28.826Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -59495,8 +59498,8 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Qwen4-35B-A3B-Uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-qwen4-35b-a3b-uncensored-research-knowledge-intelligence-openu.md",
       "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
-      "content_hash": "80e61438172d16849d3f7c5b3dcd9d5e80688c3fcdc2d7eef9ed083409b2fad0",
-      "created_at": "2026-12-18T08:46:51.662Z"
+      "content_hash": "2664376a250bf98f71d1f6458f0f742ed009cb8b8e082fc25dfdeb15dc2e16b9",
+      "created_at": "2027-01-01T18:32:21.172Z"
     },
     "DOM-D-033F571D": {
       "record_id": "DOM-D-033F571D",
@@ -59648,8 +59651,8 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-qwen4-35b-a3b-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-qwen4-35b-a3b-uncensored-learnings-research-knowledge-intellig.md",
       "repository": "hf-openuncensored-qwen4-35b-a3b-uncensored-learnings",
-      "content_hash": "3e20cffc2229416b8edf770f6e717049a0a48b9e9ed37003cf9d00707f1931c7",
-      "created_at": "2026-12-18T08:52:03.737Z"
+      "content_hash": "43995f8de88e3714956e580ece2e240b1ed41ee2cbc5c284a0e9d1570c1a4a46",
+      "created_at": "2027-01-01T18:33:24.588Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-core-in",
@@ -94847,6 +94850,66 @@
       "repository": "michael-a-kuykendall-shimmy-learnings",
       "content_hash": "dbd23f2e6e1ba4f5b56397d919032045949ffcb8a73a364dd73861a7758dd357",
       "created_at": "2027-01-01T18:17:25.945Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-gguf-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-gguf-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: pewdsiepie/Ajax-9B-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pewdsiepie-ajax-9b-gguf-research-knowledge-intelligence-pewdsiepie-ajax-9b-gg.md",
+      "repository": "pewdsiepie/Ajax-9B-GGUF",
+      "content_hash": "379a272d6d2cb5e315a8715a8540c9e374e412190a0ac6f83926e95ab056e110",
+      "created_at": "2027-01-01T18:32:18.329Z"
+    },
+    "DOM-D-A0671B87": {
+      "record_id": "DOM-D-A0671B87",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): pewdsiepie/Ajax-9B-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/pewdsiepie/Ajax-9B-GGUF](https://huggingface.co/pewdsiepie/Ajax-9B-GGUF))  \n> **Source Version**: `hf-pewdsiepi`  \n> **License**: Open-Source  \n> **Sy",
+      "content_hash": "03424ab529cf0d5f3b6abe841c37bc094abf1aa5d30c18b92866e2e3a0e08747",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "provenance": {
+        "source_uri": "project://hf-pewdsiepie-ajax-9b-gguf/hf-pewdsiepie-ajax-9b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T18:32:43.756Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-pewdsiepie-ajax-9b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-pewdsiepie-ajax-9b-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T18:33:22.214Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-gguf-learnings-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-gguf-learnings-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-pewdsiepie-ajax-9b-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pewdsiepie-ajax-9b-gguf-learnings-research-knowledge-intelligence-hf-pewdsiep.md",
+      "repository": "hf-pewdsiepie-ajax-9b-gguf-learnings",
+      "content_hash": "b14c430d59b82fdb8b5e5b57f238ce706cbfb53f5eb33ac39a52fe9d7e630dde",
+      "created_at": "2027-01-01T18:33:23.242Z"
     }
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "9a0c4aa7",
+  "source_version": "2126b119",
   "license": "MIT",
-  "timestamp": "2027-01-01T06:37:42.893Z",
+  "timestamp": "2027-01-01T18:32:39.476Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `9a0c4aa7`).  
-> **License**: MIT | **Timestamp**: `2027-01-01T06:37:42.893Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `2126b119`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T18:32:39.476Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `9a0c4aa7`)
+- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `2126b119`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T06:37:40.645Z  
+> **Harvest Timestamp**: 2027-01-01T18:32:36.772Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2489 stars
+- **Stars / Engagement**: 2490 stars
 
 ---
 
@@ -1581,30 +1581,24 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a0c4aa7` (2027-01-01)
-**Commit Message**: test(memory): keep the watch sync rejection test independent of seed backups
+### Incident Patch 1: `2126b119` (2027-01-01)
+**Commit Message**: fix(compute): require explicit unpaused escrow state before sending
 
-**File**: `src/memory/manager.sync-errors-do-not-crash.test.ts` (modified, +3/-2)
+**File**: `src/services/soapbox-payment.ts` (modified, +4/-2)
 ```diff
-@@ -38,7 +38,8 @@ describe("memory manager sync failures", () => {
-     workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), "bitterbot-mem-"));
-     indexPath = path.join(workspaceDir, "index.sqlite");
-     await fs.mkdir(path.join(workspaceDir, "memory"));
--    await fs.writeFile(path.join(workspaceDir, "MEMORY.md"), "Hello");
-+    // The scheduler is invoked directly. Seeding MEMORY.md would start an
-+    // unrelated asynchronous backup that can race workspace cleanup.
-   });
- 
-   afterEach(async () => {
-@@ -87,7 +88,7 @@ describe("memory manager sync failures", () => {
- 
-     // Wait for the debounce setTimeout(0) to fire and the spy to capture the sync promise.
-     await new Promise((resolve) => setTimeout(resolve, 10));
--    expect(syncSpy).toHaveBeenCalled();
-+    expect(syncSpy).toHaveBeenCalledWith({ reason: "watch" });
-     const syncPromise = syncSpy.mock.results[0]?.value as Promise<void> | undefined;
-     expect(syncPromise).toBeDefined();
-     await syncPromise?.catch(() => undefined);
+@@ -165,8 +165,10 @@ export async function fundSoapboxEscrow(options: {
+     if (
+       main &&
+       ((await client.getChainId()) !== quote.chain_id ||
+-        (await client.readContract({ address, abi: soapboxEscrowAbi, functionName: "paused" })) !==
+-          false)
++        !Object.is(
++          await client.readContract({ address, abi: soapboxEscrowAbi, functionName: "paused" }),
++          false,
++        ))
+     )
+       throw Error("Base funding unavailable");
+   };
 ```
 
 #### Recent Merged Pull Requests:
@@ -1633,34 +1627,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(memory): keep the watch sync rejection test independent of seed backups
+## X. compute): require explicit unpaused escrow state before sending
 
 **RULE**:
-When implementing operations in `src/memory/manager.sync-errors-do-not-crash.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/services/soapbox-payment.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a0c4aa7`: test(memory): keep the watch sync rejection test independent of seed backups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2126b119`: compute): require explicit unpaused escrow state before sending. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/memory/manager.sync-errors-do-not-crash.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/soapbox-payment.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    // The scheduler is invoked directly. Seeding MEMORY.md would start an
-    // unrelated asynchronous backup that can race workspace cleanup.
-    expect(syncSpy).toHaveBeenCalledWith({ reason: "watch" });
+        !Object.is(
+          await client.readContract({ address, abi: soapboxEscrowAbi, functionName: "paused" }),
+          false,
+        ))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    await fs.writeFile(path.join(workspaceDir, "MEMORY.md"), "Hello");
-    expect(syncSpy).toHaveBeenCalled();
+        (await client.readContract({ address, abi: soapboxEscrowAbi, functionName: "paused" })) !==
+          false)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a0c4aa7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2126b119` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

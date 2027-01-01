@@ -3,7 +3,7 @@
 > **Source Version**: `hf-openuncen`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T08:46:50.146Z  
+> **Timestamp**: 2027-01-01T18:32:19.349Z  
 > **Learning ID**: `learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,17 +17,17 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T08:46:45.625Z  
+> **Harvest Timestamp**: 2027-01-01T18:32:19.344Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `OpenUncensored/Qwen4-35B-A3B-Uncensored`
-- **Description**: image-text-to-text
+- **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 19082 downloads | 948 likes
+- **Stars / Engagement**: 29496 downloads | 984 likes
 
 ---
 

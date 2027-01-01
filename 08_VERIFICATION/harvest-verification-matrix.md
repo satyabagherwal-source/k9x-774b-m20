@@ -23424,3 +23424,7 @@
 | `CYCLE-20270101-EH0V` | `2027-01-01T18:17:00.847Z` | `Michael-A-Kuykendall/shimmy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17002` | Yes (`81e3aaed...`) |
 | `CYCLE-20270101-EQZX` | `2027-01-01T18:17:13.773Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17003` | Yes (`da0c7c20...`) |
 | `CYCLE-20270101-ET4A` | `2027-01-01T18:17:16.522Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17004` | Yes (`d966b5ad...`) |
+| `CYCLE-20270101-Y4JD` | `2027-01-01T18:32:17.785Z` | `pewdsiepie/Ajax-9B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-gguf-learnings.md` | Yes (`903fb7ef...`) |
+| `CYCLE-20270101-Y6ND` | `2027-01-01T18:32:20.521Z` | `OpenUncensored/Qwen4-35B-A3B-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md` | Yes (`e9de39a0...`) |
+| `CYCLE-20270101-YKVK` | `2027-01-01T18:32:38.960Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17005` | Yes (`80372be0...`) |
+| `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T18:33:22.315Z` | `hf-pewdsiepie-ajax-9b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A0671B87` [Domain D] | Yes (`03424ab5...`) |

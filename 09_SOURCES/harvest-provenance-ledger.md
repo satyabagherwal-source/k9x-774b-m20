@@ -23457,3 +23457,7 @@ Every entry in this ledger must capture:
 | `learn-github-michael-a-kuykendall-shimmy` | `https://github.com/Michael-A-Kuykendall/shimmy` | `0ece3f06` | Multi-dimensional audit evidence | 2027-01-01T18:17:00.855Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `f67aa6ef` | Multi-dimensional audit evidence | 2027-01-01T18:17:13.780Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `25b2b78c` | Multi-dimensional audit evidence | 2027-01-01T18:17:16.530Z |
+| `learn-huggingface-pewdsiepie-ajax-9b-gguf` | `https://huggingface.co/pewdsiepie/Ajax-9B-GGUF` | `hf-pewdsie` | Multi-dimensional audit evidence | 2027-01-01T18:32:17.792Z |
+| `learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored` | `https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2027-01-01T18:32:20.528Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `2126b119` | Multi-dimensional audit evidence | 2027-01-01T18:32:38.966Z |
+| `learn-dom-d-a0671b87` | `project://hf-pewdsiepie-ajax-9b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-gguf-learnings.md` | 2027-01-01T18:33:22.315Z |

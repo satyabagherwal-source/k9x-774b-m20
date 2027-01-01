@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T18:17:16.539Z",
-  "total_cycles_completed": 21952,
-  "total_learnings_persisted": 21952,
-  "total_rules_promoted": 18380,
+  "last_updated": "2027-01-01T18:32:38.973Z",
+  "total_cycles_completed": 21955,
+  "total_learnings_persisted": 21955,
+  "total_rules_promoted": 18381,
   "history": [
-    {
-      "timestamp": "2026-12-31T23:30:30.949Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T23:48:50.011Z",
-      "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
-      "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T23:48:53.255Z",
-      "repository": "pamburus/hl",
-      "learningId": "learn-github-pamburus-hl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T23:48:57.151Z",
       "repository": "tw93/Mole",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T18:17:16.539Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T18:32:17.801Z",
+      "repository": "pewdsiepie/Ajax-9B-GGUF",
+      "learningId": "learn-huggingface-pewdsiepie-ajax-9b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T18:32:20.536Z",
+      "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T18:32:38.973Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

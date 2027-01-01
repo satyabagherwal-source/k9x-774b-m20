@@ -76,30 +76,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-01T17:20:21.833Z",
-    "lastVerified": "2027-01-01T17:20:21.833Z",
+    "lastChecked": "2027-01-01T18:32:36.772Z",
+    "lastVerified": "2027-01-01T18:32:36.772Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "ff8ddca58dc9f2c97bf7f16c5ccc785d59e898033f6b81d8ba4387618bd2420b",
+    "contentHash": "80372be0f7ac27c851e568b408bfd276f22b536fc667b9dfa26e40009bf6830e",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "9a0c4aa7"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T18:17:21.523Z",
-    "lastVerified": "2027-01-01T18:17:21.523Z",
+    "lastChecked": "2027-01-01T18:32:43.529Z",
+    "lastVerified": "2027-01-01T18:32:43.529Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1893,9 +1892,9 @@
   "zilliztech-claude-context": {
     "name": "claude-context",
     "officialUrl": "https://github.com/zilliztech/claude-context",
-    "lastChecked": "2026-12-31T06:26:00.211Z",
+    "lastChecked": "2027-01-01T18:32:28.885Z",
     "revisionIdentifier": "c5326ccb",
-    "lastVerified": "2026-12-31T06:26:00.211Z"
+    "lastVerified": "2027-01-01T18:32:28.885Z"
   },
   "michael-a-kuykendall-shimmy": {
     "name": "Michael-A-Kuykendall/shimmy",
@@ -2385,9 +2384,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2027-01-01T08:37:57.851Z",
+    "lastChecked": "2027-01-01T18:32:26.452Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2027-01-01T08:37:57.851Z"
+    "lastVerified": "2027-01-01T18:32:26.452Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -4927,9 +4926,9 @@
   "saltstack-salt": {
     "name": "salt",
     "officialUrl": "https://github.com/saltstack/salt",
-    "lastChecked": "2026-12-31T10:40:27.340Z",
+    "lastChecked": "2027-01-01T18:32:24.396Z",
     "revisionIdentifier": "e25996f4",
-    "lastVerified": "2026-12-31T10:40:27.340Z"
+    "lastVerified": "2027-01-01T18:32:24.396Z"
   },
   "tako8ki-gobang": {
     "name": "gobang",
@@ -9806,9 +9805,9 @@
   "swiftwebui-swiftwebui": {
     "name": "SwiftWebUI",
     "officialUrl": "https://github.com/SwiftWebUI/SwiftWebUI",
-    "lastChecked": "2026-12-28T18:12:47.262Z",
+    "lastChecked": "2027-01-01T18:32:21.791Z",
     "revisionIdentifier": "b0b6be06",
-    "lastVerified": "2026-12-28T18:12:47.262Z"
+    "lastVerified": "2027-01-01T18:32:21.791Z"
   },
   "logiover-website-seo-audit-crawler": {
     "name": "website-seo-audit-crawler",
@@ -16403,6 +16402,40 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
     "contentHash": "c83124b6ea55fc7b4180cda7209e321e93a40763ff90781cd1bd136154e4a46b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-pewdsiepie-ajax-9b-gguf": {
+    "name": "pewdsiepie/Ajax-9B-GGUF",
+    "officialUrl": "https://huggingface.co/pewdsiepie/Ajax-9B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T18:32:16.444Z",
+    "lastVerified": "2027-01-01T18:32:16.444Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-pewdsiepie-ajax-9b-gguf",
+    "contentHash": "903fb7ef644332ecb50a286c6c5c5c8b793a7656cfc40d920a8616096a011757",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openuncensored-qwen4-35b-a3b-uncensored": {
+    "name": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "officialUrl": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T18:32:19.344Z",
+    "lastVerified": "2027-01-01T18:32:19.344Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
+    "contentHash": "e9de39a09ab7bb64a80141f30f799b98ddc4c380d034dd2e7270c8461ccbbe98",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
