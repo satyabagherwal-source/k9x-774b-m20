@@ -23373,3 +23373,5 @@
 | `CYCLE-20270101-Z8SJ` | `2027-01-01T12:57:14.563Z` | `Ashmotv/H3-Style-Transfer-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md` | Yes (`9569cf54...`) |
 | `CYCLE-20270101-Z9H5` | `2027-01-01T12:57:15.449Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16971` | Yes (`bb3810d7...`) |
 | `CYCLE-20270101-ZJFH` | `2027-01-01T12:57:28.349Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16972` | Yes (`8118e5e2...`) |
+| `CYCLE-20270101-TMBG` | `2027-01-01T13:20:51.772Z` | `ibm-granite/granite-docling-v2-500m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | Yes (`a1a67f23...`) |
+| `CYCLE-20270101-U0BC` | `2027-01-01T13:21:09.912Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16973` | Yes (`01d1b978...`) |

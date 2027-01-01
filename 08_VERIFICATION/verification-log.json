@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-CF4F",
-    "timestamp": "2026-12-30T12:08:09.615Z",
-    "repository": "ZSeven-W/op-studio",
-    "learningId": "learn-github-zseven-w-op-studio",
-    "contentHash": "d2ca79bf5705334d7d2b33064fa50dcded4aefa47631a3c9d01555762a6e0be0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-CGMW",
-    "timestamp": "2026-12-30T12:08:11.576Z",
-    "repository": "fabio-rovai/open-ontologies",
-    "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "9c543ea1bf772c5e698c0e4256943dd46e4042111e1c680c68ce6931d4e15dae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-CMGW",
     "timestamp": "2026-12-30T12:08:19.136Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "8118e5e2d2e29844a82ed70c6ec5c964d4be50b390cac16b604f97f58c67c10e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-TMBG",
+    "timestamp": "2027-01-01T13:20:51.772Z",
+    "repository": "ibm-granite/granite-docling-v2-500m",
+    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+    "contentHash": "a1a67f237097351aca72b7595a1523bcd86c1d839fff013938043fe0e89e560a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-U0BC",
+    "timestamp": "2027-01-01T13:21:09.912Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "01d1b978b4b93729327cd9e5100adb752876e72bf795fc2fcbac3dcb417e8856",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

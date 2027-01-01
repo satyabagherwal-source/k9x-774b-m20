@@ -23406,3 +23406,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ashmotv-h3-style-transfer-lora` | `https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA` | `hf-ashmotv` | Multi-dimensional audit evidence | 2027-01-01T12:57:14.570Z |
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `7e3cc8d0` | Multi-dimensional audit evidence | 2027-01-01T12:57:15.456Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `2136ce91` | Multi-dimensional audit evidence | 2027-01-01T12:57:28.355Z |
+| `learn-huggingface-ibm-granite-granite-docling-v2-500m` | `https://huggingface.co/ibm-granite/granite-docling-v2-500m` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2027-01-01T13:20:51.780Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a75c9d62` | Multi-dimensional audit evidence | 2027-01-01T13:21:09.920Z |

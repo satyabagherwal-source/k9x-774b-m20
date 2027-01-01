@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "ba638148",
+    "sourceVersion": "a75c9d62",
     "license": "Apache-2.0",
-    "contentHash": "029896da30c856a1cf34a0941e70f9269672b63a85c4a5a96a97202fe7705161",
-    "lastHarvestedAt": "2027-01-01T11:40:55.380Z",
+    "contentHash": "01d1b978b4b93729327cd9e5100adb752876e72bf795fc2fcbac3dcb417e8856",
+    "lastHarvestedAt": "2027-01-01T13:21:09.920Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -13845,8 +13845,8 @@
     "sourceUrl": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
     "sourceVersion": "hf-ibm-granite-granite-docling-v2-500m",
     "license": "Open-Source",
-    "contentHash": "693d7fdfb65f490bb76dee7a2cbe01630f8130c755a480c190dc0dd3ec965cc2",
-    "lastHarvestedAt": "2026-12-18T04:53:51.249Z",
+    "contentHash": "a1a67f237097351aca72b7595a1523bcd86c1d839fff013938043fe0e89e560a",
+    "lastHarvestedAt": "2027-01-01T13:20:51.780Z",
     "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m"
   },
   "hf-amazon-fmr-ergo": {

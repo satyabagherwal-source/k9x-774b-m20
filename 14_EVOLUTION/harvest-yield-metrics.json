@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T12:57:28.362Z",
-  "total_cycles_completed": 21902,
-  "total_learnings_persisted": 21902,
-  "total_rules_promoted": 18348,
+  "last_updated": "2027-01-01T13:21:09.927Z",
+  "total_cycles_completed": 21904,
+  "total_learnings_persisted": 21904,
+  "total_rules_promoted": 18349,
   "history": [
-    {
-      "timestamp": "2026-12-31T18:25:36.405Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T18:42:00.812Z",
-      "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-      "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T18:42:08.762Z",
       "repository": "sqldelight/sqldelight",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-01T12:57:28.362Z",
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T13:20:51.788Z",
+      "repository": "ibm-granite/granite-docling-v2-500m",
+      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T13:21:09.927Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

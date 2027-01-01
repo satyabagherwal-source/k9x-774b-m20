@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T12:57:36.916Z",
+  "last_updated": "2027-01-01T13:21:21.124Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2027-01-01T09:29:59.696Z",
+      "processed_at": "2027-01-01T13:21:18.795Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2027-01-01T11:41:12.249Z",
+      "processed_at": "2027-01-01T13:21:15.491Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4203,7 +4203,7 @@
       "staged_for_review": 0
     },
     "hf-ibm-granite-granite-docling-v2-500m-learnings.md": {
-      "processed_at": "2026-12-18T04:54:02.981Z",
+      "processed_at": "2027-01-01T13:21:14.515Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5588,7 +5588,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15306,
+  "total_dossiers_evaluated": 15309,
   "total_canonical_promoted": 1332,
-  "total_staged_for_review": 11328
+  "total_staged_for_review": 11330
 }

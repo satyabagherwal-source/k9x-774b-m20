@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T12:57:36.316Z",
+  "last_updated": "2027-01-01T13:21:20.460Z",
   "total_records": 5174,
   "domains": {
     "A": {
@@ -45181,8 +45181,8 @@
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "5f05eac5b0e6e75c107c56e86f95e80a8330c865e2bed52e46fc88582fc0e236",
-      "created_at": "2027-01-01T06:24:54.578Z"
+      "content_hash": "a3d6063ca3b039da5f1d66ec5b6700a6778a37cbbd6fa263be47df8384f9849a",
+      "created_at": "2027-01-01T13:21:10.752Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -45190,8 +45190,8 @@
       "title": "Design Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-learnings-design-intelligence-nucleoidai-nucleoid-learnings-.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "7b13cf9ab90f070763f38c85cd55049e63b6cc8e3083a0d41f3bfe03c37d338a",
-      "created_at": "2027-01-01T03:10:42.453Z"
+      "content_hash": "6a39d15dd3fbfc682002e32f166a98aa0bea217a2cfb5e6199b9dcbc2716b72c",
+      "created_at": "2027-01-01T13:21:17.752Z"
     },
     "domain_intelligence-architecture-intelligence-nihildigit-piko-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nihildigit-piko-core-invariants",
@@ -55330,8 +55330,8 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-500m Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-research-knowledge-intelligence-ibm-grani.md",
       "repository": "ibm-granite/granite-docling-v2-500m",
-      "content_hash": "52aa430819492a283822e7f900a46e8a9e6e9320a40eb88fc192a8c0ff52cb9b",
-      "created_at": "2026-12-18T04:53:51.611Z"
+      "content_hash": "2c00544c9d0d0464ac20ff0c1b09a8d385fc71f5d5365b894dfe6af148f1e5b6",
+      "created_at": "2027-01-01T13:20:52.218Z"
     },
     "DOM-D-9EC401BC": {
       "record_id": "DOM-D-9EC401BC",
@@ -55381,8 +55381,8 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-500m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-learnings-research-knowledge-intelligence.md",
       "repository": "hf-ibm-granite-granite-docling-v2-500m-learnings",
-      "content_hash": "c7325c2436b1a76965bb06f235b9f9c9340b17444417e8226fd7b02fe8944115",
-      "created_at": "2026-12-18T04:54:03.401Z"
+      "content_hash": "667a0e446688e122456ae02a9c94b452ced299b06e502700de0ab2758a5c4c77",
+      "created_at": "2027-01-01T13:21:15.052Z"
     },
     "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants",
@@ -86270,8 +86270,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b6561f8fe0ba2dacaaad20acecba296b2267cb8dc8ee98d25c104cf1425c623c",
-      "created_at": "2027-01-01T09:30:01.533Z"
+      "content_hash": "7cd0bbd2db9edb4b812f572e6f0b600d717d1695afad8c14a742a8801f72c882",
+      "created_at": "2027-01-01T13:21:20.460Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
