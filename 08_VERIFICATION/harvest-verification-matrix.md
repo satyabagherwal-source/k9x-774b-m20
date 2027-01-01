@@ -23358,3 +23358,7 @@
 | `CYCLE-20270101-FDD7` | `2027-01-01T10:49:48.907Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16963` | Yes (`27aa6874...`) |
 | `CYCLE-20270101-FLJZ` | `2027-01-01T10:49:59.519Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16964` | Yes (`2b4a107f...`) |
 | `CYCLE-20270101-ITJV` | `2027-01-01T10:52:29.851Z` | `mistralai/Mistral-Multimodal-Embed-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md` | Yes (`f6dad452...`) |
+| `CYCLE-20270101-M2ED` | `2027-01-01T11:23:00.901Z` | `poseljacob/Inkling-2-Mini-tweet-v5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md` | Yes (`19a8258d...`) |
+| `CYCLE-20270101-M3ZS` | `2027-01-01T11:23:02.968Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16965` | Yes (`6a9514d3...`) |
+| `CYCLE-20270101-MAK9` | `2027-01-01T11:23:11.481Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16966` | Yes (`136e7aae...`) |
+| `CYCLE-20270101-ME63` | `2027-01-01T11:23:16.155Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16967` | Yes (`995e39a1...`) |

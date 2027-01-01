@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source**: github ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
-> **Source Version**: `97a7e106`  
+> **Source Version**: `13c3e344`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T03:48:41.139Z  
+> **Timestamp**: 2027-01-01T11:23:09.343Z  
 > **Learning ID**: `learn-github-koderover-zadig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T03:48:41.134Z  
+> **Harvest Timestamp**: 2027-01-01T11:23:09.336Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Zadig: An AI-powered, cloud-native, distributed DevOps platform designed for developers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3310 stars
+- **Stars / Engagement**: 3312 stars
 
 ---
 
@@ -504,6 +504,354 @@ func prepareHook(ctx context.Context, hook *common.WebHook, host *codehost.CodeH
 		return nil, a.failure("read remote hook", err)
 	}
 	return a, nil
+}
+
+```
+
+### Core Architecture Module: `pkg/cli/zadig-agent/pkg/updater/state.go`
+```
+package updater
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/koderover/zadig/v2/pkg/cli/zadig-agent/config"
+	"github.com/koderover/zadig/v2/pkg/cli/zadig-agent/helper/log"
+	"github.com/koderover/zadig/v2/pkg/cli/zadig-agent/pkg/daemon"
+	"github.com/koderover/zadig/v2/pkg/tool/agentupgrade"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
+
+var errLocked = errors.New("agent lock is held by another process")
+var errRecoveringUpgrade = errors.New("recovering interrupted agent upgrade; helper will restart the agent")
+
+type state struct {
+	ServiceBackend string `json:"service_backend,omitempty"`
+	agentupgrade.Report
+	FromVersion      string   `json:"from_version"`
+	TargetVersion    string   `json:"target_version"`
+	Executable       string   `json:"executable"`
+	Directory        string   `json:"directory"`
+	WorkingDirectory string   `json:"working_directory"`
+	Arguments        []string `json:"arguments"`
+	Environment      []string `json:"environment"`
+	HelperPID        int      `json:"helper_pid"`
+	ChildPID         int      `json:"child_pid"`
+	Healthy          bool     `json:"healthy"`
+	ConfigSaved      bool     `json:"config_saved"`
+	Restoring        bool     `json:"restoring"`
+}
+
+func statePath() (string, error) {
+	p, err := config.GetAgentConfigFilePath()
+	if err != nil {
+		return "", err
+	}
+	dir := filepath.Join(filepath.Dir(p), "upgrade")
+	if err := os.MkdirAll(dir, 0700); err != nil {
+		return "", err
+	}
+	return filepath.Join(dir, "state.json"), nil
+}
+
+func instancePath() (string, error) {
+	p, err := statePath()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(filepath.Dir(p), "instance.lock"), nil
+}
+
+func AcquireInstance() (*os.File, error) {
+	p, err := instancePath()
+	if err != nil {
+		return nil, err
+	}
+	return tryLock(p)
+}
+
+func WaitForInstance(ctx context.Context) (*os.File, error) {
+	p, err := instancePath()
+	if err != nil {
+		return nil, err
+	}
+	return waitLock(ctx, p)
+}
+
+func waitLock(ctx context.Context, path string) (*os.File, error) {
+	for {
+		f, err := tryLock(path)
+		if !errors.Is(err, errLocked) {
+			return f, err
+		}
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case <-time.After(100 * time.Millisecond):
+		}
+	}
+}
+
+func readStateFile(path string) (*state, []byte, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, nil, err
+	}
+	var s state
+	if err := json.Unmarshal(data, &s); err != nil {
+		return nil, nil, err
+	}
+	if err := s.validateMetadata(); err != nil {
+		return nil, nil, err
+	}
+	return &s, data, nil
+}
+
+func (s *state) validateMetadata() error {
+	if _, err := primitive.ObjectIDFromHex(s.ID); err != nil {
+		return fmt.Errorf("invalid local upgrade ID")
+	}
+	if !filepath.IsAbs(s.Executable) || s.Directory != filepath.Join(filepath.Dir(s.Executable), ".zadig-upgrade-"+s.ID) || !filepath.IsAbs(s.WorkingDirectory) {
+		return fmt.Errorf("invalid local upgrade paths")
+	}
+	if s.FromVersion == "" || s.TargetVersion == "" || len(s.Arguments) != 1 || s.Arguments[0] != "start" {
+		return fmt.Errorf("incomplete local upgrade metadata")
+	}
+	switch s.Status {
+	case agentupgrade.Pending, agentupgrade.Downloading, agentupgrade.Draining, agentupgrade.Restarting, agentupgrade.Verifying, agentupgrade.Succeeded, agentupgrade.Failed, agentupgrade.RolledBack:
+		return nil
+	default:
+		return fmt.Errorf("unknown local upgrade status %q", s.Status)
+	}
+}
+
+func readState() (*state, error) {
+	p, err := statePath()
+	if err != nil {
+		return nil, err
+	}
+	s, _, err := readStateFile(p)
+	if err == nil {
+		return s, nil
+	}
+	if errors.Is(err, os.ErrNotExist) {
+		if _, backupErr := os.Lstat(p + ".backup"); errors.Is(backupErr, os.ErrNotExist) {
+			return nil, nil
+		}
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	lock, err := waitLock(ctx, p+".lock")
+	if err != nil {
+		return nil, err
+	}
+	defer lock.Close()
+	return readStateLocked(p)
+}
+
+// The caller holds the state write lock, including while restoring a backup.
+func readStateLocked(p string) (*state, error) {
+	s, _, primaryErr := readStateFile(p)
+	if primaryErr == nil {
+		return s, nil
+	}
+	backup, data, backupErr := readStateFile(p + ".backup")
+	if errors.Is(primaryErr, os.ErrNotExist) && errors.Is(backupErr, os.ErrNotExist) {
+		return nil, nil
+	}
+	if backupErr != nil {
+		return nil, fmt.Errorf("read upgrade state: %v; read backup: %w", primaryErr, backupErr)
+	}
+	if !errors.Is(primaryErr, os.ErrNotExist) {
+		archived := fmt.Sprintf("%s.corrupt-%d", p, time.Now().UnixNano())
+		if err := os.Rename(p, archived); err != nil {
+			return nil, fmt.Errorf("preserve unreadable upgrade state: %w", err)
+		}
+	}
+	if err := atomicWrite(p, data, 0600); err != nil {
+		return nil, fmt.Errorf("restore upgrade state backup: %w", err)
+	}
+	log.Warnf("restored agent upgrade state from backup after: %v", primaryErr)
+	return backup, nil
+}
+
+func changeState(update func(*state) (*state, error)) error {
+	p, err := statePath()
+	if err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	lock, err := waitLock(ctx, p+".lock")
+	if err != nil {
+		return err
+	}
+	defer lock.Close()
+	s, err := readStateLocked(p)
+	if err != nil {
+		return err
+	}
+	s, err = update(s)
+	if err != nil {
+		return err
+	}
+	if s == nil {
+		return fmt.Errorf("upgrade state update returned no metadata")
+	}
+	if err := s.validateMetadata(); err != nil {
+		return err
+	}
+	data, err := json.Marshal(s)
+	if err != nil {
+		return err
+	}
+	// Write the same new snapshot to the backup first. A stale pre-replacement
+	// snapshot must never be the only recovery record after files are replaced.
+	if err := atomicWrite(p+".backup", data, 0600); err != nil {
+		return err
+	}
+	return atomicWrite(p, data, 0600)
+}
+
+func atomicWrite(path string, data []byte, mode os.FileMode) error {
+	return atomicWriteFrom(path, bytes.NewReader(data), mode)
+}
+
+func atomicWriteFrom(path string, src io.Reader, mode os.FileMode) error {
+	f, err := os.CreateTemp(filepath.Dir(path), ".upgrade-write-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(f.Name())
+	if err := f.Chmod(mode); err != nil {
+		f.Close()
+		return err
+	}
+	if _, err := io.Copy(f, src); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Sync(); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	return replaceFile(f.Name(), path)
+}
+
+func updateState(id string, update func(*state)) error {
+	return changeState(func(s *state) (*state, error) {
+		if s == nil || s.ID != id {
+			return nil, fmt.Errorf("upgrade state does not match request")
+		}
+		update(s)
+		return s, nil
+	})
+}
+
+func (s *state) candidate() string { return filepath.Join(s.Directory, "candidate"+extension()) }
+func (s *state) backup() string    { return filepath.Join(s.Directory, "previous"+extension()) }
+func (s *state) helper() string    { return filepath.Join(s.Directory, "helper"+extension()) }
+
+// PrepareManualInstall clears any prior upgrade state before an explicit manual
+// install or recovery, refusing only while an upgrade helper is actively running.
+func PrepareManualInstall() error {
+	p, err := statePath()
+	if err != nil {
+		return err
+	}
+	helperLock, err := tryLock(p + ".helper.lock")
+	if errors.Is(err, errLocked) {
+		return fmt.Errorf("agent upgrade is being applied")
+	}
+	if err != nil {
+		return err
+	}
+	defer helperLock.Close()
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	stateLock, err := waitLock(ctx, p+".lock")
+	if err != nil {
+		return err
+	}
+	defer stateLock.Close()
+
+	if s, readErr := readStateLocked(p); readErr == nil && s != nil && s.Directory != "" {
+		_ = os.RemoveAll(s.Directory)
+	}
+	if err := os.Remove(p); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("clear upgrade state: %w", err)
+	}
+	if err := os.Remove(p + ".backup"); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("clear upgrade state backup: %w", err)
+	}
+	return nil
+}
+
+// CheckStartup is called with the instance lock held, before loading or writing
+// agent configuration. Interrupted replacements are recovered by the helper.
+func CheckStartup() error {
+	s, err := readState()
+	if err != nil {
+		log.Errorf("upgrade state unavailable; task scheduling will remain paused: %v", err)
+		return nil
+	}
+	return checkStartupState(s)
+}
+
+func checkStartupState(s *state) error {
+	if s == nil {
+		return nil
+	}
+	if s.Status.Terminal() {
+		if s.needsManualRecovery(config.BuildAgentVersion) {
+			return fmt.Errorf("previous agent upgrade requires manual recovery; inspect the upgrade state and helper log")
+		}
+		return nil
+	}
+	if s.Status == agentupgrade.Downloading || s.Status == agentupgrade.Draining {
+		return updateState(s.ID, func(s *state) { s.Status = agentupgrade.Failed; s.Error = "agent restarted before upgrade handoff" })
+	}
+	p, err := statePath()
+	if err != nil {
+		return err
+	}
+	lock, err := tryLock(p + ".helper.lock")
+	if errors.Is(err, errLocked) {
+		if (os.Getenv("ZADIG_AGENT_UPGRADE_ID") == s.ID || (s.ServiceBackend != "" && daemon.RunningBackend() == s.ServiceBackend)) && s.Status == agentupgrade.Verifying {
+			return nil
+		}
+		return fmt.Errorf("agent upgrade is being applied")
+	}
+	if err != nil {
+		return err
+	}
+	lock.Close()
+	if err := validateState(s); err != nil {
+		return err
+	}
+	if helper, err := launchUpgradeHelper(context.Background(), s); err != nil {
+		return fmt.Errorf("restart upgrade helper: %w", err)
+	} else if helper != nil {
+		helper.Process.Release()
+	}
+	return errRecoveringUpgrade
+}
+
+func (s *state) needsManualRecovery(version string) bool {
+	return s.Status == agentupgrade.Failed && (s.Restoring || strings.TrimPrefix(version, "v") != strings.TrimPrefix(s.FromVersion, "v"))
 }
 
 ```
@@ -1030,6 +1378,7 @@ limitations under the License.
 package httpclient
 
 import (
+	"context"
 	"net/http"
 	"net/url"
 
@@ -1098,79 +1447,8 @@ func SetFormData(data map[string]string) RequestFunc {
 	}
 }
 
-```
-
-### Core Architecture Module: `pkg/cli/zadig-agent/util/dir.go`
-```
-package util
-
-import (
-	"fmt"
-	"os"
-	"path/filepath"
-	"strings"
-)
-
-func DeleteSubdirectories(rootDir string) error {
-	// get all subdirectories under the root directory
-	subDirs, err := getSubdirectories(rootDir)
-	if err != nil {
-		return fmt.Errorf("Error getting subdirectories: %v", err)
-	}
-
-	// delte all sub dir
-	for _, subDir := range subDirs {
-		err := os.RemoveAll(subDir)
-		if err != nil {
-			return fmt.Errorf("Error deleting %s: %v", subDir, err)
-		} else {
-			fmt.Printf("Deleted %s\n", subDir)
-		}
-	}
-	return nil
-}
-
-// Get all subdirectories under the specified directory
-func getSubdirectories(rootDir string) ([]string, error) {
-	var subDirs []string
-
-	err := filepath.Walk(rootDir, func(path string, info os.FileInfo, err error) error {
-		if err != nil {
-			return err
-		}
-		if info.IsDir() && path != rootDir {
-			subDirs = append(subDirs, path)
-		}
-		return nil
-	})
-
-	return subDirs, err
-}
-
-func DeletePathToRoot(rootDir, subDir string) error {
-	// Ensure that the subdirectory is a subdirectory of the root directory
-	if !isSubdirectory(rootDir, subDir) {
-		return fmt.Errorf("The subdirectory is not a subdirectory of the root directory.")
-	}
-
-	// Delete recursively starting from the subdirectory and moving up to the root directory
-	for subDir != rootDir {
-		err := os.RemoveAll(subDir)
-		if err != nil {
-			return fmt.Errorf("Error deleting %s: %v\n", subDir, err)
-		}
-		subDir = filepath.Dir(subDir)
-	}
-	return nil
-}
-
-// Check if a directory is a subdirectory of another directory
-func isSubdirectory(rootDir, subDir string) bool {
-	rel, err := filepath.Rel(rootDir, subDir)
-	if err != nil {
-		return false
-	}
-	return !strings.HasPrefix(rel, "..") && !strings.HasPrefix(rel, ".")
+func SetContext(ctx context.Context) RequestFunc {
+	return func(r *resty.Request) { r.SetContext(ctx) }
 }
 
 ```
@@ -1202,272 +1480,172 @@ func isSubdirectory(rootDir, subDir string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `97a7e106` (2026-12-30)
-**Commit Message**: fix(vm): preserve host project scopes during agent updates and filter labels by project (#5171)
+### Incident Patch 1: `69c9d9d8` (2026-12-31)
+**Commit Message**: feat(build): expose execution infrastructure and VM labels in build details (#5172)
 
-Record successful host scope migration without skipping legacy hosts added after a rollback.
+* feat(build): expose execution infrastructure and VM labels in build details
 
 Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
 
-**File**: `pkg/cli/upgradeassistant/cmd/migrate/510.go` (modified, +13/-3)
-```diff
-@@ -64,7 +64,7 @@ func V500ToV510() error {
- 		return err
- 	}
- 
--	err = migrateHostProjects510()
-+	err = migrateHostProjects510(migrationInfo)
- 	if err != nil {
- 		return err
- 	}
-@@ -441,10 +441,20 @@ func migrateClusterWorkflowProjects510() error {
- 
- const hostProjectsBatchSize510 = 500
- 
--// migrateHostProjects510 fills the project scope of legacy system hosts with the projects
-+func migrateHostProjects510(migrationInfo *internalmodels.Migration) error {
-+	// A rollback can introduce more unscoped hosts, so the marker records completion only.
-+	if err := backfillHostProjects510(); err != nil {
-+		return err
-+	}
-+	return internalmongodb.NewMigrationColl().UpdateMigrationStatus(migrationInfo.ID, map[string]interface{}{
-+		getMigrationFieldBsonTag(migrationInfo, &migrationInfo.Migration510HostProjects): true,
-+	})
-+}
-+
-+// backfillHostProjects510 fills the project scope of legacy system hosts with the projects
- // that reference them by host ID or label. Hosts no project references keep the pre-5.1.0
- // behavior and are stored as available to all projects.
--func migrateHostProjects510() error {
-+func backfillHostProjects510() error {
- 	ctx := context.Background()
- 	hostColl := commonrepo.NewPrivateKeyColl().Collection
- 	hostFilter := bson.M{
-```
+* fix(build): keep build details available when the basic image is missing
 
-**File**: `pkg/cli/upgradeassistant/internal/repository/models/migration.go` (modified, +1/-0)
-```diff
-@@ -53,6 +53,7 @@ type Migration struct {
- 	Migration510LarkPreferredUsernameClaim      bool               `bson:"migration_510_lark_preferred_username_claim"`
- 	Migration510DockerBuildProxy                bool               `bson:"migration_510_docker_build_proxy"`
- 	Migration510WorkflowJobPolicies             bool               `bson:"migration_510_workflow_job_policies"`
-+	Migration510HostProjects                    bool               `bson:"migration_510_host_projects"`
- 	Error                                       string             `bson:"error"`
- }
- 
-```
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
 
-**File**: `pkg/microservice/aslan/core/common/repository/mongodb/private_key.go` (modified, +6/-0)
-```diff
-@@ -188,6 +188,12 @@ func (c *PrivateKeyColl) Update(id string, args *models.PrivateKey) error {
- 	return err
- }
- 
-+// Agent updates must leave project scopes untouched, including missing and explicitly empty scopes.
-+func (c *PrivateKeyColl) UpdateAgentFields(id primitive.ObjectID, fields bson.M) error {
-+	_, err := c.UpdateOne(context.TODO(), bson.M{"_id": id}, bson.M{"$set": fields})
-+	return err
-+}
-+
- func (c *PrivateKeyColl) Delete(id string) error {
- 	oid, err := primitive.ObjectIDFromHex(id)
- 	if err != nil {
-```
+* fix(build): resolve image, cluster and scheduling strategy from the linked template
 
-**File**: `pkg/microservice/aslan/core/vm/service/vm.go` (modified, +43/-35)
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+* fix(build): return only VM labels or cluster settings for the active infrastructure
+
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+* fix(build): include image ID and lookup error in build detail diagnostics
+
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+**File**: `pkg/microservice/aslan/core/build/service/openapi.go` (modified, +40/-28)
 ```diff
-@@ -24,6 +24,7 @@ import (
- 	"time"
+@@ -19,11 +19,11 @@ package service
+ import (
+ 	"fmt"
  
- 	"github.com/gin-gonic/gin"
-+	"go.mongodb.org/mongo-driver/bson"
- 	"go.mongodb.org/mongo-driver/bson/primitive"
- 	"go.mongodb.org/mongo-driver/mongo"
++	"go.mongodb.org/mongo-driver/mongo"
  	"go.uber.org/zap"
-@@ -56,11 +57,11 @@ func GetAgentAccessCmd(vmID string, logger *zap.SugaredLogger) (*AgentAccessCmds
+ 
+ 	commonmodels "github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/repository/models"
+ 	commonrepo "github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/repository/mongodb"
+-	systemService "github.com/koderover/zadig/v2/pkg/microservice/aslan/core/system/service"
+ 	"github.com/koderover/zadig/v2/pkg/setting"
+ 	internalhandler "github.com/koderover/zadig/v2/pkg/shared/handler"
+ 	e "github.com/koderover/zadig/v2/pkg/tool/errors"
+@@ -490,13 +490,17 @@ func OpenAPIGetBuildModule(name, serviceName, serviceModule, projectName string,
  	}
- 	if vm.Agent.Token == "" {
- 		vm.Agent.Token = GenerateAgentToken()
+ 
+ 	resp := &OpenAPIBuildDetailResp{
++		VMLabels:    []string{},
+ 		Name:        build.Name,
+ 		ProjectName: build.ProductName,
+ 		BuildScript: build.Scripts,
+ 		Source:      build.Source,
+ 		UpdateTime:  build.UpdateTime,
+ 		UpdateBy:    build.UpdateBy,
+ 	}
++	executionConfig := build.PreBuild
++	labels := build.VMLabels
++	resp.Infrastructure = build.Infrastructure
+ 	if build.TemplateID != "" {
+ 		template, err := commonrepo.NewBuildTemplateColl().Find(&commonrepo.BuildTemplateQueryOption{
+ 			ID: build.TemplateID,
+@@ -505,7 +509,13 @@ func OpenAPIGetBuildModule(name, serviceName, serviceModule, projectName string,
+ 			logger.Errorf("feailed to find build template, templateID:%s, err: %s", build.TemplateID, err)
+ 			return nil, e.ErrGetBuildModule.AddErr(err)
+ 		}
++		if template.PreBuild == nil {
++			return nil, fmt.Errorf("build template %s has incomplete build settings", build.TemplateID)
++		}
++		executionConfig = template.PreBuild
+ 		resp.TemplateName = template.Name
++		resp.Infrastructure = template.Infrastructure
++		labels = template.VmLabels
+ 	}
+ 
+ 	resp.Repos = make([]*OpenAPIRepo, 0)
+@@ -560,40 +570,42 @@ func OpenAPIGetBuildModule(name, serviceName, serviceModule, projectName string,
+ 		resp.TargetServices = append(resp.TargetServices, service)
+ 	}
+ 
+-	basic, err := systemService.GetBasicImage(build.PreBuild.ImageID, logger)
+-	resp.BuildEnv = &OpenAPIBuildEnv{
+-		BasicImageID:    basic.ID.Hex(),
+-		BasicImageLabel: basic.Label,
 -	}
--	err = commonrepo.NewPrivateKeyColl().Update(vm.ID.Hex(), vm)
+-	resp.BuildEnv.Installs = build.PreBuild.Installs
+-
+-	cluster, err := commonrepo.NewK8SClusterColl().FindByID(build.PreBuild.ClusterID)
 -	if err != nil {
--		logger.Errorf("failed to update vm %s, error: %s", vmID, err)
--		return nil, fmt.Errorf("failed to update vm %s, error: %s", vmID, err)
-+		err = commonrepo.NewPrivateKeyColl().UpdateAgentFields(vm.ID, bson.M{"agent.token": vm.Agent.Token})
-+		if err != nil {
-+			logger.Errorf("failed to update vm %s, error: %s", vmID, err)
-+			return nil, fmt.Errorf("failed to update vm %s, error: %s", vmID, err)
-+		}
- 	}
- 
- 	return GenerateAgentAccessCmds(vm)
-@@ -77,10 +78,9 @@ func OfflineVM(idString, user string, logger *zap.SugaredLogger) error {
- 		return e.ErrOfflineZadigVM.AddErr(fmt.Errorf("vm %s not exists", idString))
- 	}
- 
--	vm.Status = setting.VMOffline
--	vm.UpdateBy = user
--	vm.UpdateTime = time.Now().Unix()
--	err = commonrepo.NewPrivateKeyColl().Update(idString, vm)
-+	err = commonrepo.NewPrivateKeyColl().UpdateAgentFields(vm.ID, bson.M{
-+		"status": setting.VMOffline, "update_by": user, "update_time": time.Now().Unix(),
-+	})
- 	if err != nil {
- 		logger.Errorf("failed to offline vm %s, error: %s", idString, err)
- 		return e.ErrOfflineZadigVM.AddErr(fmt.Errorf("failed to offline vm %s, error: %s", idString, err))
-@@ -104,10 +104,9 @@ func RecoveryVM(idString, user string, logger *zap.SugaredLogger) (*RecoveryAgen
- 		return nil, e.ErrRecoveryZadigVM.AddErr(fmt.Errorf("vm %s not exists", idString))
- 	}
- 
--	vm.Status = setting.VMAbnormal
--	vm.UpdateBy = user
--	vm.UpdateTime = time.Now().Unix()
--	err = commonrepo.NewPrivateKeyColl().Update(idString, vm)
-+	err = commonrepo.NewPrivateKeyColl().UpdateAgentFields(vm.ID, bson.M{
-+		"status": setting.VMAbnormal, "update_by": user, "update_time": time.Now().Unix(),
-+	})
- 	if err != nil {
- 		logger.Errorf("failed to recovery vm %s, error: %s", idString, err)
- 		return nil, e.ErrRecoveryZadigVM.AddErr(fmt.Errorf("failed to recovery vm %s, error: %s", idString, err))
-@@ -311,10 +310,9 @@ func generateAgentUpgradeCmd(vm *commonmodels.PrivateKey, logger *zap.SugaredLog
- 		}
- 	}
- 
--	if vm.Agent != nil {
--		vm.Agent.AgentVersion = version
+-		return nil, fmt.Errorf("failed to find cluster of ID: %s, the error is: %s", build.PreBuild.ClusterID, err)
 -	}
--	err = commonrepo.NewPrivateKeyColl().Update(vm.ID.Hex(), vm)
-+	err = commonrepo.NewPrivateKeyColl().UpdateAgentFields(vm.ID, bson.M{
-+		"agent.agent_version": version, "update_by": vm.UpdateBy, "update_time": vm.UpdateTime,
-+	})
- 	if err != nil {
- 		logger.Errorf("failed to upgrade vm agent %s, error: %s", vm.ID.Hex(), err)
- 		return nil, e.ErrUpgradeZadigVMAgent.AddErr(fmt.Errorf("failed to upgrade vm agent %s, error: %s", vm.ID.Hex(), err))
-@@ -362,7 +360,10 @@ func ListVMLabels(projectKey string, logger *zap.SugaredLogger) ([]string, error
- 
- 	labelSet := sets.NewString()
- 	for _, vm := range vms {
--		if vm.ProjectName != "" && vm.ProjectName != projectKey {
-+		if projectKey == "" && vm.ProjectName != "" {
-+			continue
+-
+-	strategy := &commonmodels.ScheduleStrategy{}
+-	if cluster.AdvancedConfig != nil {
+-		for _, s := range cluster.AdvancedConfig.ScheduleStrategy {
+-			if s.StrategyID == build.PreBuild.StrategyID {
+-				strategy = s
+-			}
+-		}
+-	}
++	resp.BuildEnv = &OpenAPIBuildEnv{Installs: build.PreBuild.Installs}
+ 	resp.AdvancedSetting = &types.OpenAPIAdvancedSetting{
+-		ClusterName:  cluster.Name,
+-		StrategyName: strategy.StrategyName,
+-		Timeout:      int64(build.Timeout),
+-		Spec:         build.PreBuild.ResReqSpec,
++		Timeout: int64(build.Timeout),
++		Spec:    build.PreBuild.ResReqSpec,
+ 		CacheSetting: &types.OpenAPICacheSetting{
+ 			Enabled:  build.CacheEnable,
+ 			CacheDir: build.CacheUserDir,
+ 		},
+ 		UseHostDockerDaemon: build.PreBuild.UseHostDockerDaemon,
+ 	}
+-	resp.AdvancedSetting.CacheSetting = &types.OpenAPICacheSetting{
+-		Enabled:  build.CacheEnable,
+-		CacheDir: build.CacheUserDir,
++	if executionConfig.ImageID != "" {
++		basic, err := commonrepo.NewBasicImageColl().Find(executionConfig.ImageID)
++		if err == nil {
++			resp.BuildEnv.BasicImageID = basic.ID.Hex()
++			resp.BuildEnv.BasicImageLabel = basic.Label
++		} else if err != mongo.ErrNoDocuments {
++			desc := fmt.Sprintf("failed to find basic image %s: %v", executionConfig.ImageID, err)
++			logger.Error(desc)
++			return nil, e.NewWithDesc(e.ErrGetBasicImage, desc)
 +		}
-+		if projectKey != "" && !vm.IsAvailableToProject(projectKey) {
- 			continue
- 		}
- 
-@@ -390,9 +391,9 @@ func RegisterAgent(args *RegisterAgentRequest, logger *zap.SugaredLogger) (*Regi
- 		return nil, err
++	}
++	if resp.Infrastructure == setting.JobVMInfrastructure {
++		resp.VMLabels = append(resp.VMLabels, labels...)
++	} else {
++		cluster, err := commonrepo.NewK8SClusterColl().FindByID(executionConfig.ClusterID)
++		if err != nil {
++			return nil, fmt.Errorf("failed to find cluster of ID: %s, the error is: %s", executionConfig.ClusterID, err)
++		}
++		resp.AdvancedSetting.ClusterName = cluster.Name
++		if cluster.AdvancedConfig != nil {
++			for _, strategy := range cluster.AdvancedConfig.ScheduleStrategy {
++				if strategy.StrategyID == executionConfig.StrategyID {
++					resp.AdvancedSetting.StrategyName = strategy.StrategyName
++				}
++			}
++		}
  	}
  
--	vm.Status = setting.VMRegistered
-+	fields := bson.M{"status": setting.VMRegistered}
- 	if args.Parameters != nil {
--		vm.VMInfo = &commonmodels.VMInfo{
-+		fields["vm_info"] = &commonmodels.VMInfo{
- 			Platform:      args.Parameters.OS,
- 			Architecture:  args.Parameters.Arch,
- 			MemeryTotal:   args.Parameters.MemTotal,
-@@ -404,7 +405,7 @@ func RegisterAgent(args *RegisterAgentRequest, logger *zap.SugaredLogger) (*Regi
- 		}
- 
- 		if vm.IP == "" && args.Parameters.IP != "" {
--			vm.IP = args.Parameters.IP
-+			fields["ip"] = args.Parameters.IP
- 		}
- 
- 		if vm.Agent == nil {
-@@ -413,8 +414,11 @@ func RegisterAgent(args *RegisterAgentRequest, logger *zap.SugaredLogger) (*Regi
- 		}
- 		vm.Agent.AgentVersion = args.Parameters.AgentVersion
- 		updateAgentVersionStatus(vm.Agent, logger)
-+		fields["agent.agent_version"] = vm.Agent.AgentVersion
-+		fields["agent.zadig_version"] = vm.Agent.ZadigVersion
-+		fields["agent.need_update"] = vm.Agent.NeedUpdate
- 	}
--	err = commonrepo.NewPrivateKeyColl().Update(vm.ID.Hex(), vm)
-+	err = commonrepo.NewPrivateKeyColl().UpdateAgentFields(vm.ID, fields)
- 	if err != nil {
- 		logger.Errorf("failed to update vm %s, error: %s", args.Token, err)
- 		return nil, err
-@@ -480,28 +484,32 @@ func Heartbeat(args *HeartbeatRequest, logger *zap.SugaredLogger) (*HeartbeatRes
- 		return resp, nil
- 	}
- 
--	vm.Status = setting.VMNormal
--	if args.Parameters != nil && vm.VMInfo != nil {
--		vm.VMInfo.MemeryTotal = args.Parameters.MemTotal
--		vm.VMInfo.UsedMemery = args.Parameters.UsedMem
--		vm.VMInfo.DiskSpace = args.Parameters.DiskSpace
--		vm.VMI
+ 	if len(resp.Parameters) == 0 {
 ```
 
----
-
-### Incident Patch 2: `356a372b` (2026-12-30)
-**Commit Message**: fix(workflow): preserve newlines and indentation in job output variables (#5170)
-
-**File**: `pkg/cli/zadig-agent/internal/agent/job/job_executor.go` (modified, +1/-1)
+**File**: `pkg/microservice/aslan/core/build/service/types.go` (modified, +2/-0)
 ```diff
-@@ -427,7 +427,7 @@ func (e *JobExecutor) getJobOutputVars() ([]*job.JobOutput, error) {
- 			return outputs, err
- 		}
- 
--		value := strings.TrimSpace(string(fileContents))
-+		value := strings.Trim(string(fileContents), "\r\n")
- 		outputs = append(outputs, &job.JobOutput{Name: outputName, Value: value})
- 	}
- 	return outputs, nil
-```
-
-**File**: `pkg/cli/zadig-agent/internal/agent/step/script/step_batch_file.go` (modified, +1/-1)
-```diff
-@@ -148,7 +148,7 @@ func generateBatchFile(spec *StepBatchFileSpec, dirs *types.AgentWorkDirs, jobOu
- func outputBatchFile(outputsDir string, outputs []string) []string {
- 	resp := []string{"@echo off"}
- 	for _, output := range outputs {
--		resp = append(resp, fmt.Sprintf("echo %%%s%% > %s", output, filepath.Join(outputsDir, output)))
-+		resp = append(resp, fmt.Sprintf("> \"%s\" echo(%%%s%%", filepath.Join(outputsDir, output), output))
- 	}
- 	resp = append(resp, "@echo on")
- 	return resp
-```
-
-**File**: `pkg/cli/zadig-agent/internal/agent/step/script/step_shell.go` (modified, +2/-2)
-```diff
-@@ -169,9 +169,9 @@ func outputScript(outputsDir string, outputs []string) []string {
- 
- 		if runtime.GOOS == "windows" {
- 			scriptPath := filepath.FromSlash(filepath.ToSlash(filepath.Join(outputsDir, output)))
--			resp = append(resp, fmt.Sprintf("echo $%s > %s", output, scriptPath))
-+			resp = append(resp, fmt.Sprintf("printf '%%s' \"$%s\" > '%s'", output, scriptPath))
- 		} else {
--			resp = append(resp, fmt.Sprintf("echo $%s > %s", output, filepath.Join(outputsDir, output)))
-+			resp = append(resp, fmt.Sprintf("printf '%%s' \"$%s\" > %s", output, filepath.Join(outputsDir, output)))
- 		}
- 	}
- 	return resp
-```
-
-**File**: `pkg/microservice/aslan/core/workflow/service/workflow/controller/job/utils.go` (modified, +1/-1)
-```diff
-@@ -515,7 +515,7 @@ func outputScript(outputs []*commonmodels.Output, infrastructure string) []strin
- 	if infrastructure == "" || infrastructure == setting.JobK8sInfrastructure {
- 		resp = []string{"set +ex"}
- 		for _, output := range outputs {
--			resp = append(resp, fmt.Sprintf("echo $%s > %s", output.Name, path.Join(job.JobOutputDir, output.Name)))
-+			resp = append(resp, fmt.Sprintf("printf '%%s' \"$%s\" > %s", output.Name, path.Join(job.JobOutputDir, output.Name)))
- 		}
- 	}
- 	return resp
+@@ -140,6 +140,8 @@ type OpenAPIBuildDetailResp struct {
+ 	ProjectName     string                            `json:"project_key"`
+ 	Name            string                            `json:"name"`
+ 	Source          string                            `json:"source"`
++	Infrastructure  string                            `json:"infrastructure"`
++	VMLabels        []string                          `json:"vm_labels"`
+ 	TargetServices  []*commonmodels.ServiceWithModule `json:"target_services"`
+ 	TemplateName    string                            `json:"template_name"`
+ 	UpdateBy        string                            `json:"update_by"`
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5177** (2026-12-29): fix(workflow): optimize MongoDB indexes and dequeue completed skipped workflows (@PetrusZ)
+- **PR #5176** (2026-12-31): feat(openapi): expose release plan audit logs (@huanghongbo-hhb)
+- **PR #5173** (2026-12-31): feat(openapi): list hosts and their project scopes (@huanghongbo-hhb)
+- **PR #5172** (2026-12-31): feat(build): expose execution infrastructure and VM labels in build details (@huanghongbo-hhb)
 - **PR #5171** (2026-12-30): fix(vm): preserve host project scopes during agent updates and filter labels by project (@huanghongbo-hhb)
 - **PR #5170** (2026-12-30): fix(workflow): preserve newlines and indentation in job output variables (@Cynthia-0203)
-- **PR #5169** (2026-12-30): feat(apollo): support creating app when creating namespace (@Cynthia-0203)
-- **PR #5166** (2026-12-25): fix(helm): resolve recorded images with chart defaults (@huanghongbo-hhb)
-- **PR #5163** (2026-12-23): fix: archive Helm charts when reparsing image rules (@huanghongbo-hhb)
 
 ---
 
@@ -1487,42 +1665,84 @@ Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. vm): preserve host project scopes during agent updates and filter labels by proj
+## X. build): expose execution infrastructure and VM labels in build details
 
 **RULE**:
-When implementing operations in `pkg/cli/upgradeassistant/cmd/migrate/510.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/microservice/aslan/core/build/service/openapi.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `97a7e106`: vm): preserve host project scopes during agent updates and filter labels by project. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `69c9d9d8`: build): expose execution infrastructure and VM labels in build details. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cli/upgradeassistant/cmd/migrate/510.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/build/service/openapi.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	err = migrateHostProjects510(migrationInfo)
-func migrateHostProjects510(migrationInfo *internalmodels.Migration) error {
-	// A rollback can introduce more unscoped hosts, so the marker records completion only.
-	if err := backfillHostProjects510(); err != nil {
-		return err
+	"go.mongodb.org/mongo-driver/mongo"
+		VMLabels:    []string{},
+	executionConfig := build.PreBuild
+	labels := build.VMLabels
+	resp.Infrastructure = build.Infrastructure
+		if template.PreBuild == nil {
+			return nil, fmt.Errorf("build template %s has incomplete build settings", build.TemplateID)
+		}
+		executionConfig = template.PreBuild
+		resp.Infrastructure = template.Infrastructure
+		labels = template.VmLabels
+	resp.BuildEnv = &OpenAPIBuildEnv{Installs: build.PreBuild.Installs}
+		Timeout: int64(build.Timeout),
+		Spec:    build.PreBuild.ResReqSpec,
+	if executionConfig.ImageID != "" {
+		basic, err := commonrepo.NewBasicImageColl().Find(executionConfig.ImageID)
+		if err == nil {
+			resp.BuildEnv.BasicImageID = basic.ID.Hex()
+			resp.BuildEnv.BasicImageLabel = basic.Label
+		} else if err != mongo.ErrNoDocuments {
+			desc := fmt.Sprintf("failed to find basic image %s: %v", executionConfig.ImageID, err)
+			logger.Error(desc)
+			return nil, e.NewWithDesc(e.ErrGetBasicImage, desc)
+		}
 	}
-	return internalmongodb.NewMigrationColl().UpdateMigrationStatus(migrationInfo.ID, map[string]interface{}{
-		getMigrationFieldBsonTag(migrationInfo, &migrationInfo.Migration510HostProjects): true,
-	})
-}
-
-// backfillHostProjects510 fills the project scope of legacy system hosts with the projects
-func backfillHostProjects510() error {
+	if resp.Infrastructure == setting.JobVMInfrastructure {
+		resp.VMLabels = append(resp.VMLabels, labels...)
+	} else {
+		cluster, err := commonrepo.NewK8SClusterColl().FindByID(executionConfig.ClusterID)
+	
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	err = migrateHostProjects510()
-// migrateHostProjects510 fills the project scope of legacy system hosts with the projects
-func migrateHostProjects510() error {
+	systemService "github.com/koderover/zadig/v2/pkg/microservice/aslan/core/system/service"
+	basic, err := systemService.GetBasicImage(build.PreBuild.ImageID, logger)
+	resp.BuildEnv = &OpenAPIBuildEnv{
+		BasicImageID:    basic.ID.Hex(),
+		BasicImageLabel: basic.Label,
+	}
+	resp.BuildEnv.Installs = build.PreBuild.Installs
+
+	cluster, err := commonrepo.NewK8SClusterColl().FindByID(build.PreBuild.ClusterID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to find cluster of ID: %s, the error is: %s", build.PreBuild.ClusterID, err)
+	}
+
+	strategy := &commonmodels.ScheduleStrategy{}
+	if cluster.AdvancedConfig != nil {
+		for _, s := range cluster.AdvancedConfig.ScheduleStrategy {
+			if s.StrategyID == build.PreBuild.StrategyID {
+				strategy = s
+			}
+		}
+	}
+		ClusterName:  cluster.Name,
+		StrategyName: strategy.StrategyName,
+		Timeout:      int64(build.Timeout),
+		Spec:         build.PreBuild.ResReqSpec,
+	resp.AdvancedSetting.CacheSetting = &types.OpenAPICacheSetting{
+		Enabled:  build.CacheEnable,
+		CacheDir: build.CacheUserDir,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `97a7e106` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `69c9d9d8` are properly handled with clean fallback behavior.

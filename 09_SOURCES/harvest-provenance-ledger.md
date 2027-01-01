@@ -23391,3 +23391,7 @@ Every entry in this ledger must capture:
 | `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `33b7d8bb` | Multi-dimensional audit evidence | 2027-01-01T10:49:48.912Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `53d9dc1f` | Multi-dimensional audit evidence | 2027-01-01T10:49:59.524Z |
 | `learn-huggingface-mistralai-mistral-multimodal-embed-1b` | `https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B` | `hf-mistral` | Multi-dimensional audit evidence | 2027-01-01T10:52:29.856Z |
+| `learn-huggingface-poseljacob-inkling-2-mini-tweet-v5` | `https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5` | `hf-poselja` | Multi-dimensional audit evidence | 2027-01-01T11:23:00.908Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `7bce957f` | Multi-dimensional audit evidence | 2027-01-01T11:23:02.974Z |
+| `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `13c3e344` | Multi-dimensional audit evidence | 2027-01-01T11:23:11.487Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `b929ced7` | Multi-dimensional audit evidence | 2027-01-01T11:23:16.161Z |

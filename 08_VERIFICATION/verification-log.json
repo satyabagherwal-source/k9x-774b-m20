@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-HLC4",
-    "timestamp": "2026-12-30T10:48:12.100Z",
-    "repository": "KRAFTON/Raon-1-mini-preview",
-    "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
-    "contentHash": "7626a697b0057f7ad1acfd313a682188d02ae4378f5a9390bc74f04478cf3e73",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-HPDV",
-    "timestamp": "2026-12-30T10:48:17.347Z",
-    "repository": "walidboulanouar/freefall",
-    "learningId": "learn-github-walidboulanouar-freefall",
-    "contentHash": "e9b2eb9b00904267e7bb13e9d3b9b5019664ae950fe3ef5024ca323ea730bca6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-HRFQ",
-    "timestamp": "2026-12-30T10:48:20.006Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "0c2f2bbaa0d89eb22673a6c97169cc5e233ab74a72f5c5a295a46cdb55591377",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-HW45",
-    "timestamp": "2026-12-30T10:48:26.069Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "43ac50ecf550700e425300d725e7805413adb7542b942f5ae3d99a97c4038111",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-LT7Z",
     "timestamp": "2026-12-30T11:19:28.559Z",
     "repository": "WuKongIM/WuKongIM",
@@ -7492,6 +7432,66 @@
     "contentHash": "f6dad4529a4c9992b58f86fe0c4a186a115cac320c3b2e30ef6a030ce5c198cb",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-M2ED",
+    "timestamp": "2027-01-01T11:23:00.901Z",
+    "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
+    "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+    "contentHash": "19a8258d9cc4b6494ce412b75809a666f0774c923796ffb03f229acb0b1b6ae4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-M3ZS",
+    "timestamp": "2027-01-01T11:23:02.968Z",
+    "repository": "sxyazi/yazi",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "6a9514d3e9bb709cc289a5ffaaa2b9d244c2f3fcfbbcca5e60121dd8098d1862",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-MAK9",
+    "timestamp": "2027-01-01T11:23:11.481Z",
+    "repository": "koderover/zadig",
+    "learningId": "learn-github-koderover-zadig",
+    "contentHash": "136e7aaed17e8b1cfb6be87a877675058b970f359e9d15c9f7f78c6da6256b3b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-ME63",
+    "timestamp": "2027-01-01T11:23:16.155Z",
+    "repository": "Mintplex-Labs/anything-llm",
+    "learningId": "learn-github-mintplex-labs-anything-llm",
+    "contentHash": "995e39a1e4997267f16bf3265c4009fdaa82c57ffa31b862b456ac3f63376ff7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

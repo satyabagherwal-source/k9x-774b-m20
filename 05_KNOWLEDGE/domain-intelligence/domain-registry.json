@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T10:52:37.816Z",
+  "last_updated": "2027-01-01T11:23:25.924Z",
   "total_records": 5169,
   "domains": {
     "A": {
@@ -11833,8 +11833,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "341a841cd66091394c13a94c834c6bf5a5ef7bdc54df7a051e3a083783805dde",
-      "created_at": "2026-12-31T00:17:38.951Z"
+      "content_hash": "8a43f7b84c920011e81cd716b08614599c01d8bec2388a0032eb764822b0787b",
+      "created_at": "2027-01-01T11:23:17.211Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -18509,8 +18509,8 @@
       "title": "Architecture Intelligence: koderover/zadig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-koderover-zadig-architecture-intelligence-koderover-zadig-core-invariants.md",
       "repository": "koderover/zadig",
-      "content_hash": "d979ebd734126115bdd834dbb4e95c40e15ac015f3fa6cd5563133c26ca31456",
-      "created_at": "2026-11-14T12:34:02.229Z"
+      "content_hash": "9bd9daa649732951397c6b3cf775958afce725b5da9b88babfc0b8143018709a",
+      "created_at": "2027-01-01T11:23:12.537Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-core-invariants",
@@ -18587,8 +18587,8 @@
       "title": "Architecture Intelligence: koderover-zadig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-koderover-zadig-learnings-architecture-intelligence-koderover-zadig-learnings-co.md",
       "repository": "koderover-zadig-learnings",
-      "content_hash": "f7264e96d7cb2aa0d017fff1af3dde947705bda6d0d2048ef22e81f73c3bf5b5",
-      "created_at": "2026-11-14T12:34:36.937Z"
+      "content_hash": "9318a73ed415a1cb4afe07fb91d815e33a5589ddefc8fe3fd5f7b54009adfe20",
+      "created_at": "2027-01-01T11:23:25.924Z"
     },
     "domain_intelligence-research-knowledge-intelligence-argmaxinc-whisperkit-coreml-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-argmaxinc-whisperkit-coreml-core-invariants",
@@ -42661,8 +42661,8 @@
       "title": "Research & Knowledge Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sxyazi-yazi-learnings-research-knowledge-intelligence-sxyazi-yazi-learnings-core.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "4d31ef22b743ffcfd819850301570ab636462b39111fd144efd293945ca7a1ae",
-      "created_at": "2026-12-16T05:56:59.535Z"
+      "content_hash": "5e0e09d029689c3dea27e12ec7c8beb4216207a62d53537833bb8a47be4be898",
+      "created_at": "2027-01-01T11:23:22.251Z"
     },
     "domain_intelligence-architecture-intelligence-yashabcyber7-nexadroid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yashabcyber7-nexadroid-core-invariants",
@@ -54405,8 +54405,8 @@
       "title": "Research & Knowledge Intelligence: poseljacob/Inkling-2-Mini-tweet-v5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-poseljacob-inkling-2-mini-tweet-v5-research-knowledge-intelligence-poseljacob.md",
       "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
-      "content_hash": "e19d5ae787e92190006eecb4df4a4d78390a9733b69c4314d5dfeee41ef61272",
-      "created_at": "2026-12-18T03:49:46.814Z"
+      "content_hash": "0bde05404410f8e550e7c19f962f8a67ecd35f19c1c22c1cec9238cae86625ba",
+      "created_at": "2027-01-01T11:23:01.611Z"
     },
     "DOM-D-1F7B1CE8": {
       "record_id": "DOM-D-1F7B1CE8",
@@ -54456,8 +54456,8 @@
       "title": "Research & Knowledge Intelligence: hf-poseljacob-inkling-2-mini-tweet-v5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-poseljacob-inkling-2-mini-tweet-v5-learnings",
-      "content_hash": "46235347381a6c9282622a7d18f30611ca6de1a6ce419de4238562394685a66b",
-      "created_at": "2026-12-18T03:50:00.687Z"
+      "content_hash": "746e8547238383101a11a8487929c9b2f5d4c4a09d4509d1590e8a638a63b518",
+      "created_at": "2027-01-01T11:23:23.792Z"
     },
     "domain_intelligence-technical-construction-intelligence-garrytan-gstack-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-garrytan-gstack-core-invariants",
@@ -68541,8 +68541,8 @@
       "title": "Research & Knowledge Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sxyazi-yazi-research-knowledge-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "f36d571d6da40264c71d820c4342b285a2cb39a1d574e7121083a9f0a0c2b9e9",
-      "created_at": "2026-12-16T05:56:45.019Z"
+      "content_hash": "4047d2442d31645b713436b4712f36dc7e6749b4be5c924ec4db7b2a8e09336d",
+      "created_at": "2027-01-01T11:23:04.035Z"
     },
     "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants",

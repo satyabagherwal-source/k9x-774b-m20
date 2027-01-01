@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T10:52:29.865Z",
+  "last_updated": "2027-01-01T11:23:16.174Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5572,14 +5572,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-koderover-zadig",
-      "content_hash": "527f1afbc19d50bdd8fd7b429a5ae111b8127e91f0e310d3739d9086b549ced5",
-      "verified_at": "2026-12-31T03:48:43.427Z",
+      "content_hash": "136e7aaed17e8b1cfb6be87a877675058b970f359e9d15c9f7f78c6da6256b3b",
+      "verified_at": "2027-01-01T11:23:11.499Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T03:48:43.427Z"
+      "last_updated": "2027-01-01T11:23:11.499Z"
     },
     "trufflesecurity/trufflehog": {
       "repository": "trufflesecurity/trufflehog",
@@ -9802,14 +9802,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "39a4ee6b7ff8faf6d4dc9634f9d1199bb5feb0fe6e31b1164554101630c9f4e6",
-      "verified_at": "2026-12-31T00:17:38.234Z",
+      "content_hash": "995e39a1e4997267f16bf3265c4009fdaa82c57ffa31b862b456ac3f63376ff7",
+      "verified_at": "2027-01-01T11:23:16.173Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T00:17:38.234Z"
+      "last_updated": "2027-01-01T11:23:16.173Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",
@@ -11827,14 +11827,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sxyazi-yazi",
-      "content_hash": "fcf39a70b0cdeada1756d95f327a6d7414689309c1fe0b2670fb44162f9d6e2f",
-      "verified_at": "2026-12-30T11:47:34.656Z",
+      "content_hash": "6a9514d3e9bb709cc289a5ffaaa2b9d244c2f3fcfbbcca5e60121dd8098d1862",
+      "verified_at": "2027-01-01T11:23:02.985Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T11:47:34.656Z"
+      "last_updated": "2027-01-01T11:23:02.985Z"
     },
     "ronitsingh10/FineTune": {
       "repository": "ronitsingh10/FineTune",
@@ -20812,14 +20812,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
-      "content_hash": "b9d15f5a13914a52b8e74648a3f10e7beaa3f953d517cabc18c490b3cd1cb817",
-      "verified_at": "2026-12-18T03:49:46.465Z",
+      "content_hash": "19a8258d9cc4b6494ce412b75809a666f0774c923796ffb03f229acb0b1b6ae4",
+      "verified_at": "2027-01-01T11:23:00.920Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T03:49:46.465Z"
+      "last_updated": "2027-01-01T11:23:00.920Z"
     },
     "garrytan/gstack": {
       "repository": "garrytan/gstack",

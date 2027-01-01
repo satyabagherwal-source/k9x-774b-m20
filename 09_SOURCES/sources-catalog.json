@@ -3633,10 +3633,10 @@
     "repository": "koderover/zadig",
     "platform": "github",
     "sourceUrl": "https://github.com/koderover/zadig",
-    "sourceVersion": "97a7e106",
+    "sourceVersion": "13c3e344",
     "license": "NOASSERTION",
-    "contentHash": "527f1afbc19d50bdd8fd7b429a5ae111b8127e91f0e310d3739d9086b549ced5",
-    "lastHarvestedAt": "2026-12-31T03:48:43.415Z",
+    "contentHash": "136e7aaed17e8b1cfb6be87a877675058b970f359e9d15c9f7f78c6da6256b3b",
+    "lastHarvestedAt": "2027-01-01T11:23:11.487Z",
     "learningId": "learn-github-koderover-zadig"
   },
   "trufflesecurity-trufflehog": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "feb288b5",
+    "sourceVersion": "b929ced7",
     "license": "MIT",
-    "contentHash": "39a4ee6b7ff8faf6d4dc9634f9d1199bb5feb0fe6e31b1164554101630c9f4e6",
-    "lastHarvestedAt": "2026-12-31T00:17:38.225Z",
+    "contentHash": "995e39a1e4997267f16bf3265c4009fdaa82c57ffa31b862b456ac3f63376ff7",
+    "lastHarvestedAt": "2027-01-01T11:23:16.161Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "adeca345",
+    "sourceVersion": "7bce957f",
     "license": "MIT",
-    "contentHash": "fcf39a70b0cdeada1756d95f327a6d7414689309c1fe0b2670fb44162f9d6e2f",
-    "lastHarvestedAt": "2026-12-30T11:47:34.646Z",
+    "contentHash": "6a9514d3e9bb709cc289a5ffaaa2b9d244c2f3fcfbbcca5e60121dd8098d1862",
+    "lastHarvestedAt": "2027-01-01T11:23:02.974Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {
@@ -13765,8 +13765,8 @@
     "sourceUrl": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
     "sourceVersion": "hf-poseljacob-inkling-2-mini-tweet-v5",
     "license": "Open-Source",
-    "contentHash": "b9d15f5a13914a52b8e74648a3f10e7beaa3f953d517cabc18c490b3cd1cb817",
-    "lastHarvestedAt": "2026-12-18T03:49:46.449Z",
+    "contentHash": "19a8258d9cc4b6494ce412b75809a666f0774c923796ffb03f229acb0b1b6ae4",
+    "lastHarvestedAt": "2027-01-01T11:23:00.908Z",
     "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5"
   },
   "garrytan-gstack": {

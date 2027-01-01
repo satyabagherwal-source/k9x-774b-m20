@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T10:52:29.862Z",
-  "total_cycles_completed": 21888,
-  "total_learnings_persisted": 21888,
-  "total_rules_promoted": 18340,
+  "last_updated": "2027-01-01T11:23:16.169Z",
+  "total_cycles_completed": 21892,
+  "total_learnings_persisted": 21892,
+  "total_rules_promoted": 18343,
   "history": [
-    {
-      "timestamp": "2026-12-31T16:43:23.108Z",
-      "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T16:43:31.916Z",
-      "repository": "komi-store/komi-store",
-      "learningId": "learn-github-komi-store-komi-store",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T16:58:53.712Z",
-      "repository": "authelia/authelia",
-      "learningId": "learn-github-authelia-authelia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T17:00:41.458Z",
-      "repository": "nex-agi/Nex-N2.6",
-      "learningId": "learn-huggingface-nex-agi-nex-n2-6",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T17:15:02.490Z",
       "repository": "maxwell-model/Maxwell-V1-Flash",
@@ -1403,6 +1375,34 @@
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
       "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T11:23:00.916Z",
+      "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
+      "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T11:23:02.982Z",
+      "repository": "sxyazi/yazi",
+      "learningId": "learn-github-sxyazi-yazi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T11:23:11.494Z",
+      "repository": "koderover/zadig",
+      "learningId": "learn-github-koderover-zadig",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T11:23:16.169Z",
+      "repository": "Mintplex-Labs/anything-llm",
+      "learningId": "learn-github-mintplex-labs-anything-llm",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
