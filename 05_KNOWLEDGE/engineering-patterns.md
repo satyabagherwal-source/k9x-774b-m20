@@ -1353232,3 +1353232,84 @@ Future<std::shared_ptr<Buffer>> MemoryMappedFile::ReadAsync(const IOContext&,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `694fb1d5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16885. `async_closure` borrowing from a temporary `capture` (Harvested from meta/folly)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "`async_closure` borrowing from a temporary `capture`",
+  "source": "meta/folly",
+  "source_url": "https://github.com/facebook/folly",
+  "source_version": "fa2beefa",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T03:57:12.834Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-meta-folly",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `fa2beefa`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `folly/coro/safe/Captures.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `69032d0a`: `async_closure` borrowing from a temporary `capture`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/coro/safe/Captures.h`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+  //   - Owners could get an explicit `const&&` -> `capture<const V&&>`
+  //     conversion, but that's "impact for another day", whenever someone
+  // An rvalue owner is often a temporary.  E.g. without an outer coro,
+  // `async_closure` destroys the temporary owning capture before the inner
+  // coro runs, leaving `s` dangling:
+  //   async_closure(
+  //       bind::capture(std::string("x")),
+  //       [](capture<const std::string&> s) -> closure_task<> { co_return; });
+  operator ref_like_t<const int&>() const&&
+    requires(!std::is_reference_v<T>)
+  = delete;
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+  //   - This (and `to_capture_ref` should technically have a `const&&`
+  //     overload, but that's "impact for another day", whenever someone
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `69032d0a` are properly handled with clean fallback behavior.

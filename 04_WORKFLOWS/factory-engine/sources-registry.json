@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T03:39:01.744Z",
-    "lastVerified": "2027-01-01T03:39:01.744Z",
+    "lastChecked": "2027-01-01T03:57:18.628Z",
+    "lastVerified": "2027-01-01T03:57:18.628Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T02:55:59.380Z",
+    "lastChecked": "2027-01-01T03:57:16.718Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T02:55:59.380Z"
+    "lastVerified": "2027-01-01T03:57:16.718Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1028,9 +1028,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-31T19:55:11.134Z",
+    "lastChecked": "2027-01-01T03:57:11.931Z",
     "revisionIdentifier": "f3cb6f80",
-    "lastVerified": "2026-12-31T19:55:11.134Z"
+    "lastVerified": "2027-01-01T03:57:11.931Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1917,12 +1917,12 @@
     "lastVerified": "2026-12-30T21:04:08.562Z"
   },
   "higress-group-higress": {
-    "name": "higress-group/higress",
+    "name": "higress",
     "officialUrl": "https://github.com/higress-group/higress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T21:04:16.616Z",
-    "lastVerified": "2026-12-30T21:04:16.616Z",
+    "lastChecked": "2027-01-01T03:57:09.426Z",
+    "lastVerified": "2027-01-01T03:57:09.426Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-higress-group-higress",
@@ -1931,7 +1931,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d5e90ca2"
   },
   "projectdiscovery-nuclei": {
     "name": "nuclei",
@@ -6423,12 +6424,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "apache-incubator-pegasus": {
-    "name": "apache/incubator-pegasus",
+    "name": "incubator-pegasus",
     "officialUrl": "https://github.com/apache/incubator-pegasus",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-30T17:37:49.876Z",
-    "lastVerified": "2026-12-30T17:37:49.876Z",
+    "lastChecked": "2027-01-01T03:57:14.394Z",
+    "lastVerified": "2027-01-01T03:57:14.394Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-incubator-pegasus",
@@ -6437,7 +6438,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "54cf831f"
   },
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
@@ -8334,9 +8336,9 @@
   "simonschubert-linuxcommandlibrary": {
     "name": "LinuxCommandLibrary",
     "officialUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-    "lastChecked": "2026-12-28T02:16:56.821Z",
+    "lastChecked": "2027-01-01T03:57:06.717Z",
     "revisionIdentifier": "e5978581",
-    "lastVerified": "2026-12-28T02:16:56.821Z"
+    "lastVerified": "2027-01-01T03:57:06.717Z"
   },
   "oven-sh-bun": {
     "name": "oven-sh/bun",
@@ -8527,14 +8529,14 @@
     "officialUrl": "https://github.com/facebook/folly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-30T03:45:50.946Z",
-    "lastVerified": "2026-12-30T03:45:50.946Z",
+    "lastChecked": "2027-01-01T03:57:11.625Z",
+    "lastVerified": "2027-01-01T03:57:11.625Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meta-folly",
-    "contentHash": "40648967159bbf47e23bfd1b67fc9b7b108e838a98a41159407f1cf9715c4673",
+    "contentHash": "7f16b608dbfe8b04dae6328808759f0a779b1d943dba7889a7053584f915668e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15468,6 +15470,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
     "contentHash": "819460b89eddf88bea490e504dadd7b0b6cc26717110120fb18eba437b42eb41",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-baidu-ernie-5.5-flash-preview": {
+    "name": "baidu/ERNIE-5.5-Flash-Preview",
+    "officialUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T03:57:04.360Z",
+    "lastVerified": "2027-01-01T03:57:04.360Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
+    "contentHash": "2d323e0fbc5addc687883a2c1ac7e2d9afef671ac408a2f32625e8f64f85131f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

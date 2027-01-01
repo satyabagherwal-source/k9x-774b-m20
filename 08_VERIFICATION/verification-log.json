@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-TFNA",
-    "timestamp": "2026-12-30T03:01:31.126Z",
-    "repository": "Jarvis322/macos-sysdata",
-    "learningId": "learn-github-jarvis322-macos-sysdata",
-    "contentHash": "591ea9a6dc4d84d353fba3ae0915f1cc5ce998342a1669bc506c01e096501d34",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-99LK",
-    "timestamp": "2026-12-30T03:13:49.784Z",
-    "repository": "pola-rs/polars",
-    "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "9de24639b000c614859d5e55829abb48e3e6d1e3ff554f0d1e1dcf529baaa7db",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-9D4I",
     "timestamp": "2026-12-30T03:13:54.354Z",
     "repository": "a2ui-project/a2ui",
@@ -7490,6 +7460,36 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "306e3b0af14d46de3e678709cbbf225505e5645cb4a5a10789c97a7324c4c34e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-OMM7",
+    "timestamp": "2027-01-01T03:57:06.559Z",
+    "repository": "baidu/ERNIE-5.5-Flash-Preview",
+    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
+    "contentHash": "2d323e0fbc5addc687883a2c1ac7e2d9afef671ac408a2f32625e8f64f85131f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-OSDD",
+    "timestamp": "2027-01-01T03:57:14.017Z",
+    "repository": "meta/folly",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "7f16b608dbfe8b04dae6328808759f0a779b1d943dba7889a7053584f915668e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

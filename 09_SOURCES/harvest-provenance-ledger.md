@@ -23298,3 +23298,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-aleph-alpha-kolibri-1-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1.1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2027-01-01T03:38:41.890Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `694fb1d5` | Multi-dimensional audit evidence | 2027-01-01T03:38:43.746Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `7c39b19e` | Multi-dimensional audit evidence | 2027-01-01T03:38:57.567Z |
+| `learn-huggingface-baidu-ernie-5-5-flash-preview` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview` | `hf-baidu-e` | Multi-dimensional audit evidence | 2027-01-01T03:57:06.567Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `fa2beefa` | Multi-dimensional audit evidence | 2027-01-01T03:57:14.024Z |

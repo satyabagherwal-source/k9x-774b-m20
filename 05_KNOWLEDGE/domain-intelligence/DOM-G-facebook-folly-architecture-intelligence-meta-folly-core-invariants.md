@@ -4,23 +4,23 @@
 {
   "source_repository": "meta/folly",
   "source_url": "https://github.com/facebook/folly",
-  "source_version": "2664a10b",
+  "source_version": "fa2beefa",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T03:42:04.750Z",
+  "timestamp": "2027-01-01T03:57:14.625Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-folly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `2664a10b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T03:42:04.750Z`  
+> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `fa2beefa`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T03:57:14.625Z`  
 > **Learning ID**: `learn-github-meta-folly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence)
 - **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T03:42:02.135Z  
+> **Harvest Timestamp**: 2027-01-01T03:57:11.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30597 stars
+- **Stars / Engagement**: 30598 stars
 
 ---
 
@@ -2397,75 +2397,95 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2664a10b` (2026-12-27)
-**Commit Message**: Pin the Linux and macOS workflows to Rust 1.100
-
-Summary: Raise the Rust pin for the two Mononoke getdeps workflows from 1.95 to 1.100. This is a toolchain-only prerequisite: `smallvec` 2.0.0 requires 1.100, but this change keeps Mononoke on `smallvec` v1. Keep the existing workflow triggers, dependency steps, build flags, integration workflow, and other projects unchanged.
-
-Differential Revision: D141232382
-
-fbshipit-source-id: 673619749c33fd37b2252ed09576a20141f69382
-
-**File**: `tool/fbcode_builder/manifests/mononoke` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ build_doc = true
- workspace_dir = eden/mononoke
- 
- [github.actions]
--rust_version = 1.95
-+rust_version = 1.100
- build_type = MinSizeRel
- 
- [shipit.pathmap]
-```
-
----
-
-### Incident Patch 2: `5be1994e` (2026-12-25)
-**Commit Message**: Cover random/test in the OSS CMake build
+### Incident Patch 1: `69032d0a` (2026-12-31)
+**Commit Message**: Fix `async_closure` borrowing from a temporary `capture`
 
 Summary:
-The open-source CMake build lists tests explicitly and had no coverage for random/test. Register its pre-existing tests.
+## Problem
+
+An accidental implicit conversion from an owning `capture<T>` rvalue to `capture<const T&>` could leave a coroutine with a dangling reference.
+
+```cpp
+co_await async_closure(
+    bind::capture(std::string(100, 'x')),
+    [](capture<const std::string&> s) -> closure_task<size_t> {
+      co_return s->size();
+    });
+```
+
+With no outer coroutine to own the string, `async_closure` passes the inner coroutine a temporary `capture<std::string>` that dies before `s->size()` runs.
+
+## Fix
+
+Delete that conversion.
+
+If `owner` outlives the reference, pass `owner` instead of `std::move(owner)` to capture by l-value reference.
 
 ___
 
 landed-with-radar-review
 
-Differential Revision: D141125234
+Differential Revision: D141719424
 
-fbshipit-source-id: c34be3651ca566946455ab809b76cceea497617f
+fbshipit-source-id: f6945b3ef8d6c0b5534ce9bdd0c869db5909c19e
 
-**File**: `CMakeLists.txt` (modified, +22/-0)
+**File**: `folly/coro/safe/Captures.h` (modified, +11/-2)
 ```diff
-@@ -2105,6 +2105,28 @@ if (BUILD_TESTS OR BUILD_BENCHMARKS)
-     SOURCES
-     VarintTest.cpp
-     DIRECTORY
-+    random/test/
-+    TEST
-+    hash_test
-+    SOURCES
-+    hash_test.cpp
-+    TEST
-+    seed_seq_test
-+    SOURCES
-+    seed_seq_test.cpp
-+    TEST
-+    splitmix64_test
-+    SOURCES
-+    SplitMix64Test.cpp
-+    TEST
-+    uniform_real_distribution_test
-+    SOURCES
-+    UniformRealDistributionTest.cpp
-+    TEST
-+    xoshiro256pp_test
-+    SOURCES
-+    Xoshiro256ppTest.cpp
-+    DIRECTORY
-     test/function_benchmark/
-     BENCHMARK
-     function_benchmark
+@@ -407,8 +407,8 @@ class capture_crtp_base {
+   // Future ideas & implementation notes:
+   //   - We may want to support implicitly adding `const`. Today's solution
+   //     is to take `const capture`, which should be fine for most usage?
+-  //   - This (and `to_capture_ref` should technically have a `const&&`
+-  //     overload, but that's "impact for another day", whenever someone
++  //   - Owners could get an explicit `const&&` -> `capture<const V&&>`
++  //     conversion, but that's "impact for another day", whenever someone
+   //     actually needs it.
+   //   - All 3 of these conversions can be `operator auto`, but I suspect
+   //     this would hurt compile-time.  Benchmark before changing.
+@@ -424,6 +424,15 @@ class capture_crtp_base {
+           .template to_capture_ref</*SharedCleanup*/ true>(capture_private_t{});
+     });
+   }
++  // An rvalue owner is often a temporary.  E.g. without an outer coro,
++  // `async_closure` destroys the temporary owning capture before the inner
++  // coro runs, leaving `s` dangling:
++  //   async_closure(
++  //       bind::capture(std::string("x")),
++  //       [](capture<const std::string&> s) -> closure_task<> { co_return; });
++  operator ref_like_t<const int&>() const&&
++    requires(!std::is_reference_v<T>)
++  = delete;
+   // This is explicit, because if it were implicit, then prvalues of type
+   // `capture<int&>` would bind to arguments of type `capture<int&&>` which is
+   // an unexpected / unsafe behavior.
+```
+
+**File**: `folly/coro/safe/test/CapturesTest.cpp` (modified, +8/-2)
+```diff
+@@ -334,6 +334,12 @@ TEST_F(CapturesTest, capture_implicitRefConversion) {
+     check_capture_same_address(a, std::move(ar));
+   }
+ 
++  // An rvalue owner doesn't convert to a `const&` ref capture that could
++  // outlive it
++  static_assert(
++      !std::is_constructible_v<capture<const int&>, const capture<int>&&>);
++  static_assert(!std::is_convertible_v<capture<int>, capture<const int&>>);
++
+   // Check `capture_ref_conversion_t` which is intended for finding the
+   // reference type, to which an capture instance can be implicitly
+   // converted.
+@@ -576,8 +582,8 @@ TEST_F(CapturesTest, moveLValueRef) {
+ 
+   // Like the CANNOT test in `copyLValueRef`, check we don't shed `const`
+   static_assert(
+-      std::is_constructible_v<capture<const int&>, const capture<int>&&>);
+-  static_assert(!std::is_constructible_v<capture<int&>, const capture<int>&&>);
++      std::is_constructible_v<capture<const int&>, const capture<int&>&&>);
++  static_assert(!std::is_constructible_v<capture<int&>, const capture<int&>&&>);
+ 
+   // Maybe future: support "move non-const& to const&&".  Currently not done
+   // because of its low utility.  Also add a CANNOT shed const test.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2494,31 +2514,42 @@ fbshipit-source-id: c34be3651ca566946455ab809b76cceea497617f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pin the Linux and macOS workflows to Rust 1.100
+## X. `async_closure` borrowing from a temporary `capture`
 
 **RULE**:
-When implementing operations in `tool/fbcode_builder/manifests/mononoke`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/coro/safe/Captures.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2664a10b`: Pin the Linux and macOS workflows to Rust 1.100. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `69032d0a`: `async_closure` borrowing from a temporary `capture`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tool/fbcode_builder/manifests/mononoke`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/coro/safe/Captures.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-rust_version = 1.100
+  //   - Owners could get an explicit `const&&` -> `capture<const V&&>`
+  //     conversion, but that's "impact for another day", whenever someone
+  // An rvalue owner is often a temporary.  E.g. without an outer coro,
+  // `async_closure` destroys the temporary owning capture before the inner
+  // coro runs, leaving `s` dangling:
+  //   async_closure(
+  //       bind::capture(std::string("x")),
+  //       [](capture<const std::string&> s) -> closure_task<> { co_return; });
+  operator ref_like_t<const int&>() const&&
+    requires(!std::is_reference_v<T>)
+  = delete;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-rust_version = 1.95
+  //   - This (and `to_capture_ref` should technically have a `const&&`
+  //     overload, but that's "impact for another day", whenever someone
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2664a10b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `69032d0a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

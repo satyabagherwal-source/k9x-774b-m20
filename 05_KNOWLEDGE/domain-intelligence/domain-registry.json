@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T03:39:06.288Z",
+  "last_updated": "2027-01-01T03:57:24.946Z",
   "total_records": 5137,
   "domains": {
     "A": {
@@ -20211,8 +20211,8 @@
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "d9a717b9dab40c248d70dd53ae8c638f780b8f74dbb3fe641f27a9aff51c5ec6",
-      "created_at": "2026-12-28T03:42:05.210Z"
+      "content_hash": "ba7d48a6e7dee5d0cb1c14c9426db51648ba4e932ac93966e315b4bea6826ccb",
+      "created_at": "2027-01-01T03:57:15.123Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants",
@@ -20238,8 +20238,8 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-learnings-architecture-intelligence-facebook-folly-learnings-core.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "089e33ea252aa148a514b007df8f6c78b9dcd45d94f9da81358c206144af8bc6",
-      "created_at": "2026-12-28T03:42:11.330Z"
+      "content_hash": "f5e22d89ee9a67c3eda70363bf6e9328bf9d06ffe7a564e36a1e94dc72e50c6b",
+      "created_at": "2027-01-01T03:57:20.732Z"
     },
     "DOM-D-5DB2A72D": {
       "record_id": "DOM-D-5DB2A72D",
@@ -45510,8 +45510,8 @@
       "title": "Research & Knowledge Intelligence: baidu/ERNIE-5.5-Flash-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-preview-research-knowledge-intelligence-baidu-ernie-5-5.md",
       "repository": "baidu/ERNIE-5.5-Flash-Preview",
-      "content_hash": "137b06abb6a65109fa6b8af535c522201ba93f4abe06395b6be21cd1360468cc",
-      "created_at": "2026-12-17T21:46:58.346Z"
+      "content_hash": "19d9d6a8876fff96e2a2404520dd06df0d78b216a422d9066a9bd9f8c04c4541",
+      "created_at": "2027-01-01T03:57:07.146Z"
     },
     "DOM-D-9FC91E58": {
       "record_id": "DOM-D-9FC91E58",
@@ -45561,8 +45561,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-preview-learnings-research-knowledge-intelligence-hf-ba.md",
       "repository": "hf-baidu-ernie-5.5-flash-preview-learnings",
-      "content_hash": "e2daa2861a6044a0fd111931c7cf5a3660164847fe6b1b6f7ea3b84779924c53",
-      "created_at": "2026-12-17T21:47:15.337Z"
+      "content_hash": "8bb98d4469e115966350988373d7aea899bca71ddd787545d3d3db41589f3eda",
+      "created_at": "2027-01-01T03:57:22.303Z"
     },
     "domain_intelligence-product-intelligence-goodrain-rainbond-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-goodrain-rainbond-core-invariants",
@@ -86233,8 +86233,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "65ca2c50aee00cf6ffeb1757d6d9e3a8e39ca694e92ee0e98dd0e91c4b513b25",
-      "created_at": "2026-12-31T22:03:00.973Z"
+      "content_hash": "0640d2a33c904018451559854a438623174338bc6f9993d0a71347fcab3ed5c3",
+      "created_at": "2027-01-01T03:57:24.946Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

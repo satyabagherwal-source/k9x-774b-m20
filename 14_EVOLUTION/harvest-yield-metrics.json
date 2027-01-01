@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T03:38:57.573Z",
-  "total_cycles_completed": 21807,
-  "total_learnings_persisted": 21807,
-  "total_rules_promoted": 18259,
+  "last_updated": "2027-01-01T03:57:14.033Z",
+  "total_cycles_completed": 21809,
+  "total_learnings_persisted": 21809,
+  "total_rules_promoted": 18260,
   "history": [
-    {
-      "timestamp": "2026-12-31T06:58:12.667Z",
-      "repository": "Aloxaf/silicon",
-      "learningId": "learn-github-aloxaf-silicon",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T06:58:17.997Z",
-      "repository": "wix/react-native-ui-lib",
-      "learningId": "learn-github-wix-react-native-ui-lib",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T07:17:23.465Z",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-01T03:38:57.573Z",
       "repository": "ytsaurus/ytsaurus",
       "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T03:57:06.576Z",
+      "repository": "baidu/ERNIE-5.5-Flash-Preview",
+      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T03:57:14.033Z",
+      "repository": "meta/folly",
+      "learningId": "learn-github-meta-folly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

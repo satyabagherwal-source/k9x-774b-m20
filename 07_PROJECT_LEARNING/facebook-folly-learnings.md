@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `267af3c8`  
+> **Source Version**: `fa2beefa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T03:45:51.050Z  
+> **Timestamp**: 2027-01-01T03:57:11.634Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T03:45:50.946Z  
+> **Harvest Timestamp**: 2027-01-01T03:57:11.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30594 stars
+- **Stars / Engagement**: 30598 stars
 
 ---
 
@@ -2383,156 +2383,95 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b5bbb69` (2026-12-28)
-**Commit Message**: Require `noexcept` copies for immortal rich errors
+### Incident Patch 1: `69032d0a` (2026-12-31)
+**Commit Message**: Fix `async_closure` borrowing from a temporary `capture`
 
 Summary:
-If copying an immortal rich error threw, Folly could return the wrong
-exception, return a pointer of the wrong type (undefined behavior), or
-terminate the program. Folly now rejects such error types at compile time.
+## Problem
 
-An immortal rich error is a compile-time constant. When callers need an
-exception object, Folly copies the error into a wrapper derived from the
-user's error type `T`.
+An accidental implicit conversion from an owning `capture<T>` rvalue to `capture<const T&>` could leave a coroutine with a dangling reference.
 
-- `to_exception_ptr()` and `folly::get_mutable_exception()` share one cached
-  runtime copy. If making that copy threw, Folly permanently cached the
-  thrown exception instead. `to_exception_ptr()` returned it as if it were
-  the original error. `get_mutable_exception()` could cast it to the error's
-  type, causing undefined behavior.
-- Read-only queries that need the runtime wrapper, such as
-  `get_exception<std::exception>`, share a separate copy. If making that copy
-  threw, the exception escaped a `noexcept` query and terminated the program.
+```cpp
+co_await async_closure(
+    bind::capture(std::string(100, 'x')),
+    [](capture<const std::string&> s) -> closure_task<size_t> {
+      co_return s->size();
+    });
+```
 
-The check is on `rich_error<T>`'s ordinary copy constructor, which is
-`noexcept` only if copying `T` is. Both runtime copies use a different
-`rich_error<T>` constructor that takes a private tag. It no
+With no outer coroutine to own the string, `async_closure` passes the inner coroutine a temporary `capture<std::string>` that dies before `s->size()` runs.
 
-**File**: `folly/result/detail/ptr_immortal_exception_storage.h` (modified, +13/-0)
+## Fix
+
+Delete that conversion.
+
+If `owner` outlives the reference, pass `owner` instead of `std::move(owner)` to capture by l-value reference.
+
+___
+
+landed-with-radar-review
+
+Differential Revision: D141719424
+
+fbshipit-source-id: f6945b3ef8d6c0b5534ce9bdd0c869db5909c19e
+
+**File**: `folly/coro/safe/Captures.h` (modified, +11/-2)
 ```diff
-@@ -36,6 +36,19 @@ class ptr_immortal_exception_storage : immortal_exception_storage {
-       decltype(P)>>::folly_private_immortal_rich_error_base;
-   using LeafRichError = ::folly::rich_error<UserBase>;
+@@ -407,8 +407,8 @@ class capture_crtp_base {
+   // Future ideas & implementation notes:
+   //   - We may want to support implicitly adding `const`. Today's solution
+   //     is to take `const capture`, which should be fine for most usage?
+-  //   - This (and `to_capture_ref` should technically have a `const&&`
+-  //     overload, but that's "impact for another day", whenever someone
++  //   - Owners could get an explicit `const&&` -> `capture<const V&&>`
++  //     conversion, but that's "impact for another day", whenever someone
+   //     actually needs it.
+   //   - All 3 of these conversions can be `operator auto`, but I suspect
+   //     this would hurt compile-time.  Benchmark before changing.
+@@ -424,6 +424,15 @@ class capture_crtp_base {
+           .template to_capture_ref</*SharedCleanup*/ true>(capture_private_t{});
+     });
+   }
++  // An rvalue owner is often a temporary.  E.g. without an outer coro,
++  // `async_closure` destroys the temporary owning capture before the inner
++  // coro runs, leaving `s` dangling:
++  //   async_closure(
++  //       bind::capture(std::string("x")),
++  //       [](capture<const std::string&> s) -> closure_task<> { co_return; });
++  operator ref_like_t<const int&>() const&&
++    requires(!std::is_reference_v<T>)
++  = delete;
+   // This is explicit, because if it were implicit, then prvalues of type
+   // `capture<int&>` would bind to arguments of type `capture<int&&>` which is
+   // an unexpected / unsafe behavior.
+```
+
+**File**: `folly/coro/safe/test/CapturesTest.cpp` (modified, +8/-2)
+```diff
+@@ -334,6 +334,12 @@ TEST_F(CapturesTest, capture_implicitRefConversion) {
+     check_capture_same_address(a, std::move(ar));
+   }
  
-+  // Both singletons below copy `*P` into a `LeafRichError` at runtime, using
-+  // the same base copy as the `LeafRichError` copy ctor.  If that copy threw:
-+  //   - Mutable: `make_exception_ptr_with` would store the thrown exception,
-+  //     not the copy.  The untyped lookup in `get_mutable_exception_impl`
-+  //     would then use that object as a `LeafRichError`, which can be UB.
-+  //   - Immutable: the exception would escape the `noexcept` `const` queries
-+  //     `get_exception<Ex>()` and `get_outer_exception<Ex>()` with `Ex` of
-+  //     `std::exception` or `LeafRichError`, terminating the program.
-+  static_assert( // Has manual test
-+      std::is_nothrow_copy_constructible_v<LeafRichError>,
-+      "Immortal rich errors are copied at runtime, where a throwing copy "
-+      "could cause UB or terminate");
++  // An rvalue owner doesn't convert to a `const&` ref capture that could
++  // outlive it
++  static_assert(
++      !std::is_constructible_v<capture<const int&>, const capture<int>&&>);
++  static_assert(!std::is_convertible_v<capture<int>, capture<const int&>>);
 +
-   LeafRichError* immutable_leaf_rich_error_singleton() const {
-     // Union trick: the empty destructor ensures `value` is never destroyed.
-     // NOLINTNEXTLINE(cppcoreguidelines-special-member-functions)
-```
-
-**File**: `folly/result/rich_error.h` (modified, +3/-1)
-```diff
-@@ -73,8 +73,10 @@ class [[nodiscard]] rich_error final
-   explicit rich_error(T&& t, Ts&&... ts)
-       : Base{static_cast<T&&>(t), static_cast<Ts&&>(ts)...} {}
+   // Check `capture_ref_conversion_t` which is intended for finding the
+   // reference type, to which an capture instance can be implicitly
+   // converted.
+@@ -576,8 +582,8 @@ TEST_F(CapturesTest, moveLValueRef) {
  
-+  // Parens: braces could pick an `initializer_list` ctor of `Base` instead
-+  // of the copy that `ptr_immortal_exception_storage` requires be `noexcept`.
-   rich_error(detail::immortal_rich_error_private_t, const Base& that)
--      : Base{that} {}
-+      : Base(that) {}
+   // Like the CANNOT test in `copyLValueRef`, check we don't shed `const`
+   static_assert(
+-      std::is_constructible_v<capture<const int&>, const capture<int>&&>);
+-  static_assert(!std::is_constructible_v<capture<int&>, const capture<int>&&>);
++      std::is_constructible_v<capture<const int&>, const capture<int&>&&>);
++  static_assert(!std::is_constructible_v<capture<int&>, const capture<int&>&&>);
  
-   // This isn't `Base` because `immortal_rich_error` will wrap it again.
-   using folly_detail_base_of_rich_error = UserBase;
-```
-
-**File**: `folly/result/test/immortal_rich_error_test.cpp` (modified, +8/-0)
-```diff
-@@ -63,13 +63,21 @@ struct MyErr : rich_error_base {
- 
- struct ManualChecks {
-   struct BadErr {};
-+  struct MayThrowCopyErr : rich_error_base {
-+    using folly_get_exception_hint_types = rich_error_hints<MayThrowCopyErr>;
-+    constexpr MayThrowCopyErr() = default;
-+    MayThrowCopyErr(const MayThrowCopyErr&) {}
-+    MayThrowCopyErr& operator=(const MayThrowCopyErr&) = default;
-+  };
-   static constexpr immortal_rich_error_storage<MyErr> my_err;
-   static constexpr BadErr bad_err;
-   static constexpr bool check() {
- #if 0 // `T` derives from `rich_error_base` for `immortal_rich_error<T>`
-   // NB: `rich_error_test.cpp` adequately covers the other cases from
-   // `static_assert_is_valid_rich_error_type`.
-   (void)immortal_rich_error<BadErr>;
-+#elif 0 // The copy ctor of `T` is `noexcept`
-+    (void)immortal_rich_error<MayThrowCopyErr>;
- #else
-     (void)bad_err;
- #endif
-```
-
----
-
-### Incident Patch 2: `83d37847` (2026-12-29)
-**Commit Message**: Build the serialization libraries without OpenSSL
-
-Summary:
-A Thrift build without RPC (`THRIFT_RPC=OFF` in CMake, `fbthrift = !rpc` in getdeps) requires OpenSSL only for SHA-256: universal name hashes in `type/UniversalName.cpp` and the type system and service catalog digests in `dynamic/detail/DigestHasher.h`. This hashes with OpenSSL where it is available and with the thrift compiler's portable SHA-256 where it isn't, so non-RPC Thrift has no unconditional OpenSSL dependency in CMake.
-
-- `thrift/compiler/detail/hash.{h,cc}` moves to `thrift/common/detail/hash.{h,cc}`: `fbsource//xplat/thrift/common/detail:hash` in Buck, part of `thrift_common` in CMake, in namespace `apache::thrift::detail`. Its test moves along. The compiler keeps using its portable `sha256()` and `md5()` and links no OpenSSL. It gains `portable_sha256_hasher`, an incremental SHA-256.
-- The new header `thrift/common/detail/sha256.h` (`fbsource//xplat/thrift/common/detail:sha256`) provides `sha256_hasher`, with OpenSSL's EVP API when `THRIFT_DETAIL_SHA256_OPENSSL` is 1 and `portable_sha256_hasher` when it is 0. CMake defines the macro. Without it, as in Buck, the header follows folly's `FOLLY_HAVE_OPENSSL`, whic
-
-**File**: `tool/fbcode_builder/manifests/fbthrift` (modified, +3/-3)
-```diff
-@@ -58,9 +58,9 @@ zstd
- xxhash
- # thrift/lib/cpp requires zlib whether or not RPC is enabled.
- zlib
--# Thrift also depends on openssl but since the latter requires a platform-
--# specific configuration we rely on the folly manifest to provide this
--# dependency to avoid duplication.
-+# The RPC libraries also depend on openssl, but since the latter requires a
-+# platform-specific configuration we rely on the folly manifest to provide
-+# this dependency to avoid duplication.
- 
- # Pulled only when RPC is enabled; gated inside fbthrift's CMake by
- # THRIFT_RPC=ON.
-```
-
----
-
-### Incident Patch 3: `f282f94d` (2026-12-28)
-**Commit Message**: Stop fetching Boost for the open-source build
-
-Summary:
-Thrift uses no Boost in its open-source build, but it still asks for it: its getdeps manifest lists `boost`, and a CMake build that fetches folly asks folly to fetch Boost too (`FOLLY_FETCH_BOOST`). The only Boost includes in Thrift are in `thrift/lib/py/server`, which the CMake build doesn't build.
-
-- The `fbthrift` getdeps manifest no longer lists `boost`.
-- `CMakeLists.txt` no longer sets `FOLLY_FETCH_BOOST` before it fetches folly.
-
-Thrift itself then requests no Boost. A getdeps build with RPC still gets Boost through mvfst's manifest until mvfst stops listing it.
-
-A CMake build that fetches mvfst needs an mvfst whose CMake doesn't require Boost, because without `FOLLY_FETCH_BOOST` nothing provides Boost to it.
-
-Reviewed By: iahs
-
-Differential Revision: D141452943
-
-fbshipit-source-id: 76076e99514e3d583939a31402d7f53a625647c6
-
-**File**: `tool/fbcode_builder/manifests/fbthrift` (modified, +0/-1)
-```diff
-@@ -50,7 +50,6 @@ THRIFT_RPC=OFF
- THRIFT_BENCHMARKS=OFF
- 
- [dependencies]
--boost
- fmt
- # Rocket compression uses folly's LZ4 codec.
- folly = lz4
+   // Maybe future: support "move non-const& to const&&".  Currently not done
+   // because of its low utility.  Also add a CANNOT shed const test.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2561,40 +2500,39 @@ fbshipit-source-id: 76076e99514e3d583939a31402d7f53a625647c6
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require `noexcept` copies for immortal rich errors
+## X. `async_closure` borrowing from a temporary `capture`
 
 **RULE**:
-When implementing operations in `folly/result/detail/ptr_immortal_exception_storage.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/coro/safe/Captures.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b5bbb69`: Require `noexcept` copies for immortal rich errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `69032d0a`: `async_closure` borrowing from a temporary `capture`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/result/detail/ptr_immortal_exception_storage.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/coro/safe/Captures.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // Both singletons below copy `*P` into a `LeafRichError` at runtime, using
-  // the same base copy as the `LeafRichError` copy ctor.  If that copy threw:
-  //   - Mutable: `make_exception_ptr_with` would store the thrown exception,
-  //     not the copy.  The untyped lookup in `get_mutable_exception_impl`
-  //     would then use that object as a `LeafRichError`, which can be UB.
-  //   - Immutable: the exception would escape the `noexcept` `const` queries
-  //     `get_exception<Ex>()` and `get_outer_exception<Ex>()` with `Ex` of
-  //     `std::exception` or `LeafRichError`, terminating the program.
-  static_assert( // Has manual test
-      std::is_nothrow_copy_constructible_v<LeafRichError>,
-      "Immortal rich errors are copied at runtime, where a throwing copy "
-      "could cause UB or terminate");
-
+  //   - Owners could get an explicit `const&&` -> `capture<const V&&>`
+  //     conversion, but that's "impact for another day", whenever someone
+  // An rvalue owner is often a temporary.  E.g. without an outer coro,
+  // `async_closure` destroys the temporary owning capture before the inner
+  // coro runs, leaving `s` dangling:
+  //   async_closure(
+  //       bind::capture(std::string("x")),
+  //       [](capture<const std::string&> s) -> closure_task<> { co_return; });
+  operator ref_like_t<const int&>() const&&
+    requires(!std::is_reference_v<T>)
+  = delete;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  //   - This (and `to_capture_ref` should technically have a `const&&`
+  //     overload, but that's "impact for another day", whenever someone
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b5bbb69` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `69032d0a` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
   "source_version": "hf-baidu-ernie-5.5-flash-preview",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T21:46:58.344Z",
+  "timestamp": "2027-01-01T03:57:07.145Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-baidu-ernie-5-5-flash-preview",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [baidu/ERNIE-5.5-Flash-Preview](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) (Revision: `hf-baidu-e`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T21:46:58.344Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T03:57:07.145Z`  
 > **Learning ID**: `learn-huggingface-baidu-ernie-5-5-flash-preview`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:46:56.997Z  
+> **Harvest Timestamp**: 2027-01-01T03:57:04.360Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 27801 downloads | 446 likes
+- **Stars / Engagement**: 25708 downloads | 413 likes
 
 ---
 

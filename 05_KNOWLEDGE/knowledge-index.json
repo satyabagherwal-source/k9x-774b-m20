@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T03:39:06.675Z",
+  "last_updated": "2027-01-01T03:57:25.397Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43617,
+  "total_items": 43619,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1133071479bb4ae944ea1bd34b60bbc3bd072f337ca3422ad783f8a0c992070d",
+      "content_hash": "bffd314adccc48fde8f269e3dceec400a9fb4783deee8ded0b6e50a1014b9277",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T22:03:01.299Z"
+      "persisted_at": "2027-01-01T03:57:25.397Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -251053,8 +251053,8 @@
       "slug": "facebook-folly",
       "platform": "github",
       "source_url": "https://github.com/facebook/folly",
-      "source_version": "267af3c8",
-      "content_hash": "40648967159bbf47e23bfd1b67fc9b7b108e838a98a41159407f1cf9715c4673",
+      "source_version": "fa2beefa",
+      "content_hash": "7f16b608dbfe8b04dae6328808759f0a779b1d943dba7889a7053584f915668e",
       "dossier_path": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "promoted_rules": [
@@ -251182,6 +251182,11 @@
           "number": 16546,
           "title": "Require `noexcept` copies for immortal rich errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16885,
+          "title": "`async_closure` borrowing from a temporary `capture`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251189,7 +251194,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T03:45:52.555Z",
+      "verified_at": "2027-01-01T03:57:13.498Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251231,10 +251236,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "repository": "meta/folly",
-      "source_version": "2664a10b",
-      "content_hash": "d9a717b9dab40c248d70dd53ae8c638f780b8f74dbb3fe641f27a9aff51c5ec6",
+      "source_version": "fa2beefa",
+      "content_hash": "ba7d48a6e7dee5d0cb1c14c9426db51648ba4e932ac93966e315b4bea6826ccb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T03:42:05.210Z"
+      "persisted_at": "2027-01-01T03:57:15.123Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meta-folly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-folly",
@@ -251243,10 +251248,10 @@
       "relative_path": "08_VERIFICATION/facebook-folly-verification-protocol-empirical-defect-shield-for-meta-folly.md",
       "title": "Verification Protocol: Empirical Defect Shield for meta/folly",
       "repository": "meta/folly",
-      "source_version": "267af3c8",
-      "content_hash": "17561f9bfb84dbc9db1c74ad81c7c0faace41842689f21dc52c629b99e9bb47c",
+      "source_version": "fa2beefa",
+      "content_hash": "36ac203517be2b5eef4d5922a536df2dff277b051934440581cd0488f5aac6cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T03:45:54.232Z"
+      "persisted_at": "2027-01-01T03:57:15.672Z"
     },
     "learn-github-gkd-kit-gkd": {
       "learning_id": "learn-github-gkd-kit-gkd",
@@ -251597,9 +251602,9 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "089e33ea252aa148a514b007df8f6c78b9dcd45d94f9da81358c206144af8bc6",
+      "content_hash": "f5e22d89ee9a67c3eda70363bf6e9328bf9d06ffe7a564e36a1e94dc72e50c6b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T03:42:11.330Z"
+      "persisted_at": "2027-01-01T03:57:20.732Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-folly-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-folly-learnings",
@@ -251609,9 +251614,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for facebook-folly-learnings",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "bcbc235785a02dbb8477c0acb21bfe5fa49a13bb1dbd75f9dd2171dc86c27353",
+      "content_hash": "50bb9b6e7243c62deabd69e947a1722116bb3ce619aa099ff09269a98b83d890",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T03:46:10.318Z"
+      "persisted_at": "2027-01-01T03:57:21.182Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin",
@@ -368180,7 +368185,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
       "source_version": "hf-baidu-ernie-5.5-flash-preview",
-      "content_hash": "0401722e0ae264b3f6e1600322e9472e8e2026db4142b4f80e0e74bf8f16298a",
+      "content_hash": "2d323e0fbc5addc687883a2c1ac7e2d9afef671ac408a2f32625e8f64f85131f",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md",
       "promoted_rules": [],
@@ -368189,7 +368194,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T21:46:57.579Z",
+      "verified_at": "2027-01-01T03:57:05.958Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -368206,9 +368211,9 @@
       "title": "Research & Knowledge Intelligence: baidu/ERNIE-5.5-Flash-Preview Core Invariants",
       "repository": "baidu/ERNIE-5.5-Flash-Preview",
       "source_version": "hf-baidu-ernie-5.5-flash-preview",
-      "content_hash": "137b06abb6a65109fa6b8af535c522201ba93f4abe06395b6be21cd1360468cc",
+      "content_hash": "19d9d6a8876fff96e2a2404520dd06df0d78b216a422d9066a9bd9f8c04c4541",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T21:46:58.346Z"
+      "persisted_at": "2027-01-01T03:57:07.146Z"
     },
     "rule-10321": {
       "learning_id": "rule-10321",
@@ -368270,9 +368275,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-preview-learnings Core Invariants",
       "repository": "hf-baidu-ernie-5.5-flash-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2daa2861a6044a0fd111931c7cf5a3660164847fe6b1b6f7ea3b84779924c53",
+      "content_hash": "8bb98d4469e115966350988373d7aea899bca71ddd787545d3d3db41589f3eda",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T21:47:15.337Z"
+      "persisted_at": "2027-01-01T03:57:22.303Z"
     },
     "rule-10323": {
       "learning_id": "rule-10323",
@@ -573857,9 +573862,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "65ca2c50aee00cf6ffeb1757d6d9e3a8e39ca694e92ee0e98dd0e91c4b513b25",
+      "content_hash": "0640d2a33c904018451559854a438623174338bc6f9993d0a71347fcab3ed5c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T22:03:00.973Z"
+      "persisted_at": "2027-01-01T03:57:24.946Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -606503,13 +606508,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-106H-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-P0F2-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb3f54e1826ae4876ace4ddb12199103bef8de52f570f91ec718171bfd892d0c",
+      "content_hash": "c4d6fe42a2002b817fa2845ac3e49a49238f0fe855591d35d7d7b23a11b6f6f8",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T03:10:44.778Z"
+      "persisted_at": "2027-01-01T03:57:24.447Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -615904,6 +615909,32 @@
       "content_hash": "24ac8cac31a422a91bfd70bf48327198c85b874121826421ac59e2f695626d7b",
       "domain_letter": "I",
       "persisted_at": "2027-01-01T03:39:02.572Z"
+    },
+    "rule-16885": {
+      "learning_id": "rule-16885",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16885,
+      "title": "`async_closure` borrowing from a temporary `capture`",
+      "source_url": "https://github.com/facebook/folly",
+      "source_version": "fa2beefa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T03:57:13.498Z"
+    },
+    "candidate_directive-async_closure-borrowing-from-a-temporary-capture": {
+      "item_id": "candidate_directive-async_closure-borrowing-from-a-temporary-capture",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OX67-async_closure-borrowing-from-a-temporary-capture.md",
+      "title": "`async_closure` borrowing from a temporary `capture`",
+      "repository": "facebook-folly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e5c34da576c056712bc2f3a4e2865b8fdbb727c65ded3569a681dcad53409854",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T03:57:20.241Z"
     }
   },
   "ai-builder-brain": {

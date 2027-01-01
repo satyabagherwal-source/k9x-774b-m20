@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T03:38:57.577Z",
+  "last_updated": "2027-01-01T03:57:14.038Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17182,14 +17182,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "40648967159bbf47e23bfd1b67fc9b7b108e838a98a41159407f1cf9715c4673",
-      "verified_at": "2026-12-30T03:45:53.084Z",
+      "content_hash": "7f16b608dbfe8b04dae6328808759f0a779b1d943dba7889a7053584f915668e",
+      "verified_at": "2027-01-01T03:57:14.037Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T03:45:53.084Z"
+      "last_updated": "2027-01-01T03:57:14.037Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",
@@ -20182,14 +20182,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-ernie-5-5-flash-preview",
-      "content_hash": "0401722e0ae264b3f6e1600322e9472e8e2026db4142b4f80e0e74bf8f16298a",
-      "verified_at": "2026-12-17T21:46:58.012Z",
+      "content_hash": "2d323e0fbc5addc687883a2c1ac7e2d9afef671ac408a2f32625e8f64f85131f",
+      "verified_at": "2027-01-01T03:57:06.580Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:46:58.012Z"
+      "last_updated": "2027-01-01T03:57:06.580Z"
     },
     "AtomicChat/Inkling-2-Mini-GGUF": {
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",

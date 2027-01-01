@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "267af3c8",
+    "sourceVersion": "fa2beefa",
     "license": "Apache-2.0",
-    "contentHash": "40648967159bbf47e23bfd1b67fc9b7b108e838a98a41159407f1cf9715c4673",
-    "lastHarvestedAt": "2026-12-30T03:45:53.073Z",
+    "contentHash": "7f16b608dbfe8b04dae6328808759f0a779b1d943dba7889a7053584f915668e",
+    "lastHarvestedAt": "2027-01-01T03:57:14.024Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {
@@ -13375,8 +13375,8 @@
     "sourceUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
     "sourceVersion": "hf-baidu-ernie-5.5-flash-preview",
     "license": "Open-Source",
-    "contentHash": "0401722e0ae264b3f6e1600322e9472e8e2026db4142b4f80e0e74bf8f16298a",
-    "lastHarvestedAt": "2026-12-17T21:46:57.995Z",
+    "contentHash": "2d323e0fbc5addc687883a2c1ac7e2d9afef671ac408a2f32625e8f64f85131f",
+    "lastHarvestedAt": "2027-01-01T03:57:06.567Z",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview"
   },
   "hf-atomicchat-inkling-2-mini-gguf": {

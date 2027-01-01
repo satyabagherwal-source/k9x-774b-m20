@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T03:39:06.993Z",
+  "last_updated": "2027-01-01T03:57:25.793Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -138,7 +138,7 @@
       "staged_for_review": 1
     },
     "facebook-folly-learnings.md": {
-      "processed_at": "2026-12-30T03:46:08.680Z",
+      "processed_at": "2027-01-01T03:57:18.979Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-31T22:02:59.482Z",
+      "processed_at": "2027-01-01T03:57:22.851Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3843,7 +3843,7 @@
       "staged_for_review": 0
     },
     "hf-baidu-ernie-5.5-flash-preview-learnings.md": {
-      "processed_at": "2026-12-17T21:47:14.955Z",
+      "processed_at": "2027-01-01T03:57:21.612Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15222,
+  "total_dossiers_evaluated": 15225,
   "total_canonical_promoted": 1322,
-  "total_staged_for_review": 11277
+  "total_staged_for_review": 11279
 }

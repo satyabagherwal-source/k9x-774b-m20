@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T03:39:05.859Z",
+  "last_updated": "2027-01-01T03:57:24.447Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206782,11 +206782,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-106H",
+      "id": "CD-P0F2",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "source_repo": "zseven-w-op-studio-learnings",
+      "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-106H-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-P0F2-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-01",
@@ -212387,6 +212387,35 @@
       "source_repo": "ytsaurus-ytsaurus",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A320D0--rust-pass-the-macos-sdk-to-build-script.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-OX67",
+      "directive_title": "`async_closure` borrowing from a temporary `capture`",
+      "source_repo": "facebook-folly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OX67-async_closure-borrowing-from-a-temporary-capture.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-96C429",
+      "directive_title": "`async_closure` borrowing from a temporary `capture`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "facebook-folly",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-96C429--async-closure-borrowing-from-a-temporar.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-F85525",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F85525-desktop-move-linux-d-bus-consumers-to-pa.md",
       "staged_date": "2027-01-01"
     }
   ]
