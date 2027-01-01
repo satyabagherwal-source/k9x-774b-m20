@@ -4,22 +4,22 @@
 {
   "source_repository": "authelia/authelia",
   "source_url": "https://github.com/authelia/authelia",
-  "source_version": "5df3d03b",
+  "source_version": "6502a1f4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T16:58:54.202Z",
+  "timestamp": "2027-01-01T00:57:11.763Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-authelia-authelia",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `5df3d03b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T16:58:54.202Z`  
+> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `6502a1f4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T00:57:11.763Z`  
 > **Learning ID**: `learn-github-authelia-authelia`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `authelia/authelia` (Commit: `5df3d03b`)
+- **Target Repository**: `authelia/authelia` (Commit: `6502a1f4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T16:58:51.313Z  
+> **Harvest Timestamp**: 2027-01-01T00:57:09.315Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30071 stars
+- **Stars / Engagement**: 30074 stars
 
 ---
 
@@ -2917,11 +2917,14 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14305** (2026-12-31): **build(deps): update openid conformance suite to release-v5.3.7**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [openid/conformance-suite](https://gitlab.com/openid/conformance-suite) |  | patch | `release-v5.3.6` → `release-v5.3.7` | | registry.gitlab.com/openid/conformance-suite | final | patch | `release-v5.3.6` → `release-v5.3.7` |  ---  ### Release Notes  <details> <summary>openid/conformance-suite</summary>  ### [`vrelease-v5.3.7`](https://gitlab.com/openid/conformance-suite/tags/release-v5.3.7)  [Compare Source](https://gitlab.com/openid/conformance-suite/compare/release-v5.3.6...release-v5.3.7)  ![OpenID Logo](https://openid.net/wp-content/uploads/2024/09/openid_white_320.png)  ##### Release notes  This release includes further security hardening. If you run your own instance of the conformance suite, we recommend updating to v5.3.7.  Release date: 2026-12-31  ##### Bug fixes  - !2434 - VP: provision the mock wallet afresh before reading its mdoc data elements - !2451 - VCI: only request response compression when the issuer advertises it - !2455 - Update HtmlUnit to 5.10.0 so the engine blocks local file access - !2459 - BrowserControl: allowlist the text command and tighten local file guard tests  
+- **Issue #14308** (2026-12-31): **build(deps): update dependency katex to v0.19.6**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [katex](https://katex.org) ([source](https://redirect.github.com/KaTeX/KaTeX)) | [`0.19.5` → `0.19.6`](https://renovatebot.com/diffs/npm/katex/0.19.5/0.19.6) | ![age](https://developer.mend.io/api/mc/badges/age/npm/katex/0.19.6?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/katex/0.19.5/0.19.6?slim=true) |  ---  ### Release Notes  <details> <summary>KaTeX/KaTeX (katex)</summary>  ### [`v0.19.6`](https://redirect.github.com/KaTeX/KaTeX/blob/HEAD/CHANGELOG.md#0196-2026-12-30)  [Compare Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.5...v0.19.6)  ##### Bug Fixes  - preserve katex-error source when it contains an accented i ([#&#8203;4402](https://redirect.github.com/KaTeX/KaTeX/issues/4402)) ([0bc17ed](https://redirect.github.com/KaTeX/KaTeX/commit/0bc17ed93f7a81bb54234a787b86366171ceec43))  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defi
 
-- **Issue #14304** (2026-12-31): **build(deps): update dependency lucide-react to v1.97.0**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [lucide-react](https://lucide.dev) ([source](https://redirect.github.com/lucide-icons/lucide/tree/HEAD/packages/lucide-react)) | [`1.96.0` → `1.97.0`](https://renovatebot.com/diffs/npm/lucide-react/1.96.0/1.97.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/lucide-react/1.97.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/lucide-react/1.96.0/1.97.0?slim=true) |  ---  ### Release Notes  <details> <summary>lucide-icons/lucide (lucide-react)</summary>  ### [`v1.97.0`](https://redirect.github.com/lucide-icons/lucide/releases/tag/1.97.0): Version 1.97.0  [Compare Source](https://redirect.github.com/lucide-icons/lucide/compare/1.96.0...1.97.0)  #### What's Changed  - feat(docs|site): linkable icon drawer and fix "See in action" by [@&#8203;ericfennis](https://redirect.github.com/ericfennis) in [#&#8203;5478](https://redirect.github.com/lucide-icons/lucide/pull/5478) - chore(deps): bump [@&#8203;babel/core](https://redirect.github.com/babel/core) from 8.1.
+- **Issue #14307** (2026-12-31): **build(deps): update authelia/base:latest docker digest to 57454a0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | authelia/base | final | digest | `3c6916d` → `57454a0` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/authelia/authelia). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40Ny4xIiwibGFiZWxzIjpbImRlcGVuZGVuY2llcyIsImRvY2tlciJdLCJ0YXJnZXRCcmFuY2giOiJtYXN0ZXIiLCJ1cGRhdGVkSW5WZXIiOiI0NS40Ny4xIn0=--> 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
+  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-authelia-base-latest` * `docker pull ghcr.io/authelia/authelia:renovate-authelia-base-latest`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2938,78 +2941,8 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5df3d03b` (2026-12-31)
-**Commit Message**: build(deps): update openid conformance suite to release-v5.3.7 (#14305)
-
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
-
-This PR contains the following updates:
-
-| Package | Type | Update | Change |
-|---|---|---|---|
-|
-[openid/conformance-suite](https://gitlab.com/openid/conformance-suite)
-| | patch | `release-v5.3.6` → `release-v5.3.7` |
-| registry.gitlab.com/openid/conformance-suite | final | patch |
-`release-v5.3.6` → `release-v5.3.7` |
-
----
-
-### Release Notes
-
-<details>
-<summary>openid/conformance-suite</summary>
-
-###
-[`vrelease-v5.3.7`](https://gitlab.com/openid/conformance-suite/tags/release-v5.3.7)
-
-[Compare
-Source](https://gitlab.com/openid/conformance-suite/compare/release-v5.3.6...release-v5.3.7)
-
-![OpenID
-Logo](https://openid.net/wp-content/uploads/2024/09/openid_white_320.png)
-
-##### Release notes
-
-This release includes further security hardening. If you run your own
-instance of the conformance suite, we recommend updating to v5.3.7.
-
-
-**File**: `internal/suites/example/compose/oidc-conformance/Dockerfile` (modified, +3/-3)
-```diff
-@@ -5,8 +5,8 @@
- FROM --platform=${BUILDPLATFORM} maven:3.10.3-eclipse-temurin-21@sha256:f730a52ec8fe6a7d1de467e7e06f5dc002691ef6c631ef6b7fb166f56b6e1ba2 AS builder
- 
- ARG CONFORMANCE_SUITE_REPO=https://gitlab.com/openid/conformance-suite.git
--ARG CONFORMANCE_SUITE_REF=release-v5.3.6
--ARG CONFORMANCE_SUITE_COMMIT=20a8e959e9502c3a48a04c895b06f17afcf9c02e
-+ARG CONFORMANCE_SUITE_REF=release-v5.3.7
-+ARG CONFORMANCE_SUITE_COMMIT=5390a9158ef7b34a3e623e705e2101d11bd43d9c
- 
- WORKDIR /src
- 
-@@ -20,7 +20,7 @@ git apply /tmp/authelia-login.patch
- mvn -B package -DskipTests=true
- EOF
- 
--FROM registry.gitlab.com/openid/conformance-suite:release-v5.3.6@sha256:d138e9c6001468a676446ae817573203f824788b85cda968b7a998428f887510
-+FROM registry.gitlab.com/openid/conformance-suite:release-v5.3.7@sha256:3cd41969bc11b874619c7750988c4ace7ec9d8b9dc985c2533a63aeaf62dd713
- 
- COPY --link --from=builder /src/target/fapi-test-suite.jar /server/fapi-test-suite.jar
- 
-```
-
----
-
-### Incident Patch 2: `51c79502` (2026-12-31)
-**Commit Message**: build(deps): update dependency lucide-react to v1.97.0 (#14304)
+### Incident Patch 1: `6502a1f4` (2026-12-31)
+**Commit Message**: build(deps): update dependency katex to v0.19.6 (#14308)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -3026,14 +2959,12 @@ This PR contains the following updates:
 [Age](https://docs.renovatebot.com/merge-confidence/) |
 [Confidence](https://docs.renovatebot.com/merge-confidence/) |
 |---|---|---|---|
-| [lucide-react](https://lucide.dev)
-([source](https://redirect.github.com/lucide-icons/lucide/tree/HEAD/packages/lucide-react))
-| [`1.96.0` →
-`1.97.0`](https://renovatebot.com/diffs/npm/lucide-react/1.96.0/1.97.0)
+| [katex](https://katex.org)
+([source](https://redirect.github.com/KaTeX/KaTeX)) | [`0.19.5` →
+`0.19.6`](https://renovatebot.com/diffs/npm/katex/0.19.5/0.19.6) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/katex/0.19.6?slim=true)
 |
-![age](https://developer.mend.io/api/mc/badges/age/npm/lucide-react/1.97.0?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/lucide-react/1.96.0/1.97.0?slim=true)
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/katex/0.19.5/0.19.6?slim=true)
 |
 
 ---
@@ -3041,67 +2972,77 @@ This PR contains the following updates:
 ### Release Notes
 
 <details>
-<summary>lucide-icons/lucide (lucide-react)</summary>
+<summary>KaTeX/KaTeX (katex)</summary>
 
 ###
-[`v1.97.0`](https://redirect.github.com/lucide-icons/lucide/releases/tag/1.97.0):
-Version 1.97.0
+[`v0.19.6`](https://redirect.github.com/KaTeX/KaTeX/blob/HEAD/CHANGELOG.md#0196-2026-12-30)
 
 [Compare
-Source](https://redirect.github.c
+Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.5...v0.19.6)
 
-**File**: `web/package.json` (modified, +1/-1)
+##### Bug Fixes
+
+- preserve katex-error source when i
+
+**File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
 ```diff
-@@ -21,7 +21,7 @@
-     "i18next": "27.2.17",
-     "i18next-browser-languagedetector": "8.3.2",
-     "i18next-http-backend": "4.1.3",
--    "lucide-react": "1.96.0",
-+    "lucide-react": "1.97.0",
-     "qrcode.react": "4.2.0",
-     "react": "19.3.1",
-     "react-dom": "19.3.1",
+@@ -185,7 +185,7 @@ overrides:
+   adm-zip: 0.7.2
+   brace-expansion: 5.1.6
+   glob: 15.0.20
+-  katex: 0.19.5
++  katex: 0.19.6
+   minimatch: 11.0.31
+   picomatch: 4.0.7
+   postcss-selector-parser: 7.2.1
+@@ -1676,8 +1676,8 @@ packages:
+   jsonc-parser@3.3.1:
+     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
+ 
+-  katex@0.19.5:
+-    resolution: {integrity: sha512-S25t9vxEtuKec76SkvZRZCef14ft4/fhIqG9ony76PqBg3abLCl48uI0IhljR3kR0MgJ17WiulJ4mOlLha+yBw==}
++  katex@0.19.6:
++    resolution: {integrity: sha512-qGzJuAhb7s45cptNaUWwvDN2gPbsYpCcC5TfJDQGtPPCu4JJAAu15ajiBQUGbSODpgu1ZjDDPJoUEVtAONPdCw==}
+     hasBin: true
+ 
+   keyv@5.6.0:
+@@ -3880,7 +3880,7 @@ snapshots:
+ 
+   jsonc-parser@3.3.1: {}
+ 
+-  katex@0.19.5:
++  katex@0.19.6:
+     dependencies:
+       commander: 15.1.0
+ 
+@@ -4181,7 +4181,7 @@ snapshots:
+     dependencies:
+       '@types/katex': 0.16.8
+       devlop: 1.1.0
+-      katex: 0.19.5
++      katex: 0.19.6
+       micromark-factory-space: 2.1.0
+       micromark-util-character: 2.1.1
+       micromark-util-symbol: 2.0.1
 ```
 
-**File**: `web/pnpm-lock.yaml` (modified, +5/-5)
+**File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -64,8 +64,8 @@ importers:
-         specifier: 4.1.3
-         version: 4.1.3
-       lucide-react:
--        specifier: 1.96.0
--        version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
-+        specifier: 1.97.0
-+        version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
-       qrcode.react:
-         specifier: 4.2.0
-         version: 4.2.0(react@19.3.1)
-@@ -3020,8 +3020,8 @@ packages:
-   lru-cache@5.1.1:
-     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
- 
--  lucide-react@1.96.0:
--    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
-+  lucide-react@1.97.0:
-+    resolution: {integrity: sha512-2rQUrjTLA4C1kz0u7cG1TqnO01Ys80NhLFv0USPCGLTRc3O4gUkkYuePkyoxC1dxNpx05OiWggv76Wzm1GG5Pw==}
-     peerDependencies:
-       '@types/react': '*'
-       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
-@@ -6946,7 +6946,7 @@ snapshots:
-     dependencies:
-       yallist: 3.1.1
- 
--  lucide-react@1.96.0(@types/react@19.3.4)(react@19.3.1):
-+  lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1):
-     dependencies:
-       react: 19.3.1
-     optionalDependencies:
+@@ -7,7 +7,7 @@ overrides:
+   adm-zip: 0.7.2
+   brace-expansion: 5.1.6
+   glob: 15.0.20
+-  katex: 0.19.5
++  katex: 0.19.6
+   minimatch: 11.0.31
+   picomatch: 4.0.7
+   postcss-selector-parser: 7.2.1
 ```
 
 ---
 
-### Incident Patch 3: `281f4dad` (2026-12-31)
-**Commit Message**: build(deps): update mccutchen/go-httpbin docker tag to v2.27.1 (#14303)
+### Incident Patch 2: `5e08df6a` (2026-12-31)
+**Commit Message**: build(deps): update authelia/base:latest docker digest to 57454a0 (#14307)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -3114,54 +3055,76 @@ thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
 
 This PR contains the following updates:
 
-| Package | Update | Change |
-|---|---|---|
-|
-[mccutchen/go-httpbin](https://redirect.github.com/mccutchen/go-httpbin)
-| patch | `2.27.0` → `2.27.1` |
+| Package | Type | Update | Change |
+|---|---|---|---|
+| authelia/base | final | digest | `3c6916d` → `57454a0` |
 
 ---
 
-### Release Notes
+### Configuration
 
-<details>
-<summary>mccutchen/go-httpbin</summary>
+📅 **Schedule**: (UTC)
 
-###
-[`v2.27.1`](https://redirect.github.com/mccutchen/go-httpbin/releases/tag/v2.27.1)
+- Branch creation
+  - At any time (no schedule defined)
+- Automerge
+  - At any time (no schedule defined)
 
-[Compare
-Source](https://redirect.github.com/mccutchen/go-httpbin/compare/v2.27.0...v2.27.1)
+🚦 **Automerge**: Disabled by config. Please merge this manually once you
+are satisfied.
 
-#### What's Changed
+♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the
+rebase/retry checkbox.
 
-- feat(tls): reload TLS certificate and key on update by
-[@&#8203;AdamMagued](https://redirect.github.com/AdamMagued) in
-[#&#8203;277](https://redirect.github.com/mccutchen/go-httpbin/pull/277)
-- ci: bump versions, improve release metadata by
-[@&#8203;mccutchen](https://redirect.github.com/mccutchen) in
-[#&#8203;284](https://redirect.github.com/mccutchen/go-httpbin/
+🔕 **Ignore**: Close this PR and you won't be reminded about this update
+again.
 
-**File**: `internal/suites/example/compose/httpbin/compose.yml` (modified, +1/-1)
+---
+
+- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check
+this box
+
+---
+
+This PR was generated by [Mend Renovate](https://mend.io/renovate/).
+View the [repository job
+log](https://developer.mend.io/github/authelia/authelia).
+
+<!--renovate-debug:eyJj
+
+**File**: `Dockerfile.coverage` (modified, +1/-1)
 ```diff
-@@ -5,7 +5,7 @@
- ---
- services:
-   httpbin:
--    image: mccutchen/go-httpbin:2.27.0
-+    image: mccutchen/go-httpbin:2.27.1
-     cpus: 2
-     mem_limit: 1g
-     environment:
+@@ -51,7 +51,7 @@ RUN \
+ # ===================================
+ # ===== Authelia official image =====
+ # ===================================
+-FROM authelia/base:latest@sha256:3c6916de6442ad6cb1f9d9033a0d4d6aeb37a9abd65d6c7b3da6cf9424f14235
++FROM authelia/base:latest@sha256:57454a031d148488f51a525498861588cf33444e092a51ecb165363b8e57cc90
+ 
+ WORKDIR /app
+ 
+```
+
+**File**: `Dockerfile.dev` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ RUN \
+ # ===================================
+ # ===== Authelia official image =====
+ # ===================================
+-FROM authelia/base:latest@sha256:3c6916de6442ad6cb1f9d9033a0d4d6aeb37a9abd65d6c7b3da6cf9424f14235
++FROM authelia/base:latest@sha256:57454a031d148488f51a525498861588cf33444e092a51ecb165363b8e57cc90
+ 
+ WORKDIR /app
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14308** (2026-12-31): build(deps): update dependency katex to v0.19.6 (@renovate[bot])
+- **PR #14307** (2026-12-31): build(deps): update authelia/base:latest docker digest to 57454a0 (@renovate[bot])
 - **PR #14305** (2026-12-31): build(deps): update openid conformance suite to release-v5.3.7 (@renovate[bot])
 - **PR #14304** (2026-12-31): build(deps): update dependency lucide-react to v1.97.0 (@renovate[bot])
 - **PR #14303** (2026-12-31): build(deps): update mccutchen/go-httpbin docker tag to v2.27.1 (@renovate[bot])
 - **PR #14301** (2026-12-30): build(deps): update dependency katex to v0.19.5 (@renovate[bot])
-- **PR #14300** (2026-12-30): build(deps): update module github.com/air-verse/air to v1.69.0 (@renovate[bot])
-- **PR #14299** (2026-12-30): build(deps): update mccutchen/go-httpbin docker tag to v2.27.0 (@renovate[bot])
 
 ---
 
@@ -3181,35 +3144,39 @@ Source](https://redirect.github.com/mccutchen/go-httpbin/compare/v2.27.0...v2.27
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): update openid conformance suite to release-v5.3.7
+## X. build(deps): update dependency katex to v0.19.6
 
 **RULE**:
-When implementing operations in `internal/suites/example/compose/oidc-conformance/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5df3d03b`: build(deps): update openid conformance suite to release-v5.3.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6502a1f4`: build(deps): update dependency katex to v0.19.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/suites/example/compose/oidc-conformance/Dockerfile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-ARG CONFORMANCE_SUITE_REF=release-v5.3.7
-ARG CONFORMANCE_SUITE_COMMIT=5390a9158ef7b34a3e623e705e2101d11bd43d9c
-FROM registry.gitlab.com/openid/conformance-suite:release-v5.3.7@sha256:3cd41969bc11b874619c7750988c4ace7ec9d8b9dc985c2533a63aeaf62dd713
+  katex: 0.19.6
+  katex@0.19.6:
+    resolution: {integrity: sha512-qGzJuAhb7s45cptNaUWwvDN2gPbsYpCcC5TfJDQGtPPCu4JJAAu15ajiBQUGbSODpgu1ZjDDPJoUEVtAONPdCw==}
+  katex@0.19.6:
+      katex: 0.19.6
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-ARG CONFORMANCE_SUITE_REF=release-v5.3.6
-ARG CONFORMANCE_SUITE_COMMIT=20a8e959e9502c3a48a04c895b06f17afcf9c02e
-FROM registry.gitlab.com/openid/conformance-suite:release-v5.3.6@sha256:d138e9c6001468a676446ae817573203f824788b85cda968b7a998428f887510
+  katex: 0.19.5
+  katex@0.19.5:
+    resolution: {integrity: sha512-S25t9vxEtuKec76SkvZRZCef14ft4/fhIqG9ony76PqBg3abLCl48uI0IhljR3kR0MgJ17WiulJ4mOlLha+yBw==}
+  katex@0.19.5:
+      katex: 0.19.5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5df3d03b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6502a1f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

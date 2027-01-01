@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T00:42:51.765Z",
-  "total_records": 5133,
+  "last_updated": "2027-01-01T00:57:54.053Z",
+  "total_records": 5136,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1616,
+      "total": 1619,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1774,7 +1774,10 @@
         "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-flash-core-invariants",
         "DOM-D-E5C09972",
         "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-flash-learnings-core-invar",
-        "DOM-D-7B3DCBFD"
+        "DOM-D-7B3DCBFD",
+        "domain_intelligence-research-knowledge-intelligence-riverai-org-river-1-base-core-invariants",
+        "DOM-D-1E20AADC",
+        "domain_intelligence-research-knowledge-intelligence-hf-riverai-org-river-1-base-learnings-core-invar"
       ]
     },
     "E": {
@@ -15043,8 +15046,8 @@
       "title": "Architecture Intelligence: flux-iac/tofu-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flux-iac-tofu-controller-architecture-intelligence-flux-iac-tofu-controller-core.md",
       "repository": "flux-iac/tofu-controller",
-      "content_hash": "19d32d4f2b56208368553459b012819d41ba684a493dcaf994a041aa72b1bf19",
-      "created_at": "2026-12-23T19:02:46.689Z"
+      "content_hash": "56301d213162a7e6083fa5bb662ae6efd24a59527d705ffad2b2413cecb56169",
+      "created_at": "2027-01-01T00:57:08.898Z"
     },
     "DOM-D-C4A2A37A": {
       "record_id": "DOM-D-C4A2A37A",
@@ -40878,8 +40881,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-uncensored-gguf-research-knowledge-intelligence-ato.md",
       "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "content_hash": "18601b7de19300c7f8be8b6b1c7d53cec6e725389e5cbd331ee0b011533339c5",
-      "created_at": "2026-12-17T19:13:46.838Z"
+      "content_hash": "c3c654647a67478fb9282c594f4ad240b1e65e4e636b24b07d49e1e1b676028a",
+      "created_at": "2027-01-01T00:56:58.245Z"
     },
     "DOM-D-2BE66F2B": {
       "record_id": "DOM-D-2BE66F2B",
@@ -40929,8 +40932,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings",
-      "content_hash": "f9b3e2e2162306bc5f9e467e27c64cc78930b914649fa526fd4bbc1bfd3505f8",
-      "created_at": "2026-12-17T19:14:00.871Z"
+      "content_hash": "e22cb53364c2a6ca03c84160bccf792094b2d0559738a176397374e57c96a7a7",
+      "created_at": "2027-01-01T00:57:50.414Z"
     },
     "domain_intelligence-content-information-intelligence-kube-rs-kube-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kube-rs-kube-core-invariants",
@@ -89277,8 +89280,8 @@
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "repository": "authelia/authelia",
-      "content_hash": "008477675379bb5e0fedc7e1c89bb80fe8ed7ec96a19740e9474f327bdbf27a5",
-      "created_at": "2026-12-31T16:58:54.731Z"
+      "content_hash": "144b2926078d24db3e99a120cd62bb20e59c34ad12b4f072e2e2378d4e2b93f2",
+      "created_at": "2027-01-01T00:57:12.149Z"
     },
     "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
@@ -89639,8 +89642,8 @@
       "title": "Technical Construction Intelligence: oblador/react-native-vector-icons Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oblador-react-native-vector-icons-technical-construction-intelligence-oblador-re.md",
       "repository": "oblador/react-native-vector-icons",
-      "content_hash": "db39b5948fb1441fc1642705c112966b5e4f629c89939cfb5b8438dbec2dcc87",
-      "created_at": "2026-12-27T23:18:21.228Z"
+      "content_hash": "29863044bc508093bbd5f2f60df6e1fa7afe9a890497fa3d003d560f10cbf002",
+      "created_at": "2027-01-01T00:57:05.163Z"
     },
     "domain_intelligence-technical-construction-intelligence-oblador-react-native-vector-icons-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oblador-react-native-vector-icons-learnings-",
@@ -89648,8 +89651,8 @@
       "title": "Technical Construction Intelligence: oblador-react-native-vector-icons-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oblador-react-native-vector-icons-learnings-technical-construction-intelligence-.md",
       "repository": "oblador-react-native-vector-icons-learnings",
-      "content_hash": "12018bcaebed0a324621773397d58bde1b8008fa21476575335d5abd9cd753b1",
-      "created_at": "2026-12-27T23:18:27.491Z"
+      "content_hash": "a529bcbac9b72aabbaa7e517421e27472ac00b57b5a860174375a57d2f2de751",
+      "created_at": "2027-01-01T00:57:54.053Z"
     },
     "DOM-H-086D40A8": {
       "record_id": "DOM-H-086D40A8",
@@ -93827,6 +93830,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-31T23:49:51.212Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-riverai-org-river-1-base-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-riverai-org-river-1-base-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: riverai-org/River-1-Base Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-riverai-org-river-1-base-research-knowledge-intelligence-riverai-org-river-1-.md",
+      "repository": "riverai-org/River-1-Base",
+      "content_hash": "c59ba399f4eda980b493fe3350239d67ad5674e6698771880f3ead819706fc26",
+      "created_at": "2027-01-01T00:56:55.414Z"
+    },
+    "DOM-D-1E20AADC": {
+      "record_id": "DOM-D-1E20AADC",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): riverai-org/River-1-Base",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-riverai-org-river-1-base-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/riverai-org/River-1-Base](https://huggingface.co/riverai-org/River-1-Base))  \n> **Source Version**: `hf-riverai-o`  \n> **License**: Open-Source  \n> *",
+      "content_hash": "1c58a2be07b1cb765b350edcd0a32ddfb72dd63fb70bc084dd7d986b739271a4",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-riverai-org-river-1-base-learnings.md`  \n> **Source**: huggingface ([https://hugg -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-riverai-org-river-1-base-learnings.md`  \n> **Source**: huggingface ([https://hugg",
+      "provenance": {
+        "source_uri": "project://hf-riverai-org-river-1-base/hf-riverai-org-river-1-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T00:57:15.598Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-riverai-org-river-1-base)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-riverai-org-river-1-base"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T00:57:48.575Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-riverai-org-river-1-base-learnings-core-invar": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-riverai-org-river-1-base-learnings-core-invar",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-riverai-org-river-1-base-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-riverai-org-river-1-base-learnings-research-knowledge-intelligence-hf-riverai.md",
+      "repository": "hf-riverai-org-river-1-base-learnings",
+      "content_hash": "e69edcfe8a4d1580cecf6a997db15f8a53eca03c9b7ae84d9c53b0031fec0bb8",
+      "created_at": "2027-01-01T00:57:49.393Z"
     }
   }
 }

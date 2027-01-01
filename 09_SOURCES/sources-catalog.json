@@ -7043,10 +7043,10 @@
     "repository": "flux-iac/tofu-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/flux-iac/tofu-controller",
-    "sourceVersion": "35544ff7",
+    "sourceVersion": "aba84032",
     "license": "Apache-2.0",
-    "contentHash": "c392a84a9a5875f1c6c1ce31a611ea80ef696c89a97173710db1ad126653ecaa",
-    "lastHarvestedAt": "2026-12-23T19:02:45.581Z",
+    "contentHash": "4e63390963bdc113f9f55747967bcf8e1507c2970fb10744281636b192f0976f",
+    "lastHarvestedAt": "2027-01-01T00:57:08.086Z",
     "learningId": "learn-github-flux-iac-tofu-controller"
   },
   "clockworklabs-spacetimedb": {
@@ -7513,10 +7513,10 @@
     "repository": "oblador/react-native-vector-icons",
     "platform": "github",
     "sourceUrl": "https://github.com/oblador/react-native-vector-icons",
-    "sourceVersion": "b5126e82",
+    "sourceVersion": "4b3da650",
     "license": "MIT",
-    "contentHash": "3680b977dcf6590d9bfd700939d7238fdc4fc4bcc648de007db9083d40d0c14e",
-    "lastHarvestedAt": "2026-12-27T23:18:20.265Z",
+    "contentHash": "e44d8dc83014a45c7493f861b3c455e955404b84134c33ded1c4e86f4245ce39",
+    "lastHarvestedAt": "2027-01-01T00:57:04.230Z",
     "learningId": "learn-github-oblador-react-native-vector-icons"
   },
   "oceanbase-oceanbase": {
@@ -13145,8 +13145,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-inkling-2-mini-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "a94869d6a7ae172a034ff78006bf2ed21658f5ba89f9ba0ab6a36c143061db58",
-    "lastHarvestedAt": "2026-12-17T19:13:46.406Z",
+    "contentHash": "9b40187a3b74589149dc9f9755a60b07eb4a76339c2e5ffb66dd9df8780f0c03",
+    "lastHarvestedAt": "2027-01-01T00:56:57.838Z",
     "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf"
   },
   "hf-sulphurai-sulphur-3": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "5df3d03b",
+    "sourceVersion": "6502a1f4",
     "license": "Apache-2.0",
-    "contentHash": "249797ce8b85f65d35d9fffa34a2a6b01c6fcba015179fefbeed55a1c8fddea6",
-    "lastHarvestedAt": "2026-12-31T16:58:53.704Z",
+    "contentHash": "15d5a963fb2998f0fd15827894165aa25b4912e12a9c1c3cd85a6551984160d2",
+    "lastHarvestedAt": "2027-01-01T00:57:11.339Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {
@@ -15898,5 +15898,15 @@
     "contentHash": "cb760c3697876ee9e04b1fef659da71fb21dda6296d3e66a1d462648b87f7f46",
     "lastHarvestedAt": "2026-12-31T22:21:06.173Z",
     "learningId": "learn-huggingface-agnes-ai-agnes-3-1-flash"
+  },
+  "hf-riverai-org-river-1-base": {
+    "repository": "riverai-org/River-1-Base",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/riverai-org/River-1-Base",
+    "sourceVersion": "hf-riverai-org-river-1-base",
+    "license": "Open-Source",
+    "contentHash": "324dccb15fd2a505fdec958a7a0e74b59374b112541381bfb5039b35fd98edf5",
+    "lastHarvestedAt": "2027-01-01T00:56:55.001Z",
+    "learningId": "learn-huggingface-riverai-org-river-1-base"
   }
 }

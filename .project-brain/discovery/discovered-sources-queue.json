@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T00:04:37.794Z",
+  "updated_at": "2027-01-01T00:57:51.856Z",
   "stats": {
-    "total_discovered": 25207,
-    "approved_pending_harvest": 23986,
+    "total_discovered": 25210,
+    "approved_pending_harvest": 23989,
     "harvested_count": 0,
     "rejected_count": 1221,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23958,
+      "COMMUNITY_AND_EXPERT": 23961,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 281,
       "ENGINEERING_BLOGS": 16,
@@ -546042,6 +546042,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
         "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-10CB455C0546": {
+      "id": "SRC-10CB455C0546",
+      "url": "https://huggingface.co/riverai-org/River-1-Base",
+      "title": "https://huggingface.co/riverai-org/River-1-Base",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T00:57:48.786Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-riverai-org-river-1-base-learnings.md",
+        "fileName": "hf-riverai-org-river-1-base-learnings.md"
+      }
+    },
+    "SRC-C77C068DD130": {
+      "id": "SRC-C77C068DD130",
+      "url": "https://github.com/oblador/react-native-vector-icons/pull/1938",
+      "title": "https://github.com/oblador/react-native-vector-icons/pull/1938",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T00:57:51.624Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-56A1B0B9442F": {
+      "id": "SRC-56A1B0B9442F",
+      "url": "https://github.com/oblador/react-native-vector-icons/issues/1937",
+      "title": "https://github.com/oblador/react-native-vector-icons/issues/1937",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T00:57:51.856Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
       }
     }
   }

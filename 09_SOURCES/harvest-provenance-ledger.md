@@ -23256,3 +23256,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-clip-vit-large-patch14` | `https://huggingface.co/openai/clip-vit-large-patch14` | `hf-openai-` | Multi-dimensional audit evidence | 2027-01-01T00:42:24.889Z |
 | `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `3bfe4e55` | Multi-dimensional audit evidence | 2027-01-01T00:42:33.235Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `ebea049f` | Multi-dimensional audit evidence | 2027-01-01T00:42:41.263Z |
+| `learn-huggingface-riverai-org-river-1-base` | `https://huggingface.co/riverai-org/River-1-Base` | `hf-riverai` | Multi-dimensional audit evidence | 2027-01-01T00:56:55.001Z |
+| `learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2027-01-01T00:56:57.838Z |
+| `learn-github-oblador-react-native-vector-icons` | `https://github.com/oblador/react-native-vector-icons` | `4b3da650` | Multi-dimensional audit evidence | 2027-01-01T00:57:04.230Z |
+| `learn-github-flux-iac-tofu-controller` | `https://github.com/flux-iac/tofu-controller` | `aba84032` | Multi-dimensional audit evidence | 2027-01-01T00:57:08.086Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `6502a1f4` | Multi-dimensional audit evidence | 2027-01-01T00:57:11.339Z |
+| `learn-dom-d-1e20aadc` | `project://hf-riverai-org-river-1-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-riverai-org-river-1-base-learnings.md` | 2027-01-01T00:57:48.654Z |

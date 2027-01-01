@@ -25540,5 +25540,17 @@
     "downloads": 0,
     "qualityScore": 1650,
     "discoveredAt": "2026-12-31T22:18:51.393Z"
+  },
+  {
+    "name": "riverai-org/River-1-Base",
+    "fullName": "riverai-org/River-1-Base",
+    "url": "https://huggingface.co/riverai-org/River-1-Base",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: riverai-org/River-1-Base (178 likes, 0 downloads)",
+    "likes": 178,
+    "downloads": 0,
+    "qualityScore": 1780,
+    "discoveredAt": "2027-01-01T00:54:40.049Z"
   }
 ]

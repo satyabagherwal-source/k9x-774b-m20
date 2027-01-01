@@ -4,22 +4,22 @@
 {
   "source_repository": "flux-iac/tofu-controller",
   "source_url": "https://github.com/flux-iac/tofu-controller",
-  "source_version": "35544ff7",
+  "source_version": "aba84032",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T19:02:46.095Z",
+  "timestamp": "2027-01-01T00:57:08.508Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flux-iac-tofu-controller",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller) (Revision: `35544ff7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T19:02:46.095Z`  
+> **Provenance**: Harvested from [flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller) (Revision: `aba84032`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T00:57:08.508Z`  
 > **Learning ID**: `learn-github-flux-iac-tofu-controller`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `flux-iac/tofu-controller` (Commit: `35544ff7`)
+- **Target Repository**: `flux-iac/tofu-controller` (Commit: `aba84032`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T19:02:43.159Z  
+> **Harvest Timestamp**: 2027-01-01T00:57:06.044Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A GitOps OpenTofu and Terraform controller for Flux
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 1747 stars
+- **Stars / Engagement**: 1750 stars
 
 ---
 
@@ -1092,11 +1092,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1970** (2026-12-31): **fix(branch-planner): post each plan comment once**
+  *Symptoms*: Fixes #1947  The Branch Planner posts the same plan to the pull request twice.  `updateHandler` replaces the new object of the update event with the one from the API server before it checks for a new plan. The controller patches the conditions first and the rest of the status right after that. So for the first event, the object from the API server often has the plan already. The plan is posted then, and again for the second event.  This change compares the two objects of the same event. A `!replan` still gets one comment, because `lastPlanAt` changes.  #1614 is about plans with an unchanged revision. This change does not cover that case.  Tests: - New test with two plans, fails on main with 2 comments instead of 1. - Real informer on envtest, status written with `SerialPatcher`, API reads of the informer delayed by 10 ms, 10 plans: 2 comments per plan on main, 1 with this change. - Not run: a real cluster with a Git provider. 
+
 - **Issue #1969** (2026-12-22): **fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0**
   *Symptoms*: ## What  The Trivy job in the `scan` workflow is failing on `main` (and therefore on every open PR, e.g. [this run](https://github.com/flux-iac/tofu-controller/actions/runs/50732750610/job/156550206024)) with 8 HIGH findings in the controller binary.  | Library | CVEs | Installed | Fixed in | | --- | --- | --- | --- | | stdlib | CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053 | 1.27.3 | 1.27.5 | | `golang.org/x/net` | CVE-2026-97044, CVE-2026-97047 | 0.63.0 | 0.64.0 |  ## Changes  - Go 1.27.3 → 1.27.5 in `go.mod`, `api/go.mod`, `tfctl/go.mod`, `.go-version`, and the `GO_VERSION` build arg in `Dockerfile`, `planner.Dockerfile` and `runner-base.Dockerfile` - `golang.org/x/net` 0.63.0 → 0.64.0 in all three modules - `golang.org/x/crypto` 0.59.0 → 0.60.0 in the root module (required by x/net 0.64.0)  ## Verification  - `go build ./...` and `go vet ./...` pass in all three modules with Go 1.27.5 - Linux binaries for `manager`, `runner`, `branch-planner` and `tfctl` built with Go 1.27.5 and scanned with `trivy rootfs --severity HIGH,CRITICAL --ignore-unfixed`: 0 findings  The container images and test suites were not run locally; CI covers those.
-
-- **Issue #1967** (2026-12-23): **fix(controllers): honour break-the-glass when a deletion destroys**
-  *Symptoms*: Setting break-the-glass on a Terraform that is being deleted now keeps its resources: the destroy plan no longer runs.  A destroying deletion runs its destroy plan without the break-the-glass check. The normal pass has it: a break-the-glass request replaces the rest of the pass. Not allowed, the deletion stops with an error and the object stays. Allowed, the session starts.  Testing: two new deletion tests in controllers/finalize_test.go.  Fixes #1782  AI-assisted. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1113,243 +1113,148 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15ab18ec` (2026-12-22)
-**Commit Message**: fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0 (#1969)
+### Incident Patch 1: `aba84032` (2026-12-31)
+**Commit Message**: fix(branch-planner): post each plan comment once (#1970)
 
-Resolves the HIGH severity findings failing the Trivy scan:
+updateHandler compared the old object of an update event with a new object read from the API server. The controller patches the conditions before the rest of the status, so the object read for the first event often already had the plan, and the plan was posted for both events. Compare the two objects of the same event instead.
 
-- stdlib (fixed in Go 1.27.5): CVE-2026-97044, CVE-2026-97047,
-  CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053
-- golang.org/x/net (fixed in 0.64.0): CVE-2026-97044, CVE-2026-97047
-
-golang.org/x/crypto moves to 0.60.0 in the root module as a
-requirement of x/net 0.64.0.
-
-Signed-off-by: Alexander Marston <[REDACTED_EMAIL]>
-
-**File**: `.go-version` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--1.27.3
-+1.27.5
-```
-
-**File**: `Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--ARG GO_VERSION=1.27.3
-+ARG GO_VERSION=1.27.5
- FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS builder
- 
- WORKDIR /build
-```
-
-**File**: `api/go.mod` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- module github.com/flux-iac/tofu-controller/api
- 
--go 1.27.3
-+go 1.27.5
- 
- require (
- 	github.com/fluxcd/pkg/apis/meta v1.40.0
-@@ -52,7 +52,7 @@ require (
- 	github.com/x448/float16 v0.8.4 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
- 	go.yaml.in/yaml/v3 v3.0.6 // indirect
--	golang.org/x/net v0.63.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
- 	golang.org/x/term v0.48.0 // indirect
-```
-
-**File**: `api/go.sum` (modified, +2/-2)
-```diff
-@@ -122,8 +122,8 @@ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
- go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
- golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
- golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
--golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
--golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
- golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-```
-
-**File**: `go.mod` (modified, +3/-3)
-```diff
-@@ -1,6 +1,6 @@
- module github.com/flux-iac/tofu-controller
- 
--go 1.27.3
-+go 1.27.5
- 
- replace github.com/flux-iac/tofu-controller/api => ./api
- 
-@@ -226,9 +226,9 @@ require (
- 	go.uber.org/zap v1.28.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
- 	go.yaml.in/yaml/v3 v3.0.6 // indirect
--	golang.org/x/crypto v0.59.0 // indirect
-+	golang.org/x/crypto v0.60.0 // indirect
- 	golang.org/x/mod v0.42.0 // indirect
--	golang.org/x/net v0.63.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
-```
-
-**File**: `go.sum` (modified, +4/-4)
-```diff
-@@ -535,8 +535,8 @@ golang.org/x/crypto v0.0.0-20190426145343-a29dc8fdc734/go.mod h1:yigFU9vqHzYiE8U
- golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
- golang.org/x/crypto v0.0.0-20210513164829-c07d793c2f9a/go.mod h1:P+XmwS30IXTQdn5tA2iutPOUgjI07+tq3H3K9MVA1s8=
- golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
-+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
-+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
- golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
- golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
- golang.org/x/net v0.0.0-20180811021610-c39426892332/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
-@@ -545,8 +545,8 @@ golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn
- golang.org/x/net v0.0.0-20190502183928-7f726cade0ab/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
- golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v0D8zg8gWTRqZa9RBIspLL5mdg=
- golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qxJ1jj9UTztislL4KSBs9R2vV5Y=
--golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
--golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
- golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
-```
-
-**File**: `planner.Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--ARG GO_VERSION=1.27.3
-+ARG GO_VERSION=1.27.5
- FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS builder
- 
- WORKDIR /build
-```
-
-**File**: `runner-base.Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- # Build the manager binary
--ARG GO_VERSION=1.27.3
-+ARG GO_VERSION=1.27.5
- FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS builder
- 
- ARG BUILD_SHA
-```
-
----
-
-### Incident Patch 2: `35544ff7` (2026-12-23)
-**Commit Message**: fix(controllers): honour break-the-glass when a deletion destroys (#1967)
-
-A deletion that destroys resources ran the destroy plan without checking
-spec.breakTheGlass, so a break-the-glass request was ignored. The deletion
-pass now starts the break-the-glass session first, as a normal pass does.
-
-
-Agent: claude
-
-Signed-off-by: Terry <[REDACTED_EMAIL]>
+Signed-off-by: Bungic <[REDACTED_EMAIL]>
 Co-authored-by: Alex Marston <[REDACTED_EMAIL]>
 
-**File**: `controllers/finalize.go` (modified, +8/-1)
+**File**: `internal/informer/branch-planner/informer.go` (modified, +5/-1)
 ```diff
-@@ -82,7 +82,8 @@ func (r *TerraformReconciler) reconcileDelete(ctx context.Context, patcher *patc
- }
+@@ -150,6 +150,10 @@ func (i *Informer) updateHandler(oldObj, newObj any) {
+ 		return
+ 	}
  
- // finalize runs the runner side of a deletion: destroy when
--// destroy is true (setup, destroy plan, apply unless there is nothing to
-+// destroy is true (setup, then a break-the-glass session if one is requested,
-+// else destroy plan, apply unless there is nothing to
- // destroy), finalize the runner's secrets, and remove the dependant and own
- // finalizers. On error it patches status before returning.
- func (r *TerraformReconciler) finalize(ctx context.Context, s *runnerSession, obj *infrav1.Terraform, src sourcev1.Source, destroy bool) (result ctrl.Result, retErr error) {
-@@ -106,6 +107,12 @@ func (r *TerraformReconciler) finalize(ctx context.Context, s *runnerSession, ob
- 			return ctrl.Result{}, err
- 		}
- 
-+		// A break-the-glass request replaces the destroy, as it replaces the
-+		// rest of a normal pass (see reconcileNormal).
-+		if breakGlassRequested(obj) {
-+			return ctrl.Result{}, r.breakGlass(ctx, s, obj)
-+		}
++	// Compare the two objects of the event. The object from the API server may
++	// already hold the plan of a later event, which would post that plan twice.
++	newPlan := i.isNewPlan(old, new)
 +
- 		// This will create the "destroy" plan because deletion timestamp is set.
- 		if err := r.plan(ctx, s, obj); err != nil {
- 			return ctrl.Result{}, err
+ 	ctx := context.Background()
+ 
+ 	// The informer cache does not update when the status field is updated, so we need to get the object from api server.
+@@ -194,7 +198,7 @@ func (i *Informer) updateHandler(oldObj, newObj any) {
+ 		return
+ 	}
+ 
+-	if !i.isNewPlan(old, new) {
++	if !newPlan {
+ 		i.log.Info("Plan not updated", "namespace", new.Namespace, "name", new.Name, "pr-id", new.Labels[config.LabelPRIDKey])
+ 
+ 		return
 ```
 
-**File**: `controllers/finalize_test.go` (modified, +39/-0)
+**File**: `internal/informer/branch-planner/informer_test.go` (modified, +85/-0)
 ```diff
-@@ -124,6 +124,45 @@ func TestReconcileDeleteSuspendedSkipsDestroy(t *testing.T) {
- 	g.Expect(recorded[0]).To(ContainSubstring(infrav1.DestroySkippedReason))
+@@ -18,6 +18,8 @@ import (
+ 	sourcev1 "github.com/fluxcd/source-controller/api/v1"
+ 	corev1 "k8s.io/api/core/v1"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/client-go/dynamic"
+ 	"k8s.io/client-go/dynamic/dynamicinformer"
+ 	"k8s.io/client-go/tools/cache"
+@@ -277,6 +279,89 @@ func TestInformerReadsProviderSecretJustInTime(t *testing.T) {
+ 	g.Expect(token).To(gom.Equal("token-2"))
  }
  
-+// TestReconcileDeleteBreakGlassNotAllowedBlocksDestroy checks that a destroying
-+// deletion honours spec.breakTheGlass: not allowed, it stops before the destroy plan.
-+func TestReconcileDeleteBreakGlassNotAllowedBlocksDestroy(t *testing.T) {
-+	g := NewWithT(t)
-+	src := helloWorldSource(newArtifactServer(t))
-+	obj := fakeTerraform("delete-break-glass-not-allowed")
-+	obj.Spec.DestroyResourcesOnDeletion = true
-+	obj.Spec.BreakTheGlass = true
-+	f := newDeleteFixture(t, obj, src)
++// TestInformerPostsEachPlanOnce verifies that a plan is posted once, even when
++// the plan is already stored in the cluster while the informer still handles
++// the update events from before it.
++func TestInformerPostsEachPlanOnce(t *testing.T) {
++	g := gom.NewWithT(t)
++	ns := newNamespace(t, g)
++	ctx := t.Context()
 +
-+	_, err := f.reconcile(t, obj)
-+	g.Expect(err).To(MatchError(ContainSubstring("break the glass is not allowed")))
-+	g.Expect(f.fr.Calls()).NotTo(ContainElement("Plan"))
-+	g.Expect(f.fr.Calls()).NotTo(ContainElement("FinalizeSecrets"))
-+	g.Expect(f.gone(t, obj)).To(BeFalse())
-+	g.Expect(stored(t, f.c, obj).Finalizers).To(ContainElement(infrav1.TerraformFinalizer))
++	source := &sourcev1.GitRepository{
++		ObjectMeta: metav1.ObjectMeta{
++			Name:      "once-source",
++			Namespace: ns.Name,
++		},
++		Spec: sourcev1.GitRepositorySpec{
++			URL: "https://github.com/tf-controller/helloworld",
++			Reference: &sourcev1.GitRepositoryRef{
++				Branch: "main",
++			},
++		},
++	}
++	expectToSucceed(t, g, k8sClient.Create(ctx, source))
++
++	tf := &infrav1.Terraform{
++		ObjectMeta: metav1.ObjectMeta{
++			Name:      "once-helloworld",
++			Namespace: ns.Name,
++			Labels: map[string]string{
++				config.LabelKey:     config.LabelValue,
++				config.LabelPRIDKey: "1",
++			},
++		},
++		Spec: infrav1.TerraformSpec{
++			SourceRef: infrav1.CrossNamespaceSourceReference{
++				Name:      source.Name,
++				Namespace: ns.Name,
++				Kind:      "GitRepository",
++			},
++		},
++	}
++	expectToSucceed(t, g, k8sClient.Create(ctx, tf))
++
++	gitProvider := &providerfakes.FakeProvider{}
++	informer, err := NewInformer(
++		WithLogger(logr.Discard()),
++		WithClusterClient(k8sClient),
++		WithGitProvider(gitProvider),
++	)
++	g.Expect(err).NotTo(gom.HaveOccurred())
++	informer.synced = true
++
++	// writePlan stores the status in the same steps as the controller and
++	// returns the object after each step.
++	writePlan := func(revision string, planAt time.Time) []*unstructured.Unstructured {
++		states := []*unstructured.Unstructured{toUnstructured(g, tf)}
++		for _, step := range []func(){
++			func() { tf.Status.LastAttemptedRevision = revision },
++			func() { tf.Status.LastPlanAt = &metav1.Time{Time: planAt} },
++			func() { tf.Status.LastPlannedRevision = revision },
++		} {
++			patch := client.MergeFrom(tf.DeepCopy())
++			step()
++			expectToSucceed(t, g, k8sClient.Status().Patch(ctx, tf, patch))
++			states = append(states, toUnstructured(g, tf))
++		}
++		return states
++	}
++
++	now := time.Now()
++	for i, planAt := range []time.Time{now, now.Add(time.Minute)} {
++		states := writePlan(fmt.Sprintf("main@sha1:%d", i), planAt)
++		for j := 1; j < len(states); j++ {
++			informer.updateHandler(states[j-1], states[j])
++		}
++		g.Expect(gitProvider.AddCommentToPullRequestCallCount()).To(gom.Equal(i+1), "comments after plan %d", i+1)
++	}
 +}
 +
-+// TestReconcileDeleteBreakGlassSessionBeforeDestroy checks that, when allowed, the
-+// annotation starts a session instead of the destroy plan (done-check fails to end it).
-+func TestReconcileDeleteBreakGlassSessionBeforeDestroy(t *testing.T) {
-+	g := NewWithT(t)
-+	src := helloWorldSource(newArtifactServer(t))
-+	obj := fakeTerraform("delete-break-glass-session")
-+	obj.Spec.DestroyResourcesOnDeletion = true
-+	obj.Annotations = map[string]string{infrav1.BreakTheGlassAnnotation: "now"}
-+	f := newDeleteFixture(t, obj, src)
-+	f.r.AllowBreakTheGlass = true
-+	f.fr.errs["HasBreakTheGlassSessionDone"] = errors.New("runner went away")
-+
-+	_, err := f.reconcile(t, obj)
-+	g.Expect(err).To(HaveOccurred())
-+	g.Expect(f.fr.Calls()).To(ContainElements("StartBreakTheGlassSession", "HasBreakTheGlassSessionDone"))
-+	g.Expect(f.fr.Calls()).NotTo(ContainElement("Plan"))
-+	g.Expect(f.fr.Calls()).NotTo(ContainElement("FinalizeSecrets"))
-+	g.Expect(f.gone(t, obj)).To(BeFalse())
-+	g.Expect(stored(t, f.c, obj).Finalizers).To(ContainElement(infrav1.TerraformFinalizer))
++func toUnstructured(g *gom.WithT, tf *infrav1.Terraform) *unstructured.Unstructured {
++	obj, err := runtime.DefaultUnstructuredConverter.ToUnstructured(tf)
++	g.Expect(err).NotTo(gom.HaveOccurred())
++	return &unstructured.Unstructured{Object: obj}
 +}
 +
- // TestReconcileDeleteWithoutSourceSkipsDestroyWhenNotRequested checks that
- // without destroyResourcesOnDeletion a missing source does not block
- // deletion, and the runner session carries no source revision.
+ func createSharedInformer(g *gom.WithT, ctx context.Context, client client.Client, dynamicClient dynamic.Interface) cache.SharedIndexInformer {
+ 	restMapper := client.RESTMapper()
+ 	mapping, err := restMapper.RESTMapping(infrav1.GroupVersion.WithKind(infrav1.TerraformKind).GroupKind())
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1970** (2026-12-31): fix(branch-planner): post each plan comment once (@Bungic)
 - **PR #1969** (2026-12-22): fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0 (@alexandermarston)
 - **PR #1967** (2026-12-23): fix(controllers): honour break-the-glass when a deletion destroys (@tlq5l)
 - **PR #1966** (closed): chore(deps): bump the go-patch group across 3 directories with 10 updates (@dependabot[bot])
 - **PR #1965** (2026-12-18): chore(deps): bump the go-minor group across 3 directories with 18 updates (@dependabot[bot])
 - **PR #1964** (closed): chore(deps): bump the go-patch group across 3 directories with 15 updates (@dependabot[bot])
-- **PR #1962** (closed): chore(deps): bump the go-patch group across 3 directories with 14 updates (@dependabot[bot])
 
 ---
 
@@ -1369,31 +1274,35 @@ Co-authored-by: Alex Marston <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0
+## X. branch-planner): post each plan comment once
 
 **RULE**:
-When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/informer/branch-planner/informer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15ab18ec`: deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aba84032`: branch-planner): post each plan comment once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/informer/branch-planner/informer.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-ARG GO_VERSION=1.27.5
+	// Compare the two objects of the event. The object from the API server may
+	// already hold the plan of a later event, which would post that plan twice.
+	newPlan := i.isNewPlan(old, new)
+
+	if !newPlan {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-ARG GO_VERSION=1.27.3
+	if !i.isNewPlan(old, new) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15ab18ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aba84032` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

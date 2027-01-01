@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T00:42:41.276Z",
+  "last_updated": "2027-01-01T00:57:11.351Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10612,14 +10612,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flux-iac-tofu-controller",
-      "content_hash": "c392a84a9a5875f1c6c1ce31a611ea80ef696c89a97173710db1ad126653ecaa",
-      "verified_at": "2026-12-23T19:02:45.594Z",
+      "content_hash": "4e63390963bdc113f9f55747967bcf8e1507c2970fb10744281636b192f0976f",
+      "verified_at": "2027-01-01T00:57:08.096Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T19:02:45.594Z"
+      "last_updated": "2027-01-01T00:57:08.096Z"
     },
     "clockworklabs/SpacetimeDB": {
       "repository": "clockworklabs/SpacetimeDB",
@@ -11317,14 +11317,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oblador-react-native-vector-icons",
-      "content_hash": "3680b977dcf6590d9bfd700939d7238fdc4fc4bcc648de007db9083d40d0c14e",
-      "verified_at": "2026-12-27T23:18:20.276Z",
+      "content_hash": "e44d8dc83014a45c7493f861b3c455e955404b84134c33ded1c4e86f4245ce39",
+      "verified_at": "2027-01-01T00:57:04.366Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T23:18:20.276Z"
+      "last_updated": "2027-01-01T00:57:04.366Z"
     },
     "oceanbase/oceanbase": {
       "repository": "oceanbase/oceanbase",
@@ -19807,14 +19807,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
-      "content_hash": "a94869d6a7ae172a034ff78006bf2ed21658f5ba89f9ba0ab6a36c143061db58",
-      "verified_at": "2026-12-17T19:13:46.426Z",
+      "content_hash": "9b40187a3b74589149dc9f9755a60b07eb4a76339c2e5ffb66dd9df8780f0c03",
+      "verified_at": "2027-01-01T00:56:57.848Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T19:13:46.426Z"
+      "last_updated": "2027-01-01T00:56:57.848Z"
     },
     "SulphurAI/Sulphur-3": {
       "repository": "SulphurAI/Sulphur-3",
@@ -23557,14 +23557,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authelia-authelia",
-      "content_hash": "249797ce8b85f65d35d9fffa34a2a6b01c6fcba015179fefbeed55a1c8fddea6",
-      "verified_at": "2026-12-31T16:58:53.716Z",
+      "content_hash": "15d5a963fb2998f0fd15827894165aa25b4912e12a9c1c3cd85a6551984160d2",
+      "verified_at": "2027-01-01T00:57:11.351Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T16:58:53.716Z"
+      "last_updated": "2027-01-01T00:57:11.351Z"
     },
     "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
@@ -24045,6 +24045,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-31T22:21:06.185Z"
+    },
+    "riverai-org/River-1-Base": {
+      "repository": "riverai-org/River-1-Base",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-riverai-org-river-1-base",
+      "content_hash": "324dccb15fd2a505fdec958a7a0e74b59374b112541381bfb5039b35fd98edf5",
+      "verified_at": "2027-01-01T00:56:55.013Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2027-01-01T00:56:55.013Z"
     }
   },
   "repos": {

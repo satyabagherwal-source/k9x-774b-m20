@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-C5AK",
-    "timestamp": "2026-12-29T23:32:07.244Z",
-    "repository": "xerj-org/xerj",
-    "learningId": "learn-github-xerj-org-xerj",
-    "contentHash": "655b147be429fd0723642168b6437f5672844524285ec709d0d98581c95af535",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-UXC2",
-    "timestamp": "2026-12-29T23:46:43.394Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "a50afa9093da804b773e06ae78012dbda76aa7e1101dfbe8f2a8817ba4072824",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-UZ8E",
-    "timestamp": "2026-12-29T23:46:45.854Z",
-    "repository": "dubzzz/fast-check",
-    "learningId": "learn-github-dubzzz-fast-check",
-    "contentHash": "1423d616dc2685fb0b8f987eea55fb63406676ceffc20f8e1091a8ce8ab0914c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-V18J",
-    "timestamp": "2026-12-29T23:46:48.451Z",
-    "repository": "tauri-apps/tauri",
-    "learningId": "learn-github-tauri-apps-tauri",
-    "contentHash": "052582b4219281a2d4d069f5267058d8a5f208b05be414402cf72d5e7c85ce27",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-V520",
-    "timestamp": "2026-12-29T23:46:53.400Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "ed3c26ac0d45c830e82062a52f83d239a67e4d366f7c366c603ea0e934c5c4f3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-B587",
     "timestamp": "2026-12-29T23:59:20.119Z",
     "repository": "pamburus/hl",
@@ -7490,6 +7415,81 @@
     "repository": "trinodb/trino",
     "learningId": "learn-github-trinodb-trino",
     "contentHash": "8844fef8faf5dec01e865151e74ee47a4322fbba03d6412ffb578a23a74a6c7b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-8WBB",
+    "timestamp": "2027-01-01T00:56:54.936Z",
+    "repository": "riverai-org/River-1-Base",
+    "learningId": "learn-huggingface-riverai-org-river-1-base",
+    "contentHash": "324dccb15fd2a505fdec958a7a0e74b59374b112541381bfb5039b35fd98edf5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-8YJQ",
+    "timestamp": "2027-01-01T00:56:57.830Z",
+    "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
+    "contentHash": "9b40187a3b74589149dc9f9755a60b07eb4a76339c2e5ffb66dd9df8780f0c03",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-93HA",
+    "timestamp": "2027-01-01T00:57:04.222Z",
+    "repository": "oblador/react-native-vector-icons",
+    "learningId": "learn-github-oblador-react-native-vector-icons",
+    "contentHash": "e44d8dc83014a45c7493f861b3c455e955404b84134c33ded1c4e86f4245ce39",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-96GF",
+    "timestamp": "2027-01-01T00:57:08.079Z",
+    "repository": "flux-iac/tofu-controller",
+    "learningId": "learn-github-flux-iac-tofu-controller",
+    "contentHash": "4e63390963bdc113f9f55747967bcf8e1507c2970fb10744281636b192f0976f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-98YS",
+    "timestamp": "2027-01-01T00:57:11.332Z",
+    "repository": "authelia/authelia",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "15d5a963fb2998f0fd15827894165aa25b4912e12a9c1c3cd85a6551984160d2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

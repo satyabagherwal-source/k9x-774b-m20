@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md`  
 > **Source**: github ([https://github.com/oblador/react-native-vector-icons](https://github.com/oblador/react-native-vector-icons))  
-> **Source Version**: `b5126e82`  
+> **Source Version**: `4b3da650`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T23:18:18.123Z  
+> **Timestamp**: 2027-01-01T00:57:03.160Z  
 > **Learning ID**: `learn-github-oblador-react-native-vector-icons`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oblador/react-native-vector-icons](https://github.com/oblador/react-native-vector-icons))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T23:18:18.119Z  
+> **Harvest Timestamp**: 2027-01-01T00:57:03.155Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -26,15 +26,15 @@
 - **Repository / Resource**: `oblador/react-native-vector-icons`
 - **Description**: Customizable Icons for React Native with support for image source and full styling.
 - **Primary Language / Ecosystem**: TypeScript
-- **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 17931 stars
+- **Discovered Manifests / Configurations**: package.json, README.md
+- **Stars / Engagement**: 17933 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json.
+- Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `apps/directory/src/App.tsx`
@@ -227,6 +227,12 @@ reportWebVitals();
 
 ```
 
+### Core Architecture Module: `apps/directory/src/react-app-env.d.ts`
+```
+/// <reference types="react-scripts" />
+
+```
+
 ### Core Architecture Module: `apps/directory/src/reportWebVitals.ts`
 ```
 import type { MetricType } from 'web-vitals';
@@ -252,6 +258,21 @@ export default reportWebVitals;
 module.exports = {
   presets: ['@rnx-kit/babel-preset-metro-react-native'],
 };
+
+```
+
+### Core Architecture Module: `apps/icon-explorer/index.js`
+```
+/**
+ * @format
+ */
+
+import { AppRegistry } from 'react-native';
+
+import { name as appName } from './app.json';
+import App from './src/App';
+
+AppRegistry.registerComponent(appName, () => App);
 
 ```
 
@@ -377,127 +398,167 @@ for (const dir of ['fontawesome5-pro', 'fontawesome6-pro']) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5126e82` (2026-12-26)
-**Commit Message**: fix: load fonts with import so webpack 5 can run the icon packages (#1938)
+### Incident Patch 1: `4b3da650` (2026-12-29)
+**Commit Message**: chore(release): publish
 
-lib/module is marked as "type": "module" since 14.0.0. webpack parses
-such files as strict ES modules and leaves require() in them alone, so
-the font require failed with "require is not defined" in the browser.
+- project: generator-react-native-vector-icons 14.0.2
 
-Change the templates to import the font and regenerate the packages.
+- project: @react-native-vector-icons/fontawesome-free-regular 2.0.3
 
-Fixes #1937
+- project: @react-native-vector-icons/fontawesome-free-brands 2.0.3
 
-**File**: `packages/ant-design/src/index.ts` (modified, +2/-1)
+- project: @react-native-vector-icons/fontawesome-free-solid 2.0.3
+
+- project: @react-native-vector-icons/material-design-icons 14.0.3
+
+- project: @react-native-vector-icons/fontawesome-common 14.0.3
+
+- project: @react-native-vector-icons/simple-line-icons 14.0.3
+
+- project: @react-native-vector-icons/fontawesome5-pro 14.0.3
+
+- project: @react-native-vector-icons/fontawesome6-pro 14.0.3
+
+- project: @react-native-vector-icons/material-icons 14.0.3
+
+- project: @react-native-vector-icons/fontawesome5 14.0.3
+
+- project: @react-native-vector-icons/fontawesome6 14.0.3
+
+- project: @react-native-vector-icons/fontawesome 14.0.3
+
+- project: @react-native-vector-icons/ant-design 14.0.3
+
+- project: @react-native-vector-icons/evil-icons 14.0.3
+
+- project: @react-native-vector-icons/foundation 14.0.3
+
+- project: @react-native-vector-icons/fontisto 14.0.3
+
+- project: @react-native-vector-icons/ionicons 14.0.3
+
+- project: @react-native-vector-icons/octicons 22.0.3
+
+- project: @react
+
+**File**: `packages/ant-design/CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -11,12 +11,13 @@
+@@ -1,3 +1,13 @@
++## 14.0.3 (2026-12-29)
++
++### 🩹 Fixes
++
++- load fonts with import so webpack 5 can run the icon packages ([#1938](https://github.com/oblador/react-native-vector-icons/pull/1938), [#1937](https://github.com/oblador/react-native-vector-icons/issues/1937))
++
++### ❤️ Thank You
++
++- Metin @m3tinbekar
++
+ ## 14.0.2 (2026-12-17)
  
- import { createIconSet } from '@react-native-vector-icons/common';
- 
-+import font from '../fonts/AntDesign.ttf';
- import glyphMap from '../glyphmaps/AntDesign.json';
- 
- export const AntDesign = createIconSet(glyphMap, {
-   postScriptName: 'AntDesign',
-   fontFileName: 'AntDesign.ttf',
--  fontSource: require('../fonts/AntDesign.ttf'),
-+  fontSource: font,
- });
- 
- export type AntDesignIconName = keyof typeof glyphMap;
+ ### 🧱 Updated Dependencies
 ```
 
-**File**: `packages/ant-design/ttf.d.ts` (added, +4/-0)
+**File**: `packages/ant-design/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,4 @@
-+declare module '*.ttf' {
-+  const font: number | string;
-+  export default font;
-+}
+@@ -1,6 +1,6 @@
+ {
+   "name": "@react-native-vector-icons/ant-design",
+-  "version": "14.0.2",
++  "version": "14.0.3",
+   "description": "Ant Design font for react native vector icons",
+   "source": "./src/index.ts",
+   "main": "./lib/module/index.js",
 ```
 
-**File**: `packages/entypo/src/index.ts` (modified, +2/-1)
+**File**: `packages/entypo/CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -11,12 +11,13 @@
+@@ -1,3 +1,13 @@
++## 14.0.3 (2026-12-29)
++
++### 🩹 Fixes
++
++- load fonts with import so webpack 5 can run the icon packages ([#1938](https://github.com/oblador/react-native-vector-icons/pull/1938), [#1937](https://github.com/oblador/react-native-vector-icons/issues/1937))
++
++### ❤️ Thank You
++
++- Metin @m3tinbekar
++
+ ## 14.0.2 (2026-12-17)
  
- import { createIconSet } from '@react-native-vector-icons/common';
- 
-+import font from '../fonts/Entypo.ttf';
- import glyphMap from '../glyphmaps/Entypo.json';
- 
- export const Entypo = createIconSet(glyphMap, {
-   postScriptName: 'Entypo',
-   fontFileName: 'Entypo.ttf',
--  fontSource: require('../fonts/Entypo.ttf'),
-+  fontSource: font,
- });
- 
- export type EntypoIconName = keyof typeof glyphMap;
+ ### 🧱 Updated Dependencies
 ```
 
-**File**: `packages/entypo/ttf.d.ts` (added, +4/-0)
+**File**: `packages/entypo/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,4 @@
-+declare module '*.ttf' {
-+  const font: number | string;
-+  export default font;
-+}
+@@ -1,6 +1,6 @@
+ {
+   "name": "@react-native-vector-icons/entypo",
+-  "version": "14.0.2",
++  "version": "14.0.3",
+   "description": "Entypo font for react native vector icons",
+   "source": "./src/index.ts",
+   "main": "./lib/module/index.js",
 ```
 
-**File**: `packages/evil-icons/src/index.ts` (modified, +2/-1)
+**File**: `packages/evil-icons/CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -11,12 +11,13 @@
+@@ -1,3 +1,13 @@
++## 14.0.3 (2026-12-29)
++
++### 🩹 Fixes
++
++- load fonts with import so webpack 5 can run the icon packages ([#1938](https://github.com/oblador/react-native-vector-icons/pull/1938), [#1937](https://github.com/oblador/react-native-vector-icons/issues/1937))
++
++### ❤️ Thank You
++
++- Metin @m3tinbekar
++
+ ## 14.0.2 (2026-12-17)
  
- import { createIconSet } from '@react-native-vector-icons/common';
- 
-+import font from '../fonts/EvilIcons.ttf';
- import glyphMap from '../glyphmaps/EvilIcons.json';
- 
- export const EvilIcons = createIconSet(glyphMap, {
-   postScriptName: 'EvilIcons',
-   fontFileName: 'EvilIcons.ttf',
--  fontSource: require('../fonts/EvilIcons.ttf'),
-+  fontSource: font,
- });
- 
- export type EvilIconsIconName = keyof typeof glyphMap;
+ ### 🧱 Updated Dependencies
 ```
 
-**File**: `packages/evil-icons/ttf.d.ts` (added, +4/-0)
+**File**: `packages/evil-icons/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,4 @@
-+declare module '*.ttf' {
-+  const font: number | string;
-+  export default font;
-+}
+@@ -1,6 +1,6 @@
+ {
+   "name": "@react-native-vector-icons/evil-icons",
+-  "version": "14.0.2",
++  "version": "14.0.3",
+   "description": "Evil Icons font for react native vector icons",
+   "source": "./src/index.ts",
+   "main": "./lib/module/index.js",
 ```
 
-**File**: `packages/feather/src/index.ts` (modified, +2/-1)
+**File**: `packages/feather/CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -11,12 +11,13 @@
+@@ -1,3 +1,13 @@
++## 14.0.3 (2026-12-29)
++
++### 🩹 Fixes
++
++- load fonts with import so webpack 5 can run the icon packages ([#1938](https://github.com/oblador/react-native-vector-icons/pull/1938), [#1937](https://github.com/oblador/react-native-vector-icons/issues/1937))
++
++### ❤️ Thank You
++
++- Metin @m3tinbekar
++
+ ## 14.0.2 (2026-12-17)
  
- import { createIconSet } from '@react-native-vector-icons/common';
- 
-+import font from '../fonts/Feather.ttf';
- import glyphMap from '../glyphmaps/Feather.json';
- 
- export const Feather = createIconSet(glyphMap, {
-   postScriptName: 'Feather',
-   fontFileName: 'Feather.ttf',
--  fontSource: require('../fonts/Feather.ttf'),
-+  fontSource: font,
- });
- 
- export type FeatherIconName = keyof typeof glyphMap;
+ ### 🧱 Updated Dependencies
 ```
 
-**File**: `packages/feather/ttf.d.ts` (added, +4/-0)
+**File**: `packages/feather/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,4 @@
-+declare module '*.ttf' {
-+  const font: number | string;
-+  export default font;
-+}
+@@ -1,6 +1,6 @@
+ {
+   "name": "@react-native-vector-icons/feather",
+-  "version": "14.0.2",
++  "version": "14.0.3",
+   "description": "Feather font for react native vector icons",
+   "source": "./src/index.ts",
+   "main": "./lib/module/index.js",
 ```
 
 #### Recent Merged Pull Requests:
@@ -526,29 +587,37 @@ Fixes #1937
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. load fonts with import so webpack 5 can run the icon packages
+## X. release): publish
 
 **RULE**:
-When implementing operations in `packages/ant-design/src/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oblador/react-native-vector-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/ant-design/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oblador/react-native-vector-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5126e82`: load fonts with import so webpack 5 can run the icon packages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b3da650`: release): publish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/ant-design/src/index.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/ant-design/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import font from '../fonts/AntDesign.ttf';
-  fontSource: font,
+## 14.0.3 (2026-12-29)
+
+### 🩹 Fixes
+
+- load fonts with import so webpack 5 can run the icon packages ([#1938](https://github.com/oblador/react-native-vector-icons/pull/1938), [#1937](https://github.com/oblador/react-native-vector-icons/issues/1937))
+
+### ❤️ Thank You
+
+- Metin @m3tinbekar
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  fontSource: require('../fonts/AntDesign.ttf'),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5126e82` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b3da650` are properly handled with clean fallback behavior.
