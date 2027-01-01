@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-C1CO",
-    "timestamp": "2026-12-29T23:32:02.136Z",
-    "repository": "software-mansion/react-native-screens",
-    "learningId": "learn-github-software-mansion-react-native-screens",
-    "contentHash": "6f429c495c092197e0447428cb2ff512a71164a2ec33a65def27800f6a7aa4be",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-C1WM",
-    "timestamp": "2026-12-29T23:32:02.854Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "7b8d1d155b72cc8b27bdda376c8167ae5d2028a36c7b94f29ab9e9fbc49afbd2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-C52Y",
-    "timestamp": "2026-12-29T23:32:06.970Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "e29592d2f57edb6b82ce732fc423d65bfaa5690e5a39028d83445c9ca541fa45",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-C5AK",
     "timestamp": "2026-12-29T23:32:07.244Z",
     "repository": "xerj-org/xerj",
@@ -7490,6 +7445,51 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
     "contentHash": "e4e7b20f92f499293b4bf885ee61c212cac4c8497498d1ca07e43cbbb91f9889",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-Q8Z5",
+    "timestamp": "2027-01-01T00:42:24.881Z",
+    "repository": "openai/clip-vit-large-patch14",
+    "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
+    "contentHash": "bc6d4edb1a26fd449f24b58d017ff1dca7b0ee3dd13356b6e49aa8a7b0ac3372",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-QFF0",
+    "timestamp": "2027-01-01T00:42:33.228Z",
+    "repository": "linkwarden/linkwarden",
+    "learningId": "learn-github-linkwarden-linkwarden",
+    "contentHash": "246e763418576f876a9d8254cbb38e1c6cb8fc109d715fe1333afdf86cd49e81",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-QLLZ",
+    "timestamp": "2027-01-01T00:42:41.255Z",
+    "repository": "trinodb/trino",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "8844fef8faf5dec01e865151e74ee47a4322fbba03d6412ffb578a23a74a6c7b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

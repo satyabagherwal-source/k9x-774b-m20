@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T01:11:21.305Z",
+  "timestamp": "2027-01-01T00:42:50.934Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trinodb-trino-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trinodb-trino-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T01:11:21.305Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T00:42:50.934Z`  
 > **Learning ID**: `LEARN-EVO-trinodb-trino-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `1f5e6c90`  
+> **Source Version**: `ebea049f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T01:10:39.470Z  
+> **Timestamp**: 2027-01-01T00:42:38.708Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T01:10:39.466Z  
+> **Harvest Timestamp**: 2027-01-01T00:42:38.701Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13631 stars
+- **Stars / Engagement**: 13635 stars
 
 ---
 
@@ -1879,461 +1879,723 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `361ce912` (2026-12-28)
-**Commit Message**: Check for signed overflow in Int128Math.remainder
+### Incident Patch 1: `24c92574` (2026-12-31)
+**Commit Message**: Fix line_interpolate_points OOM for tiny fractions
 
-dividePositives produces an unsigned 128-bit remainder, so values in
-[2^127, 2^128) silently wrapped negative instead of throwing an overflow
-exception. This path is not reachable from SQL today, because decimal
-modulus always passes at least one zero scale factor and inputs are
-bounded by 10^38 - 1 < 2^127.
+A tiny fraction asked for up to 2^31-1 points and failed with an
+OutOfMemoryError, which terminates the server. Reject fractions that
+give more points than surely fit in an array block, and write the
+points directly to the block to use less memory.
 
-**File**: `core/trino-spi/src/main/java/io/trino/spi/type/Int128Math.java` (modified, +5/-0)
+Also reject a NaN fraction, as other fractions out of range. It gave
+an empty array, or the end point in line_interpolate_point.
+
+**File**: `plugin/trino-geospatial/src/main/java/io/trino/plugin/geospatial/GeoFunctions.java` (modified, +37/-29)
 ```diff
-@@ -991,6 +991,11 @@ public static Int128 remainder(long dividendHigh, long dividendLow, int dividend
+@@ -147,6 +147,9 @@ public final class GeoFunctions
+     private static final float MIN_LONGITUDE = -180;
+     private static final float MAX_LONGITUDE = 180;
  
-         dividePositives(dividendHigh, dividendLow, dividendScaleFactor, divisorHigh, divisorLow, divisorScaleFactor, quotient, remainder);
++    // A block holds less than 2^31 bytes, and a serialized point takes up to 33 bytes (3D with SRID)
++    private static final int MAX_INTERPOLATED_POINTS = 65_000_000;
++
+     private static final int HADOOP_SHAPE_SIZE_WKID = 4;
+     private static final int HADOOP_SHAPE_SIZE_TYPE = 1;
  
-+        // The remainder is unsigned, so a set high bit means it does not fit in a signed value.
-+        if (remainder[0] < 0) {
-+            throw overflowException();
+@@ -1004,8 +1007,15 @@ public static Geometry lineInterpolatePoint(
+             return null;
+         }
+ 
+-        List<Point> interpolatedPoints = interpolatePoints(geometry, distanceFraction, false);
+-        return interpolatedPoints.getFirst();
++        LineString lineString = validateLineInterpolation(geometry, distanceFraction);
++        if (distanceFraction == 0) {
++            return withSrid(lineString.getStartPoint(), geometry.getSRID());
++        }
++        if (distanceFraction == 1) {
++            return withSrid(lineString.getEndPoint(), geometry.getSRID());
 +        }
 +
-         if (dividendIsNegative) {
-             // negateExact not needed since all positive values can be negated without overflow
-             negate(remainder, 0);
-```
-
-**File**: `core/trino-spi/src/test/java/io/trino/spi/type/TestInt128Math.java` (modified, +3/-0)
-```diff
-@@ -458,6 +458,9 @@ public void testDivide()
-         assertDivideAllSigns("10000000000000000000000000000000000000", 37, "30000000000000000000000000000000000000", 37);
-         assertDivideAllSigns("20000000000000000000000000000000000000", 37, "30000000000000000000000000000000000000", 37);
- 
-+        // remainder in [2^127, 2^128) overflows signed Int128
-+        assertDivideAllSigns("20000000000000000000000000000000000000", 1, "30000000000000000000000000000000000000", 1);
-+
-         assertThatThrownBy(() -> divideRoundUp(0, 1, 0, 0, 0, 1))
-                 .isInstanceOf(ArithmeticException.class)
-                 .hasMessage("Division by zero");
-```
-
----
-
-### Incident Patch 2: `9c0ba414` (2026-12-28)
-**Commit Message**: Release exchange memory of superseded attempts
-
-With query retries, the exchange client's deduplicating buffer drops
-the pages it holds for an attempt as soon as a task of a later attempt
-is added. The client recharged buffer memory only when a page arrived
-or was read, so the dropped pages stayed charged until that next
-happened, or until the exchange closed. A coordinator-only stage, such
-as the one that commits a write or runs EXPLAIN ANALYZE, survives the
-retry, so its exchange kept up to the deduplication buffer size
-charged to the query while the new attempt ran.
-
-Adding a task now reports whether the buffer dropped pages, and the
-client then recharges memory, outside the client lock like the other
-updates.
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/DeduplicatingDirectExchangeBuffer.java` (modified, +8/-5)
-```diff
-@@ -188,10 +188,10 @@ public synchronized Slice pollPage()
++        return interpolatePoint(new LengthIndexedLine(lineString), distanceFraction * lineString.getLength(), geometry.getSRID());
      }
  
-     @Override
--    public synchronized void addTask(TaskId taskId)
-+    public synchronized boolean addTask(TaskId taskId)
-     {
-         if (closed) {
--            return;
-+            return false;
+     @SqlNullable
+@@ -1020,43 +1030,41 @@ public static Block lineInterpolatePoints(
+             return null;
          }
  
-         checkState(!noMoreTasks, "no more tasks expected");
-@@ -200,9 +200,11 @@ public synchronized void addTask(TaskId taskId)
-         if (taskId.attemptId() > maxAttemptId) {
-             maxAttemptId = taskId.attemptId();
- 
--            pageBuffer.removePagesForPreviousAttempts(maxAttemptId);
-+            boolean pagesRemoved = pageBuffer.removePagesForPreviousAttempts(maxAttemptId);
-             updateMaxRetainedSize();
-+            return pagesRemoved;
+-        List<Point> interpolatedPoints = interpolatePoints(geometry, fractionStep, true);
+-        BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, interpolatedPoints.size());
+-        for (Point point : interpolatedPoints) {
+-            GEOMETRY.writeObject(blockBuilder, point);
++        LineString lineString = validateLineInterpolation(geometry, fractionStep);
++        if (fractionStep == 0 || fractionStep == 1) {
++            BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, 1);
++            GEOMETRY.writeObject(blockBuilder, lineInterpolatePoint(geometry, fractionStep));
++            return blockBuilder.build();
          }
-+        return false;
-     }
+-        return blockBuilder.build();
+-    }
  
-     @Override
-@@ -638,12 +640,12 @@ private void updateSinkInstanceHandleIfNecessary()
-             }
-         }
- 
--        public synchronized void removePagesForPreviousAttempts(int currentAttemptId)
-+        public synchronized boolean removePagesForPreviousAttempts(int currentAttemptId)
-         {
-             checkState(!inputFinished, "input is finished");
- 
-             if (closed) {
--                return;
-+                return false;
-             }
- 
-             long removedPagesRetainedSizeInBytes = 0;
-@@ -662,6 +664,7 @@ public synchronized void removePagesForPreviousAttempts(int currentAttemptId)
-             }
-             pageBufferRetainedSizeInBytes -= removedPagesRetainedSizeInBytes;
-             bufferedPageCount -= removedPagesCount;
-+            return removedPagesCount > 0;
+-    private static List<Point> interpolatePoints(Geometry geometry, double fractionStep, boolean repeated)
+-    {
+-        validateType("line_interpolate_point", geometry, EnumSet.of(LINE_STRING));
+-        if (fractionStep < 0 || fractionStep > 1) {
+-            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction must be between 0 and 1");
++        double pointCount = Math.floor(1 / fractionStep);
++        if (pointCount > MAX_INTERPOLATED_POINTS) {
++            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction is too small: the number of points must not exceed " + MAX_INTERPOLATED_POINTS);
          }
  
-         public synchronized OutputSource createOutputSource(Set<TaskId> selectedTasks)
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/DirectExchangeBuffer.java` (modified, +4/-1)
-```diff
-@@ -32,7 +32,10 @@ public interface DirectExchangeBuffer
- 
-     Slice pollPage();
- 
--    void addTask(TaskId taskId);
-+    /**
-+     * @return true if adding the task dropped buffered pages, changing the retained size
-+     */
-+    boolean addTask(TaskId taskId);
- 
-     void addPages(TaskId taskId, List<Slice> pages);
- 
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/DirectExchangeClient.java` (modified, +13/-3)
-```diff
-@@ -197,21 +197,30 @@ List<PageBufferClientStatus> getPageBufferClientStatuses()
-         return pageBufferClientStatusBuilder.build();
-     }
- 
--    public synchronized void addLocation(TaskId taskId, URI location, String nodeInstanceId)
-+    public void addLocation(TaskId taskId, URI location, String nodeInstanceId)
-+    {
-+        // a task of a new attempt makes the buffer drop the pages of earlier attempts
-+        if (addTaskLocation(taskId, location, nodeInstanceId)) {
-+            // updating retained memory might be expensive, therefore it needs to be updated outside of the client lock
-+            updateRetainedMemory();
-+        }
+-        LineString lineString = (LineString) geometry;
+         LengthIndexedLine indexedLine = new LengthIndexedLine(lineString);
+         double lineLength = lineString.getLength();
+-
+-        if (fractionStep == 0) {
+-            return ImmutableList.of(withSrid(lineString.getStartPoint(), geometry.getSRID()));
+-        }
+-        if (fractionStep == 1) {
+-            return ImmutableList.of(withSrid(lineString.getEndPoint(), geometry.getSRID()));
+-        }
+-
+-        int pointCount = repeated ? (int) Math.floor(1 / fractionStep) : 1;
+-        List<Point> interpolatedPoints = new ArrayList<>(pointCount);
+-
++        BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, (int) pointCount);
+         double currentFraction = fractionStep;
+-        while (interpolatedPoints.size() < pointCount) {
+-            Coordinate coord = indexedLine.extractPoint(currentFraction * lineLength);
+-            interpolatedPoints.add(withSrid(GEOMETRY_FACTORY.createPoint(coord), geometry.getSRID()));
++        for (int i = 0; i < pointCount; i++) {
++            GEOMETRY.writeObject(blockBuilder, interpolatePoint(indexedLine, currentFraction * lineLength, geometry.getSRID()));
+             currentFraction += fractionStep;
+         }
++        return blockBuilder.build();
 +    }
 +
-+    private synchronized boolean addTaskLocation(TaskId taskId, URI location, String nodeInstanceId)
-     {
-         requireNonNull(location, "location is null");
-         requireNonNull(nodeInstanceId, "nodeInstanceId is null");
++    private static LineString validateLineInterpolation(Geometry geometry, double fraction)
++    {
++        validateType("line_interpolate_point", geometry, EnumSet.of(LINE_STRING));
++        if (isNaN(fraction) || fraction < 0 || fraction > 1) {
++            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction must be between 0 and 1");
++        }
++        return (LineString) geometry;
++    }
  
-         // Ignore new locations after close
-         // NOTE: this MUST happen before checking no more locations is checked
-         if (closed) {
--            return;
-+            return false;
-         }
- 
-         checkArgument(!allClients.containsKey(location), "location already exist: %s", location);
- 
-         checkState(!noMoreLocations, "No more locations already set");
--        buffer.addTask(taskId);
-+        boolean pagesDropped = buffer.addTask(taskId);
-         PageBufferClient client;
-         if (localTaskManager.isPresent() && localNodeInstanceId.equals(nodeInstanceId)) {
-             client = new LocalPageBufferClient(
-@@ -245,6 +254,7 @@ public synchronized void addLocation(TaskId taskId, URI location, String nodeIns
-         queuedClients.add(client);
- 
-         scheduleRequestIfNecessary();
-+        return pagesDropped;
+-        return interpolatedPoints;
++    private static Point interpolatePoint(LengthIndexedLine indexedLine, double distance, int srid)
++    {
++        return withSrid(GEOMETRY_FACTORY.createPoint(indexedLine.extractPoint(distance)), srid);
      }
  
-     public synchronized void noMoreLocations()
+     @SqlNullable
 ```
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/StreamingDirectExchangeBuffer.java` (modified, +3/-2)
+**File**: `plugin/trino-geospatial/src/test/java/io/trino/plugin/geospatial/TestGeoFunctions.java` (modified, +21/-0)
 ```diff
-@@ -97,13 +97,14 @@ public synchronized Slice pollPage()
-     }
+@@ -43,6 +43,7 @@
+ import static io.trino.plugin.geospatial.GeoTestUtils.assertSpatialArrayEquals;
+ import static io.trino.plugin.geospatial.GeoTestUtils.assertSpatialEquals;
+ import static io.trino.plugin.geospatial.GeometryType.GEOMETRY;
++import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+ import static io.trino.spi.type.BooleanType.BOOLEAN;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.spi.type.IntegerType.INTEGER;
+@@ -882,6 +883,9 @@ public void testLineInterpolatePoint()
+         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_point", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "2.0")::evaluate)
+                 .hasMessage("fraction must be between 0 and 1");
  
-     @Override
--    public synchronized void addTask(TaskId taskId)
-+    public synchronized boolean addTask(TaskId taskId)
-     {
-         if (closed) {
--            return;
-+            return false;
-         }
-         checkState(!noMoreTasks, "no more tasks are expected");
-         activeTasks.add(taskId);
-+        return false;
++        assertTrinoExceptionThrownBy(assertions.function("line_interpolate_point", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "nan()")::evaluate)
++                .hasMessage("fraction must be between 0 and 1");
++
+         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_point", "ST_GeometryFromText('POLYGON ((0 0, 1 1, 0 1, 1 0, 0 0))')", "0.2")::evaluate)
+                 .hasMessage("line_interpolate_point only applies to LINE_STRING. Input type is: POLYGON");
      }
+@@ -904,10 +908,27 @@ public void testLineInterpolatePoints()
+         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "2.0")::evaluate)
+                 .hasMessage("fraction must be between 0 and 1");
  
-     @Override
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/operator/TestDirectExchangeClient.java` (modified, +56/-0)
-```diff
-@@ -631,6 +631,62 @@ public void testDeduplication()
-         exchangeClient.close();
++        assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "nan()")::evaluate)
++                .hasMessage("fraction must be between 0 and 1");
++
+         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('POLYGON ((0 0, 1 1, 0 1, 1 0, 0 0))')", "0.2")::evaluate)
+                 .hasMessage("line_interpolate_point only applies to LINE_STRING. Input type is: POLYGON");
      }
  
 +    @Test
-+    public void testDeduplicationReleasesMemoryOfPreviousAttempt()
++    public void testLineInterpolatePointsTooManyPoints()
 +    {
-+        DataSize maxResponseSize = DataSize.of(10, Unit.MEGABYTE);
-+        MockExchangeRequestProcessor processor = new MockExchangeRequestProcessor(maxResponseSize);
-+
-+        TaskId taskP0A0 = new TaskId(new StageId("query", 1), 0, 0);
-+        TaskId taskP0A1 = new TaskId(new StageId("query", 1), 0, 1);
-+        TaskId taskP0A2 = new TaskId(new StageId("query", 1), 0, 2);
-+        URI locationP0A0 = URI.create("http://localhost:8080/1");
-+        URI locationP0A1 = URI.create("http://localhost:8080/2");
-+        URI locationP0A2 = URI.create("http://localhost:8080/3");
-+        processor.addPage(locationP0A0, createSerializedPage(1));
-+
-+        DeduplicatingDirectExchangeBuffer buffer = new DeduplicatingDirectExchangeBuffer(
-+                scheduler,
-+                DataSize.of(1, Unit.KILOBYTE),
-+                RetryPolicy.QUERY,
-+                new ExchangeManagerRegistry(OpenTelemetry.noop(), Tracing.noopTracer(), new SecretsResolver(ImmutableMap.of()), new ExchangeManagerConfig()),
-+                Optional.empty(),
-+                new QueryId("query"),
-+                Span.getInvalid(),
-+                createRandomExchangeId());
-+        LocalMemoryContext memoryContext = new SimpleLocalMemoryContext(newSimpleAggregatedMemoryContext(), "test");
-+
-+        try (DirectExchangeClient exchangeClient = new DirectExchangeClient(
-+                "localhost",
-+                DataIntegrityVerification.ABORT,
-+                buffer,
-+                maxResponseSize,
-+                MAX_RESPONSE_CONTENT_LENGTH,
-+                1,
-+                new Duration(1, SECONDS),
-+                true,
-+                new TestingHttpClient(processor, scheduler),
-+                scheduler,
-+                memoryContext,
-+                pageBufferClientCallbackExecutor,
-+                (_, _) -> {})) {
-+            exchangeClient.addLocation(taskP0A0, locationP0A0, "node-instance");
-+            assertEventually(() -> assertThat(memoryContext.getBytes())
-+                    .isPositive()
-+                    .isEqualTo(buffer.getRetainedSizeInBytes()));
-+
-+            // a task of the next attempt makes the buffer drop the page of the first attempt
-+            exchangeClient.addLocation(taskP0A1, locationP0A1, "node-instance");
-+            assertThat(buffer.getRetainedSizeInBytes()).isZero();
-+            assertThat(memoryContext.getBytes()).isZero();
-+
-+            // a location added after close must not touch the released memory context
-+            exchangeClient.close();
-+            memoryContext.close();
-+            exchangeClient.addLocation(taskP0A2, locationP0A2, "node-instance");
++        for (String fraction : List.of("1e-8", "1e-9", "1e-300", "4.9e-324")) {
++            assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING (0 0, 1 1)')", fraction)::evaluate)
++                    .hasErrorCode(INVALID_FUNCTION_ARGUMENT)
++                    .hasMessage("fraction is too small: the number of points must not exceed 65000000");
 +        }
++
++        assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING Z (0 0 0, 1 1 1)')", "1.4e-8")::evaluate)
++                .hasErrorCode(INVALID_FUNCTION_ARGUMENT)
++                .hasMessage("fraction is too small: the number of points must not exceed 65000000");
 +    }
 +
      @Test
-     public void testTaskFailure()
-             throws Exception
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/operator/TestingDirectExchangeBuffer.java` (modified, +2/-1)
-```diff
-@@ -65,9 +65,10 @@ public synchronized Slice pollPage()
-     }
- 
-     @Override
--    public synchronized void addTask(TaskId taskId)
-+    public synchronized boolean addTask(TaskId taskId)
+     public void testLineHelperSridAndZPropagation()
      {
-         checkState(allTasks.add(taskId), "task is already present: %s", taskId);
-+        return false;
-     }
- 
-     public synchronized Set<TaskId> getAllTasks()
 ```
 
 ---
 
-### Incident Patch 3: `d7d5bed8` (2026-12-28)
-**Commit Message**: Skip unchanged memory pool updates in resource group manager
+### Incident Patch 2: `3471a58c` (2026-12-31)
+**Commit Message**: Fix vector distances for very large or small values
 
-In AbstractResourceConfigurationManager, return early from the
-ClusterMemoryPoolManager listener when MemoryPoolInfo.getMaxBytes()
-has not changed and no existing group's memory fraction was updated.
-This avoids copying the fractional groups map and acquiring root
-group locks every second while still repairing limits if a reload
-changes a group's fraction concurrently with a pool resize.
+cosine_similarity, cosine_distance and euclidean_distance sum squares
+of the vector elements. The squares overflowed or underflowed for large
+or small values, so the result was 0, NaN or Infinity, or the query
+failed claiming that the vector magnitude is zero.
 
-Also use Math.round() in configureGroup() to match the listener's
-rounding when calculating fractional memory limits.
+When a sum of squares is out of the range where it is accurate, compute
+the result again from values scaled by a power of two. Results for
+other inputs do not change.
 
-**File**: `plugin/trino-resource-group-managers/src/main/java/io/trino/plugin/resourcegroups/AbstractResourceConfigurationManager.java` (modified, +22/-9)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayVectorFunctions.java` (modified, +63/-0)
 ```diff
-@@ -49,6 +49,8 @@ public abstract class AbstractResourceConfigurationManager
-     private final Map<ResourceGroup, Double> memoryPoolFraction = new HashMap<>();
-     @GuardedBy("memoryPoolFraction")
-     private long memoryPoolBytes;
-+    @GuardedBy("memoryPoolFraction")
-+    private boolean reapplyMemoryLimits;
- 
-     protected abstract Optional<Duration> getCpuQuotaPeriod();
- 
-@@ -143,17 +145,25 @@ private void validateQueryType(String queryType)
-     protected AbstractResourceConfigurationManager(ClusterMemoryPoolManager memoryPoolManager)
-     {
-         memoryPoolManager.addChangeListener(poolInfo -> {
--            Map<ResourceGroup, DataSize> memoryLimits = new HashMap<>();
-+            long maxBytes = poolInfo.getMaxBytes();
-+            Map<ResourceGroup, Long> memoryLimits;
-             synchronized (memoryPoolFraction) {
-+                if (maxBytes == memoryPoolBytes && !reapplyMemoryLimits) {
-+                    return;
-+                }
-+                memoryPoolBytes = maxBytes;
-+                reapplyMemoryLimits = false;
-+                if (memoryPoolFraction.isEmpty()) {
-+                    return;
-+                }
-+                memoryLimits = HashMap.newHashMap(memoryPoolFraction.size());
-                 for (Entry<ResourceGroup, Double> entry : memoryPoolFraction.entrySet()) {
--                    long bytes = Math.round(poolInfo.getMaxBytes() * entry.getValue());
--                    // setSoftMemoryLimit() acquires a lock on the root group of its tree, which could cause a deadlock if done while holding the "memoryPoolFraction" lock
--                    memoryLimits.put(entry.getKey(), DataSize.ofBytes(bytes));
-+                    long bytes = Math.round(maxBytes * entry.getValue());
-+                    // setSoftMemoryLimitBytes() acquires a lock on the root group of its tree, which could cause a deadlock if done while holding the "memoryPoolFraction" lock
-+                    memoryLimits.put(entry.getKey(), bytes);
-                 }
--                memoryPoolBytes = poolInfo.getMaxBytes();
-             }
--            memoryLimits.forEach((group, limit) ->
--                    group.setSoftMemoryLimitBytes(limit.toBytes()));
-+            memoryLimits.forEach(ResourceGroup::setSoftMemoryLimitBytes);
-         });
+@@ -40,9 +40,31 @@ public static double euclideanDistance(@SqlType("array(double)") Block first, @S
+             double diff = DOUBLE.getDouble(first, i) - DOUBLE.getDouble(second, i);
+             sum += diff * diff;
+         }
++        if (sum < Double.MIN_NORMAL || sum == Double.POSITIVE_INFINITY) {
++            return scaledEuclideanDistance(first, second);
++        }
+         return Math.sqrt(sum);
      }
  
-@@ -208,8 +218,11 @@ protected void configureGroup(ResourceGroup group, ResourceGroupSpec match)
-         else {
-             synchronized (memoryPoolFraction) {
-                 double fraction = match.getSoftMemoryLimitFraction().orElseThrow();
--                memoryPoolFraction.put(group, fraction);
--                group.setSoftMemoryLimitBytes((long) (memoryPoolBytes * fraction));
-+                Double previousFraction = memoryPoolFraction.put(group, fraction);
-+                if (previousFraction != null && !previousFraction.equals(fraction)) {
-+                    reapplyMemoryLimits = true;
-+                }
-+                group.setSoftMemoryLimitBytes(Math.round(memoryPoolBytes * fraction));
-             }
++    private static double scaledEuclideanDistance(Block first, Block second)
++    {
++        double max = 0.0;
++        for (int i = 0; i < first.getPositionCount(); i++) {
++            max = Math.max(max, Math.abs(DOUBLE.getDouble(first, i) - DOUBLE.getDouble(second, i)));
++        }
++        if (max == 0) {
++            return 0.0;
++        }
++
++        double scale = scaleForMaximum(max);
++        double sum = 0.0;
++        for (int i = 0; i < first.getPositionCount(); i++) {
++            double diff = (DOUBLE.getDouble(first, i) - DOUBLE.getDouble(second, i)) * scale;
++            sum += diff * diff;
++        }
++        return Math.sqrt(sum) / scale;
++    }
++
+     @Description("Calculates the dot product between two vectors")
+     @ScalarFunction
+     @SqlType(StandardTypes.DOUBLE)
+@@ -80,6 +102,31 @@ public static Double cosineSimilarity(@SqlType("array(double)") Block first, @Sq
+             dotProduct += firstValue * secondValue;
          }
-         group.setMaxQueuedQueries(match.getMaxQueued());
+ 
++        double magnitudeProduct = firstMagnitude * secondMagnitude;
++        // When all of these are in the normal range, the dot product did not overflow (Cauchy-Schwarz inequality),
++        // and precision lost to underflow of individual products is within the regular rounding error
++        if (firstMagnitude >= Double.MIN_NORMAL && secondMagnitude >= Double.MIN_NORMAL && magnitudeProduct >= Double.MIN_NORMAL && magnitudeProduct <= Double.MAX_VALUE) {
++            return dotProduct / Math.sqrt(magnitudeProduct);
++        }
++        return scaledCosineSimilarity(first, second);
++    }
++
++    private static double scaledCosineSimilarity(Block first, Block second)
++    {
++        double firstScale = vectorScale(first, 0, first.getPositionCount());
++        double secondScale = vectorScale(second, 0, second.getPositionCount());
++
++        double firstMagnitude = 0.0;
++        double secondMagnitude = 0.0;
++        double dotProduct = 0.0;
++        for (int i = 0; i < first.getPositionCount(); i++) {
++            double firstValue = DOUBLE.getDouble(first, i) * firstScale;
++            double secondValue = DOUBLE.getDouble(second, i) * secondScale;
++            firstMagnitude += firstValue * firstValue;
++            secondMagnitude += secondValue * secondValue;
++            dotProduct += firstValue * secondValue;
++        }
++
+         checkCondition(firstMagnitude != 0 && secondMagnitude != 0, INVALID_FUNCTION_ARGUMENT, "Vector magnitude cannot be zero");
+         return dotProduct / Math.sqrt(firstMagnitude * secondMagnitude);
+     }
+@@ -96,4 +143,20 @@ public static Double cosineDistance(@SqlType("array(double)") Block first, @SqlT
+         }
+         return 1.0 - cosineSimilarity;
+     }
++
++    /// Returns a power of two that brings the largest absolute value in the vector close to 1,
++    /// so that squares of the scaled values can be summed without overflow or underflow.
++    static double vectorScale(Block block, int offset, int length)
++    {
++        double max = 0.0;
++        for (int i = 0; i < length; i++) {
++            max = Math.max(max, Math.abs(DOUBLE.getDouble(block, offset + i)));
++        }
++        return scaleForMaximum(max);
++    }
++
++    private static double scaleForMaximum(double max)
++    {
++        return Math.scalb(1.0, -Math.getExponent(max));
++    }
+ }
 ```
 
-**File**: `plugin/trino-resource-group-managers/src/test/java/io/trino/plugin/resourcegroups/TestFileResourceGroupConfigurationManager.java` (modified, +163/-0)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/MathFunctions.java` (modified, +31/-8)
 ```diff
-@@ -26,7 +26,11 @@
- import org.junit.jupiter.api.Test;
+@@ -53,6 +53,7 @@
+ import java.util.concurrent.ThreadLocalRandom;
  
- import java.time.Duration;
-+import java.util.List;
- import java.util.Optional;
-+import java.util.concurrent.atomic.AtomicBoolean;
-+import java.util.concurrent.atomic.AtomicReference;
-+import java.util.function.Consumer;
- import java.util.regex.Pattern;
+ import static io.airlift.slice.Slices.utf8Slice;
++import static io.trino.operator.scalar.ArrayVectorFunctions.vectorScale;
+ import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+ import static io.trino.spi.StandardErrorCode.NUMERIC_VALUE_OUT_OF_RANGE;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.BLOCK_POSITION;
+@@ -1649,14 +1650,23 @@ public static Double cosineSimilarity(
+             @SqlType("map(varchar,double)") SqlMap leftMap,
+             @SqlType("map(varchar,double)") SqlMap rightMap)
+     {
+-        Double normLeftMap = mapL2Norm(leftMap);
+-        Double normRightMap = mapL2Norm(rightMap);
++        double leftScale = 1.0;
++        double rightScale = 1.0;
++        Double normLeftMap = mapL2Norm(leftMap, leftScale);
++        Double normRightMap = mapL2Norm(rightMap, rightScale);
  
- import static com.google.common.io.Resources.getResource;
-@@ -331,6 +335,165 @@ public void testLegacyConfiguration()
-         assertThat(global.getHardConcurrencyLimit()).isEqualTo(42);
+         if (normLeftMap == null || normRightMap == null) {
+             return null;
+         }
+ 
+-        double dotProduct = mapDotProduct(varcharIdentical, varcharHashCode, leftMap, rightMap);
++        if (!isNormInSafeRange(normLeftMap) || !isNormInSafeRange(normRightMap)) {
++            leftScale = vectorScale(leftMap.getRawValueBlock(), leftMap.getRawOffset(), leftMap.getSize());
++            rightScale = vectorScale(rightMap.getRawValueBlock(), rightMap.getRawOffset(), rightMap.getSize());
++            normLeftMap = mapL2Norm(leftMap, leftScale);
++            normRightMap = mapL2Norm(rightMap, rightScale);
++        }
++
++        double dotProduct = mapDotProduct(varcharIdentical, varcharHashCode, leftMap, leftScale, rightMap, rightScale);
+ 
+         return dotProduct / (normLeftMap * normRightMap);
+     }
+@@ -1687,7 +1697,19 @@ public static Double cosineDistance(
+         return 1.0 - cosineSimilarity;
      }
  
-+    @Test
-+    public void testMemoryPoolChangeListenerSkipsUnchangedMaxBytes()
+-    private static double mapDotProduct(BlockPositionIsIdentical varcharIdentical, BlockPositionHashCode varcharHashCode, SqlMap leftMap, SqlMap rightMap)
++    /// Whether the squares summed up in the norm, and the products of two such vectors, neither overflow nor lose precision to underflow
++    private static boolean isNormInSafeRange(double norm)
 +    {
-+        ResourceGroupSpec userSpec = fractionalGroupSpec("${USER}", "10%", Optional.empty());
-+        ResourceGroupSpec rootSpec = fractionalGroupSpec("global", "100%", Optional.of(ImmutableList.of(userSpec)));
-+        ManagerSpec managerSpec = managerSpec(rootSpec, ImmutableList.of());
++        return norm >= 0x1p-511 && norm <= 0x1p511;
++    }
 +
-+        AtomicReference<Consumer<MemoryPoolInfo>> listenerReference = new AtomicReference<>();
-+        FileResourceGroupConfigurationManager manager = new FileResourceGroupConfigurationManager(
-+                listenerReference::set,
-+                managerSpec);
-+        Consumer<MemoryPoolInfo> listener = listenerReference.get();
-+        assertThat(listener).isNotNull();
++    private static double mapDotProduct(
++            BlockPositionIsIdentical varcharIdentical,
++            BlockPositionHashCode varcharHashCode,
++            SqlMap leftMap,
++            double leftScale,
++            SqlMap rightMap,
++            double rightScale)
+     {
+         int leftRawOffset = leftMap.getRawOffset();
+         Block leftRawKeyBlock = leftMap.getRawKeyBlock();
+@@ -1708,15 +1730,15 @@ private static double mapDotProduct(BlockPositionIsIdentical varcharIdentical, B
+             int rightIndex = rightMapKeys.positionOf(leftRawKeyBlock, leftRawOffset + leftIndex);
+ 
+             if (rightIndex != -1) {
+-                result += DOUBLE.getDouble(leftRawValueBlock, leftRawOffset + leftIndex) *
+-                        DOUBLE.getDouble(rightRawValueBlock, rightRawOffset + rightIndex);
++                result += (DOUBLE.getDouble(leftRawValueBlock, leftRawOffset + leftIndex) * leftScale) *
++                        (DOUBLE.getDouble(rightRawValueBlock, rightRawOffset + rightIndex) * rightScale);
+             }
+         }
+ 
+         return result;
+     }
+ 
+-    private static Double mapL2Norm(SqlMap map)
++    private static Double mapL2Norm(SqlMap map, double scale)
+     {
+         int rawOffset = map.getRawOffset();
+         Block rawValueBlock = map.getRawValueBlock();
+@@ -1727,7 +1749,8 @@ private static Double mapL2Norm(SqlMap map)
+             if (rawValueBlock.isNull(rawOffset + i)) {
+                 return null;
+             }
+-            norm += DOUBLE.getDouble(rawValueBlock, rawOffset + i) * DOUBLE.getDouble(rawValueBlock, rawOffset + i);
++            double value = DOUBLE.getDouble(rawValueBlock, rawOffset + i) * scale;
++            norm += value * value;
+         }
+ 
+         return Math.sqrt(norm);
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/TestArrayVectorFunctions.java` (modified, +138/-2)
+```diff
+@@ -19,12 +19,15 @@
+ import org.junit.jupiter.api.TestInstance;
+ import org.junit.jupiter.api.parallel.Execution;
+ 
++import java.util.function.Consumer;
 +
-+        // Initial pool size update (uneven size to also verify rounding consistency with configureGroup)
-+        listener.accept(memoryPoolInfo(1_000_005, 0));
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
+ import static java.lang.Double.NEGATIVE_INFINITY;
+ import static java.lang.Double.NaN;
+ import static java.lang.Double.POSITIVE_INFINITY;
+ import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.withinPercentage;
+ import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
+ import static org.junit.jupiter.api.parallel.ExecutionMode.CONCURRENT;
+ 
+@@ -302,7 +305,7 @@ void testCosineDistance()
+                 .isEqualTo(NaN);
+         assertThat(assertions.function("cosine_distance", "ARRAY[DOUBLE '-1.7976931348623157E+308']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
+                 .hasType(DOUBLE)
+-                .isEqualTo(NaN);
++                .isEqualTo(0.0);
+         assertThat(assertions.function("cosine_distance", "ARRAY[DOUBLE '1.7976931348623157E+309']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
+                 .hasType(DOUBLE)
+                 .isEqualTo(NaN);
+@@ -407,7 +410,7 @@ void testCosineSimilarity()
+                 .isEqualTo(NaN);
+         assertThat(assertions.function("cosine_similarity", "ARRAY[DOUBLE '-1.7976931348623157E+308']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
+                 .hasType(DOUBLE)
+-                .isEqualTo(NaN);
++                .isEqualTo(1.0);
+         assertThat(assertions.function("cosine_similarity", "ARRAY[DOUBLE '1.7976931348623157E+309']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
+                 .hasType(DOUBLE)
+                 .isEqualTo(NaN);
+@@ -451,4 +454,137 @@ void testCosineSimilarity()
+         assertTrinoExceptionThrownBy(assertions.function("cosine_similarity", "ARRAY[1, 2]", "ARRAY[1]")::evaluate)
+                 .hasMessage("The arguments must have the same length");
+     }
 +
-+        ResourceGroupId aliceId = new ResourceGroupId(new ResourceGroupId("global"), "alice");
-+        CountingResourceGroup alice = new CountingResourceGroup(aliceId);
-+        manager.configure(alice, new SelectionContext<>(aliceId, new ResourceGroupIdTemplate("global.${USER}")));
-+        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(100_001);
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(1);
-+
-+        // Unchanged maxBytes skips regardless of whether reservedBytes is zero or non-zero
-+        listener.accept(memoryPoolInfo(1_000_005, 0));
-+        listener.accept(memoryPoolInfo(1_000_005, 500_000));
-+        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(100_001);
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(1);
-+
-+        // Dynamically added fractional group still initializes with the current memory pool size
-+        ResourceGroupId bobId = new ResourceGroupId(new ResourceGroupId("global"), "bob");
-+        CountingResourceGroup bob = new CountingResourceGroup(bobId);
-+        manager.configure(bob, new SelectionContext<>(bobId, new ResourceGroupIdTemplate("global.${USER}")));
-+        assertThat(bob.getSoftMemoryLimitBytes()).isEqualTo(100_001);
-+        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(1);
-+
-+        // Unchanged maxBytes still skips both groups
-+        listener.accept(memoryPoolInfo(1_000_005, 250_000));
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(1);
-+        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(1);
-+
-+        // Changed maxBytes updates all fractional groups even when reservedBytes is unchanged and non-zero
-+        listener.accept(memoryPoolInfo(2_500_005, 250_000));
-+        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(250_001);
-+        assertThat(bob.getSoftMemoryLimitBytes()).isEqualTo(250_001);
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(2);
-+        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(2);
-+
-+        // Subsequent unchanged maxBytes with zero reservedBytes skips again
-+        listener.accept(memoryPoolInfo(2_500_005, 0));
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(2);
-+        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(2);
-+
-+        // Shrinking to 0 updates all fractional groups
-+        listener.accept(memoryPoolInfo(0, 0));
-+        assertThat(alice.getSoftMemoryLimitBytes()).isEqualTo(0);
-+        assertThat(bob.getSoftMemoryLimitBytes()).isEqualTo(0);
-+        assertThat(alice.getSoftMemoryLimitUpdates()).isEqualTo(3);
-+        assertThat(bob.getSoftMemoryLimitUpdates()).isEqualTo(3);
++    @Test
++    void testEuclideanDistanceOfVeryLargeValues()
++    {
++        assertThat(assertions.function("euclidean_distance", "ARRAY[3e200, 4e200]", "ARRAY[0e0, 0e0]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(5e200));
++        assertThat(assertions.function("euclidean_distance", "ARRAY[1.7976931348623157E308]", "ARRAY[0e0]"))
++                .hasType(DOUBLE)
++                .isEqualTo(Double.MAX_VALUE);
++        assertThat(assertions.function("euclidean_distance", "ARRAY[1.7976931348623157E308]", "ARRAY[-1.7976931348623157E308]"))
++                .hasType(DOUBLE)
++                .isEqualTo(POSITIVE_INFINITY);
 +    }
 +
 +    @Test
-+    public void testMemoryPoolChangeListenerReappliesAfterConcurrentFractionChange()
++    void testEuclideanDistanceOfVerySmallValues()
 +    {
-+        ResourceGroupSpec initialUserSpec = fractionalGroupSpec("${USER}", "50%", Optional.empty());
-+        ResourceGroupSpec updatedUserSpec = fractionalGroupSpec("${USER}", "30%", Optional.empty());
-+        ResourceGroupSpec rootSpec = fractionalGroupSpec("global", "100%", Optional.of(ImmutableList.of(initialUserSpec)));
-+        ManagerSpec managerSpec = managerSpec(rootSpec, ImmutableList.of());
++        assertThat(assertions.function("euclidean_distance", "ARRAY[3e-200, 4e-200]", "ARRAY[0e0, 0e0]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(5e-200));
++        assertThat(assertions.function("euclidean_distance", "ARRAY[3e-160, 4e-160]", "ARRAY[0e0, 0e0]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(5e-160));
++        assertThat(assertions.function("euclidean_distance", "ARRAY[4.9E-324]", "ARRAY[0e0]"))
++                .hasType(DOUBLE)
++                .isEqualTo(Double.MIN_VALUE);
++    }
 +
-+        AtomicReference<Consumer<MemoryPoolInfo>> listenerReference = new AtomicReference<>();
-+        FileResourceGroupConfigurationManager manager = new FileResourceGroupConfigurationManager(
-+                listenerReference::set,
-+                managerSpec);
-+        Consumer<MemoryPoolInfo> listener = listenerReference.get();
-+        assertThat(listener).isNotNull();
++    @Test
++    void testCosineDistanceOfVeryLargeValues()
++    {
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e80, 2e80]", "ARRAY[3e80, 4e80]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e200, 2e200]", "ARRAY[3e200, 4e200]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e200, 2e200]", "ARRAY[3e0, 4e0]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "ARRAY[3e0, 4e0]", "ARRAY[1e200, 2e200]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "ARRAY[1.7976931348623157E308]", "ARRAY[-1.7976931348623157E308]"))
++                .hasType(DOUBLE)
++                .isEqualTo(2.0);
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e200, nan()]", "ARRAY[1e200, 1e0]"))
++                .hasType(DOUBLE)
++                .isEqualTo(NaN);
++    }
 +
-+    
++    @Test
++    void testCosineDistanceOfVerySmallValues()
++    {
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e-90, 2e-90]", "ARRAY[3e-90, 4e-90]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e-200, 2e-200]", "ARRAY[3e-200, 4e-200]"))
++                .hasType(DOUBLE)
++                
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/TestMathFunctions.java` (modified, +87/-0)
+```diff
+@@ -25,6 +25,7 @@
+ import org.junit.jupiter.api.parallel.Execution;
+ 
+ import java.math.BigDecimal;
++import java.util.function.Consumer;
+ 
+ import static com.google.common.base.Preconditions.checkArgument;
+ import static io.trino.spi.StandardErrorCode.DIVISION_BY_ZERO;
+@@ -46,6 +47,7 @@
+ import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
+ import static java.util.Collections.nCopies;
+ import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.withinPercentage;
+ import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
+ import static org.junit.jupiter.api.parallel.ExecutionMode.CONCURRENT;
+ 
+@@ -4037,6 +4039,86 @@ public void testCosineDistance()
+                 .isNull();
+     }
+ 
++    @Test
++    public void testCosineSimilarityOfVeryLargeValues()
++    {
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e200, 4e200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a'], ARRAY[1.7976931348623157E308])", "map(ARRAY['a'], ARRAY[-1.7976931348623157E308])"))
++                .hasType(DOUBLE)
++                .isEqualTo(-1.0);
++    }
++
++    @Test
++    public void testCosineSimilarityOfVerySmallValues()
++    {
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e-200, 2e-200])", "map(ARRAY['a', 'b'], ARRAY[3e-200, 4e-200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e-160, 2e-160])", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])", "map(ARRAY['a', 'b'], ARRAY[1e-160, 2e-160])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e-200, 2e-200])", "map(ARRAY['a', 'b'], ARRAY[3e200, 4e200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a'], ARRAY[4.9E-324])", "map(ARRAY['a'], ARRAY[-4.9E-324])"))
++                .hasType(DOUBLE)
++                .isEqualTo(-1.0);
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a'], ARRAY[0e0])", "map(ARRAY['a'], ARRAY[1e-200])"))
++                .hasType(DOUBLE)
++                .isEqualTo(Double.NaN);
++    }
++
++    @Test
++    public void testCosineDistanceOfVeryLargeValues()
++    {
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e200, 4e200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a'], ARRAY[1.7976931348623157E308])", "map(ARRAY['a'], ARRAY[-1.7976931348623157E308])"))
++                .hasType(DOUBLE)
++                .isEqualTo(2.0);
++    }
++
++    @Test
++    public void testCosineDistanceOfVerySmallValues()
++    {
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e-200, 2e-200])", "map(ARRAY['a', 'b'], ARRAY[3e-200, 4e-200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e-160, 2e-160])", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])", "
+```
+
+---
+
+### Incident Patch 3: `9ce8c77c` (2026-12-31)
+**Commit Message**: Fix internal error in array_join for too large results
+
+The result size was computed in int, so a result over 2 GB failed with
+an internal error that TRY did not catch. The columnar implementation
+detected the overflow, but reported it as an internal error too, and
+could exhaust memory for sizes just below 2 GB.
+
+Such calls now fail with INVALID_FUNCTION_ARGUMENT before the result is
+allocated.
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayJoin.java` (modified, +9/-2)
+```diff
+@@ -36,14 +36,19 @@
+ import java.util.Optional;
+ 
+ import static io.trino.spi.StandardErrorCode.GENERIC_INTERNAL_ERROR;
++import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.BLOCK_POSITION_NOT_NULL;
+ import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.NULLABLE_RETURN;
++import static io.trino.util.Failures.checkCondition;
+ 
+ public final class ArrayJoin
+ {
+     private static final String NAME = "array_join";
+     private static final String DESCRIPTION = "Concatenates the elements of the given array using a delimiter and an optional string to replace nulls";
+ 
++    // See jdk.internal.util.ArraysSupport#SOFT_MAX_ARRAY_LENGTH for an explanation
++    static final int MAX_RESULT_SIZE = Integer.MAX_VALUE - 8;
++
+     private ArrayJoin() {}
+ 
+     @ColumnarScalarSpecializer
+@@ -116,15 +121,17 @@ public static Slice arrayJoin(
+             slices[sliceIndex++] = value;
+         }
+ 
+-        int totalSize = 0;
++        long totalSize = 0;
+         for (Slice slice : slices) {
+             if (slice == null) {
+                 break;
+             }
+             totalSize += slice.length();
+         }
+ 
+-        Slice result = Slices.allocate(totalSize);
++        checkCondition(totalSize <= MAX_RESULT_SIZE, INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
++
++        Slice result = Slices.allocate((int) totalSize);
+         int offset = 0;
+         for (Slice slice : slices) {
+             if (slice == null) {
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ConcatWsBlockProjection.java` (modified, +6/-9)
+```diff
+@@ -119,7 +119,7 @@ public static Block projectArgs(SelectedPositions selectedPositions, SourcePage
+                 throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
+             }
+             totalBytes += rowLength;
+-            if (totalBytes > Integer.MAX_VALUE) {
++            if (totalBytes > ArrayJoin.MAX_RESULT_SIZE) {
+                 throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
+             }
+             resultOffsets[index + 1] = (int) totalBytes;
+@@ -187,7 +187,7 @@ public static Block joinVarcharArray(
+             Block delimiterColumn,
+             @Nullable Block nullReplacementColumn)
+     {
+-        return joinArray(selectedPositions, arrayColumn, delimiterColumn, nullReplacementColumn, Integer.MAX_VALUE, false);
++        return joinArray(selectedPositions, arrayColumn, delimiterColumn, nullReplacementColumn, ArrayJoin.MAX_RESULT_SIZE, false);
+     }
+ 
+     private static Block joinArray(
+@@ -196,7 +196,7 @@ private static Block joinArray(
+             Block separatorColumn,
+             @Nullable Block nullReplacementColumn,
+             int maxOutputLength,
+-            boolean failWithInvalidArgumentOnOverflow)
++            boolean failWithInvalidArgumentOnBatchOverflow)
+     {
+         int positionCount = selectedPositions.size();
+         if (isNullRun(arrayColumn) || isNullRun(separatorColumn) || isNullRun(nullReplacementColumn)) {
+@@ -271,15 +271,12 @@ else if (constantNullReplacement != null) {
+                 rowLength += pieceLength;
+                 hasElement = true;
+                 if (rowLength > maxOutputLength) {
+-                    if (failWithInvalidArgumentOnOverflow) {
+-                        throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
+-                    }
+-                    throw new ArithmeticException("integer overflow");
++                    throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
+                 }
+             }
+             totalBytes += rowLength;
+-            if (totalBytes > Integer.MAX_VALUE) {
+-                if (failWithInvalidArgumentOnOverflow) {
++            if (totalBytes > ArrayJoin.MAX_RESULT_SIZE) {
++                if (failWithInvalidArgumentOnBatchOverflow) {
+                     throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
+                 }
+                 throw new ArithmeticException("integer overflow");
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/type/TestArrayOperators.java` (modified, +44/-0)
+```diff
+@@ -2404,6 +2404,50 @@ public void testArrayJoin()
+                 .hasErrorCode(OPERATOR_NOT_FOUND);
+     }
+ 
++    @Test
++    public void testArrayJoinWhenResultSizeOverflowsToNegative()
++    {
++        assertArrayJoinResultTooLarge("repeat(1, 50000)", "rpad('', 50000, 'y')");
++        assertArrayJoinResultTooLarge("repeat('x', 50000)", "rpad('', 50000, 'y')");
++    }
++
++    @Test
++    public void testArrayJoinWhenResultSizeWrapsToSmallPositive()
++    {
++        assertArrayJoinResultTooLarge("repeat(1, 65537)", "rpad('', 65536, 'y')");
++        assertArrayJoinResultTooLarge("repeat('x', 65537)", "rpad('', 65536, 'y')");
++    }
++
++    @Test
++    public void testArrayJoinWhenResultSizeIsMaxInteger()
++    {
++        assertArrayJoinResultTooLarge("repeat(1, 42967)", "rpad('', 49980, 'y')");
++        assertArrayJoinResultTooLarge("repeat('x', 42967)", "rpad('', 49980, 'y')");
++    }
++
++    @Test
++    public void testArrayJoinWhenNullReplacementsMakeResultTooLarge()
++    {
++        assertArrayJoinResultTooLarge("repeat(CAST(NULL AS integer), 50000)", "CAST('' AS varchar)", "rpad('', 50000, 'y')");
++        assertArrayJoinResultTooLarge("repeat(CAST(NULL AS varchar), 50000)", "CAST('' AS varchar)", "rpad('', 50000, 'y')");
++    }
++
++    private void assertArrayJoinResultTooLarge(String... arguments)
++    {
++        assertTrinoExceptionThrownBy(assertions.function("array_join", arguments)::evaluate)
++                .hasErrorCode(INVALID_FUNCTION_ARGUMENT)
++                .hasMessage("Concatenated string is too large");
++    }
++
++    @Test
++    public void testTryArrayJoinReturnsNullWhenResultTooLarge()
++    {
++        assertThat(assertions.expression("TRY(array_join(a, delimiter))")
++                .binding("a", "repeat(1, 50000)")
++                .binding("delimiter", "rpad('', 50000, 'y')"))
++                .isNull(VARCHAR);
++    }
++
+     @Test
+     public void testCardinality()
+     {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33279** (2026-12-28): Disable SuiteDeltaLakeDatabricks154 in CI (@wendigo)
-- **PR #33277** (closed): Fix array_distinct after a comparator array_sort (@dain)
-- **PR #33272** (2026-12-28): Disable SuiteDeltaLakeDatabricks18 in CI (@wendigo)
-- **PR #33256** (2026-12-29): Reuse JsonStreamWriter across pages in BigQuery (@wendigo)
-- **PR #33249** (2026-12-28): Remove unused split length from OrcRecordReader (@chenjian2664)
-- **PR #33230** (2026-12-29): Pass known sizes for Delta V2 checkpoints (@wendigo)
+- **PR #33628** (2027-01-01): Fix wrong results of theta_sketch_union with GROUP BY (@findepi)
+- **PR #33627** (2026-12-31): Fix wrong result of contains for short IPv4 networks (@findepi)
+- **PR #33626** (2026-12-31): Fix line_interpolate_points OOM for tiny fractions (@findepi)
+- **PR #33625** (2026-12-31): Fix human_readable_seconds for out of range values (@findepi)
+- **PR #33623** (2026-12-31): Fix internal error in contains for malformed CIDR prefix (@findepi)
+- **PR #33621** (2026-12-31): Fix numeric_histogram failure for large bucket counts (@findepi)
 
 ---
 
@@ -2353,35 +2615,72 @@ rounding when calculating fractional memory limits.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Check for signed overflow in Int128Math.remainder
+## X. line_interpolate_points OOM for tiny fractions
 
 **RULE**:
-When implementing operations in `core/trino-spi/src/main/java/io/trino/spi/type/Int128Math.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugin/trino-geospatial/src/main/java/io/trino/plugin/geospatial/GeoFunctions.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `361ce912`: Check for signed overflow in Int128Math.remainder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `24c92574`: line_interpolate_points OOM for tiny fractions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-spi/src/main/java/io/trino/spi/type/Int128Math.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-geospatial/src/main/java/io/trino/plugin/geospatial/GeoFunctions.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        // The remainder is unsigned, so a set high bit means it does not fit in a signed value.
-        if (remainder[0] < 0) {
-            throw overflowException();
+    // A block holds less than 2^31 bytes, and a serialized point takes up to 33 bytes (3D with SRID)
+    private static final int MAX_INTERPOLATED_POINTS = 65_000_000;
+
+        LineString lineString = validateLineInterpolation(geometry, distanceFraction);
+        if (distanceFraction == 0) {
+            return withSrid(lineString.getStartPoint(), geometry.getSRID());
+        }
+        if (distanceFraction == 1) {
+            return withSrid(lineString.getEndPoint(), geometry.getSRID());
         }
 
+        return interpolatePoint(new LengthIndexedLine(lineString), distanceFraction * lineString.getLength(), geometry.getSRID());
+        LineString lineString = validateLineInterpolation(geometry, fractionStep);
+        if (fractionStep == 0 || fractionStep == 1) {
+            BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, 1);
+            GEOMETRY.writeObject(blockBuilder, lineInterpolatePoint(geometry, fractionStep));
+            return blockBuilder.build();
+        double pointCount = Math.floor(1 / fractionStep);
+        if (pointCount > MAX_INTERPOLATED_POINTS) {
+            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction is too small: the number of poi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        List<Point> interpolatedPoints = interpolatePoints(geometry, distanceFraction, false);
+        return interpolatedPoints.getFirst();
+        List<Point> interpolatedPoints = interpolatePoints(geometry, fractionStep, true);
+        BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, interpolatedPoints.size());
+        for (Point point : interpolatedPoints) {
+            GEOMETRY.writeObject(blockBuilder, point);
+        return blockBuilder.build();
+    }
+    private static List<Point> interpolatePoints(Geometry geometry, double fractionStep, boolean repeated)
+    {
+        validateType("line_interpolate_point", geometry, EnumSet.of(LINE_STRING));
+        if (fractionStep < 0 || fractionStep > 1) {
+            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction must be between 0 and 1");
+        LineString lineString = (LineString) geometry;
+
+        if (fractionStep == 0) {
+            return ImmutableList.of(withSrid(lineString.getStartPoint(), geometry.getSRID()));
+        }
+        if (fractionStep == 1) {
+            return ImmutableList.of(withSrid(lineString.getEndPoint(), geometry.getSRID()));
+        }
+
+        int pointCount = repeated ? (int) Ma
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `361ce912` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `24c92574` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

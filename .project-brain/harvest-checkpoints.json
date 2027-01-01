@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T00:22:59.533Z",
+  "last_updated": "2027-01-01T00:42:41.276Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7732,14 +7732,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "61f39149d14dea13f0249a4a08fdde318c5ad31b445e65531a6a6663bb2b74a2",
-      "verified_at": "2026-12-30T12:38:51.356Z",
+      "content_hash": "8844fef8faf5dec01e865151e74ee47a4322fbba03d6412ffb578a23a74a6c7b",
+      "verified_at": "2027-01-01T00:42:41.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T12:38:51.356Z"
+      "last_updated": "2027-01-01T00:42:41.275Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -11272,14 +11272,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-linkwarden-linkwarden",
-      "content_hash": "8fbf26d30e06cedf410f1d329d2eceeebb150e9db8a77eeba3372a87004ca7c8",
-      "verified_at": "2026-12-27T23:03:24.340Z",
+      "content_hash": "246e763418576f876a9d8254cbb38e1c6cb8fc109d715fe1333afdf86cd49e81",
+      "verified_at": "2027-01-01T00:42:33.248Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T23:03:24.340Z"
+      "last_updated": "2027-01-01T00:42:33.248Z"
     },
     "databendlabs/databend": {
       "repository": "databendlabs/databend",
@@ -19792,14 +19792,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-clip-vit-large-patch14",
-      "content_hash": "109c85869e9d23d40bfc6a9f8434c6165a5bb13c075cea9fd3c3e6ace8a7e02b",
-      "verified_at": "2026-12-17T18:57:24.977Z",
+      "content_hash": "bc6d4edb1a26fd449f24b58d017ff1dca7b0ee3dd13356b6e49aa8a7b0ac3372",
+      "verified_at": "2027-01-01T00:42:24.902Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:57:24.977Z"
+      "last_updated": "2027-01-01T00:42:24.902Z"
     },
     "AtomicChat/Inkling-2-Mini-Uncensored-GGUF": {
       "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",

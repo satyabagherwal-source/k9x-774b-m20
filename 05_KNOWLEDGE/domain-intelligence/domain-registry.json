@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T00:23:11.988Z",
+  "last_updated": "2027-01-01T00:42:51.765Z",
   "total_records": 5133,
   "domains": {
     "A": {
@@ -19391,8 +19391,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "fd77b172f9fb127e7126701578f382af93a45056cba82e8f310fcb55b57e908d",
-      "created_at": "2026-12-30T12:38:52.189Z"
+      "content_hash": "126ae78092cce96886f19035b634e23bd55f5944f3ffbc8028caeda16b903368",
+      "created_at": "2027-01-01T00:42:42.340Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -26073,8 +26073,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "0f867954c7f1a900dfff2c86d79408810352b1c9c52338a23b0ed3de42b75abb",
-      "created_at": "2026-12-29T01:11:21.906Z"
+      "content_hash": "5a35543d6c007112c2e058742b6945f16a1e6b064c1b5ab768bf82dcb30ab3a8",
+      "created_at": "2027-01-01T00:42:51.765Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -46677,8 +46677,8 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-large-patch14 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-large-patch14-research-knowledge-intelligence-openai-clip-vit.md",
       "repository": "openai/clip-vit-large-patch14",
-      "content_hash": "c264392fa16756ad77b495dfa1150f9ae06b16c6eed0004f0d226807beefb1a6",
-      "created_at": "2026-12-17T18:57:25.323Z"
+      "content_hash": "259db8ab4af50e5e9cdc3fe6a8bbfe0e61e7eb2172dbede7b1b1283f45cb1332",
+      "created_at": "2027-01-01T00:42:25.461Z"
     },
     "DOM-D-9DE8D876": {
       "record_id": "DOM-D-9DE8D876",
@@ -46728,8 +46728,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-large-patch14-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-large-patch14-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openai-clip-vit-large-patch14-learnings",
-      "content_hash": "72e79cdc2b6ed25dfc5a837048f7bf22f9fc61b90cc93cafb55660e55e3c03ec",
-      "created_at": "2026-12-17T18:57:41.962Z"
+      "content_hash": "4290c0c79ea689aad7a1ca254e6ef80aa461638b9eaaaaf8d2cc7a5f4bacd2d2",
+      "created_at": "2027-01-01T00:42:46.763Z"
     },
     "DOM-D-AC435FD0": {
       "record_id": "DOM-D-AC435FD0",
@@ -86737,8 +86737,8 @@
       "title": "Technical Construction Intelligence: linkwarden/linkwarden Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkwarden-linkwarden-technical-construction-intelligence-linkwarden-linkwarden-.md",
       "repository": "linkwarden/linkwarden",
-      "content_hash": "4f8c3917bf18df1fdd3ab22bac35efc010219f710296254aab98ff8bfcfa0a3d",
-      "created_at": "2026-12-24T23:42:58.715Z"
+      "content_hash": "b363be89f1b59cc71d100c1cfd0dc6e05f73e69c05179471babf32f8e2fc6cb6",
+      "created_at": "2027-01-01T00:42:34.372Z"
     },
     "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria",
@@ -86746,8 +86746,8 @@
       "title": "Technical Construction Intelligence: linkwarden-linkwarden-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkwarden-linkwarden-learnings-technical-construction-intelligence-linkwarden-l.md",
       "repository": "linkwarden-linkwarden-learnings",
-      "content_hash": "39299bed3397da659a1a7a777e013a00ea72af45761487ea5bf1fd9a173c6ceb",
-      "created_at": "2026-12-24T23:43:17.127Z"
+      "content_hash": "4cef6f46ac6cc06f7fefacafe8a0bdf78c650ec902f28e52c7408ce884f1f7a6",
+      "created_at": "2027-01-01T00:42:48.631Z"
     },
     "domain_intelligence-human-need-intelligence-goharbor-harbor-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-goharbor-harbor-learnings-core-invariants",

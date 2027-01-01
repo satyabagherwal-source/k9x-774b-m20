@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "fa3e4677",
+    "sourceVersion": "ebea049f",
     "license": "Apache-2.0",
-    "contentHash": "61f39149d14dea13f0249a4a08fdde318c5ad31b445e65531a6a6663bb2b74a2",
-    "lastHarvestedAt": "2026-12-30T12:38:51.346Z",
+    "contentHash": "8844fef8faf5dec01e865151e74ee47a4322fbba03d6412ffb578a23a74a6c7b",
+    "lastHarvestedAt": "2027-01-01T00:42:41.263Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -7483,10 +7483,10 @@
     "repository": "linkwarden/linkwarden",
     "platform": "github",
     "sourceUrl": "https://github.com/linkwarden/linkwarden",
-    "sourceVersion": "8691bf1b",
+    "sourceVersion": "3bfe4e55",
     "license": "AGPL-3.0",
-    "contentHash": "8fbf26d30e06cedf410f1d329d2eceeebb150e9db8a77eeba3372a87004ca7c8",
-    "lastHarvestedAt": "2026-12-27T23:03:24.328Z",
+    "contentHash": "246e763418576f876a9d8254cbb38e1c6cb8fc109d715fe1333afdf86cd49e81",
+    "lastHarvestedAt": "2027-01-01T00:42:33.235Z",
     "learningId": "learn-github-linkwarden-linkwarden"
   },
   "databendlabs-databend": {
@@ -13135,8 +13135,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-large-patch14",
     "sourceVersion": "hf-openai-clip-vit-large-patch14",
     "license": "Open-Source",
-    "contentHash": "109c85869e9d23d40bfc6a9f8434c6165a5bb13c075cea9fd3c3e6ace8a7e02b",
-    "lastHarvestedAt": "2026-12-17T18:57:24.960Z",
+    "contentHash": "bc6d4edb1a26fd449f24b58d017ff1dca7b0ee3dd13356b6e49aa8a7b0ac3372",
+    "lastHarvestedAt": "2027-01-01T00:42:24.889Z",
     "learningId": "learn-huggingface-openai-clip-vit-large-patch14"
   },
   "hf-atomicchat-inkling-2-mini-uncensored-gguf": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `fa3e4677`  
+> **Source Version**: `ebea049f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T12:38:49.183Z  
+> **Timestamp**: 2027-01-01T00:42:38.708Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T12:38:49.178Z  
+> **Harvest Timestamp**: 2027-01-01T00:42:38.701Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13633 stars
+- **Stars / Engagement**: 13635 stars
 
 ---
 
@@ -1854,331 +1854,723 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c32c4c1` (2026-12-24)
-**Commit Message**: Extract the semi-join probe loop
+### Incident Patch 1: `24c92574` (2026-12-31)
+**Commit Message**: Fix line_interpolate_points OOM for tiny fractions
 
-The semi-join operator computed each probe row's match flag, with the
-SQL null rules for a null probe key and a build set that holds null,
-inline in its page transformation alongside waiting for the build. A
-later execution engine that probes the same set needs that loop, and a
-copy would drift from this operator.
+A tiny fraction asked for up to 2^31-1 points and failed with an
+OutOfMemoryError, which terminates the server. Reject fractions that
+give more points than surely fit in an array block, and write the
+points directly to the block to use less memory.
 
-Move the loop into a static helper that takes the key block and the
-built set and returns the match block; the operator calls it once the
-set is ready. Behavior does not change.
+Also reject a NaN fraction, as other fractions out of range. It gave
+an empty array, or the end point in line_interpolate_point.
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/HashSemiJoinOperator.java` (modified, +29/-28)
+**File**: `plugin/trino-geospatial/src/main/java/io/trino/plugin/geospatial/GeoFunctions.java` (modified, +37/-29)
 ```diff
-@@ -184,39 +184,40 @@ public TransformationState<Page> process(Page inputPage)
-                 channelSet = getFutureValue(channelSetFuture);
-                 localMemoryContext.setBytes(0);
-             }
--            // use an effectively-final local variable instead of the non-final instance field inside the loop
--            ChannelSet channelSet = requireNonNull(this.channelSet, "channelSet is null");
--
--            // create the block builder for the new boolean column
--            // we know the exact size required for the block
--            BlockBuilder blockBuilder = BOOLEAN.createFixedSizeBlockBuilder(inputPage.getPositionCount());
--
--            Block probeBlock = inputPage.getBlock(probeJoinChannel).copyRegion(0, inputPage.getPositionCount());
--            boolean probeMayHaveNull = probeBlock.mayHaveNull();
--
--            // update hashing strategy to use probe cursor
--            for (int position = 0; position < inputPage.getPositionCount(); position++) {
--                if (probeMayHaveNull && probeBlock.isNull(position)) {
--                    if (channelSet.isEmpty()) {
--                        BOOLEAN.writeBoolean(blockBuilder, false);
--                    }
--                    else {
--                        blockBuilder.appendNull();
--                    }
-+            // add the new boolean column to the page
-+            return ofResult(inputPage.appendColumn(probe(inputPage.getBlock(probeJoinChannel), requireNonNull(channelSet, "channelSet is null"))));
-+        }
-+    }
+@@ -147,6 +147,9 @@ public final class GeoFunctions
+     private static final float MIN_LONGITUDE = -180;
+     private static final float MAX_LONGITUDE = 180;
+ 
++    // A block holds less than 2^31 bytes, and a serialized point takes up to 33 bytes (3D with SRID)
++    private static final int MAX_INTERPOLATED_POINTS = 65_000_000;
 +
-+    private static Block probe(Block keys, ChannelSet channelSet)
-+    {
-+        // create the block builder for the new boolean column
-+        // we know the exact size required for the block
-+        BlockBuilder blockBuilder = BOOLEAN.createFixedSizeBlockBuilder(keys.getPositionCount());
-+
-+        Block probeBlock = keys.copyRegion(0, keys.getPositionCount());
-+        boolean probeMayHaveNull = probeBlock.mayHaveNull();
-+
-+        for (int position = 0; position < probeBlock.getPositionCount(); position++) {
-+            if (probeMayHaveNull && probeBlock.isNull(position)) {
-+                if (channelSet.isEmpty()) {
-+                    BOOLEAN.writeBoolean(blockBuilder, false);
-                 }
-                 else {
--                    boolean contains = channelSet.contains(probeBlock, position);
--                    if (!contains && channelSet.containsNull()) {
--                        blockBuilder.appendNull();
--                    }
--                    else {
--                        BOOLEAN.writeBoolean(blockBuilder, contains);
--                    }
-+                    blockBuilder.appendNull();
-+                }
-+            }
-+            else {
-+                boolean contains = channelSet.contains(probeBlock, position);
-+                if (!contains && channelSet.containsNull()) {
-+                    blockBuilder.appendNull();
-+                }
-+                else {
-+                    BOOLEAN.writeBoolean(blockBuilder, contains);
-                 }
-             }
--            // add the new boolean column to the page
--            return ofResult(inputPage.appendColumn(blockBuilder.build()));
+     private static final int HADOOP_SHAPE_SIZE_WKID = 4;
+     private static final int HADOOP_SHAPE_SIZE_TYPE = 1;
+ 
+@@ -1004,8 +1007,15 @@ public static Geometry lineInterpolatePoint(
+             return null;
          }
-+        return blockBuilder.build();
+ 
+-        List<Point> interpolatedPoints = interpolatePoints(geometry, distanceFraction, false);
+-        return interpolatedPoints.getFirst();
++        LineString lineString = validateLineInterpolation(geometry, distanceFraction);
++        if (distanceFraction == 0) {
++            return withSrid(lineString.getStartPoint(), geometry.getSRID());
++        }
++        if (distanceFraction == 1) {
++            return withSrid(lineString.getEndPoint(), geometry.getSRID());
++        }
++
++        return interpolatePoint(new LengthIndexedLine(lineString), distanceFraction * lineString.getLength(), geometry.getSRID());
      }
  
-     private static <T> ListenableFuture<Void> asVoid(ListenableFuture<T> future)
+     @SqlNullable
+@@ -1020,43 +1030,41 @@ public static Block lineInterpolatePoints(
+             return null;
+         }
+ 
+-        List<Point> interpolatedPoints = interpolatePoints(geometry, fractionStep, true);
+-        BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, interpolatedPoints.size());
+-        for (Point point : interpolatedPoints) {
+-            GEOMETRY.writeObject(blockBuilder, point);
++        LineString lineString = validateLineInterpolation(geometry, fractionStep);
++        if (fractionStep == 0 || fractionStep == 1) {
++            BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, 1);
++            GEOMETRY.writeObject(blockBuilder, lineInterpolatePoint(geometry, fractionStep));
++            return blockBuilder.build();
+         }
+-        return blockBuilder.build();
+-    }
+ 
+-    private static List<Point> interpolatePoints(Geometry geometry, double fractionStep, boolean repeated)
+-    {
+-        validateType("line_interpolate_point", geometry, EnumSet.of(LINE_STRING));
+-        if (fractionStep < 0 || fractionStep > 1) {
+-            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction must be between 0 and 1");
++        double pointCount = Math.floor(1 / fractionStep);
++        if (pointCount > MAX_INTERPOLATED_POINTS) {
++            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction is too small: the number of points must not exceed " + MAX_INTERPOLATED_POINTS);
+         }
+ 
+-        LineString lineString = (LineString) geometry;
+         LengthIndexedLine indexedLine = new LengthIndexedLine(lineString);
+         double lineLength = lineString.getLength();
+-
+-        if (fractionStep == 0) {
+-            return ImmutableList.of(withSrid(lineString.getStartPoint(), geometry.getSRID()));
+-        }
+-        if (fractionStep == 1) {
+-            return ImmutableList.of(withSrid(lineString.getEndPoint(), geometry.getSRID()));
+-        }
+-
+-        int pointCount = repeated ? (int) Math.floor(1 / fractionStep) : 1;
+-        List<Point> interpolatedPoints = new ArrayList<>(pointCount);
+-
++        BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, (int) pointCount);
+         double currentFraction = fractionStep;
+-        while (interpolatedPoints.size() < pointCount) {
+-            Coordinate coord = indexedLine.extractPoint(currentFraction * lineLength);
+-            interpolatedPoints.add(withSrid(GEOMETRY_FACTORY.createPoint(coord), geometry.getSRID()));
++        for (int i = 0; i < pointCount; i++) {
++            GEOMETRY.writeObject(blockBuilder, interpolatePoint(indexedLine, currentFraction * lineLength, geometry.getSRID()));
+             currentFraction += fractionStep;
+         }
++        return blockBuilder.build();
++    }
++
++    private static LineString validateLineInterpolation(Geometry geometry, double fraction)
++    {
++        validateType("line_interpolate_point", geometry, EnumSet.of(LINE_STRING));
++        if (isNaN(fraction) || fraction < 0 || fraction > 1) {
++            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction must be between 0 and 1");
++        }
++        return (LineString) geometry;
++    }
+ 
+-        return interpolatedPoints;
++    private static Point interpolatePoint(LengthIndexedLine indexedLine, double distance, int srid)
++    {
++        return withSrid(GEOMETRY_FACTORY.createPoint(indexedLine.extractPoint(distance)), srid);
+     }
+ 
+     @SqlNullable
+```
+
+**File**: `plugin/trino-geospatial/src/test/java/io/trino/plugin/geospatial/TestGeoFunctions.java` (modified, +21/-0)
+```diff
+@@ -43,6 +43,7 @@
+ import static io.trino.plugin.geospatial.GeoTestUtils.assertSpatialArrayEquals;
+ import static io.trino.plugin.geospatial.GeoTestUtils.assertSpatialEquals;
+ import static io.trino.plugin.geospatial.GeometryType.GEOMETRY;
++import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+ import static io.trino.spi.type.BooleanType.BOOLEAN;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.spi.type.IntegerType.INTEGER;
+@@ -882,6 +883,9 @@ public void testLineInterpolatePoint()
+         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_point", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "2.0")::evaluate)
+                 .hasMessage("fraction must be between 0 and 1");
+ 
++        assertTrinoExceptionThrownBy(assertions.function("line_interpolate_point", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "nan()")::evaluate)
++                .hasMessage("fraction must be between 0 and 1");
++
+         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_point", "ST_GeometryFromText('POLYGON ((0 0, 1 1, 0 1, 1 0, 0 0))')", "0.2")::evaluate)
+                 .hasMessage("line_interpolate_point only applies to LINE_STRING. Input type is: POLYGON");
+     }
+@@ -904,10 +908,27 @@ public void testLineInterpolatePoints()
+         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "2.0")::evaluate)
+                 .hasMessage("fraction must be between 0 and 1");
+ 
++        assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "nan()")::evaluate)
++                .hasMessage("fraction must be between 0 and 1");
++
+         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('POLYGON ((0 0, 1 1, 0 1, 1 0, 0 0))')", "0.2")::evaluate)
+                 .hasMessage("line_interpolate_point only applies to LINE_STRING. Input type is: POLYGON");
+     }
+ 
++    @Test
++    public void testLineInterpolatePointsTooManyPoints()
++    {
++        for (String fraction : List.of("1e-8", "1e-9", "1e-300", "4.9e-324")) {
++            assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING (0 0, 1 1)')", fraction)::evaluate)
++                    .hasErrorCode(INVALID_FUNCTION_ARGUMENT)
++                    .hasMessage("fraction is too small: the number of points must not exceed 65000000");
++        }
++
++        assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING Z (0 0 0, 1 1 1)')", "1.4e-8")::evaluate)
++                .hasErrorCode(INVALID_FUNCTION_ARGUMENT)
++                .hasMessage("fraction is too small: the number of points must not exceed 65000000");
++    }
++
+     @Test
+     public void testLineHelperSridAndZPropagation()
+     {
 ```
 
 ---
 
-### Incident Patch 2: `fd9d5116` (2026-12-30)
-**Commit Message**: Fix flaky BigQuery page sink reconnect test
+### Incident Patch 2: `3471a58c` (2026-12-31)
+**Commit Message**: Fix vector distances for very large or small values
 
-The reconnect test ended the active AppendRows stream with an error
-from the test thread and appended the next page right away. When the
-writer's append thread was still delivering the previous response
-inside the in-process transport, the close was queued behind it, so
-the writer was not yet marked closed. The sink reused it, and the
-queued close then failed the second append with the injected quota
-error.
+cosine_similarity, cosine_distance and euclidean_distance sum squares
+of the vector elements. The squares overflowed or underflowed for large
+or small values, so the result was 0, NaN or Infinity, or the query
+failed claiming that the vector magnitude is zero.
 
-Wait until the client has handled the close before appending the
-next page.
+When a sum of squares is out of the range where it is accurate, compute
+the result again from values scaled by a power of two. Results for
+other inputs do not change.
 
-**File**: `plugin/trino-bigquery/src/test/java/io/trino/plugin/bigquery/TestBigQueryPageSink.java` (modified, +43/-0)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayVectorFunctions.java` (modified, +63/-0)
 ```diff
-@@ -34,7 +34,15 @@
- import com.google.protobuf.InvalidProtocolBufferException;
- import com.google.rpc.Status;
- import io.airlift.slice.Slice;
-+import io.grpc.CallOptions;
-+import io.grpc.Channel;
-+import io.grpc.ClientCall;
-+import io.grpc.ClientInterceptor;
-+import io.grpc.ForwardingClientCall.SimpleForwardingClientCall;
-+import io.grpc.ForwardingClientCallListener.SimpleForwardingClientCallListener;
- import io.grpc.ManagedChannel;
-+import io.grpc.Metadata;
-+import io.grpc.MethodDescriptor;
- import io.grpc.Server;
- import io.grpc.StatusRuntimeException;
- import io.grpc.inprocess.InProcessChannelBuilder;
-@@ -268,6 +276,7 @@ private static final class TestingBigQueryWriteServer
-         private final List<RowData> receivedRows = synchronizedList(new ArrayList<>());
-         private final CountDownLatch requestReceived = new CountDownLatch(1);
-         private final AtomicReference<CountDownLatch> streamClosed = new AtomicReference<>(new CountDownLatch(1));
-+        private final AtomicReference<CountDownLatch> clientStreamClosed = new AtomicReference<>(new CountDownLatch(1));
-         private final AtomicReference<StreamObserver<AppendRowsResponse>> activeResponseObserver = new AtomicReference<>();
-         private final Server server;
-         private final ManagedChannel channel;
-@@ -378,6 +387,36 @@ public void onCompleted()
-                     .start();
-             channel = InProcessChannelBuilder.forName(serverName)
-                     .directExecutor()
-+                    .intercept(new ClientInterceptor()
-+                    {
-+                        @Override
-+                        public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next)
-+                        {
-+                            ClientCall<ReqT, RespT> call = next.newCall(method, callOptions);
-+                            if (!method.getFullMethodName().equals(BigQueryWriteGrpc.getAppendRowsMethod().getFullMethodName())) {
-+                                return call;
-+                            }
-+                            CountDownLatch currentClientStreamClosed = new CountDownLatch(1);
-+                            clientStreamClosed.set(currentClientStreamClosed);
-+                            return new SimpleForwardingClientCall<>(call)
-+                            {
-+                                @Override
-+                                public void start(Listener<RespT> responseListener, Metadata headers)
-+                                {
-+                                    super.start(new SimpleForwardingClientCallListener<>(responseListener)
-+                                    {
-+                                        @Override
-+                                        public void onClose(io.grpc.Status status, Metadata trailers)
-+                                        {
-+                                            // The writer records the close inside super.onClose, so count down after it
-+                                            super.onClose(status, trailers);
-+                                            currentClientStreamClosed.countDown();
-+                                        }
-+                                    }, headers);
-+                                }
-+                            };
-+                        }
-+                    })
-                     .build();
-             BigQueryWriteSettings settings = BigQueryWriteSettings.newBuilder()
-                     .setCredentialsProvider(NoCredentialsProvider.create())
-@@ -406,8 +445,12 @@ public BigQueryPageSink pageSink()
+@@ -40,9 +40,31 @@ public static double euclideanDistance(@SqlType("array(double)") Block first, @S
+             double diff = DOUBLE.getDouble(first, i) - DOUBLE.getDouble(second, i);
+             sum += diff * diff;
+         }
++        if (sum < Double.MIN_NORMAL || sum == Double.POSITIVE_INFINITY) {
++            return scaledEuclideanDistance(first, second);
++        }
+         return Math.sqrt(sum);
+     }
+ 
++    private static double scaledEuclideanDistance(Block first, Block second)
++    {
++        double max = 0.0;
++        for (int i = 0; i < first.getPositionCount(); i++) {
++            max = Math.max(max, Math.abs(DOUBLE.getDouble(first, i) - DOUBLE.getDouble(second, i)));
++        }
++        if (max == 0) {
++            return 0.0;
++        }
++
++        double scale = scaleForMaximum(max);
++        double sum = 0.0;
++        for (int i = 0; i < first.getPositionCount(); i++) {
++            double diff = (DOUBLE.getDouble(first, i) - DOUBLE.getDouble(second, i)) * scale;
++            sum += diff * diff;
++        }
++        return Math.sqrt(sum) / scale;
++    }
++
+     @Description("Calculates the dot product between two vectors")
+     @ScalarFunction
+     @SqlType(StandardTypes.DOUBLE)
+@@ -80,6 +102,31 @@ public static Double cosineSimilarity(@SqlType("array(double)") Block first, @Sq
+             dotProduct += firstValue * secondValue;
          }
  
-         public void failActiveStream(io.grpc.Status status)
-+                throws InterruptedException
-         {
-+            CountDownLatch closed = clientStreamClosed.get();
-             activeResponseObserver.get().onError(status.asRuntimeException());
-+            // The in-process transport can deliver the close to the writer after onError returns
-+            assertThat(closed.await(10, SECONDS)).isTrue();
++        double magnitudeProduct = firstMagnitude * secondMagnitude;
++        // When all of these are in the normal range, the dot product did not overflow (Cauchy-Schwarz inequality),
++        // and precision lost to underflow of individual products is within the regular rounding error
++        if (firstMagnitude >= Double.MIN_NORMAL && secondMagnitude >= Double.MIN_NORMAL && magnitudeProduct >= Double.MIN_NORMAL && magnitudeProduct <= Double.MAX_VALUE) {
++            return dotProduct / Math.sqrt(magnitudeProduct);
++        }
++        return scaledCosineSimilarity(first, second);
++    }
++
++    private static double scaledCosineSimilarity(Block first, Block second)
++    {
++        double firstScale = vectorScale(first, 0, first.getPositionCount());
++        double secondScale = vectorScale(second, 0, second.getPositionCount());
++
++        double firstMagnitude = 0.0;
++        double secondMagnitude = 0.0;
++        double dotProduct = 0.0;
++        for (int i = 0; i < first.getPositionCount(); i++) {
++            double firstValue = DOUBLE.getDouble(first, i) * firstScale;
++            double secondValue = DOUBLE.getDouble(second, i) * secondScale;
++            firstMagnitude += firstValue * firstValue;
++            secondMagnitude += secondValue * secondValue;
++            dotProduct += firstValue * secondValue;
++        }
++
+         checkCondition(firstMagnitude != 0 && secondMagnitude != 0, INVALID_FUNCTION_ARGUMENT, "Vector magnitude cannot be zero");
+         return dotProduct / Math.sqrt(firstMagnitude * secondMagnitude);
+     }
+@@ -96,4 +143,20 @@ public static Double cosineDistance(@SqlType("array(double)") Block first, @SqlT
+         }
+         return 1.0 - cosineSimilarity;
+     }
++
++    /// Returns a power of two that brings the largest absolute value in the vector close to 1,
++    /// so that squares of the scaled values can be summed without overflow or underflow.
++    static double vectorScale(Block block, int offset, int length)
++    {
++        double max = 0.0;
++        for (int i = 0; i < length; i++) {
++            max = Math.max(max, Math.abs(DOUBLE.getDouble(block, offset + i)));
++        }
++        return scaleForMaximum(max);
++    }
++
++    private static double scaleForMaximum(double max)
++    {
++        return Math.scalb(1.0, -Math.getExponent(max));
++    }
+ }
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/MathFunctions.java` (modified, +31/-8)
+```diff
+@@ -53,6 +53,7 @@
+ import java.util.concurrent.ThreadLocalRandom;
+ 
+ import static io.airlift.slice.Slices.utf8Slice;
++import static io.trino.operator.scalar.ArrayVectorFunctions.vectorScale;
+ import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+ import static io.trino.spi.StandardErrorCode.NUMERIC_VALUE_OUT_OF_RANGE;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.BLOCK_POSITION;
+@@ -1649,14 +1650,23 @@ public static Double cosineSimilarity(
+             @SqlType("map(varchar,double)") SqlMap leftMap,
+             @SqlType("map(varchar,double)") SqlMap rightMap)
+     {
+-        Double normLeftMap = mapL2Norm(leftMap);
+-        Double normRightMap = mapL2Norm(rightMap);
++        double leftScale = 1.0;
++        double rightScale = 1.0;
++        Double normLeftMap = mapL2Norm(leftMap, leftScale);
++        Double normRightMap = mapL2Norm(rightMap, rightScale);
+ 
+         if (normLeftMap == null || normRightMap == null) {
+             return null;
          }
  
-         public int createWriteStreamCalls()
+-        double dotProduct = mapDotProduct(varcharIdentical, varcharHashCode, leftMap, rightMap);
++        if (!isNormInSafeRange(normLeftMap) || !isNormInSafeRange(normRightMap)) {
++            leftScale = vectorScale(leftMap.getRawValueBlock(), leftMap.getRawOffset(), leftMap.getSize());
++            rightScale = vectorScale(rightMap.getRawValueBlock(), rightMap.getRawOffset(), rightMap.getSize());
++            normLeftMap = mapL2Norm(leftMap, leftScale);
++            normRightMap = mapL2Norm(rightMap, rightScale);
++        }
++
++        double dotProduct = mapDotProduct(varcharIdentical, varcharHashCode, leftMap, leftScale, rightMap, rightScale);
+ 
+         return dotProduct / (normLeftMap * normRightMap);
+     }
+@@ -1687,7 +1697,19 @@ public static Double cosineDistance(
+         return 1.0 - cosineSimilarity;
+     }
+ 
+-    private static double mapDotProduct(BlockPositionIsIdentical varcharIdentical, BlockPositionHashCode varcharHashCode, SqlMap leftMap, SqlMap rightMap)
++    /// Whether the squares summed up in the norm, and the products of two such vectors, neither overflow nor lose precision to underflow
++    private static boolean isNormInSafeRange(double norm)
++    {
++        return norm >= 0x1p-511 && norm <= 0x1p511;
++    }
++
++    private static double mapDotProduct(
++            BlockPositionIsIdentical varcharIdentical,
++            BlockPositionHashCode varcharHashCode,
++            SqlMap leftMap,
++            double leftScale,
++            SqlMap rightMap,
++            double rightScale)
+     {
+         int leftRawOffset = leftMap.getRawOffset();
+         Block leftRawKeyBlock = leftMap.getRawKeyBlock();
+@@ -1708,15 +1730,15 @@ private static double mapDotProduct(BlockPositionIsIdentical varcharIdentical, B
+             int rightIndex = rightMapKeys.positionOf(leftRawKeyBlock, leftRawOffset + leftIndex);
+ 
+             if (rightIndex != -1) {
+-                result += DOUBLE.getDouble(leftRawValueBlock, leftRawOffset + leftIndex) *
+-                        DOUBLE.getDouble(rightRawValueBlock, rightRawOffset + rightIndex);
++                result += (DOUBLE.getDouble(leftRawValueBlock, leftRawOffset + leftIndex) * leftScale) *
++                        (DOUBLE.getDouble(rightRawValueBlock, rightRawOffset + rightIndex) * rightScale);
+             }
+         }
+ 
+         return result;
+     }
+ 
+-    private static Double mapL2Norm(SqlMap map)
++    private static Double mapL2Norm(SqlMap map, double scale)
+     {
+         int rawOffset = map.getRawOffset();
+         Block rawValueBlock = map.getRawValueBlock();
+@@ -1727,7 +1749,8 @@ private static Double mapL2Norm(SqlMap map)
+             if (rawValueBlock.isNull(rawOffset + i)) {
+                 return null;
+             }
+-            norm += DOUBLE.getDouble(rawValueBlock, rawOffset + i) * DOUBLE.getDouble(rawValueBlock, rawOffset + i);
++            double value = DOUBLE.getDouble(rawValueBlock, rawOffset + i) * scale;
++            norm += value * value;
+         }
+ 
+         return Math.sqrt(norm);
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/TestArrayVectorFunctions.java` (modified, +138/-2)
+```diff
+@@ -19,12 +19,15 @@
+ import org.junit.jupiter.api.TestInstance;
+ import org.junit.jupiter.api.parallel.Execution;
+ 
++import java.util.function.Consumer;
++
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
+ import static java.lang.Double.NEGATIVE_INFINITY;
+ import static java.lang.Double.NaN;
+ import static java.lang.Double.POSITIVE_INFINITY;
+ import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.withinPercentage;
+ import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
+ import static org.junit.jupiter.api.parallel.ExecutionMode.CONCURRENT;
+ 
+@@ -302,7 +305,7 @@ void testCosineDistance()
+                 .isEqualTo(NaN);
+         assertThat(assertions.function("cosine_distance", "ARRAY[DOUBLE '-1.7976931348623157E+308']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
+                 .hasType(DOUBLE)
+-                .isEqualTo(NaN);
++                .isEqualTo(0.0);
+         assertThat(assertions.function("cosine_distance", "ARRAY[DOUBLE '1.7976931348623157E+309']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
+                 .hasType(DOUBLE)
+                 .isEqualTo(NaN);
+@@ -407,7 +410,7 @@ void testCosineSimilarity()
+                 .isEqualTo(NaN);
+         assertThat(assertions.function("cosine_similarity", "ARRAY[DOUBLE '-1.7976931348623157E+308']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
+                 .hasType(DOUBLE)
+-                .isEqualTo(NaN);
++                .isEqualTo(1.0);
+         assertThat(assertions.function("cosine_similarity", "ARRAY[DOUBLE '1.7976931348623157E+309']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
+                 .hasType(DOUBLE)
+                 .isEqualTo(NaN);
+@@ -451,4 +454,137 @@ void testCosineSimilarity()
+         assertTrinoExceptionThrownBy(assertions.function("cosine_similarity", "ARRAY[1, 2]", "ARRAY[1]")::evaluate)
+                 .hasMessage("The arguments must have the same length");
+     }
++
++    @Test
++    void testEuclideanDistanceOfVeryLargeValues()
++    {
++        assertThat(assertions.function("euclidean_distance", "ARRAY[3e200, 4e200]", "ARRAY[0e0, 0e0]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(5e200));
++        assertThat(assertions.function("euclidean_distance", "ARRAY[1.7976931348623157E308]", "ARRAY[0e0]"))
++                .hasType(DOUBLE)
++                .isEqualTo(Double.MAX_VALUE);
++        assertThat(assertions.function("euclidean_distance", "ARRAY[1.7976931348623157E308]", "ARRAY[-1.7976931348623157E308]"))
++                .hasType(DOUBLE)
++                .isEqualTo(POSITIVE_INFINITY);
++    }
++
++    @Test
++    void testEuclideanDistanceOfVerySmallValues()
++    {
++        assertThat(assertions.function("euclidean_distance", "ARRAY[3e-200, 4e-200]", "ARRAY[0e0, 0e0]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(5e-200));
++        assertThat(assertions.function("euclidean_distance", "ARRAY[3e-160, 4e-160]", "ARRAY[0e0, 0e0]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(5e-160));
++        assertThat(assertions.function("euclidean_distance", "ARRAY[4.9E-324]", "ARRAY[0e0]"))
++                .hasType(DOUBLE)
++                .isEqualTo(Double.MIN_VALUE);
++    }
++
++    @Test
++    void testCosineDistanceOfVeryLargeValues()
++    {
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e80, 2e80]", "ARRAY[3e80, 4e80]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e200, 2e200]", "ARRAY[3e200, 4e200]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e200, 2e200]", "ARRAY[3e0, 4e0]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "ARRAY[3e0, 4e0]", "ARRAY[1e200, 2e200]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "ARRAY[1.7976931348623157E308]", "ARRAY[-1.7976931348623157E308]"))
++                .hasType(DOUBLE)
++                .isEqualTo(2.0);
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e200, nan()]", "ARRAY[1e200, 1e0]"))
++                .hasType(DOUBLE)
++                .isEqualTo(NaN);
++    }
++
++    @Test
++    void testCosineDistanceOfVerySmallValues()
++    {
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e-90, 2e-90]", "ARRAY[3e-90, 4e-90]"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "ARRAY[1e-200, 2e-200]", "ARRAY[3e-200, 4e-200]"))
++                .hasType(DOUBLE)
++                
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/TestMathFunctions.java` (modified, +87/-0)
+```diff
+@@ -25,6 +25,7 @@
+ import org.junit.jupiter.api.parallel.Execution;
+ 
+ import java.math.BigDecimal;
++import java.util.function.Consumer;
+ 
+ import static com.google.common.base.Preconditions.checkArgument;
+ import static io.trino.spi.StandardErrorCode.DIVISION_BY_ZERO;
+@@ -46,6 +47,7 @@
+ import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
+ import static java.util.Collections.nCopies;
+ import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.withinPercentage;
+ import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
+ import static org.junit.jupiter.api.parallel.ExecutionMode.CONCURRENT;
+ 
+@@ -4037,6 +4039,86 @@ public void testCosineDistance()
+                 .isNull();
+     }
+ 
++    @Test
++    public void testCosineSimilarityOfVeryLargeValues()
++    {
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e200, 4e200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a'], ARRAY[1.7976931348623157E308])", "map(ARRAY['a'], ARRAY[-1.7976931348623157E308])"))
++                .hasType(DOUBLE)
++                .isEqualTo(-1.0);
++    }
++
++    @Test
++    public void testCosineSimilarityOfVerySmallValues()
++    {
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e-200, 2e-200])", "map(ARRAY['a', 'b'], ARRAY[3e-200, 4e-200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e-160, 2e-160])", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])", "map(ARRAY['a', 'b'], ARRAY[1e-160, 2e-160])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e-200, 2e-200])", "map(ARRAY['a', 'b'], ARRAY[3e200, 4e200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.9838699100999074));
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a'], ARRAY[4.9E-324])", "map(ARRAY['a'], ARRAY[-4.9E-324])"))
++                .hasType(DOUBLE)
++                .isEqualTo(-1.0);
++        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a'], ARRAY[0e0])", "map(ARRAY['a'], ARRAY[1e-200])"))
++                .hasType(DOUBLE)
++                .isEqualTo(Double.NaN);
++    }
++
++    @Test
++    public void testCosineDistanceOfVeryLargeValues()
++    {
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e200, 4e200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a'], ARRAY[1.7976931348623157E308])", "map(ARRAY['a'], ARRAY[-1.7976931348623157E308])"))
++                .hasType(DOUBLE)
++                .isEqualTo(2.0);
++    }
++
++    @Test
++    public void testCosineDistanceOfVerySmallValues()
++    {
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e-200, 2e-200])", "map(ARRAY['a', 'b'], ARRAY[3e-200, 4e-200])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e-160, 2e-160])", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])"))
++                .hasType(DOUBLE)
++                .satisfies(closeTo(0.01613008990009257));
++        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])", "
 ```
 
 ---
 
-### Incident Patch 3: `08d86c4e` (2026-12-30)
-**Commit Message**: Bump the web-ui-dependencies group
+### Incident Patch 3: `9ce8c77c` (2026-12-31)
+**Commit Message**: Fix internal error in array_join for too large results
 
-Bumps the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 26 updates:
+The result size was computed in int, so a result over 2 GB failed with
+an internal error that TRY did not catch. The columnar implementation
+detected the overflow, but reported it as an internal error too, and
+could exhaust memory for sizes just below 2 GB.
 
-| Package | From | To |
-| --- | --- | --- |
-| [@mui/x-charts](https://github.com/mui/mui-x/tree/HEAD/packages/x-charts) | `9.18.1` | `9.19.0` |
-| [axios](https://github.com/axios/axios) | `1.21.1` | `1.22.0` |
-| [react-router-dom](https://github.com/remix-run/react-router/tree/HEAD/packages/react-router-dom) | `7.18.7` | `7.18.8` |
-| [sass](https://github.com/sass/dart-sass) | `1.108.2` | `1.109.0` |
-| [zustand](https://github.com/pmndrs/zustand) | `5.1.0` | `5.1.1` |
-| [@typescript-eslint/eslint-plugin](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/eslint-plugin) | `8.74.0` | `8.75.0` |
-| [@typescript-eslint/parser](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/parser) | `8.74.0` | `8.75.0` |
-| [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint) | `8.74.0` | `8.75.0` |
-| [@babel/parser](https://github.com/babel/babel/tree/HEAD/packages/babel-parser) | `7.29.20` | `7.29.21` |
-| [@floating-ui/utils](https://github.com/floating-ui/fl
+Such calls now fail with INVALID_FUNCTION_ARGUMENT before the result is
+allocated.
 
-**File**: `core/trino-web-ui/src/main/resources/webapp/bun.lock` (modified, +35/-41)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayJoin.java` (modified, +9/-2)
 ```diff
-@@ -12,26 +12,26 @@
-         "@monaco-editor/react": "^4.7.0",
-         "@mui/icons-material": "^9.6.0",
-         "@mui/material": "^9.6.0",
--        "@mui/x-charts": "^9.18.1",
-+        "@mui/x-charts": "^9.19.0",
-         "@xyflow/react": "^12.12.1",
--        "axios": "^1.21.1",
-+        "axios": "^1.22.0",
-         "lodash": "^4.18.1",
-         "monaco-editor": "^0.58.0",
-         "react": "^19.3.1",
-         "react-calendar-timeline": "^0.30.0-beta.4",
-         "react-dom": "^19.3.1",
--        "react-router-dom": "^7.18.7",
--        "sass": "^1.108.2",
--        "zustand": "^5.1.0",
-+        "react-router-dom": "^7.18.8",
-+        "sass": "^1.109.0",
-+        "zustand": "^5.1.1",
-       },
-       "devDependencies": {
-         "@eslint/js": "^9.39.5",
-         "@types/lodash": "^4.17.28",
-         "@types/lodash.merge": "^4.6.9",
-         "@types/react": "^19.3.4",
-         "@types/react-dom": "^19.3.0",
--        "@typescript-eslint/eslint-plugin": "^8.74.0",
--        "@typescript-eslint/parser": "^8.74.0",
-+        "@typescript-eslint/eslint-plugin": "^8.75.0",
-+        "@typescript-eslint/parser": "^8.75.0",
-         "@vitejs/plugin-react": "^5.2.0",
-         "eslint": "^9.39.5",
-         "eslint-plugin-react": "^7.37.5",
-@@ -40,7 +40,7 @@
-         "globals": "^16.5.0",
-         "prettier": "^3.10.3",
-         "typescript": "^6.0.3",
--        "typescript-eslint": "^8.74.0",
-+        "typescript-eslint": "^8.75.0",
-         "vite": "npm:rolldown-vite@^7.3.1",
-       },
-     },
-@@ -145,7 +145,7 @@
+@@ -36,14 +36,19 @@
+ import java.util.Optional;
  
-     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.4.1", "", { "dependencies": { "@eslint/core": "^0.17.0", "levn": "^0.4.1" } }, "sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA=="],
+ import static io.trino.spi.StandardErrorCode.GENERIC_INTERNAL_ERROR;
++import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.BLOCK_POSITION_NOT_NULL;
+ import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.NULLABLE_RETURN;
++import static io.trino.util.Failures.checkCondition;
  
--    "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
-+    "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
+ public final class ArrayJoin
+ {
+     private static final String NAME = "array_join";
+     private static final String DESCRIPTION = "Concatenates the elements of the given array using a delimiter and an optional string to replace nulls";
  
-     "@fontsource/roboto": ["@fontsource/roboto@5.3.1", "", {}, "sha512-tkzW42hwQnrcWdr3yjZldgTslD3z9l8z93BE478r/hAWTDKoq4fZR6tgAaGVheYH8j+M/ffa8R8iaDPsau2fyw=="],
++    // See jdk.internal.util.ArraysSupport#SOFT_MAX_ARRAY_LENGTH for an explanation
++    static final int MAX_RESULT_SIZE = Integer.MAX_VALUE - 8;
++
+     private ArrayJoin() {}
  
-@@ -161,7 +161,7 @@
+     @ColumnarScalarSpecializer
+@@ -116,15 +121,17 @@ public static Slice arrayJoin(
+             slices[sliceIndex++] = value;
+         }
  
-     "@interactjs/types": ["@interactjs/types@1.10.28", "", {}, "sha512-vPmu4HWmsg0Fub3BPKGk7DuozkhgVK84TVkziY47v8Uh0A14gph55/vVRaQN4oZov0lGNJNK6Jyddim2qd/4vw=="],
+-        int totalSize = 0;
++        long totalSize = 0;
+         for (Slice slice : slices) {
+             if (slice == null) {
+                 break;
+             }
+             totalSize += slice.length();
+         }
  
--    "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.0", "", {}, "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw=="],
-+    "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.14", "", {}, "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q=="],
- 
-     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
- 
-@@ -193,15 +193,15 @@
- 
-     "@mui/utils": ["@mui/utils@9.6.0", "", { "dependencies": { "@babel/runtime": "^7.29.7 || ^8.0.5", "@mui/types": "^9.6.0", "@types/prop-types": "^15.7.15", "clsx": "^2.1.1", "prop-types": "^15.8.1", "react-is": "^19.3.0" }, "peerDependencies": { "@types/react": "^17.0.0 || ^18.0.0 || ^19.0.0", "react": "^17.0.0 || ^18.0.0 || ^19.0.0" }, "optionalPeers": ["@types/react"] }, "sha512-npPzDfUoo6f5BweKMmyXgMHJs1JZKn+GhUSJhpolMAlQpjRc8yk+eJbHW2ZRfWEml1kt2ZjDJSoC0TGU3l12yw=="],
- 
--    "@mui/x-charts": ["@mui/x-charts@9.18.1", "", { "dependencies": { "@babel/runtime": "^7.29.7 || ^8.0.0", "@base-ui/utils": "^0.5.0", "@mui/utils": "^9.5.0", "@mui/x-charts-vendor": "9.18.1", "@mui/x-internal-gestures": "9.17.0", "@mui/x-internals": "9.18.0", "bezier-easing": "^3.2.0", "clsx": "^2.1.1", "prop-types": "^15.8.1", "use-sync-external-store": "^1.7.0" }, "peerDependencies": { "@emotion/react": "^11.9.0", "@emotion/styled": "^11.8.1", "@mui/material": "^7.3.0 || ^9.0.0", "@mui/system": "^7.3.0 || ^9.0.0", "react": "^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0" }, "optionalPeers": ["@emotion/react", "@emotion/styled"] }, "sha512-mu7Gi9ZaWq/0Cv+297EAQWIlLbIeLOGS3CZJk7UIRLeBtdvfN/OP+wBN9dbSmqVq4opawKmKlEivUm6mh7dXrA=="],
-+    "@mui/x-charts": ["@mui/x-charts@9.19.0", "", { "dependencies": { "@babel/runtime": "^7.29.7 || ^8.0.0", "@base-ui/utils": "^0.5.0", "@mui/utils": "^9.6.0", "@mui/x-charts-vendor": "9.19.0", "@mui/x-internal-gestures": "9.19.0", "@mui/x-internals": "9.19.0", "bezier-easing": "^3.2.0", "clsx": "^2.1.1", "prop-types": "^15.8.1", "use-sync-external-store": "^1.7.0" }, "peerDependencies": { "@emotion/react": "^11.9.0", "@emotion/styled": "^11.8.1", "@mui/material": "^7.3.0 || ^9.0.0", "@mui/system": "^7.3.0 || ^9.0.0", "react": "^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0" },
+-        Slice result = Slices.allocate(totalSize);
++        checkCondition(totalSize <= MAX_RESULT_SIZE, INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
++
++        Slice result = Slices.allocate((int) totalSize);
+         int offset = 0;
+         for (Slice slice : slices) {
+             if (slice == null) {
 ```
 
-**File**: `core/trino-web-ui/src/main/resources/webapp/package.json` (modified, +8/-8)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ConcatWsBlockProjection.java` (modified, +6/-9)
 ```diff
-@@ -24,26 +24,26 @@
-     "@monaco-editor/react": "^4.7.0",
-     "@mui/icons-material": "^9.6.0",
-     "@mui/material": "^9.6.0",
--    "@mui/x-charts": "^9.18.1",
-+    "@mui/x-charts": "^9.19.0",
-     "@xyflow/react": "^12.12.1",
--    "axios": "^1.21.1",
-+    "axios": "^1.22.0",
-     "lodash": "^4.18.1",
-     "monaco-editor": "^0.58.0",
-     "react": "^19.3.1",
-     "react-calendar-timeline": "^0.30.0-beta.4",
-     "react-dom": "^19.3.1",
--    "react-router-dom": "^7.18.7",
--    "sass": "^1.108.2",
--    "zustand": "^5.1.0"
-+    "react-router-dom": "^7.18.8",
-+    "sass": "^1.109.0",
-+    "zustand": "^5.1.1"
-   },
-   "devDependencies": {
-     "@eslint/js": "^9.39.5",
-     "@types/lodash": "^4.17.28",
-     "@types/lodash.merge": "^4.6.9",
-     "@types/react": "^19.3.4",
-     "@types/react-dom": "^19.3.0",
--    "@typescript-eslint/eslint-plugin": "^8.74.0",
--    "@typescript-eslint/parser": "^8.74.0",
-+    "@typescript-eslint/eslint-plugin": "^8.75.0",
-+    "@typescript-eslint/parser": "^8.75.0",
-     "@vitejs/plugin-react": "^5.2.0",
-     "eslint": "^9.39.5",
-     "eslint-plugin-react": "^7.37.5",
-@@ -52,7 +52,7 @@
-     "globals": "^16.5.0",
-     "prettier": "^3.10.3",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.74.0",
-+    "typescript-eslint": "^8.75.0",
-     "vite": "npm:rolldown-vite@^7.3.1"
-   },
-   "overrides": {
+@@ -119,7 +119,7 @@ public static Block projectArgs(SelectedPositions selectedPositions, SourcePage
+                 throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
+             }
+             totalBytes += rowLength;
+-            if (totalBytes > Integer.MAX_VALUE) {
++            if (totalBytes > ArrayJoin.MAX_RESULT_SIZE) {
+                 throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
+             }
+             resultOffsets[index + 1] = (int) totalBytes;
+@@ -187,7 +187,7 @@ public static Block joinVarcharArray(
+             Block delimiterColumn,
+             @Nullable Block nullReplacementColumn)
+     {
+-        return joinArray(selectedPositions, arrayColumn, delimiterColumn, nullReplacementColumn, Integer.MAX_VALUE, false);
++        return joinArray(selectedPositions, arrayColumn, delimiterColumn, nullReplacementColumn, ArrayJoin.MAX_RESULT_SIZE, false);
+     }
+ 
+     private static Block joinArray(
+@@ -196,7 +196,7 @@ private static Block joinArray(
+             Block separatorColumn,
+             @Nullable Block nullReplacementColumn,
+             int maxOutputLength,
+-            boolean failWithInvalidArgumentOnOverflow)
++            boolean failWithInvalidArgumentOnBatchOverflow)
+     {
+         int positionCount = selectedPositions.size();
+         if (isNullRun(arrayColumn) || isNullRun(separatorColumn) || isNullRun(nullReplacementColumn)) {
+@@ -271,15 +271,12 @@ else if (constantNullReplacement != null) {
+                 rowLength += pieceLength;
+                 hasElement = true;
+                 if (rowLength > maxOutputLength) {
+-                    if (failWithInvalidArgumentOnOverflow) {
+-                        throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
+-                    }
+-                    throw new ArithmeticException("integer overflow");
++                    throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
+                 }
+             }
+             totalBytes += rowLength;
+-            if (totalBytes > Integer.MAX_VALUE) {
+-                if (failWithInvalidArgumentOnOverflow) {
++            if (totalBytes > ArrayJoin.MAX_RESULT_SIZE) {
++                if (failWithInvalidArgumentOnBatchOverflow) {
+                     throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
+                 }
+                 throw new ArithmeticException("integer overflow");
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/type/TestArrayOperators.java` (modified, +44/-0)
+```diff
+@@ -2404,6 +2404,50 @@ public void testArrayJoin()
+                 .hasErrorCode(OPERATOR_NOT_FOUND);
+     }
+ 
++    @Test
++    public void testArrayJoinWhenResultSizeOverflowsToNegative()
++    {
++        assertArrayJoinResultTooLarge("repeat(1, 50000)", "rpad('', 50000, 'y')");
++        assertArrayJoinResultTooLarge("repeat('x', 50000)", "rpad('', 50000, 'y')");
++    }
++
++    @Test
++    public void testArrayJoinWhenResultSizeWrapsToSmallPositive()
++    {
++        assertArrayJoinResultTooLarge("repeat(1, 65537)", "rpad('', 65536, 'y')");
++        assertArrayJoinResultTooLarge("repeat('x', 65537)", "rpad('', 65536, 'y')");
++    }
++
++    @Test
++    public void testArrayJoinWhenResultSizeIsMaxInteger()
++    {
++        assertArrayJoinResultTooLarge("repeat(1, 42967)", "rpad('', 49980, 'y')");
++        assertArrayJoinResultTooLarge("repeat('x', 42967)", "rpad('', 49980, 'y')");
++    }
++
++    @Test
++    public void testArrayJoinWhenNullReplacementsMakeResultTooLarge()
++    {
++        assertArrayJoinResultTooLarge("repeat(CAST(NULL AS integer), 50000)", "CAST('' AS varchar)", "rpad('', 50000, 'y')");
++        assertArrayJoinResultTooLarge("repeat(CAST(NULL AS varchar), 50000)", "CAST('' AS varchar)", "rpad('', 50000, 'y')");
++    }
++
++    private void assertArrayJoinResultTooLarge(String... arguments)
++    {
++        assertTrinoExceptionThrownBy(assertions.function("array_join", arguments)::evaluate)
++                .hasErrorCode(INVALID_FUNCTION_ARGUMENT)
++                .hasMessage("Concatenated string is too large");
++    }
++
++    @Test
++    public void testTryArrayJoinReturnsNullWhenResultTooLarge()
++    {
++        assertThat(assertions.expression("TRY(array_join(a, delimiter))")
++                .binding("a", "repeat(1, 50000)")
++                .binding("delimiter", "rpad('', 50000, 'y')"))
++                .isNull(VARCHAR);
++    }
++
+     @Test
+     public void testCardinality()
+     {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33456** (2026-12-30): Document delta.metadata.virtual-threads-enabled (@findinpath)
-- **PR #33452** (closed): Require human supervision of agent contributions (@findepi)
-- **PR #33451** (2026-12-30): Bump the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 26 updates (@dependabot[bot])
-- **PR #33450** (2026-12-30): Bump org.xerial.snappy:snappy-java from 1.1.10.12 to 1.1.10.13 (@dependabot[bot])
-- **PR #33449** (2026-12-30): Bump software.amazon.awssdk:bom from 2.61.5 to 2.61.6 (@dependabot[bot])
-- **PR #33448** (2026-12-30): Bump io.airlift:regulator from 2.4 to 2.5 (@dependabot[bot])
+- **PR #33628** (2027-01-01): Fix wrong results of theta_sketch_union with GROUP BY (@findepi)
+- **PR #33627** (2026-12-31): Fix wrong result of contains for short IPv4 networks (@findepi)
+- **PR #33626** (2026-12-31): Fix line_interpolate_points OOM for tiny fractions (@findepi)
+- **PR #33625** (2026-12-31): Fix human_readable_seconds for out of range values (@findepi)
+- **PR #33623** (2026-12-31): Fix internal error in contains for malformed CIDR prefix (@findepi)
+- **PR #33621** (2026-12-31): Fix numeric_histogram failure for large bucket counts (@findepi)
 
 ---
 
@@ -2198,73 +2590,69 @@ Bumps the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/web
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Extract the semi-join probe loop
+## X. line_interpolate_points OOM for tiny fractions
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/operator/HashSemiJoinOperator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugin/trino-geospatial/src/main/java/io/trino/plugin/geospatial/GeoFunctions.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c32c4c1`: Extract the semi-join probe loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `24c92574`: line_interpolate_points OOM for tiny fractions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/HashSemiJoinOperator.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-geospatial/src/main/java/io/trino/plugin/geospatial/GeoFunctions.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            // add the new boolean column to the page
-            return ofResult(inputPage.appendColumn(probe(inputPage.getBlock(probeJoinChannel), requireNonNull(channelSet, "channelSet is null"))));
+    // A block holds less than 2^31 bytes, and a serialized point takes up to 33 bytes (3D with SRID)
+    private static final int MAX_INTERPOLATED_POINTS = 65_000_000;
+
+        LineString lineString = validateLineInterpolation(geometry, distanceFraction);
+        if (distanceFraction == 0) {
+            return withSrid(lineString.getStartPoint(), geometry.getSRID());
         }
-    }
+        if (distanceFraction == 1) {
+            return withSrid(lineString.getEndPoint(), geometry.getSRID());
+        }
 
-    private static Block probe(Block keys, ChannelSet channelSet)
-    {
-        // create the block builder for the new boolean column
-        // we know the exact size required for the block
-        BlockBuilder blockBuilder = BOOLEAN.createFixedSizeBlockBuilder(keys.getPositionCount());
-
-        Block probeBlock = keys.copyRegion(0, keys.getPositionCount());
-        boolean probeMayHaveNull = probeBlock.mayHaveNull();
-
-        for (int position = 0; position < probeBlock.getPositionCount(); position++) {
-            if (probeMayHaveNull && probeBlock.isNull(position)) {
-                if (channelSet.isEmpty()) {
-                    BOOLEAN.writeBoolean(blockBuilder, false);
-                    blockBuilder.appendNull();
-                }
-            }
-            else {
-                boolean contains = channelSet.contains(probeBlock, position);
-                if (!contains && channelSet.containsNull()) {
-                    blockBuilder.appendNull();
-          
+        return interpolatePoint(new LengthIndexedLine(lineString), distanceFraction * lineString.getLength(), geometry.getSRID());
+        LineString lineString = validateLineInterpolation(geometry, fractionStep);
+        if (fractionStep == 0 || fractionStep == 1) {
+            BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, 1);
+            GEOMETRY.writeObject(blockBuilder, lineInterpolatePoint(geometry, fractionStep));
+            return blockBuilder.build();
+        double pointCount = Math.floor(1 / fractionStep);
+        if (pointCount > MAX_INTERPOLATED_POINTS) {
+            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction is too small: the number of poi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            // use an effectively-final local variable instead of the non-final instance field inside the loop
-            ChannelSet channelSet = requireNonNull(this.channelSet, "channelSet is null");
+        List<Point> interpolatedPoints = interpolatePoints(geometry, distanceFraction, false);
+        return interpolatedPoints.getFirst();
+        List<Point> interpolatedPoints = interpolatePoints(geometry, fractionStep, true);
+        BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, interpolatedPoints.size());
+        for (Point point : interpolatedPoints) {
+            GEOMETRY.writeObject(blockBuilder, point);
+        return blockBuilder.build();
+    }
+    private static List<Point> interpolatePoints(Geometry geometry, double fractionStep, boolean repeated)
+    {
+        validateType("line_interpolate_point", geometry, EnumSet.of(LINE_STRING));
+        if (fractionStep < 0 || fractionStep > 1) {
+            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction must be between 0 and 1");
+        LineString lineString = (LineString) geometry;
 
-            // create the block builder for the new boolean column
-            // we know the exact size required for the block
-            BlockBuilder blockBuilder = BOOLEAN.createFixedSizeBlockBuilder(inputPage.getPositionCount());
+        if (fractionStep == 0) {
+            return ImmutableList.of(withSrid(lineString.getStartPoint(), geometry.getSRID()));
+        }
+        if (fractionStep == 1) {
+            return ImmutableList.of(withSrid(lineString.getEndPoint(), geometry.getSRID()));
+        }
 
-            Block probeBlock = inputPage.getBlock(probeJoinChannel).copyRegion(0, inputPage.getPositionCount());
-            boolean probeMayHaveNull = probeBlock.mayHaveNull();
-
-            // update hashing strategy to use probe cursor
-            for (int position = 0; position < inputPage.getPositionCount(); position++) {
-                if (probeMayHaveNull && probeBlock.isNull(position)) {
-                    if (channelSet.isEmpty()) {
-                        BOOLEAN.writeBoolean(blockBuilder, false);
-                    }
-                    else {
-                        blockBuilder.appendNull();
-                    }
-                    boolean contains = channelSet.contains(probeBlock, position);
-                    if (!contains && channe
+        int pointCount = repeated ? (int) Ma
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c32c4c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `24c92574` are properly handled with clean fallback behavior.

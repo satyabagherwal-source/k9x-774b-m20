@@ -23220,3 +23220,6 @@
 | `CYCLE-20270101-10IL` | `2027-01-01T00:22:47.517Z` | `unsloth/Inkling-2-Mini-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-inkling-2-mini-gguf-learnings.md` | Yes (`ba4969be...`) |
 | `CYCLE-20270101-17DG` | `2027-01-01T00:22:56.404Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16859` | Yes (`f9d9321f...`) |
 | `CYCLE-20270101-19RS` | `2027-01-01T00:22:59.512Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`e4e7b20f...`) |
+| `CYCLE-20270101-Q8Z5` | `2027-01-01T00:42:24.881Z` | `openai/clip-vit-large-patch14` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md` | Yes (`bc6d4edb...`) |
+| `CYCLE-20270101-QFF0` | `2027-01-01T00:42:33.228Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16860` | Yes (`246e7634...`) |
+| `CYCLE-20270101-QLLZ` | `2027-01-01T00:42:41.255Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16861` | Yes (`8844fef8...`) |

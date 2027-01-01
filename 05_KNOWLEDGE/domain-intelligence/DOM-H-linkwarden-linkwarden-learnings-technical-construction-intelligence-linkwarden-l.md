@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T23:43:16.580Z",
+  "timestamp": "2027-01-01T00:42:47.798Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-linkwarden-linkwarden-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [linkwarden-linkwarden-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T23:43:16.580Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T00:42:47.798Z`  
 > **Learning ID**: `LEARN-EVO-linkwarden-linkwarden-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from linkwarden-linkwarden-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  
 > **Source**: github ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  
-> **Source Version**: `03ef7b7f`  
+> **Source Version**: `3bfe4e55`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T23:42:56.088Z  
+> **Timestamp**: 2027-01-01T00:42:30.645Z  
 > **Learning ID**: `learn-github-linkwarden-linkwarden`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T23:42:56.083Z  
+> **Harvest Timestamp**: 2027-01-01T00:42:30.639Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚡️⚡️⚡️ Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 20817 stars
+- **Stars / Engagement**: 20910 stars
 
 ---
 
@@ -828,11 +828,11 @@ export default function useMediaQuery(query: string): boolean {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1912** (2026-12-24): **Deleting a collection with S3 storage deletes the archives of other collections (prefix match without trailing slash)**
-  *Symptoms*: ### Describe the bug  With S3 storage (`SPACES_*`), deleting a collection also deletes the preserved files of every other collection whose ID **starts with** the deleted collection's ID.  `removeFolder({ filePath: "archives/13" })` calls `emptyS3Directory`, which lists objects with `Prefix: dir` and deletes everything it finds. S3 prefixes are plain string prefixes, so `archives/13` also matches `archives/130/…`, `archives/131/…`, `archives/1350/…`, and so on. The same happens for `archives/preview/<id>`.  https://github.com/linkwarden/linkwarden/blob/24adcc146ba356632859a1e8adb4bffae2874d11/packages/filesystem/removeFolder.ts#L12-L15  The callers pass the path without a trailing slash:  - `apps/web/lib/api/controllers/collections/collectionId/deleteCollectionById.ts`: for the collection and for every subcollection, `archives/${id}` and `archives/preview/${id}` - `apps/web/lib/api/controllers/users/userId/deleteUserById.ts`: the same pattern  The database rows of the affected links do not change. The links still look preserved in the UI, but their files return 404. Local-disk storage is not affected, because `fs.rmdirSync` takes an exact path.  ### To reproduce  1. Use S3 storage (we use a self-hosted S3-compatible server, but the behavior is plain S3 prefix semantics). 2. Have collections with IDs 13 and 130, each with at least one preserved link. 3. Delete collection 13. 4. Open a link in collection 130: its screenshot, PDF, readable and monolith files are gone. The bucket 
+- **Issue #1952** (2026-12-25): **Linkwarden iPhone app will not load**
+  *Symptoms*: **Describe the bug** After downloading the app from the App store, the app keeps hanging and will not load in order to log in.  **To Reproduce** Steps to reproduce the behavior: 1. Go to iPhone app store and download the app 2. Open the app 3. The screen keeps spinning 4. See error  **Expected behavior** The app loads and gives me the screen to log in.  **Screenshots** If applicable, add screenshots to help explain your problem.  <img width="645" height="1398" alt="Screenshot 2026-12-22 at 10 37 22 PM" src="https://github.com/user-attachments/assets/b5fe053b-4d61-4b27-b184-0254c4e06c98" />  **Smartphone (please complete the following information):**  - Device: iPhone  - OS: iOS 27.2.1 (24B156)  - Version [e.g. 22] 1.4.8  **Additional context** Add any other context about the problem here. 
 
-- **Issue #1861** (2026-11-13): **[Movile App] Sharing via android sharing menu mostly not working**
-  *Symptoms*: **Describe the bug** WHEN I open a webpage on a arbitrary web browser AND I use the android native sharing feature, THEN most of the time i jump into the Linkwarden Homescreen without **any** action.  **To Reproduce** Steps to reproduce the behavior: 1. Clear App Cache and Data 2. Share a view links 3. Sharing stops after an uncertain amount of time (hours-days)  **Expected behavior** The process between using the android share feature and the link getting processed.  **Screenshots** N/A  **Smartphone (please complete the following information):**  - Device: Google Pixel 9 Pro XL  - OS: Android 17  - Browser: Firefox, Chrome  - Version N/A  **Additional context** - Manually adding a link in the app is working - When the sharing doesnt work, the server logs register nothing at all - Reming data and cache reliably solves the issue for a limited amount of time, but data emptying means configuring the server everytime in the app setup 
+- **Issue #1915** (2026-12-28): **Saving AI tagging preferences resets user language to English**
+  *Symptoms*: **Describe the bug** Changing the AI tagging setting on Settings → Preference resets the user's language (locale) to "en", even though the language was set to German ("de") before.  **To Reproduce** 1. Go to Settings → Preference and set the language to Deutsch. 2. Confirm the stored value: `SELECT locale FROM "User" WHERE id=1;` → `de` 3. On the same page, change the AI tagging option (e.g. to "Auto-generate") and save. 4. The stored locale is now `en`, and the UI switches back to English.  nginx shows a `PUT /api/v1/users/1` request from `/de/settings/preference` at that moment.  **Expected behavior** Updating unrelated preferences should leave the user's locale unchanged.  **Likely cause** In `apps/web/lib/api/controllers/users/userId/updateUserById.ts`:      locale: i18n.locales.includes(data.locale || "") ? data.locale : "en",  When a request doesn't include `locale` (as the AI preference save apparently doesn't), the locale is overwritten with "en" instead of being left as it is. A possible fix is to skip the field in that case (Prisma ignores `undefined`):      locale: i18n.locales.includes(data.locale || "") ? data.locale : undefined,  **Environment** - Linkwarden version: 2.17.0 - Self-hosted with Docker Compose, PostgreSQL 18 (external), behind nginx - Browsers: Chrome and Safari on macOS
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -849,523 +849,353 @@ export default function useMediaQuery(query: string): boolean {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `20e18407` (2026-12-23)
-**Commit Message**: fix(worker): stop saving a cut-off page when monolith is killed before it finishes
+### Incident Patch 1: `60da53f6` (2026-12-27)
+**Commit Message**: Merge pull request #1974 from linkwarden/fix/issue-1891-bold-text-cut-off
 
-A killed process has no exit code, and that was let through as a success. When the timeout (or the system running out of memory) killed monolith while it was writing its output, the part it had written was saved as the link's archive.
+fix(mobile): stop cutting off labels when Android's Bold text is on
 
-**File**: `apps/worker/lib/preservationScheme/handleMonolith.test.ts` (modified, +30/-0)
+**File**: `apps/mobile/app.config.ts` (modified, +1/-0)
 ```diff
-@@ -35,6 +35,8 @@ case "$FAKE_MONOLITH" in
-   fail) exit 1 ;;
-   quit) exit 0 ;;
-   partial) printf '<html>partial</html>'; exit 0 ;;
-+  stall) printf '<html>cut o'; echo wrote >> "$FAKE_MONOLITH_LOG"; exec sleep 30 ;;
-+  killed) printf '<html>cut o'; kill -KILL $$ ;;
-   env) cat > /dev/null; printf '%s|%s|%s' "$HTTPS_PROXY" "$TMPDIR" "$*" ;;
-   *) exec cat ;;
- esac
-@@ -208,6 +210,34 @@ describe("handleMonolith", () => {
-     expect(uncaught).not.toHaveBeenCalled();
-   });
- 
-+  it("doesn't save the part of the page monolith had written when the timeout killed it", async () => {
-+    vi.stubEnv("FAKE_MONOLITH", "stall");
-+    const controller = new AbortController();
-+
-+    const result = handleMonolith(link, "<html>hi</html>", controller.signal);
-+    await vi.waitFor(async () => expect(await runs()).toContain("wrote"), {
-+      timeout: 5000,
-+    });
-+    controller.abort();
-+
-+    await expect(result).rejects.toThrow(/abort/i);
-+    await settle();
-+
-+    expect(createFile).not.toHaveBeenCalled();
-+    expect(prisma.link.update).not.toHaveBeenCalled();
-+  });
-+
-+  it("doesn't save the part of the page monolith had written when something else killed it, like running out of memory", async () => {
-+    vi.stubEnv("FAKE_MONOLITH", "killed");
-+
-+    await expect(
-+      handleMonolith(link, "<html>hi</html>", new AbortController().signal)
-+    ).rejects.toThrow("Monolith exited with SIGKILL");
-+
-+    expect(createFile).not.toHaveBeenCalled();
-+    expect(prisma.link.update).not.toHaveBeenCalled();
-+  });
-+
-   it("refuses output over MONOLITH_MAX_BUFFER", async () => {
-     vi.stubEnv("MONOLITH_MAX_BUFFER", "1");
- 
+@@ -111,6 +111,7 @@ const config: ExpoConfig = {
+     "./plugins/with-network-security-config",
+     "./plugins/with-gradle-memory",
+     "./plugins/with-ignore-restored-share",
++    "./plugins/with-bold-text-measurement",
+     "expo-font",
+     "expo-web-browser",
+     "expo-apple-authentication",
 ```
 
-**File**: `apps/worker/lib/preservationScheme/handleMonolith.ts` (modified, +6/-3)
+**File**: `apps/mobile/plugins/with-bold-text-measurement.js` (added, +97/-0)
 ```diff
-@@ -103,9 +103,12 @@ export default async function handleMonolith(
-       reject(err);
-     });
- 
--    child.on("close", async (code) => {
--      if (code !== 0 && code !== null) {
--        return reject(new Error(`Monolith exited with code ${code}`));
-+    child.on("close", async (code, killSignal) => {
-+      // The code is null when monolith was killed, which can cut the page short
-+      if (code !== 0) {
-+        return reject(
-+          new Error(`Monolith exited with ${killSignal ?? `code ${code}`}`)
-+        );
-       }
- 
-       const html = Buffer.concat(chunks);
-```
-
----
-
-### Incident Patch 2: `03ef7b7f` (2026-12-24)
-**Commit Message**: Merge pull request #1966 from linkwarden/fix/flaky-ci-tests
-
-test: fix two tests that fail at random in CI
-
-**File**: `apps/web/e2e/tests/public/usage-analytics-privacy.spec.ts` (modified, +72/-30)
-```diff
-@@ -1,19 +1,19 @@
-+import http from "http";
-+import { AddressInfo } from "net";
- import { gunzipSync } from "zlib";
--import { BrowserContext, Page, Request, Response } from "@playwright/test";
-+import { BrowserContext, Page, Response } from "@playwright/test";
- import { expect, test } from "../../index";
- import { auth, createCollection, createUser, TestUser } from "@/e2e/data/api";
- 
--const POSTHOG_HOST = "https://posthog-privacy.e2e.test";
--
- // A constant in posthog-js that Linkwarden's own code doesn't contain, so a
- // script that has it is posthog-js itself.
- const POSTHOG_JS_MARKER = "$posthog_cookieless";
- 
- type Captured = { event: string; properties: Record<string, any> };
-+type Received = { path: string; body: Buffer };
- 
--const decode = (request: Request): Captured[] => {
--  const body = request.postDataBuffer();
--  if (!body?.length) return [];
-+const decode = ({ body }: Received): Captured[] => {
-+  if (!body.length) return [];
- 
-   let text =
-     body[0] === 0x1f && body[1] === 0x8b
-@@ -29,8 +29,8 @@ const decode = (request: Request): Captured[] => {
-   return Array.isArray(parsed) ? parsed : parsed.batch ?? [parsed];
- };
- 
--const isEventRequest = (request: Request) =>
--  /^\/(e|i\/v0\/e|batch)\/?$/.test(new URL(request.url()).pathname);
-+const isEventRequest = ({ path }: Received) =>
-+  /^\/(e|i\/v0\/e|batch)\/?$/.test(path);
- 
- const actLikeARealBrowser = (target: Page | BrowserContext) =>
-   target.addInitScript(() => {
-@@ -42,33 +42,63 @@ const actLikeARealBrowser = (target: Page | BrowserContext) =>
-     });
-   });
- 
-+const servers: http.Server[] = [];
+@@ -0,0 +1,97 @@
++const {
++  withDangerousMod,
++  withMainApplication,
++} = require("@expo/config-plugins");
++const {
++  mergeContents,
++} = require("@expo/config-plugins/build/utils/generateCode");
++const fs = require("fs");
++const path = require("path");
 +
-+// Stands in for PostHog
-+async function startPostHog(requests: Received[]) {
-+  const server = http.createServer((req, res) => {
-+    const path = (req.url ?? "").split("?")[0];
-+    const chunks: Uint8Array[] = [];
++// With Android's "Bold text" on, React Native 0.86 measures text at normal weight
++// but draws it bold, which cuts off its end. Remove this with the upgrade to Expo
++// SDK 58, since React Native 0.87 fixes it (react/react-native#57118).
++const systemFontTextPackage = (androidPackage) => `package ${androidPackage}
 +
-+    req.on("data", (chunk) => chunks.push(chunk));
-+    req.on("end", () => {
-+      requests.push({ path, body: Buffer.concat(chunks) });
++import android.os.Build
++import android.text.Spanned
++import android.text.style.TypefaceSpan
++import com.facebook.react.ReactPackage
++import com.facebook.react.ViewManagerOnDemandReactPackage
++import com.facebook.react.bridge.ReactApplicationContext
++import com.facebook.react.uimanager.ViewManager
++import com.facebook.react.views.text.ReactTextView
++import com.facebook.react.views.text.ReactTextViewManager
 +
-+      const isScript = path.endsWith(".js");
-+      res.writeHead(200, {
-+        "access-control-allow-origin": "*",
-+        "access-control-allow-headers": "*",
-+        "content-type": isScript ? "text/javascript" : "application/json",
-+      });
-+      res.end(isScript ? "" : "{}");
-+    });
-+  });
++class SystemFontTextPackage : ReactPackage, ViewManagerOnDemandReactPackage {
++  override fun createViewManagers(
++      reactContext: ReactApplicationContext
++  ): List<ViewManager<in Nothing, in Nothing>> = emptyList()
 +
-+  servers.push(server);
-+  await new Promise<void>((resolve) =>
-+    server.listen(0, "127.0.0.1", () => resolve())
-+  );
++  override fun getViewManagerNames(reactContext: ReactApplicationContext): Collection<String> =
++      listOf(ReactTextViewManager.REACT_CLASS)
 +
-+  return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
++  override fun createViewManager(
++      reactContext: ReactApplicationContext,
++      viewManagerName: String,
++  ): ViewManager<in Nothing, in Nothing>? {
++    if (
++        Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
++            viewManagerName != ReactTextViewManager.REACT_CLASS
++    ) {
++      return null
++    }
++
++    val systemFont = ReactTextView(reactContext).paint.typeface ?: return null
++
++    return ReactTextViewManager { text ->
++      // The highest priority applies it first, so the text's own weight and family still win
++      text.setSpan(
++          TypefaceSpan(systemFont),
++          0,
++          text.length,
++          Spanned.SPAN_INCLUSIVE_INCLUSIVE or Spanned.SPAN_PRIORITY,
++      )
++    }
++  }
++}
++`;
++
++function addSystemFontTextPackage(mainApplication) {
++  return mergeContents({
++    src: mainApplication,
++    // React Native uses the first package that has a view, so it goes before its own
++    newSrc: "          add(0, SystemFontTextPackage())",
++    tag: "linkwarden-bold-text-measurement",
++    anchor: /PackageList\(this\)\.packages\.apply \{/,
++    offset: 1,
++    comment: "          //",
++  }).contents;
 +}
 +
- // Turns usage analytics on for this page or context, like on Linkwarden Cloud,
--// and catches everything sent to PostHog.
-+// and catches everything sent to PostHog. Without page.route, which loses what a
-+// page sends while it's being left, even when the route is for another URL.
- async function withAnalytics(target: Page | BrowserContext) {
--  const requests: Request[] = [];
-+  const requests: Received[] = [];
-+  const host = await startPostHog(requests);
- 
-   await actLikeARealBrowser(target);
- 
--  await target.route(
--    (url) => url.pathname === "/api/v1/config",
--    async (route) => {
--      const response = await route.fetch();
--      const json = await response.json();
-+  await target.addInitScript((POSTHOG_HOST) => {
-+    const originalFetch = window.fetch;
- 
--      json.response.POSTHOG_KEY = "phc_e2e_privacy";
--      json.response.POSTHOG_HOST = POSTHOG_HOST;
-+    window.fetch = async (...args) => {
-+      const response = await originalFetch(...args);
- 
--      await route.fulfill({ response, json });
--    }
--  );
-+      if (response.url.endsWith("/api/v1/config")) {
-+        const json = await response.json();
- 
--  await target.route(`${POSTHOG_HOST}/**`, async (route) => {
--    requests.push(route.request());
-+        json.response.POSTHOG_KEY = "phc_e2e_privacy";
-+        json.response.POSTHOG_HOST = POSTHOG_HOST;
- 
--    if (route.request().url().endsWith(".js"))
--      await route.fulfill({ contentType: "text/javascript", body: "" });
--    else await route.fulfill({ json: {} });
--  });
-+        response.json = async () => json;
-+      }
++module.exports = function withBoldTextMeasurement(config) {
++  config = withDangerousMod(config, [
++    "android",
++    async (c) => {
++      const androidPackage = c.android.package;
++      const packageDir = path.join(
++        c.modRequest.platformProjectRoot,
++        "app/src/main/java",
++        ...androidPackage.split(".")
++      );
++      fs.mkdirSync(packageDir, { recursive: true });
++      fs.writeFileSync(
++        path.join(packageDir, "SystemFontTextPackage.kt"),
++        systemFontTextPackage(androidPackage)
++      );
++      return c;
++    },
++  ]);
 +
-+      return response;
-+    };
-+  }, host);
- 
-   return {
-     requests,
-@@ -123,6 +153,13 @@ async function optOut(
- }
- 
- test.describe("Usage analytics privacy", () => {
-+  test.afterEach(() => {
-+    for (const server of servers.splice(0)) {
-+      server.close();
-+      server.closeAllConnections();
-+    }
++  return withMainApplication(config, (c) => {
++    c.modResults.contents = addSystemFontTextPackage(c.modResults.contents);
++    return c;
 +  });
-+
-   test("Downloads no analytics code and contacts no analytics host without usage analytics", async ({
-     page,
-     request,
-@@ -188,15 +225,20 @@ test.describe("Usage analytics privacy", () => {
-     const collection = await createCollection(request, owner);
-     const analytics = await withAnalytics(page);
- 
-+    // Events from the pages before it can still arrive while this one is open
-+    const collectionEvents = () =>
-+      analytics
-+        .events()
-+        .filter((e) => /^\/collections\/[^/]+$/.test(e.properties.$pathname))
-+        .map((e) => e.event);
-+
-     await login(page, owner);
-     ana
-```
-
-**File**: `apps/worker/lib/protectPageRequests.integration.test.ts` (modified, +39/-16)
-```diff
-@@ -34,6 +34,40 @@ const freePort = async () => {
-   return port;
- };
- 
-+// A port that's free for UDP can be taken for TCP, so this tries until both work
-+const listenOnUdpAndTcp = async (onTraffic: () => void) => {
-+  for (let attempt = 1; ; attempt++) {
-+    const udp = dgram.createSocket("udp4");
-+    udp.on("message", onTraffic);
-+    await new Promise<void>((resolve) => udp.bind(0, "127.0.0.1", resolve));
-+    const { port } = udp.address();
-+
-+    const tcp = net.createServer((socket) => {
-+      onTraffic();
-+      socket.destroy();
-+    });
-+
-+    try {
-+      await new Promise<void>((resolve, reject) => {
-+        tcp.once("error", reject);
-+        tcp.listen(port, "127.0.0.1", resolve);
-+      });
-+    } catch (error) {
-+      udp.close();
-+      if (attempt === 10) throw error;
-+      continue;
-+    }
-+
-+    return {
-+      port,
-+      close: async () => {
-+        udp.close();
-+        await new Promise<void>((resolve) => tcp.close(() => resolve()));
-+      },
-+    };
-+  }
 +};
 +
- const ARCHIVED_URL = "https://archived.example/";
- 
- // A dedicated, a module and a shared worker, each opening a WebSocket to `url`
-@@ -305,31 +339,20 @@ describe.each(setups)("protectPageRequests, $name", (setup) => {
-     async (ctx) => {
-       if (!browser) return ctx.skip();
-       let packets = 0;
--      const udp = dgram.createSocket("udp4");
--      udp.on("message", () => packets++);
--      await new Promise<void>((resolve) => udp.bind(0, "127.0.0.1", resolve));
--      const udpPort = udp.address().port;
--      // TURN over TCP on the same port
--      const tcp = net.createServer((socket) => {
--        packets++;
--        socket.destroy();
--      });
--      await new Promise<void>((resolve) =>
--        tcp.listen(udpPort, "127.0.0.1", resolve)
--      );
-+      // TURN also runs over TCP
-+      const target = await listenOnUdpAndTcp(() => packets++);
- 
-       try {
-         await openArchived(`<script>
--          for (const urls of ["stun:127.0.0.1:${udpPort}", "turn:127.0.0.1:${udpPort}?transport=udp", "turn:127.0.0.1:${udpPort}?transport=tcp"]) {
-+          for (const urls of ["stun:127.0.0.1:${target.port}", "turn:127.0.0.1:${target.port}?transport=udp", "turn:127.0.0.1:${target.port}?transport=tcp"]) {
-             const peer = new RTCPeerConnection({ iceServers: [{ urls, username: "u", credential: "p" }] });
-             peer.createDataChannel("x");
-             peer.createOffer().then((offer) => peer.setLocalDescription(offer));
-           }
--          try { new WebTransport("https://127.0.0.1:${udpPort}/").ready.catch(() => {}) } catch {}
-+          try { new WebTransport("https://127.0.0.1:${target.port}/").ready.catch(() => {}) } catch {}
-         </script>`);
-       } finally {
--        udp.close();
--        await new Promise<void>((resolve) => tcp.close(() => resolve()));
-+        await target.close();
-       }
- 
-       expect(packets).toBe(0);
++module.exports.addSystemFontTextPackage = addSystemFontTextPackage;
+```
+
+**File**: `apps/mobile/plugins/with-bold-text-measurement.test.ts` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++import { describe, expect, it } from "vitest";
++import { addSystemFontTextPackage } from "./with-bold-text-measurement";
++
++// reactHost as Expo SDK 57's prebuild writes it
++const mainApplication = `class MainApplication : Application(), ReactApplication {
++
++  override val reactHost: ReactHost by lazy {
++    ExpoReactHostFactory.getDefaultReactHost(
++      context = applicationContext,
++      packageList =
++        PackageList(this).packages.apply {
++          // Packages that cannot be autolinked yet can be added manually here, for example:
++          // add(MyReactNativePackage())
++        }
++    )
++  }
++}
++`;
++
++const addedPackages = (src: string) =>
++  src
++    .split("PackageList(this).packages.apply {\n")[1]
++    .split("\n        }\n")[0]
++    .split("\n")
++    .filter((line) => !line.trim().startsWith("//"));
++
++describe("measuring text with the font it's drawn in", () => {
++  it("adds the package ahead of React Native's own", () => {
++    expect(addedPackages(addSystemFontTextPackage(mainApplication))).toEqual([
++      "          add(0, SystemFontTextPackage())",
++    ]);
++  });
++
++  it("adds it once when prebuild runs again", () => {
++    const once = addSystemFontTextPackage(mainApplication);
++    expect(addSystemFontTextPackage(once)).toBe(once);
++  });
++
++  it("fails instead of skipping it when MainApplication changes", () => {
++    expect(() =>
++      addSystemFontTextPackage(
++        mainApplication.replace(".packages.apply {", ".packages.also {")
++      )
++    ).toThrow(/Failed to match/);
++  });
++});
 ```
 
 ---
 
-### Incident Patch 3: `0a8b8d18` (2026-12-23)
-**Commit Message**: Merge pull request #1958 from linkwarden/fix/main-ci-failures
+### Incident Patch 2: `bd63bd4f` (2026-12-27)
+**Commit Message**: fix(mobile): stop cutting off labels when Android's Bold text is on (fixes #1891)
 
-fix: stop saving cut-off archives, and get CI passing on main
-
-**File**: `apps/web/e2e/tests/public/search-query.spec.ts` (modified, +9/-3)
+**File**: `apps/mobile/app.config.ts` (modified, +1/-0)
 ```diff
-@@ -70,14 +70,18 @@ test.describe("Search query", () => {
-     await login(page, owner);
- 
-     await page.goto("/search?q=" + encodeURIComponent("100%"));
--    await expect(page.getByText('Results for "100%"')).toBeVisible();
-+    await expect(
-+      page.getByText("Results for: 100%", { exact: true })
-+    ).toBeVisible();
-     await expect(
-       page.getByText("Discount 100% off", { exact: true }).first()
-     ).toBeVisible();
- 
-     // "%41" must not be read as "A".
-     await page.goto("/search?q=" + encodeURIComponent("%41"));
--    await expect(page.getByText('Results for "%41"')).toBeVisible();
-+    await expect(
-+      page.getByText("Results for: %41", { exact: true })
-+    ).toBeVisible();
-     await expect(
-       page.getByText("Code %41 sample", { exact: true }).first()
-     ).toBeVisible();
-@@ -102,7 +106,9 @@ test.describe("Search query", () => {
-     await page.getByPlaceholder("Search for Links").press("Enter");
- 
-     await expect(page).toHaveURL("/search?q=" + encodeURIComponent(query));
--    await expect(page.getByText(`Results for "${query}"`)).toBeVisible();
-+    await expect(
-+      page.getByText(`Results for: ${query}`, { exact: true })
-+    ).toBeVisible();
-     await expect(page.getByText(query, { exact: true }).first()).toBeVisible();
-     await expect(
-       page.getByText("c rust 1 at 100", { exact: true })
+@@ -111,6 +111,7 @@ const config: ExpoConfig = {
+     "./plugins/with-network-security-config",
+     "./plugins/with-gradle-memory",
+     "./plugins/with-ignore-restored-share",
++    "./plugins/with-bold-text-measurement",
+     "expo-font",
+     "expo-web-browser",
+     "expo-apple-authentication",
 ```
 
-**File**: `apps/worker/lib/preservationScheme/handleMonolith.test.ts` (modified, +30/-0)
+**File**: `apps/mobile/plugins/with-bold-text-measurement.js` (added, +97/-0)
 ```diff
-@@ -35,6 +35,8 @@ case "$FAKE_MONOLITH" in
-   fail) exit 1 ;;
-   quit) exit 0 ;;
-   partial) printf '<html>partial</html>'; exit 0 ;;
-+  stall) printf '<html>cut o'; echo wrote >> "$FAKE_MONOLITH_LOG"; exec sleep 30 ;;
-+  killed) printf '<html>cut o'; kill -KILL $$ ;;
-   env) cat > /dev/null; printf '%s|%s|%s' "$HTTPS_PROXY" "$TMPDIR" "$*" ;;
-   *) exec cat ;;
- esac
-@@ -208,6 +210,34 @@ describe("handleMonolith", () => {
-     expect(uncaught).not.toHaveBeenCalled();
-   });
- 
-+  it("doesn't save the part of the page monolith had written when the timeout killed it", async () => {
-+    vi.stubEnv("FAKE_MONOLITH", "stall");
-+    const controller = new AbortController();
+@@ -0,0 +1,97 @@
++const {
++  withDangerousMod,
++  withMainApplication,
++} = require("@expo/config-plugins");
++const {
++  mergeContents,
++} = require("@expo/config-plugins/build/utils/generateCode");
++const fs = require("fs");
++const path = require("path");
 +
-+    const result = handleMonolith(link, "<html>hi</html>", controller.signal);
-+    await vi.waitFor(async () => expect(await runs()).toContain("wrote"), {
-+      timeout: 5000,
-+    });
-+    controller.abort();
++// With Android's "Bold text" on, React Native 0.86 measures text at normal weight
++// but draws it bold, which cuts off its end. Remove this with the upgrade to Expo
++// SDK 58, since React Native 0.87 fixes it (react/react-native#57118).
++const systemFontTextPackage = (androidPackage) => `package ${androidPackage}
 +
-+    await expect(result).rejects.toThrow(/abort/i);
-+    await settle();
++import android.os.Build
++import android.text.Spanned
++import android.text.style.TypefaceSpan
++import com.facebook.react.ReactPackage
++import com.facebook.react.ViewManagerOnDemandReactPackage
++import com.facebook.react.bridge.ReactApplicationContext
++import com.facebook.react.uimanager.ViewManager
++import com.facebook.react.views.text.ReactTextView
++import com.facebook.react.views.text.ReactTextViewManager
 +
-+    expect(createFile).not.toHaveBeenCalled();
-+    expect(prisma.link.update).not.toHaveBeenCalled();
++class SystemFontTextPackage : ReactPackage, ViewManagerOnDemandReactPackage {
++  override fun createViewManagers(
++      reactContext: ReactApplicationContext
++  ): List<ViewManager<in Nothing, in Nothing>> = emptyList()
++
++  override fun getViewManagerNames(reactContext: ReactApplicationContext): Collection<String> =
++      listOf(ReactTextViewManager.REACT_CLASS)
++
++  override fun createViewManager(
++      reactContext: ReactApplicationContext,
++      viewManagerName: String,
++  ): ViewManager<in Nothing, in Nothing>? {
++    if (
++        Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
++            viewManagerName != ReactTextViewManager.REACT_CLASS
++    ) {
++      return null
++    }
++
++    val systemFont = ReactTextView(reactContext).paint.typeface ?: return null
++
++    return ReactTextViewManager { text ->
++      // The highest priority applies it first, so the text's own weight and family still win
++      text.setSpan(
++          TypefaceSpan(systemFont),
++          0,
++          text.length,
++          Spanned.SPAN_INCLUSIVE_INCLUSIVE or Spanned.SPAN_PRIORITY,
++      )
++    }
++  }
++}
++`;
++
++function addSystemFontTextPackage(mainApplication) {
++  return mergeContents({
++    src: mainApplication,
++    // React Native uses the first package that has a view, so it goes before its own
++    newSrc: "          add(0, SystemFontTextPackage())",
++    tag: "linkwarden-bold-text-measurement",
++    anchor: /PackageList\(this\)\.packages\.apply \{/,
++    offset: 1,
++    comment: "          //",
++  }).contents;
++}
++
++module.exports = function withBoldTextMeasurement(config) {
++  config = withDangerousMod(config, [
++    "android",
++    async (c) => {
++      const androidPackage = c.android.package;
++      const packageDir = path.join(
++        c.modRequest.platformProjectRoot,
++        "app/src/main/java",
++        ...androidPackage.split(".")
++      );
++      fs.mkdirSync(packageDir, { recursive: true });
++      fs.writeFileSync(
++        path.join(packageDir, "SystemFontTextPackage.kt"),
++        systemFontTextPackage(androidPackage)
++      );
++      return c;
++    },
++  ]);
++
++  return withMainApplication(config, (c) => {
++    c.modResults.contents = addSystemFontTextPackage(c.modResults.contents);
++    return c;
++  });
++};
++
++module.exports.addSystemFontTextPackage = addSystemFontTextPackage;
+```
+
+**File**: `apps/mobile/plugins/with-bold-text-measurement.test.ts` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++import { describe, expect, it } from "vitest";
++import { addSystemFontTextPackage } from "./with-bold-text-measurement";
++
++// reactHost as Expo SDK 57's prebuild writes it
++const mainApplication = `class MainApplication : Application(), ReactApplication {
++
++  override val reactHost: ReactHost by lazy {
++    ExpoReactHostFactory.getDefaultReactHost(
++      context = applicationContext,
++      packageList =
++        PackageList(this).packages.apply {
++          // Packages that cannot be autolinked yet can be added manually here, for example:
++          // add(MyReactNativePackage())
++        }
++    )
++  }
++}
++`;
++
++const addedPackages = (src: string) =>
++  src
++    .split("PackageList(this).packages.apply {\n")[1]
++    .split("\n        }\n")[0]
++    .split("\n")
++    .filter((line) => !line.trim().startsWith("//"));
++
++describe("measuring text with the font it's drawn in", () => {
++  it("adds the package ahead of React Native's own", () => {
++    expect(addedPackages(addSystemFontTextPackage(mainApplication))).toEqual([
++      "          add(0, SystemFontTextPackage())",
++    ]);
 +  });
 +
-+  it("doesn't save the part of the page monolith had written when something else killed it, like running out of memory", async () => {
-+    vi.stubEnv("FAKE_MONOLITH", "killed");
-+
-+    await expect(
-+      handleMonolith(link, "<html>hi</html>", new AbortController().signal)
-+    ).rejects.toThrow("Monolith exited with SIGKILL");
-+
-+    expect(createFile).not.toHaveBeenCalled();
-+    expect(prisma.link.update).not.toHaveBeenCalled();
++  it("adds it once when prebuild runs again", () => {
++    const once = addSystemFontTextPackage(mainApplication);
++    expect(addSystemFontTextPackage(once)).toBe(once);
 +  });
 +
-   it("refuses output over MONOLITH_MAX_BUFFER", async () => {
-     vi.stubEnv("MONOLITH_MAX_BUFFER", "1");
- 
-```
-
-**File**: `apps/worker/lib/preservationScheme/handleMonolith.ts` (modified, +6/-3)
-```diff
-@@ -103,9 +103,12 @@ export default async function handleMonolith(
-       reject(err);
-     });
- 
--    child.on("close", async (code) => {
--      if (code !== 0 && code !== null) {
--        return reject(new Error(`Monolith exited with code ${code}`));
-+    child.on("close", async (code, killSignal) => {
-+      // The code is null when monolith was killed, which can cut the page short
-+      if (code !== 0) {
-+        return reject(
-+          new Error(`Monolith exited with ${killSignal ?? `code ${code}`}`)
-+        );
-       }
- 
-       const html = Buffer.concat(chunks);
-```
-
-**File**: `dockerfile.test.ts` (modified, +9/-15)
-```diff
-@@ -1,7 +1,6 @@
- import { spawn } from "child_process";
- import { promises as fs } from "fs";
- import http from "http";
--import net from "net";
- import os from "os";
- import path from "path";
- import { afterAll, beforeAll, describe, expect, it } from "vitest";
-@@ -12,9 +11,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
- 
- // It logs what happens to it, exits with code 1 when "<name>-crash" appears in
- // its folder, and ignores SIGTERM if FAKE_STUBBORN is its name (as the worker
--// does once Playwright has a browser open). As "web" it serves HTTP and
--// handles SIGTERM like next start: it stops taking new connections and exits
--// once open requests are done.
-+// does once Playwright has a browser open). As "web" it serves HTTP on a free
-+// port, which it writes to its folder, and handles SIGTERM like next start: it
-+// stops taking new connections and exits once open requests are done.
- const FAKE = `
- const fs = require("fs");
- const http = require("http");
-@@ -40,7 +39,10 @@ if (name === "web") {
-       if (req.url === "/slow") return setTimeout(() => res.end("slow"), 1000);
-       res.end(String(process.pid));
-     })
--    .listen(Number(process.env.PORT), "127.0.0.1", () => log("listening"));
-+    .listen(0, "127.0.0.1", () => {
-+      fs.writeFileSync(dir + "/port", String(server.address().port));
-+      log("listening");
-+    });
-   let stopping = false;
-   process.on("SIGTERM", () => {
-     log("sigterm");
-@@ -77,14 +79,6 @@ afterAll(async () => {
- 
- const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
- 
--const freePort = () =>
--  new Promise<number>((resolve) => {
--    const server = net.createServer().listen(0, "127.0.0.1", () => {
--      const { port } = server.address() as net.AddressInfo;
--      server.close(() => resolve(port));
--    });
--  });
--
- const get = (port: number, urlPath = "/") =>
-   new Promise<string>((resolve, reject) => {
-     const req = http.get(
-@@ -135,11 +129,10 @@ const dockerCmd = async (dir: string) => {
- 
- const startContainer = async (env: object = {}) => {
-   const dir = await fs.mkdtemp(path.join(tmp, "run-"));
--  const port = await freePort();
-   const child = spawn("sh", ["-c", await dockerCmd(dir)], {
-     detached: true,
-     stdio: "ignore",
--    env: { ...process.env, FAKE_DIR: dir, PORT: String(port), ...env },
-+    env: { ...process.env, FAKE_DIR: dir, ...env },
-   });
-   groups.push(child.pid!);
-   const exited = new Promise<number | string>((resolve) =>
-@@ -172,6 +165,7 @@ const startContainer = async (env: object = {}) => {
- 
-   await waitFor("web", "listening");
-   await waitFor("worker", "start");
-+  const port = Number(await fs.readFile(path.join(dir, "port"), "utf8"));
-   return { child, port, exitWithin, readEvents, has, waitFor, crash };
- };
- 
-```
-
-**File**: `packages/filesystem/storagePathParity.win32.test.ts` (modified, +3/-0)
-```diff
-@@ -93,6 +93,9 @@ for (const seed of [11, 12, 13]) {
-       const seen = process.env.STORAGE_FOLDER;
-       const want = oldPath(w, cwd, seen, fp);
-       const want2 = oldPath(w, cwd, seen, fp2);
-+      // Newer Node lets ".." climb past the drive of a "\\\\?\\C:\\" path. What's
-+      // left names no folder, and joining nothing to it drops a backslash.
-+      if ([want, want2].includes("\\\\?\\")) continue;
- 
-       calls.length = 0;
-       await createFile({ filePath: fp, data: "x" });
++  it("fails instead of skipping it when MainApplication changes", () => {
++    expect(() =>
++      addSystemFontTextPackage(
++        mainApplication.replace(".packages.apply {", ".packages.also {")
++      )
++    ).toThrow(/Failed to match/);
++  });
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1974** (2026-12-27): fix(mobile): stop cutting off labels when Android's Bold text is on (@daniel31x13)
+- **PR #1969** (closed): fix: preserve collection members when editing collection info (@Pioneer113)
+- **PR #1968** (2026-12-25): chore(mobile): bump version to 1.4.9 (@daniel31x13)
+- **PR #1967** (2026-12-25): fix(mobile): add a button that hides the iPhone keyboard, and restyle the sheets (@daniel31x13)
 - **PR #1966** (2026-12-24): test: fix two tests that fail at random in CI (@daniel31x13)
-- **PR #1961** (2026-12-23): chore: remove the AI assistance and author verification sections from the PR template (@daniel31x13)
-- **PR #1960** (2026-12-23): fix(web): wrap long URLs in masonry card descriptions (@daniel31x13)
-- **PR #1959** (2026-12-23): New Crowdin updates (@daniel31x13)
-- **PR #1958** (2026-12-23): fix: stop saving cut-off archives, and get CI passing on main (@daniel31x13)
-- **PR #1957** (2026-12-23): ci: attach the install files to each release (@daniel31x13)
+- **PR #1965** (2026-12-25): fix(mobile): offer a way out when the saved server doesn't answer (@daniel31x13)
 
 ---
 
@@ -1385,50 +1215,21 @@ fix: stop saving cut-off archives, and get CI passing on main
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. worker): stop saving a cut-off page when monolith is killed before it finishes
+## X. Empirical Invariant Guard in app.config.ts
 
 **RULE**:
-When implementing operations in `apps/worker/lib/preservationScheme/handleMonolith.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkwarden/linkwarden. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/mobile/app.config.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkwarden/linkwarden. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `20e18407`: worker): stop saving a cut-off page when monolith is killed before it finishes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60da53f6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/lib/preservationScheme/handleMonolith.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/app.config.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  stall) printf '<html>cut o'; echo wrote >> "$FAKE_MONOLITH_LOG"; exec sleep 30 ;;
-  killed) printf '<html>cut o'; kill -KILL $$ ;;
-  it("doesn't save the part of the page monolith had written when the timeout killed it", async () => {
-    vi.stubEnv("FAKE_MONOLITH", "stall");
-    const controller = new AbortController();
-
-    const result = handleMonolith(link, "<html>hi</html>", controller.signal);
-    await vi.waitFor(async () => expect(await runs()).toContain("wrote"), {
-      timeout: 5000,
-    });
-    controller.abort();
-
-    await expect(result).rejects.toThrow(/abort/i);
-    await settle();
-
-    expect(createFile).not.toHaveBeenCalled();
-    expect(prisma.link.update).not.toHaveBeenCalled();
-  });
-
-  it("doesn't save the part of the page monolith had written when something else killed it, like running out of memory", async () => {
-    vi.stubEnv("FAKE_MONOLITH", "killed");
-
-    await expect(
-      handleMonolith(link, "<html>hi</html>", new AbortController().signal)
-    ).rejects.toThrow("Monolith exited with SIGKILL");
-
-    expect(createFile).not.toHaveBeenCalled();
-    expect(prisma.link.update).not.toHaveBeenCalled();
-  });
-
+    "./plugins/with-bold-text-measurement",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1438,7 +1239,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `20e18407` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60da53f6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -23253,3 +23253,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-inkling-2-mini-gguf` | `https://huggingface.co/unsloth/Inkling-2-Mini-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2027-01-01T00:22:47.524Z |
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `9158ef13` | Multi-dimensional audit evidence | 2027-01-01T00:22:56.411Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `c8672f5a` | Multi-dimensional audit evidence | 2027-01-01T00:22:59.519Z |
+| `learn-huggingface-openai-clip-vit-large-patch14` | `https://huggingface.co/openai/clip-vit-large-patch14` | `hf-openai-` | Multi-dimensional audit evidence | 2027-01-01T00:42:24.889Z |
+| `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `3bfe4e55` | Multi-dimensional audit evidence | 2027-01-01T00:42:33.235Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `ebea049f` | Multi-dimensional audit evidence | 2027-01-01T00:42:41.263Z |
