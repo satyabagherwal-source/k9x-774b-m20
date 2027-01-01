@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T06:37:54.369Z",
+  "updated_at": "2027-01-01T06:55:55.344Z",
   "stats": {
-    "total_discovered": 25311,
-    "approved_pending_harvest": 24073,
+    "total_discovered": 25317,
+    "approved_pending_harvest": 24079,
     "harvested_count": 0,
     "rejected_count": 1238,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24061,
+      "COMMUNITY_AND_EXPERT": 24067,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -548212,6 +548212,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
         "fileName": "karmada-io-karmada-learnings.md"
+      }
+    },
+    "SRC-482DFB63585A": {
+      "id": "SRC-482DFB63585A",
+      "url": "https://github.com/kgateway-dev/kgateway/issues/10574",
+      "title": "https://github.com/kgateway-dev/kgateway/issues/10574",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:55:53.742Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-56FD621F71CA": {
+      "id": "SRC-56FD621F71CA",
+      "url": "https://github.com/kubernetes-sigs/gateway-api/blob/2b0b9ceff08f1ac7899efa25657480d3196b1185/geps/gep-1494/index.md?plain=1",
+      "title": "https://github.com/kubernetes-sigs/gateway-api/blob/2b0b9ceff08f1ac7899efa25657480d3196b1185/geps/gep-1494/index.md?plain=1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:55:54.049Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-EC08FC0A7154": {
+      "id": "SRC-EC08FC0A7154",
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_proc_filter",
+      "title": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_proc_filter",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:55:54.368Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-B0F42C5E7FFA": {
+      "id": "SRC-B0F42C5E7FFA",
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter",
+      "title": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:55:54.735Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-5637CE80C361": {
+      "id": "SRC-5637CE80C361",
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/lua_filter.html",
+      "title": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/lua_filter.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:55:55.037Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-029F666E551D": {
+      "id": "SRC-029F666E551D",
+      "url": "https://github.com/kgateway-dev/kgateway/pull/10819",
+      "title": "https://github.com/kgateway-dev/kgateway/pull/10819",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:55:55.343Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
       }
     }
   }

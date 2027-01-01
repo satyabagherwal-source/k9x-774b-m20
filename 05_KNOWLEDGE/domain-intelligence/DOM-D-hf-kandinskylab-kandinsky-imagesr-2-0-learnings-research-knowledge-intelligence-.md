@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T00:25:03.220Z",
+  "timestamp": "2027-01-01T06:55:52.506Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-kandinskylab-kandinsky-imagesr-2.0-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-kandinskylab-kandinsky-imagesr-2.0-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T00:25:03.220Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T06:55:52.506Z`  
 > **Learning ID**: `LEARN-EVO-hf-kandinskylab-kandinsky-imagesr-2.0-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-kandinsky`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T00:24:46.401Z  
+> **Timestamp**: 2027-01-01T06:55:33.231Z  
 > **Learning ID**: `learn-huggingface-kandinskylab-kandinsky-imagesr-2-0`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T00:24:46.239Z  
+> **Harvest Timestamp**: 2027-01-01T06:55:33.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 15458 downloads | 1494 likes
+- **Stars / Engagement**: 15985 downloads | 1503 likes
 
 ---
 

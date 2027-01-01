@@ -23336,3 +23336,6 @@ Every entry in this ledger must capture:
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `f0b7e919` | Multi-dimensional audit evidence | 2027-01-01T06:37:35.015Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `34a617d8` | Multi-dimensional audit evidence | 2027-01-01T06:37:40.499Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `9a0c4aa7` | Multi-dimensional audit evidence | 2027-01-01T06:37:42.495Z |
+| `learn-huggingface-kandinskylab-kandinsky-imagesr-2-0` | `https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0` | `hf-kandins` | Multi-dimensional audit evidence | 2027-01-01T06:55:34.602Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `b65cdd0e` | Multi-dimensional audit evidence | 2027-01-01T06:55:37.067Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `d39d1d5d` | Multi-dimensional audit evidence | 2027-01-01T06:55:44.735Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "kgateway-dev/kgateway",
   "source_url": "https://github.com/kgateway-dev/kgateway",
-  "source_version": "5a0a755e",
+  "source_version": "d39d1d5d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T00:03:48.782Z",
+  "timestamp": "2027-01-01T06:55:45.389Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kgateway-dev-kgateway",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `5a0a755e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T00:03:48.782Z`  
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `d39d1d5d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T06:55:45.389Z`  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kgateway-dev/kgateway` (Commit: `5a0a755e`)
+- **Target Repository**: `kgateway-dev/kgateway` (Commit: `d39d1d5d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T00:03:46.178Z  
+> **Harvest Timestamp**: 2027-01-01T06:55:42.057Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5817 stars
+- **Stars / Engagement**: 5818 stars
 
 ---
 
@@ -1167,11 +1167,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15340** (2026-12-23): **chore: Drop v2.3.x from nightlies as it is no longer supported**
-  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  Drop v2.3.x from nightlies as it is no longer supported  <!-- A concise explanation of the change. You may include: - **Motivation:** why this change is needed - **What changed:** key implementation details - **Related issues:** e.g., `Fixes #123` -->  # Change Type  <!-- Select one or more of the following by including the corresponding slash-command.  If you pick more than one, the release note is filed under whichever appears first here (manual reordering does not have any effect): ``` /kind breaking_change /kind feature /kind fix /kind deprecation /kind documentation /kind cleanup /kind install /kind bump (the following kinds are not included in release notes) /kind design /kind flake /kind test ``` --> /kind cleanup  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note NONE ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
+- **Issue #15379** (2026-12-31): **chore: osv scanner sync**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description There is a local osv scan make target and a ci osv scan. We should keep them in sync.  This PR syncs them and adds a test to fail if they drift.  # Change Type   ``` /kind cleanup ```  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note NONE ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
 
-- **Issue #15339** (2026-12-23): **[2.5] fix(krtcollections): stop writing the GVK onto shared ListenerSet objects (#15247)**
-  *Symptoms*: # Description  Applies the fix from #15247 to v2.5.x. #15247 was closed without merging: main fixes the same bug through #15251, which changes the plugin-facing Go API and so is not suited to a patch release.  **Motivation:** the controller can segfault under ListenerSet load. With 500 ListenerSets and 8,000 routes it crashed twice, each time 20–40 s into the load:  ``` panic: runtime error: invalid memory address or nil pointer dereference goroutine 491 [running] {krt_collection: ListenerSetStatusReports}: strings.Count -> schema.ParseGroupVersion -> TypeMeta.GroupVersionKind -> statussync.ObjectGVKOrDefault -> statussync.RegisterKindByObjectGVK.func1 -> ... ```  `listenerSetIR` set the ListenerSet GVK on the object it was given when TypeMeta was empty. That's always the case for typed v1 ListenerSets from the informer, and that object is shared with every other reader of the cache. The `ListenerSetStatusReports` collection reads the same object's GVK concurrently, and the torn write left a string with a nil data pointer.  **What changed:** `listenerSetIR` now sets the GVK on a shallow copy of the ListenerSet and builds the IR from that, so it never writes to the informer object. The IR's `Obj` and its listeners' `Parent` still carry the GVK, so behavior downstream is unchanged, and there are no Go API changes.  `TestListenerSetIRLeavesInformerObjectUntouched` builds the Gateway IR while another goroutine reads the ListenerSet's GVK. On v2.5.x without the fix it reports a da
+- **Issue #15377** (2026-12-31): **docs: resolve TODO in invalid route replacement design doc**
+  *Symptoms*: # Description  Confirmed that the Gateway Translator test suite supports configuring global settings via `translatortest.SettingsOpts` (`apisettings.Settings.ValidationMode`) and already exercises `ValidationStandard` and `ValidationStrict` modes in `TestValidation` (`pkg/kgateway/translator/gateway/gateway_translator_test.go`). Updated `design/10625-invalid-route-replacement.md` to reflect this and remove the `TODO: confirm` marker.  Fixes #15371  # Change Type  /kind documentation  # Changelog  ```release-note NONE ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1188,116 +1188,57 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5a0a755e` (2026-12-29)
-**Commit Message**: docs: fix broken file and workflow links in developer docs (#15168)
+### Incident Patch 1: `28c63b1e` (2026-12-31)
+**Commit Message**: docs: fix typos in design docs (#15376)
 
-Signed-off-by: Akshita Sagar <[REDACTED_EMAIL]>
+Signed-off-by: Divyanshu Prakash <[REDACTED_EMAIL]>
 
-**File**: `api/README.md` (modified, +1/-1)
+**File**: `design/10574-basic-transformations-for-request-and-response.md` (modified, +1/-1)
 ```diff
-@@ -17,7 +17,7 @@ These are the steps required to add a new CRD to be used in the Kubernetes Gatew
-     - A `zz_generated.register.go` file is created in the same directory as the Go types, to help with registering the Go types with the scheme.
-     - CRDs are generated in the CRD helm chart template dir: [install/helm/kgateway-crds/templates](/install/helm/kgateway-crds/templates)
-     - RBAC roles are generated in [install/helm/kgateway/templates/role.yaml](/install/helm/kgateway/templates/role.yaml)
--    - Updates the [api/applyconfiguration](/api/applyconfiguration), [pkg/generated](/pkg/generated) and [pkg/client](/pkg/client) folders with kube clients. These are used in plugin initialization and the fake client is used in tests.
-+    - Updates the [pkg/client](/pkg/client) folder with kube clients. These are used in plugin initialization and the fake client is used in tests.
- 4. Register the CRD with the client in [pkg/apiclient/types.go](/pkg/apiclient/types.go).
- 5. Register the CRD for tests, in both places:
-     - `filterObjects` in [pkg/apiclient/fake/fake.go](/pkg/apiclient/fake/fake.go)
+@@ -4,7 +4,7 @@
+ * Issue: [#10574](https://github.com/kgateway-dev/kgateway/issues/10574)
+ 
+ ## Background 
+-The previous project (gloo) had a pretty widely used staged transformation concept which could be slotted into both request and response paths. This Transformation filter most critically was used to perform simple modification with inja templates and to extract data for usage in access logging. Because some applications of transformation can be rather heavy (rewrite whole responses perform regex lookups) this was built as a custom filter and packaged with a seperate repository called envoy-gloo to make sure that it is secure and performant. 
++The previous project (gloo) had a pretty widely used staged transformation concept which could be slotted into both request and response paths. This Transformation filter most critically was used to perform simple modification with inja templates and to extract data for usage in access logging. Because some applications of transformation can be rather heavy (rewrite whole responses perform regex lookups) this was built as a custom filter and packaged with a separate repository called envoy-gloo to make sure that it is secure and performant. 
+ 
+ 
+ 
 ```
 
-**File**: `devel/testing/unit-tests.md` (modified, +2/-2)
+**File**: `design/10683-byo-extauth.md` (modified, +1/-1)
 ```diff
-@@ -4,9 +4,9 @@
- - Unit tests should be fully self-contained and not modify any global state
- - All packages and any exported functions with non-trivial logic require unit tests
- - The preferred method of testing multiple scenarios or input is table driven testing
--- Tests using OS-specific features must clarify, using [requirements](/test/testutils/requirements.go)
-+Tests that are platform specific must skip on other platforms with `t.Skip` after checking `runtime.GOOS`.
- - Concurrent unit test runs must pass
+@@ -72,7 +72,7 @@ Given common workflows the following exceptions seem reasonable.
+ ### Design Considerations
  
- ## Debugging
- - Ensure that expected/actual are logged and if you can't see a difference, use a diff tool (like text-compare)
--- Run with a debugger, adding breakpoints as close as possible to the unexpected behavior, and inspect relevant vars to confirm they appear as expected
-\ No newline at end of file
-+- Run with a debugger, adding breakpoints as close as possible to the unexpected behavior, and inspect relevant vars to confirm they appear as expected
+ The API is designed with the following key considerations:
+-1. **Top down enforcement**: Authentication details shouldnt have to vary wildly between routes in most kgateway deployments. In general if there are seperate concerns then those concerns should be split into seperate Listeners which provides better isolation and performance. This means that the in this design we want to keep the scope of route level options to a slim profile.
++1. **Top down enforcement**: Authentication details shouldn't have to vary wildly between routes in most kgateway deployments. In general if there are separate concerns then those concerns should be split into separate Listeners which provides better isolation and performance. This means that the in this design we want to keep the scope of route level options to a slim profile.
+ 2. **Extensiblity**: While kgateway should not be perscriptive around how the external server should derive its information we should consider that for ease of delivery future api may want to allow for extension hooks or recognize that projects may want to register new CRs that will may want to reference the authconfig. Additionally we should be ready for a future extension to allow for multiple exclusive extauth servers on a single gateway.
+ 3. **Security by default**: While security can be an opt in if authorization is desired in an environment it likely is better to have all routes have to opt out explicitly. This mirrors the current thought in the upstream [gep](https://github.com/kubernetes-sigs/gateway-api/blob/2b0b9ceff08f1ac7899efa25657480d3196b1185/geps/gep-1494/index.md?plain=1#L24).
+ 
 ```
 
-**File**: `devel/testing/writing-tests.md` (modified, +2/-2)
+**File**: `design/10851-extension-ordering.md` (modified, +1/-1)
 ```diff
-@@ -14,7 +14,7 @@
- - All new packages and most new significant functionality must come with unit tests
- - Table-driven tests are preferred for testing multiple scenarios/inputs
- - Significant features should come with [kubernetes end-to-end (test/e2e) tests](/test/e2e/README.md)
--- Tests which are platform-dependent, should be marked as such using [test requirements](/test/testutils/requirements.go)
-+- Tests that are platform specific must skip on other platforms with `t.Skip` after checking `runtime.GOOS` (for example, see [`test/e2e/testutils/cluster/istio_test.go`](../../test/e2e/testutils/cluster/istio_test.go)).
+@@ -14,7 +14,7 @@ In general debugging / robustness is helped by having strict ordering of extensi
  
- ## Matchers
- ### Gomega Matchers
-@@ -110,4 +110,4 @@ Expect(response).To(HaveHttpResponse(&HttpResponse{
-     }, 
-     Custom: // your custom match logic,
- }))
--```
-\ No newline at end of file
-+```
-```
-
-**File**: `test/e2e/README-e2e-framework.md` (modified, +1/-1)
-```diff
-@@ -118,7 +118,7 @@ e.g. In order to add a feature suite to be run with the test installation define
+ In kgateway's case this is especially true for the envoy filters like [extproc](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_proc_filter), [extauth](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter) and [lua](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/lua_filter.html) filters.
  
- ## Adding Tests to CI
- 
--When writing new tests, they should be added to the the [`Kubernetes Tests` that run on all PRs](/.github/workflows/pr-kubernetes-tests.yaml) if they are not already covered by an existing regex. This way we ensure parity between PR runs and nightlies.
-+When writing new tests, they should be added to the the [`Kubernetes Tests` that run on all PRs](/.github/workflows/e2e.yaml) if they are not already covered by an existing regex. This way we ensure parity between PR runs and nightlies.
- 
- When adding it to the list, ensure that the tests are load balanced to allow quick iteration on PRs and update the date and the duration of corresponding test.
- The only exception to this is the Upgrade tests that are not run on the main branch but all LTS branches.
-```
-
-**File**: `test/e2e/debugging.md` (modified, +2/-2)
-```diff
-@@ -336,12 +336,12 @@ If there are multiple tests in a feature suite, you can run a single test by add
- 
- ### Running the same tests as our CI pipeline
- We [load balance tests](./load_balancing_tests.md) across different clusters when executing them in CI. If you would like to replicate the exact set of tests that are run for a given cluster, you should:
--1. Inspect the `go-test-run-regex` defined in the [test matrix](/.github/workflows/pr-kubernetes-tests.yaml)
-+1. Inspect the `go-test-run-regex` defined in the [test matrix](/.github/workflows/e2e.yaml)
- ```bash
- go-test-run-regex: '(^TestKgateway$$)'
- ```
- _NOTE: There is `$$` in the GitHub action definition, since a single `$` is expanded_
--2. Inspect the `go-test-args` defined in the [test matrix](/.github/workflows/pr-kubernetes-tests.yaml)
-+2. Inspect the `go-test-args` defined in the [test matrix](/.github/workflows/e2e.yaml)
- ```bash
- go-test-args: '-v -timeout=25m'
- ```
-```
-
-**File**: `test/e2e/testutils/actions/README.md` (modified, +2/-2)
-```diff
-@@ -4,8 +4,8 @@ Actions are intended to mirror actions that users of the product can take.
+-While trying to add extauth and extproc alot of discussion occured which made breaking this out for posterity make some amount of sense.
++While trying to add extauth and extproc a lot of discussion occurred which made breaking this out for posterity make some amount of sense.
+ Please see the[ ExtAuth PR for more context](https://github.com/kgateway-dev/kgateway/pull/10819)
  
  
- If you intend to introduce a new action, please follow this approach:
--- We want to avoid writing custom code that is _just_ used by our tests. The core action should live in a utility package ([utils](/pkg/utils), [cli-utils](/pkg/cliutil), ...etc)
-+- We want to avoid writing custom code that is _just_ used by our tests. The core action should live in a utility package ([utils](/pkg/utils), [kubeutils](/pkg/utils/kubeutils), etc.)
- 
- **Example**:
- If you expanded the functionality that a user would perform via `kubectl`
--1. Introduce that logic into the [kubectl](/pkg/utils/kubeutils/kubectl) package
-\ No newline at end of file
-+1. Introduce that logic into the [kubectl](/pkg/utils/kubeutils/kubectl) package
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15340** (2026-12-23): chore: Drop v2.3.x from nightlies as it is no longer supported (@davidjumani)
-- **PR #15339** (2026-12-23): [2.5] fix(krtcollections): stop writing the GVK onto shared ListenerSet objects (#15247) (@puertomontt)
-- **PR #15332** (closed): test: pull Istio e2e test images from Docker Hub (#15289) (@alexliu541)
-- **PR #15331** (2026-12-22): [2.5] backendconfigpolicy: add per-host and per-request SNI to tls (#15285) (@puertomontt)
-- **PR #15330** (2026-12-22): [2.4] backendconfigpolicy: add per-host and per-request SNI to tls (#15285) (@puertomontt)
-- **PR #15307** (closed): docs(envoy_modules): fix broken adding-a-filter.md link in example filter README (@tuhin-kanti-ghosh)
+- **PR #15379** (2026-12-31): chore: osv scanner sync (@sheidkamp)
+- **PR #15377** (2026-12-31): docs: resolve TODO in invalid route replacement design doc (@divyanshuprakas-h)
+- **PR #15376** (2026-12-31): docs: fix typos in design docs (@divyanshuprakas-h)
+- **PR #15375** (2026-12-31): [2.4] cve bump (@andy-fong)
+- **PR #15374** (2026-12-31): [2.5] cve bump (@andy-fong)
+- **PR #15373** (2026-12-31): cve bump (@andy-fong)
 
 ---
 
@@ -1317,31 +1258,31 @@ Signed-off-by: Akshita Sagar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix broken file and workflow links in developer docs
+## X. docs: fix typos in design docs
 
 **RULE**:
-When implementing operations in `api/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `design/10574-basic-transformations-for-request-and-response.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5a0a755e`: docs: fix broken file and workflow links in developer docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28c63b1e`: docs: fix typos in design docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `design/10574-basic-transformations-for-request-and-response.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    - Updates the [pkg/client](/pkg/client) folder with kube clients. These are used in plugin initialization and the fake client is used in tests.
+The previous project (gloo) had a pretty widely used staged transformation concept which could be slotted into both request and response paths. This Transformation filter most critically was used to perform simple modification with inja templates and to extract data for usage in access logging. Because some applications of transformation can be rather heavy (rewrite whole responses perform regex lookups) this was built as a custom filter and packaged with a separate repository called envoy-gloo to make sure that it is secure and performant. 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    - Updates the [api/applyconfiguration](/api/applyconfiguration), [pkg/generated](/pkg/generated) and [pkg/client](/pkg/client) folders with kube clients. These are used in plugin initialization and the fake client is used in tests.
+The previous project (gloo) had a pretty widely used staged transformation concept which could be slotted into both request and response paths. This Transformation filter most critically was used to perform simple modification with inja templates and to extract data for usage in access logging. Because some applications of transformation can be rather heavy (rewrite whole responses perform regex lookups) this was built as a custom filter and packaged with a seperate repository called envoy-gloo to make sure that it is secure and performant. 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5a0a755e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28c63b1e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

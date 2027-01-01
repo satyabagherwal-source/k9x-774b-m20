@@ -23303,3 +23303,6 @@
 | `CYCLE-20270101-EZZ6` | `2027-01-01T06:37:35.010Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16905` | Yes (`ad776871...`) |
 | `CYCLE-20270101-F47I` | `2027-01-01T06:37:40.494Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16906` | Yes (`6fd250ff...`) |
 | `CYCLE-20270101-F5QY` | `2027-01-01T06:37:42.490Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16907` | Yes (`ff8ddca5...`) |
+| `CYCLE-20270101-24ZM` | `2027-01-01T06:55:34.594Z` | `kandinskylab/Kandinsky-ImageSR-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md` | Yes (`05fe5918...`) |
+| `CYCLE-20270101-26W4` | `2027-01-01T06:55:37.060Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16908` | Yes (`d7b44008...`) |
+| `CYCLE-20270101-2CT4` | `2027-01-01T06:55:44.728Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16909` | Yes (`44907f17...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T06:37:55.330Z",
+  "last_updated": "2027-01-01T06:55:56.810Z",
   "total_records": 5139,
   "domains": {
     "A": {
@@ -42330,8 +42330,8 @@
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "de6ff5b0fdcdb8caeee9e3a96c4a8296e2cfed009f3c1cc6c5b000fa6af3e87a",
-      "created_at": "2026-12-30T06:40:45.018Z"
+      "content_hash": "fa30924912693c0194cac4cd2b40e47258d73ffda8e5111e63641939f7fafa71",
+      "created_at": "2027-01-01T06:55:38.244Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -42339,8 +42339,8 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-learnings-architecture-intelligence-xevrion-hatchzip-learnings-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "000e50e612b181c919def5d5c6fae8a3e6827943c01882b36e138b84d06e075b",
-      "created_at": "2026-12-30T06:40:54.099Z"
+      "content_hash": "c1649771210881b75be791931b0a33a5aac7d41615e619beff19f2260ccb0215",
+      "created_at": "2027-01-01T06:55:51.071Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants",
@@ -45641,8 +45641,8 @@
       "title": "Architecture Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-architecture-intelligence-kgateway-dev-kgateway-core-invar.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "d5565e0c19e8b5d40b94729807509d0f3fab8e035b71478af08e1a28f5cc9cb0",
-      "created_at": "2026-12-16T21:50:33.297Z"
+      "content_hash": "8aa3606dca09dc6a97ecee7b6bc6e4a315f90ad546975a6b527fefc210791967",
+      "created_at": "2027-01-01T06:55:45.922Z"
     },
     "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants",
@@ -45650,8 +45650,8 @@
       "title": "Architecture Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-learnings-architecture-intelligence-kgateway-dev-kgateway-.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "0a24421d3807ae7e694e44d7a2b0cf8fae2503241a57fcc67b14beb28825f262",
-      "created_at": "2026-12-16T21:51:22.939Z"
+      "content_hash": "70e7c380bc3e7dd58751e3c9ecdfc45f27791612aace9aea44632c5d0b59c372",
+      "created_at": "2027-01-01T06:55:56.810Z"
     },
     "DOM-C-AF8B1B7F": {
       "record_id": "DOM-C-AF8B1B7F",
@@ -49113,8 +49113,8 @@
       "title": "Research & Knowledge Intelligence: kandinskylab/Kandinsky-ImageSR-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kandinskylab-kandinsky-imagesr-2-0-research-knowledge-intelligence-kandinskyl.md",
       "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
-      "content_hash": "6b341caef49e16ff55d8da3a49c4506e77a588fac7ebebe2045d10feda1456b2",
-      "created_at": "2026-12-18T00:24:47.583Z"
+      "content_hash": "a62bb4eca5d0f2bc4057d59bde962aacfef007846a0be2860fbbf1ef00c3d029",
+      "created_at": "2027-01-01T06:55:35.239Z"
     },
     "DOM-D-95F35A51": {
       "record_id": "DOM-D-95F35A51",
@@ -49164,8 +49164,8 @@
       "title": "Research & Knowledge Intelligence: hf-kandinskylab-kandinsky-imagesr-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kandinskylab-kandinsky-imagesr-2-0-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-kandinskylab-kandinsky-imagesr-2.0-learnings",
-      "content_hash": "c3bfd8ae590842f13f0a9620dcdc7dd76b12efa650d62f2dd528ae385e6df222",
-      "created_at": "2026-12-18T00:25:03.400Z"
+      "content_hash": "a8b8cbc7fa6ea10621af400bfe7a11fcfea3a0876b3bfc0b0a3cd688a0abb690",
+      "created_at": "2027-01-01T06:55:52.753Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-core-invariants",

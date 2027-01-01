@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T06:37:54.900Z",
+  "last_updated": "2027-01-01T06:55:56.278Z",
   "directives": [
     {
       "id": "CD-001",
@@ -212886,6 +212886,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-469B74-empirical-invariant-guard-in-index-yaml.md",
       "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-27E2",
+      "directive_title": "add xattr to fuzz/Cargo.lock and check it on pull requests",
+      "source_repo": "xevrion/hatchzip",
+      "source_commit": "b65cdd0e",
+      "staged_file": "11_INBOX/candidate-directives/CD-27E2-add-xattr-to-fuzz-cargo-lock-and-check-it-on-pull-requests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2DBH",
+      "directive_title": "fix typos in design docs",
+      "source_repo": "kgateway-dev/kgateway",
+      "source_commit": "d39d1d5d",
+      "staged_file": "11_INBOX/candidate-directives/CD-2DBH-fix-typos-in-design-docs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-2HA4",
+      "directive_title": "fuzz): add xattr to fuzz/Cargo.lock and check it on pull requests",
+      "source_repo": "xevrion-hatchzip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2HA4-fuzz-add-xattr-to-fuzz-cargo-lock-and-check-it-on-pull-requests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2LPY",
+      "directive_title": "docs: fix typos in design docs",
+      "source_repo": "kgateway-dev-kgateway-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2LPY-docs-fix-typos-in-design-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "F"
     }
   ]
 }

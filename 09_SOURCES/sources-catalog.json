@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "5a0a755e",
+    "sourceVersion": "d39d1d5d",
     "license": "Apache-2.0",
-    "contentHash": "7c0631ed07c802e1c3b23775e14a3493f7edf53a88c120f8e4a7051a5ffca80d",
-    "lastHarvestedAt": "2026-12-31T00:03:48.295Z",
+    "contentHash": "44907f17a7ec96ef9c2bb623efdbbb588c7900e2a61cdb651cbfe82f9569f51c",
+    "lastHarvestedAt": "2027-01-01T06:55:44.735Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "4385e0b9",
+    "sourceVersion": "b65cdd0e",
     "license": "Apache-2.0",
-    "contentHash": "4a4a5b3b5701a01d649041a1811a579cf702dfab88942f27a47cb9fb6dd25549",
-    "lastHarvestedAt": "2026-12-30T06:40:43.864Z",
+    "contentHash": "d7b440083b6cf27393e78516612af6078bbd5a2932e515dcc6619395f8d8b184",
+    "lastHarvestedAt": "2027-01-01T06:55:37.067Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {
@@ -13575,8 +13575,8 @@
     "sourceUrl": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
     "sourceVersion": "hf-kandinskylab-kandinsky-imagesr-2.0",
     "license": "Open-Source",
-    "contentHash": "c88c42ad352fcc35396cb464c94bde485e7d44cfc4d7f26b3846be566d8e469f",
-    "lastHarvestedAt": "2026-12-18T00:24:47.219Z",
+    "contentHash": "05fe5918c7012e74dd2e9b168e7c6d387102c064a8b27274f99c34c2b4ed2202",
+    "lastHarvestedAt": "2027-01-01T06:55:34.602Z",
     "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0"
   },
   "arxhr007-aliens_eye": {

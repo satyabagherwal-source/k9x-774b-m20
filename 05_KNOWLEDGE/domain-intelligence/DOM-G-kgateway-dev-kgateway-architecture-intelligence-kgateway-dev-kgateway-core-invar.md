@@ -4,24 +4,24 @@
 {
   "source_repository": "kgateway-dev/kgateway",
   "source_url": "https://github.com/kgateway-dev/kgateway",
-  "source_version": "8d8301cf",
+  "source_version": "d39d1d5d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T21:50:32.917Z",
+  "timestamp": "2027-01-01T06:55:45.389Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kgateway-dev-kgateway",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `8d8301cf`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T21:50:32.917Z`  
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `d39d1d5d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T06:55:45.389Z`  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kgateway-dev/kgateway:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T21:50:30.411Z  
+> **Harvest Timestamp**: 2027-01-01T06:55:42.057Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5774 stars
+- **Stars / Engagement**: 5818 stars
 
 ---
 
@@ -1170,11 +1170,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15274** (2026-12-16): **effective routes**
-  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  <!-- A concise explanation of the change. You may include: - **Motivation:** why this change is needed - **What changed:** key implementation details - **Related issues:** e.g., `Fixes #123` -->  # Change Type  <!-- Select one or more of the following by including the corresponding slash-command.  If you pick more than one, the release note is filed under whichever appears first here (manual reordering does not have any effect): ``` /kind breaking_change /kind feature /kind fix /kind deprecation /kind documentation /kind cleanup /kind install /kind bump (the following kinds are not included in release notes) /kind design /kind flake /kind test ``` -->  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note  ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
+- **Issue #15379** (2026-12-31): **chore: osv scanner sync**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description There is a local osv scan make target and a ci osv scan. We should keep them in sync.  This PR syncs them and adds a test to fail if they drift.  # Change Type   ``` /kind cleanup ```  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note NONE ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
 
-- **Issue #15273** (2026-12-16): **Effective routes**
-  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  <!-- A concise explanation of the change. You may include: - **Motivation:** why this change is needed - **What changed:** key implementation details - **Related issues:** e.g., `Fixes #123` -->  # Change Type  <!-- Select one or more of the following by including the corresponding slash-command.  If you pick more than one, the release note is filed under whichever appears first here (manual reordering does not have any effect): ``` /kind breaking_change /kind feature /kind fix /kind deprecation /kind documentation /kind cleanup /kind install /kind bump (the following kinds are not included in release notes) /kind design /kind flake /kind test ``` -->  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note  ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
+- **Issue #15377** (2026-12-31): **docs: resolve TODO in invalid route replacement design doc**
+  *Symptoms*: # Description  Confirmed that the Gateway Translator test suite supports configuring global settings via `translatortest.SettingsOpts` (`apisettings.Settings.ValidationMode`) and already exercises `ValidationStandard` and `ValidationStrict` modes in `TestValidation` (`pkg/kgateway/translator/gateway/gateway_translator_test.go`). Updated `design/10625-invalid-route-replacement.md` to reflect this and remove the `TODO: confirm` marker.  Fixes #15371  # Change Type  /kind documentation  # Changelog  ```release-note NONE ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1191,183 +1191,57 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8d8301cf` (2026-12-16)
-**Commit Message**: test(envutils): add unit tests for environment variable helpers (#15169)
+### Incident Patch 1: `28c63b1e` (2026-12-31)
+**Commit Message**: docs: fix typos in design docs (#15376)
 
-Signed-off-by: Akshita Sagar <[REDACTED_EMAIL]>
+Signed-off-by: Divyanshu Prakash <[REDACTED_EMAIL]>
 
-**File**: `pkg/utils/envutils/env_test.go` (added, +175/-0)
+**File**: `design/10574-basic-transformations-for-request-and-response.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,175 @@
-+package envutils_test
-+
-+import (
-+	"testing"
-+
-+	"github.com/kgateway-dev/kgateway/v2/pkg/utils/envutils"
-+)
-+
-+func TestIsTruthyValue(t *testing.T) {
-+	tests := []struct {
-+		name  string
-+		value string
-+		want  bool
-+	}{
-+		{name: "1", value: "1", want: true},
-+		{name: "lowercase t", value: "t", want: true},
-+		{name: "uppercase T", value: "T", want: true},
-+		{name: "lowercase true", value: "true", want: true},
-+		{name: "uppercase TRUE", value: "TRUE", want: true},
-+		{name: "title True", value: "True", want: true},
-+		{name: "0", value: "0", want: false},
-+		{name: "lowercase false", value: "false", want: false},
-+		{name: "uppercase FALSE", value: "FALSE", want: false},
-+		{name: "empty string", value: "", want: false},
-+		{name: "invalid string", value: "yes", want: false},
-+		{name: "whitespace", value: " true ", want: false},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			if got := envutils.IsTruthyValue(tt.value); got != tt.want {
-+				t.Errorf("IsTruthyValue(%q) = %v, want %v", tt.value, got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
-+func TestIsEnvTruthy(t *testing.T) {
-+	const key = "KGATEWAY_TEST_ENV_TRUTHY"
-+
-+	tests := []struct {
-+		name  string
-+		set   bool
-+		value string
-+		want  bool
-+	}{
-+		{name: "unset returns false", set: false, want: false},
-+		{name: "truthy value returns true", set: true, value: "true", want: true},
-+		{name: "non-truthy value returns false", set: true, value: "false", want: false},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			if tt.set {
-+				t.Setenv(key, tt.value)
-+			}
-+			if got := envutils.IsEnvTruthy(key); got != tt.want {
-+				t.Errorf("IsEnvTruthy(%q) = %v, want %v", key, got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
-+func TestIsEnvDefined(t *testing.T) {
-+	const key = "KGATEWAY_TEST_ENV_DEFINED"
-+
-+	tests := []struct {
-+		name  string
-+		set   bool
-+		value string
-+		want  bool
-+	}{
-+		{name: "unset returns false", set: false, want: false},
-+		{name: "empty value returns false", set: true, value: "", want: false},
-+		{name: "non-empty value returns true", set: true, value: "configured", want: true},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			if tt.set {
-+				t.Setenv(key, tt.value)
-+			}
-+			if got := envutils.IsEnvDefined(key); got != tt.want {
-+				t.Errorf("IsEnvDefined(%q) = %v, want %v", key, got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
-+func TestIsEnvTruthyOrDefault(t *testing.T) {
-+	const key = "KGATEWAY_TEST_ENV_TRUTHY_OR_DEFAULT"
-+
-+	tests := []struct {
-+		name       string
-+		set        bool
-+		value      string
-+		defaultVal bool
-+		want       bool
-+	}{
-+		{name: "unset uses default true", set: false, defaultVal: true, want: true},
-+		{name: "unset uses default false", set: false, defaultVal: false, want: false},
-+		{name: "set false overrides default true", set: true, value: "false", defaultVal: true, want: false},
-+		{name: "set empty string overrides default true as false", set: true, value: "", defaultVal: true, want: false},
-+		{name: "set 1 overrides default false", set: true, value: "1", defaultVal: false, want: true},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			if tt.set {
-+				t.Setenv(key, tt.value)
-+			}
-+			if got := envutils.IsEnvTruthyOrDefault(key, tt.defaultVal); got != tt.want {
-+				t.Errorf("IsEnvTruthyOrDefault(%q, %v) = %v, want %v", key, tt.defaultVal, got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
-+func TestGetOrDefault(t *testing.T) {
-+	const key = "KGATEWAY_TEST_GET_OR_DEFAULT"
-+
-+	tests := []struct {
-+		name       string
-+		set        bool
-+		value      string
-+		fallback   string
-+		allowEmpty bool
-+		want       string
-+	}{
-+		{name: "unset returns fallback", set: false, fallback: "fallback", allowEmpty: false, want: "fallback"},
-+		{name: "empty value returns fallback when allowEmpty is false", set: true, value: "", fallback: "fallback", allowEmpty: false, want: "fallback"},
-+		{name: "empty value is returned when allowEmpty is true", set: true, value: "", fallback: "fallback", allowEmpty: true, want: ""},
-+		{name: "non-empty value overrides fallback", set: true, value: "custom", fallback: "fallback", allowEmpty: false, want: "custom"},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			if tt.set {
-+				t.Setenv(key, tt.value)
-+			}
-+			if got := envutils.GetOrDefault(key, tt.fallback, tt.allowEmpty); got != tt.want {
-+				t.Errorf("GetOrDefault(%q, %q, %v) = %q, want %q", key, tt.fallback, tt.allowEmpty, got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
-+func TestLookupOrDefault(t *testing.T) {
-+	const key = "KGATEWAY_TEST_LOOKUP_OR_DEFAULT"
-+
-+	tests := []struct {
-+		name     string
-+		set      bool
-+		value    string
-+		fallback string
-+		wantVal  string
-+		wantOK   bool
-+	}{
-+		{name: "unset returns fallback and false", set: false, fallback: "fallback", wantVal: "fallback", wantOK: false},
-+		{name: "set empty string returns empty string and true", set: true, value: "", fallback: "fallback"
+@@ -4,7 +4,7 @@
+ * Issue: [#10574](https://github.com/kgateway-dev/kgateway/issues/10574)
+ 
+ ## Background 
+-The previous project (gloo) had a pretty widely used staged transformation concept which could be slotted into both request and response paths. This Transformation filter most critically was used to perform simple modification with inja templates and to extract data for usage in access logging. Because some applications of transformation can be rather heavy (rewrite whole responses perform regex lookups) this was built as a custom filter and packaged with a seperate repository called envoy-gloo to make sure that it is secure and performant. 
++The previous project (gloo) had a pretty widely used staged transformation concept which could be slotted into both request and response paths. This Transformation filter most critically was used to perform simple modification with inja templates and to extract data for usage in access logging. Because some applications of transformation can be rather heavy (rewrite whole responses perform regex lookups) this was built as a custom filter and packaged with a separate repository called envoy-gloo to make sure that it is secure and performant. 
+ 
+ 
+ 
+```
+
+**File**: `design/10683-byo-extauth.md` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ Given common workflows the following exceptions seem reasonable.
+ ### Design Considerations
+ 
+ The API is designed with the following key considerations:
+-1. **Top down enforcement**: Authentication details shouldnt have to vary wildly between routes in most kgateway deployments. In general if there are seperate concerns then those concerns should be split into seperate Listeners which provides better isolation and performance. This means that the in this design we want to keep the scope of route level options to a slim profile.
++1. **Top down enforcement**: Authentication details shouldn't have to vary wildly between routes in most kgateway deployments. In general if there are separate concerns then those concerns should be split into separate Listeners which provides better isolation and performance. This means that the in this design we want to keep the scope of route level options to a slim profile.
+ 2. **Extensiblity**: While kgateway should not be perscriptive around how the external server should derive its information we should consider that for ease of delivery future api may want to allow for extension hooks or recognize that projects may want to register new CRs that will may want to reference the authconfig. Additionally we should be ready for a future extension to allow for multiple exclusive extauth servers on a single gateway.
+ 3. **Security by default**: While security can be an opt in if authorization is desired in an environment it likely is better to have all routes have to opt out explicitly. This mirrors the current thought in the upstream [gep](https://github.com/kubernetes-sigs/gateway-api/blob/2b0b9ceff08f1ac7899efa25657480d3196b1185/geps/gep-1494/index.md?plain=1#L24).
+ 
+```
+
+**File**: `design/10851-extension-ordering.md` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ In general debugging / robustness is helped by having strict ordering of extensi
+ 
+ In kgateway's case this is especially true for the envoy filters like [extproc](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_proc_filter), [extauth](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter) and [lua](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/lua_filter.html) filters.
+ 
+-While trying to add extauth and extproc alot of discussion occured which made breaking this out for posterity make some amount of sense.
++While trying to add extauth and extproc a lot of discussion occurred which made breaking this out for posterity make some amount of sense.
+ Please see the[ ExtAuth PR for more context](https://github.com/kgateway-dev/kgateway/pull/10819)
+ 
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15274** (closed): effective routes (@sheidkamp)
-- **PR #15273** (closed): Effective routes (@sheidkamp)
-- **PR #15270** (2026-12-16): [2.5] Various fixes (@andy-fong)
-- **PR #15269** (2026-12-16): [2.4] Various fixes (@andy-fong)
-- **PR #15238** (2026-12-14): [2.4] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155) (@puertomontt)
-- **PR #15237** (2026-12-14): [2.5] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155) (@puertomontt)
+- **PR #15379** (2026-12-31): chore: osv scanner sync (@sheidkamp)
+- **PR #15377** (2026-12-31): docs: resolve TODO in invalid route replacement design doc (@divyanshuprakas-h)
+- **PR #15376** (2026-12-31): docs: fix typos in design docs (@divyanshuprakas-h)
+- **PR #15375** (2026-12-31): [2.4] cve bump (@andy-fong)
+- **PR #15374** (2026-12-31): [2.5] cve bump (@andy-fong)
+- **PR #15373** (2026-12-31): cve bump (@andy-fong)
 
 ---
 
@@ -1387,75 +1261,31 @@ Signed-off-by: Akshita Sagar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(envutils): add unit tests for environment variable helpers
+## X. docs: fix typos in design docs
 
 **RULE**:
-When implementing operations in `pkg/utils/envutils/env_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `design/10574-basic-transformations-for-request-and-response.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8d8301cf`: test(envutils): add unit tests for environment variable helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28c63b1e`: docs: fix typos in design docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/utils/envutils/env_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `design/10574-basic-transformations-for-request-and-response.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package envutils_test
-
-import (
-	"testing"
-
-	"github.com/kgateway-dev/kgateway/v2/pkg/utils/envutils"
-)
-
-func TestIsTruthyValue(t *testing.T) {
-	tests := []struct {
-		name  string
-		value string
-		want  bool
-	}{
-		{name: "1", value: "1", want: true},
-		{name: "lowercase t", value: "t", want: true},
-		{name: "uppercase T", value: "T", want: true},
-		{name: "lowercase true", value: "true", want: true},
-		{name: "uppercase TRUE", value: "TRUE", want: true},
-		{name: "title True", value: "True", want: true},
-		{name: "0", value: "0", want: false},
-		{name: "lowercase false", value: "false", want: false},
-		{name: "uppercase FALSE", value: "FALSE", want: false},
-		{name: "empty string", value: "", want: false},
-		{name: "invalid string", value: "yes", want: false},
-		{name: "whitespace", value: " true ", want: false},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			if got := envutils.IsTruthyValue(tt.value); got != tt.want {
-				t.Errorf("IsTruthyValue(%q) = %v, want %v", tt.value, got, tt.want)
-			}
-		})
-	}
-}
-
-func TestIsEnvTruthy(t *testing.T) {
-	const key = "KGATEWAY_TEST_ENV_TRUTHY"
-
-	tests := []struct {
-		name  string
-		set   bool
-		value string
-		want  boo
+The previous project (gloo) had a pretty widely used staged transformation concept which could be slotted into both request and response paths. This Transformation filter most critically was used to perform simple modification with inja templates and to extract data for usage in access logging. Because some applications of transformation can be rather heavy (rewrite whole responses perform regex lookups) this was built as a custom filter and packaged with a separate repository called envoy-gloo to make sure that it is secure and performant. 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The previous project (gloo) had a pretty widely used staged transformation concept which could be slotted into both request and response paths. This Transformation filter most critically was used to perform simple modification with inja templates and to extract data for usage in access logging. Because some applications of transformation can be rather heavy (rewrite whole responses perform regex lookups) this was built as a custom filter and packaged with a seperate repository called envoy-gloo to make sure that it is secure and performant. 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8d8301cf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28c63b1e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-4153",
-    "timestamp": "2026-12-30T05:57:43.239Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "366a99dc21649a5148b68986b29ef5c13ae544ab2e7b8c0afa54b208f9f0d206",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-43EX",
-    "timestamp": "2026-12-30T05:57:46.185Z",
-    "repository": "abue-ammar/tinycast",
-    "learningId": "learn-github-abue-ammar-tinycast",
-    "contentHash": "074fdda323014fe3ecf6cea54419795f6b3fc1c4d2e89d766808ea45217ac2ae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-KTFC",
-    "timestamp": "2026-12-30T06:10:46.392Z",
-    "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
-    "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
-    "contentHash": "1203d8a4cbe12ca86c9686a59aa7567e3937620105f2b08e473f3be7090e3a17",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-0BO1",
     "timestamp": "2026-12-30T06:22:49.873Z",
     "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
@@ -7490,6 +7445,51 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "ff8ddca58dc9f2c97bf7f16c5ccc785d59e898033f6b81d8ba4387618bd2420b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-24ZM",
+    "timestamp": "2027-01-01T06:55:34.594Z",
+    "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
+    "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
+    "contentHash": "05fe5918c7012e74dd2e9b168e7c6d387102c064a8b27274f99c34c2b4ed2202",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-26W4",
+    "timestamp": "2027-01-01T06:55:37.060Z",
+    "repository": "xevrion/hatchzip",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "d7b440083b6cf27393e78516612af6078bbd5a2932e515dcc6619395f8d8b184",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-2CT4",
+    "timestamp": "2027-01-01T06:55:44.728Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "44907f17a7ec96ef9c2bb623efdbbb588c7900e2a61cdb651cbfe82f9569f51c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

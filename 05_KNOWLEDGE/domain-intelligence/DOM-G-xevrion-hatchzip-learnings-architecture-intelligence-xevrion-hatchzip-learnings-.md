@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T06:40:53.219Z",
+  "timestamp": "2027-01-01T06:55:50.267Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-xevrion-hatchzip-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [xevrion-hatchzip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T06:40:53.219Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T06:55:50.267Z`  
 > **Learning ID**: `LEARN-EVO-xevrion-hatchzip-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xevrion-hatchzip-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source**: github ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
-> **Source Version**: `4385e0b9`  
+> **Source Version**: `b65cdd0e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T06:40:41.190Z  
+> **Timestamp**: 2027-01-01T06:55:34.270Z  
 > **Learning ID**: `learn-github-xevrion-hatchzip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T06:40:41.182Z  
+> **Harvest Timestamp**: 2027-01-01T06:55:34.260Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4243 stars
+- **Stars / Engagement**: 4472 stars
 
 ---
 
@@ -1751,533 +1751,857 @@ fn drive() -> Result<&'static str> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6e1a27cd` (2026-12-28)
-**Commit Message**: fix(udf): reject non-directory root entries and check block_at addition (#905)
+### Incident Patch 1: `3ee80e02` (2026-12-31)
+**Commit Message**: fix(fuzz): add xattr to fuzz/Cargo.lock and check it on pull requests (#978)
 
-A UDF folder record that isn't a directory, or a block number that would overflow, is now reported as damage instead of passing the scan or wrapping.
+#953 added xattr to the core, and fuzz.yml now refuses a fuzz/Cargo.lock
+that no longer matches, so every fuzz job on main failed. ci.yml's fuzz
+build check now passes --locked, and also runs when the root Cargo.toml
+changes, so a stale lockfile is caught before it reaches main.
 
-**File**: `crates/core/src/archive/udf.rs` (modified, +17/-1)
+**File**: `.github/workflows/ci.yml` (modified, +4/-2)
 ```diff
-@@ -167,7 +167,13 @@ fn block_at(map: &Stretches, blocks: &[u32], offset: usize, cursor: &mut usize)
-             let Some(&first) = blocks.get(*cursor) else {
-                 break;
-             };
--            return Ok(first + ((o - l) / SECTOR) as u32);
-+            let Some(block) = u32::try_from((o - l) / SECTOR)
-+                .ok()
-+                .and_then(|d| first.checked_add(d))
-+            else {
-+                break;
-+            };
-+            return Ok(block);
-         }
-         *cursor += 1;
-     }
-@@ -550,6 +556,9 @@ pub(crate) fn scan(
-             continue;
-         }
-         let dir = Entry::read(reader, &volume, part, block, len, metadata_end)?;
-+        if dir.file_type != 4 {
-+            bail!(damaged("a UDF folder is not a directory"));
-+        }
-         // Kept for restore, so they count with the files' extents.
-         all_extents += dir.extents.len();
-         if all_extents > MOST_ALL_EXTENTS {
-@@ -1020,6 +1029,13 @@ mod tests {
-         assert!(block_at(&map, &[], 0, &mut 0).is_err());
-     }
+@@ -116,7 +116,7 @@ jobs:
+             fi
+             has '^crates/android/' && bridge=true
+             has '^deny\.toml$' && deny=true
+-            has '^(crates/core/|fuzz/|vendor/)' && fuzz=true
++            has '^(crates/core/|fuzz/|vendor/|Cargo\.toml$)' && fuzz=true
+             has '^(crates/core/|vendor/|Cargo\.(toml|lock)$|rust-toolchain\.toml$)' && core=true
+             has '^(crates/(core|cli|shell|explorer)/|vendor/|crates/gui/src/platform/|crates/gui/(build\.rs|Cargo\.toml|src/main\.rs)$|Cargo\.(toml|lock)$|rust-toolchain\.toml$|\.cargo/)' && windows=true
+             has '^(vendor/.*|crates/core/src/platform/(macos|unix|mod)\.rs|crates/(shell|gui)/src/platform/(macos|mod)\.rs|crates/shell/src/platform/macos-quick-action\.wflow|crates/shell/tests/register\.rs|crates/gui/(build\.rs|Cargo\.toml)|Cargo\.lock|rust-toolchain\.toml)$' && macos=true
+@@ -413,7 +413,9 @@ jobs:
+           workspaces: fuzz
+           save-if: ${{ github.ref == 'refs/heads/main' }}
+       - run: rustup toolchain install nightly --profile minimal
+-      - run: cargo +nightly check --manifest-path fuzz/Cargo.toml --bins --features rar
++      # --locked: fuzz.yml refuses a fuzz/Cargo.lock that no longer matches
++      # the core's dependencies, so catch that here, before main.
++      - run: cargo +nightly check --manifest-path fuzz/Cargo.toml --bins --features rar --locked
  
-+    #[test]
-+    fn a_folder_block_overflow_is_damage_not_a_panic() {
-+        let map = vec![(0, 0, 2 * SECTOR)];
-+        assert_eq!(block_at(&map, &[u32::MAX], 0, &mut 0).unwrap(), u32::MAX);
-+        assert!(block_at(&map, &[u32::MAX], SECTOR as usize, &mut 0).is_err());
-+    }
-+
-     #[test]
-     fn names_decode_in_both_widths() {
-         assert_eq!(dstring(b"\x08README.TXT"), "README.TXT");
+   # The sponsor pages must list what site/support.json says, the same check
+   # pages.yml runs before a deploy. Python only, a few seconds.
+```
+
+**File**: `fuzz/Cargo.lock` (modified, +1/-0)
+```diff
+@@ -422,6 +422,7 @@ dependencies = [
+  "unicode-normalization",
+  "unrar-ng-sys",
+  "windows-sys 0.61.2",
++ "xattr",
+  "zeroize",
+  "zip",
+  "zstd",
 ```
 
 ---
 
-### Incident Patch 2: `7986cbeb` (2026-12-29)
-**Commit Message**: fix(updater): align Version Eq with Ord, reject pid 0, guard partial cleanup and clock subtraction (#918)
+### Incident Patch 2: `83e1e85d` (2026-12-30)
+**Commit Message**: fix(watch): reject vanished later volumes, match wrapped DownloadChanged, and handle Windows meta_identity errors (#959)
 
-* fix(updater): align Version Eq with Ord, reject pid 0, guard partial cleanup and clock subtraction
-
-* fix(updater): match exact version text in install and add tests
-
-**File**: `updater/src/fetch.rs` (modified, +21/-15)
+**File**: `crates/cli/src/watch.rs` (modified, +40/-8)
 ```diff
-@@ -119,20 +119,14 @@ impl Client {
-         mut progress: impl FnMut(u64, u64),
-     ) -> Result<(), Error> {
-         let partial = to.with_extension("partial");
--        let result = self.download_to(release, asset, keys, &partial, &mut progress);
--        match result {
--            Ok(()) => fs::rename(&partial, to).map_err(|e| {
--                let _ = fs::remove_file(&partial);
--                Error::Io(format!(
--                    "could not move the download to {}: {e}",
--                    to.display()
--                ))
--            }),
--            Err(e) => {
--                let _ = fs::remove_file(&partial);
--                Err(e)
--            }
--        }
-+        self.download_to(release, asset, keys, &partial, &mut progress)?;
-+        fs::rename(&partial, to).map_err(|e| {
-+            let _ = fs::remove_file(&partial);
-+            Error::Io(format!(
-+                "could not move the download to {}: {e}",
-+                to.display()
-+            ))
-+        })
-     }
- 
-     fn download_to(
-@@ -167,12 +161,23 @@ impl Client {
-             .limit(asset.size)
-             .reader();
-         // A new file only: never one that is already there, or a link
--        // someone put in its place.
-+        // someone put in its place. Declared before `file` so `file` closes
-+        // before Drop removes `path` on error (required on Windows).
-+        struct Partial<'a>(Option<&'a Path>);
-+        impl Drop for Partial<'_> {
-+            fn drop(&mut self) {
-+                if let Some(path) = self.0 {
-+                    let _ = fs::remove_file(path);
-+                }
-+            }
-+        }
-+        let mut cleanup = Partial(None);
-         let mut file = File::options()
-             .write(true)
-             .create_new(true)
-             .open(path)
-             .map_err(|e| Error::Io(format!("could not create {}: {e}", path.display())))?;
-+        cleanup.0 = Some(path);
-         let mut sha = Sha256::new();
-         let mut done = 0u64;
-         let mut buf = vec![0u8; 64 * 1024];
-@@ -212,6 +217,7 @@ impl Client {
-         })?;
-         file.sync_all()
-             .map_err(|e| Error::Io(format!("could not save {}: {e}", path.display())))?;
-+        cleanup.0 = None;
-         Ok(())
-     }
- }
-```
-
-**File**: `updater/src/install.rs` (modified, +19/-6)
-```diff
-@@ -136,8 +136,16 @@ const WORK_PREFIX: &str = "hatchzip-update-";
- pub fn new_work_dir() -> std::io::Result<PathBuf> {
-     let temp = platform::work_parent();
-     fs::create_dir_all(&temp)?;
--    let day_ago = std::time::SystemTime::now() - Duration::from_secs(24 * 60 * 60);
--    if let Ok(entries) = fs::read_dir(&temp) {
-+    clean_old_work_dirs(&temp, std::time::SystemTime::now());
-+    Ok(tempfile::Builder::new()
-+        .prefix(WORK_PREFIX)
-+        .tempdir_in(temp)?
-+        .keep())
-+}
-+
-+fn clean_old_work_dirs(temp: &Path, now: std::time::SystemTime) {
-+    let day_ago = now.checked_sub(Duration::from_secs(24 * 60 * 60));
-+    if let (Some(day_ago), Ok(entries)) = (day_ago, fs::read_dir(temp)) {
-         for entry in entries.flatten() {
-             let name = entry.file_name();
-             let old = entry
-@@ -152,10 +160,6 @@ pub fn new_work_dir() -> std::io::Result<PathBuf> {
+@@ -143,8 +143,10 @@ impl Scan {
+                 scan.blocked.insert(key.to_ascii_lowercase());
+                 continue;
              }
+-            let mut id = hatchzip_core::meta_identity(&path, &meta)
+-                .with_context(|| format!("identifying {}", path.display()))?;
++            let Ok(mut id) = hatchzip_core::meta_identity(&path, &meta) else {
++                scan.blocked.insert(key.to_ascii_lowercase());
++                continue;
++            };
+             // Attribute-only changes do not make a failed download new.
+             id.ctime = (0, 0);
+             scan.sets.entry(key).or_default().insert(name, id);
+@@ -404,11 +406,7 @@ impl Watcher {
+         self.flush()?;
+         let result =
+             totals.and_then(|_| extract(&self.args, &archive, output, &self.secret, watch));
+-        if resume.is_none()
+-            && result
+-                .as_ref()
+-                .is_err_and(|e| e.is::<storage::DownloadChanged>())
+-        {
++        if resume.is_none() && result.as_ref().is_err_and(download_changed) {
+             self.records.remove(&name);
+             self.dirty = true;
+             return Ok(false);
+@@ -498,7 +496,7 @@ fn inspect(
+             Ok(Some((files, job.remaining_size())))
          }
-     }
--    Ok(tempfile::Builder::new()
--        .prefix(WORK_PREFIX)
--        .tempdir_in(temp)?
--        .keep())
+         Ok(_) => Ok(None),
+-        Err(e) if e.is::<storage::DownloadChanged>() => Err(e),
++        Err(e) if download_changed(&e) => Err(e),
+         Err(e) if e.is::<archive::MissingVolume>() => Ok(None),
+         Err(e)
+             if storage::names_a_volume(archive)
+@@ -555,3 +553,37 @@ fn receipt(
+     log.sync_all()?;
+     Ok(())
  }
- 
- /// What `apply` leaves for the app to read on its next start, through
-@@ -441,6 +445,15 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn clock_near_epoch_skips_cleanup_without_panicking() {
-+        let tmp = tempfile::tempdir().unwrap();
-+        let kept = tmp.path().join("hatchzip-update-recent");
-+        std::fs::create_dir(&kept).unwrap();
-+        super::clean_old_work_dirs(tmp.path(), std::time::SystemTime::UNIX_EPOCH);
-+        assert!(kept.exists());
-+    }
 +
-     /// The whole second half with stand-ins: a copy of whoami.exe as the
-     /// "installer" (it fails on the setup's switches, which is enough to
-     /// see it ran) and as the app to start again.
-```
-
-**File**: `updater/src/main.rs` (modified, +57/-14)
-```diff
-@@ -161,6 +161,7 @@ impl Flags {
-     fn pid(&self) -> Result<u32, String> {
-         self.number("app-pid")?
-             .and_then(|p| u32::try_from(p).ok())
-+            .filter(|&p| p != 0)
-             .ok_or_else(|| format!("--app-pid is required and must be a process id; {USAGE}"))
-     }
- 
-@@ -258,20 +259,7 @@ fn install(flags: &Flags) -> Result<Value, String> {
-         return Ok(json!({"status": "disabled"}));
-     };
-     let client = Client::github();
--    let release: Verified = match latest(&client, &keys, &current, seen)? {
--        Decision::Update(release) if release.version == wanted => release,
--        Decision::Update(release) => {
--            return Err(format!(
--                "the latest version is {} now, not {wanted}; check for updates again",
--                release.version
--            ));
--        }
--        Decision::Current { .. } => {
--            return Err(format!(
--                "{wanted} is not newer than {current}, so it was not installed"
--            ));
--        }
--    };
-+    let release = chosen_release(latest(&client, &keys, &current, seen)?, &current, &wanted)?;
-     let asset = release
-         .asset(&asset_name)
-         .ok_or_else(|| format!("{wanted} has no {asset_name}"))?
-@@ -361,6 +349,23 @@ fn apply(flags: &Flags) -> Result<Value, String> {
-     serde_json::to_value(install::apply(&job)).map_err(|e| e.to_string())
- }
- 
-+fn chosen_release(
-+    decision: Decision,
-+    current: &Version,
-+    wanted: &Version,
-+) -> Result<Verified, String> {
-+    match decision {
-+        Decision::Update(release) if release.version.same_text(wanted) => Ok(release),
-+        Decision::Update(release) => Err(format!(
-+            "the latest version is {} now, not {wanted}; check for updates again",
-+            release.version
-+        )),
-+        Decision::Current { .. } => Err(format!(
-+            "{wanted} is not newer than {current}, so it was not installed"
-+        )),
-+    }
++fn download_changed(e: &anyhow::Error) -> bool {
++    e.chain().any(|c| {
++        c.is::<storage::DownloadChanged>()
++            || c.downcast_ref::<std::io::Error>()
++                .and_then(|io| io.get_ref())
++                .is_some_and(|inner| inner.is::<storage::DownloadChanged>())
++            || c.downcast_ref::<archive::Damaged>()
++                .is_some_and(|d| download_changed(&d.0))
++    })
 +}
-+
- fn result() -> Value {
-     let path = install::result_file();
-     let value = std::fs::read(&path)
-@@ -370,3 +375,41 @@ fn result() -> Value {
-     let _ = std::fs::remove_file(&path);
-     value.unwrap_or_else(|| json!({"status": "none"}))
- }
 +
 +#[cfg(test)]
 +mod tests {
-+    use std::ffi::OsString;
-+
-+    use hatchzip_updater::feed::{Decision, Feed, Verified};
-+    use hatchzip_updater::version::Version;
-+
-+    use super::{Flags, chosen_release};
++    use super::*;
 +
 +    #[test]
-+    fn refuses_pid_zero() {
-+        let flags = Flags::parse(&[OsString::from("--app-pid"), OsString::from("0")]).unwrap();
-+        assert!(flags.pid().is_err());
++    fn download_changed_matches_io_and_damaged_wrappers() {
++        let direct = anyhow::Error::from(storage::DownloadChanged);
++        assert!(download_changed(&direct));
 +
-+        let flags = Flags::parse(&[OsString::from("--app-pid"), OsString::from("42")]).unwrap();
-+        assert_eq!(flags.pid().unwrap(), 42);
-+    }
++        let io_err = anyhow::Error::from(std::io::Error::other(storage::DownloadChanged));
++        assert!(download_changed(&io_err));
 +
-+    #[test]
-+    fn install_requires_exact_version_text() {
-+        let current = Version::parse("0.2.0").unwrap();
-+        let release = Verified {
-+            feed: Feed {
-+                product: "hatchzip".into(),
-+                version: "0.2.1+abc".into(),
-+                published: 1,
-+                notes: String::new(),
-+                assets: Vec::new(),
-+            },
-+            version: Version::parse("0.2.1+abc").unwrap(),
-+        };
-+        let same = Version::parse("0.2.1+abc").unwrap();
-+        let different_build = Version::parse("0.2.1+def").unwrap();
-+        assert!(chosen_release(Decision::Update(release.clone()), &current, &same).is_ok());
-+        assert!(chosen_release(Decision::Update(release), &current, &different_build).is_err());
++        let wrapped = io_err.context("reading volume");
++        assert!(download_changed(&wrapped));
++
++        let damaged = anyhow::Error::from(archive::Damaged(wrapped));
++        assert!(download_changed(&damaged));
++
++        let other = anyhow::anyhow!("unrelated");
++        assert!(!download_changed(&other));
 +    }
 +}
 ```
 
-**File**: `updater/src/version.rs` (modified, +21/-2)
+**File**: `crates/core/src/archive/storage.rs` (modified, +49/-6)
 ```diff
-@@ -3,7 +3,7 @@
- use std::cmp::Ordering;
- use std::fmt;
- 
--#[derive(Debug, Clone, PartialEq, Eq)]
-+#[derive(Debug, Clone)]
- pub struct Version {
-     core: [u64; 3],
-     pre: Option<String>,
-@@ -46,7 +46,11 @@ impl Version {
-             part.parse::<u64>().ok()
+@@ -2320,13 +2320,21 @@ impl Reader {
+             read_at(&first, &mut buf[..room], at)?
+         } else {
+             if self.open.as_ref().is_none_or(|(j, _)| *j != i) {
+-                let file = match self.later.get(i - 1) {
+-                    Some(held) => held.as_ref().and_then(|f| f.try_clone().ok()),
+-                    None => File::open(&part.path).ok(),
++                let file = if let Some(watch) = &self.reads.watch {
++                    let f = match self.later.get(i - 1) {
++                        Some(Some(held)) => held.try_clone()?,
++                        Some(None) => return Err(io::Error::other(DownloadChanged)),
++                        None => platform::open_read_no_follow(&part.path)
++                            .map_err(|_| io::Error::other(DownloadChanged))?,
++                    };
++                    watch.check_file(&part.path, &f)?;
++                    Some(f)
++                } else {
++                    match self.later.get(i - 1) {
++                        Some(held) => held.as_ref().and_then(|f| f.try_clone().ok()),
++                        None => File::open(&part.path).ok(),
++                    }
+                 };
+-                if let (Some(watch), Some(f)) = (&self.reads.watch, &file) {
+-                    watch.check_file(&part.path, f)?;
+-                }
+                 self.open = file.map(|f| (i, f));
+             }
+             match &self.open {
+@@ -2335,6 +2343,9 @@ impl Reader {
+             }
          };
-         let core = [number()?, number()?, number()?];
--        if parts.next().is_some() || pre.is_some_and(|p| !identifiers(p)) {
-+        let leading_zero =
-+            |i: &str| i.len() > 1 && i.starts_with('0') && i.bytes().all(|b| b.is_ascii_digit());
-+        if parts.next().is_some()
-+            || pre.is_some_and(|p| !identifiers(p) || p.split('.').any(leading_zero))
-+        {
-             return None;
-         }
-         Some(Self {
-@@ -59,6 +63,10 @@ impl Version {
-     pub fn is_pre_release(&self) -> bool {
-         self.pre.is_some()
+         let n = if n == 0 {
++            if self.reads.watch.is_some() {
++                return Err(io::Error::other(DownloadChanged));
++            }
+             self.reads.gaps.fetch_add(1, Ordering::Relaxed);
+             buf[..room].fill(0);
+             room
+@@ -3127,4 +3138,36 @@ mod tests {
+             Some(Path::new("game.z02"))
+         );
      }
 +
-+    pub fn same_text(&self, other: &Self) -> bool {
-+        self.text == other.text
++    #[test]
++    fn watched_reader_rejects_vanished_later_volume_instead_of_zero_filling() {
++        let dir = tempfile::tempdir().unwrap();
++        let p1 = dir.path().join("set.zip.001");
++        let p2 = dir.path().join("set.zip.002");
++        fs::write(&p1, b"first").unwrap();
++        fs::write(&p2, b"second").unwrap();
++
++        let mut parts = std::collections::BTreeMap::new();
++        parts.insert(p1.clone(), platform::path_identity(&p1).unwrap());
++        parts.insert(p2.clone(), platform::path_identity(&p2).unwrap());
++        let watch = Arc::new(Watch {
++            id: "test".into(),
++            resume: false,
++            parts,
++        });
++
++        let mut storage = Storage::open(&p1, false).unwrap();
++        storage.reads = Arc::new(Reads::watching(watch));
++        storage.check_download().unwrap();
++        fs::remove_file(&p2).unwrap();
++
++        let mut reader = storage.reader(None);
++        reader.seek(SeekFrom::Start(5)).unwrap();
++        let mut buf = [0u8; 6];
++        let err = reader.read(&mut buf).unwrap_err();
++        assert!(
++            err.get_ref().is_some_and(|e| e.is::<DownloadChanged>()),
++            "expected DownloadChanged, got {err:?}"
++        );
 +    }
  }
- 
- impl fmt::Display for Version {
-@@ -81,6 +89,14 @@ impl Ord for Version {
-     }
- }
- 
-+impl PartialEq for Version {
-+    fn eq(&self, other: &Self) -> bool {
-+        self.cmp(other) == Ordering::Equal
-+    }
-+}
-+
-+impl Eq for Version {}
-+
- impl PartialOrd for Version {
-     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-         Some(self.cmp(other))
-@@ -135,6 +151,8 @@ mod tests {
-             assert!(v(pair[0]) < v(pair[1]), "{} < {}", pair[0], pair[1]);
-         }
-         assert_eq!(v("0.2.0+abc").cmp(&v("0.2.0")), std::cmp::Ordering::Equal);
-+        assert_eq!(v("0.2.0+abc"), v("0.2.0"));
-+        assert!(Version::parse("0.2.0-01a").is_some());
-     }
- 
-     #[test]
-@@ -146,6 +164,7 @@ mod tests {
-             "v0.2.0",
-             "0.2.0-",
-             "0.02.0",
-+            "0.2.0-rc.01",
-             "0.2.0/../x",
-             "0.2.0?x",
-             "0.2.0 ",
-```
-
-**File**: `updater/tests/updates.rs` (modified, +26/-0)
-```diff
-@@ -380,3 +380,29 @@ fn a_feed_from_the_future_is_refused() {
-     let err = feed::decide(verified, &current("0.2.0"), None, NOW).unwrap_err();
-     assert!(matches!(err, Error::Malformed(_)), "{err}");
- }
-+
-+#[test]
-+fn a_preexisting_partial_file_is_not_removed_on_error() {
-+    let key = Key::new();
-+    let data = b"setup".to_vec();
-+    let f = feed(
-+        "0.2.1",
-+        1,
-+        vec![asset(&key, "HatchZip-x64-setup.exe", &data)],
-+    );
-+    let release = feed::open(&envelope(&key, &f), &key.keys()).unwrap();
-+    let (base, _) = serve(HashMap::from([(
-+        "/releases/download/v0.2.1/HatchZip-x64-setup.exe".to_owned(),
-+        data,
-+    )]));
-+    let dir = tempfile::tempdir().unwrap();
-+    let to = dir.path().join("x.exe");
-+    let partial = to.with_extension("partial");
-+    std::fs::write(&partial, b"keep").unwrap();
-+    let asset = release.feed.assets[0].clone();
-+    let err = Client::local(&base)
-+        .download(&release, &asset, &key.keys(), &to, |_, _| {})
-+        .unwrap_err();
-+    assert!(matches!(err, Error::Io(_)), "{err}");
-+    assert_eq!(std::fs::read(&partial).unwrap(), b"keep");
-+}
 ```
 
 ---
 
-### Incident Patch 3: `0b981030` (2026-12-28)
-**Commit Message**: fix(fuzz): compare a restored ZIP under the name encoding the run used (#906)
+### Incident Patch 3: `b65cdd0e` (2026-12-31)
+**Commit Message**: fix(extract): finish a --keep-both run interrupted while putting files back (#958)
 
-The restore fuzz target re-detected the name encoding over the names left after the cut and could pick another one; restore itself reads them as the journal records. Adds core open_as_detected, a regression test and the crash as a seed.
+* fix(extract): finish a --keep-both run interrupted while putting files back
 
-**File**: `crates/core/src/archive/mod.rs` (modified, +13/-0)
+* fix(extract): journal completed links before restoring existing files
+
+* fix(extract): distinguish published links from missing backups on resume
+
+* fix(extract): record link identities and final names before settlement
+
+* fix(extract): retire durable links before putting originals back
+
+* fix(extract): distinguish pending links from legacy settlement on resume
+
+* fix(extract): preserve unknown backups and guard pending links across upgrades
+
+* fix(extract): verify finished link targets and budget for backup identities
+
+* fix(extract): finish legacy replacements and keep recovery files outside the output
+
+* fix(extract): restrict legacy backup deletion to plain replacement
+
+* fix(journal): keep merge runs at version 21
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -1010,6 +1010,19 @@ pub fn open(
-     )
+@@ -24,6 +24,10 @@ When a version is tagged, the release workflow publishes its section below as th
+ 
+ - The same HatchZip icon on Windows, Linux, Android and the website as on macOS.
+ 
++### Fixed
++
++- An extraction with `--keep-both` or `--skip-existing` can now resume after putting an existing file back at the target of a hard link.
++
+ ## [0.2.1] - 2026-12-30
+ 
+ ### Added
+```
+
+**File**: `crates/cli/tests/rar.rs` (modified, +67/-0)
+```diff
+@@ -3971,6 +3971,73 @@ fn rar5_picked_reference_volumes_stay_bound_on_resume() {
+     }
  }
  
-+/// [`open`] for what is left of an archive a run already read, with a ZIP's
-+/// names that are not UTF-8 read as `names`, what that run found them to be,
-+/// the way a resumed run or `restore` reads them. Detecting the encoding
-+/// again over fewer names can choose another one.
-+pub fn open_as_detected(
-+    storage: &Arc<Storage>,
-+    password: Option<&str>,
-+    names: Option<names::NameEncoding>,
-+) -> Result<Opened> {
-+    let names = names.unwrap_or(names::NameEncoding::Cp437);
-+    open_with_names(storage, None, password, names::NameMode::Detected(names))
++#[test]
++fn rar5_keep_both_resumes_after_settling_a_reference_target() {
++    let v = Version::Five;
++    let data = noise(6000, 3);
++    let entries = [
++        entry("source", data.clone()),
++        link_entry(v, "hard", 4, b"source"),
++        link_entry(v, "copy", 5, b"source"),
++    ];
++    for (keep, base) in [(false, 13), (true, 12)] {
++        let tmp = TempDir::new().unwrap();
++        let other = TempDir::new().unwrap();
++        let first = write_rar(tmp.path(), v, &entries, Some(2048), Naming::Part);
++        let second = other.path().join("set.part2.rar");
++        fs::rename(tmp.path().join("set.part2.rar"), &second).unwrap();
++        let out = tmp.path().join("out");
++        fs::create_dir(&out).unwrap();
++        fs::write(out.join("source"), b"mine").unwrap();
++        let mut args = vec![
++            "extract",
++            "--parts",
++            "--keep-both",
++            "--keep-free",
++            "0",
++            "--yes",
++            "-o",
++            out.to_str().unwrap(),
++        ];
++        if keep {
++            args.push("--keep-archive");
++        }
++        args.extend([first.to_str().unwrap(), second.to_str().unwrap()]);
++        let crash = hatchzip(
++            &args,
++            &[
++                ("HATCHZIP_BATCH_ENTRIES", "100"),
++                ("HATCHZIP_CRASH_AT", "after-journal"),
++            ],
++        );
++        assert!(aborted(&crash), "{}", text(&crash));
++        let journal = || {
++            serde_json::from_slice::<serde_json::Value>(&fs::read(&side_files(&first)[0]).unwrap())
++                .unwrap()
++        };
++        let pending = journal();
++        assert_eq!(pending["version"], 23);
++        assert_eq!(pending["base_version"], 22);
++        assert_eq!(pending["pending_base_version"], base);
++        let crash = extract(&first, &out, &[("HATCHZIP_CRASH_AT", "settle")]);
++        assert!(aborted(&crash), "{}", text(&crash));
++        assert_eq!(journal()["version"], base);
++        assert_eq!(fs::read(out.join("source")).unwrap(), b"mine");
++        assert_ok(&extract(&first, &out, &[]));
++        assert_eq!(fs::read(out.join("source")).unwrap(), b"mine");
++        for name in ["source (2)", "hard", "copy"] {
++            assert_eq!(fs::read(out.join(name)).unwrap(), data);
++        }
++        fs::write(out.join("hard"), b"edited").unwrap();
++        assert_eq!(fs::read(out.join("source (2)")).unwrap(), b"edited");
++        assert_eq!(fs::read(out.join("copy")).unwrap(), data);
++        assert_eq!(first.exists(), keep);
++        assert_eq!(second.exists(), keep);
++        assert!(!out.join(".hatchzip-replaced").exists());
++        assert!(!side_files(&first)[0].exists());
++    }
 +}
 +
- pub(crate) fn open_with_names(
-     storage: &Arc<Storage>,
-     resume: Option<(&str, Arc<Tail>, Option<&Resume>)>,
+ #[test]
+ fn rar5_references_resume_across_volumes_and_after_the_last_commit() {
+     let v = Version::Five;
 ```
 
-**File**: `crates/core/src/archive/zip.rs` (modified, +79/-0)
+**File**: `crates/cli/tests/replace.rs` (modified, +770/-0)
 ```diff
-@@ -3150,6 +3150,85 @@ mod tests {
-         assert_eq!(cp437_units[0].items[0].path, PathBuf::from("─┐┬╝/a.txt"));
+@@ -794,6 +794,776 @@ fn a_skipped_file_at_a_link_path_resumes() {
+     assert_consumed(&archive);
+ }
+ 
++fn linked_tar() -> (TempDir, PathBuf, PathBuf) {
++    linked_tar_with_extra(false)
++}
++
++fn linked_tar_with_extra(extra: bool) -> (TempDir, PathBuf, PathBuf) {
++    let tmp = TempDir::new().unwrap();
++    let archive = tmp.path().join("links.tar");
++    let mut tar = tar::Builder::new(Vec::new());
++    let mut file = tar::Header::new_gnu();
++    file.set_size(7);
++    file.set_mode(0o644);
++    if extra {
++        tar.append_data(&mut file, "extra", &b"another"[..])
++            .unwrap();
++    }
++    tar.append_data(&mut file, "a", &b"archive"[..]).unwrap();
++    let mut link = tar::Header::new_gnu();
++    link.set_entry_type(tar::EntryType::Link);
++    link.set_size(0);
++    link.set_mode(0o644);
++    tar.append_link(&mut link, "b", "a").unwrap();
++    fs::write(&archive, tar.into_inner().unwrap()).unwrap();
++    let out = tmp.path().join("out");
++    fs::create_dir(&out).unwrap();
++    fs::write(out.join("a"), b"mine").unwrap();
++
++    (tmp, archive, out)
++}
++
++// Keep the real archive offsets and tail checksum, but write the policy and
++// progress fields as 0.2.1 did, without backup identities or a link marker.
++fn legacy_replace_fixture(archive: &Path, out: &Path, mixed: bool) {
++    let first = replace(
++        archive,
++        out,
++        &[
++            ("HATCHZIP_BATCH_ENTRIES", "1"),
++            ("HATCHZIP_CRASH_AT", "after-extract"),
++        ],
++    );
++    assert!(!first.status.success());
++    let path = &side_files(archive)[0];
++    let current: serde_json::Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
++    assert_eq!(current["replace"]["moved"], true);
++    let mut legacy = serde_json::json!({
++        "version": 5, "format": "tar", "parts": current["parts"],
++        "tail_start": current["tail_start"], "tail_crc": current["tail_crc"],
++        "output": current["output"], "total_size": current["total_size"],
++        "committed_len": current["committed_len"], "links": [], "resume": null,
++        "replace": {"moved": true}
++    });
++    if mixed {
++        legacy["version"] = 6.into();
++        legacy["replace"]["both"] = serde_json::json!(["a"]);
++    }
++    fs::write(path, serde_json::to_vec(&legacy).unwrap()).unwrap();
++}
++
++fn unlinked_tar() -> (TempDir, PathBuf, PathBuf) {
++    let tmp = TempDir::new().unwrap();
++    let archive = tmp.path().join("x.tar");
++    let out = tmp.path().join("out");
++    fs::create_dir(&out).unwrap();
++    let mut tar = tar::Builder::new(Vec::new());
++    for (name, bytes) in [("extra", b"another"), ("a", b"archive")] {
++        let mut header = tar::Header::new_gnu();
++        header.set_size(7);
++        header.set_mode(0o644);
++        tar.append_data(&mut header, name, &bytes[..]).unwrap();
++    }
++    fs::write(&archive, tar.into_inner().unwrap()).unwrap();
++    fs::write(out.join("extra"), b"my extra").unwrap();
++    (tmp, archive, out)
++}
++
++#[test]
++fn legacy_choices_preserve_unlisted_backups() {
++    for choice in ["--keep-both", "--skip-existing"] {
++        for renamed in [true, false] {
++            let (tmp, archive, out) = unlinked_tar();
++            let extract = |env: &[(&str, &str)]| {
++                run(
++                    &["extract", choice, "--keep-free", "0", "--yes"],
++                    &archive,
++                    &out,
++                    env,
++                )
++            };
++            let stopped = extract(&[
++                ("HATCHZIP_BATCH_ENTRIES", "1"),
++                ("HATCHZIP_CRASH_AT", "after-extract"),
++                ("HATCHZIP_CRASH_AFTER", "1"),
++            ]);
++            assert!(!stopped.status.success());
++            let path = &side_files(&archive)[0];
++            let mut journal: serde_json::Value =
++                serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
++            assert_eq!(journal["version"], 6);
++            journal
++                .as_object_mut()
++                .unwrap()
++                .remove("links_retired_before_settle");
++            fs::write(path, serde_json::to_vec(&journal).unwrap()).unwrap();
++            let backup = out.join(ASIDE).join("a");
++            if renamed {
++                fs::rename(out.join(ASIDE).join("extra"), &backup).unwrap();
++            } else {
++                fs::write(&backup, b"my extra").unwrap();
++            }
++            let resumed = extract(&[]);
++            assert!(!resumed.status.success(), "{choice}, renamed={renamed}");
++            assert!(
++                stderr(&resumed).contains("still holds files"),
++                "{}",
++                stderr(&resumed)
++            );
++            assert_eq!(fs::read(&backup).unwrap(), b"my extra");
++            fs::rename(&backup, tmp.path().join("safe")).unwrap();
++            assert_ok(&extract(&[]));
++            assert_eq!(fs::read(out.join("a")).unwrap(), b"archive");
++            assert_eq!(
++                fs::read(out.join("extra
+```
+
+**File**: `crates/core/src/engine.rs` (modified, +154/-26)
+```diff
+@@ -180,6 +180,11 @@ pub(crate) fn json_len<T: serde::Serialize + ?Sized + AsRef<std::ffi::OsStr>>(va
+ /// bytes of state at most.
+ const POINT_BOUND: u64 = 2 * 32 * 1024 + 1024;
+ 
++/// Besides its path key, a backup identity takes at most 173 JSON bytes
++/// (three u64s, two timestamp pairs, field names and punctuation). A
++/// finished hard link target with its checkpoint and mtime takes less.
++const IDENTITY_BOUND: u64 = 176;
++
+ /// What the journal of a run over `units` holds at most, besides what
+ /// depends on the output folder ([`journal_bound_in`]) and on the archive's
+ /// volumes: its fixed fields, every link with its path and target, a resume
+@@ -201,8 +206,10 @@ pub(crate) fn journal_bound_of(
+             // The target is the link's data, `size` bytes, any of which
+             // JSON may have to escape.
+             Kind::Symlink => i.size.saturating_mul(6),
+-            // A target digest as a JSON byte array and copy metadata.
+-            Kind::HardLink(to) | Kind::FileCopy(to) => json_len(to).saturating_add(256),
++            // A RAR digest and copy metadata, plus the pending target identity.
++            Kind::HardLink(to) | Kind::FileCopy(to) => json_len(to)
++                .saturating_mul(2)
++                .saturating_add(256 + IDENTITY_BOUND),
+             _ => continue,
+         };
+         bytes = bytes
+@@ -241,7 +248,11 @@ pub(crate) fn journal_bound_in(units: &[Unit], out: &Path, case_folders: u64) ->
+     let mut folders: BTreeSet<&Path> = BTreeSet::new();
+     for i in units.iter().flat_map(|u| &u.items) {
+         if fs::symlink_metadata(out.join(&i.path)).is_ok() && i.kind != Kind::Dir {
+-            bytes = bytes.saturating_add(json_len(&i.path)).saturating_add(8);
++            // The choice may be Replace, which records the original's
++            // identity under this path instead of just listing its name.
++            bytes = bytes
++                .saturating_add(json_len(&i.path))
++                .saturating_add(IDENTITY_BOUND);
+         }
+         let own = (i.kind == Kind::Dir).then_some(i.path.as_path());
+         folders.extend(own.into_iter().chain(i.path.ancestors().skip(1)));
+@@ -1486,7 +1497,16 @@ impl Job {
+         job.owned.clone_from(&journal.owned);
+         job.staging.clone_from(&journal.staging);
+         job.skipped = journal.skip_damaged;
+-        job.journal_len = serde_json::to_vec(journal).ok().map(|b| b.len() as u64);
++        job.journal_len = serde_json::to_vec(journal).ok().map(|b| {
++            journal
++                .links
++                .iter()
++                .filter(|l| l.kind != LinkKind::Symbolic)
++                .fold(b.len() as u64, |len, link| {
++                    len.saturating_add(json_len(&link.target))
++                        .saturating_add(IDENTITY_BOUND)
++                })
++        });
+         job.pending_links = journal.links.iter().map(|l| l.path.clone()).collect();
+         job.case_clashes.recorded.clone_from(&journal.case_folders);
+         job.case_clashes.recorded_beyond_ascii = journal.case_beyond_ascii;
+@@ -4418,6 +4438,7 @@ impl Finished {
+         warning: Option<String>,
+         out: &Path,
+         beside: Vec<replace::Beside>,
++        renamed_symlinks: Vec<RenamedSymlink>,
+     ) -> Self {
+         let (list, failed) = match write_damaged_list(journal, out) {
+             Ok(list) => (list, None),
+@@ -4438,7 +4459,7 @@ impl Finished {
+             damaged: journal.damaged.clone(),
+             list,
+             beside,
+-            renamed_symlinks: renamed_symlinks(journal),
++            renamed_symlinks,
+         }
      }
  
-+    /// A ZIP of stored entries whose names are given as raw bytes, none of
-+    /// them flagged as UTF-8.
-+    fn unflagged_zip(entries: &[(&[u8], &[u8])]) -> Vec<u8> {
-+        let mut buf = Vec::new();
-+        let mut records = Vec::new();
-+        for (name, data) in entries {
-+            let at = buf.len() as u32;
-+            let mut fields = Vec::new();
-+            fields.extend_from_slice(&0u16.to_le_bytes()); // flags (no UTF-8 bit)
-+            fields.extend_from_slice(&0u16.to_le_bytes()); // stored
-+            fields.extend_from_slice(&[0u8; 4]); // time + date
-+            fields.extend_from_slice(&crc32fast::hash(data).to_le_bytes());
-+            fields.extend_from_slice(&(data.len() as u32).to_le_bytes());
-+            fields.extend_from_slice(&(data.len() as u32).to_le_bytes());
-+            fields.extend_from_slice(&(name.len() as u16).to_le_bytes());
-+            fields.extend_from_slice(&0u16.to_le_bytes()); // extra length
-+            buf.extend_from_slice(&LOCAL.to_le_bytes());
-+            buf.extend_from_slice(&20u16.to_le_bytes());
-+            buf.extend_from_slice(&fields);
-+            buf.extend_from_slice(name);
-+            buf.extend_from_slice(data);
-+            records.extend_from_slice(&CDFH.to_le_bytes());
-+            records.extend_from_slice(&20u16.to_le_bytes());
-+            records.extend_from_slice(&20u16.to_le_bytes());
-+            records.extend_from_slice(&fields);
-+            records.extend_from_slice(&[0u8; 10]); // comment, disk, attributes
-+            records.extend_from_slice(&at.to_le_bytes());
-+            records.extend_from_slice(name);
-+        }
-+        let cd_at = buf.len() as u32;
-+        buf.extend_from_slice(&records);
-+        buf.extend_from_slice(&EOCD.to_le_bytes());
-+        buf.extend_from_slice(&[0u8; 4]);
-+        buf.extend_from_slice(&(entries.len() as u16).to_le_bytes());
-+        buf.extend_from_slice(&(entries.len() as u16).to_le_bytes());
-+        buf.extend_from_slice(&(records.len() as u32).to_le_bytes());
-+        buf.extend_from_slice(&cd_at.to_le_bytes());
-+        buf.extend_from_slice(&0u16.to_le_bytes());
-+        buf
-+    }
-+
-+    /// The names left below a cut can be detected as another encoding than
-+    /// the whole archive's: here GBK with both names, CP437 with the first
-+    /// alone. Restore reads the restored archive as the run did, so it lists
-+    /// the entries under the names they had.
-+    #[test]
-+    fn a_restored_archive_keeps_the_encoding_the_run_detected() {
-+        let bytes = unflagged_zip(&[(b"_\xd3\xdf V", b"one"), (b"\xa3\xd0", b"two")]);
-+        let tmp = tempfile::tempdir().unwrap();
-+        let open_at = |name: &str, bytes: &[u8]| {
-+            let path = tmp.path().join(name);
-+            std::fs::write(&path, bytes).unwrap();
-+            Arc::new(Storage::open(&path, false).unwrap())
-+        };
-+        let first = |opened: &super::super::Opened| opened.units[0].items[0].path.clone();
-+
-+        let whole = super::super::open(&open_at("whole.zip", &bytes), None, None, None).unwrap();
-+        let detected = whole.format.name_encoding();
-+        assert_eq!(detected, Some(NameEncoding::Gbk));
-+        assert_eq!(first(&whole), PathBuf::from("_舆 V"));
-+
-+        let keep = whole.units[1].start;
-+        let tail = Tail {
-+            start: 0,
-+            bytes: bytes.clone(),
-+        };
-+        let mut restored = bytes[..keep as usize].to_vec();
-+        restored.extend(rebuild_index(&tail, keep).unwrap());
-+        let storage = open_at("restored.zip", &restored);
-+
-+        let again = super::super::open(&storage, None, None, None).unwrap();
-+        assert_eq!(again.format.name_encoding(), Some(NameEncoding::Cp437));
-+        assert_eq!(first(&again), PathBuf::from("_╙▀ V"));
-+
-+        let as_run = super::super::open_as_detected(&storage, None, detected).unwrap();
-+        assert_eq!(as_run.units.len(), 1);
-+        assert_eq!(first(&as_run), first(&whole));
-+    }
-+
-     #[test]
-     fn refuses_zip_whose_central_directory_holds_more_entries_than_eocd() -> Result<()> {
-         let mut buf = Vec::new();
+@@ -4569,6 +4590,9 @@ impl Run<'_> {
+         if let Some(r) = self.journal.replace.as_mut()
+             && !r.moved
+         {
++            // Cache the temporary journal reservation while the collisions
++            // are still visible, even when the caller skipped the space plan.
++            self.job.journal_bound(&out);
+             replace::set_aside(&self.job, &out, flush_names, r.merge.then_some(&r.both))?;
+             r.moved = true;
+             self.journal.save(&self.paths)?;
+@@ -5111,6 +5135,23 @@ impl Run<'_> {
+         // both change in the same atomic write.
+         self.journal.resume = None;
+         self.journal.done = end == self.job.units.len();
++        // The marker rules out a restored original, but the person can
++        // still replace a target between the final commit and link creation.
++        let pending = self.journal.done && puts_files_back(&self.journal);
++        if pending {
++            self.journal.links_retired_before_settle = true;
++            for link in as_made(&self.journal.links)
++                .into_iter()
++                .filter(|l| l.kind != LinkKind::Symbolic)
++            {
++                let path = out.join(&link.target);
++                let id = platform::path_identity(&path)
++                    .with_context(|| format!("checking hard link target {}", path.display()))?;
++                self.journal
++         
 ```
 
-**File**: `fuzz/src/lib.rs` (modified, +4/-1)
+**File**: `crates/core/src/journal.rs` (modified, +103/-11)
 ```diff
-@@ -234,6 +234,9 @@ fn saved_tail(job: &Job, bytes: &[u8]) -> Arc<Tail> {
+@@ -123,10 +123,12 @@ const RENAMED_VERSION: u32 = 20;
+ // Older readers can move a file that appeared after the journal was
+ // written without recording it among the copies to put back.
+ const MERGE_VERSION: u32 = 21;
++// Older builds could replay pending links onto originals restored between runs.
++const PENDING_TARGETS_VERSION: u32 = 22;
+ // Older readers can link to a changed target and discard a skipped
+ // reference's original file when settling replacements.
+ const RAR_REFERENCE_VERSION: u32 = 23;
+-const READABLE: [u32; 21] = [
++const READABLE: [u32; 22] = [
+     2,
+     3,
+     4,
+@@ -147,6 +149,7 @@ const READABLE: [u32; 21] = [
+     EXPLICIT_NAMES_VERSION,
+     RENAMED_VERSION,
+     MERGE_VERSION,
++    PENDING_TARGETS_VERSION,
+     RAR_REFERENCE_VERSION,
+ ];
+ /// What an extraction of a native split ZIP keeps at `<stem>.zip.hatchzip`
+@@ -357,6 +360,13 @@ pub struct Journal {
+     /// Links are made last, so nothing extracted can be written through one
+     /// and every hard link's target already exists.
+     pub links: Vec<Link>,
++    /// This writer clears durable links before putting back any originals.
++    /// An older writer could leave those links listed during settlement.
++    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
++    pub links_retired_before_settle: bool,
++    /// Only these originals were chosen for deletion after extraction.
++    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
++    pub(crate) discard_backups: std::collections::BTreeMap<PathBuf, crate::platform::Identity>,
+     /// The large file being extracted while its archive bytes are freed, if
+     /// one is in progress. It always belongs to the highest uncommitted unit.
+     #[serde(default)]
+@@ -1256,6 +1266,7 @@ fn remove_one(p: &Path) -> Result<()> {
+ }
  
- /// Opens the archive at `path`, restored after a run on `job`'s archive was
- /// cut short at `keep`, and checks it lists exactly the entries below that.
-+/// A ZIP's names that are not UTF-8 are read as `job` read them, as restore
-+/// reads them from the journal: detected again over only the names below the
-+/// cut, they can be taken for another encoding.
- ///
- /// A link in a UDF image counts as the empty file its UDF names say it is:
- /// only its Rock Ridge names know better, which are passed over when one of
-@@ -254,7 +257,7 @@ fn assert_restored(path: &Path, job: &Job, keep: u64) {
-         items
-     };
-     let storage = Arc::new(Storage::open(path, false).expect("opening the restored archive"));
--    let again = archive::open(&storage, None, None, None)
-+    let again = archive::open_as_detected(&storage, None, job.name_encoding())
-         .unwrap_or_else(|e| panic!("restored at {keep}, the archive does not open: {e:#}"));
-     assert_eq!(
-         list(&again.units),
+ pub struct Plan {
++    pub(crate) discard_backups: std::collections::BTreeMap<PathBuf, crate::platform::Identity>,
+     pub format: &'static str,
+     pub tail_start: u64,
+     pub output: PathBuf,
+@@ -1655,6 +1666,8 @@ impl Journal {
+             total_size: plan.total_size,
+             committed_len: storage.original_len(),
+             links: Vec::new(),
++            links_retired_before_settle: true,
++            discard_backups: plan.discard_backups,
+             resume: None,
+             done: false,
+             restoring: None,
+@@ -1714,12 +1727,11 @@ impl Journal {
+         struct Versioned {
+             version: u32,
+             base_version: Option<u32>,
++            pending_base_version: Option<u32>,
+         }
+-        let Versioned {
+-            version,
+-            base_version,
+-        } = serde_json::from_slice(&bytes)
++        let header = serde_json::from_slice::<Versioned>(&bytes)
+             .with_context(|| format!("{} is damaged", paths.journal.display()))?;
++        let version = header.version;
+         if version == STUB_VERSION {
+             bail!(
+                 "{} marks {} as the last part of a split ZIP being extracted from its .z01 part. \
+@@ -1753,7 +1765,7 @@ impl Journal {
+             if !journal.needs_reference_reader() {
+                 bail!("{} is damaged", paths.journal.display());
+             }
+-            journal.version = match base_version {
++            journal.version = match header.base_version {
+                 Some(v) if READABLE.contains(&v) && v != RAR_REFERENCE_VERSION => v,
+                 Some(_) => bail!("{} is damaged", paths.journal.display()),
+                 None if journal.chosen_volumes(&paths.archive) => {
+@@ -1768,9 +1780,19 @@ impl Journal {
+                     journal.disk_version()
+                 }
+             };
+-        } else if base_version.is_some() {
++        } else if header.base_version.is_some() {
+             bail!("{} is damaged", paths.journal.display());
+         }
++        // Unwrap the temporary version before checking the normal format,
++        // including selected volumes and archives left to the front end.
++        if journal.version == PENDING_TARGETS_VERSION {
++            let base = header
++                .pending_base_version
++                .filter(|v| READABLE.contains(v) && *v < PENDING_TARGETS_VERSION)
++                .filter(|_| journal.pending_targets())
++                .with_context(|| format!("{} is damaged", paths.journal.display()))?;
++            journal.version = base;
++        }
+         // The 7z point version says nothing about the other fields, which
+         // are checked against the version they would be written as without
+         // the point.
+@@ -1916,7 +1938,12 @@ impl Journal {
+         // Each is joined to the output folder and renamed, so each must stay
+         // inside it.
+         if let Some(r) = &journal.replace
+-            && !r.keep.iter().chain(&r.both).all(inside)
++            && !r
++                .keep
++                .iter()
++                .chain(&r.both)
++                .chain(journal.discard_backups.keys())
++                .all(inside)
+         {
+          
+```
+
+**File**: `crates/core/src/ownership.rs` (modified, +25/-0)
+```diff
+@@ -39,6 +39,8 @@ pub(crate) struct Created {
+     file: u64,
+     size: u64,
+     checkpoint: u64,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    mtime: Option<(i64, u32)>,
+ }
+ 
+ impl Created {
+@@ -48,9 +50,32 @@ impl Created {
+             file: id.file,
+             size,
+             checkpoint: 0,
++            mtime: None,
+         }
+     }
+ 
++    pub(crate) fn finished(id: platform::Identity) -> Self {
++        Self {
++            checkpoint: id.size,
++            mtime: Some(id.mtime),
++            ..Self::new(id, id.size)
++        }
++    }
++
++    pub(crate) fn check_finished(mut self, path: &Path) -> Result<()> {
++        // Early version 22 journals recorded a zero checkpoint even for a
++        // finished target. A partial file can never serve as a link target.
++        self.checkpoint = self.size;
++        let id = self.at(path)?;
++        if self.mtime.is_some_and(|mtime| mtime != id.mtime) {
++            bail!(
++                "{} changed since extraction. Restore the extracted file before resuming",
++                path.display()
++            );
++        }
++        Ok(())
++    }
++
+     pub(crate) fn complete(self, id: &platform::Identity) -> bool {
+         (self.volume, self.file, self.size) == (id.volume, id.file, id.size)
+     }
+```
+
+**File**: `crates/core/src/replace.rs` (modified, +64/-11)
+```diff
+@@ -452,7 +452,7 @@ fn beside_of(out: &Path, rel: &Path, beside: &Path) -> Beside {
+     }
+ }
+ 
+-/// Shared runs and merges may find files the run never put aside.
++/// A run may find files it never put aside.
+ /// Remove only folders that end empty and report anything left.
+ pub(crate) fn remove_emptied(out: &Path) -> Result<()> {
+     fn prune(dir: &Path) -> io::Result<bool> {
+@@ -477,8 +477,8 @@ pub(crate) fn remove_emptied(out: &Path) -> Result<()> {
+     }
+     if !prune(&aside).with_context(|| format!("removing {}", platform::shown_path(&aside)))? {
+         bail!(
+-            "{} still holds files that were in the folder and could not be put back. Move them \
+-             where they belong, then run the same command again",
++            "{} still holds files. Move them somewhere safe outside the output folder \
++             without overwriting any extracted files, then run the same command again",
+             platform::shown_path(&aside)
+         );
+     }
+@@ -544,7 +544,7 @@ pub(crate) fn put_back(out: &Path, over: Option<&dyn Fn(&Path) -> bool>) -> Resu
+     let rels: Vec<&Path> = files.iter().map(PathBuf::as_path).collect();
+     flush(out, &rels)?;
+     if stay == 0 {
+-        remove(out)?;
++        remove_emptied(out)?;
+     }
+     Ok(stay)
+ }
+@@ -1032,16 +1032,69 @@ pub(crate) fn set_aside_holds(out: &Path, rel: &Path) -> bool {
+     fs::symlink_metadata(folder(out).join(rel)).is_ok()
+ }
+ 
+-/// Deletes the files set aside, once the extraction is complete.
+-pub(crate) fn remove(out: &Path) -> Result<()> {
++/// Plain legacy Replace had no backup identities. Leave hard link endpoints
++/// for inspection. Compare file IDs so a difference in
++/// spelling on a case-insensitive volume cannot hide a protected backup.
++pub(crate) fn remove_legacy_backups(out: &Path, links: &[crate::journal::Link]) -> Result<()> {
+     let aside = folder(out);
+-    // Never follows a link: one in the folder is removed, not its target.
+-    match fs::remove_dir_all(&aside) {
+-        Err(e) if e.kind() != io::ErrorKind::NotFound => {
+-            Err(e).with_context(|| format!("removing {}", platform::shown_path(&aside)))
++    if !fs::symlink_metadata(&aside).is_ok_and(|m| m.is_dir()) {
++        return Ok(());
++    }
++    let endpoints = links
++        .iter()
++        .filter(|l| l.kind != crate::journal::LinkKind::Symbolic)
++        .flat_map(|l| [&l.path, &l.target]);
++    let mut protected = HashSet::new();
++    for rel in endpoints {
++        let path = aside.join(rel);
++        match platform::path_identity(&path) {
++            Ok(id) => {
++                protected.insert((id.volume, id.file));
++            }
++            Err(e) if e.kind() == io::ErrorKind::NotFound => {}
++            Err(e) => {
++                return Err(e).with_context(|| format!("checking {}", platform::shown_path(&path)));
++            }
+         }
+-        _ => Ok(()),
+     }
++    let mut files = Vec::new();
++    walk(&aside, &aside, &mut files)?;
++    for rel in files {
++        let path = aside.join(&rel);
++        if engine::link_on_the_way(out, &rel).is_none()
++            && fs::symlink_metadata(out.join(&rel)).is_ok_and(|m| !m.is_dir())
++            && let Ok(id) = platform::path_identity(&path)
++            && !protected.contains(&(id.volume, id.file))
++        {
++            fs::remove_file(&path)
++                .with_context(|| format!("removing {}", platform::shown_path(&path)))?;
++        }
++    }
++    Ok(())
++}
++
++/// A renamed backup or a file added between runs must survive cleanup.
++pub(crate) fn remove_recorded(
++    out: &Path,
++    records: &std::collections::BTreeMap<PathBuf, platform::Identity>,
++) -> Result<()> {
++    let aside = folder(out);
++    if !fs::symlink_metadata(&aside).is_ok_and(|m| m.is_dir()) {
++        return Ok(());
++    }
++    for (rel, record) in records {
++        let path = aside.join(rel);
++        // A rename changes ctime, but leaves the file number, size and mtime.
++        if engine::link_on_the_way(&aside, rel).is_none()
++            && let Ok(id) = platform::path_identity(&path)
++            && (id.volume, id.file, id.size, id.mtime)
++                == (record.volume, record.file, record.size, record.mtime)
++        {
++            fs::remove_file(&path)
++                .with_context(|| format!("removing {}", platform::shown_path(&path)))?;
++        }
++    }
++    Ok(())
+ }
+ 
+ /// The files and links under `dir`, relative to `root`.
+```
+
+**File**: `crates/core/src/restore.rs` (modified, +1/-0)
+```diff
+@@ -261,6 +261,7 @@ fn restore_loaded(
+     // archive only waits to be removed. Truncating it back would leave a
+     // file that is no longer the original and no longer an archive.
+     if journal.done {
++        engine::check_pending_replacements(&journal, paths)?;
+         if !journal.links.is_empty() {
+             return Err(AllExtracted(
+                 "every entry is already extracted, so there is nothing to restore; only the \
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #929** (2026-12-29): fix(android): list the Rust crates the app ships after the dependency update (@xevrion)
-- **PR #928** (2026-12-29): fix(core): roll back journal resume on save error, match skip size checks, use symlink_is_ours, and make punch probe unique (@samyyy2311)
-- **PR #927** (2026-12-29): fix(archive): preserve zstd frame boundaries, check split ZIP disk index, and sanitize raw output names (@samyyy2311)
-- **PR #925** (2026-12-29): fix(linux): protect tar pipe folders until metadata is set (@dark13b)
-- **PR #924** (2026-12-29): feat(extract): add opt-in --rename-trailing for trailing spaces and dots (@AnityaLab)
-- **PR #923** (2026-12-29): fix(ar,xz): cap BSD long names, stop GNU long names at newline, and validate XZ footer flags and index padding (@samyyy2311)
+- **PR #981** (2026-12-31): fix(extract): say a folder or link is one when -o is given (@AbhikRao)
+- **PR #980** (2026-12-31): fix(convert): name the ZIP of game.img.xz game.img.zip (@AbhikRao)
+- **PR #979** (2026-12-31): fix(watch): wait for a download that aria2 or axel is still writing (@AbhikRao)
+- **PR #978** (2026-12-31): fix(fuzz): add xattr to fuzz/Cargo.lock and check it on pull requests (@xevrion)
+- **PR #974** (2026-12-31): fix(edit): add and rename names that hold "=" (@AbhikRao)
+- **PR #968** (2026-12-30): ci: align OSV accepted risks and run osv-scanner (@011010)
 
 ---
 
@@ -2297,47 +2621,35 @@ The restore fuzz target re-detected the name encoding over the names left after 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. udf): reject non-directory root entries and check block_at addition
+## X. fuzz): add xattr to fuzz/Cargo.lock and check it on pull requests
 
 **RULE**:
-When implementing operations in `crates/core/src/archive/udf.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6e1a27cd`: udf): reject non-directory root entries and check block_at addition. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3ee80e02`: fuzz): add xattr to fuzz/Cargo.lock and check it on pull requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/archive/udf.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            let Some(block) = u32::try_from((o - l) / SECTOR)
-                .ok()
-                .and_then(|d| first.checked_add(d))
-            else {
-                break;
-            };
-            return Ok(block);
-        if dir.file_type != 4 {
-            bail!(damaged("a UDF folder is not a directory"));
-        }
-    #[test]
-    fn a_folder_block_overflow_is_damage_not_a_panic() {
-        let map = vec![(0, 0, 2 * SECTOR)];
-        assert_eq!(block_at(&map, &[u32::MAX], 0, &mut 0).unwrap(), u32::MAX);
-        assert!(block_at(&map, &[u32::MAX], SECTOR as usize, &mut 0).is_err());
-    }
-
+            has '^(crates/core/|fuzz/|vendor/|Cargo\.toml$)' && fuzz=true
+      # --locked: fuzz.yml refuses a fuzz/Cargo.lock that no longer matches
+      # the core's dependencies, so catch that here, before main.
+      - run: cargo +nightly check --manifest-path fuzz/Cargo.toml --bins --features rar --locked
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            return Ok(first + ((o - l) / SECTOR) as u32);
+            has '^(crates/core/|fuzz/|vendor/)' && fuzz=true
+      - run: cargo +nightly check --manifest-path fuzz/Cargo.toml --bins --features rar
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6e1a27cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3ee80e02` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
