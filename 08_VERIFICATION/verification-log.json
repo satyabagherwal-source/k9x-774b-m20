@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-LYV6",
-    "timestamp": "2026-12-30T11:47:35.490Z",
-    "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
-    "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-    "contentHash": "2b042512111d897bb1d0eca486cdb28a810911f2442ffd37a343eb03fd7fbb44",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-M2N0",
-    "timestamp": "2026-12-30T11:47:40.380Z",
-    "repository": "Mahmud0808/TeleDrive",
-    "learningId": "learn-github-mahmud0808-teledrive",
-    "contentHash": "9ba66edafa4828fb9284ddc9eb40343eec5a3b5875335352544d93819e99a091",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-M55H",
     "timestamp": "2026-12-30T11:47:43.637Z",
     "repository": "prometheus/prometheus",
@@ -7490,6 +7460,36 @@
     "repository": "lottie-react-native/lottie-react-native",
     "learningId": "learn-github-lottie-react-native-lottie-react-native",
     "contentHash": "1c908dcb6705646ec7af543b17d78b8f002c9251a89f1127cc960f37a39ebeb3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-SAVS",
+    "timestamp": "2027-01-01T12:23:51.064Z",
+    "repository": "hindsightai/flywheel",
+    "learningId": "learn-github-hindsightai-flywheel",
+    "contentHash": "514ecb86d39e213ddb6936421f3789bfc08b54297dba4479d2006b41df86e41b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-SDJI",
+    "timestamp": "2027-01-01T12:23:54.510Z",
+    "repository": "RightNowAI/duplex-v0",
+    "learningId": "learn-huggingface-rightnowai-duplex-v0",
+    "contentHash": "25a2cb5afaf5779526ed4e1de5ac2fddfb5b6ad9279ce7ba92646e3e99bd3595",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

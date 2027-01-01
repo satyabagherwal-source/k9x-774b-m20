@@ -23368,3 +23368,5 @@
 | `CYCLE-20270101-S8IF` | `2027-01-01T11:55:48.375Z` | `harness-hub/Inkling-2-Mini-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md` | Yes (`45b09ead...`) |
 | `CYCLE-20270101-SDPZ` | `2027-01-01T11:55:55.127Z` | `lottie-react-native/lottie-react-native` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md` | Yes (`1c908dcb...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T11:56:35.512Z` | `lottie-react-native-lottie-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8F14326C` [Domain H] | Yes (`4ac11ec9...`) |
+| `CYCLE-20270101-SAVS` | `2027-01-01T12:23:51.064Z` | `hindsightai/flywheel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16970` | Yes (`514ecb86...`) |
+| `CYCLE-20270101-SDJI` | `2027-01-01T12:23:54.510Z` | `RightNowAI/duplex-v0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md` | Yes (`25a2cb5a...`) |

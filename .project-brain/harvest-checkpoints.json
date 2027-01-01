@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T11:55:55.284Z",
+  "last_updated": "2027-01-01T12:23:54.529Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20902,14 +20902,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-rightnowai-duplex-v0",
-      "content_hash": "634e7a1ea477d290aca9aa29f17042d44d3e425e71ed23f451ec262f984d976c",
-      "verified_at": "2026-12-18T04:28:21.097Z",
+      "content_hash": "25a2cb5afaf5779526ed4e1de5ac2fddfb5b6ad9279ce7ba92646e3e99bd3595",
+      "verified_at": "2027-01-01T12:23:54.528Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:28:21.097Z"
+      "last_updated": "2027-01-01T12:23:54.528Z"
     },
     "Ashmotv/H3-Style-Transfer-LoRA": {
       "repository": "Ashmotv/H3-Style-Transfer-LoRA",
@@ -24075,6 +24075,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2027-01-01T11:40:37.751Z"
+    },
+    "hindsightai/flywheel": {
+      "repository": "hindsightai/flywheel",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-hindsightai-flywheel",
+      "content_hash": "514ecb86d39e213ddb6936421f3789bfc08b54297dba4479d2006b41df86e41b",
+      "verified_at": "2027-01-01T12:23:51.083Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2027-01-01T12:23:51.083Z"
     }
   },
   "repos": {

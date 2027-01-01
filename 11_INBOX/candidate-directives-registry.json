@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T11:56:41.611Z",
+  "last_updated": "2027-01-01T12:24:10.558Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206782,11 +206782,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-KR20",
+      "id": "CD-SPX9",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "source_repo": "zseven-w-openpencil-learnings",
+      "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KR20-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SPX9-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-01",
@@ -209957,14 +209957,14 @@
     },
     {
       "id": "CD-SN9Q",
-      "directive_title": "ci lint: increase timeout",
-      "source_repo": "pulumi-pulumi-learnings",
+      "directive_title": "Make the root build work in cmd.exe and POSIX shells",
+      "source_repo": "hindsightai-flywheel-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SN9Q-ci-lint-increase-timeout.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SN9Q-make-the-root-build-work-in-cmd-exe-and-posix-shells.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-31",
-      "domain_letter": "I"
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
     },
     {
       "id": "CD-REV-DD9FCA",
@@ -213766,6 +213766,35 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4DC540-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-SB7X",
+      "directive_title": "Make the root build work in cmd.exe and POSIX shells",
+      "source_repo": "hindsightai/flywheel",
+      "source_commit": "fddb5037",
+      "staged_file": "11_INBOX/candidate-directives/CD-SB7X-make-the-root-build-work-in-cmd-exe-and-posix-shells.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7A1372",
+      "directive_title": "Make the root build work in cmd.exe and POSIX shells",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hindsightai-flywheel",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7A1372-make-the-root-build-work-in-cmd-exe-and-.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-5FECB4",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5FECB4-desktop-move-linux-d-bus-consumers-to-pa.md",
       "staged_date": "2027-01-01"
     }
   ]

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T11:56:37.313Z",
+  "updated_at": "2027-01-01T12:24:06.577Z",
   "stats": {
-    "total_discovered": 25356,
-    "approved_pending_harvest": 24116,
+    "total_discovered": 25358,
+    "approved_pending_harvest": 24118,
     "harvested_count": 0,
     "rejected_count": 1240,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24106,
+      "COMMUNITY_AND_EXPERT": 24108,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -549188,6 +549188,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md",
         "fileName": "lottie-react-native-lottie-react-native-learnings.md"
+      }
+    },
+    "SRC-B1EBC656CC55": {
+      "id": "SRC-B1EBC656CC55",
+      "url": "https://github.com/hindsightai/flywheel",
+      "title": "https://github.com/hindsightai/flywheel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T12:24:06.276Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hindsightai-flywheel-learnings.md",
+        "fileName": "hindsightai-flywheel-learnings.md"
+      }
+    },
+    "SRC-44E63151CAA9": {
+      "id": "SRC-44E63151CAA9",
+      "url": "https://www.robvanderwoude.com/escapechars.php",
+      "title": "https://www.robvanderwoude.com/escapechars.php",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T12:24:06.577Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hindsightai-flywheel-learnings.md",
+        "fileName": "hindsightai-flywheel-learnings.md"
       }
     }
   }

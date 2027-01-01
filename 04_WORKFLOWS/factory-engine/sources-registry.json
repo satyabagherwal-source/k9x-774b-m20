@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T11:55:59.748Z",
-    "lastVerified": "2027-01-01T11:55:59.748Z",
+    "lastChecked": "2027-01-01T12:24:05.874Z",
+    "lastVerified": "2027-01-01T12:24:05.874Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,8 +183,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T10:49:56.070Z",
-    "lastVerified": "2027-01-01T10:49:56.070Z",
+    "lastChecked": "2027-01-01T12:24:05.865Z",
+    "lastVerified": "2027-01-01T12:24:05.865Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -333,9 +333,9 @@
   "run-llama-llama_index": {
     "name": "llama_index",
     "officialUrl": "https://github.com/run-llama/llama_index",
-    "lastChecked": "2026-12-31T01:02:34.023Z",
+    "lastChecked": "2027-01-01T12:24:03.363Z",
     "revisionIdentifier": "84453fa8",
-    "lastVerified": "2026-12-31T01:02:34.023Z"
+    "lastVerified": "2027-01-01T12:24:03.363Z"
   },
   "nucleoidai-nucleoid": {
     "name": "NucleoidAI/Nucleoid",
@@ -844,8 +844,8 @@
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T03:25:14.356Z",
-    "lastVerified": "2027-01-01T03:25:14.356Z",
+    "lastChecked": "2027-01-01T12:24:00.815Z",
+    "lastVerified": "2027-01-01T12:24:00.815Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
@@ -3754,9 +3754,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-12-31T04:31:28.533Z",
+    "lastChecked": "2027-01-01T12:23:58.314Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-12-31T04:31:28.533Z"
+    "lastVerified": "2027-01-01T12:23:58.314Z"
   },
   "parthsarthi03-raptor": {
     "name": "raptor",
@@ -9427,9 +9427,9 @@
   "react-native-maps-react-native-maps": {
     "name": "react-native-maps",
     "officialUrl": "https://github.com/react-native-maps/react-native-maps",
-    "lastChecked": "2026-12-28T10:38:21.021Z",
+    "lastChecked": "2027-01-01T12:23:56.027Z",
     "revisionIdentifier": "39c6fd17",
-    "lastVerified": "2026-12-28T10:38:21.021Z"
+    "lastVerified": "2027-01-01T12:23:56.027Z"
   },
   "sheprd-labs-sheprd": {
     "name": "sheprd-labs/sheprd",
@@ -15997,6 +15997,40 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
     "contentHash": "45b09eada4f49c512cf4b5da4ad43ed3096a45beb658ba1ab480ecff3a47c359",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hindsightai-flywheel": {
+    "name": "hindsightai/flywheel",
+    "officialUrl": "https://github.com/hindsightai/flywheel",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2027-01-01T12:23:48.969Z",
+    "lastVerified": "2027-01-01T12:23:48.969Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-hindsightai-flywheel",
+    "contentHash": "514ecb86d39e213ddb6936421f3789bfc08b54297dba4479d2006b41df86e41b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-rightnowai-duplex-v0": {
+    "name": "RightNowAI/duplex-v0",
+    "officialUrl": "https://huggingface.co/RightNowAI/duplex-v0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T12:23:53.521Z",
+    "lastVerified": "2027-01-01T12:23:53.521Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-rightnowai-duplex-v0",
+    "contentHash": "25a2cb5afaf5779526ed4e1de5ac2fddfb5b6ad9279ce7ba92646e3e99bd3595",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

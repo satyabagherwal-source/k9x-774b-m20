@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T11:56:43.270Z",
-  "total_records": 5172,
+  "last_updated": "2027-01-01T12:24:10.929Z",
+  "total_records": 5174,
   "domains": {
     "A": {
       "total": 66,
@@ -2818,7 +2818,7 @@
       ]
     },
     "H": {
-      "total": 1431,
+      "total": 1433,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4250,7 +4250,9 @@
         "domain_intelligence-technical-construction-intelligence-sliderforthewin-looped-qwen3-8-27b-core-inva",
         "DOM-H-38990171",
         "domain_intelligence-technical-construction-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learni",
-        "DOM-H-8F14326C"
+        "DOM-H-8F14326C",
+        "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-learnings-core-invarian"
       ]
     },
     "I": {
@@ -54971,8 +54973,8 @@
       "title": "Research & Knowledge Intelligence: RightNowAI/duplex-v0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-rightnowai-duplex-v0-research-knowledge-intelligence-rightnowai-duplex-v0-cor.md",
       "repository": "RightNowAI/duplex-v0",
-      "content_hash": "37bdbc90d340271df4028794e396cad4fef331c1abcbcda92f9bbba6d10afd5d",
-      "created_at": "2026-12-18T04:28:21.582Z"
+      "content_hash": "dae293878c7ecc2ec57a0ce97530f6575dc1e46e4c919053ee76b5c02a110abf",
+      "created_at": "2027-01-01T12:23:54.933Z"
     },
     "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants",
@@ -55031,8 +55033,8 @@
       "title": "Research & Knowledge Intelligence: hf-rightnowai-duplex-v0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-rightnowai-duplex-v0-learnings-research-knowledge-intelligence-hf-rightnowai-.md",
       "repository": "hf-rightnowai-duplex-v0-learnings",
-      "content_hash": "877e50bb678f6b00b37bcbd1be6f213cbffe2c5047eb1052e86d4daf5f17e63d",
-      "created_at": "2026-12-18T04:28:35.282Z"
+      "content_hash": "76a17547a31dd0abe772e6592deb2780fdad2c9604a3d57524e13d8820ca5c73",
+      "created_at": "2027-01-01T12:24:08.953Z"
     },
     "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants",
@@ -92214,8 +92216,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "c20bb3a83908dc279ab770008f38b14b28d03752b0bb7c7ee95bfe1dd0d8389e",
-      "created_at": "2027-01-01T03:10:45.176Z"
+      "content_hash": "6743fbfc4195b15ae353f0f02bd19124ba7eea818914e922627332d2e694cd5a",
+      "created_at": "2027-01-01T12:24:10.929Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
@@ -94664,6 +94666,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-01T11:56:35.411Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hindsightai/flywheel Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hindsightai-flywheel-technical-construction-intelligence-hindsightai-flywheel-co.md",
+      "repository": "hindsightai/flywheel",
+      "content_hash": "b3f164e599a220fbc9207fe43e744fc6c842947d5e9a14cf332f518102980bad",
+      "created_at": "2027-01-01T12:23:51.884Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-learnings-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-learnings-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hindsightai-flywheel-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hindsightai-flywheel-learnings-technical-construction-intelligence-hindsightai-f.md",
+      "repository": "hindsightai-flywheel-learnings",
+      "content_hash": "45c920df77b74eeec0f628d87cd87390ad70f5b95ad89fbacd3c440879e21a5c",
+      "created_at": "2027-01-01T12:24:07.494Z"
     }
   }
 }

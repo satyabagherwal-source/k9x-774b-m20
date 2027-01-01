@@ -23401,3 +23401,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-harness-hub-inkling-2-mini-pi-adapted` | `https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2027-01-01T11:55:48.383Z |
 | `learn-github-lottie-react-native-lottie-react-native` | `https://github.com/lottie-react-native/lottie-react-native` | `abc657b2` | Multi-dimensional audit evidence | 2027-01-01T11:55:55.136Z |
 | `learn-dom-h-8f14326c` | `project://lottie-react-native-lottie-react-native` | `abc657b2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md` | 2027-01-01T11:56:35.512Z |
+| `learn-github-hindsightai-flywheel` | `https://github.com/hindsightai/flywheel` | `fddb5037` | Multi-dimensional audit evidence | 2027-01-01T12:23:51.072Z |
+| `learn-huggingface-rightnowai-duplex-v0` | `https://huggingface.co/RightNowAI/duplex-v0` | `hf-rightno` | Multi-dimensional audit evidence | 2027-01-01T12:23:54.517Z |

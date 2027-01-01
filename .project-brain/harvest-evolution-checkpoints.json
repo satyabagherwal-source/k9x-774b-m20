@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T11:56:44.596Z",
+  "last_updated": "2027-01-01T12:24:11.559Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -4193,7 +4193,7 @@
       "staged_for_review": 1
     },
     "hf-rightnowai-duplex-v0-learnings.md": {
-      "processed_at": "2026-12-18T04:28:34.755Z",
+      "processed_at": "2027-01-01T12:24:08.443Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2027-01-01T03:10:43.498Z",
+      "processed_at": "2027-01-01T12:24:09.384Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5581,9 +5581,14 @@
       "processed_at": "2027-01-01T11:41:00.765Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hindsightai-flywheel-learnings.md": {
+      "processed_at": "2027-01-01T12:24:06.179Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15300,
+  "total_dossiers_evaluated": 15303,
   "total_canonical_promoted": 1332,
-  "total_staged_for_review": 11324
+  "total_staged_for_review": 11326
 }

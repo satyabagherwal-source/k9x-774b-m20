@@ -6372,3 +6372,7 @@ https://huggingface.co/riverai-org/River-1-Base
 # --- Automatically Discovered by AI Scout Engine [2027-01-01T11:40:28.931Z] ---
 # [AI-AGENTS] babysor/UniThroat (20233 score) - A voice you can play — real-time 3D physical vocal tract in Rust & WASM.
 https://github.com/babysor/UniThroat
+
+# --- Automatically Discovered by AI Scout Engine [2027-01-01T12:23:45.352Z] ---
+# [AI-AGENTS] hindsightai/flywheel (1156 score) - Hindsight Flywheel: A memory-first agentic operating system.
+https://github.com/hindsightai/flywheel

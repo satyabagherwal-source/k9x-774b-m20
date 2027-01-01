@@ -25567,5 +25567,20 @@
     "qualityScore": 20233,
     "verifiedOrg": false,
     "discoveredAt": "2027-01-01T11:37:09.474Z"
+  },
+  {
+    "name": "flywheel",
+    "fullName": "hindsightai/flywheel",
+    "url": "https://github.com/hindsightai/flywheel",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Hindsight Flywheel: A memory-first agentic operating system.",
+    "stars": 1561,
+    "forks": 338,
+    "openIssues": 12,
+    "language": "TypeScript",
+    "qualityScore": 1156,
+    "verifiedOrg": false,
+    "discoveredAt": "2027-01-01T12:20:18.080Z"
   }
 ]

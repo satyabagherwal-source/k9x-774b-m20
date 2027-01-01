@@ -13825,8 +13825,8 @@
     "sourceUrl": "https://huggingface.co/RightNowAI/duplex-v0",
     "sourceVersion": "hf-rightnowai-duplex-v0",
     "license": "Open-Source",
-    "contentHash": "634e7a1ea477d290aca9aa29f17042d44d3e425e71ed23f451ec262f984d976c",
-    "lastHarvestedAt": "2026-12-18T04:28:21.075Z",
+    "contentHash": "25a2cb5afaf5779526ed4e1de5ac2fddfb5b6ad9279ce7ba92646e3e99bd3595",
+    "lastHarvestedAt": "2027-01-01T12:23:54.517Z",
     "learningId": "learn-huggingface-rightnowai-duplex-v0"
   },
   "hf-ashmotv-h3-style-transfer-lora": {
@@ -15918,5 +15918,15 @@
     "contentHash": "3cccc595380592a055b6df477d19631dc032c16d291a825ce9ed1b4039a6ec4f",
     "lastHarvestedAt": "2027-01-01T11:40:37.737Z",
     "learningId": "learn-github-babysor-unithroat"
+  },
+  "hindsightai-flywheel": {
+    "repository": "hindsightai/flywheel",
+    "platform": "github",
+    "sourceUrl": "https://github.com/hindsightai/flywheel",
+    "sourceVersion": "fddb5037",
+    "license": "MIT",
+    "contentHash": "514ecb86d39e213ddb6936421f3789bfc08b54297dba4479d2006b41df86e41b",
+    "lastHarvestedAt": "2027-01-01T12:23:51.072Z",
+    "learningId": "learn-github-hindsightai-flywheel"
   }
 }

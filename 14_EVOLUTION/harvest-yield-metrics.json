@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T11:55:55.279Z",
-  "total_cycles_completed": 21897,
-  "total_learnings_persisted": 21897,
-  "total_rules_promoted": 18345,
+  "last_updated": "2027-01-01T12:23:54.525Z",
+  "total_cycles_completed": 21899,
+  "total_learnings_persisted": 21899,
+  "total_rules_promoted": 18346,
   "history": [
-    {
-      "timestamp": "2026-12-31T17:48:08.605Z",
-      "repository": "argoproj/argo-workflows",
-      "learningId": "learn-github-argoproj-argo-workflows",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T18:12:34.245Z",
-      "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
-      "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T18:12:45.034Z",
       "repository": "juicedata/juicefs",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-01T11:55:55.279Z",
       "repository": "lottie-react-native/lottie-react-native",
       "learningId": "learn-github-lottie-react-native-lottie-react-native",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T12:23:51.080Z",
+      "repository": "hindsightai/flywheel",
+      "learningId": "learn-github-hindsightai-flywheel",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T12:23:54.525Z",
+      "repository": "RightNowAI/duplex-v0",
+      "learningId": "learn-huggingface-rightnowai-duplex-v0",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
