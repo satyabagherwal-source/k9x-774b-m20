@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T02:56:05.464Z",
+  "last_updated": "2027-01-01T03:10:45.531Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43608,
+  "total_items": 43610,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240629,8 +240629,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "57c5dacc",
-      "content_hash": "9e04290eefb2d6dd5c971774cb26b35cd93f6c04783dffad5859a137418cb1fb",
+      "source_version": "796872c7",
+      "content_hash": "dce17df00c9618862c455ef66600601e143b271d25aa3c8ac5899dbb8aba9a2c",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241958,6 +241958,11 @@
           "number": 16874,
           "title": "Add ARC dataset for puzzle 1fad071e",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16881,
+          "title": "Add ARC dataset for puzzle c3e719e8",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241965,7 +241970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T02:09:27.775Z",
+      "verified_at": "2027-01-01T03:10:34.102Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242019,10 +242024,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "57c5dacc",
-      "content_hash": "0a4267e975c423bc45b289e03bb3ef7c97427da6d145c45dbaeef3970823129d",
+      "source_version": "796872c7",
+      "content_hash": "102ed9bd2a0002929fe01f7c9cd4220c83a9548608143178c4c11c019cb543be",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T02:09:30.424Z"
+      "persisted_at": "2027-01-01T03:10:36.102Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243788,9 +243793,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "599e747848f77c75da371ff213ee7a4ee7031a3f3a79bf9745454516dd1a71f7",
+      "content_hash": "6d959099722c00a693811db843f80627f04ac3d2a3ceb4d052f7af1de0a75ab3",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T02:09:41.424Z"
+      "persisted_at": "2027-01-01T03:10:43.113Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -365108,7 +365113,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/llamaindex/OCRia-nano-1",
       "source_version": "hf-llamaindex-ocria-nano-1",
-      "content_hash": "f70ad54f2eca4ff1a36cdd6eb536e1685ec175755811226710cb0c55a3b18d5a",
+      "content_hash": "06f1cfbe911d0358172c208cba445ddd0d6edb4df954e3613a7c2a0778ddd30f",
       "dossier_path": "07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md",
       "promoted_rules": [],
@@ -365117,7 +365122,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T21:07:08.053Z",
+      "verified_at": "2027-01-01T03:10:17.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -365210,9 +365215,9 @@
       "title": "Research & Knowledge Intelligence: hf-llamaindex-ocria-nano-1-learnings Core Invariants",
       "repository": "hf-llamaindex-ocria-nano-1-learnings",
       "source_version": "HEAD",
-      "content_hash": "64060caf1a6e8a7a71aceeca6d965333fecd31558e9394def0686fce38ec6538",
+      "content_hash": "b62960db6f4d2973bb4a63df39eca84356f0136571b236289bf8623e229c13f9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T21:07:27.017Z"
+      "persisted_at": "2027-01-01T03:10:39.744Z"
     },
     "candidate_directive-helm-fix-purge-osd-clusterrole-helm-ownership-conflict": {
       "item_id": "candidate_directive-helm-fix-purge-osd-clusterrole-helm-ownership-conflict",
@@ -366254,10 +366259,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "85c26cb9",
-      "content_hash": "698dc99207f11b21301e116b215aa8b8679748a63cfa0610901eeeeddd4519d4",
+      "source_version": "796872c7",
+      "content_hash": "dcba1c93da69abc737ad0691791c95f0067deff192e739614042382dd052400f",
       "domain_letter": "F",
-      "persisted_at": "2026-12-31T19:25:11.685Z"
+      "persisted_at": "2027-01-01T03:10:35.435Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -366267,9 +366272,9 @@
       "title": "Design Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "f37136a1141fe0b0c9f9cca51922e67e733cd2c5fbd2960452a8f6dadf157ab0",
+      "content_hash": "7b13cf9ab90f070763f38c85cd55049e63b6cc8e3083a0d41f3bfe03c37d338a",
       "domain_letter": "F",
-      "persisted_at": "2026-12-31T19:25:22.062Z"
+      "persisted_at": "2027-01-01T03:10:42.453Z"
     },
     "learn-github-nihildigit-piko": {
       "learning_id": "learn-github-nihildigit-piko",
@@ -379337,10 +379342,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "57c5dacc",
-      "content_hash": "d52449aadc103e1f1c8740de4a5ecadd7a44d9e784fc5a3ec976b90fa767611d",
-      "domain_letter": "H",
-      "persisted_at": "2027-01-01T02:09:30.003Z"
+      "source_version": "796872c7",
+      "content_hash": "f7dd1d09db3e23fbedcc3002023793d942e6b135f66654ec1d5e948746f7e67a",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T03:10:35.791Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -477987,9 +477992,9 @@
       "title": "Research & Knowledge Intelligence: llamaindex/OCRia-nano Core Invariants",
       "repository": "llamaindex/OCRia-nano",
       "source_version": "hf-llamaindex-ocria-nano-1",
-      "content_hash": "2288158378c753f7e37a6782acdbcbad832360537dff752b09b6ef44153d4fc1",
+      "content_hash": "1e92f41831ca89621b252869cba7fde17314e25793bd1b856486fada45439fba",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T21:07:08.998Z"
+      "persisted_at": "2027-01-01T03:10:18.343Z"
     },
     "rule-13176": {
       "learning_id": "rule-13176",
@@ -550076,9 +550081,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "75e4943aea32bf9414f4d07630b6ff9e3b21c977f499a6564234589727f2f81c",
-      "domain_letter": "H",
-      "persisted_at": "2027-01-01T02:09:40.986Z"
+      "content_hash": "76c6dc90b664943c0efd274d429b0fac2c6100f50f372ef98121d9b51a8a6f81",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T03:10:42.812Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -550236,9 +550241,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc32a9e5436537f6fdbe80fdcd4c208a0c8a1141f7c6e2fa13466a2f5cc86ae0",
+      "content_hash": "4a829608933fe178b9d21f23d31a8aa91daa9157445b2dbc418c5b4538be2425",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T23:14:48.050Z"
+      "persisted_at": "2027-01-01T03:10:45.531Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -606478,13 +606483,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LJW2-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-106H-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "582f79c90e06c7b570d76ea912ffac71e6f03215312c6f3522d05fa2d3047bd3",
+      "content_hash": "fb3f54e1826ae4876ace4ddb12199103bef8de52f570f91ec718171bfd892d0c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T23:14:46.899Z"
+      "persisted_at": "2027-01-01T03:10:44.778Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -606494,9 +606499,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d524947a332b864ec5ddafe336bbf14a457d000ebdc198e7b55a9c7c2cd8ed5a",
+      "content_hash": "c20bb3a83908dc279ab770008f38b14b28d03752b0bb7c7ee95bfe1dd0d8389e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T23:14:47.506Z"
+      "persisted_at": "2027-01-01T03:10:45.176Z"
     },
     "rule-16621": {
       "learning_id": "rule-16621",
@@ -615763,6 +615768,32 @@
       "content_hash": "8fe9d07e27f693c503fec5ca6dc0a285daa5f1344fe72151e7174577edb0d8bf",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T02:56:00.643Z"
+    },
+    "rule-16881": {
+      "learning_id": "rule-16881",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16881,
+      "title": "Add ARC dataset for puzzle c3e719e8",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "796872c7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T03:10:34.102Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-c3e719e8": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-c3e719e8",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0Y2T-add-arc-dataset-for-puzzle-c3e719e8.md",
+      "title": "Add ARC dataset for puzzle c3e719e8",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4c157a970e3f5613a3fa12b3b67828db834054338617cfb45c05ca3ccb7ed296",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T03:10:42.053Z"
     }
   },
   "ai-builder-brain": {

@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T02:55:59.388Z",
-    "lastVerified": "2027-01-01T02:55:59.388Z",
+    "lastChecked": "2027-01-01T03:10:38.955Z",
+    "lastVerified": "2027-01-01T03:10:38.955Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -341,12 +341,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T02:09:26.153Z",
-    "lastVerified": "2027-01-01T02:09:26.153Z",
+    "lastChecked": "2027-01-01T03:10:32.520Z",
+    "lastVerified": "2027-01-01T03:10:32.520Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "9e04290eefb2d6dd5c971774cb26b35cd93f6c04783dffad5859a137418cb1fb",
+    "contentHash": "dce17df00c9618862c455ef66600601e143b271d25aa3c8ac5899dbb8aba9a2c",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -770,8 +770,8 @@
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-31T19:10:30.257Z",
-    "lastVerified": "2026-12-31T19:10:30.257Z",
+    "lastChecked": "2027-01-01T03:10:24.120Z",
+    "lastVerified": "2027-01-01T03:10:24.120Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chrispybacon-dev-dockflare",
@@ -1659,9 +1659,9 @@
   "loft-sh-vcluster": {
     "name": "vcluster",
     "officialUrl": "https://github.com/loft-sh/vcluster",
-    "lastChecked": "2026-12-30T20:15:04.426Z",
+    "lastChecked": "2027-01-01T03:10:21.627Z",
     "revisionIdentifier": "29335cbe",
-    "lastVerified": "2026-12-30T20:15:04.426Z"
+    "lastVerified": "2027-01-01T03:10:21.627Z"
   },
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
@@ -6248,9 +6248,9 @@
   "olric-data-olric": {
     "name": "olric",
     "officialUrl": "https://github.com/olric-data/olric",
-    "lastChecked": "2026-12-30T16:21:33.968Z",
+    "lastChecked": "2027-01-01T03:10:26.613Z",
     "revisionIdentifier": "f38ce84e",
-    "lastVerified": "2026-12-30T16:21:33.968Z"
+    "lastVerified": "2027-01-01T03:10:26.613Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -8198,9 +8198,9 @@
   "codeeditapp-codeedit": {
     "name": "CodeEdit",
     "officialUrl": "https://github.com/CodeEditApp/CodeEdit",
-    "lastChecked": "2026-12-28T01:32:29.119Z",
+    "lastChecked": "2027-01-01T03:10:19.343Z",
     "revisionIdentifier": "fa2aebd8",
-    "lastVerified": "2026-12-28T01:32:29.119Z"
+    "lastVerified": "2027-01-01T03:10:19.343Z"
   },
   "zed-industries-zed": {
     "name": "zed",
@@ -8390,9 +8390,9 @@
   "astral-sh-uv": {
     "name": "uv",
     "officialUrl": "https://github.com/astral-sh/uv",
-    "lastChecked": "2026-12-30T03:01:18.885Z",
+    "lastChecked": "2027-01-01T03:10:14.146Z",
     "revisionIdentifier": "26bb5c78",
-    "lastVerified": "2026-12-30T03:01:18.885Z"
+    "lastVerified": "2027-01-01T03:10:14.146Z"
   },
   "hf-autotrust-jev-35b-nvfp4": {
     "name": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
@@ -15415,6 +15415,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
     "contentHash": "953c0065eb343f9b59ba2cd7f524cbd434abfab08bd2b1ca8ddcb63d7cd7f5db",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-llamaindex-ocria-nano-1": {
+    "name": "llamaindex/OCRia-nano",
+    "officialUrl": "https://huggingface.co/llamaindex/OCRia-nano-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T03:10:16.737Z",
+    "lastVerified": "2027-01-01T03:10:16.737Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
+    "contentHash": "06f1cfbe911d0358172c208cba445ddd0d6edb4df954e3613a7c2a0778ddd30f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "57c5dacc",
+    "sourceVersion": "796872c7",
     "license": "Apache-2.0",
-    "contentHash": "9e04290eefb2d6dd5c971774cb26b35cd93f6c04783dffad5859a137418cb1fb",
-    "lastHarvestedAt": "2027-01-01T02:09:28.350Z",
+    "contentHash": "dce17df00c9618862c455ef66600601e143b271d25aa3c8ac5899dbb8aba9a2c",
+    "lastHarvestedAt": "2027-01-01T03:10:34.620Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -13325,8 +13325,8 @@
     "sourceUrl": "https://huggingface.co/llamaindex/OCRia-nano-1",
     "sourceVersion": "hf-llamaindex-ocria-nano-1",
     "license": "Open-Source",
-    "contentHash": "f70ad54f2eca4ff1a36cdd6eb536e1685ec175755811226710cb0c55a3b18d5a",
-    "lastHarvestedAt": "2026-12-17T21:07:08.504Z",
+    "contentHash": "06f1cfbe911d0358172c208cba445ddd0d6edb4df954e3613a7c2a0778ddd30f",
+    "lastHarvestedAt": "2027-01-01T03:10:17.872Z",
     "learningId": "learn-huggingface-llamaindex-ocria-nano-1"
   },
   "hf-nari-labs-qwen3.8-27b-nariq-gguf": {

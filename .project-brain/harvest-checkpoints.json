@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T02:55:52.178Z",
+  "last_updated": "2027-01-01T03:10:34.631Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "9e04290eefb2d6dd5c971774cb26b35cd93f6c04783dffad5859a137418cb1fb",
-      "verified_at": "2027-01-01T02:09:28.362Z",
+      "content_hash": "dce17df00c9618862c455ef66600601e143b271d25aa3c8ac5899dbb8aba9a2c",
+      "verified_at": "2027-01-01T03:10:34.630Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T02:09:28.362Z"
+      "last_updated": "2027-01-01T03:10:34.630Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -22027,14 +22027,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-llamaindex-ocria-nano-1",
-      "content_hash": "f70ad54f2eca4ff1a36cdd6eb536e1685ec175755811226710cb0c55a3b18d5a",
-      "verified_at": "2026-12-17T21:07:08.524Z",
+      "content_hash": "06f1cfbe911d0358172c208cba445ddd0d6edb4df954e3613a7c2a0778ddd30f",
+      "verified_at": "2027-01-01T03:10:17.945Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:07:08.524Z"
+      "last_updated": "2027-01-01T03:10:17.945Z"
     },
     "weightspacelabs/theta-3B": {
       "repository": "weightspacelabs/theta-3B",

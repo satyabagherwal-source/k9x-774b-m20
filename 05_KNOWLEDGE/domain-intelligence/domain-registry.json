@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T02:56:04.782Z",
+  "last_updated": "2027-01-01T03:10:45.176Z",
   "total_records": 5136,
   "domains": {
     "A": {
@@ -44816,8 +44816,8 @@
       "title": "Research & Knowledge Intelligence: hf-llamaindex-ocria-nano-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-nano-1-learnings-research-knowledge-intelligence-hf-llamaind.md",
       "repository": "hf-llamaindex-ocria-nano-1-learnings",
-      "content_hash": "64060caf1a6e8a7a71aceeca6d965333fecd31558e9394def0686fce38ec6538",
-      "created_at": "2026-12-17T21:07:27.017Z"
+      "content_hash": "b62960db6f4d2973bb4a63df39eca84356f0136571b236289bf8623e229c13f9",
+      "created_at": "2027-01-01T03:10:39.744Z"
     },
     "domain_intelligence-architecture-intelligence-skyzh-mini-lsm-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyzh-mini-lsm-learnings-core-invariants",
@@ -45143,8 +45143,8 @@
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "698dc99207f11b21301e116b215aa8b8679748a63cfa0610901eeeeddd4519d4",
-      "created_at": "2026-12-31T19:25:11.685Z"
+      "content_hash": "dcba1c93da69abc737ad0691791c95f0067deff192e739614042382dd052400f",
+      "created_at": "2027-01-01T03:10:35.435Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -45152,8 +45152,8 @@
       "title": "Design Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-learnings-design-intelligence-nucleoidai-nucleoid-learnings-.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "f37136a1141fe0b0c9f9cca51922e67e733cd2c5fbd2960452a8f6dadf157ab0",
-      "created_at": "2026-12-31T19:25:22.062Z"
+      "content_hash": "7b13cf9ab90f070763f38c85cd55049e63b6cc8e3083a0d41f3bfe03c37d338a",
+      "created_at": "2027-01-01T03:10:42.453Z"
     },
     "domain_intelligence-architecture-intelligence-nihildigit-piko-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nihildigit-piko-core-invariants",
@@ -66551,8 +66551,8 @@
       "title": "Research & Knowledge Intelligence: llamaindex/OCRia-nano Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-nano-1-research-knowledge-intelligence-llamaindex-ocria-nano.md",
       "repository": "llamaindex/OCRia-nano",
-      "content_hash": "2288158378c753f7e37a6782acdbcbad832360537dff752b09b6ef44153d4fc1",
-      "created_at": "2026-12-17T21:07:08.998Z"
+      "content_hash": "1e92f41831ca89621b252869cba7fde17314e25793bd1b856486fada45439fba",
+      "created_at": "2027-01-01T03:10:18.343Z"
     },
     "DOM-D-1905D6B9": {
       "record_id": "DOM-D-1905D6B9",
@@ -92178,8 +92178,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "d524947a332b864ec5ddafe336bbf14a457d000ebdc198e7b55a9c7c2cd8ed5a",
-      "created_at": "2026-12-31T23:14:47.506Z"
+      "content_hash": "c20bb3a83908dc279ab770008f38b14b28d03752b0bb7c7ee95bfe1dd0d8389e",
+      "created_at": "2027-01-01T03:10:45.176Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",

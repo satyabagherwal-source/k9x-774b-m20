@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-9CGA",
-    "timestamp": "2026-12-30T02:17:54.250Z",
-    "repository": "tokio-rs/tokio",
-    "learningId": "learn-github-tokio-rs-tokio",
-    "contentHash": "2ea99162356eaaeb6d2f91bd195156be03a075398c83abc7e9edd9cfc324c427",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-9ESR",
-    "timestamp": "2026-12-30T02:17:57.291Z",
-    "repository": "fastify/fastify",
-    "learningId": "learn-github-fastify-fastify",
-    "contentHash": "ae3eb2033ef5472550fcad0eeff57ae7251e629ca5de12e13f9da30598c78c0b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-9HTE",
     "timestamp": "2026-12-30T02:18:01.202Z",
     "repository": "kirillzyusko/react-native-keyboard-controller",
@@ -7490,6 +7460,36 @@
     "repository": "oven-sh/bun",
     "learningId": "learn-github-oven-sh-bun",
     "contentHash": "b5af9df01a5252ce154311f8c82299eb0f107afcf35c7f53d807f60784a0d92d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-0FEV",
+    "timestamp": "2027-01-01T03:10:17.863Z",
+    "repository": "llamaindex/OCRia-nano",
+    "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
+    "contentHash": "06f1cfbe911d0358172c208cba445ddd0d6edb4df954e3613a7c2a0778ddd30f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-0SC5",
+    "timestamp": "2027-01-01T03:10:34.613Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "dce17df00c9618862c455ef66600601e143b271d25aa3c8ac5899dbb8aba9a2c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

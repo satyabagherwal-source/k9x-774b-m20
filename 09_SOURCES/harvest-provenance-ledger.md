@@ -23289,3 +23289,5 @@ Every entry in this ledger must capture:
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `b26735c0` | Multi-dimensional audit evidence | 2027-01-01T02:40:12.793Z |
 | `learn-huggingface-strata-engine-inkling-2-mini-strata` | `https://huggingface.co/strata-engine/Inkling-2-Mini-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2027-01-01T02:55:48.431Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `2d6f191b` | Multi-dimensional audit evidence | 2027-01-01T02:55:52.167Z |
+| `learn-huggingface-llamaindex-ocria-nano-1` | `https://huggingface.co/llamaindex/OCRia-nano-1` | `hf-llamain` | Multi-dimensional audit evidence | 2027-01-01T03:10:17.872Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `796872c7` | Multi-dimensional audit evidence | 2027-01-01T03:10:34.620Z |

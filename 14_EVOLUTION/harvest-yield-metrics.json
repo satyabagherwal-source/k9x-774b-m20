@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T02:55:52.174Z",
-  "total_cycles_completed": 21799,
-  "total_learnings_persisted": 21799,
-  "total_rules_promoted": 18254,
+  "last_updated": "2027-01-01T03:10:34.627Z",
+  "total_cycles_completed": 21801,
+  "total_learnings_persisted": 21801,
+  "total_rules_promoted": 18255,
   "history": [
-    {
-      "timestamp": "2026-12-31T06:25:51.137Z",
-      "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-      "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T06:25:53.601Z",
-      "repository": "actix/actix-web",
-      "learningId": "learn-github-actix-actix-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T06:25:59.484Z",
       "repository": "midudev/preguntas-entrevista-react",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-01T02:55:52.174Z",
       "repository": "oven-sh/bun",
       "learningId": "learn-github-oven-sh-bun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T03:10:17.942Z",
+      "repository": "llamaindex/OCRia-nano",
+      "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T03:10:34.627Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
