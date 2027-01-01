@@ -23273,3 +23273,6 @@ Every entry in this ledger must capture:
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `b89e94af` | Multi-dimensional audit evidence | 2027-01-01T01:34:36.342Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `fca17545` | Multi-dimensional audit evidence | 2027-01-01T01:34:39.236Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `08ed12a4` | Multi-dimensional audit evidence | 2027-01-01T01:34:44.889Z |
+| `learn-huggingface-qwen-qwen3-4b-instruct-2507` | `https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2027-01-01T01:53:02.234Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `1b8ffe78` | Multi-dimensional audit evidence | 2027-01-01T01:53:05.568Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `735b5b1e` | Multi-dimensional audit evidence | 2027-01-01T01:53:12.555Z |

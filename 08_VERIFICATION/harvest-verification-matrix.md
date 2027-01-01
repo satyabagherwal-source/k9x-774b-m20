@@ -23240,3 +23240,6 @@
 | `CYCLE-20270101-LD7Z` | `2027-01-01T01:34:36.335Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16868` | Yes (`4a54f87b...`) |
 | `CYCLE-20270101-LFGD` | `2027-01-01T01:34:39.229Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16869` | Yes (`e104a5b4...`) |
 | `CYCLE-20270101-LJTE` | `2027-01-01T01:34:44.882Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16870` | Yes (`ff52ca04...`) |
+| `CYCLE-20270101-92J7` | `2027-01-01T01:53:02.227Z` | `Qwen/Qwen3-4B-Instruct-2507` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-instruct-2507-learnings.md` | Yes (`053d1dc1...`) |
+| `CYCLE-20270101-953R` | `2027-01-01T01:53:05.559Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16871` | Yes (`bbbaef7f...`) |
+| `CYCLE-20270101-9AHW` | `2027-01-01T01:53:12.548Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16872` | Yes (`5ffde45b...`) |

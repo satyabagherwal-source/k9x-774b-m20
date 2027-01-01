@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T01:34:44.898Z",
-  "total_cycles_completed": 21783,
-  "total_learnings_persisted": 21783,
-  "total_rules_promoted": 18244,
+  "last_updated": "2027-01-01T01:53:12.565Z",
+  "total_cycles_completed": 21786,
+  "total_learnings_persisted": 21786,
+  "total_rules_promoted": 18246,
   "history": [
-    {
-      "timestamp": "2026-12-31T04:44:16.843Z",
-      "repository": "ejbills/DockDoor",
-      "learningId": "learn-github-ejbills-dockdoor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T04:44:29.644Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T04:44:32.207Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T05:01:20.297Z",
       "repository": "NousResearch/Arete-27B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T01:34:44.898Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T01:53:02.244Z",
+      "repository": "Qwen/Qwen3-4B-Instruct-2507",
+      "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T01:53:05.581Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T01:53:12.565Z",
+      "repository": "zeromicro/go-zero",
+      "learningId": "learn-github-zeromicro-go-zero",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T01:35:06.995Z",
+  "last_updated": "2027-01-01T01:53:28.196Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -58,7 +58,7 @@
       "staged_for_review": 1
     },
     "oxc-project-oxc-learnings.md": {
-      "processed_at": "2026-12-30T01:31:05.117Z",
+      "processed_at": "2027-01-01T01:53:17.622Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2308,7 +2308,7 @@
       "staged_for_review": 1
     },
     "zeromicro-go-zero-learnings.md": {
-      "processed_at": "2026-12-30T18:49:53.852Z",
+      "processed_at": "2027-01-01T01:53:24.762Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3743,7 +3743,7 @@
       "staged_for_review": 1
     },
     "hf-qwen-qwen3-4b-instruct-2507-learnings.md": {
-      "processed_at": "2026-12-17T19:58:38.414Z",
+      "processed_at": "2027-01-01T01:53:23.508Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15198,
+  "total_dossiers_evaluated": 15201,
   "total_canonical_promoted": 1321,
-  "total_staged_for_review": 11262
+  "total_staged_for_review": 11264
 }

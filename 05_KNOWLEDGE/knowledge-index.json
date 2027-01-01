@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T01:35:06.616Z",
+  "last_updated": "2027-01-01T01:53:27.803Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43586,
+  "total_items": 43591,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228149,8 +228149,8 @@
       "slug": "zeromicro-go-zero",
       "platform": "github",
       "source_url": "https://github.com/zeromicro/go-zero",
-      "source_version": "18d1af95",
-      "content_hash": "60cbf307baed7ae71ac0ae2833b53c198b33e97945e567f01e27bef424564482",
+      "source_version": "735b5b1e",
+      "content_hash": "5ffde45b158e6c5812023b6954e75e1e2f091af63f2b2809c707d38e9e94ac7c",
       "dossier_path": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "promoted_rules": [
@@ -228248,6 +228248,11 @@
           "number": 16660,
           "title": "support slices, maps and pointers in api doc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16872,
+          "title": "test(sqlx): isolate connection managers and restore the slow query threshold",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228255,7 +228260,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T18:47:06.050Z",
+      "verified_at": "2027-01-01T01:53:12.003Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228297,10 +228302,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "repository": "zeromicro/go-zero",
-      "source_version": "18d1af95",
-      "content_hash": "caf185f5d13272028904644a3e65fd266d5173a218a0e926c6a65ebe4168baab",
+      "source_version": "735b5b1e",
+      "content_hash": "865d4063a18ccbea49a552524a93b1770e297aca13ef890cd9e35e7e467095c8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T18:47:07.918Z"
+      "persisted_at": "2027-01-01T01:53:13.700Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero",
@@ -228309,10 +228314,10 @@
       "relative_path": "08_VERIFICATION/zeromicro-go-zero-verification-protocol-empirical-defect-shield-for-zeromicro-go.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro/go-zero",
       "repository": "zeromicro/go-zero",
-      "source_version": "18d1af95",
-      "content_hash": "5d9b362e93892b25602382c4636e0c94e4ca4ebc979c7f967592642710b5165d",
+      "source_version": "735b5b1e",
+      "content_hash": "c1acc117e4d498ad66713cbd1839f05e6b7355af9e769ca42d99b5eab643d8f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T18:47:08.421Z"
+      "persisted_at": "2027-01-01T01:53:14.281Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari",
@@ -228370,9 +228375,9 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "702e53ed1b2b7ba14df114f88b35b8b18099081b0ea797d1981e2726cb540f12",
+      "content_hash": "d1446bdc51a242ac8728656df68b6430dc5554bd809c20c9ed5b30329ac039cf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T18:49:56.441Z"
+      "persisted_at": "2027-01-01T01:53:27.341Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings",
@@ -228382,9 +228387,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro-go-zero-learnings",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "434a53ce8aa1d9bf102d5c020d7f77133d30e2d41b034abd42b0270f7cdd03c1",
+      "content_hash": "df5936e32799114e38b522fdeed40f0dea8d36dabf6b3bc79775e902ffc93f63",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T18:49:56.897Z"
+      "persisted_at": "2027-01-01T01:53:27.803Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v4-pro": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
@@ -246575,8 +246580,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "d791631d",
-      "content_hash": "197a1aaed8cb8e75fa3175dfbf4931e24f3aefeb41ea37538eef17ab8595f378",
+      "source_version": "1b8ffe78",
+      "content_hash": "bbbaef7fa722b8948851723e4427be7cfc7bf253195fbd29361e73bd3e74b873",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -246719,6 +246724,11 @@
           "number": 16525,
           "title": "stabilize JSDoc line breaks when removing whitespace",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16871,
+          "title": "inline IIFEs in short-circuit and conditional returns",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246726,7 +246736,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T01:30:46.980Z",
+      "verified_at": "2027-01-01T01:53:04.833Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246780,10 +246790,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "d791631d",
-      "content_hash": "deca1973f71edc2a204b2d524fe54aa16270b7626136f93b69bd9a3c213f3e4c",
+      "source_version": "1b8ffe78",
+      "content_hash": "c023b1f4bcc4b1b6a491d1ad94ab3d69327b5fc48c9d532d3aa0beb5cbd001fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T01:30:48.615Z"
+      "persisted_at": "2027-01-01T01:53:07.463Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -247258,9 +247268,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "e52d99a95f1b6193df4fb068b2bda266fdbdc607496f1eb3433b5e47870f9217",
+      "content_hash": "b075711e82e5ee052b286dd313efab326e2740f24a94a6a704da616f0a6efbd7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T01:31:07.164Z"
+      "persisted_at": "2027-01-01T01:53:23.047Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -281048,10 +281058,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "56a7a3ae",
-      "content_hash": "2a4158c142e8b1af85f44a2969b3f6a5e610341780f06a7336469b9997f56d28",
+      "source_version": "1b8ffe78",
+      "content_hash": "f5108f755b9b59ede87f71710eafe12175f0d4035c3897823a402553a4cd0d36",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T01:32:32.348Z"
+      "persisted_at": "2027-01-01T01:53:06.981Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -281061,9 +281071,9 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "23b23b26aacf50e115694be5bc3ca264a0b518a0312929d25e4dcc3ab3c1dd0d",
+      "content_hash": "b0b947c8720de28d8c4d914bfde4f9319b950e4ab2ab4edd059a7febf4b06070",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T01:32:41.867Z"
+      "persisted_at": "2027-01-01T01:53:22.583Z"
     },
     "rule-8727": {
       "learning_id": "rule-8727",
@@ -356384,9 +356394,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B-Instruct-2507 Core Invariants",
       "repository": "Qwen/Qwen3-4B-Instruct-2507",
       "source_version": "hf-qwen-qwen3-4b-instruct-2507",
-      "content_hash": "c8ba5ab3af5d050436354154ece77f031d6a865a82b7194b6df9a28e85540cc8",
+      "content_hash": "762511d82061d83ee4b12d1fc45e643bd4386b276fd0fbd136276d3bc87c0557",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T19:58:15.139Z"
+      "persisted_at": "2027-01-01T01:53:02.863Z"
     },
     "rule-10041": {
       "learning_id": "rule-10041",
@@ -356422,9 +356432,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-instruct-2507-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-4b-instruct-2507-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6afd2896c970037837905db8a15c1e6c99f644699ed7d3597f87405dd53aded",
+      "content_hash": "7a63ecbf2edfa0da4982b0e3b7bc99476265eba68604c54e7fa72c30866e5f60",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T19:58:38.793Z"
+      "persisted_at": "2027-01-01T01:53:24.199Z"
     },
     "candidate_directive-server-guard-filter-and-catalog-handlers-against-nil-pointer-dereference-on-js": {
       "item_id": "candidate_directive-server-guard-filter-and-catalog-handlers-against-nil-pointer-dereference-on-js",
@@ -387016,7 +387026,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
       "source_version": "hf-qwen-qwen3-4b-instruct-2507",
-      "content_hash": "80f7fbd4b18b880828a5b33a00275d42925085df97d9134ef0d139982a4876eb",
+      "content_hash": "053d1dc101ec6b3bf5db76e3d7b846db33c2abf16f262f1b76c963219cbfcf77",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-instruct-2507-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-instruct-2507-learnings.md",
       "promoted_rules": [],
@@ -387025,7 +387035,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T19:58:14.386Z",
+      "verified_at": "2027-01-01T01:53:01.647Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -615436,6 +615446,70 @@
       "content_hash": "e81da2958e63937a52c518398f73fe860d648b744558665a26c539d0d7e44574",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T01:34:45.477Z"
+    },
+    "rule-16871": {
+      "learning_id": "rule-16871",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16871,
+      "title": "inline IIFEs in short-circuit and conditional returns",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "1b8ffe78",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T01:53:04.833Z"
+    },
+    "candidate_directive-inline-iifes-in-short-circuit-and-conditional-returns": {
+      "item_id": "candidate_directive-inline-iifes-in-short-circuit-and-conditional-returns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-95R5-inline-iifes-in-short-circuit-and-conditional-returns.md",
+      "title": "inline IIFEs in short-circuit and conditional returns",
+      "repository": "oxc-project/oxc",
+      "source_version": "1b8ffe78",
+      "content_hash": "ca99806bece59a8adb9c5a0eed416c2247993a6d32f0acfbd609f67f60e9a8ab",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T01:53:06.403Z"
+    },
+    "rule-16872": {
+      "learning_id": "rule-16872",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16872,
+      "title": "test(sqlx): isolate connection managers and restore the slow query threshold",
+      "source_url": "https://github.com/zeromicro/go-zero",
+      "source_version": "735b5b1e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T01:53:12.003Z"
+    },
+    "candidate_directive-test-sqlx-isolate-connection-managers-and-restore-the-slow-query-threshold": {
+      "item_id": "candidate_directive-test-sqlx-isolate-connection-managers-and-restore-the-slow-query-threshold",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9LID-test-sqlx-isolate-connection-managers-and-restore-the-slow-query-threshold.md",
+      "title": "test(sqlx): isolate connection managers and restore the slow query threshold",
+      "repository": "zeromicro-go-zero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed873f11a35656663e83f2ff162e86319baa25fbd3672723216c7c0929c0e111",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T01:53:26.822Z"
+    },
+    "candidate_directive-minifier-inline-iifes-in-short-circuit-and-conditional-returns": {
+      "item_id": "candidate_directive-minifier-inline-iifes-in-short-circuit-and-conditional-returns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9HTO-minifier-inline-iifes-in-short-circuit-and-conditional-returns.md",
+      "title": "minifier): inline IIFEs in short-circuit and conditional returns",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d1121bcf5b73c78caa8dc44d169dee2196d95f75b6135897e494ec3ccb1d70b",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T01:53:22.046Z"
     }
   },
   "ai-builder-brain": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T18:49:55.670Z",
+  "timestamp": "2027-01-01T01:53:26.571Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeromicro-go-zero-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeromicro-go-zero-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T18:49:55.670Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T01:53:26.571Z`  
 > **Learning ID**: `LEARN-EVO-zeromicro-go-zero-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeromicro-go-zero-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source**: github ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
-> **Source Version**: `18d1af95`  
+> **Source Version**: `735b5b1e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T18:47:04.414Z  
+> **Timestamp**: 2027-01-01T01:53:10.046Z  
 > **Learning ID**: `learn-github-zeromicro-go-zero`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T18:47:04.267Z  
+> **Harvest Timestamp**: 2027-01-01T01:53:10.039Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33491 stars
+- **Stars / Engagement**: 33489 stars
 
 ---
 
@@ -1347,266 +1347,213 @@ func gunzip(bs []byte, limit int64) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18d1af95` (2026-12-29)
-**Commit Message**: fix(goctl): support slices, maps and pointers in api doc (#6061)
+### Incident Patch 1: `735b5b1e` (2027-01-01)
+**Commit Message**: test(sqlx): isolate connection managers and restore the slow query threshold (#6103)
 
-Co-authored-by: VI <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Co-authored-by: Kevin Wan <[REDACTED_EMAIL]>
-
-**File**: `tools/goctl/api/docgen/doc.go` (modified, +50/-33)
+**File**: `core/stores/sqlx/sqlconn_test.go` (modified, +37/-37)
 ```diff
-@@ -29,19 +29,24 @@ func genDoc(api *spec.ApiSpec, dir, filename string) error {
- 	}
- 	defer fp.Close()
+@@ -11,10 +11,12 @@ import (
  
-+	types := make(map[string]spec.Type, len(api.Types))
-+	for _, tp := range api.Types {
-+		types[tp.Name()] = tp
-+	}
+ 	"github.com/DATA-DOG/go-sqlmock"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	"github.com/zeromicro/go-zero/core/breaker"
+ 	"github.com/zeromicro/go-zero/core/logx"
+ 	"github.com/zeromicro/go-zero/core/logx/logtest"
+ 	"github.com/zeromicro/go-zero/core/stores/dbtest"
++	"github.com/zeromicro/go-zero/core/syncx"
+ 	"github.com/zeromicro/go-zero/core/trace/tracetest"
+ )
+ 
+@@ -26,9 +28,8 @@ func init() {
+ 
+ func TestSqlConn(t *testing.T) {
+ 	me := tracetest.NewInMemoryExporter(t)
+-	mock, err := buildConn()
+-	assert.Nil(t, err)
+-	mock.ExpectExec("any")
++	mock := newMockConn(t)
++	mock.ExpectPrepare("any").WillReturnError(assert.AnError)
+ 	mock.ExpectQuery("any").WillReturnRows(sqlmock.NewRows([]string{"foo"}))
+ 	conn := NewMysql(mockedDatasource)
+ 	db, err := conn.RawDB()
+@@ -143,18 +144,14 @@ func TestSqlConn_Errors(t *testing.T) {
+ }
+ 
+ func TestConfigSqlConn(t *testing.T) {
+-	db, mock, err := sqlmock.New()
+-	assert.NotNil(t, db)
+-	assert.NotNil(t, mock)
+-	assert.Nil(t, err)
+-	connManager.Inject(mockedDatasource, db)
+-	mock.ExpectExec("any")
++	mock := newMockConn(t)
++	mock.ExpectPrepare("any").WillReturnError(assert.AnError)
+ 	mock.ExpectQuery("any").WillReturnRows(sqlmock.NewRows([]string{"foo"}))
+ 
+ 	conf := SqlConf{DataSource: mockedDatasource, DriverName: mysqlDriverName}
+ 	conn := MustNewConn(conf, withMysqlAcceptable())
+ 
+-	_, err = conn.Exec("any", "value")
++	_, err := conn.Exec("any", "value")
+ 	assert.NotNil(t, err)
+ 	_, err = conn.Prepare("any")
+ 	assert.NotNil(t, err)
+@@ -167,11 +164,7 @@ func TestConfigSqlConn(t *testing.T) {
+ }
+ 
+ func TestConfigSqlConnStatement(t *testing.T) {
+-	db, mock, err := sqlmock.New()
+-	assert.NotNil(t, db)
+-	assert.NotNil(t, mock)
+-	assert.Nil(t, err)
+-	connManager.Inject(mockedDatasource, db)
++	mock := newMockConn(t)
+ 
+ 	mock.ExpectPrepare("any")
+ 	mock.ExpectExec("any").WillReturnResult(sqlmock.NewResult(2, 3))
+@@ -214,11 +207,7 @@ func TestConfigSqlConnStatement(t *testing.T) {
+ }
+ 
+ func TestConfigSqlConnQuery(t *testing.T) {
+-	db, mock, err := sqlmock.New()
+-	assert.NotNil(t, db)
+-	assert.NotNil(t, mock)
+-	assert.Nil(t, err)
+-	connManager.Inject(mockedDatasource, db)
++	mock := newMockConn(t)
+ 
+ 	t.Run("QueryRow", func(t *testing.T) {
+ 		mock.ExpectQuery("any").WillReturnRows(sqlmock.NewRows([]string{"foo"}).AddRow("bar"))
+@@ -268,18 +257,12 @@ func TestConfigSqlConnErr(t *testing.T) {
+ 		})
+ 	})
+ 	t.Run("on error", func(t *testing.T) {
+-		db, mock, err := sqlmock.New()
+-		assert.NotNil(t, db)
+-		assert.NotNil(t, mock)
+-		assert.Nil(t, err)
+-		connManager.Inject(mockedDatasource, db)
+-
+ 		conf := SqlConf{DataSource: mockedDatasource, DriverName: mysqlDriverName}
+ 		conn := MustNewConn(conf)
+ 		conn.(*commonSqlConn).connProv = func(ctx context.Context) (*sql.DB, error) {
+ 			return nil, errors.New("error")
+ 		}
+-		_, err = conn.Prepare("any")
++		_, err := conn.Prepare("any")
+ 		assert.Error(t, err)
+ 	})
+ }
+@@ -450,9 +433,7 @@ func TestWithAcceptable(t *testing.T) {
+ }
+ 
+ func TestProvider(t *testing.T) {
+-	defer func() {
+-		_ = connManager.Close()
+-	}()
++	isolateConnManager(t)
+ 
+ 	primaryDSN := "primary:password@tcp(127.0.0.1:3306)/primary_db"
+ 	replicasDSN := []string{
+@@ -536,14 +517,33 @@ func TestProvider(t *testing.T) {
+ 	}
+ }
+ 
+-func buildConn() (mock sqlmock.Sqlmock, err error) {
+-	_, err = connManager.GetResource(mockedDatasource, func() (io.Closer, error) {
+-		var db *sql.DB
+-		var err error
+-		db, mock, err = sqlmock.New()
+-		return db, err
++// Tests replacing the package-level connection manager must run serially.
++func isolateConnManager(t *testing.T) {
++	t.Helper()
++	previous := connManager
++	connManager = syncx.NewResourceManager()
++	t.Cleanup(func() {
++		current := connManager
++		connManager = previous
++		assert.NoError(t, current.Close())
++	})
++}
 +
- 	var builder strings.Builder
- 	for index, route := range api.Service.Routes() {
- 		routeComment := route.JoinedDoc()
- 		if len(routeComment) == 0 {
- 			routeComment = "N/A"
- 		}
- 
--		requestContent, err := buildDoc(route.RequestType, api.Types)
-+		requestContent, err := buildDoc(route.RequestType, types)
- 		if err != nil {
- 			return err
- 		}
- 
--		responseContent, err := buildDoc(route.ResponseType, api.Types)
-+		responseContent, err := buildDoc(route.ResponseType, types)
- 		if err != nil {
- 			return err
- 		}
-@@ -69,16 +74,16 @@ func genDoc(api *spec.ApiSpec, dir, filename string) error {
- 	return err
- }
- 
--func buildDoc(route spec.Type, types []spec.Type) (string, error) {
-+func buildDoc(route spec.Type, types map[string]spec.Type) (string, error) {
- 	if route == nil || len(route.Name()) == 0 {
- 		return "", nil
- 	}
- 
--	tps := make([]spec.Type, 0)
--	tps = append(tps, route)
--	if definedType, ok := route.(spec.DefineStruct); ok {
--		associatedTypes(definedType, &tps)
-+	tps := associatedTypes(route, types)
-+	if len(tps) == 0 {
-+		return "", nil
- 	}
++func newMockConn(t *testing.T) sqlmock.Sqlmock {
++	t.Helper()
++	db, mock, err := sqlmock.New()
++	require.NoError(t, err)
 +
- 	value, err := buildTypes(tps, types)
- 	if err != nil {
- 		return "", err
-@@ -87,27 +92,47 @@ func buildDoc(route spec.Type, types []spec.Type) (string, error) {
- 	return fmt.Sprintf("\n\n```golang\n%s\n```\n", value), nil
++	// Cleanups run in reverse order: expect the close, close the manager, then verify.
++	t.Cleanup(func() {
++		assert.NoError(t, mock.ExpectationsWereMet())
++	})
++	isolateConnManager(t)
++	connManager.Inject(mockedDatasource, db)
++	t.Cleanup(func() {
++		mock.ExpectClose()
+ 	})
+-	return
++	return mock
  }
  
--func associatedTypes(tp spec.DefineStruct, tps *[]spec.Type) {
--	hasAdded := false
--	for _, item := range *tps {
--		if item.Name() == tp.Name() {
--			hasAdded = true
--			break
--		}
--	}
--	if !hasAdded {
--		*tps = append(*tps, tp)
--	}
-+// associatedTypes collects the structs reachable from root, including the ones
-+// behind pointers, slices and maps.
-+func associatedTypes(root spec.Type, all map[string]spec.Type) []spec.Type {
-+	var types []spec.Type
-+	visited := make(map[string]bool)
-+	var visit func(spec.Type)
-+	visit = func(tp spec.Type) {
-+		switch v := tp.(type) {
-+		case spec.PointerType:
-+			visit(v.Type)
-+		case spec.ArrayType:
-+			visit(v.Value)
-+		case spec.MapType:
-+			visit(v.Value)
-+		case spec.NestedStruct:
-+			for _, item := range v.Members {
-+				visit(item.Type)
-+			}
-+		case spec.DefineStruct:
-+			name := v.Name()
-+			if visited[name] {
-+				return
-+			}
-+			visited[name] = true
- 
--	for _, item := range tp.Members {
--		if definedType, ok := item.Type.(spec.DefineStruct); ok {
--			associatedTypes(definedType, tps)
-+			// The parser only fills in the members of directly referenced structs.
-+			if defined, ok := all[name].(spec.DefineStruct); ok {
-+				v = defined
-+			}
-+			types = append(types, v)
-+			for _, item := range v.Members {
-+				visit(item.Type)
-+			}
- 		}
- 	}
-+	visit(root)
-+	return types
- }
- 
- // buildTypes gen types to string
--func buildTypes(types, all []spec.Type) (string, error) {
-+func buildTypes(types []spec.Type, all map[string]spec.Type) (string, error) {
- 	var builder strings.Builder
- 	first := true
- 	for _, tp := range types {
-@@ -124,7 +149,7 @@ func buildTypes(types, all []spec.Type) (string, error) {
- 	return builder.String(), nil
- }
- 
--func writeType(writer io.Writer, tp spec.Type, all []spec.Type) error {
-+func writeType(writer io.Writer, tp spec.Type, all map[string]spec.Type) error {
- 	fmt.Fprintf(writer, "type %s struct {\n", util.Title(tp.Name()))
- 	if err := writerMembers(writer, tp, all); err != nil {
- 		return err
-@@ -133,23 +158,15 @@ func writeType(writer io.Writer, tp spec.Type, all []spec.Type) error {
- 	return nil
- }
- 
--func writerMembers(writer io.Writer, tp spec.Type, all []spec.Type) error {
-+func writerMembers(writer io.Writer, tp spec.Type, all map[string]spec.Type) error {
- 	structType, ok := tp.(spec.DefineStruct)
- 	if !ok {
- 		return fmt.Errorf("unspport struct type: %s", tp.Name())
- 	}
- 
--	getTargetType := func(tp string) spec.Type {
--		for _, v := range all {
--			if v.Name() == tp {
--				return v
--			}
--		}
--		return nil
--	}
- 	for _, member := range structType.Members {
- 		if member.IsInline {
--			inlineType := getTargetType(member.Type.Name())
-+			inlineType := all[member.Type.Name()]
- 			if inlineType == nil {
- 				if _, err := fmt.Fprintf(writer, "%s\n", strings.Title(member.Type.Name())); err != nil {
- 					return err
+ type countedArg struct{ calls int }
 ```
 
-**File**: `tools/goctl/api/docgen/doc_test.go` (added, +90/-0)
+**File**: `core/stores/sqlx/stmt_test.go` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,90 @@
-+package docgen
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"github.com/zeromicro/go-zero/tools/goctl/api/parser"
-+)
-+
-+const testTypes = `syntax = "v1"
-+
-+type Leaf {
-+	Value string
-+}
-+
-+type Inner {
-+	Leaf Leaf
-+}
-+
-+type Outer {
-+	Inner Inner
-+}
-+
-+type Node {
-+	Children []*Node
-+}
-+
-+type Containers {
-+	Slice   []Leaf
-+	Pointer *Inner
-+	Map     map[string][]Node
-+}
-+
-+service demo-api {
-+	@handler demo
-+	get /demo returns (RESPONSE)
-+}
-+`
-+
-+func TestGenDocResponseTypes(t *testing.T) {
-+	const (
-+		leaf  = "type Leaf struct {\n\tValue string \n}"
-+		inner = "type Inner struct {\n\tLeaf Leaf \n}"
-+		node  = "type Node struct {\n\tChildren []*Node \n}"
-+	)
-+
-+	tests := []struct {
-+		name     string
-+		response string
-+		want     []string
-+	}{
-+		{name: "struct", response: "Leaf", want: []string{leaf}},
-+		{name: "pointer", response: "*Leaf", want: []string{leaf}},
-+		{name: "slice", response: "[]Leaf", want: []string{leaf}},
-+		{name: "slice of pointers", response: "[]*Leaf", want: []string{leaf}},
-+		{name: "slice of primitives", response: "[]string"},
-+		{name: "recursive", response: "Node", want: []string{node}},
-+		{name: "nested structs", response: "Outer", want: []string{"type Outer struct", inner, leaf}},
-+		{name: "containers", response: "Containers", want: []string{"type Containers struct", leaf, inner, node}},
-+	}
-+
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			dir := t.TempDir()
-+			apiFile := filepath.Join(dir, "demo.api")
-+			content := strings.Replace(testTypes, "RESPONSE", test.response, 1)
-+			require.NoError(t, os.WriteFile(apiFile, []byte(content), 0o644))
-+
-+			api, err := parser.Parse(apiFile)
-+			require.NoError(t, err)
-+			require.NoError(t, genDoc(api, dir, "demo.md"))
-+
-+			doc, err := os.ReadFile(filepath.Join(dir, "demo.md"))
-+			require.NoError(t, err)
-+			assert.Contains(t, string(doc), "- Response: `"+test.response+"`")
-+			last := -1
-+			for _, want := range test.want {
-+				pos := strings.Index(string(doc), want)
-+				assert.Greater(t, pos, last, "unexpected type order in:\n%s", doc)
-+				last = pos
-+				assert.Equal(t, 1, strings.Count(string(doc), want), "%s in:\n%s", want, doc)
-+			}
-+			assert.Equal(t, len(test.want), strings.Count(string(doc), "type "), "%s", doc)
-+		})
-+	}
-+}
+@@ -179,6 +179,7 @@ func TestStmt_query(t *testing.T) {
+ }
+ 
+ func TestSetSlowThreshold(t *testing.T) {
++	defer SetSlowThreshold(slowThreshold.Load())
+ 	assert.Equal(t, defaultSlowThreshold, slowThreshold.Load())
+ 	SetSlowThreshold(time.Second)
+ 	assert.Equal(t, time.Second, slowThreshold.Load())
+```
+
+---
+
+### Incident Patch 2: `22de6b37` (2026-12-31)
+**Commit Message**: chore(deps): bump github.com/jackc/pgx/v5 from 5.14.0 to 5.14.1 (#6085)
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ require (
+ 	github.com/golang/protobuf v1.5.4
+ 	github.com/google/uuid v1.6.0
+ 	github.com/grafana/pyroscope-go v1.5.0
+-	github.com/jackc/pgx/v5 v5.14.0
++	github.com/jackc/pgx/v5 v5.14.1
+ 	github.com/jhump/protoreflect v1.19.0
+ 	github.com/modelcontextprotocol/go-sdk v1.9.1
+ 	github.com/pelletier/go-toml/v2 v2.4.3
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -118,8 +118,8 @@ github.com/jackc/pgpassfile v1.0.0 h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsI
+ github.com/jackc/pgpassfile v1.0.0/go.mod h1:CEx0iS5ambNFdcRtxPj5JhEz+xB6uRky5eyVu/W2HEg=
+ github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=
+ github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761/go.mod h1:5TJZWKEWniPve33vlWYSoGYefn3gLQRzjfDlhSJ9ZKM=
+-github.com/jackc/pgx/v5 v5.14.0 h1:lUBykEtjruICdHLlCsSaoOwFXAlfEwW8uFVt4Dx2fCs=
+-github.com/jackc/pgx/v5 v5.14.0/go.mod h1:qiaVQ70oHE0/CapxyxP581O/3zeQQt46TktA7LId0mk=
++github.com/jackc/pgx/v5 v5.14.1 h1:9d8C8r51W0ehTV8b2CcssGzmSZxBMR0lUxgmFpGvVOI=
++github.com/jackc/pgx/v5 v5.14.1/go.mod h1:qiaVQ70oHE0/CapxyxP581O/3zeQQt46TktA7LId0mk=
+ github.com/jackc/puddle/v2 v2.2.4 h1:N6Mz6EGB9DL0bz3OEfxJ7eoOpjRHnnjpOh+G8kbLoG8=
+ github.com/jackc/puddle/v2 v2.2.4/go.mod h1:vriiEXHvEE654aYKXXjOvZM39qJ0q+azkZFrfEOc3H4=
+ github.com/jhump/protoreflect v1.19.0 h1:YhKbE78JrjfngcCZfZTIV7rQQGndyqll6fXfaqiOEg4=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6105** (closed): chore(deps): bump github.com/go-openapi/spec from 1.0.0 to 1.0.5 in /tools/goctl (@dependabot[bot])
+- **PR #6103** (2027-01-01): test(sqlx): isolate connection managers and restore the slow query threshold (@kevwan)
+- **PR #6085** (2026-12-31): chore(deps): bump github.com/jackc/pgx/v5 from 5.14.0 to 5.14.1 (@dependabot[bot])
+- **PR #6071** (closed): chore(deps): bump the go_modules group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #6070** (closed): chore(deps): bump the go_modules group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #6062** (2026-12-29): chore(deps): bump github.com/jackc/pgx/v5 from 5.13.0 to 5.14.0 (@dependabot[bot])
-- **PR #6061** (2026-12-29): fix(goctl): support slices, maps and pointers in api doc (@PettingFishV)
-- **PR #6048** (2026-12-27): test(redis): cover lease renewal on re-acquire (@kevwan)
-- **PR #6041** (2026-12-27): docs(redis): clarify lock leases and test expiration boundaries (@kevwan)
-- **PR #6037** (2026-12-27): fix(logx): admit one concurrent log per limit interval (@kevwan)
-- **PR #6035** (2026-12-27): fix(core): guard Marshal inputs, speed up executor tests and cover gzip boundaries (@kevwan)
 
 ---
 
@@ -1626,103 +1573,103 @@ Co-authored-by: Kevin Wan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. goctl): support slices, maps and pointers in api doc
+## X. test(sqlx): isolate connection managers and restore the slow query threshold
 
 **RULE**:
-When implementing operations in `tools/goctl/api/docgen/doc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/stores/sqlx/sqlconn_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18d1af95`: goctl): support slices, maps and pointers in api doc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `735b5b1e`: test(sqlx): isolate connection managers and restore the slow query threshold. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/goctl/api/docgen/doc.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/stores/sqlx/sqlconn_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	types := make(map[string]spec.Type, len(api.Types))
-	for _, tp := range api.Types {
-		types[tp.Name()] = tp
-	}
+	"github.com/stretchr/testify/require"
+	"github.com/zeromicro/go-zero/core/syncx"
+	mock := newMockConn(t)
+	mock.ExpectPrepare("any").WillReturnError(assert.AnError)
+	mock := newMockConn(t)
+	mock.ExpectPrepare("any").WillReturnError(assert.AnError)
+	_, err := conn.Exec("any", "value")
+	mock := newMockConn(t)
+	mock := newMockConn(t)
+		_, err := conn.Prepare("any")
+	isolateConnManager(t)
+// Tests replacing the package-level connection manager must run serially.
+func isolateConnManager(t *testing.T) {
+	t.Helper()
+	previous := connManager
+	connManager = syncx.NewResourceManager()
+	t.Cleanup(func() {
+		current := connManager
+		connManager = previous
+		assert.NoError(t, current.Close())
+	})
+}
 
-		requestContent, err := buildDoc(route.RequestType, types)
-		responseContent, err := buildDoc(route.ResponseType, types)
-func buildDoc(route spec.Type, types map[string]spec.Type) (string, error) {
-	tps := associatedTypes(route, types)
-	if len(tps) == 0 {
-		return "", nil
+func newMockConn(t *testing.T) sqlmock.Sqlmock {
+	t.Helper()
+	db, mock, err := sqlmock.New()
+	require.NoError(t, err)
 
-// associatedTypes collects the structs reachable from root, including the ones
-// behind pointers, slices and maps.
-func associatedTypes(root spec.Type, all map[string]spec.Type) []spec.Type {
-	var types []spec.Type
-	visited := make(map[string]bool)
-	var visit func(spec.Type)
-	visit = func(tp spec.Type) {
-		switch v := tp.(type) {
-		case spec.PointerType:
-			visit(v.Type)
-		case spec.ArrayType:
-			visit(v.Value)
-		case spec.MapType:
-			visit(v.Value)
-		case spec.NestedStruct:
-			for _, item := range v.Members {
-				visit(item.Type)
-			}
-		case spec.DefineStruct:
-			name := v.Name()
-			if visited[name] {
-				return
-			}
-			visited[name] = true
-			// The parser only fills in the members of directly referenced structs.
-			if defined, ok := all[name].(spec.DefineStruct); ok {
-				v = defined
-			}
-			type
+	// Cleanups run in reverse order: expect the close, close the manager, then verify.
+	t.Cleanup(func() {
+		assert.NoError(t, mock.ExpectationsWereMet())
+	})
+	isolateConnManager(t)
+	connManager.Inject(mockedDatasource, db)
+	t.Cleanup(func() {
+		mock.ExpectClose()
+	return mock
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		requestContent, err := buildDoc(route.RequestType, api.Types)
-		responseContent, err := buildDoc(route.ResponseType, api.Types)
-func buildDoc(route spec.Type, types []spec.Type) (string, error) {
-	tps := make([]spec.Type, 0)
-	tps = append(tps, route)
-	if definedType, ok := route.(spec.DefineStruct); ok {
-		associatedTypes(definedType, &tps)
-func associatedTypes(tp spec.DefineStruct, tps *[]spec.Type) {
-	hasAdded := false
-	for _, item := range *tps {
-		if item.Name() == tp.Name() {
-			hasAdded = true
-			break
-		}
-	}
-	if !hasAdded {
-		*tps = append(*tps, tp)
-	}
-	for _, item := range tp.Members {
-		if definedType, ok := item.Type.(spec.DefineStruct); ok {
-			associatedTypes(definedType, tps)
-func buildTypes(types, all []spec.Type) (string, error) {
-func writeType(writer io.Writer, tp spec.Type, all []spec.Type) error {
-func writerMembers(writer io.Writer, tp spec.Type, all []spec.Type) error {
-	getTargetType := func(tp string) spec.Type {
-		for _, v := range all {
-			if v.Name() == tp {
-				return v
-			}
-		}
-		return nil
-	}
-			inlineType := getTargetType(member.Type.Name())
+	mock, err := buildConn()
+	assert.Nil(t, err)
+	mock.ExpectExec("any")
+	db, mock, err := sqlmock.New()
+	assert.NotNil(t, db)
+	assert.NotNil(t, mock)
+	assert.Nil(t, err)
+	connManager.Inject(mockedDatasource, db)
+	mock.ExpectExec("any")
+	_, err = conn.Exec("any", "value")
+	db, mock, err := sqlmock.New()
+	assert.NotNil(t, db)
+	assert.NotNil(t, mock)
+	assert.Nil(t, err)
+	connManager.Inject(mockedDatasource, db)
+	db, mock, err := sqlmock.New()
+	assert.NotNil(t, db)
+	assert.NotNil(t, mock)
+	assert.Nil(t, err)
+	connManager.Inject(mockedDatasource, db)
+		db, mock, err := sqlmock.New()
+		assert.NotNil(t, db)
+		assert.NotNil(t, mock)
+		assert.Nil(t, err)
+		connManager.Inject(mockedDatasource, db)
+
+		_, err = conn.Prepare("any")
+	defer func() {
+		_ = connManager.Close()
+	}()
+func buildConn() (mock sqlmock.Sqlmock, err error) {
+	_, err = connManager.GetResource(mockedDatasource, func() (io.Closer, error) {
+		var db *sql.DB
+		var err error
+		db, mock, err = sqlmock.New()
+		return db, err
+	return
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18d1af95` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `735b5b1e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

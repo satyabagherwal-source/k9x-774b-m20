@@ -4,22 +4,22 @@
 {
   "source_repository": "oxc-project/oxc",
   "source_url": "https://github.com/oxc-project/oxc",
-  "source_version": "d791631d",
+  "source_version": "1b8ffe78",
   "license": "MIT",
-  "timestamp": "2026-12-30T01:30:47.893Z",
+  "timestamp": "2027-01-01T01:53:06.402Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oxc-project-oxc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `d791631d`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T01:30:47.893Z`  
+> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `1b8ffe78`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T01:53:06.402Z`  
 > **Learning ID**: `learn-github-oxc-project-oxc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `oxc-project/oxc` (Commit: `d791631d`)
+- **Target Repository**: `oxc-project/oxc` (Commit: `1b8ffe78`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T01:30:45.375Z  
+> **Harvest Timestamp**: 2027-01-01T01:53:02.810Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 24083 stars
+- **Stars / Engagement**: 24123 stars
 
 ---
 
@@ -1068,11 +1068,14 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #32581** (2026-12-29): **feat(minifier): inline multi-use helpers with temporary variables for arguments**
-  *Symptoms*: The inliner keeps calls like `square(a())` because substituting `a()` twice would run it twice. When a local helper has multiple calls, store the arguments in temporary variables at each call site so the body can read them in any order.  ### Example  Input  ```js export function squares(a, b) {   function square(x) { return x * x }   return [square(a()), square(b())] } ```  Before (76 bytes)  ```js export function squares(e,t){function n(e){return e*e}return[n(e()),n(t())]} ```  After (63 bytes)  ```js export function squares(e,t){var n;return[(n=e())*n,(n=t())*n]} ```  Both outputs use `--nospace --mangle`. Each callback runs once. The first multiplication finishes before the second call overwrites the temporary.  This applies to local function declarations without captures in strict code. Every remaining reference must be an eligible direct call in the same scope, and removing the declaration must cover the estimated cost of the new variables and assignments. Nested uses and escaping helpers stay intact.  All 12 size fixtures and the allocation snapshots are unchanged.
+- **Issue #32712** (2026-12-31): **perf(minifier): check `arguments` only when removing unused rest parameters**
+  *Symptoms*: Tracking `arguments` on every identifier reference prevented LLVM from inlining the visitor into `walk_expression`. Only sloppy functions with an otherwise removable rest parameter need this check. Check returned identifiers directly and scan returned arrows for inherited `arguments`, skipping nested ordinary functions.  The arrow check and complex receiver analysis share one `VisitJs` implementation through a `dyn FnMut` callback. This avoids generating a separate walk for each check.  In the local ARM64 benchmark build, the identifier branch for names whose length differs from nine bytes went from 32 to 23 instructions for resolved references and from 21 to 11 for unresolved references. Compared with the base, the `__text` section grew by 576 bytes and the aligned `__TEXT` segment stayed the same size.
 
-- **Issue #32570** (2026-12-29): **feat(minifier): inline arrow IIFEs that read an effectful argument repeatedly**
-  *Symptoms*: The minifier keeps `(x => x * x)(read())` because substituting the argument twice would call `read()` twice. When the caller can share a `var` declaration, store the result once and reuse it at each read.  ### Example  Input  ```js export function run(enabled) {   var base = before()   return [base, enabled && (x => x * x)(read()), base] } ```  Before (70 bytes)  ```js export function run(e){var t=before();return[t,e&&(e=>e*e)(read()),t]} ```  After (68 bytes)  ```js export function run(e){var t,n=before();return[n,e&&(t=read())*t,n]} ```  Both outputs use `--nospace --mangle`. Only the declaration moves. The assignment stays inside `&&`, so `read()` runs once when enabled and never otherwise.  The same rule covers property reads that can invoke getters. To avoid growing short arrows, require an existing temporary declaration or a leading `var` with a repeatedly read, nonliteral initializer. Keep the wrapper if a closure captures the parameter.  All 12 size fixtures and the allocation snapshots are unchanged.
+- **Issue #32710** (2026-12-31): **feat(minifier): inline helpers in returned arrays and binary expressions**
+  *Symptoms*: A helper containing a loop can be inlined when the caller returns its result directly. Wrapping the result in a single-element array or using it as the left operand of a binary expression currently keeps the call.  ### Example  **Input**  ```js export function run(a) {   function h(x) {     let s = 0;     for (let i = 0; i < x; i++) s += i;     return s;   }   return [h(a)]; } ```  **Before**  ```js export function run(a){return[function(x){let s=0;for(let i=0;i<x;i++)s+=i;return s}(a)]} ```  **After**  ```js export function run(a){{let s=0;for(let i=0;i<a;i++)s+=i;return[s]}} ```  The loop stays in its own block and the final return builds the array. With `--nospace` and no mangling, the example shrinks from 89 to 68 bytes.  The inliner rejects early returns that would bypass the surrounding expression. For binary expressions it also checks that moving the right operand into the block preserves its binding. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- seabed-report --> ## Seabed instruction counts, estimated cycles, file sizes, peak memory growth, and allocation counts  **Merging #32710 will not change any benchmark by more than 1%.**  Measured [`5b6ffed`](https://github.com/oxc-project/oxc/commit/5b6ffedd1d0c9e0987cc42054f07444f65a237ca) merged into [`5a37810`](https://github.com/oxc-project/oxc/commit/5a37810ce69c14e93734b05358bc41ed589c4d91).<br> Compared with [`5a37810`](https://github.com/oxc-project/oxc/commit/5a37810ce69c14e93734b05358bc41ed589c4d91) and 2 older commits for some benchmarks.  | Benchmark | Instructions | Estimated cycles | Peak memory growth (bytes) | Allocations | | --- | ---: | ---: | ---: | ---: | | _Geometric mean_ | _±0.00%_ | _+0.13%_ | _±0.00%_ | _±0.00%_ |  <details><summary>96 other benchmarks (72 not run)</summary>  | Benchmark | Instructions | Estimated cycles | Peak memory growth (bytes) | Allocations | | --- | ---: | ---: | ---: | ---: | | `mangler/binder.ts` | ±0.00% | +0.50% | ±0.00% | ±0.0
+  > ## [Monitor Oxc](https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193)  Commit: [`5b6ffedd1d0c`](https://github.com/oxc-project/oxc/commit/5b6ffedd1d0c9e0987cc42054f07444f65a237ca)  | suite | result | |-------|--------| | [Build](https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164238863342) | :white_check_mark: | | [Test262](https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164238863381) | :white_check_mark: | | [Runtime Bundles](https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144812) | :white_check_mark: | | [Isolated Declarations](https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144826) | :white_check_mark: | | [Minify Size](https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144878) | :white_check_mark: | | [Uglify Corpus](https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144944) | :white_check_mark: | | [(compr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1089,222 +1092,457 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9363620d` (2026-12-28)
-**Commit Message**: fix(codegen): stabilize JSDoc line breaks when removing whitespace (#32531)
+### Incident Patch 1: `b332aef8` (2026-12-31)
+**Commit Message**: feat(minifier): inline IIFEs in short-circuit and conditional returns (#32703)
 
-Removing whitespace while keeping JSDoc changes the output on a second
-pass. The [monitor-oxc whitespace
-job](https://github.com/oxc-project/monitor-oxc/actions/runs/52355231325/job/161935295142)
-caught this in `dist/minify.js` from both
-`minimizer-webpack-plugin@5.10.0` and `terser-webpack-plugin@5.6.1`.
-
-In minify mode, `print_indent` returns without consuming the pending
-space from a previous comment group. That stale flag let an unrelated
-JSDoc cast use the same-line exception for declarations. Limit the
-exception to pretty printing, where `print_newline_before` sets it.
+A returned `&&`, `||` or ternary expression can keep an immediately
+invoked function around when its body contains statements. Splitting the
+return into branches lets the existing block inliner handle guards,
+loops, switches and `try/finally`.
 
 ### Example
 
-Input ([playground for this
-example](https://playground.oxc.rs/?t=codegen&options=%7B%22parser%22%3A%7B%22extension%22%3A%22js%22%2C%22sourceType%22%3A%22unambiguous%22%2C%22preserveParens%22%3Atrue%7D%2C%22run%22%3A%7B%22whitespace%22%3Atrue%2C%22compress%22%3Afalse%2C%22transform%22%3Afalse%2C%22mangle%22%3Afalse%7D%2C%22codegen%22%3A%7B%22normal%22%3Atrue%2C%22jsdoc%22%3Atrue%2C%22annotation%22%3Atrue%2C%22legal%22%3Atrue%7D%7D&code=const+x+%3D+%2F**+%40type+%7BA%7D+*%2F%0A+%2F**+%40type+%7Bunknown%7D+*%2F%7B%7D%3B%0Ax
+**Input**
 
-**File**: `crates/oxc_codegen/src/comment.rs` (modified, +2/-1)
-```diff
-@@ -704,7 +704,8 @@ impl Codegen<'_> {
- 
-         if first.preceded_by_newline()
-             || (would_strand_comments(comments)
--                && (!self.print_next_indent_as_space
-+                && (self.options.minify
-+                    || !self.print_next_indent_as_space
-                     || self.source_type.is_typescript()
-                     || !is_inline_jsdoc(first)))
-         {
+```js
+export function run(a, b) {
+  return b || (function (x) {
+    if (x < 0) throw x;
+    return x + 1;
+  })(a);
+}
 ```
 
-**File**: `crates/oxc_codegen/tests/integration/comments.rs` (modified, +11/-0)
+**Before**
+
+```js
+export function run(a,b){return b||(function(x){if(x<0)throw x;return x+1})(a)}
+```
+
+**After**
+
+```js
+export function run(a,b){if(b)return b;if(a<0)throw a;return a+1}
+```
+
+The truthy path returns `b` unchanged. The guard runs only on the falsy
+path. With `--nospace` and no mangling, the example shrinks from 79 to
+65 bytes.
+
+For logical returns, the left operand must be a local identifier in the
+destination scope in strict mode. This avoids repeating a getter or
+global lookup. Nullish coalescing remains unchanged.
+
+### Verification
+
+Minifier tests and lint passed. The TypeScript size fixture shrinks by
+45 raw bytes and 14 gzip bytes, and grows by 85 Brotli bytes. The
+checker.ts fixture adds 51 arena al
+
+**File**: `crates/oxc_minifier/src/peephole/iife.rs` (modified, +44/-9)
 ```diff
-@@ -1281,6 +1281,17 @@ fn test_minify_comment_glue_idempotency() {
-         "const x = { source: /** @type {string} */ (source), other: 1 };",
-         &minify_with_comments,
-     );
-+
-+    let source = "const x = /** @type {A} */\n/** @type {unknown} */{}; x.y = /** @type {B} */\n/** @type {unknown} */b;";
-+    let expected = "const x=(\n/** @type {A} */\n/** @type {unknown} */{});x.y=\n/** @type {B} */\n/** @type {unknown} */b;";
-+    for input in [source, expected] {
-+        crate::tester::test_options_with_source_type(
-+            input,
-+            expected,
-+            oxc_span::SourceType::unambiguous(),
-+            minify_with_comments.clone(),
-+        );
-+    }
- }
+@@ -10,7 +10,9 @@ use oxc_ecmascript::{
+ use oxc_semantic::{ScopeId, Scoping};
+ use oxc_span::{GetSpan, Span};
+ use oxc_str::Ident;
+-use oxc_syntax::{reference::ReferenceId, scope::ScopeFlags, symbol::SymbolId};
++use oxc_syntax::{
++    operator::UnaryOperator, reference::ReferenceId, scope::ScopeFlags, symbol::SymbolId,
++};
  
- #[test]
+ use crate::{
+     TraverseCtx,
+@@ -1000,6 +1002,35 @@ impl<'a> PeepholeOptimizations {
+             Statement::ReturnStatement(stmt) => (stmt.argument.as_mut()?, true),
+             _ => return None,
+         };
++        if returned && let Expression::LogicalExpression(logical) = expr {
++            // On the short-circuit path the result is the left value itself. A local
++            // can be read again because ToBoolean cannot run user code.
++            let logical = &mut **logical;
++            let Expression::Identifier(id) = &logical.left else { return None };
++            if !matches!(logical.right, Expression::CallExpression(_))
++                || logical.operator.is_coalesce()
++                || !ctx.current_scope_flags().is_strict_mode()
++            {
++                return None;
++            }
++            let symbol = ctx.scoping().get_reference(id.reference_id()).symbol_id()?;
++            if ctx.scoping().symbol_scope_id(symbol) != destination {
++                return None;
++            }
++            let block = Self::take_return_arm(&mut logical.right, destination, ctx)?;
++            let value = ctx.new_read_identifier(id.span, id.name, Some(symbol));
++            let short = Statement::new_return_statement(id.span, Some(value), ctx);
++            let mut test = logical.left.take_in(ctx);
++            if logical.operator.is_and() {
++                test = Expression::new_unary_expression(
++                    test.span(),
++                    UnaryOperator::LogicalNot,
++                    test,
++                    ctx,
++                );
++            }
++            return Some(Statement::new_if_statement(logical.span, test, short, Some(block), ctx));
++        }
+         if returned && let Expression::ConditionalExpression(cond) = expr {
+             // Only the selected arm runs. Both arms must still exit the caller.
+             let consequent = Self::take_return_arm(&mut cond.consequent, destination, ctx);
+@@ -1033,14 +1064,18 @@ impl<'a> PeepholeOptimizations {
+         let Expression::CallExpression(call) = expr else { return None };
+         let Expression::FunctionExpression(function) = &call.callee else { return None };
+         let (last, prefix) = function.body.as_ref()?.statements.split_last()?;
+-        // Keep declaration-heavy bodies out of the caller's optimization passes.
+-        if prefix.is_empty()
+-            || !matches!(last, Statement::ReturnStatement(_) | Statement::ThrowStatement(_))
+-            || !prefix.iter().all(|stmt| {
+-                matches!(stmt, Statement::IfStatement(_) | Statement::ExpressionStatement(_))
+-            })
+-        {
+-            return None;
++        match last {
++            Statement::TryStatement(_) | Statement::SwitchStatement(_) => {}
++            Statement::ReturnStatement(_) | Statement::ThrowStatement(_)
++                if prefix.iter().any(Statement::is_iteration_statement)
++                    || (!prefix.is_empty()
++                        && prefix.iter().all(|stmt| {
++                            matches!(
++                                stmt,
++                                Statement::IfStatement(_) | Statement::ExpressionStatement(_)
++                            )
++                        })) => {}
++            _ => return None,
+         }
+         Self::take_call_block(expr, true, destination, ctx)
+     }
+```
+
+**File**: `crates/oxc_minifier/tests/peephole/iife.rs` (modified, +25/-0)
+```diff
+@@ -1555,3 +1555,28 @@ fn stable_iife_argument_after_call() {
+     );
+     test_same("export function run(b){return (x=>(b=next())+x)(b)}");
+ }
++
++#[test]
++fn inline_statement_helpers_in_return_branches() {
++    test_smallest(
++        "export function run(a,b){function h(x){let s=0;for(let i=0;i<x;i++)s+=i;return s}return b&&h(a)}",
++        "export function run(a,b){if(!b)return b;{let s=0;for(let i=0;i<a;i++)s+=i;return s}}",
++    );
++    test_smallest(
++        "export function run(a,b){return b||(function(x){if(x<0)throw x;return x+1})(a)}",
++        "export function run(a,b){if(b)return b;if(a<0)throw a;return a+1}",
++    );
++    test_smallest(
++        "export function run(a,b){return b&&(function(x){switch(x){case 1:return a;case 2:return b}})(a)}",
++        "export function run(a,b){if(!b)return b;switch(a){case 1:return a;case 2:return b}}",
++    );
++    test_smallest(
++        "export function run(a,b){return b?(function(x){try{return effect(x)}finally{cleanup()}})(a):fallback()}",
++        "export function run(a,b){if(b)try{return effect(a)}finally{cleanup()}else return fallback()}",
++    );
++    test_same("export function run(a){return flag&&(function(x){if(x<0)throw x;return x+1})(a)}");
++    test_same(
++        "export function run(o,a){return o.flag&&(function(x){if(x<0)throw x;return x+1})(a)}",
++    );
++    test_same("export function run(a,b){return b??(function(x){if(x<0)throw x;return x+1})(a)}");
++}
+```
+
+**File**: `tasks/minsize/minsize.snap` (modified, +1/-1)
+```diff
+@@ -22,5 +22,5 @@ Original    | Minified    | Gzip        | Brotli      | Iterations  | File
+ 
+ 6.69 MB     | 2,116,085 B | 451,118 B   | 354,161 B   |           3 | antd.js
+ 
+-10.95 MB    | 3,277,324 B | 836,818 B   | 627,098 B   |           5 | typescript.js
++10.95 MB    | 3,277,279 B | 836,804 B   | 627,183 B   |           5 | typescript.js
+ 
+```
+
+**File**: `tasks/track_memory_allocations/allocs_minifier.yaml` (modified, +3/-3)
+```diff
+@@ -5,9 +5,9 @@ checker.ts:
+   sys deallocs: 50
+   sys alloc bytes: 16354052 # 16.35 MB
+   sys peak growth: 9143544 # 9.14 MB
+-  arena allocs: 30876
+-  arena reallocs: 2405
+-  arena size: 17580888 # 17.58 MB
++  arena allocs: 30927
++  arena reallocs: 2420
++  arena size: 17584296 # 17.58 MB
+ 
+ App.tsx:
+   file size: 415342 # 415.34 kB
 ```
 
 ---
 
-### Incident Patch 2: `ea9d5bca` (2026-12-28)
-**Commit Message**: fix(minifier): keep NOINLINE comments attached when removing parentheses (#32545)
+### Incident Patch 2: `77ff05e9` (2026-12-31)
+**Commit Message**: feat(minifier): inline helper calls in loops and nested blocks with temporaries (#32686)
 
-Removing parentheses left `NOINLINE` comments pointing to a node that no
-longer existed. Codegen's separate lookup by source offset masked the
-stale owner.
+The temporary planner rejected calls in a loop or block because their
+lexical scope differed from the helper’s. The visitor already stops at
+nested functions and classes, so calls in the same activation can share
+temporary storage.
 
-Apply the comment moves recorded during normalization before inlining
-can replace the expression with a different call. Later replacements
-still skip `NOINLINE`.
+### Example
 
-For `use(/* #__NOINLINE__ */ /* @__NOINLINE__ */ ((f())));`, both
-comments now point to the surviving `f()` call. The regression test
-checks the node IDs directly because the printed output is unchanged.
+Input:
 
-**File**: `crates/oxc_minifier/src/compressor.rs` (modified, +2/-1)
-```diff
-@@ -112,6 +112,7 @@ impl<'a> Compressor<'a> {
-         // visible to pass 1. Ignore the result because pass 1 runs
-         // unconditionally and consumes any newly dead functions.
-         compression_pass::finish_normalize_pass(program, ctx.get_mut());
-+        ctx.get_mut().state.apply_comment_moves(&program.comments, /* normalize */ true);
-         loop {
-             let outcome = compression_pass::run_peephole_pass(program, ctx);
-             if !outcome.needs_another_pass {
-@@ -127,7 +128,7 @@ impl<'a> Compressor<'a> {
-             }
-             iteration += 1;
-         }
--        ctx.get_mut().state.apply_comment_moves(&program.comments);
-+        ctx.get_mut().state.apply_comment_moves(&program.comments, /* normalize */ false);
-         ctx.get_mut().state.preserved_comments.apply(program);
-         iteration
-     }
+```js
+export function run(n){function sq(x){return x*x}let s=0;for(let i=0;i<n;i++)s+=sq(f(i))+sq(g(i));return s}
 ```
 
-**File**: `crates/oxc_minifier/src/state.rs` (modified, +13/-8)
-```diff
-@@ -238,21 +238,25 @@ impl<'a> MinifierState<'a> {
-         }
-     }
- 
--    pub(crate) fn apply_comment_moves(&mut self, comments: &[Comment]) {
-+    pub(crate) fn apply_comment_moves(&mut self, comments: &[Comment], normalize: bool) {
-+        // Only Normalize removes parentheses. NOINLINE can follow the same expression
-+        // through them, but must not transfer to a different call during inlining.
-+        if normalize && self.config.no_inline.is_empty() {
-+            return;
-+        }
-         let Some(moves) = &mut self.comment_moves else { return };
-         if moves.is_empty() {
-             return;
-         }
-         moves.sort_unstable_by_key(|&(from, _)| from);
-         debug_assert!(moves.windows(2).all(|pair| pair[0].0 != pair[1].0));
-         for comment in comments {
--            // Bundler directives follow the import argument. Other annotations
--            // can change the meaning of a different call if moved.
--            if comment.is_annotation()
--                && !comment.is_vite()
--                && !comment.is_webpack()
--                && !comment.is_turbopack()
--            {
-+            let follows_owner = !comment.is_annotation()
-+                || comment.is_vite()
-+                || comment.is_webpack()
-+                || comment.is_turbopack()
-+                || (normalize && comment.is_no_inline_annotation());
-+            if !follows_owner {
-                 continue;
-             }
-             let Some(mut owner) = comment.node_id.get() else { continue };
-@@ -261,6 +265,7 @@ impl<'a> MinifierState<'a> {
-                 comment.node_id.set(Some(owner));
-             }
-         }
-+        moves.clear();
-     }
- 
-     pub(crate) fn source_type(&self) -> SourceType {
+Before:
+
+```js
+export function run(e){function t(e){return e*e}let n=0;for(let r=0;r<e;r++)n+=t(f(r))+t(g(r));return n}
 ```
 
-**File**: `crates/oxc_minifier/tests/node_ids/mod.rs` (modified, +22/-0)
+After:
+
+```js
+export function run(e){var t;let n=0;for(let r=0;r<e;r++)n+=(t=f(r))*t+(t=g(r))*t;return n}
+```
+
+Each iteration evaluates `f(i)` and `g(i)` once, in order. The two calls
+reuse a single temporary. With `--nospace --mangle`, this shrinks from
+104 to 91 bytes.
+
+**File**: `crates/oxc_minifier/src/peephole/inline_call/temporaries.rs` (modified, +2/-2)
 ```diff
-@@ -465,3 +465,25 @@ export function readSecret(target) {
-         }
+@@ -131,8 +131,6 @@ impl<'a> VisitJsMut<'a> for Sites<'_, 'a> {
+                 if call.optional
+                     || call.arguments.len() != candidate.arity
+                     || preserve_annotated_call(call.span, call.pure, self.ctx)
+-                    || self.ctx.scoping().get_reference(id.reference_id()).scope_id()
+-                        != self.ctx.current_scope_id()
+                     || call.arguments.iter().any(|arg| {
+                         arg.is_spread() || arg.to_expression().is_anonymous_function_definition()
+                     })
+@@ -163,6 +161,8 @@ impl<'a> VisitJsMut<'a> for Sites<'_, 'a> {
+         walk_js_mut::walk_expression(self, expr);
      }
+ 
++    // Blocks and loops share this activation. Stop before nested code that
++    // could outlive it or re-enter while a temporary is live.
+     fn visit_function(&mut self, _: &mut Function<'a>, _: ScopeFlags) {}
+     fn visit_arrow_function_expression(&mut self, _: &mut ArrowFunctionExpression<'a>) {}
+     fn visit_class(&mut self, _: &mut Class<'a>) {}
+```
+
+**File**: `crates/oxc_minifier/tests/peephole/inline_call.rs` (modified, +11/-0)
+```diff
+@@ -703,3 +703,14 @@ fn optional_calls() {
+     );
+     test_same_smallest("export function run(s){function h(){}return eval(s),h?.(effect())}");
  }
 +
 +#[test]
-+fn no_inline_follows_removed_parentheses() {
-+    let allocator = Allocator::default();
-+    let source = "use(/* #__NOINLINE__ */ /* @__NOINLINE__ */ ((f())));";
-+    let mut program = Source::from_str(source, SourceType::mjs(), &allocator).parse().program;
-+    Minifier::new(MinifierOptions {
-+        compress: Some(CompressOptions::smallest()),
-+        mangle: None,
-+        mangle_properties: None,
-+    })
-+    .minify(&allocator, &mut program);
-+
-+    let (_, nodes) = collect_nodes(&program);
-+    assert_eq!(program.comments.len(), 2);
-+    for comment in &program.comments {
-+        let owner = comment.node_id.get().expect("missing NOINLINE owner");
-+        let &(kind, span) = nodes.get(&owner).expect("NOINLINE owner was removed");
-+        assert_eq!(kind, AstType::CallExpression);
-+        assert_eq!(span.source_text(source), "f()");
-+    }
++fn temporary_calls_in_loop() {
++    test_smallest(
++        "export function run(n){function sq(x){return x*x}let s=0;for(let i=0;i<n;i++)s+=sq(f(i))+sq(g(i));return s}",
++        "export function run(n){var tmp$1;let s=0;for(let i=0;i<n;i++)s+=(tmp$1=f(i))*tmp$1+(tmp$1=g(i))*tmp$1;return s}",
++    );
++    test_same_smallest(
++        "export function run(n){function sq(x){return x*x}for(let i=0;i<n;i++)use(sq(f(i)),()=>sq(g(i)))}",
++    );
 +}
 ```
 
 ---
 
-### Incident Patch 3: `014d6de5` (2026-12-28)
-**Commit Message**: fix(ci): prevent unrelated labels and comments from cancelling Monitor Oxc (#32532)
+### Incident Patch 3: `a253b289` (2026-12-31)
+**Commit Message**: feat(minifier): drop redundant optional chains on non-nullish lexical bindings (#32690)
 
-When a PR opens with `run-monitor-oxc`, a second label or a bot comment
-can cancel the run before it dispatches Monitor Oxc. The [first run on
-#32530](https://github.com/oxc-project/oxc/actions/runs/52369187330) was
-cancelled.
+After #32684, optional calls still prevent inlining when a helper is
+assigned to a `const` or `let`. Use the minifier’s existing value
+tracking to drop the check on stable lexical bindings initialized with
+fresh values. This also covers object and array access. Hoisted `var`
+bindings stay excluded because a closure can read them before
+initialization.
 
-Move the per-PR concurrency group to the `trigger` job so GitHub
-evaluates its condition first. Unrelated labels and comments now skip
-the job without cancelling the active run or dispatching another one.
+### Example
 
-**File**: `.github/workflows/monitor-oxc.yml` (modified, +4/-4)
+[Input in the
+playground](https://playground.oxc.rs/?t=minifier&options=%7B%22parser%22%3A%7B%22extension%22%3A%22mjs%22%7D%2C%22run%22%3A%7B%22compress%22%3Atrue%2C%22whitespace%22%3Atrue%2C%22mangle%22%3Afalse%2C%22transform%22%3Afalse%7D%2C%22compress%22%3A%7B%7D%7D&code=export+function+run%28a%2Cb%29%7Bconst+h%3Dx%3D%3Ex*x%3Breturn+%5Bh%3F.%28a%29%2Ch%3F.%28b%29%5D%7D%0A)
+(runs the released Oxc version)
+
+```js
+export function run(a,b){const h=x=>x*x;return [h?.(a),h?.(b)]}
+```
+
+Before
+
+```js
+export function run(a,b){let h=x=>x*x;return[h?.(a),h?.(b)]}
+```
+
+After
+
+```js
+export function run(a,b){return[a*a,b*b]}
+```
+
+Both calls become direct calls, so the inliner can remove the helper.
+With `--nospace` and no mangling, the output s
+
+**File**: `crates/oxc_minifier/src/peephole/fold_constants/chain.rs` (modified, +21/-2)
 ```diff
-@@ -9,10 +9,6 @@ on:
- permissions:
-   pull-requests: read
+@@ -4,9 +4,13 @@ use oxc_ecmascript::{
+     constant_evaluation::{ConstantValue, DetermineValueType, ValueType},
+     side_effects::MayHaveSideEffects,
+ };
++use oxc_syntax::symbol::SymbolFlags;
  
--concurrency:
--  group: monitor-oxc-${{ github.event.pull_request.number || github.event.issue.number }}
--  cancel-in-progress: true
--
- jobs:
-   trigger:
-     if: >
-@@ -29,6 +25,10 @@ jobs:
-           github.event.comment.body == '/monitor-oxc run'
-         )
-       )
-+    # Unrelated labels and comments, including the bot's own comment, must not cancel a run.
-+    concurrency:
-+      group: monitor-oxc-${{ github.event.pull_request.number || github.event.issue.number }}
-+      cancel-in-progress: true
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+ use super::super::PeepholeOptimizations;
+-use crate::TraverseCtx;
++use crate::{
++    TraverseCtx,
++    symbol_value::{FreshValueKind, ValueOrigin},
++};
+ 
+ impl<'a> PeepholeOptimizations {
+     pub fn fold_chain_expr(expr: &mut Expression<'a>, ctx: &mut TraverseCtx<'a>) {
+@@ -160,11 +164,26 @@ fn try_fold_at_optional<'a>(
+             let taken = base.take_in(ctx);
+             Some(ChainFold::Collapse { base: taken, base_has_side_effects })
+         }
+-        ValueType::Undetermined if !PeepholeOptimizations::is_stable_function(base, ctx) => None,
++        ValueType::Undetermined if !is_non_nullish_binding(base, ctx) => None,
+         _ => {
+             // Bool field flip on an existing AST node, not a slot replacement.
+             *optional = false;
+             Some(ChainFold::Flipped { has_optional: false })
+         }
+     }
+ }
++
++fn is_non_nullish_binding<'a>(base: &Expression<'a>, ctx: &TraverseCtx<'a>) -> bool {
++    let Expression::Identifier(id) = base else { return false };
++    let scoping = ctx.scoping();
++    let Some(symbol) = scoping.get_reference(id.reference_id()).symbol_id() else { return false };
++    let binding = scoping.symbol_flags(symbol);
++    // A hoisted `var` can still be undefined when a closure runs before its initializer.
++    let fresh_lexical = binding.contains(SymbolFlags::BlockScopedVariable)
++        && ctx.state.symbols.value(symbol).is_some_and(|value| {
++            matches!(value.origin, ValueOrigin::InitializedLocal | ValueOrigin::InertClass { .. })
++                && value.kind != FreshValueKind::None
++        });
++    (binding.is_function() || fresh_lexical)
++        && PeepholeOptimizations::is_stable_binding(symbol, ctx)
++}
+```
+
+**File**: `crates/oxc_minifier/src/peephole/inline.rs` (modified, +5/-3)
+```diff
+@@ -233,9 +233,11 @@ impl<'a> PeepholeOptimizations {
+         let Some(symbol) = scoping.get_reference(id.reference_id()).symbol_id() else {
+             return false;
+         };
+-        if !scoping.symbol_flags(symbol).is_function() {
+-            return false;
+-        }
++        scoping.symbol_flags(symbol).is_function() && Self::is_stable_binding(symbol, ctx)
++    }
++
++    pub(super) fn is_stable_binding(symbol: SymbolId, ctx: &TraverseCtx<'a>) -> bool {
++        let scoping = ctx.scoping();
+         // Sloppy block functions can implicitly reassign an outer binding (Annex B).
+         let scope = scoping.symbol_scope_id(symbol);
+         let flags = scoping.scope_flags(scope);
+```
+
+**File**: `crates/oxc_minifier/tests/peephole/fold_constants.rs` (modified, +9/-0)
+```diff
+@@ -758,6 +758,15 @@ fn test_fold_opt_chain() {
+     fold("x = (foo(), null)?.bar.baz", "x = (foo(), void 0)");
+ }
+ 
++#[test]
++fn test_fold_opt_chain_fresh_bindings() {
++    test_smallest(
++        "export function run(){const o={x:init()},a=[next()];return [o,a,o?.x?.(arg()),a?.[key()]?.p]}",
++        "export function run(){let o={x:init()},a=[next()];return [o,a,o.x?.(arg()),a[key()]?.p]}",
++    );
++    fold_same("x = eval?.(code)");
++}
++
+ #[test]
+ fn test_fold_opt_chain_non_nullish_base() {
+     // https://github.com/oxc-project/oxc/issues/21923
+```
+
+**File**: `crates/oxc_minifier/tests/peephole/inline.rs` (modified, +5/-1)
+```diff
+@@ -141,7 +141,6 @@ fn keep_observable_object_properties() {
+         "const obj = {x: 1, y: 2}; use(obj.x++, obj.x);",
+         "const obj = {x: 1, y: 2}; use([obj.x] = source, obj.x);",
+         "const obj = {x: 1, y: 2}; use(delete obj.x, obj.x);",
+-        "const obj = {x: 1, y: 2}; use(delete obj?.x, obj.x);",
+         "let obj = {x: 1, y: 2}; use(obj = other, obj.x);",
+         "const obj = {x: 1, ...other}; use(obj.x, obj.x);",
+         "const obj = {x: 1, [key]: 2}; use(obj.x, obj.x);",
+@@ -160,6 +159,11 @@ fn keep_observable_object_properties() {
+     ] {
+         test_same_options(source, &options);
+     }
++    test_options(
++        "const obj = {x: 1, y: 2}; use(delete obj?.x, obj.x);",
++        "const obj = {x: 1, y: 2}; use(delete obj.x, obj.x);",
++        &options,
++    );
+     crate::test_options_with_and_without_parens(
+         "const obj = {x: 1, y: 2}; use(delete ((obj.x)), (obj.y));",
+         "const obj = {x: 1, y: 2}; use(delete obj.x, obj.y);",
+```
+
+**File**: `crates/oxc_minifier/tests/peephole/inline_call.rs` (modified, +28/-0)
+```diff
+@@ -740,3 +740,31 @@ fn array_results() {
+     test_same_smallest("function h(x){return [...x,x]}use(h(a()),h(b()))");
+     test_same_smallest("function h(x){return [x,,x]}use(h(a()),h(b()))");
+ }
++
++#[test]
++fn optional_calls_on_lexical_bindings() {
++    test_smallest(
++        "export function run(a,b){const h=function(x){return x*x};return [h?.(a),h?.(b)]}",
++        "export function run(a,b){return [a*a,b*b]}",
++    );
++    test_smallest(
++        "export function run(a,b){const h=x=>x*x;return [h?.(a),h?.(b)]}",
++        "export function run(a,b){return [a*a,b*b]}",
++    );
++    test_smallest(
++        "export function run(){const f=function(x){return unknown(x)},g=x=>unknown(x);return [f,g,f?.(first())?.p,g?.(second())?.[key()]]}",
++        "export function run(){let f=function(x){return unknown(x)},g=x=>unknown(x);return [f,g,f(first())?.p,g(second())?.[key()]]}",
++    );
++    test_same_smallest(
++        "export function run(a){let h=x=>x*x;return [h,/* @__NOINLINE__ */ h?.(a)]}",
++    );
++    test_same_smallest("export function run(a){let h=x=>x;return a&&(h=null),h?.(effect())}");
++    test_same_smallest("export function run(s){let h=x=>x;return eval(s),h?.(effect())}");
++    test_same_smallest(
++        "export function run(){let a=read();var h=()=>42;function read(){return h?.(effect())}return [a,read()]}",
++    );
++    test_smallest(
++        "export function run(){const h=x=>x;return [h,h?.name,h=>h?.(effect())]}",
++        "export function run(){let h=x=>x;return [h,h.name,h=>h?.(effect())]}",
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32581** (2026-12-29): feat(minifier): inline multi-use helpers with temporary variables for arguments (@camc314)
-- **PR #32570** (2026-12-29): feat(minifier): inline arrow IIFEs that read an effectful argument repeatedly (@camc314)
-- **PR #32568** (2026-12-29): fix(linter/eslint/no-unused-vars): count reads and updates in dynamic import arguments (@camc314)
-- **PR #32566** (closed): fix(linter/eslint/no-unused-vars): treat dynamic import() arguments as variable usage (@oxc-captain[bot])
-- **PR #32562** (2026-12-29): fix(minifier): inline helpers that compare against a leading `void 0` (@camc314)
-- **PR #32559** (closed): fix(linter/unicorn/no-empty-file): round the span end down to a UTF-8 char boundary (@oxc-captain[bot])
+- **PR #32712** (2026-12-31): perf(minifier): check `arguments` only when removing unused rest parameters (@camc314)
+- **PR #32710** (2026-12-31): feat(minifier): inline helpers in returned arrays and binary expressions (@camc314)
+- **PR #32709** (2026-12-31): feat(minifier): inline single-use helpers in strict for loops (@camc314)
+- **PR #32707** (2026-12-31): feat(minifier): inline helpers that compound-assign to captured variables (@camc314)
+- **PR #32706** (2026-12-31): feat(minifier): fold rest parameter length in immediately invoked functions (@camc314)
+- **PR #32703** (2026-12-31): feat(minifier): inline IIFEs in short-circuit and conditional returns (@camc314)
 
 ---
 
@@ -1324,32 +1562,60 @@ the job without cancelling the active run or dispatching another one.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. codegen): stabilize JSDoc line breaks when removing whitespace
+## X. minifier): inline IIFEs in short-circuit and conditional returns
 
 **RULE**:
-When implementing operations in `crates/oxc_codegen/src/comment.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/oxc_minifier/src/peephole/iife.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9363620d`: codegen): stabilize JSDoc line breaks when removing whitespace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b332aef8`: minifier): inline IIFEs in short-circuit and conditional returns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_codegen/src/comment.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_minifier/src/peephole/iife.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                && (self.options.minify
-                    || !self.print_next_indent_as_space
+use oxc_syntax::{
+    operator::UnaryOperator, reference::ReferenceId, scope::ScopeFlags, symbol::SymbolId,
+};
+        if returned && let Expression::LogicalExpression(logical) = expr {
+            // On the short-circuit path the result is the left value itself. A local
+            // can be read again because ToBoolean cannot run user code.
+            let logical = &mut **logical;
+            let Expression::Identifier(id) = &logical.left else { return None };
+            if !matches!(logical.right, Expression::CallExpression(_))
+                || logical.operator.is_coalesce()
+                || !ctx.current_scope_flags().is_strict_mode()
+            {
+                return None;
+            }
+            let symbol = ctx.scoping().get_reference(id.reference_id()).symbol_id()?;
+            if ctx.scoping().symbol_scope_id(symbol) != destination {
+                return None;
+            }
+            let block = Self::take_return_arm(&mut logical.right, destination, ctx)?;
+            let value = ctx.new_read_identifier(id.span, id.name, Some(symbol));
+            let short = Statement::new_return_statement(id.span, Some(value), ctx);
+            let mut test = logical.left.t
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                && (!self.print_next_indent_as_space
+use oxc_syntax::{reference::ReferenceId, scope::ScopeFlags, symbol::SymbolId};
+        // Keep declaration-heavy bodies out of the caller's optimization passes.
+        if prefix.is_empty()
+            || !matches!(last, Statement::ReturnStatement(_) | Statement::ThrowStatement(_))
+            || !prefix.iter().all(|stmt| {
+                matches!(stmt, Statement::IfStatement(_) | Statement::ExpressionStatement(_))
+            })
+        {
+            return None;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9363620d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b332aef8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

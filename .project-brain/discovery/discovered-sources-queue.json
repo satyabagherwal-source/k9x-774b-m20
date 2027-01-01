@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T01:35:04.953Z",
+  "updated_at": "2027-01-01T01:53:21.305Z",
   "stats": {
-    "total_discovered": 25245,
-    "approved_pending_harvest": 24019,
+    "total_discovered": 25256,
+    "approved_pending_harvest": 24030,
     "harvested_count": 0,
     "rejected_count": 1226,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23995,
+      "COMMUNITY_AND_EXPERT": 24006,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -546844,6 +546844,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
         "fileName": "crosspaste-crosspaste-desktop-learnings.md"
+      }
+    },
+    "SRC-859D9F4BB857": {
+      "id": "SRC-859D9F4BB857",
+      "url": "https://github.com/oxc-project/oxc/commit/5b6ffedd1d0c9e0987cc42054f07444f65a237ca",
+      "title": "https://github.com/oxc-project/oxc/commit/5b6ffedd1d0c9e0987cc42054f07444f65a237ca",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:18.146Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-032CEE907061": {
+      "id": "SRC-032CEE907061",
+      "url": "https://github.com/oxc-project/oxc/commit/5a37810ce69c14e93734b05358bc41ed589c4d91",
+      "title": "https://github.com/oxc-project/oxc/commit/5a37810ce69c14e93734b05358bc41ed589c4d91",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:18.495Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-782005B162AF": {
+      "id": "SRC-782005B162AF",
+      "url": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193",
+      "title": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:18.797Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-D16440D99991": {
+      "id": "SRC-D16440D99991",
+      "url": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164238863342",
+      "title": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164238863342",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:19.097Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-8FC89040DCC4": {
+      "id": "SRC-8FC89040DCC4",
+      "url": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164238863381",
+      "title": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164238863381",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:19.426Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-B860366B2BA0": {
+      "id": "SRC-B860366B2BA0",
+      "url": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144812",
+      "title": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144812",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:19.745Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-70AFA5BD18BE": {
+      "id": "SRC-70AFA5BD18BE",
+      "url": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144826",
+      "title": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144826",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:20.051Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-AD771B35B675": {
+      "id": "SRC-AD771B35B675",
+      "url": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144878",
+      "title": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144878",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:20.377Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-A8BF19C2BE85": {
+      "id": "SRC-A8BF19C2BE85",
+      "url": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144944",
+      "title": "https://github.com/oxc-project/monitor-oxc/actions/runs/53040612193/job/164240144944",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:20.684Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-8365A80D57A6": {
+      "id": "SRC-8365A80D57A6",
+      "url": "https://playground.oxc.rs/?t=minifier&options=%7B%22parser%22%3A%7B%22extension%22%3A%22mjs%22%7D%2C%22run%22%3A%7B%22compress%22%3Atrue%2C%22whitespace%22%3Atrue%2C%22mangle%22%3Afalse%2C%22transform%22%3Afalse%7D%2C%22compress%22%3A%7B%7D%7D&code=export+function+run%28a%2Cb%29%7Bconst+h%3Dx%3D%3Ex*x%3Breturn+%5Bh%3F.%28a%29%2Ch%3F.%28b%29%5D%7D%0A",
+      "title": "https://playground.oxc.rs/?t=minifier&options=%7B%22parser%22%3A%7B%22extension%22%3A%22mjs%22%7D%2C%22run%22%3A%7B%22compress%22%3Atrue%2C%22whitespace%22%3Atrue%2C%22mangle%22%3Afalse%2C%22transform%22%3Afalse%7D%2C%22compress%22%3A%7B%7D%7D&code=export+function+run%28a%2Cb%29%7Bconst+h%3Dx%3D%3Ex*x%3Breturn+%5Bh%3F.%28a%29%2Ch%3F.%28b%29%5D%7D%0A",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:20.985Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-09FD40E80D27": {
+      "id": "SRC-09FD40E80D27",
+      "url": "https://github.com/oxc-project/oxc/issues/21923",
+      "title": "https://github.com/oxc-project/oxc/issues/21923",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T01:53:21.305Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
       }
     }
   }

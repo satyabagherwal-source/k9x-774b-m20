@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T01:34:49.384Z",
-    "lastVerified": "2027-01-01T01:34:49.384Z",
+    "lastChecked": "2027-01-01T01:53:17.237Z",
+    "lastVerified": "2027-01-01T01:53:17.237Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,9 +280,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T00:42:36.113Z",
+    "lastChecked": "2027-01-01T01:53:13.597Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T00:42:36.113Z"
+    "lastVerified": "2027-01-01T01:53:13.597Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -325,9 +325,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-31T17:48:04.497Z",
+    "lastChecked": "2027-01-01T01:53:08.576Z",
     "revisionIdentifier": "0cd93b9d",
-    "lastVerified": "2026-12-31T17:48:04.497Z"
+    "lastVerified": "2027-01-01T01:53:08.576Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -1279,14 +1279,14 @@
     "officialUrl": "https://github.com/zeromicro/go-zero",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-30T18:47:04.267Z",
-    "lastVerified": "2026-12-30T18:47:04.267Z",
+    "lastChecked": "2027-01-01T01:53:10.039Z",
+    "lastVerified": "2027-01-01T01:53:10.039Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "60cbf307baed7ae71ac0ae2833b53c198b33e97945e567f01e27bef424564482",
+    "contentHash": "5ffde45b158e6c5812023b6954e75e1e2f091af63f2b2809c707d38e9e94ac7c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5932,9 +5932,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-30T14:42:50.531Z",
+    "lastChecked": "2027-01-01T01:53:10.791Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-30T14:42:50.531Z"
+    "lastVerified": "2027-01-01T01:53:10.791Z"
   },
   "u-root-u-root": {
     "name": "u-root/u-root",
@@ -8003,9 +8003,9 @@
   "louiscad-splitties": {
     "name": "Splitties",
     "officialUrl": "https://github.com/LouisCAD/Splitties",
-    "lastChecked": "2026-12-28T00:07:05.117Z",
+    "lastChecked": "2027-01-01T01:53:04.028Z",
     "revisionIdentifier": "1ed56ba2",
-    "lastVerified": "2026-12-28T00:07:05.117Z"
+    "lastVerified": "2027-01-01T01:53:04.028Z"
   },
   "imsnif-diskonaut": {
     "name": "diskonaut",
@@ -8166,14 +8166,14 @@
     "officialUrl": "https://github.com/oxc-project/oxc",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T01:30:45.375Z",
-    "lastVerified": "2026-12-30T01:30:45.375Z",
+    "lastChecked": "2027-01-01T01:53:02.810Z",
+    "lastVerified": "2027-01-01T01:53:02.810Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "197a1aaed8cb8e75fa3175dfbf4931e24f3aefeb41ea37538eef17ab8595f378",
+    "contentHash": "bbbaef7fa722b8948851723e4427be7cfc7bf253195fbd29361e73bd3e74b873",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15330,6 +15330,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-lakonik-pi-h3",
     "contentHash": "9361661ea0094e49c7148758e2b6be2d879c3ffc89fce97dc2ff816b25519a94",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen3-4b-instruct-2507": {
+    "name": "Qwen/Qwen3-4B-Instruct-2507",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T01:53:00.840Z",
+    "lastVerified": "2027-01-01T01:53:00.840Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
+    "contentHash": "053d1dc101ec6b3bf5db76e3d7b846db33c2abf16f262f1b76c963219cbfcf77",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
