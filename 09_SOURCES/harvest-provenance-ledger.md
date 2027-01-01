@@ -23262,3 +23262,9 @@ Every entry in this ledger must capture:
 | `learn-github-flux-iac-tofu-controller` | `https://github.com/flux-iac/tofu-controller` | `aba84032` | Multi-dimensional audit evidence | 2027-01-01T00:57:08.086Z |
 | `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `6502a1f4` | Multi-dimensional audit evidence | 2027-01-01T00:57:11.339Z |
 | `learn-dom-d-1e20aadc` | `project://hf-riverai-org-river-1-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-riverai-org-river-1-base-learnings.md` | 2027-01-01T00:57:48.654Z |
+| `learn-huggingface-sulphurai-sulphur-3` | `https://huggingface.co/SulphurAI/Sulphur-3` | `hf-sulphur` | Multi-dimensional audit evidence | 2027-01-01T01:16:49.857Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `145663f1` | Multi-dimensional audit evidence | 2027-01-01T01:16:51.957Z |
+| `learn-github-emberstack-kubernetes-reflector` | `https://github.com/emberstack/kubernetes-reflector` | `47d94a8c` | Multi-dimensional audit evidence | 2027-01-01T01:16:58.753Z |
+| `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `2684f8d6` | Multi-dimensional audit evidence | 2027-01-01T01:16:59.254Z |
+| `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `0f57d478` | Multi-dimensional audit evidence | 2027-01-01T01:17:05.511Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `3508c3d4` | Multi-dimensional audit evidence | 2027-01-01T01:17:09.109Z |

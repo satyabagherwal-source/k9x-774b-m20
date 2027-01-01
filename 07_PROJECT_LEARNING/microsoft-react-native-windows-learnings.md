@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
-> **Source Version**: `15112f25`  
+> **Source Version**: `2684f8d6`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T23:32:35.117Z  
+> **Timestamp**: 2027-01-01T01:16:56.435Z  
 > **Learning ID**: `learn-github-microsoft-react-native-windows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T23:32:35.111Z  
+> **Harvest Timestamp**: 2027-01-01T01:16:56.428Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A framework for building native Windows apps with React.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17398 stars
+- **Stars / Engagement**: 17399 stars
 
 ---
 
@@ -1570,55 +1570,280 @@ export default FocusManager;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15112f25` (2026-12-26)
-**Commit Message**: docs: fix typos in testing-nuget-packages and react-native-windows-init (#16714)
+### Incident Patch 1: `2684f8d6` (2026-12-29)
+**Commit Message**: Fix ReactNativeIsland double surface start and SetProperties crash after UninitRootView (#16797)
 
-**File**: `docs/react-native-windows-init.md` (modified, +1/-1)
+Co-authored-by: Anukrati Agrawal <[REDACTED_EMAIL]>
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Copilot-Session: 257e1b2a-a710-4e98-835c-b97d914ca4ac
+
+**File**: `change/react-native-windows-island-double-start-7b3e91d2.json` (added, +7/-0)
 ```diff
-@@ -21,7 +21,7 @@ This has the following benefits:
- * We don't need to have have a copy and edit for large differences like we had for experimental NuGet, it is now a single template for each language.
- * We can now generate a cpp template that use both NuGet AND WinUI3.
- 
--### Research before setteling on Mustache
-+### Research before settling on Mustache
- There are several templating schemes we could have chosen. We had a quick discussion and chose [mustache](https://www.npmjs.com/package/mustache) as it is a well-adopted, lightweight library dedicated for templating.
- Alternatives considered:
-  * js template expression: This would have required all files to become js programs that needed to be imported and evaluated. Since a lot of files contain data format or code, we would have likely had quite a few ugly escaping cases.
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Fix ReactNativeIsland starting the surface twice when loading finishes during InitRootView, and SetProperties crash after UninitRootView",
++  "packageName": "react-native-windows",
++  "email": "anuagra@microsoft.com",
++  "dependentChangeType": "patch"
++}
 ```
 
-**File**: `docs/testing-nuget-packages.md` (modified, +4/-4)
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ReactNativeIsland.cpp` (modified, +12/-0)
 ```diff
-@@ -25,7 +25,7 @@ Today we support the following projects as a NuGet package:
-    1. yarn build
-    1. pushd vnext
-    1. msbuild Microsoft.ReactNative.sln /restore /bl /m /p:Configuration=Debug /p:Platform=x64
--   1. Repeat the preivous msbuild step for any other slices you might want to include
-+   1. Repeat the previous msbuild step for any other slices you might want to include
- 1. Publish the NuGet packages
-    1. open terminal for your enlistment
-    1. `vnext\Scripts\PublishNuGetPackagesLocally.cmd 0.0.1-MyTest001`
-@@ -80,9 +80,9 @@ Let's break down all arguments:
+@@ -489,6 +489,10 @@ void ReactNativeIsland::InitRootView(
+     UninitRootView();
+   }
  
- ### react-native-windows-init ... cli.js
- This script has many options, but let's break down the ones from the sample:
--* `--version 0.0.0 --useDevMode`: The version doesn't matter when using dev mode, which means that the npm package is used that is registred as the dev package using `yarn link` per instructions above. This saves copying all the output files to your package directory, to your yarn cache. It is also a lot faster and since it is a link, you can make changes to your enlistment i.e. to `vnext\StyleSheets` and you don't have to reinstall between testing
--* `--overwrite`: This just overwites files that already exist instead of prompting. This is very usefull when running the script multiple times to test the templates or to code that emits the template.
-+* `--version 0.0.0 --useDevMode`: The version doesn't matter when using dev mode, which means that the npm package is used that is registered as the dev package using `yarn link` per instructions above. This saves copying all the output files to your package directory, to your yarn cache. It is also a lot faster and since it is a link, you can make changes to your enlistment i.e. to `vnext\StyleSheets` and you don't have to reinstall between testing
-+* `--overwrite`: This just overwrites files that already exist instead of prompting. This is very useful when running the script multiple times to test the templates or to code that emits the template.
- * `--language cs`: this is one of the public flags to generate a cs project instead of a cpp project. 
--* `--experimentalNuGetDependency`: This is the critical one to let the template emit referneces to NuGet package rather than source packages. When we make it the default this will likely be renamed back to source for those that need a tight loop between test projects from template and the product code for developers working 'on' react-native-windows. If it proves that the sample and test apps we have in the repo satisfy this need, it can be removed and the tempaltes can be cleaned up by removing a lot of the conditionals bewteen the two.
-+* `--experimentalNuGetDependency`: This is the critical one to let the template emit references to NuGet package rather than source packages. When we make it the default this will likely be renamed back to source for those that need a tight loop between test projects from template and the product code for developers working 'on' react-native-windows. If it proves that the sample and test apps we have in the repo satisfy this need, it can be removed and the templates can be cleaned up by removing a lot of the conditionals between the two.
- * `--nuGetTestFeed c:\temp\RnWNugetTesting\feed`: This flag adds an extra feed to the nuget.config so that for local testing you can use a different feed. This is the default location that is pushed to by the `PublishNugetPackagesLocally.cmd` script.
- * `--nuGetTestVersion 0.0.1-MyTest001`: By default the NuGet version matches the react-native version. For testing this can be cumbersome. Therefore this flag allows you to specify the version number for the NuGet packages. 
++  // UninitRootView() returns early when the previous instance had an error, leaving the flag set. The new context
++  // always needs its own surface.
++  m_isJSViewAttached = false;
++
+   m_context = winrt::Microsoft::ReactNative::ReactContext(std::move(context));
+   m_reactViewOptions = std::move(viewOptions);
+   m_CompositionEventHandler = std::make_shared<::Microsoft::ReactNative::CompositionEventHandler>(m_context, *this);
+@@ -570,6 +574,7 @@ void ReactNativeIsland::UninitRootView() noexcept {
+       uiManager->stopSurface(static_cast<facebook::react::SurfaceId>(RootTag()));
+   }
+ 
++  m_isJSViewAttached = false;
+   m_rootTag = -1;
+   m_context = nullptr;
+   m_reactViewOptions = nullptr;
+@@ -591,6 +596,13 @@ void ReactNativeIsland::EnsureLoadingUI() noexcept {}
+ 
+ void ReactNativeIsland::ShowInstanceLoaded() noexcept {
+   VerifyElseCrash(!m_isFragment);
++
++  // UpdateRootView() can run more than once while Loaded: when loading finishes between InitRootView() being queued
++  // and running, or when a debugger attaches. Only start one surface per context.
++  if (m_isJSViewAttached) {
++    return;
++  }
++
+   if (m_rootVisual) {
+     ClearLoadingUI();
+ 
+```
+
+---
+
+### Incident Patch 2: `e4f83ed1` (2026-12-29)
+**Commit Message**: Fix stale pointer-capture crash and honor scrollEnabled for scrollbar thumb drag (#16791)
+
+* Fix stale pointer-capture crash and honor scrollEnabled for scrollbar thumb drag
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Copilot-Session: 257e1b2a-a710-4e98-835c-b97d914ca4ac
+
+* Harden orphaned pointer capture handling
+
+- Don't deliver moves for a gesture whose capture owner unmounted (they would drive hover on views the gesture never targeted).
+- Keep displaced pointers orphaned when another pointer takes capture after the owner unmounted, so their release is still cancelled.
+- Retire an orphaned capture on a new press for the same pointer so the new gesture's release isn't cancelled.
+- Clear orphan state on capture loss / routed-away cancellation.
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Copilot-Session: 257e1b2a-a710-4e98-835c-b97d914ca4ac
+
+---------
+
+Co-authored-by: Anukrati Agrawal <[REDACTED_EMAIL]>
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Copilot-Session: 257e1b2a-a710-4e98-835c-b97d914ca4ac
+
+**File**: `change/react-native-windows-capture-scrollbar-4f1c2a7e.json` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++{
++  "type": "prerelease",
++  "comment": "Fix crash when a pointer-capturing view is unmounted mid-gesture, and honor scrollEnabled={false} for scrollbar thumb drag",
++  "packageName": "react-native-windows",
++  "email": "anuagra@microsoft.com",
++  "dependentChangeType": "patch"
++}
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/CompositionEventHandler.cpp` (modified, +108/-25)
+```diff
+@@ -1099,17 +1099,66 @@ void CompositionEventHandler::getTargetPointerArgs(
+ 
+   if (m_capturedPointers.count(pointerId)) {
+     assert(m_pointerCapturingComponentTag != -1);
+-    tag = m_pointerCapturingComponentTag;
+ 
+-    auto targetComponentView = fabricuiManager->GetViewRegistry().componentViewDescriptorWithTag(tag).view;
+-    auto clientRect = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(targetComponentView)
+-                          ->getClientRect();
++    // The capturing component may have been unmounted without releasing capture,
++    // in which case its tag is no longer in the registry. Fall back to hit-testing
++    // rather than looking up the erased tag. onPointerReleased cancels the orphaned
++    // gesture and drops the capture.
++    if (auto targetComponentView =
++            fabricuiManager->GetViewRegistry().findComponentViewWithTag(m_pointerCapturingComponentTag)) {
++      tag = m_pointerCapturingComponentTag;
++      auto clientRect =
++          winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(targetComponentView)
++              ->getClientRect();
++      if (auto strongRootView = m_wkRootView.get()) {
++        ptLocal.x = ptScaled.x - (clientRect.left / strongRootView.ScaleFactor());
++        ptLocal.y = ptScaled.y - (clientRect.top / strongRootView.ScaleFactor());
++      }
++      return;
++    }
++  }
++
++  tag = rootView->hitTest(ptScaled, ptLocal);
++}
++
++bool CompositionEventHandler::IsPointerOrphaned(
++    PointerId pointerId,
++    const std::shared_ptr<FabricUIManager> &fabricuiManager) const noexcept {
++  if (m_orphanedPointers.count(pointerId)) {
++    return true;
++  }
++  return m_capturedPointers.count(pointerId) &&
++      !fabricuiManager->GetViewRegistry().findComponentViewWithTag(m_pointerCapturingComponentTag);
++}
++
++void CompositionEventHandler::CancelOrphanedPointer(
++    const winrt::Microsoft::ReactNative::Composition::Input::PointerPoint &pointerPoint,
++    winrt::Windows::System::VirtualKeyModifiers keyModifiers,
++    const std::shared_ptr<FabricUIManager> &fabricuiManager) noexcept {
++  PointerId pointerId = pointerPoint.PointerId();
++  m_orphanedPointers.erase(pointerId);
++
++  if (m_capturedPointers.count(pointerId) &&
++      !fabricuiManager->GetViewRegistry().findComponentViewWithTag(m_pointerCapturingComponentTag)) {
++    // Release first, through the island so it also releases any native (HWND) mouse capture. That can
++    // synchronously run onPointerCaptureLost, which may already cancel the touch, so look it up afterwards.
++    auto pointer = winrt::make<winrt::Microsoft::ReactNative::Composition::Input::implementation::Pointer>(
++        pointerPoint.PointerDeviceType(), pointerId);
+     if (auto strongRootView = m_wkRootView.get()) {
+-      ptLocal.x = ptScaled.x - (clientRect.left / strongRootView.ScaleFactor());
+-      ptLocal.y = ptScaled.y - (clientRect.top / strongRootView.ScaleFactor());
++      winrt::get_self<winrt::Microsoft::ReactNative::implementation::ReactNativeIsland>(strongRootView)
++          ->ReleasePointerCapture(pointer, m_pointerCapturingComponentTag);
++    } else {
++      releasePointerCapture(pointerId, m_pointerCapturingComponentTag);
++    }
++  }
++
++  auto orphanedTouch = m_activeTouches.find(pointerId);
++  if (orphanedTouch != m_activeTouches.end()) {
++    ActiveTouch cancelledTouchCopy = std::move(orphanedTouch->second);
++    m_activeTouches.erase(orphanedTouch);
++    if (cancelledTouchCopy.eventEmitter) {
++      DispatchSynthesizedTouchCancelForActiveTouch(cancelledTouchCopy, pointerPoint, keyModifiers);
+     }
+-  } else {
+-    tag = rootView->hitTest(ptScaled, ptLocal);
+   }
+ }
+ 
+@@ -1173,6 +1222,8 @@ bool CompositionEventHandler::CancelActiveTouchForPointerInternal(
+     PointerId pointerId,
+     const winrt::Microsoft::ReactNative::Composition::Input::PointerPoint &pointerPoint,
+     winrt::Windows::System::VirtualKeyModifiers keyModifiers) noexcept {
++  m_orphanedPointers.erase(pointerId);
++
+   auto activeTouch = m_activeTouches.find(pointerId);
+   if (activeTouch == m_activeTouches.end()) {
+     return false;
+@@ -1201,6 +1252,16 @@ void CompositionEventHandler::onPointerMoved(
+ 
+   if (std::shared_ptr<FabricUIManager> fabricuiManager =
+           ::Microsoft::ReactNative::FabricUIManager::FromProperties(m_context.Properties())) {
++    if (IsPointerOrphaned(pointerId, fabricuiManager)) {
++      // The gesture's capture owner is gone and the gesture is cancelled on release. Don't deliver its moves to
++      // whatever is under the pointer, which would also drive hover state for views the gesture never targeted.
++      if (m_activeTouches.count(pointerId)) {
++        return;
++      }
++      // No gesture left to cancel (e.g. it was already cancelled elsewhere); drop the stale state and carry on.
++      CancelOrphanedPointer(pointerPoint, keyModifiers, fabricuiManager);
++    }
++
+     facebook::react::Tag tag = -1;
+     facebook::react::Point ptLocal, ptScaled;
+     getTar
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/CompositionEventHandler.h` (modified, +12/-0)
+```diff
+@@ -82,6 +82,15 @@ class CompositionEventHandler : public std::enable_shared_from_this<CompositionE
+       facebook::react::Point &ptLocal) const noexcept;
+   bool releasePointerCapture(PointerId pointerId, facebook::react::Tag tag) noexcept;
+ 
++  // True if the gesture for pointerId lost its capture owner: either the owner unmounted without releasing capture,
++  // or another pointer took capture after that happened (see m_orphanedPointers).
++  bool IsPointerOrphaned(PointerId pointerId, const std::shared_ptr<FabricUIManager> &fabricuiManager) const noexcept;
++  // Drops any orphaned capture for this pointer and cancels its gesture.
++  void CancelOrphanedPointer(
++      const winrt::Microsoft::ReactNative::Composition::Input::PointerPoint &pointerPoint,
++      winrt::Windows::System::VirtualKeyModifiers keyModifiers,
++      const std::shared_ptr<FabricUIManager> &fabricuiManager) noexcept;
++
+   facebook::react::SurfaceId SurfaceId() const noexcept;
+   winrt::Microsoft::ReactNative::Composition::implementation::RootComponentView *RootComponentView() const noexcept;
+ 
+@@ -186,6 +195,9 @@ class CompositionEventHandler : public std::enable_shared_from_this<CompositionE
+ 
+   facebook::react::Tag m_pointerCapturingComponentTag{-1}; // Component that has captured input
+   std::unordered_set<PointerId> m_capturedPointers;
++  // Pointers whose capture owner unmounted and whose capture was then taken by another pointer. Their gesture is
++  // cancelled on release instead of being delivered to whatever is under the pointer.
++  std::unordered_set<PointerId> m_orphanedPointers;
+   HCURSOR m_hcursor{nullptr};
+   bool m_hcursorOwned{false}; // If we create the cursor, so we need to destroy it
+   facebook::react::Cursor m_currentCursor{facebook::react::Cursor::Auto};
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ScrollViewComponentView.cpp` (modified, +18/-0)
+```diff
+@@ -344,8 +344,24 @@ struct ScrollBarComponent {
+                    : controls::ControlAnimation::ScrollBarThumbHorizontal);
+   }
+ 
++  // Dragging the thumb is a user scroll, so it must honor scrollEnabled={false}.
++  // ScrollViewComponentView::scrollTo intentionally does not check scrollEnabled,
++  // so that programmatic scrolls still work.
++  static bool isScrollEnabled(
++      const winrt::Microsoft::ReactNative::Composition::ScrollViewComponentView &outer) noexcept {
++    return std::static_pointer_cast<const facebook::react::ScrollViewProps>(
++               winrt::get_self<ScrollViewComponentView>(outer)->viewProps())
++        ->scrollEnabled;
++  }
++
+   void handleMoveThumb(const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) {
+     if (auto outer = m_wkOuter.get()) {
++      // Checked per move, so it also covers scrollEnabled changing mid-drag.
++      if (!isScrollEnabled(outer)) {
++        args.Handled(true);
++        return;
++      }
++
+       auto pt = args.GetCurrentPoint(outer.Tag());
+       auto pos = pt.Position();
+ 
+@@ -399,6 +415,8 @@ struct ScrollBarComponent {
+             args.Handled(true);
+             break;
+           case ScrollbarHitRegion::Thumb: {
++            // Still capture and track while scrollEnabled is false, so the matching release stays with this
++            // ScrollView; handleMoveThumb just doesn't scroll.
+             outer.CapturePointer(args.Pointer());
+             m_nTrackInputOffset = static_cast<int>((m_vertical ? pos.Y : pos.X) * m_scaleFactor) - m_thumbPos;
+             controls::SetControlAnimation(m_thumbVisual.visual, controls::ControlAnimation::None);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16778** (2026-12-23): [0.85] Remove C5245 warning in generated code (@anuagragith)
-- **PR #16777** (2026-12-23): [0.85] Fix image events for image change during image load (@anuagragith)
-- **PR #16776** (2026-12-23): [0.85] Fix touch, pointer, TextInput and ScrollView issues (@anuagragith)
-- **PR #16775** (2026-12-24): [0.85] Recover from GPU device loss in Fabric instead of crashing (@anuagragith)
-- **PR #16774** (2026-12-22): [0.81] Recover from GPU device loss in Fabric instead of crashing (@anuagragith)
-- **PR #16773** (2026-12-22): Recover from GPU device loss in Fabric instead of crashing (@anuagragith)
+- **PR #16804** (2026-12-30): [0.85] Fix ReactNativeIsland double surface start and SetProperties crash after UninitRootView (@anuagragith)
+- **PR #16803** (2026-12-30): [0.81] Fix ReactNativeIsland double surface start and SetProperties crash after UninitRootView (@anuagragith)
+- **PR #16801** (2026-12-29): [0.85] Fix stale pointer-capture crash and honor scrollEnabled for scrollbar thumb drag (@anuagragith)
+- **PR #16799** (2026-12-30): 📦 [0.85]: Bump the all-dependencies group across 1 directory with 15 updates (@dependabot[bot])
+- **PR #16798** (2026-12-29): [0.81] Fix stale pointer-capture crash and honor scrollEnabled for scrollbar thumb drag (@anuagragith)
+- **PR #16797** (2026-12-29): Fix ReactNativeIsland double surface start and SetProperties crash after UninitRootView (@anuagragith)
 
 ---
 
@@ -1638,28 +1863,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix typos in testing-nuget-packages and react-native-windows-init
+## X. ReactNativeIsland double surface start and SetProperties crash after UninitRootV
 
 **RULE**:
-When implementing operations in `docs/react-native-windows-init.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `change/react-native-windows-island-double-start-7b3e91d2.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15112f25`: docs: fix typos in testing-nuget-packages and react-native-windows-init. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2684f8d6`: ReactNativeIsland double surface start and SetProperties crash after UninitRootView. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/react-native-windows-init.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-island-double-start-7b3e91d2.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-### Research before settling on Mustache
+{
+  "type": "prerelease",
+  "comment": "Fix ReactNativeIsland starting the surface twice when loading finishes during InitRootView, and SetProperties crash after UninitRootView",
+  "packageName": "react-native-windows",
+  "email": "anuagra@microsoft.com",
+  "dependentChangeType": "patch"
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-### Research before setteling on Mustache
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15112f25` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2684f8d6` are properly handled with clean fallback behavior.

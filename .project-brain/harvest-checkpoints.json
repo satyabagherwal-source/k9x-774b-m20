@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T00:57:11.351Z",
+  "last_updated": "2027-01-01T01:17:09.125Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3592,14 +3592,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "066466355874442ea78761fa7b043cbe13a02f71dc540e815243c5f1a1174fd9",
-      "verified_at": "2027-01-01T00:04:30.764Z",
+      "content_hash": "2d83739743757286d65156afddebe664215beda12ea37fe2cb784f5d3d406b54",
+      "verified_at": "2027-01-01T01:17:09.124Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T00:04:30.764Z"
+      "last_updated": "2027-01-01T01:17:09.124Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -4042,14 +4042,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "c9ebb50c71a203498cdd1181f4be3df68a3b3be9679a30d2cfd6602b255d7765",
-      "verified_at": "2026-12-30T16:46:10.127Z",
+      "content_hash": "3014b2c676b58096796cb1b8752f9738134f72cb19ec24574a0183ccb9259bdb",
+      "verified_at": "2027-01-01T01:16:52.221Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T16:46:10.127Z"
+      "last_updated": "2027-01-01T01:16:52.221Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -7882,14 +7882,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-citusdata-citus",
-      "content_hash": "1f4a6d4aec699a3f56bf9e8a187997b92db4fa695e396cbfb5c73b6c60920596",
-      "verified_at": "2026-12-30T13:56:24.385Z",
+      "content_hash": "b4adf33f5554e3f3e5bc93d266591b07b7be8212852272ba3d5cf8e77abe9756",
+      "verified_at": "2027-01-01T01:17:05.524Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T13:56:24.385Z"
+      "last_updated": "2027-01-01T01:17:05.525Z"
     },
     "reshaped-ui/reshaped": {
       "repository": "reshaped-ui/reshaped",
@@ -10672,14 +10672,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-emberstack-kubernetes-reflector",
-      "content_hash": "aea7b838b10f0b74eb6b5c682c0a2d774eb6fa71bdca5898c60db6b416783ddd",
-      "verified_at": "2026-12-23T19:15:43.930Z",
+      "content_hash": "3e32c1970a1166b95e3dfd7f2f29b6f850ef10962287c21531ef5dc98a7c4c21",
+      "verified_at": "2027-01-01T01:16:58.767Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T19:15:43.930Z"
+      "last_updated": "2027-01-01T01:16:58.767Z"
     },
     "arxanas/git-branchless": {
       "repository": "arxanas/git-branchless",
@@ -11347,14 +11347,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-react-native-windows",
-      "content_hash": "13a1483e0d235cc8a6bb35e27697eff0055a9b31c5a24071b41d26049a35e9f0",
-      "verified_at": "2026-12-27T23:32:36.349Z",
+      "content_hash": "f68b976ae9dfd264a45782e9b8a64d3d8621aa9e67c0b9fd54dc52d17ce6ecce",
+      "verified_at": "2027-01-01T01:16:59.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T23:32:36.349Z"
+      "last_updated": "2027-01-01T01:16:59.269Z"
     },
     "paradedb/paradedb": {
       "repository": "paradedb/paradedb",
@@ -19821,15 +19821,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-fusioncow-sulphur-3",
-      "content_hash": "36db377929a34bc7b14b7543d1aafe35476dab16c8462565ba692d0664bc2733",
-      "verified_at": "2026-12-30T23:03:59.074Z",
+      "learning_id": "learn-huggingface-sulphurai-sulphur-3",
+      "content_hash": "f6d9b8ce0d9896e4631bbbc0979b31d440aebaf112a6d102a9fa304757d899f9",
+      "verified_at": "2027-01-01T01:16:49.872Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T23:03:59.074Z"
+      "last_updated": "2027-01-01T01:16:49.872Z"
     },
     "PrunaAI/P-Image-OSS-Comfy": {
       "repository": "PrunaAI/P-Image-OSS-Comfy",

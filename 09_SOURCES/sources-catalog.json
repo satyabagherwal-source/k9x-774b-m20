@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "c19b3c05",
+    "sourceVersion": "3508c3d4",
     "license": "MIT",
-    "contentHash": "066466355874442ea78761fa7b043cbe13a02f71dc540e815243c5f1a1174fd9",
-    "lastHarvestedAt": "2027-01-01T00:04:30.754Z",
+    "contentHash": "2d83739743757286d65156afddebe664215beda12ea37fe2cb784f5d3d406b54",
+    "lastHarvestedAt": "2027-01-01T01:17:09.109Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -5173,10 +5173,10 @@
     "repository": "citusdata/citus",
     "platform": "github",
     "sourceUrl": "https://github.com/citusdata/citus",
-    "sourceVersion": "966f90a3",
+    "sourceVersion": "0f57d478",
     "license": "AGPL-3.0",
-    "contentHash": "1f4a6d4aec699a3f56bf9e8a187997b92db4fa695e396cbfb5c73b6c60920596",
-    "lastHarvestedAt": "2026-12-30T13:56:24.372Z",
+    "contentHash": "b4adf33f5554e3f3e5bc93d266591b07b7be8212852272ba3d5cf8e77abe9756",
+    "lastHarvestedAt": "2027-01-01T01:17:05.511Z",
     "learningId": "learn-github-citusdata-citus"
   },
   "reshaped-ui-reshaped": {
@@ -7083,10 +7083,10 @@
     "repository": "emberstack/kubernetes-reflector",
     "platform": "github",
     "sourceUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "sourceVersion": "584ff453",
+    "sourceVersion": "47d94a8c",
     "license": "MIT",
-    "contentHash": "aea7b838b10f0b74eb6b5c682c0a2d774eb6fa71bdca5898c60db6b416783ddd",
-    "lastHarvestedAt": "2026-12-23T19:15:43.921Z",
+    "contentHash": "3e32c1970a1166b95e3dfd7f2f29b6f850ef10962287c21531ef5dc98a7c4c21",
+    "lastHarvestedAt": "2027-01-01T01:16:58.753Z",
     "learningId": "learn-github-emberstack-kubernetes-reflector"
   },
   "arxanas-git-branchless": {
@@ -7533,10 +7533,10 @@
     "repository": "microsoft/react-native-windows",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/react-native-windows",
-    "sourceVersion": "15112f25",
+    "sourceVersion": "2684f8d6",
     "license": "NOASSERTION",
-    "contentHash": "13a1483e0d235cc8a6bb35e27697eff0055a9b31c5a24071b41d26049a35e9f0",
-    "lastHarvestedAt": "2026-12-27T23:32:36.159Z",
+    "contentHash": "f68b976ae9dfd264a45782e9b8a64d3d8621aa9e67c0b9fd54dc52d17ce6ecce",
+    "lastHarvestedAt": "2027-01-01T01:16:59.254Z",
     "learningId": "learn-github-microsoft-react-native-windows"
   },
   "paradedb-paradedb": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "6b528cec",
+    "sourceVersion": "145663f1",
     "license": "MIT",
-    "contentHash": "8069cf01298e7c9fff0ce75e99710ada1296e625f246e1a6e1ec0b7eed1145fd",
-    "lastHarvestedAt": "2026-12-30T00:58:55.387Z",
+    "contentHash": "3014b2c676b58096796cb1b8752f9738134f72cb19ec24574a0183ccb9259bdb",
+    "lastHarvestedAt": "2027-01-01T01:16:51.957Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {
@@ -13155,8 +13155,8 @@
     "sourceUrl": "https://huggingface.co/SulphurAI/Sulphur-3",
     "sourceVersion": "hf-sulphurai-sulphur-3",
     "license": "Open-Source",
-    "contentHash": "ceec88028062765b758233a709b7f94f24d648eb01ea624e1a056fab18a3cfb7",
-    "lastHarvestedAt": "2026-12-17T19:29:59.935Z",
+    "contentHash": "f6d9b8ce0d9896e4631bbbc0979b31d440aebaf112a6d102a9fa304757d899f9",
+    "lastHarvestedAt": "2027-01-01T01:16:49.857Z",
     "learningId": "learn-huggingface-sulphurai-sulphur-3"
   },
   "apache-maka": {

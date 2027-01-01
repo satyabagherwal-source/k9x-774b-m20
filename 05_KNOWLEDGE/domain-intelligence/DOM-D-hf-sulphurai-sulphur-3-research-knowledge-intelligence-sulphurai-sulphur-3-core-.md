@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/SulphurAI/Sulphur-3",
   "source_version": "hf-sulphurai-sulphur-3",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T19:30:00.318Z",
+  "timestamp": "2027-01-01T01:16:50.604Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sulphurai-sulphur-3",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [SulphurAI/Sulphur-3](https://huggingface.co/SulphurAI/Sulphur-3) (Revision: `hf-sulphur`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T19:30:00.318Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T01:16:50.604Z`  
 > **Learning ID**: `learn-huggingface-sulphurai-sulphur-3`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/SulphurAI/Sulphur-3](https://huggingface.co/SulphurAI/Sulphur-3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T19:29:59.020Z  
+> **Harvest Timestamp**: 2027-01-01T01:16:48.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1587038 downloads | 1646 likes
+- **Stars / Engagement**: 970508 downloads | 1700 likes
 
 ---
 

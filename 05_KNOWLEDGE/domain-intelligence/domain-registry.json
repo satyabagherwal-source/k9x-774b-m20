@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T00:57:54.053Z",
+  "last_updated": "2027-01-01T01:17:20.643Z",
   "total_records": 5136,
   "domains": {
     "A": {
@@ -18975,10 +18975,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "8b6823622123f1d93dff1e4f9933a81140de812e897c42ff91f36f894992439a",
-      "created_at": "2026-12-30T16:46:11.324Z"
+      "content_hash": "2c82f6934db39999d5aaa6927bd55233de1af56fe22a5fba0a36a28c9e5cfce9",
+      "created_at": "2027-01-01T01:16:53.621Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -18986,8 +18986,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "1c7b77c04d92da97fbaea81c8c08cd78388efeaa95906f2d52a801e82cd55050",
-      "created_at": "2026-12-30T00:59:20.611Z"
+      "content_hash": "c2f7c4a5ad4c2aa9f345739d32dbadf96754560972a3ee7a6e63d912c74e2732",
+      "created_at": "2027-01-01T01:17:15.798Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -21414,8 +21414,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "82ca33befd8f02eb990eaa08b8beb5fc33f72570cac2c4f1b96af5596bca1a0d",
-      "created_at": "2027-01-01T00:04:31.572Z"
+      "content_hash": "128abad46987ce0671972d79a58bc4826756ffce12fd377fe016d1e6bbfc4d6e",
+      "created_at": "2027-01-01T01:17:10.260Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -22689,8 +22689,8 @@
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "repository": "microsoft/react-native-windows",
-      "content_hash": "a125709f2ec12c6d511015a185e21e5a5cba7aed9f8d510d94271ed3c20e34f8",
-      "created_at": "2026-12-27T23:32:37.323Z"
+      "content_hash": "2b6f984b7d9c4fb2d1e3061a7897041e5a49fcc8b2394167bb5b668ef6bbe2b5",
+      "created_at": "2027-01-01T01:17:00.561Z"
     },
     "DOM-D-31A60A1E": {
       "record_id": "DOM-D-31A60A1E",
@@ -22791,8 +22791,8 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-learnings-technical-construction-intelligence-mic.md",
       "repository": "microsoft-react-native-windows-learnings",
-      "content_hash": "5ecb89fa41b644f074be8c164a9511d197e0537faa2cbd05b70d5cb92f99bf2a",
-      "created_at": "2026-12-27T23:33:25.259Z"
+      "content_hash": "5ffb86515d2a7721f85da82bfc8615d691cd8e4d0a3741f838f743c92e4a56f5",
+      "created_at": "2027-01-01T01:17:20.643Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants",
@@ -30017,8 +30017,8 @@
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "repository": "citusdata/citus",
-      "content_hash": "c7c1bbcdf6e3e51de3031568a7b1444bebe08acf27a998dbdfd4411e89b4c623",
-      "created_at": "2026-12-30T13:56:25.443Z"
+      "content_hash": "21e1879804d4c6d6bdaf4bb4d24fa635f6daf34f20d8f123e7ffe19af0b380df",
+      "created_at": "2027-01-01T01:17:06.654Z"
     },
     "DOM-H-13452896": {
       "record_id": "DOM-H-13452896",
@@ -31536,8 +31536,8 @@
       "title": "Architecture Intelligence: emberstack/kubernetes-reflector Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-emberstack-kubernetes-reflector-architecture-intelligence-emberstack-kubernetes-.md",
       "repository": "emberstack/kubernetes-reflector",
-      "content_hash": "c61fc3b266f8f882248f60f4dbe438ddb073e7b0998d5dead3caff3a81a72182",
-      "created_at": "2026-12-23T19:15:44.688Z"
+      "content_hash": "4615cd275dda3e90c39f864ef594fa08a5bf50167f3ae3e6410fa475893353db",
+      "created_at": "2027-01-01T01:16:59.991Z"
     },
     "domain_intelligence-design-intelligence-nanbeige-nanbeige4-3-33b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",
@@ -41299,10 +41299,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-sulphurai-sulphur-3-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "repository": "SulphurAI/Sulphur-3",
-      "content_hash": "dffcac553549a1f80c76bcadd499f030b1b9a03802036207944d51a849875c1b",
-      "created_at": "2026-12-30T23:03:59.484Z"
+      "content_hash": "36c6d4ff05b2fdff869eef980cd1a43c86e8954576f909e63e5077787731aa06",
+      "created_at": "2027-01-01T01:16:50.606Z"
     },
     "DOM-D-3CF395C7": {
       "record_id": "DOM-D-3CF395C7",
@@ -41352,8 +41352,8 @@
       "title": "Research & Knowledge Intelligence: hf-sulphurai-sulphur-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-learnings-research-knowledge-intelligence-hf-sulphurai-su.md",
       "repository": "hf-sulphurai-sulphur-3-learnings",
-      "content_hash": "ab37b3b9014e875c008f094bb021db2f8bab4df78175f8180a7644ff3cb2cec9",
-      "created_at": "2026-12-17T19:30:24.636Z"
+      "content_hash": "ca68c7fc0d46d4f26fb08f904296b01fa51b66508041536c6d0ab30348e8fe4b",
+      "created_at": "2027-01-01T01:17:17.855Z"
     },
     "DOM-D-8372CBCD": {
       "record_id": "DOM-D-8372CBCD",

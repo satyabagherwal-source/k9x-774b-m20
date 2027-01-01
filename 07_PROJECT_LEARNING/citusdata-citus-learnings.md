@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source**: github ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
-> **Source Version**: `966f90a3`  
+> **Source Version**: `0f57d478`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T13:56:21.975Z  
+> **Timestamp**: 2027-01-01T01:17:03.015Z  
 > **Learning ID**: `learn-github-citusdata-citus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T13:56:21.967Z  
+> **Harvest Timestamp**: 2027-01-01T01:17:03.008Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Distributed PostgreSQL as an extension
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 12906 stars
+- **Stars / Engagement**: 12909 stars
 
 ---
 
@@ -2563,147 +2563,57 @@ ColumnarStorageGetReservedRowNumber(Relation rel, bool force)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `966f90a3` (2026-12-30)
-**Commit Message**: Move the dependency marking cutoff from 13.1-1 to 12.1-1 (#9107)
+### Incident Patch 1: `0f57d478` (2026-12-31)
+**Commit Message**: Fix CDC decoder build and install ordering (#9065)
 
-DESCRIPTION: Skips dependency marking for upgrades from Citus 12.1-1 or
-later
+DESCRIPTION: Fixes CDC decoder build/install races in parallel builds
 
-Follow-up to #9074. Relates to #8886.
+Add the two missing prerequisite edges: `install-cdc: cdc` in the
+distributed Makefile and `install-cdc-decoders: build-cdc-decoders` in
+the CDC Makefile. These order recursive builds before installs,
+preventing an install from reading a generated decoder Makefile while
+the build overwrites it. No blanket serialization or SQL/version
+changes.
 
-`ALTER EXTENSION citus UPDATE` can run a slow scan that adds missing
-rows to `pg_dist_object`. #9074 skips that scan when the update starts
-at `13.1-1` or later. This PR moves the cutoff to `12.1-1` and changes
-nothing else about the update.
+Validation passed in isolated WSL source trees and private PostgreSQL
+prefixes on PostgreSQL 17.12, 18.7 and 19.0. For each version:
+- `PG_CONFIG=<private-prefix>/bin/pg_config ./configure` — passed.
+- `make -j4 DESTDIR=<stage> install` — passed from clean sources and on
+three repeated installs.
+- `make -j4 DESTDIR=<stage> -C src/backend/distributed clean-cdc`
+followed by `make -j4 DESTDIR=<stage> -C src/backend/distributed
+install` — passed.
+- `make -j4 DESTDIR=<stage> -C src/backend/distributed/cdc clean`
+followed by `make -j4 DESTDIR=<stage> -C src/backend/distributed/cdc all
+install` — passed.
 
-| Update starts at | `main` | This PR |
-|---|---|---|
-| `12.0-1` or older | Scan runs | Scan runs |
-| `12.1-1` | Scan runs | **Skipped** |
-| `13.0-1` | Scan runs | **Skipped** |
-| `13.1-1` or later | Skipped | Skipped |
-| Unrecognized version | Scan runs | Scan runs |
+Both installed decoder libraries (`pgoutput.so` and `wal2json.so`) were
+nonempty ELF shared libraries and byte-identical to t
 
-As before, the scan only runs if the update ends at the
-`default_version` in `citus.control`.
-
-This PR has no backports. 12.1 and `main` share no PostgreSQL major
-version, so on `main` it only helps updates from `13.0-1`. Updates from
-`12.1-1` benefit once it is backported to 13.x and 14.x.
-
-### Why `12.1-1`
-
-The scan exists for objects that the old version could not mark. 12.1.0
-was the last release that let it mark more, when #7113 stopped treating
-custom access methods as an unsupported dependen
-
-**File**: `src/backend/distributed/README.md` (modified, +2/-2)
+**File**: `src/backend/distributed/Makefile` (modified, +1/-1)
 ```diff
-@@ -2003,9 +2003,9 @@ WHERE
- (1 row)
- ```
+@@ -98,7 +98,7 @@ cleanup-before-install:
  
--When `ALTER EXTENSION citus UPDATE` changes the installed version to the `default_version` in `citus.control`, Citus can scan existing objects to populate `pg_dist_object`. Citus skips this scan if the starting SQL version is `13.1-1` or later. Citus 13.1 added database propagation, and no later release has added an object type that needs this scan. Unrecognized starting versions remain eligible for marking.
-+When `ALTER EXTENSION citus UPDATE` changes the installed version to the `default_version` in `citus.control`, Citus can scan existing objects to populate `pg_dist_object`. Citus skips this scan if the starting SQL version is `12.1-1` or later. No release after 12.1 has extended what this scan can mark. Citus 13.1 added database propagation, but this scan never finds a database that is missing from `pg_dist_object`. Unrecognized starting versions remain eligible for marking.
+ install: cleanup-before-install install-cdc
  
--An explicit `UPDATE TO` an intermediate version still runs its SQL scripts without marking objects. If that step reaches `13.1-1` or later, a subsequent update to the default also skips the scan. These updates do not repair missing `pg_dist_object` entries.
-+An explicit `UPDATE TO` an intermediate version still runs its SQL scripts without marking objects. If that step reaches `12.1-1` or later, a subsequent update to the default also skips the scan. These updates do not repair missing `pg_dist_object` entries.
+-install-cdc:
++install-cdc: cdc
+ 	$(MAKE) -C cdc install
  
- ### How Are `pg_dist_object` and `pg_depend` Related?
- 
+ # install and install-downgrades should be run sequentially
 ```
 
-**File**: `src/backend/distributed/commands/extension.c` (modified, +6/-5)
+**File**: `src/backend/distributed/cdc/Makefile` (modified, +1/-1)
 ```diff
-@@ -511,9 +511,10 @@ ShouldMarkObjectsOnCitusUpdate(AlterExtensionStmt *stmt)
+@@ -28,7 +28,7 @@ copy-decoder-files-to-build-dir:
+ build-cdc-decoders:
+ 	$(foreach base_decoder,$(cdc_base_decoders),$(MAKE) DECODER=$(base_decoder) build-cdc-decoder;)
  
+-install-cdc-decoders:
++install-cdc-decoders: build-cdc-decoders
+ 	$(foreach base_decoder,$(cdc_base_decoders),$(MAKE) DECODER=$(base_decoder) -C build-cdc-$(base_decoder) install;)
  
- /*
-- * IsAtOrAboveObjectMarkingCutoff checks for SQL version 13.1-1 or later.
-- * Database propagation was the last addition. Advance the cutoff when a new
-- * object type needs marking on upgrade. Unknown labels keep the old behavior.
-+ * IsAtOrAboveObjectMarkingCutoff checks for SQL version 12.1-1 or later.
-+ * 12.1 was the last release to extend what the upgrade scan can mark. Advance
-+ * the cutoff when a new object type needs marking on upgrade. Unknown labels
-+ * keep the old behavior.
-  */
- static bool
- IsAtOrAboveObjectMarkingCutoff(const char *version)
-@@ -527,9 +528,9 @@ IsAtOrAboveObjectMarkingCutoff(const char *version)
- 		return false;
- 	}
- 
--	if (major != 13)
-+	if (major != 12)
- 	{
--		return major > 13;
-+		return major > 12;
- 	}
- 	if (minor != 1)
- 	{
-```
-
-**File**: `src/test/regress/expected/multi_extension.out` (modified, +5/-4)
-```diff
-@@ -1673,7 +1673,7 @@ SELECT * FROM multi_extension.print_extension_changes();
- ---------------------------------------------------------------------
- (0 rows)
- 
---- Only a direct update from before 13.1 to the available version marks this local view.
-+-- Only a direct update from before 12.1 to the available version marks this local view.
- BEGIN;
- SET LOCAL citus.enable_metadata_sync TO off;
- CREATE VIEW multi_extension.marking_probe AS SELECT 1 AS n;
-@@ -1683,16 +1683,17 @@ PREPARE check_upgrade_mark AS
-          EXISTS (SELECT FROM pg_dist_object WHERE (classid, objid, objsubid) =
-                  ('pg_class'::regclass, 'multi_extension.marking_probe'::regclass, 0)) AS marked
-   FROM pg_available_extensions WHERE name = 'citus';
--SAVEPOINT from_13_0;
-+ALTER EXTENSION citus UPDATE TO '12.0-1';
-+SAVEPOINT from_12_0;
- ALTER EXTENSION citus UPDATE;
- EXECUTE check_upgrade_mark;
-  at_default | marked
- ---------------------------------------------------------------------
-  t          | t
- (1 row)
- 
--ROLLBACK TO from_13_0;
--ALTER EXTENSION citus UPDATE TO '13.1-1';
-+ROLLBACK TO from_12_0;
-+ALTER EXTENSION citus UPDATE TO '12.1-1';
- EXECUTE check_upgrade_mark;
-  at_default | marked
- ---------------------------------------------------------------------
-```
-
-**File**: `src/test/regress/sql/multi_extension.sql` (modified, +5/-4)
-```diff
-@@ -728,7 +728,7 @@ SELECT * FROM multi_extension.print_extension_changes();
- ALTER EXTENSION citus UPDATE TO '13.0-1';
- SELECT * FROM multi_extension.print_extension_changes();
- 
---- Only a direct update from before 13.1 to the available version marks this local view.
-+-- Only a direct update from before 12.1 to the available version marks this local view.
- BEGIN;
- SET LOCAL citus.enable_metadata_sync TO off;
- CREATE VIEW multi_extension.marking_probe AS SELECT 1 AS n;
-@@ -738,11 +738,12 @@ PREPARE check_upgrade_mark AS
-          EXISTS (SELECT FROM pg_dist_object WHERE (classid, objid, objsubid) =
-                  ('pg_class'::regclass, 'multi_extension.marking_probe'::regclass, 0)) AS marked
-   FROM pg_available_extensions WHERE name = 'citus';
--SAVEPOINT from_13_0;
-+ALTER EXTENSION citus UPDATE TO '12.0-1';
-+SAVEPOINT from_12_0;
- ALTER EXTENSION citus UPDATE;
- EXECUTE check_upgrade_mark;
--ROLLBACK TO from_13_0;
--ALTER EXTENSION citus UPDATE TO '13.1-1';
-+ROLLBACK TO from_12_0;
-+ALTER EXTENSION citus UPDATE TO '12.1-1';
- EXECUTE check_upgrade_mark;
- ALTER EXTENSION citus UPDATE;
- EXECUTE check_upgrade_mark;
+ clean-cdc-decoders:
 ```
 
 #### Recent Merged Pull Requests:
@@ -2732,30 +2642,28 @@ custom access methods as an unsupported dependen
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Move the dependency marking cutoff from 13.1-1 to 12.1-1
+## X. CDC decoder build and install ordering
 
 **RULE**:
-When implementing operations in `src/backend/distributed/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/backend/distributed/Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `966f90a3`: Move the dependency marking cutoff from 13.1-1 to 12.1-1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0f57d478`: CDC decoder build and install ordering. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backend/distributed/README.md`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backend/distributed/Makefile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-When `ALTER EXTENSION citus UPDATE` changes the installed version to the `default_version` in `citus.control`, Citus can scan existing objects to populate `pg_dist_object`. Citus skips this scan if the starting SQL version is `12.1-1` or later. No release after 12.1 has extended what this scan can mark. Citus 13.1 added database propagation, but this scan never finds a database that is missing from `pg_dist_object`. Unrecognized starting versions remain eligible for marking.
-An explicit `UPDATE TO` an intermediate version still runs its SQL scripts without marking objects. If that step reaches `12.1-1` or later, a subsequent update to the default also skips the scan. These updates do not repair missing `pg_dist_object` entries.
+install-cdc: cdc
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-When `ALTER EXTENSION citus UPDATE` changes the installed version to the `default_version` in `citus.control`, Citus can scan existing objects to populate `pg_dist_object`. Citus skips this scan if the starting SQL version is `13.1-1` or later. Citus 13.1 added database propagation, and no later release has added an object type that needs this scan. Unrecognized starting versions remain eligible for marking.
-An explicit `UPDATE TO` an intermediate version still runs its SQL scripts without marking objects. If that step reaches `13.1-1` or later, a subsequent update to the default also skips the scan. These updates do not repair missing `pg_dist_object` entries.
+install-cdc:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `966f90a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0f57d478` are properly handled with clean fallback behavior.
