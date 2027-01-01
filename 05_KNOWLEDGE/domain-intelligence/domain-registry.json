@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T03:26:04.454Z",
+  "last_updated": "2027-01-01T03:39:06.288Z",
   "total_records": 5137,
   "domains": {
     "A": {
@@ -20115,8 +20115,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "01c47af0542e14f43d1dadfaca77c227ec2d21fd7492a8803f0818195b5fed69",
-      "created_at": "2026-12-30T03:30:44.276Z"
+      "content_hash": "16ff25cd6c72351e9d15787782de56209f1d022f9002cc1643f11c51188508d1",
+      "created_at": "2027-01-01T03:38:44.515Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -20133,8 +20133,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "e2d61416a84805eb5dfda062f29fbdabbfb2a04411b39437d3237d263bc4eb15",
-      "created_at": "2026-12-30T03:30:59.940Z"
+      "content_hash": "be84b4ac8e58a9749c3e848cd6c8de85456df56c4990398fb9521af1a2805bb2",
+      "created_at": "2027-01-01T03:39:02.907Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -26396,8 +26396,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "7bc6e3d08c4dbdcbdceb9a725bee8724667210998f7a22ca97875a0c8a53e0fe",
-      "created_at": "2026-12-30T17:12:16.483Z"
+      "content_hash": "e8dc5141151f64843808e2a1ea8024886ec2309348c7dcee53f7464ec9f3122b",
+      "created_at": "2027-01-01T03:38:58.388Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -26414,8 +26414,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "f1d5c303831520d84529f5c9552fe442df3c365c8d98f488b5dbd8ded73602a7",
-      "created_at": "2026-12-30T17:12:25.279Z"
+      "content_hash": "d57f7a5a8ecaf807338bde47d4994121fe3a0037d6d53cb4a1b221e67e6296f9",
+      "created_at": "2027-01-01T03:39:06.288Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",
@@ -45441,8 +45441,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-1-learnings-research-knowledge-intelligence-hf-aleph-al.md",
       "repository": "hf-aleph-alpha-kolibri-1.1-learnings",
-      "content_hash": "1d4fd9ac93a72b3f4ac1c27699a9e374cc9d849b5cdd2acca7de8b6bbc67783b",
-      "created_at": "2026-12-17T21:36:25.575Z"
+      "content_hash": "85d9262861c506cac62f855b2fd82741286390d607bff08a6de1d44b0b992752",
+      "created_at": "2027-01-01T03:39:04.164Z"
     },
     "domain_intelligence-search-distribution-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-kubeedge-kubeedge-core-invariants",
@@ -59934,8 +59934,8 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-1-research-knowledge-intelligence-aleph-alpha-bienenelf.md",
       "repository": "Aleph-Alpha/Bienenelfe-1.1",
-      "content_hash": "121256da41831d9ffba860179537172624e5e339dfb389531054cce339057dd2",
-      "created_at": "2026-12-17T21:35:26.974Z"
+      "content_hash": "596c0a50bb3a0e90e34706498f1341fe4d08a9fcd79eeb4ac83d9381c0aaea32",
+      "created_at": "2027-01-01T03:38:42.347Z"
     },
     "DOM-D-3283F486": {
       "record_id": "DOM-D-3283F486",

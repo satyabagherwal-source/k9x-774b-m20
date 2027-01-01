@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T03:25:18.550Z",
+  "last_updated": "2027-01-01T03:38:57.577Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8557,14 +8557,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "fd14dbb8afc560501077a5889ccda3eb298985c7d5d7ac7555bd8684b92faa71",
-      "verified_at": "2026-12-30T17:12:15.365Z",
+      "content_hash": "306e3b0af14d46de3e678709cbbf225505e5645cb4a5a10789c97a7324c4c34e",
+      "verified_at": "2027-01-01T03:38:57.576Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T17:12:15.365Z"
+      "last_updated": "2027-01-01T03:38:57.576Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -11437,14 +11437,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "bf166ce13250c7cb988da6bc6d2e1cd4cc9e86835849ba70649b6446beb2c353",
-      "verified_at": "2026-12-30T03:30:43.125Z",
+      "content_hash": "a6b431609df43e5a374072b093d4c43180d6fdbda2ced3ce816f538540ee02b0",
+      "verified_at": "2027-01-01T03:38:43.755Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T03:30:43.125Z"
+      "last_updated": "2027-01-01T03:38:43.755Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",
@@ -21457,14 +21457,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1-1",
-      "content_hash": "c49ec5aff71fba458ea233a28033ae846e5ac60a17c5d283e9e6347c430e8f79",
-      "verified_at": "2026-12-17T21:35:26.467Z",
+      "content_hash": "819460b89eddf88bea490e504dadd7b0b6cc26717110120fb18eba437b42eb41",
+      "verified_at": "2027-01-01T03:38:41.899Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:35:26.467Z"
+      "last_updated": "2027-01-01T03:38:41.899Z"
     },
     "ai-coustics/quail-voice-focus": {
       "repository": "ai-coustics/quail-voice-focus",

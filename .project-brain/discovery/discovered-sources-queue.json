@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T02:27:05.897Z",
+  "updated_at": "2027-01-01T03:39:05.053Z",
   "stats": {
-    "total_discovered": 25257,
-    "approved_pending_harvest": 24031,
+    "total_discovered": 25259,
+    "approved_pending_harvest": 24033,
     "harvested_count": 0,
     "rejected_count": 1226,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24007,
+      "COMMUNITY_AND_EXPERT": 24009,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -547108,6 +547108,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
         "fileName": "msasikanth-twine-learnings.md"
+      }
+    },
+    "SRC-AF5788F08E52": {
+      "id": "SRC-AF5788F08E52",
+      "url": "https://github.com/ytsaurus/ytsaurus/commit/e1aa5d01011f110213ed2443850d46ccb720641e",
+      "title": "https://github.com/ytsaurus/ytsaurus/commit/e1aa5d01011f110213ed2443850d46ccb720641e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T03:39:04.860Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
+        "fileName": "ytsaurus-ytsaurus-learnings.md"
+      }
+    },
+    "SRC-7A42DA882C6B": {
+      "id": "SRC-7A42DA882C6B",
+      "url": "https://github.com/ytsaurus/ytsaurus/commit/4493abe6e552aaed8ef65ee6a500149e3c77aa65",
+      "title": "https://github.com/ytsaurus/ytsaurus/commit/4493abe6e552aaed8ef65ee6a500149e3c77aa65",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T03:39:05.053Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
+        "fileName": "ytsaurus-ytsaurus-learnings.md"
       }
     }
   }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `8e47f2de`  
+> **Source Version**: `7c39b19e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T17:12:12.877Z  
+> **Timestamp**: 2027-01-01T03:38:56.265Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T17:12:12.870Z  
+> **Harvest Timestamp**: 2027-01-01T03:38:56.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1171,14 +1171,14 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1972** (2027-01-01): **The build from the current main is broken.**
+  *Symptoms*: ``` /home/Tony/Projects/ytsaurus/yt/yt/server/all> /home/Tony/Projects/ytsaurus/ya make -T --build=debug -j11 Configuring dependencies for platform default-linux-x86_64-debug Configuring dependencies for platform tools Error[-WBadFile]: in $B/library/cpp/yt/backtrace/absl_unwinder/libyt-backtrace-absl_unwinder.a: cannot find source file: absl_unwinder_default.cpp Configure error (use -k to proceed) ``` [Breaking change](https://github.com/ytsaurus/ytsaurus/commit/e1aa5d01011f110213ed2443850d46ccb720641e). 
+  **Post-Mortem & Fix Analysis**:
+  > Looking into it, thanks
+  > Should be fixed via https://github.com/ytsaurus/ytsaurus/commit/4493abe6e552aaed8ef65ee6a500149e3c77aa65
+
 - **Issue #1916** (2026-12-03): **DQ lock actor aborts on pending SetNode responses after a leader attribute write fails**
   *Symptoms*: ### Problem  A transient RPC error while publishing DQ leader attributes can abort `ytserver-yql-agent`. The DQ lock actor changes its state on the first failed attribute write without accounting for the other outstanding replies.  The defect is still present in the current local `main` checkout at `19dbdb2aac45f869ec8c02232152be26c956bd57` (verified by code inspection).  ### Mechanism  The affected code is [`yt/yql/providers/dq/actors/yt/lock.cpp`](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yql/providers/dq/actors/yt/lock.cpp):  1. `TLockRequest::SetInfoNodeAttributes()` acquires the publication state and sends multiple `TEvSetNode` requests for individual leader attributes. Several replies can be outstanding simultaneously. 2. `OnSetAttribute()` calls `Finish(result, ctx)` immediately when any write fails. Unlike the success path, this path does not wait for the remaining attribute responses. 3. `Finish()` calls `ReadInfoNode()`, which switches the actor to `ReadInfoNodeHandler` and sends a `TEvGetNode` request. 4. `ReadInfoNodeHandler` is a `STRICT_STFUNC` that accepts only `TEvGetNodeResponse` and poison events. A remaining `TEvSetNodeResponse` delivered before the actor exits therefore causes an assertion and `abort()`, regardless of whether that late response reports success or failure.  This is a failure-handling race: the initiating RPC error should lead to a retry or a clean leadership handover, not a process-wide crash.  ### Observed incident  The issue occur
-
-- **Issue #1913** (2026-12-09): **Wait for the socket write before completing a TLS write**
-  *Symptoms*: Issue: #1912  Wait until the socket finishes writing the last chunk of ciphertext before completing a TLS write. An HTTPS client that sends `Connection: close` can otherwise receive an empty reply or a truncated HTTP 200 response.  The test sends one HTTPS GET with `Connection: close` to a real proxy and checks the status, the declared body length, and the full 4 MiB value. On unmodified main, the test received HTTP 200 and 2,080,768 of 4,194,306 bytes. It passed on this branch  * Changelog entry Type: fix Component: proxy  Fixed truncated HTTPS responses when the client disables keep-alive.
-  **Post-Mortem & Fix Analysis**:
-  > `24.11.2026, 14:45:19` PR autocheck started. Watch workflow progress [here](https://github.com/ytsaurus/ytsaurus/actions/runs/45417011395). `24.11.2026, 18:33:50` PR autocheck finished. Statuses: Strawberry controller: success CMake build+check: cancelled Ya-make build: skipped Tests: skipped 
-  > @koct9i has triggered the import of a pull request, but it hasn't started. If you are a member of YTsaurus team, you can view [the log](https://ytsaurus.tech/internal/FO6bnsVU7xHgFX).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1195,650 +1195,287 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b7b7429` (2026-12-30)
-**Commit Message**: YT-30940: Crash on unhandled exceptions in TFairThrottler::UpdateLimits.
+### Incident Patch 1: `cff55793` (2026-12-31)
+**Commit Message**: [Rust] Pass the macOS SDK to build scripts targeting macOS
 
-If an exception derived from `std::exception` escapes the quota update logic, `TFairThrottler::UpdateLimits` now logs the error and aborts the process. Fiber cancellation still propagates normally. Previously, the leader could keep the lock without scheduling the next update, leaving all queues without new quota indefinitely.
+When cross-compiling blake3 for Apple Silicon, cc-rs invokes Clang to compile blake3_neon.c. With a non-Xcode Clang, cc-rs can omit the SDK path. Clang then picks up Linux headers and fails to find gnu/stubs-32.h.
 
-Death tests cover a missing leader file and file descriptor exhaustion while listing buckets. A regression test verifies that the leader still distributes quota to other buckets when one bucket is unreadable and retries the skipped bucket on the next update.
+Declare the macOS SDK as a dependency of the target build script action. Set SDKROOT and pass an explicit sysroot in CFLAGS and CXXFLAGS. Host tools and Rust compilation keep their existing command lines.
 
-* Changelog entry
-Type: fix
-Component: misc-server
+The Rust metadata fixture checks that the SDK header is available and both flag sets reference the SDK.
 
-Fixed an issue where an unhandled exception during a FairThrottler quota update could permanently stop quota distribution. The process now aborts so another process can take over as leader.
-commit_hash:e4ace2d4dd62fe0b61a244d22fa031073a80543a
+### Verification
 
-**File**: `yt/yt/core/concurrency/fair_throttler.cpp` (modified, +11/-0)
+- Reproduced the blake3 failure for macOS ARM64 before the change.
+- Built blake3 for macOS ARM64, macOS x86_64 and Linux x86_64.
+- Cross-compiled the Rust API fixture for macOS ARM64.
+- Checked the Linux and macOS build graphs for SDK placement.
+- Ran both Rust C API tests on Linux x86_64.
+commit_hash:6f1162bac7e9b0b9f396fdfc420f9081cf01c364
+
+**File**: `build/conf/rust.conf` (modified, +2/-1)
 ```diff
-@@ -853,6 +853,17 @@ class TFairThrottler
-     }
- 
-     void UpdateLimits(TInstant at)
-+    {
-+        try {
-+            DoUpdateLimits(at);
-+        } catch (const std::exception& ex) {
-+            // A failed update can leave the leader holding the lock without ever distributing quota again.
-+            YT_TLOG_FATAL("Failed to update fair throttler limits")
-+                .With("Exception", ex.what());
-+        }
-+    }
-+
-+    void DoUpdateLimits(TInstant at)
-     {
-         auto guard = Guard(Lock_);
+@@ -9,6 +9,7 @@ _RUST_BUILD_SCRIPT_TOOL=
+ _RUST_BUILD_SCRIPT_FLAG=
+ _RUST_PROC_MACROS=
+ _RUST_PROC_TOOLS=
++_RUST_TARGET_SDK=
+ _RUST_METADATA_OUTPUT=
+ _RUST_METADATA_OUTPUT_FLAG=
+ _RUST_BUILD_INFO_OUTPUT=
+@@ -127,7 +128,7 @@ _RUST_BUILD_OUTPUT_COMMAND=$YMAKE_PYTHON3 ${input:"build/scripts/rust.py"} build
+     $_RUST_BUILD_SCRIPT_FLAG $_RUST_BUILD_SCRIPT_TOOL --output $TARGET \
+     ${hide;input=TEXT:_RUST_ROOT} \
+     ${hide;input=TEXT:_RUST_SOURCES} ${hide;input=TEXT:_RUST_INPUTS} \
+-    --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
++    $_RUST_TARGET_SDK --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
+     --direct ${tags_in=local,RUST|local,RUST_HOST:PEERS} \
+     ${hide;kv:"p RS"} ${hide;kv:"pc light-red"} ${hide;kv:"show_out"}
  
 ```
 
-**File**: `yt/yt/core/concurrency/unittests/fair_throttler_ipc_ut.cpp` (modified, +139/-0)
+**File**: `build/internal/platform/macos_sdk/ya.make` (added, +20/-0)
 ```diff
-@@ -1,16 +1,155 @@
- #include <yt/yt/core/test_framework/framework.h>
+@@ -0,0 +1,20 @@
++RESOURCES_LIBRARY()
++
++# macOS SDK from Command Line Tools for Xcode 26.4.1
++DECLARE_EXTERNAL_RESOURCE(MACOS_SDK sbr:11861342345)
++
++IF (USE_STL_SYSTEM)
++    IF (IWYU == "yes")
++        CFLAGS(GLOBAL -nostdinc++ GLOBAL -I$MACOS_SDK_RESOURCE_GLOBAL/usr/include/c++/v1)
++    ELSE()
++        CFLAGS(GLOBAL -isystem$MACOS_SDK_RESOURCE_GLOBAL/usr/include/c++/v1)
++    ENDIF()
++    CFLAGS(
++        GLOBAL -F$MACOS_SDK_RESOURCE_GLOBAL/System/Library/Frameworks
++    )
++    LDFLAGS(
++        -F$MACOS_SDK_RESOURCE_GLOBAL/System/Library/Frameworks
++    )
++ENDIF()
++
++END()
+```
+
+**File**: `build/plugins/rust.py` (modified, +3/-0)
+```diff
+@@ -34,6 +34,9 @@ def _RUST_BUILD_OUTPUT_CONFIGURE(unit: ymake.Unit):
+     if script:
+         unit.set(["_RUST_BUILD_SCRIPT_TOOL", '${tool:"' + script + '"}'])
+         unit.set(["_RUST_BUILD_SCRIPT_FLAG", "--program"])
++        if unit.get("OS_DARWIN") == "yes" and unit.get("_RUST_MODE") == "target":
++            unit.onpeerdir(["build/internal/platform/macos_sdk"])
++            unit.set(["_RUST_TARGET_SDK", "--target-sdk=$MACOS_SDK_RESOURCE_GLOBAL"])
+     tools = []
+     for value in values(unit, "_RUST_BUILD_TOOLS"):
+         name, path = value.split("=", 1)
+```
+
+**File**: `build/scripts/rust.py` (modified, +6/-0)
+```diff
+@@ -73,6 +73,11 @@ def toolchain_environment(args, work):
+     for value in args.env:
+         key, value = value.split("=", 1)
+         env[key] = value
++    if args.target_sdk:
++        # cc-rs can omit -isysroot for macOS when using a non-Xcode Clang.
++        env["SDKROOT"] = str(args.target_sdk.resolve())
++        for key in ("CFLAGS", "CXXFLAGS"):
++            env[key] += " " + shlex.quote("--sysroot=" + env["SDKROOT"])
+     return config, env
  
-+#include <yt/yt/core/actions/invoker_detail.h>
-+#include <yt/yt/core/actions/invoker_util.h>
-+
-+#include <yt/yt/core/concurrency/fair_throttler.h>
- #include <yt/yt/core/concurrency/fair_throttler_ipc.h>
-+#include <yt/yt/core/concurrency/nonblocking_queue.h>
  
- #include <library/cpp/testing/common/env.h>
+@@ -373,6 +378,7 @@ def main():
+         parser.add_argument("--" + name, type=Path, required=True)
+     parser.add_argument("--mode", choices=("host", "target"), required=True)
+     parser.add_argument("--target", required=True)
++    parser.add_argument("--target-sdk", type=Path)
+     parser.add_argument("--name", required=True)
+     parser.add_argument("--version", required=True)
+     parser.add_argument("--opt-level", required=True)
+```
+
+---
+
+### Incident Patch 2: `ae69d681` (2026-12-31)
+**Commit Message**: Better memory tracking in erasure writer
+commit_hash:afc024e032836b8332b9d359767bb293c5f54c85
+
+**File**: `yt/yt/ytlib/chunk_client/confirming_writer.cpp` (modified, +2/-1)
+```diff
+@@ -313,7 +313,8 @@ class TConfirmingWriter
+                 SessionId_,
+                 Options_->ErasureCodec,
+                 writers,
+-                Config_->WorkloadDescriptor);
++                Config_->WorkloadDescriptor,
++                options->MemoryUsageTracker);
+         }
+     }
  
-+#include <util/folder/tempdir.h>
+```
+
+**File**: `yt/yt/ytlib/chunk_client/erasure_writer.cpp` (modified, +10/-4)
+```diff
+@@ -28,6 +28,7 @@
+ 
+ #include <yt/yt/library/erasure/impl/codec.h>
+ 
++#include <yt/yt/core/misc/memory_usage_tracker.h>
+ #include <yt/yt/core/misc/protobuf_helpers.h>
+ 
+ #include <yt/yt/core/rpc/dispatcher.h>
+@@ -237,12 +238,14 @@ class TErasureWriter
+         TSessionId sessionId,
+         ECodec codecId,
+         const std::vector<IChunkWriterPtr>& writers,
+-        const TWorkloadDescriptor& workloadDescriptor)
++        const TWorkloadDescriptor& workloadDescriptor,
++        IMemoryUsageTrackerPtr memoryUsageTracker)
+         : Config_(std::move(config))
+         , SessionId_(sessionId)
+         , CodecId_(codecId)
+         , Codec_(NErasure::GetCodecOrThrow(CodecId_))
+         , WorkloadDescriptor_(workloadDescriptor)
++        , MemoryUsageTracker_(std::move(memoryUsageTracker))
+         , ErasureWindowSize_(RoundUp<i64>(Config_->ErasureWindowSize, Codec_->GetParams().WordSize))
+         , ReadyEvent_(OKFuture)
+         , Writers_(writers)
+@@ -351,6 +354,7 @@ class TErasureWriter
+     const ECodec CodecId_;
+     ICodec* const Codec_;
+     const TWorkloadDescriptor WorkloadDescriptor_;
++    const IMemoryUsageTrackerPtr MemoryUsageTracker_;
+ 
+     const i64 ErasureWindowSize_;
+ 
+@@ -485,7 +489,7 @@ TFuture<void> TErasureWriter::EncodeAndWriteParityBlocks(
+ 
+         auto codecOutput = Codec_->Encode(codecInput);
+         for (int index = 0; index < std::ssize(codecOutput); ++index) {
+-            TBlock block(codecOutput[index]);
++            TBlock block(TrackMemory(MemoryUsageTracker_, std::move(codecOutput[index])));
+             block.Checksum = block.GetOrComputeChecksum();
+             parityBlocks[index].push_back(block);
+         }
+@@ -620,14 +624,16 @@ IChunkWriterPtr CreateErasureWriter(
+     TSessionId sessionId,
+     ECodec codecId,
+     const std::vector<IChunkWriterPtr>& writers,
+-    const TWorkloadDescriptor& workloadDescriptor)
++    const TWorkloadDescriptor& workloadDescriptor,
++    IMemoryUsageTrackerPtr memoryUsageTracker)
+ {
+     return New<TErasureWriter>(
+         config,
+         sessionId,
+         codecId,
+         writers,
+-        workloadDescriptor);
++        workloadDescriptor,
++        std::move(memoryUsageTracker));
+ }
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+```
+
+**File**: `yt/yt/ytlib/chunk_client/erasure_writer.h` (modified, +4/-1)
+```diff
+@@ -9,6 +9,8 @@
+ 
+ #include <yt/yt/core/concurrency/throughput_throttler.h>
+ 
++#include <yt/yt/core/misc/memory_usage_tracker.h>
 +
-+#include <algorithm>
-+#include <vector>
-+
-+#include <sys/resource.h>
-+
- namespace NYT::NConcurrency {
- namespace {
+ #include <yt/yt/library/erasure/impl/public.h>
+ 
+ #include <yt/yt/core/rpc/public.h>
+@@ -22,7 +24,8 @@ IChunkWriterPtr CreateErasureWriter(
+     TSessionId sessionId,
+     NErasure::ECodec codecId,
+     const std::vector<IChunkWriterPtr>& writers,
+-    const TWorkloadDescriptor& workloadDescriptor);
++    const TWorkloadDescriptor& workloadDescriptor,
++    IMemoryUsageTrackerPtr memoryUsageTracker = GetNullMemoryUsageTracker());
  
  ////////////////////////////////////////////////////////////////////////////////
  
- static const NLogging::TLogger Logger("Test");
- 
-+////////////////////////////////////////////////////////////////////////////////
-+
-+// Run each scheduled update on the test thread after setting up the failure.
-+class TUpdateInvoker
-+    : public TInvokerWrapper<false>
-+{
-+public:
-+    TUpdateInvoker()
-+        : TInvokerWrapper(GetSyncInvoker())
-+    { }
-+
-+    using TInvokerWrapper::Invoke;
-+
-+    void Invoke(TClosure callback) override
-+    {
-+        Updates_.Enqueue(std::move(callback));
-+    }
-+
-+    TClosure GetNextUpdate()
-+    {
-+        auto update = Updates_.Dequeue();
-+        YT_VERIFY(update.BlockingWait(TDuration::Seconds(5)));
-+        return update.GetOrCrash().Value();
-+    }
-+
-+private:
-+    TNonblockingQueue<TClosure> Updates_;
-+};
-+
-+////////////////////////////////////////////////////////////////////////////////
-+
-+class TFairThrottlerIpcDeathTest
-+    : public ::testing::Test
-+{
-+protected:
-+    // The test subprocess is re-executed. Give the parent the same path so it can clean up after Fatal.
-+    const TTempDir Directory_ = [] {
-+        auto root = GetOutputPath();
-+        root.MkDirs();
-+        auto name = ::testing::UnitTest::GetInstance()->current_test_info()->name();
-+        return TTempDir((root / Format("fair-throttler-%v", name)).GetPath());
-+    }();
-+    const std::string Path_ = std::string(Directory_.Name());
-+    const TIntrusivePtr<TUpdateInvoker> Invoker_ = New<TUpdateInvoker>();
-+
-+    IFairThrottlerPtr Throttler_;
-+
-+    void SetUp() override
-+    {
-+        GTEST_FLAG_SET(death_test_style, "threadsafe");
-+
-+        auto config = New<TFairThrottlerConfig>();
-+        config->IpcPath = Path_;
-+        Throttler_ = CreateFairThrottler(std::move(config), Logger, NProfiling::TProfiler{}, Invoker_);
-+    }
-+};
-+
-+TEST_F(TFairThrottlerIpcDeathTest, MissingLeaderFile)
-+{
-+    EXPECT_DEATH({
-+        (Directory_.Path() / "shared.v1").DeleteIfExists();
-+        Invoker_->GetNextUpdate().Run();
-+    }, "YT_LOG_FATAL.*Failed to update fair throttler limits.*can't open.*/shared[.]v1");
-+}
-+
-+TEST_F(TFairThrottlerIpcDeathTest, DescriptorLimitWhileListingBuckets)
-+{
-+    EXPECT_DEATH({
-+        Invoker_->GetNextUpdate().Run();
-+        auto update = Invoker_->GetNextUpdate();
-+
-+        // The leader already holds both lock files. The next update needs a descriptor for opendir.
-+        rlimit limit = {};
-+        YT_VERIFY(::setrlimit(RLIMIT_NOFILE, &limit) == 0);
-+        update();
-+    }, "YT_LOG_FATAL.*Failed to update fair throttler limits.*opendir.*/buckets[.]v1");
-+}
-+
-+TEST_F(TFairThrottlerIpcDeathTest, RetryUnreadableBucketOnNextUpdate)
-+{
-+    auto owner = CreateFairThrottlerFileIpc(Path_, Logger);
-+    auto directory = Directory_.Path() / "buckets.v1";
-+
-+    auto first = owner->CreateBucket();
-+    TVector<TString> firstFiles;
-+    directory.ListNames(firstFiles);
-+
-+    auto second = owner->CreateBucket();
-+    TVector<TString> lockNames;
-+    directory.ListNames(lockNames);
-+    std::erase_if(lockNames, [] (const auto& name) { return !name.EndsWith(".lock"); });
-+    ASSERT_EQ(2u, lockNames.size());
-+
-+    for (auto* state : {first->GetState(), second->GetState()}) {
-+        state->Weight = 1;
-+        state->Limit = -1;
-+        state->Demand = 1;
-+    }
-+
-+    // The scan order is unspecified. Make each bucket unreadable in turn without moving the data files.
-+    for (const auto& name : lockNames) {
-+        auto* unreadable = first->GetState();
-+        auto* healthy = second->GetState();
-+        if (std::ranges::find(firstFiles, name) == firstFiles.end()) {
-+            std::swap(unreadable, healthy);
-+        }
-+
-+        // Opening a directory for writing fails with EISDIR.
-+        auto lockPath = directory / name;
-+        auto savedLock = Directory_.Path() / "saved.lock";
-+        lockPath.RenameTo(savedLock);
-+        lockPath.MkDir();
-+
-+        Invoker_->GetNextUpdate().Run();
-+        EXPECT_EQ(0, unreadable->InFlow.exchange(0));
-+        EXPECT_GT(healthy->InFlow.exchange(0), 0);
-+
-+        lockPath.DeleteIfExists();
-+        savedLock.RenameTo(lockPath);
-+        Invoker_->GetNextUpdate().Run();
-+        EXPECT_GT(unreadable->InFlow.exchange(0), 0);
-+        EXPECT_GT(healthy->InFlow.exchange(0), 0);
-+    }
-+}
-+
-+////////////////////////////////////////////////////////////////////////////////
-+
- TEST(TFairThrottlerIpcTest, ShareBuckets)
-
 ```
 
 ---
 
-### Incident Patch 2: `9d4963c8` (2026-12-30)
-**Commit Message**: Fix mixed atomic and plain accesses in TOneOneQueue
+### Incident Patch 3: `4493abe6` (2026-12-30)
+**Commit Message**: Fix opensource debug/profile build of absl_unwinder
+commit_hash:599d5a027c1e289e92cddd1d0593051d775841a3
 
-### Why this change is needed
-
-`CompleteWrite` read `chunk->Count` directly while a `std::atomic_ref` to the same object was alive. Moving the read before the producer creates its reference would not fix the problem: the consumer could still hold an `atomic_ref` to `Count`. The [C++ standard](https://eel.is/c++draft/atomics.ref.generic.general#3) requires all accesses to go through `atomic_ref` while any such reference exists.
-
-### Changes
-
-- Use `std::atomic` for both `Count` and `Next`. This removes the need for a custom `atomic_ref` fallback on older standard libraries.
-- The single producer loads `Count` once with `memory_order_relaxed`. `PrepareWrite` returns a slot containing the chunk pointer and index. After constructing the element and, for `TManyOneQueue`, writing its tag, `Publish` stores `index + 1` with `memory_order_release`. This avoids a second load and an atomic read-modify-write operation.
-- The consumer caches the number of published entries observed by an acquire load. It refreshes that count only when it has consumed those entries or moved to the next chunk, reducing traffic on the shared cache line.
-
-### Tes
-
-**File**: `library/cpp/threading/chunk_queue/queue.h` (modified, +50/-187)
+**File**: `library/cpp/yt/backtrace/absl_unwinder/absl_unwinder.cpp` (modified, +11/-0)
 ```diff
-@@ -14,10 +14,6 @@
- #include <type_traits>
- #include <utility>
+@@ -1,13 +1,17 @@
+ #include "absl_unwinder.h"
  
--#if defined(_MSC_VER) && !defined(__clang__)
--    #include <intrin.h>
--#endif
--
- namespace NThreading {
-     ////////////////////////////////////////////////////////////////////////////////
-     // Platform helpers
-@@ -127,143 +123,13 @@ namespace NThreading {
++#ifndef YT_HAS_FRAME_POINTERS
+ #include <library/cpp/yt/backtrace/cursors/libunwind/libunwind_cursor.h>
  
-         using TChunkPool = std::conditional_t<MaxSpareChunks == 1, TSingleChunkPool, TChunkRingPool<MaxSpareChunks>>;
+ #include <absl/debugging/stacktrace.h>
++#endif
  
--        // std::atomic_ref, or a minimal fallback for toolchains whose STL
--        // lacks it (e.g. CUDA builds with old libc++)
--#if defined(__cpp_lib_atomic_ref) && __cpp_lib_atomic_ref >= 201806L
--        template <typename TT>
--        using TAtomicRef = std::atomic_ref<TT>;
--#else
--        template <typename TT>
--        class TAtomicRef {
--            static_assert(std::is_trivially_copyable<TT>::value, "TAtomicRef requires a trivially copyable type");
--            static_assert(std::atomic<TT>::is_always_lock_free, "TAtomicRef requires a lock-free std::atomic<TT>");
--            static_assert(
--                !std::is_const<TT>::value && !std::is_volatile<TT>::value,
--                "TAtomicRef cannot be used with cv-qualified types");
--            static_assert(alignof(TT) == sizeof(TT), "TT must have natural alignment");
--            static_assert(
--                (sizeof(TT) == 1) || (sizeof(TT) == 2) || (sizeof(TT) == 4) || (sizeof(TT) == 8),
--                "sizeof(TT) different from 1, 2, 4 or 8 is not supported");
--    #if !defined(_MSC_VER) || defined(__clang__)
--            static_assert(static_cast<int>(std::memory_order_release) == __ATOMIC_RELEASE);
--            static_assert(static_cast<int>(std::memory_order_acquire) == __ATOMIC_ACQUIRE);
--            static_assert(static_cast<int>(std::memory_order_relaxed) == __ATOMIC_RELAXED);
--    #endif
--
--        public:
--            explicit TAtomicRef(TT& obj) noexcept
--                : Obj_(&obj)
--            {
--                Y_ASSERT(reinterpret_cast<uintptr_t>(Obj_) % alignof(TT) == 0);
--            }
--
--            TT load(std::memory_order order) const noexcept {
--    #if defined(_MSC_VER) && !defined(__clang__)
--                Y_ABORT_IF(
--                    order == std::memory_order_acq_rel || order == std::memory_order_release,
--                    "load: Invalid memory order");
--
--                if (order == std::memory_order_seq_cst) {
--                    if constexpr (sizeof(TT) == 1) {
--                        return (TT)_InterlockedCompareExchange8((volatile char*)Obj_, 0, 0);
--                    } else if constexpr (sizeof(TT) == 2) {
--                        return (TT)_InterlockedCompareExchange16((volatile short*)Obj_, 0, 0);
--                    } else if constexpr (sizeof(TT) == 4) {
--                        return (TT)_InterlockedCompareExchange((volatile long*)Obj_, 0, 0);
--                    } else if constexpr (sizeof(TT) == 8) {
--                        return (TT)_InterlockedCompareExchange64((volatile __int64*)Obj_, 0, 0);
--                    }
--                }
--
--        #if defined(_M_ARM64)
--                if (order == std::memory_order_relaxed) {
--                    // Plain load is atomic if aligned and size ≤ 8
--                    return *(volatile TT*)Obj_;
--                } else if (order == std::memory_order_acquire || order == std::memory_order_consume) {
--                    if constexpr (sizeof(TT) == 1) {
--                        return (TT)_InterlockedCompareExchange8_acq((volatile char*)Obj_, 0, 0);
--                    } else if constexpr (sizeof(TT) == 2) {
--                        return (TT)_InterlockedCompareExchange16_acq((volatile short*)Obj_, 0, 0);
--                    } else if constexpr (sizeof(TT) == 4) {
--                        return (TT)_InterlockedCompareExchange_acq((volatile long*)Obj_, 0, 0);
--                    } else if constexpr (sizeof(TT) == 8) {
--                        return (TT)_InterlockedCompareExchange64_acq((volatile __int64*)Obj_, 0, 0);
--                    }
--                }
--                Y_UNREACHABLE();
--        #else // x86_64
--                std::atomic_signal_fence(std::memory_order_seq_cst);
--                TT val = *(volatile TT*)Obj_;
--                std::atomic_signal_fence(std::memory_order_seq_cst);
--                return val;
--        #endif
--
--    #else
--                return __atomic_load_n(Obj_, static_cast<int>(order));
--    #endif
--            }
--
--            void store(TT desired, std::memory_order order) noexcept {
--    #if defined(_MSC_VER) && !defined(__clang__)
--                Y_ABORT_IF(
--                    order == std::memory_order_acq_rel || order == std::memory_order_consume || order == std::memory_order_acquire,
--                    "store: Invalid memory order");
--
--                if (order == std::memory_order_seq_cst) {
--                    if constexpr (sizeof(TT) == 1) {
--                        _InterlockedExchange8((char volatile*)Obj_, (char)desired);
--  
-```
-
----
-
-### Incident Patch 3: `39354505` (2026-12-30)
-**Commit Message**: Give YT Flow lambda files new names on each spec build
-
-The static pipeline spec references lambda files by name. Reusing the same names can leave the spec unchanged even when the lambda code changes.
-
-Rebuilding a spec that includes lambdas now gives the lambda files new names even if the SQL stays the same. Restarting workers with the existing spec preserves the names.
-
-By default, the YQL gateway generates one UUID per spec build and appends it to every lambda file name. The spec and the computation pattern resources use the resulting names. The corresponding files have the same names with `.yqls` appended.
-
-SQL tests that compare the spec with reference output use the internal gateway setting `_LambdaFileNameSuffix`. An empty value preserves the original file names. One test sets the suffix to `"test"` to check that the spec and its computation pattern resources use the same names. Unit tests check that rebuilding the spec generates a new UUID by default.
-
-* Changelog entry
-* Type: feature
-* Component: flow
-
-Unicalize YQL lambda file names as mentioned in spec in order to make spec version reflect actual program version
-commit_hash:bb445c05102eb98683dc162f793673b8973596ed
-
-**File**: `yt/yql/providers/ytflow/gateway/ut/yql_ytflow_pipeline_spec_ut.cpp` (modified, +112/-7)
-```diff
-@@ -40,6 +40,8 @@
+ namespace NYT::NBacktrace {
  
- #include <google/protobuf/any.pb.h>
+ ////////////////////////////////////////////////////////////////////////////////
  
-+#include <util/generic/guid.h>
++#ifndef YT_HAS_FRAME_POINTERS
 +
- #include <utility>
+ namespace {
  
- namespace NYql::NYtflow::NPrivate {
-@@ -302,7 +304,7 @@ class TPipelineStreamsTest : public testing::Test {
-             .Done().Ptr();
-     }
- 
--    NYT::NFlow::TPipelineSpecPtr BuildSpec(TExprNode::TListType roots)
-+    TBuildPipelineSpecResult BuildSpecWithFiles(TExprNode::TListType roots)
-     {
-         TTypeAnnotationContext types;
-         types.RuntimeSettings = MakeRuntimeSettings();
-@@ -329,13 +331,16 @@ class TPipelineStreamsTest : public testing::Test {
-         TUserDataTable userDataBlocks;
-         TBuildPipelineSpecContext buildCtx(prepareCtx, computationCounters, registry.Get(), userDataBlocks, {});
- 
--        auto spec = BuildPipelineSpec(
-+        auto result = BuildPipelineSpec(
-             Ctx_.NewList(Pos_, std::move(roots)),
--            buildCtx).PipelineSpec;
--
--        spec->Postprocess();
-+            buildCtx);
-+        result.PipelineSpec->Postprocess();
-+        return result;
-+    }
- 
--        return spec;
-+    NYT::NFlow::TPipelineSpecPtr BuildSpec(TExprNode::TListType roots)
-+    {
-+        return BuildSpecWithFiles(std::move(roots)).PipelineSpec;
-     }
- 
-     TString BuildSpecError(TExprNode::TListType roots)
-@@ -917,6 +922,106 @@ TEST_F(TPipelineStreamsTest, SharedOutputCreatesOneStreamForTwoConsumers)
-     AssertSharedStream(BuildSpec({first, second}));
+ int AbslStackUnwinder(
+@@ -50,6 +54,13 @@ void SetAbslStackUnwinder()
+     absl::SetStackUnwinder(AbslStackUnwinder);
  }
  
-+TEST_F(TPipelineStreamsTest, LambdaFilesShareOneTagPerDeployment)
-+{
-+    auto source = MakeSourceMap("primary", "//tmp/consumer");
-+    auto session = MakeSession(MakeOutput(source));
-+    auto sink = MakeQueueSink(MakeOutput(session), "primary", "");
-+    auto first = BuildSpecWithFiles({sink});
-+    auto second = BuildSpecWithFiles({sink});
++#else
 +
-+    ASSERT_EQ(2u, first.PipelineSpec->Computations.size());
-+    ASSERT_EQ(6u, first.Files.size());
-+    THashSet<TString> files;
-+    for (const auto& file : first.Files) {
-+        EXPECT_TRUE(files.insert(file.Name).second);
-+    }
++void SetAbslStackUnwinder()
++{ }
 +
-+    TString tag;
-+    for (const auto& [id, computation] : first.PipelineSpec->Computations) {
-+        const auto it = second.PipelineSpec->Computations.find(id);
-+        ASSERT_NE(second.PipelineSpec->Computations.end(), it) << id.Underlying();
-+        const auto& next = it->second;
-+        for (const auto* key : {"lambda_file", "update_state_lambda_file", "postprocess_lambda_file"}) {
-+            auto node = computation->Parameters->FindChild(key);
-+            if (!node) {
-+                continue;
-+            }
++#endif
 +
-+            const auto name = node->GetValue<TString>();
-+            EXPECT_NE(name, next->Parameters->GetChildValueOrThrow<TString>(key));
-+            EXPECT_EQ(1u, files.erase(name));
-+            EXPECT_EQ(1u, files.erase(name + ".yqls"));
-+            const auto suffix = TStringBuf(name).RAfter('.');
-+            if (tag.empty()) {
-+                TGUID uuid;
-+                ASSERT_TRUE(GetUuid(suffix, uuid));
-+                tag = suffix;
-+            }
-+            EXPECT_EQ(tag, suffix);
-+        }
-+    }
-+    EXPECT_TRUE(files.empty());
-+}
-+
-+TEST_F(TPipelineStreamsTest, LambdaFileNameSuffixCanBeFixedOrEmpty)
-+{
-+    for (const TString& suffix : {TString("test_1-a"), TString()}) {
-+        SCOPED_TRACE(suffix);
-+        TYtflowGatewayConfig config;
-+        auto* setting = config.AddDefaultSettings();
-+        setting->SetName("_LambdaFileNameSuffix");
-+        setting->SetValue(suffix);
-+        Configuration_->Init(config);
-+
-+        auto result = BuildSpecWithFiles({MakeSourceMap()});
-+        const TString expected = suffix.empty()
-+            ? "computation_YtflowSourceMap_0_lambda"
-+            : "computation_YtflowSourceMap_0_lambda.test_1-a";
-+        ASSERT_EQ(2u, result.Files.size());
-+        EXPECT_EQ(result.Files[0].Name, expected);
-+        EXPECT_EQ(result.Files[1].Name, expected + ".yqls");
-+        ASSERT_EQ(1u, result.PipelineSpec->Computations.size());
-+        const auto& parameters = result.PipelineSpec->Computations.begin()->second->Parameters;
-+        EXPECT_EQ(parameters->GetChildValueOrThrow<TString>("lambda_file"), expected);
-+    }
-+}
-+
-+TEST_F(TPipelineStreamsTest, RejectsInvalidLambdaFileNameSuffix)
-+{
-+    for (const TString& suffix : {TString("../file"), TString("a/b"), TString(37, 'x')}) {
-+        SCOPED_TRACE(suffix);
-+        EXPECT_FALSE(Configuration_->Dispatch(
-+            NCommon::ALL_CLUSTERS,
-+            "_LambdaFileNameSuffix",
-+            suffix,
-+            NCommon::ISettingDispatcher::EStage::CONFIG,
-+            [] (const TString&, bool) {
-+                return false;
-+            }));
-+    }
-+}
-+
-+TEST_F(TPipelineStreamsTest, LongComputationPrefixFitsInLambdaFileNames)
-+{
-+    auto source = WithSourcePrefix(MakeSourceMap(), TString(220, 'x'));
-+    auto result = BuildSpecWithFiles({source});
-+    ASSERT_EQ(2u, result.Files.size());
-+    ASSERT_EQ(1u, result.PipelineSpec->Computations.size());
-+    const auto& parameters = result.Pipeline
+ ////////////////////////////////////////////////////////////////////////////////
+ 
+ } // namespace NYT::NBacktrace
 ```
 
-**File**: `yt/yql/providers/ytflow/gateway/yql_ytflow_pipeline_spec.cpp` (modified, +26/-3)
+**File**: `library/cpp/yt/backtrace/absl_unwinder/ya.make` (modified, +6/-11)
 ```diff
-@@ -35,6 +35,7 @@
- #include <yt/yql/providers/ytflow/job/yql_ytflow_source_transformer.h>
+@@ -2,21 +2,16 @@ LIBRARY()
  
- #include <util/generic/algorithm.h>
-+#include <util/generic/guid.h>
- #include <util/generic/queue.h>
- #include <util/generic/yexception.h>
- #include <util/stream/str.h>
-@@ -64,6 +65,17 @@ constexpr const char* FunctionRegistryResourceClassName =
- constexpr int ComputationPatternResourceRecipeVersion = 1;
- constexpr int FunctionRegistryResourceRecipeVersion = 1;
+ INCLUDE(${ARCADIA_ROOT}/library/cpp/yt/ya_cpp.make.inc)
  
-+TString MakeLambdaFileNameSuffix(const TYtflowSettings& settings)
-+{
-+    if (auto suffix = settings._LambdaFileNameSuffix.Get()) {
-+        return suffix->empty() ? TString() : "." + *suffix;
-+    }
-+
-+    // The static spec references files by name. Give each build its own suffix
-+    // so even a redeploy of the same SQL changes the spec.
-+    return "." + TGUID::Create().AsUuidString();
-+}
-+
- TString PrettyPrintLambda(
-     const TExprNode& lambdaNode,
-     TExprContext& ctx)
-@@ -86,7 +98,7 @@ TString PrettyPrintLambda(
+-IF (BUILD_TYPE == "DEBUG" OR BUILD_TYPE == "PROFILE")
+-    SRCS(
+-        absl_unwinder_default.cpp
+-    )
+-ELSE()
+-    SRCS(
+-        absl_unwinder.cpp
+-    )
++SRCS(
++    absl_unwinder.cpp
++)
  
- void AddLambdaFiles(
-     TStringBuf parameterName,
--    const TString& fileName,
-+    const TString& baseName,
-     TCoLambda lambda,
-     const TVector<TLambdaArgument>& arguments,
-     TYtflowLambdaBuilder& lambdaBuilder,
-@@ -102,8 +114,18 @@ void AddLambdaFiles(
-         ctx.RunOptions.Types()->LangVer,
-         ctx.RunOptions.Types()->RuntimeSettings);
+-    PEERDIR(
+-        library/cpp/yt/backtrace/cursors/libunwind
+-    )
++IF (BUILD_TYPE == "DEBUG" OR BUILD_TYPE == "PROFILE")
++    CXXFLAGS(-DYT_HAS_FRAME_POINTERS)
+ ENDIF()
  
-+    constexpr TStringBuf SourceFileExtension = ".yqls";
-+    constexpr size_t MaxFileNameLength = 255;
-+
-+    // Both files must fit the sandbox file name limit, including the source extension.
-+    auto fileName = baseName + ctx.LambdaFileNameSuffix;
-+    if (fileName.size() + SourceFileExtension.size() > MaxFileNameLength) {
-+        fileName = TStringBuilder() << "lambda_" << ctx.Files.size() << ctx.LambdaFileNameSuffix;
-+    }
-+
-     computationSpec->Parameters->AddChild(
--        parameterName, NYT::NYTree::ConvertToNode(fileName));
-+        parameterName,
-+        NYT::NYTree::ConvertToNode(fileName));
+ PEERDIR(
++    library/cpp/yt/backtrace/cursors/libunwind
+     contrib/libs/tcmalloc/malloc_extension
+ )
  
-     ctx.Files.push_back({
-         .Name = fileName,
-@@ -112,7 +134,7 @@ void AddLambdaFiles(
-     });
- 
-     ctx.Files.push_back({
--        .Name = fileName + ".yqls",
-+        .Name = fileName + SourceFileExtension,
-         .Content = PrettyPrintLambda(lambda.Ref(), ctx.ExprContext),
-         .Disposition = EFileDisposition::InlineData
-     });
-@@ -1476,6 +1498,7 @@ TBuildPipelineSpecContext::TBuildPipelineSpecContext(
-     , EnableComputationPatternResources(
-         prepareCtx.RunOptions.Config()->GetEnableComputationPatternResources())
-     , OptLLVM(prepareCtx.RunOptions.Types()->OptLLVM.GetOrElse(TString()))
-+    , LambdaFileNameSuffix(NPrivate::MakeLambdaFileNameSuffix(*prepareCtx.RunOptions.Config()))
- { }
- 
- TBuildPipelineSpecResult BuildPipelineSpec(
-```
-
-**File**: `yt/yql/providers/ytflow/gateway/yql_ytflow_pipeline_spec.h` (modified, +1/-0)
-```diff
-@@ -49,6 +49,7 @@ struct TBuildPipelineSpecContext: public NPrepare::TContext
-     THashMap<TString, TString> SecureParams;
-     bool EnableComputationPatternResources;
-     const TString OptLLVM;
-+    const TString LambdaFileNameSuffix;
-     TVector<TFile> Files;
-     THashMap<TString, ui32> StreamCounters;
-     // Intermediate streams use (operation, output index); persistent streams use (source/sink, 0).
-```
-
-**File**: `yt/yql/providers/ytflow/provider/yql_ytflow_configuration.cpp` (modified, +17/-0)
-```diff
-@@ -5,6 +5,10 @@
- #include <yql/essentials/ast/yql_expr.h>
- #include <yql/essentials/utils/yql_panic.h>
- 
-+#include <util/generic/algorithm.h>
-+#include <util/generic/yexception.h>
-+
-+#include <util/string/ascii.h>
- #include <util/string/cast.h>
- #include <util/string/join.h>
- #include <util/string/split.h>
-@@ -397,6 +401,19 @@ TYtflowConfiguration::TYtflowConfiguration()
-     REGISTER_SETTING(*this, _ResultCleanupBackoffMultiplier);
-     REGISTER_SETTING(*this, _ResultCleanupBackoffJitter);
- 
-+    REGISTER_SETTING(*this, _LambdaFileNameSuffix)
-+        .Validator([] (const TYtflowSettings&, const TString&, const TString& value) {
-+            // Limit test suffixes to the length of the default UUID.
-+            constexpr size_t MaxSuffixLength = 36;
-+            const auto isValidChar = [] (char c) {
-+                return IsAsciiAlnum(c) || c == '-' || c == '_';
-+            };
-+
-+            if (value.size() > MaxSuffixLength || !AllOf(value, isValidChar)) {
-+                ythrow yexception() << "Expected at most " << MaxSuffixLength
-+                    << " ASCII letters, digits, hyphens or underscores";
-+            }
-+        });
-     REGISTER_SETTING(*this, _DumpPipelineSpecToDirectory);
- }
- 
-```
-
-**File**: `yt/yql/providers/ytflow/provider/yql_ytflow_configuration.h` (modified, +2/-0)
-```diff
-@@ -184,6 +184,8 @@ struct TYtflowSettings
-     NCommon::TConfSetting<TDuration, Static> _ResultCleanupBackoffMax;
-     NCommon::TConfSetting<double, Static> _ResultCleanupBackoffMultiplier;
-     NCommon::TConfSetting<double, Static> _ResultCleanupBackoffJitter;
-+    // Tests can fix the suffix or set it to an empty string to keep the original file names.
-+    NCommon::TConfSetting<TString, Static> _LambdaFileNameSuffix;
-     NCommon::TConfSetting<TString, Static> _DumpPipelineSpecToDirectory;
- 
- public:
-```
-
-**File**: `yt/yql/tests/sql/runners/ytflow_interaction.py` (modified, +5/-0)
-```diff
-@@ -225,6 +225,11 @@ def build_extra_gateway_config(yt):
-         Value: "%s"
-     }
- 
-+    DefaultSettings {
-+        Name: "_LambdaFileNameSuffix"
-+        Value: ""
-+    }
-+
-     DefaultSettings {
-         Name: "_DumpPipelineSpecToDirectory"
-         Value: "%s"
-```
-
-**File**: `yt/yql/tests/sql/suites/ytflow/computation_pattern_source_map-enabled.cfg` (modified, +1/-0)
-```diff
-@@ -4,5 +4,6 @@ providers ytflow
- file custom_string_udf.so yql/essentials/udfs/common/string/libstring_udf.so
- file file.txt file.txt
- res ../ytflow_logs/pipeline_spec.yson
-+gateway_cfg_patch fixed_lambda_file_suffix.conf
- pragma Ytflow.EnableComputationPatternResources = "true"
- 
-```
-
-**File**: `yt/yql/tests/sql/suites/ytflow/fixed_lambda_file_suffix.conf` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+Ytflow {
-+    DefaultSettings {
-+        Name: "_LambdaFileNameSuffix"
-+        Value: "test"
-+    }
-+}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1867,38 +1504,29 @@ commit_hash:bb445c05102eb98683dc162f793673b8973596ed
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. YT-30940: Crash on unhandled exceptions in TFairThrottler::UpdateLimits.
+## X. [Rust] Pass the macOS SDK to build scripts targeting macOS
 
 **RULE**:
-When implementing operations in `yt/yt/core/concurrency/fair_throttler.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/conf/rust.conf`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b7b7429`: YT-30940: Crash on unhandled exceptions in TFairThrottler::UpdateLimits.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cff55793`: [Rust] Pass the macOS SDK to build scripts targeting macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/core/concurrency/fair_throttler.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/conf/rust.conf`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    {
-        try {
-            DoUpdateLimits(at);
-        } catch (const std::exception& ex) {
-            // A failed update can leave the leader holding the lock without ever distributing quota again.
-            YT_TLOG_FATAL("Failed to update fair throttler limits")
-                .With("Exception", ex.what());
-        }
-    }
-
-    void DoUpdateLimits(TInstant at)
+_RUST_TARGET_SDK=
+    $_RUST_TARGET_SDK --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b7b7429` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cff55793` are properly handled with clean fallback behavior.

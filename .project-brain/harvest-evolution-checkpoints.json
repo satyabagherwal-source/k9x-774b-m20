@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T03:26:05.206Z",
+  "last_updated": "2027-01-01T03:39:06.993Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -123,7 +123,7 @@
       "staged_for_review": 1
     },
     "apache-arrow-learnings.md": {
-      "processed_at": "2026-12-30T03:30:56.921Z",
+      "processed_at": "2027-01-01T03:39:01.996Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2718,7 +2718,7 @@
       "staged_for_review": 0
     },
     "ytsaurus-ytsaurus-learnings.md": {
-      "processed_at": "2026-12-30T17:12:23.054Z",
+      "processed_at": "2027-01-01T03:39:04.613Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3838,7 +3838,7 @@
       "staged_for_review": 1
     },
     "hf-aleph-alpha-kolibri-1.1-learnings.md": {
-      "processed_at": "2026-12-17T21:36:24.956Z",
+      "processed_at": "2027-01-01T03:39:03.668Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15219,
+  "total_dossiers_evaluated": 15222,
   "total_canonical_promoted": 1322,
-  "total_staged_for_review": 11275
+  "total_staged_for_review": 11277
 }

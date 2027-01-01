@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T03:26:04.860Z",
+  "last_updated": "2027-01-01T03:39:06.675Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43614,
+  "total_items": 43617,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -250425,8 +250425,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "a337e219",
-      "content_hash": "bf166ce13250c7cb988da6bc6d2e1cd4cc9e86835849ba70649b6446beb2c353",
+      "source_version": "694fb1d5",
+      "content_hash": "a6b431609df43e5a374072b093d4c43180d6fdbda2ced3ce816f538540ee02b0",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -250574,6 +250574,11 @@
           "number": 16545,
           "title": "[CI] Patch VCPKG GTest to avoid crash on GCC14 AARCH64",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16884,
+          "title": "[C++] Make MemoryMappedFile::ReadAsync with allow_short_read synchrono",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250581,7 +250586,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T03:30:42.491Z",
+      "verified_at": "2027-01-01T03:38:43.327Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250623,10 +250628,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "a337e219",
-      "content_hash": "01c47af0542e14f43d1dadfaca77c227ec2d21fd7492a8803f0818195b5fed69",
+      "source_version": "694fb1d5",
+      "content_hash": "16ff25cd6c72351e9d15787782de56209f1d022f9002cc1643f11c51188508d1",
       "domain_letter": "I",
-      "persisted_at": "2026-12-30T03:30:44.276Z"
+      "persisted_at": "2027-01-01T03:38:44.515Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -250635,10 +250640,10 @@
       "relative_path": "08_VERIFICATION/apache-arrow-verification-protocol-empirical-defect-shield-for-apache-arrow.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/arrow",
       "repository": "apache/arrow",
-      "source_version": "a337e219",
-      "content_hash": "0cd873a338577b628804f60a67cc094380d489680df33b7e89dbbb614765e3a7",
+      "source_version": "694fb1d5",
+      "content_hash": "1950759a7fa436f9de2b4fd860c3dd3f03a2723bbf7ed3ad71539920ad03ec1c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T03:30:44.734Z"
+      "persisted_at": "2027-01-01T03:38:45.008Z"
     },
     "learn-github-greptimeteam-greptimedb": {
       "learning_id": "learn-github-greptimeteam-greptimedb",
@@ -250923,9 +250928,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2d61416a84805eb5dfda062f29fbdabbfb2a04411b39437d3237d263bc4eb15",
+      "content_hash": "be84b4ac8e58a9749c3e848cd6c8de85456df56c4990398fb9521af1a2805bb2",
       "domain_letter": "I",
-      "persisted_at": "2026-12-30T03:30:59.940Z"
+      "persisted_at": "2027-01-01T03:39:02.907Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -250935,9 +250940,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-arrow-learnings",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "79e10d06f3a8f4ac7291f94026ae4921cefe532972e61c2c887128ecbd4544d4",
+      "content_hash": "07f70b4059c2c678bbfc63896a7a962dfcae07bb1da48f1938393b4fa95c413a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T03:31:00.386Z"
+      "persisted_at": "2027-01-01T03:39:03.293Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-",
@@ -253269,8 +253274,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "8e47f2de",
-      "content_hash": "fd14dbb8afc560501077a5889ccda3eb298985c7d5d7ac7555bd8684b92faa71",
+      "source_version": "7c39b19e",
+      "content_hash": "306e3b0af14d46de3e678709cbbf225505e5645cb4a5a10789c97a7324c4c34e",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -253468,6 +253473,11 @@
           "number": 16650,
           "title": "Crash on unhandled exceptions in TFairThrottler::UpdateLimits.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16879,
+          "title": "[Rust] Pass the macOS SDK to build scripts targeting macOS",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253475,7 +253485,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T17:12:14.713Z",
+      "verified_at": "2027-01-01T03:38:57.085Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253529,10 +253539,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "ec4d92fa",
-      "content_hash": "990c7b0563e8977de5b9aab88e03c82bc1d6c3418ee377b7c60e45330b065aba",
+      "source_version": "7c39b19e",
+      "content_hash": "cf910aa26275c18679c4afebf4bab966b7e28fb07cbf17561b4a935f11d62413",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:20:06.194Z"
+      "persisted_at": "2027-01-01T03:38:58.811Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -253590,9 +253600,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ba6537f98e8297695a1f9437f55429620efcae91c921793ee4775b10ce1d83a",
+      "content_hash": "ad779427f5c74ed6323bb7708af904e8344204fff35028830c73dda2c1361fec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T17:12:25.724Z"
+      "persisted_at": "2027-01-01T03:39:06.675Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -278711,10 +278721,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "8e47f2de",
-      "content_hash": "7bc6e3d08c4dbdcbdceb9a725bee8724667210998f7a22ca97875a0c8a53e0fe",
+      "source_version": "7c39b19e",
+      "content_hash": "e8dc5141151f64843808e2a1ea8024886ec2309348c7dcee53f7464ec9f3122b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T17:12:16.483Z"
+      "persisted_at": "2027-01-01T03:38:58.388Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -278736,9 +278746,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1d5c303831520d84529f5c9552fe442df3c365c8d98f488b5dbd8ded73602a7",
+      "content_hash": "d57f7a5a8ecaf807338bde47d4994121fe3a0037d6d53cb4a1b221e67e6296f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T17:12:25.279Z"
+      "persisted_at": "2027-01-01T03:39:06.288Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -367825,7 +367835,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1",
       "source_version": "hf-aleph-alpha-kolibri-1.1",
-      "content_hash": "c49ec5aff71fba458ea233a28033ae846e5ac60a17c5d283e9e6347c430e8f79",
+      "content_hash": "819460b89eddf88bea490e504dadd7b0b6cc26717110120fb18eba437b42eb41",
       "dossier_path": "07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md",
       "promoted_rules": [],
@@ -367834,7 +367844,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T21:35:25.968Z",
+      "verified_at": "2027-01-01T03:38:41.413Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -367941,9 +367951,9 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1.1-learnings Core Invariants",
       "repository": "hf-aleph-alpha-kolibri-1.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d4fd9ac93a72b3f4ac1c27699a9e374cc9d849b5cdd2acca7de8b6bbc67783b",
+      "content_hash": "85d9262861c506cac62f855b2fd82741286390d607bff08a6de1d44b0b992752",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T21:36:25.575Z"
+      "persisted_at": "2027-01-01T03:39:04.164Z"
     },
     "candidate_directive-deps-bump-url-to-2-5-9-and-heapless-to-0-9-4": {
       "item_id": "candidate_directive-deps-bump-url-to-2-5-9-and-heapless-to-0-9-4",
@@ -445246,9 +445256,9 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1.1 Core Invariants",
       "repository": "Aleph-Alpha/Bienenelfe-1.1",
       "source_version": "hf-aleph-alpha-kolibri-1.1",
-      "content_hash": "121256da41831d9ffba860179537172624e5e339dfb389531054cce339057dd2",
+      "content_hash": "596c0a50bb3a0e90e34706498f1341fe4d08a9fcd79eeb4ac83d9381c0aaea32",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T21:35:26.974Z"
+      "persisted_at": "2027-01-01T03:38:42.347Z"
     },
     "rule-12326": {
       "learning_id": "rule-12326",
@@ -615708,26 +615718,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 16879,
       "title": "[Rust] Pass the macOS SDK to build scripts targeting macOS",
-      "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "b26735c0",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "7c39b19e",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2027-01-01T02:40:12.256Z"
+      "verified_at": "2027-01-01T03:38:57.085Z"
     },
     "candidate_directive-rust-pass-the-macos-sdk-to-build-scripts-targeting-macos": {
       "item_id": "candidate_directive-rust-pass-the-macos-sdk-to-build-scripts-targeting-macos",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XX1H-rust-pass-the-macos-sdk-to-build-scripts-targeting-macos.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1GQR-rust-pass-the-macos-sdk-to-build-scripts-targeting-macos.md",
       "title": "[Rust] Pass the macOS SDK to build scripts targeting macOS",
-      "repository": "ydb-platform-ydb-learnings",
+      "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "83fb86ea684bdd13a8ccb3a4cfa9a5a2e46bb28edfc16ac2875d576a49a3456f",
+      "content_hash": "32ab845e4dd70325f4c48f64ee3e28e33c024a161864c217760418136cf8698f",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T02:40:21.126Z"
+      "persisted_at": "2027-01-01T03:39:05.859Z"
     },
     "candidate_directive-sync-fix-a-memory-leak-in-the-mpsc-list-loom-test": {
       "item_id": "candidate_directive-sync-fix-a-memory-leak-in-the-mpsc-list-loom-test",
@@ -615856,6 +615866,44 @@
       "content_hash": "449d7e87d51db31c65268367e1e3d43dd46a7cb718c6a1ad2696f7a58768d7ff",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T03:26:04.009Z"
+    },
+    "rule-16884": {
+      "learning_id": "rule-16884",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16884,
+      "title": "[C++] Make MemoryMappedFile::ReadAsync with allow_short_read synchrono",
+      "source_url": "https://github.com/apache/arrow",
+      "source_version": "694fb1d5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T03:38:43.327Z"
+    },
+    "candidate_directive-c-make-memorymappedfile-readasync-with-allow_short_read-synchrono": {
+      "item_id": "candidate_directive-c-make-memorymappedfile-readasync-with-allow_short_read-synchrono",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1001-c-make-memorymappedfile-readasync-with-allow_short_read-synchrono.md",
+      "title": "[C++] Make MemoryMappedFile::ReadAsync with allow_short_read synchrono",
+      "repository": "apache/arrow",
+      "source_version": "694fb1d5",
+      "content_hash": "1e11d2ac7f626e7fad275dc73d500e02bdf78c92af37534fdd7a4e3d242eee32",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T03:38:44.163Z"
+    },
+    "candidate_directive-gh-56400-c-make-memorymappedfile-readasync-with-allow_short_read-synchrono": {
+      "item_id": "candidate_directive-gh-56400-c-make-memorymappedfile-readasync-with-allow_short_read-synchrono",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1E7F-gh-56400-c-make-memorymappedfile-readasync-with-allow_short_read-synchrono.md",
+      "title": "GH-56400: [C++] Make MemoryMappedFile::ReadAsync with allow_short_read synchrono",
+      "repository": "apache-arrow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "24ac8cac31a422a91bfd70bf48327198c85b874121826421ac59e2f695626d7b",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T03:39:02.572Z"
     }
   },
   "ai-builder-brain": {

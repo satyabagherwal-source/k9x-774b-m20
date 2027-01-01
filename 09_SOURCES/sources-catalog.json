@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "8e47f2de",
+    "sourceVersion": "7c39b19e",
     "license": "Apache-2.0",
-    "contentHash": "fd14dbb8afc560501077a5889ccda3eb298985c7d5d7ac7555bd8684b92faa71",
-    "lastHarvestedAt": "2026-12-30T17:12:15.353Z",
+    "contentHash": "306e3b0af14d46de3e678709cbbf225505e5645cb4a5a10789c97a7324c4c34e",
+    "lastHarvestedAt": "2027-01-01T03:38:57.567Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "a337e219",
+    "sourceVersion": "694fb1d5",
     "license": "Apache-2.0",
-    "contentHash": "bf166ce13250c7cb988da6bc6d2e1cd4cc9e86835849ba70649b6446beb2c353",
-    "lastHarvestedAt": "2026-12-30T03:30:43.112Z",
+    "contentHash": "a6b431609df43e5a374072b093d4c43180d6fdbda2ced3ce816f538540ee02b0",
+    "lastHarvestedAt": "2027-01-01T03:38:43.746Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {
@@ -13365,8 +13365,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1.1",
     "license": "Open-Source",
-    "contentHash": "c49ec5aff71fba458ea233a28033ae846e5ac60a17c5d283e9e6347c430e8f79",
-    "lastHarvestedAt": "2026-12-17T21:35:26.443Z",
+    "contentHash": "819460b89eddf88bea490e504dadd7b0b6cc26717110120fb18eba437b42eb41",
+    "lastHarvestedAt": "2027-01-01T03:38:41.890Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1"
   },
   "hf-baidu-ernie-5.5-flash-preview": {

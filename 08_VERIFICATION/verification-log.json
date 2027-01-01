@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-50RD",
-    "timestamp": "2026-12-30T02:42:32.089Z",
-    "repository": "expressjs/express",
-    "learningId": "learn-github-expressjs-express",
-    "contentHash": "e34ef1c5df5f2601636a7b8fa486ad236971d52553b488cd0dd6e229531d0649",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-53PD",
-    "timestamp": "2026-12-30T02:42:35.905Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "7d40b36cbc0e3ec28932f4223c254b391a803c624e95966b4b43537a3e0f44fc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-TDH5",
-    "timestamp": "2026-12-30T03:01:28.313Z",
-    "repository": "nitrojs/nitro",
-    "learningId": "learn-github-nitrojs-nitro",
-    "contentHash": "71b9b934da968f7a1f0abc4d78671dc0798177a797ff7f371990b4815346ceae",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-TFNA",
     "timestamp": "2026-12-30T03:01:31.126Z",
     "repository": "Jarvis322/macos-sysdata",
@@ -7490,6 +7445,51 @@
     "repository": "siderolabs/talos",
     "learningId": "learn-github-siderolabs-talos",
     "contentHash": "a446f06a0a1f36032b5a3d1c83574a5c96f7e00547d02bb4a6b982943f7e9d12",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-0Y8T",
+    "timestamp": "2027-01-01T03:38:41.885Z",
+    "repository": "Aleph-Alpha/Bienenelfe-1.1",
+    "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
+    "contentHash": "819460b89eddf88bea490e504dadd7b0b6cc26717110120fb18eba437b42eb41",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-0ZOD",
+    "timestamp": "2027-01-01T03:38:43.741Z",
+    "repository": "apache/arrow",
+    "learningId": "learn-github-apache-arrow",
+    "contentHash": "a6b431609df43e5a374072b093d4c43180d6fdbda2ced3ce816f538540ee02b0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-1ACA",
+    "timestamp": "2027-01-01T03:38:57.562Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "306e3b0af14d46de3e678709cbbf225505e5645cb4a5a10789c97a7324c4c34e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

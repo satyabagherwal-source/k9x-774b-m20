@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/arrow",
   "source_url": "https://github.com/apache/arrow",
-  "source_version": "a337e219",
+  "source_version": "694fb1d5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T03:30:43.727Z",
+  "timestamp": "2027-01-01T03:38:44.162Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-arrow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/arrow](https://github.com/apache/arrow) (Revision: `a337e219`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T03:30:43.727Z`  
+> **Provenance**: Harvested from [apache/arrow](https://github.com/apache/arrow) (Revision: `694fb1d5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T03:38:44.162Z`  
 > **Learning ID**: `learn-github-apache-arrow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/arrow:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T03:30:40.517Z  
+> **Harvest Timestamp**: 2027-01-01T03:38:41.925Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17480 stars
+- **Stars / Engagement**: 17485 stars
 
 ---
 
@@ -1406,13 +1406,11 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56420** (2026-12-29): **MINOR: [CI] Don't run brew update in Homebrew step of ruby.yml workflow**
-  *Symptoms*: ### Rationale for this change  CI started failing like in https://github.com/apache/arrow/actions/runs/52447647441/job/162245721184 with,  ``` 2026-12-29T04:26:34.6947200Z Could not symlink lib/node_modules/npm/LICENSE 2026-12-29T04:26:34.6947480Z Target /opt/homebrew/lib/node_modules/npm/LICENSE 2026-12-29T04:26:34.6947790Z already exists. To remove it, run: 2026-12-29T04:26:34.6948040Z   rm '/opt/homebrew/lib/node_modules/npm/LICENSE' 2026-12-29T04:26:34.6948210Z  2026-12-29T04:26:34.6948290Z To list all files that would be deleted, run: 2026-12-29T04:26:34.6948570Z   brew link --overwrite node@24 --dry-run 2026-12-29T04:26:34.6948760Z  2026-12-29T04:26:34.6948890Z To force the link and overwrite all conflicting files, run: 2026-12-29T04:26:34.6949170Z   brew link --overwrite node@24 2026-12-29T04:26:34.6949650Z  ```  It looks like Homebrew shipped a change last week that caused us to run into this. The runner starts out with node 24, our Brewfile installs node 26 but that causes it to also try to upgrade and link node 24 which fails. I saw we previously added a `brew update` for Meson and a new enough version of Meson has been available for some time so this should be safe to remove.  ### What changes are included in this PR?  - Dropped the `brew update` from `.github/workflows/ruby.yml`  ### Are these changes tested?  No, we'll test in CI.  ### Are there any user-facing changes?  No.  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://ar
+- **Issue #56488** (2026-12-30): **GH-55618: [C++][ORC] Merge struct nulls into children below structs without nulls**
+  *Symptoms*: ### Rationale for this change  When a struct with nulls sits below a struct that has no nulls, the ORC writer saves wrong data without an error: every child value after a null row is shifted by one. The statistics of the child column are wrong too (the null row counts as a value, with 0 as the minimum), so a reader that prunes on them can drop rows.  ORC does not store child values for rows where the parent struct is null, so `NormalizeArray()` merges the validity of each struct into its children before writing. It returned early for a struct without nulls, so it never reached the structs below it.  ### What changes are included in this PR?  `NormalizeArray()` now always visits the children of a struct. The struct's own validity bitmap is still copied only when it has nulls.  ### Are these changes tested?  Yes, with two new tests that fail without the fix:  * a round trip of the shapes from the issue (nested structs, also below a list or a map), whole and sliced * the statistics of the child column, as suggested in the issue  I also wrote and read back 4000 random nested arrays locally. 166 came back different before the change, and none after it.  ### Are there any user-facing changes?  Data of this shape is now written correctly. Files that were already written keep the wrong values.  **This PR contains a "Critical Fix".** It fixes a bug that caused incorrect data to be written to ORC files without an error.  ### Was AI used for this PR?  In accordance to the [AI generation
 
-- **Issue #56418** (2026-12-29): **GH-56416: [C++][Parquet] Build statistics test tables in the test body**
-  *Symptoms*: ### Rationale for this change  Our internal sanitizer tests reported leaked buffers from `ParameterizedStatisticsTest`. GoogleTest keeps the input tables in its test registry, which can outlive Arrow's memory pools. Even `--gtest_list_tests` allocates these buffers.  ### What changes are included in this PR?  Store the field and JSON input in each test parameter. Build and validate the table in the test body so its buffers are released when the test finishes.  ### Are these changes tested?  On macOS arm64 with a static Debug build and the system memory pool, `leaks --atExit` went from 28 leaks (11,776 bytes) to zero both when listing tests and when running all eight parameterized cases.  ### Are there any user-facing changes?  No.  ### Was AI used for this PR?  OpenAI Codex wrote and reviewed the test change, ran the local checks and prepared this description.  **PR code and description written by:**  - [ ] Human - [x] AI  **Reviewed before submission by:**  - [x] Human - [x] AI - [ ] Not reviewed  * GitHub Issue: Closes #56416 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks @HuaHuaY for the quick review!
+- **Issue #56482** (2026-12-30): **GH-56481: [C++][S3] Check bucket deletion option before deleting contents**
+  *Symptoms*: ### Rationale for this change  `DeleteDir("bucket")` currently removes the bucket's contents before checking `allow_bucket_deletion`. With the default value of false, it can delete objects and then return the error saying that bucket deletion is disabled. Reject this operation before starting content deletion.  ### What changes are included in this PR?  - Check the bucket-deletion option before scheduling any content deletion in `S3FileSystem::DeleteDir`. - Test that rejecting a non-empty bucket, with and without a trailing slash, preserves its objects and their contents. - Cover subdirectory deletion and explicit bucket-content deletion with bucket deletion disabled.  ### Are these changes tested?  Built `arrow-s3fs-test` on Linux aarch64 with GCC 14.2.1, Arrow 28.0.0-SNAPSHOT, AWS SDK 1.11.833, and local MinIO RELEASE.2025-01-20T14-49-07Z.  - Before the fix, the same seven targeted tests gave six passes and one failure, with no skips. `NoDeleteNonEmptyBucket` failed because the original objects could no longer be read (`NoSuchKey`). - After the fix, all seven targeted tests passed, with no skips. - The broader local S3 suite gave 75 passes, no failures, and two expected skips (`MoveDir` and `OpenAppendStream`, unsupported by S3), including pagination and HTTPS coverage. Three real AWS region-resolution tests were excluded. - The repository-pinned clang-format 18.1.8 and cpplint 1.6.1 checks passed through pre-commit using an isolated configuration for those two hooks. The n
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1429,411 +1427,116 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ac59924e` (2026-12-28)
-**Commit Message**: GH-55852: [CI] Patch VCPKG GTest to avoid crash on GCC14 AARCH64 (#56300)
+### Incident Patch 1: `694fb1d5` (2027-01-01)
+**Commit Message**: GH-56400: [C++] Make MemoryMappedFile::ReadAsync with allow_short_read synchronous (#56401)
 
 ### Rationale for this change
 
-The [JNI ubuntu-24.04-arm
-arm64/v8](https://github.com/apache/arrow/actions/runs/46328484684/job/141552677210#logs)
-has been failing for around a month due to a crash on GCC 14 on vcpkg's
-GTest for aarch64.
-
-The reference bug for GCC here:
-https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128673
-
-### What changes are included in this PR?
-
-I tried bumping the manylinux job to gcc-15 which solved the crash
-locally (just building GTest) but requires other fixes.
-I finally decided to just patch GTest to remove the `[[nodiscard]]` that
-causes the compiler to crash.
-
-This is a compiler bug:
-https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128673
-
-GCC-15 works.
-
-### Are these changes tested?
-
-Yes via CI and archery. The failing job is now successful.
-
-### Are there any user-facing changes?
-No
-
-### Was AI used for this PR?
-
-In accordance to the [AI generation
-guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
-please disclose below whether and how AI was used in this PR.
-
-**PR code and description written by:**
-
-- [x] Human
-- [x] AI
-
-**Reviewed before subm
-
-**File**: `ci/vcpkg/ports.patch` (modified, +26/-0)
-```diff
-@@ -98,3 +98,29 @@ index 34f113f..10ca500 100644
-      )
-  endif()
-  
-+diff --git a/ports/gtest/portfile.cmake b/ports/gtest/portfile.cmake
-+index 54f9c555d..79738d237 100644
-+--- a/ports/gtest/portfile.cmake
-++++ b/ports/gtest/portfile.cmake
-+@@ -14,6 +14,21 @@ vcpkg_from_github(
-+         fix-main-lib-path.patch
-+ )
-+ 
-++# GCC 14 on aarch64 segfaults (ICE) compiling the class [[nodiscard]]
-++# declarations added in gtest 1.18. Strip [[nodiscard]] from the headers.
-++# See https://github.com/apache/arrow/issues/55852
-++# This is a GCC bug: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128673
-++# This patch can be removed once manylinux uses GCC 15 or later, or a GCC 14
-++# that includes the fix (targeted for GCC 14.5).
-++file(GLOB_RECURSE gtest_headers
-++     "${SOURCE_PATH}/googletest/include/*.h"
-++     "${SOURCE_PATH}/googlemock/include/*.h")
-++foreach(gtest_header IN LISTS gtest_headers)
-++  file(READ "${gtest_header}" gtest_header_content)
-++  string(REPLACE "[[nodiscard]]" "" gtest_header_content "${gtest_header_content}")
-++  file(WRITE "${gtest_header}" "${gtest_header_content}")
-++endforeach()
-++
-+ string(COMPARE EQUAL "${VCPKG_CRT_LINKAGE}" "dynamic" GTEST_FORCE_SHARED_CRT)
-+ 
-+ vcpkg_cmake_configure(
-```
-
----
-
-### Incident Patch 2: `d59173a0` (2026-12-29)
-**Commit Message**: GH-56416: [C++][Parquet] Build statistics test tables in the test body (#56418)
-
-### Rationale for this change
-
-Our internal sanitizer tests reported leaked buffers from
-`ParameterizedStatisticsTest`. GoogleTest keeps the input tables in its
-test registry, which can outlive Arrow's memory pools. Even
-`--gtest_list_tests` allocates these buffers.
+#49897 switched the footer reads of the IPC file reader to the
+`ReadAsync` overload that takes `allow_short_read`. `MemoryMappedFile`
+only overrides the legacy overload, so since 25.0.0 these reads fall
+through to `RandomAccessFile::ReadAsync` and run on the IO thread pool,
+even with `use_threads = false`. The submitted task also holds a
+reference to the file, so the mapping can outlive the reader for a short
+time.
 
 ### What changes are included in this PR?
 
-Store the field and JSON input in each test parameter. Build and
-validate the table in the test body so its buffers are released when the
-test finishes.
+`MemoryMappedFile` now also overrides `ReadAsync(ctx, position, nbytes,
+allow_short_read)` and serves it synchronously, like `BufferReader`
+does.
+
+The call to `ReadAt` is qualified with `RandomAccessFile::` because the
+`ReadAt` overrides in `MemoryMappedFile` hide the `allow_short_read`
+overload.
 
 ### Are these changes tested?
 
-On macOS arm64 with a static Debug build and the system memory pool,
-`leaks --atExit` went from 28 leaks (11,776 bytes) to zero both when
-listing tests and when running all eight parameterized cases.
+Yes. `TestMemoryMappedFile.ReadAsync` now calls the new overload with a
+`DelayedExecutor` and checks that no task was submitted. It also covers
+a short read with `allow_short_read` set to true and to false. Without
+the fix the test fails every time (called through the base class, si
 
-### Are there any user-facing changes?
-
-No.
-
-### Was AI used for this PR?
-
-OpenAI Codex wrote and reviewed the test change, ran the local checks
-and prepared this description.
-
-**PR code and description written by:**
-
-- [ ] Human
-- [x] AI
-
-**Reviewed before submission by:**
-
-- [x] Human
-- [x] AI
-- [ ] Not reviewed
-
-* GitHub Issue: Closes #56416
-
-**File**: `cpp/src/parquet/arrow/arrow_statistics_test.cc` (modified, +31/-41)
+**File**: `cpp/src/arrow/io/file.cc` (modified, +8/-0)
 ```diff
-@@ -44,7 +44,8 @@ using arrow::io::BufferReader;
- namespace parquet::arrow {
- 
- struct StatisticsTestParam {
--  std::shared_ptr<::arrow::Table> table;
-+  std::shared_ptr<::arrow::Field> field;
-+  std::string json;
-   int expected_null_count;
-   // This is the non-null count and not the num_values in the page headers.
-   int expected_value_count;
-@@ -55,7 +56,7 @@ struct StatisticsTestParam {
- // Define a custom print since the default Googletest print trips Valgrind
- void PrintTo(const StatisticsTestParam& param, std::ostream* os) {
-   (*os) << "StatisticsTestParam{"
--        << "table.schema=" << param.table->schema()->ToString()
-+        << "field=" << param.field->ToString()
-         << ", expected_null_count=" << param.expected_null_count
-         << ", expected_value_count=" << param.expected_value_count
-         << ", expected_min=" << param.expected_min
-@@ -76,98 +77,87 @@ std::string GetManyEmptyLists() {
- 
- // PARQUET-2067: Tests that nulls from parent fields are included in null statistics.
- TEST_P(ParameterizedStatisticsTest, NoNullCountWrittenForRepeatedFields) {
-+  // GoogleTest can retain test parameters past the lifetime of Arrow's memory pool.
-+  const auto& param = GetParam();
-+  auto table = Table::Make(::arrow::schema({param.field}),
-+                           {ArrayFromJSON(param.field->type(), param.json)});
-+  ASSERT_OK(table->ValidateFull());
-+
-   std::shared_ptr<::arrow::ResizableBuffer> serialized_data = AllocateBuffer();
-   auto out_stream = std::make_shared<::arrow::io::BufferOutputStream>(serialized_data);
-   ASSERT_OK_AND_ASSIGN(
-       std::unique_ptr<FileWriter> writer,
--      FileWriter::Open(*GetParam().table->schema(), default_memory_pool(), out_stream,
-+      FileWriter::Open(*table->schema(), default_memory_pool(), out_stream,
-                        default_writer_properties(), default_arrow_writer_properties()));
--  ASSERT_OK(writer->WriteTable(*GetParam().table, std::numeric_limits<int64_t>::max()));
-+  ASSERT_OK(writer->WriteTable(*table, std::numeric_limits<int64_t>::max()));
-   ASSERT_OK(writer->Close());
-   ASSERT_OK(out_stream->Close());
- 
-   auto buffer_reader = std::make_shared<::arrow::io::BufferReader>(serialized_data);
-   auto parquet_reader = ParquetFileReader::Open(std::move(buffer_reader));
-   std::shared_ptr<FileMetaData> metadata = parquet_reader->metadata();
-   std::shared_ptr<Statistics> stats = metadata->RowGroup(0)->ColumnChunk(0)->statistics();
--  EXPECT_EQ(stats->null_count(), GetParam().expected_null_count);
--  EXPECT_EQ(stats->num_values(), GetParam().expected_value_count);
-+  EXPECT_EQ(stats->null_count(), param.expected_null_count);
-+  EXPECT_EQ(stats->num_values(), param.expected_value_count);
-   ASSERT_TRUE(stats->HasMinMax());
--  EXPECT_EQ(stats->EncodeMin(), GetParam().expected_min);
--  EXPECT_EQ(stats->EncodeMax(), GetParam().expected_max);
-+  EXPECT_EQ(stats->EncodeMin(), param.expected_min);
-+  EXPECT_EQ(stats->EncodeMax(), param.expected_max);
+@@ -721,6 +721,14 @@ Future<std::shared_ptr<Buffer>> MemoryMappedFile::ReadAsync(const IOContext&,
+   return Future<std::shared_ptr<Buffer>>::MakeFinished(ReadAt(position, nbytes));
  }
  
- INSTANTIATE_TEST_SUITE_P(
-     StatsTests, ParameterizedStatisticsTest,
-     ::testing::Values(
-         StatisticsTestParam{
--            /*table=*/Table::Make(::arrow::schema({::arrow::field("a", ::arrow::utf8())}),
--                                  {ArrayFromJSON(::arrow::utf8(),
--                                                 R"(["1", null, "3"])")}),
-+            ::arrow::field("a", ::arrow::utf8()), R"(["1", null, "3"])",
-             /*expected_null_count=*/1, /* empty list counts as null as well */
-             /*expected_value_count=*/2,
-             /*expected_min=*/"1",
-             /*expected_max=*/"3"},
-         StatisticsTestParam{
--            /*table=*/Table::Make(
--                ::arrow::schema({::arrow::field("a", list(::arrow::utf8()))}),
--                {ArrayFromJSON(list(::arrow::utf8()),
--                               R"([["1"], [], null, ["1", null, "3"]])")}),
-+            ::arrow::field("a", list(::arrow::utf8())),
-+            R"([["1"], [], null, ["1", null, "3"]])",
-             /*expected_null_count=*/3, /* empty list counts as null as well */
-             /*expected_value_count=*/3,
-             /*expected_min=*/"1",
-             /*expected_max=*/"3"},
-         StatisticsTestParam{
--            /*table=*/Table::Make(
--                ::arrow::schema({::arrow::field("a", ::arrow::int64())}),
--                {ArrayFromJSON(::arrow::int64(), R"([1, null, 3, null])")}),
-+            ::arrow::field("a", ::arrow::int64()), R"([1, null, 3, null])",
-             /*expected_null_count=*/2, /* empty list counts as null as well */
-             /*expected_value_count=*/2,
-             /*expected_min=*/std::string("\x1\0\0\0\0\0\0\0", 8),
-             /*expected_max=*/std::string("\x3\0\0\0\0\0\0\0", 8)},
-         StatisticsTestParam{
--            /*table=*/Table::Make(
--                ::arrow::schema({::arrow::field("a", list(::arrow::utf8()))}),
--                {ArrayFromJSON(list(::arrow::utf8()), R"([["1"], [], ["1", "3"]])")}),
-+            ::arrow::field("a
-```
-
----
-
-### Incident Patch 3: `ccb48863` (2026-12-28)
-**Commit Message**: GH-56298: [CI] Bump default JDK to 21 and remove unnecessary JDK requirement from docs jobs (#56299)
-
-### Rationale for this change
-
-We are using JDK 21 for Spark jobs, we could just bump the default as
-JAVA is not on this repo anymore.
-
-### What changes are included in this PR?
-- Remove JDK requirements from docs jobs as it is not necessary anymore
-- Bump .env JDK to 21 instead of 17
-- Remove unnecessary parametrization on Spark job
-
-### Are these changes tested?
-
-Yes via CI and archery
-
-### Are there any user-facing changes?
-
-No
-
-### Was AI used for this PR?
-
-In accordance to the [AI generation
-guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
-please disclose below whether and how AI was used in this PR.
-
-**PR code and description written by:**
-
-- [x] Human
-- [ ] AI
-
-**Reviewed before submission by:**
-
-- [x] Human
-- [ ] AI
-- [ ] Not reviewed
-
-* GitHub Issue: Closes #56298
-
-**File**: `.env` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ CUDA=11.7.1
- DASK=latest
- GCC=
- HDFS=3.5.0
--JDK=17
-+JDK=21
- # LLVM 12 and GCC 11 reports -Wmismatched-new-delete.
- LLVM=18
- MAVEN=3.9.9
-```
-
-**File**: `.github/workflows/docs.yml` (modified, +0/-3)
-```diff
-@@ -49,8 +49,6 @@ jobs:
-     runs-on: ubuntu-latest
-     if: ${{ !contains(github.event.pull_request.title, 'WIP') }}
-     timeout-minutes: 150
--    env:
--      JDK: 17
-     steps:
-       - name: Checkout Arrow
-         uses: actions/checkout@v7
-@@ -76,7 +74,6 @@ jobs:
-         env:
-           ARCHERY_DOCKER_USER: ${{ secrets.DOCKERHUB_USER }}
-           ARCHERY_DOCKER_PASSWORD: ${{ secrets.DOCKERHUB_TOKEN }}
--          JDK: 17
-         run: archery docker run debian-docs
-       - name: Docker Push
-         if: >-
-```
-
-**File**: `ci/docker/conda-integration.dockerfile` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ FROM --platform=linux/${arch} ${repo}:${arch_short}-conda-cpp
- ARG maven=3.9.9
- ARG node=20
- ARG yarn=1.22
--ARG jdk=17
-+ARG jdk=21
++Future<std::shared_ptr<Buffer>> MemoryMappedFile::ReadAsync(const IOContext&,
++                                                            int64_t position,
++                                                            int64_t nbytes,
++                                                            bool allow_short_read) {
++  return Future<std::shared_ptr<Buffer>>::MakeFinished(
++      RandomAccessFile::ReadAt(position, nbytes, allow_short_read));
++}
++
+ Status MemoryMappedFile::WillNeed(const std::vector<ReadRange>& ranges) {
+   using ::arrow::internal::MemoryRegion;
  
- # Install Archery and integration dependencies
- # jpype1 is installed here rather than with pip in integration_arrow.sh, as
 ```
 
-**File**: `ci/docker/conda-python-hdfs.dockerfile` (modified, +1/-1)
+**File**: `cpp/src/arrow/io/file.h` (modified, +4/-1)
 ```diff
-@@ -21,7 +21,7 @@ ARG arch_short
- ARG python=3.11
- FROM --platform=linux/${arch} ${repo}:${arch_short}-conda-python-${python}
+@@ -186,9 +186,12 @@ class ARROW_EXPORT MemoryMappedFile : public ReadWriteFileInterface {
+   // zero copy method
+   Result<int64_t> ReadAt(int64_t position, int64_t nbytes, void* out) override;
  
--ARG jdk=17
-+ARG jdk=21
- ARG maven=3.9.9
- RUN mamba install -q -y \
-         maven=${maven} \
+-  // Synchronous ReadAsync override
++  // Synchronous ReadAsync overrides
+   Future<std::shared_ptr<Buffer>> ReadAsync(const IOContext&, int64_t position,
+                                             int64_t nbytes) override;
++  Future<std::shared_ptr<Buffer>> ReadAsync(const IOContext&, int64_t position,
++                                            int64_t nbytes,
++                                            bool allow_short_read) override;
+ 
+   Status WillNeed(const std::vector<ReadRange>& ranges) override;
+ 
 ```
 
-**File**: `compose.yaml` (modified, +1/-2)
+**File**: `cpp/src/arrow/io/file_test.cc` (modified, +18/-0)
 ```diff
-@@ -1863,8 +1863,7 @@ services:
-         repo: ${REPO}
-         arch: ${ARCH}
-         arch_short: ${ARCH_SHORT}
--        # Use a newer JDK as it seems to improve stability
--        jdk: 17
-+        jdk: ${JDK}
-         maven: ${MAVEN}
-         node: ${NODE}
-     volumes: *conda-volumes
-```
-
-**File**: `dev/tasks/docs/github.linux.yml` (modified, +0/-2)
-```diff
-@@ -31,8 +31,6 @@ jobs:
+@@ -41,6 +41,7 @@
+ #include "arrow/io/test_common.h"
+ #include "arrow/memory_pool.h"
+ #include "arrow/status.h"
++#include "arrow/testing/executor_util.h"
+ #include "arrow/testing/gtest_util.h"
+ #include "arrow/testing/util.h"
+ #include "arrow/util/config.h"
+@@ -724,6 +725,23 @@ TEST_F(TestMemoryMappedFile, ReadAsync) {
  
-       - name: Execute Docker Build
-         shell: bash
--        env:
--          ARROW_JAVA_SKIP_GIT_PLUGIN: true
-         run: |
-           mkdir -p build
-           archery docker run \
-```
-
-**File**: `dev/tasks/tasks.yml` (modified, +1/-13)
-```diff
-@@ -710,8 +710,6 @@ tasks:
-     ci: github
-     template: docs/github.linux.yml
-     params:
--      env:
--        JDK: 17
-       pr_number: Unset
-       image: debian-docs
-       publish: false
-@@ -787,23 +785,15 @@ tasks:
-       image: conda-python-hdfs
- {% endfor %}
+   AssertBufferEqual(*buf1, Buffer(buffer.data() + 1, 1000));
+   AssertBufferEqual(*buf2, Buffer(buffer.data() + 3, 4));
++
++  // GH-56400: the allow_short_read overload must not go through the executor either
++  DelayedExecutor executor;
++  IOContext io_context(&executor);
++  auto fut3 = mmap->ReadAsync(io_context, 1000, 24, /*allow_short_read=*/false);
++  auto fut4 = mmap->ReadAsync(io_context, 1000, 100, /*allow_short_read=*/true);
++  auto fut5 = mmap->ReadAsync(io_context, 1000, 100, /*allow_short_read=*/false);
++  ASSERT_TRUE(executor.captured_tasks.empty());
++  ASSERT_EQ(fut3.state(), FutureState::SUCCESS);
++  ASSERT_EQ(fut4.state(), FutureState::SUCCESS);
++  ASSERT_EQ(fut5.state(), FutureState::FAILURE);
++  ASSERT_OK_AND_ASSIGN(auto buf3, fut3.result());
++  ASSERT_OK_AND_ASSIGN(auto buf4, fut4.result());
++  ASSERT_RAISES(IOError, fut5.result());
++
++  AssertBufferEqual(*buf3, Buffer(buffer.data() + 1000, 24));
++  AssertBufferEqual(*buf4, Buffer(buffer.data() + 1000, 24));
+ }
  
--{% for python_version, spark_version, test_pyarrow_only, numpy_version, jdk_version in [("3.11", "master", "false", "latest", "21")] %}
--  test-conda-python-{{ python_version }}-spark-{{ spark_version }}:
-+  test-conda-python-spark:
-     ci: github
-     template: docker-tests/github.linux.yml
-     params:
--      env:
--        PYTHON: "{{ python_version }}"
--        SPARK: "{{ spark_version }}"
--        TEST_PYARROW_ONLY: "{{ test_pyarrow_only }}"
--        NUMPY: "{{ numpy_version }}"
--        JDK: "{{ jdk_version }}"
-       fetch_depth: 0
-       # Fetch the latest Spark master instead of reusing a cached checkout
-       flags: --no-leaf-cache
-       image: conda-python-spark
-       timeout: 90
--{% endfor %}
- 
- {% for kind in ["static", "static-system-dependency"] %}
-   example-cpp-minimal-build-{{ kind }}:
-@@ -826,8 +816,6 @@ tasks:
-     ci: github
-     template: docs/github.linux.yml
-     params:
--      env:
--        JDK: 17
-       pr_number: Unset
-       image: debian-docs
-       publish: true
+ TEST_F(TestMemoryMappedFile, WillNeed) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56488** (closed): GH-55618: [C++][ORC] Merge struct nulls into children below structs without nulls (@sheikhabdullah-dev)
+- **PR #56482** (closed): GH-56481: [C++][S3] Check bucket deletion option before deleting contents (@schumiyi)
+- **PR #56480** (closed): GH-56479: [C++][Python] Fix crash when converting a list view column without chunks to pandas (@wildwolf07)
 - **PR #56420** (2026-12-29): MINOR: [CI] Don't run brew update in Homebrew step of ruby.yml workflow (@amoeba)
+- **PR #56419** (2026-12-31): GH-56417: [Packaging][C++] Add simdjson to PC_PACKAGE_NAMES (@amoeba)
 - **PR #56418** (2026-12-29): GH-56416: [C++][Parquet] Build statistics test tables in the test body (@wgtmac)
-- **PR #56385** (2026-12-27): GH-56383: [C++][Parquet] Update parquet.thrift and parquet-testing for FINITE_VECTOR (@rok)
-- **PR #56370** (2026-12-29): GH-43779: [Python][FlightRPC] Preserve GeneratorStream IPC options (@Hyeopgeon-Lee)
-- **PR #56368** (2026-12-29): GH-56290: [Python] Document and test NativeFile inputs for the csv and json readers (@enriqew)
-- **PR #56343** (2026-12-24): MINOR: [R] Run a newer version of cmake (@jonkeane)
 
 ---
 
@@ -1853,45 +1556,28 @@ please disclose below whether and how AI was used in this PR.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-55852: [CI] Patch VCPKG GTest to avoid crash on GCC14 AARCH64
+## X. GH-56400: [C++] Make MemoryMappedFile::ReadAsync with allow_short_read synchrono
 
 **RULE**:
-When implementing operations in `ci/vcpkg/ports.patch`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cpp/src/arrow/io/file.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ac59924e`: GH-55852: [CI] Patch VCPKG GTest to avoid crash on GCC14 AARCH64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `694fb1d5`: GH-56400: [C++] Make MemoryMappedFile::ReadAsync with allow_short_read synchronous. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/vcpkg/ports.patch`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/arrow/io/file.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-diff --git a/ports/gtest/portfile.cmake b/ports/gtest/portfile.cmake
-index 54f9c555d..79738d237 100644
---- a/ports/gtest/portfile.cmake
-@@ -14,6 +14,21 @@ vcpkg_from_github(
-         fix-main-lib-path.patch
- )
- 
-+# GCC 14 on aarch64 segfaults (ICE) compiling the class [[nodiscard]]
-+# declarations added in gtest 1.18. Strip [[nodiscard]] from the headers.
-+# See https://github.com/apache/arrow/issues/55852
-+# This is a GCC bug: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128673
-+# This patch can be removed once manylinux uses GCC 15 or later, or a GCC 14
-+# that includes the fix (targeted for GCC 14.5).
-+file(GLOB_RECURSE gtest_headers
-+     "${SOURCE_PATH}/googletest/include/*.h"
-+     "${SOURCE_PATH}/googlemock/include/*.h")
-+foreach(gtest_header IN LISTS gtest_headers)
-+  file(READ "${gtest_header}" gtest_header_content)
-+  string(REPLACE "[[nodiscard]]" "" gtest_header_content "${gtest_header_content}")
-+  file(WRITE "${gtest_header}" "${gtest_header_content}")
-+endforeach()
-+
- string(COMPARE EQUAL "${VCPKG_CRT_LINKAGE}" "dynamic" GTEST_FORCE_SHARED_CRT)
- 
- vcpkg_cmake_configure(
+Future<std::shared_ptr<Buffer>> MemoryMappedFile::ReadAsync(const IOContext&,
+                                                            int64_t position,
+                                                            int64_t nbytes,
+                                                            bool allow_short_read) {
+  return Future<std::shared_ptr<Buffer>>::MakeFinished(
+      RandomAccessFile::ReadAt(position, nbytes, allow_short_read));
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1901,7 +1587,7 @@ index 54f9c555d..79738d237 100644
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ac59924e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `694fb1d5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

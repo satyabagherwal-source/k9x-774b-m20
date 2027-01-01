@@ -23295,3 +23295,6 @@ Every entry in this ledger must capture:
 | `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `9527cc06` | Multi-dimensional audit evidence | 2027-01-01T03:25:11.788Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `c6309337` | Multi-dimensional audit evidence | 2027-01-01T03:25:18.539Z |
 | `learn-dom-h-561fda9a` | `project://pola-rs-polars` | `9527cc06` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pola-rs-polars-learnings.md` | 2027-01-01T03:25:58.677Z |
+| `learn-huggingface-aleph-alpha-kolibri-1-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1.1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2027-01-01T03:38:41.890Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `694fb1d5` | Multi-dimensional audit evidence | 2027-01-01T03:38:43.746Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `7c39b19e` | Multi-dimensional audit evidence | 2027-01-01T03:38:57.567Z |
