@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T05:14:13.218Z",
+  "last_updated": "2027-01-01T05:35:38.496Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -1303,7 +1303,7 @@
       "staged_for_review": 1
     },
     "matthart1983-netwatch-learnings.md": {
-      "processed_at": "2026-12-30T05:24:03.321Z",
+      "processed_at": "2027-01-01T05:35:32.461Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2233,7 +2233,7 @@
       "staged_for_review": 1
     },
     "bitterbot-ai-bitterbot-desktop-learnings.md": {
-      "processed_at": "2027-01-01T00:04:39.493Z",
+      "processed_at": "2027-01-01T05:35:36.219Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3923,7 +3923,7 @@
       "staged_for_review": 0
     },
     "hf-thinkingmachines-tml-d24-varloop-research-learnings.md": {
-      "processed_at": "2026-12-17T23:15:59.938Z",
+      "processed_at": "2027-01-01T05:35:35.152Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15240,
+  "total_dossiers_evaluated": 15243,
   "total_canonical_promoted": 1322,
-  "total_staged_for_review": 11289
+  "total_staged_for_review": 11291
 }

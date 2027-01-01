@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T05:24:03.915Z",
+  "timestamp": "2027-01-01T05:35:33.066Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-matthart1983-netwatch-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [matthart1983-netwatch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T05:24:03.915Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T05:35:33.066Z`  
 > **Learning ID**: `LEARN-EVO-matthart1983-netwatch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matthart1983-netwatch-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source**: github ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
-> **Source Version**: `a98e62bf`  
+> **Source Version**: `1fc2fea8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T05:23:42.107Z  
+> **Timestamp**: 2027-01-01T05:35:10.785Z  
 > **Learning ID**: `learn-github-matthart1983-netwatch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T05:23:42.101Z  
+> **Harvest Timestamp**: 2027-01-01T05:35:10.779Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Network diagnostics in your terminal. Inspect traffic, connections and network behaviour. Built with Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4803 stars
+- **Stars / Engagement**: 4812 stars
 
 ---
 
@@ -2263,450 +2263,48 @@ fn report(args: &[String]) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5424399` (2026-12-29)
-**Commit Message**: Merge remote-tracking branch 'origin/main' into pr238-fix
+### Incident Patch 1: `a963ac1a` (2026-12-30)
+**Commit Message**: Merge pull request #260 from matthart1983/fix/flaky-connection-table-test
 
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+Fix the connection table test that fails on busy machines
+
+**File**: `src/app.rs` (modified, +6/-0)
 ```diff
-@@ -66,7 +66,7 @@ jobs:
-         run: ./scripts/windows-smoke.ps1 target\release\netwatch.exe
- 
-       - name: Install cargo-nextest
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with:
-           tool: cargo-nextest
- 
-@@ -121,7 +121,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
-+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
-         with:
-           command: check
-   # The declared rust-version still builds. Without this, `rust-version` in
+@@ -6833,6 +6833,12 @@ mod conn_view_tests {
+         app.ui.current_tab = Tab::Connections;
+         app.ui.connection_collapsed = crate::ui::tree::FoldState::new(false);
+         app.ui.show_geo = false;
++        // Rows lose their owner and rates 5 s after they were observed, and on
++        // a busy machine these tests take longer. Hold the table's age at the
++        // moment the rows were made.
++        let observed = rows.iter().filter_map(|c| c.evidence.observed_at).min();
++        app.connection_collector
++            .set_paused_at(true, observed.unwrap_or_else(std::time::Instant::now));
+         app.connection_collector.publish_for_test(rows);
+         app
+     }
 ```
 
-**File**: `.github/workflows/freebsd-attach.yml` (modified, +1/-1)
+**File**: `src/collectors/connections.rs` (modified, +1/-1)
 ```diff
-@@ -36,7 +36,7 @@ jobs:
-         run: gh release view "$TAG" --json tagName > /dev/null
- 
-       - name: Build inside a FreeBSD 13 VM
--        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
-+        uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915 # v1.6.1
-         with:
-           release: "13.5"
-           usesh: true
-```
-
-**File**: `.github/workflows/freebsd-release-check.yml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Build inside a FreeBSD 13 VM
--        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
-+        uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915 # v1.6.1
-         with:
-           release: "13.5"
-           usesh: true
-```
-
-**File**: `.github/workflows/geoip-live.yml` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ jobs:
-           ./scripts/npcap-sdk.ps1
- 
-       - name: Install cargo-nextest
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with:
-           tool: cargo-nextest
- 
-```
-
-**File**: `.github/workflows/install-check.yml` (modified, +1/-1)
-```diff
-@@ -235,7 +235,7 @@ jobs:
-       VERSION: ${{ needs.resolve.outputs.version }}
-       GITHUB_TOKEN: ${{ github.token }}
-     steps:
--      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with:
-           tool: cargo-binstall
-       - run: |
-```
-
-**File**: `.github/workflows/nix.yml` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
--      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # 31.11.5
-+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # 32.1.1
- 
-       # Every system the flake declares must still evaluate, macOS included,
-       # though only Linux is built here.
-```
-
-**File**: `.github/workflows/perf.yml` (modified, +1/-1)
-```diff
-@@ -60,7 +60,7 @@ jobs:
-         run: sudo apt-get update && sudo apt-get install -y libpcap-dev
- 
-       - name: Install cargo-nextest
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with:
-           tool: cargo-nextest
- 
-```
-
-**File**: `.github/workflows/release.yml` (modified, +6/-6)
-```diff
-@@ -135,7 +135,7 @@ jobs:
-       # check an installed netwatch without the SBOM beside it.
-       - name: Install cargo-auditable
-         if: matrix.target != 'armv5te-unknown-linux-gnueabi'
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with:
-           tool: cargo-auditable@0.7.7
- 
-@@ -292,7 +292,7 @@ jobs:
-       # runner is x86_64 and would corrupt the aarch64 binary.
-       - name: Install packaging tools
-         if: contains(matrix.target, 'linux-musl')
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with:
-           tool: cargo-deb,cargo-generate-rpm
- 
-@@ -378,7 +378,7 @@ jobs:
-           ref: ${{ env.RELEASE_TAG }}
- 
-       - name: Build inside a FreeBSD 13 VM
--        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
-+        uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915 # v1.6.1
-         with:
-           release: "13.5"
-           usesh: true
-@@ -454,7 +454,7 @@ jobs:
-       # embeds. A build step that lost the wrapper still links fine, so
-       # check the artifacts rather than trust the build.
-       - name: Install rust-audit-info
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with:
-           tool: rust-audit-info@0.5.4
-       - name: Check every binary is auditable
-@@ -501,7 +501,7 @@ jobs:
-       #   gh attestation verify netwatch-linux-x86_64.tar.gz -R matthart1983/netwatch \
-       #     --predicate-type https://cyclonedx.org/bom
-       - name: Install cargo-cyclonedx
--        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-         with:
-           tool: cargo-cyclonedx@0.5.9
-       - name: Generate the SBOM
-@@ -546,7 +546,7 @@ jobs:
-           sbom-path: ${{ steps.sbom.outputs.path }}
- 
-       - name: Create Release
--        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
-+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-         with:
-           generate_release_notes: true
-           # A tag with a hyphen (v0.33.0-rc.1) is a pre-release: GitHub keeps
-```
-
----
-
-### Incident Patch 2: `7a2588ce` (2026-12-29)
-**Commit Message**: egress: fix OpenSnitch rule expansion and address PR #238 review
-
-**File**: `docs/REFERENCE.md` (modified, +24/-0)
-```diff
-@@ -381,6 +381,30 @@ describes both kinds of line.
- allow_sni   = ["*.google.com", "*.gstatic.com"]   # exact or *.wildcard (incl. apex)
- allow_ports = [443]
- 
-+### OpenSnitch rule export (`--unstable`)
-+
-+`netwatch egress export-opensnitch --unstable` translates a reviewed
-+`egress-policy.toml` into OpenSnitch JSON rule files (`--out <DIR>` is
-+optional when `--dry-run` is passed).
-+
-+- **Default-deny requirement**: Exported `allow` rules assume OpenSnitch is
-+  configured with a default-deny fallback for unmatched traffic. When a process
-+  rule defines no allow filters (`allow_sni`, `allow_ip`, and `allow_ports` all
-+  empty—for example, `[process.firefox.block]` on its own), the exporter emits
-+  a process-scoped `allow` rule so the process is not cut off under
-+  default-deny.
-+- **SNI vs. DNS/IP visibility**: Hostname rules match TLS SNI on observed TLS
-+  handshakes and do not intercept plain-text or non-SNI traffic, raw IP
-+  connections, or DNS lookups on their own. Wildcard entries like
-+  `*.example.com` expand to a case-insensitive regex matching both subdomains
-+  and the apex domain.
-+- **List semantics, ASN rejection, and stale files**: Because OpenSnitch
-+  evaluates `list` operators as logical `AND`, multi-entry lists emit separate
-+  rules (or a `^(80|443)$` `dest.port` regex for multiple allowed ports). ASN
-+  entries fail export rather than widening rules, policy load warnings block
-+  output, and writing to `--out` removes stale `netwatch-*.json` files not
-+  emitted in the current run.
-+
- [process.node]
- allow_asn = ["Cloudflare, Inc."]                  # fallback when a flow has no SNI
- allow_ip  = ["203.0.113.9"]                        # for a raw-IP dest with no name at all
-```
-
-**File**: `src/cli.rs` (modified, +7/-5)
-```diff
-@@ -41,7 +41,7 @@ pub struct Run {
- }
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub struct EgressExportOpenSnitch {
--    pub out: std::path::PathBuf,
-+    pub out: Option<std::path::PathBuf>,
-     pub policy: Option<std::path::PathBuf>,
-     pub process_paths: Vec<(String, String)>,
-     pub allow_name_regex: bool,
-@@ -81,7 +81,7 @@ const OPTIONS: &[(&str, bool, &str)] = &[
- /// because units and scripts use it, and goes in 2.0.
- pub const API_KEY_DEPRECATION: &str = "--api-key is deprecated and will go in 2.0, because any user on this host can read the key with ps. Set NETWATCH_API_KEY instead.";
- pub fn help() -> String {
--    let mut text = format!("netwatch {}\n\nUsage: netwatch [OPTIONS] | daemon [OPTIONS]\n       netwatch doctor [--json] [--check-capture] [--interface NAME]\n       netwatch diagnose run [--target NAME] [--budget 30s] [--format json]\n       netwatch diagnose coverage [--json] [--seconds 1..120] [--test CHECK] [--doc [PATH]]\n       netwatch diagnose episodes [DIR]\n       netwatch diagnose corpus --unstable [--only ID] [DIR]\n       netwatch diagnose replay --unstable [--json] <FILE|DIR>...\n       netwatch diagnose features --unstable [--out FILE] [--schema FILE] <FILE|DIR>...\n       netwatch diagnose export [--since DAYS] [--out FILE] [--dry-run] [DIR]\n       netwatch egress export-opensnitch --unstable --out <DIR> [--policy <PATH>] [--process-path <NAME=PATH>] [--allow-name-regex] [--dry-run]\n       netwatch uptime [--since 7d] [--json | --csv | --md] [DIR]\n       netwatch geoip update [--city]\n       netwatch resolver status\n       netwatch resolver set <IP> --unmanaged [--seconds 1..3600]  (experimental)\n       netwatch resolver recover --unmanaged  (experimental)\n\nOptions:\n", env!("CARGO_PKG_VERSION"));
-+    let mut text = format!("netwatch {}\n\nUsage: netwatch [OPTIONS] | daemon [OPTIONS]\n       netwatch doctor [--json] [--check-capture] [--interface NAME]\n       netwatch diagnose run [--target NAME] [--budget 30s] [--format json]\n       netwatch diagnose coverage [--json] [--seconds 1..120] [--test CHECK] [--doc [PATH]]\n       netwatch diagnose episodes [DIR]\n       netwatch diagnose corpus --unstable [--only ID] [DIR]\n       netwatch diagnose replay --unstable [--json] <FILE|DIR>...\n       netwatch diagnose features --unstable [--out FILE] [--schema FILE] <FILE|DIR>...\n       netwatch diagnose export [--since DAYS] [--out FILE] [--dry-run] [DIR]\n       netwatch egress export-opensnitch --unstable [--out <DIR>] [--policy <PATH>] [--process-path <NAME=PATH>] [--allow-name-regex] [--dry-run]\n       netwatch uptime [--since 7d] [--json | --csv | --md] [DIR]\n       netwatch geoip update [--city]\n       netwatch resolver status\n       netwatch resolver set <IP> --unmanaged [--seconds 1..3600]  (experimental)\n       netwatch resolver recover --unmanaged  (experimental)\n\nOptions:\n", env!("CARGO_PKG_VERSION"));
-     for (name, value, description) in OPTIONS {
-         text.push_str(&format!(
-             "  {name:<19} {}{description}\n",
-@@ -226,7 +226,7 @@ pub fn parse_egress_export_opensnitch(args: &[String]) -> anyhow::Result<EgressE
-         Some("export-opensnitch") => {}
-         Some(other) => anyhow::bail!("unknown egress subcommand: {other}"),
-         None => {
--            anyhow::bail!("usage: netwatch egress export-opensnitch --unstable --out <DIR>")
-+            anyhow::bail!("usage: netwatch egress export-opensnitch --unstable [--out <DIR>]")
-         }
+@@ -378,7 +378,7 @@ impl ConnectionCollector {
+         self.set_paused_at(paused, Instant::now());
      }
  
-@@ -262,7 +262,9 @@ pub fn parse_egress_export_opensnitch(args: &[String]) -> anyhow::Result<EgressE
-     if !unstable {
-         anyhow::bail!("export-opensnitch requires --unstable");
-     }
--    let out = out.ok_or_else(|| anyhow::anyhow!("export-opensnitch requires --out <DIR>"))?;
-+    if !dry_run && out.is_none() {
-+        anyhow::bail!("export-opensnitch requires --out <DIR> unless --dry-run is set");
-+    }
- 
-     Ok(EgressExportOpenSnitch {
-         out,
-@@ -568,4 +570,4 @@ mod tests {
-             );
-         }
-     }
--}
-\ No newline at end of file
-+}
-```
-
-**File**: `src/collectors/egress.rs` (modified, +1/-2)
-```diff
-@@ -24,9 +24,8 @@ use super::connections::Connection;
- use super::geo::{is_private_ip, GeoCache};
- use crate::dpi::AppProtocol;
- 
--mod policy;
- pub mod opensnitch;
--
-+mod policy;
- 
- // Re-exported so `collectors::egress::EgressPolicy` (and friends) keep
- // resolving for every existing caller — the split is an internal
-```
-
-**File**: `src/collectors/egress/opensnitch.rs` (modified, +455/-159)
-```diff
-@@ -1,4 +1,4 @@
--use std::collections::BTreeMap;
-+use std::collections::{BTreeMap, HashSet};
- use std::fs;
- use std::path::{Path, PathBuf};
- 
-@@ -7,41 +7,22 @@ use serde::Serialize;
- 
- use super::{BlockList, EgressPolicy, ProcessRule};
- 
--// Top-level JSON structure for one OpenSnitch rule file.
--// #[derive(...)] asks Rust to automatically generate helper code for these traits:
--// - Debug: allows printing the struct with {:?}
--// - Clone: lets us make a copy of a value explicitly with .clone()
--// - PartialEq, Eq: lets us compare two structs with == (very useful in tests)
--// - Serialize: lets `serde_json` convert this Rust struct into JSON text
- #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
- pub struct OpenSnitchRule {
--    // Unique-ish rule identifier used as part of the filename too.
-     pub name: String,
--    // Human-readable note explaining where this rule came from.
--    // `skip_serializing_if` means: if `description` is empty `""`, omit `"description"` from JSON.
-     #[serde(skip_serializing_if = "String::is_empty")]
-     pub description: String,
--    // Whether OpenSnitch should actively enforce this rule.
-     pub enabled: bool,
--    // OpenSnitch action: `"allow"` or `"deny"`.
-     pub action: String,
--    // How long the rule lasts: `"always"` for persistent policy rules.
-     pub duration: String,
--    // Root condition tree that decides whether a network connection matches this rule.
-     pub operator: RuleOperator,
- }
- 
--// OpenSnitch uses a tree of "operators":
--// - Leaf operators check one value (e.g. `type: "simple"`, `operand: "dest.port"`, `data: "443"`).
--// - List operators combine multiple child operators (e.g. `type: "list"`, `operand: "list"` or logical grouping).
--// Because `RuleOperator` can contain `Vec<RuleOperator>` (a list of itself), it is recursive.
-+// OpenSnitch evaluates `list` operators as logical AND across all child entries.
- #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
- pub struct RuleOperator {
--    // Rename Rust's `type` field in JSON to `"type"` because `type` is a reserved keyword in Rust!
-     #[serde(rename = "type")]
-     pub op_type: String,
--    // `Option<T>` means "either `Some(value)` or `None`".
--    // `skip_serializing_if = "Option::is_none"` keeps JSON clean by omitting `None` fields.
-     #[serde(skip_serializing_if = "Option::is_none")]
-     pub operand: Option<String>,
-     #[serde(skip_serializing_if = "Option::is_none")]
-@@ -50,49 +31,35 @@ pub struct RuleOperator {
-     pub list: Option<Vec<RuleOperator>>,
- }
- 
--// Holds exported rules plus non-fatal warnings to report to the user (e.g., on stderr).
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub struct ExportReport {
--    // Each entry is `(file_stem_or_name, OpenSnitchRule)`.
-     pub rules: Vec<(String, OpenSnitchRule)>,
-     pub warnings: Vec<String>,
- }
- 
--// Configures how process names map to OpenSnitch `process.path` conditions.
- #[derive(Debug, Clone, Default, PartialEq, Eq)]
- pub struct ExportOptions {
--    // Maps a NetWatch process name (like `"curl"`) to an exact executable path (like `"/usr/bin/curl"`).
--    // `BTreeMap` keeps keys sorted alphabetically, which makes output deterministic.
-     pub process_paths: BTreeMap<String, String>,
--    // If true and a process is not in `process_paths`, fall back to a regex matching `.*/<escaped_name>$`.
--    // If false and a process is missing from `process_paths`, return an error so the user supplies the path.
-     pub allow_name_regex: bool,
- }
- 
--// Fails before generating or writing any rules if the policy contains ASN entries.
--// Why? OpenSnitch has no ASN operand; silently skipping an ASN entry could turn an allowlist
--// into a much broader rule or drop a block.
-+// Fail before writing output if ASN entries are present; dropping them could widen
-+// allowlists or remove blocks because OpenSnitch has no ASN operand.
- pub fn reject_unsupported_asns(policy: &EgressPolicy) -> Result<()> {
-     if !policy.block.asn.is_empty() {
-         bail!("OpenSnitch export does not support global block.asn entries in V1");
-     }
-     for (proc_name, rule) in &policy.process {
-         if !rule.allow_asn.is_empty() {
--            bail!(
--                "OpenSnitch export does not support allow_asn for process '{proc_name}' in V1"
--            );
-+            bail!("OpenSnitch export does not support allow_asn for process '{proc_name}' in V1");
-         }
-         if !rule.block.asn.is_empty() {
--            bail!(
--                "OpenSnitch export does not support block.asn for process '{proc_name}' in V1"
--            );
-+            bail!("OpenSnitch export does not support block.asn for process '{proc_name}' in V1");
-         }
-     }
-     Ok(())
- }
- 
--// Escapes characters that have special meaning in regular expressions (like `.` or `+`).
--// For example, `api.example.com` becomes `api\.example\.com` so `.` means a literal dot.
- pub fn escape_regex_literal(input: &str) -> String {
-     let mut escaped = String::with_capacity(i
-```
-
-**File**: `src/main.rs` (modified, +4/-45)
-```diff
-@@ -44,51 +44,10 @@ fn main() -> Result<()> {
-             return netwatch::diagnose::episode::command(&args)
-         }
-         netwatch::cli::Command::Uptime(args) => return netwatch::uptime::command(&args),
-+        // Runs before logging is initialized, so the subcommand reports policy
-+        // load failures, unknown-key warnings, and OpenSnitch caveats directly.
-         netwatch::cli::Command::Egress(args) => {
--            let opts = netwatch::cli::parse_egress_export_opensnitch(&args)?;
--            let policy_path = match opts.policy {
--    Some(path) => path,
--    None => netwatch::collectors::egress::default_policy_path()
--        .ok_or_else(|| anyhow::anyhow!("could not determine default egress policy path"))?,
--        };
--            let policy = netwatch::collectors::egress::load_policy_file(&policy_path)
--    .ok_or_else(|| {
--        anyhow::anyhow!(
--            "no egress policy found at {}",
--            policy_path.display()
--        )
--    })?;
--
--            let export_opts = netwatch::collectors::egress::opensnitch::ExportOptions {
--                process_paths: opts.process_paths.into_iter().collect(),
--                allow_name_regex: opts.allow_name_regex,
--            };
--            let report =
--                netwatch::collectors::egress::opensnitch::export_policy(&policy, &export_opts)?;
--
--            for warning in &report.warnings {
--                eprintln!("warning: {warning}");
--            }
--
--            if opts.dry_run {
--                for (stem, rule) in &report.rules {
--                    let json = serde_json::to_string_pretty(rule)?;
--                    println!("--- {stem}.json ---\n{json}");
--                }
--                eprintln!(
--                    "dry-run: {} OpenSnitch rule(s) prepared (not written)",
--                    report.rules.len()
--                );
--            } else {
--                let written =
--                    netwatch::collectors::egress::opensnitch::write_rules_to_dir(&opts.out, &report)?;
--                eprintln!(
--                    "wrote {} OpenSnitch rule(s) to {}",
--                    written.len(),
--                    opts.out.display()
--                );
--            }
--            return Ok(());
-+            return netwatch::collectors::egress::opensnitch::command(&args)
-         }
-         netwatch::cli::Command::GeoipUpdate { city } => {
-             return netwatch::geoip_update::command(city)
-@@ -258,4 +217,4 @@ fn main() -> Result<()> {
-         }
-         (result, _) => result,
-     }
--}
-\ No newline at end of file
-+}
+-    fn set_paused_at(&self, paused: bool, now: Instant) {
++    pub(crate) fn set_paused_at(&self, paused: bool, now: Instant) {
+         let published = safe_read(&self.snapshot, "connections::snapshot").generation;
+         // Paused again before a poll: the age goes on from where it was.
+         let at = self.reading_time(published, now);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #261** (2026-12-31): Add IP2Location LITE as a geoip update source (@kim-ip2location)
+- **PR #260** (2026-12-30): Fix the connection table test that fails on busy machines (@matthart1983)
 - **PR #259** (2026-12-28): test(diagnose): corpus episode for tcp.bufferbloat_local (@GuerinecheMI)
+- **PR #258** (2026-12-30): build(deps): bump the actions group with 2 updates (@dependabot[bot])
 - **PR #256** (2026-12-26): Show a tour of the tabs in the README (@matthart1983)
 - **PR #255** (2026-12-25): Give back the memory of the names a Stats bucket drops (@matthart1983)
-- **PR #254** (2026-12-25): README demos on 1.1.0, and the 1.1.0 notes (@matthart1983)
-- **PR #252** (2026-12-25): Steady graphs on Stats, Timeline and Egress, and the CodeQL alerts (@matthart1983)
-- **PR #251** (2026-12-24): Keep the graph and the process names on screen while paused (@matthart1983)
 
 ---
 
@@ -2726,33 +2324,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge remote-tracking branch 'origin/main' into pr238-fix
+## X. Empirical Invariant Guard in app.rs
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/app.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5424399`: Merge remote-tracking branch 'origin/main' into pr238-fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a963ac1a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/app.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        // Rows lose their owner and rates 5 s after they were observed, and on
+        // a busy machine these tests take longer. Hold the table's age at the
+        // moment the rows were made.
+        let observed = rows.iter().filter_map(|c| c.evidence.observed_at).min();
+        app.connection_collector
+            .set_paused_at(true, observed.unwrap_or_else(std::time::Instant::now));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5424399` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a963ac1a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

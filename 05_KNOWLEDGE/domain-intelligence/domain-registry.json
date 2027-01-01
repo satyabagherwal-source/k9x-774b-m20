@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T05:14:12.292Z",
+  "last_updated": "2027-01-01T05:35:37.703Z",
   "total_records": 5139,
   "domains": {
     "A": {
@@ -17186,8 +17186,8 @@
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "repository": "matthart1983/netwatch",
-      "content_hash": "5bc22162b7a6412c332f57863d906a2cdf965705cd5762e71babb0f8558d7705",
-      "created_at": "2026-12-30T05:23:45.011Z"
+      "content_hash": "9837d2bb36244302cbb5e73ae4c41ee7c91fb7176fd85bd9c19855ed387456b7",
+      "created_at": "2027-01-01T05:35:14.112Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -17255,8 +17255,8 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-learnings-architecture-intelligence-matthart1983-netwatch-.md",
       "repository": "matthart1983-netwatch-learnings",
-      "content_hash": "90e491523eb954dbd5dc5965ef92551b3c1712e87414f549f43afe9dca10146d",
-      "created_at": "2026-12-30T05:24:04.508Z"
+      "content_hash": "a977d8cea6eda526ccb13548b69f650d153a7c0bf698a3e7e7803c906a39d787",
+      "created_at": "2027-01-01T05:35:33.855Z"
     },
     "DOM-D-4E8F92EB": {
       "record_id": "DOM-D-4E8F92EB",
@@ -21417,8 +21417,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "0121e0c8aa282b177ca4f799d4efd541fe7bc2c78a94cb8707dce0fbaf4c7d3c",
-      "created_at": "2027-01-01T04:27:10.201Z"
+      "content_hash": "ea7a7d5c74493e1ae7cab3e79fa3cddacea5126592b55b604bfc33d7c6cc56d1",
+      "created_at": "2027-01-01T05:35:28.688Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -31029,8 +31029,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "4abf9cd4250771347f551765348927f61651785716b0136b13cf8754e2ac8cdd",
-      "created_at": "2027-01-01T00:04:40.890Z"
+      "content_hash": "09ea11d62690a9d906555152459ea00ba360a9b14147ad3de96176459ec87b50",
+      "created_at": "2027-01-01T05:35:37.703Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -47313,8 +47313,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/TML-d24-varloop-research Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-tml-d24-varloop-research-research-knowledge-intelligence-thi.md",
       "repository": "thinkingmachines/TML-d24-varloop-research",
-      "content_hash": "5ed982c5c9dd0da54c3d835a059b3d1ab8ec378e6f7fb5438c373c65b4c78022",
-      "created_at": "2026-12-17T23:15:39.795Z"
+      "content_hash": "defadacd43ee21e553d532d4824da8afc7b420e817088ea731b5ae8616db1e1c",
+      "created_at": "2027-01-01T05:35:10.845Z"
     },
     "DOM-D-18CF46EE": {
       "record_id": "DOM-D-18CF46EE",
@@ -47364,8 +47364,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-tml-d24-varloop-research-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-tml-d24-varloop-research-learnings-research-knowledge-intell.md",
       "repository": "hf-thinkingmachines-tml-d24-varloop-research-learnings",
-      "content_hash": "d0f246fce1624ac662f5bc081ce32cabb77bcaca79cb6d390c395feb8a7456ec",
-      "created_at": "2026-12-17T23:16:00.306Z"
+      "content_hash": "a1e302e618f446b5286e024ae6dbf6b944b45aec6d32e1f433789c90e5f065e5",
+      "created_at": "2027-01-01T05:35:35.693Z"
     },
     "DOM-H-64682323": {
       "record_id": "DOM-H-64682323",

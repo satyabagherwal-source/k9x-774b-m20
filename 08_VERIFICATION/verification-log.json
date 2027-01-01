@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-F5ZC",
-    "timestamp": "2026-12-30T04:42:23.880Z",
-    "repository": "tw93/Pake",
-    "learningId": "learn-github-tw93-pake",
-    "contentHash": "52f2c8d0a873597caa4a1a166b8d1247b29e91e6e0f0aa0ff75bd6e30f5aad68",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-F9TY",
-    "timestamp": "2026-12-30T04:42:28.870Z",
-    "repository": "jithin-sabu/purge-app",
-    "learningId": "learn-github-jithin-sabu-purge-app",
-    "contentHash": "a624d11af121046ec4a70942ad56660c1053fe31516a49beaba86896b3c6d205",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-VO5G",
-    "timestamp": "2026-12-30T04:55:13.924Z",
-    "repository": "Comfy-Org/Z-Image-Turbo",
-    "learningId": "learn-huggingface-comfy-org-z_image_turbo",
-    "contentHash": "d1170b87e38e5d357fa1a99f6fad9a8aab9232f46e96fb037bf1933860b039bd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-VUPS",
     "timestamp": "2026-12-30T04:55:22.432Z",
     "repository": "chocoford/ExcalidrawZ",
@@ -7492,6 +7447,51 @@
     "contentHash": "a6304a88108091112afbd01c7e36906f4eb5f499deb4360427994f925d808950",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-6QJT",
+    "timestamp": "2027-01-01T05:35:10.313Z",
+    "repository": "thinkingmachines/TML-d24-varloop-research",
+    "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
+    "contentHash": "4ca063c0e646d15900ab063f2340c03d42ef17d2261418de48ef725c7ce5545a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-6SP5",
+    "timestamp": "2027-01-01T05:35:13.097Z",
+    "repository": "matthart1983/netwatch",
+    "learningId": "learn-github-matthart1983-netwatch",
+    "contentHash": "f6e4c9a36a980f73e03813a893d07b5e952982428cc6692749cfd6511b12e8a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-73YR",
+    "timestamp": "2027-01-01T05:35:27.699Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "c1050f200ba4fa247b50e04ccddd69ffdbf48124e042713a29c9ea7e9835488e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

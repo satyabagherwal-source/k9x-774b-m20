@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "ec8e9e68",
+    "sourceVersion": "a29dcd17",
     "license": "MIT",
-    "contentHash": "8e60ad9398bec64c3c27cf65a7285c1b8d95e43ff6470505286533e2c4cdd39d",
-    "lastHarvestedAt": "2027-01-01T04:27:09.082Z",
+    "contentHash": "c1050f200ba4fa247b50e04ccddd69ffdbf48124e042713a29c9ea7e9835488e",
+    "lastHarvestedAt": "2027-01-01T05:35:27.706Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -11913,10 +11913,10 @@
     "repository": "matthart1983/netwatch",
     "platform": "github",
     "sourceUrl": "https://github.com/matthart1983/netwatch",
-    "sourceVersion": "a98e62bf",
+    "sourceVersion": "1fc2fea8",
     "license": "MIT",
-    "contentHash": "5cf6dc761f97ea0a4680c66808e94da56692e3e1340e2381fed3baa581381bfd",
-    "lastHarvestedAt": "2026-12-30T05:23:44.195Z",
+    "contentHash": "f6e4c9a36a980f73e03813a893d07b5e952982428cc6692749cfd6511b12e8a6",
+    "lastHarvestedAt": "2027-01-01T05:35:13.104Z",
     "learningId": "learn-github-matthart1983-netwatch"
   },
   "hf-prunaai-p-h3-image-comfy": {
@@ -13455,8 +13455,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
     "sourceVersion": "hf-thinkingmachines-tml-d24-varloop-research",
     "license": "Open-Source",
-    "contentHash": "b27faf47559d75359eddcd7f0074060f9c78232a6eac7e9f9865bbc86f2e7fcd",
-    "lastHarvestedAt": "2026-12-17T23:15:39.462Z",
+    "contentHash": "4ca063c0e646d15900ab063f2340c03d42ef17d2261418de48ef725c7ce5545a",
+    "lastHarvestedAt": "2027-01-01T05:35:10.320Z",
     "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research"
   },
   "withcoral-coral": {

@@ -23318,3 +23318,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inclusionai-lingsante-3-1-air-vl` | `https://huggingface.co/inclusionAI/LingSante-3.1-air-VL` | `hf-inclusi` | Multi-dimensional audit evidence | 2027-01-01T05:13:45.962Z |
 | `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `8b256fa0` | Multi-dimensional audit evidence | 2027-01-01T05:13:48.768Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0cae3689` | Multi-dimensional audit evidence | 2027-01-01T05:14:02.541Z |
+| `learn-huggingface-thinkingmachines-tml-d24-varloop-research` | `https://huggingface.co/thinkingmachines/TML-d24-varloop-research` | `hf-thinkin` | Multi-dimensional audit evidence | 2027-01-01T05:35:10.320Z |
+| `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `1fc2fea8` | Multi-dimensional audit evidence | 2027-01-01T05:35:13.104Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `a29dcd17` | Multi-dimensional audit evidence | 2027-01-01T05:35:27.706Z |

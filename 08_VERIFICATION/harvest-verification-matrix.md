@@ -23285,3 +23285,6 @@
 | `CYCLE-20270101-F7J6` | `2027-01-01T05:13:45.954Z` | `inclusionAI/LingSante-3.1-air-VL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md` | Yes (`7dbf6ae0...`) |
 | `CYCLE-20270101-F9P5` | `2027-01-01T05:13:48.761Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16896` | Yes (`df2cb5aa...`) |
 | `CYCLE-20270101-FKBP` | `2027-01-01T05:14:02.533Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`a6304a88...`) |
+| `CYCLE-20270101-6QJT` | `2027-01-01T05:35:10.313Z` | `thinkingmachines/TML-d24-varloop-research` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md` | Yes (`4ca063c0...`) |
+| `CYCLE-20270101-6SP5` | `2027-01-01T05:35:13.097Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16897` | Yes (`f6e4c9a3...`) |
+| `CYCLE-20270101-73YR` | `2027-01-01T05:35:27.699Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16898` | Yes (`c1050f20...`) |

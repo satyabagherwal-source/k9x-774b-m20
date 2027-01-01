@@ -80,12 +80,12 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-01T04:27:06.538Z",
-    "lastVerified": "2027-01-01T04:27:06.538Z",
+    "lastChecked": "2027-01-01T05:35:25.486Z",
+    "lastVerified": "2027-01-01T05:35:25.486Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "8e60ad9398bec64c3c27cf65a7285c1b8d95e43ff6470505286533e2c4cdd39d",
+    "contentHash": "c1050f200ba4fa247b50e04ccddd69ffdbf48124e042713a29c9ea7e9835488e",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T05:14:06.973Z",
-    "lastVerified": "2027-01-01T05:14:06.973Z",
+    "lastChecked": "2027-01-01T05:35:32.105Z",
+    "lastVerified": "2027-01-01T05:35:32.105Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1513,9 +1513,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-31T21:30:42.006Z",
+    "lastChecked": "2027-01-01T05:35:16.486Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-31T21:30:42.006Z"
+    "lastVerified": "2027-01-01T05:35:16.486Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -2419,9 +2419,9 @@
   "nats-io-nats.go": {
     "name": "nats.go",
     "officialUrl": "https://github.com/nats-io/nats.go",
-    "lastChecked": "2026-12-30T22:47:25.005Z",
+    "lastChecked": "2027-01-01T05:35:14.059Z",
     "revisionIdentifier": "bb9a25c9",
-    "lastVerified": "2026-12-30T22:47:25.005Z"
+    "lastVerified": "2027-01-01T05:35:14.059Z"
   },
   "authelia-authelia": {
     "name": "authelia/authelia",
@@ -6817,8 +6817,8 @@
     "officialUrl": "https://github.com/genkit-ai/genkit",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-30T19:26:05.591Z",
-    "lastVerified": "2026-12-30T19:26:05.591Z",
+    "lastChecked": "2027-01-01T05:35:18.843Z",
+    "lastVerified": "2027-01-01T05:35:18.843Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-genkit-ai-genkit",
@@ -8605,9 +8605,9 @@
   "darrylmorley-whatcable": {
     "name": "whatcable",
     "officialUrl": "https://github.com/darrylmorley/whatcable",
-    "lastChecked": "2026-12-28T03:59:52.517Z",
+    "lastChecked": "2027-01-01T05:35:11.588Z",
     "revisionIdentifier": "997b277c",
-    "lastVerified": "2026-12-28T03:59:52.517Z"
+    "lastVerified": "2027-01-01T05:35:11.588Z"
   },
   "nguyenphutrong-quotio": {
     "name": "quotio",
@@ -8769,14 +8769,14 @@
     "officialUrl": "https://github.com/matthart1983/netwatch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T05:23:42.101Z",
-    "lastVerified": "2026-12-30T05:23:42.101Z",
+    "lastChecked": "2027-01-01T05:35:10.779Z",
+    "lastVerified": "2027-01-01T05:35:10.779Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-matthart1983-netwatch",
-    "contentHash": "5cf6dc761f97ea0a4680c66808e94da56692e3e1340e2381fed3baa581381bfd",
+    "contentHash": "f6e4c9a36a980f73e03813a893d07b5e952982428cc6692749cfd6511b12e8a6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15586,6 +15586,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
     "contentHash": "7dbf6ae04162cd5b5201231f9babfe5d4f0495fcac3bacf2971399e201e3638c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-thinkingmachines-tml-d24-varloop-research": {
+    "name": "thinkingmachines/TML-d24-varloop-research",
+    "officialUrl": "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T05:35:09.010Z",
+    "lastVerified": "2027-01-01T05:35:09.010Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
+    "contentHash": "4ca063c0e646d15900ab063f2340c03d42ef17d2261418de48ef725c7ce5545a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
