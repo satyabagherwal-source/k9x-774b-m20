@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T20:04:40.977Z",
-    "lastVerified": "2027-01-01T20:04:40.977Z",
+    "lastChecked": "2027-01-01T20:19:54.929Z",
+    "lastVerified": "2027-01-01T20:19:54.929Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,9 +280,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T19:11:31.823Z",
+    "lastChecked": "2027-01-01T20:19:46.172Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T19:11:31.823Z"
+    "lastVerified": "2027-01-01T20:19:46.172Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -519,9 +519,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2027-01-01T10:49:51.200Z",
+    "lastChecked": "2027-01-01T20:19:41.204Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2027-01-01T10:49:51.200Z"
+    "lastVerified": "2027-01-01T20:19:41.204Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -2311,12 +2311,12 @@
     "officialUrl": "https://github.com/paradedb/paradedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T08:08:46.084Z",
-    "lastVerified": "2026-12-31T08:08:46.084Z",
+    "lastChecked": "2027-01-01T20:19:48.255Z",
+    "lastVerified": "2027-01-01T20:19:48.255Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "d903cc252df864763ad5e1087e714a31d27566ecfd36da6b392c2e617d56f85e",
+    "contentHash": "8ee756af91615b1ad1aa96702cee01713982fa010bbfb0c09b679383e3bd8d24",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -2483,9 +2483,9 @@
   "tach-org-tach": {
     "name": "tach",
     "officialUrl": "https://github.com/tach-org/tach",
-    "lastChecked": "2026-12-30T20:48:28.697Z",
+    "lastChecked": "2027-01-01T20:19:31.260Z",
     "revisionIdentifier": "7c27c816",
-    "lastVerified": "2026-12-30T20:48:28.697Z"
+    "lastVerified": "2027-01-01T20:19:31.260Z"
   },
   "hf-akhilaaa3-jev-omni": {
     "name": "akhilaaa3/Jev-Omni",
@@ -5317,8 +5317,8 @@
     "officialUrl": "https://github.com/bridgecrewio/checkov",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-31T12:47:41.770Z",
-    "lastVerified": "2026-12-31T12:47:41.770Z",
+    "lastChecked": "2027-01-01T20:19:38.773Z",
+    "lastVerified": "2027-01-01T20:19:38.773Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bridgecrewio-checkov",
@@ -9930,9 +9930,9 @@
   "touchlab-xcode-kotlin": {
     "name": "xcode-kotlin",
     "officialUrl": "https://github.com/touchlab/xcode-kotlin",
-    "lastChecked": "2026-12-28T19:50:29.004Z",
+    "lastChecked": "2027-01-01T20:19:36.607Z",
     "revisionIdentifier": "0a30967a",
-    "lastVerified": "2026-12-28T19:50:29.004Z"
+    "lastVerified": "2027-01-01T20:19:36.607Z"
   },
   "ilamaaa-hreflang-checker": {
     "name": "hreflang-checker",
@@ -16535,6 +16535,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
     "contentHash": "63caae7f19afb68944b5f34d022e4295c20dcc2de5441cb440dfa30000736393",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-obliteratus-qwen4-35b-a3b-obliterated": {
+    "name": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "officialUrl": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T20:19:33.877Z",
+    "lastVerified": "2027-01-01T20:19:33.877Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
+    "contentHash": "06a970ec345e493c7fb6aff4f26dfa389ba77fe54fc63bd7204cc3ad8a23cb5e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

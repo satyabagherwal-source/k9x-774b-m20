@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `1f83a976`  
+> **Source Version**: `62294a4c`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T08:08:53.855Z  
+> **Timestamp**: 2027-01-01T20:19:48.261Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T08:08:46.084Z  
+> **Harvest Timestamp**: 2027-01-01T20:19:48.255Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9647 stars
+- **Stars / Engagement**: 9649 stars
 
 ---
 
@@ -2352,11 +2352,11 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8208** (2026-12-26): **`NOT (path <@ ...)` on an indexed `ltree` column returns the `NULL` rows**
-  *Symptoms*: # What happens?  `NOT (path <@ 'Top')` on an indexed `ltree` column returns the rows where `path` is `NULL`. In PostgreSQL the predicate is `NULL` for these rows, so they are filtered out.  Joins and aggregates have the same problem. So do row-level security policies. A policy like `USING (NOT (path <@ 'Top'))` shows the `NULL` rows to a role that shouldn't see them.  The Base Scan runs the negation as `must: [all], must_not: [path under Top]`. A row without a `path` doesn't match the inner query, so `must_not` keeps it. `negated_search_query_input_with_context` sends `Qual::PushdownLtreeDescendant` to `generic_negation`, which has no `NULL` guard.  I think the fix is to add an `Exists` query on the column to `must`. Adding `path IS NOT NULL` to the query does the same thing and returns the right rows, so it's also a workaround.  Direct indexing of `ltree` columns is deprecated (#6093), but the pushdown is still active. This is the same kind of problem as #7167, and it fits under #7940.  The repro below is on the `paradedb/paradedb:0.28.4-pg18` image with the default settings. I didn't run it on `main`, but `main` at `199830d94` has the same `generic_negation` call.  ## To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS ltree; CREATE EXTENSION IF NOT EXISTS pg_search;  CREATE TABLE t (id INT PRIMARY KEY, path LTREE); INSERT INTO t VALUES (1, 'Top.Science'), (2, 'Other'), (3, NULL); CREATE INDEX t_idx ON t USING paradedb (id, path);  SELECT id FROM t WHERE id @@@ pdb.all() AN
+- **Issue #8240** (2026-12-31): **Comparing an indexed expression with a column of the same table crashes the backend**
+  *Symptoms*: # What happens?  `GREATEST(n, 10) > m` crashes the backend when `GREATEST(n, 10)` is indexed and `m` is a column of the same table. PostgreSQL restarts all the sessions after such a crash.  The scan computes the value of a pushed-down filter once, before it has a row. Here the value is the column `m`, so there is nothing to read it from. A plain column on the left (`n > m`) works, because the planner doesn't push down such a filter.  Setting `paradedb.enable_filter_pushdown = off` doesn't avoid the crash. `paradedb.enable_custom_scan = off` does.  I tried to only stop this pushdown. In a join, the filter then becomes a heap filter and loses rows as in #8239, so the two bugs need one fix.  I ran this on the `paradedb/paradedb:0.28.4-pg18` image with the default settings. It's the same on `0.28.0`.  ## To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS pg_search;  CREATE TABLE c (id INT PRIMARY KEY, body TEXT, n INT, m INT); INSERT INTO c VALUES (1, 'apple', 5, 7), (2, 'apple', 20, 30); CREATE INDEX c_idx ON c USING paradedb (id, body, (GREATEST(n, 10)::pdb.alias('n_min_10')));  SELECT id FROM c WHERE GREATEST(n, 10) > m; -- 1  EXPLAIN (COSTS OFF) SELECT id FROM c WHERE body @@@ 'apple' AND GREATEST(n, 10) > m; -- Custom Scan (ParadeDB Base Scan) on c --   Table: c --   Index: c_idx --   Exec Method: ColumnarExecState --   Columnar: id --   Scores: false --   Tantivy Query: {"boolean":{"must":[{"with_index":{"query":{"parse_with_field":{"field":"body","query_string":"apple","l
 
-- **Issue #8162** (2026-12-22): **`PhysicalExtensionCodec` is not implemented on `RankLookupPhysicalExpr`**
-  *Symptoms*: ### What happens?  See the failing qgen proptest from [this CI run](https://github.com/paradedb/paradedb/actions/runs/50869966455/job/157013937345?pr=7370).  The query failed with: `Case failed: error returned from database: DataFusion execution failed: Internal error: Unsupported physical expr and extension codec failed with [This feature is not implemented: PhysicalExtensionCodec is not provided]. Expr: RankLookupPhysicalExpr...`   At the end of execution, the coordinator node in DataFusion Distributed collects the final version of all dynamic filters from the other workers. There is a moment where, when the RankJoin code is finished polling the random-access side, before it resets the filter to `lit(true)`, that the `RankLookupPhysicalExpr` still exists. If the task is killed then, this is final state of the filter, which must then be encoded to cross the process boundary back to the coordinator.  ### To Reproduce  This showed up as a time race, so it's necessary to introduce a delay to reliably repro it:  **Delay patch**: ``` --- a/scan/src/scan/rank_join_exec.rs +++ b/scan/src/scan/rank_join_exec.rs @@ -2843,6 +2843,10 @@ impl RankJoinStream {          );          update_lookup_filter(&lookup_filter, lookup_expr)?;  +        // REPRO ONLY: widen the window in which the published lookup sits in the +        // child's dynamic filter before the child takes it. +        tokio::time::sleep(std::time::Duration::from_millis(30)).await; +          let next_res = self.cursor_mut
+- **Issue #8239** (2026-12-31): **A join with an `OR` of search predicates on two tables loses rows when a `COALESCE` or `CASE` filter compares their columns**
+  *Symptoms*: # What happens?  A join returns too few rows when it has both of these:  - an `OR` of search predicates on the two tables - a filter such as `COALESCE(a.n, 0) > b.m`, which compares columns of both tables  The query below returns no rows, and PostgreSQL returns three.  The filter is pushed into the scan of `a` as a heap filter. That scan has only the row of `a`, so it reads `b.m` from the column of `a` at the same position. Here that's `a.n`, and `COALESCE(a.n, 0) > a.n` is never true.  `CASE` has the same problem. A plain `a.n > b.m` returns the right rows, and so does the join with a search predicate on only one table. Setting `paradedb.enable_filter_pushdown = off` is a workaround.  I ran this on the `paradedb/paradedb:0.28.4-pg18` image with the default settings.  ## To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS pg_search;  CREATE TABLE a (id INT PRIMARY KEY, body TEXT, n INT); CREATE TABLE b (id INT PRIMARY KEY, body TEXT, m INT); INSERT INTO a VALUES (1, 'apple', 10), (2, 'apple', 20); INSERT INTO b VALUES (1, 'pear', 5), (2, 'pear', 15); CREATE INDEX a_idx ON a USING paradedb (id, body); CREATE INDEX b_idx ON b USING paradedb (id, body);  SELECT a.id, b.id FROM a JOIN b ON COALESCE(a.n, 0) > b.m WHERE a.body @@@ 'apple' OR b.body @@@ 'pear' ORDER BY 1, 2; -- (0 rows)  SET paradedb.enable_filter_pushdown = off; SELECT a.id, b.id FROM a JOIN b ON COALESCE(a.n, 0) > b.m WHERE a.body @@@ 'apple' OR b.body @@@ 'pear' ORDER BY 1, 2; -- (1, 1), (2, 1), (2, 2) RESET para
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2373,573 +2373,395 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1f83a976` (2026-12-30)
-**Commit Message**: fix: update the Stressgres Wolfi base image for CVE-2026-146837 (#8263)
-
-## What
-
-Update the pinned Stressgres runtime image to pick up glibc 2.44-r41.
-[Chainguard](https://packages.cgr.dev/chainguard/security.json) lists
-2.44-r38 as the first fixed revision.
-
-## Why
-
-The [December 29
-rebuild](https://github.com/paradedb/paradedb/actions/runs/52522043940)
-still shipped 2.44-r37 on both platforms. Wolfi pins glibc to that exact
-revision in `/etc/apk/world`, so `apk upgrade` leaves it in place.
-
-## Tests
-
-- Reproduced on arm64 by running `apk upgrade --no-cache` on the old
-base. glibc stayed at 2.44-r37.
-- Built the runtime through package and user setup on linux/amd64 and
-linux/arm64. Verified glibc 2.44-r41 and ran `psql --version` and `flock
---version` as app on both.
-- Full Stressgres image build and execution are covered by PR CI.
-
-After merge, rerun Publish Stressgres (Docker) to refresh `latest`.
-
-**File**: `docker/Dockerfile.stressgres` (modified, +2/-2)
-```diff
-@@ -49,12 +49,12 @@ RUN cargo fetch --manifest-path /home/app/Cargo.toml && \
- # out of the image that actually runs. Besides making the image much smaller,
- # this avoids reporting build-only packages such as linux-libc-dev as runtime
- # vulnerabilities.
--FROM cgr.dev/chainguard/wolfi-base@sha256:a3d83c66a74e1b56efd55040a69a92e1f7b6d23176636e404379be291b7902f2 AS runtime
-+FROM cgr.dev/chainguard/wolfi-base@sha256:c9fed9cbb8ca6037d15ebc1f6d5f04fbc19be26b558e8f678396a9ada2651f32 AS runtime
- 
- # Keep psql and flock for DST. Install the native client through apk so
- # its version and dependencies are included in the runtime package inventory.
- # The suite setup uses GNU sed's -z option and coreutils supplies sleep infinity.
--# Resolve packages from the current Wolfi repository to pick up security fixes.
-+# Wolfi pins base packages in /etc/apk/world. Update the image digest for those fixes.
- # hadolint ignore=DL3018
- RUN apk upgrade --no-cache && apk add --no-cache \
-     bash \
-```
-
----
-
-### Incident Patch 2: `d12d0438` (2026-12-30)
-**Commit Message**: fix: show how to index an `ORDER BY` expression, or ask for a feature request (#8227)
+### Incident Patch 1: `75741b48` (2026-12-31)
+**Commit Message**: fix: keep filters over other tables out of a scan (#8244)
 
 # Ticket(s) Closed
 
-- N/A. Follow-up to #7915, #7916 and #7917.
+- Closes #8239
+- Closes #8240
 
 ## What
 
-This PR adds a `HINT` to the warning when Top K, Join Scan or Aggregate
-Scan can't run a query. An `ORDER BY` expression that isn't indexed gets
-the index change. A text sort key with an unsupported collation gets the
-`COLLATE` to use. Most other queries get a link to request the feature.
+This PR fixes joins that lose rows when a filter reads a column of
+another table. It also fixes a crash when a filter compares an indexed
+expression with a column of the same table.
 
-```
-WARNING:  ... Reason: ORDER BY expression upper(name) is not a sortable field of index "items_idx". ...
-HINT:  Recreate index "items_idx" and add (upper(name)::pdb.literal('alias=sort_key')) to its columns.
+The join bug is wider than the `COALESCE` and `CASE` filters in #8239.
+It also happens with a scalar subquery, a parameter in a generic plan,
+or a function over both tables:
 
-WARNING:  JoinScan not used: DISTINCT ON is not supported (tables: i, s)
-HINT:  To request support for this query, open a GitHub issue with your SQL and index definition at ...
+```sql
+CREATE TABLE items (id int PRIMARY KEY, name text);
+CREATE TABLE offers (offer_id int PRIMARY KEY, item_id int);
+INSERT INTO items VALUES (1, 'red shoes'), (2, 'hat');
+INSERT INTO offers VALUES (100, 1), (200, 2);
+CREATE INDEX items_idx ON items USING paradedb (id, name);
+
+SELECT id, offer_id FROM items JOIN offers ON item_id = id
+WHERE name ||| 'shoes' OR offer_id % 1000 = (SELECT 200);
+-- main returns only (1, 100), and (2, 200) is missing
 ```
+
+If the types of the two columns differ, the query fails with a `has
+wrong type` error.
 
 ## Why
 
-The warnings read like permanent limits, but most of them show what
-isn't supported yet.
+A heap filter runs on one row of the scanned table. For a column of
+another table, it read the column at the same position in its own row.
 
-## How
+In #8240, the value of the pu
 
-- The feature request is the default `HINT`, also when we aren't sure
-that the query can be supported.
-- There is no feature request when the message already gives the fix,
-such as a missing `LIMIT` or a column that isn't in the index, or links
-to 
-
-**File**: `.github/scripts/docs_snippet_coverage.json` (modified, +2/-2)
-```diff
-@@ -205,8 +205,8 @@
-     ]
-   },
-   "group_warnings": {
--    "reference__filtering-and-sorting__top-k__group-005": "ORDER BY columns cannot be pushed down to the index",
--    "reference__filtering-and-sorting__top-k__group-007": "ORDER BY columns cannot be pushed down to the index",
-+    "reference__filtering-and-sorting__top-k__group-005": "cannot sort by expression",
-+    "reference__filtering-and-sorting__top-k__group-007": "cannot sort by expression",
-     "reference__filtering-and-sorting__filtering__external-indexes__group-002": "table \"mock_items_geo\" has predicate not covered by the index",
-     "reference__filtering-and-sorting__filtering__external-indexes__group-004": "table \"mock_items_paths\" has predicate not covered by the index",
-     "reference__filtering-and-sorting__filtering__indexed__group-002": "table \"mock_items\" has predicate not covered by the index",
-```
-
-**File**: `basescan/src/postgres/customscan/basescan/mod.rs` (modified, +17/-5)
-```diff
-@@ -73,6 +73,7 @@ use crate::postgres::customscan::builders::custom_scan::CustomScanBuilder;
- use crate::postgres::customscan::builders::custom_state::{
-     CustomScanStateBuilder, CustomScanStateWrapper,
- };
-+use crate::postgres::customscan::collation_semantics::order_by_collation_text;
- use crate::postgres::customscan::explainer::{ExplainSegmentPruning, Explainer};
- use crate::postgres::customscan::mpp::MainThread;
- use crate::postgres::customscan::orderby::{
-@@ -98,6 +99,7 @@ use crate::postgres::customscan::{
- use crate::postgres::customscan::{explain_score_funcoid, score_funcoids};
- use crate::postgres::heap::{HeapFetchState, VisibilityChecker};
- use crate::postgres::pgstat::{count_heap_fetch, count_index_scan, count_index_tuples};
-+use crate::postgres::planner_warnings::WarningText;
- use crate::postgres::rel::PgSearchRelation;
- use crate::postgres::rel_get_paradedb_index;
- use crate::postgres::search_operator_relations;
-@@ -1321,6 +1323,12 @@ impl CustomScan for BaseScan {
-                 custom_private.set_query(query.clone());
-             }
- 
-+            let topk_pathkey_info =
-+                if limit_is_explicit && gucs::planner_warnings() != gucs::PlannerWarnings::Off {
-+                    topk_pathkey_info.with_unsorted_expression(root, &source_context)
-+                } else {
-+                    topk_pathkey_info
-+                };
-             let exec_method_types = choose_exec_method(
-                 &custom_private,
-                 &topk_pathkey_info,
-@@ -2692,7 +2700,6 @@ fn validate_topk_expectation(
-              This may cause poor performance on large datasets."
-         )
-     };
--    // Only a change to the index keeps the query's results, so the other reasons get no HINT.
-     if let Some(field) = topk_pathkey_info.fixable() {
-         BaseScan::add_planner_warning(field.text(message), table_name);
-         return;
-@@ -2713,11 +2720,15 @@ fn validate_topk_expectation(
-             return;
-         }
-         PathKeyInfo::Unusable(UnusableReason::UnsafeCollation) => {
--            "ORDER BY columns whose collation is not byte-ordered (C-like) cannot be pushed down to the index"
--                .to_string()
-+            let reason = "ORDER BY columns whose collation is not byte-ordered (C-like) cannot be \
-+                          pushed down to the index";
-+            let text = order_by_collation_text(&message(reason), false);
-+            BaseScan::add_planner_warning(text, table_name);
-+            return;
-         }
-         PathKeyInfo::Unusable(UnusableReason::UnsupportedScoreExpression) => {
--            "ORDER BY expressions containing pdb.score() cannot be evaluated in the index".to_string()
-+            "ORDER BY expressions containing pdb.score() cannot be evaluated in the index"
-+                .to_string()
-         }
-         PathKeyInfo::UsablePrefix(matched, _) => format!(
-             "only partial prefix of ORDER BY can be pushed down ({} of {} columns)",
-@@ -2731,7 +2742,8 @@ fn validate_topk_expectation(
-         PathKeyInfo::None => "unknown reason (no pathkeys but should still use Top K)".to_string(),
-         PathKeyInfo::UsableAll(_) => "unknown reason (pathkeys are usable)".to_string(),
-     };
--    BaseScan::add_planner_warning(message(&reason), table_name);
-+    let text = WarningText::from(message(&reason)).or_feature_request();
-+    BaseScan::add_planner_warning(text, table_name);
- }
- 
- ///
-```
-
-**File**: `common/src/postgres/planner_warnings.rs` (modified, +10/-0)
-```diff
-@@ -35,6 +35,16 @@ pub struct WarningText {
-     pub hint: Option<String>,
- }
- 
-+impl WarningText {
-+    /// Adds the HINT that asks for a feature request, unless the text has a HINT.
-+    pub fn or_feature_request(self) -> Self {
-+        Self {
-+            message: self.message,
-+            hint: self.hint.or_else(|| Some(feature_request("this query"))),
-+        }
-+    }
-+}
-+
- impl From<String> for WarningText {
-     fn from(message: String) -> Self {
-         Self {
-```
-
-**File**: `docs/project/changelog/unreleased/8227.bugfix.mdx` (added, +5/-0)
+**File**: `docs/project/changelog/unreleased/8244.bugfix.mdx` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +header: stability
 +---
 +
-+- When Top K, Join Scan or Aggregate Scan can't run a query, the warning now has a `HINT`. For an `ORDER BY` expression that isn't indexed, such as `upper(name)`, it shows the expression to add to the index. For a text sort key whose collation isn't byte-ordered, it shows the `COLLATE` to use. If the message doesn't give a fix, the `HINT` asks for a feature request, because the query may be supported later.
++- A join no longer loses rows when a filter reads a column of another table, such as `COALESCE(a.n, 0) > b.m` or `b.m % 10 = (SELECT 5)`. A filter that compares an indexed expression with a column of the same table no longer crashes the backend.
 ```
 
-**File**: `docs/reference/filtering-and-sorting/top-k.mdx` (modified, +5/-4)
+**File**: `pg_search/tests/pg_regress/expected/heap_filter_other_table.out` (added, +106/-0)
 ```diff
-@@ -207,8 +207,8 @@ PrintResults(await dbContext
- </CodeGroup>
- 
- <Note>
--  ParadeDB is currently able to handle 3 `ORDER BY` columns. If there are more
--  than 3 columns, the `ORDER BY` will not be efficiently executed by ParadeDB.
-+  ParadeDB is currently able to handle 5 `ORDER BY` columns. If there are more
-+  than 5 columns, the `ORDER BY` will not be efficiently executed by ParadeDB.
- </Note>
- 
- ## Sorting by Text
-@@ -595,7 +595,8 @@ LIMIT 5;
- 
- <Accordion title = "Expected Response">
- ```csv
--WARNING:  Query has LIMIT 5 but is not using Top K scan (using Normal instead). Reason: ORDER BY columns whose collation is not byte-ordered (C-like) cannot be pushed down to the index. This may cause poor performance on large datasets. (table: mock_items)
-+WARNING:  Query has LIMIT 5 but is not using Top K scan (using Normal instead). Reason: ORDER BY columns whose collation is not byte-ordered (C-like) cannot be pushed down to the index. This may cause poor performance on large datasets. Change the collation as shown in the HINT. (table: mock_items)
-+HINT:  Use COLLATE "C" for the text columns in the ORDER BY. The sort order can change, because "C" sorts text by its bytes.
-                                                                                                       QUERY PLAN
- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Limit
-@@ -618,7 +619,7 @@ WARNING:  Query has LIMIT 5 but is not using Top K scan (using Normal instead).
- 
- ## Sorting by Computed Values
- 
--An `ORDER BY` clause that uses `CASE` does not receive the Top K optimization. For example, this query lists in-stock items first:
-+An `ORDER BY` clause that uses `CASE` does not receive the Top K optimization, even if the expression is in the index. For example, this query lists in-stock items first:
- 
- <CodeGroup>
- ```sql SQL
+@@ -0,0 +1,106 @@
++-- A scan can't evaluate a filter that reads a column of another table.
++\i common/common_setup.sql
++CREATE EXTENSION IF NOT EXISTS pg_search;
++-- Disable parallel workers to avoid differences in plans
++SET max_parallel_workers_per_gather = 0;
++SET enable_indexscan to OFF;
++SET paradedb.enable_columnar_exec = true;
++CREATE TABLE heap_filter_a (id int PRIMARY KEY, body text, n int, m int);
++CREATE TABLE heap_filter_b (id int PRIMARY KEY, body text, k int);
++INSERT INTO heap_filter_a VALUES (1, 'apple', 5, 7), (2, 'apple', 20, 30), (3, 'plum', 40, 50);
++INSERT INTO heap_filter_b VALUES (1, 'pear', 4), (2, 'pear', 15), (3, 'fig', 26);
++CREATE INDEX heap_filter_a_idx ON heap_filter_a
++USING paradedb (id, body, (GREATEST(n, 10)::pdb.alias('n_min_10')));
++CREATE INDEX heap_filter_b_idx ON heap_filter_b USING paradedb (id, body);
++-- The filter reads both tables.
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON COALESCE(a.n, 0) > b.k
++WHERE a.body ||| 'apple' OR b.body ||| 'pear' ORDER BY 1, 2;
++WARNING:  JoinScan not used: join predicates must reference columnar indexed fields (tables: a, b)
++ id | id 
++----+----
++  1 |  1
++  2 |  1
++  2 |  2
++  3 |  1
++  3 |  2
++(5 rows)
++
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON a.id = b.id
++WHERE a.body ||| 'apple' OR starts_with(b.body || a.body, 'figplum') ORDER BY 1, 2;
++WARNING:  JoinScan not used: join predicates must reference columnar indexed fields (tables: a, b)
++ id | id 
++----+----
++  1 |  1
++  2 |  2
++  3 |  3
++(3 rows)
++
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON a.id = b.id
++WHERE a.body ||| 'apple' OR (a.n > b.k) IS TRUE ORDER BY 1, 2;
++WARNING:  JoinScan not used: join predicates must reference columnar indexed fields (tables: a, b)
++ id | id 
++----+----
++  1 |  1
++  2 |  2
++  3 |  3
++(3 rows)
++
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON a.id = b.id
++WHERE a.body ||| 'apple' OR NULLIF(a.n, b.k + (SELECT 0)) IS NOT NULL ORDER BY 1, 2;
++WARNING:  JoinScan not used: join predicates must reference columnar indexed fields (tables: a, b)
++ id | id 
++----+----
++  1 |  1
++  2 |  2
++  3 |  3
++(3 rows)
++
++-- The filter reads only the other table, and its value is a parameter.
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON a.id = b.id
++WHERE a.body ||| 'apple' OR b.k % 10 = (SELECT 6) ORDER BY 1, 2;
++WARNING:  JoinScan not used: join predicates must reference columnar indexed fields (tables: a, b)
++WARNING:  Query on table "heap_filter_b" has predicate not covered by the index: ((k % 10) = $1). Rows are read from the table rather than the index, which can degrade performance; add the filtered columns to the ParadeDB index. To disable this warning: SET paradedb.planner_warnings = 'off'
++ id | id 
++----+----
++  1 |  1
++  2 |  2
++  3 |  3
++(3 rows)
++
++-- The filter compares an indexed expression with a column.
++EXPLAIN (COSTS OFF, TIMING OFF)
++SELECT id FROM heap_filter_a WHERE body ||| 'apple' AND GREATEST(n, 10) > m ORDER BY id;
++WARNING:  Query on table "heap_filter_a" has predicate not covered by the index: (GREATEST(n, 10) > m). Rows are read from the table rather than the index, which can degrade performance; add the filtered columns to the ParadeDB index. To disable this warning: SET paradedb.planner_warnings = 'off'
++                                                                                                                                                                 QUERY PLAN                                                                                                                                                                  
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Sort
++   Sort Key: id
++   ->  Custom Scan (ParadeDB Base Scan) on heap_filter_a
++         Table: heap_filter_a
++         Index: heap_filter_a_idx
++         Exec Method: ColumnarExecState
++         Columnar: id
++         Scores: false
++         Tantivy Query: {"boolean":{"must":[{"heap_filter":{"indexed_query":{"boolean":{"must":[{"with_index":{"query":{"match":{"field":"body","value":"apple","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}]}},"always_filters":[{"heap_filter":"(GREATEST(n, 10) > m)"}]}}]}}
++(9 rows)
++
++SELECT id FROM heap_filter_a WHERE body ||| 'apple' AND GREATEST(n, 10) > m ORDER BY id;
++WARNING:  Query on table "heap_filter_a" has predicate not covered by the index: (GREATEST(n, 10) > m). Rows are read from the table rather than the index, which can degrade performance; add the filtered columns to the ParadeDB index. To disable this warning: SET paradedb.planner_warnings = 'off'
++ id 
++----
++  1
++(1 row)
++
+
 ```
 
-**File**: `joinscan/src/postgres/customscan/aggregatescan/datafusion_build.rs` (modified, +71/-60)
+**File**: `pg_search/tests/pg_regress/sql/heap_filter_other_table.sql` (added, +33/-0)
 ```diff
-@@ -54,7 +54,9 @@ use crate::postgres::customscan::joinscan::planning::{
-     ClassifiedBaseRestrictInfo, classify_base_restrictinfo, transparent_path_subpath,
-     wrap_with_semi_anti,
- };
--use crate::postgres::customscan::joinscan::predicate::extract_single_table_predicate;
-+use crate::postgres::customscan::joinscan::predicate::{
-+    extract_single_table_predicate, unreadable_expr,
-+};
- use crate::postgres::customscan::node::CustomScanNodeExt;
- use crate::postgres::customscan::pullup::{Access, ResTarget, ResolvedFastField, SourceContext};
- use crate::postgres::customscan::qual_inspect::{
-@@ -101,7 +103,7 @@ pub struct ResolvedSourceField {
- pub fn resolve_source_field(
-     sources: &[SourceContext],
-     field: &str,
--) -> Result<ResolvedSourceField, String> {
-+) -> Result<ResolvedSourceField, CustomScanBuildError> {
-     let (mut candidates, mut reasons) = source_field_candidates(sources, field);
-     let mut field_name = field.to_string();
-     if candidates.is_empty()
-@@ -119,12 +121,25 @@ pub fn resolve_source_field(
-         field_name = rest.to_string();
-     }
-     match candidates.len() {
--        0 => Err(reasons.into_iter().next().unwrap_or_else(|| {
--            format!(
--                "Aggregation references invalid field '{field}'. The field must be a fast \
--                 field of an indexed table in the query."
--            )
--        })),
-+        0 => Err(match not_columnar_field(sources, field) {
-+            Some(field) => CustomScanBuildError::NotColumnar(field),
-+            None => reasons.into_iter().next().unwrap_or_else(|| {
-+                let reason = format!(
-+                    "Aggregation references invalid field '{field}'. The field must be a fast \
-+                     field of an indexed table in the query."
-+                );
-+                // The scan can't read some types, such as ranges, even if they are in the index.
-+                let is_unsupported = sources.iter().any(|source| {
-+                    let target = || ResTarget::Field(&field_name);
-+                    source.resolve_heap_field(target()).is_some() && !source.can_index(target())
-+                });
-+                if is_unsupported {
-+                    reason.into()
-+                } else {
-+                    CustomScanBuildError::Fixable(reason)
+@@ -0,0 +1,33 @@
++-- A scan can't evaluate a filter that reads a column of another table.
++\i common/common_setup.sql
++
++CREATE TABLE heap_filter_a (id int PRIMARY KEY, body text, n int, m int);
++CREATE TABLE heap_filter_b (id int PRIMARY KEY, body text, k int);
++INSERT INTO heap_filter_a VALUES (1, 'apple', 5, 7), (2, 'apple', 20, 30), (3, 'plum', 40, 50);
++INSERT INTO heap_filter_b VALUES (1, 'pear', 4), (2, 'pear', 15), (3, 'fig', 26);
++CREATE INDEX heap_filter_a_idx ON heap_filter_a
++USING paradedb (id, body, (GREATEST(n, 10)::pdb.alias('n_min_10')));
++CREATE INDEX heap_filter_b_idx ON heap_filter_b USING paradedb (id, body);
++
++-- The filter reads both tables.
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON COALESCE(a.n, 0) > b.k
++WHERE a.body ||| 'apple' OR b.body ||| 'pear' ORDER BY 1, 2;
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON a.id = b.id
++WHERE a.body ||| 'apple' OR starts_with(b.body || a.body, 'figplum') ORDER BY 1, 2;
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON a.id = b.id
++WHERE a.body ||| 'apple' OR (a.n > b.k) IS TRUE ORDER BY 1, 2;
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON a.id = b.id
++WHERE a.body ||| 'apple' OR NULLIF(a.n, b.k + (SELECT 0)) IS NOT NULL ORDER BY 1, 2;
++
++-- The filter reads only the other table, and its value is a parameter.
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON a.id = b.id
++WHERE a.body ||| 'apple' OR b.k % 10 = (SELECT 6) ORDER BY 1, 2;
++
++-- The filter compares an indexed expression with a column.
++EXPLAIN (COSTS OFF, TIMING OFF)
++SELECT id FROM heap_filter_a WHERE body ||| 'apple' AND GREATEST(n, 10) > m ORDER BY id;
++SELECT id FROM heap_filter_a WHERE body ||| 'apple' AND GREATEST(n, 10) > m ORDER BY id;
++SELECT a.id, b.id FROM heap_filter_a a JOIN heap_filter_b b ON GREATEST(a.n, 10) > b.k
++WHERE a.body ||| 'apple' OR b.body ||| 'pear' ORDER BY 1, 2;
++
++DROP TABLE heap_filter_a, heap_filter_b;
+```
+
+**File**: `planner/src/postgres/customscan/pushdown.rs` (modified, +5/-0)
+```diff
+@@ -357,6 +357,11 @@ pub unsafe fn try_build_pushdown_qual(
+ 
+             // The `opexpr` is one we can push down.
+             if pushdown.varno() == rti {
++                // The value is computed before the scan has a row, so it can't read a column.
++                if maybe_value.contains_var() {
++                    return None;
 +                }
-+            }),
-+        }),
-         1 => {
-             let (source, resolved) = candidates.remove(0);
-             Ok(ResolvedSourceField {
-@@ -140,16 +155,16 @@ pub fn resolve_source_field(
-                 is_array: resolved.field.is_array(),
-             })
-         }
--        _ => Err(format!(
-+        _ => Err(CustomScanBuildError::Fixable(format!(
-             "Aggregation field '{field}' exists in more than one table. Qualify it with the \
-              table alias, as in 'alias.{field}'."
--        )),
-+        ))),
-     }
- }
- 
- /// The field that [`resolve_source_field`] turns down as `field`, when columnar storage is all
- /// that it lacks. `None` when several tables have one, because the query needs an alias first.
--pub fn not_columnar_field(sources: &[SourceContext], field: &str) -> Option<UnreadableField> {
-+fn not_columnar_field(sources: &[SourceContext], field: &str) -> Option<UnreadableField> {
-     let find = |alias: Option<&str>, name: &str| -> Vec<UnreadableField> {
-         sources
-             .iter()
-@@ -175,7 +190,10 @@ pub fn not_columnar_field(sources: &[SourceContext], field: &str) -> Option<Unre
- fn source_field_candidates<'a>(
-     sources: &'a [SourceContext],
-     field: &str,
--) -> (Vec<(&'a SourceContext, ResolvedFastField)>, Vec<String>) {
-+) -> (
-+    Vec<(&'a SourceContext, ResolvedFastField)>,
-+    Vec<CustomScanBuildError>,
-+) {
-     let mut matches = Vec::new();
-     let mut reasons = Vec::new();
-     for source in sources {
-@@ -201,24 +219,25 @@ fn validate_source_field_candidate(
-     context: &SourceContext,
-     resolved: Option<ResolvedFastField>,
-     candidate_name: &str,
--) -> Result<Option<ResolvedFastField>, String> {
-+) -> Result<Option<ResolvedFastField>, CustomScanBuildError> {
-     let is_subfield = FieldName::from(candidate_name).root() != candidate_name;
-     let Some(resolved) = resolved else {
-         // determine if this was a root json column
-         if !is_subfield
-             && let Some(hf) = context.resolve_heap_field(ResTarget::Field(candidate_name))
-             && hf.data.is_json
-         {
--            return Err(format!(
-+            return Err(CustomScanBuildError::Fixable(format!(
-                 "Field '{candidate_name}' is a JSON column; name a sub-field, as in '{candidate_name}.key'"
--            ));
-+            )));
-         }
-         return Ok(None);
-     };
-     if resolved.attno.is_none() {
-         return Err(format!(
-             "Field '{candidate_name}' is an expression index, which cannot be read back as a column"
--        ));
-+        )
-+        .into());
-     };
- 
-     if is_subfield {
-@@ -432,7 +451,7 @@ unsafe fn apply_search_
++
+                 let pushed_down_funcexpr = make_opexpr(
+                     &pushdown.attname(),
+                     opexpr,
 ```
 
-**File**: `joinscan/src/postgres/customscan/aggregatescan/join_targetlist.rs` (modified, +32/-21)
+**File**: `planner/src/postgres/customscan/qual_inspect.rs` (modified, +39/-55)
 ```diff
-@@ -24,7 +24,7 @@
- //! of [`super::targetlist::TargetList`] (which assumes a single base relation).
- 
- use super::datafusion_build::{
--    FilterExprBuildContext, collect_join_agg_sources, not_columnar_field, resolve_source_field,
-+    FilterExprBuildContext, collect_join_agg_sources, resolve_source_field,
- };
- use super::groupby::validate_grouping_casts;
- use super::pdb_agg::{PdbAggFieldRef, PdbAggRequest};
-@@ -190,7 +190,7 @@ fn numeric_agg_field_type(
-     agg_kind: &AggKind,
-     field_refs: &[JoinAggColRef],
-     has_distinct: bool,
--) -> Result<Option<SearchFieldType>, String> {
-+) -> Result<Option<SearchFieldType>, CustomScanBuildError> {
-     let Some(field_type) = field_refs.iter().find_map(|r| r.numeric) else {
-         return Ok(None);
-     };
-@@ -201,17 +201,18 @@ fn numeric_agg_field_type(
-             if has_distinct {
-                 return Err(format!(
-                     "{agg_kind} with DISTINCT is not supported on NUMERIC columns"
--                ));
-+                )
-+                .into());
-             }
-             if field_type.numeric_scale().is_none() {
--                return Err(format!(
-+                return Err(CustomScanBuildError::Fixable(format!(
-                     "{agg_kind} on an unbounded NUMERIC column is not supported; declare a \
-                      precision and scale to enable aggregate pushdown"
--                ));
-+                )));
-             }
-             Ok(Some(field_type))
-         }
--        _ => Err(format!("{agg_kind} is not supported on NUMERIC columns")),
-+        _ => Err(format!("{agg_kind} is not supported on NUMERIC columns").into()),
-     }
- }
- 
-@@ -800,7 +801,9 @@ pub unsafe fn extract_aggregate_targetlist(
-             .iter()
-             .any(|agg| matches!(&agg.agg_kind, AggKind::PdbAgg(request) if request.is_count()))
-     {
--        return Err(CountLimit::WITH_GROUP_BY.into());
-+        return Err(CustomScanBuildError::Fixable(
-+            CountLimit::WITH_GROUP_BY.into(),
-+        ));
-     }
- 
-     if group_columns.is_empty() && aggregates.is_empty() && window_aggregates.is_empty() {
-@@ -1033,7 +1036,10 @@ unsafe fn resolve_var_source<'a>(
-                 let what = format!("{what} {}", source.get_attname_for_display(attno, &alias));
-                 match source.lacks_columnar(what.clone(), ResTarget::Attno(attno)) {
-                     Some(field) => CustomScanBuildError::NotColumnar(field),
--                    None => format!("{what} is not columnar indexed").into(),
-+                    None => source.unreadable(
-+                        ResTarget::Attno(attno),
-+                        format!("{what} is not columnar indexed"),
-+                    ),
+@@ -1040,13 +1040,7 @@ pub fn extract_quals(
+                     return None;
                  }
-             })?,
-     };
-@@ -1180,12 +1186,12 @@ unsafe fn extract_raw_group_column(
-         .map(|hf| {
-             let field_type = hf.field.field_type();
-             let scale = field_type.numeric_scale().ok_or_else(|| {
--                format!(
-+                CustomScanBuildError::Fixable(format!(
-                     "{label} {field_name} is an unbounded NUMERIC; declare a precision and \
-                      scale to enable aggregate pushdown"
--                )
-+                ))
-             })?;
--            Ok::<_, String>((field_type, scale))
-+            Ok::<_, CustomScanBuildError>((field_type, scale))
-         })
-         .transpose()?;
-     let (numeric, numeric_scale) = match numeric_info {
-@@ -1239,17 +1245,23 @@ unsafe fn extract_raw_window_entry(
-     {
-         let args = PgList::<pg_sys::Node>::from_pg((*wf).args);
-         if args.len() != 1 {
--            return Err("`pdb.combine_agg()` requires a single `pdb.agg()` argument".into());
-+            return Err(CustomScanBuildError::Fixable(
-+                "`pdb.combine_agg()` requires a single `pdb.agg()` argument".into(),
-+            ));
-         }
-         let arg = strip_relabel(args.get_ptr(0).unwrap());
-         let Some(inner_aggref) = nodecast!(Aggref, arg) else {
--            return Err("`pdb.combine_agg()` argument must be a direct `pdb.agg()` call".into());
-+            return Err(CustomScanBuildError::Fixable(
-+                "`pdb.combine_agg()` argument must be a direct `pdb.agg()` call".into(),
-+            ));
-         };
-         if !context
-             .pdb_agg_funcoids
-             .contains(&(*inner_aggref).aggfnoid.to_u32())
-         {
--            return Err("`pdb.combine_agg()` argument must be a direct `pdb.agg()` call".into());
-+            return Err(CustomScanBuildError::Fixable(
-+                "`pdb.combine_agg()` argument must be a direct `pdb.agg()` call".into(),
-+            ));
-         }
-         if !(*inner_aggref).aggdistinct.is_null() || !(*inner_aggref).aggorder.is_null() {
-             return Err(
-@@ -1570,10 +1582,12 @@ pub unsafe fn lower_pdb_agg_call(
-         .and_then(|spec_arg| pdb_agg_spec(funcoid, spec_arg, visibility_arg))
-         .ok_or("pdb.agg argument must be a constant for aggregate pushdown")?;
-     // The l
-```
-
-**File**: `joinscan/src/postgres/customscan/aggregatescan/mod.rs` (modified, +18/-15)
-```diff
-@@ -457,13 +457,12 @@ enum AggregatePathDecline {
- /// Specific reason a `Warn` decline was raised.
- enum AggregateDeclineReason {
-     NotAllParadeDb,
--    JoinPredicate(datafusion_build::PathPredicateDeclineReason),
-     DistinctOn,
-     NondeterministicCollation,
-     JoinTree(CustomScanBuildError),
-     TargetList(CustomScanBuildError),
--    /// Errors carrying a free-form message (fast-field population). The underlying
--    /// helper already produces a contextual string.
-+    /// Errors carrying a free-form message. The underlying helper already produces a contextual
-+    /// string.
-     Other(String),
+ 
+-                state.uses_heap_expr = true;
+-                state.uses_tantivy_to_query = true;
+-                Some(Qual::HeapExpr {
+-                    expr_node: node,
+-                    expr_desc: deparse_expr(Some(context), indexrel, node),
+-                    search_query_input: Box::new(SearchQueryInput::All),
+-                })
++                heap_expr(context, rti, node, indexrel, external_is_special, state)
+             } else {
+                 None
+             }
+@@ -1243,13 +1237,7 @@ pub fn extract_quals(
+             // Generic plans keep optional-filter guards as parameter expressions,
+             // which can include casts. Evaluate them at execution like OpExpr predicates.
+             if state.ann_null_tests.contains(&node) || unsafe { (*nulltest).arg.contains_param() } {
+-                state.uses_heap_expr = true;
+-                state.uses_tantivy_to_query = true;
+-                return Some(Qual::HeapExpr {
+-                    expr_node: node,
+-                    expr_desc: deparse_expr(Some(context), indexrel, node),
+-                    search_query_input: Box::new(SearchQueryInput::All),
+-                });
++                return heap_expr(context, rti, node, indexrel, external_is_special, state);
+             }
+             // Note: PushdownField::try_new requires PlannerInfo
+             if let Some(root) = context.planner_info() {
+@@ -1357,6 +1345,29 @@ pub fn extract_quals(
+     }
  }
  
-@@ -486,15 +485,16 @@ impl AggregateDeclineReason {
-     fn text(&self, wrap: impl Fn(&str) -> String) -> WarningText {
-         let detail: std::borrow::Cow<'static, str> = match self {
-             Self::JoinTree(error) | Self::TargetList(error) => return error.text(wrap),
--            Self::NotAllParadeDb => "all tables in the join must have ParadeDB indexes".into(),
--            Self::JoinPredicate(reason) => reason.detail().into(),
-+            Self::NotAllParadeDb => {
-+                return wrap("all tables in the join must have ParadeDB indexes").into();
-+            }
-             Self::DistinctOn => "DISTINCT ON is not supported".into(),
-             Self::NondeterministicCollation => {
-                 "DISTINCT on a nondeterministic collation is not supported".into()
-             }
-             Self::Other(msg) => msg.clone().into(),
-         };
--        wrap(&detail).into()
-+        WarningText::from(wrap(&detail)).or_feature_request()
-     }
++/// Create a HeapExpr for `node`, or an ExternalVar if `node` reads a column of another table
++fn heap_expr(
++    context: &PlannerContext,
++    rti: pg_sys::Index,
++    node: *mut pg_sys::Node,
++    indexrel: &PgSearchRelation,
++    external_is_special: bool,
++    state: &mut QualExtractState,
++) -> Option<Qual> {
++    // The scan has only the row of `rti`, so the join has to evaluate this filter.
++    if node.collect_rtis().iter().any(|&other| other != rti) {
++        return external_is_special.then_some(Qual::ExternalVar);
++    }
++
++    state.uses_heap_expr = true;
++    state.uses_tantivy_to_query = true;
++    Some(Qual::HeapExpr {
++        expr_node: node,
++        expr_desc: deparse_expr(Some(context), indexrel, node),
++        search_query_input: Box::new(SearchQueryInput::All),
++    })
++}
++
+ #[allow(clippy::too_many_arguments)]
+ unsafe fn list(
+     context: &PlannerContext,
+@@ -1707,41 +1718,20 @@ unsafe fn try_pushdown(
  
-     fn emit(&self, context: WarningContext) {
-@@ -739,16 +739,19 @@ impl CustomScan for AggregateScan {
+     if pushdown_result.is_none() {
+         let references_relation = opexpr_node.contains_relation_reference(rti);
+-        let has_param = opexpr_node.contains_param();
+-        // DECISION POINT: Predicate cannot be pushed down to index
+-        // Check if this expression references our relation
+-        if references_relation {
+-            // Check if custom scan for non-indexed fields is enabled
+-            if !gucs::enable_filter_pushdown() {
+-                return None;
+-            }
+-
+-            // We do use search (with heap filtering)
+-            state.uses_heap_expr = true;
+-            state.uses_tantivy_to_query = true;
++        if references_relation && !gucs::enable_filter_pushdown() {
++            return None;
++        }
  
-         if let Err(reason) = unsafe { validate_grouping_pushdown(builder.args()) } {
-             if let Some(func) = required_pdb_func {
--                pgrx::error!("Cannot execute {}: {}", func.as_str(), reason.detail());
-+                let message = format!("Cannot execute {}: {}", func.as_str(), reason.detail());
-+                let text = WarningText::from(message).or_feature_request();
-+                report_warning_text(&text, PgLogLevel::ERROR);
-             } else if gucs::enable_aggregate_custom_scan()
-                 && gucs::planner_warnings() != gucs::PlannerWarnings::Off
-             {
-+                let message = format!(
-+                    "Aggregate Scan not used: {}. \
-+                     To disable this warning: SET paradedb.planner_warnings = 'off'",
-+                    reason.detail()
-+                );
-                 Self::add_planner_warning(
--                    format!(
--                        "Aggregate Scan not used: {}. \
--                         To disable this warning: SET paradedb.planner_warnings = 'off'",
--                        reason.detail()
--                    ),
-+                    WarningText::from(message).or_feature_request(),
-                     unsafe { decline_context(builder.args()) },
-                 );
-             }
-@@ -2008,7 +2011,7 @@ impl AggregateScan {
-         ) {
-             datafusion_build::JoinPathPredicateCheck::Complete(info) => info,
-             datafusion_build::JoinPathPredicateCheck::Unsupported(reason) => {
--                return Err(warn(AggregateDeclineReason::JoinPredicate(reason)));
-+                return Err(warn(AggregateDeclineReason::JoinTree(reason)));
-             }
-             datafusion_build::JoinPathPredicateCheck::IncompletePath(tag) => {
-                 pgrx::debug1!(
-@@ -2039,7 +2042,7 @@ impl AggregateScan {
-         }
- 
-         rewrite_and_validate_join_keys(&mut plan, root)
--            .map_err(|e| warn(AggregateDeclineReason::Other(e)))?;
-+            .map_err(|e| warn(AggregateDeclineReason::JoinTree(e)))?;
- 
-         // Extract aggregate target list (GROUP BY + aggregates). The distinct vector pushdown takes
-         // one query shape; every other query is extracted without it.
-@@ -2091,7 +2094,7 @@ impl AggregateScan {
-         unsafe {
-             datafusion_build::populate_required_fields(&mut plan, targetlist, &multi_table_clauses)
-         }
--        .map_err(|e| warn(AggregateDeclineReason::Other(e)))?;
-+        .map_err(|e| warn(AggregateDeclineReason::TargetList(e)))?;
- 
-         // `pdb.agg()` decides the visibility check for the whole query, so every
-         // source scans under the one resolved mode. This is the mode of the settings
+-            // Create HeapExpr: predicate will be evaluated via heap access
+-            // This is slower but necessary for non-indexed fields
+-            Some(Qual::HeapExpr {
+-                expr_node: opexpr_node,
+-                expr_desc: deparse_expr(Some(context), indexrel, opexpr_node),
+-                search_query_input: Box::new(SearchQueryInput::All),
+-            })
+-        } else if has_param {
+-            // Predicate doesn't reference our relation (e.g., $2 = 0 in prepared statements)
+-            // Check if it contains PARAM nodes - if so, create a HeapExpr that will be evaluated at execution
+-            // This prevents qual extraction from failing entirely when we have
+-            // expressions like: description @@@ $1 AND $2 = 0
+-
+-            // Create HeapExpr for parameter expressions
+-            // These will be evaluated by PostgreSQL's executor at runtime
+-            state.uses_heap_expr = true;
+-            state.uses_tantivy_to_query = true;
+-            Some(Qual::HeapExpr {
+-                expr_node: opexpr_node,
+-                expr_desc: deparse_expr(Some(context), indexrel, opexpr_node),
+-                search_query_input: Box::new(SearchQueryInput::All),
+-            })
++        // A filter like `$2 = 0` reads no column, but the value of `$2` isn't known at planning.
++        if references_relation || opexpr_node.contains_param() {
++            heap_expr(
++                context,
++                rti,
++                opexpr_node,
++                indexrel,
++                convert_external_to_special_qual,
++                state,
++            )
+         } else if convert_external_to_special_qual {
+             Some(Qual::ExternalExpr)
+         } else {
+@@ -1
+```
+
+---
+
+### Incident Patch 2: `968b06b6` (2026-12-31)
+**Commit Message**: test: exact-score the streamed vector build comparison (#8125)
+
+<!-- CURSOR_AGENT_PR_BODY_BEGIN -->
+# Ticket(s) Closed
+
+- None
+
+## What
+
+`test_vector_build_streams_rows_past_temp_file_limit` now sets
+`paradedb.max_scan_levels = 0` before it builds the streamed and staged
+indexes.
+
+## Why
+
+The last assertion, `assert_eq!(nearest(), streamed)`, flakes. A
+`vector(64)` field is at the default-quantization floor
+(`MIN_QUANTIZATION_DIMENSIONS`), so each `CREATE INDEX` calls
+`VectorQuantizationConfig::with_random_seeds` (`fastrand::u64(..)` per
+layer). The scan then shortlists with quantized error bars and
+exact-scores only the survivors, so one build can drop a true top-10
+neighbor that the other keeps. The enterprise failure was that tail swap
+(`6826` vs `27119`), and a rerun passed.
+
+`quantization = 0` does not work here. `VectorRowsWriter::field_for`
+streams rows only when the field is quantized. With quantization off,
+the build that is supposed to fit in a 2MB `temp_file_limit` stages its
+rows and fails with `configuration_limit_exceeded`. I confirmed that
+locally. Quantization stays on so the test still checks streaming, and
+quantized scoring is turned off so the random seeds cannot
+
+**File**: `index_write/src/postgres/build_parallel.rs` (modified, +7/-0)
+```diff
+@@ -2203,6 +2203,12 @@ mod tests {
+     /// index relation, not into temporary files: the build fits a `temp_file_limit` below the
+     /// table's vector bytes, which a build that stages its rows exceeds, clusters every segment,
+     /// and returns the rows the staged build returns.
++    ///
++    /// That stream exists only for a quantized vector field, so this `vector(64)` column keeps
++    /// the default schedule. Each `CREATE INDEX` still draws a fresh rotation seed, and quantized
++    /// pruning can drop a true top-10 neighbor from one build and not the other.
++    /// `paradedb.max_scan_levels = 0` exact-scores every probed row, so those seeds cannot change
++    /// the neighbors the two builds return.
+     #[pg_test]
+     fn test_vector_build_streams_rows_past_temp_file_limit() {
+         // 30,000 rows of 64 f32 are 7.68MB of vector bytes, 3.84MB in each of the two
+@@ -2216,6 +2222,7 @@ mod tests {
+             SET paradedb.vector_clustering_threshold = 1;
+             SET paradedb.vector_adaptive_probing = off;
+             SET paradedb.vector_cluster_max_probe = 100000;
++            SET paradedb.max_scan_levels = 0;
+             CREATE TABLE streamed_build (id BIGINT, emb vector(64));
+             INSERT INTO streamed_build
+             SELECT i, CASE WHEN i % 97 = 0 THEN NULL ELSE (
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8282** (2027-01-01): feat: push down `<@` and `@>` on ranges and multiranges (@paradedb-github-bot[bot])
+- **PR #8279** (2026-12-31): fix: keep filters over other tables out of a scan (@paradedb-github-bot[bot])
+- **PR #8278** (closed): feat: Write ParadeDB index segments to S3 (@rebasedming)
+- **PR #8267** (2026-12-31): chore: Make immutable segments copy-on-write (@stuhood)
 - **PR #8263** (2026-12-30): fix: update the Stressgres Wolfi base image for CVE-2026-146837 (@philippemnoel)
 - **PR #8262** (2026-12-30): docs: Explain how to manage ParadeDB Cloud through MCP (@philippemnoel)
-- **PR #8260** (closed): fix: preserve base scores in RankJoin for cross-table OR queries (@philippemnoel)
-- **PR #8259** (2026-12-30): test: log PostgreSQL waits and blockers during Antithesis recovery (@philippemnoel)
-- **PR #8256** (2026-12-30): feat: Add weights and tags to the sample items (@paradedb-github-bot[bot])
-- **PR #8252** (2026-12-30): docs: Remove the redundant Advanced Query Functions page (@rebasedming)
 
 ---
 
@@ -2959,30 +2781,32 @@ to
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update the Stressgres Wolfi base image for CVE-2026-146837
+## X. keep filters over other tables out of a scan
 
 **RULE**:
-When implementing operations in `docker/Dockerfile.stressgres`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/project/changelog/unreleased/8244.bugfix.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1f83a976`: update the Stressgres Wolfi base image for CVE-2026-146837. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `75741b48`: keep filters over other tables out of a scan. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/Dockerfile.stressgres`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/project/changelog/unreleased/8244.bugfix.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-FROM cgr.dev/chainguard/wolfi-base@sha256:c9fed9cbb8ca6037d15ebc1f6d5f04fbc19be26b558e8f678396a9ada2651f32 AS runtime
-# Wolfi pins base packages in /etc/apk/world. Update the image digest for those fixes.
+---
+header: stability
+---
+
+- A join no longer loses rows when a filter reads a column of another table, such as `COALESCE(a.n, 0) > b.m` or `b.m % 10 = (SELECT 5)`. A filter that compares an indexed expression with a column of the same table no longer crashes the backend.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-FROM cgr.dev/chainguard/wolfi-base@sha256:a3d83c66a74e1b56efd55040a69a92e1f7b6d23176636e404379be291b7902f2 AS runtime
-# Resolve packages from the current Wolfi repository to pick up security fixes.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1f83a976` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `75741b48` are properly handled with clean fallback behavior.

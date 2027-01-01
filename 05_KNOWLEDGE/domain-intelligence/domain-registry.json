@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T20:04:46.302Z",
+  "last_updated": "2027-01-01T20:20:01.427Z",
   "total_records": 5190,
   "domains": {
     "A": {
@@ -24006,8 +24006,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "71f1aec572474448c07b49ca70fbc35bde027e681cb7bcd94361cfe8006388c6",
-      "created_at": "2026-12-31T08:08:56.622Z"
+      "content_hash": "5d7b8da0ffb8de916aa3da421d8da8be748f807096646e4baec6363af798c91f",
+      "created_at": "2027-01-01T20:19:51.464Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -26361,8 +26361,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c993462e0cb7ec2aad424b63c643dfc6b7a6ebd180029576f9544d32b3c3428a",
-      "created_at": "2027-01-01T15:43:21.378Z"
+      "content_hash": "2e2619c5f1d7db74152d7f98301b578911a0cce752ece4fcb91122a740614d49",
+      "created_at": "2027-01-01T20:20:01.427Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -27778,8 +27778,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "5445d2061dfe661e17866abc255873f4c98b7a7f0b8f8ddd70313f7f1df008e6",
-      "created_at": "2026-12-31T08:16:42.785Z"
+      "content_hash": "5c1650ab81d5a366e10530846fbe579db89ac99499c674d0a22a6e48178a6204",
+      "created_at": "2027-01-01T20:19:58.237Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",
@@ -61208,8 +61208,8 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/Qwen4-35B-A3B-OBLITERATED Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-qwen4-35b-a3b-obliterated-research-knowledge-intelligence-obliter.md",
       "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
-      "content_hash": "cdb4a6d908f219704beff5ee5c23ccbf44dbace7dd4d422cd1215b96b65cb6d1",
-      "created_at": "2026-12-10T06:38:33.652Z"
+      "content_hash": "a73ccd69628bd2a5422ba992c3ddc21624e40a447a617e592a217ff5af8f2dec",
+      "created_at": "2027-01-01T20:19:35.633Z"
     },
     "DOM-D-C0C34CFD": {
       "record_id": "DOM-D-C0C34CFD",
@@ -61259,8 +61259,8 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-qwen4-35b-a3b-obliterated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-qwen4-35b-a3b-obliterated-learnings-research-knowledge-intelligen.md",
       "repository": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
-      "content_hash": "071ed5a767eea749515265659300088c67910285fda7ea2c87703f3ea659a59e",
-      "created_at": "2026-12-10T06:38:56.134Z"
+      "content_hash": "171f8d4fd4216124872f2010f34a0493dd91211eac34e346fbb33fe5d74a2ddb",
+      "created_at": "2027-01-01T20:19:55.757Z"
     },
     "DOM-K-98572027": {
       "record_id": "DOM-K-98572027",

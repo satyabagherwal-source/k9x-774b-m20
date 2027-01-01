@@ -23476,3 +23476,5 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `b29e62e2` | Multi-dimensional audit evidence | 2027-01-01T20:04:31.079Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `e88ecb79` | Multi-dimensional audit evidence | 2027-01-01T20:04:35.553Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `46592703` | Multi-dimensional audit evidence | 2027-01-01T20:04:36.908Z |
+| `learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated` | `https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED` | `hf-obliter` | Multi-dimensional audit evidence | 2027-01-01T20:19:35.184Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `62294a4c` | Multi-dimensional audit evidence | 2027-01-01T20:19:50.540Z |

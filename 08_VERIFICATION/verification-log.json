@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-LKS7",
-    "timestamp": "2026-12-30T18:47:11.479Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "9897f46f75086e1d115bf1021e93e6875ce49693a23c372972d3b69d096e6ba4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-LMT8",
-    "timestamp": "2026-12-30T18:47:14.108Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "bf7662601e15e45179bd48115522a1d972efe17dd3f8fcfabc361fd77db92b86",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-N0RK",
     "timestamp": "2026-12-30T18:48:18.848Z",
     "repository": "Diffuspace/Clover-35B-A3B-Preview",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "27de27162ab8a0e76963e2e969fd10169b3dd4782c819aad7891916d13712afe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-S3NS",
+    "timestamp": "2027-01-01T20:19:35.176Z",
+    "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
+    "contentHash": "06a970ec345e493c7fb6aff4f26dfa389ba77fe54fc63bd7204cc3ad8a23cb5e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-SFIC",
+    "timestamp": "2027-01-01T20:19:50.532Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "8ee756af91615b1ad1aa96702cee01713982fa010bbfb0c09b679383e3bd8d24",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

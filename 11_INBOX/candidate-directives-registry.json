@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T20:04:45.915Z",
+  "last_updated": "2027-01-01T20:20:00.831Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-WUSR",
+      "id": "CD-SNGE",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-WUSR-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SNGE-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-01",
@@ -214756,6 +214756,35 @@
       "source_repo": "meshery-meshery",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CC535C-empirical-invariant-guard-in-analyzer-go.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-SL1K",
+      "directive_title": "keep filters over other tables out of a scan",
+      "source_repo": "paradedb-paradedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SL1K-keep-filters-over-other-tables-out-of-a-scan.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-B04155",
+      "directive_title": "keep filters over other tables out of a scan",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "paradedb-paradedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B04155-keep-filters-over-other-tables-out-of-a-.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-AFAB4A",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AFAB4A-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2027-01-01"
     }
   ]

@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "1f83a976",
+    "sourceVersion": "62294a4c",
     "license": "AGPL-3.0",
-    "contentHash": "d903cc252df864763ad5e1087e714a31d27566ecfd36da6b392c2e617d56f85e",
-    "lastHarvestedAt": "2026-12-31T08:08:55.767Z",
+    "contentHash": "8ee756af91615b1ad1aa96702cee01713982fa010bbfb0c09b679383e3bd8d24",
+    "lastHarvestedAt": "2027-01-01T20:19:50.540Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -14255,8 +14255,8 @@
     "sourceUrl": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
     "sourceVersion": "hf-obliteratus-qwen4-35b-a3b-obliterated",
     "license": "Open-Source",
-    "contentHash": "1c00b6925e7bf708fbe7dee0ea6de8e929e4331286a4c18b9070f1e9138172e7",
-    "lastHarvestedAt": "2026-12-18T10:38:42.306Z",
+    "contentHash": "06a970ec345e493c7fb6aff4f26dfa389ba77fe54fc63bd7204cc3ad8a23cb5e",
+    "lastHarvestedAt": "2027-01-01T20:19:35.184Z",
     "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated"
   },
   "hf-sliderforthewin-looped-qwen4-35b-a3b": {

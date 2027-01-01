@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T20:04:36.919Z",
+  "last_updated": "2027-01-01T20:19:50.553Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11362,14 +11362,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "d903cc252df864763ad5e1087e714a31d27566ecfd36da6b392c2e617d56f85e",
-      "verified_at": "2026-12-31T08:08:55.776Z",
+      "content_hash": "8ee756af91615b1ad1aa96702cee01713982fa010bbfb0c09b679383e3bd8d24",
+      "verified_at": "2027-01-01T20:19:50.552Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T08:08:55.776Z"
+      "last_updated": "2027-01-01T20:19:50.552Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -21562,14 +21562,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
-      "content_hash": "1c00b6925e7bf708fbe7dee0ea6de8e929e4331286a4c18b9070f1e9138172e7",
-      "verified_at": "2026-12-18T10:38:42.318Z",
+      "content_hash": "06a970ec345e493c7fb6aff4f26dfa389ba77fe54fc63bd7204cc3ad8a23cb5e",
+      "verified_at": "2027-01-01T20:19:35.198Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T10:38:42.318Z"
+      "last_updated": "2027-01-01T20:19:35.198Z"
     },
     "sliderforthewin/Looped-Qwen4-35B-A3B": {
       "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
