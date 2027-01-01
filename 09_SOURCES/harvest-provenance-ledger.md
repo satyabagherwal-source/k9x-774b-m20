@@ -23339,3 +23339,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-kandinskylab-kandinsky-imagesr-2-0` | `https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0` | `hf-kandins` | Multi-dimensional audit evidence | 2027-01-01T06:55:34.602Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `b65cdd0e` | Multi-dimensional audit evidence | 2027-01-01T06:55:37.067Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `d39d1d5d` | Multi-dimensional audit evidence | 2027-01-01T06:55:44.735Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `b35c77a7` | Multi-dimensional audit evidence | 2027-01-01T07:07:51.242Z |
+| `learn-github-parthjadhav-app-store-screenshots` | `https://github.com/ParthJadhav/app-store-screenshots` | `ed6801a4` | Multi-dimensional audit evidence | 2027-01-01T07:07:55.477Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `8acc78cc` | Multi-dimensional audit evidence | 2027-01-01T07:08:05.252Z |
+| `learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2027-01-01T07:09:47.337Z |
+| `learn-dom-f-a342e3b7` | `project://apache-maka` | `b35c77a7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md` | 2027-01-01T07:10:16.783Z |
+| `learn-dom-l-c6fe5a57` | `project://hf-ista-daslab-inkling-2-mini-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md` | 2027-01-01T07:10:51.891Z |

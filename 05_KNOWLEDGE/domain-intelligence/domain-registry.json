@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T06:55:56.810Z",
-  "total_records": 5139,
+  "last_updated": "2027-01-01T07:10:55.802Z",
+  "total_records": 5145,
   "domains": {
     "A": {
       "total": 66,
@@ -1792,7 +1792,7 @@
       ]
     },
     "F": {
-      "total": 257,
+      "total": 260,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2050,7 +2050,10 @@
         "domain_intelligence-design-intelligence-aloxaf-silicon-learnings-core-invariants",
         "DOM-F-63728AE0",
         "DOM-F-3C3E62FD",
-        "DOM-F-DA4D570D"
+        "DOM-F-DA4D570D",
+        "domain_intelligence-design-intelligence-apache-maka-core-invariants",
+        "DOM-F-A342E3B7",
+        "domain_intelligence-design-intelligence-apache-maka-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2805,7 +2808,7 @@
       ]
     },
     "H": {
-      "total": 1417,
+      "total": 1419,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4223,7 +4226,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-huggingfacetb-smolvlm2-256m-video-instruc",
         "domain_intelligence-technical-construction-intelligence-angelslim-hy4-flash-gguf-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-i",
-        "DOM-H-561FDA9A"
+        "DOM-H-561FDA9A",
+        "domain_intelligence-technical-construction-intelligence-ista-daslab-inkling-2-mini-gsq-rco-gguf-core",
+        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-l"
       ]
     },
     "I": {
@@ -5107,7 +5112,7 @@
       ]
     },
     "L": {
-      "total": 91,
+      "total": 92,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -5199,7 +5204,8 @@
         "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-learnings-core-invarian",
         "DOM-L-6A847650",
-        "DOM-L-C79F195E"
+        "DOM-L-C79F195E",
+        "DOM-L-C6FE5A57"
       ]
     },
     "M": {
@@ -11348,10 +11354,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "7f2dcdaf383fe78d3dd6955037c7f2e449a02fb7a3811442d970f8941ff7dfa1",
-      "created_at": "2026-12-31T04:16:05.733Z"
+      "content_hash": "a0aacb333e5ac7743736b79b0d1ad7dfd362429d482d607a94daa3bbaefca543",
+      "created_at": "2027-01-01T07:08:06.112Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -73519,8 +73525,8 @@
       "title": "Technical Construction Intelligence: ParthJadhav/app-store-screenshots Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-technical-construction-intelligence-parthjadha.md",
       "repository": "ParthJadhav/app-store-screenshots",
-      "content_hash": "e8e1f0964e6e560e32a2e1cb2700259aca3ab43c7958788c667d60806bdaa5ac",
-      "created_at": "2026-12-28T05:36:51.623Z"
+      "content_hash": "8ad461df6972c285e14adee21b3890cc8fcdf64ba758bb35983d65b1a24f5180",
+      "created_at": "2027-01-01T07:07:56.238Z"
     },
     "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-",
@@ -73528,8 +73534,8 @@
       "title": "Technical Construction Intelligence: parthjadhav-app-store-screenshots-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-learnings-technical-construction-intelligence-.md",
       "repository": "parthjadhav-app-store-screenshots-learnings",
-      "content_hash": "6c211f58f2aa9a633c0b13c218411d5e360446bb31f4f609dae45e50c42cf717",
-      "created_at": "2026-12-28T05:37:04.536Z"
+      "content_hash": "8a2e76f9c7660d1f71d2fbcb16dcb70bc990d440a67548bbf848f3ad3d748926",
+      "created_at": "2027-01-01T07:10:55.802Z"
     },
     "DOM-K-5F7F04B9": {
       "record_id": "DOM-K-5F7F04B9",
@@ -93953,6 +93959,118 @@
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "content_hash": "41cc0cea62e0c68a2883124aaa191d76454fd6183ec705b80f0bb55cb6ea4038",
       "created_at": "2027-01-01T04:27:20.984Z"
+    },
+    "domain_intelligence-design-intelligence-apache-maka-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-apache-maka-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: apache/maka Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-apache-maka-design-intelligence-apache-maka-core-invariants.md",
+      "repository": "apache/maka",
+      "content_hash": "229f1a5900e82bab75999d10597b87dcbcdf396efd3e91a762e35c02045af2c5",
+      "created_at": "2027-01-01T07:07:52.051Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ista-daslab-inkling-2-mini-gsq-rco-gguf-core": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-inkling-2-mini-gsq-rco-gguf-core",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-technical-construction-intelligence-i.md",
+      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "content_hash": "5643f2bb0ed337835df4ceb38e8856e66b73db92acc15db221b1d6606a6d3f17",
+      "created_at": "2027-01-01T07:09:47.957Z"
+    },
+    "DOM-F-A342E3B7": {
+      "record_id": "DOM-F-A342E3B7",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "ui,workbench): migrate Baka companion, session/composer, and stage surfaces to M",
+      "content": "When implementing operations in `packages/maka-ui/src/components/Layout.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "8d561f81d2f73a538893e2cfcebb4e9b658ca4a25e8eb910fb3f31b044fae1a8",
+      "summary": "Prevents defects observed in production commit `1c60e3c1`: ui,workbench): migrate Baka companion, session/composer, and stage surfaces to Ma -> When implementing operations in `packages/maka-ui/src/components/Layout.tsx`, engineers MUST enforce rigorous boundary validation, safe stat",
+      "provenance": {
+        "source_uri": "project://apache-maka/apache-maka-learnings.md",
+        "source_version": "b35c77a7",
+        "observed_at": "2027-01-01T07:07:49.545Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-maka)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of apache-maka"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T07:10:16.715Z"
+    },
+    "domain_intelligence-design-intelligence-apache-maka-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-apache-maka-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: apache-maka-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-apache-maka-learnings-design-intelligence-apache-maka-learnings-core-invariants.md",
+      "repository": "apache-maka-learnings",
+      "content_hash": "03762b46058e6a336d5e6705197132c400c33851a33b484b69914039bf9cbc6c",
+      "created_at": "2027-01-01T07:10:18.116Z"
+    },
+    "DOM-L-C6FE5A57": {
+      "record_id": "DOM-L-C6FE5A57",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "GGUF MoE Intra-Tensor Quantization Heterogeneity Crash (BUG-GSQ-01)",
+      "content": "Hardware and format container constraints supersede theoretical mathematical rate-distortion optimizations. Optimization group granularities must be constrained to the lowest common denominator supported by the container format.",
+      "content_hash": "0dac21969f4e986e072e09190c6ebdb736ae05d74da64de2b74e347f725bfb9c",
+      "summary": "GGUF tensor format specification requires a uniform byte layout per named tensor descriptor. A single named tensor containing multiple exper -> Hardware and format container constraints supersede theoretical mathematical rate-distortion optimizations. Optimization group granularities",
+      "provenance": {
+        "source_uri": "project://hf-ista-daslab-inkling-2-mini-gsq-rco-gguf/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T07:10:18.979Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ista-daslab-inkling-2-mini-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md`: *\"assigning a quantization type per layer (not per expert, which GGUF cannot express).\"*"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T07:10:51.815Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-l": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-l",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings-technical-construction-inte.md",
+      "repository": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings",
+      "content_hash": "3e1efde2531b74baf19cd0d2d43d6d3ba9be093512d0ce58eb2a8f63affa6a03",
+      "created_at": "2027-01-01T07:10:53.509Z"
     }
   }
 }

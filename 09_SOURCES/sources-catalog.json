@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "8c8e6e1a",
+    "sourceVersion": "8acc78cc",
     "license": "MIT",
-    "contentHash": "89cfd25cab8e798d3b6f67209deaf2c8ac097933fd685dab5bd98c4cb7876e80",
-    "lastHarvestedAt": "2026-12-30T21:04:24.954Z",
+    "contentHash": "e4284bf5726f90d11fcb850f9a3aab59d8e82af2c5dc77f41356d0af4050c32c",
+    "lastHarvestedAt": "2027-01-01T07:08:05.252Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -7963,10 +7963,10 @@
     "repository": "ParthJadhav/app-store-screenshots",
     "platform": "github",
     "sourceUrl": "https://github.com/ParthJadhav/app-store-screenshots",
-    "sourceVersion": "fb99fbe0",
+    "sourceVersion": "ed6801a4",
     "license": "MIT",
-    "contentHash": "1a703c8a26676aa79f3d7818504c85f6af569e689505ca3083d2ecf2f9bf7cd1",
-    "lastHarvestedAt": "2026-12-28T05:36:50.679Z",
+    "contentHash": "4db6b2f3a57e7cc11291fb5685c72c7094e3802ee00ce0d6247ff18530ebe162",
+    "lastHarvestedAt": "2027-01-01T07:07:55.477Z",
     "learningId": "learn-github-parthjadhav-app-store-screenshots"
   },
   "juanpe-about-swiftui": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "06574000",
+    "sourceVersion": "b35c77a7",
     "license": "Apache-2.0",
-    "contentHash": "3e36e06f4eb2605b6da29b55fcbd1778eaa476bc8bd864bdc6885fc9ac6b2f93",
-    "lastHarvestedAt": "2026-12-30T06:55:21.603Z",
+    "contentHash": "ab195b1a3e4f438eb60a44759a7170043b19a6d71fa8830cf51b2ea1bea4a255",
+    "lastHarvestedAt": "2027-01-01T07:07:51.242Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {
@@ -13595,8 +13595,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "04a7b8d2f3963ac54971977667a7b146544862aed214b679d77b5ad658190445",
-    "lastHarvestedAt": "2026-12-18T00:38:26.351Z",
+    "contentHash": "f75e9f0f17560b1f6a12ade9cd0daa19ea55d64fd1d5039a9df2d1dfd5cdb15b",
+    "lastHarvestedAt": "2027-01-01T07:09:47.337Z",
     "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf"
   },
   "geoportapp-geoport": {

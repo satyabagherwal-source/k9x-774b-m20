@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T06:55:56.278Z",
+  "last_updated": "2027-01-01T07:10:55.336Z",
   "directives": [
     {
       "id": "CD-001",
@@ -212930,6 +212930,68 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-01",
       "domain_letter": "F"
+    },
+    {
+      "id": "CD-L2D3",
+      "directive_title": "ui,workbench): migrate Baka companion, session/composer, and stage surfaces to M",
+      "source_repo": "apache-maka-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L2D3-ui-workbench-migrate-baka-companion-session-composer-and-stage-surfaces-to-m.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-LVFS",
+      "directive_title": "Clear the selection when its layer no longer exists",
+      "source_repo": "parthjadhav-app-store-screenshots-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LVFS-clear-the-selection-when-its-layer-no-longer-exists.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-I8HR",
+      "directive_title": "Merge 'devcontainer: make Rust builds faster on macOS' from Mikaël Francoeur",
+      "source_repo": "tursodatabase/turso",
+      "source_commit": "8acc78cc",
+      "staged_file": "11_INBOX/candidate-directives/CD-I8HR-merge-devcontainer-make-rust-builds-faster-on-macos-from-mika-l-francoeur.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence (LOCAL_MACHINE_PATH_DETECTED: Contains local workstation or hardcoded developer path)",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-8F9096",
+      "directive_title": "Compound Quantization Noise Divergence in Recurrent Looped Layers (BUG-GSQ-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8F9096-compound-quantization-noise-divergence-i.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-LTAN",
+      "directive_title": "High-Dimensional Embedding Host-Pinning Invariant",
+      "source_repo": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LTAN-high-dimensional-embedding-host-pinning-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-28C594",
+      "directive_title": "Clear the selection when its layer no longer exists",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "parthjadhav-app-store-screenshots",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-28C594-clear-the-selection-when-its-layer-no-lo.md",
+      "staged_date": "2027-01-01"
     }
   ]
 }

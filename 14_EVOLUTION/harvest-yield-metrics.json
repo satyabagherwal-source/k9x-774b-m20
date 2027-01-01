@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T06:55:44.745Z",
-  "total_cycles_completed": 21848,
-  "total_learnings_persisted": 21848,
-  "total_rules_promoted": 18285,
+  "last_updated": "2027-01-01T07:09:47.343Z",
+  "total_cycles_completed": 21852,
+  "total_learnings_persisted": 21852,
+  "total_rules_promoted": 18290,
   "history": [
-    {
-      "timestamp": "2026-12-31T12:00:44.604Z",
-      "repository": "thinkingmachines/Inkling-2-Small",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T12:23:23.559Z",
-      "repository": "meshery/meshery",
-      "learningId": "learn-github-meshery-meshery",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T12:26:35.371Z",
-      "repository": "meituan-longcat/LongCat-2.5",
-      "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T12:47:38.317Z",
-      "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T13:03:01.239Z",
       "repository": "Edge0/Edge0-145B-NVFP4",
@@ -1403,6 +1375,34 @@
       "repository": "kgateway-dev/kgateway",
       "learningId": "learn-github-kgateway-dev-kgateway",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T07:07:51.250Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T07:07:55.483Z",
+      "repository": "ParthJadhav/app-store-screenshots",
+      "learningId": "learn-github-parthjadhav-app-store-screenshots",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T07:08:05.257Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T07:09:47.343Z",
+      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

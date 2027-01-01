@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-0BO1",
-    "timestamp": "2026-12-30T06:22:49.873Z",
-    "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-    "contentHash": "805a3a3d4c69d1bc3eabeb7e5115592fe2f93662fccf50edd004dd7cbee953ec",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-0DGN",
-    "timestamp": "2026-12-30T06:22:52.199Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "31439d0be5cc1f00456b8dccbdca05e6de2c8ecb5e55efebdbb85ab43fc675fe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-0IMM",
-    "timestamp": "2026-12-30T06:22:58.894Z",
-    "repository": "NihilDigit/piko",
-    "learningId": "learn-github-nihildigit-piko",
-    "contentHash": "aed8109d4e42d3f33d1cb40106c3d775e1997a57f482289fea493cdbfdbf929a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-0P5H",
-    "timestamp": "2026-12-30T06:23:07.349Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "5907fc085d0185a46309dd241a877c150f3bbae3655b356ce51eb87327278c8a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-NAJY",
     "timestamp": "2026-12-30T06:40:41.518Z",
     "repository": "lodestones/Kromoss",
@@ -7492,6 +7432,66 @@
     "contentHash": "44907f17a7ec96ef9c2bb623efdbbb588c7900e2a61cdb651cbfe82f9569f51c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-HXDY",
+    "timestamp": "2027-01-01T07:07:51.238Z",
+    "repository": "apache/maka",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "ab195b1a3e4f438eb60a44759a7170043b19a6d71fa8830cf51b2ea1bea4a255",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-I0NL",
+    "timestamp": "2027-01-01T07:07:55.473Z",
+    "repository": "ParthJadhav/app-store-screenshots",
+    "learningId": "learn-github-parthjadhav-app-store-screenshots",
+    "contentHash": "4db6b2f3a57e7cc11291fb5685c72c7094e3802ee00ce0d6247ff18530ebe162",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-I873",
+    "timestamp": "2027-01-01T07:08:05.247Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "e4284bf5726f90d11fcb850f9a3aab59d8e82af2c5dc77f41356d0af4050c32c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-KEYS",
+    "timestamp": "2027-01-01T07:09:47.332Z",
+    "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
+    "contentHash": "f75e9f0f17560b1f6a12ade9cd0daa19ea55d64fd1d5039a9df2d1dfd5cdb15b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

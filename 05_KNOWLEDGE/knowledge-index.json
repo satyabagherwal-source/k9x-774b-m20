@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T06:55:57.278Z",
+  "last_updated": "2027-01-01T07:10:57.525Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43680,
+  "total_items": 43696,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "5b9db482",
-      "content_hash": "7f2dcdaf383fe78d3dd6955037c7f2e449a02fb7a3811442d970f8941ff7dfa1",
+      "source_version": "8acc78cc",
+      "content_hash": "a0aacb333e5ac7743736b79b0d1ad7dfd362429d482d607a94daa3bbaefca543",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T04:16:05.733Z"
+      "persisted_at": "2027-01-01T07:08:06.112Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "5b9db482",
-      "content_hash": "00598532ca2bb1e604ca35f7996dc24918c7697179779d42683923fde7897c28",
+      "source_version": "8acc78cc",
+      "content_hash": "74df7b6a14660740a425e9b4e5d535b90a3ac4b90fb74e7a6bb2b71e406a0002",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T04:16:06.156Z"
+      "persisted_at": "2027-01-01T07:08:06.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214672,13 +214672,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "5b9db482",
-      "content_hash": "30e75074cf6ee2f07135cf6d19476d7e73916e2c10f2f9d10a0a7aa4d711682b",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "8acc78cc",
+      "content_hash": "e4284bf5726f90d11fcb850f9a3aab59d8e82af2c5dc77f41356d0af4050c32c",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214974,6 +214974,11 @@
           "number": 16727,
           "title": "Merge 'core/translate: build the backing table of a new sequence without SQL tex",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16912,
+          "title": "Merge 'devcontainer: make Rust builds faster on macOS' from Mikaël Francoeur",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214981,7 +214986,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T04:16:04.321Z",
+      "verified_at": "2027-01-01T07:08:04.772Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -350413,8 +350418,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "06574000",
-      "content_hash": "3e36e06f4eb2605b6da29b55fcbd1778eaa476bc8bd864bdc6885fc9ac6b2f93",
+      "source_version": "b35c77a7",
+      "content_hash": "ab195b1a3e4f438eb60a44759a7170043b19a6d71fa8830cf51b2ea1bea4a255",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -350552,6 +350557,11 @@
           "number": 16573,
           "title": "add Room scheduled messages UI and Automations overview",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16910,
+          "title": "ui,workbench): migrate Baka companion, session/composer, and stage surfaces to M",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -350559,7 +350569,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T06:55:21.015Z",
+      "verified_at": "2027-01-01T07:07:50.769Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -350613,10 +350623,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "06574000",
-      "content_hash": "da149eae98c80f0857c182e9632f199ab26f87a80bc5cfb5fddaf604e0588cae",
+      "source_version": "b35c77a7",
+      "content_hash": "bb2f42d7ca811ef0f553b65f372289ce085c708c557854273a1e1cbb8eb17bec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T06:55:23.376Z"
+      "persisted_at": "2027-01-01T07:07:52.538Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -350638,9 +350648,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e38c04c0fcaac15b1fe79572f800d10481c42dcf8f796be5877ba543a7031c4",
+      "content_hash": "8fccb9cca9c44be9f1b0f2549064e50b790f81f608ac26507ff4c6298755cda7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T06:55:30.823Z"
+      "persisted_at": "2027-01-01T07:10:18.571Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -388351,16 +388361,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-      "content_hash": "04a7b8d2f3963ac54971977667a7b146544862aed214b679d77b5ad658190445",
+      "content_hash": "f75e9f0f17560b1f6a12ade9cd0daa19ea55d64fd1d5039a9df2d1dfd5cdb15b",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 16913,
+          "title": "Shared Weight Immutability & Single-Quantization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16914,
+          "title": "High-Dimensional Embedding Host-Pinning Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T00:38:25.854Z",
+      "verified_at": "2027-01-01T07:09:46.910Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -510402,8 +510423,8 @@
       "slug": "parthjadhav-app-store-screenshots",
       "platform": "github",
       "source_url": "https://github.com/ParthJadhav/app-store-screenshots",
-      "source_version": "fb99fbe0",
-      "content_hash": "1a703c8a26676aa79f3d7818504c85f6af569e689505ca3083d2ecf2f9bf7cd1",
+      "source_version": "ed6801a4",
+      "content_hash": "4db6b2f3a57e7cc11291fb5685c72c7094e3802ee00ce0d6247ff18530ebe162",
       "dossier_path": "07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
       "promoted_rules": [
@@ -510431,6 +510452,11 @@
           "number": 16238,
           "title": "Reuse identical renders across languages in one export",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16911,
+          "title": "Clear the selection when its layer no longer exists",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -510438,7 +510464,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T05:36:50.100Z",
+      "verified_at": "2027-01-01T07:07:55.031Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -510480,10 +510506,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-technical-construction-intelligence-parthjadha.md",
       "title": "Technical Construction Intelligence: ParthJadhav/app-store-screenshots Core Invariants",
       "repository": "ParthJadhav/app-store-screenshots",
-      "source_version": "fb99fbe0",
-      "content_hash": "e8e1f0964e6e560e32a2e1cb2700259aca3ab43c7958788c667d60806bdaa5ac",
+      "source_version": "ed6801a4",
+      "content_hash": "8ad461df6972c285e14adee21b3890cc8fcdf64ba758bb35983d65b1a24f5180",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T05:36:51.623Z"
+      "persisted_at": "2027-01-01T07:07:56.238Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-parthjadhav-app-store-screensh": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-parthjadhav-app-store-screensh",
@@ -510493,9 +510519,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for parthjadhav-app-store-screenshots-learnings",
       "repository": "parthjadhav-app-store-screenshots-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecd649c57727ff3029ca8debba16a415ff62c0be5f7a946ae25c229fc5a254b0",
+      "content_hash": "425e20638b3bfe0b02b5951b7009222a52a9ee1f0fa4513a204c7fe5aeb117da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T05:37:04.973Z"
+      "persisted_at": "2027-01-01T07:10:57.525Z"
     },
     "rule-14010": {
       "learning_id": "rule-14010",
@@ -510543,9 +510569,9 @@
       "title": "Technical Construction Intelligence: parthjadhav-app-store-screenshots-learnings Core Invariants",
       "repository": "parthjadhav-app-store-screenshots-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c211f58f2aa9a633c0b13c218411d5e360446bb31f4f609dae45e50c42cf717",
+      "content_hash": "8a2e76f9c7660d1f71d2fbcb16dcb70bc990d440a67548bbf848f3ad3d748926",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T05:37:04.536Z"
+      "persisted_at": "2027-01-01T07:10:55.802Z"
     },
     "rule-14011": {
       "learning_id": "rule-14011",
@@ -616828,6 +616854,208 @@
       "content_hash": "bb3dd19998424d88b7237eccc2b91744414c0448aae76d6910ca4aefee22534f",
       "domain_letter": "F",
       "persisted_at": "2027-01-01T06:55:56.278Z"
+    },
+    "rule-16910": {
+      "learning_id": "rule-16910",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16910,
+      "title": "ui,workbench): migrate Baka companion, session/composer, and stage surfaces to M",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "b35c77a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T07:07:50.769Z"
+    },
+    "candidate_directive-ui-workbench-migrate-baka-companion-session-composer-and-stage-surfaces-to-m": {
+      "item_id": "candidate_directive-ui-workbench-migrate-baka-companion-session-composer-and-stage-surfaces-to-m",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L2D3-ui-workbench-migrate-baka-companion-session-composer-and-stage-surfaces-to-m.md",
+      "title": "ui,workbench): migrate Baka companion, session/composer, and stage surfaces to M",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1db681ea220f7ec565ab5d418047d7186234c7d29de3ee755a2989c9856512d",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T07:10:17.656Z"
+    },
+    "domain_intelligence-design-intelligence-apache-maka-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-apache-maka-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-apache-maka-design-intelligence-apache-maka-core-invariants.md",
+      "title": "Design Intelligence: apache/maka Core Invariants",
+      "repository": "apache/maka",
+      "source_version": "b35c77a7",
+      "content_hash": "229f1a5900e82bab75999d10597b87dcbcdf396efd3e91a762e35c02045af2c5",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T07:07:52.051Z"
+    },
+    "rule-16911": {
+      "learning_id": "rule-16911",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16911,
+      "title": "Clear the selection when its layer no longer exists",
+      "source_url": "https://github.com/ParthJadhav/app-store-screenshots",
+      "source_version": "ed6801a4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T07:07:55.031Z"
+    },
+    "candidate_directive-clear-the-selection-when-its-layer-no-longer-exists": {
+      "item_id": "candidate_directive-clear-the-selection-when-its-layer-no-longer-exists",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LVFS-clear-the-selection-when-its-layer-no-longer-exists.md",
+      "title": "Clear the selection when its layer no longer exists",
+      "repository": "parthjadhav-app-store-screenshots-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d0d238954903b0bd82218902e003a85d01d56b6c2e80c6a96dda48f6d5a90140",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T07:10:55.336Z"
+    },
+    "rule-16912": {
+      "learning_id": "rule-16912",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16912,
+      "title": "Merge 'devcontainer: make Rust builds faster on macOS' from Mikaël Francoeur",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "8acc78cc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T07:08:04.772Z"
+    },
+    "candidate_directive-merge-devcontainer-make-rust-builds-faster-on-macos-from-mika-l-francoeur": {
+      "item_id": "candidate_directive-merge-devcontainer-make-rust-builds-faster-on-macos-from-mika-l-francoeur",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I8HR-merge-devcontainer-make-rust-builds-faster-on-macos-from-mika-l-francoeur.md",
+      "title": "Merge 'devcontainer: make Rust builds faster on macOS' from Mikaël Francoeur",
+      "repository": "tursodatabase/turso",
+      "source_version": "8acc78cc",
+      "content_hash": "fd1de42fc768b426f13431dbafb88aab749447b160b768b3846793badf43a93c",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T07:08:05.632Z"
+    },
+    "rule-16913": {
+      "learning_id": "rule-16913",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16913,
+      "title": "Shared Weight Immutability & Single-Quantization Invariant",
+      "source_url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T07:09:46.910Z"
+    },
+    "rule-16914": {
+      "learning_id": "rule-16914",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16914,
+      "title": "High-Dimensional Embedding Host-Pinning Invariant",
+      "source_url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T07:09:46.910Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ista-daslab-inkling-2-mini-gsq-rco-gguf-core": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-inkling-2-mini-gsq-rco-gguf-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-technical-construction-intelligence-i.md",
+      "title": "Technical Construction Intelligence: ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF Core Invariants",
+      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
+      "content_hash": "5643f2bb0ed337835df4ceb38e8856e66b73db92acc15db221b1d6606a6d3f17",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T07:09:47.957Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ista-daslab-inkling-2-mini-gsq": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ista-daslab-inkling-2-mini-gsq",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-verification-protocol-empirical-defec.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
+      "content_hash": "1ff0d1327b3b0f161c8fe62e7e82d8d16a7f97aa1a84a45c5ded6bb189580566",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T07:09:48.317Z"
+    },
+    "domain_intelligence-design-intelligence-apache-maka-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-apache-maka-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-apache-maka-learnings-design-intelligence-apache-maka-learnings-core-invariants.md",
+      "title": "Design Intelligence: apache-maka-learnings Core Invariants",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "03762b46058e6a336d5e6705197132c400c33851a33b484b69914039bf9cbc6c",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T07:10:18.116Z"
+    },
+    "candidate_directive-shared-weight-immutability-single-quantization-invariant": {
+      "item_id": "candidate_directive-shared-weight-immutability-single-quantization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LTAN-shared-weight-immutability-single-quantization-invariant.md",
+      "title": "Shared Weight Immutability & Single-Quantization Invariant",
+      "repository": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f8e9dc1cda65d89b5934484e80f8b869f62a927218b694ed968daa22a9c60a6",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T07:10:52.560Z"
+    },
+    "candidate_directive-high-dimensional-embedding-host-pinning-invariant": {
+      "item_id": "candidate_directive-high-dimensional-embedding-host-pinning-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LTAN-high-dimensional-embedding-host-pinning-invariant.md",
+      "title": "High-Dimensional Embedding Host-Pinning Invariant",
+      "repository": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d52a10f11c12ee86054309108905113fc10254c14621d8376c14c9e42b01e541",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T07:10:53.031Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-l": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-l",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings-technical-construction-inte.md",
+      "title": "Technical Construction Intelligence: hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e1efde2531b74baf19cd0d2d43d6d3ba9be093512d0ce58eb2a8f63affa6a03",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T07:10:53.509Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ista-daslab-inkling-2-mini-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ista-daslab-inkling-2-mini-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings-verification-protocol-empir.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings",
+      "repository": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6b70bf9153b702a606fd901ad957be7bc58b4ec66feb99399cbc30bb207c6380",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T07:10:53.951Z"
     }
   },
   "ai-builder-brain": {

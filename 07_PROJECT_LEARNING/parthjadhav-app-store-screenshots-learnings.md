@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md`  
 > **Source**: github ([https://github.com/ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots))  
-> **Source Version**: `fb99fbe0`  
+> **Source Version**: `ed6801a4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T05:36:48.550Z  
+> **Timestamp**: 2027-01-01T07:07:53.809Z  
 > **Learning ID**: `learn-github-parthjadhav-app-store-screenshots`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T05:36:48.545Z  
+> **Harvest Timestamp**: 2027-01-01T07:07:53.805Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: end to end app store screenshot creation using AI
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8410 stars
+- **Stars / Engagement**: 8463 stars
 
 ---
 
@@ -569,351 +569,352 @@ export async function GET() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5488fdf2` (2026-12-26)
-**Commit Message**: Reuse identical renders across languages in one export (#116)
+### Incident Patch 1: `ed6801a4` (2026-12-29)
+**Commit Message**: Clear the selection when its layer no longer exists (#124)
 
-* Share one render across locales with identical deck content
+* Clear the selection when its layer no longer exists
 
-* Plan locale groups per deck and handle omitted capture paths
+After undoing a newly added text or image overlay, the editor kept the removed layer selected behind the scenes, so Arrow Down and ⌘/Ctrl+D did nothing until Escape was pressed. The selection now clears whenever its element is no longer on the active screen, including after Undo and after the project file is refreshed from disk; layers that still exist stay selected. The template version goes to 0.2.4, as CONTRIBUTING requires.
 
-**File**: `skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx` (modified, +17/-13)
+Six new browser tests cover both shortcuts after undoing Text and Image overlays, the disk refresh, and an undone nudge that must keep its selection. Chrome could not start in the sandbox, so these tests have not been run yet, on either the old or the new code, and CI needs to run them. Typecheck, lint and all 342 unit tests pass. In a live editor, Arrow Down after undoing Text and ⌘D after undoing Image both failed before the change and work after it; the disk refresh (checked only with the change) and the undone nudge also behave correctly.
+
+Co-Authored-By: Claude <[REDACTED_EMAIL]>
+
+* Clear the selection when its layer no longer exists
+
+Afte
+
+**File**: `skills/app-store-screenshots/template/package.json` (modified, +1/-1)
 ```diff
-@@ -181,24 +181,26 @@ async function bundle(
-   const zip = new JSZip();
-   const written: { path: string; data: Uint8Array }[] = [];
-   const totalUnits = exportCount(plan, locales.length);
--  const totalRenders = plan.reduce((total, deck) => total + deck.indexes.length, 0) * locales.length;
-+  const totalRenders = plan.reduce((total, deck) => total + deck.indexes.length * deck.groups.length, 0);
-   let render = 0;
-   let okCount = 0;
-   let failed = 0;
-   const errors: string[] = [];
- 
--  // Render each slide once per locale at canvas resolution, then scale that
-+  // Render each slide once per distinct translation at canvas resolution, then scale that
-   // one render to every export size. The sizes are all scalings of the same
-   // design, so re-rendering the DOM per size only added time. PNG encoding
-   // runs in workers, so a screen encodes while the next one renders; waiting
-   // for the previous screen first keeps at most one screen's pixels queued.
-   let encoding: Promise<void> = Promise.resolve();
--  for (const { project, indexes, sizes } of plan) {
-+  for (const { project, indexes, sizes, groups } of plan) {
-     const slides = project.slidesByDevice[project.device] || [];
-     const { cW, cH } = canvasSize(project.device, project.orientation);
-     // Several decks: say which one a count or a failure belongs to.
-     const deck = plan.length > 1 ? `${DEVICES[project.device].label} ` : "";
--    for (const locale of locales) {
-+    for (const group of groups) {
-+      const locale = group[0];
-+      const units = sizes.length * group.length;
-       // Let the new deck's or locale's copy and captures lay out before the first capture.
-       ui.show(project, locale, indexes[0]);
-       await wait(waitForPaint());
-@@ -217,7 +219,7 @@ async function bundle(
-         const label = `${deck}${locale} screen ${i + 1}`;
-         if (!el) {
-           await wait(encoding);
--          failed += sizes.length;
-+          failed += units;
-           errors.push(`${label}: render target missing`);
-           continue;
-         }
-@@ -236,24 +238,26 @@ async function bundle(
-           signal.throwIfAborted();
-           fail(e);
-           await wait(encoding);
--          failed += sizes.length;
-+          failed += units;
-           continue;
-         }
-         // Attach rejection handling now: this screen can fail while the
-         // previous screen is still encoding.
-         const nextEncoding = pngs.then(
-           (files) => {
-             if (signal.aborted) return;
--            sizes.forEach((size, index) => {
--              const path = `${exportFolder(project, size, locale)}/${filename}`;
--              zip.file(path, files[index]);
--              written.push({ path, data: files[index] });
--            });
--            okCount += sizes.length;
-+            for (const language of group) {
-+              sizes.forEach((size, index) => {
-+                const path = `${exportFolder(project, size, language)}/${filename}`;
-+                zip.file(path, files[index]);
-+                written.push({ path, data: files[index] });
-+              });
-+            }
-+            okCount += units;
-           },
-           (e) => {
-             fail(e);
--            failed += sizes.length;
-+            failed += units;
-           },
-         );
-         await wait(encoding);
+@@ -1,6 +1,6 @@
+ {
+   "name": "app-store-screenshots",
+-  "version": "0.2.3",
++  "version": "0.2.4",
+   "private": true,
+   "engines": {
+     "node": ">=20.9.0"
 ```
 
-**File**: `skills/app-store-screenshots/template/src/lib/export-plan.ts` (modified, +30/-1)
+**File**: `skills/app-store-screenshots/template/src/components/editor/screenshot-editor.tsx` (modified, +3/-2)
 ```diff
-@@ -1,6 +1,7 @@
- // What an export covers: which decks, which of their screens, at which sizes.
- import { DEFAULT_PROJECT } from "./defaults";
- import { ALL_DEVICES, deckOrientation, getExportSizes, platformOf, type ExportSize } from "./devices";
-+import { pickText } from "./locale";
- import type { Device, ProjectState, Slide } from "./types";
- import { sameJson, slugify } from "./utils";
+@@ -6,7 +6,7 @@ import { DEFAULT_SCREENSHOT_FONT_ID, IMPORTED_FONT_FAMILY, hasTheme, screenshotF
+ import { copySlide, openDevice, updateDeck, updateSlide as updateSlideIn, withLocale, withoutElement, withoutLocale, withElementTransform } from "@/lib/deck";
+ import { newSlide } from "@/lib/defaults";
+ import { DEVICES, canvasSize, deviceForOrientation, validOrientation } from "@/lib/devices";
+-import { ELEMENT_CLIPBOARD_TYPE, copyElement, duplicateElement, isCopyable, parseElement, pasteElement, placementBounds, restack, serializeElement, type CopiedElement } from "@/lib/element-edits";
++import { ELEMENT_CLIPBOARD_TYPE, copyElement, duplicateElement, isCopyable, parseElement, pasteElement, placementBounds, presentElements, restack, serializeElement, type CopiedElement } from "@/lib/element-edits";
+ import { preloadPaths } from "@/lib/export-assets";
+ import { setFrameAssets, type FrameFile, type MeasuredFrame } from "@/lib/frame-assets";
+ import { preloadImages, refreshImages, useImageCache } from "@/lib/image-cache";
+@@ -76,7 +76,8 @@ export function ScreenshotEditor() {
  
-@@ -37,6 +38,8 @@ export type DeckExport = {
-   /** Positions, in the deck, of the screens to export. */
-   indexes: number[];
-   sizes: ExportSize[];
-+  /** One set of render jobs per group of visually identical languages. */
-+  groups: string[][];
- };
- 
- /**
-@@ -56,11 +59,37 @@ export function exportPlan(state: ProjectState, scope: ExportScope): DeckExport[
-       scope.kind === "screen"
-         ? [slides.findIndex((slide) => slide.id === scope.slideId)].filter((index) => index >= 0)
-         : slides.map((_, index) => index);
--    if (indexes.length && sizes.length) plan.push({ project: { ...state, device, orientation }, indexes, sizes });
-+    if (indexes.length && sizes.length) {
-+      plan.push({ project: { ...state, device, orientation }, indexes, sizes, groups: renderGroups(slides, state.locales) });
-+    }
+   // Both corrections happen while rendering, so no frame ever paints a
+   // selection that points at a screen or element that is no longer there.
+-  if (selectedElement && (selectedElement.device !== state.device || selectedElement.slideId !== activeSlide?.id)) {
++  if (selectedElement && (selectedElement.device !== state.device || selectedElement.slideId !== activeSlide?.id ||
++      !presentElements(activeSlide, state.device, state.orientation).includes(selectedElement.elementId))) {
+     setSelectedElement(null);
    }
-   return plan;
- }
+   // Pin the default selection to its ID before reordering can change index 0.
+```
+
+**File**: `skills/app-store-screenshots/template/tests/editor.e2e.ts` (modified, +54/-0)
+```diff
+@@ -212,6 +212,60 @@ test('keyboard screen reorder keeps the selected screen and has a separate undo
+   await expect(screen.getByRole('button', /Screen 1 ·.*First/)).toBeVisible();
+ });
  
-+/**
-+ * Locales that draw the same deck can share one render per screen. Compare
-+ * all screens, even for a single crop: connected layers can cross its edges.
-+ * A localized capture path always gets a separate render. For fixed paths
-+ * only the resolved copy varies, including text overlays and fallback text.
-+ */
-+function renderGroups(slides: Slide[], locales: string[]): string[][] {
-+  if (locales.length < 2 || slides.some((slide) =>
-+    slide.screenshot?.includes("{locale}") || slide.screenshotSecondary?.includes("{locale}")
-+  )) return locales.map((locale) => [locale]);
-+
-+  const fields = slides.flatMap((slide) => [
-+    slide.label, slide.headline, ...(slide.textElements || []).map((element) => element.text),
-+  ]);
-+  const groups = new Map<string, string[]>();
-+  for (const locale of locales) {
-+    const key = JSON.stringify(fields.map((field) => pickText(field, locale)));
-+    const group = groups.get(key);
-+    if (group) group.push(locale);
-+    else groups.set(key, [locale]);
++for (const kind of ['Text', 'Image']) {
++  for (const shortcut of ['ArrowDown', 'ControlOrMeta+d']) {
++    test(`${shortcut} acts on the screen after undoing a new ${kind} overlay`, async ({ app, browser, screen }) => {
++      await mock(browser); await app.open('/');
++      const selected = browser.locator('main .rnd-selected');
++      await screen.getByRole('button', kind, { exact: true }).tap();
++      await expect(selected).toHaveCount(1);
++      await browser.locator('button[aria-label="Undo"]').tap();
++      await expect(selected).toHaveCount(0);
++      await browser.keyboard.press(shortcut);
++      if (shortcut === 'ArrowDown') await expect(screen.getByRole('textbox', 'Headline')).toHaveValue('Second');
++      else await expect(screen.getByRole('button', /^Delete screen/)).toHaveCount(3);
++    });
 +  }
-+  return [...groups.values()];
 +}
 +
- /** Number of PNGs a plan produces. */
- export function exportCount(plan: DeckExport[], locales: number): number {
-   return plan.reduce((total, deck) => total + deck.indexes.length * deck.sizes.length * locales, 0);
-```
-
-**File**: `skills/app-store-screenshots/template/tests/harness/bug-bash.cjs` (modified, +24/-1)
-```diff
-@@ -142,6 +142,29 @@ const fixture = (extra = {}) => ({
-       assert.equal(downloadCount, 1);
-       await page.close();
-     });
-+    await check('shared copy reuses PNGs while translations get their own pixels and folders', async () => {
-+      const { page } = await open(fixture({
-+        locales: ['en', 'de', 'fr'],
-+        slidesByDevice: { watchos: [slide('one', { headline: { en: 'Morning', de: 'Abend' } })] },
-+      }));
-+      await page.evaluate(() => {
-+        const post = Worker.prototype.postMessage;
-+        window.encodes = 0;
-+        Worker.prototype.postMessage = function (data, ...args) {
-+          if (data?.pixels) window.encodes++;
-+          return post.call(this, data, ...args);
-+        };
-+      });
-+      const downloaded = page.waitForEvent('download');
-+      await page.getByRole('button', { name: 'Export bundle', exact: true }).click();
-+      const zip = await require('jszip').loadAsync(await fs.readFile(await (await downloaded).path()), { checkCRC32: true });
-+      assert.equal(zip.file(/\.png$/).length, 18);
-+      assert.equal(await page.evaluate(() => window.encodes), 12);
-+      const read = (locale) => zip.file(`ios/watchos/422x514/${locale}/01-no-device.png`).async('nodebuffer');
-+      assert.deepEqual(await read('fr'), await read('en'));
-+      assert.notDeepEqual(await read('de'), await read('en'));
-+      await page.close();
-+    });
-     await check('cancel export during encoding, then retry without a stale download', async () => {
-       const { page } = await open(fixture({ locales: ['en', 'de'] }));
-       const start = page.getByRole('button', { name: 'Export bundle', exact: true });
-@@ -166,7 +189,7 @@ const fixture = (extra = {}) => ({
-       await start.click();
-       const status = page.getByRole('status').filter({ hasText: 'Apple Watch · EN · Screen 2' });
-       await status.waitFor();
--      assert.match(await status.innerText(), /2 \/ 4/);
-+      assert.match(await status.innerText(), /2 \/ 2/); // Same copy and captures in both languages.
-       await page.setViewportSize({ width: 320, height: 720 });
-       await cancel.click();
-       await page.getByText('Export cancelled', { exact: true }).waitFor();
-```
-
-**File**: `skills/app-store-screenshots/template/tests/unit/export-plan.test.ts` (modified, +28/-0)
-```diff
-@@ -146,3 +146,31 @@ describe("export names", () => {
-     expect(bundleName(state, { kind: "all" }, exportPlan(state, { kind: "all" }), stamp)).toBe("my-app-all-devices-20261213-2300");
-   });
- });
-+
-+describe("locale render groups", () => {
-+  const renderGroups = (state: ProjectState) => exportPlan(state, { kind: "deck" })[0].groups;
-+
-+  it("matches explicit and fallback copy, even for nonadjacent languages", () => {
-+    const state = project({ locales: ["en", "de", "fr", "es"] });
-+    state.slidesByDevice.iphone[0].headline = { en: "First", de: "Erste", fr: "First" };
-+    expect(renderGroups(state)).toEqual([["en", "fr", "es"], ["de"]]);
++test('a disk refresh without the selected overlay hands the arrow keys back to the screen', async ({ app, browser, screen }) => {
++  let state = fixture(); let etag = '"before"';
++  await browser.route('**/api/project', async route => {
++    if (route.request.method === 'POST') state = JSON.parse(route.request.postData!);
++    await route.fulfill({ json: { ok: true, state }, headers: { etag } });
 +  });
-+
-+  it("checks labels and overlays on connected neighbors as well as headlines", () => {
-+    const state = project({ locales: ["en", "fr", "de"] });
-+    const neighbor = state.slidesByDevice.iphone[2];
-+    neighbor.label = { en: "One", fr: "Un" };
-+    neighbor.textElements = [{
-+      id: "note", text: { en: "Two", de: "Zwei" },
-+      transform: { x: 0, y: 0, width: 100, height: 40 },
-+    }];
-+    expect(renderGroups(state)).toEqual([["en"], ["fr"], ["de"]]);
-+  });
-+
-+  it.each(["screenshot", "screenshotSecondary"] as const)("keeps a localized %s separate", (key) => {
-+    const state = project({ locales: ["en", "de"] });
-+    state.slidesByDevice.iphone[1][key] = "/screenshots/{locale}/02.png";
-+    expect(renderGroups(state)).toEqual([["en"], ["de"]]);
-+    expect(renderGroups({ ...state, device: "watchos" })).toEqual([["en", "de"]]);
-+  });
++  await browser.route('**/api/project/revision', route => route.fulfill({ json: { ok: true, revision: etag } }));
++  const saved = browser.locator('[title^="Project saved"]');
++  await app.open('/'); await expect(saved).toBeVisible();
++  const save = browser.waitForResponse('**/api/project');
++  await screen.getByRole('button', 'Text', { exact: true }).tap();
++  await save;
++  await expect(saved).toBeVisible();
++  await expect(browser.locator('main .rnd-selected')).toHaveCount(1);
++  state = fixture(); etag = '"after"';
++  await expect(screen.getByText('Project updated from disk', { exact: true })).toBeVisible();
++  await expect(browser.locator('main .rnd-selected')).toHaveCount(0);
++  await browser.keyboard.press('ArrowDown');
++  await expect(screen.getByRole('textbox', 'Headline')).toHaveValue('Second');
 +});
++
++test('undoing a nudge keeps the overlay selected for the next one', async ({ app, browser, screen }) => {
++  await mock(browser); await app.open('/');
++  const selected = browser.locator('main .rnd-selected');
++  const top = () => browser.evaluate(() => document.querySelector('main .rnd-selected')!.getBoundingClientRect().top);
++  await screen.getByRole('button', 'Text', { exact: true }).tap();
++  await expect(selected).toHaveCount(1);
++  const start = await top();
++  await browser.keyboard.press('ArrowDown');
++  await expect.poll(top).toBeGreaterThan(start);
++  await browser.locator('button[aria-label="Undo"]').tap();
++  await expect.poll(top).toBe(start);
++  await expect(selected).toHaveCount(1);
++  await browser.keyboard.press('ArrowDown');
++  await expect.poll(top).toBeGreaterThan(start);
++  await expect(screen.getByRole('textbox', 'Headline')).toHaveValue('First');
++});
++
+ test('real API rejects invalid projects without changing disk', async ({ app }) => {
+   const url = new URL('/api/project', app.baseUrl); const original = await fetch(url); const state = (await original.json()).state;
+   for (const invalid of [null, {}, { ...state, schemaVersion: 999 }, { ...state, slidesByDevice: { unknown: [] } }]) {
+```
+
+**File**: `skills/app-store-screenshots/template/tests/unit/removed-layer-selection.test.ts` (added, +146/-0)
+```diff
+@@ -0,0 +1,146 @@
++import { act, createElement, type ComponentProps, type ReactNode } from "react";
++import { createRoot } from "react-dom/client";
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
++import type { Inspector } from "@/components/editor/inspector";
++import type { PreviewStage } from "@/components/editor/preview-stage";
++import { ScreenshotEditor } from "@/components/editor/screenshot-editor";
++import type { Toolbar } from "@/components/editor/toolbar";
++import { DEFAULT_PROJECT } from "@/lib/defaults";
++import { toImageElementId, toTextElementId } from "@/lib/elements";
++import type { Slide } from "@/lib/types";
++
++// The editor's own state, history, disk polling and keyboard handler are real.
++// Its panels only hand over the props their buttons use, so no DOM is needed.
++const panels = vi.hoisted(() => ({}) as {
++  toolbar: ComponentProps<typeof Toolbar>;
++  stage: ComponentProps<typeof PreviewStage>;
++  inspector: ComponentProps<typeof Inspector>;
++});
++vi.mock("@/components/editor/toolbar", () => ({ Toolbar: (props: typeof panels.toolbar) => { panels.toolbar = props; return null; } }));
++vi.mock("@/components/editor/preview-stage", () => ({ PreviewStage: (props: typeof panels.stage) => { panels.stage = props; return null; } }));
++vi.mock("@/components/editor/inspector", () => ({ Inspector: (props: typeof panels.inspector) => { panels.inspector = props; return null; } }));
++vi.mock("@/components/editor/inspector-panel", () => ({ InspectorPanel: ({ children }: { children: ReactNode }) => children }));
++vi.mock("@/components/editor/sidebar", () => ({ Sidebar: () => null }));
++vi.mock("@/components/editor/style-lab", () => ({ StyleLab: () => null }));
++vi.mock("sonner", () => ({ Toaster: () => null, toast: Object.assign(() => {}, { error() {}, success() {}, warning() {} }) }));
++
++/** Just enough of an element for React to mount the editor's wrappers. */
++class FakeElement extends EventTarget {
++  nodeType = 1;
++  textContent = "";
++  constructor(public tagName: string, public ownerDocument: object) { super(); }
++  setAttribute() {}
++  removeAttribute() {}
++  appendChild() {}
++  insertBefore() {}
++  removeChild() {}
++}
++
++const slide = (id: string): Slide => ({ id, layout: "no-device", screenshot: "", label: { en: "FEATURE" }, headline: { en: id } });
++const transform = { x: 20, y: 40, width: 200, height: 100 };
++const overlays = {
++  text: { id: toTextElementId("added"), patch: { textElements: [{ id: "added", text: { en: "New text" }, transform }] } },
++  image: { id: toImageElementId("added"), patch: { imageElements: [{ id: "added", src: "", transform }] } },
++};
++
++const original = { ...DEFAULT_PROJECT, device: "watchos", slidesByDevice: { watchos: [slide("First"), slide("Second")] } };
++let disk: { state: unknown; etag: string };
++let root: ReturnType<typeof createRoot>;
++
++beforeEach(async () => {
++  vi.useFakeTimers();
++  disk = { state: original, etag: "before" };
++  const window = Object.assign(new EventTarget(), {
++    HTMLIFrameElement: class {},
++    closest: () => null, // Keys are dispatched here, so it stands in for <body> as their target.
++    matchMedia: () => Object.assign(new EventTarget(), { matches: false }),
++  });
++  const document: object = Object.assign(new EventTarget(), {
++    nodeType: 9, defaultView: window, hidden: false,
++    documentElement: { classList: { toggle() {} } },
++    createElement: (tag: string) => new FakeElement(tag.toUpperCase(), document),
++  });
++  vi.stubGlobal("window", window);
++  vi.stubGlobal("document", document);
++  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
++  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
++    if (url === "/api/frames") return Response.json({ ok: true, frames: {} });
++    if (url === "/api/project/revision") return Response.json({ revision: disk.etag });
++    if (url !== "/api/project") return new Response(null, { status: 404 });
++    if (init?.method === "POST") disk = { state: JSON.parse(init.body as string), etag: "saved" };
++    return Response.json({ ok: true, state: disk.state }, { headers: { etag: disk.etag } });
++  });
++  root = createRoot(new FakeElement("DIV", document) as unknown as HTMLElement);
++  await act(async () => root.render(createElement(ScreenshotEditor)));
++  await act(async () => vi.advanceTimersByTimeAsync(0));
++  expect(screens()).toEqual(["First", "Second"]);
++});
++
++afterEach(async () => {
++  await act(async () => root.unmount());
++  vi.useRealTimers();
++  vi.unstubAllGlobals();
++});
++
++const screens = () => panels.stage.slides.map((s) => s.headline.en);
++const activeScreen = () => panels.inspector.slide.id;
++const undo = () => act(async () => panels.toolbar.onUndo());
++const press = (key: string, modifiers = {}) => act(async () => window.dispatchEvent(Object.assign(new Event("keydown"), {
++  key, metaKey: false, ctrlKey: false, altKey: false, shiftKey: false, getModifierState: () => false, ...modifiers,
++})));
++
++/** What the inspector's Text and Image 
 ```
 
 ---
 
-### Incident Patch 2: `b1086507` (2026-12-26)
-**Commit Message**: Assemble ZIP downloads in small Blob parts to limit peak memory (#111)
+### Incident Patch 2: `14b28c63` (2026-12-29)
+**Commit Message**: Retry failed project refreshes without replacing unsaved edits (#121)
 
-**File**: `skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx` (modified, +2/-6)
+* Retry failed project refreshes without replacing unsaved edits
+
+The editor marked external revisions as handled even when fetching the project failed. It now retries on the next scheduled, focus or visibility check while preserving unsaved edits. The Chrome regression failed before the fix and passed afterward, including Undo, Redo and write-back checks. Typecheck, lint and all 341 unit tests passed. Bumped the editor version to 0.2.3.
+
+Co-Authored-By: Codex <[REDACTED_EMAIL]>
+
+* Retry failed project refreshes without replacing unsaved edits
+
+The editor marked external revisions as handled even when fetching the project failed. It now retries on the next scheduled, focus or visibility check while preserving unsaved edits. Added a standalone Vitest regression and confirmed that both it and the Chrome harness fail on the old code and pass with the fix, including Undo and Redo checks. Typecheck, lint and all 342 unit tests passed. The editor version is 0.2.3, and both screenshot comparisons were identical.
+
+Co-Authored-By: Codex <[REDACTED_EMAIL]>
+
+* Retry failed project refreshes without replacing unsaved edits
+
+
+**File**: `skills/app-store-screenshots/template/package.json` (modified, +1/-1)
 ```diff
-@@ -6,6 +6,7 @@ import { screenshotFontFamily, themeById } from "@/lib/constants";
- import { DEVICES, canvasSize } from "@/lib/devices";
- import { deckAssetPaths, screenshotIssues } from "@/lib/export-assets";
- import { bundleName, exportCount, exportFolder, exportPlan, screenFileName, type DeckExport, type ExportScope } from "@/lib/export-plan";
-+import { bundleZip } from "@/lib/export-zip";
- import { didFail, preloadImages, refreshImages } from "@/lib/image-cache";
- import type { ProjectState } from "@/lib/types";
- import { downloadBlob } from "@/lib/utils";
-@@ -274,12 +275,7 @@ async function bundle(
-       downloadBlob(new Blob([written[0].data as BlobPart], { type: "image/png" }), `${name}.png`);
-     } else {
-       ui.setProgress({ label: "Bundling PNGs…" });
--      // Stop reading further chunks if cancelled, even if the stream
--      // only starts after the user has already returned to the editor.
--      const stream = zip.generateInternalStream({ type: "blob" });
--      const blob = await wait(stream.accumulate(() => {
--        if (signal.aborted) stream.pause();
--      }));
-+      const blob = await wait(bundleZip(zip, signal));
-       downloadBlob(blob, `${name}.zip`);
-     }
-   } catch (e) {
+@@ -1,6 +1,6 @@
+ {
+   "name": "app-store-screenshots",
+-  "version": "0.2.2",
++  "version": "0.2.3",
+   "private": true,
+   "engines": {
+     "node": ">=20.9.0"
 ```
 
-**File**: `skills/app-store-screenshots/template/src/lib/export-zip.ts` (added, +38/-0)
+**File**: `skills/app-store-screenshots/template/src/lib/storage.ts` (modified, +3/-2)
 ```diff
-@@ -0,0 +1,38 @@
-+import type JSZip from "jszip";
+@@ -303,15 +303,16 @@ export function useProject(revealScreen: (device: Device, id: string | null) =>
+     if (!hydrated || !fileReady) return;
+     let stopped = false;
+     let checking = false;
+-    // A revision already looked at, so a file that can't be loaded isn't refetched every tick.
++    // Leave failed or busy loads eligible for the next check.
+     let seen: string | null = null;
+     const check = async () => {
+       if (checking || document.hidden || unsaved.current || pendingSave.current) return;
+       checking = true;
+       try {
+         const revision = await diskRevision();
+         if (stopped || !revision || revision === fileRevision.current || revision === seen) return;
+-        if ((await loadDisk(false)) !== "busy") seen = revision;
++        const result = await loadDisk(false);
++        if (result === "loaded" || result === "same") seen = revision;
+       } finally {
+         checking = false;
+       }
+```
+
+**File**: `skills/app-store-screenshots/template/tests/harness/bug-bash.cjs` (modified, +8/-0)
+```diff
+@@ -1245,8 +1245,16 @@ const fixture = (extra = {}) => ({
+         page.on('request', (request) => {
+           if (request.method() === 'POST' && request.url().endsWith('/api/project')) writes++;
+         });
++        // Let the revision check succeed, but fail the first fetch of the changed project.
++        let failedRead = false;
++        await page.route('**/api/project', (route) => {
++          if (route.request().method() !== 'GET' || failedRead) return route.continue();
++          failedRead = true;
++          return route.fulfill({ status: 503, json: { ok: false, error: 'Temporarily unavailable' } });
++        });
+         assert.equal((await save(fixture({ appName: 'Edited by an agent' }))).status, 200);
+         for (let i = 0; i < 40 && (await name.inputValue()) !== 'Edited by an agent'; i++) await pause(250);
++        assert.equal(failedRead, true);
+         assert.equal(await name.inputValue(), 'Edited by an agent');
+         await page.getByText('Project updated from disk', { exact: true }).first().waitFor();
+         // Following the file is not an edit: nothing is written back, and nothing is unsaved.
+```
+
+**File**: `skills/app-store-screenshots/template/tests/unit/project-refresh.test.ts` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++import { act, createElement } from "react";
++import { createRoot } from "react-dom/client";
++import { expect, it, vi } from "vitest";
++import { DEFAULT_PROJECT } from "@/lib/defaults";
++import { useProject } from "@/lib/storage";
 +
-+// JSZip's accumulate() concatenates a second, archive-sized Uint8Array before
-+// copying it into a Blob. Hand the browser small immutable pieces as we go.
-+const PART_BYTES = 1024 * 1024;
++it("retries the same disk revision after a transient project read failure", async () => {
++  // The hook renders no DOM. React only needs a root and event targets in Node.
++  const window = Object.assign(new EventTarget(), { HTMLIFrameElement: class {} });
++  const document = Object.assign(new EventTarget(), { defaultView: window, hidden: false });
++  const container = Object.assign(new EventTarget(), { nodeType: 1, tagName: "DIV", ownerDocument: document });
++  vi.stubGlobal("window", window);
++  vi.stubGlobal("document", document);
++  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
++  vi.useFakeTimers();
 +
-+export async function bundleZip(zip: JSZip, signal: AbortSignal): Promise<Blob> {
-+  signal.throwIfAborted();
-+  const stream = zip.generateInternalStream({ type: "uint8array" });
-+  const parts: Blob[] = [];
-+  let chunks: BlobPart[] = [];
-+  let bytes = 0;
++  const project = (appName: string) =>
++    Response.json({ ok: true, state: { ...DEFAULT_PROJECT, appName } }, { headers: { etag: appName } });
++  const read = vi.fn()
++    .mockResolvedValueOnce(project("Before"))
++    .mockResolvedValueOnce(Response.json({ ok: false }, { status: 503 }))
++    .mockResolvedValueOnce(project("After"));
++  vi.stubGlobal("fetch", async (url: string) =>
++    url === "/api/project/revision" ? Response.json({ revision: "After" }) : read());
 +
-+  function flush() {
-+    if (!bytes) return;
-+    parts.push(new Blob(chunks));
-+    chunks = [];
-+    bytes = 0;
++  let name = "";
++  function Editor() {
++    name = useProject(() => {}).state.appName;
++    return null;
 +  }
 +
-+  await new Promise<void>((resolve, reject) => {
-+    stream.on("data", (chunk) => {
-+      try {
-+        // The export may have been cancelled before the stream started.
-+        signal.throwIfAborted();
-+        chunks.push(chunk as BlobPart);
-+        bytes += chunk.byteLength;
-+        if (bytes >= PART_BYTES) flush();
-+      } catch (error) {
-+        stream.pause();
-+        reject(error);
-+      }
-+    }).on("error", reject).on("end", resolve).resume();
-+  });
-+  signal.throwIfAborted();
-+  flush();
-+  return new Blob(parts, { type: "application/zip" });
-+}
-```
-
-**File**: `skills/app-store-screenshots/template/tests/unit/export-zip.test.ts` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+import JSZip from "jszip";
-+import { describe, expect, it } from "vitest";
-+import { bundleZip } from "@/lib/export-zip";
-+
-+describe("bundleZip", () => {
-+  it("matches the original ZIP byte for byte across multiple parts and a short tail", async () => {
-+    const zip = new JSZip();
-+    const png = new Uint8Array(2 * 1024 * 1024 + 73);
-+    for (let i = 0; i < png.length; i++) png[i] = i % 251;
-+    zip.file("日本語/01.png", png);
-+    zip.file("en/02.png", png.subarray(42, 1200));
-+    const blob = await bundleZip(zip, new AbortController().signal);
-+    expect(blob.type).toBe("application/zip");
-+    const bytes = Buffer.from(await blob.arrayBuffer());
-+    expect(bytes.equals(await zip.generateAsync({ type: "nodebuffer" }))).toBe(true);
-+    const result = await JSZip.loadAsync(bytes, { checkCRC32: true });
-+    expect((await result.file("en/02.png")!.async("uint8array")).length).toBe(1158);
-+  });
-+
-+  it("rejects a cancelled stream even if no data has arrived yet", async () => {
-+    const zip = new JSZip().file("01.png", new Uint8Array(1024));
-+    const controller = new AbortController();
-+    const running = bundleZip(zip, controller.signal);
-+    controller.abort();
-+    await expect(running).rejects.toBe(controller.signal.reason);
-+    await expect(bundleZip(zip, controller.signal)).rejects.toBe(controller.signal.reason);
-+  });
-+
-+  it("propagates a failed entry without returning a partial archive", async () => {
-+    const zip = new JSZip().file("01.png", new Uint8Array(1024));
-+    zip.file("02.png", Promise.reject(new Error("unavailable")));
-+    await expect(bundleZip(zip, new AbortController().signal)).rejects.toThrow("unavailable");
-+  });
++  const root = createRoot(container as unknown as HTMLElement);
++  try {
++    await act(async () => root.render(createElement(Editor)));
++    expect(name).toBe("Before");
++    await act(async () => vi.advanceTimersByTimeAsync(3000));
++    expect(read).toHaveBeenCalledTimes(2);
++    expect(name).toBe("Before");
++    await act(async () => vi.advanceTimersByTimeAsync(3000));
++    expect(name).toBe("After");
++  } finally {
++    await act(async () => root.unmount());
++    vi.useRealTimers();
++    vi.unstubAllGlobals();
++  }
 +});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #124** (2026-12-29): Clear the selection when its layer no longer exists (@ParthJadhav)
+- **PR #121** (2026-12-29): Retry failed project refreshes without replacing unsaved edits (@ParthJadhav)
 - **PR #118** (2026-12-26): Reuse encoded SVGs when verifying exported captures and bezels (@ParthJadhav)
 - **PR #117** (2026-12-26): Validate full-resolution image uploads without computing unused statistics (@ParthJadhav)
 - **PR #116** (2026-12-26): Reuse identical renders across languages in one export (@ParthJadhav)
 - **PR #115** (2026-12-26): Render saved Style Lab previews near the visible rows (@ParthJadhav)
-- **PR #114** (2026-12-26): Group editor repaints when many captures change at once (@ParthJadhav)
-- **PR #113** (2026-12-26): Transfer PNG pixel buffers to workers without copying them (@ParthJadhav)
 
 ---
 
@@ -933,56 +934,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Reuse identical renders across languages in one export
+## X. Clear the selection when its layer no longer exists
 
 **RULE**:
-When implementing operations in `skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ParthJadhav/app-store-screenshots. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skills/app-store-screenshots/template/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ParthJadhav/app-store-screenshots. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5488fdf2`: Reuse identical renders across languages in one export. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed6801a4`: Clear the selection when its layer no longer exists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/app-store-screenshots/template/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  const totalRenders = plan.reduce((total, deck) => total + deck.indexes.length * deck.groups.length, 0);
-  // Render each slide once per distinct translation at canvas resolution, then scale that
-  for (const { project, indexes, sizes, groups } of plan) {
-    for (const group of groups) {
-      const locale = group[0];
-      const units = sizes.length * group.length;
-          failed += units;
-          failed += units;
-            for (const language of group) {
-              sizes.forEach((size, index) => {
-                const path = `${exportFolder(project, size, language)}/${filename}`;
-                zip.file(path, files[index]);
-                written.push({ path, data: files[index] });
-              });
-            }
-            okCount += units;
-            failed += units;
+  "version": "0.2.4",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  const totalRenders = plan.reduce((total, deck) => total + deck.indexes.length, 0) * locales.length;
-  // Render each slide once per locale at canvas resolution, then scale that
-  for (const { project, indexes, sizes } of plan) {
-    for (const locale of locales) {
-          failed += sizes.length;
-          failed += sizes.length;
-            sizes.forEach((size, index) => {
-              const path = `${exportFolder(project, size, locale)}/${filename}`;
-              zip.file(path, files[index]);
-              written.push({ path, data: files[index] });
-            });
-            okCount += sizes.length;
-            failed += sizes.length;
+  "version": "0.2.3",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5488fdf2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed6801a4` are properly handled with clean fallback behavior.

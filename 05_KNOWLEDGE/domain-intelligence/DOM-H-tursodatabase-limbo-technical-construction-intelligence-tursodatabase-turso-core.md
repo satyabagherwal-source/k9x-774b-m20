@@ -4,24 +4,24 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "8c8e6e1a",
+  "source_version": "8acc78cc",
   "license": "MIT",
-  "timestamp": "2026-12-30T21:04:25.456Z",
+  "timestamp": "2027-01-01T07:08:05.632Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `8c8e6e1a`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T21:04:25.456Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `8acc78cc`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T07:08:05.632Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 87%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase/turso:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T21:04:22.724Z  
+> **Harvest Timestamp**: 2027-01-01T07:08:03.562Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25752 stars
+- **Stars / Engagement**: 25764 stars
 
 ---
 
@@ -1447,11 +1447,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14555** (2026-12-30): **core/dialect: put the stored SQL text of a dialect in its own trait**
-  *Symptoms*: This pull request is stacked on #14554: its base is the branch of that pull request.  ## Background  Each dialect implements the trait `Dialect` (`core/dialect/mod.rs`). The engine stores a row in `sqlite_schema` for each table and each index, with the SQL text that creates the object. A dialect decides what this text is: SQLite prints it from the statement, and the PostgreSQL frontend keeps the text of the user. For that, `Dialect` had nine methods that write, parse and change the text, such as `format_table_sql`, `parse_table_sql` and `rewrite_stored_table_sql`.  ## Problem  All code that has a dialect could call the nine methods. So code in any part of core could depend on the fact that a table or an index is stored as SQL text. PostgreSQL stores no such text: it keeps a table as rows in its catalogs. The PostgreSQL frontend cannot do the same while core can depend on the text from any place.  This is step 5 of the plan to put the stored text behind the catalog of the dialect. #14541 was step 1, #14543 is step 2, #14547 is step 3, #14553 is step 4a and #14554 is step 4b.  ## Solution  The nine methods are now the trait `StoredSql` in `core/dialect/stored_sql.rs`. A dialect gives its `StoredSql` with one new method, `Dialect::stored_sql`. Each dialect implements the new trait with the same method bodies as before. A test dialect that forwards its other methods to another dialect forwards these too.  A new lint rule, `stored-sql-only-in-catalog`, refuses a call of `Dialect::
+- **Issue #14621** (2026-12-31): **devcontainer: make Rust builds faster on macOS**
+  *Symptoms*: ## Background  The devcontainer mounts the repository at `/workspace` from the disk of the host. `target/` is in this mount. On macOS, the mount goes through virtiofs. On an Apple silicon Mac, the container is arm64 Linux.  On x86_64 Linux, `.cargo/config.toml` links with the LLD linker of the Rust toolchain, through `scripts/link-with-rust-lld.sh`.  ## Problem  Rust builds in the devcontainer are slow on macOS, for two reasons:  - Each file operation in `target/` goes through virtiofs. On a loaded machine, the creation of a file took 7.5 ms in `/workspace` and 0.3 ms on the disk of the container. - On arm64, the build links with GNU ld. Some links of large debug binaries used 1 to 4 minutes of CPU time.  ## Solution  - `target/` is in a Docker volume, at the same path. Scripts that read `target/debug` continue to work. - The devcontainer uses the existing LLD script on arm64 too. The arm64 toolchain already contains LLD, so there is no new package.  After this change, rebuild the devcontainer. The first build is a full build. The `target/` directory on the host stays there, but the container does not use it.  One behavior changes: `cargo clean` empties `target/`, but then fails with "Device or resource busy", because it cannot remove a mount point.  ## Results  Time to link a debug `tursodb` for arm64, cross-built on x86_64 with 4 cores:  | Linker | Time | |---|---| | GNU ld | 8.7 s | | LLD | 1.2 s |  Tested:  - The arm64 binary that LLD linked runs a query correctly under Q
 
-- **Issue #14554** (2026-12-30): **core: move the functions that rewrite schema rows for a rename out of the vdbe**
-  *Symptoms*: This pull request is stacked on #14553: its base is the branch of that pull request.  ## Background  RENAME TABLE, RENAME COLUMN and ALTER COLUMN change rows of `sqlite_schema`. The catalog of SQLite emits an `UPDATE` of that table (`core/translate/schema/sqlite_schema_alter_rows.rs`). For each row, the `UPDATE` calls a function that gives the row its new name and its new SQL text. The function parses the text of a table, an index, a view or a trigger, changes the names in it and prints it again. For the text of a dialect, it asks the dialect.  ## Problem  The code of these functions was one branch of `op_function` in `core/vdbe/execute.rs`, about 780 lines, with two helper functions. So the vdbe had the code for the stored SQL text, far from the catalog that calls it. PostgreSQL stores no such text, and the PostgreSQL frontend cannot stop its use of the text while code for it is in many places of core.  This is step 4b of the plan to put the stored text behind the catalog. #14541 was step 1, #14543 is step 2, #14547 is step 3 and #14553 is step 4a.  ## Solution  The branch is now the function `exec_alter_table_function` in the new module `core/translate/schema/sqlite_schema_alter_text.rs`, next to the code that emits the `UPDATE`. `op_function` calls it. The two helper functions that only this code used move with it.  The code is the same, with these mechanical changes:  - It gets the registers and not the program state. - The register positions are values and not references
+- **Issue #14618** (2026-12-31): **postgres: compile a stored trigger function under its own name**
+  *Symptoms*: ## Background  In the PostgreSQL frontend, a trigger runs a function that is written in PL/pgSQL. Turso compiles this function two times:  1. When `CREATE FUNCTION` runs. 2. When the database opens. Turso stores only the body of the function, so it must compile the body again.  The body can use the name of the function to refer to a variable. For example, in the function `keep_row`, `keep_row.new` is the same row as `NEW`.  ## Problem  Turso compiled the function under the wrong name. This caused two bugs.  **Bug 1: the database did not open again.** When the database opened, Turso gave each function the name `f`. Then `keep_row.new` had no meaning, and Turso reported a corrupt database. This example worked until the database was closed:  ```sql CREATE TABLE t (a int); CREATE FUNCTION keep_row() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RETURN keep_row.new; END $$; CREATE TRIGGER k BEFORE INSERT ON t FOR EACH ROW EXECUTE FUNCTION keep_row(); INSERT INTO t VALUES (1); ```  ``` Corrupt database: the stored body of a function cannot be read: a RETURN of a value other than NEW, OLD or NULL in a PL/pgSQL function is not supported ```  **Bug 2: Turso used the schema as the name of the function.** In `CREATE FUNCTION public.keep_row()`, Turso used the name `public`. This had two results:  - Turso refused `RETURN keep_row.new`. PostgreSQL accepts it. - Turso accepted `RETURN public.new`. Then the database did not open again.  ## Solution  Turso now uses the name of the function, w
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1468,512 +1468,207 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3889cbc3` (2026-12-30)
-**Commit Message**: Merge 'Automated CPU Optimization: less memory for large transactions, large rows, sorts, hash tables and sync' from Mikaël Francoeur
-
-Each pull request of this automated optimization task has a title that
-starts with "Automated CPU Optimization". This run reduces heap
-allocations and memory, not CPU instructions.
+### Incident Patch 1: `dda25cb7` (2026-12-31)
+**Commit Message**: Merge 'devcontainer: make Rust builds faster on macOS' from Mikaël Francoeur
 
 ## Background
 
-The page cache of a connection has a limit of 2,000 pages (8 MB). When a
-transaction changes more pages, the pager writes the oldest pages to the
-WAL before the commit. The commit then writes all the changed pages to
-the WAL again, with vectored writes of at most 1,024 pages.
+The devcontainer mounts the repository at `/workspace` from the disk of
+the host. `target/` is in this mount. On macOS, the mount goes through
+virtiofs. On an Apple silicon Mac, the container is arm64 Linux.
 
-A row that is larger than a page keeps the start of its record on a leaf
-page of the B-tree, and the rest on a list of overflow pages.
-
-ORDER BY, GROUP BY, window functions and CREATE INDEX sort their rows in
-memory. A hash join and DISTINCT keep their rows in a hash table. These
-two write rows to a file when the rows are larger than a limit.
-
-The sync engine reads the local changes of a synced database from the
-table `turso_cdc`. A push sends them to the remote in one HTTP request,
-with one SQL statement for each changed row.
+On x86_64 Linux, `.cargo/config.toml` links with the LLD linker of the
+Rust toolchain, through `scripts/link-with-rust-lld.sh`.
 
 ## Problem
 
-The memory of these operations was many time
+Rust builds in the devcontainer are slow on macOS, for two reasons:
 
-**File**: `.claude/skills/memory-benchmark/SKILL.md` (modified, +1/-1)
+- Each file operation in `target/` goes through virtiofs. On a loaded
+machine, the creation of a file took 7.5 ms in `/workspace` and 0.3 ms
+on the disk of the container.
+- On arm64, the build links with GNU ld. Some links of large debug
+binaries used 1 to 4 minutes of CPU time.
+
+## Solution
+
+- `target/` is in a Docker volume, at the same path. Scripts that read
+`target/debug` continue to work.
+- The devcontainer uses the existing LLD script on arm64 too. The arm64
+toolchain already contains LLD, so there is no new package.
+
+After this change, rebuild the devcontainer. The first build is a full
+build. The `target/` directory on the host stays there, but the
+container does not use
+
+**File**: `.devcontainer/Dockerfile` (modified, +3/-2)
 ```diff
-@@ -72,7 +72,7 @@ Options: `--sql FILE|-`, `--format human|json|csv`, `--top N`, `--statement N[,N
+@@ -37,8 +37,9 @@ RUN SNIPPET="export PROMPT_COMMAND='history -a' && export HISTFILE=/commandhisto
+ # Set `DEVCONTAINER` environment variable to help with orientation
+ ENV DEVCONTAINER=true
  
- `.github/workflows/codspeed-memory.yml` runs every profile in both journal modes under CodSpeed's memory instrument. Benchmarks are in `perf/memory/codspeed/` and named `<mode>/<workload>/<total-ops>`, at 1x/2x/4x scale plus an 8x `-checkpoint` variant that lowers `mvcc_checkpoint_threshold` to 16 KiB and ends with `PRAGMA wal_checkpoint(TRUNCATE)`. WAL auto-checkpoints at 1000 frames.
+-# Create workspace and config directories and set permissions
+-RUN mkdir -p /workspace /home/node/.claude && \
++# Create workspace and config directories and set permissions. A new cargo-target
++# volume (see docker-compose.yml) gets the owner of /workspace/target from here.
++RUN mkdir -p /workspace/target /home/node/.claude && \
+   chown -R node:node /workspace /home/node/.claude
  
--The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. The workloads are in `perf/memory/src/footprint.rs`.
-+The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. `written_pages[N]` writes 1,500 or 6,000 pages in one transaction (the larger one does not fit in the page cache), and `large_row_writes[1000000]` inserts and updates a row with a BLOB of 1 MB; their peaks show how many copies of the pages and of the row a write keeps. `schema_tables[200]` opens a database that has 200 tables with ten columns and three indexes each, so its peak shows the memory of the schema. `value_lists[1000]` prepares an `INSERT` of 1,000 rows and a `SELECT` with an `IN` list of 1,000 values, so its peak shows the memory of one value while the engine compiles a statement. `pushed_rows[10000]` and `pushed_blob[1000000]` push 10,000 new rows, and one new row with a BLOB of 1 MB, from a synced database to a stub of the remote, so their peaks show how many copies of the changed rows the sync engine keeps. The workloads are in `perf/memory/src/footprint.rs` and `perf/memory/src/sync_push.rs`.
- 
- The bench crate has no `[[bin]]` targets. Cargo builds bins (panic=abort in release) next to benches (panic=unwind), and the duplicated `turso_sdk_kit` units then collide on output filenames.
- 
+ WORKDIR /workspace
 ```
 
-**File**: `Cargo.lock` (modified, +2/-0)
+**File**: `.devcontainer/docker-compose.yml` (modified, +9/-0)
 ```diff
-@@ -3816,6 +3816,7 @@ dependencies = [
-  "anyhow",
-  "clap",
-  "dhat",
-+ "genawaiter",
-  "memory-stats",
-  "rand 0.9.4",
-  "serde",
-@@ -3829,6 +3830,7 @@ dependencies = [
-  "turso_core",
-  "turso_parser",
-  "turso_sqlite",
-+ "turso_sync_engine",
- ]
- 
- [[package]]
+@@ -44,9 +44,17 @@ services:
+       # run them too. Set PG_DSN=$DEVCONTAINER_PG_DSN for a command that needs
+       # PostgreSQL, such as `make -C postgres/conformance run-postgres`.
+       DEVCONTAINER_PG_DSN: "postgres://postgres@postgres:5432/postgres"
++      # On arm64, link with the LLD of the Rust toolchain, as .cargo/config.toml
++      # does on x86_64. GNU ld takes minutes to link the large debug binaries.
++      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: "/workspace/scripts/link-with-rust-lld.sh"
+     networks: [sandbox]
+     volumes:
+       - ..:/workspace:delegated
++      # Keep build output off the bind mount. On macOS, the mount goes through
++      # virtiofs, where each file operation is about 20 times slower.
++      # `cargo clean` empties the volume, but then fails with "Device or resource
++      # busy", because it cannot remove a mount point.
++      - cargo-target:/workspace/target
+       # bind the main worktree, in case this is a linked worktree
+       - ${MAIN_GIT_DIR:?run .devcontainer/init-env.sh to generate .devcontainer/.env}:${MAIN_GIT_DIR}:delegated
+       - claude-code-bashhistory:/commandhistory
+@@ -89,6 +97,7 @@ services:
+ volumes:
+   claude-code-bashhistory:
+   claude-code-config:
++  cargo-target:
+ networks:
+   sandbox:
+     internal: true
 ```
 
-**File**: `benches/hash_spill_benchmark.rs` (modified, +13/-20)
+**File**: `CONTRIBUTING.md` (modified, +2/-0)
 ```diff
-@@ -34,29 +34,24 @@ fn create_hash_table(mem_budget: usize) -> HashTable {
- /// Insert entries with integer keys and no payload
- fn insert_integer_entries(ht: &mut HashTable, count: usize) {
-     for i in 0..count {
--        let key = turso_core::alloc::vec![Value::from_i64(i as i64)];
--        let _ = ht.insert_row(key, i as i64, None);
-+        let _ = ht.insert_row(&[Value::from_i64(i as i64)], &[], i as i64, None);
-     }
- }
+@@ -99,6 +99,8 @@ The script links with the LLD linker that comes with the Rust toolchain, so you
+ to install a linker. On a machine with 4 cores, LLD links a debug build of `tursodb` in 1.4
+ seconds. GNU ld needs 10 seconds.
  
--/// Insert entries with integer keys and text payload. Each row is one list of
--/// its key and its payload value, as HashBuild makes it.
-+/// Insert entries with integer keys and text payload. All the rows have the
-+/// same payload value, as a register that HashBuild reads.
- fn insert_entries_with_text_payload(ht: &mut HashTable, count: usize, text_size: usize) {
--    let payload_text: String = "x".repeat(text_size);
-+    let payload = [Value::Text("x".repeat(text_size).into())];
-     for i in 0..count {
--        let values = turso_core::alloc::vec![
--            Value::from_i64(i as i64),
--            Value::Text(payload_text.clone().into())
--        ];
--        let _ = ht.insert_row(values, i as i64, None);
-+        let _ = ht.insert_row(&[Value::from_i64(i as i64)], &payload, i as i64, None);
-     }
- }
- 
- /// Insert entries with text keys (for NOCASE hash testing)
- fn insert_text_key_entries(ht: &mut HashTable, count: usize) {
-     for i in 0..count {
--        let key = turso_core::alloc::vec![Value::Text(format!("key_{i}").into())];
--        let _ = ht.insert_row(key, i as i64, None);
-+        let key = [Value::Text(format!("key_{i}").into())];
-+        let _ = ht.insert_row(&key, &[], i as i64, None);
-     }
- }
- 
-@@ -326,7 +321,7 @@ fn bench_in_memory(c: &mut Criterion) {
-                 for i in 0..count {
-                     let key = [Value::from_i64((i / 2) as i64)];
-                     let key_refs = [key[0].as_ref()];
--                    if let Ok(IOResult::Done(true)) = ht.insert_distinct(&key, &key_refs, None) {
-+                    if let Ok(IOResult::Done(true)) = ht.insert_distinct(&key_refs, None) {
-                         inserted += 1;
-                     }
-                 }
-@@ -369,8 +364,8 @@ fn bench_in_memory_key_shapes(c: &mut Criterion) {
-                 b.iter(|| {
-                     let mut ht = create_in_memory_hash_table_with_collation(CollationSeq::NOCASE);
-                     for i in 0..count {
--                        let key = turso_core::alloc::vec![Value::Text(format!("Key_{i}").into())];
--                        let _ = ht.insert_row(key, i as i64, None);
-+                        let key = [Value::Text(format!("Key_{i}").into())];
-+                        let _ = ht.insert_row(&key, &[], i as i64, None);
-                     }
-                     let _ = ht.finalize_build(None);
-                     let mut found = 0;
-@@ -413,8 +408,8 @@ fn bench_in_memory_key_shapes(c: &mut Criterion) {
-                 b.iter(|| {
-                     let mut ht = create_in_memory_hash_table();
-                     for i in 0..count {
--                        let key = turso_core::alloc::vec![Value::from_i64((i / 4) as i64)];
--                        let _ = ht.insert_row(key, i as i64, None);
-+                        let key = [Value::from_i64((i / 4) as i64)];
-+                        let _ = ht.insert_row(&key, &[], i as i64, None);
-                     }
-                     let _ = ht.finalize_build(None);
-                     let mut found = 0;
-@@ -521,9 +516,7 @@ fn bench_spilled_distinct(c: &mut Criterion) {
-                         let key = [Value::from_i64((i / 2) as i64)];
-                         let key_refs = [key[0].as_ref()];
-                         loop {
--                            if let Ok(IOResult::Done(added)) =
--                                ht.insert_distinct(&key, &key_refs, None)
--                            {
-+                            if let Ok(IOResult::Done(added)) = ht.insert_distinct(&key_refs, None) {
-                                 if added {
-                                     inserted += 1;
-                                 }
-```
-
-**File**: `core/alloc/collections/mod.rs` (modified, +1/-1)
-```diff
-@@ -24,9 +24,9 @@ fn trusted_len(size_hint: (usize, Option<usize>)) -> Result<usize, super::TryRes
- }
- 
- pub use boxed::{DynBox, DynBoxedSlice};
--pub(crate) use traits::impl_try_clone_via_clone;
- #[cfg(nightly)]
- pub use traits::TursoFromIteratorIn;
-+pub(crate) use traits::{impl_try_clone_via_clone, DropSpareRoom};
- pub use traits::{
-     TryClone, TursoAllocExt, TursoBinaryHeapExt, TursoBoxExt, TursoFromIterator, TursoHashMapExt,
-     TursoHashSetExt, TursoIteratorExt, TursoNewExt, TursoSliceExt, TursoTryNewExt,
-```
-
-**File**: `core/alloc/collections/traits.rs` (modified, +26/-0)
-```diff
-@@ -38,6 +38,32 @@ pub trait TursoVecExt<T>: Sized {
-     fn try_push(&mut self, value: T) -> Result<(), TryReserveError>;
- }
- 
-+/// A buffer that can give its spare room back to the allocator.
-+pub(crate) trait DropSpareRoom {
-+    /// Shrinks the buffer to its content. A buffer with less than
-+    /// [MIN_ROOM_TO_SHRINK] bytes of spare room keeps it, because the memory is
-+    /// not worth a call of the allocator.
-+    fn drop_spare_room(&mut self);
-+}
++The devcontainer also uses this script on arm64 Linux.
 +
-+const MIN_ROOM_TO_SHRINK: usize = 1024;
-+
-+impl DropSpareRoom for crate::alloc::String {
-+    fn drop_spare_room(&mut self) {
-+        if self.capacity() - self.len() >= MIN_ROOM_TO_SHRINK {
-+            self.shrink_to_fit();
-+        }
-+    }
-+}
-+
-+impl DropSpareRoom for crate::alloc::Vec<u8> {
-+    fn drop_spare_room(&mut self) {
-+        if self.capacity() - self.len() >= MIN_ROOM_TO_SHRINK {
-+            self.shrink_to_fit();
-+        }
-+    }
-+}
-+
- pub trait TursoVecInExt<T, A>: Sized {
-     fn new_in(alloc: A) -> Self;
-     fn with_capacity_in(capacity: usize, alloc: A) -> Self;
-```
-
-**File**: `core/alloc/mod.rs` (modified, +1/-1)
-```diff
-@@ -23,9 +23,9 @@ pub use api::ApiAllocator;
- pub use api::{AllocError, Global, Layout};
- pub use arc::{try_arc_slice_from_slice, try_arc_slice_from_slice_in, ArcSlice};
- pub use backend::{set_allocator, SetAllocatorError, TursoAllocBackend};
--pub(crate) use collections::impl_try_clone_via_clone;
- #[cfg(nightly)]
- pub use collections::TursoFromIteratorIn;
-+pub(crate) use collections::{impl_try_clone_via_clone, DropSpareRoom};
- pub use collections::{
-     DynBox, DynBoxedSlice, DynVec, TryClone, TursoAllocExt, TursoBinaryHeapExt, TursoBoxExt,
-     TursoFromIterator, TursoHashMapExt, TursoHashSetExt, TursoIteratorExt, TursoNewExt,
-```
-
-**File**: `core/ext/function.rs` (modified, +9/-4)
-```diff
-@@ -6,8 +6,13 @@ use crate::native_ext::{
- use crate::sync::Arc;
- use crate::types::{AggContext, ExternalAggState, IOResultOr};
- use crate::{dialect::ScalarFuncContext, IOResult, OpenOptions, Register, Result, Value};
-+use smallvec::SmallVec;
- use turso_ext::ValueDestructor;
+ To use the `mold` linker, install it:
  
-+/// The arguments of a C callback. Most functions have few arguments, so a call usually needs no
-+/// allocation for the list.
-+type CallbackArgs = SmallVec<[turso_ext::Value; 4]>;
-+
- impl OpenOptions {
-     pub fn extension_function(mut self, mut function: ExternalFunc) -> Self {
-         function.name = crate::util::fold_ascii_case(&function.name).into_owned();
-@@ -82,7 +87,7 @@ impl ExtFunc {
-                 value_destructor,
-                 ..
-             } => {
--                let args: Vec<_> = args.iter().map(|arg| arg.get_value().to_ffi()).collect();
-+                let args: CallbackArgs = args.iter().map(|arg| arg.get_value().to_ffi()).collect();
-                 let argv = if args.is_empty() {
-                     std::ptr::null()
-                 } else {
-@@ -125,7 +130,7 @@ impl ExtFunc {
-             }
-             Self::Aggregate { .. } => {
-                 let aggregate = self.c_aggregate(&mut registers.write(acc_reg)).clone();
--                let args: Vec<_> = registers[start_reg..start_reg + aggregate.argc]
-+                let args: CallbackArgs = registers[start_reg..start_reg + aggregate.argc]
-                     .iter()
-                     .map(|arg| arg.get_value().to_ffi())
-                     .collect();
-@@ -164,7 +169,7 @@ impl ExtFunc {
-                 let aggregate = self.c_aggregate(accumulator).clone();
-                 accumulator.set_null();
-                 let result = unsafe { (aggregate.finalize_fn)(aggregate.context, aggregate.state) };
--                let value = finish_call(result, aggregate.value_destructor, Vec::new());
-+                let value = finish_call(result, aggregate.value_destructor, CallbackArgs::new());
-                 if let Some(destructor) = aggregate.aggregate_destructor {
-                     unsafe { destructor(aggregate.state as usize) };
-                 }
-@@ -209,7 +214,7 @@ impl ExtFunc {
- fn finish_call(
-     mut result: turso_ext::Value,
-     value_destructor: Option<ValueDestructor>,
--    args: Vec<turso_ext::Value>,
-+    args: CallbackArgs,
- ) -> Result<Value> {
-     let value = Value::from_ffi_ref(&result);
-     if let Some(destructor) = value_destructor {
-```
-
-**File**: `core/functions/printf.rs` (modified, +35/-33)
-```diff
-@@ -1,11 +1,13 @@
-+use smallvec::SmallVec;
-+use std::borrow::Cow;
- use std::fmt::Write;
- use std::iter::{repeat_n, Peekable};
- use std::str;
- use std::str::Chars;
- 
- use crate::numeric::{decode_float, format_float, str_to_i64, DecimalDigits, Numeric};
- use crate::types::Value;
--use crate::vdbe::value::sqlite_text_prefix;
-+use crate::vdbe::value::{first_nul, sqlite_text_prefix};
- use crate::vdbe::Register;
- 
- #[derive(Default, Clone)]
-@@ -186,16 +188,19 @@ fn coerce_to_f64(value: &Value) -> f64 {
-     }
- }
- 
--/// Coerce a Value to String for string specifiers.
--fn coerce_to_string(value: &Value) -> String {
-+/// Coerce a Value to text for string specifiers.
-+fn coerce_to_text(value: &Value) -> Cow<'_, str> {
-     match value {
--        Value::Null => String::new(),
--        Value::Numeric(Numeric::Integer(i)) => i.to_string(),
--        Value::Numeric(Numeric::Float(f)) => format_float(f64::from(*f)),
-+        Value::Null => Cow::Borrowed(""),
-+        Value::Numeric(Numeric::Integer(i)) => Cow::Owned(i.to_string()),
-+        Value::Numeric(Numeric::Float(f)) => Cow::Owned(format_float(f64::from(*f))),
-         // SQLite reads a string argument as a C string, so the string ends at
-         // the first NUL.
--        Value::Text(t) => sqlite_text_prefix(t.as_str()).to_string(),
--        Value::Blob(b) => sqlite_text_prefix(&String::from_utf8_lossy(b)).to_string(),
-+        Value::Text(t) => Cow::Borrowed(sqlite_text_prefix(t.as_str())),
-+        Value::Blob(b) => {
-+            let end = first_nul(b).unwrap_or(b.len());
-+            String::from_utf8_lossy(&b[..end])
-+        }
-     }
- }
- 
-@@ -294,11 +299,11 @@ fn strip_trailing_zeros(s: &mut String, keep_dot_zero: bool) {
- }
- 
- /// Pad a digit string to at least `min_digits` characters with leading zeros.
--fn pad_with_zeros(digits: String, min_digits: usize) -> String {
-+fn pad_with_zeros(digits: &str, min_digits: usize) -> Cow<'_, str> {
-     if digits.len() < min_digits {
--        "0".repeat(min_digits - digits.len()) + &digits
-+        Cow::Owned("0".repeat(min_digits - digits.len()) + digits)
-     } else {
--        digits
-+        Cow::Borrowed(digits)
-     }
- }
- 
-@@ -537,23 +542,15 @@ impl FormatSpec {
-     }
- 
-     fn format_string(&self, output: &mut String, value: &Value) {
--        // For blobs, truncate at first NUL byte (SQLite behavior)
--        let s = match value {
--            Value::Blob(b) => {
--                let end = b.iter().position(|&byte| byte == 0).unwrap_or(b.len());
--                String::from_utf8_lossy(&b[..end]).to_string()
--            }
--            _ => coerce_to_string(value),
--        };
--        self.write_text(output, self.truncate_to_precision(&s));
-+        self.write_text(output, self.truncate_to_precision(&coerce_to_text(value)));
-     }
- 
-     fn format_char(&self, output: &mut String, value: &Value) {
-         // In SQLite SQL context, %c takes the first character of the string representation
-         let c = match value {
-             Value::Text(t) => t.value.chars().next().unwrap_or('\0'),
-             _ => {
--                let s = coerce_to_string(value);
-+                let s = coerce_to_text(value);
-                 s.chars().next().unwrap_or('\0')
-             }
-         };
-@@ -570,7 +567,7 @@ impl FormatSpec {
-         match value {
-             Value::Null => self.write_text(output, self.truncate_to_precision("(NULL)")),
-             _ => {
--                let s = coerce_to_string(value);
-+                let s = coerce_to_text(value);
-                 let mut escaped = self.truncate_to_precision(&s).replace('\'', "''");
-                 if self.flags.alternate {
-                     escaped = escape_control_chars(&escaped);
-@@ -586,7 +583,7 @@ impl FormatSpec {
-         match value {
-             Value::Null => self.write_text(output, self.truncate_to_precision("NULL")),
-             _ => {
--                let s = coerce_to_string(value);
-+                let s = coerce_to_text(value);
-                 let mut escaped = self.truncate_to_precision(&s).replace('\'', "''");
-                 // %#Q: escape control chars and wrap with unistr('...') if any are present.
-                 let use_unistr = if self.flags.alternate {
-@@ -622,7 +619,7 @@ impl FormatSpec {
-         match value {
-             Value::Null => self.write_text(output, self.truncate_to_precision("(NULL)")),
-             _ => {
--                let s = coerce_to_string(value);
-+                let s = coerce_to_text(value);
-                 let escaped = self.truncate_to_precision(&s).replace('"', "\"\"");
-                 self.write_text(output, &escaped);
-             }
-@@ -642,7 +639,8 @@ impl FormatSpec {
-         };
-         // Precision is the total width of digits+suffix, not just digits.
-         let digit_prec = self.precision.map_or(1, |p| p.saturating_sub(suffix.len()));
--        let digits = pad_with_zeros(abs.to_string(), digit_prec);
-+        let digits = abs.to_string();
-+        let digits = pad_with_zeros(&digits, digit
+ ```console
 ```
 
 ---
 
-### Incident Patch 2: `7a25a068` (2026-12-30)
-**Commit Message**: Merge 'core/translate: fix a tursopg panic on NOT EXISTS with an indexed filter' from Jussi Saurio
+### Incident Patch 2: `34992458` (2026-12-31)
+**Commit Message**: devcontainer: link arm64 builds with the LLD of the Rust toolchain
 
-## Background
+.cargo/config.toml selects LLD only for x86_64 Linux. The devcontainer on an
+Apple silicon Mac is arm64 Linux, so it links with GNU ld. The arm64
+toolchain has the same rust-lld, so no new package is necessary.
 
-The optimizer unnests correlated subqueries: `EXISTS` becomes a semi-
-join, and `NOT EXISTS` becomes an anti-join. The correlated predicate,
-`c.pid = p.id` in the example below, becomes the join condition.
+A cross-build of a debug tursodb for arm64 links in 1.2 seconds with LLD and
+in 8.7 seconds with GNU ld.
 
-When the anti-join is a hash join and `p` is searched through an index,
-the planner materializes the build side first:
+Set the linker in the devcontainer and not in .cargo/config.toml, because
+the script runs the native cc, which cannot link a cross-build for arm64.
 
-```
-MATERIALIZE hash build input for p
-  SEARCH p USING COVERING INDEX sqlite_autoindex_p_1 (id=?)
-HASH JOIN c
-```
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01SLcVSHC9HRWVjC7brjn9bi
 
-## Problem
-
-On main, unnesting leaves an untyped literal `1` in the `WHERE` clause
-in place of the `NOT EXISTS` term, and tursopg panics when it generates
-code for that literal.
-
-- The optimizer marks the literal as consumed, so the main plan does not
-evaluate it.
-- The subplan that materializes the build side copies the `WHERE` clause
-and computes the consumed flags again. The literal reads no table, so
-the subplan evaluates it.
-- In a PostgreSQL statement, code generation accepts only a few untyped
-nodes, such as `NULL`, `AND` and `OR`, because their runtime values are
-the same for every type. A numeric literal is not one of them, s
-
-**File**: `core/translate/optimizer/unnest.rs` (modified, +2/-6)
+**File**: `.devcontainer/docker-compose.yml` (modified, +3/-0)
 ```diff
-@@ -822,7 +822,8 @@ fn rewrite_as_semi_or_anti_join(
-         plan.non_from_clause_subqueries.push(inner_subquery);
-     }
- 
--    replace_subquery_term_with_true(&mut plan.where_clause, where_term_index);
-+    // The semi-join or anti-join added above runs the predicate of this term.
-+    plan.where_clause.remove(where_term_index);
- 
-     plan.non_from_clause_subqueries.remove(subquery_index);
- 
-@@ -1918,8 +1919,3 @@ fn collect_table_refs(expr: &Expr) -> SmallVec<[TableInternalId; 2]> {
-     .expect("walking an expression cannot fail");
-     tables
- }
--
--/// Replace a WHERE term after its join now performs the same test.
--fn replace_subquery_term_with_true(where_clause: &mut [WhereTerm], index: usize) {
--    where_clause[index].expr = Expr::Literal(ast::Literal::Numeric("1".to_string()));
--}
+@@ -44,6 +44,9 @@ services:
+       # run them too. Set PG_DSN=$DEVCONTAINER_PG_DSN for a command that needs
+       # PostgreSQL, such as `make -C postgres/conformance run-postgres`.
+       DEVCONTAINER_PG_DSN: "postgres://postgres@postgres:5432/postgres"
++      # On arm64, link with the LLD of the Rust toolchain, as .cargo/config.toml
++      # does on x86_64. GNU ld takes minutes to link the large debug binaries.
++      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: "/workspace/scripts/link-with-rust-lld.sh"
+     networks: [sandbox]
+     volumes:
+       - ..:/workspace:delegated
 ```
 
-**File**: `postgres/conformance/pg-sqltests/correlated-exists.sqltest` (modified, +46/-0)
+**File**: `CONTRIBUTING.md` (modified, +2/-0)
 ```diff
-@@ -136,3 +136,49 @@ expect {
-     2
-     4
+@@ -99,6 +99,8 @@ The script links with the LLD linker that comes with the Rust toolchain, so you
+ to install a linker. On a machine with 4 cores, LLD links a debug build of `tursodb` in 1.4
+ seconds. GNU ld needs 10 seconds.
+ 
++The devcontainer also uses this script on arm64 Linux.
++
+ To use the `mold` linker, install it:
+ 
+ ```console
+```
+
+---
+
+### Incident Patch 3: `242b429a` (2026-12-31)
+**Commit Message**: postgres: report a missing function of a built-in schema
+
+DROP FUNCTION pg_catalog.f() and COMMENT ON FUNCTION information_schema.f()
+said that the schema does not exist. The lookup of a function knew only the
+schemas that the database stores. PostgreSQL has the schema, and reports that
+the function does not exist.
+
+The next commit uses the same lookup for the function of a trigger.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01SLcVSLyrxdzT7f3AaQsiYE
+
+**File**: `postgres/conformance/pg-sqltests/create-function.sqltest` (modified, +16/-0)
+```diff
+@@ -1752,6 +1752,22 @@ expect error {
+     function name "lower" is not unique
  }
-+
-+# NOT EXISTS becomes a hash anti-join. pa is the build side. The planner searches pa through an
-+# index and materializes the rows that it finds before it builds the hash table.
-+
-+setup parent-and-child {
-+    CREATE TABLE pa (id text PRIMARY KEY, k int);
-+    CREATE INDEX pa_k ON pa (k);
-+    CREATE TABLE ch (id int, pid text);
-+    INSERT INTO pa VALUES ('a', 1), ('b', 1), ('c', 1), ('d', 2);
-+    INSERT INTO ch VALUES (1, 'a'), (2, 'c'), (3, NULL);
+ 
++test drop-function-that-pg-catalog-does-not-have-errors {
++    DROP FUNCTION pg_catalog.nothing();
++}
++@sqlstate 42883
++expect error {
++    function pg_catalog\.nothing\(\) does not exist
 +}
 +
-+@setup parent-and-child
-+test not-exists-with-an-in-list-on-the-primary-key {
-+    SELECT id FROM pa WHERE id IN ('a', 'b') AND NOT EXISTS (SELECT 1 FROM ch WHERE ch.pid = pa.id);
++test comment-on-function-that-information-schema-does-not-have-errors {
++    COMMENT ON FUNCTION information_schema.nothing() IS 'x';
 +}
-+expect {
-+    b
-+}
-+
-+@setup parent-and-child
-+test not-exists-with-equality-on-an-index {
-+    SELECT id FROM pa WHERE k = 1 AND NOT EXISTS (SELECT 1 FROM ch WHERE ch.pid = pa.id);
-+}
-+expect {
-+    b
++@sqlstate 42883
++expect error {
++    function information_schema\.nothing\(\) does not exist
 +}
 +
-+@setup parent-and-child
-+test not-exists-with-a-range-on-an-index {
-+    SELECT id FROM pa WHERE k > 1 AND k < 5 AND NOT EXISTS (SELECT 1 FROM ch WHERE ch.pid = pa.id);
-+}
-+expect {
-+    d
-+}
-+
-+@setup parent-and-child
-+test delete-not-exists-with-an-in-list-on-the-primary-key {
-+    DELETE FROM pa WHERE id IN ('a', 'b') AND NOT EXISTS (SELECT 1 FROM ch WHERE ch.pid = pa.id);
-+    SELECT id FROM pa ORDER BY id;
-+}
-+expect {
-+    a
-+    c
-+    d
-+}
+ test drop-function-that-does-not-exist-as-another-role-errors {
+     CREATE ROLE missing_function_dropper;
+     SET ROLE missing_function_dropper;
+```
+
+**File**: `postgres/frontend/sql_functions.rs` (modified, +4/-0)
+```diff
+@@ -626,6 +626,10 @@ fn find_function(
+         return Ok(None);
+     };
+     let namespaces = match schema_name {
++        // CREATE FUNCTION refuses the built-in schemas, so they have no function of a user.
++        Some(schema_name) if crate::catalog::BUILTIN_SCHEMA_NAMES.contains(&schema_name) => {
++            return Ok(None)
++        }
+         // PostgreSQL does not report a missing schema for DROP FUNCTION IF EXISTS.
+         Some(schema_name) => match lookup_explicit_namespace(conn, schema_name, if_exists)? {
+             Some(namespace) => vec![namespace],
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14555** (2026-12-30): core/dialect: put the stored SQL text of a dialect in its own trait (@pedrocarlo)
-- **PR #14554** (2026-12-30): core: move the functions that rewrite schema rows for a rename out of the vdbe (@pedrocarlo)
-- **PR #14553** (2026-12-30): core/vdbe: let the catalog change the table definition for a rename (@pedrocarlo)
-- **PR #14547** (2026-12-30): core: let the catalog change and read the table definition for ALTER TABLE (@pedrocarlo)
-- **PR #14543** (2026-12-30): core: carry the stored definition of a table as a value that core cannot read (@pedrocarlo)
-- **PR #14541** (2026-12-30): core/schema: move the printer of the table text into its own module (@pedrocarlo)
+- **PR #14621** (2026-12-31): devcontainer: make Rust builds faster on macOS (@LeMikaelF)
+- **PR #14618** (2026-12-31): postgres: compile a stored trigger function under its own name (@LeMikaelF)
+- **PR #14594** (2026-12-31): core/translate: fix a panic on a subquery in a window frame offset (@jussisaurio)
+- **PR #14576** (2026-12-31): postgres: write the trigger-assign tests with assignments to NEW (@LeMikaelF)
+- **PR #14571** (2026-12-30): core/schema: let the catalog add the view of a stored row (@pedrocarlo)
+- **PR #14570** (2026-12-30): core/schema: let the catalog add the trigger of a stored row (@pedrocarlo)
 
 ---
 
@@ -1993,31 +1688,34 @@ the same for every type. A numeric literal is not one of them, s
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'Automated CPU Optimization: less memory for large transactions, large row
+## X. Merge 'devcontainer: make Rust builds faster on macOS' from Mikaël Francoeur
 
 **RULE**:
-When implementing operations in `.claude/skills/memory-benchmark/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.devcontainer/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3889cbc3`: Merge 'Automated CPU Optimization: less memory for large transactions, large rows, sorts, hash tables and sync' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dda25cb7`: Merge 'devcontainer: make Rust builds faster on macOS' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/memory-benchmark/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. `written_pages[N]` writes 1,500 or 6,000 pages in one transaction (the larger one does not fit in the page cache), and `large_row_writes[1000000]` inserts and updates a row with a BLOB of 1 MB; their peaks show how many copies of the pages and of the row a write keeps. `schema_tables[200]` opens a database that has 200 tables with ten columns and three indexes each, so its peak shows the m
+# Create workspace and config directories and set permissions. A new cargo-target
+# volume (see docker-compose.yml) gets the owner of /workspace/target from here.
+RUN mkdir -p /workspace/target /home/node/.claude && \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. The workloads are in `perf/memory/src/footprint.rs`.
+# Create workspace and config directories and set permissions
+RUN mkdir -p /workspace /home/node/.claude && \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3889cbc3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dda25cb7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
