@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T15:59:10.364Z",
-  "total_cycles_completed": 21928,
-  "total_learnings_persisted": 21928,
-  "total_rules_promoted": 18363,
+  "last_updated": "2027-01-01T16:15:05.429Z",
+  "total_cycles_completed": 21930,
+  "total_learnings_persisted": 21930,
+  "total_rules_promoted": 18364,
   "history": [
-    {
-      "timestamp": "2026-12-31T21:00:41.396Z",
-      "repository": "Reson8/Rumble-2-Flash",
-      "learningId": "learn-huggingface-reson8-rumble-2-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T21:00:50.478Z",
-      "repository": "fabio-rovai/open-ontologies",
-      "learningId": "learn-github-fabio-rovai-open-ontologies",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T21:00:57.037Z",
       "repository": "slatedb/slatedb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-01T15:59:10.364Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T16:14:50.437Z",
+      "repository": "OpenUncensored/Ergo-Uncensored",
+      "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T16:15:05.429Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

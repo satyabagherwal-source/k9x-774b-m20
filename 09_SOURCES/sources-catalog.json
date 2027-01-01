@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "5b9db482",
+    "sourceVersion": "e9fd2759",
     "license": "MIT",
-    "contentHash": "30e75074cf6ee2f07135cf6d19476d7e73916e2c10f2f9d10a0a7aa4d711682b",
-    "lastHarvestedAt": "2026-12-31T04:16:04.868Z",
+    "contentHash": "c2360c9a4623ab0fdaf2551f1de0f86efc330208e2405ee584d7013b007be9e9",
+    "lastHarvestedAt": "2027-01-01T16:15:05.423Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -14045,8 +14045,8 @@
     "sourceUrl": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
     "sourceVersion": "hf-openuncensored-ergo-uncensored",
     "license": "Open-Source",
-    "contentHash": "45823e098c78f9656a26991764aa7bd8e2d48b95d26237b2001cc0eb1ec98a6c",
-    "lastHarvestedAt": "2026-12-18T06:43:25.324Z",
+    "contentHash": "6d616715d5161345642bb968bdd5a5330a7f1c4ae18aff73bd30d15fc05f408a",
+    "lastHarvestedAt": "2027-01-01T16:14:50.346Z",
     "learningId": "learn-huggingface-openuncensored-ergo-uncensored"
   },
   "hf-recursivesi-flint-v1.1": {

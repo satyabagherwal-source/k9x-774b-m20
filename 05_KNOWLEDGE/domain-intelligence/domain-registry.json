@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T15:59:19.908Z",
+  "last_updated": "2027-01-01T16:15:14.377Z",
   "total_records": 5181,
   "domains": {
     "A": {
@@ -11390,10 +11390,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "a0aacb333e5ac7743736b79b0d1ad7dfd362429d482d607a94daa3bbaefca543",
-      "created_at": "2027-01-01T07:08:06.112Z"
+      "content_hash": "bc49f1cd56945a153b7756beed955d3cf74fe4227fd87419aded7755372cc03f",
+      "created_at": "2027-01-01T16:15:06.272Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -27343,8 +27343,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "914e28b7c9cc501f9aa36f4f73079d3ad461403091a86b94a3300f73f8ccfee9",
-      "created_at": "2026-12-31T04:16:41.257Z"
+      "content_hash": "9b0bc5e3341787367d2f04dd5f3f78b80cc0cc0ba6c734f5fca6ee3335526cd7",
+      "created_at": "2027-01-01T16:15:11.933Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -57913,8 +57913,8 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Ergo-Uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-ergo-uncensored-research-knowledge-intelligence-openuncensored.md",
       "repository": "OpenUncensored/Ergo-Uncensored",
-      "content_hash": "9aa2922f597ee9ded6eb89b739ad66f8b4178edabf947c7701fa386ee446d7fe",
-      "created_at": "2026-12-18T06:43:25.676Z"
+      "content_hash": "eb4c21d90dc8065f0ac57d7339fa8319024aa99007aebdeff5f607775a2a0f93",
+      "created_at": "2027-01-01T16:14:50.828Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants",
@@ -57973,8 +57973,8 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-ergo-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-ergo-uncensored-learnings-research-knowledge-intelligence-hf-o.md",
       "repository": "hf-openuncensored-ergo-uncensored-learnings",
-      "content_hash": "bfb21f2bf8ceb035f336e546155d8ebfbd7b7c21f69e1b7eabad5554bc318190",
-      "created_at": "2026-12-18T06:43:44.670Z"
+      "content_hash": "9e948e5daf30fc05309c91010326b13bf5b6d2c483ab0abd9388335832b47f28",
+      "created_at": "2027-01-01T16:15:10.407Z"
     },
     "DOM-L-613F0FE1": {
       "record_id": "DOM-L-613F0FE1",
@@ -92223,8 +92223,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "6743fbfc4195b15ae353f0f02bd19124ba7eea818914e922627332d2e694cd5a",
-      "created_at": "2027-01-01T12:24:10.929Z"
+      "content_hash": "dd26cf98454a9b0fa87dd2e413b4d8b7b2edf9b7486909dbd549d34b4f39978b",
+      "created_at": "2027-01-01T16:15:14.377Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",

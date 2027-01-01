@@ -23400,3 +23400,5 @@
 | `CYCLE-20270101-GW1S` | `2027-01-01T15:58:55.552Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16985` | Yes (`3f109500...`) |
 | `CYCLE-20270101-H5IK` | `2027-01-01T15:59:07.820Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16986` | Yes (`c6a873b3...`) |
 | `CYCLE-20270101-H7GV` | `2027-01-01T15:59:10.351Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16987` | Yes (`4bc014fd...`) |
+| `CYCLE-20270101-1CRP` | `2027-01-01T16:14:50.341Z` | `OpenUncensored/Ergo-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md` | Yes (`6d616715...`) |
+| `CYCLE-20270101-1OEI` | `2027-01-01T16:15:05.418Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16988` | Yes (`c2360c9a...`) |

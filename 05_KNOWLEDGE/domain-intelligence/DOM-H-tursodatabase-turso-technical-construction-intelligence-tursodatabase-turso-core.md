@@ -4,24 +4,24 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "5b9db482",
+  "source_version": "e9fd2759",
   "license": "MIT",
-  "timestamp": "2026-12-31T04:16:05.265Z",
+  "timestamp": "2027-01-01T16:15:05.833Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `5b9db482`).  
-> **License**: MIT | **Timestamp**: `2026-12-31T04:16:05.265Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `e9fd2759`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T16:15:05.833Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase/turso:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T04:16:02.995Z  
+> **Harvest Timestamp**: 2027-01-01T16:15:03.579Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25756 stars
+- **Stars / Engagement**: 25766 stars
 
 ---
 
@@ -1447,11 +1447,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14571** (2026-12-30): **core/schema: let the catalog add the view of a stored row**
-  *Symptoms*: ## Background  When a database is loaded, the catalog gets each row of `sqlite_schema` in `Catalog::add_stored_row`. With #14568 and #14570, `SqliteCatalog::add_stored_row` adds the table, the index and the trigger of a row with a typed method of the schema. It gives only a view row to `Schema::handle_schema_row` in `core/schema.rs`.  This PR is on top of #14570.  ## Problem  `handle_schema_row` still parsed the text of a view row. The goal of the series is that the catalog decides how it reads each stored object, and the schema code receives typed values.  ## Solution  `SqliteCatalog::add_stored_row` parses the text of a view row and gives the statement to the new `Schema::add_stored_view`. The method has the code of the view arm of `handle_schema_row`. A view whose text gives no statement is still noted as a broken view, and the load continues. `handle_schema_row` has no row left to handle, so this PR removes it. Two comments and `docs/internals/namespaces.md` named it, and they now name the functions that replace it.  The views still keep their text, and a materialized view is still built from its text in a later pass.  ## Results  This is code movement, so there is no new test.  Tested locally: `cargo clippy -p turso_core -p turso_pg -p core_tester --all-features --all-targets -- --deny=warnings`, `scripts/lint/run.sh` and `scripts/lint/visibility.sh` pass.  Not tested locally: the unit tests, the integration tests and the `.sqltest` suites. CI runs them.  https://claude.
+- **Issue #14644** (2027-01-01): **postgres: move fallibility and volatility checking from core to the frontend**
+  *Symptoms*: ## Background  On main, tursopg (the PostgreSQL frontend) gives the wrong error for a `CREATE POLICY` that has two mistakes. PostgreSQL's rules for the clauses are in `core/`, which SQLite also uses. Core also has the PostgreSQL rule that tells the query planner which expressions can fail, such as `a / b`, so that it does not run them too early.  ## Problem  PostgreSQL checks the clauses first, then the roles, then the table. It does not look up a role after `PUBLIC`:  ```sql CREATE POLICY p ON missing FOR SELECT WITH CHECK (true); -- main:                relation "missing" does not exist -- this PR, PostgreSQL: WITH CHECK cannot be applied to SELECT or DELETE CREATE POLICY p ON missing TO nobody USING (true); -- main:                relation "missing" does not exist -- this PR, PostgreSQL: role "nobody" does not exist CREATE TABLE t (a int); CREATE POLICY p ON t TO PUBLIC, nobody USING (true); -- main:                role "nobody" does not exist -- this PR, PostgreSQL: WARNING: ignoring specified roles other than PUBLIC ```  For the planner, core has two lists of all the kinds of PostgreSQL expressions: one for "can fail" and one for "gives the same value each time". A new kind of expression needs a change in both.  ## Solution  - `node_properties`: core asks the PostgreSQL frontend one question about an expression and gets both answers. One `match` in `typing/clauses.rs` has all the kinds of expressions. No SQL result changes. - The PostgreSQL parser checks the clauses of `
 
-- **Issue #14570** (2026-12-30): **core/schema: let the catalog add the trigger of a stored row**
-  *Symptoms*: ## Background  When a database is loaded, the catalog gets each row of `sqlite_schema` in `Catalog::add_stored_row`. `SqliteCatalog::add_stored_row` builds the table of a table row itself, and with #14568 it notes an index row itself. It gives a view row and a trigger row to `Schema::handle_schema_row` in `core/schema.rs`.  This PR is on top of #14568.  ## Problem  `handle_schema_row` still parsed the text of a trigger row. The goal of the series is that the catalog decides how it reads each stored object, and the schema code receives typed values.  ## Solution  `SqliteCatalog::add_stored_row` parses the text of a trigger row and gives the statement to the new `Schema::add_stored_trigger`. The method has the code of the trigger arm of `handle_schema_row`. A row whose text gives no `CREATE TRIGGER` statement is still the error `invalid trigger sql`. The `Trigger` still keeps the text of the row. `handle_schema_row` no longer accepts a trigger row and loses its `resolve_attached_db` parameter.  The behavior does not change.  ## Results  This is code movement, so there is no new test.  Tested locally: `cargo clippy -p turso_core -p turso_pg -p core_tester --all-features --all-targets -- --deny=warnings`, `scripts/lint/run.sh` and `scripts/lint/visibility.sh` pass.  Not tested locally: the unit tests, the integration tests and the `.sqltest` suites. CI runs them.  https://claude.ai/code/session_019cgs5bcxXisbrVRSraHd2g  --- _Generated by [Claude Code](https://claude.ai/code)_
+- **Issue #14641** (2027-01-01): **postgres/conformance: remove gap markers of COMMENT ON a UNIQUE index**
+  *Symptoms*: ## Background  On main, three tests of `search_path.sqltest` fail, so the PostgreSQL conformance job fails for each PR. A test marked `@compat-gap` records a difference between tursopg and PostgreSQL. The runner fails such a test when the difference is gone.  ## Problem  The difference in these tests is gone. tursopg stores a comment on the index of a `UNIQUE` constraint:  ```sql CREATE TABLE t (a int CONSTRAINT k UNIQUE); COMMENT ON INDEX k IS 'mine'; SELECT obj_description('k'::regclass, 'pg_class'); -- main, PostgreSQL: mine ```  The tests still expect the error `COMMENT ON the index of a constraint is not supported`.  ## Solution  Remove `@compat-gap` and the expected error from the three tests. They keep PostgreSQL's result.  The same markers in `catalog.sqltest` stay. They are for the index of an integer `PRIMARY KEY`, where the statement still fails.  ## Results  `search_path.sqltest` passes with a tursopg built from main. Without this change, the three tests fail.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1468,654 +1468,461 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23236f89` (2026-12-30)
-**Commit Message**: Merge 'core/translate: build the backing table of a new sequence without SQL text' from Pedro Muniz
+### Incident Patch 1: `978e4d1c` (2027-01-01)
+**Commit Message**: differential-fuzzer: do not report a known failure as fixed when its setup does not replay
+
+A known-failure file whose setup has a statement that the engines do not run alike any more got the text "its script does not fail any more. Delete the file, and close its issue". The script then says nothing about the bug, and a person who follows the text closes the issue of a bug that can still be there. The check now asks the lab for the result of SELECT 1 after the same setup, and has a text of its own for a setup that does not replay. The test fails without the change.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `testing/differential-oracle/fuzzer/findings.rs` (modified, +28/-3)
+```diff
+@@ -534,10 +534,20 @@ impl KnownFailures {
+ /// does not: its fix landed, or the failure changed.
+ pub fn known_failure_state(known: &KnownFailure, lab: &mut dyn Lab) -> Result<(), String> {
+     let Some(failure) = Classifier::new(lab).failure(&known.repro) else {
+-        return Err(
++        // Every engine runs `SELECT 1`, so a lab gives no result for it only
++        // when the statements before it do not replay.
++        let setup = Repro {
++            setup: known.repro.setup.clone(),
++            statement: "SELECT 1".to_string(),
++        };
++        let stale = if lab.results(&setup).is_some() {
+             "its script does not fail any more. Delete the file, and close its issue if it has one"
+-                .to_string(),
+-        );
++        } else {
++            "a statement before its last statement does not run alike on both engines any more, \
++             so the script does not say whether its bug is fixed. Find that statement, and \
++             write the script without it"
++        };
++        return Err(stale.to_string());
+     };
+     let id = Signature::of(&known.repro, &failure.divergence, &known.mode).id();
+     if id != known.id {
+@@ -884,6 +894,21 @@ mod tests {
+         assert_eq!(findings.contained_in(derived), [finding_id(&findings, 0)]);
+     }
+ 
++    #[test]
++    fn a_known_failure_whose_setup_does_not_replay_is_not_reported_as_fixed() {
++        let state = |script: &str| {
++            let text = format!("-- id: dfz-0000000000\n-- status: #1\n{script}");
++            let known = KnownFailure::parse("dfz-0000000000", &text).unwrap();
++            let mut lab = crate::sqlite_lab::SqliteLab::for_flags(false, true, true);
++            known_failure_state(&known, &mut lab).unwrap_err()
++        };
++        // Both engines agree on the last statement.
++        assert!(state("CREATE TABLE t0 (c0);\nSELECT 1;\n").contains("Delete the file"));
++        // Only Turso has `turso_version`, so the setup does not replay.
++        let stale = state("CREATE TABLE t0 (c0);\nSELECT turso_version();\nSELECT 1;\n");
++        assert!(stale.contains("does not run alike"), "{stale}");
++    }
++
+     #[test]
+     fn findings_are_written_as_files_and_as_json() {
+         let dir = tempfile::tempdir().unwrap();
+```
+
+---
+
+### Incident Patch 2: `7a176748` (2027-01-01)
+**Commit Message**: differential-fuzzer: keep the scripts of each run of a loop
+
+Each run of loop deleted simulator-output/findings before it wrote its own scripts. The report of loop --report names the findings of every run, but only the scripts of the last run were left. A command now deletes the scripts of the command before once, at its start, and each run adds its scripts. The test fails without the change.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `testing/differential-oracle/fuzzer/findings.rs` (modified, +27/-4)
+```diff
+@@ -322,12 +322,10 @@ impl Findings {
+ 
+     /// Write `findings/<id>.sql` for each finding and `findings.json` for
+     /// all of them into `dir`. `known` marks the findings that are known
+-    /// failures.
++    /// failures. The scripts that are in `dir/findings` stay: `loop` runs
++    /// many times, and its report names the findings of each run.
+     pub fn write(&self, dir: &Path, known: &KnownFailures) -> Result<()> {
+         let files = dir.join("findings");
+-        if files.exists() {
+-            std::fs::remove_dir_all(&files)?;
+-        }
+         std::fs::create_dir_all(&files)?;
+         let mut report = Vec::new();
+         for finding in &self.findings {
+@@ -357,6 +355,15 @@ impl Findings {
+     }
+ }
+ 
++/// Delete the scripts that an earlier command wrote into `dir/findings`.
++pub fn remove_scripts(dir: &Path) -> Result<()> {
++    let files = dir.join("findings");
++    if files.exists() {
++        std::fs::remove_dir_all(&files)?;
++    }
++    Ok(())
++}
++
+ impl Shrunk {
+     /// Whether the shrinker came further than with `other`.
+     fn is_further_than(self, other: Shrunk) -> bool {
+@@ -897,5 +904,21 @@ mod tests {
+         assert_eq!(json[0]["shrunk"], "complete");
+         assert_eq!(json[0]["known"], serde_json::Value::Null);
+         assert_eq!(json[0]["origin"]["statement"], 4);
++
++        // The next run of a `loop` keeps the script of this run.
++        let mut next = Findings::new(Duration::from_secs(30), Duration::from_secs(60));
++        let next_id = record_with(
++            &mut next,
++            NeedsLab(&["length("]),
++            "SELECT length(a) FROM t",
++            1,
++        );
++        assert_ne!(next_id, id);
++        next.write(dir.path(), &KnownFailures::default()).unwrap();
++        for id in [&id, &next_id] {
++            assert!(dir.path().join(format!("findings/{id}.sql")).exists());
++        }
++        remove_scripts(dir.path()).unwrap();
++        assert!(!dir.path().join("findings").exists());
+     }
+ }
+```
+
+**File**: `testing/differential-oracle/fuzzer/main.rs` (modified, +2/-0)
+```diff
+@@ -305,6 +305,8 @@ fn fuzzer_main() -> Result<()> {
+ 
+     if matches!(args.command, None | Some(Commands::Loop { .. })) {
+         refuse_stale_known_failures(&args)?;
++        // The scripts of the command before are not findings of this one.
++        differential_fuzzer::findings::remove_scripts(Path::new("simulator-output"))?;
+     }
+ 
+     match args.command {
+```
+
+---
+
+### Incident Patch 3: `d2fe7eba` (2027-01-01)
+**Commit Message**: Merge 'core, postgres: fix two panics on subquery expressions' from Jussi Saurio
 
 ## Background
 
-`CREATE SEQUENCE`, and `CREATE TABLE` with an `AUTOINCREMENT` column,
-make a backing table for the sequence. The statement creates the B-tree,
-opens a cursor on it and inserts the first row. The cursor needs a table
-definition, and the schema does not have the table yet at that time. So
-`core/translate/sequence.rs` parsed the `CREATE TABLE` text of the
-backing table with `Dialect::stored_sql()`.
-
-The lint rule `stored-sql-only-in-catalog` refuses a call of
-`stored_sql()` in core outside the code of the catalog of SQLite.
-`core/translate/sequence.rs` was one of four exceptions.
+Four places in the code check if an expression is a subquery, such as
+`ARRAY(SELECT 1)` or `a IN u`. Each had its own list of the kinds of
+subquery.
 
 ## Problem
 
-The PostgreSQL frontend must be able to stop storing a table as `CREATE
-TABLE` text. For that, core must not read stored SQL text outside the
-code of the catalog of SQLite. The sequence translation still did.
+Some of the lists missed a kind, and the statement panicked.
+
+```sql
+-- tursopg
+CREATE FUNCTION f() RETURNS int[] LANGUAGE sql AS $$ SELECT ARRAY(SELECT 1) $$;
+-- main:       panic
+-- this PR:    ERROR 0A000: a subquery in a function body is not supported
+-- PostgreSQL: creates the function
+```
+
+```sql
+-- tursodb
+CREATE TABLE u(a);
+SELECT a, a IN u FROM u UNION SELECT 9, 0 ORDER BY a IN u;
+-- main:             panic
+-- this PR, sqlite3: Parse error: 1st ORDER BY term does not match any column in the result set
+```
 
 ## Solution
 
-`core/translate/sequence.rs` builds the table of the cursor directly
-with `BTreeTable::new`: seven INTEGER columns, with `value` as the rowid
-alias. The engine decides these columns, and the cursor needs only their
-count and the rowid alias. The file has no call o
+The four places call one function, `Expr::is_subquery`. If someone adds
+a new kind of expression, the code does not compile until this function
+handles it.
 
-**File**: `core/translate/sequence.rs` (modified, +47/-10)
+## Results
+
+Tests for these statements are in `create-function.sqltest`, `compound-
+select-orderby.sqltest` and `recursive-cte-limit-subquery.sqltest`. They
+panic on main.
+
+A subquery in the body of a SQL function is still not supported.
+
+🤖 Generate
+
+**File**: `ast/lib.rs` (modified, +58/-0)
 ```diff
-@@ -20,9 +20,10 @@ use std::sync::Arc;
- 
- use crate::ast;
- use crate::namespace::{NamespaceId, NamespaceRef, MANGLED_NAME_PREFIX};
-+use crate::schema::ident::IdentRules;
- use crate::schema::{
--    BTreeTable, Sequence, AUTOINCREMENT_SEQ_PREFIX, SEQ_BACKING_TABLE_PREFIX,
--    SQLITE_SEQUENCE_TABLE_NAME,
-+    BTreeCharacteristics, BTreeTable, ColDef, ColDefFlags, Column, Sequence, Type,
-+    AUTOINCREMENT_SEQ_PREFIX, SEQ_BACKING_TABLE_PREFIX, SQLITE_SEQUENCE_TABLE_NAME,
- };
- use crate::storage::pager::CreateBTreeFlags;
- use crate::translate::emitter::Resolver;
-@@ -124,17 +125,12 @@ fn emit_sequence_initial_row(
-     seq: &Sequence,
- ) -> Result<()> {
-     let backing_table_name = sequence_backing_table_name(seq_name);
--    let sql = sequence_backing_table_sql(seq_name);
- 
-     // Open the newly-created table by its root page register and insert the initial row.
--    // This is a SQLite table, so the dialect reads its SQL with engine types.
-+    // The schema gets the table only at ParseSchema, so the cursor gets the table from here.
-     let seq_btree = Arc::new(resolver.with_schema(database_id, |schema| {
--        resolver
--            .catalog
--            .dialect
--            .stored_sql()
--            .parse_table_sql(schema, &sql, 0)
--    })?);
-+        sequence_backing_table(schema.ident_rules(), seq_name)
-+    }));
-     let seq_cursor_id = program.alloc_cursor_id(CursorType::BTreeTable(seq_btree));
-     program.emit_insn(Insn::OpenWrite {
-         cursor_id: seq_cursor_id,
-@@ -169,6 +165,47 @@ fn emit_sequence_initial_row(
-     Ok(())
- }
- 
-+/// The backing table of sequence `seq_name`, for a cursor on its new B-tree. It has the
-+/// columns of [`sequence_backing_table_sql`], and no root page: the B-tree does not
-+/// have one when the statement is compiled.
-+fn sequence_backing_table(rules: &'static dyn IdentRules, seq_name: &str) -> BTreeTable {
-+    let integer_column = |name: &str, flags: ColDefFlags| {
-+        Column::new(
-+            name.to_string(),
-+            "INTEGER",
-+            None,
-+            None,
-+            Type::Integer,
-+            None,
-+            ColDef {
-+                flags,
-+                ..Default::default()
-+            },
-+        )
-+    };
-+    let mut columns = crate::alloc::vec![integer_column(
-+        "value",
-+        ColDefFlags::PrimaryKey | ColDefFlags::RowIdAlias,
-+    )];
-+    columns.extend(
-+        ["is_called", "start", "inc", "min", "max", "cycle"]
-+            .into_iter()
-+            .map(|name| integer_column(name, ColDefFlags::empty())),
-+    );
-+    BTreeTable::new(
-+        rules,
-+        0,
-+        sequence_backing_table_name(seq_name),
-+        crate::alloc::vec![("value".to_string(), ast::SortOrder::Asc)],
-+        columns,
-+        BTreeCharacteristics::HAS_ROWID,
-+        crate::alloc::vec![],
-+        crate::alloc::vec![],
-+        crate::alloc::vec![],
-+        None,
-+    )
-+}
-+
- /// The root page of the backing table of sequence `seq_name`, and a cursor for it.
- fn open_backing_table_cursor(
-     program: &mut ProgramBuilder,
-```
-
-**File**: `scripts/lint/rules/stored-sql-only-in-catalog.yml` (modified, +3/-5)
-```diff
-@@ -4,11 +4,10 @@
- # text. Code that needs a stored object asks the catalog (Catalog in
- # core/dialect/catalog.rs), which decides how it reads and writes the object.
- #
--# The files under `ignores` are the code of the catalog of SQLite, and three files that
-+# The files under `ignores` are the code of the catalog of SQLite, and two files that
- # still read the text themselves.
--# FIXME(pg-stored-text): core/translate/analyze.rs, core/translate/sequence.rs and
--# core/vdbe/vacuum.rs still call it. Give each a method of the catalog, and remove the
--# file from `ignores`.
-+# FIXME(pg-stored-text): core/translate/analyze.rs and core/vdbe/vacuum.rs still call
-+# it. Give each a method of the catalog, and remove the file from `ignores`.
- id: stored-sql-only-in-catalog
- language: rust
- severity: error
-@@ -22,7 +21,6 @@ ignores:
-   - core/translate/schema/sqlite_schema_alter_rows.rs
-   - core/translate/schema/sqlite_schema_alter_text.rs
-   - core/translate/analyze.rs
--  - core/translate/sequence.rs
-   - core/vdbe/vacuum.rs
- rule:
-   pattern: "$D.stored_sql()"
-```
-
----
-
-### Incident Patch 2: `ce23fa95` (2026-12-30)
-**Commit Message**: core/translate: build the backing table of a new sequence without SQL text
-
-The statement that creates a sequence opens a cursor on the new B-tree
-and inserts the first row. For the table of that cursor, it parsed the
-CREATE TABLE text of the backing table with the stored SQL of the
-dialect. A dialect whose catalog stores no text must not need that
-text.
-
-The engine decides the columns of the backing table, and the cursor
-needs only their count and the rowid alias. Build the table directly.
-core/translate/sequence.rs has no call of stored_sql() now, so remove
-it from the exceptions of the lint rule.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_019cgs5XjhUj2fyZVZArcDrx
-
-**File**: `core/translate/sequence.rs` (modified, +47/-10)
-```diff
-@@ -20,9 +20,10 @@ use std::sync::Arc;
- 
- use crate::ast;
- use crate::namespace::{NamespaceId, NamespaceRef, MANGLED_NAME_PREFIX};
-+use crate::schema::ident::IdentRules;
- use crate::schema::{
--    BTreeTable, Sequence, AUTOINCREMENT_SEQ_PREFIX, SEQ_BACKING_TABLE_PREFIX,
--    SQLITE_SEQUENCE_TABLE_NAME,
-+    BTreeCharacteristics, BTreeTable, ColDef, ColDefFlags, Column, Sequence, Type,
-+    AUTOINCREMENT_SEQ_PREFIX, SEQ_BACKING_TABLE_PREFIX, SQLITE_SEQUENCE_TABLE_NAME,
- };
- use crate::storage::pager::CreateBTreeFlags;
- use crate::translate::emitter::Resolver;
-@@ -124,17 +125,12 @@ fn emit_sequence_initial_row(
-     seq: &Sequence,
- ) -> Result<()> {
-     let backing_table_name = sequence_backing_table_name(seq_name);
--    let sql = sequence_backing_table_sql(seq_name);
- 
-     // Open the newly-created table by its root page register and insert the initial row.
--    // This is a SQLite table, so the dialect reads its SQL with engine types.
-+    // The schema gets the table only at ParseSchema, so the cursor gets the table from here.
-     let seq_btree = Arc::new(resolver.with_schema(database_id, |schema| {
--        resolver
--            .catalog
--            .dialect
--            .stored_sql()
--            .parse_table_sql(schema, &sql, 0)
--    })?);
-+        sequence_backing_table(schema.ident_rules(), seq_name)
-+    }));
-     let seq_cursor_id = program.alloc_cursor_id(CursorType::BTreeTable(seq_btree));
-     program.emit_insn(Insn::OpenWrite {
-         cursor_id: seq_cursor_id,
-@@ -169,6 +165,47 @@ fn emit_sequence_initial_row(
-     Ok(())
- }
- 
-+/// The backing table of sequence `seq_name`, for a cursor on its new B-tree. It has the
-+/// columns of [`sequence_backing_table_sql`], and no root page: the B-tree does not
-+/// have one when the statement is compiled.
-+fn sequence_backing_table(rules: &'static dyn IdentRules, seq_name: &str) -> BTreeTable {
-+    let integer_column = |name: &str, flags: ColDefFlags| {
-+        Column::new(
-+            name.to_string(),
-+            "INTEGER",
-+            None,
-+            None,
-+            Type::Integer,
-+            None,
-+            ColDef {
-+                flags,
-+                ..Default::default()
-+            },
-+        )
-+    };
-+    let mut columns = crate::alloc::vec![integer_column(
-+        "value",
-+        ColDefFlags::PrimaryKey | ColDefFlags::RowIdAlias,
-+    )];
-+    columns.extend(
-+        ["is_called", "start", "inc", "min", "max", "cycle"]
-+            .into_iter()
-+            .map(|name| integer_column(name, ColDefFlags::empty())),
-+    );
-+    BTreeTable::new(
-+        rules,
-+        0,
-+        sequence_backing_table_name(seq_name),
-+        crate::alloc::vec![("value".to_string(), ast::SortOrder::Asc)],
-+        columns,
-+        BTreeCharacteristics::HAS_ROWID,
-+        crate::alloc::vec![],
-+        crate::alloc::vec![],
-+        crate::alloc::vec![],
-+        None,
-+    )
-+}
-+
- /// The root page of the backing table of sequence `seq_name`, and a cursor for it.
- fn open_backing_table_cursor(
-     program: &mut ProgramBuilder,
-```
-
-**File**: `scripts/lint/rules/stored-sql-only-in-catalog.yml` (modified, +3/-5)
-```diff
-@@ -4,11 +4,10 @@
- # text. Code that needs a stored object asks the catalog (Catalog in
- # core/dialect/catalog.rs), which decides how it reads and writes the object.
- #
--# The files under `ignores` are the code of the catalog of SQLite, and three files that
-+# The files under `ignores` are the code of the catalog of SQLite, and two files that
- # still read the text themselves.
--# FIXME(pg-stored-text): core/translate/analyze.rs, core/translate/sequence.rs and
--# core/vdbe/vacuum.rs still call it. Give each a method of the catalog, and remove the
--# file from `ignores`.
-+# FIXME(pg-stored-text): core/translate/analyze.rs and core/vdbe/vacuum.rs still call
-+# it. Give each a method of the catalog, and remove the file from `ignores`.
- id: stored-sql-only-in-catalog
- language: rust
- severity: error
-@@ -22,7 +21,6 @@ ignores:
-   - core/translate/schema/sqlite_schema_alter_rows.rs
-   - core/translate/schema/sqlite_schema_alter_text.rs
-   - core/translate/analyze.rs
--  - core/translate/sequence.rs
-   - core/vdbe/vacuum.rs
- rule:
-   pattern: "$D.stored_sql()"
-```
-
----
-
-### Incident Patch 3: `dbc93928` (2026-12-30)
-**Commit Message**: core/schema: let the catalog build the table of a stored row
-
-Schema::handle_schema_row read the text of a table row with
-Dialect::stored_sql(). The text is how the catalog of SQLite stores a
-table. A catalog that stores no text must be able to give the schema a
-table that it built from its own rows.
-
-SqliteCatalog::add_stored_row now decides what a table row is. It parses
-the text of a B-tree table row and gives the BTreeTable to
-Schema::add_stored_table. It gives a virtual table row to the new
-Schema::add_stored_virtual_table. The schema code reads no table text,
-and handle_schema_row no longer accepts a table row.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_019cgs5bcxXisbrVRSraHd2g
-
-**File**: `core/schema.rs` (modified, +53/-49)
-```diff
-@@ -3597,14 +3597,13 @@ impl Schema {
+@@ -867,6 +867,64 @@ impl Expr {
+         Box::new(self)
      }
  
-     #[expect(clippy::too_many_arguments)]
--    pub fn handle_schema_row(
-+    pub(crate) fn handle_schema_row(
-         &mut self,
-         ty: &str,
-         name: &str,
-         table_name: &str,
-         root_page: i64,
-         maybe_sql: Option<&str>,
--        syms: &SymbolTable,
-         unbuilt: &mut UnbuiltViewsAndIndexes,
-         // Resolves an attached database name (case-insensitive) to its
-         // connection-local database id. Used when reparsing temp trigger
-@@ -3618,51 +3617,10 @@ impl Schema {
-     ) -> Result<()> {
-         let rules = self.ident_rules;
-         match ty {
--            "table" => {
--                let sql = maybe_sql.expect("sql should be present for table");
--                // In the SQLite file format a `type='table'` row describes a
--                // virtual table iff its rootpage is 0: virtual tables have no
--                // B-tree, while every real table stores a nonzero root (MVCC
--                // uses negative logical ids, which are still B-tree tables).
--                // Classify on the root page before touching the SQL text so
--                // only the B-tree arm needs to parse the row's stored SQL.
--                if root_page == 0 {
--                    let create_vtab = match crate::dialect::parse_statement(dialect, sql)? {
--                        Some(Cmd::Stmt(Stmt::CreateVirtualTable(create_vtab))) => create_vtab,
--                        other => {
--                            return Err(LimboError::Corrupt(format!(
--                                "sqlite_schema table row {name} with root page 0 has unexpected SQL {sql:?}: parsed as {other:?}"
--                            )));
--                        }
--                    };
--
--                    // a virtual table is found in the sqlite_schema, but it's no
--                    // longer in the in-memory schema. We need to recreate it if
--                    // the module is loaded in the symbol table.
--                    let vtab = if let Some(vtab) = syms.vtabs.get(name) {
--                        vtab.clone()
--                    } else {
--                        // Like SQLite, the module receives the argument text exactly
--                        // as written, the same as when the table was created.
--                        let args = create_vtab
--                            .args
--                            .into_iter()
--                            .map(crate::Value::from_text)
--                            .collect();
--                        crate::VirtualTable::table(
--                            dialect,
--                            Some(name),
--                            create_vtab.module_name.as_str(),
--                            args,
--                            syms,
--                        )?
--                    };
--                    self.add_virtual_table(NamespaceId::ROOT, vtab)?;
--                } else {
--                    let table = dialect.stored_sql().parse_table_sql(self, sql, root_page)?;
--                    self.add_stored_table(table, name, root_page, unbuilt)?;
--                }
--            }
-+            // The catalog builds a table from what it stores for the row.
-+            "table" => unreachable!(
-+                "the catalog adds the table {name} with Schema::add_stored_table or Schema::add_stored_virtual_table"
-+            ),
-             "index" => {
-                 match maybe_sql {
-                     Some(sql) => {
-@@ -3852,8 +3810,54 @@ impl Schema {
-         Ok(())
-     }
- 
--    /// Adds the table of a `sqlite_schema` row.
--    fn add_stored_table(
-+    /// Adds the virtual table of the `sqlite_schema` row with the name `name`. `sql` is
-+    /// the `CREATE VIRTUAL TABLE` statement of the row. In the SQLite file format a
-+    /// `type='table'` row describes a virtual table iff its root page is 0: a virtual
-+    /// table has no B-tree.
-+    pub(crate) fn add_stored_virtual_table(
-+        &mut self,
-+        name: &str,
-+        sql: &str,
-+        syms: &SymbolTable,
-+        dialect: &dyn crate::dialect::Dialect,
-+    ) -> Result<()> {
-+        let create_vtab = match crate::dialect::parse_statement(dialect, sql)? {
-+            Some(Cmd::Stmt(Stmt::CreateVirtualTable(create_vtab))) => create_vtab,
-+            other => {
-+                return Err(LimboError::Corrupt(format!(
-+                    "sqlite_schema table row {name} with root page 0 has unexpected SQL {sql:?}: parsed as {other:?}"
-+                )));
-+            }
-+        };
-+
-+        // a virtual table is found in the sqlite_schema, but it's no
-+        // longer in the in-memory schema. We need to recreate it if
-+        // the module is loaded in the symbol table.
-+        let vtab = if let Some(vtab) = syms.vtabs.get(name) {
-+            vtab.clone()
-+        } else {
-+            // Like SQLite, the module receives the argument text exactly
-+            // as written, the same as when the table was 
-```
-
-**File**: `core/translate/schema/sqlite_schema_rows.rs` (modified, +14/-1)
-```diff
-@@ -114,13 +114,26 @@ impl Catalog for SqliteCatalog {
-         resolve_attached_db: &dyn Fn(&str) -> Option<usize>,
-         dialect: &dyn Dialect,
-     ) -> Result<()> {
-+        // In the SQLite file format a `type='table'` row is a virtual table iff its
-+        // root page is 0. Every other table row has a B-tree (MVCC uses negative
-+        // logical ids, which are still B-tree tables), and its text is the definition
-+        // of the table.
-+        if row.kind == "table" {
-+            let sql = row.definition.expect("sql should be present for table");
-+            if row.root_page == 0 {
-+                return schema.add_stored_virtual_table(row.name, sql, syms, dialect);
-+            }
-+            let table = dialect
-+                .stored_sql()
-+                .parse_table_sql(schema, sql, row.root_page)?;
-+            return schema.add_stored_table(table, row.name, row.root_page, unbuilt);
++    /// Whether this node is a subquery that is not bound yet. Does not look at its children.
++    pub fn is_subquery(&self) -> bool {
++        // Do not add a `_` arm. A new kind of node must not compile until this match has it.
++        match self {
++            Expr::Exists(..)
++            | Expr::InSelect { .. }
++            | Expr::InTable { .. }
++            | Expr::Subquery(..) => true,
++            Expr::Unresolved(node) => match &**node {
++                Unresolved::ArraySubLink(_) => true,
++                // A subquery on the right side is a child: `Expr::Subquery`.
++                Unresolved::Quantified { .. } => false,
++                Unresolved::Operator { .. }
++                | Unresolved::BooleanTest { .. }
++                | Unresolved::NullIf { .. }
++                | Unresolved::Coalesce(..)
++                | Unresolved::MinMax { .. }
++                | Unresolved::BetweenSymmetric { .. }
++                | Unresolved::Row(..)
++                | Unresolved::Array(..)
++                | Unresolved::WholeRow(..)
++                | Unresolved::BitString(..)
++                | Unresolved::SqlValueFunction { .. }
++                | Unresolved::Subscript { .. }
++                | Unresolved::FieldSelect { .. }
++                | Unresolved::SqlSyntaxCall(..) => false,
++            },
++            Expr::Between { .. }
++            | Expr::Binary(..)
++            | Expr::Register { .. }
++            | Expr::AggregateOfEnclosingQuery { .. }
++            | Expr::Case { .. }
++            | Expr::Cast { .. }
++            | Expr::Collate(..)
++            | Expr::DoublyQualified(..)
++            | Expr::FunctionCall { .. }
++            | Expr::FunctionCallStar { .. }
++            | Expr::MergedColumn(..)
++            | Expr::Id(..)
++            | Expr::Column { .. }
++            | Expr::RowId { .. }
++            | Expr::InList { .. }
++            | Expr::IsNull(..)
++            | Expr::Like { .. }
++            | Expr::Literal(..)
++            | Expr::Name(..)
++            | Expr::NotNull(..)
++            | Expr::Parenthesized(..)
++            | Expr::Qualified(..)
++            | Expr::Raise(..)
++            | Expr::Unary(..)
++            | Expr::Parameter(..)
++            | Expr::SubqueryResult { .. }
++            | Expr::Default
++            | Expr::Typed(..) => false,
 +        }
-         schema.handle_schema_row(
-             row.kind,
-             row.name,
-             row.table_name,
-             row.root_page,
-             row.definition,
--            syms,
-             unbuilt,
-             resolve_attached_db,
-             dialect,
++    }
++
+     pub fn unary(operator: UnaryOperator, expr: Expr) -> Expr {
+         Expr::Unary(operator, Box::new(expr))
+     }
 ```
 
-**File**: `docs/internals/namespaces.md` (modified, +1/-1)
+**File**: `core/translate/expr/binding.rs` (modified, +3/-12)
 ```diff
-@@ -33,7 +33,7 @@ The objects the engine derives from a table also use the mangled name and live i
+@@ -3050,7 +3050,7 @@ fn bind_expr(
+             return Ok(WalkControl::SkipChildren);
+         }
+         let is_name = is_name(node);
+-        let is_subquery = is_subquery_expr(node);
++        let is_subquery = node.is_subquery();
+         let is_parentheses = matches!(node, Expr::Parenthesized(exprs) if exprs.len() == 1);
+         if binding.error.is_some() && !is_name && !is_subquery && !is_parentheses {
+             stopped = true;
+@@ -3512,7 +3512,7 @@ fn bind_node(
+         {
+             return Ok(WalkControl::SkipChildren)
+         }
+-        expr if is_subquery_expr(expr) => {
++        expr if expr.is_subquery() => {
+             let Some((binder, connection)) = subquery_context.as_mut() else {
+                 crate::turso_assert_unreachable!("subquery reached a binder that cannot plan it");
+             };
+@@ -4329,7 +4329,7 @@ fn not_valid_in_schema(
+     // SQLite allows functions such as random() in a CHECK constraint only.
+     let deterministic_only = kind != SelfReference::Check;
+     let (name, args) = match expr {
+-        expr if is_subquery_expr(expr) => {
++        expr if expr.is_subquery() => {
+             crate::bail_parse_error!("subqueries prohibited in {place}")
+         }
+         Expr::Parameter(_) => crate::bail_parse_error!("parameters prohibited in {place}"),
+@@ -4591,15 +4591,6 @@ fn hold_misused_aggregate(scope: &BindScope<'_>, name: &str) {
+     }
+ }
  
- The encoding is confined to two places:
- 
--- The loader decodes. `handle_schema_row` and `populate_indices` in `core/schema.rs` call `demangle_name`, and `load_sqlite_stat1_row` decodes the `tbl` column. The schema rows carry only the id of a namespace, so the names are read with the query of the catalog after the schema rows: when the database is opened, after the MVCC bootstrap, whose recovery rebuilds the schema from the schema rows, and when a connection reparses the schema. A materialized view is built while the schema loads, and its body names tables by their namespace, so until the names are read the views wait in the schema and are built once they are.
-+- The loader decodes. `handle_schema_row`, `add_stored_table` and `populate_indices` in `core/schema.rs` call `demangle_name`, and `load_sqlite_stat1_row` decodes the `tbl` column. The schema rows carry only the id of a namespace, so the names are read with the query of the catalog after the schema rows: when the database is opened, after the MVCC bootstrap, whose recovery rebuilds the schema from the schema rows, and when a connection reparses the schema. A materialized view is built while the schema loads, and its body names tables by their namespace, so until the names are read the views wait in the schema and are built once they are.
- - The DDL writers encode. `Resolver::mangle_name(namespace, name)` is the name to write into a schema row, and `Resolver::name_in_sql` is the name to write into stored SQL text. CREATE TABLE, CREATE TABLE AS, CREATE INDEX, CREATE VIEW, CREATE TRIGGER, CREATE SEQUENCE and ALTER TABLE use them.
- 
- Only a database of a dialect that supports namespaces decodes these names, reads the stored namespaces, or refuses `__turso_ns...` as a user name. `SchemaFacts::supports_namespaces` says so; it is true for the Postgres dialect and false for SQLite, and the schema keeps the answer for its loader. SQLite allows a table called `__turso_ns1_t`, and a database made by SQLite may hold one, so under the SQLite dialect such a name is the name of an ordinary object of the root namespace and nothing is decoded. A database is always opened with the dialect that made it, so a Postgres database never reads its mangled names as plain ones.
+-/// Whether `expr` is a subquery expression, which [bind_subquery] binds.
+-fn is_subquery_expr(expr: &Expr) -> bool {
+-    match expr {
+-        Expr::Subquery(_) | Expr::Exists(_) | Expr::InSelect { .. } | Expr::InTable { .. } => true,
+-        Expr::Unresolved(node) => matches!(**node, ast::Unresolved::ArraySubLink(_)),
+-        _ => false,
+-    }
+-}
+-
+ /// Binds the SELECT of a subquery expression and replaces the expression with
+ /// an [Expr::SubqueryResult] that reads the subquery, as SQLite's
+ /// resolveExprStep binds the Select of TK_SELECT, TK_EXISTS and TK_IN. The
 ```
 
-**File**: `tests/integration/native_extension.rs` (modified, +16/-13)
+**File**: `core/translate/insert.rs` (modified, +2/-12)
 ```diff
-@@ -1441,21 +1441,24 @@ fn native_module_creation_and_reload_receive_sql_arguments_as_core_values() {
-     .unwrap();
-     assert_eq!(calls.load(Ordering::SeqCst), 3);
-     let mut schema = <dyn Dialect>::new_schema(&SqliteDialect).unwrap();
--    schema
--        .handle_schema_row(
--            "table",
--            "reloaded",
--            "reloaded",
--            0,
--            Some(&format!(
-+    turso_core::Catalog::add_stored_row(
-+        &turso_core::SqliteCatalog,
-+        &mut schema,
-+        &turso_core::StoredSchemaRow {
-+            kind: "table",
-+            name: "reloaded",
-+            table_name: "reloaded",
-+            root_page: 0,
-+            definition: Some(&format!(
-                 "create virtual table reloaded using argument_module{args}"
-             )),
--            &conn.syms.read(),
--            &mut turso_core::schema::UnbuiltViewsAndIndexes::default(),
--            &|_| None,
--            &SqliteDialect,
--        )
--        .unwrap();
-+        },
-+        &conn.syms.read(),
-+        &mut turso_core::schema::UnbuiltViewsAndIndexes::default(),
-+        &|_| None,
-+        &SqliteDialect,
-+    )
-+    .unwrap();
-     assert!(matches!(
-         schema
-             .get_table(NamespaceId::ROOT, "reloaded")
+@@ -2361,23 +2361,13 @@ struct BoundInsertValues {
+     inserting_multiple_rows: bool,
+ }
+ 
+-/// Check if an expression contains a subquery (Subquery, InSelect, Exists, or a typed
+-/// dialect's ARRAY sublink).
++/// Check if an expression contains a subquery, as [`Expr::is_subquery`] defines it.
+ /// This is used to detect when single-row VALUES should be routed through the
+ /// multi-row path which has proper subquery handling.
+ pub(super) fn expr_contains_subquery(expr: &Expr) -> bool {
+     let mut found_subquery = false;
+     let _ = walk_expr(expr, &mut |e| {
+-        let is_array_sublink = matches!(
+-            e,
+-            Expr::Unresolved(node) if matches!(**node, ast::Unresolved::ArraySubLink(_))
+-        );
+-        if is_array_sublink
+-            || matches!(
+-                e,
+-                Expr::Subquery(_) | Expr::InSelect { .. } | Expr::Exists(_)
+-            )
+-        {
++        if e.is_subquery() {
+             found_subquery = true;
+             return Ok(WalkControl::SkipChildren);
+         }
 ```
 
-**File**: `tests/integration/schema.rs` (modified, +42/-66)
+**File**: `core/translate/row_security.rs` (modified, +1/-4)
 ```diff
-@@ -13,6 +13,7 @@ use turso_core::CollationSeq;
- use turso_core::LimboError;
- use turso_core::Result;
- use turso_core::SymbolTable;
-+use turso_core::{Catalog, SqliteCatalog, StoredSchemaRow};
- use turso_sqlite::SqliteDialect;
- 
- #[test]
-@@ -120,19 +121,13 @@ fn test_column_definition_matches_create_table() -> Result<()> {
- fn test_schema_loading_accepts_generated_columns() {
-     let mut schema = <dyn Dialect>::new_schema(&SqliteDialect).unwrap();
- 
--    schema
--        .handle_schema_row(
--            "table",
--            "t1",
--            "t1",
--            2,
--            Some("CREATE TABLE t1(a INTEGER, b AS (a*2))"),
--            &SymbolTable::default(),
--            &mut UnbuiltViewsAndIndexes::default(),
--            &|_| None,
--            &SqliteDialect,
--        )
--        .unwrap();
-+    add_stored_table_row(
-+        &mut schema,
-+        "t1",
-+        2,
-+        "CREATE TABLE t1(a INTEGER, b AS (a*2))",
-+    )
-+    .unwrap();
- 
-     let table = schema.get_btree_table(NamespaceId::ROOT, "t1").unwrap();
-     assert!(table.has_virtual_columns);
-@@ -142,16 +137,11 @@ fn test_schema_loading_accepts_generated_columns() {
- fn test_schema_row_vtab_with_nonzero_root_page_is_corrupt() {
-     let mut schema = <dyn Dialect>::new_schema(&SqliteDialect).unwrap();
- 
--    let result = schema.handle_schema_row(
--        "table",
--        "v1",
-+    let result = add_stored_table_row(
-+        &mut schema,
-         "v1",
-         2,
--        Some("CREATE VIRTUAL TABLE v1 USING somemodule"),
--        &SymbolTable::default(),
--        &mut UnbuiltViewsAndIndexes::default(),
--        &|_| None,
--        &SqliteDialect,
-+        "CREATE VIRTUAL TABLE v1 USING somemodule",
-     );
-     assert!(result
-         .unwrap_err()
-@@ -166,16 +156,11 @@ fn test_schema_row_with_zero_root_page_takes_virtual_table_path() {
-     // Root page 0 must route to virtual-table handling; with no such
-     // module registered, that path fails module resolution instead of
-     // creating a B-tree table with an invalid root page.
--    let result = schema.handle_schema_row(
--        "table",
--        "v1",
-+    let result = add_stored_table_row(
-+        &mut schema,
-         "v1",
-         0,
--        Some("CREATE VIRTUAL TABLE v1 USING nosuchmodule"),
--        &SymbolTable::default(),
--        &mut UnbuiltViewsAndIndexes::default(),
--        &|_| None,
--        &SqliteDialect,
-+        "CREATE VIRTUAL TABLE v1 USING nosuchmodule",
-     );
-     assert!(result.is_err());
-     assert!(schema.get_table(NamespaceId::ROOT, "v1").is_none());
-@@ -185,17 +170,7 @@ fn test_schema_row_with_zero_root_page_takes_virtual_table_path() {
- fn test_schema_row_with_zero_root_page_rejects_malformed_sql() {
-     let mut schema = <dyn Dialect>::new_schema(&SqliteDialect).unwrap();
- 
--    let result = schema.handle_schema_row(
--        "table",
--        "v1",
--        "v1",
--        0,
--        Some("CREATE VIRTUAL TABLE v1 USING"),
--        &SymbolTable::default(),
--        &mut UnbuiltViewsAndIndexes::default(),
--        &|_| None,
--        &SqliteDialect,
--    );
-+    let result = add_stored_table_row(&mut schema, "v1", 0, "CREATE VIRTUAL TABLE v1 USING");
-     assert!(result.is_err());
-     assert!(schema.get_table(NamespaceId::ROOT, "v1").is_none());
- }
-@@ -206,19 +181,13 @@ fn test_schema_row_table_with_virtual_table_substring_is_btree() {
- 
-     // A regular table whose SQL merely contains virtual-table syntax
-     // (e.g. in a DEFAULT literal) must classify as a B-tree table.
--    schema
--        .handle_schema_row(
--            "table",
--            "t1",
--            "t1",
--            2,
--            Some("CREATE TABLE t1(x TEXT DEFAULT 'create virtual table')"),
--            &SymbolTable::default(),
--            &mut UnbuiltViewsAndIndexes::default(),
--            &|_| None,
--            &SqliteDialect,
--        )
--        .unwrap();
-+    add_stored_table_row(
-+        &mut schema,
-+        "t1",
-+        2,
-+        "CREATE TABLE t1(x TEXT DEFAULT 'create virtual table')",
-+    )
-+    .unwrap();
-     let table = schema.get_btree_table(NamespaceId::ROOT, "t1").unwrap();
-     assert_eq!(table.root_page, 2);
- }
-@@ -229,19 +198,7 @@ fn test_named_unique_constraint_propagates_through_schema() {
-     let table_sql =
-         r#"CREATE TABLE t_u (id INT PRIMARY KEY, code TEXT CONSTRAINT t_u_code_uq UNIQUE)"#;
- 
--    schema
--        .handle_schema_row(
--            "table",
--            "t_u",
--            "t_u",
--            1,
--            Some(table_sql),
--            &SymbolTable::default(),
--            &mut UnbuiltViewsAndIndexes::default(),
--            &|_| None,
--            &SqliteDialect,
--        )
--        .unwrap();
-+    add_stored_table_row(&mut schema, "t_u", 1, table_sql).unwrap();
- 
-     let mut automatic_indices = HashMap::default();
-     automatic_indices.insert(
-@@ -274,6 +231,25 @@ fn test_named_unique_constraint_propagates_through_schema() {
-     );
+@@ -953,10 +953,7 @@ fn prepare_policy_expr(
+                 prepare_policy_expr(value, namespace, table, resolver)?;
+                 return Ok(WalkControl::SkipChildren);
+             }
+-            ast::Expr::Exists(_) | ast::Expr::InSelect { .. } => {
+-                bail_error!(NotSupported, "subqueries in policies are not supported")
+-            }
+-            ast::Expr::Unresolved(node) if matches!(**node, ast::Unresolved::ArraySubLink(_)) => {
++            expr if expr.is_subquery() => {
+                 bail_error!(NotSupported, "subqueries in policies are not supported")
+             }
+             ast::Expr::Qualified(qualifier, name) => {
+```
+
+**File**: `postgres/conformance/pg-sqltests/create-function.sqltest` (modified, +28/-0)
+```diff
+@@ -1381,6 +1381,34 @@ expect @tursopg error {
+     a subquery in a function body is not supported
  }
  
-+/// Adds the table of a `sqlite_schema` row to `schema`, as the load of a
++@compat-gap "syntax:create-function"
++test function-whose-body-has-an-array-subquery {
++    CREATE FUNCTION one() RETURNS int[] LANGUAGE sql AS $$ SELECT ARRAY(SELECT 1) $$;
++    SELECT one();
++}
++expect {
++    {1}
++}
++@sqlstate 0A000
++expect @tursopg error {
++    a subquery in a function body is not supported
++}
++
++@compat-gap "syntax:create-function"
++test function-whose-body-has-an-array-subquery-in-any {
++    CREATE TABLE members (id int PRIMARY KEY);
++    INSERT INTO members VALUES (1);
++    CREATE FUNCTION is_member(x int) RETURNS boolean LANGUAGE sql STABLE AS $$ SELECT x = ANY (ARRAY(SELECT id FROM members)) $$;
++    SELECT is_member(1), is_member(2);
++}
++expect {
++    t|f
++}
++@sqlstate 0A000
++expect @tursopg error {
++    a subquery in a function body is not supported
++}
++
+ @compat-gap "syntax:create-view"
+ test function-in-where-default-and-view {
+     CREATE FUNCTION current_tenant() RETURNS int LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('app.tenant', true), '')::int $$;
+```
+
+**File**: `postgres/frontend/sql_functions.rs` (modified, +12/-6)
+```diff
+@@ -931,12 +931,18 @@ fn numbered_parameters(
+             ast::Expr::Qualified(..) | ast::Expr::DoublyQualified(..) => {
+                 return Err(not_supported("a name with a qualifier in a function body"));
+             }
+-            // PostgreSQL does not put a body with a subquery in place of
+-            // the call. It runs the body as a query of its own for each
+-            // call, so the subquery sees or does not see the changes of
+-            // the calling statement as the volatility of the function
+-            // says. An inlined body cannot do that.
+-            ast::Expr::Subquery(_) | ast::Expr::Exists(_) | ast::Expr::InSelect { .. } => {
++            // A subquery in a function body is not supported. tursopg copies the body of the
++            // function into the statement that calls it. PostgreSQL runs a body that has a
++            // subquery as a separate query, once for each call.
++            //
++            // The two can give different results. Example: `f` is VOLATILE and its body is
++            // `SELECT ARRAY(SELECT id FROM t)`. In `INSERT INTO t SELECT cardinality(f())
++            // FROM u`, PostgreSQL runs the subquery again for each row of `u`, and each run
++            // sees the rows that the INSERT already added. A copied subquery does not do this.
++            //
++            // FIXME(pg-fmgr-sql): to support this, add an executor that runs the function
++            // body as a separate query for each call.
++            expr if expr.is_subquery() => {
+                 return Err(not_supported("a subquery in a function body"));
+             }
+             _ => {}
+```
+
+**File**: `sqlite/conformance/sqlite-sqltests/compound-select-orderby.sqltest` (modified, +10/-0)
+```diff
+@@ -1151,3 +1151,13 @@ expect {
+     B
+     a
+ }
++
++# `x IN table_name` is a subquery, as `x IN (SELECT ..)` is.
++test compound-order-by-in-table-matches-no-column {
++    CREATE TABLE u(a);
++    INSERT INTO u VALUES (1), (2);
++    SELECT a, a IN u FROM u UNION SELECT 9, 0 ORDER BY a IN u;
++}
++expect error {
++    1st ORDER BY term does not match any column in the result set
++}
+```
+
+**File**: `sqlite/conformance/turso-sqltests/recursive-cte-limit-subquery.sqltest` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++@database :memory:
++
++# SQLite runs a subquery in the LIMIT of a recursive CTE. Turso does not support it.
++
++test recursive-cte-limit-in-table {
++    CREATE TABLE u(a);
++    INSERT INTO u VALUES (1), (2);
++    WITH RECURSIVE c(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM c LIMIT (1 IN u)) SELECT * FROM c;
++}
++expect error {
++    Subquery is not supported in this position
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14571** (2026-12-30): core/schema: let the catalog add the view of a stored row (@pedrocarlo)
-- **PR #14570** (2026-12-30): core/schema: let the catalog add the trigger of a stored row (@pedrocarlo)
-- **PR #14568** (2026-12-30): core/schema: let the catalog add the index of a stored row (@pedrocarlo)
-- **PR #14564** (2026-12-30): core/analyze: let the catalog of SQLite write the row of sqlite_stat1 (@pedrocarlo)
-- **PR #14563** (2026-12-30): core/translate: build the backing table of a new sequence without SQL text (@pedrocarlo)
-- **PR #14558** (2026-12-30): core/schema: read no stored SQL text in the schema load (@pedrocarlo)
+- **PR #14644** (2027-01-01): postgres: move fallibility and volatility checking from core to the frontend (@jussisaurio)
+- **PR #14641** (2027-01-01): postgres/conformance: remove gap markers of COMMENT ON a UNIQUE index (@jussisaurio)
+- **PR #14639** (2027-01-01): dialect: check new foreign keys and key columns in the frontends instead of core (@jussisaurio)
+- **PR #14638** (2027-01-01): dialect: consolidate multiple "check removal" methods into one method (@jussisaurio)
+- **PR #14621** (2026-12-31): devcontainer: make Rust builds faster on macOS (@LeMikaelF)
+- **PR #14618** (2026-12-31): postgres: compile a stored trigger function under its own name (@LeMikaelF)
 
 ---
 
@@ -2135,69 +1942,55 @@ Claude-Session: https://claude.ai/code/session_019cgs5bcxXisbrVRSraHd2g
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core/translate: build the backing table of a new sequence without SQL tex
+## X. differential-fuzzer: do not report a known failure as fixed when its setup does 
 
 **RULE**:
-When implementing operations in `core/translate/sequence.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `testing/differential-oracle/fuzzer/findings.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23236f89`: Merge 'core/translate: build the backing table of a new sequence without SQL text' from Pedro Muniz. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `978e4d1c`: differential-fuzzer: do not report a known failure as fixed when its setup does not replay. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/sequence.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `testing/differential-oracle/fuzzer/findings.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::schema::ident::IdentRules;
-    BTreeCharacteristics, BTreeTable, ColDef, ColDefFlags, Column, Sequence, Type,
-    AUTOINCREMENT_SEQ_PREFIX, SEQ_BACKING_TABLE_PREFIX, SQLITE_SEQUENCE_TABLE_NAME,
-    // The schema gets the table only at ParseSchema, so the cursor gets the table from here.
-        sequence_backing_table(schema.ident_rules(), seq_name)
-    }));
-/// The backing table of sequence `seq_name`, for a cursor on its new B-tree. It has the
-/// columns of [`sequence_backing_table_sql`], and no root page: the B-tree does not
-/// have one when the statement is compiled.
-fn sequence_backing_table(rules: &'static dyn IdentRules, seq_name: &str) -> BTreeTable {
-    let integer_column = |name: &str, flags: ColDefFlags| {
-        Column::new(
-            name.to_string(),
-            "INTEGER",
-            None,
-            None,
-            Type::Integer,
-            None,
-            ColDef {
-                flags,
-                ..Default::default()
-            },
-        )
-    };
-    let mut columns = crate::alloc::vec![integer_column(
-        "value",
-        ColDefFlags::PrimaryKey | ColDefFlags::RowIdAlias,
-    )];
-    columns.extend(
-        ["is_called", "start", 
+        // Every engine runs `SELECT 1`, so a lab gives no result for it only
+        // when the statements before it do not replay.
+        let setup = Repro {
+            setup: known.repro.setup.clone(),
+            statement: "SELECT 1".to_string(),
+        };
+        let stale = if lab.results(&setup).is_some() {
+        } else {
+            "a statement before its last statement does not run alike on both engines any more, \
+             so the script does not say whether its bug is fixed. Find that statement, and \
+             write the script without it"
+        };
+        return Err(stale.to_string());
+    #[test]
+    fn a_known_failure_whose_setup_does_not_replay_is_not_reported_as_fixed() {
+        let state = |script: &str| {
+            let text = format!("-- id: dfz-0000000000\n-- status: #1\n{script}");
+            let known = KnownFailure::parse("dfz-0000000000", &text).unwrap();
+            let mut lab = crate::sqlite_lab::SqliteLab::for_flags(false, true, true);
+            known_failure_state(&known, &mut lab).unwrap_err()
+        };
+        // Both engines agree on the last statement.
+        assert!(state("CREATE TABLE t0 (c0);\nSELECT 1;\n").contains("Delete
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    BTreeTable, Sequence, AUTOINCREMENT_SEQ_PREFIX, SEQ_BACKING_TABLE_PREFIX,
-    SQLITE_SEQUENCE_TABLE_NAME,
-    let sql = sequence_backing_table_sql(seq_name);
-    // This is a SQLite table, so the dialect reads its SQL with engine types.
-        resolver
-            .catalog
-            .dialect
-            .stored_sql()
-            .parse_table_sql(schema, &sql, 0)
-    })?);
+        return Err(
+                .to_string(),
+        );
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23236f89` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `978e4d1c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

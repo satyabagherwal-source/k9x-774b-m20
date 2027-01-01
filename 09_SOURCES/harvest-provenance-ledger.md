@@ -23433,3 +23433,5 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `9546d4e1` | Multi-dimensional audit evidence | 2027-01-01T15:58:55.560Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `99a2f7c2` | Multi-dimensional audit evidence | 2027-01-01T15:59:07.827Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5c072b92` | Multi-dimensional audit evidence | 2027-01-01T15:59:10.358Z |
+| `learn-huggingface-openuncensored-ergo-uncensored` | `https://huggingface.co/OpenUncensored/Ergo-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2027-01-01T16:14:50.346Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `e9fd2759` | Multi-dimensional audit evidence | 2027-01-01T16:15:05.423Z |

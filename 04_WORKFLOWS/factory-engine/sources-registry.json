@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-01T15:06:31.555Z",
-    "lastVerified": "2027-01-01T15:06:31.555Z",
+    "lastChecked": "2027-01-01T16:15:01.659Z",
+    "lastVerified": "2027-01-01T16:15:01.659Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T15:59:14.580Z",
-    "lastVerified": "2027-01-01T15:59:14.580Z",
+    "lastChecked": "2027-01-01T16:15:09.644Z",
+    "lastVerified": "2027-01-01T16:15:09.645Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1211,12 +1211,12 @@
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T04:16:02.995Z",
-    "lastVerified": "2026-12-31T04:16:02.995Z",
+    "lastChecked": "2027-01-01T16:15:03.579Z",
+    "lastVerified": "2027-01-01T16:15:03.579Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "30e75074cf6ee2f07135cf6d19476d7e73916e2c10f2f9d10a0a7aa4d711682b",
+    "contentHash": "c2360c9a4623ab0fdaf2551f1de0f86efc330208e2405ee584d7013b007be9e9",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
@@ -1224,12 +1224,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sharkdp-fd": {
-    "name": "sharkdp/fd",
+    "name": "fd",
     "officialUrl": "https://github.com/sharkdp/fd",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T16:21:24.336Z",
-    "lastVerified": "2026-12-30T16:21:24.336Z",
+    "lastChecked": "2027-01-01T16:14:46.686Z",
+    "lastVerified": "2027-01-01T16:14:46.686Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sharkdp-fd",
@@ -1238,7 +1238,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5affead9"
   },
   "hf-qwen-qwen-image-2.1": {
     "name": "Qwen/Qwen-Image-2.1",
@@ -1772,8 +1773,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T06:24:41.742Z",
-    "lastVerified": "2027-01-01T06:24:41.742Z",
+    "lastChecked": "2027-01-01T16:14:56.667Z",
+    "lastVerified": "2027-01-01T16:14:56.667Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -4412,9 +4413,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-31T07:34:47.297Z",
+    "lastChecked": "2027-01-01T16:14:54.167Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-31T07:34:47.297Z"
+    "lastVerified": "2027-01-01T16:14:54.167Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -9628,9 +9629,9 @@
   "jinxiansen-swiftui": {
     "name": "SwiftUI",
     "officialUrl": "https://github.com/Jinxiansen/SwiftUI",
-    "lastChecked": "2026-12-28T15:38:49.452Z",
+    "lastChecked": "2027-01-01T16:14:51.803Z",
     "revisionIdentifier": "d8192c12",
-    "lastVerified": "2026-12-28T15:38:49.452Z"
+    "lastVerified": "2027-01-01T16:14:51.803Z"
   },
   "iaincollins-structured-data-testing-tool": {
     "name": "structured-data-testing-tool",
@@ -16245,6 +16246,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
     "contentHash": "3261f473960a16d072db179d40e81b826200933015d2944443e31943e5cf07e4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openuncensored-ergo-uncensored": {
+    "name": "OpenUncensored/Ergo-Uncensored",
+    "officialUrl": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T16:14:49.226Z",
+    "lastVerified": "2027-01-01T16:14:49.226Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
+    "contentHash": "6d616715d5161345642bb968bdd5a5330a7f1c4ae18aff73bd30d15fc05f408a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

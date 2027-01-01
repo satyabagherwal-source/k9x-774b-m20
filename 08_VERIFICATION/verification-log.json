@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-S0T9",
-    "timestamp": "2026-12-30T15:08:15.261Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "361dd4a956e0df3022ee15b6e98d42293a94e0c2ff2673edad061008e3c4b151",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-G54U",
-    "timestamp": "2026-12-30T15:27:00.606Z",
-    "repository": "ccore/Qwen3.5-4B-3D-Coder",
-    "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-    "contentHash": "99f87cecbdf94e06284c3ff74e2cf6153a0d7321bf50c499b2c00795a6233920",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-G6ZD",
     "timestamp": "2026-12-30T15:27:03.001Z",
     "repository": "ducaale/xh",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "4bc014fd188d05856faa61fe7c1e0f22e4441d9545d339859418e353b220e48a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-1CRP",
+    "timestamp": "2027-01-01T16:14:50.341Z",
+    "repository": "OpenUncensored/Ergo-Uncensored",
+    "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
+    "contentHash": "6d616715d5161345642bb968bdd5a5330a7f1c4ae18aff73bd30d15fc05f408a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-1OEI",
+    "timestamp": "2027-01-01T16:15:05.418Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "c2360c9a4623ab0fdaf2551f1de0f86efc330208e2405ee584d7013b007be9e9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

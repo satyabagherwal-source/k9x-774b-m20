@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T15:59:10.368Z",
+  "last_updated": "2027-01-01T16:15:05.433Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9517,14 +9517,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "e4284bf5726f90d11fcb850f9a3aab59d8e82af2c5dc77f41356d0af4050c32c",
-      "verified_at": "2027-01-01T07:08:05.260Z",
+      "content_hash": "c2360c9a4623ab0fdaf2551f1de0f86efc330208e2405ee584d7013b007be9e9",
+      "verified_at": "2027-01-01T16:15:05.432Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T07:08:05.260Z"
+      "last_updated": "2027-01-01T16:15:05.432Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -21232,14 +21232,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openuncensored-ergo-uncensored",
-      "content_hash": "45823e098c78f9656a26991764aa7bd8e2d48b95d26237b2001cc0eb1ec98a6c",
-      "verified_at": "2026-12-18T06:43:25.341Z",
+      "content_hash": "6d616715d5161345642bb968bdd5a5330a7f1c4ae18aff73bd30d15fc05f408a",
+      "verified_at": "2027-01-01T16:14:50.440Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T06:43:25.341Z"
+      "last_updated": "2027-01-01T16:14:50.440Z"
     },
     "RecursiveSI/flint-v1.1": {
       "repository": "RecursiveSI/flint-v1.1",
