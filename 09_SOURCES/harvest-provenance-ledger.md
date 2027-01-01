@@ -23408,3 +23408,6 @@ Every entry in this ledger must capture:
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `2136ce91` | Multi-dimensional audit evidence | 2027-01-01T12:57:28.355Z |
 | `learn-huggingface-ibm-granite-granite-docling-v2-500m` | `https://huggingface.co/ibm-granite/granite-docling-v2-500m` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2027-01-01T13:20:51.780Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a75c9d62` | Multi-dimensional audit evidence | 2027-01-01T13:21:09.920Z |
+| `learn-huggingface-amazon-fmr-ergo` | `https://huggingface.co/Amazon-FMR/Ergo` | `hf-amazon-` | Multi-dimensional audit evidence | 2027-01-01T13:45:15.546Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `64d0213f` | Multi-dimensional audit evidence | 2027-01-01T13:45:17.172Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `a554d199` | Multi-dimensional audit evidence | 2027-01-01T13:45:25.161Z |

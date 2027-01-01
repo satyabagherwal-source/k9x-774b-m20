@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "2ae568d1",
+    "sourceVersion": "64d0213f",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "98bf5792404667912fea09a03d5e097cee95977f5cb6f60a29261d6ebb1d73f2",
-    "lastHarvestedAt": "2026-12-30T14:15:37.013Z",
+    "contentHash": "424891e20d9963d438e0e0573c6a35927e9b8744e2640a7ab797b6b8b0abec6f",
+    "lastHarvestedAt": "2027-01-01T13:45:17.172Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -3963,10 +3963,10 @@
     "repository": "argoproj/argo-events",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-events",
-    "sourceVersion": "57185e78",
+    "sourceVersion": "a554d199",
     "license": "Apache-2.0",
-    "contentHash": "2f39853c3bbe4fddfe8a6aebbfaf82f729f0aee7f08942796b9203b59853c097",
-    "lastHarvestedAt": "2026-12-27T01:34:37.982Z",
+    "contentHash": "162ec0848acf280a8979b5d346a70f871b7a5ef4e6be9279e0d89239d0c7d8c8",
+    "lastHarvestedAt": "2027-01-01T13:45:25.161Z",
     "learningId": "learn-github-argoproj-argo-events"
   },
   "helixdb-helix-db": {
@@ -13855,8 +13855,8 @@
     "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo",
     "sourceVersion": "hf-amazon-fmr-ergo",
     "license": "Open-Source",
-    "contentHash": "05b2fb8b8ea0ebaece4771028a4baa85b4421b25bbce7d980274dd82502d3c3f",
-    "lastHarvestedAt": "2026-12-18T05:08:19.566Z",
+    "contentHash": "f5ce5b95d350b64a073e066f1aef349a7556550ca6d6529c9d8e455d03727913",
+    "lastHarvestedAt": "2027-01-01T13:45:15.546Z",
     "learningId": "learn-huggingface-amazon-fmr-ergo"
   },
   "gary23w-f-ck_data_brokers": {

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
   "source_version": "hf-amazon-fmr-ergo",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T05:08:19.928Z",
+  "timestamp": "2027-01-01T13:45:16.102Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-amazon-fmr-ergo",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) (Revision: `hf-amazon-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T05:08:19.928Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T13:45:16.102Z`  
 > **Learning ID**: `learn-huggingface-amazon-fmr-ergo`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T05:08:18.549Z  
+> **Harvest Timestamp**: 2027-01-01T13:45:14.176Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 67266 downloads | 3353 likes
+- **Stars / Engagement**: 92672 downloads | 3478 likes
 
 ---
 

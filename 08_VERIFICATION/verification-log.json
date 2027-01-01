@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-CMGW",
-    "timestamp": "2026-12-30T12:08:19.136Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "be77b03d89814b9a5af514a93fd3094076f8222a0e5f80b75d2dbb836ff240cc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-FK71",
-    "timestamp": "2026-12-30T12:38:35.773Z",
-    "repository": "Nanbeige/Nanbeige4.3-33B",
-    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-    "contentHash": "703bf0ef10f918931dff35f0fcee3cd329d347534a9312ead3c0d34c3ea33e07",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-FM40",
-    "timestamp": "2026-12-30T12:38:38.256Z",
-    "repository": "lapce/lapce",
-    "learningId": "learn-github-lapce-lapce",
-    "contentHash": "6024ab68b28e40b40f59af91a553b7b167774b5389e8c7af0a8b77748429c45a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-FQ97",
     "timestamp": "2026-12-30T12:38:43.627Z",
     "repository": "jordond/MaterialKolor",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "01d1b978b4b93729327cd9e5100adb752876e72bf795fc2fcbac3dcb417e8856",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-OZRO",
+    "timestamp": "2027-01-01T13:45:15.540Z",
+    "repository": "Amazon-FMR/Ergo",
+    "learningId": "learn-huggingface-amazon-fmr-ergo",
+    "contentHash": "f5ce5b95d350b64a073e066f1aef349a7556550ca6d6529c9d8e455d03727913",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-P10U",
+    "timestamp": "2027-01-01T13:45:17.166Z",
+    "repository": "iii-hq/iii",
+    "learningId": "learn-github-iii-hq-iii",
+    "contentHash": "424891e20d9963d438e0e0573c6a35927e9b8744e2640a7ab797b6b8b0abec6f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-P76R",
+    "timestamp": "2027-01-01T13:45:25.155Z",
+    "repository": "argoproj/argo-events",
+    "learningId": "learn-github-argoproj-argo-events",
+    "contentHash": "162ec0848acf280a8979b5d346a70f871b7a5ef4e6be9279e0d89239d0c7d8c8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

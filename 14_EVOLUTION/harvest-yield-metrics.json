@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T13:21:09.927Z",
-  "total_cycles_completed": 21904,
-  "total_learnings_persisted": 21904,
-  "total_rules_promoted": 18349,
+  "last_updated": "2027-01-01T13:45:25.169Z",
+  "total_cycles_completed": 21907,
+  "total_learnings_persisted": 21907,
+  "total_rules_promoted": 18351,
   "history": [
-    {
-      "timestamp": "2026-12-31T18:42:08.762Z",
-      "repository": "sqldelight/sqldelight",
-      "learningId": "learn-github-sqldelight-sqldelight",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T18:42:16.052Z",
-      "repository": "HelixDB/helix-db",
-      "learningId": "learn-github-helixdb-helix-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T18:57:25.756Z",
-      "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T18:57:40.633Z",
       "repository": "trailbaseio/trailbase",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T13:21:09.927Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T13:45:15.554Z",
+      "repository": "Amazon-FMR/Ergo",
+      "learningId": "learn-huggingface-amazon-fmr-ergo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T13:45:17.180Z",
+      "repository": "iii-hq/iii",
+      "learningId": "learn-github-iii-hq-iii",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T13:45:25.169Z",
+      "repository": "argoproj/argo-events",
+      "learningId": "learn-github-argoproj-argo-events",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

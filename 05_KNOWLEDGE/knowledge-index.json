@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T13:21:20.819Z",
+  "last_updated": "2027-01-01T13:45:39.959Z",
   "total_verified_learnings": 9466,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43856,
+  "total_items": 43862,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -245065,8 +245065,8 @@
       "slug": "argoproj-argo-events",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-events",
-      "source_version": "57185e78",
-      "content_hash": "2f39853c3bbe4fddfe8a6aebbfaf82f729f0aee7f08942796b9203b59853c097",
+      "source_version": "a554d199",
+      "content_hash": "162ec0848acf280a8979b5d346a70f871b7a5ef4e6be9279e0d89239d0c7d8c8",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "promoted_rules": [
@@ -245144,6 +245144,11 @@
           "number": 16100,
           "title": "re-render EventSources and Sensors when the EventBus config changes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16975,
+          "title": "bump cloud.google.com/go/pubsub/v2 from 2.9.0 to 2.10.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245151,7 +245156,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T01:34:37.473Z",
+      "verified_at": "2027-01-01T13:45:24.629Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245193,10 +245198,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "repository": "argoproj/argo-events",
-      "source_version": "57185e78",
-      "content_hash": "0ff9e58e6b868beca35b4626d2f8d813162c8e2b2b63144d2d905c241cf585c4",
+      "source_version": "a554d199",
+      "content_hash": "26e5af876bd5fa2fd9380166e47945fdf272d682cbf7bdd66e9ab868739225cc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T01:34:38.753Z"
+      "persisted_at": "2027-01-01T13:45:26.146Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events",
@@ -245205,10 +245210,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-events-verification-protocol-empirical-defect-shield-for-argoproj-.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-events",
       "repository": "argoproj/argo-events",
-      "source_version": "57185e78",
-      "content_hash": "b01f8d73faa66e305e3ed3cf3cef10ef6de5c3c59b2e5a5edfa6fb6372e5501b",
+      "source_version": "a554d199",
+      "content_hash": "e9dacb9e919c8a10b843574b5625794a8bd08f668d0f6786ab628333bf8c0e20",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T01:34:39.070Z"
+      "persisted_at": "2027-01-01T13:45:26.721Z"
     },
     "learn-github-rqlite-rqlite": {
       "learning_id": "learn-github-rqlite-rqlite",
@@ -245543,9 +245548,9 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dc7725636b96e9cc71c6de1f468222fbba562632eb04fcbcc4e3d4353cd68ae",
+      "content_hash": "9b3096f61a1eed99bc47ef9e309bdd4f2e046aa1ef1921de8547f39c5d0a36b7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T01:34:46.343Z"
+      "persisted_at": "2027-01-01T13:45:39.478Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings",
@@ -245555,9 +245560,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-events-learnings",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "d533c2ea9df9b6a4f6718cac559fdaea06ca36ee0048d2465758481b9a4970e8",
+      "content_hash": "76cde2b0e846179cd62640c415bf22a42e800e5fc9a8a71a4e219b74303e9d00",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T01:34:46.660Z"
+      "persisted_at": "2027-01-01T13:45:39.959Z"
     },
     "learn-huggingface-lilylilith-qi_2-1_anyangle": {
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
@@ -254889,8 +254894,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "2ae568d1",
-      "content_hash": "98bf5792404667912fea09a03d5e097cee95977f5cb6f60a29261d6ebb1d73f2",
+      "source_version": "64d0213f",
+      "content_hash": "424891e20d9963d438e0e0573c6a35927e9b8744e2640a7ab797b6b8b0abec6f",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -255013,6 +255018,11 @@
           "number": 16628,
           "title": "ci(bench): fit the parallel builds to the memory of the runner",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16974,
+          "title": "serve iii.dev/components from the site's bucket, like the docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255020,7 +255030,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T14:15:36.458Z",
+      "verified_at": "2027-01-01T13:45:16.638Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255062,10 +255072,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "2ae568d1",
-      "content_hash": "030f85af64366c2e53f057319d5737cfbb964d02243871f1b4956562256a225e",
+      "source_version": "64d0213f",
+      "content_hash": "189e660ba7e1afce3e88af1c8f1e46c2a5ffc3cb0cf462d3866882cf5e92a53c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T14:15:37.838Z"
+      "persisted_at": "2027-01-01T13:45:18.271Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -255086,10 +255096,10 @@
       "relative_path": "08_VERIFICATION/iii-hq-iii-verification-protocol-empirical-defect-shield-for-iii-hq-iii.md",
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "2ae568d1",
-      "content_hash": "d70b706830686684b653c460608a96da763342c49619fdb804584c64ba2a4ae5",
+      "source_version": "64d0213f",
+      "content_hash": "7e1fc5dd63c831cfee3eacb4621b7e8a317e4f1a2a218d89ba465cfb5c4dd303",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T14:15:38.688Z"
+      "persisted_at": "2027-01-01T13:45:19.478Z"
     },
     "learn-github-meshery-meshery": {
       "learning_id": "learn-github-meshery-meshery",
@@ -255409,9 +255419,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9e4f1295a55ef6a20989fba3a036d18ba665f62aced84cf01a3921dd4902978",
+      "content_hash": "7f2fc27dff70fb04c7d5d666a8cf543edeafbb5dd0b2164339911898fd9a3945",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T14:15:58.190Z"
+      "persisted_at": "2027-01-01T13:45:34.966Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -255433,9 +255443,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dbc2c951cb6e16f5e5de107548caa3ec9e024030b0d9e2a382f4ba9911c221a",
+      "content_hash": "a2afe5d7f45dae78d164008b8c284859faaca38dc9576ce6a483adcc03e7c65d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T14:15:59.020Z"
+      "persisted_at": "2027-01-01T13:45:35.908Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -419107,7 +419117,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
       "source_version": "hf-amazon-fmr-ergo",
-      "content_hash": "05b2fb8b8ea0ebaece4771028a4baa85b4421b25bbce7d980274dd82502d3c3f",
+      "content_hash": "f5ce5b95d350b64a073e066f1aef349a7556550ca6d6529c9d8e455d03727913",
       "dossier_path": "07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md",
       "promoted_rules": [],
@@ -419116,7 +419126,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T05:08:19.189Z",
+      "verified_at": "2027-01-01T13:45:14.891Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -419223,9 +419233,9 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-fmr-ergo-learnings Core Invariants",
       "repository": "hf-amazon-fmr-ergo-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7e363e19424f401bb73572578132a8a1573dd68fa9272d2c7250a08afd8142c",
+      "content_hash": "ef54a017d28932cdc86a30f599a54170bd0216cfa296bd0560a6bdf0a501255c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T05:08:45.072Z"
+      "persisted_at": "2027-01-01T13:45:36.913Z"
     },
     "rule-11626": {
       "learning_id": "rule-11626",
@@ -485431,10 +485441,10 @@
       "relative_path": "12_DECISIONS/ADR-iii-hq-iii-adr-subsystem-boundary-modular-decoupling-in-iii-hq-iii.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "2ae568d1",
-      "content_hash": "bba811da659490180ca94d0b45c9816947adb50991b20a03fb79d264250816e5",
+      "source_version": "64d0213f",
+      "content_hash": "796eb53c7f211dc1370b5c3a242a4ae63b36d6db1d9aba36cdcd52a105d33717",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T14:15:38.302Z"
+      "persisted_at": "2027-01-01T13:45:18.797Z"
     },
     "rule-13362": {
       "learning_id": "rule-13362",
@@ -485534,9 +485544,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8fe4a67f8592da84645ac960c8f92186087b0531022528efa78bfd52c21a657",
+      "content_hash": "8db2cede660b1fd36a1244ea5dc117af4d0f963cd61abb7c50e73495805d1699",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T14:15:58.635Z"
+      "persisted_at": "2027-01-01T13:45:35.449Z"
     },
     "rule-13365": {
       "learning_id": "rule-13365",
@@ -619390,6 +619400,82 @@
       "content_hash": "88086b0f6dc91318e66f71cc406e99d526168c01389e6dbe698d72b7c0096292",
       "domain_letter": "F",
       "persisted_at": "2027-01-01T13:21:17.345Z"
+    },
+    "rule-16974": {
+      "learning_id": "rule-16974",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16974,
+      "title": "serve iii.dev/components from the site's bucket, like the docs",
+      "source_url": "https://github.com/iii-hq/iii",
+      "source_version": "64d0213f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T13:45:16.638Z"
+    },
+    "candidate_directive-serve-iii-dev-components-from-the-site-s-bucket-like-the-docs": {
+      "item_id": "candidate_directive-serve-iii-dev-components-from-the-site-s-bucket-like-the-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P1FU-serve-iii-dev-components-from-the-site-s-bucket-like-the-docs.md",
+      "title": "serve iii.dev/components from the site's bucket, like the docs",
+      "repository": "iii-hq/iii",
+      "source_version": "64d0213f",
+      "content_hash": "d91d3fdd53a3c7ebf57d0f48910755db99e9bfe7de48de4440ed0bf6a1acacb7",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T13:45:17.708Z"
+    },
+    "rule-16975": {
+      "learning_id": "rule-16975",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16975,
+      "title": "bump cloud.google.com/go/pubsub/v2 from 2.9.0 to 2.10.0",
+      "source_url": "https://github.com/argoproj/argo-events",
+      "source_version": "a554d199",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T13:45:24.629Z"
+    },
+    "candidate_directive-bump-cloud-google-com-go-pubsub-v2-from-2-9-0-to-2-10-0": {
+      "item_id": "candidate_directive-bump-cloud-google-com-go-pubsub-v2-from-2-9-0-to-2-10-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P7LA-bump-cloud-google-com-go-pubsub-v2-from-2-9-0-to-2-10-0.md",
+      "title": "bump cloud.google.com/go/pubsub/v2 from 2.9.0 to 2.10.0",
+      "repository": "argoproj/argo-events",
+      "source_version": "a554d199",
+      "content_hash": "478fb9773a0db8d3f54748c695ad7c13fc4fc91e119b1b6bd3304c34cad3051f",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T13:45:25.680Z"
+    },
+    "candidate_directive-website-serve-iii-dev-components-from-the-site-s-bucket-like-the-docs": {
+      "item_id": "candidate_directive-website-serve-iii-dev-components-from-the-site-s-bucket-like-the-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PEBK-website-serve-iii-dev-components-from-the-site-s-bucket-like-the-docs.md",
+      "title": "website): serve iii.dev/components from the site's bucket, like the docs",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6f94c8c099b6657e2284a04bfdcc77fcf4b5baa854043911a208ae104dde1a57",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T13:45:34.402Z"
+    },
+    "candidate_directive-deps-bump-cloud-google-com-go-pubsub-v2-from-2-9-0-to-2-10-0": {
+      "item_id": "candidate_directive-deps-bump-cloud-google-com-go-pubsub-v2-from-2-9-0-to-2-10-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PHTB-deps-bump-cloud-google-com-go-pubsub-v2-from-2-9-0-to-2-10-0.md",
+      "title": "deps): bump cloud.google.com/go/pubsub/v2 from 2.9.0 to 2.10.0",
+      "repository": "argoproj-argo-events-learnings",
+      "source_version": "HEAD",
+      "content_hash": "68277dbe5d620e80832f1be6623dfeeca2e569a8039aeaf66dc22d6f5779e0d7",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T13:45:38.928Z"
     }
   },
   "ai-builder-brain": {

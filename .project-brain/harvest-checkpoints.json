@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T13:21:09.931Z",
+  "last_updated": "2027-01-01T13:45:25.174Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3397,14 +3397,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iii-hq-iii",
-      "content_hash": "98bf5792404667912fea09a03d5e097cee95977f5cb6f60a29261d6ebb1d73f2",
-      "verified_at": "2026-12-30T14:15:37.023Z",
+      "content_hash": "424891e20d9963d438e0e0573c6a35927e9b8744e2640a7ab797b6b8b0abec6f",
+      "verified_at": "2027-01-01T13:45:17.184Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T14:15:37.023Z"
+      "last_updated": "2027-01-01T13:45:17.184Z"
     },
     "crawlseo/crawlseo": {
       "repository": "crawlseo/crawlseo",
@@ -6067,14 +6067,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-events",
-      "content_hash": "2f39853c3bbe4fddfe8a6aebbfaf82f729f0aee7f08942796b9203b59853c097",
-      "verified_at": "2026-12-27T01:34:37.992Z",
+      "content_hash": "162ec0848acf280a8979b5d346a70f871b7a5ef4e6be9279e0d89239d0c7d8c8",
+      "verified_at": "2027-01-01T13:45:25.173Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T01:34:37.992Z"
+      "last_updated": "2027-01-01T13:45:25.173Z"
     },
     "HelixDB/helix-db": {
       "repository": "HelixDB/helix-db",
@@ -20947,14 +20947,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-amazon-fmr-ergo",
-      "content_hash": "05b2fb8b8ea0ebaece4771028a4baa85b4421b25bbce7d980274dd82502d3c3f",
-      "verified_at": "2026-12-18T05:08:19.584Z",
+      "content_hash": "f5ce5b95d350b64a073e066f1aef349a7556550ca6d6529c9d8e455d03727913",
+      "verified_at": "2027-01-01T13:45:15.558Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T05:08:19.584Z"
+      "last_updated": "2027-01-01T13:45:15.558Z"
     },
     "gary23w/f-ck_data_brokers": {
       "repository": "gary23w/f-ck_data_brokers",

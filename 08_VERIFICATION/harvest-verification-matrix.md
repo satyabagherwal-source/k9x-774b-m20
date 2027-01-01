@@ -23375,3 +23375,6 @@
 | `CYCLE-20270101-ZJFH` | `2027-01-01T12:57:28.349Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16972` | Yes (`8118e5e2...`) |
 | `CYCLE-20270101-TMBG` | `2027-01-01T13:20:51.772Z` | `ibm-granite/granite-docling-v2-500m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | Yes (`a1a67f23...`) |
 | `CYCLE-20270101-U0BC` | `2027-01-01T13:21:09.912Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16973` | Yes (`01d1b978...`) |
+| `CYCLE-20270101-OZRO` | `2027-01-01T13:45:15.540Z` | `Amazon-FMR/Ergo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md` | Yes (`f5ce5b95...`) |
+| `CYCLE-20270101-P10U` | `2027-01-01T13:45:17.166Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16974` | Yes (`424891e2...`) |
+| `CYCLE-20270101-P76R` | `2027-01-01T13:45:25.155Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16975` | Yes (`162ec084...`) |

@@ -3,7 +3,7 @@
 > **Source Version**: `hf-amazon-fm`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T05:08:18.708Z  
+> **Timestamp**: 2027-01-01T13:45:14.309Z  
 > **Learning ID**: `learn-huggingface-amazon-fmr-ergo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T05:08:18.549Z  
+> **Harvest Timestamp**: 2027-01-01T13:45:14.176Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 67266 downloads | 3353 likes
+- **Stars / Engagement**: 92672 downloads | 3478 likes
 
 ---
 

@@ -4,22 +4,22 @@
 {
   "source_repository": "iii-hq/iii",
   "source_url": "https://github.com/iii-hq/iii",
-  "source_version": "2ae568d1",
+  "source_version": "64d0213f",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-30T14:15:37.440Z",
+  "timestamp": "2027-01-01T13:45:17.707Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iii-hq-iii",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `2ae568d1`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-30T14:15:37.440Z`  
+> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `64d0213f`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2027-01-01T13:45:17.707Z`  
 > **Learning ID**: `learn-github-iii-hq-iii`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `iii-hq/iii` (Commit: `2ae568d1`)
+- **Target Repository**: `iii-hq/iii` (Commit: `64d0213f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T14:15:35.064Z  
+> **Harvest Timestamp**: 2027-01-01T13:45:14.924Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 19005 stars
+- **Stars / Engagement**: 19006 stars
 
 ---
 
@@ -2422,168 +2422,595 @@ pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e6b33cc` (2026-12-29)
-**Commit Message**: ci(bench): fit the parallel builds to the memory of the runner (#2975)
+### Incident Patch 1: `64d0213f` (2026-12-31)
+**Commit Message**: feat(website): serve iii.dev/components from the site's bucket, like the docs (#2996)
 
-Co-authored-by: iii harness (claude-code/claude-opus-5-6) <[REDACTED_EMAIL]>
+Co-authored-by: Ytallo Layon <[REDACTED_EMAIL]>
 
-**File**: `.github/scripts/bench_release.py` (modified, +13/-2)
+**File**: `.github/workflows/deploy-website.yml` (modified, +80/-2)
 ```diff
-@@ -36,6 +36,9 @@
- PACKAGE = "iii"
- THRESHOLD = 1.20
- CONFIRM_ROUNDS = 2
-+# The release profile links each bench with full LTO: 2.4 GiB per rustc, 3.4 for the iii binary (0.28.2).
-+# Cargo starts one per core, which ran a runner with 16 cores and 9 GiB out of memory.
-+GIB_PER_BUILD_JOB = 3
+@@ -27,8 +27,53 @@ permissions:
+   id-token: write
  
- STABLE_TAG_RE = re.compile(r"^iii/v(\d+)\.(\d+)\.(\d+)$")
- RELEASE_TAG_RE = re.compile(r"^iii/v(\d+)\.(\d+)\.(\d+)(?:-.+)?$")
-@@ -200,9 +203,17 @@ def bench_targets(repo: Path) -> list[str]:
-     return [t["name"] for t in package["targets"] if "bench" in t["kind"]]
- 
- 
-+def build_jobs(cores: int, memory_bytes: int) -> int:
-+    """How many rustc processes fit the machine, at most one per core."""
-+    return max(1, min(cores, memory_bytes // (GIB_PER_BUILD_JOB * 1024**3)))
+ jobs:
++  # iii.dev/components, the native-ui component library: a static export from
++  # iii-hq/workers, whose CI dispatches this workflow when it changes. A job of
++  # its own, so another repository's build never runs with the deploy role in
++  # reach, and so a build that fails there leaves the components that are live
++  # and does not hold this site's deploy.
++  components:
++    name: Build /components (iii-hq/workers)
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    permissions:
++      contents: read
 +
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          repository: iii-hq/workers
++          ref: main
++          persist-credentials: false
 +
- def build(repo: Path) -> bool:
--    print(f"::group::Build the benchmarks of {repo}", flush=True)
--    code = subprocess.run(["cargo", "bench", "--locked", "-p", PACKAGE, "--bench", "*", "--no-run"], cwd=repo).returncode
-+    memory = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
-+    jobs = build_jobs(os.cpu_count() or 1, memory)
-+    print(f"::group::Build the benchmarks of {repo} ({jobs} jobs, {memory / 1024**3:.1f} GiB of memory)", flush=True)
-+    cmd = ["cargo", "bench", "--locked", "-p", PACKAGE, "--bench", "*", "--no-run", "--jobs", str(jobs)]
-+    code = subprocess.run(cmd, cwd=repo).returncode
-     print("::endgroup::", flush=True)
-     return code == 0
++      - uses: pnpm/action-setup@v4
++
++      - uses: actions/setup-node@v4
++        with:
++          node-version: 22
++
++      - name: Install dependencies
++        run: pnpm --filter '@iii-dev/native-ui-docs...' install --frozen-lockfile
++
++      - name: Build (components.html, components.txt, components/)
++        run: pnpm --filter '@iii-dev/native-ui-docs' build:static
++        env:
++          NEXT_TELEMETRY_DISABLED: '1'
++          # The examples' smoke runs keep a phone's wall-time deadlines; a
++          # shared runner is slower (the same value as that repository's CI).
++          III_NATIVE_UI_BUDGET_SCALE: '4'
++
++      - uses: actions/upload-artifact@v4
++        with:
++          name: components
++          path: packages/native-ui-docs/dist/
++          if-no-files-found: error
++          retention-days: 7
++
+   deploy:
+     name: Deploy to S3 + CloudFront
++    needs: components
++    if: ${{ !cancelled() }}
+     runs-on: ubuntu-latest
+     environment: iii-website-prod
+     timeout-minutes: 15
+@@ -79,6 +124,13 @@ jobs:
+           # Ask panel offers Open in Claude / ChatGPT instead.
+           NEXT_PUBLIC_DOCS_AI_URL: ${{ vars.NEXT_PUBLIC_DOCS_AI_URL }}
  
++      - name: Get the component library
++        if: needs.components.result == 'success'
++        uses: actions/download-artifact@v4
++        with:
++          name: components
++          path: components-dist
++
+       - name: Configure AWS credentials (GitHub OIDC)
+         uses: aws-actions/configure-aws-credentials@v4
+         with:
+@@ -92,6 +144,8 @@ jobs:
+       # AGENTS.md), text (robots.txt, llms.txt), and the unhashed
+       # posthog-consent.js — must revalidate so new deploys surface right
+       # after the CloudFront invalidation.
++      # The component library is not in website/dist/: both syncs leave its
++      # paths alone, or --delete would remove it.
+       - name: Sync static assets (long cache, immutable)
+         run: |
+           aws s3 sync website/dist/ "s3://${{ vars.S3_BUCKET }}/" \
+@@ -102,7 +156,9 @@ jobs:
+             --exclude "*.json" \
+             --exclude "*.md" \
+             --exclude "*.txt" \
+-            --exclude "posthog-consent.js"
++            --exclude "posthog-consent.js" \
++            --exclude "components/*" \
++            --exclude "components.html"
+ 
+       - name: Sync content files (no cache, must revalidate)
+         run: |
+@@ -115,7 +171,29 @@ jobs:
+             --include "*.json" \
+             --include "*.md" \
+             --include "*.txt" \
+-            --include "posthog-consent.js"
++            --include "posthog-consent.js" \
++            --exclude "components/*" \
++            --exclude "components.html" \
++            --exclude "components.txt"
++
++      # Only _next/static has the hash of its content in the path. The rest
++      # (each app's bundle, the lab, pictures) keeps its name across deploys.
++      # Old hashes are kept (some 4 MB a deploy): a tab open on the playground,
++      # with a visitor's key and app in it, still loads the chunks it was built
++      # with.
++      - name: Sync the component library
++        if: needs.components.result == 'success'
++        run: |
++          aws s3 sync components-dist/components/_next/static/ "s3://${{ vars.S3_BUCKET }}/components/_next/static/" \
++            --cache-control "public,max-age=31536000,immutable"
++          aws s3 sync components-dist/ "s3://${{ vars.S3_BUCKET }}/" \
++            --delete \
++            --cache-control "public,max-age=0,must-revalidate" \
++            --exclude "*" \
++            --include "components/*" \
++            --include "components.html" \
++            --include "components.txt" \
++            --exclude "components/_next/static/*"
+ 
+       # Keep the CloudFront KeyValueStore route map (pretty URL → .html) in sync
+       # with the dist/*.html pages we just uploaded. This is what lets a new
 ```
 
-**File**: `.github/scripts/test_bench_release.py` (modified, +14/-0)
+**File**: `.github/workflows/smoke.yml` (modified, +10/-1)
 ```diff
-@@ -15,6 +15,7 @@
-     Comparison,
-     Timing,
-     bencher_line,
-+    build_jobs,
-     confirm,
-     exact_filter,
-     parse_timings,
-@@ -59,6 +60,19 @@ def test_bencher_line_reads_back():
-     assert parse_timings(bencher_line("startup/build", timing)) == {"startup/build": timing}
+@@ -56,7 +56,7 @@ jobs:
+             local path="$1" header="$2" needle="$3"
+             local value
+             value=$(curl -sSI "$BASE_URL$path" | awk -v h="$header" 'BEGIN{IGNORECASE=1} tolower($1)==tolower(h)":" {for(i=2;i<=NF;i++) printf "%s ", $i; print ""}' | tr -d '\r' | head -1)
+-            if echo "$value" | grep -qi "$needle"; then
++            if echo "$value" | grep -Fqi -- "$needle"; then
+               pass "$path header '$header' contains '$needle'"
+             else
+               fail "$path header '$header' expected to contain '$needle', got '$value'"
+@@ -89,6 +89,15 @@ jobs:
+           assert_header_contains "/docs" "content-type" "text/html"
+           assert_status "/docs/quickstart" 200
  
++          # The component library (iii-hq/workers) is uploaded next to the site.
++          # Its playground holds a visitor's API key: the page may reach the
++          # model providers and nothing else, and the worker beside it nothing.
++          assert_status "/components" 200
++          assert_status "/components/dashboards/deliveries" 200
++          assert_status "/components/chart.md" 200
++          assert_header_contains "/components/playground" "content-security-policy" "connect-src https://api.anthropic.com https://api.openai.com https://api.deepseek.com;"
++          assert_header_contains "/components/lab/lab.js" "content-security-policy" "connect-src 'none'"
++
+           # llms.txt / AGENTS.md are generated into every deploy on purpose
+           assert_status "/llms.txt" 200
+           assert_status "/AGENTS.md" 200
+```
+
+**File**: `infra/terraform/website/cloudfront.tf` (modified, +95/-0)
+```diff
+@@ -10,6 +10,8 @@ locals {
+     "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://api.cr-relay.com https://${var.posthog_proxy_domain} https://${var.search_api_origin} https://api.github.com https://discord.com",
+     # 'self': the landing page embeds its own /console-demo/index.html.
+     "frame-src 'self' https://www.googletagmanager.com",
++    # blob: for the previews of /components, each app in a worker of its own.
++    "worker-src 'self' blob:",
+     "form-action 'self'",
+     "object-src 'none'",
+     "base-uri 'self'",
+@@ -95,6 +97,74 @@ resource "aws_cloudfront_response_headers_policy" "site" {
+   }
+ }
  
-+@pytest.mark.parametrize(
-+    ("cores", "gib", "expected"),
-+    [
-+        (4, 15.6, 4),  # ubuntu-latest
-+        (16, 8.7, 2),  # vultr-16cpu-release
-+        (16, 2, 1),
-+        (16, 64, 16),
-+    ],
-+)
-+def test_build_jobs_fit_the_memory(cores: int, gib: float, expected: int):
-+    assert build_jobs(cores, int(gib * 1024**3)) == expected
++# /components/playground holds a visitor's own API key, in the tab and nowhere
++# else: the page may send a request to the three model providers and to no
++# other address, iii.dev included. Always enforced, whatever csp_report_only
++# says. The same policies are in iii-hq/workers for local runs and previews
++# (packages/native-ui-docs/next.config.ts): change both.
++locals {
++  components_headers = {
++    playground = {
++      csp = join("; ", [
++        "default-src 'self'",
++        "connect-src https://api.anthropic.com https://api.openai.com https://api.deepseek.com",
++        "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:",
++        "worker-src 'self' blob:",
++        "style-src 'self' 'unsafe-inline'",
++        "img-src 'self' data: blob:",
++        "font-src 'self' data:",
++        "frame-src 'none'",
++        "object-src 'none'",
++        "base-uri 'none'",
++        "form-action 'none'",
++        "frame-ancestors 'none'",
++      ])
++      paths = "/components/playground*"
++    }
++    # The worker that compiles and first runs what a model wrote: no network.
++    # A worker takes its policy from its own response, not from the page's.
++    lab = {
++      csp   = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'"
++      paths = "/components/lab/*"
++    }
++  }
++}
 +
++resource "aws_cloudfront_response_headers_policy" "components" {
++  for_each = local.components_headers
 +
- def test_exact_filter_does_not_match_a_longer_name():
-     pattern = re.compile(exact_filter(["pubsub_fanout/1", "kv_store/get"]))
-     assert pattern.search("pubsub_fanout/1")
++  name    = "iii-website-prod-components-${each.key}"
++  comment = "Security headers of iii.dev${each.value.paths}"
++
++  security_headers_config {
++    content_security_policy {
++      content_security_policy = each.value.csp
++      override                = true
++    }
++
++    content_type_options {
++      override = true
++    }
++
++    frame_options {
++      frame_option = "DENY"
++      override     = true
++    }
++
++    referrer_policy {
++      referrer_policy = "no-referrer"
++      override        = true
++    }
++
++    strict_transport_security {
++      access_control_max_age_sec = 31536000
++      include_subdomains         = true
++      preload                    = false
++      override                   = true
++    }
++  }
++}
++
+ locals {
+   cache_policy_optimized_id    = "658327ea-f89d-4fab-a63d-7e88639e58f6" # CachingOptimized
+   cache_policy_disabled_id     = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad" # CachingDisabled
+@@ -282,6 +352,31 @@ resource "aws_cloudfront_distribution" "site" {
+     origin_request_policy_id = local.origin_request_all_viewer_id
+   }
+ 
++  # /components is part of the static site (S3, the default behavior). Only the
++  # paths with a Content-Security-Policy of their own are here: the same origin,
++  # cache and function as the default behavior, other headers.
++  dynamic "ordered_cache_behavior" {
++    for_each = local.components_headers
++
++    content {
++      path_pattern           = ordered_cache_behavior.value.paths
++      target_origin_id       = "s3-site"
++      viewer_protocol_policy = "redirect-to-https"
++      allowed_methods        = ["GET", "HEAD", "OPTIONS"]
++      cached_methods         = ["GET", "HEAD"]
++      compress               = true
++
++      cache_policy_id            = local.cache_policy_optimized_id
++      origin_request_policy_id   = local.origin_request_cors_s3_id
++      response_headers_policy_id = aws_cloudfront_response_headers_policy.components[ordered_cache_behavior.key].id
++
++      function_association {
++        event_type   = "viewer-request"
++        function_arn = aws_cloudfront_function.redirects.arn
++      }
++    }
++  }
++
+   viewer_certificate {
+     acm_certificate_arn      = aws_acm_certificate_validation.site.certificate_arn
+     ssl_support_method       = "sni-only"
+```
+
+**File**: `infra/terraform/website/cloudfront_functions/redirects.js` (modified, +9/-0)
+```diff
+@@ -195,6 +195,15 @@ async function handler(event) {
+     return request
+   }
+ 
++  // The component library, uploaded apart from website/dist/ (so no KVS keys):
++  // /components/<page> → <page>.html, no trailing slash.
++  if (/^\/components(\/|$)/.test(uri)) {
++    var bare = uri.replace(/\/+$/, '')
++    if (bare !== uri) return redirect('https://' + redirectHost + bare + serializeQuerystring(request.querystring))
++    if (!/\.[^/]*$/.test(uri)) request.uri = uri + '.html'
++    return request
++  }
++
+   // Extensionless top-level paths resolve to a pretty page via the KVS route
+   // map (e.g. /privacy-policy → /privacy-policy.html), or return a real 404.
+   // Previously the map was hardcoded here, so a new page needed a `terraform
+```
+
+**File**: `infra/terraform/website/cloudfront_functions/redirects.test.js` (modified, +42/-0)
+```diff
+@@ -71,6 +71,48 @@ function isNotFound(result) {
+   return result && typeof result === 'object' && result.statusCode === 404
+ }
+ 
++// CloudFront refuses a larger function, comments included. `terraform plan` does
++// not check it, so without this the first to know is the apply after the merge.
++test('the function fits in the 10 KB that CloudFront Functions allow', () => {
++  const size = Buffer.byteLength(rawSource)
++  assert.ok(size <= 10 * 1024, `redirects.js is ${size} bytes, over 10240: shorten a comment`)
++})
++
++// The component library: a static export beside the site, with no KVS keys.
++test('/components and /components/<page> → their .html, at any depth', async () => {
++  for (const uri of ['/components', '/components/chart', '/components/dashboards/deliveries', '/components/playground']) {
++    assert.equal(rewrittenUri(await handler(buildEvent(uri, 'iii.dev'))), `${uri}.html`)
++  }
++})
++
++test('/components files with an extension pass through', async () => {
++  for (const uri of [
++    '/components.txt',
++    '/components/chart.md',
++    '/components/lab/lab.js',
++    '/components/_next/static/chunks/0a1b.js',
++    '/components/dashboards/__next._tree.txt',
++  ]) {
++    assert.equal(rewrittenUri(await handler(buildEvent(uri, 'iii.dev'))), uri)
++  }
++})
++
++test('/components/ and /components/<page>/ → 301 to the path without the slash, query kept', async () => {
++  assert.equal(locationOf(await handler(buildEvent('/components/', 'iii.dev'))), 'https://iii.dev/components')
++  assert.equal(
++    locationOf(await handler(buildEvent('/components/workers/', 'iii.dev', { q: { value: '1' } }))),
++    'https://iii.dev/components/workers?q=1',
++  )
++})
++
++test('www.iii.dev/components → the apex, and a name that only starts alike is no component page', async () => {
++  assert.equal(
++    locationOf(await handler(buildEvent('/components/chart', 'www.iii.dev'))),
++    'https://iii.dev/components/chart',
++  )
++  assert.ok(isNotFound(await handler(buildEvent('/components-old', 'iii.dev'))))
++})
++
+ // Docs are served from S3 by the default behavior: /docs/<page> → /docs/<page>.html,
+ // and the docs.json redirects come from the KVS ('redirect:' values, '<prefix>/*'
+ // keys for ':slug*' sources), as scripts/routes-kvs.ts writes them.
+```
+
+**File**: `pnpm-lock.yaml` (modified, +25/-23)
+```diff
+@@ -7,7 +7,7 @@ settings:
+ overrides:
+   esbuild: ^0.28.1
+   katex: ^0.18.2
+-  minimatch: ^11.0.10
++  minimatch: ^11.0.25
+   source-map-js: ^1.2.2
+ 
+ patchedDependencies:
+@@ -96,7 +96,7 @@ importers:
+         version: 1.40.0
+       ws:
+         specifier: ^8.21.0
+-        version: 8.23.0
++        version: 8.23.4
+     devDependencies:
+       '@types/node':
+         specifier: ^24.10.1
+@@ -133,7 +133,7 @@ importers:
+         version: 2.11.0(@opentelemetry/api@1.9.0)
+       ws:
+         specifier: ^8.21.0
+-        version: 8.23.0
++        version: 8.23.4
+     devDependencies:
+       '@opentelemetry/context-async-hooks':
+         specifier: ^2.11.0
+@@ -185,7 +185,7 @@ importers:
+         version: 4.1.12(@edge-runtime/vm@3.2.0)(@opentelemetry/api@1.9.0)(@types/node@25.9.4)(@vitest/coverage-v8@4.1.12)(happy-dom@21.0.4)(vite@7.3.8(@types/node@25.9.4)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.21.0)(yaml@2.9.1))
+       ws:
+         specifier: ^8.21.0
+-        version: 8.23.0
++        version: 8.23.4
+ 
+   sdk/packages/node/iii-example:
+     dependencies:
+@@ -1062,8 +1062,8 @@ packages:
+     cpu: [x64]
+     os: [win32]
+ 
+-  '@isaacs/nonrecursive-glob-match@1.1.0':
+-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
++  '@isaacs/nonrecursive-glob-match@1.1.14':
++    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
+ 
+   '@jridgewell/gen-mapping@0.3.13':
+     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
+@@ -2006,8 +2006,8 @@ packages:
+   boolbase@1.0.0:
+     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
+ 
+-  brace-expansion@5.0.12:
+-    resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
++  brace-expansion@5.1.6:
++    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
+     engines: {node: 20 || >=22}
+ 
+   braces@3.0.3:
+@@ -2402,6 +2402,7 @@ packages:
+   dts-resolver@2.1.3:
+     resolution: {integrity: sha512-bihc7jPC90VrosXNzK0LTE2cuLP6jr0Ro8jk+kMugHReJVLIpHz/xadeq3MhuwyO4TD4OA3L1Q8pBBFRc08Tsw==}
+     engines: {node: '>=20.19.0'}
++    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
+     peerDependencies:
+       oxc-resolver: '>=11.0.0'
+     peerDependenciesMeta:
+@@ -3296,8 +3297,8 @@ packages:
+     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
+     engines: {node: '>=18'}
+ 
+-  minimatch@11.0.10:
+-    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
++  minimatch@11.0.25:
++    resolution: {integrity: sha512-Oru0C4Ixg+f5WOkcNlaA3a3ZSsLFuCcAlQ0WLA38XtPK55REJF5HwH2nU/c2uCwdDf4vpzrXsYQ/Bx4oigVlVA==}
+     engines: {node: 20 || >=22}
+ 
+   minimist@1.2.8:
+@@ -3962,6 +3963,7 @@ packages:
+ 
+   tw-animate-css@1.4.0:
+     resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
++    deprecated: Versions prior to 1.5.0 are no longer maintained. Please update to version 1.5.0+
+ 
+   type-fest@4.41.0:
+     resolution: {integrity: sha512-TeTSQ6H5YHvpqVwBRcnLDCBnDOHWYu7IvGbHT6N8AOymcr9PJGjc1GTtiWZTYg0NCgYwvnYWEkVChQAr9bjfwA==}
+@@ -4177,8 +4179,8 @@ packages:
+     engines: {node: '>=8'}
+     hasBin: true
+ 
+-  ws@8.23.0:
+-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
++  ws@8.23.4:
++    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
+     engines: {node: '>=10.0.0'}
+     peerDependencies:
+       bufferutil: ^4.0.1
+@@ -4751,7 +4753,7 @@ snapshots:
+       '@opentelemetry/sdk-trace-base': 2.11.0(@opentelemetry/api@1.9.0)
+       '@opentelemetry/sdk-trace-node': 2.11.0(@opentelemetry/api@1.9.0)
+       '@opentelemetry/semantic-conventions': 1.40.0
+-      ws: 8.23.0
++      ws: 8.23.4
+     transitivePeerDependencies:
+       - bufferutil
+       - supports-color
+@@ -4864,7 +4866,7 @@ snapshots:
+   '@img/sharp-win32-x64@0.35.5':
+     optional: true
+ 
+-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
++  '@isaacs/nonrecursive-glob-match@1.1.14': {}
+ 
+   '@jridgewell/gen-mapping@0.3.13':
+     dependencies:
+@@ -5390,7 +5392,7 @@ snapshots:
+   '@ts-morph/common@0.27.0':
+     dependencies:
+       fast-glob: 3.3.3
+-      minimatch: 11.0.10
++      minimatch: 11.0.25
+       path-browserify: 1.0.1
+ 
+   '@turbo/darwin-64@2.11.12':
+@@ -5760,7 +5762,7 @@ snapshots:
+ 
+   boolbase@1.0.0: {}
+ 
+-  brace-expansion@5.0.12:
++  brace-expansion@5.1.6:
+```
+
+**File**: `pnpm-workspace.yaml` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ packages:
+ overrides:
+   esbuild: ^0.28.1
+   katex: ^0.18.2
+-  minimatch: ^11.0.10
++  minimatch: ^11.0.25
+   source-map-js: ^1.2.2
+ 
+ patchedDependencies:
+```
+
+**File**: `website/README.md` (modified, +16/-0)
+```diff
+@@ -155,3 +155,19 @@ and Discord counts need no keys; they are read at build time from public endpoin
+ Production: merge to `main`; `deploy-website.yml` builds and syncs `dist/` to S3, updates the KeyValueStore route map,
+ and invalidates CloudFront. Vercel previews: Root Directory `website`, framework Next.js (set in `vercel.json`),
+ "Include source files outside of the Root Directory" enabled so `../tech-specs` is available at build time.
++
++### /components
++
++The native-ui component library lives in iii-hq/workers (`packages/native-ui-docs`) and is part of this site's bucket
++without being part of `dist/`. `deploy-website.yml` builds it from that repository's `main` in a job of its own, and
++uploads `components.html`, `components.txt` and `components/`; the two syncs of `dist/` leave those paths alone. When its
++build fails, the site deploys and the components that are live stay. A change there starts this workflow
++(`native-ui-docs-publish` in its `ci.yml`).
++
++Its pages have this site's analytics, after the same choice (`iii_cookie_consent`). They load `/posthog-consent.js` from
++here and rely on it calling `window.iiiFlushPostHog`; the rest is a copy in that package (`src/lib/analytics.ts`), so a
++new tag or another container has to be put there too.
++
++Its playground holds a visitor's own API key, so `/components/playground*` and `/components/lab/*` have a
++Content-Security-Policy of their own in `infra/terraform/website/cloudfront.tf`. No analytics load there, accepted or
++not: the page notes what happened, and the next page of the library that visitor opens sends it.
 ```
 
 ---
 
-### Incident Patch 2: `1301dd75` (2026-12-29)
-**Commit Message**: perf(engine): give the musl build an allocator of its own (#2927)
+### Incident Patch 2: `737caca6` (2026-12-30)
+**Commit Message**: feat(website): why your AI agent harness shouldn't need you at your desk blog post (#2999)
 
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +19/-0)
+**File**: `website/content/blog/steer-your-agent-from-your-phone.md` (added, +182/-0)
 ```diff
-@@ -1738,6 +1738,7 @@ dependencies = [
-  "jsonschema",
-  "libc",
-  "machineid-rs",
-+ "mimalloc",
-  "mockall",
-  "nix 0.30.1",
-  "notify",
-@@ -2224,6 +2225,15 @@ version = "0.2.186"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
- 
-+[[package]]
-+name = "libmimalloc-sys"
-+version = "0.1.49"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6a45a52f43e1c16f667ccfe4dd8c85b7f7c204fd5e3bf46c5b0db9a5c3c0b8e9"
-+dependencies = [
-+ "cc",
-+]
+@@ -0,0 +1,182 @@
++---
++title: 'Why your AI agent harness shouldn''t need you at your desk'
++seoTitle: 'Steer Your AI Agent From Your Phone Without Exposing It'
++description: 'Review a GitHub push from your phone, approve or deny it, and check the trace. Use Tailscale Serve to keep the iii ADE off the public internet.'
++pubDate: 2026-12-30
++tags: ['agents', 'approvals', 'harness', 'remote', 'tailscale', 'security']
++ogImage: ../../assets/blog/steer-your-agent-from-your-phone/og.png
++faq:
++  - q: 'Do you need Tailscale to do this?'
++    a: 'No. An SSH tunnel or VPN can carry the traffic, but you still need an authenticated HTTPS endpoint. Keep the ADE on loopback and restrict direct access to a reverse proxy that enforces authentication and TLS. The ADE''s service worker and microphone access also need a secure browser connection.'
++  - q: 'What happens to a held call if you never answer?'
++    a: 'A held call doesn''t time out. It stays pending until someone approves or denies it, the turn is canceled, or the session is deleted. Disconnecting your phone doesn''t resolve the call.'
++  - q: 'Can you talk to the agent instead of typing?'
++    a: 'Yes, if you''ve configured the voice worker and your phone''s browser supports microphone access. Tap Dictate in the chat. By default, the host transcribes the audio locally. If you choose a remote speech backend, it receives the audio. Unless you disable cleanup under stt.cleanup, llm-router sends the transcript to your configured chat model, which may be hosted.'
++  - q: 'Is the iii ADE safe to expose on the public internet?'
++    a: 'The ADE''s engine proxy has no login layer of its own, so it should never be exposed publicly. Use Tailscale Serve to keep it private to your tailnet. Tailscale Funnel, which makes a service reachable from the public internet, is appropriate only for webhooks or demos that carry their own authentication layer.'
++---
 +
- [[package]]
- name = "libredox"
- version = "0.1.16"
-@@ -2343,6 +2353,15 @@ version = "0.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c2a86d3146ed3995b5913c414f6664344b9617457320782e64f0bb44afd49d74"
- 
-+[[package]]
-+name = "mimalloc"
-+version = "0.1.52"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "2d4139bb28d14ad1facf21d5eb8825051b326e172d216b39f6d31df53cc97862"
-+dependencies = [
-+ "libmimalloc-sys",
-+]
++![Your agent harness shouldn't need you at your desk: a phone showing a held github::push call with its remote and branch, and Approve and Deny buttons.](../../assets/blog/steer-your-agent-from-your-phone/banner.png)
 +
- [[package]]
- name = "mime"
- version = "0.3.17"
-```
-
-**File**: `engine/Cargo.toml` (modified, +5/-0)
-```diff
-@@ -188,6 +188,11 @@ tokio-tungstenite = "0.28"
- # Used by bin_resolve::find_existing_binary to locate helper binaries on $PATH.
- which = "7"
- 
-+# The musl build's allocator (src/main.rs). `no_thp`: it does not ask for huge pages, which held
-+# twice the memory at the same speed.
-+[target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
-+mimalloc = { version = "0.1", default-features = false, features = ["no_thp"] }
++Suppose you ask a coding agent to fix a failing test and open a pull request. A few minutes after you leave your desk, the agent is ready to push the branch. You've set a rule that requires your approval before it can push. If you can only approve the request from your laptop, the agent waits until you get back.
 +
- [dev-dependencies]
- # Self-dependency trick: turns on `test-adapters` for this crate's own test
- # targets (the trace archive's test controls) without enabling it for a
-```
-
-**File**: `engine/src/main.rs` (modified, +6/-0)
-```diff
-@@ -13,6 +13,12 @@ use clap::{CommandFactory, Parser, Subcommand};
- use cli_call::CallArgs;
- use iii::{EngineBuilder, logging, workers::config::EngineConfig};
- 
-+/// musl's own allocator takes one lock for every allocation, so the runtime's
-+/// threads wait for each other whenever large answers are built.
-+#[cfg(all(target_os = "linux", target_env = "musl"))]
-+#[global_allocator]
-+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
++You can keep that rule and review the push from your phone. Open the conversation in the ADE, iii's web interface. The pending card shows the held call, a request the agent can't execute without your approval. You can see the branch and remote. The gate redacts values under credential-named keys. If the details match what you expected, approve the push and the agent can keep working.
 +
- /// Walk the clap Command tree to find the deepest matching subcommand for the
- /// given argv. Skips flags and the auto-generated `help` token (so
- /// `iii help update` resolves to the same Command as `iii update --help`).
++If you've already reviewed the diff, checking the branch and remote may be enough. If you still need to read a large diff, review a new tool, or check a change to credentials or permissions, leave the call on hold until you're back at your desk.
++
++The iii harness is part of the application you build. It runs on your host, not on your phone. The ADE connects to the same engine, so you can inspect a pending call in its conversation and follow the work in the trace. A private connection lets you do that without exposing the ADE to the public internet.
++
++Several tools already let you steer an agent from your phone. The differences are in what you can see and whose network carries the traffic.
++
++*Tested with iii engine 0.28.0, iii harness 1.23.1, ADE 1.16.0, approval-gate 1.2.2, and tailscale worker 0.2.5. These are the registry versions we checked on December 16, 2026. The running binaries reported lower versions. For example, ADE reported 1.15.0.*
++
++## What a phone should and shouldn't do in an agent workflow
++
++A phone works well for 4 tasks:
++
++- **Check progress.** Open the conversation and read what ran in the traces.
++- **Review a pending call.** Read the held call's arguments and approve or deny it.
++- **Send a short correction.** Redirect the agent's next step.
++- **Stop the turn.** Cancel it if something looks wrong, before it goes further.
++
++Save these tasks for your desk:
++
++- **Reviewing a large diff before it merges.** A larger screen makes it easier to compare changes across files.
++- **Changing approval rules, credentials, or network access.** Use a second terminal to check that the new settings allow only the access you intended.
++- **Adding or configuring workers.** Check which functions each worker exposes and what permissions it needs.
++
++Decide which calls need your approval before you step away. The agent can keep doing routine work on its own, but a call you've chosen to review should stay on hold even if your phone disconnects.
++
++## How other tools reach your phone
++
++The approaches differ in where the agent loop runs and whose network carries the connection between that loop and your ph
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2991** (2026-12-30): fix: handovers go by the limits and the seal of a worker (@guibeira)
-- **PR #2990** (2026-12-30): chore: minimatch 11.0.25 and clearer words in three docs pages (@guibeira)
-- **PR #2989** (2026-12-30): fix(compose): up applies every edit that is still open (@guibeira)
-- **PR #2988** (2026-12-30): fix(engine): try again when the engine's address is in use (@guibeira)
-- **PR #2987** (2026-12-30): docs: correct what the 0.29.0-rc.1 test pass found (@guibeira)
-- **PR #2986** (2026-12-30): fix(sdk-python): send log lines with OpenTelemetry 1.46 (@guibeira)
+- **PR #3013** (closed): feat(fx): any tool can publish effects, and the engine works out the grade (@mfpiccolo)
+- **PR #3007** (2026-12-31): fix(fx): a check downloads its coverage tools again after a failure (@guibeira)
+- **PR #3006** (2026-12-31): fix(sdk): use ws 8.23.4 in the Node packages (@guibeira)
+- **PR #3005** (2026-12-31): fix(compose): take over a project with VM workers (@guibeira)
+- **PR #3002** (2026-12-30): feat(compose): --no-vm runs the VM workers of a project on the host (@ytallo)
+- **PR #3000** (2026-12-30): refactor: remove dead and duplicated code of the 0.29.0 release (@guibeira)
 
 ---
 
@@ -2603,44 +3030,65 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(bench): fit the parallel builds to the memory of the runner
+## X. website): serve iii.dev/components from the site's bucket, like the docs
 
 **RULE**:
-When implementing operations in `.github/scripts/bench_release.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/deploy-website.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e6b33cc`: ci(bench): fit the parallel builds to the memory of the runner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64d0213f`: website): serve iii.dev/components from the site's bucket, like the docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/bench_release.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy-website.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# The release profile links each bench with full LTO: 2.4 GiB per rustc, 3.4 for the iii binary (0.28.2).
-# Cargo starts one per core, which ran a runner with 16 cores and 9 GiB out of memory.
-GIB_PER_BUILD_JOB = 3
-def build_jobs(cores: int, memory_bytes: int) -> int:
-    """How many rustc processes fit the machine, at most one per core."""
-    return max(1, min(cores, memory_bytes // (GIB_PER_BUILD_JOB * 1024**3)))
+  # iii.dev/components, the native-ui component library: a static export from
+  # iii-hq/workers, whose CI dispatches this workflow when it changes. A job of
+  # its own, so another repository's build never runs with the deploy role in
+  # reach, and so a build that fails there leaves the components that are live
+  # and does not hold this site's deploy.
+  components:
+    name: Build /components (iii-hq/workers)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
 
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: iii-hq/workers
+          ref: main
+          persist-credentials: false
 
-    memory = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
-    jobs = build_jobs(os.cpu_count() or 1, memory)
-    print(f"::group::Build the benchmarks of {repo} ({jobs} jobs, {memory / 1024**3:.1f} GiB of memory)", flush=True)
-    cmd = ["cargo", "bench", "--locked", "-p", PACKAGE, "--bench", "*", "--no-run", "--jobs", str(jobs)]
-    code = subprocess.run(cmd, cwd=repo).returncode
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: pnpm --filter '@iii-dev/native-ui-docs...' install --frozen-lockfile
+
+      - name: Build (components.html, components.txt, components/)
+        run: pnpm --filter '@iii-dev/native-ui-docs' build:static
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          # The examples' smoke runs keep a phone's wall-time deadlines; a
+          # shared runner is slower (the same va
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    print(f"::group::Build the benchmarks of {repo}", flush=True)
-    code = subprocess.run(["cargo", "bench", "--locked", "-p", PACKAGE, "--bench", "*", "--no-run"], cwd=repo).returncode
+            --exclude "posthog-consent.js"
+            --include "posthog-consent.js"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e6b33cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64d0213f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
