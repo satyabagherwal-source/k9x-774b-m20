@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T16:15:14.783Z",
+  "last_updated": "2027-01-01T16:30:00.605Z",
   "total_verified_learnings": 9468,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43904,
+  "total_items": 43911,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "b68c4b60",
-      "content_hash": "74a5982b3cbd4a6ebe0569a209590b0791497d987390218bfecac203c15e2761",
+      "source_version": "434e6725",
+      "content_hash": "aa65452bcee7f97d3ac09260f59ba46b890d467e40f01e44cca4d425bcf61287",
       "domain_letter": "B",
-      "persisted_at": "2026-12-31T05:01:34.461Z"
+      "persisted_at": "2027-01-01T16:29:47.433Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "b68c4b60",
-      "content_hash": "e550ab395c3c3c6d3bc4238a948e192da5533de1183c5030d37c8bc3d52b6acb",
+      "source_version": "434e6725",
+      "content_hash": "e24e6672b1d756b9212bfd357eefaef68cdfb11e431ec50aad8c54c4a0963d8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:01:34.906Z"
+      "persisted_at": "2027-01-01T16:29:47.778Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "736e068d595f972275cd1b0181022015bf56687272c62905bffd17599397731f",
+      "content_hash": "0dbb5bc005d6e122c8c75bf38524695454a52e70f2627d4a2166155c5abf4765",
       "domain_letter": "B",
-      "persisted_at": "2026-12-31T05:01:40.967Z"
+      "persisted_at": "2027-01-01T16:30:00.236Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f9370fb75a71a91e9465230aab86348209d9c9cef04ac979035e83b807bda4e",
+      "content_hash": "996cee6564bbec7cc87aec19b72147e85ac62a11c6920dc978dc1ac273e67884",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:01:41.411Z"
+      "persisted_at": "2027-01-01T16:30:00.605Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "632fa8cc",
-      "content_hash": "8c94e61a16f5aac2405df8f7b1fc1d52607dc2d887278f5b155bc511e2e76bfd",
+      "source_version": "74c8e5f0",
+      "content_hash": "3e1c87c35f09ef5c190996f9f5465f787271894b416c996fd28d9b6b1c50553e",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T15:28:02.448Z"
+      "persisted_at": "2027-01-01T16:29:50.876Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -215689,8 +215689,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "b68c4b60",
-      "content_hash": "3b904da21efe54e07c2a5fc8b7969154c0e69bc103ccb60a4cec7b2fae72d867",
+      "source_version": "434e6725",
+      "content_hash": "c648b4a6563b47527cd3e884350dba567572a9a80a46128cb85fcaac9e7ef5e7",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -216153,6 +216153,11 @@
           "number": 16732,
           "title": "pin KCNP generated DNS rule to cluster DNS workload",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16991,
+          "title": "USERS.md: add Todea",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216160,7 +216165,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T05:01:32.749Z",
+      "verified_at": "2027-01-01T16:29:46.115Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225273,8 +225278,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "632fa8cc",
-      "content_hash": "c4fdb017f593763955304474ab0f453fa4311fea8d899945b0b1cb6d7c87cb40",
+      "source_version": "74c8e5f0",
+      "content_hash": "d9781a8217e14a8d14afaa8905a2e38615df09993e62e567027d7fa0ef3c4480",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -226012,6 +226017,11 @@
           "number": 16983,
           "title": "keep the rows of every array a --jaq filter returns",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16992,
+          "title": "create the download temp file only for URL inputs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226019,7 +226029,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T15:28:00.427Z",
+      "verified_at": "2027-01-01T16:29:49.233Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227917,10 +227927,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "632fa8cc",
-      "content_hash": "627cda9e728277d24df03f25f3670f58c48e2837fd066a8914a97a4dbf17fba4",
+      "source_version": "74c8e5f0",
+      "content_hash": "a02608c35fc2030be6051b25fceb6a9357685c6b52a75b0b40cfe1de80a631dc",
       "domain_letter": "G",
-      "persisted_at": "2027-01-01T15:28:01.999Z"
+      "persisted_at": "2027-01-01T16:29:50.468Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -244594,13 +244604,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "145663f1",
-      "content_hash": "3014b2c676b58096796cb1b8752f9738134f72cb19ec24574a0183ccb9259bdb",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "fd3a85d4",
+      "content_hash": "a1ca1cc90a92caaaa25a3628ea583c2574b7be2638f0caad1dd1a42c64d7cf10",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -244906,6 +244916,11 @@
           "number": 16646,
           "title": "Require patched tiny_http 0.12.2 for HTTP test servers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16989,
+          "title": "Exercise lazy built-in writes through the public tool interface",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244913,7 +244928,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T01:16:51.357Z",
+      "verified_at": "2027-01-01T16:29:38.613Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244952,37 +244967,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "145663f1",
-      "content_hash": "2c82f6934db39999d5aaa6927bd55233de1af56fe22a5fba0a36a28c9e5cfce9",
+      "source_version": "fd3a85d4",
+      "content_hash": "813de6c2db96f77058227a10578e878e7197d4e8cd92a853c0d9d5b740f37af1",
       "domain_letter": "G",
-      "persisted_at": "2027-01-01T01:16:53.621Z"
+      "persisted_at": "2027-01-01T16:29:40.056Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "145663f1",
-      "content_hash": "e33ed5384f5f797fcd067cdfdccac7f28de29b626f51e1b7efb09d3242d0b1ba",
+      "source_version": "fd3a85d4",
+      "content_hash": "8a97712619c72b153d3d8cde8e3630cf330ab9f8d873a1fc762c23ae41378974",
       "domain_letter": "G",
-      "persisted_at": "2027-01-01T01:16:54.241Z"
+      "persisted_at": "2027-01-01T16:29:40.542Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "145663f1",
-      "content_hash": "9b8a03e80118ef353679dd67f24b142b2a2ba4436b9f7414e62a10fb1ea51adb",
+      "source_version": "fd3a85d4",
+      "content_hash": "6e482080905c765f91b6394df3c891d7bc02170f9fec00e9bf357803d29bd400",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T01:16:54.666Z"
+      "persisted_at": "2027-01-01T16:29:40.857Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -258605,9 +258620,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f7dfc8331a357bd3ee47c683aeb2030a5adcb764287c4f3af868d8187749ac2",
+      "content_hash": "08ad9152692a422714c202ef68456da85503bd6c81781a92b8839bf4a748449a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T16:46:22.892Z"
+      "persisted_at": "2027-01-01T16:29:55.128Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -258629,9 +258644,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e62680509382aaeaaaacb98a88d1eade299bb08dad69b62a4f9aba3981ace19",
+      "content_hash": "73f1330a5a32dbf01e9e874d89d593824e93d9145a4e16b663cce6829e856ae2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T16:46:23.362Z"
+      "persisted_at": "2027-01-01T16:29:55.476Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -258641,9 +258656,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c63245e7ed8c863322e05be185e06897ceaf8996a25845076173752b2a2d8ba1",
+      "content_hash": "453bbf87147125dec02b627c01e514a8629a49e59e04cbfb1374e9daff3bf0c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T16:46:23.784Z"
+      "persisted_at": "2027-01-01T16:29:55.775Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -273731,10 +273746,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maziyarpanahi-openmed-technical-construction-intelligence-maziyarpanahi-openmed-.md",
       "title": "Technical Construction Intelligence: maziyarpanahi/openmed Core Invariants",
       "repository": "maziyarpanahi/openmed",
-      "source_version": "3ee61a86",
-      "content_hash": "1148d2bf0ede0771924dad024fe02ff1ab981a25dea2ea77a58b934f5c6018da",
+      "source_version": "fc0b232b",
+      "content_hash": "2c014542cf2f4b7e21263ec80194a76d93a8b694465ad513311f6d8e1849018f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-22T23:33:18.600Z"
+      "persisted_at": "2027-01-01T16:29:41.197Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maziyarpanahi-openmed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maziyarpanahi-openmed",
@@ -273743,10 +273758,10 @@
       "relative_path": "08_VERIFICATION/maziyarpanahi-openmed-verification-protocol-empirical-defect-shield-for-maziyarp.md",
       "title": "Verification Protocol: Empirical Defect Shield for maziyarpanahi/openmed",
       "repository": "maziyarpanahi/openmed",
-      "source_version": "47ed5573",
-      "content_hash": "12cc1cd2801287a6f364b2e6e6e9668698b1ee2d80fd3d89b4c04bca1431afc6",
+      "source_version": "fc0b232b",
+      "content_hash": "393d665a5090831932ef7ceb1f05bee1ad08fa06e205b80275449e5c67d0b383",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T15:28:57.542Z"
+      "persisted_at": "2027-01-01T16:29:41.549Z"
     },
     "rule-8654": {
       "learning_id": "rule-8654",
@@ -273806,9 +273821,9 @@
       "title": "Technical Construction Intelligence: maziyarpanahi-openmed-learnings Core Invariants",
       "repository": "maziyarpanahi-openmed-learnings",
       "source_version": "HEAD",
-      "content_hash": "736c4e449b8199c42f56ea0d337a9b5bec83d16993c1302dcf19e7711d8e480d",
+      "content_hash": "9d481d9c983b341595341f2ba83000c9b7a89b2ec7bcf024626c5f1dc41839c7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-22T23:33:33.325Z"
+      "persisted_at": "2027-01-01T16:29:57.719Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maziyarpanahi-openmed-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maziyarpanahi-openmed-learning",
@@ -273818,9 +273833,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maziyarpanahi-openmed-learnings",
       "repository": "maziyarpanahi-openmed-learnings",
       "source_version": "HEAD",
-      "content_hash": "310271924cff29c8d0a2f502768ed1d02d4d79fdba29315f48587fc20304521c",
+      "content_hash": "3390223efa8461fd2ee4363c110b60009a08606b0afbeee55c02c2ec46aa1ce6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T15:29:13.877Z"
+      "persisted_at": "2027-01-01T16:29:58.073Z"
     },
     "learn-huggingface-comfy-org-minimax-h3-image": {
       "learning_id": "learn-huggingface-comfy-org-minimax-h3-image",
@@ -620102,6 +620117,96 @@
       "content_hash": "33ffc875b6402c0e4289deea4fba8762e5dd3d6fa96461d5bb3bfe805724c7d2",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T16:15:11.494Z"
+    },
+    "rule-16989": {
+      "learning_id": "rule-16989",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16989,
+      "title": "Exercise lazy built-in writes through the public tool interface",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "fd3a85d4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T16:29:38.613Z"
+    },
+    "candidate_directive-exercise-lazy-built-in-writes-through-the-public-tool-interface": {
+      "item_id": "candidate_directive-exercise-lazy-built-in-writes-through-the-public-tool-interface",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KQLS-exercise-lazy-built-in-writes-through-the-public-tool-interface.md",
+      "title": "Exercise lazy built-in writes through the public tool interface",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "15cb0c146ed05b5ab6c2bbafc504ad4eaf5ed3cf6e8bcb8fcaecb0b8f2cd4360",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T16:29:54.738Z"
+    },
+    "rule-16991": {
+      "learning_id": "rule-16991",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16991,
+      "title": "USERS.md: add Todea",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "434e6725",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T16:29:46.115Z"
+    },
+    "candidate_directive-users-md-add-todea": {
+      "item_id": "candidate_directive-users-md-add-todea",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KUJ3-users-md-add-todea.md",
+      "title": "USERS.md: add Todea",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ff3c53d922461abcc4b56bdc82623b67cf192b45898f4ab144bb685849bae31",
+      "domain_letter": "B",
+      "persisted_at": "2027-01-01T16:29:59.824Z"
+    },
+    "rule-16992": {
+      "learning_id": "rule-16992",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16992,
+      "title": "create the download temp file only for URL inputs",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "74c8e5f0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T16:29:49.233Z"
+    },
+    "candidate_directive-create-the-download-temp-file-only-for-url-inputs": {
+      "item_id": "candidate_directive-create-the-download-temp-file-only-for-url-inputs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KN0F-create-the-download-temp-file-only-for-url-inputs.md",
+      "title": "create the download temp file only for URL inputs",
+      "repository": "dathere/qsv",
+      "source_version": "74c8e5f0",
+      "content_hash": "408bc70943b4de452e8d15038dbc62e4613ee186e44b08906322bb85b514a059",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T16:29:50.080Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-pyproject-toml": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-pyproject-toml",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KSLJ-empirical-invariant-guard-in-pyproject-toml.md",
+      "title": "Empirical Invariant Guard in pyproject.toml",
+      "repository": "maziyarpanahi-openmed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f1b4e984fe198f2139b531dccbc35f023b09db4d38c3b2aa0a1f67d74304e1c6",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T16:29:57.320Z"
     }
   },
   "ai-builder-brain": {

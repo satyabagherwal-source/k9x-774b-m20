@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T16:15:09.644Z",
-    "lastVerified": "2027-01-01T16:15:09.645Z",
+    "lastChecked": "2027-01-01T16:29:53.701Z",
+    "lastVerified": "2027-01-01T16:29:53.701Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,14 +183,14 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T15:27:58.881Z",
-    "lastVerified": "2027-01-01T15:27:58.881Z",
+    "lastChecked": "2027-01-01T16:29:47.674Z",
+    "lastVerified": "2027-01-01T16:29:47.674Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "c4fdb017f593763955304474ab0f453fa4311fea8d899945b0b1cb6d7c87cb40",
+    "contentHash": "d9781a8217e14a8d14afaa8905a2e38615df09993e62e567027d7fa0ef3c4480",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1302,23 +1302,23 @@
   "neondatabase-neon": {
     "name": "neon",
     "officialUrl": "https://github.com/neondatabase/neon",
-    "lastChecked": "2026-12-31T04:31:33.584Z",
+    "lastChecked": "2027-01-01T16:29:42.350Z",
     "revisionIdentifier": "fa504217",
-    "lastVerified": "2026-12-31T04:31:33.584Z"
+    "lastVerified": "2027-01-01T16:29:42.350Z"
   },
   "hmbown-codewhale": {
     "name": "codewhale-hq/Codewhale",
     "officialUrl": "https://github.com/Hmbown/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T16:46:07.708Z",
-    "lastVerified": "2026-12-30T16:46:07.708Z",
+    "lastChecked": "2027-01-01T16:29:34.276Z",
+    "lastVerified": "2027-01-01T16:29:34.276Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "c9ebb50c71a203498cdd1181f4be3df68a3b3be9679a30d2cfd6602b255d7765",
+    "contentHash": "a1ca1cc90a92caaaa25a3628ea583c2574b7be2638f0caad1dd1a42c64d7cf10",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1862,22 +1862,21 @@
     "lastVerified": "2027-01-01T03:38:45.802Z"
   },
   "cilium-cilium": {
-    "name": "cilium",
+    "name": "cilium/cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T06:37:30.903Z",
-    "lastVerified": "2027-01-01T06:37:30.903Z",
+    "lastChecked": "2027-01-01T16:29:44.499Z",
+    "lastVerified": "2027-01-01T16:29:44.499Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "3b904da21efe54e07c2a5fc8b7969154c0e69bc103ccb60a4cec7b2fae72d867",
+    "contentHash": "c648b4a6563b47527cd3e884350dba567572a9a80a46128cb85fcaac9e7ef5e7",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b68c4b60"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -4460,8 +4459,8 @@
     "officialUrl": "https://github.com/clastix/kamaji",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T07:52:39.279Z",
-    "lastVerified": "2026-12-31T07:52:39.279Z",
+    "lastChecked": "2027-01-01T16:29:36.934Z",
+    "lastVerified": "2027-01-01T16:29:36.934Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clastix-kamaji",
@@ -9641,11 +9640,21 @@
     "lastVerified": "2026-12-28T15:53:27.820Z"
   },
   "maziyarpanahi-openmed": {
-    "name": "openmed",
+    "name": "maziyarpanahi/openmed",
     "officialUrl": "https://github.com/maziyarpanahi/openmed",
-    "lastChecked": "2026-12-28T15:53:30.441Z",
-    "revisionIdentifier": "47ed5573",
-    "lastVerified": "2026-12-28T15:53:30.441Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2027-01-01T16:29:38.084Z",
+    "lastVerified": "2027-01-01T16:29:38.084Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-maziyarpanahi-openmed",
+    "contentHash": "c711541e8297bbe9fff5198f9eb7531b8c82138afcfe1f76657ab21115227cc6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "magnetoid-seo-crawler": {
     "name": "SEO-Crawler",
@@ -16268,5 +16277,12 @@
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-recursivesi-flint-v1.1": {
+    "name": "flint-v1.1",
+    "officialUrl": "https://huggingface.co/RecursiveSI/flint-v1.1",
+    "lastChecked": "2027-01-01T16:29:31.854Z",
+    "revisionIdentifier": "hf-recursive",
+    "lastVerified": "2027-01-01T16:29:31.854Z"
   }
 }

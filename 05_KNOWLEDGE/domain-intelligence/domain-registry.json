@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T16:15:14.377Z",
+  "last_updated": "2027-01-01T16:30:00.236Z",
   "total_records": 5181,
   "domains": {
     "A": {
@@ -10924,8 +10924,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "74a5982b3cbd4a6ebe0569a209590b0791497d987390218bfecac203c15e2761",
-      "created_at": "2026-12-31T05:01:34.461Z"
+      "content_hash": "aa65452bcee7f97d3ac09260f59ba46b890d467e40f01e44cca4d425bcf61287",
+      "created_at": "2027-01-01T16:29:47.433Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10942,8 +10942,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "736e068d595f972275cd1b0181022015bf56687272c62905bffd17599397731f",
-      "created_at": "2026-12-31T05:01:40.967Z"
+      "content_hash": "0dbb5bc005d6e122c8c75bf38524695454a52e70f2627d4a2166155c5abf4765",
+      "created_at": "2027-01-01T16:30:00.236Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -15238,8 +15238,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "627cda9e728277d24df03f25f3670f58c48e2837fd066a8914a97a4dbf17fba4",
-      "created_at": "2027-01-01T15:28:01.999Z"
+      "content_hash": "a02608c35fc2030be6051b25fceb6a9357685c6b52a75b0b40cfe1de80a631dc",
+      "created_at": "2027-01-01T16:29:50.468Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -19020,10 +19020,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "2c82f6934db39999d5aaa6927bd55233de1af56fe22a5fba0a36a28c9e5cfce9",
-      "created_at": "2027-01-01T01:16:53.621Z"
+      "content_hash": "813de6c2db96f77058227a10578e878e7197d4e8cd92a853c0d9d5b740f37af1",
+      "created_at": "2027-01-01T16:29:40.056Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -21513,8 +21513,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "6f7dfc8331a357bd3ee47c683aeb2030a5adcb764287c4f3af868d8187749ac2",
-      "created_at": "2026-12-30T16:46:22.892Z"
+      "content_hash": "08ad9152692a422714c202ef68456da85503bd6c81781a92b8839bf4a748449a",
+      "created_at": "2027-01-01T16:29:55.128Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -25309,8 +25309,8 @@
       "title": "Technical Construction Intelligence: maziyarpanahi/openmed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maziyarpanahi-openmed-technical-construction-intelligence-maziyarpanahi-openmed-.md",
       "repository": "maziyarpanahi/openmed",
-      "content_hash": "1148d2bf0ede0771924dad024fe02ff1ab981a25dea2ea77a58b934f5c6018da",
-      "created_at": "2026-11-22T23:33:18.600Z"
+      "content_hash": "2c014542cf2f4b7e21263ec80194a76d93a8b694465ad513311f6d8e1849018f",
+      "created_at": "2027-01-01T16:29:41.197Z"
     },
     "DOM-D-37D23F0D": {
       "record_id": "DOM-D-37D23F0D",
@@ -25369,8 +25369,8 @@
       "title": "Technical Construction Intelligence: maziyarpanahi-openmed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maziyarpanahi-openmed-learnings-technical-construction-intelligence-maziyarpanah.md",
       "repository": "maziyarpanahi-openmed-learnings",
-      "content_hash": "736c4e449b8199c42f56ea0d337a9b5bec83d16993c1302dcf19e7711d8e480d",
-      "created_at": "2026-11-22T23:33:33.325Z"
+      "content_hash": "9d481d9c983b341595341f2ba83000c9b7a89b2ec7bcf024626c5f1dc41839c7",
+      "created_at": "2027-01-01T16:29:57.719Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-minimax-h3-image-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-minimax-h3-image-core-invariants",

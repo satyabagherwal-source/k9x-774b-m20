@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T16:15:05.429Z",
-  "total_cycles_completed": 21930,
-  "total_learnings_persisted": 21930,
-  "total_rules_promoted": 18364,
+  "last_updated": "2027-01-01T16:29:49.664Z",
+  "total_cycles_completed": 21934,
+  "total_learnings_persisted": 21934,
+  "total_rules_promoted": 18368,
   "history": [
-    {
-      "timestamp": "2026-12-31T21:00:57.037Z",
-      "repository": "slatedb/slatedb",
-      "learningId": "learn-github-slatedb-slatedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T21:16:03.332Z",
-      "repository": "RadixArk/DaisyRose-27B",
-      "learningId": "learn-huggingface-radixark-daisyrose-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T21:16:05.648Z",
-      "repository": "ouch-org/ouch",
-      "learningId": "learn-github-ouch-org-ouch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T21:16:11.350Z",
-      "repository": "hasaneyldrm/exercises-dataset",
-      "learningId": "learn-github-hasaneyldrm-exercises-dataset",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T21:30:35.956Z",
       "repository": "thejagstudio/tessera-small",
@@ -1402,6 +1374,34 @@
       "timestamp": "2027-01-01T16:15:05.429Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T16:29:39.078Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T16:29:40.341Z",
+      "repository": "maziyarpanahi/openmed",
+      "learningId": "learn-github-maziyarpanahi-openmed",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T16:29:46.638Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T16:29:49.664Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

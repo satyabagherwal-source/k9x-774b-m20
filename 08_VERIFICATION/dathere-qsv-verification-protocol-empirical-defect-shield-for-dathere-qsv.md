@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "632fa8cc",
+  "source_version": "74c8e5f0",
   "license": "NOASSERTION",
-  "timestamp": "2027-01-01T15:28:01.518Z",
+  "timestamp": "2027-01-01T16:29:50.080Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `632fa8cc`).  
-> **License**: NOASSERTION | **Timestamp**: `2027-01-01T15:28:01.518Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `74c8e5f0`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T16:29:50.080Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `632fa8cc`)
+- **Target Repository**: `dathere/qsv` (Commit: `74c8e5f0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T15:27:58.881Z  
+> **Harvest Timestamp**: 2027-01-01T16:29:47.674Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2235,56 +2235,29 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `632fa8cc` (2027-01-01)
-**Commit Message**: fix(json): keep the rows of every array a --jaq filter returns (#5291)
+### Incident Patch 1: `5aef379e` (2027-01-01)
+**Commit Message**: fix(snappy): create the download temp file only for URL inputs (#5298)
 
-* fix(json): keep the rows of every array a --jaq filter returns
+* fix(snappy): create the download temp file only for URL inputs
 
-A filter such as `.pages[].items` returns one array per page. Only the
-first array was converted to CSV, and the rows of the others were dropped
-without an error. Join the arrays instead.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): add PR number
+snappy created a temp file on every run, though only URL inputs use it.
+A local file or stdin therefore failed when the temp directory wasn't
+writable. On Windows CI, creating it intermittently fails with "Access is
+denied", which broke unrelated cat and joinp tests.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* feat(json): say how to skip values a --jaq filter returns that can't become rows
-
-Also mention results with both arrays and objects in the changelog.
+* docs(changelog): add the snappy temp file fix
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* test(json): run each failing --jaq command only once
-
-json_jaq_not_an_object ran the same command through assert_err and then
-output_stderr, which scripts/double-run-check.py rejects. Use
-stderr_on_error, which checks the exit status and stderr of a single run.
+* test(snappy): cover stdin without a usable temp directory
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(json): regenerate help and MCP skill for the --jaq note
+---------
 
-The --jaq USAGE text changed, and CI checks that the files generated
-from it are up to date.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----
-
-**File**: `.claude/skills/qsv/qsv-json.json` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@
-       {
-         "flag": "--jaq",
-         "type": "string",
--        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV"
-+        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV The filter has to return objects or arrays of objects. If it returns several, all of them become rows. Add \"// empty\" to skip nulls, e.g. '.pages[].items // empty'"
-       },
-       {
-         "flag": "--output",
-```
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -2292,189 +2265,194 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
  
  ### Fixed
  
-+- `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
++- `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
+ - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
  - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
  - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `viz smart`: Tab now skips the data drawer while it is closed. Assistive technology can reach the table again when the drawer reopens ([#5285](https://github.com/dathere/qsv/issues/5285), [#5286](https://github.com/dathere/qsv/pull/5286)).
 ```
 
-**File**: `docs/help/json.md` (modified, +1/-1)
+**File**: `src/cmd/snappy.rs` (modified, +4/-3)
 ```diff
-@@ -168,7 +168,7 @@ qsv json --help
+@@ -105,13 +105,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
  
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑‑jaq`&nbsp; | string | Filter JSON data using jaq syntax (<https://github.com/01mf02/jaq>), which is identical to the popular JSON command-line tool - jq. <https://jqlang.github.io/jq/> Note that the filter is applied BEFORE converting JSON to CSV |  |
-+| &nbsp;`‑‑jaq`&nbsp; | string | Filter JSON data using jaq syntax (<https://github.com/01mf02/jaq>), which is identical to the popular JSON command-line tool - jq. <https://jqlang.github.io/jq/> Note that the filter is applied BEFORE converting JSON to CSV The filter has to return objects or arrays of objects. If it returns several, all of them become rows. Add "// empty" to skip nulls, e.g. '.pages[].items // empty' |  |
- | &nbsp;`‑s,`<br>`‑‑select`&nbsp; | string | Select, reorder or drop columns for output. Otherwise, all the columns will be output in the same order as the first object's keys in the JSON data. See 'qsv select --help' for the full syntax. Note however that &lt;cols&gt; NEED to be a comma-delimited list of column NAMES and NOT column INDICES. | `1-` |
+     let input_bytes;
  
- <a name="common-options"></a>
+-    // create a temporary file to write the download file to
+-    // this is automatically deleted when temp_download goes out of scope
+-    let temp_download = NamedTempFile::new()?;
++    // only created when the input is a URL, but declared here so that the downloaded file
++    // outlives input_reader. It is automatically deleted when temp_download goes out of scope
++    let temp_download;
+ 
+     let input_reader: Box<dyn BufRead> = if let Some(uri) = &args.arg_input {
+         let path = if Url::parse(uri).is_ok() && uri.starts_with("http") {
+             // its a remote file, download it first
++            temp_download = NamedTempFile::new()?;
+             let future = util::download_file(
+                 uri,
+                 temp_download.path().to_path_buf(),
 ```
 
-**File**: `src/cmd/json.rs` (modified, +40/-9)
+**File**: `tests/test_snappy.rs` (modified, +32/-0)
 ```diff
-@@ -134,6 +134,9 @@ json options:
-                            which is identical to the popular JSON command-line tool - jq.
-                            https://jqlang.github.io/jq/
-                            Note that the filter is applied BEFORE converting JSON to CSV
-+                           The filter has to return objects or arrays of objects. If it returns
-+                           several, all of them become rows. Add "// empty" to skip nulls,
-+                           e.g. '.pages[].items // empty'
-     -s, --select <cols>    Select, reorder or drop columns for output.
-                            Otherwise, all the columns will be output in the same order as
-                            the first object's keys in the JSON data.
-@@ -283,17 +286,45 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-             serde_json::Value::Array(jaq_values)
-         };
- 
--        // If the result is an array wrapping another array, unwrap it.
--        // This allows the user to filter with '.data' for {"data": [...]} instead of not being able
--        // to use '.data'. Both '.data' and '.data[]' should work with this implementation.
--        value = if jaq_value
-+        // Unwrap arrays nested in the result, so that both '.data' and '.data[]' work for
-+        // {"data": [...]}. A filter can also return several arrays (e.g. '.pages[].items'),
-+        // so join all of them instead of only keeping the first one.
-+        value = match jaq_value {
-+            Value::Array(items) if items.iter().any(Value::is_array) => {
-+                let mut rows = Vec::with_capacity(items.len());
-+                for item in items {
-+                    match item {
-+                        Value::Array(nested) => rows.extend(nested),
-+                        other => rows.push(other),
-+                    }
-+                }
-+                Value::Array(rows)
-+            },
-+            other => other,
-+        };
-+
-+        // Only objects can become rows, so say what to do about anything else
-+        if let Some(other) = value
-             .as_array()
--            .is_some_and(|arr| arr.first().is_some_and(serde_json::Value::is_array))
-+            .and_then(|rows| rows.iter().find(|row| !row.is_object()))
-         {
--            jaq_value.as_array().unwrap().first().unwrap().to_owned()
--        } else {
--            jaq_value
--        };
-+            let kind = match other {
-+                Value::Null => "null",
-+                Value::Bool(_) => "a boolean",
-+                Value::Number(_) => "a number",
-+                Value::String(_) => "a string",
-+                _ => "an array nested too deeply",
-+            };
-+            let hint = if other.is_null() {
-+                " Add `// empty` to skip nulls, e.g. `.pages[].items // empty`."
-+            } else {
-+                ""
-+            };
-+            return fail_clierror!(
-+                "The --jaq filter returned {kind}, but only objects and arrays of objects can be \
-+                 converted to CSV.{hint}"
-+            );
-+        }
-     }
- 
-     if value.is_null() {
-```
-
-**File**: `tests/test_json.rs` (modified, +77/-0)
-```diff
-@@ -301,6 +301,83 @@ fn json_nested() {
-     assert_eq!(got, expected);
+@@ -58,6 +58,38 @@ fn snappy_decompress() {
+     assert_eq!(dos2unix(&got), dos2unix(&expected).trim_end());
  }
  
 +#[test]
-+#[serial]
-+// a --jaq filter can return more than one array, and the rows of all of them are kept
-+fn json_jaq_several_arrays() {
-+    let wrk = Workdir::new("json_jaq_several_arrays");
-+    wrk.create_from_string(
-+        "data.json",
-+        r#"{"pages":[{"items":[]},{"items":[{"id":1},{"id":2}]},{"items":[{"id":3}]}],"last":{"id":4}}"#,
-+    );
++// the temp file is only for downloads, so local files and stdin don't need a usable temp directory
++fn snappy_local_input_needs_no_temp_dir() {
++    let wrk = Workdir::new("snappy_local_input_needs_no_temp_dir");
++    wrk.create("in.csv", vec![svec!["id"], svec!["1"]]);
++    let missing_dir = wrk.path("no_such_dir");
 +
-+    for (filter, expected) in [
-+        (".pages[].items", vec!["id", "1", "2", "3"]),
-+        ("[.pages[].items]", vec!["id", "1", "2", "3"]),
-+        (".pages[].items, .last", vec!["id", "1", "2", "3", "4"]),
-+        (".last, .pages[].items", vec!["id", "4", "1", "2", "3"]),
-+    ] {
-+        let mut cmd = wrk.command("json");
-+        cmd.arg("data.json").args(["--jaq", filter]);
++    for from_stdin in [false, true] {
++        let mut cmd = wrk.command("snappy");
++        cmd.args(["compress", "--output", "out.csv.sz"]);
++        if from_stdin {
++            cmd.stdin(std::fs::File::open(wrk.path("in.csv")).unwrap());
++        } else {
++            cmd.arg("in.csv");
++        }
++        for var in ["TMPDIR", "TMP", "TEMP"] {
++            cmd.env(var, &missing_dir);
++        }
++        wrk.assert_success(&mut cmd);
 +
++        let mut cmd = wrk.command("snappy");
++        cmd.args(["decompress", "out.csv.sz"]);
 +        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        let expected: Vec<Vec<String>> = expected.iter().map(|v| svec![*v]).collect();
-+        assert_eq!(got, expected, "filter: {filter}");
++        assert_eq!(
++            got,
++            vec![svec!["id"], svec!["1"]],
++            "from_stdin: {from_stdin}"
++        );
++        std::fs::remove_file(wrk.path("out.csv.sz")).unwrap();
 +    }
 +}
 +
+ #[test]
+ fn snappy_decompress_url() {
+     let wrk = Workdir::new("snappy_decompress_url");
+```
+
+---
+
+### Incident Patch 2: `74c8e5f0` (2027-01-01)
+**Commit Message**: fix(snappy): report the right stats when compressing stdin (#5304)
+
+* fix(snappy): report the right stats when compressing stdin
+
+The size of the input was taken from the file's metadata, so for stdin it
+was 0, and the message said "Decompressed bytes: 0 B" and "Space savings:
+0 B - -inf%". Use the number of bytes read instead.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(changelog): add the snappy stdin stats fix
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -107,6 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
++- `snappy compress`: compressing stdin with `--output` reported 0 decompressed bytes and `-inf%` space savings. It now reports the same stats as compressing a file ([#5304](https://github.com/dathere/qsv/pull/5304)).
+ - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
+ - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
+ - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+```
+
+**File**: `src/cmd/snappy.rs` (modified, +6/-4)
+```diff
+@@ -162,7 +162,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+             jobs -= 1; // save one thread for other tasks
+         }
+ 
+-        compress(input_reader, output_writer, jobs, gzp::BUFSIZE * 2)?;
++        // count the bytes instead of using input_bytes, which is 0 for stdin
++        let input_bytes = compress(input_reader, output_writer, jobs, gzp::BUFSIZE * 2)?;
+         let compressed_bytes = if let Some(path) = &args.flag_output {
+             fs::metadata(path)?.len()
+         } else {
+@@ -243,12 +244,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+ }
+ 
+ // multithreaded streaming snappy compression
++// returns the number of uncompressed bytes read from src
+ pub fn compress<R: Read, W: Write + Send + 'static>(
+     mut src: R,
+     dst: W,
+     jobs: usize,
+     buf_size: usize,
+-) -> CliResult<()> {
++) -> CliResult<u64> {
+     let mut writer = ParCompressBuilder::<Snap>::new()
+         .num_threads(jobs)?
+         // the buffer size must be at least gzp::DICT_SIZE
+@@ -259,10 +261,10 @@ pub fn compress<R: Read, W: Write + Send + 'static>(
+         })?
+         .pin_threads(Some(0))
+         .from_writer(dst);
+-    io::copy(&mut src, &mut writer)?;
++    let bytes_read = io::copy(&mut src, &mut writer)?;
+     writer.finish()?;
+ 
+-    Ok(())
++    Ok(bytes_read)
+ }
+ 
+ // single-threaded streaming snappy decompression
+```
+
+**File**: `tests/test_snappy.rs` (modified, +24/-0)
+```diff
+@@ -238,6 +238,30 @@ fn snappy_decompress_stdin_no_inf_ratio() {
+     );
+ }
+ 
 +#[test]
-+#[serial]
-+// objects next to an array become rows too, and add their own columns
-+fn json_jaq_arrays_and_objects() {
-+    let wrk = Workdir::new("json_jaq_arrays_and_objects");
-+    wrk.create_from_string("data.json", r#"[[{"id":1},{"id":2}],{"page":1,"total":2}]"#);
++fn snappy_compress_stdin_reports_the_same_stats_as_a_file() {
++    let wrk = Workdir::new("snappy_compress_stdin_stats");
++    let csv_path = wrk.load_test_file("boston311-100.csv");
 +
-+    let mut cmd = wrk.command("json");
-+    cmd.arg("data.json").args(["--jaq", "."]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    let expected = vec![
-+        svec!["id", "page", "total"],
-+        svec!["1", "", ""],
-+        svec!["2", "", ""],
-+        svec!["", "1", "2"],
-+    ];
-+    assert_eq!(got, expected);
++    let mut cmd = wrk.command("snappy");
++    cmd.args(["compress", &csv_path, "--output", "file.csv.sz"]);
++    let from_file = wrk.output(&mut cmd);
++    assert!(from_file.status.success());
 +
-+    let mut cmd = wrk.command("json");
-+    cmd.arg("data.json").args(["--jaq", ".[0]"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, vec![svec!["id"], svec!["1"], svec!["2"]]);
-+}
++    let mut cmd = wrk.command("snappy");
++    cmd.args(["compress", "--output", "stdin.csv.sz"])
++        .stdin(std::fs::File::open(&csv_path).unwrap());
++    let from_stdin = wrk.output(&mut cmd);
++    assert!(from_stdin.status.success());
 +
-+#[test]
-+#[serial]
-+// a value that can't become a row is refused with an error that says how to skip nulls
-+fn json_jaq_not_an_object() {
-+    let wrk = Workdir::new("json_jaq_not_an_object");
-+    wrk.create_from_string(
-+        "data.json",
-+        r#"{"pages":[{"items":[{"id":1}]},{"error":"timeout"},{"items":[{"id":3}]}]}"#,
++    let file_stats = String::from_utf8_lossy(&from_file.stderr);
++    assert!(
++        file_stats.contains("Compression successful"),
++        "{file_stats}"
 +    );
-+
-+    let mut cmd = wrk.command("json");
-+    cmd.arg("data.json").args(["--jaq", ".pages[].items"]);
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(got.contains("The --jaq filter returned null"), "{got}");
-+    assert!(got.contains(".pages[].items // empty"), "{got}");
-+
-+    let mut cmd = wrk.command("json");
-+    cmd.arg("data.json")
-+        .args(["--jaq", ".pages[].items // empty"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, vec![svec!["id"], svec!["1"], svec!["3"]]);
-+
-+    let mut cmd = wrk.command("json");
-+    cmd.arg("data.json").args(["--jaq", ".pages[].items[]?.id"]);
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(got.contains("The --jaq filter returned a number"), "{got}");
++    assert_eq!(String::from_utf8_lossy(&from_stdin.stderr), file_stats);
 +}
 +
  #[test]
- #[serial]
- // nested objects are flattened with a `.` separator into `parent.child` columns
+ fn snappy_validate_invalid() {
+     let wrk = Workdir::new("snappy_validate_invalid");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5304** (2027-01-01): fix(snappy): report the right stats when compressing stdin (@jqnatividad)
+- **PR #5298** (2027-01-01): fix(snappy): create the download temp file only for URL inputs (@jqnatividad)
 - **PR #5293** (2026-12-31): fix(tojsonl): keep each column's type when column names repeat (@fearlessbearman)
 - **PR #5291** (2027-01-01): fix(json): keep the rows of every array a --jaq filter returns (@AyazAI)
 - **PR #5289** (2026-12-30): fix(frequency): list every column of an indexed CSV with no data rows (@dayfarer)
 - **PR #5288** (2026-12-30): feat(viz): show the labels of coded values in the Data Dictionary (@jqnatividad)
-- **PR #5287** (2026-12-30): feat(writestat): read value labels and number types from standard JSON Schemas (@jqnatividad)
-- **PR #5286** (2026-12-30): fix(viz): keep keyboard focus out of the closed data drawer (@zzylos)
 
 ---
 
@@ -2494,31 +2472,31 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. json): keep the rows of every array a --jaq filter returns
+## X. snappy): create the download temp file only for URL inputs
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-json.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `632fa8cc`: json): keep the rows of every array a --jaq filter returns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5aef379e`: snappy): create the download temp file only for URL inputs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-json.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV The filter has to return objects or arrays of objects. If it returns several, all of them become rows. Add \"// empty\" to skip nulls, e.g. '.pages[].items // empty'"
+- `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `632fa8cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5aef379e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

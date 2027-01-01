@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "632fa8cc",
+    "sourceVersion": "74c8e5f0",
     "license": "NOASSERTION",
-    "contentHash": "c4fdb017f593763955304474ab0f453fa4311fea8d899945b0b1cb6d7c87cb40",
-    "lastHarvestedAt": "2027-01-01T15:28:01.027Z",
+    "contentHash": "d9781a8217e14a8d14afaa8905a2e38615df09993e62e567027d7fa0ef3c4480",
+    "lastHarvestedAt": "2027-01-01T16:29:49.657Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "6b528cec",
+    "sourceVersion": "fd3a85d4",
     "license": "MIT",
-    "contentHash": "c9ebb50c71a203498cdd1181f4be3df68a3b3be9679a30d2cfd6602b255d7765",
-    "lastHarvestedAt": "2026-12-30T16:46:10.112Z",
+    "contentHash": "a1ca1cc90a92caaaa25a3628ea583c2574b7be2638f0caad1dd1a42c64d7cf10",
+    "lastHarvestedAt": "2027-01-01T16:29:39.071Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "b68c4b60",
+    "sourceVersion": "434e6725",
     "license": "Apache-2.0",
-    "contentHash": "3b904da21efe54e07c2a5fc8b7969154c0e69bc103ccb60a4cec7b2fae72d867",
-    "lastHarvestedAt": "2026-12-31T05:01:33.382Z",
+    "contentHash": "c648b4a6563b47527cd3e884350dba567572a9a80a46128cb85fcaac9e7ef5e7",
+    "lastHarvestedAt": "2027-01-01T16:29:46.631Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -8233,10 +8233,10 @@
     "repository": "maziyarpanahi/openmed",
     "platform": "github",
     "sourceUrl": "https://github.com/maziyarpanahi/openmed",
-    "sourceVersion": "47ed5573",
+    "sourceVersion": "fc0b232b",
     "license": "Apache-2.0",
-    "contentHash": "a86c9ea6d65947d34260c9ec35efe7df0d398996311dea1dbd1ec09d9625f723",
-    "lastHarvestedAt": "2026-12-25T15:28:56.282Z",
+    "contentHash": "c711541e8297bbe9fff5198f9eb7531b8c82138afcfe1f76657ab21115227cc6",
+    "lastHarvestedAt": "2027-01-01T16:29:40.334Z",
     "learningId": "learn-github-maziyarpanahi-openmed"
   },
   "bernaferrari-figmatocode": {

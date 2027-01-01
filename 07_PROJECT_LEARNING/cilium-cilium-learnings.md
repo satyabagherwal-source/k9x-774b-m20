@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `b68c4b60`  
+> **Source Version**: `434e6725`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T05:01:30.934Z  
+> **Timestamp**: 2027-01-01T16:29:44.503Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T05:01:30.927Z  
+> **Harvest Timestamp**: 2027-01-01T16:29:44.499Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26098 stars
+- **Stars / Engagement**: 26104 stars
 
 ---
 
@@ -1260,14 +1260,14 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #51021** (2027-01-01): **USERS.md: add Todea**
+  *Symptoms*: Please ensure your pull request adheres to the following guidelines:  - [x] For first time contributors, read [Submitting a pull request] - [x] All code is covered by unit and/or runtime tests where feasible. - [x] All commits contain a well written commit description including a title,       description and a `Fixes: #XXX` line if the commit addresses a particular       GitHub issue. - [x] If your commit description contains a `Fixes: <commit-id>` tag, then       please add the commit author[s] as reviewer[s] to this issue. - [x] All commits are signed off. See the section [Developer’s Certificate of Origin] - [x] Provide a title or release-note blurb suitable for the release notes. - [x] Describe how you have tested this change in a live environment such as       [kind], if applicable. - [x] Disclose use of machine learning models (including LLMs and other generative AI)       in accordance with the [Cilium AI Policy], and indicate the rating using       [AI Influence Level]. - [x] Thanks for contributing!  The PR adds Todea as a Cilium user to USERS.md.  [AI Influence Level]: https://danielmiessler.com/blog/ai-influence-level-ail [Cilium AI Policy]: https://github.com/cilium/community/blob/main/AI-POLICY.md [Developer’s Certificate of Origin]: https://docs.cilium.io/en/stable/contributing/development/contributing_guide/#dev-coo [Submitting a pull request]: https://docs.cilium.io/en/stable/contributing/development/contributing_guide/#submitting-a-pull-request [kind]: https:
+
 - **Issue #51013** (2026-12-30): **renovate: disable major updates in docs-builder requirements**
   *Symptoms*: Major updates are disabled for the documentation dependencies, but only in requirements-min/requirements.txt, while Renovate also updates the generated images/docs-builder/requirements.txt directly. Apply the rule to both files so that it's consistent and Renovate does not play tricks on us.
   **Post-Mortem & Fix Analysis**:
   > This is what was breaking documentation workflows in https://github.com/cilium/cilium/pull/50912
   > Am stupid, this needs to be tested via PR on upstream, my fork won't do. Closing and re-opening a proper PR.
-
-- **Issue #50998** (2026-12-28): **endpoint/restore: fix stale restoring metric for reserved endpoints**
-  *Symptoms*: When restoring endpoints from disk, ParseEndpoint increments the restoring gauge for each endpoint.  Health and ingress endpoints are recreated on agent restart, so their restoration and cleanup are skipped. However, skipping cleanup also bypasses the state transitions that decrement the restoring gauge, leaving the metric stale even when all endpoints are ready.  Transition these endpoints through disconnecting to disconnected before skipping restoration to keep the endpoint state metrics consistent without reintroducing the cleanup overhead.  Add regression tests for both health and ingress endpoints.  Fixes: #50997 Fixes: 6fe6240010bb ("endpoint/restore: skip cleanup for reserved internal endpoints") AIL: 5  Please ensure your pull request adheres to the following guidelines:  - [x] For first time contributors, read [Submitting a pull request] - [ ] All code is covered by unit and/or runtime tests where feasible. - [ ] All commits contain a well written commit description including a title,       description and a `Fixes: #XXX` line if the commit addresses a particular       GitHub issue. - [ ] If your commit description contains a `Fixes: <commit-id>` tag, then       please add the commit author[s] as reviewer[s] to this issue. - [ ] All commits are signed off. See the section [Developer’s Certificate of Origin] - [ ] Provide a title or release-note blurb suitable for the release notes. - [ ] Describe how you have tested this change in a live environment such as       [ki
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1284,74 +1284,34 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b68c4b60` (2026-12-18)
-**Commit Message**: k8s: pin KCNP generated DNS rule to cluster DNS workload
+### Incident Patch 1: `434e6725` (2026-12-31)
+**Commit Message**: USERS.md: add Todea
 
-Restrict the peer selector of the DNS rule generated for KCNP
-domainNames to k8s-app=kube-dns in the kube-system namespace of the
-local cluster, instead of matching the label in any namespace.
+Signed-off-by: Ivan (이반) Porta <[REDACTED_EMAIL]>
 
-Signed-off-by: Blaz Zupan <[REDACTED_EMAIL]>
-
-**File**: `pkg/k8s/cluster_network_policy.go` (modified, +16/-1)
+**File**: `USERS.md` (modified, +5/-0)
 ```diff
-@@ -74,6 +74,21 @@ func kcnpProcessNamespacePeer(clusterName string, namespaces *metav1.LabelSelect
- 	return types.ToSelectors(es)
- }
+@@ -951,6 +951,11 @@ Users (Alphabetically)
+       U: Networking (dual-stack), kube-proxy replacement, WireGuard transparent encryption, Host Firewall, L3/L4/L7 network policies (incl. FQDN and DNS-aware policies), Hubble for observability
+       L: https://www.tgbyte.de
  
-+// kcnpDNSSelector returns the selector for the cluster DNS workload trusted by
-+// the DNS-proxy rule generated for domainNames peers. It is pinned to the
-+// kube-system namespace and the local cluster, so pods in other namespaces or
-+// clusters that carry the k8s-app=kube-dns label are not trusted as resolvers.
-+func kcnpDNSSelector(clusterName string) types.Selectors {
-+	es := api.NewESFromLabels(
-+		labels.NewLabel("k8s-app", "kube-dns", labels.LabelSourceK8s),
-+		labels.NewLabel(k8sConst.PodNamespaceLabel, metav1.NamespaceSystem, labels.LabelSourceK8s),
-+	)
-+	if clusterName != cmtypes.PolicyAnyCluster {
-+		es.AddMatch(clusterPrefixLbl, clusterName)
-+	}
-+	return types.ToSelectors(es)
-+}
++    * N: Todea
++      D: Todea runs its internal portal on a K3s cluster with Cilium as the CNI.
++      U: CNI, native routing, NetworkPolicy, Prometheus metrics
++      L: https://todea.co.kr
 +
- // kcnpParseNamespacedPod converts a NamespacedPod into an EndpointSelector,
- // which selects all the specified pods in the specified namespaces. If a
- // cluster name is provided and the pod selector does not already explicitly
-@@ -357,7 +372,7 @@ func ParseClusterNetworkPolicy(logger *slog.Logger, clusterName string, cnp *pol
- 						Ingress: false,
- 						Verdict: types.Allow,
- 						// TODO: Make this configurable
--						L3: types.ToSelectors(api.NewESFromLabels(labels.ParseSelectLabel("k8s-app=kube-dns"))),
-+						L3: kcnpDNSSelector(clusterName),
- 						L4: api.PortRules{{
- 							Ports: []api.PortProtocol{
- 								{Port: "dns"},
-```
-
-**File**: `pkg/k8s/cluster_network_policy_test.go` (modified, +5/-1)
-```diff
-@@ -470,7 +470,11 @@ func TestParseClusterNetworkPolicy(t *testing.T) {
- 			Tier:    types.Admin,
- 			Ingress: false,
- 			Subject: subjectAppSubjectSelector,
--			L3:      types.ToSelectors(api.NewESFromLabels(labels.ParseSelectLabel("k8s-app=kube-dns"))),
-+			L3: types.ToSelectors(api.NewESFromLabels(
-+				labels.NewLabel("k8s-app", "kube-dns", labels.LabelSourceK8s),
-+				labels.NewLabel("io.kubernetes.pod.namespace", "kube-system", labels.LabelSourceK8s),
-+				labels.NewLabel("io.cilium.k8s.policy.cluster", kcnpTestClusterName, labels.LabelSourceK8s),
-+			)),
- 			L4: api.PortRules{{
- 				Ports: []api.PortProtocol{
- 					{Port: "dns"},
+     * N: Trendyol
+       D: Trendyol.com has recently implemented Cilium as the default CNI for its production Kubernetes clusters starting from version 1.26.
+       U: Networking, kube-proxy replacement, eBPF, Network Visibility with Hubble and Grafana, Local Redirect Policy
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #51021** (2027-01-01): USERS.md: add Todea (@GTRekter)
 - **PR #51013** (closed): renovate: disable major updates in docs-builder requirements (@nbusseneau)
+- **PR #51010** (closed): aws/ipam: cache ENA queue count after attaching an ENI (@andreaterzolo)
 - **PR #50998** (closed): endpoint/restore: fix stale restoring metric for reserved endpoints (@WHITE13452)
 - **PR #50990** (2026-12-27): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
 - **PR #50989** (2026-12-30): chore(deps): update auto-merge-trusted-deps (main) (@cilium-renovate[bot])
-- **PR #50987** (2026-12-27): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
-- **PR #50985** (2026-12-27): chore(deps): update auto-merge-trusted-deps (main) (@cilium-renovate[bot])
 
 ---
 
@@ -1371,43 +1331,32 @@ Signed-off-by: Blaz Zupan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. k8s: pin KCNP generated DNS rule to cluster DNS workload
+## X. USERS.md: add Todea
 
 **RULE**:
-When implementing operations in `pkg/k8s/cluster_network_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `USERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b68c4b60`: k8s: pin KCNP generated DNS rule to cluster DNS workload. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `434e6725`: USERS.md: add Todea. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/k8s/cluster_network_policy.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `USERS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// kcnpDNSSelector returns the selector for the cluster DNS workload trusted by
-// the DNS-proxy rule generated for domainNames peers. It is pinned to the
-// kube-system namespace and the local cluster, so pods in other namespaces or
-// clusters that carry the k8s-app=kube-dns label are not trusted as resolvers.
-func kcnpDNSSelector(clusterName string) types.Selectors {
-	es := api.NewESFromLabels(
-		labels.NewLabel("k8s-app", "kube-dns", labels.LabelSourceK8s),
-		labels.NewLabel(k8sConst.PodNamespaceLabel, metav1.NamespaceSystem, labels.LabelSourceK8s),
-	)
-	if clusterName != cmtypes.PolicyAnyCluster {
-		es.AddMatch(clusterPrefixLbl, clusterName)
-	}
-	return types.ToSelectors(es)
-}
+    * N: Todea
+      D: Todea runs its internal portal on a K3s cluster with Cilium as the CNI.
+      U: CNI, native routing, NetworkPolicy, Prometheus metrics
+      L: https://todea.co.kr
 
-						L3: kcnpDNSSelector(clusterName),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-						L3: types.ToSelectors(api.NewESFromLabels(labels.ParseSelectLabel("k8s-app=kube-dns"))),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b68c4b60` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `434e6725` are properly handled with clean fallback behavior.

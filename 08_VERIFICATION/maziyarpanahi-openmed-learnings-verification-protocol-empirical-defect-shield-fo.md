@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T15:29:12.992Z",
+  "timestamp": "2027-01-01T16:29:57.102Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-maziyarpanahi-openmed-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [maziyarpanahi-openmed-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T15:29:12.992Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T16:29:57.102Z`  
 > **Learning ID**: `LEARN-EVO-maziyarpanahi-openmed-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md`  
 > **Source**: github ([https://github.com/maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed))  
-> **Source Version**: `47ed5573`  
+> **Source Version**: `fc0b232b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T15:28:54.745Z  
+> **Timestamp**: 2027-01-01T16:29:38.089Z  
 > **Learning ID**: `learn-github-maziyarpanahi-openmed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T15:28:54.741Z  
+> **Harvest Timestamp**: 2027-01-01T16:29:38.084Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Apache-2.0 SDK.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6313 stars
+- **Stars / Engagement**: 6362 stars
 
 ---
 
@@ -1719,524 +1719,369 @@ if (parentPort) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b7159866` (2026-12-23)
-**Commit Message**: Stop the throttle tests from timing out on stalled runners
+### Incident Patch 1: `fc0b232b` (2027-01-01)
+**Commit Message**: Merge pull request #6392 from maziyarpanahi/fix/pyarrow-26-patch
 
-Master's macOS 3.11 full run failed
-test_abandoned_queued_batch_does_not_start_model_work[True] with a
-TimeoutError: the test gave the request two seconds to reach the batch
-queue. Locally that takes about 2 ms, so the miss was a runner stall,
-and docs/testing.md rules out wall-clock assertions.
+fix: require PyArrow 26.0.1 and a compatible Beam release
 
-Replace the three two-second event-loop bounds in this file with one
-named 30-second hang guard, like the existing worker-start guard. It
-stays below the test's 60-second batch flush, so the flush still cannot
-start the model before the guard fires. The queue wait now also fails
-at once, with the response, if the request finishes without being
-queued.
-
-**File**: `tests/unit/service/test_throttle.py` (modified, +11/-3)
+**File**: `pyproject.toml` (modified, +5/-4)
 ```diff
-@@ -21,6 +21,11 @@
- # Bounds the wait for a model worker thread to start. A loaded runner can
- # stall thread scheduling for most of a second; passing runs return at once.
- _WORKER_START_WAIT_SECONDS = 5
-+# Bounds waits on the event loop itself: a request reaching the batch queue,
-+# a response after its worker is released, and in-flight work draining. Passing
-+# runs return within milliseconds, but a loaded shared runner can pause the loop
-+# for seconds, so this only stops a test that is genuinely stuck.
-+_LOOP_HANG_GUARD_SECONDS = 30
- # One token per 100 s, so a slow runner cannot refill a one-token bucket
- # between back-to-back requests.
- _SLOW_REFILL_RATE_LIMIT_RPS = "0.01"
-@@ -322,7 +327,7 @@ async def wait():
-         while app.state.inflight or _orphaned_work(app):
-             await asyncio.sleep(0.01)
+@@ -168,7 +168,7 @@ polars = [
+ ]
  
--    await asyncio.wait_for(wait(), 2)
-+    await asyncio.wait_for(wait(), _LOOP_HANG_GUARD_SECONDS)
+ columnar = [
+-  "pyarrow>=16",
++  "pyarrow>=26.0.1",
+ ]
  
+ dask = [
+@@ -359,7 +359,7 @@ beam = [
+   "Pillow>=13.0.0",
+   "multidict>=6.9.1",
+   # Beam caps NumPy below 2.5, which has no CPython 3.15 wheels.
+-  "apache-beam>=2.73,<3; python_version < '3.15'",
++  "apache-beam>=2.79,<3; python_version < '3.15'",
+   "pymongo>=4.18.3",
+   "h2>=4.4.1",
+ ]
+@@ -420,7 +420,7 @@ ray = [
+ spark = [
+   "pyspark>=3.5,<4",
+   "pandas>=2.0",
+-  "pyarrow>=16",
++  "pyarrow>=26.0.1",
+ ]
  
- def _advance_loop_clock(monkeypatch: pytest.MonkeyPatch, seconds: float) -> None:
-@@ -546,7 +551,7 @@ async def scenario():
-                     _assert_error_payload(busy, 503, "service_busy")
-                 finally:
-                     release.set()
--                    response = await asyncio.wait_for(request, 2)
-+                    response = await asyncio.wait_for(request, _LOOP_HANG_GUARD_SECONDS)
-                     await _wait_for_work_to_finish(app)
-                 assert response.status_code == 200
-                 if limit == 1:
-@@ -598,9 +603,12 @@ async def scenario():
- 
-                     async def wait_for_queue():
-                         while not sum((await batcher.queue_depths()).values()):
-+                            # A request that finishes before it is queued would
-+                            # otherwise spin until the guard; show its response.
-+                            assert not request.done(), request.result()
-                             await asyncio.sleep(0)
- 
--                    await asyncio.wait_for(wait_for_queue(), 2)
-+                    await asyncio.wait_for(wait_for_queue(), _LOOP_HANG_GUARD_SECONDS)
-                     request.cancel()
-                     with pytest.raises(asyncio.CancelledError):
-                         await request
+ snowflake = [
+@@ -682,6 +682,8 @@ constraint-dependencies = [
+   "pyjwt>=2.14.0",
+   # CVE-2026-123859 (write_pandas SQL injection) is fixed in 4.8.1.
+   "snowflake-connector-python>=4.8.1",
++  # CVE-2026-111497 affects earlier Arrow versions, including optional integrations.
++  "pyarrow>=26.0.1",
+   # CPython 3.15: the versions locked for 3.11-3.14 publish no cp315 wheels.
+   # These bounds apply only to the 3.15 resolution fork, so the 3.11-3.14
+   # resolutions in uv.lock stay unchanged.
+@@ -694,7 +696,6 @@ constraint-dependencies = [
+   "pandas>=3.0.6; python_version >= '3.15'",
+   "librt>=0.14.0; python_version >= '3.15'",
+   "hypothesis>=6.156.4; python_version >= '3.15'",
+-  "pyarrow>=26.0.0; python_version >= '3.15'",
+   "httptools>=0.9.0; python_version >= '3.15'",
+   "uvloop>=0.23.0; python_version >= '3.15'",
+   "watchfiles>=1.3.0; python_version >= '3.15'",
 ```
 
 ---
 
-### Incident Patch 2: `bfdd6d7e` (2026-12-23)
-**Commit Message**: Fix what the SDK readiness check found against v4.2.0
+### Incident Patch 2: `5b58d345` (2027-01-01)
+**Commit Message**: Require patched PyArrow wheels and compatible Apache Beam releases
 
-The release-candidate readiness check reported NOT_READY for 4.3.0.
-
-Restore the four deprecated environment helpers on openmed.service.app.
-The migration guide says these 4.2 import paths warn and leave in 5.0,
-but the settings-registry change had dropped them, so importing them
-from openmed.service.app failed in a minor release.
-
-Count members a public class inherits from a base class in the same
-module in the static API diff. HashChainAuditLog's methods moved to a
-private base and still work, but the diff reported ten removals. Bases
-from other modules stay opaque, and removing a member from the private
-base is still reported.
-
-Let the SDK model-continuity check accept a row's first intended-use
-declaration when the capability is registered and the regulatory tier
-matches it. Reclassifying a row, or changing any artifact, metric or
-pointer, still fails the check.
-
-**File**: `CHANGELOG.md` (modified, +14/-0)
+**File**: `pyproject.toml` (modified, +5/-4)
 ```diff
-@@ -242,6 +242,20 @@ been recorded yet.
-   non-loopback listener. OpenMed 5.0 will refuse that bind. For remote access,
-   place the loopback listener behind an authenticated reverse proxy (#5269).
+@@ -168,7 +168,7 @@ polars = [
+ ]
+ 
+ columnar = [
+-  "pyarrow>=16",
++  "pyarrow>=26.0.1",
+ ]
+ 
+ dask = [
+@@ -359,7 +359,7 @@ beam = [
+   "Pillow>=13.0.0",
+   "multidict>=6.9.1",
+   # Beam caps NumPy below 2.5, which has no CPython 3.15 wheels.
+-  "apache-beam>=2.73,<3; python_version < '3.15'",
++  "apache-beam>=2.79,<3; python_version < '3.15'",
+   "pymongo>=4.18.3",
+   "h2>=4.4.1",
+ ]
+@@ -420,7 +420,7 @@ ray = [
+ spark = [
+   "pyspark>=3.5,<4",
+   "pandas>=2.0",
+-  "pyarrow>=16",
++  "pyarrow>=26.0.1",
+ ]
+ 
+ snowflake = [
+@@ -682,6 +682,8 @@ constraint-dependencies = [
+   "pyjwt>=2.14.0",
+   # CVE-2026-123859 (write_pandas SQL injection) is fixed in 4.8.1.
+   "snowflake-connector-python>=4.8.1",
++  # CVE-2026-111497 affects earlier Arrow versions, including optional integrations.
++  "pyarrow>=26.0.1",
+   # CPython 3.15: the versions locked for 3.11-3.14 publish no cp315 wheels.
+   # These bounds apply only to the 3.15 resolution fork, so the 3.11-3.14
+   # resolutions in uv.lock stay unchanged.
+@@ -694,7 +696,6 @@ constraint-dependencies = [
+   "pandas>=3.0.6; python_version >= '3.15'",
+   "librt>=0.14.0; python_version >= '3.15'",
+   "hypothesis>=6.156.4; python_version >= '3.15'",
+-  "pyarrow>=26.0.0; python_version >= '3.15'",
+   "httptools>=0.9.0; python_version >= '3.15'",
+   "uvloop>=0.23.0; python_version >= '3.15'",
+   "watchfiles>=1.3.0; python_version >= '3.15'",
+```
+
+---
+
+### Incident Patch 3: `4995cfc9` (2026-12-28)
+**Commit Message**: Merge pull request #6266 from MONISMALIK1/fix/issue-6262-leading-whitespace-offsets
+
+fix: keep PII offsets aligned when text starts with whitespace
+
+**File**: `CHANGELOG.md` (modified, +8/-0)
+```diff
+@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ## [Unreleased]
  
 +### Fixed
 +
-+- Keep `request_limits_from_env`, `request_body_read_limits_from_env`,
-+  `service_log_config_from_env` and `service_tracing_from_env` importable from
-+  `openmed.service.app`, as the 4.2-to-4.3 migration guide documents. The
-+  settings-registry change had dropped these 4.2 import paths. They warn on
-+  call and leave in 5.0 with their home modules.
-+- The release API-surface diff now counts members a public class inherits
-+  from a base class in the same module. Moving `HashChainAuditLog`'s methods
-+  onto a private base is no longer reported as a removal.
-+- The SDK readiness check accepts a first intended-use declaration
-+  (`capability` with its registered `regulatory_tier`) on an unchanged model
-+  row. Changing a classification a row already carries still fails the check.
++- Return source offsets from `extract_pii(preserve_whitespace=True)` when the
++  text starts with whitespace. Spans were shifted left by the leading
++  whitespace, so masking by offset covered the wrong characters. The fix also
++  covers India clinical script windows and `Pipeline`, which now passes
++  `preserve_whitespace` on for code-mixed text (#6262).
 +
- ### Security
+ ## [4.3.0] - 2026-12-22
  
- - Lock Transformers 5.27.1 (CVE-2026-145808), Docutils 0.23.2
+ OpenMed 4.3 is the long-term-support line for regulated deployments that pin
 ```
 
-**File**: `openmed/eval/release_readiness.py` (modified, +28/-1)
+**File**: `openmed/core/pii.py` (modified, +25/-0)
 ```diff
-@@ -564,7 +564,7 @@ def indexed_rows(content: bytes) -> dict[str, dict[str, Any]]:
-     if before.keys() != after.keys():
-         raise ValueError("model inventory changed")
-     metadata: dict[str, list[str]] = {}
--    allowed = {"languages", "script_coverage"}
-+    allowed = {"languages", "script_coverage", *_INTENDED_USE_KEYS}
-     for model_id, row in before.items():
-         updated = after[model_id]
-         if _canonical_json(
-@@ -606,13 +606,40 @@ def indexed_rows(content: bytes) -> dict[str, dict[str, Any]]:
-                     not in {"supported", "unsupported", "unclaimed"}
-                 ):
-                     raise ValueError("script metrics changed")
-+        if changed & _INTENDED_USE_KEYS:
-+            _check_intended_use_backfill(row, updated)
-         if changed:
-             metadata[model_id] = sorted(changed)
-     if not metadata:
-         raise ValueError("unexplained model evidence rewrite")
-     return metadata
- 
- 
-+_INTENDED_USE_KEYS = frozenset({"capability", "regulatory_tier"})
-+
-+
-+def _check_intended_use_backfill(
-+    row: Mapping[str, Any], updated: Mapping[str, Any]
-+) -> None:
-+    """Allow a first intended-use declaration, never a reclassification.
-+
-+    An SDK release may record what an unchanged model is for: a registered
-+    capability code and the regulatory tier that code declares. Changing a
-+    classification a row already carries is a model-governance decision and
-+    needs the signed model gates instead.
-+    """
-+
-+    from openmed.core.intended_use import load_intended_use_registry
-+
-+    if any(row.get(key) is not None for key in _INTENDED_USE_KEYS):
-+        raise ValueError("intended-use classification changed")
-+    capability, tier = updated.get("capability"), updated.get("regulatory_tier")
-+    declarations = load_intended_use_registry().declarations
-+    declaration = declarations.get(capability) if isinstance(capability, str) else None
-+    if declaration is None or tier != declaration.regulatory_tier.value:
-+        raise ValueError("unregistered or inconsistent intended-use declaration")
-+
-+
- def _summary_policy_added(previous: bytes, current: bytes) -> bool:
-     """Permit a new fail-closed summary policy, never rewrite retained evidence."""
-     from openmed.eval.summary_gate import THRESHOLD_KEYS
-```
-
-**File**: `openmed/service/app.py` (modified, +4/-0)
-```diff
-@@ -163,6 +163,7 @@
-     _service_log_config_from_env,
-     current_request_id,
-     request_scope_path,
-+    service_log_config_from_env,  # noqa: F401 - 4.2 path, removed in 5.0
-     set_access_log_brief,
-     set_access_log_grounding,
-     set_access_log_model_name,
-@@ -225,6 +226,8 @@
-     _request_body_read_limits_from_env,
-     _request_limits_from_env,
-     connection_rejection_count,
-+    request_body_read_limits_from_env,  # noqa: F401 - 4.2 path, removed in 5.0
-+    request_limits_from_env,  # noqa: F401 - 4.2 path, removed in 5.0
- )
- from .request_signing import install_request_signing
- from .resilience import CircuitBreakerOpenError, circuit_breaker_details
-@@ -296,6 +299,7 @@
-     _service_tracing_from_env,
-     operational_trace_attributes,
-     result_summary_attributes,
-+    service_tracing_from_env,  # noqa: F401 - 4.2 path, removed in 5.0
-     set_current_span_attributes,
-     trace_service_stage,
- )
-```
-
-**File**: `scripts/release/api_surface_diff.py` (modified, +58/-3)
-```diff
-@@ -585,11 +585,45 @@ def _self_attributes(node: ast.FunctionDef | ast.AsyncFunctionDef) -> set[str]:
-     return attributes
- 
- 
--def _class_symbols(node: ast.ClassDef, module: str) -> dict[str, Symbol]:
-+def _same_module_bases(
-+    node: ast.ClassDef, classes: Mapping[str, ast.ClassDef]
-+) -> tuple[ast.ClassDef, ...]:
-+    """Return base classes defined in the same module, nearest first.
-+
-+    A public class keeps the public members it inherits, even when they live on
-+    a private helper base. Bases are walked depth-first, left to right, which
-+    matches the method resolution order for the single-inheritance chains the
-+    package uses. Bases imported from other modules stay opaque.
-+    """
-+
-+    order: list[ast.ClassDef] = []
-+    seen = {node.name}
-+
-+    def visit(current: ast.ClassDef) -> None:
-+        for base in current.bases:
-+            if (
-+                isinstance(base, ast.Name)
-+                and base.id in classes
-+                and base.id not in seen
-+            ):
-+                seen.add(base.id)
-+                order.append(classes[base.id])
-+                visit(classes[base.id])
-+
-+    visit(node)
-+    return tuple(order)
-+
-+
-+def _class_symbols(
-+    node: ast.ClassDef,
-+    module: str,
-+    bases: Sequence[ast.ClassDef] = (),
-+) -> dict[str, Symbol]:
-     constructor = next(
-         (
-             statement
--            for statement in node.body
-+            for owner in (node, *bases)
-+            for statement in owner.body
-             if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef))
-             and statement.name == "__init__"
-         ),
-@@ -672,6 +706,20 @@ def _class_symbols(node: ast.ClassDef, module: str) -> dict[str, Symbol]:
-                 ).hexdigest(),
-             ),
-         )
-+    for base in bases:
-+        base_prefix = f"{module}.{base.name}."
-+        for full_name, member in _class_symbols(base, module).items():
-+            if not full_name.startswith(base_prefix):
-+                continue
-+            suffix = full_name[len(base_prefix) :]
-+            symbols.setdefault(
-+                f"{class_name}.{suffix}",
-+                replace(
-+                    member,
-+                    name=f"{class_name}.{suffix}",
-+                    qualname=f"{node.name}.{suffix}",
-+                ),
-+            )
-     return symbols
- 
- 
-@@ -730,6 +778,11 @@ def selected_root(name: str) -> bool:
- 
-     local: dict[str, Symbol] = {}
-     deprecated_module_target: str | None = None
-+    classes = {
-+        statement.name: statement
-+        for statement in tree.body
-+        if isinstance(statement, ast.ClassDef)
-+    }
-     for statement in tree.body:
-         if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef)):
-             if not selected_root(statement.name):
-@@ -738,7 +791,9 @@ def selected_root(name: str) -> bool:
-         elif isinstance(statement, ast.ClassDef):
-             if not selected_root(statement.name):
-                 continue
--            class_symbols = _class_symbols(statement, module)
-+            class_symbols = _class_symbols(
-+                statement, module, _same_module_bases(statement, classes)
-+            )
-             local[statement.name] = class_symbols[f"{module}.{statement.name}"]
-             for full_name, symbol in class_symbols.items():
-                 if full_name != f"{module}.{statement.name}":
-```
-
-**File**: `tests/unit/eval/test_release_readiness.py` (modified, +54/-0)
-```diff
-@@ -869,6 +869,60 @@ def test_sdk_catalog_edits_cannot_change_tokenizer_measurements(tmp_path):
-     assert report.decision == NOT_READY
- 
- 
-+def test_sdk_continuity_accepts_a_first_intended_use_declaration(tmp_path):
-+    root = _sdk_repository(tmp_path)
-+    path = root / "models.jsonl"
-+    row = json.loads(path.read_text())
-+    row.update(capability="extract_pii", regulatory_tier="non_clinical")
-+    path.write_text(json.dumps(row) + "\n")
-+    report = evaluate_readiness(repo_root=root, sdk_baseline="v1.0.0")
-+    assert report.decision == READY, report.to_dict()
-+    assert report.checks[0].details["catalog_metadata_changes"] == {
-+        "synthetic/model": ["capability", "regulatory_tier"]
-+    }
-+
-+
-+def test_sdk_continuity_rejects_unregistered_or_inconsistent_intended_use(
-+    subtests, tmp_path
-+):
-+    case_root = tmp_path
-+    for declaration in [
-+        {"capability": "made_up_capability", "regulatory_tier": "non_clinical"},
-+        {"capability": "extract_pii", "regulatory_tier": "assistive_review"},
-+        {"capability": "extract_pii"},
-+        {"regulatory_tier": "non_clinical"},
-+    ]:
-+        with subtests.test(declaration=declaration):
-+            tmp_path = case_root / str(len(list(case_root.iterdir())))
-+            tmp_path.mkdir()
-+            root = _sdk_repository(tmp_path)
-+            path = root / "models.jsonl"
-+            row = json.loads(path.read_text())
-+            row.update(declaration)
-+            path.write_text(json.dumps(row) + "\n")
-+            report = evaluate_readiness(repo_root=root, sdk_baseline="v1.0.0")
-+            assert report.decision == NOT_READY
-+            assert not report.checks[0].passed
-+
-+
-+def test_sdk_catalog_edits_cannot_reclassify_intended_use():
-+    from openmed.eval import release_readiness
-+
-+    declared = {
-+        "repo_id": "synthetic/model",
-+        "license": "apache-2.0",
-+        "capability": "extract_pii",
-+        "regulatory_tier": "non_clinical",
-+    }
-+    reclassified = dict(
-+        declared, capability="analyze_text", regulatory_tier="assistive_review"
-+    )
-+    with pytest.raises(ValueError, match="intended-use classification changed"):
-+        release_readiness._catalog_metadata_changes(
-+            json.dumps(declared).encode(), json.dumps(reclassified).encode()
-+        )
-+
-+
- def _add_summary_policy(root: Path) -> dict:
-     path = root / "gates/baseline.json"
-     payload = json.loads(path.read_text())
-```
-
-**File**: `tests/unit/release/test_api_surface_diff.py` (modified, +101/-0)
-```diff
-@@ -394,6 +394,107 @@ def test_lazy_reexport_map_honors_attribute_aliases():
-     assert surface["fixturepkg.public"].source_target == "fixturepkg.api.implementation"
- 
- 
-+_DIRECT_LOG = (
-+    "class AuditLog:\n"
-+    "    GENESIS: str = 'genesis'\n"
-+    "    def __init__(self, limit: int = 10) -> None:\n"
-+    "        self.limit = limit\n"
-+    "    def append(self, event: str) -> None:\n"
-+    "        pass\n"
-+    "    def verify(self) -> bool:\n"
-+    "        return True\n"
-+)
-+
-+_INHERITED_LOG = (
-+    "class _RecordLog:\n"
-+    "    GENESIS: str = 'genesis'\n"
-+    "    def __init__(self, limit: int = 10) -> None:\n"
-+    "        self.limit = limit\n"
-+    "    def append(self, event: str) -> None:\n"
-+    "        pass\n"
-+    "    def verify(self) -> bool:\n"
-+    "        return True\n"
-+    "class AuditLog(_RecordLog):\n"
-+    "    pass\n"
-+)
-+
-+
-+def _log_surface(source: str) -> dict[str, object]:
-+    return api_surface_diff.extract_surface_from_sources(
-+        {
-+            PurePosixPath("fixturepkg/__init__.py"): (
-+                "from .audit import AuditLog\n__all__ = ['AuditLog']\n"
-+            ),
-+            PurePosixPath("fixturepkg/audit.py"): source,
-+        },
-+        "fixturepkg",
-+    )
-+
-+
-+def test_members_moved_to_a_private_same_module_base_are_not_breaking():
-+    before = _log_surface(_DIRECT_LOG)
-+    after = _log_surface(_INHERITED_LOG)
-+
-+    diff = api_surface_diff.diff_surfaces(before, after, package="fixturepkg")
-+
-+    assert diff.breaking == ()
-+    for name in ("GENESIS", "append", "verify", "limit"):
-+        assert f"fixturepkg.AuditLog.{name}" in after
-+        assert f"fixturepkg.audit.AuditLog.{name}" in after
-+    assert "fixturepkg.audit._RecordLog" not in after
-+    assert after["fixturepkg.AuditLog"].signature == "(limit: int = 10) -> None"
-+    assert after["fixturepkg.AuditLog.append"].qualname == "AuditLog.append"
-+
-+
-+def test_member_removed_from_a_private_base_is_still_breaking():
-+    before = _log_surface(_INHERITED_LOG)
-+    after = _log_surface(
-+        _INHERITED_LOG.replace(
-+            "    def verify(self) -> bool:\n        return True\n", ""
-+        )
-+    )
-+
-+    diff = api_surface_diff.diff_surfaces(before, after, package="fixturepkg")
-+
-+    assert {change.symbol for change in diff.breaking} == {
-+        "fixturepkg.AuditLog.verify",
-+        "fixturepkg.audit.AuditLog.verify",
-+    }
-+
-+
-+def test_subclass_member_overrides_the_inherited_one():
-+    surface = _log_surface(
-+        _INHERITED_LOG.replace(
-+            "class AuditLog(_RecordLog):\n    pass\n",
-+            "class AuditLog(_RecordLog):\n"
-+            "    def append(self, event: str, *, strict: bool = False) -> None:\n"
-+            "        pass\n",
-+        )
-+    )
-+
-+    assert surface["fixturepkg.audit.AuditLog.append"].signature == (
-+        "(event: str, *, strict: bool = False) -> None"
-+    )
-+
-+
-+def test_bases_imported_from_other_modules_stay_opaque():
-+    surface = api_surface_diff.extract_surface_from_sources(
-+        {
-+            PurePosixPath("fixturepkg/__init__.py"): "",
-+            PurePosixPath("fixturepkg/base.py"): (
-+                "class Base:\n    def ping(self) -> None:\n        pass\n"
-+            ),
-+            PurePosixPath("fixturepkg/child.py"): (
-+                "from .base import Base\nclass Child(Base):\n    pass\n"
-+            ),
-+        },
-+        "fixturepkg",
-+    )
-+
-+    assert "fixturepkg.base.Base.ping" in surface
-+    assert "fixturepkg.child.Child.ping" not in surface
-+
-+
- def test_resolving_a_previously_opaque_import_is_not_breaking():
-     before = {
-         "fixturepkg.VALUE": api_surface_diff.Symbol(
-```
-
-**File**: `tests/unit/service/test_settings_deprecation.py` (modified, +13/-0)
-```diff
-@@ -100,3 +100,16 @@ def legacy(seen):
-         check=True,
-         env=env,
+@@ -704,6 +704,29 @@ def _mutable_prediction_result(result: Any) -> Any:
      )
+ 
+ 
++def _restore_stripped_edge_whitespace(result: Any, source_text: str) -> Any:
++    """Return ``result`` with spans relative to ``source_text``.
++
++    ``analyze_text`` strips edge whitespace before inference, so its result text
++    and spans refer to the stripped input. Shift them by the leading whitespace
++    that was removed. Results that already cover ``source_text``, or that come
++    from an analyzer returning some other text, are left unchanged.
++    """
++    if result.text == source_text or result.text != source_text.strip():
++        return result
++
++    leading = len(source_text) - len(source_text.lstrip())
++    entities = [
++        replace(
++            entity,
++            start=None if entity.start is None else entity.start + leading,
++            end=None if entity.end is None else entity.end + leading,
++        )
++        for entity in result.entities
++    ]
++    return _replace_analysis_result(result, text=source_text, entities=entities)
 +
 +
-+def test_4_2_app_import_paths_stay_the_deprecated_helpers():
-+    import openmed.service.app as app
-+    from openmed.service import logging, request_limits, tracing
-+
-+    assert app.service_log_config_from_env is logging.service_log_config_from_env
-+    assert app.request_limits_from_env is request_limits.request_limits_from_env
-+    assert (
-+        app.request_body_read_limits_from_env
-+        is request_limits.request_body_read_limits_from_env
-+    )
-+    assert app.service_tracing_from_env is tracing.service_tracing_from_env
+ def _remap_prepared_pii_result(result: Any, prepared: _PreparedPIIText) -> Any:
+     """Map normalized inference spans back to the original input text."""
+     normalization = prepared.detection_normalization
+@@ -857,6 +880,7 @@ def _extract_india_clinical_via_script_windows(
+             **pipeline_kwargs,
+         )
+         result = _mutable_prediction_result(result)
++        result = _restore_stripped_edge_whitespace(result, window_text)
+         routed_results.append(result)
+ 
+         # Tests and custom adapters sometimes return a full-note result even
+@@ -1257,6 +1281,7 @@ def _extract_pii_batch(
+             if budget_clock is not None:
+                 budget_clock.check("extract_pii.batch_item_complete")
+             result = _mutable_prediction_result(result)
++            result = _restore_stripped_edge_whitespace(result, item.inference_text)
+             results.append(result)
+ 
+     indian_multi_id_enabled = abdm_mode_enabled(
 ```
 
----
-
-### Incident Patch 3: `443ab713` (2026-12-22)
-**Commit Message**: Build the crisis banner on the main actor in the routing vector test
-
-The strict concurrency lane flagged the SwiftUI banner initializer being
-called from the nonisolated contract-gate closure. The test now runs on
-the main actor, like the other SwiftUI view tests.
-
-**File**: `swift/OpenMedKit/Tests/OpenMedKitTests/OpenMedCrisisRoutingTests.swift` (modified, +2/-0)
+**File**: `openmed/core/pipeline.py` (modified, +1/-0)
 ```diff
-@@ -17,6 +17,8 @@ final class OpenMedCrisisRoutingTests: ContractGateTestCase {
-         let cases: [Case]
-     }
+@@ -1411,6 +1411,7 @@ def stage5_fast_pii_model(
+                 lang=route.lang,
+                 locale=locale,
+                 normalize_accents=self.normalize_accents,
++                preserve_whitespace=self.preserve_whitespace,
+                 loader=self.loader,
+                 abdm=self._indian_multi_id_enabled_for(
+                     lang=route.lang,
+```
+
+**File**: `tests/unit/test_pii.py` (modified, +150/-0)
+```diff
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
  
-+    // The banner is a SwiftUI view, so it is built on the main actor.
-+    @MainActor
-     func testSharedOfflineVectorsAndUserInitiatedLinks() throws {
-         var root = URL(fileURLWithPath: #filePath)
-         for _ in 0..<5 { root.deleteLastPathComponent() }
+ import builtins
++import re
+ from datetime import datetime
+ from unittest.mock import MagicMock, patch
+ 
+@@ -345,6 +346,155 @@ def test_extract_pii_local_privacy_filter_artifact_routes_through_dispatcher(
+         mock_be.assert_called_once_with(str(artifact_dir))
+ 
+ 
++# ---------------------------------------------------------------------------
++# preserve_whitespace Offset Tests
++# ---------------------------------------------------------------------------
++
++
++class _NameLoader:
++    """Offline loader whose pipeline finds synthetic names in the text it is given.
++
++    ``analyze_text`` itself stays unpatched, so its input stripping is exercised.
++    """
++
++    config = None
++
++    def create_pipeline(self, model_name, **_kwargs):
++        def find(text):
++            return [
++                {
++                    "entity_group": "NAME",
++                    "score": 0.99,
++                    "word": match.group(),
++                    "start": match.start(),
++                    "end": match.end(),
++                }
++                for match in re.finditer("Ramiro Quintanilla|रवि कुमार", text)
++            ]
++
++        def pipeline(inputs, **_call_kwargs):
++            if isinstance(inputs, str):
++                return find(inputs)
++            return [find(text) for text in inputs]
++
++        return pipeline
++
++    def get_max_sequence_length(self, *_args, **_kwargs):
++        return 512
++
++
++_EDGE_WHITESPACE = pytest.mark.parametrize(
++    ("leading", "trailing"),
++    [
++        ("", ""),
++        ("    ", ""),
++        ("\n", ""),
++        ("\r\n", ""),
++        ("\t\u00a0 ", ""),
++        ("", "  \n"),
++        (" \n ", " \r\n"),
++    ],
++)
++
++
++class TestPreserveWhitespaceOffsets:
++    """Spans must index the caller's text when edge whitespace is kept."""
++
++    NAME = "Ramiro Quintanilla"
++
++    @_EDGE_WHITESPACE
++    @pytest.mark.parametrize("use_smart_merging", [True, False])
++    def test_extract_pii(self, leading, trailing, use_smart_merging):
++        text = f"{leading}soy {self.NAME}. Vivo en Salta.{trailing}"
++
++        result = extract_pii(
++            text,
++            model_name="fixture-model",
++            lang="es",
++            loader=_NameLoader(),
++            preserve_whitespace=True,
++            use_smart_merging=use_smart_merging,
++        )
++
++        assert result.text == text
++        assert [(e.start, e.end, e.text) for e in result.entities] == [
++            (len(leading) + 4, len(leading) + 4 + len(self.NAME), self.NAME)
++        ]
++
++    def test_extract_pii_with_length_changing_normalization(self):
++        # The zero-width space is dropped before inference, so the whitespace
++        # shift and the normalization offset map have to compose.
++        text = f"  \u200bsoy {self.NAME}."
++
++        result = extract_pii(
++            text,
++            model_name="fixture-model",
++            lang="es",
++            loader=_NameLoader(),
++            preserve_whitespace=True,
++        )
++
++        assert result.text == text
++        assert [text[e.start : e.end] for e in result.entities] == [self.NAME]
++
++    def test_extract_pii_without_preserve_whitespace_is_unchanged(self):
++        result = extract_pii(
++            f"    soy {self.NAME}.",
++            model_name="fixture-model",
++            lang="es",
++            loader=_NameLoader(),
++        )
++
++        assert result.text == f"soy {self.NAME}."
++        assert [(e.start, e.end) for e in result.entities] == [(4, 22)]
++
++    @_EDGE_WHITESPACE
++    def test_india_clinical_script_windows(self, leading, trailing):
++        text = f"{leading}रोगी रवि कुमार. Patient {self.NAME} has fever.{trailing}"
++
++        result = extract_pii(
++            text,
++            model_name="fixture-model",
++            lang="hi",
++            loader=_NameLoader(),
++            preserve_whitespace=True,
++        )
++
++        assert "india_clinical" in result.metadata
++        assert result.text == text
++        assert [text[e.start : e.end] for e in result.entities] == [
++            "रवि कुमार",
++            self.NAME,
++        ]
++
++    @_EDGE_WHITESPACE
++    @pytest.mark.parametrize("code_mixed", [True, False])
++    def test_pipeline_leaves_no_identifier_fragment(
++        self, leading, trailing, code_mixed
++    ):
++        from openmed.core.pipeline import Pipeline
++
++        text = f"{leading}Patient {self.NAME} ko fever hai{trailing}"
++        tags = [
++            {"start": m.start(), "end": m.end(), "label": "en"}
++            for m in re.finditer(r"\S+", text)
++        ]
++
++        result = Pipeline(
++            model_name="fixture-model",
++            lang="hi",
++            loader=_NameLoader(),
++            preserve_whitespace=True,
++            use_safety_sweep=False,
++            code_mixed=code_mixed,
++            token_language_tags=tags if code_mixed else None,
++        ).run(text)
++
++        assert result.redacted_text == (
++            f"{leading}Patient 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6392** (2027-01-01): fix: require PyArrow 26.0.1 and a compatible Beam release (@maziyarpanahi)
+- **PR #6301** (2026-12-29): Finish the 4.3.0 release preparation (@maziyarpanahi)
+- **PR #6266** (2026-12-28): fix: keep PII offsets aligned when text starts with whitespace (@MONISMALIK1)
 - **PR #6252** (2026-12-25): Warn about shift_dates on every public API that accepts it (@maziyarpanahi)
 - **PR #6149** (2026-12-23): Stop the throttle tests from timing out on stalled runners (@maziyarpanahi)
 - **PR #6148** (closed): Rewrite the WAV metadata page as a reference with every refusal category (@Torch4084)
-- **PR #6142** (2026-12-23): Prepare the OpenMed v4.3.0 SDK release (@maziyarpanahi)
-- **PR #6141** (closed): fix: automated resolution for issue 20 (@AhmadBilalDSA)
-- **PR #6140** (closed): fix: automated resolution for issue 19 (@AhmadBilalDSA)
 
 ---
 
@@ -2256,43 +2101,38 @@ the main actor, like the other SwiftUI view tests.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop the throttle tests from timing out on stalled runners
+## X. Empirical Invariant Guard in pyproject.toml
 
 **RULE**:
-When implementing operations in `tests/unit/service/test_throttle.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b7159866`: Stop the throttle tests from timing out on stalled runners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc0b232b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/unit/service/test_throttle.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-# Bounds waits on the event loop itself: a request reaching the batch queue,
-# a response after its worker is released, and in-flight work draining. Passing
-# runs return within milliseconds, but a loaded shared runner can pause the loop
-# for seconds, so this only stops a test that is genuinely stuck.
-_LOOP_HANG_GUARD_SECONDS = 30
-    await asyncio.wait_for(wait(), _LOOP_HANG_GUARD_SECONDS)
-                    response = await asyncio.wait_for(request, _LOOP_HANG_GUARD_SECONDS)
-                            # A request that finishes before it is queued would
-                            # otherwise spin until the guard; show its response.
-                            assert not request.done(), request.result()
-                    await asyncio.wait_for(wait_for_queue(), _LOOP_HANG_GUARD_SECONDS)
+  "pyarrow>=26.0.1",
+  "apache-beam>=2.79,<3; python_version < '3.15'",
+  "pyarrow>=26.0.1",
+  # CVE-2026-111497 affects earlier Arrow versions, including optional integrations.
+  "pyarrow>=26.0.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    await asyncio.wait_for(wait(), 2)
-                    response = await asyncio.wait_for(request, 2)
-                    await asyncio.wait_for(wait_for_queue(), 2)
+  "pyarrow>=16",
+  "apache-beam>=2.73,<3; python_version < '3.15'",
+  "pyarrow>=16",
+  "pyarrow>=26.0.0; python_version >= '3.15'",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b7159866` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc0b232b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

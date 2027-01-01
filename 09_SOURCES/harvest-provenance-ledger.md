@@ -23435,3 +23435,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5c072b92` | Multi-dimensional audit evidence | 2027-01-01T15:59:10.358Z |
 | `learn-huggingface-openuncensored-ergo-uncensored` | `https://huggingface.co/OpenUncensored/Ergo-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2027-01-01T16:14:50.346Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `e9fd2759` | Multi-dimensional audit evidence | 2027-01-01T16:15:05.423Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `fd3a85d4` | Multi-dimensional audit evidence | 2027-01-01T16:29:39.071Z |
+| `learn-github-maziyarpanahi-openmed` | `https://github.com/maziyarpanahi/openmed` | `fc0b232b` | Multi-dimensional audit evidence | 2027-01-01T16:29:40.334Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `434e6725` | Multi-dimensional audit evidence | 2027-01-01T16:29:46.631Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `74c8e5f0` | Multi-dimensional audit evidence | 2027-01-01T16:29:49.657Z |

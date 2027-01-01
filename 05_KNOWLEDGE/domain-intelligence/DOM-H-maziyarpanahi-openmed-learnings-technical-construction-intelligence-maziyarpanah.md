@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-22T23:33:33.029Z",
+  "timestamp": "2027-01-01T16:29:57.102Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-maziyarpanahi-openmed-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [maziyarpanahi-openmed-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-22T23:33:33.029Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T16:29:57.102Z`  
 > **Learning ID**: `LEARN-EVO-maziyarpanahi-openmed-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from maziyarpanahi-openmed-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md`  
 > **Source**: github ([https://github.com/maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed))  
-> **Source Version**: `3ee61a86`  
+> **Source Version**: `fc0b232b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-22T23:33:17.356Z  
+> **Timestamp**: 2027-01-01T16:29:38.089Z  
 > **Learning ID**: `learn-github-maziyarpanahi-openmed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T23:33:17.351Z  
+> **Harvest Timestamp**: 2027-01-01T16:29:38.084Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Apache-2.0 SDK.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5834 stars
+- **Stars / Engagement**: 6362 stars
 
 ---
 
@@ -473,6 +473,8 @@ class OpenMedTrimMemorySource(context: Context) : OpenMedLifecycleSource {
 ```
 package com.openmed.openmedkit.deid
 
+import com.openmed.openmedkit.OpenMedArgumentException
+import com.openmed.openmedkit.OpenMedErrorCode
 import com.openmed.openmedkit.secrets.OpenMedSecretException
 import com.openmed.openmedkit.secrets.OpenMedSecretFailure
 import com.openmed.openmedkit.secrets.OpenMedSecretPolicy
@@ -742,10 +744,92 @@ class DeidentifyEngine private constructor(
             method: DeidentifyMethod,
             label: String,
             surface: String,
-            format: (String, Int) -> String,
-        ): String {
-            val key = ReplacementKey(method, label, surface)
-            r
+            format: (String, Int) -> 
+```
+
+### Core Architecture Module: `android/openmedkit/src/main/kotlin/com/openmed/openmedkit/download/ModelLifecycleEvent.kt`
+```
+package com.openmed.openmedkit.download
+
+/**
+ * One value-free `openmed.model.lifecycle.v1` event body, as described by
+ * `model_lifecycle_event.schema.json` and shared with Python and the other kits.
+ *
+ * Unknown values are `null`. Identifiers that do not match the schema shapes
+ * (a `namespace/name` repository id, a 40- or 64-hex commit, a
+ * `sha256:`/`git-sha1:` digest, a snake_case reason) are recorded as `null`, so
+ * an event never carries a URL, filename, path, token or exception text.
+ *
+ * @property event One of `requested`, `fetching`, `verified`,
+ *   `integrity_failed`, `ready`, `activated`, `rolled_back`, `evicted`, `failed`.
+ */
+class ModelLifecycleEvent internal constructor(
+    val event: String,
+    repoId: String?,
+    revisionSha: String?,
+    val fileCount: Int?,
+    val byteCount: Long?,
+    digest: String?,
+    reason: String?,
+) {
+    val schemaVersion: String get() = SCHEMA_VERSION
+    val repoId: String? = repoId?.takeIf(REPO_ID::matches)
+    val revisionSha: String? = revisionSha?.takeIf(REVISION::matches)
+    val digest: String? = digest?.takeIf(DIGEST::matches)
+    val reason: String? = reason?.takeIf(REASON::matches)
+
+    /** The event body as compact JSON with the schema's field order. */
+    fun toJson(): String =
+        "{\"schema_version\":\"$SCHEMA_VERSION\",\"event\":\"$event\",\"repo_id\":${quoted(repoId)}," +
+            "\"revision_sha\":${quoted(revisionSha)},\"file_count\":$fileCount,\"byte_count\":$byteCount," +
+            "\"digest\":${quoted(digest)},\"reason\":${quoted(reason)}}"
+
+    override fun toString(): String = toJson()
+
+    companion object {
+        const val SCHEMA_VERSION: String = "openmed.model.lifecycle.v1"
+
+        private val REPO_ID = Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,95}/[A-Za-z0-9][A-Za-z0-9._-]{0,95}")
+        private val REVISION = Regex("[0-9a-f]{40}|[0-9a-f]{64}")
+        private val DIGEST = Regex("sha256:[0-9a-f]{64}|git-sha1:[0-9a-f]{40}")
+        private val REASON = Regex("[a-z][a-z0-9_]{0,63}")
+
+        private fun quoted(value: String?): String = if (value == null) "null" else "\"$value\""
+    }
+}
+
+/**
+ * Receives [ModelLifecycleEvent]s from [ModelDownloader]. An exception thrown by
+ * the sink is ignored and never changes the download outcome.
+ */
+fun interface ModelLifecycleSink {
+    fun emit(event: ModelLifecycleEvent)
+
+    companion object {
+        /** Drops every event. */
+        val NONE: ModelLifecycleSink = ModelLifecycleSink {}
+    }
+}
+
+/**
+ * Byte progress of one file of a [ModelDownloader.download]. Values for a file
+ * only grow and end at the file's size; files are identified by index only.
+ */
+fun interface ModelDownloadProgressListener {
+    /**
+     * @param fileIndex Zero-based index of the file in download order.
+     * @param fileCount Number of files being downloaded.
+     * @param bytesTransferred Bytes of this file written so far.
+     * @param fileSizeBytes The published size of the file, or `null`.
+     */
+    fun onProgress(fileIndex: Int, fileCount: Int, bytesTransferred: Long, fileSizeBytes: Long?)
+
+    companion object {
+        /** Ignores progress. */
+        val NONE: ModelDownloadProgressListener = ModelDownloadProgressListener { _, _, _, _ -> }
+    }
+}
+
 ```
 
 ### Core Architecture Module: `android/openmedkit/src/main/kotlin/com/openmed/openmedkit/intake/PdfPageRenderer.kt`
@@ -1611,53 +1695,17 @@ if (parentPort) {
 
 ```
 
-### Core Architecture Module: `js/openmedkit-electron/src/utility-process.ts`
-```
-/**
- * Default OpenMed utility-process entrypoint.
- *
- * Bundle this module as the app's utility-process script. When it runs inside
- * an Electron utility process it starts the OpenMed loop with the default
- * `openmed` loaders. Apps that need a custom pipeline loader should build
- * their own entrypoint around `startUtilityProcess` from
- * `@openmed/openmedkit-electron/utility-runtime` instead, so only one loop
- * starts.
- */
-import { startUtilityProcess, type UtilityParentPortLike } from "./utility-runtime";
-
-export {
-  createUtilityDeidentifyHandler,
-  installOfflineNetworkGuard,
-  loadVerifiedBundlePipeline,
-  startUtilityProcess,
-  type UtilityHandlerOptions,
-  type UtilityMessageEvent,
-  type UtilityMessageHandler,
-  type UtilityParentPortLike,
-  type VerifiedBundleRuntime,
-  type VerifiedElectronBundle,
-} from "./utility-runtime";
-
-const electronProcess = process as NodeJS.Process & {
-  parentPort?: UtilityParentPortLike | null;
-};
-if (electronProcess.parentPort) {
-  startUtilityProcess(electronProcess.parentPort);
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6252** (2026-12-25): **Warn about shift_dates on every public API that accepts it**
+  *Symptoms*: ## Changes  4.3 deprecates the `shift_dates` boolean, but only `openmed.deidentify` warned. The other public APIs that accept it passed it through silently, and the REST fields were not marked deprecated. Run against the v5.0 stack, the 5.0 removal gate reported 26 surfaces with no released deprecation. This fixes that before 4.3.0 is published.  - `deprecated_parameter` can decorate a class. It wraps only the constructor, so dataclass fields warn. The new `ignore_default=True` keeps it quiet for the default value, which fits MCP tools that receive every argument and `dataclasses.replace`. - A forwarded argument warns once, at the outermost public call. A context variable marks the warned parameter, so threads and tasks that inherit the context (such as `asyncio.to_thread` in `adeidentify`) stay quiet. - These now warn at the caller with the same notice: `adeidentify`, `Pipeline.run`, `StreamingDeidentifier`, `DocumentStreamDeidentifier`, `PrivacyGatewayConfig`, the REST client's `OpenMedClient.deidentify` and `PIIDeidentifyRequest`, the GraphQL `DeidentifyInput` and the `openmed_deidentify` MCP tool. - Internal callers forward `shift_dates` only when it is set, so method-only requests stay quiet: `deidentify` into `Pipeline.run`, the streaming windows, and the gRPC and REST streaming endpoints. - The OpenAPI document marks `shift_dates` `deprecated` on `PIIDeidentifyRequest`, `PIIDeidentifyStreamRequest` and `DeidentifyJobRequest`. The REST response header is unchanged. - Th
+
 - **Issue #5703** (2026-11-20): **test: expect canonical [PERSON] mask in malformed ISCII fuzz case**
   *Symptoms*: # Pull Request  ## Description Fixes the stale expectation in `test_malformed_iscii_preserves_clinical_text_and_identifier_spans`. Mask placeholders use the canonical taxonomy label (`_placeholder_label`), so a `NAME` span masks as `[PERSON]`, but the test still expected `[NAME]` and failed in all 4 subtests on `master`. The span, coverage and leakage assertions already passed; only the exact-string expectation was wrong. No library code changes.  ## Type of Change - [ ] Bug fix (non-breaking change which fixes an issue) - [ ] New feature (non-breaking change which adds functionality) - [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected) - [ ] Documentation update - [ ] Code refactoring - [ ] Performance improvement - [x] Test addition/improvement  ## Changes Made - `tests/fuzz/test_deidentify_fuzz.py`: expect `text.replace(value, "[PERSON]")` and add a short comment pointing at `_placeholder_label`.  ## Testing - [ ] I have added tests that prove my fix is effective or that my feature works - [x] New and existing unit tests pass locally with my changes - [ ] I have tested this change with different models/inputs  Commands run: - `uv run --frozen --extra dev pytest "tests/fuzz/test_deidentify_fuzz.py::test_malformed_iscii_preserves_clinical_text_and_identifier_spans" -q` (fails 4 subtests on `master` e8325586e, passes with this change) - `uv run --frozen --extra dev pytest tests/fuzz/test_deidentify_fuzz
-
-- **Issue #5702** (2026-11-20): **[BUG] Malformed-ISCII fuzz test expects [NAME] but mask placeholders are canonical [PERSON]**
-  *Symptoms*: ### Bug description  On `master` (e8325586e), `tests/fuzz/test_deidentify_fuzz.py::test_malformed_iscii_preserves_clinical_text_and_identifier_spans` fails in all 4 subtests (`prefix` in `["", "ïB"]` x `use_safety_sweep` in `[False, True]`).  The 2-character length difference is the mask placeholder. `_mask_placeholder` renders `_placeholder_label(entity)`, which returns the canonical taxonomy label, so a `NAME` span masks as `[PERSON]`. The test's last assertion still builds the expected text with `text.replace(value, "[NAME]")`, which matched the older `f"[{entity.entity_type}]"` placeholder. The test arrived through the #4406 merge from a branch that predates canonical placeholders, so it has not passed on `master`.  The privacy invariants in the same test all pass: the canonical source text equals the input, spans are in bounds and non-overlapping, the planted identifier span is covered, and the identifier does not survive in the masked output. Only the exact-string expectation is stale. The case carries the `fuzz` marker, so the default `-m "not slow and not fuzz"` run does not catch it.  ### Minimal reproduction  uv run --frozen --extra dev pytest \   "tests/fuzz/test_deidentify_fuzz.py::test_malformed_iscii_preserves_clinical_text_and_identifier_spans" -q  ### Expected behavior  The test expects the canonical placeholder (`text.replace(value, "[PERSON]")`) and passes. This is a one-line test change; no library change is needed.  ### Error output  AssertionError: masked
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1674,437 +1722,369 @@ if (electronProcess.parentPort) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3ee61a86` (2026-11-20)
-**Commit Message**: Merge pull request #5699 from alirezarezvani/test/issue-4760-synthetic-gait-pose-fixture
+### Incident Patch 1: `fc0b232b` (2027-01-01)
+**Commit Message**: Merge pull request #6392 from maziyarpanahi/fix/pyarrow-26-patch
 
-test: add synthetic pose sequences with gait-cycle truth
+fix: require PyArrow 26.0.1 and a compatible Beam release
 
-**File**: `CHANGELOG.md` (modified, +6/-0)
+**File**: `pyproject.toml` (modified, +5/-4)
 ```diff
-@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -168,7 +168,7 @@ polars = [
+ ]
  
- ### Added
+ columnar = [
+-  "pyarrow>=16",
++  "pyarrow>=26.0.1",
+ ]
  
-+- Add a standard-library synthetic side-view walker fixture for pose and gait
-+  tests: seeded joint sequences with heel-strike, toe-off, cadence, step-time and
-+  double-support truth, asymmetry, far-leg occlusion, joint jitter and a
-+  second walker, plus seven curated scenarios with literature-grounded
-+  parameters and pinned digests. The truth is checked against the generated
-+  contact geometry and an independent pelvis-relative event detector (#4760).
- - Added a body-signal model license provenance page listing code, weight and
-   training-data licenses, intended use and check dates for candidate pose,
-   audio, sleep and chest X-ray models, and marking models with unstated weight
-```
-
-**File**: `tests/fixtures/multimodal/pose_sequences.py` (added, +476/-0)
-```diff
-@@ -0,0 +1,476 @@
-+"""Synthetic side-view walkers with gait-cycle truth; never footage of a person.
-+
-+The generator draws a deterministic sagittal-plane stick figure from gait timing
-+that is fixed first, so heel-strike and toe-off truth is exact by construction,
-+and then builds the joint trajectories from that timing. The stance foot stays
-+planted, the swing foot leaves and lands at pelvis speed (so pelvis-relative
-+event detectors are unbiased), and the knee comes from two-link inverse
-+kinematics with fixed thigh and shank lengths. Only the standard library is
-+used, nothing is written to disk and nothing touches the network.
-+
-+Conventions:
-+
-+* Coordinates are ``(x, y)`` tuples in normalized image space of a fixed 16:9
-+  camera: ``x`` grows to the right, ``y`` grows downwards, and the default
-+  walks stay inside ``[0, 1]``. Occluded joints are ``None``.
-+* Walkers move left to right with their left side towards the camera, so right
-+  limbs are the far side. Left and right hips and shoulders coincide in a pure
-+  sagittal view.
-+* Heel strike is initial contact (the heel first reaches the ground plane) and
-+  toe off is final contact (the toe leaves it). Event frames are
-+  ``round(time * fps)``; unquantized times are kept for tolerance choices.
-+* Joint names follow the BlazePose landmark naming. They are a fixture-local
-+  vocabulary, not the canonical pose contract.
-+
-+Parameter provenance (scenario values are population means, not targets):
-+
-+* Body proportions as fractions of height: Winter, *Biomechanics and Motor
-+  Control of Human Movement*, 4th ed., 2009, segment-length figure.
-+* Typical adult free walking (113 steps/min, 1.41 m stride, 60 % stance):
-+  Perry and Burnfield, *Gait Analysis: Normal and Pathological Function*,
-+  2nd ed., 2010.
-+* Older adults walking at self-selected speed (109 steps/min, 1.24 m stride,
-+  64 % stance): Hollman, McDade and Petersen, Gait Posture 34(1):111-118, 2011.
-+* Pelvis-relative event definitions used by the tests: Zeni, Richards and
-+  Higginson, Gait Posture 27(4):710-714, 2008.
-+"""
-+
-+from __future__ import annotations
-+
-+import math
-+import random
-+from dataclasses import dataclass, replace
-+
-+JOINTS = (
-+    "nose",
-+    "left_shoulder",
-+    "right_shoulder",
-+    "left_hip",
-+    "right_hip",
-+    "left_knee",
-+    "right_knee",
-+    "left_ankle",
-+    "right_ankle",
-+    "left_heel",
-+    "right_heel",
-+    "left_foot_index",
-+    "right_foot_index",
-+)
-+FEET = ("left", "right")
-+FAR_LEG_JOINTS = ("right_knee", "right_ankle", "right_heel", "right_foot_index")
-+
-+# Fractions of body height (Winter 2009) and fixed foot geometry.
-+_HIP, _KNEE, _ANKLE, _SHOULDER, _NOSE, _FOOT = 0.530, 0.285, 0.039, 0.818, 0.91, 0.152
-+_ANKLE_FORWARD = 0.25  # ankle centre ahead of the heel, as a fraction of foot length
-+_STRIKE_PITCH = math.radians(15.0)  # toe up at initial contact
-+_OFF_PITCH = math.radians(-45.0)  # toe down at final contact
-+_FOOT_FLAT, _HEEL_OFF = 0.13, 0.52  # fractions of stance
-+_REACH = 0.995  # largest hip-ankle distance, as a fraction of thigh + shank
-+_MIN_HIP = 0.85  # lowest mean hip height, as a fraction of standing hip height
-+ASPECT = 16 / 9  # camera frame width over height
-+_MARGIN = 0.06
-+
-+
-+class PoseFixtureError(ValueError):
-+    """Raised for walker parameters the stick figure cannot realize."""
-+
-+
-+@dataclass(frozen=True)
-+class WalkerSpec:
-+    """Gait parameters of one synthetic walker.
-+
-+    ``asymmetry`` lengthens the left step (right strike to left strike) by
-+    ``1 + asymmetry`` and shortens the right step by ``1 - asymmetry``; stride
-+    time and cadence stay unchanged. ``depth`` scales the walker as if further
-+    from the camera, and ``occlusions`` lists ``(joint, start, stop)`` frame
-+    ranges, half-open, in which the joint is reported as ``None``.
-+    """
-+
-+    cadence_spm: float = 113.0
-+    stride_length_m: float = 1.41
-+    stance_fraction: float = 0.60
-+    asymmetry: float = 0.0
-+    height_m: float = 1.70
-+    swing_lift_m: float = 0.04
-+    start_phase: float = 0.0
-+    depth: float = 1.0
-+    occlusions: tuple[tuple[str, int, int], ...] = ()
-+
-+
-+@dataclass(frozen=True)
-+class GaitTruth:
-+    """Event truth and the temporal-spatial values implied by one walker.
-+
-+    ``double_support_fraction`` is the total of both double-support periods per
-+    stride; with step-time asymmetry the two periods differ in length.
-+    """
-+
-+    heel_strikes: tuple[tuple[str, int], ...]
-+    toe_offs: tuple[tuple[str, int], ...]
-+    heel_strike_times_s: tuple[tuple[str, float], ...]
-+    toe_off_times_s: tuple[tuple[str, float], ...]
-+    cadence_spm: float
-+    left_step_time_s: float
-+    right_step_time_s: float
-+    stride_time_s: float
-+    stance_fraction: float
-+    double_support_fraction: float
-+    stride_length_m: float
-+    gait_speed_m_s: float
-+
-+
-+@dataclass(frozen=True)
-+class WalkerTrack:
-+    """Per-frame joints (indexed like ``JOINTS``) and truth for one walker."""
-+
-+    spec: WalkerSpe
-```
-
-**File**: `tests/unit/multimodal/test_pose_sequence_fixture.py` (added, +443/-0)
-```diff
-@@ -0,0 +1,443 @@
-+"""Truth, geometry and determinism checks for the synthetic walker fixture (#4760).
-+
-+The truth is checked three ways: for internal consistency (alternation, cadence,
-+asymmetry, double support), against the generated geometry (contact frames),
-+and against an independent pelvis-relative event detector (Zeni et al. 2008),
-+so a fixture change that keeps the arithmetic but moves the visible events
-+fails loudly.
-+"""
-+
-+from __future__ import annotations
-+
-+import ast
-+import builtins
-+import dataclasses
-+import hashlib
-+import json
-+import math
-+import os
-+import random
-+import socket
-+import sys
-+from pathlib import Path
-+
-+import pytest
-+
-+from tests.fixtures.multimodal import pose_sequences
-+from tests.fixtures.multimodal.pose_sequences import (
-+    ASPECT,
-+    FAR_LEG_JOINTS,
-+    FEET,
-+    JOINTS,
-+    SCENARIOS,
-+    PoseFixtureError,
-+    WalkerSpec,
-+    far_leg_crossings,
-+    gait_truth,
-+    scenario,
-+    synthetic_pose_sequence,
-+)
-+
-+J = {name: index for index, name in enumerate(JOINTS)}
-+NOISELESS = sorted(set(SCENARIOS) - {"joint_jitter"})
-+ON_GROUND = 1e-5
-+
-+# Any change to the generated output must be a deliberate update of these pins.
-+SCENARIO_SHA256 = {
-+    "far_leg_occlusion": "5f4fe1a8bb217e1c4a28eae02f5ab273d35e4bd44925f448aba46021d0cb938e",
-+    "joint_jitter": "4dbd2799c308e6fe0c58b16baf34db6f201d062e0f392e3f7a97a6de92ae2f0e",
-+    "older_adult_self_selected": (
-+        "1c9e454f76e0f381864758eef9419054cb9130e2a6a130d7b7a406cf2c07eeb9"
-+    ),
-+    "short_stride_low_lift": "ae06659e9cfa3c303389bf96da2309d9f29d4a74747984ce0b88796a1e23f6a5",
-+    "step_time_asymmetry": "e8f229fc80647181ec8d839732af0fe88fec53eaa2e35e05fa7d44b4692ae504",
-+    "two_walkers": "32d2c04aac922cd62c18ce106e33958cdedb3d97ac7598192b555b0c68f309fc",
-+    "typical_adult": "f112a17749e448418e7f5dcb42ee449adae62347a32cec4a48bf89023cc13355",
-+}
-+
-+
-+def _digest(fixture):
-+    payload = json.dumps(
-+        dataclasses.asdict(fixture), sort_keys=True, separators=(",", ":")
-+    )
-+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
-+
-+
-+def _metric_distance(a, b):
-+    """Distance with both axes in image-width units (pixels are square)."""
-+    return math.hypot(a[0] - b[0], (a[1] - b[1]) / ASPECT)
-+
-+
-+def _series(track, joint, axis):
-+    return [None if f[J[joint]] is None else f[J[joint]][axis] for f in track.frames]
-+
-+
-+def _zeni(track, foot):
-+    """Heel strike at max heel-minus-pelvis x, toe off at min toe-minus-pelvis x."""
-+    pelvis = _series(track, "left_hip", 0)
-+    heel = [h - p for h, p in zip(_series(track, f"{foot}_heel", 0), pelvis)]
-+    toe = [t - p for t, p in zip(_series(track, f"{foot}_foot_index", 0), pelvis)]
-+    inner = range(1, len(pelvis) - 1)
-+    strikes = [i for i in inner if heel[i - 1] <= heel[i] > heel[i + 1]]
-+    offs = [i for i in inner if toe[i - 1] >= toe[i] < toe[i + 1]]
-+    return strikes, offs
-+
-+
-+def _interior(events, foot, frame_count):
-+    return [i for f, i in events if f == foot and 2 <= i <= frame_count - 3]
-+
-+
-+@pytest.mark.parametrize("name", sorted(SCENARIOS))
-+def test_same_arguments_give_identical_output(name):
-+    assert scenario(name) == scenario(name)
-+    assert _digest(scenario(name)) == _digest(scenario(name))
-+
-+
-+def test_seed_drives_noise_only():
-+    assert scenario("joint_jitter", seed=1) != scenario("joint_jitter", seed=2)
-+    assert scenario("typical_adult", seed=1) == scenario("typical_adult", seed=2)
-+
-+
-+@pytest.mark.parametrize("name", sorted(SCENARIOS))
-+def test_events_are_ordered_and_alternate(name):
-+    for track in scenario(name).walkers:
-+        truth = track.truth
-+        for events in (truth.heel_strike_times_s, truth.toe_off_times_s):
-+            times = [t for _, t in events]
-+            assert times == sorted(times) and len(set(times)) == len(times)
-+            feet = [f for f, _ in events]
-+            assert all(a != b for a, b in zip(feet, feet[1:]))
-+        for foot in FEET:
-+            merged = sorted(
-+                [(t, "hs") for f, t in truth.heel_strike_times_s if f == foot]
-+                + [(t, "to") for f, t in truth.toe_off_times_s if f == foot]
-+            )
-+            kinds = [k for _, k in merged]
-+            assert all(a != b for a, b in zip(kinds, kinds[1:]))
-+
-+
-+@pytest.mark.parametrize("fps", [25.0, 30.0, 60.0])
-+@pytest.mark.parametrize("cadence", [80.0, 113.0, 140.0])
-+def test_cadence_matches_events_within_one_frame(fps, cadence):
-+    spec = WalkerSpec(cadence_spm=cadence)
-+    track = synthetic_pose_sequence(walkers=(spec,), fps=fps).walkers[0]
-+    frames = [i for _, i in track.truth.heel_strikes]
-+    expected = 60.0 * fps / cadence
-+    assert len(frames) >= 4
-+    assert all(abs((b - a) - expected) <= 1 for a, b in zip(frames, frames[1:]))
-+    mean = (frames[-1] - frames[0]) / (len(frames) - 1)
-+    assert abs(60.0 * fps / mean - cadence) <= cadence / expected
-+
-+
-+@pytest.mark.parametrize("asymmetry", [-0.15, 0.0, 0.1])
-+def test_step_time_asy
+ dask = [
+@@ -359,7 +359,7 @@ beam = [
+   "Pillow>=13.0.0",
+   "multidict>=6.9.1",
+   # Beam caps NumPy below 2.5, which has no CPython 3.15 wheels.
+-  "apache-beam>=2.73,<3; python_version < '3.15'",
++  "apache-beam>=2.79,<3; python_version < '3.15'",
+   "pymongo>=4.18.3",
+   "h2>=4.4.1",
+ ]
+@@ -420,7 +420,7 @@ ray = [
+ spark = [
+   "pyspark>=3.5,<4",
+   "pandas>=2.0",
+-  "pyarrow>=16",
++  "pyarrow>=26.0.1",
+ ]
+ 
+ snowflake = [
+@@ -682,6 +682,8 @@ constraint-dependencies = [
+   "pyjwt>=2.14.0",
+   # CVE-2026-123859 (write_pandas SQL injection) is fixed in 4.8.1.
+   "snowflake-connector-python>=4.8.1",
++  # CVE-2026-111497 affects earlier Arrow versions, including optional integrations.
++  "pyarrow>=26.0.1",
+   # CPython 3.15: the versions locked for 3.11-3.14 publish no cp315 wheels.
+   # These bounds apply only to the 3.15 resolution fork, so the 3.11-3.14
+   # resolutions in uv.lock stay unchanged.
+@@ -694,7 +696,6 @@ constraint-dependencies = [
+   "pandas>=3.0.6; python_version >= '3.15'",
+   "librt>=0.14.0; python_version >= '3.15'",
+   "hypothesis>=6.156.4; python_version >= '3.15'",
+-  "pyarrow>=26.0.0; python_version >= '3.15'",
+   "httptools>=0.9.0; python_version >= '3.15'",
+   "uvloop>=0.23.0; python_version >= '3.15'",
+   "watchfiles>=1.3.0; python_version >= '3.15'",
 ```
 
 ---
 
-### Incident Patch 2: `5243d92e` (2026-11-20)
-**Commit Message**: Merge master into synthetic gait fixture tests
+### Incident Patch 2: `5b58d345` (2027-01-01)
+**Commit Message**: Require patched PyArrow wheels and compatible Apache Beam releases
 
-**File**: `CHANGELOG.md` (modified, +4/-0)
+**File**: `pyproject.toml` (modified, +5/-4)
 ```diff
-@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   second walker, plus seven curated scenarios with literature-grounded
-   parameters and pinned digests. The truth is checked against the generated
-   contact geometry and an independent pelvis-relative event detector (#4760).
-+- Added a body-signal model license provenance page listing code, weight and
-+  training-data licenses, intended use and check dates for candidate pose,
-+  audio, sleep and chest X-ray models, and marking models with unstated weight
-+  licenses as user-supplied only (#4759).
- - Added versioned JSON Schemas for the async job record, the terminal webhook
-   payload, and the REST error envelope, registered in the bundled schema
-   fingerprint snapshot, with drift tests that fail when a required field is
+@@ -168,7 +168,7 @@ polars = [
+ ]
+ 
+ columnar = [
+-  "pyarrow>=16",
++  "pyarrow>=26.0.1",
+ ]
+ 
+ dask = [
+@@ -359,7 +359,7 @@ beam = [
+   "Pillow>=13.0.0",
+   "multidict>=6.9.1",
+   # Beam caps NumPy below 2.5, which has no CPython 3.15 wheels.
+-  "apache-beam>=2.73,<3; python_version < '3.15'",
++  "apache-beam>=2.79,<3; python_version < '3.15'",
+   "pymongo>=4.18.3",
+   "h2>=4.4.1",
+ ]
+@@ -420,7 +420,7 @@ ray = [
+ spark = [
+   "pyspark>=3.5,<4",
+   "pandas>=2.0",
+-  "pyarrow>=16",
++  "pyarrow>=26.0.1",
+ ]
+ 
+ snowflake = [
+@@ -682,6 +682,8 @@ constraint-dependencies = [
+   "pyjwt>=2.14.0",
+   # CVE-2026-123859 (write_pandas SQL injection) is fixed in 4.8.1.
+   "snowflake-connector-python>=4.8.1",
++  # CVE-2026-111497 affects earlier Arrow versions, including optional integrations.
++  "pyarrow>=26.0.1",
+   # CPython 3.15: the versions locked for 3.11-3.14 publish no cp315 wheels.
+   # These bounds apply only to the 3.15 resolution fork, so the 3.11-3.14
+   # resolutions in uv.lock stay unchanged.
+@@ -694,7 +696,6 @@ constraint-dependencies = [
+   "pandas>=3.0.6; python_version >= '3.15'",
+   "librt>=0.14.0; python_version >= '3.15'",
+   "hypothesis>=6.156.4; python_version >= '3.15'",
+-  "pyarrow>=26.0.0; python_version >= '3.15'",
+   "httptools>=0.9.0; python_version >= '3.15'",
+   "uvloop>=0.23.0; python_version >= '3.15'",
+   "watchfiles>=1.3.0; python_version >= '3.15'",
 ```
 
-**File**: `docs/brand/system/publication.yml` (modified, +1/-0)
+---
+
+### Incident Patch 3: `4995cfc9` (2026-12-28)
+**Commit Message**: Merge pull request #6266 from MONISMALIK1/fix/issue-6262-leading-whitespace-offsets
+
+fix: keep PII offsets aligned when text starts with whitespace
+
+**File**: `CHANGELOG.md` (modified, +8/-0)
 ```diff
-@@ -637,6 +637,7 @@ classification:
-     - multimodal/preprocessing-conformance.md
-     - multimodal/provider-capability-matrix.md
-     - multimodal/provider-capability-schema.md
-+    - multimodal/body-signal-model-licenses.md
-     - multimodal/thermal-latency-gates.md
-     - multimodal/runtime-session.md
-     - multimodal/generated-text-guard.md
+@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ## [Unreleased]
+ 
++### Fixed
++
++- Return source offsets from `extract_pii(preserve_whitespace=True)` when the
++  text starts with whitespace. Spans were shifted left by the leading
++  whitespace, so masking by offset covered the wrong characters. The fix also
++  covers India clinical script windows and `Pipeline`, which now passes
++  `preserve_whitespace` on for code-mixed text (#6262).
++
+ ## [4.3.0] - 2026-12-22
+ 
+ OpenMed 4.3 is the long-term-support line for regulated deployments that pin
 ```
 
-**File**: `docs/multimodal/body-signal-model-licenses.md` (added, +66/-0)
+**File**: `openmed/core/pii.py` (modified, +25/-0)
 ```diff
-@@ -0,0 +1,66 @@
-+# Body-signal Model License Provenance
-+
-+This page records what upstream sources say about the licenses of candidate
-+models for pose, audio, sleep and chest X-ray pipelines. Read it before an
-+adapter, example or fixture names one of these models. It is a provenance
-+record taken from upstream LICENSE files and model cards, not legal advice and
-+not an approval to use a model for any purpose.
-+
-+## Repository rule
-+
-+`AGENTS.md` requires core dependencies to stay permissive-license compatible.
-+GPL, source-available, proprietary and DUA-gated assets, including MIMIC, must
-+not be bundled. Restricted integrations stay behind optional user-supplied
-+assets or out-of-process bridges. For the models on this page that means:
-+
-+- OpenMed does not bundle, download by default or pin any of these weights.
-+- A model whose weight license is not stated, or whose weights were trained on
-+  DUA-gated data, is **user-supplied only**: the user obtains the weights,
-+  verifies that the intended use is permitted, accepts the applicable terms and
-+  passes a local path. Supplying a file does not itself grant usage rights.
-+- A model under a copyleft or non-commercial license is not used by OpenMed
-+  code, examples or fixtures.
-+- Check the scope of the code, weight and training-data terms separately. A
-+  repository license may cover distributed model files, but a code-license
-+  badge alone does not establish the terms of every checkpoint or dataset.
-+
-+The statuses below are conservative OpenMed integration decisions. Training on
-+restricted data is a reason to review the applicable agreement; it does not by
-+itself prove that the same license governs the resulting weights. "Not stated"
-+means no separate weight-license statement was found in the cited sources, not
-+that the weights are public domain or that the repository license cannot apply.
-+
-+Model-license propagation into exported artifacts and app bundles is covered
-+in [Export Toolchains, Artifact Licenses and
-+Redistribution](../security/export-redistribution.md).
-+
-+## Candidate models
-+
-+Sources in this table were checked on 2026-11-19.
-+
-+| Model | Code license | Weight license | Training-data notes | Intended use and out-of-scope notes | Status |
-+| --- | --- | --- | --- | --- | --- |
-+| torchxrayvision (chest X-ray) | `Apache-2.0` ([LICENSE](https://github.com/mlmed/torchxrayvision/blob/master/LICENSE)) | Not stated. The [README](https://github.com/mlmed/torchxrayvision/blob/master/README.md) lists pretrained weights but states no weight license. | Weights such as `densenet121-res224-mimic_nb`, `-mimic_ch` and `-chex`, and the `all` models, are trained on MIMIC-CXR or CheXpert. MIMIC-CXR is credentialed access under the [PhysioNet Credentialed Health Data License 1.5.0](https://physionet.org/content/mimic-cxr/2.1.0/). For CheXpert, consult the [Stanford dataset access route](https://aimi.stanford.edu/datasets/chexpert-chest-x-rays) and [AIMI licensing terms](https://aimi.stanford.edu/datasets-commercial-use): non-commercial access and commercial licensing are separate. | Research baselines and feature extractors. The README states no clinical intended use. | User-supplied only |
-+| YAMNet (audio events) | `Apache-2.0` ([TensorFlow Model Garden LICENSE](https://github.com/tensorflow/models/blob/master/LICENSE), which covers `research/`) | `Apache-2.0`, stated by a maintainer on the [audioset-users list](https://groups.google.com/g/audioset-users/c/Ly4guQnlv_o) by reference to the Model Garden license (2020-04-06). This is the weight-license evidence used here. | Trained on AudioSet ([README](https://github.com/tensorflow/models/blob/master/research/audioset/yamnet/README.md)). The AudioSet dataset is `CC-BY-4.0` and its ontology, the source of the class names in `yamnet_class_map.csv`, is `CC-BY-SA-4.0` ([download page](https://research.google.com/audioset/download.html), [ontology README](https://github.com/audioset/ontology/blob/master/README.md)). | General audio-event classification over 521 AudioSet classes. The [upstream model documentation](https://github.com/tensorflow/tfhub.dev/blob/master/assets/docs/google/models/yamnet/1.md) warns that scores are uncalibrated and task-specific domain mismatch is possible; it provides no clinical-use validation. | User-supplied. Review ontology-derived class-map redistribution separately; preserve attribution and applicable CC BY-SA terms. |
-+| MediaPipe BlazePose GHUM 3D (pose) | `Apache-2.0` ([MediaPipe LICENSE](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE)) | `Apache-2.0`, stated in the [model card](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf) (April 2021). | The card reports 30K consented mobile-AR images and says most training images depict fitness poses. The z coordinate is up to scale, not metric. | Card lists augmented reality, pose and gesture recognition, fitness and repetition counting, and pose measurements. Out of scop
-```
-
-**File**: `mkdocs.yml` (modified, +1/-0)
-```diff
-@@ -584,6 +584,7 @@ nav:
-           - VLM Preprocessing Conformance: multimodal/preprocessing-conformance.md
-           - Provider Capability Compatibility Matrix: multimodal/provider-capability-matrix.md
-           - Provider Capability Matrix Schema: multimodal/provider-capability-schema.md
-+          - Body-signal Model License Provenance: multimodal/body-signal-model-licenses.md
-           - Sustained Thermal and Latency Gates: multimodal/thermal-latency-gates.md
-           - Local Multimodal Runtime Sessions: multimodal/runtime-session.md
-           - Generated Text Release Guard: multimodal/generated-text-guard.md
-```
-
-**File**: `tests/fuzz/test_deidentify_fuzz.py` (modified, +13/-3)
-```diff
-@@ -383,11 +383,13 @@ def test_every_sentinel_is_deterministically_covered_and_removed(label, value):
+@@ -704,6 +704,29 @@ def _mutable_prediction_result(result: Any) -> Any:
      )
  
  
--def test_malformed_iscii_preserves_clinical_text_and_identifier_spans(subtests):
-+@pytest.mark.parametrize("label", ["NAME", "PERSON"])
-+def test_malformed_iscii_preserves_clinical_text_and_identifier_spans(subtests, label):
-+    """Malformed input keeps its spans for both legacy and canonical name labels."""
-     for prefix in ["", "ïB"]:
-         for use_safety_sweep in [False, True]:
-             with subtests.test(prefix=prefix, use_safety_sweep=use_safety_sweep):
--                label, value = _PLANTED_IDENTIFIERS[0]
-+                _, value = _PLANTED_IDENTIFIERS[0]
-                 planted = ((label, value),)
-                 # Enough high bytes to exercise the heuristic even with an ASCII suffix.
-                 text = prefix + "³" * 80 + "ï Patient " + value + " BP 120/80"
-@@ -414,9 +416,17 @@ def test_malformed_iscii_preserves_clinical_text_and_identifier_spans(subtests):
-                 _assert_planted_spans_covered(
-                     result.pii_entities, result.original_text, planted
-                 )
-+                _assert_identifier_absent(
-+                    result.deidentified_text,
-+                    label,
-+                    value,
-+                    context="malformed ISCII masked output",
-+                )
-+                # Mask placeholders name the canonical label, so NAME masks as
-+                # [PERSON] (see ``_placeholder_label``).
-                 _assert_text_equal(
-                     result.deidentified_text,
--                    text.replace(value, "[NAME]"),
-+                    text.replace(value, "[PERSON]"),
-                     context="masked clinical text mismatch",
-                 )
++def _restore_stripped_edge_whitespace(result: Any, source_text: str) -> Any:
++    """Return ``result`` with spans relative to ``source_text``.
++
++    ``analyze_text`` strips edge whitespace before inference, so its result text
++    and spans refer to the stripped input. Shift them by the leading whitespace
++    that was removed. Results that already cover ``source_text``, or that come
++    from an analyzer returning some other text, are left unchanged.
++    """
++    if result.text == source_text or result.text != source_text.strip():
++        return result
++
++    leading = len(source_text) - len(source_text.lstrip())
++    entities = [
++        replace(
++            entity,
++            start=None if entity.start is None else entity.start + leading,
++            end=None if entity.end is None else entity.end + leading,
++        )
++        for entity in result.entities
++    ]
++    return _replace_analysis_result(result, text=source_text, entities=entities)
++
++
+ def _remap_prepared_pii_result(result: Any, prepared: _PreparedPIIText) -> Any:
+     """Map normalized inference spans back to the original input text."""
+     normalization = prepared.detection_normalization
+@@ -857,6 +880,7 @@ def _extract_india_clinical_via_script_windows(
+             **pipeline_kwargs,
+         )
+         result = _mutable_prediction_result(result)
++        result = _restore_stripped_edge_whitespace(result, window_text)
+         routed_results.append(result)
  
+         # Tests and custom adapters sometimes return a full-note result even
+@@ -1257,6 +1281,7 @@ def _extract_pii_batch(
+             if budget_clock is not None:
+                 budget_clock.check("extract_pii.batch_item_complete")
+             result = _mutable_prediction_result(result)
++            result = _restore_stripped_edge_whitespace(result, item.inference_text)
+             results.append(result)
+ 
+     indian_multi_id_enabled = abdm_mode_enabled(
+```
+
+**File**: `openmed/core/pipeline.py` (modified, +1/-0)
+```diff
+@@ -1411,6 +1411,7 @@ def stage5_fast_pii_model(
+                 lang=route.lang,
+                 locale=locale,
+                 normalize_accents=self.normalize_accents,
++                preserve_whitespace=self.preserve_whitespace,
+                 loader=self.loader,
+                 abdm=self._indian_multi_id_enabled_for(
+                     lang=route.lang,
+```
+
+**File**: `tests/unit/test_pii.py` (modified, +150/-0)
+```diff
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ import builtins
++import re
+ from datetime import datetime
+ from unittest.mock import MagicMock, patch
+ 
+@@ -345,6 +346,155 @@ def test_extract_pii_local_privacy_filter_artifact_routes_through_dispatcher(
+         mock_be.assert_called_once_with(str(artifact_dir))
+ 
+ 
++# ---------------------------------------------------------------------------
++# preserve_whitespace Offset Tests
++# ---------------------------------------------------------------------------
++
++
++class _NameLoader:
++    """Offline loader whose pipeline finds synthetic names in the text it is given.
++
++    ``analyze_text`` itself stays unpatched, so its input stripping is exercised.
++    """
++
++    config = None
++
++    def create_pipeline(self, model_name, **_kwargs):
++        def find(text):
++            return [
++                {
++                    "entity_group": "NAME",
++                    "score": 0.99,
++                    "word": match.group(),
++                    "start": match.start(),
++                    "end": match.end(),
++                }
++                for match in re.finditer("Ramiro Quintanilla|रवि कुमार", text)
++            ]
++
++        def pipeline(inputs, **_call_kwargs):
++            if isinstance(inputs, str):
++                return find(inputs)
++            return [find(text) for text in inputs]
++
++        return pipeline
++
++    def get_max_sequence_length(self, *_args, **_kwargs):
++        return 512
++
++
++_EDGE_WHITESPACE = pytest.mark.parametrize(
++    ("leading", "trailing"),
++    [
++        ("", ""),
++        ("    ", ""),
++        ("\n", ""),
++        ("\r\n", ""),
++        ("\t\u00a0 ", ""),
++        ("", "  \n"),
++        (" \n ", " \r\n"),
++    ],
++)
++
++
++class TestPreserveWhitespaceOffsets:
++    """Spans must index the caller's text when edge whitespace is kept."""
++
++    NAME = "Ramiro Quintanilla"
++
++    @_EDGE_WHITESPACE
++    @pytest.mark.parametrize("use_smart_merging", [True, False])
++    def test_extract_pii(self, leading, trailing, use_smart_merging):
++        text = f"{leading}soy {self.NAME}. Vivo en Salta.{trailing}"
++
++        result = extract_pii(
++            text,
++            model_name="fixture-model",
++            lang="es",
++            loader=_NameLoader(),
++            preserve_whitespace=True,
++            use_smart_merging=use_smart_merging,
++        )
++
++        assert result.text == text
++        assert [(e.start, e.end, e.text) for e in result.entities] == [
++            (len(leading) + 4, len(leading) + 4 + len(self.NAME), self.NAME)
++        ]
++
++    def test_extract_pii_with_length_changing_normalization(self):
++        # The zero-width space is dropped before inference, so the whitespace
++        # shift and the normalization offset map have to compose.
++        text = f"  \u200bsoy {self.NAME}."
++
++        result = extract_pii(
++            text,
++            model_name="fixture-model",
++            lang="es",
++            loader=_NameLoader(),
++            preserve_whitespace=True,
++        )
++
++        assert result.text == text
++        assert [text[e.start : e.end] for e in result.entities] == [self.NAME]
++
++    def test_extract_pii_without_preserve_whitespace_is_unchanged(self):
++        result = extract_pii(
++            f"    soy {self.NAME}.",
++            model_name="fixture-model",
++            lang="es",
++            loader=_NameLoader(),
++        )
++
++        assert result.text == f"soy {self.NAME}."
++        assert [(e.start, e.end) for e in result.entities] == [(4, 22)]
++
++    @_EDGE_WHITESPACE
++    def test_india_clinical_script_windows(self, leading, trailing):
++        text = f"{leading}रोगी रवि कुमार. Patient {self.NAME} has fever.{trailing}"
++
++        result = extract_pii(
++            text,
++            model_name="fixture-model",
++            lang="hi",
++            loader=_NameLoader(),
++            preserve_whitespace=True,
++        )
++
++        assert "india_clinical" in result.metadata
++        assert result.text == text
++        assert [text[e.start : e.end] for e in result.entities] == [
++            "रवि कुमार",
++            self.NAME,
++        ]
++
++    @_EDGE_WHITESPACE
++    @pytest.mark.parametrize("code_mixed", [True, False])
++    def test_pipeline_leaves_no_identifier_fragment(
++        self, leading, trailing, code_mixed
++    ):
++        from openmed.core.pipeline import Pipeline
++
++        text = f"{leading}Patient {self.NAME} ko fever hai{trailing}"
++        tags = [
++            {"start": m.start(), "end": m.end(), "label": "en"}
++            for m in re.finditer(r"\S+", text)
++        ]
++
++        result = Pipeline(
++            model_name="fixture-model",
++            lang="hi",
++            loader=_NameLoader(),
++            preserve_whitespace=True,
++            use_safety_sweep=False,
++            code_mixed=code_mixed,
++            token_language_tags=tags if code_mixed else None,
++        ).run(text)
++
++        assert result.redacted_text == (
++            f"{leading}Patient 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5703** (2026-11-20): test: expect canonical [PERSON] mask in malformed ISCII fuzz case (@alirezarezvani)
-- **PR #5701** (2026-11-20): docs: record license provenance for body-signal model candidates (@alirezarezvani)
-- **PR #5699** (2026-11-20): test: add synthetic pose sequences with gait-cycle truth (@alirezarezvani)
-- **PR #5670** (2026-11-16): feat(mlx): give MapleResponseError stable reason codes (@krisnaparahita)
-- **PR #5669** (2026-11-16): fix: key result cache on model revision and generation (@AnvitDevadiga)
-- **PR #5585** (2026-11-16): fix: block promotion when the challenger omits a critical axis (@noahkhomer18)
+- **PR #6392** (2027-01-01): fix: require PyArrow 26.0.1 and a compatible Beam release (@maziyarpanahi)
+- **PR #6301** (2026-12-29): Finish the 4.3.0 release preparation (@maziyarpanahi)
+- **PR #6266** (2026-12-28): fix: keep PII offsets aligned when text starts with whitespace (@MONISMALIK1)
+- **PR #6252** (2026-12-25): Warn about shift_dates on every public API that accepts it (@maziyarpanahi)
+- **PR #6149** (2026-12-23): Stop the throttle tests from timing out on stalled runners (@maziyarpanahi)
+- **PR #6148** (closed): Rewrite the WAV metadata page as a reference with every refusal category (@Torch4084)
 
 ---
 
@@ -2124,36 +2104,38 @@ test: add synthetic pose sequences with gait-cycle truth
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. Empirical Invariant Guard in pyproject.toml
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3ee61a86`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc0b232b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Add a standard-library synthetic side-view walker fixture for pose and gait
-  tests: seeded joint sequences with heel-strike, toe-off, cadence, step-time and
-  double-support truth, asymmetry, far-leg occlusion, joint jitter and a
-  second walker, plus seven curated scenarios with literature-grounded
-  parameters and pinned digests. The truth is checked against the generated
-  contact geometry and an independent pelvis-relative event detector (#4760).
+  "pyarrow>=26.0.1",
+  "apache-beam>=2.79,<3; python_version < '3.15'",
+  "pyarrow>=26.0.1",
+  # CVE-2026-111497 affects earlier Arrow versions, including optional integrations.
+  "pyarrow>=26.0.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  "pyarrow>=16",
+  "apache-beam>=2.73,<3; python_version < '3.15'",
+  "pyarrow>=16",
+  "pyarrow>=26.0.0; python_version >= '3.15'",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3ee61a86` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc0b232b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T16:15:05.433Z",
+  "last_updated": "2027-01-01T16:29:49.668Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3682,14 +3682,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "c4fdb017f593763955304474ab0f453fa4311fea8d899945b0b1cb6d7c87cb40",
-      "verified_at": "2027-01-01T15:28:01.037Z",
+      "content_hash": "d9781a8217e14a8d14afaa8905a2e38615df09993e62e567027d7fa0ef3c4480",
+      "verified_at": "2027-01-01T16:29:49.667Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T15:28:01.037Z"
+      "last_updated": "2027-01-01T16:29:49.667Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4042,14 +4042,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "3014b2c676b58096796cb1b8752f9738134f72cb19ec24574a0183ccb9259bdb",
-      "verified_at": "2027-01-01T01:16:52.221Z",
+      "content_hash": "a1ca1cc90a92caaaa25a3628ea583c2574b7be2638f0caad1dd1a42c64d7cf10",
+      "verified_at": "2027-01-01T16:29:39.081Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T01:16:52.221Z"
+      "last_updated": "2027-01-01T16:29:39.081Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -5137,14 +5137,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "3b904da21efe54e07c2a5fc8b7969154c0e69bc103ccb60a4cec7b2fae72d867",
-      "verified_at": "2026-12-31T05:01:33.396Z",
+      "content_hash": "c648b4a6563b47527cd3e884350dba567572a9a80a46128cb85fcaac9e7ef5e7",
+      "verified_at": "2027-01-01T16:29:46.641Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T05:01:33.396Z"
+      "last_updated": "2027-01-01T16:29:46.641Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -12382,14 +12382,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maziyarpanahi-openmed",
-      "content_hash": "a86c9ea6d65947d34260c9ec35efe7df0d398996311dea1dbd1ec09d9625f723",
-      "verified_at": "2026-12-25T15:28:56.291Z",
+      "content_hash": "c711541e8297bbe9fff5198f9eb7531b8c82138afcfe1f76657ab21115227cc6",
+      "verified_at": "2027-01-01T16:29:40.344Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T15:28:56.291Z"
+      "last_updated": "2027-01-01T16:29:40.344Z"
     },
     "bernaferrari/FigmaToCode": {
       "repository": "bernaferrari/FigmaToCode",
