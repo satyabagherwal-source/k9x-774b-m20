@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T15:43:22.230Z",
+  "last_updated": "2027-01-01T15:59:20.240Z",
   "total_verified_learnings": 9468,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43895,
+  "total_items": 43901,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213359,8 +213359,8 @@
       "slug": "clockworklabs-spacetimedb",
       "platform": "github",
       "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-      "source_version": "20337f55",
-      "content_hash": "4bcefec7083d37520fc5fa0883d127034f3daa1da66a36a996690b6316045cf6",
+      "source_version": "99a2f7c2",
+      "content_hash": "c6a873b3f69fcf3236dbeb3538d2caea1859cfd1d9778b67e76e7dc47c54475c",
       "dossier_path": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "promoted_rules": [
@@ -213498,6 +213498,11 @@
           "number": 16726,
           "title": "Update StackBench dependencies with open security advisories",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16986,
+          "title": "Move the nuxt-ts template to Nuxt 4.6.4",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213505,7 +213510,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T04:03:23.435Z",
+      "verified_at": "2027-01-01T15:59:07.413Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213559,10 +213564,10 @@
       "relative_path": "08_VERIFICATION/clockworklabs-spacetimedb-verification-protocol-empirical-defect-shield-for-cloc.md",
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs/SpacetimeDB",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "20337f55",
-      "content_hash": "cc2aacfef1bd8dd79eb5a329ee1549105afe97cdb1cf7a8406b96812f66e8569",
+      "source_version": "99a2f7c2",
+      "content_hash": "1390811fb39a0108e128bfb74e4243edaf1d9fe91678000f4c44b2b2b8348ff3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T04:03:25.039Z"
+      "persisted_at": "2027-01-01T15:59:09.024Z"
     },
     "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness": {
       "item_id": "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness",
@@ -240684,8 +240689,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "7a08f5c1",
-      "content_hash": "3436d20fbf2446fa072b8c7221ca635670433b2f1e12b4773f846ea13fb94421",
+      "source_version": "5c072b92",
+      "content_hash": "4bc014fd188d05856faa61fe7c1e0f22e4441d9545d339859418e353b220e48a",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242063,6 +242068,11 @@
           "number": 16980,
           "title": "Add ARC dataset for puzzle ae4f1146",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16987,
+          "title": "Draft NUC 297 Assertion Counts After Runs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242070,7 +242080,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T14:49:33.645Z",
+      "verified_at": "2027-01-01T15:59:09.885Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242124,10 +242134,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7a08f5c1",
-      "content_hash": "1f61ac925b7eb2e11ff675349bf4985c2db2c3589e3c5331fec223667127e288",
+      "source_version": "5c072b92",
+      "content_hash": "c7e6e95e713d22572991fa4edfd7b3b98e9d7e9d22eb470196ee303ef5cd5adf",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T14:49:35.507Z"
+      "persisted_at": "2027-01-01T15:59:11.753Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244495,10 +244505,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7a08f5c1",
-      "content_hash": "6b05f56a246ea5a2519a4c7d782f43ea5d076f8302bd109ab785ee607a16fa0e",
+      "source_version": "5c072b92",
+      "content_hash": "4cb4e32ab156fa494e4dacab7ec38f3652b9a650ec3830f36206188ebb689a8b",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T14:49:34.837Z"
+      "persisted_at": "2027-01-01T15:59:11.131Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -287160,8 +287170,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "8e3bc87e",
-      "content_hash": "5aa635afe807321052b5cf63b69e354a9538ff9896379d1f0837949a4d9102df",
+      "source_version": "9546d4e1",
+      "content_hash": "3f1095002fd9e8c59420a7aaf81afcde764cbe38c756675ade4add2815c9baf5",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -287224,6 +287234,11 @@
           "number": 16642,
           "title": "docs(changelog): add entry for LineRanges::none() fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16985,
+          "title": "build(deps): bump softprops/action-gh-release from 2.6.2 to 3.1.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287231,7 +287246,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T16:05:20.625Z",
+      "verified_at": "2027-01-01T15:58:55.069Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287273,10 +287288,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "8e3bc87e",
-      "content_hash": "03fb26e09a49a1da468cdaa3e3273f86e1f12875e1841406eaa7c176e7975fdc",
+      "source_version": "9546d4e1",
+      "content_hash": "347cad736e21e90b475ae269304fe8a92be71dff8da48805cfb93b7a8aa4f172",
       "domain_letter": "F",
-      "persisted_at": "2026-12-30T16:05:21.869Z"
+      "persisted_at": "2027-01-01T15:58:56.333Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat",
@@ -287285,10 +287300,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "8e3bc87e",
-      "content_hash": "7f97232464a5483842fe8070532c32cb13114b5d57269709d89b04c1648c6465",
+      "source_version": "9546d4e1",
+      "content_hash": "062506722b81ca58568fc545c4a8a21adb2b207082f3476f01126244e3ab55e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T16:05:22.200Z"
+      "persisted_at": "2027-01-01T15:58:56.673Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -287468,9 +287483,9 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3db57fb4965e7f6aca279f01784f46abbe3be2c673ac0345ca03fb4f281fdde",
+      "content_hash": "0bf286a0f6d5154e5606342031692aee601e51dc603cb3c9c4347d939702c38a",
       "domain_letter": "F",
-      "persisted_at": "2026-12-30T16:05:32.638Z"
+      "persisted_at": "2027-01-01T15:59:16.816Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings",
@@ -287480,9 +287495,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa8cc42913aa5d036a853565de995812a411e137fe247e3991a09820ad23d0ff",
+      "content_hash": "93bd40aeee0c9f739ecf56340eb7e81df58eeaee02d45223492bc4a73df60acc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T16:05:32.982Z"
+      "persisted_at": "2027-01-01T15:59:17.149Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -306742,10 +306757,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "cd7e1e91",
-      "content_hash": "18c029b1df30fa170fc493c3f39ce57778d759f66f0199356ccbb55e96b74ced",
+      "source_version": "99a2f7c2",
+      "content_hash": "b7465965a453e6ac5011afbe231f49d5a2138a4e889e7617c61e385ba1c2acf9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T16:31:07.258Z"
+      "persisted_at": "2027-01-01T15:59:08.611Z"
     },
     "candidate_directive-docs-fix-daily-docs-audit-drift": {
       "item_id": "candidate_directive-docs-fix-daily-docs-audit-drift",
@@ -306767,9 +306782,9 @@
       "title": "Technical Construction Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "1aa9e2aa50f2b50c462df2bc1e706c207cf8b2690361d3905ef09842b0860ca9",
+      "content_hash": "89ad9e32efbb37870afb59b75711ee955b927c38bfe01a6ab3518ed20fc7bbf2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T16:32:00.906Z"
+      "persisted_at": "2027-01-01T15:59:19.908Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clockworklabs-spacetimedb-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clockworklabs-spacetimedb-lear",
@@ -306779,9 +306794,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs-spacetimedb-learnings",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "530e191d4cc02c8dd2d6c523bdc5d99272d788449b7a1b7e342f5b59430a0d05",
+      "content_hash": "161de96a9f1155eba6ab69666fa824175a6905867769a5b3fea55d8b53d47ecc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T04:03:32.356Z"
+      "persisted_at": "2027-01-01T15:59:20.240Z"
     },
     "learn-huggingface-ornith-ai-ornith-1-5-122b": {
       "learning_id": "learn-huggingface-ornith-ai-ornith-1-5-122b",
@@ -379657,10 +379672,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7a08f5c1",
-      "content_hash": "c39e543e4673699a4094152d88f7686ed32b5ac014eccd34cb658dbc539ae51a",
+      "source_version": "5c072b92",
+      "content_hash": "9314d04fb642a6bc12333cadbea218aa177da0f09a8c80e2f180862f48a8871e",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T14:49:35.225Z"
+      "persisted_at": "2027-01-01T15:59:11.464Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -435001,7 +435016,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
       "source_version": "hf-openbmb-minicpm5-15b-a2.5b",
-      "content_hash": "37baf56e7606f6651a1252e2be562ae40f46e18362f994a5b4d3a2f4859da208",
+      "content_hash": "3261f473960a16d072db179d40e81b826200933015d2944443e31943e5cf07e4",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md",
       "promoted_rules": [],
@@ -435010,7 +435025,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T06:32:51.612Z",
+      "verified_at": "2027-01-01T15:58:53.090Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -435027,9 +435042,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM5-15B-A2.5B Core Invariants",
       "repository": "openbmb/MiniCPM5-15B-A2.5B",
       "source_version": "hf-openbmb-minicpm5-15b-a2.5b",
-      "content_hash": "79f413ced03c01549c98e150d7ecf206e81ab87bac0b4a24300940099e4c6acd",
+      "content_hash": "3899c6475aa91a66c6836b83497c8a2321f4af1f391783bcad81efb51bf9a222",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T06:32:52.466Z"
+      "persisted_at": "2027-01-01T15:58:53.985Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm5-15b-a2-5b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm5-15b-a2-5b-learnings-core-inv",
@@ -435039,9 +435054,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm5-15b-a2.5b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm5-15b-a2.5b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2cbce241cca45f22a415042a948c516e5925a68ccdd478b3b00068a5f4cc21e",
+      "content_hash": "aed893727fdabd553e4dfb84bde14fb6330a4e629f06565efd0c45b0672176a2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T06:33:06.340Z"
+      "persisted_at": "2027-01-01T15:59:17.954Z"
     },
     "candidate_directive-docs-readme-update-geoport-for-ios-to-general-availability-ga-20-languages": {
       "item_id": "candidate_directive-docs-readme-update-geoport-for-ios-to-general-availability-ga-20-languages",
@@ -619966,6 +619981,84 @@
       "content_hash": "ac3f4eac7b5ab607dfe2bf96c2628a1a2fc3f4b197d85fa21da826acef3588ef",
       "domain_letter": "K",
       "persisted_at": "2027-01-01T15:43:18.275Z"
+    },
+    "rule-16985": {
+      "learning_id": "rule-16985",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16985,
+      "title": "build(deps): bump softprops/action-gh-release from 2.6.2 to 3.1.1",
+      "source_url": "https://github.com/sharkdp/bat",
+      "source_version": "9546d4e1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T15:58:55.069Z"
+    },
+    "candidate_directive-build-deps-bump-softprops-action-gh-release-from-2-6-2-to-3-1-1": {
+      "item_id": "candidate_directive-build-deps-bump-softprops-action-gh-release-from-2-6-2-to-3-1-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HC6C-build-deps-bump-softprops-action-gh-release-from-2-6-2-to-3-1-1.md",
+      "title": "build(deps): bump softprops/action-gh-release from 2.6.2 to 3.1.1",
+      "repository": "sharkdp-bat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "441ed5af902a0f980e24a7585c8c6b08231430fcb884b96f610a116d67c85e2a",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T15:59:16.453Z"
+    },
+    "rule-16986": {
+      "learning_id": "rule-16986",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16986,
+      "title": "Move the nuxt-ts template to Nuxt 4.6.4",
+      "source_url": "https://github.com/clockworklabs/SpacetimeDB",
+      "source_version": "99a2f7c2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T15:59:07.413Z"
+    },
+    "candidate_directive-move-the-nuxt-ts-template-to-nuxt-4-6-4": {
+      "item_id": "candidate_directive-move-the-nuxt-ts-template-to-nuxt-4-6-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HEJL-move-the-nuxt-ts-template-to-nuxt-4-6-4.md",
+      "title": "Move the nuxt-ts template to Nuxt 4.6.4",
+      "repository": "clockworklabs-spacetimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b8d6f89c5651f4934756e84e6e1f93165c2ca4ad9975b80b6dc9d217bf91868",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T15:59:19.521Z"
+    },
+    "rule-16987": {
+      "learning_id": "rule-16987",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16987,
+      "title": "Draft NUC 297 Assertion Counts After Runs",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "5c072b92",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T15:59:09.885Z"
+    },
+    "candidate_directive-draft-nuc-297-assertion-counts-after-runs": {
+      "item_id": "candidate_directive-draft-nuc-297-assertion-counts-after-runs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H7SK-draft-nuc-297-assertion-counts-after-runs.md",
+      "title": "Draft NUC 297 Assertion Counts After Runs",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "5c072b92",
+      "content_hash": "523c3ea2c375d46c009b8f5be90fd6ed32fdb034f9a9641dfb8b253002fd52cb",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T15:59:10.774Z"
     }
   },
   "ai-builder-brain": {

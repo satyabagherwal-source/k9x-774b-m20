@@ -23396,3 +23396,7 @@
 | `CYCLE-20270101-D531` | `2027-01-01T15:28:01.021Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16983` | Yes (`c4fdb017...`) |
 | `CYCLE-20270101-WFDA` | `2027-01-01T15:43:00.814Z` | `LumineResearch/Lumine2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lumineresearch-lumine2-learnings.md` | Yes (`7dabc85a...`) |
 | `CYCLE-20270101-WL5O` | `2027-01-01T15:43:08.316Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16984` | Yes (`62e65397...`) |
+| `CYCLE-20270101-GUH9` | `2027-01-01T15:58:53.517Z` | `openbmb/MiniCPM5-15B-A2.5B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md` | Yes (`3261f473...`) |
+| `CYCLE-20270101-GW1S` | `2027-01-01T15:58:55.552Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16985` | Yes (`3f109500...`) |
+| `CYCLE-20270101-H5IK` | `2027-01-01T15:59:07.820Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16986` | Yes (`c6a873b3...`) |
+| `CYCLE-20270101-H7GV` | `2027-01-01T15:59:10.351Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16987` | Yes (`4bc014fd...`) |

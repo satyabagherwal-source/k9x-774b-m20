@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T15:43:21.378Z",
+  "last_updated": "2027-01-01T15:59:19.908Z",
   "total_records": 5181,
   "domains": {
     "A": {
@@ -18944,8 +18944,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "6b05f56a246ea5a2519a4c7d782f43ea5d076f8302bd109ab785ee607a16fa0e",
-      "created_at": "2027-01-01T14:49:34.837Z"
+      "content_hash": "4cb4e32ab156fa494e4dacab7ec38f3652b9a650ec3830f36206188ebb689a8b",
+      "created_at": "2027-01-01T15:59:11.131Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -27715,8 +27715,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "03fb26e09a49a1da468cdaa3e3273f86e1f12875e1841406eaa7c176e7975fdc",
-      "created_at": "2026-12-30T16:05:21.869Z"
+      "content_hash": "347cad736e21e90b475ae269304fe8a92be71dff8da48805cfb93b7a8aa4f172",
+      "created_at": "2027-01-01T15:58:56.333Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -27733,8 +27733,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "f3db57fb4965e7f6aca279f01784f46abbe3be2c673ac0345ca03fb4f281fdde",
-      "created_at": "2026-12-30T16:05:32.638Z"
+      "content_hash": "0bf286a0f6d5154e5606342031692aee601e51dc603cb3c9c4347d939702c38a",
+      "created_at": "2027-01-01T15:59:16.816Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -31455,8 +31455,8 @@
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "18c029b1df30fa170fc493c3f39ce57778d759f66f0199356ccbb55e96b74ced",
-      "created_at": "2026-12-29T16:31:07.258Z"
+      "content_hash": "b7465965a453e6ac5011afbe231f49d5a2138a4e889e7617c61e385ba1c2acf9",
+      "created_at": "2027-01-01T15:59:08.611Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv",
@@ -31464,8 +31464,8 @@
       "title": "Technical Construction Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-learnings-technical-construction-intelligence-clockwor.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "1aa9e2aa50f2b50c462df2bc1e706c207cf8b2690361d3905ef09842b0860ca9",
-      "created_at": "2026-12-29T16:32:00.906Z"
+      "content_hash": "89ad9e32efbb37870afb59b75711ee955b927c38bfe01a6ab3518ed20fc7bbf2",
+      "created_at": "2027-01-01T15:59:19.908Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ornith-ai-ornith-1-5-122b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ornith-ai-ornith-1-5-122b-core-invariants",
@@ -57706,8 +57706,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM5-15B-A2.5B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm5-15b-a2-5b-research-knowledge-intelligence-openbmb-minicpm5-1.md",
       "repository": "openbmb/MiniCPM5-15B-A2.5B",
-      "content_hash": "79f413ced03c01549c98e150d7ecf206e81ab87bac0b4a24300940099e4c6acd",
-      "created_at": "2026-12-18T06:32:52.466Z"
+      "content_hash": "3899c6475aa91a66c6836b83497c8a2321f4af1f391783bcad81efb51bf9a222",
+      "created_at": "2027-01-01T15:58:53.985Z"
     },
     "DOM-D-58891F4A": {
       "record_id": "DOM-D-58891F4A",
@@ -57757,8 +57757,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm5-15b-a2.5b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm5-15b-a2-5b-learnings-research-knowledge-intelligence-hf-openb.md",
       "repository": "hf-openbmb-minicpm5-15b-a2.5b-learnings",
-      "content_hash": "a2cbce241cca45f22a415042a948c516e5925a68ccdd478b3b00068a5f4cc21e",
-      "created_at": "2026-12-18T06:33:06.340Z"
+      "content_hash": "aed893727fdabd553e4dfb84bde14fb6330a4e629f06565efd0c45b0672176a2",
+      "created_at": "2027-01-01T15:59:17.954Z"
     },
     "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants",

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "7a08f5c1",
+    "sourceVersion": "5c072b92",
     "license": "Apache-2.0",
-    "contentHash": "3436d20fbf2446fa072b8c7221ca635670433b2f1e12b4773f846ea13fb94421",
-    "lastHarvestedAt": "2027-01-01T14:49:34.056Z",
+    "contentHash": "4bc014fd188d05856faa61fe7c1e0f22e4441d9545d339859418e353b220e48a",
+    "lastHarvestedAt": "2027-01-01T15:59:10.358Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "8e3bc87e",
+    "sourceVersion": "9546d4e1",
     "license": "Apache-2.0",
-    "contentHash": "5aa635afe807321052b5cf63b69e354a9538ff9896379d1f0837949a4d9102df",
-    "lastHarvestedAt": "2026-12-30T16:05:21.105Z",
+    "contentHash": "3f1095002fd9e8c59420a7aaf81afcde764cbe38c756675ade4add2815c9baf5",
+    "lastHarvestedAt": "2027-01-01T15:58:55.560Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "20337f55",
+    "sourceVersion": "99a2f7c2",
     "license": "NOASSERTION",
-    "contentHash": "4bcefec7083d37520fc5fa0883d127034f3daa1da66a36a996690b6316045cf6",
-    "lastHarvestedAt": "2026-12-31T04:03:23.928Z",
+    "contentHash": "c6a873b3f69fcf3236dbeb3538d2caea1859cfd1d9778b67e76e7dc47c54475c",
+    "lastHarvestedAt": "2027-01-01T15:59:07.827Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -14035,8 +14035,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
     "sourceVersion": "hf-openbmb-minicpm5-15b-a2.5b",
     "license": "Open-Source",
-    "contentHash": "37baf56e7606f6651a1252e2be562ae40f46e18362f994a5b4d3a2f4859da208",
-    "lastHarvestedAt": "2026-12-18T06:32:52.009Z",
+    "contentHash": "3261f473960a16d072db179d40e81b826200933015d2944443e31943e5cf07e4",
+    "lastHarvestedAt": "2027-01-01T15:58:53.524Z",
     "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b"
   },
   "hf-openuncensored-ergo-uncensored": {

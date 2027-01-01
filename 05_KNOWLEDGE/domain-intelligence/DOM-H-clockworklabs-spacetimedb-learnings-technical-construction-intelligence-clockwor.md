@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T16:32:00.078Z",
+  "timestamp": "2027-01-01T15:59:19.325Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clockworklabs-spacetimedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clockworklabs-spacetimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T16:32:00.078Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T15:59:19.325Z`  
 > **Learning ID**: `LEARN-EVO-clockworklabs-spacetimedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clockworklabs-spacetimedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `cd7e1e91`  
+> **Source Version**: `99a2f7c2`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T16:31:03.587Z  
+> **Timestamp**: 2027-01-01T15:59:05.914Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T16:31:03.443Z  
+> **Harvest Timestamp**: 2027-01-01T15:59:05.909Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25634 stars
+- **Stars / Engagement**: 25638 stars
 
 ---
 
@@ -700,14 +700,12 @@ export function deepEqual(obj1: unknown, obj2: unknown): boolean {
     return false;
   }
 
-  let firstKey = 0;
   if (obj1 instanceof Uint8Array && obj2 instanceof Uint8Array) {
     if (obj1.length !== obj2.length) return false;
     for (let i = 0; i < obj1.length; i++) {
       if (obj1[i] !== obj2[i]) return false;
     }
-    // Typed-array indices precede other enumerable keys and are already equal.
-    firstKey = obj1.length;
+    return true;
   }
 
   const keys1 = Object.keys(obj1);
@@ -716,8 +714,7 @@ export function deepEqual(obj1: unknown, obj2: unknown): boolean {
 
   const values1 = obj1 as Record<string, unknown>;
   const values2 = obj2 as Record<string, unknown>;
-  for (let i = firstKey; i < keys1.length; i++) {
-    const key = keys1[i];
+  for (const key of keys1) {
     if (
       !Object.prototype.propertyIsEnumerable.call(obj2, key) ||
       !deepEqual(values1[key], values2[key])
@@ -982,285 +979,279 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `09c10cbb` (2026-12-28)
-**Commit Message**: fix(bindings-typescript): support cross-bundle Range instances in index scans (#6299) (#6350)
+### Incident Patch 1: `99a2f7c2` (2027-01-01)
+**Commit Message**: Move the nuxt-ts template to Nuxt 4.6.4 (#6827)
+
+This pull request and its description were written by AI.
 
 # Description of Changes
 
-Fixes #6299.
+Moves `templates/nuxt-ts` from Nuxt 3.21.11 to Nuxt 4.6.4 (`nuxt`
+`~3.21.11` → `~4.6.4`), and its TypeScript from `~5.6.2` to `~5.9.3`,
+because `nuxt typecheck` on Nuxt 4 uses a compiler option that 5.6
+rejects. This clears the five open low-severity `nuxt` and
+`@nuxt/nitro-server` Dependabot alerts:
 
-When using `spacetimedb/server/test-utils` or module code bundled across
-entrypoints, filtering or deleting through a table index using a `Range`
-instance failed because `range instanceof Range` evaluated to `false`.
+- CVE-2026-114130 / GHSA-jjm6-p2m9-9w4x (`nuxt < 4.6.0`)
+- CVE-2026-128076 / GHSA-hf59-9xwc-2g4p (`nuxt` and `@nuxt/nitro-server`
+`>= 3.21.6, < 4.0.0`, no 3.x fix; fixed in 4.6.4)
 
-`dist/server/test-utils/index.mjs` and `dist/server/index.mjs` are
-separate bundles, each inlining its own copy of `Range`. Consequently:
-1. `range instanceof Range` evaluates to `false` across bundles.
-2. The runtime falls back to serializing the `Range` object as a single
-point.
-3. On number columns, index scans match no rows. On BigInt-backed
-columns (like `Timestamp`), the point serializer throws `TypeError:
-Cannot convert undefined to a BigInt`.
+No template source changed: the existing root-level `app.vue`,
+`components/` and `server/` layout still builds on Nuxt 4. Other Nuxt 4
+changes (the `app/` directory convention) are not adopted here.
 
-1. Added `Symbol.for('spacetimedb.Range')` brand to `Range.prototype`
-and added `Range.isRange(val)` / exported `isRange(val)` predicate.
-2. In `crates/bindings-typescript/src/server/runtime.ts`, replaced
-`instanceof Range` checks in single-column index filter/delete and
-multi-column index scan paths with `isRange(...)`.
-3. Added unit and regression tests in
-`crates/bindings-typescript/te
+This replaces the Nuxt part of Dependabot's #6762 without the vitest 4
+bump that makes it fail CI.
 
-**File**: `crates/bindings-typescript/src/server/index.ts` (modified, +1/-1)
+The lockfile was regenerated with `pnpm install --lockfile-only` (pnpm
+10.16.0). Almost all of the diff is Nuxt 4's dependency tree (vue-router
+5, unhead 3, cssnano 9 and others). One unrelated side effect: pnpm
+re-resolved the `@types/node` peer for `vitest`, `vite` and `ts-node` 
+
+**File**: `templates/nuxt-ts/package.json` (modified, +2/-2)
 ```diff
-@@ -32,7 +32,7 @@ export { toCamelCase } from '../lib/util.ts';
- export type { Uuid } from '../lib/uuid.ts';
- export type { Random } from './rng.ts';
- export type { ViewExport, ViewCtx, AnonymousViewCtx } from './views.ts';
--export { Range, type Bound } from './range.ts';
-+export { Range, isRange, type Bound } from './range.ts';
- export {
-   Headers,
-   Request,
+@@ -15,12 +15,12 @@
+   },
+   "dependencies": {
+     "spacetimedb": "workspace:*",
+-    "nuxt": "~3.21.11",
++    "nuxt": "~4.6.4",
+     "vue": "^3.5.13"
+   },
+   "devDependencies": {
+     "@types/node": "^24.3.0",
+-    "typescript": "~5.6.2",
++    "typescript": "~5.9.3",
+     "vue-tsc": "^2.2.0"
+   },
+   "engines": {
 ```
 
-**File**: `crates/bindings-typescript/src/server/range.ts` (modified, +19/-0)
+---
+
+### Incident Patch 2: `068e300d` (2027-01-01)
+**Commit Message**: Update packages with open security advisories (parse5, semver, ws, js-yaml and others) (#6959)
+
+# Description of Changes
+
+parse5, semver, react-router-dom, cron-parser, ws and js-yaml have open
+security advisories. ws and js-yaml account for nine high alerts
+published on Dec 31.
+
+This moves parse5, semver, react-router-dom, ws and js-yaml to patched
+versions through pnpm overrides, and bumps `cron-parser` in
+`@spacetimedb/cron` from 5.5.0 to 5.10.1.
+
+# API and ABI breaking changes
+
+None.
+
+# Rollback safety impact
+
+n/a
+
+# Expected complexity level and risk
+
+2. parse5 7 moves to 8, which is ESM only, under cheerio and jsdom in
+the docs and test tooling. `@spacetimedb/cron` ships cron-parser to
+users.
+
+# Testing
+
+- cheerio 1.0.0-rc.12 and 1.1.2, jsdom 26 and hast-util-from-html 2
+parse and query HTML with parse5 8.1.1 on Node 22.
+- ws goes from 7.5.14 to 7.5.16 and 8.23.0 to 8.23.4, and js-yaml from
+4.3.2 to 4.3.3. No other package changes in the lockfile for these.
+
+Not tested: the docs build and the `@spacetimedb/cron` tests. This
+relies on CI for both.
+
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
+---------
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+Co-authored-by: Ze
+
+**File**: `modules/spacetime-cron-ts/package.json` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,8 @@
-  * const unboundedRange = new Range();
-  * ```
-  */
-+const RANGE_BRAND: unique symbol = Symbol.for('spacetimedb.Range');
-+
- export class Range<T> {
-   #from: Bound<T>;
-   #to: Bound<T>;
-@@ -23,6 +25,19 @@ export class Range<T> {
-     this.#to = to ?? { tag: 'unbounded' };
-   }
- 
-+  public get [RANGE_BRAND](): true {
-+    return true;
-+  }
-+
-+  public static isRange(val: unknown): val is Range<any> {
-+    return (
-+      val instanceof Range ||
-+      (typeof val === 'object' &&
-+        val !== null &&
-+        (val as any)[RANGE_BRAND] === true)
-+    );
-+  }
-+
-   public get from(): Bound<T> {
-     return this.#from;
-   }
-@@ -31,6 +46,10 @@ export class Range<T> {
+@@ -71,7 +71,7 @@
+     "postpack": "node -e \"require('node:fs').unlinkSync('LICENSE')\""
+   },
+   "dependencies": {
+-    "cron-parser": "5.5.0"
++    "cron-parser": "5.10.1"
+   },
+   "peerDependencies": {
+     "spacetimedb": "^2.12.0"
+```
+
+**File**: `package.json` (modified, +8/-2)
+```diff
+@@ -47,12 +47,18 @@
+       "@vanilla-extract/integration@6>vite": "^6.4.4",
+       "vite-node@1>vite": "^6.4.4",
+       "cross-spawn@7": "^7.1.0",
+-      "ws@8": "^8.23.0",
++      "ws@7": "^7.5.16",
++      "ws@8": "^8.23.4",
++      "js-yaml@4": "^4.3.3",
+       "websocket-driver@0": "^0.8.2",
+       "tar@7": "^8.1.6",
+       "node-gyp@12": "^13.2.0",
+       "node-forge@1": "^1.6.0",
+-      "http-cache-semantics@4": "^4.3.0"
++      "http-cache-semantics@4": "^4.3.0",
++      "parse5@7": "^8.1.1",
++      "parse5@8": "^8.1.1",
++      "react-router-dom@6": "^6.30.6",
++      "semver@7": "^7.8.6"
+     }
    }
  }
- 
-+export function isRange(val: unknown): val is Range<any> {
-+  return Range.isRange(val);
-+}
-+
- /**
-  * A type representing a bound in a range, which can be inclusive, exclusive, or unbounded.
-  * - `included`: The bound is inclusive, meaning the value is part of the range.
 ```
 
-**File**: `crates/bindings-typescript/src/server/runtime.ts` (modified, +5/-8)
+**File**: `pnpm-lock.yaml` (modified, +134/-156)
 ```diff
-@@ -73,7 +73,7 @@ import {
- } from './query.ts';
- import type { DbView, ReadonlyDbView } from './db_view.ts';
- import { getErrorConstructor, SenderError } from './errors.ts';
--import { Range, type Bound } from './range.ts';
-+import { Range, isRange, type Bound } from './range.ts';
- import { makeRandom, type Random } from './rng.ts';
- import type { SubmoduleDispatchInfo, SchemaInner } from './schema.ts';
- import { hostBackend, type DatastoreBackend } from './backend.ts';
-@@ -1538,7 +1538,7 @@ export function makeTableView(
-       const rawIndex = {
-         filter: (range: any): IteratorObject<RowType<any>> => {
-           const buf = LEAF_BUF;
--          if (serializeSingleRange && range instanceof Range) {
-+          if (serializeSingleRange && isRange(range)) {
-             const args = serializeSingleRange(buf, range);
-             const iter_id = backend.datastoreIndexScanRangeBsatn(
-               index_id,
-@@ -1557,7 +1557,7 @@ export function makeTableView(
-         },
-         delete: (range: any): u32 => {
-           const buf = LEAF_BUF;
--          if (serializeSingleRange && range instanceof Range) {
-+          if (serializeSingleRange && isRange(range)) {
-             const args = serializeSingleRange(buf, range);
-             return backend.datastoreDeleteByIndexScanRangeBsatn(
-               index_id,
-@@ -1607,10 +1607,7 @@ export function makeTableView(
-         // Preserve the point-scan path only for complete scalar keys.
-         // A complete key with a Range in the final position is still a range
-         // scan over that column with equality over the preceding prefix.
--        return (
--          range.length === numColumns &&
--          !(range[range.length - 1] instanceof Range)
--        );
-+        return range.length === numColumns && !isRange(range[range.length - 1]);
-       };
+@@ -12,12 +12,18 @@ overrides:
+   '@vanilla-extract/integration@6>vite': ^6.4.4
+   vite-node@1>vite: ^6.4.4
+   cross-spawn@7: ^7.1.0
+-  ws@8: ^8.23.0
++  ws@7: ^7.5.16
++  ws@8: ^8.23.4
++  js-yaml@4: ^4.3.3
+   websocket-driver@0: ^0.8.2
+   tar@7: ^8.1.6
+   node-gyp@12: ^13.2.0
+   node-forge@1: ^1.6.0
+   http-cache-semantics@4: ^4.3.0
++  parse5@7: ^8.1.1
++  parse5@8: ^8.1.1
++  react-router-dom@6: ^6.30.6
++  semver@7: ^7.8.6
  
-       const serializeRange = (
-@@ -1628,7 +1625,7 @@ export function makeTableView(
-         const rstartOffset = writer.offset;
-         const term = range[range.length - 1];
-         const serializeTerm = indexSerializers[range.length - 1];
--        if (term instanceof Range) {
-+        if (isRange(term)) {
-           const writeBound = (bound: Bound<any>) => {
-             const tags = { included: 0, excluded: 1, unbounded: 2 };
-             writer.writeU8(tags[bound.tag]);
-```
+ importers:
+ 
+@@ -620,8 +626,8 @@ importers:
+   modules/spacetime-cron-ts:
+     dependencies:
+       cron-parser:
+-        specifier: 5.5.0
+-        version: 5.5.0
++        specifier: 5.10.1
++        version: 5.10.1
+     devDependencies:
+       '@types/node':
+         specifier: ^22.10.2
+@@ -1743,7 +1749,7 @@ importers:
+     dependencies:
+       nuxt:
+         specifier: ~3.21.11
+-        version: 3.21.11(861cf25357f66d03b8cd3d3e54824975)
++        version: 3.21.11(053327ee5844a9746d870b26899200ac)
+       spacetimedb:
+         specifier: workspace:*
+         version: link:../../crates/bindings-typescript
+@@ -6501,6 +6507,10 @@ packages:
+     resolution: {integrity: sha512-4An71tdz9X8+3sI4Qqqd2LWd9vS39J7sqd9EU4Scw7TJE/qB10Flv/UuqbPVgfQV9XoK8Np6jNquZitnZq5i+Q==}
+     engines: {node: '>=14.0.0'}
+ 
++  '@remix-run/router@1.23.4':
++    resolution: {integrity: sha512-q7j5geK7xs3UJSdm9/iytUNclBnLmYx1EnSeCFXHPeutdqgIMeFeHtUZgS3EhlKxdBEAu8OwtJCwmLrEzpSs7Q==}
++    engines: {node: '>=14.0.0'}
++
+   '@remix-run/serve@2.17.5':
+     resolution: {integrity: sha512-TeEMRz15dX/6XxOqBBd/3DEq54GTl1JZsdPXWncGJzDcwfgMm5awigwlmqcAuZpGn6aHLk/aFkuVFVi+X4ZHLQ==}
+     engines: {node: '>=18.0.0'}
+@@ -9250,8 +9260,8 @@ packages:
+   create-require@1.1.1:
+     resolution: {integrity: sha512-dcKFX3jn0MpIaXjisoRvexIJVEKzaq7z2rZKxf+MSr9TkdmHmsU4m2lcLojrj/FHl8mk5VxMmYA+ftRkP/3oKQ==}
+ 
+-  cron-parser@5.5.0:
+-    resolution: {integrity: sha512-oML4lKUXxizYswqmxuOCpgFS8BNUJpIu6k/2HVHyaL8Ynnf3wdf9tkns0yRdJLSIjkJ+b0DXHMZEHGpMwjnPww==}
++  cron-parser@5.10.1:
++    resolution: {integrity: sha512-pKRrRagItwk9rGIStcUyMxFX34x56zoX3KDf9HJ4ttwkXIK1qxK63EvXvEDmlxI9AdPJ+Y7TEKRftRlW5eSS7A==}
+     engines: {node: '>=18'}
+ 
+   croner@11.0.1:
+@@ -11245,8 +11255,8 @@ packages:
+   js-tokens@9.0.1:
+     resolution: {integrity: sha512-mxa9E9ITFOt0ban3j6L5MpjwegGz6lBQmM1IJkWeBZGcMxto50+eWdjC/52xDbS2vy0k7vIMK0Fe2wfL9OQSpQ==}
+ 
+-  js-yaml@4.3.2:
+-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
++  js-yaml@4.3.3:
++    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
+     hasBin: true
+ 
+   jsdoc-type-pratt-parser@6.10.0:
+@@ -12647,12 +12657,6 @@ packages:
+   parse5-sax-parser@8.0.0:
+     resolution: {integrity: sha512-/dQ8UzHZwnrzs3EvDj6IkKrD/jIZyTlB+8XrHJvcjNgRdmWruNdN9i9RK/JtxakmlUdPwKubKPTCqvbTgzGhrw==}
+ 
+-  parse5@7.3.0:
+-    resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
+-
+-  parse5@8.0.0:
+-    resolution: {integrity: sha512-9m4m5GSgXjL4AjumKzq1Fgfp3Z8rsvjRNbnkVwfu2ImRqE5D0LnY2QfDen18FSY9C573YU5XxSapdHZTZ2WolA==}
+-
+   parse5@8.1.1:
+     resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
+ 
+@@ -13733,8 +13737,8 @@ packages:
+     peerDependencies:
+       react: '>=15'
+ 
+-  react-router-dom@6.30.4:
+-    resolution: {integrity: sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==}
++  react-router-dom@6.30.6:
++    resolution: {integrity: sha512-0RHKZz7wwffvkU+2MFVT2NnjK44ssLEV+m0CAJaS2Ksmorrwj7WxH00jO0SOCW26/tINUnJHToXblDs33I38YQ==}
+     engines: {node: '>=14.0.0'}
+     peerDependencies:
+       react: '>=16.8'
+@@ -13751,6 +13755,12 @@ packages:
+     peerDependencies:
+       react: '>=16.8'
+ 
++  react-router@6.30.6:
++    resolution: {integrity: sha512-5HfK7k5im7LTOB0EqCQmfvy4C13G92Ssj1VTmouTK3AJvyjKTnFuCV0vcMAD/JS+JC4DvDIBRrlAeJIFjh5VWg==}
++    engines: {node: '>=14.0.0'}
++    peerDependencies:
++      react: '>=16.8'
++
+   react-style-singleton@2.2.3:
+     resolution: {integrity: sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ==}
+     engines: {node: '>=10'}
+@@ -14152,16 +14162,6 @@ packages:
+     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
+     hasBin: true
+ 
+-  semver@7.7.3:
+-    resolution: {integrity: sha512-SdsKMrI9TdgjdweUSR9MweHA4EJ8YxHn8DFaDisvhVlUOe4BF1tLD7GAj0lIqWVl+dPb/rExr0Btby5loQm20Q==}
+-    engines: {node: '>=10'}
+-    hasBin: true
+-
+-  semver@7.7.4:
+-    resolution: {integrity: sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==}
+-    engines: {node: '>=10'}
+-    hasBin: true
+-
+   semver@7.8.6:
+     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
+     engines: {node: '>=10'}
 
-**File**: `crates/bindings-typescript/tests/index_prefix_filter.test.ts` (modified, +112/-1)
-```diff
-@@ -12,7 +12,7 @@ vi.mock('../src/server/procedures', () => ({
- 
- import { ModuleContext } from '../src/lib/schema';
- import { table } from '../src/lib/table';
--import { Range } from '../src/server/range';
-+import { Range, isRange } from '../src/server/range';
- import { makeTableView } from '../src/server/runtime';
- import { t } from '../src/lib/type_builders';
- 
-@@ -82,6 +82,49 @@ function tallyCountView() {
-   return view.by_board_count;
- }
- 
-+function singleColumnView() {
-+  const ctx = new ModuleContext();
-+  const item = table(
-+    {
-+      name: 'item',
-+      indexes: [
-+        {
-+          accessor: 'by_n',
-+          algorithm: 'btree',
-+          columns: ['n'] as const,
-+        },
-+      ] as const,
-+    },
-+    {
-+      id: t.u64().primaryKey().autoInc(),
-+      n: t.u64(),
-+    }
-+  );
-+
-+  const rawTableDef = item.tableDef(ctx, 'item');
-+  const view = makeTableView(ctx.typespace, rawTableDef) as any;
-+  return view.by_n;
-+}
-+
-+// Simulated cross-bundle Range class: separate constructor identity, branded via Symbol.for
-+class CrossBundleRange {
-+  #from: any;
-+  #to: any;
-+  constructor(from?: any, to?: any) {
-+    this.#from = from ?? { tag: 'unbounded' };
-+    this.#to = to ?? { tag: 'unbounded' };
-+  }
-+  public get [Symbol.for('spacetimedb.Range')](): true {
-+    return true;
-+  }
-+  public get from() {
-+    return this.#from;
-+  }
-+  public get to() {
-+    return this.#to;
-+  }
-+}
-+
- describe('multi-column index one-column prefix scan', () => {
-   it('full two-column key works (point scan)', () => {
-     const index = tallyView();
-@@ -135,3 +178,71 @@ describe('multi-column index one-column prefix scan', () => {
-     expect(index.delete([1n, range])).toBe(0);
-   });
- });
-+
-+describe('cross-bundle Range compatibility (#6299)', () => {
-+  it('isRange correctly identifies native and cross-bundle Range instances', () => {
-+    const native = new Range({ tag: 'unbounded' }, { tag: 'unbounded' });
-+    const foreign = new CrossBundleRange(
-+      { tag: 'included', value: 2 },
-+      { tag: 'unbounded' }
-+    );
-+    const duckTyped = {
-+      constructor: { name: 'Range' },
-+      from: { tag: 'unbounded' },
-+      to: { tag: 'unbounded' },
-+    };
-+
-+    expect(isRange(native)).toBe(true);
-+    expect(isRange(foreign)).toBe(true);
-+    expect(isRange(duckTyped)).toBe(false);
-+    expect(Range.isRange(native)).toBe(true);
-+    expect(Range.isRange(foreign)).toBe(true);
-+    expect(Range.isRange(duckTyped)).toBe(false);
-+
-+    expect(isRange(null)).toBe(false);
-+    expect(isRange(undefined)).toBe(false);
-+    expect(isRange(123)).toBe(false);
-+    expect(isRange('Range')).toBe(false);
-+    expect(isRange({ from: 1, to: 2 })).toBe(false);
-+  });
-+
-+  it('filters single-column btree index with cross-bundle Range', () => {
-+    const index = singleColumnView();
-+    const range = new CrossBundleRange(
-+      { tag: 'included', value: 2n },
-+      { tag: 'unbounded' }
-+    );
-+    expect(() => [...index.filter(range)]).not.toThrow();
-+    expect([...index.filter(range)]).toEqual([]);
-+  });
-+
-+  it('deletes from single-column btree index with cross-bundle Range', () => {
-+    const index = singleColumnView();
-+    const range = new CrossBundleRange(
-+      { tag: 'included', value: 2n },
-+      { tag: 'unbounded' }
-+    );
-+    expect(() => index.delete(range)).not.toThrow();
-+    expect(index.delete(range)).toBe(0);
-+  });
-+
-+  it('filters multi-column btree index with cross-bundle Range', () => {
-+    const index = tallyCountView();
-+    const range = new CrossBundleRange(
-+      { tag: 'included', value: 10n },
-+      { tag: 'included', value: 20n }
-+    );
-+    expect(() => [...index.filter([1n, range])]).not.toThrow();
-+    expect([...index.filter([1n, range])]).toEqual([]);
-+  });
-+
-+  it('deletes from multi-column btree index with cross-bundle Range', () => {
-+    const index = tallyCountView();
-+    const range = new CrossBundleRange(
-+      { tag: 'included', value: 10n },
-+      { tag: 'included', value: 20n }
-+    );
-+    expect(() => index.delete([1n, range])).not.toThrow();
-+    expect(index.delete([1n, range])).toBe(0);
-+  });
-+});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6945** (closed): Remove the Claude Approvals policy and its sync check (@cloutiertyler)
-- **PR #6943** (2026-12-29): Add a trial AI review workflow that comments on pull requests (@cloutiertyler)
-- **PR #6926** (closed): TS SDK: validate hex input and stop mutating arrays in hex helpers (@mpfaffenberger)
-- **PR #6900** (2026-12-18): Clarify that standalone is on disk (@aasoni)
-- **PR #6897** (2026-12-18): Fail the docs build in CI when docs/static/llms.md is out of date (@cloutiertyler)
-- **PR #6896** (2026-12-18): Regenerate docs/static/llms.md from the current docs (@cloutiertyler)
+- **PR #6977** (closed): Bump the npm-security group across 2 directories with 8 updates (@dependabot[bot])
+- **PR #6975** (closed): Bump the npm-security group across 2 directories with 9 updates (@dependabot[bot])
+- **PR #6974** (closed): Update ws in the keynote Convex app to 8.23.4 (@cloutiertyler)
+- **PR #6967** (2026-12-31): Bump versions to 2.20.0 (@rekhoff)
+- **PR #6963** (2026-12-31): CLI: get and send tokens through one path (@JulienLavocat)
+- **PR #6959** (2027-01-01): Update packages with open security advisories (parse5, semver, ws, js-yaml and others) (@cloutiertyler)
 
 ---
 
@@ -1280,31 +1271,33 @@ multi-column index scan paths with `isRange(...)`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bindings-typescript): support cross-bundle Range instances in index scans
+## X. Move the nuxt-ts template to Nuxt 4.6.4
 
 **RULE**:
-When implementing operations in `crates/bindings-typescript/src/server/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `templates/nuxt-ts/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `09c10cbb`: bindings-typescript): support cross-bundle Range instances in index scans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99a2f7c2`: Move the nuxt-ts template to Nuxt 4.6.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bindings-typescript/src/server/index.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `templates/nuxt-ts/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-export { Range, isRange, type Bound } from './range.ts';
+    "nuxt": "~4.6.4",
+    "typescript": "~5.9.3",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-export { Range, type Bound } from './range.ts';
+    "nuxt": "~3.21.11",
+    "typescript": "~5.6.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `09c10cbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99a2f7c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

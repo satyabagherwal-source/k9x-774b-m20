@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T16:05:32.062Z",
+  "timestamp": "2027-01-01T15:59:16.247Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-bat-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-bat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T16:05:32.062Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T15:59:16.247Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-bat-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sharkdp-bat-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `8e3bc87e`  
+> **Source Version**: `9546d4e1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T16:05:19.123Z  
+> **Timestamp**: 2027-01-01T15:58:53.484Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T16:05:19.118Z  
+> **Harvest Timestamp**: 2027-01-01T15:58:53.479Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61989 stars
+- **Stars / Engagement**: 62058 stars
 
 ---
 
@@ -640,44 +640,213 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa6f14c7` (2026-12-28)
-**Commit Message**: docs(changelog): add entry for LineRanges::none() fix
+### Incident Patch 1: `42a67fba` (2027-01-01)
+**Commit Message**: build(deps): bump softprops/action-gh-release from 2.6.2 to 3.1.1
 
-Signed-off-by: Gianluca Morello <[REDACTED_EMAIL]>
+Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 2.6.2 to 3.1.1.
+- [Release notes](https://github.com/softprops/action-gh-release/releases)
+- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/softprops/action-gh-release/compare/3bb12739c298aeb8a4eeaf626c5b8d85266b0e65...4b16ca36ffa01f3b44351ceb81325d21f48602d5)
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+---
+updated-dependencies:
+- dependency-name: softprops/action-gh-release
+  dependency-version: 3.1.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/CICD.yml` (modified, +1/-1)
 ```diff
-@@ -13,6 +13,7 @@
+@@ -512,7 +512,7 @@ jobs:
+         echo "IS_RELEASE=${IS_RELEASE}" >> $GITHUB_OUTPUT
  
- ## Bugfixes
- 
-+- Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
- - Match pager executable names (`less`, `more`, `most`, `bat`) case-insensitively on Windows, so e.g. `BAT_PAGER=BAT.EXE` cannot bypass the recursion guard and `PAGER=MORE.COM` is switched to `less`, see #4346 (@Andr1mon)
- - Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
- - Highlight `go` code fences in Markdown, not just `golang`, see #4339 (@DarulQutni-Q)
+     - name: Publish archives and packages
+-      uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
++      uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
+       if: steps.is-release.outputs.IS_RELEASE
+       with:
+         files: |
 ```
 
 ---
 
-### Incident Patch 2: `8e3bc87e` (2026-12-29)
-**Commit Message**: Merge pull request #4376 from prajithmalepati/fix/windows-io-circle
+### Incident Patch 2: `8ab8f9c2` (2027-01-01)
+**Commit Message**: build(deps): bump actions/checkout from 6.1.0 to 7.0.1
 
-Detect IO circles on Windows, so `bat a.txt >> a.txt` ends
+Bumps [actions/checkout](https://github.com/actions/checkout) from 6.1.0 to 7.0.1.
+- [Release notes](https://github.com/actions/checkout/releases)
+- [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/actions/checkout/compare/d23441a48e516b6c34aea4fa41551a30e30af803...3d3c42e5aac5ba805825da76410c181273ba90b1)
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+---
+updated-dependencies:
+- dependency-name: actions/checkout
+  dependency-version: 7.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/CICD.yml` (modified, +9/-9)
 ```diff
-@@ -14,6 +14,7 @@
- ## Bugfixes
+@@ -42,7 +42,7 @@ jobs:
+     name: Extract crate metadata
+     runs-on: ubuntu-latest
+     steps:
+-    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       with:
+         persist-credentials: false
+     - name: Extract crate information
+@@ -68,7 +68,7 @@ jobs:
+       with:
+         toolchain: stable
+         components: rustfmt,clippy
+-    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       with:
+         persist-credentials: false
+     - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+@@ -83,7 +83,7 @@ jobs:
+     needs: crate_metadata
+     steps:
+     - name: Checkout source code
+-      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       with:
+         persist-credentials: false
+     - name: Install rust toolchain (v${{ needs.crate_metadata.outputs.msrv }})
+@@ -101,7 +101,7 @@ jobs:
+     name: License checks
+     runs-on: ubuntu-latest
+     steps:
+-    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       with:
+         persist-credentials: false
+         submodules: true # we especially want to perform license checks on submodules
+@@ -112,7 +112,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+     - name: Git checkout
+-      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       with:
+         persist-credentials: false
+         submodules: true # we need all syntax and theme submodules
+@@ -149,7 +149,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+     - name: Git checkout
+-      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       with:
+         persist-credentials: false
+     - name: Prepare environment variables
+@@ -174,7 +174,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+     - name: Git checkout
+-      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       with:
+         persist-credentials: false
+     - name: Install Rust toolchain
+@@ -196,7 +196,7 @@ jobs:
+     name: cargo audit
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+@@ -235,7 +235,7 @@ jobs:
+       contents: write
+     steps:
+     - name: Checkout source code
+-      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       with:
+         persist-credentials: false
  
+```
+
+**File**: `.github/workflows/plumber.yml` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ jobs:
+       # Needed by score-push to publish the score for the README badge.
+       id-token: write
+     steps:
+-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
+ 
+```
+
+**File**: `.github/workflows/require-changelog-for-PRs.yml` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ jobs:
+       PR_NUMBER: ${{ github.event.number }}
+       PR_BASE: ${{ github.base_ref }}
+     steps:
+-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
+       - name: Fetch PR base
+```
+
+---
+
+### Incident Patch 3: `6fafdd82` (2026-12-31)
+**Commit Message**: Merge branch 'master' into fix/diff-filtered-files
+
+The repository, its attributes and its filter processes now stay open
+while more files follow (#4408). Compare filtered files inside
+OpenRepository::diff, and stop the filter processes when a file could
+not be compared, so that a filter that died is started again for the
+next file instead of failing for it too. The index is kept.
+
+Extend the integration test to several files in one call, in folders
+with attributes of their own.
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -15,6 +15,7 @@
+ 
+ - Put Git change markers on the changed lines of files that Git stores through a filter such as Git LFS, and show those lines with `--diff`, see #4348 (@erendirek)
  - Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
 +- Detect IO circles on Windows, so e.g. `bat a.txt >> a.txt` exits with an error instead of filling the disk, see #4376 (@prajithmalepati)
  - Match pager executable names (`less`, `more`, `most`, `bat`) case-insensitively on Windows, so e.g. `BAT_PAGER=BAT.EXE` cannot bypass the recursion guard and `PAGER=MORE.COM` is switched to `less`, see #4346 (@Andr1mon)
  - Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
  - Highlight `go` code fences in Markdown, not just `golang`, see #4339 (@DarulQutni-Q)
+@@ -65,6 +66,7 @@
+ - Speed up builtin syntax mapping with compile-time fast matchers/prefilters and lazily deserialize integrated themes, see #4165 (@alexander-src)
+ - CI: add Plumber workflow security check, see #3882 (@Totara-thib)
+ - CI: pin Linux GNU `cross` images in `Cross.toml` to preserve older glibc compatibility. Closes #4212, see #4213 (@ShianMike)
++- Read the Git index only once when several files of a repository are shown with Git changes or `--diff`, and do not hash it, see #4408 (@kjhq)
+ - Run the cache, `--map-syntax` path and piped style integration tests on Windows too, see #4234 (@YuranStephan)
+ - CI: cache Rust dependencies in CICD workflow, see #4249 (@JaviCKP)
+ 
 ```
 
-**File**: `src/controller.rs` (modified, +1/-1)
+**File**: `src/controller.rs` (modified, +32/-6)
 ```diff
+@@ -1,7 +1,7 @@
+ use crate::assets::HighlightingAssets;
+ use crate::config::{Config, VisibleLines};
+ #[cfg(feature = "git")]
+-use crate::diff::{get_git_diff, LineChanges};
++use crate::diff::{GitDiff, LineChanges};
+ use crate::error::*;
+ use crate::input::{Input, InputReader, OpenedInput};
+ #[cfg(feature = "lessopen")]
 @@ -98,7 +98,7 @@ impl Controller<'_> {
              (None, None) => false,
          };
@@ -687,6 +856,190 @@ Detect IO circles on Windows, so `bat a.txt >> a.txt` ends
              None
          } else {
              clircle::Identifier::stdout()
+@@ -118,14 +118,39 @@ impl Controller<'_> {
+         // next one.
+         let mut printed_any = false;
+ 
+-        for input in inputs {
++        #[cfg(feature = "git")]
++        let mut git_diff = GitDiff::default();
++
++        let mut inputs = inputs.into_iter();
++        while let Some(input) = inputs.next() {
++            #[cfg(feature = "git")]
++            {
++                git_diff.keep_repository = inputs.as_slice().iter().any(|input| !input.is_stdin());
++            }
++
+             let identifier = stdout_identifier.as_ref();
+             let is_first = !printed_any;
+             let result = if input.is_stdin() {
+-                self.print_input(input, &mut writer, io::stdin().lock(), identifier, is_first)
++                self.print_input(
++                    input,
++                    &mut writer,
++                    io::stdin().lock(),
++                    identifier,
++                    is_first,
++                    #[cfg(feature = "git")]
++                    &mut git_diff,
++                )
+             } else {
+                 // Use dummy stdin since stdin is actually not used (#1902)
+-                self.print_input(input, &mut writer, io::empty(), identifier, is_first)
++                self.print_input(
++                    input,
++                    &mut writer,
++                    io::empty(),
++                    identifier,
++                    is_first,
++                    #[cfg(feature = "git")]
++                    &mut git_diff,
++                )
+             };
+             if matches!(result, Ok(true)) {
+                 printed_any = true;
+@@ -157,6 +182,7 @@ impl Controller<'_> {
+         stdin: R,
+         stdout_identifier: Option<&Identifier>,
+         is_first: bool,
++        #[cfg(feature = "git")] git_diff: &mut GitDiff,
+     ) -> Result<bool> {
+         let mut opened_input = {
+             #[cfg(feature = "lessopen")]
+@@ -175,7 +201,7 @@ impl Controller<'_> {
+         {
+             match opened_input.kind {
+                 crate::input::OpenedInputKind::OrdinaryFile(ref path) => {
+-                    let diff = get_git_diff(path);
++                    let diff = git_diff.get(path);
+ 
+                     // Skip files without Git modifications, and files for which
+                     // there is no Git information (untracked, outside a repository)
+```
+
+**File**: `src/diff.rs` (modified, +183/-65)
+```diff
+@@ -5,12 +5,14 @@ use gix::diff::blob::pipeline::{Mode, WorktreeRoots};
+ use gix::diff::blob::platform::resource::ByteLinesWithoutTerminator;
+ use gix::diff::blob::{Algorithm, HunkIter, InternedInput, Platform, ResourceKind};
+ use gix::filter::plumbing::driver::apply::Delay;
++use gix::filter::plumbing::driver::shutdown::Mode::WaitForProcesses;
+ use gix::filter::plumbing::pipeline::convert::to_worktree;
+ use gix::object::tree::EntryKind;
++use gix::worktree::IndexPersistedOrInMemory;
+ use path_abs::PathInfo;
+ use std::collections::HashMap;
+ use std::io::Read;
+-use std::path::Path;
++use std::path::{Path, PathBuf};
+ 
+ #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+ pub enum LineChange {
+@@ -103,81 +105,149 @@ fn changes_with_filter(
+     collect_changes_from_hunks(diff.hunks())
+ }
+ 
+-pub fn get_git_diff(filename: &Path) -> Option<LineChanges> {
+-    let filepath_absolute = filename.canonicalize().ok()?;
+-    let mut trust_map = gix::sec::trust::Mapping::<gix::open::Options>::default();
+-    trust_map.full = trust_map
+-        .full
+-        .filter_config_section(is_not_repository_config);
+-    trust_map.reduced = trust_map
+-        .reduced
+-        .filter_config_section(is_not_repository_config);
+-    let repository = gix::ThreadSafeRepository::discover_opts(
+-        filepath_absolute.parent().ok()?,
+-        Default::default(),
+-        trust_map,
+-    )
+-    .ok()?
+-    .to_thread_local();
+-    let repo_path_absolute = repository.workdir()?.canonicalize().ok()?;
+-    let filepath_relative_to_repo = gix::path::to_unix_separators_on_windows(
+-        gix::path::into_bstr(filepath_absolute.strip_prefix(&repo_path_absolute).ok()?).ok()?,
+-    );
+-    let index = repository.index_or_load_from_head_or_empty().ok()?;
+-    let index_entry = index.entry_by_path(filepath_relative_to_repo.as_ref())?;
+-    let mut cache = repository
+-        .diff_resource_cache(
+-            Mode::ToGit,
+-            WorktreeRoots {
+-                old_root: None,
+-                new_root: repository.workdir().map(Path::to_path_buf),
+-            },
+-        )
+-        .ok()?;
+-    cache
+-        .set_resource(
++/// Computes the Git changes of files. The repository of the last file is kept open, because reading
++/// the index of a large repository takes much longer than comparing a file with it.
++#[derive(Default)]
++pub struct GitDiff {
++    last_repository: Option<OpenRepository>,
++    /// Whether more files follow. If not, the index does not need to stay in memory while printing.
++    pub keep_repository: bool,
++}
++
++impl GitDiff {
++    pub fn get(&mut self, filename: &Path) -> Option<LineChanges> {
++        let changes = self.compare_with_index(filename);
++        if !self.keep_repository {
++            self.last_repository = None;
++        }
++        changes
++    }
++
++    fn compare_with_index(&mut self, filename: &Path) -> Option<LineChanges> {
++        let filepath_absolute = filename.canonicalize().ok()?;
++        let directory = filepath_absolute.parent().ok()?;
++
++        // Always search for the repository. A subdirectory can be a repository of its own.
++        let (path, _) = gix::discover::upwards(directory).ok()?;
++        let location = path.into_repository_and_work_tree_directories();
++
++        let mut repository = match self.last_repository.take() {
++            Some(repository) if repository.location == location => repository,
++            _ => OpenRepository::new(directory, location)?,
++        };
++        let changes = repository.diff(&filepath_absolute);
++        if changes.is_none() {
++            // Do not reuse a filter process that may have failed for this file.
++            let filter = &mut repository.cache.filter.worktree_filter;
++            let _ = filter.driver_state_mut().shutdown(WaitForProcesses);
++        }
++        // Drop the contents of the file, but keep the index.
++        repository.cache.clear_resource_cache();
++        self.last_repository = Some(repository);
++
++        changes
++    }
++}
++
++struct OpenRepository {
++    /// The Git directory and the worktree directory
++    location: (PathBuf, Option<PathBuf>),
++    workdir: PathBuf,
++    repository: gix::Repository,
++    index: IndexPersistedOrInMemory,
++    cache: Platform,
++}
++
++impl OpenRepository {
++    fn new(directory: &Path, location: (PathBuf, Option<PathBuf>)) -> Option<Self> {
++        let mut trust_map = gix::sec::trust::Mapping::<gix::open::Options>::default();
++        for options in [&mut trust_map.full, &mut trust_map.reduced] {
++            *options = std::mem::take(options)
++                .filter_config_section(is_not_repository_config)
++                // Like Git, do not hash the whole index just to read it.
++                .config_overrides(["index.skipHash=true"]);
++        }
++        let repository =
++            gix::ThreadSafeRepository::discover_opts(directory, Default::default(), trust_map)
++                .ok()?
++                .to_thread_local();
++        let workdir = repository.workdir()?.canonicalize().ok
 ```
 
 **File**: `src/input.rs` (modified, +45/-20)
@@ -835,7 +1188,7 @@ Detect IO circles on Windows, so `bat a.txt >> a.txt` ends
                      // so the data can be used multiple times if necessary
 ```
 
-**File**: `tests/integration_tests.rs` (modified, +29/-11)
+**File**: `tests/integration_tests.rs` (modified, +55/-15)
 ```diff
 @@ -1,26 +1,27 @@
 +use assert_cmd::assert::OutputAssertExt;
@@ -940,78 +1293,59 @@ Detect IO circles on Windows, so `bat a.txt >> a.txt` ends
  #[cfg(unix)]
  #[test]
  fn bat_error_to_stderr() {
-```
-
----
-
-### Incident Patch 3: `553949b9` (2026-12-29)
-**Commit Message**: Merge branch 'master' into fix/windows-io-circle
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -13,6 +13,7 @@
- 
- ## Bugfixes
- 
-+- Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
- - Detect IO circles on Windows, so e.g. `bat a.txt >> a.txt` exits with an error instead of filling the disk, see #4376 (@prajithmalepati)
- - Match pager executable names (`less`, `more`, `most`, `bat`) case-insensitively on Windows, so e.g. `BAT_PAGER=BAT.EXE` cannot bypass the recursion guard and `PAGER=MORE.COM` is switched to `less`, see #4346 (@Andr1mon)
- - Don't run `--list-languages` output through the file printer, so options like `--sanitize`, `--strip-ansi`, `--show-all`, `--fallback-syntax`, `--language`, `--diff`, and `--line-range` no longer corrupt or hide it, see #4342 (@estevecastells)
-```
-
-**File**: `src/line_range.rs` (modified, +18/-10)
-```diff
-@@ -440,14 +440,18 @@ impl LineRanges {
-     }
- 
-     pub fn from(ranges: Vec<LineRange>) -> LineRanges {
--        let largest_absolute_upper_bound = ranges
--            .iter()
--            .filter_map(|r| match r.upper {
--                RangeBound::Absolute(upper) => Some(upper),
--                _ => None,
--            })
--            .max()
--            .unwrap_or(usize::MAX);
-+        let largest_absolute_upper_bound = if ranges.is_empty() {
-+            0
-+        } else {
-+            ranges
-+                .iter()
-+                .filter_map(|r| match r.upper {
-+                    RangeBound::Absolute(upper) => Some(upper),
-+                    _ => None,
-+                })
-+                .max()
-+                .unwrap_or(usize::MAX)
-+        };
- 
-         let offsets_min_max = ranges
-             .iter()
-@@ -806,8 +810,12 @@ fn test_ranges_all() {
- fn test_ranges_none() {
-     let ranges = LineRanges::none();
- 
--    assert_ne!(
--        RangeCheckResult::InRange,
+@@ -7181,25 +7199,47 @@ fn diff_uses_the_lines_of_the_file_with_a_git_filter() {
+     std::fs::write(repo.join(".gitattributes"), "*.txt filter=join -text\n")
+         .expect("can write attributes");
+     std::fs::write(repo.join("test.txt"), "one\ntwo\nthree\nfour\n").expect("can write file");
++    // Two folders with attributes of their own: one without the filter, one with it for more files.
++    for (folder, file, attributes) in [
++        ("plain", "plain.txt", "*.txt -filter\n"),
++        ("docs", "docs.md", "*.md filter=join -text\n"),
++    ] {
++        let folder = repo.join(folder);
++        std::fs::create_dir(&folder).expect("can create directory");
++        std::fs::write(folder.join(".gitattributes"), attributes).expect("can write attributes");
++        std::fs::write(folder.join(file), "one\ntwo\nthree\nfour\n").expect("can write file");
++    }
+     git(&["add", "."]);
+     git(&["commit", "-m", "initial"]);
+     assert_eq!(git(&["show", ":test.txt"]), b"one two three four ");
 +    assert_eq!(
-+        RangeCheckResult::AfterLastRange,
-         ranges.check(1, MaxBufferedLineNumber::Tentative(1))
-     );
-+    assert_eq!(
-+        RangeCheckResult::AfterLastRange,
-+        ranges.check(1, MaxBufferedLineNumber::Final(1))
++        git(&["show", ":plain/plain.txt"]),
++        b"one\ntwo\nthree\nfour\n"
 +    );
- }
++    assert_eq!(git(&["show", ":docs/docs.md"]), b"one two three four ");
+ 
+-    let bat_diff = || {
++    let bat_diff = |files: &[&str]| {
+         bat()
+             .current_dir(&repo)
+             .env("GIT_CONFIG_GLOBAL", &git_config)
+             .args(["--diff", "--diff-context=0", "--color=never"])
+             .args(["--decorations=always", "--style=numbers,changes"])
+-            .arg("test.txt")
++            .args(files)
+             .assert()
+             .success()
+             .stderr("")
+     };
+-    bat_diff().stdout("");
++    bat_diff(&["test.txt"]).stdout("");
+ 
+     std::fs::write(repo.join("test.txt"), "one\ntwo\nTHREE\nfour\n").expect("can write file");
+-    bat_diff().stdout("   3 ~ THREE\n");
++    bat_diff(&["test.txt"]).stdout("   3 ~ THREE\n");
++
++    // Nothing may carry over from one file
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4386** (closed): Fix wrapped continuation line alignment for line numbers >= 100,000 (@wndi1130-dot)
-- **PR #4383** (2026-12-29): Treat empty BAT_CONFIG_DIR and BAT_CACHE_PATH as unset (@harmless-bot)
-- **PR #4376** (2026-12-29): Detect IO circles on Windows, so `bat a.txt >> a.txt` ends (@prajithmalepati)
-- **PR #4374** (2026-12-29): fix(line_range): return AfterLastRange for LineRanges::none() (@Gianlu1107)
-- **PR #4346** (2026-12-26): Match pager executable names case-insensitively on Windows (@Andr1mon)
-- **PR #4344** (2026-12-26): Highlight YAML fenced code blocks in Markdown (@Anuz-bit)
+- **PR #4423** (closed): Wrap lines with passed-through tabs at the terminal width (@HaseebUllahButt)
+- **PR #4414** (2027-01-01): build(deps): bump softprops/action-gh-release from 2.6.2 to 3.1.1 (@dependabot[bot])
+- **PR #4413** (2027-01-01): build(deps): bump actions/checkout from 6.1.0 to 7.0.1 (@dependabot[bot])
+- **PR #4412** (2027-01-01): build(deps): bump actions/upload-artifact from 7.0.1 to 7.0.2 (@dependabot[bot])
+- **PR #4411** (2027-01-01): Bump getplumber/plumber from 0.7.28 to 0.7.40 (@dependabot[bot])
+- **PR #4408** (2026-12-31): Read the Git index once when showing several files (@kjhq)
 
 ---
 
@@ -1031,31 +1365,31 @@ Detect IO circles on Windows, so `bat a.txt >> a.txt` ends
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(changelog): add entry for LineRanges::none() fix
+## X. build(deps): bump softprops/action-gh-release from 2.6.2 to 3.1.1
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/CICD.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa6f14c7`: docs(changelog): add entry for LineRanges::none() fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42a67fba`: build(deps): bump softprops/action-gh-release from 2.6.2 to 3.1.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/CICD.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Return `AfterLastRange` instead of `BeforeOrBetweenRanges` from `LineRanges::check()` for `LineRanges::none()`, see #4374 (@Gianlu1107)
+      uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa6f14c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42a67fba` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

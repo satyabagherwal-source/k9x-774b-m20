@@ -23429,3 +23429,7 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `632fa8cc` | Multi-dimensional audit evidence | 2027-01-01T15:28:01.027Z |
 | `learn-huggingface-lumineresearch-lumine2` | `https://huggingface.co/LumineResearch/Lumine2` | `hf-luminer` | Multi-dimensional audit evidence | 2027-01-01T15:43:00.820Z |
 | `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `806d3989` | Multi-dimensional audit evidence | 2027-01-01T15:43:08.322Z |
+| `learn-huggingface-openbmb-minicpm5-15b-a2-5b` | `https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B` | `hf-openbmb` | Multi-dimensional audit evidence | 2027-01-01T15:58:53.524Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `9546d4e1` | Multi-dimensional audit evidence | 2027-01-01T15:58:55.560Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `99a2f7c2` | Multi-dimensional audit evidence | 2027-01-01T15:59:07.827Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5c072b92` | Multi-dimensional audit evidence | 2027-01-01T15:59:10.358Z |

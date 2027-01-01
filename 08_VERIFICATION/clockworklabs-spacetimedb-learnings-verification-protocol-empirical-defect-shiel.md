@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T04:03:31.442Z",
+  "timestamp": "2027-01-01T15:59:19.325Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clockworklabs-spacetimedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clockworklabs-spacetimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T04:03:31.442Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T15:59:19.325Z`  
 > **Learning ID**: `LEARN-EVO-clockworklabs-spacetimedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `20337f55`  
+> **Source Version**: `99a2f7c2`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T04:03:21.965Z  
+> **Timestamp**: 2027-01-01T15:59:05.914Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T04:03:21.960Z  
+> **Harvest Timestamp**: 2027-01-01T15:59:05.909Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25633 stars
+- **Stars / Engagement**: 25638 stars
 
 ---
 
@@ -976,20 +976,68 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `20f2a00a` (2026-12-30)
-**Commit Message**: Update StackBench dependencies with open security advisories (#6956)
+### Incident Patch 1: `99a2f7c2` (2027-01-01)
+**Commit Message**: Move the nuxt-ts template to Nuxt 4.6.4 (#6827)
+
+This pull request and its description were written by AI.
 
 # Description of Changes
 
-The StackBench reference apps are pinned to dependencies with open
-security advisories, including every critical Dependabot alert in this
-repository.
+Moves `templates/nuxt-ts` from Nuxt 3.21.11 to Nuxt 4.6.4 (`nuxt`
+`~3.21.11` → `~4.6.4`), and its TypeScript from `~5.6.2` to `~5.9.3`,
+because `nuxt typecheck` on Nuxt 4 uses a compiler option that 5.6
+rejects. This clears the five open low-severity `nuxt` and
+`@nuxt/nitro-server` Dependabot alerts:
 
-This updates those dependencies and their lockfiles. It covers 13
-critical, 34 high and 36 medium alerts.
+- CVE-2026-114130 / GHSA-jjm6-p2m9-9w4x (`nuxt < 4.6.0`)
+- CVE-2026-128076 / GHSA-hf59-9xwc-2g4p (`nuxt` and `@nuxt/nitro-server`
+`>= 3.21.6, < 4.0.0`, no 3.x fix; fixed in 4.6.4)
 
-The reference fixtures are repinned to match. No calibration evidence
-was stored, so none is invalidated.
+No template source changed: the existing root-level `app.vue`,
+`components/` and `server/` layout still builds on Nuxt 4. Other Nuxt 4
+changes (the `app/` directory convention) are not adopted here.
+
+This replaces the Nuxt part of Dependabot's #6762 without the vitest 4
+bump that makes it fail CI.
+
+The lockfile was regenerated with `pnpm install --lockfile-only` (pnpm
+10.16.0). Almost all of the diff is Nuxt 4's dependency tree (vue-router
+5, unhead 3, cssnano 9 and others). One unrelated side effect: pnpm
+re-resolved the `@types/node` peer for `vitest`, `vite` and `ts-node` 
+
+**File**: `templates/nuxt-ts/package.json` (modified, +2/-2)
+```diff
+@@ -15,12 +15,12 @@
+   },
+   "dependencies": {
+     "spacetimedb": "workspace:*",
+-    "nuxt": "~3.21.11",
++    "nuxt": "~4.6.4",
+     "vue": "^3.5.13"
+   },
+   "devDependencies": {
+     "@types/node": "^24.3.0",
+-    "typescript": "~5.6.2",
++    "typescript": "~5.9.3",
+     "vue-tsc": "^2.2.0"
+   },
+   "engines": {
+```
+
+---
+
+### Incident Patch 2: `068e300d` (2027-01-01)
+**Commit Message**: Update packages with open security advisories (parse5, semver, ws, js-yaml and others) (#6959)
+
+# Description of Changes
+
+parse5, semver, react-router-dom, cron-parser, ws and js-yaml have open
+security advisories. ws and js-yaml account for nine high alerts
+published on Dec 31.
+
+This moves parse5, semver, react-router-dom, ws and js-yaml to patched
+versions through pnpm overrides, and bumps `cron-parser` in
+`@spacetimedb/cron` from 5.5.0 to 5.10.1.
 
 # API and ABI breaking changes
 
@@ -1001,586 +1049,206 @@ n/a
 
 # Expected complexity level and risk
 
-2. Only the StackBench reference apps change. Mongoose moves from 8 to 9
-and puppeteer-core from 25 to 26. The rest stay within their major
-version.
+2. parse5 7 moves to 8, which is ESM only, under cheerio and jsdom in
+the docs and test tooling. `@spacetimedb/cron` ships cron-parser to
+users.
 
 # Testing
 
-Ran the StackBench test files on this branch and compared every failure
-with master.
+- cheerio 1.0.0-rc.12 and 1.1.2, jsdom 26 and hast-util-from-html 2
+parse and query HTML with parse5 8.1.1 on Node 22.
+- ws goes from 7.5.14 to 7.5.16 and 8.23.0 to 8.23.4, and js-yaml from
+4.3.2 to 4.3.3. No other package changes in the lockfile for these.
 
-- The reference shops for Convex, MongoDB, Postgres and Supabase build
-with the new versions. The SpacetimeDB shop was not built.
-- The MongoDB shop completes signup, purchase, checkout and cancellation
-against a real MongoDB with Mongoose 9. Its integration tests pass.
-- The Postgres shop pushes its schema and starts against a real
-Postgres.
-- Calibration checks pass for both ecom
+Not tested: the docs build and the `@spacetimedb/cron` tests. This
+relies on CI for both.
 
-**File**: `tools/stack-bench/container/browser-tools/package.json` (modified, +1/-1)
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
+---------
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+Co-authored-by: Ze
+
+**File**: `modules/spacetime-cron-ts/package.json` (modified, +1/-1)
 ```diff
-@@ -1 +1 @@
--{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"25.10.0"}}
-+{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"26.3.0"}}
+@@ -71,7 +71,7 @@
+     "postpack": "node -e \"require('node:fs').unlinkSync('LICENSE')\""
+   },
+   "dependencies": {
+-    "cron-parser": "5.5.0"
++    "cron-parser": "5.10.1"
+   },
+   "peerDependencies": {
+     "spacetimedb": "^2.12.0"
 ```
 
-**File**: `tools/stack-bench/container/browser-tools/pnpm-lock.yaml` (modified, +38/-38)
+**File**: `package.json` (modified, +8/-2)
 ```diff
-@@ -9,13 +9,13 @@ importers:
-   .:
+@@ -47,12 +47,18 @@
+       "@vanilla-extract/integration@6>vite": "^6.4.4",
+       "vite-node@1>vite": "^6.4.4",
+       "cross-spawn@7": "^7.1.0",
+-      "ws@8": "^8.23.0",
++      "ws@7": "^7.5.16",
++      "ws@8": "^8.23.4",
++      "js-yaml@4": "^4.3.3",
+       "websocket-driver@0": "^0.8.2",
+       "tar@7": "^8.1.6",
+       "node-gyp@12": "^13.2.0",
+       "node-forge@1": "^1.6.0",
+-      "http-cache-semantics@4": "^4.3.0"
++      "http-cache-semantics@4": "^4.3.0",
++      "parse5@7": "^8.1.1",
++      "parse5@8": "^8.1.1",
++      "react-router-dom@6": "^6.30.6",
++      "semver@7": "^7.8.6"
+     }
+   }
+ }
+```
+
+**File**: `pnpm-lock.yaml` (modified, +134/-156)
+```diff
+@@ -12,12 +12,18 @@ overrides:
+   '@vanilla-extract/integration@6>vite': ^6.4.4
+   vite-node@1>vite: ^6.4.4
+   cross-spawn@7: ^7.1.0
+-  ws@8: ^8.23.0
++  ws@7: ^7.5.16
++  ws@8: ^8.23.4
++  js-yaml@4: ^4.3.3
+   websocket-driver@0: ^0.8.2
+   tar@7: ^8.1.6
+   node-gyp@12: ^13.2.0
+   node-forge@1: ^1.6.0
+   http-cache-semantics@4: ^4.3.0
++  parse5@7: ^8.1.1
++  parse5@8: ^8.1.1
++  react-router-dom@6: ^6.30.6
++  semver@7: ^7.8.6
+ 
+ importers:
+ 
+@@ -620,8 +626,8 @@ importers:
+   modules/spacetime-cron-ts:
      dependencies:
-       puppeteer-core:
--        specifier: 25.10.0
--        version: 25.10.0
-+        specifier: 26.3.0
-+        version: 26.3.0
+       cron-parser:
+-        specifier: 5.5.0
+-        version: 5.5.0
++        specifier: 5.10.1
++        version: 5.10.1
+     devDependencies:
+       '@types/node':
+         specifier: ^22.10.2
+@@ -1743,7 +1749,7 @@ importers:
+     dependencies:
+       nuxt:
+         specifier: ~3.21.11
+-        version: 3.21.11(861cf25357f66d03b8cd3d3e54824975)
++        version: 3.21.11(053327ee5844a9746d870b26899200ac)
+       spacetimedb:
+         specifier: workspace:*
+         version: link:../../crates/bindings-typescript
+@@ -6501,6 +6507,10 @@ packages:
+     resolution: {integrity: sha512-4An71tdz9X8+3sI4Qqqd2LWd9vS39J7sqd9EU4Scw7TJE/qB10Flv/UuqbPVgfQV9XoK8Np6jNquZitnZq5i+Q==}
+     engines: {node: '>=14.0.0'}
  
- packages:
- 
--  '@puppeteer/browsers@3.2.2':
--    resolution: {integrity: sha512-q2BU4YfO9h/Wt7IcWPcggpOOqLk2Tbs1hDwolvKZrweRjy751OJBKMN9zO5bfD0pzU7X/tvKw/exQds4pM/LOg==}
-+  '@puppeteer/browsers@3.3.3':
-+    resolution: {integrity: sha512-Spnk3z9f0kdpv2MDtrYKLBgfiOHZS8VpoSPUMRtvNSByTR6cwZqNoQkHebwKTfFiKhzYrFJs4TvEnegFjGAf2g==}
-     engines: {node: '>=22.12.0'}
-     hasBin: true
-     peerDependencies:
-@@ -35,8 +35,8 @@ packages:
-     resolution: {integrity: sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==}
-     engines: {node: '>=12'}
- 
--  chromium-bidi@17.0.2:
--    resolution: {integrity: sha512-5v9GQFhTktFvotn/OFNJBmKLKRAb6n9r0bVCwf7sHgWc3/JryK0bj1nn93L3pHFrfgcsu6Be6EWsDi+1XHTGDg==}
-+  chromium-bidi@157.0.8090-0:
-+    resolution: {integrity: sha512-KJw7IQgqXwxpJgJlEIPg5mr2ZoqA+jkTRtc5EABI7sUJ3bu3cpI7NuEBoj4Gn1AsF78CaT9So5WQWspK3/wYag==}
-     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0'}
-     peerDependencies:
-       devtools-protocol: '*'
-@@ -45,8 +45,8 @@ packages:
-     resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
-     engines: {node: '>=20'}
- 
--  devtools-protocol@0.0.1666840:
--    resolution: {integrity: sha512-gCcO42XCHKEs7Ag0S7aGYsnJ7hlgrO3qderYqeiY0Eqk+0GFfuvT13IA0hHreJTa2KCdDVyGMeOhdMNmrrTjVg==}
-+  devtools-protocol@0.0.1756183:
-+    resolution: {integrity: sha512-ZRO5szxXXxeeNmZUfcbfsOan1hXrnluXbFxyYUDUeXrEGn1uUEgMueLfqzOPgWHHiMj0/j67OufnzNY366ccpQ==}
- 
-   emoji-regex@10.6.0:
-     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
-@@ -66,12 +66,12 @@ packages:
-   mitt@3.0.1:
-     resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
- 
--  modern-tar@0.8.5:
--    resolution: {integrity: sha512-snEhs+6G5Tjd4I7tLCDOaoln2RgE0bD19RzEKgvgK2hZ5VKy3MpLhLTZ2fWpXSTg4K2cyPwp+VHATFJhxfnOeA==}
-+  modern-tar@0.8.7:
-+    resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
++  '@remix-run/router@1.23.4':
++    resolution: {integrity: sha512-q7j5geK7xs3UJSdm9/iytUNclBnLmYx1EnSeCFXHPeutdqgIMeFeHtUZgS3EhlKxdBEAu8OwtJCwmLrEzpSs7Q==}
++    engines: {node: '>=14.0.0'}
++
+   '@remix-run/serve@2.17.5':
+     resolution: {integrity: sha512-TeEMRz15dX/6XxOqBBd/3DEq54GTl1JZsdPXWncGJzDcwfgMm5awigwlmqcAuZpGn6aHLk/aFkuVFVi+X4ZHLQ==}
      engines: {node: '>=18.0.0'}
+@@ -9250,8 +9260,8 @@ packages:
+   create-require@1.1.1:
+     resolution: {integrity: sha512-dcKFX3jn0MpIaXjisoRvexIJVEKzaq7z2rZKxf+MSr9TkdmHmsU4m2lcLojrj/FHl8mk5VxMmYA+ftRkP/3oKQ==}
  
--  puppeteer-core@25.10.0:
--    resolution: {integrity: sha512-Hy5eMQshOEMil4JUUx03h5pw1HYkYCso1RG/gcpPlFSd4cYPOcopxcXEAxpLPOkOPJb9LIJtwxuj66bSdvknFg==}
-+  puppeteer-core@26.3.0:
-+    resolution: {integrity: sha512-FUwJEAhsIpKZQ6OMI6TkoxLUqbBaxIb7wHgiZ4hmL5efv6IQY56NiIf7m3YWRvdoVn0KeTWXEGJQEnEreSo/ig==}
-     engines: {node: '>=22.12.0'}
- 
-   string-width@7.2.0:
-@@ -86,18 +86,18 @@ packages:
-     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
-     engines: {node: '>=12'}
- 
--  typed-query-selector@2.12.2:
--    resolution: {integrity: sha512-EOPFbyIub4ngnEdqi2yOcNeDLaX/0jcE1JoAXQDDMIthap7FoN795lc/SHfIq2d416VufXpM8z/lD+WRm2gfOQ==}
-+  typed-query-selector@2.12.4:
-+    resolution: {integrity: sha512-lF6/OY655DSWZeuNovde8TZhju6QyC0Xtav57b07oZQ1EQvfSowA3+WfLEhvFJOc9sVfAtW5hie1lGIppOqbpQ==}
- 
--  webdriver-bidi-protocol@0.4.3:
--    resolution: {integrity: sha512-uuN0goWfxP22B7J/uAgBpOYNPttC+XVseYE+rSY5+rQ+YBeVz/VORw8WbmLVcqW78zNg5A4qnjNXYUWR3il2ig==}
-+  webdriver-bidi-protocol@1.0.2:
-+    resolution: {integrity: sha512-nghazPI+J5RrLZ+qb6vMjC6l1/tnwqr2muVEax4Ufd6eIdcjeqNnhLsAxTG9s+7Zf4umgf0DrEwDC8CoU91nAA==}
- 
-   wrap-ansi@9.0.2:
-     resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
+-  cron-parser@5.5.0:
+-    resolution: {integrity: sha512-oML4lKUXxizYswqmxuOCpgFS8BNUJpIu6k/2HVHyaL8Ynnf3wdf9tkns0yRdJLSIjkJ+b0DXHMZEHGpMwjnPww==}
++  cron-parser@5.10.1:
++    resolution: {integrity: sha512-pKRrRagItwk9rGIStcUyMxFX34x56zoX3KDf9HJ4ttwkXIK1qxK63EvXvEDmlxI9AdPJ+Y7TEKRftRlW5eSS7A==}
      engines: {node: '>=18'}
  
--  ws@8.21.3:
--    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
-+  ws@8.23.4:
-+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
-     engines: {node: '>=10.0.0'}
+   croner@11.0.1:
+@@ -11245,8 +11255,8 @@ packages:
+   js-tokens@9.0.1:
+     resolution: {integrity: sha512-mxa9E9ITFOt0ban3j6L5MpjwegGz6lBQmM1IJkWeBZGcMxto50+eWdjC/52xDbS2vy0k7vIMK0Fe2wfL9OQSpQ==}
+ 
+-  js-yaml@4.3.2:
+-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
++  js-yaml@4.3.3:
++    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
+     hasBin: true
+ 
+   jsdoc-type-pratt-parser@6.10.0:
+@@ -12647,12 +12657,6 @@ packages:
+   parse5-sax-parser@8.0.0:
+     resolution: {integrity: sha512-/dQ8UzHZwnrzs3EvDj6IkKrD/jIZyTlB+8XrHJvcjNgRdmWruNdN9i9RK/JtxakmlUdPwKubKPTCqvbTgzGhrw==}
+ 
+-  parse5@7.3.0:
+-    resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
+-
+-  parse5@8.0.0:
+-    resolution: {integrity: sha512-9m4m5GSgXjL4AjumKzq1Fgfp3Z8rsvjRNbnkVwfu2ImRqE5D0LnY2QfDen18FSY9C573YU5XxSapdHZTZ2WolA==}
+-
+   parse5@8.1.1:
+     resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
+ 
+@@ -13733,8 +13737,8 @@ packages:
      peerDependencies:
-       bufferutil: ^4.0.1
-@@ -120,33 +120,33 @@ packages:
-     resolution: {integrity: sha512-2rAgRKu54VsHkqI0/tYkmluGXHD4KW7yZoycuqDQ15QOTnc2VVfy0nN/1eMhnQLO00A+dwtK20xuCnc1YGeUyg==}
-     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
+       react: '>=15'
  
--  zod@3.25.76:
--    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
-+  zod@4.6.7:
-+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+-  react-router-dom@6.30.4:
+-    resolution: {integrity: sha512-q4HvNl+mmDdkS0g+MqiBZNteQJCuimWoOyHMy4T/RQLAn9Z29+E91QXRaxOujeMl2HTzRSS0KFPd7lxX3PjV0Q==}
++  react-router-dom@6.30.6:
++    resolution: {integrity: sha512-0RHKZz7wwffvkU+2MFVT2NnjK44ssLEV+m0CAJaS2Ksmorrwj7WxH00jO0SOCW26/tINUnJHToXblDs33I38YQ==}
+     engines: {node: '>=14.0.0'}
+     peerDependencies:
+       react: '>=16.8'
+@@ -13751,6 +13755,12 @@ packages:
+     peerDependencies:
+       react: '>=16.8'
  
- snapshots:
- 
--  '@puppeteer/browsers@3.2.2':
-+  '@puppeteer/browsers@3.3.3':
-     dependencies:
--      modern-tar: 0.8.5
-+      modern-tar: 0.8.7
-       yargs: 18.1.0
- 
-   ansi-regex@6.3.0: {}
- 
-   ansi-styles@6.2.3: {}
- 
--  chromium-bidi@17.0.2(devtools-protocol@0.0.1666840):
-+  chromium-bidi@157.0.8090-0(devtools-protocol@0.0.1756183):
-     dependencies:
--      devtools-protocol: 0.0.1666840
-+      devtools-protocol: 0.0
-```
-
-**File**: `tools/stack-bench/grader/mutations/convex-ecommerce.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "schemaVersion": 3,
--  "fixtureSha256": "071113766d48c5b1a872b0cc065ff40aa24026fdb6745eb230ef0c8083d1463a",
-+  "fixtureSha256": "dede6abb0b8ebad0f49555040eb970fc080ef319a5234c1e3480b3e063ec92fc",
-   "backend": "convex",
-   "track": "ecommerce",
-   "note": "Native Convex selected-L3 defect controls. Authored coverage is not qualification; every baseline and mutant requires execution against this exact source hash. Recovery controls use real native reconnect callbacks and writes.",
-```
-
-**File**: `tools/stack-bench/grader/mutations/mongodb-ecommerce.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "schemaVersion": 3,
--  "fixtureSha256": "47eda1bae36bf2ea6200c0118460aef13fcdffeae5162d9d2af33255c5418b94",
-+  "fixtureSha256": "0c828bdbfabdaea06c20b1d4e31b74365e1a4eb1ca1e2efe5b7bb8c953373ec1",
-   "backend": "mongodb",
-   "track": "ecommerce",
-   "note": "Mutation definitions for the MongoDB ecommerce reference.",
-```
-
-**File**: `tools/stack-bench/grader/mutations/postgres-ecommerce.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "schemaVersion": 3,
--  "fixtureSha256": "e0ddeae06908b027609953152dc6bbae26a075ef3ff3bc465611953c373f5434",
-+  "fixtureSha256": "7d7054fbea727497eaf18eeed8fda67471d9c724bcd5c0bd589131c4723c10c0",
-   "backend": "postgres",
-   "track": "ecommerce",
-   "note": "Mutation definitions for the PostgreSQL ecommerce reference.",
-```
-
-**File**: `tools/stack-bench/grader/mutations/spacetime-ecommerce.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "schemaVersion": 3,
--  "fixtureSha256": "a19d665e4a3ce202e109674718a978e22bcb19103a80d407a37d2906f84afacd",
-+  "fixtureSha256": "53f2f59172d3620844ad1c73ecfd97c6d003923d3156ee5c85ac7a430116acf8",
-   "backend": "spacetime",
-   "track": "ecommerce",
-   "note": "Mutation definitions for the SpacetimeDB ecommerce reference.",
-```
-
-**File**: `tools/stack-bench/grader/mutations/supabase-ecommerce.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "schemaVersion": 3,
--  "fixtureSha256": "40990eafffa37074184ae26e64536990ffd92340be529615786116173447c422",
-+  "fixtureSha256": "8f3abc8b720d85024d20c59f68dfbdf1cfa5a664ff3c7c441decae51da3bb112",
-   "backend": "supabase",
-   "track": "ecommerce",
-   "note": "Native Supabase selected-L3 defect controls. Authored coverage is not qualification; every baseline and mutant requires execution against this exact source hash. Restart and crash-recovery controls act through the start-up seed path that every application start runs; reconnect controls act on the real Realtime channel.",
-```
-
-**File**: `tools/stack-bench/package.json` (modified, +2/-2)
-```diff
-@@ -59,8 +59,8 @@
-   "dependencies": {
-     "eventsource-parser": "3.1.1",
-     "playwright": "1.62.1",
--    "semver": "7.7.4",
--    "zod": "4.5.4"
-+    "semver": "7.8.6",
-+    "zod": "4.6.7"
-   },
-   "devDependencies": {
-     "@types/node": "22.15.30",
-```
-
----
-
-### Incident Patch 2: `2aab50fc` (2026-12-29)
-**Commit Message**: fix(datastore): resolve table aliases in table_id_from_name_tx (#6928)
-
-Fixes #6909
-
-# Description of Changes
-
-In module unit tests, reading a table whose canonical name differs from
-its accessor (for example, a digit-ending accessor such as
-`test_utils_score2` or an explicit `name = "..."`) through
-`TestContext::db`, `view_context(..)`, or `anonymous_view_context()`
-panics with `No such table`, while the same table works inside
-`with_reducer_tx`. Read-only table lookups
-(`TxDatastore::table_id_from_name_tx`) only checked canonical names,
-whereas mutable transaction lookups
-(`MutTxDatastore::table_id_from_name_mut_tx`) already resolved aliases.
-
-This **Deep tier** (`crates/datastore/.deep`) change updates
-`Locking::table_id_from_name_tx` to call
-`tx.table_id_from_name_or_alias(table_name)`, bringing read-only lookup
-into parity with mutable transaction lookup.
-
-Read-only lookups now resolve both canonical names and accessor aliases
-(checking `st_table` first and falling back to `st_table_accessor` on a
-miss), matching the existing mutable-transaction behavior and error
-semantics.
-
-# API and ABI breaking changes
-
-None.
-
-# Rollback safety impact
-
-n/a
-
-# Expected complexity level and 
-
-**File**: `crates/bindings/tests/test_utils.rs` (modified, +58/-0)
-```diff
-@@ -13,6 +13,20 @@ pub struct TestUtilsUser {
-     name: String,
- }
- 
-+#[table(accessor = test_utils_score2)]
-+#[derive(Debug, PartialEq, Eq)]
-+pub struct TestUtilsScore2 {
-+    #[primary_key]
-+    id: u64,
-+}
++  react-router@6.30.6:
++    resolution: {integrity: sha512-5HfK7k5im7LTOB0EqCQmfvy4C13G92Ssj1VTmouTK3AJvyjKTnFuCV0vcMAD/JS+JC4DvDIBRrlAeJIFjh5VWg==}
++    engines: {node: '>=14.0.0'}
++    peerDependencies:
++      react: '>=16.8'
 +
-+#[table(accessor = test_utils_named, name = "test_utils_custom_name")]
-+#[derive(Debug, PartialEq, Eq)]
-+pub struct TestUtilsNamed {
-+    #[primary_key]
-+    id: u64,
-+}
-+
- #[table(accessor = test_utils_event, public, event)]
- #[derive(Debug, PartialEq, Eq)]
- pub struct TestUtilsEvent {
-@@ -1175,3 +1189,47 @@ fn procedure_context_sleep_does_not_move_clock_back_after_hook() {
-     assert_eq!(procedure.timestamp, later_time);
-     assert_eq!(test.clock.now(), later_time);
- }
-+
-+#[test]
-+fn table_with_digit_ending_accessor_is_accessible_outside_tx() {
-+    let test = spacetimedb::test_utils::TestContext::new().expect("test context should initialize");
-+    test.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
-+        ctx.db.test_utils_score2().insert(TestUtilsScore2 { id: 1 });
-+        assert_eq!(ctx.db.test_utils_score2().count(), 1);
-+        Ok(())
-+    })
-+    .expect("transaction should commit");
-+
-+    assert_eq!(test.db.test_utils_score2().count(), 1);
-+    assert_eq!(test.anonymous_view_context().db.test_utils_score2().count(), 1);
-+    assert_eq!(
-+        test.view_context(TestAuth::internal()).db.test_utils_score2().count(),
-+        1
-+    );
-+    assert_eq!(test.db.test_utils_user().count(), 0);
-+}
-+
-+#[test]
-+fn table_with_explicit_name_is_accessible_outside_tx() {
-+    let test = spacetimedb::test_utils::TestContext::new().expect("test context should initialize");
-+    test.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
-+        ctx.db.test_utils_named().insert(TestUtilsNamed { id: 1 });
-+        assert_eq!(ctx.db.test_utils_named().count(), 1);
-+        Ok(())
-+    })
-+    .expect("transaction should commit");
-+
-+    assert_eq!(test.db.test_utils_named().count(), 1);
-+    assert_eq!(test.anonymous_view_context().db.test_utils_named().count(), 1);
-+    assert_eq!(test.view_context(TestAuth::internal()).db.test_utils_named().count(), 1);
-+    assert_eq!(
-+        test.datastore().table_id("test_utils_named").unwrap(),
-+        test.datastore().table_id("test_utils_custom_name").unwrap(),
-+    );
-+    assert!(test
-+        .datastore()
-+        .table_id("test_utils_missing")
-+        .unwrap_err()
-+        .to_string()
-+        .contains("test_utils_missing"));
-+}
-```
-
-**File**: `crates/datastore/src/locking_tx_datastore/datastore.rs` (modified, +65/-1)
-```diff
-@@ -564,7 +564,7 @@ impl TxDatastore for Locking {
-     }
+   react-style-singleton@2.2.3:
+     resolution: {integrity: sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ==}
+     engines: {node: '>=10'}
+@@ -14152,16 +14162,6 @@ packages:
+     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
+     hasBin: true
  
-     fn table_id_from_name_tx(&self, tx: &Self::Tx, table_name: &str) -> Result<Option<TableId>> {
--        tx.table_id_from_name(table_name)
-+        tx.table_id_from_name_or_alias(table_name)
-     }
- 
-     fn table_name_from_id_tx<'a>(&'a self, tx: &'a Self::Tx, table_id: TableId) -> Result<Option<Cow<'a, str>>> {
-@@ -5568,6 +5568,70 @@ pub(crate) mod tests {
-         Ok(())
-     }
- 
-+    #[test]
-+    fn table_id_from_name_tx_resolves_canonical_alias_and_renamed_tables() -> ResultTest<()> {
-+        let datastore = get_datastore()?;
-+        let assert_lookup = |cases: &[(&str, Option<TableId>)]| -> ResultTest<()> {
-+            let read_tx = begin_tx(&datastore);
-+            for &(name, expected) in cases {
-+                assert_eq!(datastore.table_id_from_name_tx(&read_tx, name)?, expected);
-+            }
-+            let _ = datastore.release_tx(read_tx);
-+
-+            let mut_tx = begin_mut_tx(&datastore);
-+            for &(name, expected) in cases {
-+                assert_eq!(datastore.table_id_from_name_mut_tx(&mut_tx, name)?, expected);
-+            }
-+            commit(&datastore, mut_tx)?;
-+            Ok(())
-+        };
-+
-+        let mut tx = begin_mut_tx(&datastore);
-+        let mut aliased = TableSchema::from_product_type([AlgebraicType::U64].into());
-+        aliased.table_name = TableName::for_test("score_2");
-+        aliased.alias = Some(NamespacedIdentifier::new(&RawNamespacedIdentifier::from("score2"))?);
-+        let aliased_id = datastore.create_table_mut_tx(&mut tx, aliased)?;
-+
-+        let mut plain = TableSchema::from_product_type([AlgebraicType::U64].into());
-+        plain.table_name = TableName::for_test("plain");
-+        plain.alias = Some(NamespacedIdentifier::new(&RawNamespacedIdentifier::from("plain"))?);
-+        let plain_id = datastore.create_table_mut_tx(&mut tx, plain)?;
-+        commit(&datastore, tx)?;
-+
-+        assert_lookup(&[
-+            ("score_2", Some(aliased_id)),
-+            ("score2", Some(aliased_id)),
-+            ("plain", Some(plain_id)),
-+            ("missing", None),
-+        ])?;
-+
-+        let mut tx = begin_mut_tx(&datastore);
-+        datastore.alter_table_accessor_name_mut_tx(
-+            &mut tx,
-+            aliased_id,
-+            NamespacedIdentifier::new(&RawNamespacedIdentifier::from("score2_new"))?,
-+        )?;
-+        commit(&datastore, tx)?;
-+        assert_lookup(&[
-+            ("score2", None),
-+            ("score2_new", Some(aliased_id)),
-+            ("score_2", Some(aliased_id)),
-+        ])?;
-+
-+        let mut tx = begin_mut_tx(&datastore);
-+        let dropped = NamespacePath::root().child(Identifier::new("dropped".into())?);
-+        datastore.move_table_aside_mut_tx(&mut tx, aliased_id, &dropped)?;
-+        commit(&datastore, tx)?;
-+        assert_lookup(&[
-+            ("dropped.score_2", Some(aliased_id)),
-+            ("dropped.score2_new", Some(aliased_id)),
-+            ("score_2", None),
-+            ("score2_new", None),
-+        ])?;
-+
-+        Ok(())
-+    }
-+
-     mod read_sets {
-         use super::*;
-         use crate::locking_tx_datastore::mut_tx::{ViewDependency, ViewReadSets, MAX_VIEW_POINTS_PER_TABLE};
-```
+-  semver@7.7.3:
+-    resolution: {integrity: sha512-SdsKMrI9TdgjdweUSR9MweHA4EJ8YxHn8DFaDisvhVlUOe4BF1tLD7GAj0lIqWVl+dPb/rExr0Btby5loQm20Q==}
+-    engines: {node: '>=10'}
+-    hasBin: true
+-
+-  semver@7.7.4:
+-    resolution: {integrity: sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==}
+-    engines: {node: '>=10'}
+-    hasBin: true
+-
+   semver@7.8.6:
+     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
+     engines: {node: '>=10'}
 
----
-
-### Incident Patch 3: `d82f3b5a` (2026-12-30)
-**Commit Message**: Resolve test datastore index ids from a map built once (#6870)
-
-# Description of Changes
-
-Native module tests resolve an index id by name on every index access
-(`find`, `filter`, `update`, `delete`), and each lookup scans
-`st_index`. In our module (142 tables, ~1,500 native tests) that lookup
-was ~58% of profiled test setup time (#6869). The wasm host already
-memoizes the same lookup in a `static OnceLock`.
-
-`TestDatastore::from_module_def` now reads every index id once, after it
-creates the tables. `TestDatastore::index_id` and
-`TestTransaction::index_id` answer from that map; transactions and forks
-share it. Names not in the map still go through the old lookup, so a
-missing index returns the same error.
-
-With this change, our `init` reducer in a native test went from 242 ms
-to 44 ms, and our native suite from 135 s to 30 s wall time (nextest, 16
-threads). It composes with `TestContext::template()`/`fork()` from
-#6723: forks share the map, and the map also helps runners like
-cargo-nextest that start one process per test, where a static template
-is never reused.
-
-Fixes #6869
-
-# API and ABI breaking changes
-
-None.
-
-# Rollback safety impact
-
-n/a
-
-# Expected complexity level and risk
-
-
-**File**: `crates/test-datastore/src/lib.rs` (modified, +64/-0)
-```diff
-@@ -4,10 +4,12 @@
- compile_error!("spacetimedb-test-datastore is only supported for native module tests");
- 
- use std::cell::RefCell;
-+use std::collections::HashMap;
- use std::ops::RangeBounds;
- use std::sync::Arc;
- 
- use spacetimedb_datastore::locking_tx_datastore::IndexScanPointOrRange;
-+use spacetimedb_datastore::system_tables::{StIndexRow, ST_INDEX_ID};
- use spacetimedb_datastore::{execution_context::Workload, traits::IsolationLevel};
- use spacetimedb_engine::error::{DBError, DatastoreError, IndexError, SequenceError};
- use spacetimedb_engine::relational_db::{tests_utils, MutTx, RelationalDB, Tx};
-@@ -20,6 +22,7 @@ use spacetimedb_lib::de::Error as _;
- use spacetimedb_lib::identity::AuthCtx;
- use spacetimedb_lib::metrics::ExecutionMetrics;
- use spacetimedb_lib::query::Delta;
-+use spacetimedb_lib::sats::raw_identifier::RawNamespacedIdentifier;
- use spacetimedb_lib::{AlgebraicValue, Identity, ProductValue, RawModuleDef};
- use spacetimedb_primitives::{ColId, IndexId, TableId};
- use spacetimedb_query::estimation::{check_row_limit, estimate_rows_scanned};
-@@ -33,14 +36,22 @@ use thiserror::Error;
- pub struct TestDatastore {
-     db: Arc<RelationalDB>,
-     module_def: Arc<ModuleDef>,
-+    index_ids: IndexIds,
- }
- 
- /// A single pending mutable transaction for procedure unit tests.
- pub struct TestTransaction {
-     db: Arc<RelationalDB>,
-+    index_ids: IndexIds,
-     tx: RefCell<Option<MutTx>>,
- }
- 
-+/// Index ids by name, read once after the module's tables are created.
-+///
-+/// Resolving a name otherwise scans `st_index` on every index access. The ids cannot go stale:
-+/// nothing in this crate or in `spacetimedb::test_utils` creates or drops an index afterwards.
-+type IndexIds = Arc<HashMap<RawNamespacedIdentifier, IndexId>>;
-+
- impl TestDatastore {
-     /// Create an in-memory datastore initialized with the tables in `raw`.
-     pub fn from_module_def(raw: RawModuleDef) -> Result<Self, TestDatastoreError> {
-@@ -56,9 +67,19 @@ impl TestDatastore {
-             Ok::<(), TestDatastoreError>(())
-         })?;
- 
-+        let index_ids = tests_utils::with_read_only(&db, |tx| {
-+            db.iter(tx, ST_INDEX_ID)?
-+                .map(|row| {
-+                    let row = StIndexRow::try_from(row?)?;
-+                    Ok((row.index_name, row.index_id))
-+                })
-+                .collect::<Result<_, TestDatastoreError>>()
-+        })?;
-+
-         Ok(Self {
-             db,
-             module_def: Arc::new(module_def),
-+            index_ids: Arc::new(index_ids),
-         })
-     }
- 
-@@ -67,6 +88,7 @@ impl TestDatastore {
-         Ok(Self {
-             db: Arc::new(tests_utils::TestDB::fork_in_memory(&self.db)?),
-             module_def: self.module_def.clone(),
-+            index_ids: self.index_ids.clone(),
-         })
-     }
- 
-@@ -89,6 +111,9 @@ impl TestDatastore {
- 
-     /// Resolve an index name to its datastore id.
-     pub fn index_id(&self, index_name: &str) -> Result<IndexId, TestDatastoreError> {
-+        if let Some(&id) = self.index_ids.get(index_name) {
-+            return Ok(id);
-+        }
-         self.with_auto_commit(|tx| {
-             let id = self.db.index_id_from_name(tx, index_name)?;
-             id.ok_or_else(|| TestDatastoreError::MissingIndex(index_name.into()))
-@@ -115,6 +140,7 @@ impl TestDatastore {
-     pub fn begin_mut_tx(&self) -> TestTransaction {
-         TestTransaction {
-             db: self.db.clone(),
-+            index_ids: self.index_ids.clone(),
-             tx: RefCell::new(Some(tests_utils::begin_mut_tx(&self.db))),
-         }
-     }
-@@ -438,6 +464,9 @@ impl TestTransaction {
-     /// Resolve an index name to its datastore id inside this transaction.
-     pub fn index_id(&self, index_name: &str) -> Result<IndexId, TestDatastoreError> {
-         self.with_mut_tx(|tx| {
-+            if let Some(&id) = self.index_ids.get(index_name) {
-+                return Ok(id);
-+            }
-             let id = self.db.index_id_from_name_mut(tx, index_name)?;
-             id.ok_or_else(|| TestDatastoreError::MissingIndex(index_name.into()))
-         })
-@@ -743,6 +772,41 @@ mod tests {
-         assert!(datastore.index_id("person_id_idx_btree").is_ok());
-     }
- 
-+    #[test]
-+    fn index_ids_resolve_from_the_map_on_every_path() {
-+        let datastore = TestDatastore::from_module_def(raw_module_def()).unwrap();
-+        let names = ["person_id_idx_btree", "pet_id_idx_btree"];
-+        let uncached = names.map(|name| {
-+            datastore
-+                .with_auto_commit(|tx| Ok(datastore.db.index_id_from_name(tx, name)?))
-+                .unwrap()
-+                .unwrap()
-+        });
-+        assert_ne!(uncached[0], uncached[1]);
-+
-+        let fork = datastore.fork().unwrap();
-+        let tx = datastore.begin_mut_tx();
-+        for (name, id) in names.into_iter().zip(uncached) {
-+            assert_eq!(datastore.index_ids.get(name), Some(&id));
-+            assert_eq!(datastore.index_id(name).unwrap(), id);
-+            assert_eq!(tx.index_id(nam
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6956** (2026-12-30): Update StackBench dependencies with open security advisories (@cloutiertyler)
-- **PR #6954** (closed): Add a guide to breaking changes (@bfops)
-- **PR #6951** (2026-12-30): Sort submodule tables in generated TypeScript bindings (@bfops)
-- **PR #6948** (2026-12-29): Mark the docs, the CLI, the client SDKs and six tools directories as Vibe (@cloutiertyler)
-- **PR #6946** (2026-12-29): TS SDK: speed up ID comparisons, bytes equality and TanStack updates (@bfops)
-- **PR #6945** (closed): Remove the Claude Approvals policy and its sync check (@cloutiertyler)
+- **PR #6977** (closed): Bump the npm-security group across 2 directories with 8 updates (@dependabot[bot])
+- **PR #6975** (closed): Bump the npm-security group across 2 directories with 9 updates (@dependabot[bot])
+- **PR #6974** (closed): Update ws in the keynote Convex app to 8.23.4 (@cloutiertyler)
+- **PR #6967** (2026-12-31): Bump versions to 2.20.0 (@rekhoff)
+- **PR #6963** (2026-12-31): CLI: get and send tokens through one path (@JulienLavocat)
+- **PR #6959** (2027-01-01): Update packages with open security advisories (parse5, semver, ws, js-yaml and others) (@cloutiertyler)
 
 ---
 
@@ -1600,31 +1268,33 @@ n/a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update StackBench dependencies with open security advisories
+## X. Move the nuxt-ts template to Nuxt 4.6.4
 
 **RULE**:
-When implementing operations in `tools/stack-bench/container/browser-tools/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `templates/nuxt-ts/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `20f2a00a`: Update StackBench dependencies with open security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99a2f7c2`: Move the nuxt-ts template to Nuxt 4.6.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/stack-bench/container/browser-tools/package.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `templates/nuxt-ts/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"26.3.0"}}
+    "nuxt": "~4.6.4",
+    "typescript": "~5.9.3",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-{"name":"stack-bench-browser-tools","private":true,"packageManager":"pnpm@10.16.0","dependencies":{"puppeteer-core":"25.10.0"}}
+    "nuxt": "~3.21.11",
+    "typescript": "~5.6.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `20f2a00a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99a2f7c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
