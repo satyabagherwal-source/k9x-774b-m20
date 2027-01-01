@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-ZT5I",
-    "timestamp": "2026-12-30T18:30:15.894Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "58097d714e02bf5edb73e1aae4621a380808add7ce1173730858e2f8ae7a8c54",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-ZV39",
     "timestamp": "2026-12-30T18:30:18.405Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7492,6 +7477,21 @@
     "contentHash": "9ec0706a4582822cd19c63c519a1b732b62f555afc8112b6d83a584642fc39f2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-MH47",
+    "timestamp": "2027-01-01T19:47:13.063Z",
+    "repository": "black-forest-labs/flung-8b",
+    "learningId": "learn-huggingface-black-forest-labs-flung-8b",
+    "contentHash": "6f1a584214e2f3587e8e5b70345d3fd64edf623c51740d51559bcea8e037317f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

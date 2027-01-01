@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T19:30:51.003Z",
+  "last_updated": "2027-01-01T19:47:30.441Z",
   "total_records": 5190,
   "domains": {
     "A": {
@@ -30177,8 +30177,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "eb8d41cf9033c9af62886f90662ea66ff54c6a32049b3753ee3c8d277213fa6a",
-      "created_at": "2027-01-01T17:20:33.809Z"
+      "content_hash": "f151931865c1f7ea1eb0217c907f13e00adfe00ab3005ae7662f725fed7fdbde",
+      "created_at": "2027-01-01T19:47:30.441Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -60234,8 +60234,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flung-8b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flung-8b-research-knowledge-intelligence-black-forest-labs-.md",
       "repository": "black-forest-labs/flung-8b",
-      "content_hash": "50ea740bf6bf2781e7904c2afff082695176c556c7140bab1fabf32a247192f5",
-      "created_at": "2026-12-18T10:02:22.871Z"
+      "content_hash": "19741ccdb12931da4e9187b81ca7f0a4f27e1b0bf1820f148e10a8f3bd11a08d",
+      "created_at": "2027-01-01T19:47:13.619Z"
     },
     "DOM-D-D60D1B95": {
       "record_id": "DOM-D-D60D1B95",
@@ -60285,8 +60285,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flung-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flung-8b-learnings-research-knowledge-intelligence-hf-black.md",
       "repository": "hf-black-forest-labs-flung-8b-learnings",
-      "content_hash": "dfac590d13fc0950cae60d6a4ed186a682866a46143bfc94ebd12f1bb85c0d14",
-      "created_at": "2026-12-18T10:02:40.454Z"
+      "content_hash": "a1a93825131338ba2558591aca075acd2fa811806ccbf29e89f0720bbd91b8fe",
+      "created_at": "2027-01-01T19:47:24.709Z"
     },
     "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-core-invariants",
@@ -86286,8 +86286,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "7cd0bbd2db9edb4b812f572e6f0b600d717d1695afad8c14a742a8801f72c882",
-      "created_at": "2027-01-01T13:21:20.460Z"
+      "content_hash": "06bdc8bd51d21f6281d272e66175c43a99ac5ac6d7d4227e52e523c83956f7cb",
+      "created_at": "2027-01-01T19:47:27.253Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

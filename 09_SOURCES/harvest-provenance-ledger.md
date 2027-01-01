@@ -23470,3 +23470,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ai-coustics-quail-voice-focus` | `https://huggingface.co/ai-coustics/quail-voice-focus` | `hf-ai-cous` | Multi-dimensional audit evidence | 2027-01-01T19:30:20.757Z |
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `551ea5b9` | Multi-dimensional audit evidence | 2027-01-01T19:30:24.966Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ebdf4efa` | Multi-dimensional audit evidence | 2027-01-01T19:30:38.820Z |
+| `learn-huggingface-black-forest-labs-flung-8b` | `https://huggingface.co/black-forest-labs/flung-8b` | `hf-black-f` | Multi-dimensional audit evidence | 2027-01-01T19:47:13.069Z |

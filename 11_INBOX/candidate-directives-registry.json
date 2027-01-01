@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T19:30:50.483Z",
+  "last_updated": "2027-01-01T19:47:29.743Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206782,11 +206782,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-1UZ2",
+      "id": "CD-MRNJ",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "source_repo": "zseven-w-op-studio-learnings",
+      "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1UZ2-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-MRNJ-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-01",
@@ -207673,11 +207673,11 @@
       "staged_date": "2026-12-30"
     },
     {
-      "id": "CD-DV90",
+      "id": "CD-MTZJ",
       "directive_title": "triage-bot: Fix crash on inline comments without a user.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DV90-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-MTZJ-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-01",
@@ -214674,6 +214674,24 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4AE355-add-arc-dataset-for-puzzle-8f2ea7aa.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-926BA3",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-926BA3-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-D6A9A6",
+      "directive_title": "triage-bot: Fix crash on inline comments without a user.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D6A9A6-triage-bot-fix-crash-on-inline-comments-.md",
       "staged_date": "2027-01-01"
     }
   ]

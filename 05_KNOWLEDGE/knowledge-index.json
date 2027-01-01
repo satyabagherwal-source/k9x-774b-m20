@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T19:30:51.860Z",
+  "last_updated": "2027-01-01T19:47:31.381Z",
   "total_verified_learnings": 9470,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "883807cf0221f6bc59d582267d063df092d44515d14c1cd6ca3ccd1d6855d403",
+      "content_hash": "957127957658996f99cb7c01e0a768b6d645ac7964f518712e5d2ef88a5b3612",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T17:20:34.476Z"
+      "persisted_at": "2027-01-01T19:47:31.381Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "638ad2cf6476988be23982f41e3eeeda95f82622b67f1c9affc60a4170b3ede4",
+      "content_hash": "88727087b622d9961bca9e90e7858f41150bb8c305559f1b1e7ae65ba6d5d2b3",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T13:21:20.819Z"
+      "persisted_at": "2027-01-01T19:47:27.736Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -301336,9 +301336,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb8d41cf9033c9af62886f90662ea66ff54c6a32049b3753ee3c8d277213fa6a",
+      "content_hash": "f151931865c1f7ea1eb0217c907f13e00adfe00ab3005ae7662f725fed7fdbde",
       "domain_letter": "A",
-      "persisted_at": "2027-01-01T17:20:33.809Z"
+      "persisted_at": "2027-01-01T19:47:30.441Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -447613,7 +447613,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flung-8b",
       "source_version": "hf-black-forest-labs-flung-8b",
-      "content_hash": "41b2cae4dbf986fdc607866014487ed3eff2c89beacf08383f5dc223b8cf87a7",
+      "content_hash": "6f1a584214e2f3587e8e5b70345d3fd64edf623c51740d51559bcea8e037317f",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md",
       "promoted_rules": [],
@@ -447622,7 +447622,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T10:02:22.065Z",
+      "verified_at": "2027-01-01T19:47:12.472Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -447639,9 +447639,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flung-8b Core Invariants",
       "repository": "black-forest-labs/flung-8b",
       "source_version": "hf-black-forest-labs-flung-8b",
-      "content_hash": "50ea740bf6bf2781e7904c2afff082695176c556c7140bab1fabf32a247192f5",
+      "content_hash": "19741ccdb12931da4e9187b81ca7f0a4f27e1b0bf1820f148e10a8f3bd11a08d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T10:02:22.871Z"
+      "persisted_at": "2027-01-01T19:47:13.619Z"
     },
     "rule-12373": {
       "learning_id": "rule-12373",
@@ -447703,9 +447703,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flung-8b-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flung-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfac590d13fc0950cae60d6a4ed186a682866a46143bfc94ebd12f1bb85c0d14",
+      "content_hash": "a1a93825131338ba2558591aca075acd2fa811806ccbf29e89f0720bbd91b8fe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T10:02:40.454Z"
+      "persisted_at": "2027-01-01T19:47:24.709Z"
     },
     "rule-12375": {
       "learning_id": "rule-12375",
@@ -477782,9 +477782,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6e5745ff3361d047c9fe848cd1e4a14a90a012d6ad15ba57376db7ee4bd7ba6",
+      "content_hash": "f2a8aaf9827b708987d648826fcb8223b56814daac847bedb3be035c2efa1c77",
       "domain_letter": "A",
-      "persisted_at": "2027-01-01T17:20:34.156Z"
+      "persisted_at": "2027-01-01T19:47:30.930Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -574422,9 +574422,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cd0bbd2db9edb4b812f572e6f0b600d717d1695afad8c14a742a8801f72c882",
+      "content_hash": "06bdc8bd51d21f6281d272e66175c43a99ac5ac6d7d4227e52e523c83956f7cb",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T13:21:20.460Z"
+      "persisted_at": "2027-01-01T19:47:27.253Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -607088,13 +607088,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1UZ2-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MRNJ-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c73fdc29dff3a84c2354518c532c658f7fe47a3a1f85e4266289bbacb5b33c09",
+      "content_hash": "963fe528a53d05de10ed6078c51834c7fc0fdfdad61ea82becb718bbd0ded4a9",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T16:15:13.935Z"
+      "persisted_at": "2027-01-01T19:47:26.720Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -608572,13 +608572,13 @@
       "item_id": "candidate_directive-triage-bot-fix-crash-on-inline-comments-without-a-user",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DV90-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MTZJ-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "title": "triage-bot: Fix crash on inline comments without a user.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b438f1843b6ba51e36b536f6860b4d8b8a297fd1ea0a32852aee33291b55c012",
+      "content_hash": "e2c402d180a187f67c7af1decc1ec61e4c2717498e091cce1568ea0833ea4155",
       "domain_letter": "A",
-      "persisted_at": "2027-01-01T17:20:33.396Z"
+      "persisted_at": "2027-01-01T19:47:29.743Z"
     },
     "rule-16669": {
       "learning_id": "rule-16669",

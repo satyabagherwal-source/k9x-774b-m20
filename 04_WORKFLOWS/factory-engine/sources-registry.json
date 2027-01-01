@@ -76,12 +76,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-01T18:32:36.772Z",
-    "lastVerified": "2027-01-01T18:32:36.772Z",
+    "lastChecked": "2027-01-01T19:47:23.808Z",
+    "lastVerified": "2027-01-01T19:47:23.808Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -90,15 +90,16 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2126b119"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T19:30:43.846Z",
-    "lastVerified": "2027-01-01T19:30:43.846Z",
+    "lastChecked": "2027-01-01T19:47:23.820Z",
+    "lastVerified": "2027-01-01T19:47:23.820Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -325,9 +326,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2027-01-01T10:03:53.223Z",
+    "lastChecked": "2027-01-01T19:47:18.813Z",
     "revisionIdentifier": "0cd93b9d",
-    "lastVerified": "2027-01-01T10:03:53.223Z"
+    "lastVerified": "2027-01-01T19:47:18.813Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -2193,8 +2194,8 @@
     "officialUrl": "https://github.com/fjall-rs/fjall",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T07:34:52.003Z",
-    "lastVerified": "2026-12-31T07:34:52.003Z",
+    "lastChecked": "2027-01-01T19:47:21.318Z",
+    "lastVerified": "2027-01-01T19:47:21.318Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fjall-rs-fjall",
@@ -2326,9 +2327,9 @@
   "sayanarijit-xplr": {
     "name": "xplr",
     "officialUrl": "https://github.com/sayanarijit/xplr",
-    "lastChecked": "2026-12-30T20:14:56.889Z",
+    "lastChecked": "2027-01-01T19:47:08.850Z",
     "revisionIdentifier": "e91f74b1",
-    "lastVerified": "2026-12-30T20:14:56.889Z"
+    "lastVerified": "2027-01-01T19:47:08.850Z"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
     "name": "TaichuAI/ZDTaichu5.0-9B",
@@ -5174,8 +5175,8 @@
     "officialUrl": "https://github.com/crossplane/crossplane",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T12:00:27.690Z",
-    "lastVerified": "2026-12-31T12:00:27.690Z",
+    "lastChecked": "2027-01-01T19:47:16.604Z",
+    "lastVerified": "2027-01-01T19:47:16.604Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crossplane-crossplane",
@@ -9902,9 +9903,9 @@
   "exyte-popupview": {
     "name": "PopupView",
     "officialUrl": "https://github.com/exyte/PopupView",
-    "lastChecked": "2026-12-28T19:19:22.756Z",
+    "lastChecked": "2027-01-01T19:47:14.079Z",
     "revisionIdentifier": "59e78e1a",
-    "lastVerified": "2026-12-28T19:19:22.756Z"
+    "lastVerified": "2027-01-01T19:47:14.079Z"
   },
   "indexcraft-ai-seo-audit-agent": {
     "name": "ai-seo-audit-agent",
@@ -16501,6 +16502,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
     "contentHash": "7b6448b12786078990c88e75a185387d56f673d49deaa1992b98a426af8cc6bc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-black-forest-labs-flung-8b": {
+    "name": "black-forest-labs/flung-8b",
+    "officialUrl": "https://huggingface.co/black-forest-labs/flung-8b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T19:47:11.752Z",
+    "lastVerified": "2027-01-01T19:47:11.752Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-black-forest-labs-flung-8b",
+    "contentHash": "6f1a584214e2f3587e8e5b70345d3fd64edf623c51740d51559bcea8e037317f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
