@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-01T09:07:20.264Z",
+  "updated_at": "2027-01-01T09:29:57.450Z",
   "statistics": {
-    "total_nodes": 1346,
-    "total_edges": 462,
+    "total_nodes": 1347,
+    "total_edges": 463,
     "domain_distribution": {
       "D": 621,
       "M": 1,
       "H": 367,
       "J": 46,
       "K": 124,
-      "L": 42,
+      "L": 43,
       "G": 1,
       "F": 88,
       "B": 20,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 444,
+      "CONSTRAINED_BY_ARCHITECTURE": 445,
       "VERIFIED_BY_TEST": 11,
       "STYLED_BY_DESIGN": 7
     }
@@ -29993,6 +29993,29 @@
       ],
       "created_at": "2027-01-01T09:07:20.264Z",
       "updated_at": "2027-01-01T09:07:20.264Z"
+    },
+    "DOM-L-2253C389": {
+      "id": "DOM-L-2253C389",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Tiered storage: saves, full syncs and backups read records by place",
+      "summary": "Prevents defects observed in production commit `e216a00e`: Tiered storage: saves, full syncs and backups read records by place. Unvalidated  -> When implementing operations in `src/aof.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concur",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kividbio-kividb/kividbio-kividb-learnings.md",
+        "source_version": "e216a00e",
+        "observed_at": "2027-01-01T09:27:46.317Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kividbio-kividb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G"
+      ],
+      "created_at": "2027-01-01T09:29:57.450Z",
+      "updated_at": "2027-01-01T09:29:57.450Z"
     }
   },
   "edges": [
@@ -34615,6 +34638,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-A342E3B7 [F] with Domain G",
       "created_at": "2027-01-01T07:10:16.778Z"
+    },
+    {
+      "id": "EDGE-19E01875B67C",
+      "sourceId": "DOM-L-2253C389",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-2253C389 [L] with Domain G",
+      "created_at": "2027-01-01T09:29:57.450Z"
     }
   ]
 }

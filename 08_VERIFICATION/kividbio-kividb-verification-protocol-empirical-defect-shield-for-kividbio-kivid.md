@@ -4,22 +4,22 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "afe60fe7",
+  "source_version": "e216a00e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-30T23:04:14.830Z",
+  "timestamp": "2027-01-01T09:27:48.556Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `afe60fe7`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-30T23:04:14.830Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `e216a00e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2027-01-01T09:27:48.556Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kividbio/kividb` (Commit: `afe60fe7`)
+- **Target Repository**: `kividbio/kividb` (Commit: `e216a00e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T23:04:12.380Z  
+> **Harvest Timestamp**: 2027-01-01T09:26:18.644Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1103 stars
+- **Stars / Engagement**: 1111 stars
 
 ---
 
@@ -1544,341 +1544,1202 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a3774110` (2026-12-30)
-**Commit Message**: RELEASING: a backport needs build-repos.sh too (#1292)
+### Incident Patch 1: `e216a00e` (2027-01-01)
+**Commit Message**: Tiered storage: saves, full syncs and backups read records by place (#1304)
 
-**File**: `docs/RELEASING.md` (modified, +1/-1)
+* Tiered storage: an image reads its records by where they are
+
+A save, a full sync and a backup take a turn at the storage tier before
+writes are held, hold only the entries while they are, and then ask where
+each record is. The keys go to a spill file with those places, and the
+turn is given back. The store on disk has no captures yet: with it, each
+record is pinned for as long as the image needs it.
+
+* A capture that failed is let go of once writes go on again
+
+**File**: `src/aof.rs` (modified, +12/-1)
 ```diff
-@@ -216,7 +216,7 @@ Homebrew formulas stay with the highest version. `scripts/release/newest.sh vX.Y
- says which of them a tag would move. GitHub itself would call the release published
- last the latest one. The workflow that runs is the one at the tag, so a branch from
- before this first needs the newest release's `release.yml`, with the workflows it
--calls, and `scripts/release/newest.sh`.
-+calls, `scripts/release/newest.sh` and `packaging/repos/build-repos.sh`.
- 
- ## After publishing: what follows the same day
- 
-```
-
----
-
-### Incident Patch 2: `0c58e45b` (2026-12-29)
-**Commit Message**: Fix CLUSTER FORGET gossip race (#1282)
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -145,6 +145,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- 
- - **32-bit builds** (i386 and other 32-bit targets) compile (#1280). CI builds one.
- 
-+- **`CLUSTER FORGET` is not undone by a heartbeat taken in at the same moment.**
-+  The node's own heartbeat, or another node's gossip about it, could put it back
-+  in the table just after it was removed, and it stayed there.
- - **Time series are found by their labels after a restart, whenever they were made.**
-   `TS.QUERYINDEX`, `TS.MGET`, `TS.MRANGE`, `TS.MREVRANGE` and `TS.QUERYLABELS` find
-   the series of the snapshot beside those made since.
-```
-
-**File**: `src/cluster/bus/listener.rs` (modified, +51/-0)
-```diff
-@@ -1732,6 +1732,57 @@ mod tests {
-         assert!(cs.nodes.read().contains_key(&gone));
+@@ -3602,6 +3602,16 @@ fn checkpoint_inner(
+         failpoint("turn-over-prepared");
      }
  
-+    /// A heartbeat can pass the ban check just before FORGET and be merged
-+    /// beside it, be it the node's own or another's gossip about it. The node
-+    /// must stay gone.
-+    #[test]
-+    fn forget_is_not_undone_by_a_heartbeat_in_flight() {
-+        use std::time::{Duration, Instant};
-+        for by_gossip in [false, true] {
-+            let cs = ClusterState::new_enabled(None, 15000);
-+            let other = member(&cs, None, 1, &[]);
-+            let gone = member(&cs, None, 1, &[(0, 99)]);
-+            let in_flight = if by_gossip {
-+                let about_gone = gossip_of(gone, "10.0.0.7", 7001, NodeFlags::MASTER);
-+                ping(other, NodeFlags::MASTER, vec![about_gone])
-+            } else {
-+                heartbeat(gone, NodeFlags::MASTER, None, 1, &[(0, 99)])
-+            };
-+            let until = Instant::now() + Duration::from_secs(10);
-+            let wait_for = |reached: &dyn Fn() -> bool, what: &str| {
-+                while !reached() {
-+                    assert!(Instant::now() < until, "timed out: {what}");
-+                    std::thread::yield_now();
++    // It may wait for another capture, and ending one that failed may take a
++    // while: neither with writes held.
++    let mut turn =
++        crate::snapshot::on_disk::Turn::take(crate::tier::capture::CaptureKind::Checkpoint)
++            .inspect_err(|_| {
++                if aof_on {
++                    put_log_back();
++                    let _ = remove_if_there(TURN_OVER_TMP);
 +                }
-+            };
-+
-+            std::thread::scope(|scope| {
-+                // A heartbeat takes this between its ban check and its merge.
-+                let held = cs.vote_claims_peers.write();
-+                scope.spawn(|| process_message(&cs, in_flight, peer()));
-+                wait_for(
-+                    &|| cs.forgotten.try_write().is_none(),
-+                    "the heartbeat to read the bans",
-+                );
-+                let forget = scope.spawn(|| cs.forget_node(gone));
-+                // A reader is turned away once a writer waits.
-+                wait_for(
-+                    &|| cs.forgotten.try_read().is_none(),
-+                    "FORGET to wait for the heartbeat",
-+                );
-+                drop(held);
-+                assert!(forget.join().unwrap());
-+            });
-+
-+            assert!(cs.is_forgotten(&gone));
-+            assert!(
-+                !cs.nodes.read().contains_key(&gone),
-+                "back in the table, by gossip: {by_gossip}"
-+            );
-+            assert_eq!(cs.slot_owner(50), None);
++            })?;
+     // Before the cut, as the applier takes the two: its lock, then the write
+     // gate for each command.
+     let applying = applier.map(|lock| lock.lock());
+@@ -3614,7 +3624,8 @@ fn checkpoint_inner(
+     let started = std::time::Instant::now();
+     at_cut();
+     let capturing = std::time::Instant::now();
+-    let frozen = crate::snapshot::freeze_disk_at_cut(store, Some(index_store), cut.as_ref());
++    let frozen =
++        crate::snapshot::freeze_disk_at_cut(&mut turn, store, Some(index_store), cut.as_ref());
+     let captured = std::time::Instant::now();
+     let turn_over = match (&frozen, aof_on) {
+         (Ok(_), true) => {
+```
+
+**File**: `src/commands/backup.rs` (modified, +10/-1)
+```diff
+@@ -219,10 +219,19 @@ fn run_backup(handles: Handles, seq: u64, dir: PathBuf, tap: u64) {
+     // With the write gate closed: attach the tap and capture the dataset.
+     // Everything already written is in the capture; everything written after
+     // goes to the tap.
++    // It may wait for another capture, and ending one that failed may take a
++    // while: neither with writes held.
++    let mut turn = crate::snapshot::on_disk::Turn::take(crate::tier::capture::CaptureKind::Backup);
+     let frozen = {
+         let _cut = crate::write_gate::cut();
+         handles.repl_state.attach_tap(tap, tx);
+-        crate::snapshot::freeze_dataset(&handles.store, Some(&handles.index_store))
++        let turn = turn
++            .as_mut()
++            .map_err(|e| std::io::Error::new(e.kind(), e.to_string()));
++        turn.and_then(|turn| {
++            let (store, indexes) = (&handles.store, &handles.index_store);
++            crate::snapshot::freeze_dataset_at(turn, store, Some(indexes))
++        })
+     };
+     {
+         let mut backup = BACKUP.lock();
+```
+
+**File**: `src/replication/mod.rs` (modified, +8/-2)
+```diff
+@@ -3043,6 +3043,8 @@ fn save_dataset_with(
+         // the AOF is off: a `BGSAVE` or `SAVE` may be followed by more writes
+         // and a crash, and without an AOF those writes would be lost while
+         // `exact_dump` would still be true on restart.
++        let mut turn =
++            crate::snapshot::on_disk::Turn::take(crate::tier::capture::CaptureKind::Checkpoint)?;
+         let frozen = {
+             // Before the cut, and only for it: see `checkpoint_noting`.
+             let applying = applier.map(|lock| lock.lock());
+@@ -3058,7 +3060,7 @@ fn save_dataset_with(
+                     repl_state.repl_offset.load(Ordering::Relaxed),
+                 ));
+             }
+-            crate::snapshot::freeze_disk_at_cut(store, Some(index_store), cut.as_ref())
++            crate::snapshot::freeze_disk_at_cut(&mut turn, store, Some(index_store), cut.as_ref())
+         }?;
+         let tmp = crate::aof::temp_dump_name();
+         // With a save number of its own, as a checkpoint's: put in place
+@@ -6269,6 +6271,10 @@ pub fn begin_full_sync(
+         given_up();
+         return Err(std::io::ErrorKind::Interrupted.into());
+     }
++    // It may wait for another capture, and ending one that failed may take a
++    // while: neither with writes held.
++    let mut turn =
++        crate::snapshot::on_disk::Turn::take(crate::tier::capture::CaptureKind::FullSync)?;
+     let started = std::time::Instant::now();
+     let cut = crate::write_gate::cut();
+ 
+@@ -6306,7 +6312,7 @@ pub fn begin_full_sync(
+     // Only what must be captured atomically is captured under the cut. String
+     // values are immutable and shared, so they are merely referenced here and
+     // copied out afterwards; see `snapshot::freeze_dataset`.
+-    let frozen = match crate::snapshot::freeze_dataset(store, Some(index_store)) {
++    let frozen = match crate::snapshot::freeze_dataset_at(&mut turn, store, Some(index_store)) {
+         Ok(f) => f,
+         Err(e) => {
+             drop(cut);
+```
+
+**File**: `src/snapshot.rs` (modified, +272/-156)
+```diff
+@@ -19,6 +19,7 @@ use std::sync::Arc;
+ pub mod blocks;
+ mod large_collection;
+ pub(crate) mod lzf;
++pub mod on_disk;
+ mod rdb_812;
+ #[cfg(test)]
+ pub(crate) use rdb_812::with_expansion_limit;
+@@ -6479,6 +6480,8 @@ pub struct FrozenDataset {
+     /// Whether it is still wanted, if that can change while it is written
+     /// (see [`FrozenDataset::while_wanted`]).
+     wanted: Option<Wanted>,
++    /// The storage tier's turn, until it is known where the values on disk are.
++    turn: on_disk::Turn,
+ }
+ 
+ /// After how many times to live an image is asked for again (see
+@@ -6890,6 +6893,23 @@ impl EncodedPart {
+             .sum()
+     }
+ 
++    /// Read what [`write_to`](Self::write_to) would write.
++    fn read_back<'a>(
++        self,
++        spills: &'a mut [SpillStream],
++        not_counted: &'a mut crate::memory_use::NotCounted,
++    ) -> ReadBack<'a> {
++        ReadBack {
++            pieces: self.pieces.into_iter(),
++            spills,
++            not_counted,
++            piece: Vec::new(),
++            len: 0,
++            at: 0,
++            counted: 0,
 +        }
 +    }
 +
-     /// A heartbeat can pass the membership check just before RESET HARD and
-     /// reach the merge step just after it. The old cluster must stay gone.
-     #[test]
+     /// Write the part out, piece by piece: a spilled one is read back from
+     /// its file (into `read`), checked against the xxh3 its writer took of
+     /// it, and its blocks given back once copied. A piece read back
+@@ -6925,41 +6945,122 @@ impl EncodedPart {
+                     offset,
+                     len,
+                 } => {
+-                    let spilled = spills
+-                        .get_mut(stream)
+-                        .ok_or_else(|| io::Error::other("a spill file that is not there"))?
+-                        .file()?;
+-                    if read.len() < len {
+-                        read.resize(len, 0);
+-                    }
+-                    let bytes = &mut read[..len];
+-                    read_spilled(&spilled.file, bytes, offset)?;
+-                    if crate::aof::injected_failure("snapshot-spill-read-fails") {
+-                        return Err(io::Error::other(
+-                            "a spill file could not be read (test failpoint)",
+-                        ));
+-                    }
+-                    if crate::aof::injected("snapshot-spill-reads-wrong") {
+-                        bytes[len / 2] ^= 1;
+-                    }
+-                    if spilled.hashes.get(seq) != Some(&xxhash_rust::xxh3::xxh3_64(bytes)) {
+-                        return Err(io::Error::new(
+-                            io::ErrorKind::InvalidData,
+-                            format!(
+-                                "the spill file reads back otherwise than it was written \
+-                                 ({len} bytes at {offset})"
+-                            ),
+-                        ));
+-                    }
++                    let bytes = read_piece(spills, (stream, seq), (offset, len), read)?;
+                     out.write_all(bytes)?;
+-                    give_back(&spilled.file, offset, len);
++                    give_back(&spills[stream].file()?.file, offset, len);
+                 }
+             }
+         }
+         Ok(())
+     }
+ }
+ 
++/// A spilled piece, the `seq`th sent to the spill file of `stream`, read back into
++/// `read` and checked against the xxh3 its writer took of it.
++fn read_piece<'a>(
++    spills: &mut [SpillStream],
++    (stream, seq): (usize, usize),
++    (offset, len): (u64, usize),
++    read: &'a mut Vec<u8>,
++) -> io::Result<&'a [u8]> {
++    let spilled = spills
++        .get_mut(stream)
++        .ok_or_else(|| io::Error::other("a spill file that is not there"))?
++        .file()?;
++    if read.len() < len {
++        read.resize(len, 0);
++    }
++    let bytes = &mut read[..len];
++    read_spilled(&spilled.file, bytes, offset)?;
++    if crate::aof::injected_failure("snapshot-spill-read-fails") {
++        return Err(io::Error::other(
++            "a spill file could not be read (test failpoint)",
++        ));
++    }
++    if crate::aof::injected("snapshot-spill-reads-wrong") {
++        bytes[len / 2] ^= 1;
++    }
++    if spilled.hashes.get(seq) != Some(&xxhash_rust::xxh3::xxh3_64(bytes)) {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidData,
++            format!(
++                "the spill file reads back otherwise than it was written \
++                 ({len} bytes at {offset})"
++            ),
++        ));
++    }
++    Ok(bytes)
++}
++
++/// An [`EncodedPart`] being read ([`EncodedPart::read_back`]).
++struct ReadBack<'a> {
++    pieces: std::vec::IntoIter<Piece>,
++    spills: &'a mut [SpillStream],
++    not_counted: &'a mut crate::memory_use::NotCounted,
++    /// The piece being read: its length, how far it was read, and what its buffer
++    /// is counted as.
++    piece: Vec<u8>,
++    len: usize,
++    at: usize,
++    counted: usize,
++}
++
++impl ReadBack<'_> {
++    /// Go on to the next piece: whether there is one.
++    fn next_piece(&mut self) -> io::Result<bool> {
++        let Some(piece) = self.pieces.next() else {
++            ret
 ```
 
-**File**: `src/cluster/mod.rs` (modified, +4/-1)
+**File**: `src/snapshot/on_disk.rs` (added, +412/-0)
 ```diff
-@@ -3433,6 +3433,9 @@ impl ClusterState {
-     /// Without the ban a forgotten node was back within a second: the next
-     /// gossip section mentioning it, or its own next PING, re-added it.
-     pub fn forget_node(&self, id: NodeId) -> bool {
-+        // As in `soft_reset`: a heartbeat past its ban check is merged before
-+        // the node is removed, and cannot put it back after.
-+        let mut forgotten = self.forgotten.write();
-         let removed = {
-             let mut nodes = self.nodes.write();
-             let removed = nodes.remove(&id).is_some();
-@@ -3447,7 +3450,7 @@ impl ClusterState {
-             removed
-         };
-         if removed {
--            self.forgotten.write().insert(id, now_ms() + FORGET_BAN_MS);
-+            forgotten.insert(id, now_ms() + FORGET_BAN_MS);
-             self.clear_failure_reports(id);
-             // Nothing of it to relay, nor a collision with it to settle.
-             self.own_claims.write().remove(&id);
+@@ -0,0 +1,412 @@
++//! The keys of an image whose values are on disk.
++//!
++//! An image is captured in three steps. [`Turn::take`] comes before writes are
++//! held: from then on a record that is released stays where it is. With writes
++//! held, the capture only holds the entries. With writes going on again,
++//! [`resolve`] asks where each record is, writes the keys with those places to
++//! a spill file, and lets go of the entries and of the turn: what stays in
++//! memory does not grow with the keys. The records are then read by where they
++//! are ([`Resolved::write`]).
++
++use super::*;
++use crate::store::promote::{self, Captured};
++use crate::tier::capture::{CaptureKind, Captures, Location};
++use crate::tier::store as tier_store;
++use crate::tier::{Buf, Completion, Expect, SegmentStore as _};
++use std::time::Instant;
++
++/// A capture's turn at the storage tier, if it is on.
++#[derive(Default)]
++pub struct Turn(Option<tier_store::Resolving>);
++
++impl Turn {
++    /// Waits for the capture before to have resolved its records: no lock is
++    /// held, nor are writes. A caller inside a write does not wait, as the one
++    /// before may be waiting for that write to end: an error then.
++    pub fn take(kind: CaptureKind) -> io::Result<Turn> {
++        let Some(tier) = crate::tier::store().filter(|tier| tier.takes_captures()) else {
++            return Ok(Turn(None));
++        };
++        if !crate::write_gate::held_by_this_thread() {
++            return tier.capture(kind).map(|turn| Turn(Some(turn)));
++        }
++        match tier.try_capture(kind)? {
++            Some(turn) => Ok(Turn(Some(turn))),
++            None => Err(io::Error::other("another snapshot is being captured")),
++        }
++    }
++
++    pub(super) fn is_taken(&self) -> bool {
++        self.0.is_some()
++    }
++}
++
++/// What a run of shards has on disk, as captured.
++pub(super) enum Kept {
++    /// Under a [`Turn`]: the entries are enough.
++    Held(Vec<store::EntryRef>),
++    /// Without one, each with its record held.
++    Pinned(Vec<Captured>),
++}
++
++impl Kept {
++    pub(super) fn new(turn: bool) -> Kept {
++        match turn {
++            true => Kept::Held(Vec::new()),
++            false => Kept::Pinned(Vec::new()),
++        }
++    }
++
++    /// `entry`, of the database at place `db`, whose shard is locked.
++    pub(super) fn push(&mut self, entry: &store::EntryView<'_>, db: usize) {
++        match self {
++            Kept::Held(kept) => kept.push(entry.hold()),
++            Kept::Pinned(kept) => kept.push(Captured::new(entry, db)),
++        }
++    }
++
++    /// What the vector takes.
++    pub(super) fn bytes(&self) -> usize {
++        match self {
++            Kept::Held(kept) => kept.capacity() * size_of::<store::EntryRef>(),
++            Kept::Pinned(kept) => kept.capacity() * size_of::<Captured>(),
++        }
++    }
++
++    /// About what its keys and values take in an image.
++    fn image_bytes(&self) -> usize {
++        let of = |entry: &store::EntryRef| {
++            entry.key().len() + entry.disk().map_or(0, |at| at.len as usize) + 9
++        };
++        match self {
++            Kept::Held(kept) => kept.iter().map(of).sum(),
++            Kept::Pinned(kept) => kept.iter().map(|one| of(one.entry())).sum(),
++        }
++    }
++}
++
++/// The keys on disk of one database.
++#[derive(Default)]
++pub(super) struct OfDb {
++    parts: Vec<Kept>,
++    /// The database's identity at the capture ([`promote::identity_of`]).
++    identity: u16,
++}
++
++impl OfDb {
++    /// Of the database at place `db`, with writes held.
++    pub(super) fn of(db: usize) -> OfDb {
++        OfDb {
++            parts: Vec::new(),
++            identity: promote::identity_of(db),
++        }
++    }
++
++    pub(super) fn push(&mut self, part: Kept) {
++        self.parts.push(part);
++    }
++
++    pub(super) fn image_bytes(&self) -> usize {
++        self.parts.iter().map(Kept::image_bytes).sum()
++    }
++}
++
++/// How many keys are resolved before it is asked again whether the image is
++/// wanted.
++const RESOLVED_AT_ONCE: usize = 4096;
++
++/// The keys on disk of an image, each with where its record is.
++pub(super) struct Resolved {
++    capture: Option<tier_store::Resolved>,
++    dbs: Vec<Places>,
++    spill: SpillStream,
++}
++
++/// Those of one database.
++#[derive(Default)]
++struct Places {
++    /// Those with a place, laid out by [`write_located`].
++    located: EncodedPart,
++    count: usize,
++    pinned: Vec<Vec<Captured>>,
++}
++
++/// Find out where the records of `dbs` are. The entries go, and the turn with
++/// them. `not_counted` has what the vectors took, and from then on what is held
++/// in their stead.
++pub(super) fn resolve(
++    turn: Turn,
++    dbs: Vec<OfDb>,
++    not_counted: &mut crate::memory_use::NotCounted,
++    wanted: Option<&Wanted>,
++) -> io::Result<Resolved> {
++    let spill = disk_spill();
++    let mut stream = SpillStream::default();
++    let mut places = Vec::with_capacity(dbs.len());
++    for db in dbs {
++        let mut of_db = Places::default()
+```
+
+**File**: `src/store/promote.rs` (modified, +23/-23)
+```diff
+@@ -387,7 +387,7 @@ pub struct Captured {
+ }
+ 
+ /// How long a snapshot's read may wait to be admitted: the clients' come first.
+-const CAPTURE_TIMEOUT: Duration = Duration::from_secs(60);
++pub const CAPTURE_TIMEOUT: Duration = Duration::from_secs(60);
+ /// How long a snapshot goes on asking for one that is refused, for that or because
+ /// too many wait, before it fails: for each record, as one that gets some of them
+ /// goes on, however slowly.
+@@ -424,34 +424,34 @@ impl Captured {
+         self.held.disk().map_or(0, |at| at.len as usize)
+     }
+ 
+-    /// Begin to read the record: [`Captured::wait`] gives it.
++    /// Begin to read the record: [`wait_for_capture`] gives it.
+     pub fn read(&self) -> Completion<Buf> {
+         let tier = crate::tier::store().expect("a value on disk, and no store");
+         tier.read(self.pinned.clone(), Instant::now() + CAPTURE_TIMEOUT)
+     }
++}
+ 
+-    /// The record that `read` reads. One the disk had no time for is asked for
+-    /// again: a busy disk makes a snapshot slow, and does not fail it. Not once
+-    /// `wanted` is an error, which is the answer then.
+-    pub fn wait(
+-        &self,
+-        mut read: Completion<Buf>,
+-        wanted: impl Fn() -> std::io::Result<()>,
+-    ) -> std::io::Result<Buf> {
+-        let began = Instant::now();
+-        let mut pause = CAPTURE_PAUSE;
+-        loop {
+-            match read.wait_while(&wanted) {
+-                Err(e)
+-                    if e.kind() == std::io::ErrorKind::WouldBlock
+-                        && began.elapsed() < CAPTURE_REFUSED => {}
+-                answer => return answer,
+-            }
+-            std::thread::sleep(pause);
+-            wanted()?;
+-            pause = (pause * 2).min(Duration::from_secs(1));
+-            read = self.read();
++/// The record that `read` reads for a snapshot. One the disk had no time for is
++/// asked for `again`: a busy disk makes a snapshot slow, and does not fail it. Not
++/// once `wanted` is an error, which is the answer then.
++pub fn wait_for_capture(
++    mut read: Completion<Buf>,
++    again: impl Fn() -> Completion<Buf>,
++    wanted: impl Fn() -> std::io::Result<()>,
++) -> std::io::Result<Buf> {
++    let began = Instant::now();
++    let mut pause = CAPTURE_PAUSE;
++    loop {
++        match read.wait_while(&wanted) {
++            Err(e)
++                if e.kind() == std::io::ErrorKind::WouldBlock
++                    && began.elapsed() < CAPTURE_REFUSED => {}
++            answer => return answer,
+         }
++        std::thread::sleep(pause);
++        wanted()?;
++        pause = (pause * 2).min(Duration::from_secs(1));
++        read = again();
+     }
+ }
+ 
+```
+
+**File**: `src/tier/store.rs` (modified, +81/-0)
+```diff
+@@ -1,6 +1,7 @@
+ //! The store the process uses: on disk, or the stand-in in memory. What tests
+ //! ask of the disk (that it is slow, fails or refuses) is done here, above both.
+ 
++use super::capture::{CaptureKind, Captures, Location, SnapshotId};
+ #[cfg(unix)]
+ use super::disk::{self, DiskStore};
+ use super::memory::{self, MemoryStore};
+@@ -115,6 +116,86 @@ impl SegmentStore for Store {
+     }
+ }
+ 
++/// A capture that has the turn, of the store that gave it.
++pub enum Resolving {
++    Memory(memory::Resolving),
++}
++
++/// One that knows where its records are.
++pub enum Resolved {
++    Memory(memory::Resolved),
++}
++
++impl Store {
++    /// Whether it has [`Captures`]: the store on disk does not yet, and is not to
++    /// be asked for one.
++    pub fn takes_captures(&self) -> bool {
++        self.captures().is_ok()
++    }
++
++    fn captures(&self) -> io::Result<&MemoryStore> {
++        match &self.kept {
++            Kept::Memory(store) => Ok(store),
++            #[cfg(unix)]
++            Kept::Disk(_) => Err(io::ErrorKind::Unsupported.into()),
++        }
++    }
++}
++
++impl Captures for Store {
++    type Resolving = Resolving;
++    type Resolved = Resolved;
++
++    fn capture(&self, kind: CaptureKind) -> io::Result<Resolving> {
++        self.captures()?.capture(kind).map(Resolving::Memory)
++    }
++
++    fn try_capture(&self, kind: CaptureKind) -> io::Result<Option<Resolving>> {
++        let turn = self.captures()?.try_capture(kind)?;
++        Ok(turn.map(Resolving::Memory))
++    }
++
++    fn resolve(&self, capture: &Resolving, extent: ExtentId) -> io::Result<Location> {
++        let Resolving::Memory(capture) = capture;
++        self.captures()?.resolve(capture, extent)
++    }
++
++    fn resolved(&self, capture: Resolving) -> Resolved {
++        let Resolving::Memory(capture) = capture;
++        let store = self.captures().expect("a capture of another store");
++        Resolved::Memory(store.resolved(capture))
++    }
++
++    fn read_captured(
++        &self,
++        capture: &Resolved,
++        at: Location,
++        expect: Expect,
++        deadline: Instant,
++    ) -> Completion<Buf> {
++        let Resolved::Memory(capture) = capture;
++        let read = || match self.captures() {
++            Ok(store) => store.read_captured(capture, at, expect, deadline),
++            Err(e) => Completion::ready(Err(e)),
++        };
++        #[cfg(any(test, debug_assertions))]
++        return self.faults.on(read);
++        #[cfg(not(any(test, debug_assertions)))]
++        read()
++    }
++
++    fn publish(&self, capture: Resolved) -> io::Result<SnapshotId> {
++        let Resolved::Memory(capture) = capture;
++        self.captures()?.publish(capture)
++    }
++
++    fn installed(&self, snapshot: SnapshotId) {
++        if let Ok(store) = self.captures() {
++            store.installed(snapshot);
++        }
++    }
++}
++
+ #[cfg(any(test, debug_assertions))]
+ pub mod faults {
+     use super::{Buf, Completion};
+```
+
+**File**: `tests/on_disk_saving.rs` (modified, +89/-3)
+```diff
+@@ -276,8 +276,10 @@ fn what_is_on_disk_is_in_a_rewritten_log() {
+ #[test]
+ fn a_snapshot_keeps_what_it_began_with() {
+     const KEYS: usize = 400;
+-    for io in io_models() {
+-        let held_at = [("KIVIDB_TEST_FAILPOINTS", "snapshot-writing")];
++    // Before it has asked where the records are, and after.
++    let points = ["snapshot-writing", "snapshot-resolved"];
++    for (io, point) in io_models().iter().flat_map(|io| points.map(|at| (io, at))) {
++        let held_at = [("KIVIDB_TEST_FAILPOINTS", point)];
+         let dir = std::sync::Arc::new(tempfile::tempdir().unwrap());
+         let server = Server::start_with(dir, io, &[], &held_at);
+         let (mut conn, mut other) = (server.conn(), server.conn());
+@@ -290,7 +292,7 @@ fn a_snapshot_keeps_what_it_began_with() {
+         assert_eq!(conn.cmd("DEBUG TIER SLOW 30"), "OK");
+         assert!(conn.cmd("BGSAVE").starts_with("Background"), "{io}");
+         // Captured, and none of the records read.
+-        let held = server.dir.path().join("failpoint.snapshot-writing.1");
++        let held = server.dir.path().join(format!("failpoint.{point}.1"));
+         wait_until("the capture", || held.exists());
+         // Four ways for a record to be let go of or to change hands.
+         for i in 0..KEYS {
+@@ -330,6 +332,90 @@ fn a_snapshot_keeps_what_it_began_with() {
+     }
+ }
+ 
++/// While one capture finds out where its records are, another waits, and writes go
++/// on. Each has the dataset as it began.
++#[test]
++fn captures_take_turns() {
++    if std::env::var_os("KIVIDB_TEST_TIER").is_some_and(|tier| tier == "disk") {
++        // The store on disk has no captures yet: it holds each record instead.
++        return;
++    }
++    for io in io_models() {
++        let held_at = [("KIVIDB_TEST_FAILPOINTS", "snapshot-writing")];
++        let dir = std::sync::Arc::new(tempfile::tempdir().unwrap());
++        let server = Server::start_with(dir, io, &[], &held_at);
++        let mut conn = server.conn();
++        fill(&mut conn);
++        let copy = Server::start(io, &[]);
++        let mut replica = copy.conn();
++        assert!(conn.cmd("BGSAVE").starts_with("Background"), "{io}");
++        let held = |n: u32| {
++            let name = format!("failpoint.snapshot-writing.{n}");
++            server.dir.path().join(name)
++        };
++        wait_until("the capture", || held(1).exists());
++        replica.cmd(&format!("REPLICAOF 127.0.0.1 {}", server.port));
++        std::thread::sleep(Duration::from_millis(500));
++        // It has not held writes back to wait: it has not begun.
++        assert_eq!(conn.cmd("SET since v"), "OK", "{io}");
++        assert_eq!(info(&mut conn, "sync_full:"), 0, "{io}");
++        std::fs::remove_file(held(1)).unwrap();
++        wait_until("the full sync", || held(2).exists());
++        assert_eq!(conn.cmd("SET later v"), "OK", "{io}");
++        wait_until("the save", || {
++            info(&mut conn, "rdb_bgsave_in_progress:") == 0
++        });
++        std::fs::remove_file(held(2)).unwrap();
++        in_step(&mut replica);
++        wait_until("the writes since", || replica.cmd("EXISTS later") == "1");
++        let saved = std::sync::Arc::new(tempfile::tempdir().unwrap());
++        let from = server.dir.path().join("dump.kdb");
++        std::fs::copy(from, saved.path().join("dump.kdb")).unwrap();
++        let loaded = Server::start_in(saved, io, &[]);
++        let (loaded, synced) = (dataset(&mut loaded.conn()), dataset(&mut replica));
++        let mut all = dataset(&mut conn);
++        assert_eq!(synced, all, "{io}");
++        all.retain(|key| !key.starts_with("0 since ") && !key.starts_with("0 later "));
++        assert_eq!(loaded, all, "{io}");
++    }
++}
++
++/// More keys than are kept in memory with their places: those go by a file.
++#[test]
++fn many_keys_on_disk_are_saved() {
++    const KEYS: usize = 12_000;
++    for io in io_models() {
++        let server = Server::start(io, &[]);
++        let mut conn = server.conn();
++        assert_eq!(conn.cmd("DEBUG TIER KEEP -1"), "OK");
++        let key = |i: usize| format!("{i}:{}", "k".repeat(200));
++        for from in (0..KEYS).step_by(500) {
++            let keys = from..from + 500;
++            let pairs: Vec<String> = keys.clone().map(|i| format!("{} {i}", key(i))).collect();
++            assert_eq!(conn.cmd(&format!("MSET {}", pairs.join(" "))), "OK");
++            let names: Vec<String> = keys.map(key).collect();
++            conn.cmd(&format!("DEBUG TIER DEMOTE {}", names.join(" ")));
++        }
++        conn.cmd(&format!("PEXPIREAT {} 9999999999999", key(KEYS - 1)));
++        assert_eq!(number(&mut conn, "DEBUG TIER RECORDS"), KEYS as i64, "{io}");
++        assert_eq!(conn.cmd("SAVE"), "OK", "{io}");
++        let dir = std::sync::Arc::new(tempfile::tempdir().unwrap());
++        let from = server.dir.path().join("dump.kdb");
++        std::fs::copy(from, dir.path().join("dump.kdb")).unwrap();
++        let loaded = Server::start_in(dir, io, &[]);
++        let mut loaded = loaded.conn
 ```
 
 ---
 
-### Incident Patch 3: `931a6741` (2026-12-29)
-**Commit Message**: 32-bit builds compile, and CI builds one (#1281)
+### Incident Patch 2: `bb493e48` (2027-01-01)
+**Commit Message**: Tiered storage: stop and retry after failed sync (#1303)
 
-* 32-bit builds compile; CI builds one (#1280)
-
-* The fill of a large table is reckoned in 64 bits on every target
-
-* A table's array that does not fit in the address space is refused
-
-**File**: `.github/workflows/ci.yml` (modified, +8/-0)
+**File**: `docs/design/tiered-storage-disk-architecture.md` (modified, +23/-9)
 ```diff
-@@ -135,6 +135,14 @@ jobs:
-       - name: Clippy
-         run: cargo clippy --all-targets -- -D warnings
+@@ -1,6 +1,6 @@
+ # Durable disk storage for tiered values (v1.4)
  
-+      # FreeBSD's port builds for i386 (#1280): with every feature, as it does.
-+      - name: Builds for 32 bits
-+        run: |
-+          rustup target add i686-unknown-linux-gnu
-+          sudo apt-get update -q
-+          sudo apt-get install -y -q gcc-multilib g++-multilib
-+          cargo check --target i686-unknown-linux-gnu --features lua,tls
-+
-       # Keys are bytes: a command's key argument must not go through
-       # `from_utf8` or `to_str` on its way to the store (#510). What is
-       # legitimate today is in scripts/key_utf8_allowlist.txt; the step
+-**Status:** accepted for 1.4, aligned with the engine design in `docs/design/TIERED_STORAGE.md` (#1214, #1255 and #1258, at `fa000f88`). Step 1 (§12) is in `src/tier/`, and so is the asynchronous `read` of step 2, with positional reads on threads of the module's own. The engine does not use them yet. The rest is not implemented: `read` has one queue and one budget for all callers, without the lanes and the buffer pool of §6.3, and a worker-ring adapter is still to be measured against it (§6.2). So far, I/O is buffered (§6.1), a value too long for a segment is refused (§4.1), the file of an empty segment is unlinked and never reused (§2), `append` goes on in a new segment at once after a failed sync (§7.3), and the disk bound keeps no reserve (§10.6).\
++**Status:** accepted for 1.4, aligned with the engine design in `docs/design/TIERED_STORAGE.md` (#1214, #1255 and #1258, at `fa000f88`). Step 1 (§12) is in `src/tier/`. So are the asynchronous `read` of step 2, with positional reads on threads of the module's own, `durable()` in batches, and the stop after a failed sync with `append`'s retry (§7.3). Free chunks of the extent table are returned in the background (§5), one segment is made ahead of time (§2), and `maxdisk` counts each file at its own length (§10.6). The engine uses the store only in debug builds, for tests: there is no setting for it yet, and a release build opens none. The rest is not implemented: `read` has one queue and one budget for all callers, without the lanes and the buffer pool of §6.3, and a worker-ring adapter is still to be measured against it (§6.2). There is no compaction (§9), so the disk bound keeps no reserve (§10.6). Of captures and recovery (§8, §10), the disk store has nothing yet. So far, I/O is buffered (§6.1), a value too long for a segment is refused (§4.1), and the file of an empty segment is unlinked and never reused (§2).\
+ **Author:** Parikalp Bhardwaj\
+ **Scope:** the disk module (`src/tier/`) and its contract with the KiviDB engine.\
+ **Companion:** [tiered-storage-disk-specification.md](tiered-storage-disk-specification.md) has the exact formats, state machines, crash cases, ownership and test tables, the benchmark method, and the engine behaviour this design relies on. The two files must agree. This one is enough to review the architecture and the interface.
+@@ -14,7 +14,7 @@
+ - **Pending**: an open decision. The owner is named: the maintainer, the engine side, the disk side, or both sides (§13.4).
+ - **Gate**: an implementation or validation condition, such as an engine prerequisite, a native measurement or a test that must pass (§13.5).
+ 
+-Nothing here is formally verified. The model reviewed with the engine design (74 tests, 1,000 random sequences) checks the lifetime rules in a reduced, sequential form, so it says nothing about concurrent interleavings; Loom checks are bounded models. Step 1 has its unit, fault and Loom tests, and they pass on Linux; none of them cuts the power. The tests of the later steps, crash tests included, are planned, not written or run.
++Nothing here is formally verified. The model reviewed with the engine design (74 tests, 1,000 random sequences) checks the lifetime rules in a reduced, sequential form, so it says nothing about concurrent interleavings; Loom checks are bounded models. What is in `src/tier/` has unit, fault and Loom tests, and the engine's tests of values on disk run on files too. They pass on Linux; none of them cuts the power. The tests of compaction, of records longer than a segment, and of captures and recovery in the disk store, crash tests included, are planned, not written or run.
+ 
+ ## 1. Motivation and scope
+ 
+@@ -409,16 +409,30 @@ The maintainer chose pipelined group sync, into reused segments (#1255).
+ 
+ **What happens (Accepted).**
+ - A `durable()` call fails if one of its records is past the synced end of the segment whose sync failed, whenever it is made. The demotions that wait for it fail: their records are released as never installed (§5), and the keys stay in memory. A call that names no such record is not affected, so a record that was released holds nobody up.
+-- Demotion and compaction stop. `append` refuses with `WouldBlock` until a delay has passed, then takes records into a new segment, whose first sync is the retry. Success ends the stop, and failure doubles the delay. The engine gets no other signal; `stats()` says that demotion is stopped, for `INFO`.
++- Demotion and compaction stop. `append` refuses with `WouldBlock` until a delay has passed, then takes a record into a new segment, whose first sync is the retry. Success ends the stop, and failure doubles the delay. The engine gets no other signal; `stats()` says that demotion is stopped (`demotion_stopped`), for `INFO`.
++- There is one retry at a time, whether it comes from `append` or from compaction (#1277). Until it has ended, every other `append` gets `WouldBlock`, also
 ```
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `docs/design/tiered-storage-disk-specification.md` (modified, +23/-2)
 ```diff
-@@ -143,6 +143,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -268,7 +268,7 @@ Append alignment is a checked common multiple of the read and write requirements
+ - When the tier unlinks it, snapshot and capture directories that link it keep the file. Its space counts once, under its holders (§8.3).
+ - The segment of one long record takes no other record and is never reused (Accepted, step 3, design §4.1). It goes under the same conditions as any other.
+ - A reused file takes a new number. Numbers never repeat, across restarts too: one is used only while it is below the identity file's durable limit (Accepted, design §2).
+-- A failed write or a failed sync seals the segment, and nothing more is appended to it (Proposed). After a failed sync the module goes on in a new segment (Accepted, design §7.3). Compaction may empty the sealed one like any other, up to its synced end (Accepted, design §7.3).
++- A failed write or a failed sync seals the segment, and nothing more is appended to it (Proposed). After a failed sync `append` is refused, and the module goes on in a new segment with the retry (Accepted, design §7.3). Compaction may empty the sealed one like any other, up to its synced end (Accepted, design §7.3).
+ - A new or reused file is written under a temporary name and renamed to its segment name only after its header is synced (Proposed). The tier directory is synced after that, and no record in the file counts as synced before (Accepted, #1258). If a step fails, also by a panic, there is no segment; a file that cannot be removed then counts against `maxdisk` until it is (§8.3). After a crash, a file with a segment name that the loaded snapshot does not link is unlinked at `bound()`, never reused, whatever its header says (Accepted).
  
- ### Fixed
- 
-+- **32-bit builds** (i386 and other 32-bit targets) compile (#1280). CI builds one.
-+
- - **Time series are found by their labels after a restart, whenever they were made.**
-   `TS.QUERYINDEX`, `TS.MGET`, `TS.MRANGE`, `TS.MREVRANGE` and `TS.QUERYLABELS` find
-   the series of the snapshot beside those made since.
+ **The next segment is made ahead of time (Accepted, #1277),** so that the `append` that needs it does not wait for its two syncs. There is one at the most. The `kividb-tier` thread, which also removes the files of empty segments, starts on it when a segment comes into use. The first `append` makes its own.
+@@ -561,7 +561,7 @@ The design's guarantees, numbered, each with its planned test and the engine des
+ | I17 | No disk wait under a shard lock or slot lock. Under the command gate held alone, only `read_now` where the engine design allows it: a script's undeclared keys (bounded and counted) and the applier of the replica stream and AOF replay | Lock-state assertions in debug builds; joint integration (2) |
+ | I18 | The store never opens without its lock, and never deletes unknown files | Second-process open tests; unknown-file fixtures (1) |
+ | I19 | All-hot GET/SET stays within 3 instructions per command of the tier-off build, built in, disabled, and enabled without demotion | Instruction counts and native throughput (every step) |
+-| I20 | A failed sync is never treated as a success, and no later sync makes up for it. A `durable()` call that names a record it left unsynced fails, whenever it is made; those records are never installed, and the keys keep their values in memory. Other calls are not affected. The segment is sealed; demotion and compaction stop, and resume only once a sync on a new segment succeeds. No checkpoint and no key already on disk depends on the failed sync | Failed-fsync injection: on one of several segments a sync round covers; while the next batch is being written; on the retry, with its growing delay; on compaction's copies, where no slot moves; a sync of the same segment that succeeds after the failure, which acknowledges nothing the failure left unsynced; a call made after the failure, for a record synced before it, for one it left, and for both; a checkpoint taken while demotion is stopped, which succeeds (1, 2, 3, 4) |
++| I20 | A failed sync is never treated as a success, and no later sync makes up for it. A `durable()` call that names a record it left unsynced fails, whenever it is made; those records are never installed, and the keys keep their values in memory. Other calls are not affected. The segment is sealed; demotion and compaction stop, and resume only once a retry succeeds: one at a time, whose sync began after the latest failure and covers bytes written after it. No checkpoint and no key already on disk depends on the failed sync | Failed-fsync injection: on one of several segments a sync round covers; while the next batch is being written; on the retry, with its growing delay; on another segment while the retry is under way; a sync of what was written before the failure, and one with nothing to write; appends at once, of which one is the retry; a retry whose record is released, and one with no room at the bound; on compaction's copies, where no slot moves; a sync of the same segment that succeeds after the failure, which acknowledges nothing the failure left unsynced; a call made after the failure, for a record synced before it, for one it left, and for both; a checkpoint taken while demotion is stopped, which succeeds (1, 2, 3, 4) |
+ | I21 | Corrupted location data in a snapshot is detec
 ```
 
-**File**: `src/collection_table.rs` (modified, +30/-12)
+**File**: `src/tier/disk.rs` (modified, +508/-28)
 ```diff
-@@ -16,7 +16,7 @@
- //! u32 vlen` when `LONG`, then `[u32 list position][u64 deadline]` when
- //! `TTL`, then the field and the value. A set entry is `[len:7|LONG:1]`,
- //! `u32 len` when `LONG`, then the member. A set member of at most seven
--//! bytes is no block at all: it lives in the slot, tagged by its low bit
-+//! bytes (three on a 32-bit machine) is no block at all: it lives in the slot, tagged by its low bit
- //! (a block's address is a multiple of 8). A field, value or member is at
- //! most [`MAX_LEN`] bytes; a longer one is refused with [`TooLong`] before
- //! anything is allocated.
-@@ -1000,8 +1000,9 @@ const ARRAY_SLACK: usize = 64 - 8;
- 
- impl Array {
-     fn layout(bits: u8) -> Layout {
--        let bytes = std::mem::size_of::<Group>()
-+        let bytes = 1usize
-             .checked_shl(u32::from(bits))
-+            .and_then(|groups| groups.checked_mul(std::mem::size_of::<Group>()))
-             .expect("a group array fits in memory");
-         let (bytes, align) = if bytes <= crate::value_slab::CHUNK_MAX_BLOCK {
-             (bytes, 64)
-@@ -1350,11 +1351,12 @@ unsafe fn field_of<'a>(entry: *const u8) -> &'a [u8] {
-     }
+@@ -12,6 +12,7 @@ use super::identity::{NotMade, TierDir};
+ use super::reads::{ReadLimits, Reads};
+ use super::room::{Charge, Room};
+ use super::segment::{Batch, Segment, Segments, Synced};
++use super::stop::{Retry, SyncStop};
+ use super::sync::mpsc::{Receiver, Sender, channel};
+ use super::sync::{
+     Arc, AtomicBool, Condvar, Level, Mutex, Order, Thread, park, park_timeout, wait_until,
+@@ -234,7 +235,12 @@ enum Event {
+ /// Records whose sync somebody waits for.
+ struct Awaited {
+     records: LastRecords,
+-    completer: Completer<()>,
++    waiter: Waiter,
++}
++
++enum Waiter {
++    Caller(Completer<()>),
++    Retry(Retry),
  }
  
--/// Members of up to this many bytes live in their slot.
--pub const INLINE_MEMBER: usize = 7;
-+/// Members of up to this many bytes live in their slot, which is a pointer's
-+/// size: 7, and 3 where a pointer has 32 bits.
-+pub const INLINE_MEMBER: usize = std::mem::size_of::<*mut u8>() - 1;
- 
- /// A member of at most [`INLINE_MEMBER`] bytes as its slot: low bit 1, its
--/// length at bits 1..4, its bytes at bits 8..64. No provenance: it is no
-+/// length at bits 1..4, its bytes from bit 8 on. No provenance: it is no
- /// pointer. Two members are equal exactly when their encodings are.
- #[inline]
- fn inline_member(member: &[u8]) -> Option<*mut u8> {
-@@ -1771,7 +1773,8 @@ impl Found {
- 
- #[inline]
- fn grow_at(bits: u8, max_fill: u16) -> usize {
--    (SLOTS << bits) * usize::from(max_fill) / 1000
-+    // The product is past 32 bits from some four million elements on.
-+    (((SLOTS as u64) << bits) * u64::from(max_fill) / 1000) as usize
- }
- 
- /// The fewest bits whose array holds `n` elements under `max_fill`.
-@@ -4532,10 +4535,19 @@ mod tests {
-         assert_eq!(live().1, chunks0);
+ /// Of the records asked for, the last one in each segment. A segment is synced
+@@ -322,6 +328,7 @@ struct Records<const GROUP: usize = 256, const GROUPS: usize = 256, const CHUNKS
+     batch_len: u32,
+     max_payload: u32,
+     room: Arc<Room>,
++    sync_stop: Arc<SyncStop>,
+     may_grow: MayGrow,
+     make: MakeSegment,
+     unlink: UnlinkSegment,
+@@ -416,6 +423,7 @@ impl<const GROUP: usize, const GROUPS: usize, const CHUNKS: usize> Records<GROUP
+             batch_len: options.batch_len,
+             max_payload,
+             room: Arc::new(Room::new(options.most_disk_bytes.min(most_bytes))),
++            sync_stop: Arc::default(),
+             may_grow,
+             make,
+             unlink,
+@@ -444,14 +452,25 @@ impl<const GROUP: usize, const GROUPS: usize, const CHUNKS: usize> Records<GROUP
+     /// written than there are appends under way. When that write fails the
+     /// append goes on in another segment: the records it is about were given
+     /// their ids, and are never synced.
++    ///
++    /// After a failed sync, one append is the retry, in a new segment. It seals
++    /// the one in use even when there is no room for another: no append would
++    /// use that before a retry has succeeded.
+     fn try_append(&self, record: &Record<'_>) -> io::Result<ExtentId> {
+         let len = u32::try_from(record.payload.len())
+             .ok()
+             .filter(|&len| len <= self.max_payload)
+             .and_then(record_len)
+             .ok_or(io::ErrorKind::InvalidInput)?;
++        let mut retry = None;
+         loop {
+-            self.make_room(len)?;
++            if retry.is_none() {
++                retry = SyncStop::admit(&self.sync_stop)?;
++                if retry.is_some() {
++                    self.use_segment(None);
++                }
++            }
++            self.make_room(len, &mut retry)?;
+             let id = self.table.take(&self.may_grow)?;
+             let place = {
+                 let _order = Order::enter(Level::Open);
+@@ -463,13 +482,30 @@ impl<const GROUP: usize, const GROUPS: usize, const CHUNKS: usize> Records<GROUP
+                 offset.map(|offset| batch.segment().place(offset))
+             };
+             if let Some(place) = place {
+-                return Ok(id.place(place));
++                let id = id.place(place);
++                if let Some(retry) = retry {
++                    self.sync_retry(id, retry);
++                }
++                return Ok(id);
+             }
+         }
      }
  
-+    /// Also where the slots times the fill are more than 32 bits hold.
-+    #[test]
-+    fn the_fill_of_large_arrays() {
-+        assert_eq!(grow_at(0, 875), 6);
-+        assert_eq!(grow_at(20, 875), 6_422_528);
-+        assert_eq!(grow_at(24, 875), 102_760_448);
-+        assert_eq!(bits_for(6_000_000, 875), 20);
+-    /// Leaves a batch open that has room for `len` bytes.
+-    fn make_room(&self, len: u32) -> io::Result<()> {
++    /// Has the record synced without anyone asking: who appended it may release
++    /// it instead.
++    fn sync_retry(&self, extent: ExtentId, retry: Retry) {
++        let Some((segment, offset)) = self.hold(extent) else {
++            return;
++        };
++        let mut records = LastRecords::default();
++        records.add(segment, offset);
++        let waiter = Waiter::Retry(retry);
++        self.tell(Event::Awaited(Awaited { records, waiter }));
 +    }
 +
-     #[test]
-     fn pack7_is_a_copy() {
-         let src = [0x01u8, 0x80, 0xff, 0x7f, 0x00, 0x42, 0x99];
--        for len in 0..=7 {
-+        for len in 0..=INLINE_MEMBER {
-             let mut bytes = [0u8; 8];
-             bytes[..len].copy_from_slice(&src[..len]);
-             assert_eq!(pack7(&src[..len]), u64::from_le_bytes(bytes), "{len}");
-@@ -4568,7 +4580,8 @@ mod tests {
-         assert_eq!(field_header_for(128, 1, false).size(), 2 + 8 + 129);
-         assert_eq!(member_size(14), 15);
-         assert_eq!(member_size(128), 133);
--        // Inline members: every length 0..=7, and they differ from longer ones.
-+        // Inline members: every length to `INLINE_MEMBER`, and they differ from
-+        // longer ones.
-         let mut set = SetT::with_capacity_and_seed(0, 3);
-         for len in 0..=9 {
-             let m = &b"123456789"[..len];
-@@ -4584,9 +4597,10 @@ mod tests {
-             set.iter()
-                 .filter(|m| matches!(m, MemberRef::Inline(..)))
-                 .count(),
--            8
-+            INLINE_MEMBER + 1
-         );
--        assert_eq!(set.entry_bytes, 9 + 10);
-+        let entries: usize = (INLINE_MEMBER + 1..=9).map(member_size).sum();
-+        assert_eq!(set.entry_bytes, entries);
++    /// Leaves a batch open that has room for `len` bytes. Ends `retry` when
++    /// `maxdisk` is why there is none, and no file was tried.
++    fn make_room(&self, len: u32, retry: &mut Option<Retry>) -> io::Result<()> {
+         if self.open_batch(len)? {
+             return Ok(());
+         }
+@@ -485,6 +521,9 @@ impl<const GROUP: usize, const GROUPS: usize, const CHUNKS: usize> Records<GROUP
+                 continue;
+             }
+             let Some(charge) = self.take_room_or_remove() else {
++                if !again && let Some(retry) = retry.take() {
++                    retry.no_room();
++                }
+                 return Err(io::ErrorKind::StorageFull.into());
+             };
+             // The segment in use stays so until there is another: it may have
+@@ -679,12 +718,13 @@ impl<const GROUP: usize, const GROUPS: usize, const CHUNKS: usize> Records<GROUP
+             return Completion::ready(answer);
+         }
+         let (completer, completion) = completion();
+-        self.tell(Event::Awaited(Awaited { records, completer }));
++        let waiter = Waiter::Caller(completer);
++        self.tell(Event::Awaited(Awaited { records, waiter }));
+         completion
      }
  
-     /// `allocation_size` is what the counting global allocator counts.
-@@ -5800,7 +5814,8 @@ mod tests {
-             .filter(|m| matches!(m, MemberRef::Inline(..)))
-             .map(|m| m.to_vec())
-             .collect();
--        assert_eq!(inline, members.iter().cloned().collect());
-+        let short = members.iter().filter(|m| m.len() <= INLINE_MEMBER);
-+        assert_eq!(inline, short.cloned().collect());
-         assert_eq!(set.len(), members.len() + longer.len());
-         set.check();
-         for m in members.iter().chain(&longer) {
-@@ -5852,7 +5867,10 @@ mod tests {
-     #[test]
-     fn lengths_over_the_limit_are_refused_before_allocating() {
-         assert_eq!(check_len(MAX_LEN), Ok(()));
--        assert_eq!(check_len(MAX_LEN + 1), Err(TooLong));
-+        // There is no longer one where a length has 32 bits.
-+        if let Some(over) = MAX_LEN.checked_add(1) {
-+            assert_eq!(check_len(over), Err(TooLong));
+     /// With that thread gone the event is dropped, and with it a compl
+```
+
+**File**: `src/tier/mod.rs` (modified, +11/-3)
+```diff
+@@ -28,6 +28,8 @@ pub mod reads;
+ pub mod room;
+ #[cfg(unix)]
+ pub mod segment;
++#[cfg(unix)]
++pub mod stop;
+ pub mod store;
+ mod sync;
+ 
+@@ -118,6 +120,9 @@ pub struct TierStats {
+     /// Reads refused at once, since the store was opened, because as many
+     /// waited already as may. Not those whose deadline passed.
+     pub reads_refused: u64,
++    /// A sync failed, and no retry has succeeded since:
++    /// [`SegmentStore::append`] refuses.
++    pub demotion_stopped: bool,
+     /// Snapshots published and not gone yet. More than one after a start says
+     /// that it is not settled which of them the next would find: a checkpoint
+     /// settles it.
+@@ -148,9 +153,12 @@ pub trait SegmentStore: Send + Sync {
+     ///
+     /// An error means that nothing was kept, and the value stays in memory:
+     /// `StorageFull` when the disk has reached its bound, `OutOfMemory` when
+-    /// no id can be given, `WouldBlock` for a while after a sync failed,
+-    /// `InvalidInput` when the payload is longer than the
+-    /// store keeps in one record, which is never more than `u32::MAX` bytes.
++    /// no id can be given, `WouldBlock` after a sync failed, `InvalidInput` when
++    /// the payload is longer than the store keeps in one record, which is never
++    /// more than `u32::MAX` bytes.
++    ///
++    /// After a failed sync, one record is taken each time a delay has passed.
++    /// Once such a record is synced, all are taken again.
+     fn append(&self, record: Record<'_>) -> io::Result<ExtentId>;
+ 
+     /// Done when these records are synced: only then may an entry name them.
+```
+
+**File**: `src/tier/segment.rs` (modified, +20/-15)
+```diff
+@@ -192,8 +192,13 @@ impl Segment {
+     /// An error is final: the segment is sealed, and nothing in it that was
+     /// not synced before ever counts as synced. A later sync could succeed
+     /// without having written what this one could not.
+-    pub fn sync(&self) -> io::Result<()> {
+-        self.sync_with(|file| step("segment data sync", || sync_data(file)))
++    ///
++    /// `failed` is called when the system reports an error, before the segment
++    /// shows it. Not for a segment that had failed already, or by a write.
++    pub fn sync(&self, failed: impl FnOnce()) -> io::Result<()> {
++        self.sync_with(|file| {
++            step("segment data sync", || sync_data(file)).inspect_err(|_| failed())
++        })
+     }
+ 
+     fn sync_with(&self, sync: impl FnOnce(&File) -> io::Result<()>) -> io::Result<()> {
+@@ -710,7 +715,7 @@ mod tests {
+         fill(&second, 2);
+         write(second);
+         write(first);
+-        segment.sync().unwrap();
++        segment.sync(|| {}).unwrap();
+         let name = tier.path.path().join(&tier.files()[0]);
+         let bytes = std::fs::read(name).unwrap();
+         assert_eq!(SegmentHeader::decode(&bytes).unwrap(), *segment.header());
+@@ -737,7 +742,7 @@ mod tests {
+         assert!(Batch::new(&segment, 65, 65).unwrap().is_none());
+         write(Batch::new(&segment, 1, 1).unwrap().expect("this one fits"));
+         segment.seal();
+-        segment.sync().unwrap();
++        segment.sync(|| {}).unwrap();
+         assert_eq!(synced(&segment, 4), "yyyy", "a sealed one is synced as any");
+     }
+ 
+@@ -775,7 +780,7 @@ mod tests {
+         unused.cut(0);
+         assert_eq!(unused.range(), 320..320);
+         drop(unused);
+-        segment.sync().unwrap();
++        segment.sync(|| {}).unwrap();
+         assert_eq!(batch(&segment, 1).range(), 320..384);
+         assert_eq!(
+             synced(&segment, 5),
+@@ -796,11 +801,11 @@ mod tests {
+         segment.sync_with(never_run).unwrap();
+         assert_eq!(synced(&segment, 4), "....");
+         write(0);
+-        segment.sync().unwrap();
++        segment.sync(|| {}).unwrap();
+         assert_eq!(synced(&segment, 4), "yy..", "the third is not written");
+         write(2);
+         assert_eq!(synced(&segment, 4), "yy..", "no sync since");
+-        segment.sync().unwrap();
++        segment.sync(|| {}).unwrap();
+         assert_eq!(synced(&segment, 5), "yyyy.");
+         segment.sync_with(never_run).unwrap();
+     }
+@@ -818,7 +823,7 @@ mod tests {
+         };
+         segment.sync_with(during).unwrap();
+         assert_eq!(synced(&segment, 3), "y..");
+-        segment.sync().unwrap();
++        segment.sync(|| {}).unwrap();
+         assert_eq!(synced(&segment, 3), "yyy");
+     }
+ 
+@@ -830,7 +835,7 @@ mod tests {
+         let segment = tier.add(6);
+         write(batch(&segment, 2));
+         let pending = batch(&segment, 1);
+-        segment.sync().unwrap();
++        segment.sync(|| {}).unwrap();
+         let end = segment.synced_end();
+         assert_eq!(end, 3 * BLOCK);
+         assert_eq!(segment.synced(end - 1), Synced::Yes);
+@@ -845,7 +850,7 @@ mod tests {
+         let tier = Tier::new();
+         let segment = tier.add(6);
+         write(batch(&segment, 1));
+-        segment.sync().unwrap();
++        segment.sync(|| {}).unwrap();
+         write(batch(&segment, 1));
+         let open = batch(&segment, 1);
+         let error = segment.sync_with(|_| lost()).unwrap_err();
+@@ -871,7 +876,7 @@ mod tests {
+         for fail in failures {
+             let segment = tier.add(6);
+             write(batch(&segment, 1));
+-            segment.sync().unwrap();
++            segment.sync(|| {}).unwrap();
+             write(batch(&segment, 1));
+             let failing = batch(&segment, 1);
+             write(batch(&segment, 1));
+@@ -956,11 +961,11 @@ mod tests {
+         for segment in &segments {
+             write(batch(segment, 1));
+         }
+-        segments[0].sync().unwrap();
++        segments[0].sync(|| {}).unwrap();
+         segments[1].sync_with(|_| lost()).unwrap_err();
+         let all = || segments.each_ref().map(|segment| synced(segment, 1));
+         assert_eq!(all(), ["y", "n", "."]);
+-        segments[2].sync().unwrap();
++        segments[2].sync(|| {}).unwrap();
+         assert_eq!(all(), ["y", "n", "y"]);
+     }
+ 
+@@ -1108,7 +1113,7 @@ mod tests {
+         let (again, other) = append(&new);
+         assert_eq!(again, id);
+         write(other);
+-        new.sync().unwrap();
++        new.sync(|| {}).unwrap();
+         let (found, at) = find(id);
+         assert_eq!(found.synced(at), Synced::Yes);
+         assert_eq!(asked.synced(offset), Synced::Pending);
+@@ -1291,7 +1296,7 @@ mod tests {
+             let run = || table.locate(id, |_| f());
+             std::panic::catch_unwind(std::panic::AssertUnwindSafe(run)).is_err()
+         };
+-        assert!(panics(&|| drop(segment.sync())));
++        assert!(panics(&|| drop(segment.sync(|| {}))));
+         assert!(panics(&|| write(batch(&segment, 1))));
+         asse
+```
+
+**File**: `src/tier/stop.rs` (added, +295/-0)
+```diff
+@@ -0,0 +1,295 @@
++//! Whether demotion is stopped after a failed sync, and the one retry at a time
++//! that can end that.
++//!
++//! The rules are in `docs/design/tiered-storage-disk-architecture.md` (7.3).
++
++use super::sync::{Arc, AtomicBool, Mutex};
++use std::io;
++use std::sync::atomic::Ordering::Relaxed;
++use std::time::{Duration, Instant};
++
++/// Until the first retry. Each failure after that doubles it, up to
++/// [`LONGEST`]. Loom knows no time: in its models a retry waits for none.
++const SHORTEST: Duration = match cfg!(all(test, kividb_loom)) {
++    true => Duration::ZERO,
++    false => Duration::from_millis(100),
++};
++const LONGEST: Duration = Duration::from_secs(60);
++
++#[derive(Default)]
++pub struct SyncStop {
++    /// Whether `state` has a stop, for appends to see without its lock. Relaxed
++    /// is enough: whoever learns of the failure from the segment does so behind
++    /// that one's lock, which is taken after this is set.
++    is_stopped: AtomicBool,
++    /// Taken with a segment's `syncing` or the store's `making` held. No lock is
++    /// taken with it.
++    state: Mutex<State>,
++}
++
++#[derive(Default)]
++struct State {
++    /// Syncs and retries that failed since the store was opened.
++    failures: u64,
++    stopped: Option<Stopped>,
++    /// There is a [`Retry`], maybe of before the latest failure.
++    retrying: bool,
++}
++
++struct Stopped {
++    delay: Duration,
++    until: Instant,
++}
++
++impl SyncStop {
++    /// Nothing while demotion goes on. While it is stopped, `WouldBlock`, or the
++    /// retry for the first who asks once the delay has passed.
++    pub fn admit(stop: &Arc<Self>) -> io::Result<Option<Retry>> {
++        if !stop.is_stopped() {
++            return Ok(None);
 +        }
-         TEST_MAX_LEN.with(|limit| limit.set(100));
-         let (blocks0, ..) = live();
-         let mut hash = HashT::with_capacity_and_seed(0, 31);
-```
-
-**File**: `src/commands/bitmap.rs` (modified, +1/-1)
-```diff
-@@ -1117,7 +1117,7 @@ fn bitfield_set(bytes: &mut [u8], encoding: &str, bit_offset: usize, value: i64)
-         None => return,
-     };
-     let val = value as u64;
--    debug_assert!(bytes.len() >= (bit_offset + bits as usize).div_ceil(8));
-+    debug_assert!(bytes.len() as u64 >= (bit_offset as u64 + u64::from(bits)).div_ceil(8));
-     for i in 0..bits as usize {
-         let global_bit = bit_offset + i;
-         let byte_i = global_bit / 8;
-```
-
-**File**: `src/commands/mod.rs` (modified, +0/-1)
-```diff
-@@ -89,7 +89,6 @@ mod set_expiry;
- mod sets;
- pub mod slowlog;
- // HSCAN and SSCAN over the large form of hashes and sets (#770).
--#[cfg(target_pointer_width = "64")]
- mod table_scan;
- // `pub(crate)` only so `replication::script_feed` can share XADD's option scan
- // when rewriting an auto-generated ID; the handlers themselves stay internal.
-```
-
-**File**: `src/lib.rs` (modified, +0/-1)
-```diff
-@@ -20,7 +20,6 @@ pub mod acl;
- pub mod aof;
- pub mod cluster;
- pub mod cmdstats;
--#[cfg(target_pointer_width = "64")]
- pub mod collection_table;
- pub mod command_gate;
- pub mod commands;
-```
-
-**File**: `src/main.rs` (modified, +0/-1)
-```diff
-@@ -21,7 +21,6 @@ pub mod client_registry;
- pub mod cluster;
- pub mod cmdstats;
- // The large form of hashes and sets (#764); nothing uses it yet.
--#[cfg(target_pointer_width = "64")]
- mod collection_table;
- pub mod command_gate;
- mod commands;
++        let mut state = stop.state.lock();
++        let Some(stopped) = &state.stopped else {
++            return Ok(None);
++        };
++        if state.retrying || Instant::now() < stopped.until {
++            return Err(io::ErrorKind::WouldBlock.into());
++        }
++        state.retrying = true;
++        Ok(Some(Retry {
++            stop: stop.clone(),
++            failures: state.failures,
++            end: End::Failed,
++        }))
++    }
++
++    /// Called before anyone can learn of the failure from the segment: whoever
++    /// does finds demotion stopped.
++    pub fn sync_failed(&self) {
++        self.fail(&mut self.state.lock());
++    }
++
++    fn fail(&self, state: &mut State) {
++        state.failures += 1;
++        let longer = |last: &Stopped| (last.delay * 2).min(LONGEST);
++        let delay = state.stopped.as_ref().map_or(SHORTEST, longer);
++        let until = Instant::now() + delay;
++        state.stopped = Some(Stopped { delay, until });
++        self.is_stopped.store(true, Relaxed);
++    }
++
++    pub fn is_stopped(&self) -> bool {
++        self.is_stopped.load(Relaxed)
++    }
++
++    #[cfg(test)]
++    pub fn delay(&self) -> Option<Duration> {
++        self.state
++            .lock()
++            .stopped
++            .as_ref()
++            .map(|stopped| stopped.delay)
++    }
++
++    /// Has the delay pass this long from now.
++    #[cfg(test)]
++    pub fn set_left(&self, left: Duration) {
++        if let Some(stopped) = &mut self.state.lock().stopped {
++            stopped.until = Instant::now() + left;
++        }
++    }
++}
++
++/// The right to end the stop, which one at a time has. It is taken before the
++/// bytes are written whose sync is the retry, and goes with them from owner to
++/// owner. Dropping it counts as a failure, so that nobody can keep it.
++#[must_use]
++pub struct Retry {
++    stop: Arc<SyncStop>,
++    /// How many there were when it began. With more by its end, its sync says
++    /// nothing of the latest.
++    failures: u64,
++    end: End,
++}
++
++enum End {
++    Synced,
++    NoRoom,
++    Failed,
++}
++
++impl Retry {
++    /// What was written since it began is synced.
++    pub fn synced(mut self) {
++        self.end = End::Synced;
++    }
++
++    /// Nothing was tried: the next one need not wait.
++    pub fn no_room(mut self) {
++        self.end = End::NoRoom;
++    }
++}
++
++impl Drop for Retry {
++    fn drop(&mut self) {
++        let mut state = self.stop.state.lock();
++        state.retrying = false;
++        if state.failures != self.failures {
++            return;
++        }
++        match self.end {
++            End::Synced => {
++                state.stopped = None;
++                self.stop.is_stopped.store(false, Relaxed);
++            }
++            End::NoRoom => {}
++            End::Failed => self.stop.fail(&mut state),
++        }
++    }
++}
++
++#[cfg(all(test, not(kividb_loom)))]
++mod tests {
++    use super::*;
++
++    fn admit(stop: &Arc<SyncStop>) -> Option<Retry> {
++        SyncStop::admit(stop).unwrap()
++    }
++
++    fn refused(stop: &Arc<SyncStop>) -> bool {
++        assert!(stop.is_stopped());
++        let refused = SyncStop::admit(stop).err();
++        refused.is_some_and(|e| e.kind() == io::ErrorKind::WouldBlock)
++    }
++
++    fn retry(stop: &Arc<SyncSto
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1295** (2026-12-30): CLIENT KILL answers once the killed connections have ended (@murtazayusuf)
-- **PR #1294** (2026-12-30): Replies as clients of Redis and Valkey expect them: BYPOLYGON, ACL, slow log, VADD, GEOPOS, INFO (@murtazayusuf)
-- **PR #1293** (2026-12-30): CLIENT TRACKING REDIRECT takes the client's own id (@murtazayusuf)
-- **PR #1292** (2026-12-30): RELEASING: a backport needs build-repos.sh too (@murtazayusuf)
-- **PR #1291** (2026-12-30): Release: a patch of an older minor does not become the latest release (@murtazayusuf)
-- **PR #1288** (2026-12-30): Tiered storage: the engine runs on the disk store, and CI tests it on files (@murtazayusuf)
+- **PR #1304** (2027-01-01): Tiered storage: saves, full syncs and backups read records by place (@murtazayusuf)
+- **PR #1303** (2027-01-01): Tiered storage: stop and retry after failed sync (@Parikalp-Bhardwaj)
+- **PR #1302** (2027-01-01): README: Docker commands use v1.3.3 (@murtazayusuf)
+- **PR #1301** (2026-12-31): 1.3.3 on master: version, changelog, results (@murtazayusuf)
+- **PR #1300** (2026-12-31): Tiered storage: count disk space in bytes (@Parikalp-Bhardwaj)
+- **PR #1299** (2026-12-31): Tiered storage: pre-create the next segment (@Parikalp-Bhardwaj)
 
 ---
 
@@ -1898,31 +2759,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. RELEASING: a backport needs build-repos.sh too
+## X. Tiered storage: saves, full syncs and backups read records by place
 
 **RULE**:
-When implementing operations in `docs/RELEASING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/aof.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a3774110`: RELEASING: a backport needs build-repos.sh too. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e216a00e`: Tiered storage: saves, full syncs and backups read records by place. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/RELEASING.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/aof.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-calls, `scripts/release/newest.sh` and `packaging/repos/build-repos.sh`.
+    // It may wait for another capture, and ending one that failed may take a
+    // while: neither with writes held.
+    let mut turn =
+        crate::snapshot::on_disk::Turn::take(crate::tier::capture::CaptureKind::Checkpoint)
+            .inspect_err(|_| {
+                if aof_on {
+                    put_log_back();
+                    let _ = remove_if_there(TURN_OVER_TMP);
+                }
+            })?;
+    let frozen =
+        crate::snapshot::freeze_disk_at_cut(&mut turn, store, Some(index_store), cut.as_ref());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-calls, and `scripts/release/newest.sh`.
+    let frozen = crate::snapshot::freeze_disk_at_cut(store, Some(index_store), cut.as_ref());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a3774110` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e216a00e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

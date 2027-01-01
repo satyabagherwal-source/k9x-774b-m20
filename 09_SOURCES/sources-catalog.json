@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "afe60fe7",
+    "sourceVersion": "e216a00e",
     "license": "AGPL-3.0",
-    "contentHash": "6252cf3dc4c6bc8c60cac5416667d5bbb28a105f67fff3fd29adf00720551680",
-    "lastHarvestedAt": "2026-12-30T23:04:14.412Z",
+    "contentHash": "d465390ca99c5a2cff9cd2b0b45dbeb9381d255d52de57ba7cbbe2830e08b970",
+    "lastHarvestedAt": "2027-01-01T09:27:48.127Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {
@@ -13705,8 +13705,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
     "sourceVersion": "hf-xingchen-agi-xing4.1-preview-nvfp4",
     "license": "Open-Source",
-    "contentHash": "2b4815f8d461ea6216e0216ebb6d27f55106671b009178be1e988a9040eea752",
-    "lastHarvestedAt": "2026-12-18T02:39:58.836Z",
+    "contentHash": "72e5b7cf79be1884b9657d33f726d14121ffcdedf93cb1b902f6a0716531a1ef",
+    "lastHarvestedAt": "2027-01-01T09:29:22.061Z",
     "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4"
   },
   "spree-spree": {

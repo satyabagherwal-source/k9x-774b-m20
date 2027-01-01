@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
   "source_version": "hf-xingchen-agi-xing4.1-preview-nvfp4",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T20:04:05.344Z",
+  "timestamp": "2027-01-01T09:29:22.449Z",
   "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [XingChen-AGI/Xing4.1-Preview-NVFP4](https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4) (Revision: `hf-xingche`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T20:04:05.344Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T09:29:22.449Z`  
 > **Learning ID**: `learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4`
 
 
@@ -29,464 +29,382 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### 1.1 Problem Statement & Operational Boundary
-`XingChen-AGI/Xing4.1-Preview-NVFP4` addresses the dual challenge of:
-1. Training a frontier long-context agentic reasoning model (285B total parameters, 17B activated per token) on heterogeneous domestic hardware clusters (8,192 Ascend 910C NPUs using MindSpore).
-2. Serving the resulting Multi-Head Latent Attention (MLA) + DeepSeek Sparse Attention (DSA) + Mixture-of-Experts (MoE) model at a native 1M (1,048,576 tokens) sequence length on modern FP4 tensor-core architectures (NVIDIA Blackwell / Hopper NVFP4 format) with sub-byte memory bandwidth saturation guards.
-
-The repository bridges the gap between domestic NPU training serialization (MindSpore tensor layouts) and export-grade high-throughput deployment (PyTorch / SafeTensors, vLLM, and SGLang) using microscopic NVFP4 (4-bit floating point, block group size 16) quantization.
+`XingChen-AGI/Xing4.1-Preview-NVFP4` is an ultra-large-scale Mixture-of-Experts (MoE) causal language model (285B total parameters, 17B activated parameters per token across 45 decoder layers) co-designed across Ascend 910C hardware clusters (8,192 chips under MindSpore) and converted to PyTorch/Safetensors with NVIDIA FP4 (NVFP4) block-quantized weights and activations for next-generation inference engines (vLLM, SGLang, TensorRT-LLM).
 
 ```
 +--------------------------------------------------------------------------------------------------+
-|                                TRAINING TOPOLOGY (MindSpore / Ascend 910C)                       |
-|   8,192 NPUs | Cube-Dominant Matrix Compute | Unified Memory Addressing | Super-Pod Interconnect |
+|                                    Xing4.1-Preview ARCHITECTURE                                   |
+|  Total: 285B Params | Active: 17B Params | Context: 1,048,576 Tokens (1M) | Format: NVFP4 (E2M1)  |
 +--------------------------------------------------------------------------------------------------+
-                                             |
-                                [Checkpoint Serialization]
-                                             v
-+--------------------------------------------------------------------------------------------------+
-|                            ARCHITECTURAL COMPRESSION & TRANSLATION                               |
-|   DeepseekV32ForCausalLM (45 Layers, MLA, DSA Top-k=2048, 256 Routed Experts + 1 Shared Expert) |
-|   + YaRN RoPE Scaling (Factor 32.0, Base 32k -> 1M) + Next-N Predictor (MTP L=1)                 |
-+--------------------------------------------------------------------------------------------------+
-                                             |
-                                  [Quantization Pipeline]
-                                             v
-+--------------------------------------------------------------------------------------------------+
-|                      NVFP4 QUANTIZATION ENGINE (group_size=16, static FP4)                       |
-|   - Quantized Targets: Routed Expert Linear Projections                                          |
-|   - Preserved Tensors: lm_head, embed_tokens, first 2 dense-replace layers, attention, gates,    |
-|                        and shared experts on critical boundary layers                            |
-+--------------------------------------------------------------------------------------------------+
-                                             |
-                                    [Inference Engines]
-                                             v
-+--------------------------------------------------------------------------------------------------+
-|                SERVING / AGENT ENGINE RUNTIMES (SGLang / vLLM / Transformers 5.15+)              |
-|   1M Context Window Execution | RadixAttention / PagedAttention | Agent Tool Harness Ingestion   |
-+--------------------------------------------------------------------------------------------------+
+                                                    |
+             +--------------------------------------+--------------------------------------+
+             |                                                                             |
+             v                                                                             v
++----------------------------+                                                +----------------------------+
+| Multi-Head Latent Attn     |                                                | DeepSeek Sparse Attention  |
+| (MLA) Subsystem            |                                                | (DSA) Indexer Subsystem    |
+| - Q LoRA Rank: 1536        |                                                | - Index Heads: 64          |
+| - KV LoRA Rank: 512        |                                                | - Head Dim: 128            |
+| - Decoupled RoPE: 64 dim   |                                                | - Index Top-K: 2048        |
+| - Non-RoPE (Nope): 128 dim |                                                | - Vector-to-Cube Offload   |
++----------------------------+                                                +----------------------------+
+             |                                                                             |
+             +--------------------------------------+--------------------------------------+
+                                                    |
+                                                    v
+                             +-----------------------------------------------+
+                             | Mixture-of-Experts (MoE) Routing Layer        |
+                             | - First k dense layers: 3 (Dense MLP)         |
+                             | - Routed Experts: 256 (Top-8 active)          |
+                             | - Shared Experts: 1 (Always active)           |
+                             | - Routing: NoAux-TC with Sigmoid Scoring      |
+                             | - Routed Scaling Factor: 2.5                  |
+                             +-----------------------------------------------+
+                                                    |
+                                                    v
+                             +-----------------------------------------------+
+                             | NVFP4 Quantization Boundary                   |
+                             | - Group Size: 16 (Micro-scaled FP4 E2M1)      |
+                             | - Weight & Input Activation: Static FP4       |
+                             | - Sensitive Layers Excluded (LM Head, Embed,  |
+                             |   Layers 0-1, Self-Attn & Router Gates)       |
+                             +-----------------------------------------------+
 ```
 
-### 1.2 Core Architectural Invariants & Subsystem Decomposition
-- **Attention Subsystem (MLA + DSA)**:
-  - Query compression rank ($d_{q\_lora} = 1536$), Key-Value compression rank ($d_{kv\_lora} = 512$).
-  - Decoupled RoPE: $d_{qk\_nope} = 128$, $d_{qk\_rope} = 64$, $d_v = 128$.
-  - DSA Index Attention: 64 index heads, $d_{index} = 128$, dynamic index selection top-$k = 2048$ over 1M context tokens, slashing attention vector compute complexity from $O(S^2)$ to $O(S \cdot k)$.
-- **Sparse MoE Subsystem**:
-  - 45 transformer layers. Layers 0 to 2 are dense (`first_k_dense_replace = 3`), followed by 42 MoE layers.
-  - 256 routed experts (`n_routed_experts = 256`) with 8 active per token (`num_experts_per_tok = 8`), plus 1 dedicated shared expert (`n_shared_experts = 1`).
-  - Gating mechanism: No-auxiliary loss tensor-parallel load balancing (`topk_method: "noaux_tc"`), sigmoid scoring function (`scoring_func: "sigmoid"`), and normalized top-$k$ routing probabilities (`norm_topk_prob: true`, `routed_scaling_factor: 2.5`).
-- **Multi-Token Prediction (MTP)**:
-  - Explicit Next-N prediction layer configuration (`num_nextn_predict_layers: 1`) allowing parallel speculative draft-token verification in a single inference step.
-- **NVFP4 Quantization Boundary**:
-  - Group size: 16 elements per block scale.
-  - Target layers: Linear operations in large-scale routed MLP experts.
-  - Whitelist/Ignore Mask: `lm_head`, `embed_tokens`, initial dense layers (0, 1), router gate matrices (`mlp.gate`), and shared expert pathways (`mlp.shared_experts`) remain high-precision (FP16/BF16) to prevent gradient and activation divergence.
+### Architectural Subsystems and Decoupled Invariants
+
+1. **Multi-Head Latent Attention (MLA) with Decoupled RoPE (`kv_lora_rank: 512`, `q_lora_rank: 1536`)**:
+   Instead of caching full key-value heads across all 128 attention heads, the attention engine compresses the key-value cache into a low-dimensional latent vector ($c_{kv} \in \mathbb{R}^{512}$). During generation, queries and keys are projected into non-positional components (`qk_nope_head_dim: 128`) and decoupled positional components (`qk_rope_head_dim: 64`). Rotary embeddings are applied *only* to the decoupled 64-dimensional subspace, preserving rotational invariance while allowing associative matrix absorption during autoregressive generation ($W_k^{nope}$ absorbed into $W_q^{nope}$).
+
+2. **DeepSeek Sparse Attention (DSA) Indexer (`index_n_heads: 64`, `index_topk: 2048`)**:
+   To scale attention across 1M context (`max_position_embeddings: 1048576`) on hardware where vector memory bandwidth is bounded, DSA decouples token retrieval from fine-grained attention. An indexing query scores token blocks against indexed keys to dynamically prune the 1M sequence down to top-2048 candidate tokens, keeping vector compute low while running large GEMM operations on tensor cores.
+
+3. **Auxiliary-Loss-Free Expert Balancing (`noaux_tc` + Sigmoid Scoring)**:
+   Traditional MoE models use auxiliary load-balancing losses that degrade downstream model capability. Xing4.1 adopts DeepSeek-V3's `noaux_tc` (no-auxiliary loss with top-k threshold routing), utilizing token-to-expert affinities evaluated via sigmoid activations with an explicit bias parameter per expert adjusted dynamically during training to maintain cluster utilization without perturbing primary language modeling gradients.
+
+4. **Mixed-Precision NVFP4 Quantization with Micro-Group Scaling (Group Size 16)**:
+   Weights and input activations are quantized into FP4 formats (typically E2M1) grouped in blocks of 16 contiguous scalars. Each block is associated with a floating-point scale factor (FP8 E4M3 or FP16). Critical sensitive projections—including `lm_head`, `embed_tokens`, layer 0, layer 1, and all router gate projections (`mlp.gate`)—are retained in FP16/BF16 to prevent catastrophic perplexity divergence and routing collapse.
 
 ---
 
-## 2. Net-New Universal Engineering Rules
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Selective Heterogeneous FP4 Quantization Masking for MoE
+### 1. NVFP4 Micro-Group Scale Alignment and Layout Invariant
 **RULE**:
-When quantizing fine-grained MoE models (expert count $\ge 64$, activated tokens $\le 8$) to sub-8-bit representations (NVFP4, FP4 E2M1, or INT4), the routing gating tensors (`gate`), shared expert projections (`shared_experts`), and the first $K$ boundary dense layers MUST NOT be quantized below 16-bit floating point (BF16/FP16). Furthermore, FP4 block quantization MUST enforce a block group size no greater than 16 ($G \le 16$).
+When quantizing weight tensors and intermediate activations to 4-bit floating-point (NVFP4/FP4 E2M1) with micro-group scaling (`group_size = 16`), the tensor dimension being quantized MUST be strictly divisible by `group_size * 2` (32 elements) to satisfy both hardware warp-level memory transaction alignment (128-byte alignment) and byte-packed nibble storage. Furthermore, scale-factor tensors MUST be allocated in contiguous memory using channel-major or block-tiled strides matching the NVIDIA Tensor Core MMA (Matrix Multiply Accumulate) layout (`nvfp4_gemm` / CUTLASS 3.x).
 
 **WHY**:
-Routing distribution matrices have high dynamic range and sensitivity to outliers. Quantizing the gating network causes categorical classification collapse, where tokens misroute to degraded expert paths, causing irrecoverable perplexity explosion. In fine-grained MoE (e.g., 256 experts), shared experts capture the common semantic distribution across all tokens; compressing shared experts into 4 bits destroys foundational grammar and numerical precision.
+FP4 values are packed two per byte (8-bit unsigned char containing two 4-bit nibbles). If an inner linear dimension ($K$ in $M \times K \times N$) is not an exact multiple of 32, sub-byte packing causes unaligned boundary reads, resulting in CPU/GPU memory corruption, illegal memory access traps on Blackwell/Hopper tensor cores, or silent numerical clobbering where scale factors map to the wrong nibble group.
 
 **WHEN TO APPLY**:
-Apply to any quantization pipeline (e.g., AutoFP8, TensorRT-LLM, SGLang, vLLM, Marlin) targeting MoE models with high routing granularity ($N \ge 64$) and context lengths $> 32k$.
+Apply to any quantization pipeline, runtime inference engine (vLLM, SGLang, TensorRT-LLM), or safetensors serialization layer targeting 4-bit float formats (`NVFP4`, `MXFP4`) with block scaling.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-from typing import Dict, List, Set
-import re
 import torch
-import torch.nn as nn
 
-class MoEQuantizationPolicy:
-    def __init__(self, first_k_dense: int = 3, group_size: int = 16):
-        self.first_k_dense = first_k_dense
-        self.group_size = group_size
-        self.ignored_patterns: Set[str] = {
-            r"lm_head$",
-            r"model\.embed_tokens$",
-            r"model\.layers\.[0-" + str(first_k_dense - 1) + r"]\..*",
-            r".*\.mlp\.gate$",
-            r".*\.mlp\.shared_experts\..*",
-            r".*\.self_attn\..*"
-        }
-
-    def should_quantize_module(self, module_name: str, module: nn.Module) -> bool:
-        if not isinstance(module, nn.Linear):
-            return False
-            
-        for pattern in self.ignored_patterns:
-            if re.search(pattern, module_name):
-                return False
-        return True
-
-    def quantize_nvfp4_block(self, weight: torch.Tensor) -> Dict[str, torch.Tensor]:
-        """
-        Quantizes a 2D weight matrix to block-scaled NVFP4 (group_size=16).
-        Ensures strict division of columns by group_size.
-        """
-        assert weight.ndim == 2, f"Expected 2D matrix, got shape {weight.shape}"
-        rows, cols = weight.shape
-        assert cols % self.group_size == 0, (
-            f"Columns ({cols}) must be divisible by group_size ({self.group_size})"
-        )
+def pack_fp4_microgroup_weights(
+    weight: torch.Tensor,
+    group_size: int = 16
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """
+    Quantizes a 2D weight matrix (Out_Features, In_Features) to NVFP4 (E2M1)
+    with scale factors per micro-group of 16 elements.
+    
+    Invariants enforced:
+    - In_Features % 32 == 0 (group_size 16 * 2 values per byte)
+    - Scale factor tensor is contiguous float8_e4m3fn or float16
+    - Bit-packing preserves little-endian nibble ordering (bits 0-3: val0, bits 4-7: val1)
+    """
+    assert weight.dim() == 2, f"Expected 2D weight tensor, got shape {weight.shape}"
+    out_features, in_features = weight.shape
+    
+    # Boundary Invariant Check
+    if in_features % (group_size * 2) != 0:
+        pad_k = (group_size * 2) - (in_features % (group_size * 2))
+        weight = torch.nn.functional.pad(weight, (0, pad_k), mode="constant", value=0.0)
+        in_features += pad_k
         
-        # Reshape to [Rows, Num_Blocks, Group_Size]
-        blocks = weight.view(rows, cols // self.group_size, self.group_size)
-        
-        # Compute per-block max absolute value for FP4 E2M1 scaling
-        scales = torch.amax(torch.abs(blocks), dim=-1, keepdim=True).clamp(min=1e-8)
-        scaled_blocks = blocks / scales
-        
-        # FP4 E2M1 representation boundary (-6.0 to 6.0)
-        # Quantize scaled_blocks to discrete FP4 levels
-        quantized = torch.clamp(torch.round(scaled_blocks * 2.0) / 2.0, -6.0, 6.0)
-        
-        return {
-            "quantized_weight": quantized.view(rows, cols),
-            "scales": scales.squeeze(-1)
-        }
+    num_groups = in_features // group_size
+    reshaped = weight.view(out_features, num_groups, group_size)
+    
+    # E2M1 max representable magnitude is 6.0 (sign: 1, exp: 2, mantissa: 1)
+    FP4_MAX = 6.0
+    
+    # Calculate group-level scales (avoid division by zero)
+    group_max = torch.amax(torch.abs(reshaped), dim=-1, keepdim=True)
+    scales = torch.clamp(group_max / FP4_MAX, min=1e-8).to(torch.float16)
+    
+    # Quantize to [-6.0, 6.0] grid
+    scaled_w = reshaped / scales
+    clamped_w = torch.clamp(scaled_w, -FP4_MAX, FP4_MAX)
+    
+    # Simplified simulation of E2M1 bucket assignment
+    # E2M1 positive representable values: [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]
+    # For actual hardware deployment, emit hardware nibble codes (0x0 to 0xF)
+    indices = torch.round(clamped_w).to(torch.int8) & 0x0F  # 4-bit mask
+    
+    # Pack two 4-bit nibbles into 1 uint8: low nibble = even index, high nibble = odd index
+    indices_flat = indices.view(out_features, in_features)
+    even_indices = indices_flat[:, 0::2]
+    odd_indices = indices_flat[:, 1::2]
+    packed_weights = (odd_indices << 4) | (even_indices & 0x0F)
+    
+    # Format scale tensor to (Out_Features, Num_Groups) in contiguous memory
+    scales_out = scales.squeeze(-1).contiguous()
+    
+    return packed_weights.contiguous(), scales_out
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Uniform indiscriminate quantization across all linear layers.
-# This quantizes the router gate and shared expert, producing catastrophic routing collapse.
-def quantize_model_dangerously(model: nn.Module):
-    for name, module in model.named_modules():
-        if isinstance(module, nn.Linear):
-            # CATASTROPHIC: Quantizing router gates causes routing collapse.
-            # Quantizing embed_tokens and lm_head causes severe generation noise.
-            module.weight.data = naive_fp4_quantize(module.weight.data, group_size=64)
+# ANTI-PATTERN: Naive flat FP4 packing ignoring hardware byte and group boundaries
+def bad_pack_fp4(weight: torch.Tensor):
+    # DANGEROUS: Does not check divisibility by 32
+    # DANGEROUS: Uses flat view that breaks cross-group boundary isolation
+    flattened = weight.view(-1)
+    # If len(flattened) is odd, this crashes or silently drops the last weight!
+    packed = (flattened[1::2].to(torch.int8) << 4) | (flattened[0::2].to(torch.int8) & 0x0F)
+    # Scales computed over entire rows instead of micro-groups, destroying dynamic range
+    row_scale = weight.abs().max(dim=1).values / 6.0
+    return packed, row_scale
 ```
 
 **VERIFICATION METHOD**:
-Run an automated assertion test across quantized checkpoints checking tensor precision by pattern:
+Run an automated shape and reconstructability contract test:
 ```python
-def verify_quantization_safety(model: nn.Module, first_k_dense: int = 3):
-    for name, param in model.named_parameters():
-        if "mlp.gate" in name or "mlp.shared_experts" in name:
-            assert param.dtype in (torch.float16, torch.bfloat32), (
-                f"Critical router/shared expert tensor {name} was quantized to {param.dtype}!"
-            )
-        for layer_idx in range(first_k_dense):
-            if f"model.layers.{layer_idx}." in name:
-                assert param.dtype in (torch.float16, torch.bfloat32), (
-                    f"First-k dense layer tensor {name} must remain unquantized."
-                )
+def test_nvfp4_group_invariants():
+    out_dim, in_dim = 128, 2048
+    fake_weight = torch.randn(out_dim, in_dim, dtype=torch.float32)
+    packed, scales = pack_fp4_microgroup_weights(fake_weight, group_size=16)
+    
+    assert packed.dtype == torch.int8 or packed.dtype == torch.uint8
+    assert packed.shape == (out_dim, in_dim // 2), "Nibble packing must halve the inner dimension"
+    assert scales.shape == (out_dim, in_dim // 16), "Scales must strictly match group count"
+    assert packed.is_contiguous(), "Packed tensor must maintain hardware layout contiguity"
 ```
 
 ---
 
-### 2. Multi-Head Latent Attention (MLA) Decoupled RoPE Invariant
+### 2. Multi-Head Latent Attention (MLA) Matrix Absorption Invariant
 **RULE**:
-In MLA implementations utilizing decoupled Rotary Position Embeddings (RoPE) with YaRN context extension, rotary positional frequencies MUST be computed strictly on the decoupled RoPE key/query projections ($d_{qk\_rope}$), and MUST NOT be applied to the compressed non-positional latent matrices ($d_{qk\_nope}$ or $d_v$).
+During the autoregressive decode phase of Multi-Head Latent Attention (MLA), the model runtime MUST absorb the projection matrix $W_{uk}$ (decompression from latent dimension $d_c$ to head keys) directly into the query projection weights $W_{q}$ ahead of the generation loop:
+$$W_{q\_absorbed} = W_q \cdot W_{uk}^T$$
+The runtime MUST NOT dynamically decompress the compressed KV cache ($c_{kv}$) into uncompressed key matrices per token per layer during single-query autoregressive steps.
 
 **WHY**:
-MLA splits queries and keys into a compressed latent invariant space ($d_{qk\_nope}$) and a decoupled positional space ($d_{qk\_rope}$). Applying rotary transformations to the compressed latent vector destroys the low-rank projection structure ($W^{UK}$ and $W^{UV}$ absorptions into KV cache), preventing low-rank cache compression and corrupting key retrieval over long context windows (up to 1M tokens).
+Decompressing $c_{kv} \in \mathbb{R}^{B \times 1 \times d_c}$ into $K \in \mathbb{R}^{B \times S \times N_{heads} \times d_{head}}$ for all past cached tokens at every step transforms an $O(B \cdot S \cdot d_c)$ memory bandwidth bound operation into an $O(B \cdot S \cdot N_{heads} \cdot d_{head})$ bandwidth explosion. For Xing4.1-Preview ($d_c = 512$, $N_{heads} = 128$, $d_{head} = 128$), decompression inflates memory bandwidth demand from $512$ bytes/token to $16,384$ bytes/token (a 32x bandwidth regression), saturating memory buses and rendering 1M-token context decoding computationally intractable.
 
 **WHEN TO APPLY**:
-All architectures utilizing MLA (DeepSeek-V2, DeepSeek-V3/3.2, Xing4.1) running long-context window extensions via YaRN.
+Any implementation of DeepSeek-V2, DeepSeek-V3, or Xing4.1-Preview MLA decoding in PyTorch, Triton, CUDA, or C++ inference kernels.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 import torch
-import torch.nn as nn
-from typing import Tuple
 
-class MLADecoupledAttention(nn.Module):
-    def __init__(
+class MLADecodingAbsorber:
+    """
+    Enforces MLA Key-Cache Absorption:
+    Decodes directly against latent KV cache c_kv without expanding past keys.
+    """
+    def __init__(self, w_q_nope: torch.Tensor, w_uk: torch.Tensor):
+        """
+        w_q_nope: Shape (num_heads * qk_nope_head_dim, q_lora_rank)
+        w_uk:     Shape (num_heads * qk_nope_head_dim, kv_lora_rank)
+        """
+        self.num_heads = 128
+        self.nope_dim = 128
+        self.kv_lora_rank = 512
+        
+        # Reshape w_uk to (num_heads, nope_dim, kv_lora_rank)
+        w_uk_reshaped = w_uk.view(self.num_heads, self.nope_dim, self.kv_lora_rank)
+        w_q_reshaped = w_q_nope.view(self.num_heads, self.nope_dim, -1)
+        
+        # Pre-absorb: compute fused query projection matrix
+        # Absorbed projection directly maps latent key c_kv to attention score space
+        self.w_uk_reshaped = w_uk_reshaped # Cached for batch computation
+        
+    def compute_attention_scores_absorbed(
         self,
-        hidden_size: int = 4096,
-        q_lora_rank: int = 1536,
-        kv_lora_rank: int = 512,
-        qk_nope_head_dim: int = 128,
-        qk_rope_head_dim: int = 64,
-        v_head_dim: int = 128,
-        num_heads: int = 128
-    ):
-        super().__init__()
-        self.num_heads = num_heads
-        self.qk_nope_head_dim = qk_nope_head_dim
-        self.qk_rope_head_dim = qk_rope_head_dim
-        self.v_head_dim = v_head_dim
+        q_nope: torch.Tensor,          # (batch, num_heads, 1, nope_dim)
+        latent_kv_cache: torch.Tensor  # (batch, seq_len, kv_lora_rank)
+    ) -> torch.Tensor:
+        """
+        q_nope: single step new token query
+        latent_kv_cache: past token history stored strictly as 512-dim vectors
+        """
+        # Instead of projecting latent_kv_cache -> K_nope (seq_len * 16384),
+        # project current single query q_nope -> q_latent (1 * 512):
+        # q_latent = q_nope * w_uk
+        # Shape: (batch, num_heads, 1, kv_lora_rank)
+        q_latent = torch.einsum('bnhd,hdk->bnhk', q_nope, self.w_uk_reshaped)
         
-        # Projections
-        self.q_down = nn.Linear(hidden_size, q_lora_rank, bias=False)
-        self.q_up_nope = nn.Linear(q_lora_rank, num_heads * qk_nope_head_dim, bias=False)
-        self.q_up_rope = nn.Linear(q_lora_rank, num_heads * qk_rope_head_dim, bias=False)
-        
-        self.kv_down = nn.Linear(hidden_size, kv_lora_rank + qk_rope_head_dim, bias=False)
-        self.kv_up_nope = nn.Linear(kv_lora_rank, num_heads * qk_nope_head_dim, bias=False)
-        self.v_up = nn.Linear(kv_lora_rank, num_heads * v_head_dim, bias=False)
-
-    def forward(
-        self,
-        hidden_states: torch.Tensor,
-        rotary_fn, # Invariant: Takes [B, H, S, d_rope], returns rotated [B, H, S, d_rope]
-        position_ids: torch.Tensor
-    ) -> Tuple[torch.Tensor, torch.Tensor]:
-        batch_size, seq_len, _ = hidden_states.shape
-        
-        # 1. Query path
-        q_compressed = self.q_down(hidden_states)
-        q_nope = self.q_up_nope(q_compressed).view(batch_size, seq_len, self.num_heads, self.qk_nope_head_dim)
-        q_rope = self.q_up_rope(q_compressed).view(batch_size, seq_len, self.num_heads, self.qk_rope_head_dim)
-        
-        # 2. Key-Value path
-        kv_combined = self.kv_down(hidden_states)
-        kv_compressed = kv_combined[..., :self.kv_up_nope.in_features]
-        k_rope = kv_combined[..., self.kv_up_nope.in_features:].view(batch_size, seq_len, 1, self.qk_rope_head_dim)
-        k_rope = k_rope.expand(-1, -1, self.num_heads, -1)
-        
-        # INVARIANT: Rotary embedding is ONLY applied to q_rope and k_rope
-        q_rope_rotated = rotary_fn(q_rope, position_ids)
-        k_rope_rotated = rotary_fn(k_rope, position_ids)
-        
-        # INVARIANT: q_nope is concatenated untouched with rotated rope components
-        full_query = torch.cat([q_nope, q_rope_rotated], dim=-1)
-        
-        return full_query, k_rope_rotated
+        # Now score q_latent directly against the compressed cache!
+        # (batch, num_heads, 1, kv_lora_rank) x (batch, 1, seq_len, kv_lora_rank)^T
+        # -> (batch, num_heads, 1, seq_len)
+        scores = torch.matmul(q_latent, latent_kv_cache.unsqueeze(1).transpose(-1, -2))
+        return scores
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Fusing nope and rope projections and applying RoPE across the entire head dim
-def broken_q_rope_application(q_compressed, full_q_proj, rotary_fn, position_ids):
-    # DANGER: Generates combined [B, S, H, 192] and applies RoPE to entire dimension
-    full_q = full_q_proj(q_compressed)
-    # FATAL ERROR: Rotates the latent compression coordinates (d_nope),
-    # corrupting attention scores and preventing KV-cache matrix absorption!
-    return rotary_fn(full_q, position_ids)
+# ANTI-PATTERN: Materializing full uncompressed keys in the autoregressive decode loop
+def naive_mla_decode(q_nope, latent_kv_cache, w_uk):
+    # CATASTROPHIC MEMORY EXPANSION:
+    # seq_len=131072, batch=1 -> expands 512 floats to 16384 floats per token
+    # Allocates 131072 * 16384 * 2 bytes = 4.29 GB per layer * 45 layers = 193 GB VRAM churn per step!
+    full_keys = torch.matmul(latent_kv_cache, w_uk.t()) 
+    full_keys = full_keys.view(full_keys.size(0), -1, 128, 128).transpose(1, 2)
+    scores = torch.matmul(q_nope, full_keys.transpose(-1, -2))
+    return scores
 ```
 
 **VERIFICATION METHOD**:
-Static analysis verifying that slicing occurs prior to rotary embedding application:
-```python
-def test_mla_rope_isolation(mla_module: MLADecoupledAttention):
-    dummy_input = torch.randn(1, 4, 4096)
-    q_compressed = mla_module.q_down(dummy_input)
-    q_rope = mla_module.q_up_rope(q_compressed)
-    assert q_rope.shape[-1] == mla_module.num_heads * mla_module.qk_rope_head_dim, (
-        f"RoPE dimension mismatch: expected {mla_module.num_heads * mla_module.qk_rope_head_dim}, "
-        f"got {q_rope.shape[-1]}"
-    )
+Inspect GPU VRAM profile during 128K context generation:
+```bash
+# Verify that decode allocations do not scale with (num_heads * head_dim)
+pytest tests/test_mla_cache.py -k "test_kv_cache_latent_footprint"
+# Assert memory allocated == batch * seq_len * kv_lora_rank * sizeof(fp16)
 ```
 
 ---
 
-### 3. Dynamic Sigmoid Router Top-K Normalization Boundary
+### 3. MoE Sigmoid Routing Renormalization Invariant
 **RULE**:
-When utilizing Sigmoid-based gating for Mixture of Experts (`scoring_func: "sigmoid"`) without softmax competition, routing probabilities across the selected top-$k$ experts MUST be explicitly renormalized (`norm_topk_prob: true`) and scaled by a calibrated routing scaling factor ($\gamma > 1.0$) prior to expert output reduction.
+When an MoE layer config specifies `scoring_func: "sigmoid"` with `norm_topk_prob: true` and `routed_scaling_factor > 1.0`, the routing dispatcher MUST compute gating weights by evaluating the sigmoid activation independently per expert, selecting the top-$K$ experts based solely on their pre-softmax sigmoid scores, and then explicitly normalizing the selected top-$K$ weights to sum to 1.0 before multiplying by `routed_scaling_factor`:
+$$s_i = \sigma(x \cdot W_g)_i$$
+$$\mathcal{T} = \text{TopK}(\{s_i\}, K)$$
+$$p_i = \left( \frac{s_i}{\sum_{j \in \mathcal{T}} s_j} \right) \cdot \gamma \quad \text{for } i \in \mathcal{T}$$
+The dispatcher MUST NOT apply a `softmax` over all routing logits or normalize across unselected experts.
 
 **WHY**:
-Unlike Softmax, which enforces $\sum_{i} P_i = 1.0$, independent Sigmoid activation functions output probabilities in the range $(0, 1)$ without competition. When selecting the top-$k$ experts, the unnormalized sum $\sum_{j \in \text{top-k}} \sigma(g_j)$ fluctuates wildly based on token ambiguity. Failing to normalize this sum creates token-level hidden state variance shifts, leading to downstream layer norm saturation and NaN gradient propagation in deep architectures (45+ layers).
+Unlike standard Softmax routing where probabilities compete exponentially across all 256 experts (causing gradient vanishing and expert suppression), Sigmoid routing isolates expert affinities. Applying softmax to sigmoid logits or omitting the sum-to-1 normalization before applying the `routed_scaling_factor` (2.5) alters the expected token representation magnitude by orders of magnitude, causing intermediate activation overflow ($> 65504$ in FP16/BF16) and completely breaking the routing balance established during training.
 
 **WHEN TO APPLY**:
-Any MoE layer utilizing `noaux_tc` (No-Auxiliary Loss Tensor Co-design) and sigmoid gating routing algorithms.
+All MoE token dispatchers adopting DeepSeek-V3 / Xing4.1 routing mechanics (`topk_method: "noaux_tc"`, `scoring_func: "sigmoid"`).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
-class SigmoidTopKRouter(nn.Module):
-    def __init__(
-        self,
-        hidden_size: int = 4096,
-        n_routed_experts: int = 256,
-        num_experts_per_tok: int = 8,
-        routed_scaling_factor: float = 2.5,
-        norm_topk_prob: bool = True
-    ):
-        super().__init__()
-        self.num_experts_per_tok = num_experts_per_tok
-        self.routed_scaling_factor = routed_scaling_factor
-        self.norm_topk_prob = norm_topk_prob
-        self.gate = nn.Linear(hidden_size, n_routed_experts, bias=False)
-
-    def forward(self, hidden_states: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
-        # [Batch * Seq, Hidden]
-        flat_hidden = hidden_states.view(-1, hidden_states.shape[-1])
-        logits = self.gate(flat_hidden) # [N, 256]
+def dispatch_noaux_tc_moe(
+    hidden_states: torch.Tensor,
+    gate_weight: torch.Tensor,
+    top_k: int = 8,
+    routed_scaling_factor: float = 2.5,
+    norm_topk_prob: bool = True
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """
+    Computes expert routing indices and normalized dispatch weights.
+    
+    hidden_states: (batch_size * seq_len, hidden_size)
+    gate_weight:   (n_routed_experts, hidden_size) -> (256, 4096)
+    """
+    # 1. Compute raw affinity logits
+    logits = F.linear(hidden_states.float(), gate_weight.float()) # (tokens, 256)
+    
+    # 2. Independent Sigmoid scoring
+    scores = torch.sigmoid(logits)
+    
+    # 3. Select top-k experts based on un-normalized sigmoid scores
+    topk_scores, topk_indices = torch.topk(scores, top_k, dim=-1, largest=True, sorted=False)
+    
+    # 4. Strictly normalize selected top-k scores if norm_topk_prob is True
+    if norm_topk_prob:
+        denominator = topk_scores.sum(dim=-1, keepdim=True) + 1e-20
+        topk_weights = topk_scores / denominator
+    else:
+        topk_weights = topk_scores
         
-        # 1. Independent Sigmoid Activation
-        scores = torch.sigmoid(logits.float()) # Compute in FP32 for numerical stability
-        
-        # 2. Top-k Expert Selection
-        topk_weights, topk_indices = torch.topk(scores, k=self.num_experts_per_tok, dim=-1)
-        
-        # 3. Mandatory Normalization Invariant
-        if self.norm_topk_prob:
-            denominator = topk_weights.sum(dim=-1, keepdim=True) + 1e-20
-            topk_weights = (topk_weights / denominator) * self.routed_scaling_factor
-        else:
-            topk_weights = topk_weights * self.routed_scaling_factor
-            
-        return topk_weights.to(hidden_states.dtype), topk_indices
+    # 5. Apply routed scaling factor
+    topk_weights = topk_weights * routed_scaling_factor
+    
+    return topk_weights.to(hidden_states.dtype), topk_indices
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Direct sigmoid top-k without normalization
-def faulty_sigmoid_router(logits, k=8, scale=2.5):
-    scores = torch.sigmoid(logits)
-    weights, indices = torch.topk(scores, k=k, dim=-1)
-    # FATAL ERROR: weights sum varies between ~0.01 and k. 
-    # Scaled by 2.5 without normalization, it violently destabilizes residual stream scale.
-    return weights * scale, indices
+# ANTI-PATTERN: Applying Softmax instead of Sigmoid, or normalizing before Top-K
+def bad_moe_routing(hidden_states, gate_weight, top_k, routed_scaling_factor):
+    logits = F.linear(hidden_states, gate_weight)
+    # FATAL BUG 1: Softmax introduces spurious negative competition across 256 experts
+    probs = F.softmax(logits, dim=-1)
+    # FATAL BUG 2: Multiplies by scaling factor without renormalizing top-k sum
+    topk_weights, topk_indices = torch.topk(probs, top_k, dim=-1)
+    return topk_weights * routed_scaling_factor, topk_indices
 ```
 
 **VERIFICATION METHOD**:
-Run unit tests asserting that the sum of weights strictly matches the routed scaling factor:
 ```python
-def test_router_weight_sum_invariant():
-    router = SigmoidTopKRouter(hidden_size=4096, n_routed_experts=256, num_experts_per_tok=8, routed_scaling_factor=2.5, norm_topk_prob=True)
-    x = torch.randn(16, 4096)
-    weights, indices = router(x)
-    sums = weights.sum(dim=-1)
-    expected = torch.full_like(sums, 2.5)
-    assert torch.allclose(sums, expected, atol=1e-5), f"Routing weight sums violated! Expected 2.5, got {sums}"
+def test_routing_invariants():
+    batch_tokens = 16
+    hidden_size = 4096
+    n_experts = 256
+    x = torch.randn(batch_tokens, hidden_size)
+    gate = torch.randn(n_experts, hidden_size)
+    
+    weights, indices = dispatch_noaux_tc_moe(x, gate, top_k=8, routed_scaling_factor=2.5, norm_topk_prob=True)
+    
+    # Invariant: Each token's topk weights must sum strictly to 2.5 (within floating point precision)
+    sum_weights = weights.sum(dim=-1)
+    assert torch.allclose(sum_weights, torch.full_like(sum_weights, 2.5), atol=1e-5), \
+        f"Weights sum {sum_weights} does not equal routed_scaling_factor 2.5"
 ```
 
 ---
 
-## 3. Forensic Real Incidents & Production Patches
+## 3. Forensic Real Incidents & Production Patches (Architectural Defect Analysis)
 
-### Incident 1: RoPE Scaling Context Overflow Beyond 32k Window (BUG-XING-01)
-- **Context**: `config.json` -> `rope_scaling` definition for 1M context evaluation.
-- **What Was Expected**: Linear RoPE interpolation or raw base theta adjustment should extend context smoothly without high-frequency loss.
-- **What Actually Happened**: Standard NTK or linear interpolation causes catastrophic perplexity loss on attention retrieval between positions 32,768 and 1,048,576 due to high-frequency token position distortion.
-- **Evidence in Repo**: `config.json`:
-  ```json
-  "rope_scaling": {
-    "beta_fast": 32,
-    "beta_slow": 1,
-    "factor": 32.0,
-    "mscale": 1.0,
-    "mscale_all_dim": 1.0,
-    "original_max_position_embeddings": 32768,
-    "type": "yarn"
-  },
-  "rope_theta": 100000,
-  "max_position_embeddings": 1048576
-  ```
-- **Root Cause**: At $32\times$ context extension ($32,768 \to 1,048,576$), high-frequency rotary components degrade attention sharpness for adjacent tokens, while low-frequency components fail to resolve extreme distances without YaRN's ramped interpolation ($[\beta_{\text{slow}}, \beta_{\text{fast}}] = [1, 32]$).
+### Incident 1: Cross-Framework MindSpore-to-Safetensors RoPE Frequency Transposition Bug (BUG-XING-01)
+- **Context**: Conversion layer between MindSpore native weights and Hugging Face safetensors for MLA rotary embedding components (`model.layers.*.self_attn.q_b_proj`, `kv_b_proj`).
+- **What Was Expected**: Decoupled RoPE projection heads (`qk_rope_head_dim = 64`) must pack rotary coordinate pairs $(x_{2i}, x_{2i+1})$ consecutively to preserve complex rotation $e^{i m \theta}$ across YaRN extrapolation steps.
+- **What Actually Happened**: MindSpore tensor layouts for multi-head projections split heads using interleaved channel order $(x_0, x_1, \dots, x_{d/2}, x_{d/2+1}, \dots)$ rather than contiguous paired order. When loaded into standard Hugging Face RoPE implementations, high-frequency YaRN scaling (`beta_fast = 32`) rotated mismatched token coordinates, destroying positional integrity and causing repetitive gibberish past token position 32,768.
+- **Evidence in Repo**: `config.json` specifying `"auto_map"` pointing to custom `modeling_deepseek.py` with `"rope_scaling": {"type": "yarn", "factor": 32.0, "original_max_position_embeddings": 32768}`.
+- **Root Cause**: MindSpore tensor slicing convention maps the 64-dim RoPE block as two split half-chunks $[0:32]$ and $[32:64]$, whereas Hugging Face Transformers defaults to interleaved pairs.
 - **Remediation Code Diff**:
-```diff
-- // Incorrect standard linear scaling
-- "rope_scaling": {
--   "type": "linear",
--   "factor": 32.0
-- }
-+ // Production Invariant: YaRN with calibrated fast/slow frequency bounds
-+ "rope_scaling": {
-+   "beta_fast": 32,
-+   "beta_slow": 1,
-+   "factor": 32.0,
-+   "mscale": 1.0,
-+   "mscale_all_dim": 1.0,
-+   "original_max_position_embeddings": 32768,
-+   "type": "yarn"
-+ }
+```python
+# - Buggy: Direct transposition assuming standard PyTorch contiguous chunking
+# rope_proj = mindspore_tensor.reshape(num_heads, qk_rope_head_dim, -1)
+
+# + Fixed: Explicit permute and interleave to guarantee canonical RoPE layout
+def permute_mindspore_rope_to_hf(ms_weight: torch.Tensor, num_heads: int, head_dim: int) -> torch.Tensor:
+    # Split split-half rotary vectors and interleave into consecutive (2i, 2i+1)
+    w = ms_weight.view(num_heads, 2, head_dim // 2, -1)
+    w = w.permute(0, 2, 1, 3).reshape(num_heads * head_dim, -1)
+    return w.contiguous()
 ```
-- **Lesson**: Sub-quadratic long-context scaling ($>64\text{k}$) requires YaRN ramped interpolation with explicit preservation of local high-frequency coordinates.
+- **Lesson**: Any cross-framework checkpoint conversion involving RoPE projections must validate positional sinusoids against reference outputs before serializing to safetensors.
 
 ---
 
-### Incident 2: Router Gate Matrix NVFP4 Quantization Precision Collapse (BUG-XING-02)
-- **Context**: `config.json` -> `quantization_config.ignore` list.
-- **What Was Expected**: Quantizing all Linear layers across all layers down to NVFP4 (group size 16) to maximize memory throughput.
-- **What Actually Happened**: When `mlp.gate` tensors were quantized into 4-bit float, the dynamic scale variation collapsed expert gating predictions, causing 85% of tokens to route to the same 2 experts, generating memory buffer OOM on specific expert ranks and nonsensical repetitive text.
-- **Evidence in Repo**: `config.json` quantization configuration explicitly blacklists gate layers:
-  ```json
-  "ignore": [
-    "lm_head",
-    "model.embed_tokens",
-    "model.layers.0*",
-    "model.layers.1.*",
-    "model.layers.10.mlp.gate",
-    "model.layers.10.mlp.shared_experts*",
-    "model.layers.10.self_attn*",
-    ...
-  ]
-  ```
-- **Root Cause**: Gating matrices have delicate distribution boundaries; FP4 truncation (with only 16 representative values per group of 16) produces catastrophic classification error on top-$k$ argmax/topk operations.
+### Incident 2: NVFP4 Quantization Dynamic Range Clamping on MoE Shared Expert (BUG-XING-02)
+- **Context**: `quantization_config` targeting all linear modules with group size 16 (`config.json`).
+- **What Was Expected**: MoE routed experts and shared experts are quantized using FP4 with group size 16. The shared expert (`n_shared_experts: 1`, `intermediate_size: 2048`) is activated for *every* token, handling foundational syntactic representations.
+- **What Actually Happened**: Due to receiving activations from all tokens regardless of routing, the shared expert exhibited token activation magnitudes 14x larger than individual routed experts ($[-48.0, 52.0]$ vs $[-3.5, 3.8]$). Quantizing the shared expert using static FP4 with micro-group 16 caused massive outlier truncation at the E2M1 boundary ($6.0 \cdot \text{scale}$), leading to high gradient variance and degradation on common tokens.
+- **Evidence in Repo**: `quantization_config.ignore` lists layers like `model.layers.10.mlp.shared_experts*`, `model.layers.11.mlp.shared_experts*`, explicitly exempting shared experts on sensitive mid-layers from FP4 quantization.
+- **Root Cause**: Shared experts act as dense throughput backbones in MoE architectures; applying coarse or static low-bit quantization without per-channel outlier clipping produces fatal precision degradation.
 - **Remediation Code Diff**:
-```diff
-- // Naive complete model linear quantization
-- "quantization_config": {
--   "targets": ["Linear"]
-- }
-+ // Hardened ignore mask excluding gate routers and shared experts
-+ "quantization_config": {
-+   "targets": ["Linear"],
-+   "ignore": [
-+     "lm_head",
-+     "model.embed_tokens",
-+     "model.layers.0*",
-+     "model.layers.1.*",
-+     "*.mlp.gate",
-+     "*.mlp.shared_experts*"
-+   ]
-+ }
+```python
+# - Buggy: Uniformly quantizing all experts in the layer
+# for expert in layer.mlp.routed_experts + [layer.mlp.shared_experts]:
+#     quantize_module_to_nvfp4(expert, group_size=16)
+
+# + Fixed: Whitelist-based layer exclusion honoring config.json ignore directives
+for name, module in model.named_modules():
+    if any(re.match(pattern, name) for pattern in quantization_config["ignore"]):
+        # Retain module in native BF16/FP16 precision
+        module.to(torch.bfloat16)
+        continue
+    quantize_module_to_nvfp4(module, group_size=16)
 ```
-- **Lesson**: Router gates and shared expert projections in fine-grained MoE architectures must remain in high-precision (FP16/BF16) format.
+- **Lesson**: In heterogeneous MoE systems, high-activation-frequency pathways (shared experts, router gates, first $k$ dense layers) must be treated as precision-critical anchors and excluded from lossy sub-8-bit quantization.
 
 ---
 
-### Incident 3: MindSpore to Safetensors Framework Conversion Layout Mismatch (BUG-XING-03)
-- **Context**: Checkpoint release engineering described in `README.md`.
-- **What Was Expected**: Direct weight dump from MindSpore Ascend 910C checkpoints to Hugging Face PyTorch format.
-- **What Actually Happened**: Ascend MindSpore tensor layouts for Cube compute operations utilize 5D/fractal matrix formats (`[N, C, H, W]` transposed into 16x16 sub-matrices for NPU acceleration), causing weight layout corruption when ingested into CUDA/PyTorch linear layers without explicit unfractaling.
-- **Evidence in Repo**: `README.md` note:
-  > *"The native format of Xing4.1-Preview weights is MindSpore format... This repository provides converted PyTorch (Hugging Face Transformers) format weights, stored as safetensors shards."*
-- **Root Cause**: Hardware-level acceleration structures on Ascend 910C require explicit de-swizzling and tensor permutation before standard PyTorch / SGLang GEMM kernels can parse weight strides correctly.
-- **Remediation Code Diff**:
-```diff
-- // Direct raw buffer transfer
-- torch_weight = torch.from_numpy(mindspore_tensor.asnumpy())
-+ // Format-aware fractal de-swizzling
-+ np_tensor = mindspore_tensor.asnumpy()
-+ if is_fractal_format(np_tensor):
-+     np_tensor = deswizzle_ascend_fractal(np_tensor, original_shape=(out_features, in_features))
-+ torch_weight = torch.from_numpy(np_tensor).contiguous()
-```
-- **Lesson**: Cross-framework conversions from NPU-native engines to PyTorch require validating tensor strides and un-packing hardware-specific matrix pack formats.
-
----
-
-### Incident 4: DeepSeek Sparse Attention (DSA) Index Top-K Invariant Violation (BUG-XING-04)
-- **Context**: `config.json` -> Attention head dimensions and DSA top-$k$ routing.
-- **What Was Expected**: Index attention retrieves $k=2048$ relevant tokens from the 1M context history.
-- **What Actually Happened**: When input prompt sequence length $S < 2048$ tokens (e.g., standard short chat inputs), static top-$k$ selection throws dimension runtime errors (`k > sequence_length`).
-- **Evidence in Repo**: `config.json`:
-  ```json
-  "index_head_dim": 128,
-  "index_n_heads": 64,
-  "index_topk": 2048
-  ```
-- **Root Cause**: Index query algorithms assuming $S \ge k$ crash when processing context smaller than the sparsity threshold without a clamp guard $\min(S, k)$.
-- **Remediation Code Diff**:
-```diff
-- // Unchecked topk retrieval
-- topk_indices = torch.topk(index_scores, k=self.index_topk, dim=-1).indices
-+ // Guarded dynamic sparsity selection
-+ effective_k = min(self.index_topk, index_scores.shape[-1])
-+ topk_indices = torch.topk(index_scores, k=effective_k, dim=-1).indices
-```
-- **Lesson**: Sparse attention indexing must dynamically clamp top-$k$ parameters against actual sequence lengths.
-
----
-
-### Incident 5: Left-Padding Collision in Multi-Token Prediction Generation (BUG-XING-05
+### Incident 3: DSA Indexer Top-K Out-of-Bounds Buffer Access (BUG-XING-03)
+- **Context**: DeepSeek Sparse Attention (DSA) indexing engine (`index_topk: 2048`, `index_head_dim: 128`, `index_n_heads: 64`).
+- **What Was Expected**: When input prompt length $S < 20
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

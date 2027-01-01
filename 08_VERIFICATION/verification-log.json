@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-F8DS",
-    "timestamp": "2026-12-30T08:26:23.920Z",
-    "repository": "Qwen/Qwen3-14B",
-    "learningId": "learn-huggingface-qwen-qwen3-14b",
-    "contentHash": "33c72bda923cc08d63025661631338cff6905ded2cf92fdbd8f559ac8c158f72",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-2JG7",
-    "timestamp": "2026-12-30T08:44:31.351Z",
-    "repository": "Comfy-Org/Z-Image-Turbo",
-    "learningId": "learn-huggingface-comfy-org-z-image-turbo",
-    "contentHash": "e912b8adeaf5cae8e7e563e7960be62cdf9ea5003cf6e562c670a27ad0382d80",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-2RYB",
     "timestamp": "2026-12-30T08:44:42.371Z",
     "repository": "beautifulrem/tdl-next",
@@ -7490,6 +7460,36 @@
     "repository": "authelia/authelia",
     "learningId": "learn-github-authelia-authelia",
     "contentHash": "5e92aba595592e9b1c3bb927f12c6537bcfaee509fc6bf3a5ded8d695b70da07",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-HWGQ",
+    "timestamp": "2027-01-01T09:27:48.122Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "d465390ca99c5a2cff9cd2b0b45dbeb9381d255d52de57ba7cbbe2830e08b970",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-JWY0",
+    "timestamp": "2027-01-01T09:29:22.056Z",
+    "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+    "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
+    "contentHash": "72e5b7cf79be1884b9657d33f726d14121ffcdedf93cb1b902f6a0716531a1ef",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

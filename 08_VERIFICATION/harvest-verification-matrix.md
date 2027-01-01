@@ -23337,3 +23337,6 @@
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T09:05:20.432Z` | `beautifulrem-tdl-next` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-07382952` [Domain L] | Yes (`a88da345...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T09:06:14.091Z` | `hf-ai-sage-gigaam-v4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-CA60B1CF` [Domain K] | Yes (`9100355a...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T09:07:20.271Z` | `authelia-authelia` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D6C00C8D` [Domain H] | Yes (`009d36cb...`) |
+| `CYCLE-20270101-HWGQ` | `2027-01-01T09:27:48.122Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16944` | Yes (`d465390c...`) |
+| `CYCLE-20270101-JWY0` | `2027-01-01T09:29:22.056Z` | `XingChen-AGI/Xing4.1-Preview-NVFP4` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16945, Rule 16946, Rule 16947` | Yes (`72e5b7cf...`) |
+| `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T09:29:57.456Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-2253C389` [Domain L] | Yes (`10325a04...`) |

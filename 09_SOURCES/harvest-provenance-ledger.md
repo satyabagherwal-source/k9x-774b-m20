@@ -23370,3 +23370,6 @@ Every entry in this ledger must capture:
 | `learn-dom-l-07382952` | `project://beautifulrem-tdl-next` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md` | 2027-01-01T09:05:20.432Z |
 | `learn-dom-k-ca60b1cf` | `project://hf-ai-sage-gigaam-v4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md` | 2027-01-01T09:06:14.091Z |
 | `learn-dom-h-d6c00c8d` | `project://authelia-authelia` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md` | 2027-01-01T09:07:20.271Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `e216a00e` | Multi-dimensional audit evidence | 2027-01-01T09:27:48.127Z |
+| `learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4` | `https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4` | `hf-xingche` | Multi-dimensional audit evidence | 2027-01-01T09:29:22.061Z |
+| `learn-dom-l-2253c389` | `project://kividbio-kividb` | `e216a00e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2027-01-01T09:29:57.456Z |

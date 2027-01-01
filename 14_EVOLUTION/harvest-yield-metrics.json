@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T09:04:32.951Z",
-  "total_cycles_completed": 21872,
-  "total_learnings_persisted": 21872,
-  "total_rules_promoted": 18319,
+  "last_updated": "2027-01-01T09:29:22.066Z",
+  "total_cycles_completed": 21874,
+  "total_learnings_persisted": 21874,
+  "total_rules_promoted": 18323,
   "history": [
-    {
-      "timestamp": "2026-12-31T15:09:28.736Z",
-      "repository": "Abiray/MiniMax-H3-Image-GGUF",
-      "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T15:09:37.640Z",
-      "repository": "callstack/agent-device",
-      "learningId": "learn-github-callstack-agent-device",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T15:09:39.831Z",
       "repository": "octodns/octodns",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-01T09:04:32.951Z",
       "repository": "authelia/authelia",
       "learningId": "learn-github-authelia-authelia",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:27:48.134Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:29:22.066Z",
+      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

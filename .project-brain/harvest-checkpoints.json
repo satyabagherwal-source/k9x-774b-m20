@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T09:04:32.956Z",
+  "last_updated": "2027-01-01T09:29:22.070Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20407,14 +20407,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "6252cf3dc4c6bc8c60cac5416667d5bbb28a105f67fff3fd29adf00720551680",
-      "verified_at": "2026-12-30T23:04:14.424Z",
+      "content_hash": "d465390ca99c5a2cff9cd2b0b45dbeb9381d255d52de57ba7cbbe2830e08b970",
+      "verified_at": "2027-01-01T09:27:48.156Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T23:04:14.424Z"
+      "last_updated": "2027-01-01T09:27:48.156Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",
@@ -20722,14 +20722,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-      "content_hash": "2b4815f8d461ea6216e0216ebb6d27f55106671b009178be1e988a9040eea752",
-      "verified_at": "2026-12-18T02:39:58.851Z",
+      "content_hash": "72e5b7cf79be1884b9657d33f726d14121ffcdedf93cb1b902f6a0716531a1ef",
+      "verified_at": "2027-01-01T09:29:22.069Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T02:39:58.851Z"
+      "last_updated": "2027-01-01T09:29:22.069Z"
     },
     "spree/spree": {
       "repository": "spree/spree",

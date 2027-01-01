@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T09:07:20.233Z",
-  "total_records": 5158,
+  "last_updated": "2027-01-01T09:30:01.533Z",
+  "total_records": 5161,
   "domains": {
     "A": {
       "total": 66,
@@ -2813,7 +2813,7 @@
       ]
     },
     "H": {
-      "total": 1425,
+      "total": 1427,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4239,7 +4239,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncenso",
         "domain_intelligence-technical-construction-intelligence-ai-sage-gigaam-v4-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigaam-v4-learnings-core-invarian",
-        "DOM-H-D6C00C8D"
+        "DOM-H-D6C00C8D",
+        "domain_intelligence-technical-construction-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-inva",
+        "domain_intelligence-technical-construction-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learni"
       ]
     },
     "I": {
@@ -5124,7 +5126,7 @@
       ]
     },
     "L": {
-      "total": 93,
+      "total": 94,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -5218,7 +5220,8 @@
         "DOM-L-6A847650",
         "DOM-L-C79F195E",
         "DOM-L-C6FE5A57",
-        "DOM-L-07382952"
+        "DOM-L-07382952",
+        "DOM-L-2253C389"
       ]
     },
     "M": {
@@ -48670,8 +48673,8 @@
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "repository": "kividbio/kividb",
-      "content_hash": "2c278a3ac83f33c13b2783f61138756a3378289c7c2c9ef73924e89ec3cdf094",
-      "created_at": "2026-12-30T23:04:15.238Z"
+      "content_hash": "12e566845795246e6601e45737915e176fcf2d7f876233a14851b4dcde317290",
+      "created_at": "2027-01-01T09:27:49.006Z"
     },
     "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants",
@@ -48697,8 +48700,8 @@
       "title": "Design Intelligence: kividbio-kividb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-learnings-design-intelligence-kividbio-kividb-learnings-core-inv.md",
       "repository": "kividbio-kividb-learnings",
-      "content_hash": "b4f769a1a1725cf4cb2d8cc38fc508a04305d1541f99ae6c5acfb19f8a7a9f45",
-      "created_at": "2026-12-30T23:04:31.583Z"
+      "content_hash": "0fa1fd009704f706d22f9e60ca5b67e2aab9e60e4927733a4c8f65bb5b1a7b91",
+      "created_at": "2027-01-01T09:29:58.832Z"
     },
     "DOM-H-D48F999D": {
       "record_id": "DOM-H-D48F999D",
@@ -86254,8 +86257,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c67807d3719258e09f0b8281dc319ac21bfff31994281a46654173b62ee219f4",
-      "created_at": "2027-01-01T07:55:34.819Z"
+      "content_hash": "b6561f8fe0ba2dacaaad20acecba296b2267cb8dc8ee98d25c104cf1425c623c",
+      "created_at": "2027-01-01T09:30:01.533Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -94334,6 +94337,66 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-01T09:07:20.196Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: XingChen-AGI/Xing4.1-Preview-NVFP4 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-xingchen-agi-xing4-1-preview-nvfp4-technical-construction-intelligence-xingch.md",
+      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "content_hash": "d92128c4e3a122bc8a06ea4f00f52687bfbea3036e4517eb18a947cc15d44ddd",
+      "created_at": "2027-01-01T09:29:22.871Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learni": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learni",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-xingchen-agi-xing4.1-preview-nvfp4-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-xingchen-agi-xing4-1-preview-nvfp4-learnings-technical-construction-intellige.md",
+      "repository": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "content_hash": "d4afc25237af0d96c3dafad8596364bd92b98f62d7d21cb45efc6eddbfcf99a2",
+      "created_at": "2027-01-01T09:29:28.651Z"
+    },
+    "DOM-L-2253C389": {
+      "record_id": "DOM-L-2253C389",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Tiered storage: saves, full syncs and backups read records by place",
+      "content": "When implementing operations in `src/aof.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "10325a0453f7b2c2b5879384e5eaefdf497de74153e58c4079fe243e3017a770",
+      "summary": "Prevents defects observed in production commit `e216a00e`: Tiered storage: saves, full syncs and backups read records by place. Unvalidated  -> When implementing operations in `src/aof.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concur",
+      "provenance": {
+        "source_uri": "project://kividbio-kividb/kividbio-kividb-learnings.md",
+        "source_version": "e216a00e",
+        "observed_at": "2027-01-01T09:27:46.317Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kividbio-kividb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kividbio-kividb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T09:29:57.380Z"
     }
   }
 }
