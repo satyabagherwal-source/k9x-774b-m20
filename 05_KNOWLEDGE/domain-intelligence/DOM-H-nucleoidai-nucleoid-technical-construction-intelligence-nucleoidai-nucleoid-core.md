@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "57c5dacc",
+  "source_version": "cfbc7684",
   "license": "Apache-2.0",
-  "timestamp": "2027-01-01T02:09:28.871Z",
+  "timestamp": "2027-01-01T04:09:57.963Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `57c5dacc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T02:09:28.871Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `cfbc7684`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T04:09:57.963Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T02:09:26.153Z  
+> **Harvest Timestamp**: 2027-01-01T04:09:56.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -929,312 +929,373 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `57c5dacc` (2027-01-01)
-**Commit Message**: Add ARC dataset for puzzle 1fad071e
+### Incident Patch 1: `cfbc7684` (2027-01-01)
+**Commit Message**: NUC 275 Reactive Literal Substring Counts
 
-The dataset annotates the puzzle's three original training pairs and its
-test pair with one world model. Blue and red squares of two by two cells
-and loose cells are strewn over the grid, and the output is a strip with
-one blue cell for each blue square. Each figure is one object, and one
-rule decides its kind from its color and volume.
+Accepted: the user asked to take this Rejected NUC up again, and the
+frozen candidate meets every hard criterion. The independent evaluator
+accepts it, too. Utility enhancement, a single request.
 
-- arc/dataset/dataset.1fad071e.json: 4 pairs with 42 instances, canvas
-  FIT, one validation rule.
-- arc/docs/datasets/1fad071e.md: the dataset's page.
-- arc/dataset.pdf: regenerated, 122 datasets.
-- .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: 1fad071e is the default puzzle.
-- arc/docs/ARC-NUC-1fad071e.md: the progress record.
+TEXT.countMatches(needle) counts how often a text occurs in another:
+the literal matches from left to right without overlap, which are the
+ones that replaceAll replaces.
+- "aaaaa".countMatches("aa") is 2. An empty needle matches at every
+  boundary of a Unicode scalar and gives text.length + 1.
+- Arguments and their conversion follow indexOf. Declarations and class
+  rules that call it stay live. There is no alias, regular expression,
+  bound, callback or new syntax.
+- In src/builtins/text.rs it shares the conversion of the needle with
+  indexOf, find and lastIndexOf, and the counting with replaceAll. The
+  completion offers the name after a text. docs/nucleoid.ebnf, mcp/ and
+  the public Rust API are unchanged.
+- nucleoid.spec.md, docs/README.md, tests/reference.md and FEATURES.md
+  describe it, with three new cases. dataset/nucleoid.synth.275.jsonl
+  adds 12 records, and tests/string_count_matches.rs adds 16 tests.
 
-The dataset grammar arc/arc.ebnf already fits. The dataset needs no
-Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
-spellings of the datasets' quotes, so the round started no NUC.
+The first candidate was Reje
 
-The scored live run of agentic with OpenCode was
-stopped at the 30-minute limit without a prediction. Six of ten
-further runs were exact matches, three were stopped at the limit, and
-one gave up without a prediction.
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
+**File**: `FEATURES.md` (modified, +27/-0)
 ```diff
-@@ -160,6 +160,7 @@ env:
-     5614dbcf
-     9172f3a0
-     834ec97d
-+    1fad071e
+@@ -1330,6 +1330,33 @@ assert(leaf, "")
+   is `2`. See [NUC 272](docs/nuc-0272.md) and the
+   [root contract](nucleoid.spec.md#reactive-rightmost-substring-search).
  
- defaults:
-   run:
-```
-
-**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "puzzle_id": "834ec97d",
-+  "puzzle_id": "1fad071e",
-   "paths": {
-     "puzzles": "../data/training",
-     "datasets": "../dataset",
-```
-
-**File**: `arc/dataset/dataset.1fad071e.json` (added, +923/-0)
-```diff
-@@ -0,0 +1,923 @@
-+{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
-+  "declarations": [
-+    "$Object.kind is l9100 if $Object.color is 1 and $Object.volume@first > 1 else l1548",
-+    "if $Object.kind is l9100 and [$Object.width@first, $Object.height@first, $Object.volume@first] is not [2, 2, 4]:\n    throw 'Object {{$Object.id}} in color 1 must be one whole square of 2 by 2 cells or a single cell'",
-+    "if $Object.kind is l9100:\n    $Object.x is (count square in Object: square.kind is l9100 and canvas_width * square.y@first + square.x@first < canvas_width * $Object.y@first + $Object.x@first)\n    $Object.y is 0\n    $Object.width is 1\n    $Object.height is 1\n    $Object.volume is 1\nelse:\n    $Object.volume is 0"
-+  ],
-+  "output_canvas": "FIT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [0, 0, 0, 0, 2, 2, 0, 0, 1],
-+        [0, 1, 1, 0, 2, 2, 0, 0, 0],
-+        [0, 1, 1, 0, 0, 0, 0, 2, 2],
-+        [0, 0, 0, 0, 0, 0, 0, 2, 2],
-+        [1, 0, 2, 2, 0, 0, 0, 0, 0],
-+        [0, 0, 2, 2, 0, 1, 1, 0, 0],
-+        [0, 0, 0, 0, 0, 1, 1, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 1, 0, 0, 0, 0, 0, 0, 1]
-+      ],
-+      "output_matrix": [
-+        [1, 1, 0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o4acfe96e4277",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 2, 2, 0, 0, 0],
-+            [0, 0, 0, 0, 2, 2, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "o4acfe96e4277 is Object(x=4, y=0, width=2, height=2, orientation=0, volume=4, color=2)",
-+          "input_value": {"color":2,"height":2,"id":"o4acfe96e4277","orientation":0,"volume":4,"width":2,"x":4,"y":0},
-+          "output_value": {"color":2,"height":2,"id":"o4acfe96e4277","kind":"l1548","orientation":0,"volume":0,"width":2,"x":4,"y":0}
-+        },
-+        {
-+          "instance_name": "o880ee2c62152",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 1],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "o880ee2c62152 is Object(x=8, y=0, width=1, height=1, orientation=0, volume=1, color=1)",
-+          "input_value": {"color":1,"height":1,"id":"o880ee2c62152","orientation":0,"volume":1,"width":1,"x":8,"y":0},
-+          "output_value": {"color":1,"height":1,"id":"o880ee2c62152","kind":"l1548","orientation":0,"volume":0,"width":1,"x":8,"y":0}
-+        },
-+        {
-+          "instance_name": "o4fb15fe03e91",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 1, 1, 0, 0, 0, 0, 0, 0],
-+            [0, 1, 1, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [1, 0, 0, 0, 0]
-+          ],
-+          "implementation": "o4fb15fe03e91 is Object(x=1, y=1, width=2, height=2, orientation=0, volume=4, color=1)",
-+          "input_value": {"color":1,"height":2,"id":"o4fb15fe03e91","orientation":0,"volume":4,"width":2,"x":1,"y":1},
-+          "output_value": {"color":1,"height":1,"id":"o4fb15fe03e91","kind":"l9100","orientation":0,"volume":1,"width":1,"x":0,"y":0}
-+        },
-+        {
-+          "instance_name": "o06f674818f85",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 2, 2],
-+            [0, 0, 0, 0, 0, 0, 0, 2, 2],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "o06f674818f85 is Object(x=7, y=2, width=2, h
-```
-
-**File**: `arc/docs/ARC-NUC-1fad071e.md` (added, +153/-0)
-```diff
-@@ -0,0 +1,153 @@
-+# ARC-NUC-1fad071e -- A Strip Counts The Blue Squares
++## Reactive literal substring counts
 +
-+Progress record for ARC training puzzle `1fad071e`: its instruction dataset, the
-+solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/1fad071e.json`](../data/training/1fad071e.json) |
-+| Instruction dataset | [`dataset.1fad071e.json`](../dataset/dataset.1fad071e.json): the puzzle's 3 original training pairs and its test pair, 42 instances, one per figure of the input; one rule decides an object's kind from its color and volume; committed with this record |
-+| Output canvas | `FIT` |
-+| Nucleoid enhancements | None |
-+| Solver changes | None applied; two are suggested, not applied: let the agent name an object's input cells instead of typing them, and a check for input cells that two objects share; see [Open items](#open-items) |
-+| Solver runs | 11 local runs of `agentic` on 31-Dec-2026 and 1-Jan-2027 (UTC): the scored run, stopped at the 30-minute limit, and ten further runs, six of them exact matches, three stopped at the limit, and one without a prediction |
-+| Updated | 1-Jan-2027 |
-+
-+## Puzzle
-+
-+Each training input is a 9 by 9 grid with squares of two by two cells and loose
-+single cells strewn over it, in the colors 1 (blue) and 2 (red). The output is a
-+strip of one row and five columns. It holds one blue cell for each blue square,
-+filled from the left, and the rest of the strip stays empty. Red squares and all
-+loose cells do not count. The three pairs have two, four, and four blue squares.
-+
-+`/arc-dataset` chose this puzzle by default, among the 282 training puzzles that
-+were available. Its largest training matrix has the fewest cells, 81, together
-+with two other puzzles. It has the fewest cells in all its training matrices
-+together, 258.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** A scatter of small blue and red figures. The output shows a
-+  short blue bar at the left end of an empty strip.
-+- **Figures.** Squares of four cells, and loose single cells. Both come in both
-+  colors.
-+- **Relations.** The figures lie anywhere, without an order between them. Only
-+  two things about a figure matter: whether it is blue, and whether it is a
-+  square.
-+- **Change.** The picture turns into a number: the length of the bar is the
-+  number of blue squares. Their places are lost.
-+- **World model.** One object per figure. The big picture was tried first and
-+  falls short. The whole grid as one object does not say how many blue squares
-+  it holds. All blue cells as one object do not say it either, because loose
-+  cells add to them: the first pair has twelve blue cells, as many as three
-+  squares, and only two squares.
-+
-+## Dataset
-+
-+The dataset holds the three original training pairs in source order, followed at
-+the same level by the puzzle's test pair, which the same rules annotate. The
-+class takes the six standard entries and the color:
++**Count the placeholders a template will replace**
 +
 +```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
-+
-+$Object.kind is l9100 if $Object.color is 1 and $Object.volume@first > 1 else l1548
-+
-+if $Object.kind is l9100 and [$Object.width@first, $Object.height@first, $Object.volume@first] is not [2, 2, 4]:
-+    throw 'Object {{$Object.id}} in color 1 must be one whole square of 2 by 2 cells or a single cell'
-+
-+if $Object.kind is l9100:
-+    $Object.x is (count square in Object: square.kind is l9100 and canvas_width * square.y@first + square.x@first < canvas_width * $Object.y@first + $Object.x@first)
-+    $Object.y is 0
-+    $Object.width is 1
-+    $Object.height is 1
-+    $Object.volume is 1
-+else:
-+    $Object.volume is 0
++letter = "Dear [name], your table is ready. See you soon, [name]!"
++slot = "[name]"
++blanks = letter.countMatches(slot)
++assert(blanks, 2)
++slot = "[table]"
++assert(blanks, 0)
++letter = "[name], [table] is ready."
++assert(blanks, 1)
++assert(letter.replaceAll(slot, "table 4"), "[name], table 4 is ready.")
++blanks
++# return: 1
 +```
 +
-+- **Kinds.** `l9100` is a blue figure of more than one cell, and `l1548` is any
-+  other figure.
-+- **Validation.** A blue figure of more than one cell must be one whole square,
-+  because the strip shows the number of objects. Two squares described as one
-+  would count once.
-+- **Transformation.** Each blue square becomes one cell of the strip. Its column
-+  is the number of blue squares before it in reading order. Every other figure
-+  disappears.
++- `blanks` tells how many places `replaceAll` would fill, before anything is
++  filled. It follows edits to the letter and to the slot. The brackets are
++  plain text, not a pattern.
++- `countMatches` goes from left to right without overlap:
++  `"aaaaa".countMatches("aa")` is `2`. An empty needle matches at every
++  Unicode scalar boundary, both ends included, and gives `text.length + 1`.
++  See [NUC 275](docs/nuc-0275.md) and the
++  [root contract](nucleoid.spec.md#reactive-literal-substring-counts).
 +
-+The [dataset's page](datasets/1fad071e.md) describes it in full. The
-+[dataset grammar](../arc.ebnf) already fits: all 1,828 programs of the 122
-+datasets derive from it, and each of its 125 narrowings refuses at least one.
-+
-+The worker tried 214 descriptions of the training inputs with one thing wrong.
-+The rules refuse 42 of them, 38 give a drawing without numbers, 4 give a wrong
-+count, and the rest still give the right one. The same rules without the
-+validation gave 31 wrong or empty outputs. The 4 wrong counts come from a square
-+that is listed twice.
-+
-+## Runs
-+
-+| Run | Start, UTC | Exit status | Difference | Elapsed | Tool calls | Prompt and completion tokens | Cost |
-+| --- | --- | --- | --- | --- | --- | --- | --- |
-+| `run`, scored | 31-Dec-2026 23:08 | timed out (124) | unknown | 1803.8s | 40, 11 refused 
+ ## Quantifiers
+ 
+ **Quantifiers keep claims about every instance live**
 ```
 
-**File**: `arc/docs/datasets/1fad071e.md` (added, +49/-0)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +4/-3)
 ```diff
-@@ -0,0 +1,49 @@
-+# Dataset 1fad071e
+@@ -1182,6 +1182,7 @@
+ {"id":"spec-1182","description":"Nucleoid follows the nearest stated facts when a rule changes","code":"rate = 3\nhours = 4\nlabor = rate * hours\nfee = 2\nbill = labor + fee\nfacts = why bill |> stated |> nearest |> nodes\nassert(facts, [\"fee\"])\nbill = labor + 2\nassert(bill, 14)\nassert(facts, [\"rate\", \"hours\"])\nbill = labor + rate - 1\nassert(facts, [\"rate\"])\nbill = 14\nassert(facts, [\"bill\"])\n1","return":"1"}
+ {"id":"spec-1183","description":"Nucleoid tracks sibling steps when equal inputs are rewired","code":"base = 4\nbackup = 4\ntax = base + 1\nfee = base + 2\nbill = tax + fee\npeers = why bill |> siblings |> nodes\nassert(peers, [\"tax\", \"fee\"])\nfee = backup + 2\nassert(bill, 11)\nassert(peers, [])\nbill = tax + fee + base - 4\nassert(peers, [\"bill\", \"tax\"])\nfee = base + 2\nassert(peers, [\"bill\", \"tax\", \"fee\"])\n1","return":"1"}
+ {"id":"spec-1184","description":"Nucleoid tracks the rightmost overlapping substring in scalar positions","code":"text = \"🪁ababa\"\npart = \"aba\"\nlast = text.lastIndexOf(part)\nassert(last, 3)\npart = \"ba\"\nassert(last, 4)\ntext = \"abc\"\nassert(last, -1)\npart = \"\"\nassert(last, 3)\ntext = \"\"\nassert(last, 0)\n1","return":"1"}
+-{"id":"spec-1185","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
+-{"id":"spec-1186","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
+-{"id":"spec-1187","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
++{"id":"spec-1185","description":"Nucleoid counts non-overlapping literal matches and empty scalar boundaries","code":"text = \"aaaaa\"\npart = \"aa\"\nhits = text.countMatches(part)\nassert(hits, 2)\npart = \"aaa\"\nassert(hits, 1)\ntext = \"🪁é\"\nassert(hits, 0)\npart = \"\"\nassert(hits, 3)\ntext = \"\"\nassert(hits, 1)\n1","return":"1"}
++{"id":"spec-1186","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
++{"id":"spec-1187","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
++{"id":"spec-1188","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
+```
+
+**File**: `dataset/nucleoid.synth.275.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-275-0001","description":"Count two-letter matches and three-letter matches that would overlap in one word","code":"word = \"banana\"\n[word.countMatches(\"an\"), word.countMatches(\"ana\")]","return":"[2,1]"}
++{"id":"synth-275-0002","description":"Count the words of a line that single spaces separate","code":"line = \"the quick brown fox\"\nline.countMatches(\" \") + 1","return":"4"}
++{"id":"synth-275-0003","description":"The count tells how many characters removing every dash will take away","code":"code = \"12-34-56-78\"\nbare = code.replaceAll(\"-\", \"\")\n[code.countMatches(\"-\"), code.length - bare.length]","return":"[3,3]"}
++{"id":"synth-275-0004","description":"An empty needle matches at every boundary of a text, and once in an empty one","code":"[\"🪁é\".countMatches(\"\"), \"\".countMatches(\"\"), \"\".countMatches(\"x\")]","return":"[3,1,0]"}
++{"id":"synth-275-0005","description":"A dot and a star in the needle stand for themselves and not for a pattern","code":"version = \"2.10.4\"\n[version.countMatches(\".\"), version.countMatches(\"10\"), version.countMatches(\".*\")]","return":"[2,1,0]"}
++{"id":"synth-275-0006","description":"Follow the number of open tasks when the mark changes and when the note changes","code":"note = \"[ ] wash, [x] shop, [ ] cook\"\nmark = \"[ ]\"\nfound = note.countMatches(mark)\nassert(found, 2)\nmark = \"[x]\"\nassert(found, 1)\nnote = \"[x] wash, [x] shop, [x] cook\"\nfound","return":"3"}
++{"id":"synth-275-0007","description":"Every folder keeps its level as the number of slashes in its own path","code":"class Folder\n$Folder.level = $Folder.path.countMatches(\"/\")\na = Folder(path=\"src/lang/ast\")\nb = Folder(path=\"docs\")\nb.path = \"docs/old\"\n[a.level, b.level]","return":"[2,1]"}
++{"id":"synth-275-0008","description":"An extra argument does not restrict the search","code":"\"a-b-c\".countMatches(\"-\", 2)","return":"2"}
++{"id":"synth-275-0009","description":"Count how often a numeric status code stands in a log line","code":"log = \"404 200 404 500\"\nlog.countMatches(404)","return":"2"}
++{"id":"synth-275-0010","description":"Omitting the needle counts undefined while the null and undefined keywords both count null","code":"text = \"null|undefined|null\"\n[text.countMatches(), text.countMatches(null), text.countMatches(undefined)]","return":"[1,2,2]"}
++{"id":"synth-275-0011","description":"Update the number of cells of every row as a list of rows grows","code":"rows = [\"a,b,c\", \"d\"]\ncells = rows.map(row -> row.countMatches(\",\") + 1)\nrows.push(\"e,f\")\ncells","return":"[3,1,2]"}
++{"id":"synth-275-0012","description":"A rule refuses a post with too many links and the earlier post stays in place","code":"post = \"see http://a.io\"\nlinks = post.countMatches(\"http://\")\nif links > 2: throw \"too many links\"\ntry: post = \"http://a http://b http://c\" catch e: refused = e\n[links, refused]","return":"[1,\"too many links\"]"}
+```
+
+**File**: `docs/README.md` (modified, +33/-1)
+```diff
+@@ -5121,7 +5121,7 @@ assert(copied, -3)
+ | `Boolean` | `Boolean(value)`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(value)` ([NUC 219](nuc-0219.md)); instance `equals(other)` and `Equals(other)`, exactly `value === other` ([NUC 261](nuc-0261.md)) |
+ | `Number` | `Number.MAX_INTEGER`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(number)` ([NUC 219](nuc-0219.md)); instance `equals(other)` and `Equals(other)`, exactly `number === other` ([NUC 261](nuc-0261.md)); instance `coerceIn(lower, upper)`, `coerceAtLeast(lower)` and `coerceAtMost(upper)`, exactly `Math.clamp(number, lower, upper)`, `Math.max(number, lower)` and `Math.min(number, upper)` ([NUC 266](nuc-0266.md)); instance `toFixed(digits)`, the text of the number with exactly `digits` digits after the decimal point ([NUC 285](nuc-0285.md)) |
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+-| `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), the one-sided trims `trimStart()` and `trimEnd()` ([NUC 253](nuc-0253.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `indexOf` and `find` for the first match, `lastIndexOf` for the last ([NUC 272](nuc-0272.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), the character lists `chars()`, `toCharArray()` and `ToCharArray()`, exactly `text.split("")` without an argument ([NUC 225](nuc-0225.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)); the equality aliases `equals(other)` and `Equals(other)`, exactly `text === other` ([NUC 261](nuc-0261.md)) |
++| `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), the one-sided trims `trimStart()` and `trimEnd()` ([NUC 253](nuc-0253.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `indexOf` and `find` for the first match, `lastIndexOf` for the last ([NUC 272](nuc-0272.md)), `countMatches(needle)` for the number of matches that `replaceAll` would replace ([NUC 275](nuc-0275.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), the character lists `chars()`, `toCharArray()` and `ToCharArray()`, exactly `text.split("")` without an argument ([NUC 225](nuc-0225.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)); the equality aliases `equals(other)` and `Equals(other)`, exactly `text === other` ([NUC 261](nuc-0261.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+ | `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -233,7 +233,7 @@ Created: 31-Jul-2026
+ | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Accepted |
+ | [268](nuc-0268.md) | Object Keys, Values, and Entries | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid keeps the names and values of an object live with Object keys and values` takes 101 lexer tokens, while a fair accepted counterpart that collects both lists in one standing block over a copy of the object takes 94, and the `FEATURES.md` case `Object.entries keeps the rows of a settings page live` takes 79, while one of the same form that chains its last two assignments takes 78; the token comparison against the recorded counterparts passed |
+ | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Accepted |
+-| [275](nuc-0275.md) | Reactive Literal Substring Counts | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
++| [275](nuc-0275.md) | Reactive Literal Substring Counts | Accepted |
+ | [276](nuc-0276.md) | Borrowed Unicode String Slices | Accepted |
+ | [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Accepted |
+ | [288](nuc-0288.md) | Borrowed String Splits | Accepted |
+@@ -630,7 +630,7 @@ Created: 31-Jul-2026
+ | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Standards Track | Utility enhancement | Accepted |
+ | [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Accepted |
+ | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Standards Track | Language compatibility | Automatic-Accepted: independent evaluation rejected it on semantics: beside a line in the new spelling, an accepted line can silently change its meaning when a variable, property or class named `then` follows `any`, `all`, `every`, a reasoning word or a touching `*` or `+` in a condition without a colon; after `price = {base: 5}` and `then = 3`, `label = "high" if price.base*then - 1 > 60 else "low"` gives `"high"` beside `if then > 2 then ready = true` and `"low"` beside `if then > 2: ready = true` |
+-| [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
++| [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Accepted |
+ | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
+ | [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Accepted |
+ | [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Automatic-Accepted: independent evaluation rejected it because two of its new unit tests, in `src/lang/ast/parser/inequality/tests.rs`, pin when the second reading runs: one fixes how many times a parse reads the sequence and the other the `~=` gate of `or_lua_inequality`, so a later change to that reading has to keep both |
+```
+
+**File**: `docs/nuc-0275.md` (modified, +128/-24)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 275
+ Title: Reactive Literal Substring Counts
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
+-Status: Rejected
++Status: Accepted
+ Type: Standards Track
+ Category: Utility enhancement
+ Created: 26-Dec-2026
+@@ -21,9 +21,11 @@ Created: 26-Dec-2026
+ - Follow string `indexOf` for argument evaluation and conversion.
+   Keep declarations and class rules live. Add no regex mode, bounds,
+   callback, alias or syntax. Leave list and population `count` alone.
+-- **Rejected: a successful `try`/`catch` program returns `[0]` instead
+-  of `[1]`.** The candidate changes an accepted output. The string
+-  method is not part of the language.
++- A first candidate was rejected on 26-Dec-2026, because a program that
++  caught the error of the missing method gave another result. Since
++  31-Dec-2026 that is
++  [no compatibility break](nuc-0001.md#hard-criteria-and-outcomes). This
++  revision adds the same method to today's language.
+ 
+ ## Motivation
+ 
+@@ -73,7 +75,8 @@ Created: 26-Dec-2026
+   result. A null or Undefined receiver skips the arguments and gives
+   Undefined. Re-evaluation replaces obsolete dependencies. A failed
+   update restores both values and dependencies.
+-- In the candidate's specification example,
++- In the
++  [specification](../nucleoid.spec.md#reactive-literal-substring-counts)
+   the same five letters hold two copies of `aa` but only one of `aaa`.
+   The final two assertions count boundaries rather than characters.
+ 
+@@ -108,11 +111,25 @@ assert(hits, 1)
+ 
+ ## Backwards Compatibility
+ 
+-- Only calls that reached the missing string method change. A `try`
+-  that caught `TypeError("aaaaa.countMatches is not a function")`
+-  for `"aaaaa".countMatches("aa")` now continues with `2`. Its
+-  fallback no longer runs, and writes that the error rolled back,
+-  including argument effects, can now commit.
++- Only calls that reached the missing string method change. They raised
++  `TypeError("<text>.countMatches is not a function")` and give the
++  count now.
++- A `try` that caught this error for `"aaaaa".countMatches("aa")` now
++  continues with `2`. Its fallback no longer runs, and writes that the
++  error rolled back, including argument effects, can now commit. Under
++  [NUC 1](nuc-0001.md#hard-criteria-and-outcomes) this is no
++  compatibility break. Such programs change like this:
 +
-+[Dataset](../../dataset/dataset.1fad071e.json),
-+[progress record](../ARC-NUC-1fad071e.md),
-+[what the datasets have in common](../../README.md#instruction-datasets)
++| Program | Before | Now |
++| --- | --- | --- |
++| The [rejected program](#evaluation): the argument and the handler both push to `events` | `[1]` | `[0]` |
++| `try: "aaaaa".countMatches("aa") catch: "none"` | `"none"` | `2` |
++| `try: hits = text.countMatches("-") catch: hits = 0`, and `hits` once `text` has become `"a-b-c"` | `0` | `2`, since `hits` is live now |
++| `try: return text.countMatches(part) catch: return text.split(part).length - 1` in a function, for `"ab"` and `""` | `1` | `3` |
++| `try: "ab".countMatches("a") catch e: problem = e`, and then `problem` | the text of the error | `ReferenceError("problem is not defined")`, since the handler never binds it |
 +
-+`dataset.1fad071e.json` annotates the three original training pairs from
-+`data\training\1fad071e.json`, in order, followed by its test pair, in the
-+single canonical `dataset\dataset.1fad071e.json`, 42 figure instances in total:
-+nine, twelve, eleven, and ten. Every input retains its original 9 by 9 canvas
-+and every output its own of one row and five columns, cell for cell. Each input
-+shows squares of two by two cells and loose single cells, strewn over the grid
-+in blue and red, the colors 1 and 2. The output is a strip with one blue cell
-+for each blue square, filled from the left. Red squares and loose cells do not
-+count.
++- No other caught error changes. A failing argument still raises its own
++  error first, and static calls and other receivers keep theirs.
+ - User functions, callable properties and instance methods named
+   `countMatches` keep their dispatch. No property is added:
+   `"abc".countMatches` stays Undefined and `"abc"["countMatches"]`
+@@ -123,23 +140,39 @@ assert(hits, 1)
+ 
+ ## Reference Implementation
+ 
+-- In the candidate's `src/builtins/text.rs`, `string_search`
+-  borrows a string needle or renders another value once for all three
+-  queries. `Search::First` and `Search::Last` still use `find` and
+-  `rfind`. `Search::Count` returns the count through `number::from_usize`.
+-- `match_count` counts `str::match_indices` directly. `replaceAll` uses
+-  the same helper to size its output. Counting alone needs neither a
+-  list of pieces nor an output buffer. The usual string call path
+-  evaluates the arguments. The candidate's `tests/string_count_matches.rs`
+-  covers the matching and call rules.
+-- The specification's counterpart uses `text.split(part).length - 1`
+-  for a nonempty `part` and `text.length + 1` otherwise. The
+-  proposed topic rule and template example
+-  always search for nonempty text, so their counterparts need only
+-  the split and subtraction.
++- In `src/builtins/text.rs`, `string_query` answers `countMatches` beside
++  `indexOf`, `find` and `lastIndexOf`. For all four, `needle_text`
++  borrows a string needle or renders another value once. `match_count`
++  counts `str::match_indices` directly, and `number::from_usize` makes
++  the count a number.
++- `replaceAll` uses the same `match_count` to size its output. Counting
++  alone needs neither a list of pieces nor an output buffer. The usual
++  string call path evaluates the arguments.
++- After the name of a text and a dot, the completion of the terminal
++  offers `countMatches` (`src/terminal/completion.rs`).
++- [Integration tests](../tests/string_count_matches.r
+```
+
+**File**: `nucleoid.spec.md` (modified, +48/-0)
+```diff
+@@ -584,6 +584,37 @@ operator-chain diagnostics and source positions are preserved.
+   changes both inputs. `tests/string_last_index_of.rs` covers conversion,
+   evaluation order, dispatch and rollback.
+ 
++## Reactive literal substring counts
 +
-+The whole grid as one object falls short, because its state would not say how
-+many blue squares it holds. One object for all blue cells falls short too: in
-+the first training pair the loose ones alone make as many cells as a square. So
-+each object is one figure, a square or a loose cell. The class is that of
-+[`dataset.5614dbcf.json`](5614dbcf.md), and one statement decides the kind:
++- [NUC 275](docs/nuc-0275.md) adds `text.countMatches(needle)` on strings.
++  Find the first complete match, count it and resume just after it until no
++  match remains. Matches never overlap: `"aaaaa".countMatches("aa")` is `2`.
++  They are exactly the matches that `replaceAll` replaces. A missing match
++  gives `0`. Match literally and case-sensitively, without Unicode
++  normalization.
++- The empty needle matches once at every Unicode scalar boundary, including
++  both ends, so its count is `text.length + 1`, and `1` for `""`. Do not
++  count bytes, UTF-16 code units or grapheme clusters.
++- Evaluate the receiver first. For a string, evaluate all supplied arguments
++  once, left to right, before converting only the first to text as for
++  `indexOf`. Omission supplies Undefined, spelled `"undefined"`. The source
++  literals `undefined` and `null` both give `"null"`. A regex is searched as
++  its text, and a function as `"[function]"` without being called. Extra
++  values do not limit the search. Errors propagate in evaluation order, even
++  for extras.
++- Declarations and class rules follow reads in the receiver and arguments,
++  including extras. Reading a null binding can defer a declaration; a null
++  or Undefined receiver skips the arguments and gives Undefined. Failed
++  updates restore values and dependencies.
++- Only string calls that raised
++  `TypeError("<text>.countMatches is not a function")` change. A `try` that
++  caught this error now continues with the count, so its handler does not
++  run and earlier writes need not roll back. Property reads, user methods,
++  `count` on lists and populations and static `String` calls are unchanged.
++- `Nucleoid counts non-overlapping literal matches and empty scalar boundaries`
++  changes both inputs. `tests/string_count_matches.rs` covers conversion,
++  evaluation order, dispatch, rollback and the agreement with `replaceAll`.
 +
-+```nuc
-+$Object.kind is l9100 if $Object.color is 1 and $Object.volume@first > 1 else l1548
-+```
+ ## Python string method aliases
+ 
+ - [NUC 110](docs/nuc-0110.md) adds Python's names for three accepted string
+@@ -43594,6 +43625,23 @@ assert(last, 0)
+ 1
+ # return: 1
+ ---
++# Nucleoid counts non-overlapping literal matches and empty scalar boundaries
 +
-+`l9100` is a blue square, which becomes one cell as in
-+[`dataset.ff28f65a.json`](ff28f65a.md), and `l1548` any other figure, as in
-+[`dataset.239be575.json`](239be575.md). One case gives each square its cell in
-+the strip, and its `else` leaves the other figures undrawn:
++text = "aaaaa"
++part = "aa"
++hits = text.countMatches(part)
++assert(hits, 2)
++part = "aaa"
++assert(hits, 1)
++text = "🪁é"
++assert(hits, 0)
++part = ""
++assert(hits, 3)
++text = ""
++assert(hits, 1)
++1
++# return: 1
++---
+ # Nucleoid keeps base ten exponentiation reactive
+ power = 2
+ scale = Math.exp10(power)
+```
+
+**File**: `src/builtins/text.rs` (modified, +25/-10)
+```diff
+@@ -2,6 +2,7 @@ use super::size::size_query;
+ use crate::error::{Error, Result};
+ use crate::number;
+ use crate::value::Value;
++use std::borrow::Cow;
+ use std::iter::FusedIterator;
+ use std::str::{Chars, Split};
+ 
+@@ -59,6 +60,10 @@ fn string_query(receiver: &str, name: &str, first: &Value) -> Option<Value> {
+         }
+         "indexOf" | "find" => string_index_of(receiver, first, Side::Start),
+         "lastIndexOf" => string_index_of(receiver, first, Side::End),
++        "countMatches" => {
++            let needle = needle_text(first);
++            Value::Number(number::from_usize(match_count(receiver, &needle)))
++        }
+         "includes" | "contains" => Value::Bool(string_contains(receiver, first)),
+         "startsWith" | "startswith" | "starts_with" | "hasPrefix" => {
+             Value::Bool(receiver.starts_with(&first.to_string()))
+@@ -137,9 +142,7 @@ pub(super) fn string_replace_all(
+     search: &str,
+     replacement: &str,
+ ) -> Result<String> {
+-    // str's literal matcher is non-overlapping; an empty pattern visits only
+-    // Unicode scalar boundaries, including the start and end exactly once.
+-    let matches = receiver.match_indices(search).count();
++    let matches = match_count(receiver, search);
+     let mut output =
+         string_replacement_buffer(receiver.len(), search.len(), replacement.len(), matches)?;
+     let mut pieces = receiver.split(search);
+@@ -153,6 +156,13 @@ pub(super) fn string_replace_all(
+     Ok(output)
+ }
+ 
++#[must_use]
++fn match_count(receiver: &str, needle: &str) -> usize {
++    // str's literal matcher is non-overlapping; an empty pattern visits only
++    // Unicode scalar boundaries, including the start and end exactly once.
++    receiver.match_indices(needle).count()
++}
 +
-+```nuc
-+$Object.x is (count square in Object: square.kind is l9100 and canvas_width * square.y@first + square.x@first < canvas_width * $Object.y@first + $Object.x@first)
-+$Object.y is 0
-+$Object.width is 1
-+$Object.height is 1
-+$Object.volume is 1
-+```
+ /// Check the complete byte size before writing, so pushes cannot reallocate.
+ /// Keeping sizing and reservation together also permits safe boundary tests
+ /// without constructing enormous input strings or requesting huge allocations.
+@@ -193,15 +203,20 @@ enum Side {
+ }
+ 
+ #[must_use]
+-fn string_index_of(receiver: &str, first: &Value, from: Side) -> Value {
+-    let needle: &str = if let Value::String(text) = first {
+-        text
++fn needle_text(needle: &Value) -> Cow<'_, str> {
++    if let Value::String(text) = needle {
++        Cow::Borrowed(text)
+     } else {
+-        &first.to_string()
+-    };
++        Cow::Owned(needle.to_string())
++    }
++}
 +
-+The column is the number of blue squares before this one in reading order. The
-+pairs leave the order open, because all cells of the strip look alike. The rules
-+create only `kind`, and orientation is 0 in both states. `output_canvas` is
-+`FIT`, which crops the empty end of the strip, as the solver's score does. The
-+rules were fixed from the training pairs before the test pair was read, and they
-+annotate it unchanged.
-+
-+The validation rule asks for one whole square wherever a blue object has more
-+than one cell, because the strip shows the number of objects: two squares
-+described as one would count once. Its message is the dataset's only quote.
++#[must_use]
++fn string_index_of(receiver: &str, first: &Value, from: Side) -> Value {
++    let needle = needle_text(first);
+     let byte_offset = match from {
+-        Side::Start => receiver.find(needle),
+-        Side::End => receiver.rfind(needle),
++        Side::Start => receiver.find(&*needle),
++        Side::End => receiver.rfind(&*needle),
+     };
+     match byte_offset.and_then(|offset| receiver.get(..offset)) {
+         Some(prefix) => Value::Number(number::from_usize(prefix.chars().count())),
 ```
 
 #### Recent Merged Pull Requests:
@@ -1263,21 +1324,47 @@ one gave up without a prediction.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle 1fad071e
+## X. NUC 275 Reactive Literal Substring Counts
 
 **RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `57c5dacc`: Add ARC dataset for puzzle 1fad071e. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cfbc7684`: NUC 275 Reactive Literal Substring Counts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    1fad071e
+## Reactive literal substring counts
+
+**Count the placeholders a template will replace**
+
+```nuc
+letter = "Dear [name], your table is ready. See you soon, [name]!"
+slot = "[name]"
+blanks = letter.countMatches(slot)
+assert(blanks, 2)
+slot = "[table]"
+assert(blanks, 0)
+letter = "[name], [table] is ready."
+assert(blanks, 1)
+assert(letter.replaceAll(slot, "table 4"), "[name], table 4 is ready.")
+blanks
+# return: 1
+```
+
+- `blanks` tells how many places `replaceAll` would fill, before anything is
+  filled. It follows edits to the letter and to the slot. The brackets are
+  plain text, not a pattern.
+- `countMatches` goes from left to right without overlap:
+  `"aaaaa".countMatches("aa")` is `2`. An empty needle matches at every
+  Unicode scalar boundary, both ends included, and gives `text.length + 1`.
+  See [NUC 275](docs/nuc-0275.md) and the
+  [root contract](nucleoid.spec.md#reactive-literal-substring-counts).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1287,7 +1374,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `57c5dacc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cfbc7684` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

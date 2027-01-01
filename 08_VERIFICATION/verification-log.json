@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-9D4I",
-    "timestamp": "2026-12-30T03:13:54.354Z",
-    "repository": "a2ui-project/a2ui",
-    "learningId": "learn-github-a2ui-project-a2ui",
-    "contentHash": "e72315fb95373f4c936913f35ef8a3b933bd9830bc972dfa323f66b5e6389e7b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-9KQR",
-    "timestamp": "2026-12-30T03:14:04.227Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "be8af5ce65ad613e227dcc640f111c6c5576957da638a4192297fc492dbc0906",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-UZHD",
-    "timestamp": "2026-12-30T03:30:43.105Z",
-    "repository": "apache/arrow",
-    "learningId": "learn-github-apache-arrow",
-    "contentHash": "bf166ce13250c7cb988da6bc6d2e1cd4cc9e86835849ba70649b6446beb2c353",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-V42R",
-    "timestamp": "2026-12-30T03:30:49.059Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "35352ad8344541d578043eb409a161a03625e2708faaa65389267b30d58e6eb3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-V6CY",
-    "timestamp": "2026-12-30T03:30:52.018Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "8f10d4623f54f952321edc6024c8d40ce9b20d8143102c9f2c8f73ec7926e928",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-EHM2",
     "timestamp": "2026-12-30T03:45:53.066Z",
     "repository": "meta/folly",
@@ -7492,6 +7417,81 @@
     "contentHash": "7f16b608dbfe8b04dae6328808759f0a779b1d943dba7889a7053584f915668e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-4SHU",
+    "timestamp": "2027-01-01T04:09:40.674Z",
+    "repository": "AtomicChat/Inkling-2-Mini-GGUF",
+    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
+    "contentHash": "ae341b4bfbfa7be4075b98fffddad7bf032f84273b8f57d1fd0ec927e52b467d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-4USF",
+    "timestamp": "2027-01-01T04:09:43.647Z",
+    "repository": "google/tcmalloc",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "c2128f5223176c21fc67d037c7404828845b59d522e9fd127ae37116b5167f44",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-4YJE",
+    "timestamp": "2027-01-01T04:09:48.506Z",
+    "repository": "MohamedRejeb/compose-rich-editor",
+    "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
+    "contentHash": "8a19887ae60f2b7d3c859622bd2a2ba35f99dbf40dcd349fbd6eb17a16e3eeb0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-50SZ",
+    "timestamp": "2027-01-01T04:09:51.443Z",
+    "repository": "fission/fission",
+    "learningId": "learn-github-fission-fission",
+    "contentHash": "58daaf1d8360d752d2dc471525f09315922b77d2c3aaef073698af9dcdb0bdb2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-55EX",
+    "timestamp": "2027-01-01T04:09:57.417Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "afcabddaf2b4899666b8c655472ca34e7a8951f5e24f3ab78a997809d944fed4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -4,24 +4,24 @@
 {
   "source_repository": "fission/fission",
   "source_url": "https://github.com/fission/fission",
-  "source_version": "5aaeb080",
+  "source_version": "33607a6a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T21:20:45.445Z",
+  "timestamp": "2027-01-01T04:09:51.841Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fission-fission",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fission/fission](https://github.com/fission/fission) (Revision: `5aaeb080`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T21:20:45.445Z`  
+> **Provenance**: Harvested from [fission/fission](https://github.com/fission/fission) (Revision: `33607a6a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T04:09:51.841Z`  
 > **Learning ID**: `learn-github-fission-fission`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fission/fission:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T21:20:43.008Z  
+> **Harvest Timestamp**: 2027-01-01T04:09:49.648Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and Simple Serverless Functions for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8960 stars
+- **Stars / Engagement**: 8961 stars
 
 ---
 
@@ -82,6 +82,9 @@ const (
 	// PackageConditionReferencesUpdating is present while the builder manager
 	// propagates a deployment to Functions. It survives interrupted rollouts.
 	PackageConditionReferencesUpdating = "ReferencesUpdating"
+	// PackageConditionFunctionReadinessPending survives a restart between
+	// recording a Package result and notifying its dependent Functions.
+	PackageConditionFunctionReadinessPending = "FunctionReadinessPending"
 	// PackageConditionOCIPublished reports the RFC-0012 producer outcome:
 	// True = the build was published as a digest-pinned OCI image; False
 	// with reason OCIPublishDegraded = the push failed and the build fell
@@ -231,11 +234,7 @@ const (
 	TimeTriggerReasonCronRegistered = "CronRegistered"
 	TimeTriggerReasonInvalidCron    = "InvalidCron" // cron failed the robfig/cron parser (CEL cannot express it)
 
-	// MessageQueueTrigger condition reasons
-	MessageQueueTriggerReasonSubscribed      = "Subscribed"
-	MessageQueueTriggerReasonSubscribeFailed = "SubscribeFailed"
-	// MessageQueueTriggerReasonNotOwned: the head that held this trigger's
-	// subscription 
+	// MessageQueueTrigger condition reas
 ```
 
 ### Core Architecture Module: `pkg/apis/core/v1/const.go`
@@ -960,246 +959,18 @@ func InternalAuthSecretName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `815464e6` (2026-12-30)
-**Commit Message**: CLI: follow a package build observed before the first watch poll (#3863)
+### Incident Patch 1: `7b470e48` (2026-12-30)
+**Commit Message**: Resume interrupted Function readiness updates without repeating builds (#3866)
+
+* Track pending Function readiness in Package status and clear it on CLI supersession
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-**File**: `docs/rfc/specs/README.md` (modified, +3/-3)
-```diff
-@@ -287,9 +287,9 @@ The negative controls overwrite active work or a result, keep an obsolete attemp
- The model cannot distinguish identical terminal results with no change in recorded build evidence.
- 
- The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
--The command can queue a build or attach to an existing one.
--The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
--`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
-+The command can queue a build or observe one during lookup or polling.
-+The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget a build seen during lookup or polling.
-+`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment`, `TestUpdateWatchFastFailure`, `TestUpdateWatchObservedBuild` and `TestCreateWatchExistingBuild` exercise these cases.
- A UID identifies an object across builder writes.
- It cannot distinguish successive builds of that same object between polls.
- The model excludes the shared builder log stream.
-```
-
-**File**: `docs/rfc/specs/pkgwatch-clock.cfg` (modified, +1/-0)
-```diff
-@@ -5,4 +5,5 @@ CONSTANTS
-     CheckDeletion = TRUE
-     RememberWrite = FALSE
-     RememberPending = TRUE
-+    RememberLookup = TRUE
- INVARIANT ReportQueued
-```
-
-**File**: `docs/rfc/specs/pkgwatch-delete.cfg` (modified, +1/-0)
-```diff
-@@ -5,4 +5,5 @@ CONSTANTS
-     CheckDeletion = FALSE
-     RememberWrite = TRUE
-     RememberPending = TRUE
-+    RememberLookup = TRUE
- INVARIANT RejectDeletion
-```
-
-**File**: `docs/rfc/specs/pkgwatch-lookup.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    CheckUID = TRUE
-+    CheckDeletion = TRUE
-+    RememberWrite = TRUE
-+    RememberPending = TRUE
-+    RememberLookup = FALSE
-+INVARIANT FollowLookup
-```
-
-**File**: `docs/rfc/specs/pkgwatch-pending.cfg` (modified, +1/-0)
-```diff
-@@ -5,4 +5,5 @@ CONSTANTS
-     CheckDeletion = TRUE
-     RememberWrite = TRUE
-     RememberPending = FALSE
-+    RememberLookup = TRUE
- INVARIANT FollowExisting
-```
-
-**File**: `docs/rfc/specs/pkgwatch-uid.cfg` (modified, +1/-0)
-```diff
-@@ -5,4 +5,5 @@ CONSTANTS
-     CheckDeletion = TRUE
-     RememberWrite = TRUE
-     RememberPending = TRUE
-+    RememberLookup = TRUE
- INVARIANT RejectReplacement
-```
-
-**File**: `docs/rfc/specs/pkgwatch.cfg` (modified, +2/-1)
-```diff
-@@ -5,4 +5,5 @@ CONSTANTS
-     CheckDeletion = TRUE
-     RememberWrite = TRUE
-     RememberPending = TRUE
--INVARIANT RejectReplacement RejectDeletion ReportQueued FollowExisting IgnoreHistory KeepSuccess
-+    RememberLookup = TRUE
-+INVARIANT RejectReplacement RejectDeletion ReportQueued FollowExisting FollowLookup IgnoreHistory KeepSuccess
-```
-
-**File**: `docs/rfc/specs/pkgwatch.checks` (modified, +1/-0)
-```diff
-@@ -2,3 +2,4 @@ pkgwatch-uid:RejectReplacement
- pkgwatch-delete:RejectDeletion
- pkgwatch-clock:ReportQueued
- pkgwatch-pending:FollowExisting
-+pkgwatch-lookup:FollowLookup
-```
-
----
-
-### Incident Patch 2: `031a3e5b` (2026-12-30)
-**Commit Message**: Track package build requests across manager retries and CLI watches (#3862)
+* Builder: resume interrupted Function status writes without rebuilding
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-**File**: `crds/v1/fission.io_packages.yaml` (modified, +5/-0)
-```diff
-@@ -334,6 +334,11 @@ spec:
-                   BuildAttemptID identifies the manager attempt that owns a running
-                   build. A restart replaces it even when the inputs are identical.
-                 type: string
-+              buildRequestID:
-+                description: |-
-+                  BuildRequestID identifies one queued build through manager restarts
-+                  and completion. Prebuilt packages and older clusters can omit it.
-+                type: string
-               buildlog:
-                 description: BuildLog stores build log during the compilation.
-                 type: string
-```
-
-**File**: `docs/rfc/specs/README.md` (modified, +9/-0)
-```diff
-@@ -52,6 +52,7 @@ The text after the colon names the expected violation.
- | [`funcdispatch.tla`](funcdispatch.tla) · [checks](funcdispatch.checks) | Function deletion, backend transitions and finalizer retries | Executor |
- | [`specwrite.tla`](specwrite.tla) · [checks](specwrite.checks) | Spec update and Package build conflicts | CLI |
- | [`specprune.tla`](specprune.tla) · [checks](specprune.checks) | Spec adoption, prune selection and delete preconditions | CLI |
-+| [`buildrequest.tla`](buildrequest.tla) · [checks](buildrequest.checks) | Package request identity across retries and watches | CLI and builder manager |
- | [`pkgstatus.tla`](pkgstatus.tla) · [checks](pkgstatus.checks) | Package build requests and prebuilt status changes | CLI |
- | [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
- | [`functionedit.tla`](functionedit.tla) · [checks](functionedit.checks) | Function edits after a conflict with an optional Package write | CLI |
-@@ -269,6 +270,14 @@ The negative checks broaden adoption, allow an empty deployment UID, accept a re
- `TestSpecPruneOwnership` and `TestSpecPruneConflict` cover the selection and retry paths.
- The model assumes one competing write and excludes explicit deletion by name.
- 
-+The `buildrequest` model holds generation, timestamp, log and conditions fixed across two failures.
-+It checks that restarting a manager preserves the request and that a stale retry cannot overwrite a later failure.
-+A watcher follows the request from the status response or the first read.
-+Five negative controls remove ID rotation, preservation, initial binding, watch validation or retry validation.
-+The model assumes the CRD stores request IDs and writers assign unique IDs.
-+`TestBuildAttemptAPI` also checks older schemas that discard them.
-+A CLI that has already seen an ID stops if a writer drops it.
-+
- The `pkgstatus` model starts after a Package spec write and holds UID and generation fixed.
- A builder or metadata writer can race the first read or the status commit.
- A new failure can have the same timestamp and a newer observed generation.
-```
-
-**File**: `docs/rfc/specs/buildrequest-bind.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = TRUE
-+    Preserve = TRUE
-+    Bind = FALSE
-+    CheckWatch = TRUE
-+    CheckRetry = TRUE
-+INVARIANT OwnResult
-```
-
-**File**: `docs/rfc/specs/buildrequest-checkretry.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = TRUE
-+    Preserve = TRUE
-+    Bind = TRUE
-+    CheckWatch = TRUE
-+    CheckRetry = FALSE
-+INVARIANT KeepFailure
-```
-
-**File**: `docs/rfc/specs/buildrequest-checkwatch.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = TRUE
-+    Preserve = TRUE
-+    Bind = TRUE
-+    CheckWatch = FALSE
-+    CheckRetry = TRUE
-+INVARIANT OwnResult
-```
-
-**File**: `docs/rfc/specs/buildrequest-preserve.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = TRUE
-+    Preserve = FALSE
-+    Bind = TRUE
-+    CheckWatch = TRUE
-+    CheckRetry = TRUE
-+INVARIANT Stable
-```
-
-**File**: `docs/rfc/specs/buildrequest-rotate.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = FALSE
-+    Preserve = TRUE
-+    Bind = TRUE
-+    CheckWatch = TRUE
-+    CheckRetry = TRUE
-+INVARIANT KeepFailure
-```
-
-**File**: `docs/rfc/specs/buildrequest.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = TRUE
-+    Preserve = TRUE
-+    Bind = TRUE
-+    CheckWatch = TRUE
-+    CheckRetry = TRUE
-+INVARIANT Stable OwnResult KeepFailure
-```
-
----
-
-### Incident Patch 3: `a2787f1b` (2026-12-30)
-**Commit Message**: cli: preserve active Package builds and newer results during status retries (#3861)
-
-* spec: model Package status conflicts during CLI updates
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* cli: preserve concurrent Package builds across status conflicts
+* Model retry and acknowledgment of Function readiness after a controller crash
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
@@ -1207,145 +978,420 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-**File**: `docs/rfc/specs/README.md` (modified, +9/-0)
+**File**: `crds/v1/fission.io_packages.yaml` (modified, +10/-0)
 ```diff
-@@ -52,6 +52,7 @@ The text after the colon names the expected violation.
- | [`funcdispatch.tla`](funcdispatch.tla) · [checks](funcdispatch.checks) | Function deletion, backend transitions and finalizer retries | Executor |
- | [`specwrite.tla`](specwrite.tla) · [checks](specwrite.checks) | Spec update and Package build conflicts | CLI |
- | [`specprune.tla`](specprune.tla) · [checks](specprune.checks) | Spec adoption, prune selection and delete preconditions | CLI |
-+| [`pkgstatus.tla`](pkgstatus.tla) · [checks](pkgstatus.checks) | Package build requests and prebuilt status changes | CLI |
- | [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
- | [`functionedit.tla`](functionedit.tla) · [checks](functionedit.checks) | Function edits after a conflict with an optional Package write | CLI |
- | [`routeedit.tla`](routeedit.tla) · [checks](routeedit.checks) | Partial HTTP trigger edits and duplicate checks on retry | CLI |
-@@ -268,6 +269,14 @@ The negative checks broaden adoption, allow an empty deployment UID, accept a re
- `TestSpecPruneOwnership` and `TestSpecPruneConflict` cover the selection and retry paths.
- The model assumes one competing write and excludes explicit deletion by name.
+@@ -453,6 +453,16 @@ spec:
+                   advance resourceVersion without changing the deployment. Retries
+                   reuse this target within the condition's observed generation.
+                 type: string
++              readinessReferenceVersions:
++                description: |-
++                  ReadinessReferenceVersions contains the Function reference versions
++                  eligible for a pending successful readiness update. A deployment
++                  can have both a controller stamp and a concurrent CLI stamp.
++                items:
++                  type: string
++                maxItems: 2
++                type: array
++                x-kubernetes-list-type: atomic
+             type: object
+         required:
+         - metadata
+```
+
+**File**: `docs/rfc/specs/README.md` (modified, +24/-1)
+```diff
+@@ -125,6 +125,7 @@ The text after the colon names the expected violation.
+ | [`envroll.tla`](envroll.tla) · [checks](envroll.checks) | Partial image rollouts, retries and rollback | Newdeploy |
+ | [`envscope.tla`](envscope.tla) · [checks](envscope.checks) | Environment references and runtime image changes | Builder manager, newdeploy and CLI |
+ | [`pkgscope.tla`](pkgscope.tla) · [checks](pkgscope.checks) | Package references with an omitted namespace | Builder manager, versioning, executors and CLI |
++| [`readinessdelivery.tla`](readinessdelivery.tla) · [checks](readinessdelivery.checks) | Recovering interrupted Function status writes | Builder manager |
+ | [`deploymentready.tla`](deploymentready.tla) · [checks](deploymentready.checks) | Deployment readiness after a Package edit | Builder manager |
+ | [`pkgrollback.tla`](pkgrollback.tla) · [checks](pkgrollback.checks) | Interrupted deployment and rollback | Builder manager, RFC-0029 |
+ | [`buildresult.tla`](buildresult.tla) · [checks](buildresult.checks) | Package archive and status writes during source edits and rebuilds | Builder manager, RFC-0029 |
+@@ -1236,9 +1237,31 @@ The CLI may already have advanced a reference before the controller records the
+ The controller must then report Package readiness without replacing current executor evidence that the Function serves requests.
+ A superseded status write or a later reference change must prevent publication to that Function.
+ Eight negative checks remove one safeguard each.
+-The model assumes successful Function status writes and excludes crashes between the Package commit and the best-effort Function updates.
++The model assumes successful Function status writes.
++The `readinessdelivery` model covers interruptions after the Package commit.
+ `TestDeploymentReadiness`, `TestDeploymentRemoved`, `TestRollbackDuringHashCommit` and the deployment edits in `TestFunctionPublicationAPI` exercise these cases.
  
-+The `pkgstatus` model starts after a Package spec write and holds UID and generation fixed.
-+A builder or metadata writer can race the first read or the status commit.
-+A new failure can have the same timestamp and a newer observed generation.
-+An older CRD may discard the attempt ID, so a changed resource version invalidates a running build in that case.
-+The negative controls overwrite active work or a result, keep an obsolete attempt ID, or leave readiness stale.
-+`TestPackageStatusRace` and `TestSpecWritePackageStatus` exercise both CLI paths.
-+The model cannot distinguish identical terminal results with no change in recorded build evidence.
++## Recovering Function readiness
 +
- The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
- The command can queue a build or attach to an existing one.
- The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
++`readinessdelivery` starts with a committed deployment and three Functions.
++Two reference the controller and CLI versions of that deployment.
++The third references another version.
++One controller crash and one failed status write can interrupt delivery.
++A newer Package commit can race the acknowledgment of the first.
++The model checks that the controller skips unrelated references and completed writes.
++After the queue drains, both eligible Functions must report the latest result.
++Weak fairness for controller work implies eventual completion under these bounds.
++Seven negative controls remove persistence, recovery, retry, version checks, CLI coverage or duplicate suppression.
++
++The controller sets `FunctionReadinessPending` in the same status write as the Package result.
++It clears the condition with a resource version precondition after updating the Functions.
++The model assumes the current CRD and fixed Function identities.
++It excludes edits during individual writes and persistent API failures.
++Older CRDs can prune `readinessReferenceVersions`.
++On those clusters, the original worker can use its Function list, but a restarted worker skips success updates without a verified reference.
++Failed builds do not advance references and use the live list of dependent Functions.
++`TestResumeReadiness`, `TestResumeReadinessOwnership` and the recovery case of `TestFunctionPublicationAPI` exercise these paths.
++
+ ## Interrupted package rollback
+ 
+ `pkgrollback` checks two Functions, a deployment change, an optional rollback and at most one controller crash.
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-legacy.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/readinessdelivery-checkstamp.cfg` (added, +11/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,11 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = TRUE
-+    GuardAttempt = TRUE
-+    GuardLegacy = FALSE
-+    ClearAttempt = TRUE
-+    SetReady = TRUE
-+INVARIANT KeepAttempt
++    Persist = TRUE
++    Resume = TRUE
++    Retry = TRUE
++    CompareVersion = TRUE
++    CheckStamp = FALSE
++    IncludeCLI = TRUE
++    Dedup = TRUE
++INVARIANT Unrelated
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-orphan.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/readinessdelivery-compareversion.cfg` (added, +11/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,11 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = TRUE
-+    GuardAttempt = TRUE
-+    GuardLegacy = TRUE
-+    ClearAttempt = FALSE
-+    SetReady = TRUE
-+INVARIANT NoOrphan
++    Persist = TRUE
++    Resume = TRUE
++    Retry = TRUE
++    CompareVersion = FALSE
++    CheckStamp = TRUE
++    IncludeCLI = TRUE
++    Dedup = TRUE
++INVARIANT Delivered
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-ready.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/readinessdelivery-dedup.cfg` (added, +11/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,11 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = TRUE
-+    GuardAttempt = TRUE
-+    GuardLegacy = TRUE
-+    ClearAttempt = TRUE
-+    SetReady = FALSE
-+INVARIANT ReadyMatches
++    Persist = TRUE
++    Resume = TRUE
++    Retry = TRUE
++    CompareVersion = TRUE
++    CheckStamp = TRUE
++    IncludeCLI = TRUE
++    Dedup = FALSE
++INVARIANT Idempotent
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-restart.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/readinessdelivery-includecli.cfg` (added, +11/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,11 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = TRUE
-+    GuardAttempt = FALSE
-+    GuardLegacy = TRUE
-+    ClearAttempt = TRUE
-+    SetReady = TRUE
-+INVARIANT KeepAttempt
++    Persist = TRUE
++    Resume = TRUE
++    Retry = TRUE
++    CompareVersion = TRUE
++    CheckStamp = TRUE
++    IncludeCLI = FALSE
++    Dedup = TRUE
++INVARIANT Delivered
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-result.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/readinessdelivery-persist.cfg` (added, +11/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,11 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = FALSE
-+    GuardAttempt = TRUE
-+    GuardLegacy = TRUE
-+    ClearAttempt = TRUE
-+    SetReady = TRUE
-+INVARIANT KeepResult
++    Persist = FALSE
++    Resume = TRUE
++    Retry = TRUE
++    CompareVersion = TRUE
++    CheckStamp = TRUE
++    IncludeCLI = TRUE
++    Dedup = TRUE
++INVARIANT Delivered
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-running.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/readinessdelivery-resume.cfg` (added, +11/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,11 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    JoinBuild = FALSE
-+    GuardResult = TRUE
-+    GuardAttempt = TRUE
-+    GuardLegacy = TRUE
-+    ClearAttempt = TRUE
-+    SetReady = TRUE
-+INVARIANT FollowRunning
++    Persist = TRUE
++    Resume = FALSE
++    Retry = TRUE
++    CompareVersion = TRUE
++    CheckStamp = TRUE
++    IncludeCLI = TRUE
++    Dedup = TRUE
++INVARIANT Delivered
 ```
 
-**File**: `docs/rfc/specs/pkgstatus.cfg` (added, +10/-0)
+---
+
+### Incident Patch 2: `7c8fb4cb` (2026-12-31)
+**Commit Message**: Trace router connection reuse without logging HTTP headers (#3868)
+
+* router: trace backend connection reuse without dumping HTTP headers
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* test: warm workflow functions after workflow creation
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `pkg/router/transport.go` (modified, +17/-30)
 ```diff
-@@ -0,0 +1,10 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = TRUE
-+    GuardAttempt = TRUE
-+    GuardLegacy = TRUE
-+    ClearAttempt = TRUE
-+    SetReady = TRUE
-+INVARIANT FollowRunning KeepResult KeepAttempt NoOrphan ReadyMatches AllowMetadata
+@@ -13,7 +13,7 @@ import (
+ 	"math/rand"
+ 	"net"
+ 	"net/http"
+-	"net/http/httputil"
++	"net/http/httptrace"
+ 	"net/url"
+ 	"strings"
+ 	"sync"
+@@ -342,7 +342,7 @@ func (roundTripper *RetryingRoundTripper) RoundTrip(req *http.Request) (*http.Re
+ 		newReq = newReq.WithContext(context.WithValue(newReq.Context(), dialTimeoutKey{}, executingTimeout))
+ 
+ 		if roundTripper.isDebugEnv {
+-			debugDumpRequest(logger, newReq)
++			newReq = traceBackendConnection(logger.V(1), newReq, i)
+ 		}
+ 
+ 		// forward the request to the function service
+@@ -366,8 +366,8 @@ func (roundTripper *RetryingRoundTripper) RoundTrip(req *http.Request) (*http.Re
+ 			rt = transport
+ 		}
+ 		resp, err := rt.RoundTrip(newReq)
+-		if roundTripper.isDebugEnv {
+-			debugDumpResponse(logger, resp)
++		if roundTripper.isDebugEnv && resp != nil {
++			logger.V(1).Info("round tripper response", "attempt", i, "status", resp.StatusCode, "content_length", resp.ContentLength)
+ 		}
+ 		if err == nil {
+ 			// return response back to user
+@@ -413,7 +413,7 @@ func (roundTripper *RetryingRoundTripper) RoundTrip(req *http.Request) (*http.Re
+ 				// non-replayable ones surface here. Deliberately NOT
+ 				// quarantined: the failure indicts the connection, not the
+ 				// (possibly fine) pod, and the next attempt dials fresh.
+-				logger.Info("pooled connection failed mid-request; pod may have been reaped",
++				logger.Info("backend connection failed mid-request",
+ 					"url", req.URL.Host, "error", err.Error())
+ 			default:
+ 				logger.Error(err, "encountered non-network dial error")
+@@ -651,32 +651,19 @@ func (roundTripper *RetryingRoundTripper) closeContext() {
+ 	}
+ }
+ 
+-// debugDumpRequest logs a dump of the request (without body) at V(1); used
+-// only when the router runs with DEBUG_ENV.
+-func debugDumpRequest(logger logr.Logger, request *http.Request) {
+-	if request == nil {
+-		return
+-	}
+-	reqMsg, err := httputil.DumpRequest(request, false)
+-	if err != nil {
+-		logger.Error(err, "failed to dump request")
+-	} else {
+-		logger.V(1).Info("round tripper request", "request", string(reqMsg))
+-	}
+-}
+-
+-// debugDumpResponse logs a dump of the response (without body) at V(1); used
+-// only when the router runs with DEBUG_ENV.
+-func debugDumpResponse(logger logr.Logger, response *http.Response) {
+-	if response == nil {
+-		return
+-	}
+-	respMsg, err := httputil.DumpResponse(response, false)
+-	if err != nil {
+-		logger.Error(err, "failed to dump response")
+-	} else {
+-		logger.V(1).Info("round tripper response", "response", string(respMsg))
++// traceBackendConnection records each connection selected by net/http, including
++// internal retries. A peer can close a fresh connection too, so EOF alone cannot
++// establish reuse. Keep headers, request targets and bodies out of debug logs.
++func traceBackendConnection(logger logr.Logger, req *http.Request, attempt int) *http.Request {
++	logger = logger.WithValues("attempt", attempt, "method", req.Method)
++	logger.Info("round tripper request", "content_length", req.ContentLength)
++	trace := &httptrace.ClientTrace{
++		GotConn: func(info httptrace.GotConnInfo) {
++			logger.Info("backend connection", "reused", info.Reused, "was_idle", info.WasIdle,
++				"idle_ms", info.IdleTime.Milliseconds())
++		},
+ 	}
++	return req.WithContext(httptrace.WithClientTrace(req.Context(), trace))
+ }
+ 
+ // stickyKeyFromRequest extracts the RFC-0023 sticky routing key declared by
+```
+
+**File**: `pkg/router/transport_test.go` (modified, +25/-2)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"testing/synctest"
+ 	"time"
+ 
++	"github.com/go-logr/logr/funcr"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+@@ -445,6 +446,21 @@ func TestTransportRecoversFromStaleConnection(t *testing.T) {
+ func TestStaleConnectionPOSTSurfacesErrorWithoutQuarantine(t *testing.T) {
+ 	t.Parallel()
+ 	var posts atomic.Int64
++	var leaked, fresh, reused, status atomic.Bool
++	logger := funcr.NewJSON(func(line string) {
++		if strings.Contains(line, "private-marker") {
++			leaked.Store(true)
++		}
++		if strings.Contains(line, `"reused":false`) {
++			fresh.Store(true)
++		}
++		if strings.Contains(line, `"reused":true`) && strings.Contains(line, `"idle_ms":`) {
++			reused.Store(true)
++		}
++		if strings.Contains(line, `"status":200`) {
++			status.Store(true)
++		}
++	}, funcr.Options{Verbosity: 1})
+ 	srv, connections := connCountingServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+ 		_, _ = io.Copy(io.Discard, r.Body)
+ 		if r.Method == http.MethodPost {
+@@ -453,6 +469,7 @@ func TestStaleConnectionPOSTSurfacesErrorWithoutQuarantine(t *testing.T) {
+ 			posts.Add(1)
+ 			panic(http.ErrAbortHandler)
+ 		}
++		w.Header().Set("Set-Cookie", "session=private-marker")
+ 		_, _ = w.Write([]byte("ok"))
+ 	}))
+ 	u, err := url.Parse(srv.URL)
+@@ -463,7 +480,7 @@ func TestStaleConnectionPOSTSurfacesErrorWithoutQuarantine(t *testing.T) {
+ 
+ 	// Warm the pool with a GET.
+ 	warm := &RetryingRoundTripper{
+-		logger: loggerfactory.GetLogger(), resolver: &scriptedResolver{answers: []*url.URL{u}},
++		logger: logger, isDebugEnv: true, resolver: &scriptedResolver{answers: []*url.URL{u}},
+ 		tapper: tapper, fn: poolmgrFnForTransport(), params: params, funcTimeout: 5 * time.Second,
+ 	}
+ 	resp, err := warm.RoundTrip(httptest.NewRequest("GET", "http://router.example/fn", nil))
+@@ -472,16 +489,22 @@ func TestStaleConnectionPOSTSurfacesErrorWithoutQuarantine(t *testing.T) {
+ 
+ 	resolver := &releaseTrackingResolver{answers: []*url.URL{u}}
+ 	rrt := &RetryingRoundTripper{
+-		logger: loggerfactory.GetLogger(), resolver: resolver,
++		logger: logger, isDebugEnv: true, resolver: resolver,
+ 		tapper: tapper, fn: poolmgrFnForTransport(), params: params, funcTimeout: 5 * time.Second,
+ 	}
+ 	req := httptest.NewRequest("POST", "http://router.example/fn", strings.NewReader("payload"))
++	req.Header.Set("X-Fission-Auth-Signature", "private-marker")
++	req.URL.RawQuery = "key=private-marker"
+ 	req.ContentLength = -1 // unknown length: GetBody unset -> NOT replayable
+ 	resp2, err := rrt.RoundTrip(req)
+ 	if resp2 != nil {
+ 		drain(t, resp2)
+ 	}
+ 	require.Error(t, err)
++	assert.False(t, leaked.Load(), "debug log exposed HTTP metadata")
++	assert.True(t, fresh.Load(), "warm-up must report a fresh connection")
++	assert.True(t, status.Load(), "warm-up must report the response status")
++	assert.True(t, reused.Load(), "failed POST must report reuse and idle duration")
+ 	assert.EqualValues(t, 1, connections.Load(), "POST must reuse the warm connection")
+ 	assert.EqualValues(t, 1, posts.Load(), "POST must never be replayed")
+ 	assert.True(t, isStaleConnErr(err) || errors.Is(err, io.ErrUnexpectedEOF),
+```
+
+**File**: `test/integration/suites/common/workflow_test.go` (modified, +10/-10)
+```diff
+@@ -189,9 +189,6 @@ func TestWorkflowEngineLinear(t *testing.T) {
+ 	// each state saw its predecessor's output.
+ 	codePath := framework.WriteTestData(t, "nodejs/wf-step/wf-step.js")
+ 	ns.CreateFunction(t, ctx, framework.FunctionOptions{Name: fnName, Env: envName, Code: codePath})
+-	// Warm the function so the run's single default attempt (no retry policy)
+-	// can't be consumed by a router-cache 404 or cold-start hiccup.
+-	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(fnName, ns.Name), framework.BodyContains("hops"))
+ 
+ 	wfName := "wf-linear-" + ns.ID
+ 	manifest := fmt.Sprintf(`
+@@ -207,6 +204,9 @@ spec:
+     c: {type: Task, function: {name: %[1]s}, end: true}
+ `, fnName, wfName)
+ 	createWorkflow(t, ctx, f, ns, wfName, manifest)
++	// Warm after workflow creation to minimize idle time on the connection
++	// before the first POST. Keep the run at one attempt so failures surface.
++	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(fnName, ns.Name), framework.BodyContains("hops"))
+ 
+ 	out := ns.CLICaptureStdout(t, ctx, "workflow", "run", "--name", wfName)
+ 	runName := startedRunName(t, out)
+@@ -257,7 +257,6 @@ func TestWorkflowEngineParallel(t *testing.T) {
+ 	ns.CreateEnv(t, ctx, framework.EnvOptions{Name: envName, Image: image})
+ 	codePath := framework.WriteTestData(t, "nodejs/wf-step/wf-step.js")
+ 	ns.CreateFunction(t, ctx, framework.FunctionOptions{Name: fnName, Env: envName, Code: codePath})
+-	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(fnName, ns.Name), framework.BodyContains("hops"))
+ 
+ 	wfName := "wf-parallel-" + ns.ID
+ 	// fan runs both branches concurrently; the join is the ordered array of
+@@ -283,6 +282,7 @@ spec:
+     done: {type: Succeed}
+ `, fnName, wfName)
+ 	createWorkflow(t, ctx, f, ns, wfName, manifest)
++	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(fnName, ns.Name), framework.BodyContains("hops"))
+ 
+ 	// A run input is required: a Parallel region seeds each branch with the
+ 	// marshaled document, so a no-input run would hand branches the literal
+@@ -339,12 +339,6 @@ func TestWorkflowEngineRetryCatch(t *testing.T) {
+ 	ns.CreateFunction(t, ctx, framework.FunctionOptions{Name: failName, Env: envName, Code: failJS})
+ 	codePath := framework.WriteTestData(t, "nodejs/hello/hello.js")
+ 	ns.CreateFunction(t, ctx, framework.FunctionOptions{Name: helloName, Env: envName, Code: codePath})
+-	// Warm both functions before the run: the flaky one must fail with its
+-	// scripted 500 (not a router-cache 404, which is permanent and would skip
+-	// the retry budget), and the recovery one must serve.
+-	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(failName, ns.Name),
+-		func(status int, body string) bool { return status == 500 && strings.Contains(body, "failed") })
+-	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(helloName, ns.Name), framework.BodyContains("hello"))
+ 
+ 	wfName := "wf-retry-catch-" + ns.ID
+ 	manifest := fmt.Sprintf(`
+@@ -366,6 +360,12 @@ spec:
+     recover: {type: Task, function: {name: %[3]s}, end: true}
+ `, failName, helloName, helloName, wfName)
+ 	createWorkflow(t, ctx, f, ns, wfName, manifest)
++	// Warm both functions before the run: the flaky one must fail with its
++	// scripted 500 (not a router-cache 404, which is permanent and would skip
++	// the retry budget), and the recovery one must serve.
++	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(failName, ns.Name),
++		func(status int, body string) bool { return status == 500 && strings.Contains(body, "failed") })
++	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(helloName, ns.Name), framework.BodyContains("hello"))
+ 
+ 	out := ns.CLICaptureStdout(t, ctx, "workflow", "run", "--name", wfName)
+ 	runName := startedRunName(t, out)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3864** (2026-12-30): Keep Function readiness on the correct generation during package publication (@sanketsudake)
-- **PR #3863** (2026-12-30): Follow package builds that finish before the first CLI watch poll (@sanketsudake)
-- **PR #3862** (2026-12-30): Track package build requests across manager retries and CLI watches (@sanketsudake)
-- **PR #3861** (2026-12-30): cli: preserve active Package builds and newer results during status retries (@sanketsudake)
-- **PR #3860** (2026-12-30): cli: guard alias rollback and wait for the written generation (@sanketsudake)
-- **PR #3859** (2026-12-30): Prevent duplicate runtime loads after lost replies and redirects (@sanketsudake)
+- **PR #3882** (2027-01-01): router: guard external route ownership and avoid redundant Ingress deletes (@sanketsudake)
+- **PR #3881** (2027-01-01): benchmark: sample API calls at scenario boundaries (@sanketsudake)
+- **PR #3880** (2026-12-31): mqtrigger: isolate Kafka output retries by partition (@sanketsudake)
+- **PR #3879** (2026-12-31): mqtrigger: verify Kafka starting offsets before reporting readiness (@sanketsudake)
+- **PR #3878** (2026-12-31): mqtrigger: retain the first Kafka offset when delivery fails (@sanketsudake)
+- **PR #3877** (2026-12-31): mqtrigger: use only the direct function response for delivery (@sanketsudake)
 
 ---
 
@@ -1365,35 +1411,40 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CLI: follow a package build observed before the first watch poll
+## X. Resume interrupted Function readiness updates without repeating builds
 
 **RULE**:
-When implementing operations in `docs/rfc/specs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crds/v1/fission.io_packages.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `815464e6`: CLI: follow a package build observed before the first watch poll. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b470e48`: Resume interrupted Function readiness updates without repeating builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rfc/specs/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `crds/v1/fission.io_packages.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The command can queue a build or observe one during lookup or polling.
-The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget a build seen during lookup or polling.
-`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment`, `TestUpdateWatchFastFailure`, `TestUpdateWatchObservedBuild` and `TestCreateWatchExistingBuild` exercise these cases.
+              readinessReferenceVersions:
+                description: |-
+                  ReadinessReferenceVersions contains the Function reference versions
+                  eligible for a pending successful readiness update. A deployment
+                  can have both a controller stamp and a concurrent CLI stamp.
+                items:
+                  type: string
+                maxItems: 2
+                type: array
+                x-kubernetes-list-type: atomic
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-The command can queue a build or attach to an existing one.
-The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
-`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `815464e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b470e48` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

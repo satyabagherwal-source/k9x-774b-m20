@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T03:57:24.946Z",
+  "last_updated": "2027-01-01T04:10:06.203Z",
   "total_records": 5137,
   "domains": {
     "A": {
@@ -18900,8 +18900,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "9c155ba22e107c97dbc983f05f58645db120fb4d25080de3f1f683d955fb8239",
-      "created_at": "2027-01-01T02:09:29.393Z"
+      "content_hash": "58b4d6ac2e7bc8711a730537a1934601a4510910f6c77990c556aabe8b5003a9",
+      "created_at": "2027-01-01T04:09:58.401Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -42548,8 +42548,8 @@
       "title": "Architecture Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-google-tcmalloc-architecture-intelligence-google-tcmalloc-core-invariants.md",
       "repository": "google/tcmalloc",
-      "content_hash": "fd9f4c1ff36eabb0009e6c951af678e16744fb3200029edd18ee947870237305",
-      "created_at": "2026-12-22T20:12:54.892Z"
+      "content_hash": "21e8820016fe3afd10d8b5deef485852218f2b7a4cb3c8c18949c12c1b770843",
+      "created_at": "2027-01-01T04:09:44.486Z"
     },
     "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-core-invariants",
@@ -42566,8 +42566,8 @@
       "title": "Architecture Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-google-tcmalloc-learnings-architecture-intelligence-google-tcmalloc-learnings-co.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "a931a9daac57749706e7064ef2c7e027fffdc5c636354d6237af1d62002cbc7a",
-      "created_at": "2026-12-22T20:13:14.758Z"
+      "content_hash": "d79b6d862bf36aeb2a77b120323bc7a17e89ad468120db7611f9dbf4d5b7f401",
+      "created_at": "2027-01-01T04:10:03.594Z"
     },
     "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-learnings-core-invariants",
@@ -45579,8 +45579,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-gguf-research-knowledge-intelligence-atomicchat-ink.md",
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",
-      "content_hash": "aa9f52d9ab5b4658c62802ae4f8011fda095e1622d1dbad76c64b3f278379cbd",
-      "created_at": "2026-12-17T22:02:40.920Z"
+      "content_hash": "c6b5407c9917c9ebf2b17d0527fec3469ec9a3583de54dad79367e60a853c30b",
+      "created_at": "2027-01-01T04:09:41.156Z"
     },
     "DOM-D-EBA58F46": {
       "record_id": "DOM-D-EBA58F46",
@@ -45630,8 +45630,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-gguf-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-atomicchat-inkling-2-mini-gguf-learnings",
-      "content_hash": "02692a7b86968a582659f5ecc39f42338db2dee36505ae2e90ed88b88ce8a628",
-      "created_at": "2026-12-17T22:03:03.358Z"
+      "content_hash": "c64dacd2728fb7571c3d061da47ab6de3efeb34e49ab4d06cda9785d2880f59b",
+      "created_at": "2027-01-01T04:10:04.854Z"
     },
     "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -84343,8 +84343,8 @@
       "title": "Architecture Intelligence: fission/fission Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-architecture-intelligence-fission-fission-core-invariants.md",
       "repository": "fission/fission",
-      "content_hash": "fbe7cd54adb115c3f2954fe95190b7b69f6471e9c1589b32b74945aa6dec5007",
-      "created_at": "2026-12-30T21:20:45.819Z"
+      "content_hash": "5208b074119ed00802831b60b61a8644b2fd557030be4308126d22a3f25c8783",
+      "created_at": "2027-01-01T04:09:52.268Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
@@ -89730,8 +89730,8 @@
       "title": "Technical Construction Intelligence: MohamedRejeb/compose-rich-editor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mohamedrejeb-compose-rich-editor-technical-construction-intelligence-mohamedreje.md",
       "repository": "MohamedRejeb/compose-rich-editor",
-      "content_hash": "b9447fab6911f15d7c44bd029b54f05396105e4370d802fafd394dceb5743932",
-      "created_at": "2026-12-28T02:33:23.387Z"
+      "content_hash": "1f3fe212a755d4344b66841e106c2c9ee37ef1a1fbf263ea98cab12be2758452",
+      "created_at": "2027-01-01T04:09:49.268Z"
     },
     "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-learnings-c": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-learnings-c",
@@ -89739,8 +89739,8 @@
       "title": "Technical Construction Intelligence: mohamedrejeb-compose-rich-editor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mohamedrejeb-compose-rich-editor-learnings-technical-construction-intelligence-m.md",
       "repository": "mohamedrejeb-compose-rich-editor-learnings",
-      "content_hash": "47d4e534152133274d57754e1a7bd2de1799354a1526cb3d5023dcb3e727398c",
-      "created_at": "2026-12-28T02:33:32.761Z"
+      "content_hash": "9e8b2ea471a3ab0841da5eab59d1416e1301156ac767c6574c66d0af434978bb",
+      "created_at": "2027-01-01T04:10:06.203Z"
     },
     "domain_intelligence-technical-construction-intelligence-fission-fission-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fission-fission-core-invariants",

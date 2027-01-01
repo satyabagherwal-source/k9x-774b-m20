@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "796872c7",
+    "sourceVersion": "cfbc7684",
     "license": "Apache-2.0",
-    "contentHash": "dce17df00c9618862c455ef66600601e143b271d25aa3c8ac5899dbb8aba9a2c",
-    "lastHarvestedAt": "2027-01-01T03:10:34.620Z",
+    "contentHash": "afcabddaf2b4899666b8c655472ca34e7a8951f5e24f3ab78a997809d944fed4",
+    "lastHarvestedAt": "2027-01-01T04:09:57.422Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2273,10 +2273,10 @@
     "repository": "fission/fission",
     "platform": "github",
     "sourceUrl": "https://github.com/fission/fission",
-    "sourceVersion": "5aaeb080",
+    "sourceVersion": "33607a6a",
     "license": "Apache-2.0",
-    "contentHash": "52a044113ff35a8e3a05aa02cc9a8a3bed043b5835d3eb1bb88c82092c17e56a",
-    "lastHarvestedAt": "2026-12-30T21:20:45.004Z",
+    "contentHash": "58daaf1d8360d752d2dc471525f09315922b77d2c3aaef073698af9dcdb0bdb2",
+    "lastHarvestedAt": "2027-01-01T04:09:51.448Z",
     "learningId": "learn-github-fission-fission"
   },
   "smallstep-cli": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "4d6ad70a",
+    "sourceVersion": "b6e14190",
     "license": "Apache-2.0",
-    "contentHash": "c8ca2b5e240a0f114d1ff879ee815df26df3e95c81a8bc638bb1a23da54c380c",
-    "lastHarvestedAt": "2026-12-30T04:05:48.231Z",
+    "contentHash": "c2128f5223176c21fc67d037c7404828845b59d522e9fd127ae37116b5167f44",
+    "lastHarvestedAt": "2027-01-01T04:09:43.652Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
@@ -7793,10 +7793,10 @@
     "repository": "MohamedRejeb/compose-rich-editor",
     "platform": "github",
     "sourceUrl": "https://github.com/MohamedRejeb/compose-rich-editor",
-    "sourceVersion": "7d30a6c1",
+    "sourceVersion": "61a06eac",
     "license": "Apache-2.0",
-    "contentHash": "cab3971bcd2d2f73d7d7d802734a4fc2cdb7184ab23e3f4390e529e853eeb7cd",
-    "lastHarvestedAt": "2026-12-28T02:33:22.253Z",
+    "contentHash": "8a19887ae60f2b7d3c859622bd2a2ba35f99dbf40dcd349fbd6eb17a16e3eeb0",
+    "lastHarvestedAt": "2027-01-01T04:09:48.512Z",
     "learningId": "learn-github-mohamedrejeb-compose-rich-editor"
   },
   "codewhale-hq-codewhale": {
@@ -13385,8 +13385,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
     "sourceVersion": "hf-atomicchat-inkling-2-mini-gguf",
     "license": "Open-Source",
-    "contentHash": "812797bca8e99d650edd675c7eafded30fb7b89afe08731152ce3a2abd4b46b9",
-    "lastHarvestedAt": "2026-12-17T22:02:40.411Z",
+    "contentHash": "ae341b4bfbfa7be4075b98fffddad7bf032f84273b8f57d1fd0ec927e52b467d",
+    "lastHarvestedAt": "2027-01-01T04:09:40.678Z",
     "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf"
   },
   "hf-orcarouter-inkling-2-mini-abliterated-gguf": {

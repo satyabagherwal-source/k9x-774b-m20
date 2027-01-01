@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T02:33:32.011Z",
+  "timestamp": "2027-01-01T04:10:05.675Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mohamedrejeb-compose-rich-editor-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mohamedrejeb-compose-rich-editor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T02:33:32.011Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T04:10:05.675Z`  
 > **Learning ID**: `LEARN-EVO-mohamedrejeb-compose-rich-editor-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md`  
 > **Source**: github ([https://github.com/MohamedRejeb/compose-rich-editor](https://github.com/MohamedRejeb/compose-rich-editor))  
-> **Source Version**: `7d30a6c1`  
+> **Source Version**: `61a06eac`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T02:33:19.777Z  
+> **Timestamp**: 2027-01-01T04:09:46.775Z  
 > **Learning ID**: `learn-github-mohamedrejeb-compose-rich-editor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MohamedRejeb/compose-rich-editor](https://github.com/MohamedRejeb/compose-rich-editor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T02:33:19.770Z  
+> **Harvest Timestamp**: 2027-01-01T04:09:46.768Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Rich text editor library for both Jetpack Compose and Compose Multiplatform, fully customizable, supports HTML and Markdown.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1878 stars
+- **Stars / Engagement**: 1881 stars
 
 ---
 
@@ -318,6 +318,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldBuffer
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
@@ -362,6 +363,8 @@ import com.mohamedrejeb.richeditor.paragraph.movedBy
 import com.mohamedrejeb.richeditor.paragraph.next
 import com.mohamedrejeb.richeditor.paragraph.removeDividers
 import com.mohamedrejeb.richeditor.paragraph.separateDividers
+import com.mohamedrejeb.richeditor.paragraph.needsSeparateDividers
+import com.mohamedrejeb.richeditor.paragraph.withSeparatedDividers
 import com.mohamedrejeb.richeditor.paragraph.startsQuote
 import com.mohamedrejeb.richeditor.paragraph.quoteIndent
 import com.mohamedrejeb.richeditor.paragraph.indentedBy
@@ -456,7 +459,7 @@ public fun rememberRichTextState(
 /**
  * Creates and remembers a [RichTextState] that starts with content.
  *
- * [initialContent] runs once on the new state, before the first composition uses it. Call
+ * [initialContent] runs on the new state, before the first composition uses it. Call
  * whichever setter matches the content: [RichTextState.setText], [RichTextState.setHtml],
  * [RichTextState.setMarkdown] or [RichTextState.setRichTextDocument].
  *
@@ -465,8 +468,11 @@ public fun rememberRichTextState(
  * ```
  *
  * The block is an initializer, not a binding: it does not run again when the values it reads
- * change, and it does not run when the state is restored from saved instance state, where
- * the saved content wins. To replace the content later, call the setter on the state.
+ * change. To replace the content later, call the setter on the state.
+ *
+ * When the state is restored from saved instance state, such as after a rotation on Android, the
+ * block runs on the new state first. What it sets up stays, such as [RichTextState.config], and
+ * its content is replaced by the saved content.
  *
  * What the block does is the starting point of the undo history, not a step in it.
  */
@@ -477,12 +483,14 @@ public fun rememberRichTextState(
     coalesceWindowMs: Long = 500L,
     initialContent: RichTextState.() -> Unit,
 ): RichTextState {
-    return rememberSaveable(saver = RichTextState.Saver) {
+    fun newState() =
         RichTextState(historyLimit = historyLimit, coalesceWindowMs = coalesceWindowMs).apply {
             initialContent()
             history.onProgrammaticReplace()
         }
-    }
+    // Only the first composition restores, so its block is the one to keep.
+    val saver = remember { RichTextState.saverFor(::newState) }
+    return rememberSaveable(saver = saver, init = ::newState)
 }
 
 @OptIn(ExperimentalRichTextApi::class)
@@ -522,17 +530,7 @@ public class RichTextState internal constructor(
     private var historyRecordingDepth: Int = 0
 
     /**
-     * When true, [onPreviewKeyEvent] does not intercept `Ctrl/Cmd+Z/Y`. Controlled
-     * by `BasicRichTextEditor`'s `undoBehavior` parameter.
-     */
-    internal var suppressUndoShortcuts: Boolean = false
-
-    internal val richParagraphList = mutableStateListOf<RichParagraph>()
-
-    /**
-     * Computed view over [textFieldState] and [annotatedString], not a separate stored
-     * value. [pendingTextDuringSync] / [pendingSelectionDuringSync] take precedence so a
-     * read taken mid-[setText
+     * Wh
 ```
 
 ### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextStreamState.kt`
@@ -1202,201 +1200,589 @@ internal fun RichSpan.depth(): Int {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7d30a6c1` (2026-12-25)
-**Commit Message**: Merge pull request #981 from MohamedRejeb/fix/html-size-without-leading-zero
+### Incident Patch 1: `2796a663` (2026-12-28)
+**Commit Message**: fix: keep the styles of an empty line and the range of a style that only draws
 
-fix: read HTML sizes without a leading zero as written
+Also keeps the sideways scroll of a code block that grows, drops the last undo state with the history, and lists the changes for apps on the upgrading page.
 
-**File**: `docs/upgrading_1_4.md` (modified, +2/-0)
+**File**: `.claude/skills/land-pull-request/past-bugs.md` (modified, +3/-0)
 ```diff
-@@ -317,6 +317,8 @@ text. In 1.3 it threw a `SerializationException`.
- - A `text-shadow` with spaces in its color, such as `1px 1px 2px rgba(0, 0, 0, 0.5)`, is read. `toHtml` writes it like
-   that and 1.3 dropped it, so text now keeps its shadow when saved HTML is loaded. HTML copied from web pages can bring
-   shadows too.
-+- Sizes without a leading zero are read as written, such as `font-size: .9em`. In 1.3 the dot was dropped, which made that
-+  `9em`. Sizes with an exponent, such as `1.0E-4px`, are read as written too, not as `-4px`.
+@@ -46,6 +46,9 @@ Read for any change to the state, the edit pipeline, spans or paragraphs. The fu
+   word. The composition is dropped, the keyboard goes on with its word, and the word is in the text twice. Is a
+   correction of the text held back until `composition` is null? Are an export and a function that a toolbar calls still right in
+   between? (`separateDividers`)
++- **T14. An edit that leaves the observed value equal.** Apps notice edits by comparing `annotatedString`, as the docs tell
++  them to. After something is left out of it, such as a style without an effect, does every edit still give another
++  value, also one that adds a custom style which only draws? (#987)
  
- ## Code blocks
+ ## Lists (L)
  
 ```
 
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoder.kt` (modified, +6/-4)
+**File**: `docs/upgrading_1_5.md` (added, +15/-0)
 ```diff
-@@ -24,6 +24,10 @@ private val CssHexRegex =
-     Regex("""#([A-Fa-f0-9]{8}|[A-Fa-f0-9]{6}|[A-Fa-f0-9]{4}|[A-Fa-f0-9]{3})(?![A-Za-z0-9])""")
- private val CssBareHexRegex = Regex("""[A-Fa-f0-9]{6}|[A-Fa-f0-9]{3}""")
- 
-+/** The number can start with its dot, as in `.9em`, and can have an exponent, as in `1.0E-4px`. */
-+private val CssSizeRegex =
-+    Regex("""(-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
+@@ -0,0 +1,15 @@
++# Upgrading to 1.5
 +
- internal object CssEncoder {
- 
-     /**
-@@ -242,8 +246,7 @@ internal object CssEncoder {
-      */
-     internal fun parseCssSize(cssSize: String): Float? {
-         if (cssSize == "0") return 0f
--        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
--        val sizeMatchResult = sizeRegex.find(cssSize)
-+        val sizeMatchResult = CssSizeRegex.find(cssSize)
- 
-         if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
-             val value = sizeMatchResult.groupValues[1].toFloatOrNull() ?: return null
-@@ -273,8 +276,7 @@ internal object CssEncoder {
-      */
-     internal fun parseCssTextSize(cssTextSize: String): TextUnit {
-         if (cssTextSize == "0") return TextUnit.Unspecified
--        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
--        val sizeMatchResult = sizeRegex.find(cssTextSize)
-+        val sizeMatchResult = CssSizeRegex.find(cssTextSize)
- 
-         if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
-             val value = sizeMatchResult.groupValues[1].toFloatOrNull() ?: return TextUnit.Unspecified
++1.5 is not released yet. This page lists what behaves differently from 1.4 so far.
++
++## Editor
++
++- `state.annotatedString` no longer has ranges with an empty `SpanStyle()`, which the editor added to plain text and to
++  paragraphs without a list marker. Its text and its look are the same. Code that counts `spanStyles`, or reads them by
++  index, can get another result. The range of a custom `RichSpanStyle` stays, also when it only draws.
++
++## Viewer
++
++- `RichTextViewer` lays out a code block of more than 80 lines in parts of 40 lines. It looks the same and is copied
++  whole, but a screen reader and a UI test find several texts. A test that looks for the whole code with
++  `onNodeWithText` has to look for some of its lines with `substring = true`.
 ```
 
-**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoderTest.kt` (modified, +17/-0)
+**File**: `mkdocs.yml` (modified, +1/-0)
 ```diff
-@@ -325,6 +325,23 @@ class CssEncoderTest {
-         assertEquals(12.em, CssEncoder.parseCssTextSize("12em"))
+@@ -87,6 +87,7 @@ nav:
+   - 'Reference':
+     - 'FAQ': faq.md
+     - 'Using a coding agent': coding_agents.md
++    - 'Upgrading to 1.5': upgrading_1_5.md
+     - 'Upgrading to 1.4': upgrading_1_4.md
+     - 'Upgrading to 1.3': upgrading_1_3.md
+     - 'Upgrading from 0.x to 1.x': upgrading.md
+```
+
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextState.kt` (modified, +12/-10)
+```diff
+@@ -3887,6 +3887,10 @@ public class RichTextState internal constructor(
+                 timestampMs = timestampMs,
+             ).also { last = it }
+ 
++        override fun forgetLastState() {
++            last = null
++        }
++
+         override fun restoreState(snapshot: RichTextSnapshot) {
+             restoreSnapshot(snapshot)
+         }
+@@ -4105,11 +4109,10 @@ public class RichTextState internal constructor(
+ 
+                 val headingSpanStyle = config.headingSpanStyleFor(richParagraph.headingStyle)
+                 withStyle(renderedParagraphStyle(richParagraph, i)) {
+-                    if (richParagraph.type.startText.isNotEmpty()) withEffect(
+-                        listMarkerSpanStyle(richParagraph, headingSpanStyle)
+-                    ) {
+-                        append(richParagraph.type.startText)
+-                    }
++                    // Also asked for without a marker, because it tidies the spans of an empty paragraph.
++                    val markerStyle = listMarkerSpanStyle(richParagraph, headingSpanStyle)
++                    if (richParagraph.type.startText.isNotEmpty())
++                        withEffect(markerStyle) { append(richParagraph.type.startText) }
+                     val richParagraphStartTextLength = richParagraph.type.startText.length
+                     richParagraph.type.startRichSpan.textRange =
+                         TextRange(index, index + richParagraphStartTextLength)
+@@ -7660,11 +7663,10 @@ public class RichTextState internal constructor(
+             richParagraphList.fastForEachIndexed { i, richParagraph ->
+                 val headingSpanStyle = config.headingSpanStyleFor(richParagraph.headingStyle)
+                 withStyle(renderedParagraphStyle(richParagraph, i)) {
+-                    if (richParagraph.type.startText.isNotEmpty()) withEffect(
+-                        listMarkerSpanStyle(richParagraph, headingSpanStyle)
+-                    ) {
+-                        append(richParagraph.type.startText)
+-                    }
++                    // Also asked for without a marker, because it tidies the spans of an empty paragraph.
++                    val markerStyle = listMarkerSpanStyle(richParagraph, headingSpanStyle)
++                    if (richParagraph.type.startText.isNotEmpty())
++                        withEffect(markerStyle) { append(richParagraph.type.startText) }
+ 
+                     val richParagraphStartTextLength = richParagraph.type.startText.length
+                     richParagraph.type.startRichSpan.textRange =
+```
+
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/history/RichTextHistory.kt` (modified, +8/-1)
+```diff
+@@ -13,6 +13,9 @@ import kotlin.time.TimeSource
+ internal interface RichTextHistoryHost {
+     fun captureState(timestampMs: Long): RichTextSnapshot
+     fun restoreState(snapshot: RichTextSnapshot)
++
++    /** Drops what [captureState] kept of the last state to share it with the next one. */
++    fun forgetLastState() {}
+ }
+ 
+ /**
+@@ -55,7 +58,10 @@ public class RichTextHistory internal constructor(
+             field = value
+             trimUndoStackToLimit()
+             // Edits are not recorded at 0, so nothing would drop a redo they made stale.
+-            if (value == 0) redoStack.clear()
++            if (value == 0) {
++                redoStack.clear()
++                host.forgetLastState()
++            }
+             refreshDerivedState()
+         }
+ 
+@@ -93,6 +99,7 @@ public class RichTextHistory internal constructor(
+     public fun clear() {
+         undoStack.clear()
+         redoStack.clear()
++        host.forgetLastState()
+         coalescer.reset()
+         invalidateActiveGrouping()
+         refreshDerivedState()
+```
+
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/ui/viewer/ViewerEntries.kt` (modified, +3/-7)
+```diff
+@@ -36,7 +36,6 @@ import com.mohamedrejeb.richeditor.document.RichTextQuote
+ import com.mohamedrejeb.richeditor.highlight.CodeLanguage
+ import com.mohamedrejeb.richeditor.highlight.highlightCode
+ import com.mohamedrejeb.richeditor.ui.AlertStyle
+-import com.mohamedrejeb.richeditor.ui.BasicCodeText
+ import com.mohamedrejeb.richeditor.ui.CodeBlockCopyButton
+ import com.mohamedrejeb.richeditor.ui.CodeBlockInfo
+ import com.mohamedrejeb.richeditor.ui.CodeBlockOverflow
+@@ -165,15 +164,12 @@ private fun ViewerCodeText(
+             .merge(MonospaceSpanStyle)
+             .mergeSized(TextStyle.Default.merge(style.textStyle))
      }
+-    if (code.countLines(MaxLinesInOneText + 1) <= MaxLinesInOneText) {
+-        BasicCodeText(code, language, modifier, textStyle, style.colors, softWrap)
+-        return
+-    }
+     val parts = remember(code, language, style.colors) {
+-        highlightCode(code, language, style.colors).linesInParts(LinesInPart)
++        val text = highlightCode(code, language, style.colors)
++        if (code.countLines(MaxLinesInOneText + 1) > MaxLinesInOneText) text.linesInParts(LinesInPart) else listOf(text)
+     }
+     val codeStyle = remember(textStyle) { TextStyle(textDirection = TextDirection.Ltr).merge(textStyle) }
+-    // One scroll for all parts, so they move as one block.
++    // One scroll for all parts, so they move as one block, also when a second part comes.
+     Column(
+         modifier = if (softWrap) modifier else modifier.horizontalScroll(rememberScrollState()),
+         horizontalAlignment = AbsoluteAlignment.Left,
+```
+
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/utils/AnnotatedStringExt.kt` (modified, +16/-3)
+```diff
+@@ -22,6 +22,19 @@ internal inline fun AnnotatedString.Builder.withEffect(style: SpanStyle, block:
+     if (style == NoStyle) block() else withStyle(style) { block() }
+ }
  
-+    @Test
-+    fun sizesWithoutALeadingZeroAreReadAsWritten() {
-+        assertEquals(0.5f, CssEncoder.parseCssSize(".5px"))
-+        assertEquals(-0.5f, CssEncoder.parseCssSize("-.5px"))
-+        assertEquals(0.9.em, CssEncoder.parseCssTextSize(".9em"))
-+        assertEquals(1.25.em, CssEncoder.parseCssTextSize("1.25em"))
-+        assertEquals(0.05f, CssEncoder.parseCssSize(".5e-1px"))
++/**
++ * [withEffect] for the style of [richSpan]. A style of an app can only draw, and its range stays also without a span style:
++ * apps look at the annotated string to notice an edit.
++ */
++private inline fun AnnotatedString.Builder.withSpanEffect(
++    state: RichTextState,
++    richSpan: RichSpan,
++    block: AnnotatedString.Builder.() -> Unit,
++) {
++    val style = effectiveSpanStyle(state, richSpan)
++    if (style == NoStyle && richSpan.richSpanStyle is RichSpanStyle.Default) block() else withStyle(style) { block() }
++}
 +
-+        val short = "<p style=\"line-height:.9em;text-indent:.5px\">" +
-+            "<span style=\"font-size:.9em;letter-spacing:-.5px;text-shadow:0 1px .5px rgba(0, 0, 0, .5)\">a</span></p>"
-+        assertEquals(
-+            RichTextState().setHtml(short.replace(".5", "0.5").replace(".9", "0.9")).toHtml(),
-+            RichTextState().setHtml(short).toHtml(),
-+        )
-+        assertEquals(0.9.em, RichTextState().setHtml(short).getSpanStyle(TextRange(0, 1)).fontSize)
+ internal val NoStyle: SpanStyle = SpanStyle()
+ 
+ /**
+@@ -135,7 +148,7 @@ internal fun AnnotatedString.Builder.append(
+ ): Int {
+     var index = startIndex
+ 
+-    withEffect(effectiveSpanStyle(state, richSpan)) {
++    withSpanEffect(state, richSpan) {
+         if (richSpan.richSpanStyle is RichSpanStyle.Image) {
+             // Image owns a single placeholder char in the raw text;
+             // appendCustomContent (via appendInlineContent) emits that
+@@ -150,7 +163,7 @@ internal fun AnnotatedString.Builder.append(
+             onStyledRichSpan(richSpan)
+ 
+             index += richSpan.text.length
+-            return@withEffect
++            return@withSpanEffect
+         }
+ 
+         val newText = text.substring(index, index + richSpan.text.length)
+@@ -249,7 +262,7 @@ internal fun AnnotatedString.Builder.append(
+ ): Int {
+     var index = startIndex
+ 
+-    withEffect(effectiveSpanStyle(state, richSpan)) {
++    withSpanEffect(state, richSpan) {
+         richSpan.textRange = TextRange(index, index + richSpan.text.length)
+ 
+         // Image owns a single placeholder char in the raw text;
+```
+
+**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/model/StylesWithoutEffectTest.kt` (modified, +30/-0)
+```diff
+@@ -1,9 +1,13 @@
+ package com.mohamedrejeb.richeditor.model
+ 
+ import androidx.compose.ui.text.SpanStyle
++import androidx.compose.ui.text.TextRange
++import androidx.compose.ui.text.font.FontStyle
++import androidx.compose.ui.text.font.FontWeight
+ import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
++import kotlin.test.assertNotEquals
+ import kotlin.test.assertTrue
+ 
+ /** A layout looks at every style once for each paragraph, so styles that do nothing make long documents slow. */
+@@ -22,4 +26,30 @@ class StylesWithoutEffectTest {
+         assertTrue(state.annotatedString.spanStyles.isNotEmpty())
+         assertTrue(state.annotatedString.spanStyles.none { it.item == SpanStyle() })
+     }
++
++    @Test
++    fun anEmptyLineKeepsItsNestedStyles() {
++        for (end in listOf("", "<p>Below</p>")) {
++            val state = RichTextState().setHtml("<p>Hello</p><p><strong><em><br></em></strong></p>$end")
++            state.selection = TextRange("Hello ".length)
++            assertEquals(FontWeight.Bold, state.currentSpanStyle.fontWeight, end)
++            assertEquals(FontStyle.Italic, state.currentSpanStyle.fontStyle, end)
++            state.addTextAfterSelection("x")
++            val styles = state.annotatedString.spanStyles.filter { it.start <= 6 && it.end >= 7 }.map { it.item }
++            assertTrue(styles.any { it.fontWeight == FontWeight.Bold } && styles.any { it.fontStyle == FontStyle.Italic }, "$end $styles")
++        }
 +    }
 +
-     @Test
-     fun aTextShadowIsKeptInSavedHtml() {
-         listOf(
-```
-
-**File**: `skills/compose-rich-editor/references/upgrading.md` (modified, +1/-0)
-```diff
-@@ -52,6 +52,7 @@ When the project cannot move to the version that has an API, say so. Do not imit
- - `toHtml` writes the size of a heading inside a list item as a style and its weight as `<b>`. The level is still not in the HTML, so store JSON when it has to stay a heading.
- - A `<mark>` with its own color keeps it, and `toHtml` writes it as `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow, so a toolbar that compares the background with exactly `Color.Yellow` does not see such a mark.
- - CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color. A `text-shadow` with spaces in its color, as `toHtml` writes it, is read and no longer dropped.
-+- CSS sizes without a leading zero, such as `font-size: .9em`, load as written. 1.3 dropped the dot and made it `9em`.
- - `removeCodeSpan`, `toggleCodeSpan` and `removeRichSpan` also remove inline code from bold or colored parts, and keep the link around it. `clearRichSpans` removes both.
- - `insertHtml` and `insertMarkdown` add one undo step per call. Show a streamed answer with `RichTextViewer(markdown, isStreaming)`, or create the state that displays it with `historyLimit = 0`.
- - `suggestions` of `TriggerSuggestions` can run several times per query. Start the loading outside it, and remove a `key(results)` around the call.
++    /** Apps are told to look at `annotatedString` for edits. */
++    @Test
++    fun aStyleThatOnlyDrawsChangesTheText() {
++        val state = RichTextState().setText("Some plain text")
++        val before = state.annotatedString
++        state.addRichSpan(OnlyDraws, TextRange(5, 10))
++        assertNotEquals(before, state.annotatedString)
++    }
++
++    private object OnlyDraws : RichSpanStyle {
++        override fun getSpanStyle(config: RichTextConfig) = SpanStyle()
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `4eaae74f` (2026-12-25)
-**Commit Message**: fix: read HTML sizes without a leading zero as written
+### Incident Patch 2: `274f994b` (2026-12-28)
+**Commit Message**: fix: a code block of up to 80 lines stays one text that scrolls by itself
 
-A font size of .9em was read as 9em.
-
-**File**: `docs/upgrading_1_4.md` (modified, +2/-0)
+**File**: `docs/upgrading_1_5.md` (modified, +7/-9)
 ```diff
-@@ -317,6 +317,8 @@ text. In 1.3 it threw a `SerializationException`.
- - A `text-shadow` with spaces in its color, such as `1px 1px 2px rgba(0, 0, 0, 0.5)`, is read. `toHtml` writes it like
-   that and 1.3 dropped it, so text now keeps its shadow when saved HTML is loaded. HTML copied from web pages can bring
-   shadows too.
-+- Sizes without a leading zero are read as written, such as `font-size: .9em`. In 1.3 the dot was dropped, which made that
-+  `9em`. Sizes with an exponent, such as `1.0E-4px`, are read as written too, not as `-4px`.
+@@ -4,15 +4,13 @@
  
- ## Code blocks
+ ## Editor
+ 
+-- `state.annotatedString` no longer has the ranges with an empty `SpanStyle()` that the editor added to plain text and to
+-  paragraphs without a list marker. Its text and its look are the same. Code that counts `spanStyles`, or reads them by
+-  index, can get another result. The range of an image or of a custom `RichSpanStyle` stays, also when its `SpanStyle` is
+-  empty.
++- `state.annotatedString` no longer has the ranges without any effect that the editor added: those with an empty
++  `SpanStyle()` on plain text and on list markers, and the ranges without a length at the start of a paragraph. Its text
++  and its look are the same. Code that counts `spanStyles`, or reads them by index, can get another result. The range of an
++  image or of a custom `RichSpanStyle` stays, also when its `SpanStyle` is empty.
+ 
+ ## Viewer
+ 
+-- `RichTextViewer` lays out a code block of more than 80 lines in parts of 40 lines. It looks the same and is copied
+-  whole, but a screen reader and a UI test find several texts. A test that looks for the whole code with
+-  `onNodeWithText` has to look for some of its lines with `substring = true`.
+-- The sideways scroll of a code block is on a node around its text. A UI test that scrolls the node with the text has to
+-  scroll its parent.
++- `RichTextViewer` lays out a code block, or the source of a formula, of more than 80 lines in parts of 40 lines. It
++  looks the same and is copied whole, but a screen reader and a UI test find several texts. A test that looks for the
++  whole code with `onNodeWithText` has to look for some of its lines with `substring = true`, and scrolls their parent.
+```
+
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/ui/viewer/ViewerEntries.kt` (modified, +8/-6)
+```diff
+@@ -169,11 +169,14 @@ private fun ViewerCodeText(
+         if (code.countLines(MaxLinesInOneText + 1) > MaxLinesInOneText) text.linesInParts(LinesInPart) else listOf(text)
+     }
+     val codeStyle = remember(textStyle) { TextStyle(textDirection = TextDirection.Ltr).merge(textStyle) }
+-    // One scroll for all parts, so they move as one block, also when a second part comes.
+-    Column(
+-        modifier = if (softWrap) modifier else modifier.horizontalScroll(rememberScrollState()),
+-        horizontalAlignment = AbsoluteAlignment.Left,
+-    ) {
++    // One scroll for all parts, so they move as one block. It stays when a block that grows gets its second part.
++    val scrollState = rememberScrollState()
++    val scrolling = if (softWrap) modifier else modifier.horizontalScroll(scrollState)
++    if (parts.size == 1) {
++        BasicText(text = parts.single(), modifier = scrolling, style = codeStyle, softWrap = softWrap)
++        return
++    }
++    Column(modifier = scrolling, horizontalAlignment = AbsoluteAlignment.Left) {
+         parts.forEachIndexed { index, part ->
+             key(index) { CodePart(part, codeStyle, softWrap, isFirst = index == 0, isLast = index == parts.lastIndex) }
+         }
+@@ -186,7 +189,6 @@ private fun CodePart(text: AnnotatedString, style: TextStyle, softWrap: Boolean,
+     val partStyle = remember(style, isFirst, isLast) {
+         // The space of a line height is only left out at the ends of the whole block.
+         val trim = when {
+-            isFirst && isLast -> LineHeightStyle.Trim.Both
+             isFirst -> LineHeightStyle.Trim.FirstLineTop
+             isLast -> LineHeightStyle.Trim.LastLineBottom
+             else -> LineHeightStyle.Trim.None
+```
+
+**File**: `richeditor-compose/src/desktopTest/kotlin/com/mohamedrejeb/richeditor/ui/RichTextViewerTest.kt` (modified, +2/-1)
+```diff
+@@ -521,7 +521,8 @@ class RichTextViewerTest {
+         }
+         val scrolls = SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange)
+         fun scrolled() = onNode(scrolls).fetchSemanticsNode().config[SemanticsProperties.HorizontalScrollAxisRange].value()
+-        onNode(scrolls).performSemanticsAction(SemanticsActions.ScrollBy) { it(120f, 0f) }
++        // Up to 80 lines, the text itself scrolls.
++        onNodeWithText("screen 1\n", substring = true).performSemanticsAction(SemanticsActions.ScrollBy) { it(120f, 0f) }
+         waitForIdle()
+         assertEquals(120f, scrolled())
+         lines = 81
+```
+
+**File**: `skills/compose-rich-editor/references/upgrading.md` (modified, +7/-0)
+```diff
+@@ -27,6 +27,13 @@
+ 
+ When the project cannot move to the version that has an API, say so. Do not imitate the API with internal classes.
+ 
++## From 1.4 to 1.5
++
++1.5 is not released yet. So far:
++
++- `annotatedString` has no ranges without any effect, such as an empty `SpanStyle()` on plain text or on a list marker. Do not count `spanStyles` or read them by index. The range of an image or a custom `RichSpanStyle` stays.
++- `RichTextViewer` shows a code block or a formula's source of more than 80 lines as several texts of 40 lines. It looks the same and is copied whole. UI tests look for some of its lines with `substring = true` and scroll their parent.
++
+ ## From 1.3 to 1.4
+ 
+ No stable API was removed. Check these changes in behavior:
+```
+
+---
+
+### Incident Patch 3: `8d6f66a2` (2026-12-28)
+**Commit Message**: Merge pull request #984 from MohamedRejeb/fix/delete-inside-list-number
+
+fix: deleting inside the number of a list item no longer crashes
+
+**File**: `docs/upgrading_1_4.md` (modified, +3/-0)
+```diff
+@@ -344,6 +344,9 @@ characters.
+   number, such as `5.`, keeps it. Leaving the list with Enter still starts the items below at `1.`.
+ - `Enter` above a nested list that was loaded with its own start number keeps that number. Before, the nested list started at 1.
+ - Emptying a `<br>` line of an item does not change the numbers below. Before, they started again at `1.`.
++- Deleting a character inside the number of an empty or very short item, such as the dot of `10.`, no longer crashes.
++  In a nested item, with or without text, such an edit leaves the caret in the item. Before, it could land in front of
++  the marker.
+ 
+ ## Undo
  
 ```
 
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoder.kt` (modified, +6/-4)
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextState.kt` (modified, +26/-14)
 ```diff
-@@ -24,6 +24,10 @@ private val CssHexRegex =
-     Regex("""#([A-Fa-f0-9]{8}|[A-Fa-f0-9]{6}|[A-Fa-f0-9]{4}|[A-Fa-f0-9]{3})(?![A-Za-z0-9])""")
- private val CssBareHexRegex = Regex("""[A-Fa-f0-9]{6}|[A-Fa-f0-9]{3}""")
+@@ -1392,8 +1392,8 @@ public class RichTextState internal constructor(
+     /** Set during [removeTextRange], which removes the line break before a quote where Backspace leaves the quote. */
+     private var isRemovedByCode = false
  
-+/** The number can start with its dot, as in `.9em`, and can have an exponent, as in `1.0E-4px`. */
-+private val CssSizeRegex =
-+    Regex("""(-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
-+
- internal object CssEncoder {
+-    /** Set when a new line made a line leave its quote. The text is as before then, but the bar has to go. */
+-    private var leftQuote = false
++    /** Set when an edit leaves the text as it was but not how it is drawn, such as a line that leaves its quote. */
++    private var drawingChanged = false
  
      /**
-@@ -242,8 +246,7 @@ internal object CssEncoder {
-      */
-     internal fun parseCssSize(cssSize: String): Float? {
-         if (cssSize == "0") return 0f
--        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
--        val sizeMatchResult = sizeRegex.find(cssSize)
-+        val sizeMatchResult = CssSizeRegex.find(cssSize)
+      * Replaces the currently selected text with the provided text.
+@@ -3664,11 +3664,11 @@ public class RichTextState internal constructor(
+             lastNonCollapsedSelection = textFieldValue.selection
+         }
  
-         if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
-             val value = sizeMatchResult.groupValues[1].toFloatOrNull() ?: return null
-@@ -273,8 +276,7 @@ internal object CssEncoder {
-      */
-     internal fun parseCssTextSize(cssTextSize: String): TextUnit {
-         if (cssTextSize == "0") return TextUnit.Unspecified
--        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
--        val sizeMatchResult = sizeRegex.find(cssTextSize)
-+        val sizeMatchResult = CssSizeRegex.find(cssTextSize)
+-        val hasSameBlocks = !leftQuote
+-        leftQuote = false
++        val hasSameDrawing = !drawingChanged
++        drawingChanged = false
  
-         if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
-             val value = sizeMatchResult.groupValues[1].toFloatOrNull() ?: return TextUnit.Unspecified
+         if (
+-            hasSameBlocks &&
++            hasSameDrawing &&
+             tempTextFieldValue.text == textFieldValue.text &&
+             tempTextFieldValue.selection != textFieldValue.selection
+         ) {
+@@ -4366,6 +4366,12 @@ public class RichTextState internal constructor(
+                         removeIndex = minRemoveIndex,
+                         paragraphStartTextLength = minParagraphStartTextLength,
+                         paragraphFirstChildMinIndex = minParagraphFirstChildMinIndex,
++                        // The marker goes as a whole, so what the removal left of it behind the caret goes too.
++                        leftoverLength =
++                            if (minParagraphIndex == maxParagraphIndex)
++                                (minParagraphFirstChildMinIndex - maxRemoveIndex).coerceAtLeast(0)
++                            else
++                                0,
+                     )
+ 
+                     // Set the paragraph type to DefaultParagraph
+@@ -4379,6 +4385,8 @@ public class RichTextState internal constructor(
+                     ) {
+                         // Decrease level instead of exiting list
+                         minParagraphOldType.level -= 1
++                        // The marker can be the same on both levels, and then only the indent shows the change.
++                        drawingChanged = true
+                         tempTextFieldValue = updateParagraphType(
+                             paragraph = minRichSpan.paragraph,
+                             // A copy, because the marker is only built when the type is made.
+@@ -4403,12 +4411,15 @@ public class RichTextState internal constructor(
+             (minParagraphIndex == maxParagraphIndex || minRemoveIndex >= minParagraphFirstChildMinIndex) &&
+             removalCutsMaxPrefix
+         ) {
+-            handleRemoveMaxParagraphStartText(
+-                minRemoveIndex = minRemoveIndex,
+-                maxRemoveIndex = maxRemoveIndex,
+-                paragraphStartTextLength = maxParagraphStartTextLength,
+-                paragraphFirstChildMinIndex = maxParagraphFirstChildMinIndex,
+-            )
++            // Within one paragraph the whole marker is gone already, and minRemoveIndex can be behind the end of the text.
++            if (minParagraphIndex != maxParagraphIndex) {
++                handleRemoveMaxParagraphStartText(
++                    minRemoveIndex = minRemoveIndex,
++                    maxRemoveIndex = maxRemoveIndex,
++                    paragraphStartTextLength = maxParagraphStartTextLength,
++                    paragraphFirstChildMinIndex = maxParagraphFirstChildMinIndex,
++                )
++            }
+ 
+             checkOrderedListsNumbers(startParagraphIndex = maxParagraphIndex, endParagraphIndex = maxParagraphIndex)
+         } else if (
+@@ -4635,6 +4646,7 @@ public class RichTextState internal constructor(
+         removeIndex: Int,
+         paragraphStartTextLength: Int,
+         paragraphFirstChildMinIndex: Int,
++        leftoverLength: Int,
+     ) {
+         if (removeIndex >= paragraphFirstChildMinIndex || paragraphStartTextLength <= 0)
+             return
+@@ -4654,11 +4666,11 @@ public class RichTextState internal constructor(
+                     endIndex = beforeTextEndIndex,
+                 )
+         val afterText =
+-            if (tempTextFieldValue.text.length <= removeIndex)
++            if (tempTextFieldValue.text.length <= removeIndex + leftoverLength)
+                 ""
+             else
+                 tempTextFieldValue.text.substring(
+-                    startIndex = removeIndex,
++                    startIndex = removeIndex + leftoverLength,
+                     endIndex = tempTextFieldValue.text.length,
+                 )
+         val newText = beforeText + afterText
+@@ -5122,7 +5134,7 @@ public class RichTextState internal constructor(
+                         selection = TextRange(tempTextFieldValue.selection.min - 1),
+                     )
+                     richSpan.paragraph.quote = null
+-                    leftQuote = true
+
 ```
 
-**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoderTest.kt` (modified, +17/-0)
+**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/model/ListMarkerRemovalTest.kt` (added, +89/-0)
 ```diff
-@@ -325,6 +325,23 @@ class CssEncoderTest {
-         assertEquals(12.em, CssEncoder.parseCssTextSize("12em"))
-     }
- 
-+    @Test
-+    fun sizesWithoutALeadingZeroAreReadAsWritten() {
-+        assertEquals(0.5f, CssEncoder.parseCssSize(".5px"))
-+        assertEquals(-0.5f, CssEncoder.parseCssSize("-.5px"))
-+        assertEquals(0.9.em, CssEncoder.parseCssTextSize(".9em"))
-+        assertEquals(1.25.em, CssEncoder.parseCssTextSize("1.25em"))
-+        assertEquals(0.05f, CssEncoder.parseCssSize(".5e-1px"))
+@@ -0,0 +1,89 @@
++package com.mohamedrejeb.richeditor.model
 +
-+        val short = "<p style=\"line-height:.9em;text-indent:.5px\">" +
-+            "<span style=\"font-size:.9em;letter-spacing:-.5px;text-shadow:0 1px .5px rgba(0, 0, 0, .5)\">a</span></p>"
-+        assertEquals(
-+            RichTextState().setHtml(short.replace(".5", "0.5").replace(".9", "0.9")).toHtml(),
-+            RichTextState().setHtml(short).toHtml(),
-+        )
-+        assertEquals(0.9.em, RichTextState().setHtml(short).getSpanStyle(TextRange(0, 1)).fontSize)
++import androidx.compose.ui.text.TextRange
++import androidx.compose.ui.text.input.TextFieldValue
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNotEquals
++
++class ListMarkerRemovalTest {
++
++    private fun RichTextState.delete(start: Int, end: Int) = onTextFieldValueChange(
++        TextFieldValue(textFieldValue.text.removeRange(start, end), selection = TextRange(start)),
++    )
++
++    @Test
++    fun removingAPartOfALongMarkerOfAnEmptyItemLeavesTheList() {
++        val state = RichTextState().setHtml("<p>xy</p><ol start=\"10\"><li></li></ol>")
++        assertEquals("xy 10. ", state.textFieldValue.text)
++
++        state.selection = TextRange(6)
++        state.delete(5, 6)
++
++        assertEquals("xy ", state.textFieldValue.text)
++        assertEquals(TextRange(3), state.selection)
 +    }
 +
-     @Test
-     fun aTextShadowIsKeptInSavedHtml() {
-         listOf(
-```
-
-**File**: `skills/compose-rich-editor/references/upgrading.md` (modified, +1/-0)
-```diff
-@@ -52,6 +52,7 @@ When the project cannot move to the version that has an API, say so. Do not imit
- - `toHtml` writes the size of a heading inside a list item as a style and its weight as `<b>`. The level is still not in the HTML, so store JSON when it has to stay a heading.
- - A `<mark>` with its own color keeps it, and `toHtml` writes it as `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow, so a toolbar that compares the background with exactly `Color.Yellow` does not see such a mark.
- - CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color. A `text-shadow` with spaces in its color, as `toHtml` writes it, is read and no longer dropped.
-+- CSS sizes without a leading zero, such as `font-size: .9em`, load as written. 1.3 dropped the dot and made it `9em`.
- - `removeCodeSpan`, `toggleCodeSpan` and `removeRichSpan` also remove inline code from bold or colored parts, and keep the link around it. `clearRichSpans` removes both.
- - `insertHtml` and `insertMarkdown` add one undo step per call. Show a streamed answer with `RichTextViewer(markdown, isStreaming)`, or create the state that displays it with `historyLimit = 0`.
- - `suggestions` of `TriggerSuggestions` can run several times per query. Start the loading outside it, and remove a `key(results)` around the call.
++    @Test
++    fun removingAPartOfTheMarkerOfANestedItemKeepsTheCaretInTheItem() {
++        val state = RichTextState().setHtml("<ul><li>k<ol><li>ab</li></ol></li></ul>")
++        assertEquals("• k i. ab", state.textFieldValue.text)
++
++        state.selection = TextRange(6)
++        state.delete(5, 6)
++
++        assertEquals("• k 1. ab", state.textFieldValue.text)
++        assertEquals(TextRange(7), state.selection)
++    }
++
++    /** The marker can be the same at both levels, and then the edit changes no text but still the indent. */
++    @Test
++    fun removingAPartOfTheMarkerOfANestedItemMovesItsIndentToo() {
++        val lists = listOf("- [ ] k\n  - [ ] ab", "- k\n  - l\n    - m\n      - ab", "- k\n  - ab", "1. k\n   1. ab")
++        for (markdown in lists) {
++            val text = RichTextState().setMarkdown(markdown).textFieldValue.text
++            val itemStart = text.indexOf("ab")
++            val markerStart = text.lastIndexOf(' ', itemStart - 2) + 1
++            for (index in markerStart..<itemStart) for (caret in index..index + 1) {
++                val state = RichTextState().setMarkdown(markdown)
++                val oldStyles = state.annotatedString.paragraphStyles.map { it.item }
++                state.selection = TextRange(caret)
++                state.delete(index, index + 1)
++
++                val message = "$index of \"$text\", caret at $caret"
++                val expected = RichTextState().setHtml(state.toHtml()).annotatedString.paragraphStyles.map { it.item.textIndent }
++                val styles = state.annotatedString.paragraphStyles.map { it.item }
++                assertEquals(expected, styles.map { it.textIndent }, message)
++                assertNotEquals(oldStyles.last().textIndent, styles.last().textIndent, message)
++                assertEquals(TextRange(state.textFieldValue.text.indexOf("ab")), state.selection, message)
++            }
++        }
++    }
++
++    /** Every range, for markers of one to five characters and texts of any length. */
++    @Test
++    fun removingAnyPartOfAMarkerKeepsTheRestOfTheText() {
++        val texts = listOf("", "A", "ABC")
++        val documents = listOf(1, 8, 10, 100, 1000).flatMap { start ->
++            texts.flatMap { text ->
++                listOf("", "<p>YZ</p>").flatMap { below ->
++                    val list = "<ol start=\"$start\"><li>$text</li><li>$text</li></ol>"
++                    listOf("$list$below", "<p>XX</p>$list$below", "<ul><li>K$list</li></ul>$below")
++                }
++            }
++        }
++        for (html in documents) {
++            val text = RichTextState().setHtml(html).textFieldValue.text
++            for (start in text.indices) for (end in start + 1..text.length) {
++                val state = RichTextState().setHtml(html)
++                state.selection = TextRange(end)
++                state.delete(start, end)
++
++                val message = "[$start, $end) of \"$text\""
++                val content = text.removeRange(start, end).filter { it.isUpperCase() }
++                assertEquals(content, state.textFieldValue.text.filter { it.isUpperCase() }, message)
++                assertEquals(state.annotatedString.text, state.textFieldValue.text, message)
++            }
++        }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #981** (2026-12-25): fix: read HTML sizes without a leading zero as written (@MohamedRejeb)
-- **PR #980** (2026-12-24): fix: text keeps its shadow when saved HTML is loaded (@MohamedRejeb)
-- **PR #979** (2026-12-24): fix: colors and inline code around a colored mark (@MohamedRejeb)
-- **PR #977** (2026-12-24): chore: post texts on GitHub only with Mohamed's own login (@MohamedRejeb)
-- **PR #976** (2026-12-24): chore: keep tool and session lines out of pull requests and comments (@MohamedRejeb)
-- **PR #975** (2026-12-24): build: remove the unused Dokka plugin from the version catalog (@MohamedRejeb)
+- **PR #987** (2026-12-28): perf: faster typing, less memory for undo and faster streaming in long documents (@MohamedRejeb)
+- **PR #986** (2026-12-28): fix: do not open javascript, vbscript and data links from RichText (@MohamedRejeb)
+- **PR #985** (2026-12-28): chore: prepare 1.4.0 (@MohamedRejeb)
+- **PR #984** (2026-12-28): fix: deleting inside the number of a list item no longer crashes (@MohamedRejeb)
+- **PR #983** (2026-12-28): fix: eight editor bugs before 1.4 (@MohamedRejeb)
+- **PR #982** (2026-12-28): fix: keep the formatting and the caret on web (@MohamedRejeb)
 
 ---
 
@@ -1416,22 +1802,23 @@ A font size of .9em was read as 9em.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in upgrading_1_4.md
+## X. keep the styles of an empty line and the range of a style that only draws
 
 **RULE**:
-When implementing operations in `docs/upgrading_1_4.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/compose-rich-editor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/land-pull-request/past-bugs.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/compose-rich-editor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7d30a6c1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2796a663`: keep the styles of an empty line and the range of a style that only draws. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/upgrading_1_4.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/land-pull-request/past-bugs.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-- Sizes without a leading zero are read as written, such as `font-size: .9em`. In 1.3 the dot was dropped, which made that
-  `9em`. Sizes with an exponent, such as `1.0E-4px`, are read as written too, not as `-4px`.
+- **T14. An edit that leaves the observed value equal.** Apps notice edits by comparing `annotatedString`, as the docs tell
+  them to. After something is left out of it, such as a style without an effect, does every edit still give another
+  value, also one that adds a custom style which only draws? (#987)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1441,7 +1828,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7d30a6c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2796a663` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

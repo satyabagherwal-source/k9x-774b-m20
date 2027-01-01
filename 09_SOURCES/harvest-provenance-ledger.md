@@ -23300,3 +23300,8 @@ Every entry in this ledger must capture:
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `7c39b19e` | Multi-dimensional audit evidence | 2027-01-01T03:38:57.567Z |
 | `learn-huggingface-baidu-ernie-5-5-flash-preview` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview` | `hf-baidu-e` | Multi-dimensional audit evidence | 2027-01-01T03:57:06.567Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `fa2beefa` | Multi-dimensional audit evidence | 2027-01-01T03:57:14.024Z |
+| `learn-huggingface-atomicchat-inkling-2-mini-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2027-01-01T04:09:40.678Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `b6e14190` | Multi-dimensional audit evidence | 2027-01-01T04:09:43.652Z |
+| `learn-github-mohamedrejeb-compose-rich-editor` | `https://github.com/MohamedRejeb/compose-rich-editor` | `61a06eac` | Multi-dimensional audit evidence | 2027-01-01T04:09:48.512Z |
+| `learn-github-fission-fission` | `https://github.com/fission/fission` | `33607a6a` | Multi-dimensional audit evidence | 2027-01-01T04:09:51.448Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cfbc7684` | Multi-dimensional audit evidence | 2027-01-01T04:09:57.422Z |

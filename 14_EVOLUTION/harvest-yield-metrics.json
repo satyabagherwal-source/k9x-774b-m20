@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T03:57:14.033Z",
-  "total_cycles_completed": 21809,
-  "total_learnings_persisted": 21809,
-  "total_rules_promoted": 18260,
+  "last_updated": "2027-01-01T04:09:57.573Z",
+  "total_cycles_completed": 21814,
+  "total_learnings_persisted": 21814,
+  "total_rules_promoted": 18263,
   "history": [
-    {
-      "timestamp": "2026-12-31T07:17:23.465Z",
-      "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-      "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T07:17:38.727Z",
-      "repository": "oceanbase/oceanbase",
-      "learningId": "learn-github-oceanbase-oceanbase",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T07:17:39.639Z",
-      "repository": "authelia/authelia",
-      "learningId": "learn-github-authelia-authelia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T07:34:43.460Z",
-      "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-      "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T07:34:45.640Z",
-      "repository": "grpc/grpc-rust",
-      "learningId": "learn-github-grpc-grpc-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T07:52:36.380Z",
       "repository": "VideoRebirthAI/hyperflow-h3-flash",
@@ -1403,6 +1368,41 @@
       "repository": "meta/folly",
       "learningId": "learn-github-meta-folly",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T04:09:40.686Z",
+      "repository": "AtomicChat/Inkling-2-Mini-GGUF",
+      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T04:09:43.658Z",
+      "repository": "google/tcmalloc",
+      "learningId": "learn-github-google-tcmalloc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T04:09:48.517Z",
+      "repository": "MohamedRejeb/compose-rich-editor",
+      "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T04:09:51.454Z",
+      "repository": "fission/fission",
+      "learningId": "learn-github-fission-fission",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T04:09:57.573Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

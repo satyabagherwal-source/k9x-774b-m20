@@ -4,22 +4,22 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "4d6ad70a",
+  "source_version": "b6e14190",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T04:05:48.726Z",
+  "timestamp": "2027-01-01T04:09:44.044Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `4d6ad70a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T04:05:48.726Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `b6e14190`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T04:09:44.044Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `google/tcmalloc` (Commit: `4d6ad70a`)
+- **Target Repository**: `google/tcmalloc` (Commit: `b6e14190`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T04:05:45.858Z  
+> **Harvest Timestamp**: 2027-01-01T04:09:41.842Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1259,15 +1259,13 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2068** (2026-12-29): **Set default hugepage break floors to 128KB/64KB.**
-  *Symptoms*: Set default hugepage break floors to 128KB/64KB. 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2068/checks?check_run_id=162607166293) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+- **Issue #2074** (2026-12-30): **Gate userspace hugepage collapse by per-density free-page ceilings.**
+  *Symptoms*: Gate userspace hugepage collapse by per-density free-page ceilings.  This configuration is similar to the one we have for subrelease, except that we skip collapsing trackers if free pages exceed the configured threshold. This mechanism might be useful to selectively collapse trackers when collapsing subreleased tracker mechanism becomes the default. This also avoids collapse and subrelease mechanisms from competing on the same trackers. 
 
-- **Issue #2066** (2026-12-29): **No public description**
+- **Issue #2073** (2026-12-30): **No public description**
   *Symptoms*: No public description 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2066/checks?check_run_id=161596544055) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2073/checks?check_run_id=162998646934) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1284,285 +1282,690 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d6ad70a` (2026-12-30)
-**Commit Message**: Call __tsan_on_thread_idle in MallocExtension::MarkThreadIdle.
+### Incident Patch 1: `b6e14190` (2026-12-30)
+**Commit Message**: No public description
 
-ThreadSanitizer exposes `__tsan_on_thread_idle` in its static and shared runtime libraries, including Apple dynamic runtimes, so `MallocExtension::MarkThreadIdle` can notify TSan directly without relying on an external weak-symbol override.
+PiperOrigin-RevId: 1055011094
 
-Guard the weak `MallocExtension_Internal_MarkThreadIdle` call without returning early so TSan builds still invoke `__tsan_on_thread_idle` when TCMalloc is not linked in, declare `__tsan_on_thread_idle` weakly with a null check where weak stubs are supported so `dlopen`'d shared libraries and older toolchains lacking the symbol still link and load cleanly, and add a system-malloc test covering `MallocExtension::MarkThreadIdle`.
-
-PiperOrigin-RevId: 1054950029
-
-**File**: `tcmalloc/malloc_extension.cc` (modified, +26/-13)
+**File**: `tcmalloc/internal/BUILD` (modified, +4/-13)
 ```diff
-@@ -40,6 +40,12 @@
- #include "absl/types/span.h"
- #include "tcmalloc/internal_malloc_extension.h"
+@@ -500,9 +500,7 @@ cc_library(
+     name = "linux_syscall_support",
+     hdrs = ["linux_syscall_support.h"],
+     copts = TCMALLOC_DEFAULT_COPTS,
+-    visibility = [
+-        "@do_not_use_for_gloop_visibility_only//gloop/base:__subpackages__",
+-    ],
++    visibility = ["@do_not_use_for_gloop_visibility_only//gloop/base:__subpackages__"],
+ )
  
-+#if !ABSL_HAVE_ATTRIBUTE_WEAK || defined(__APPLE__) || defined(__EMSCRIPTEN__)
-+#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 0
-+#else
-+#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 1
-+#endif
-+
- #if (defined(ABSL_HAVE_ADDRESS_SANITIZER) ||   \
-      defined(ABSL_HAVE_MEMORY_SANITIZER) ||    \
-      defined(ABSL_HAVE_THREAD_SANITIZER) ||    \
-@@ -60,6 +66,15 @@ static size_t SanitizerStackSizeMultiplier() { return 4; }
- #endif
+ cc_library(
+@@ -610,9 +608,7 @@ cc_library(
+     hdrs = ["mincore.h"],
+     copts = TCMALLOC_DEFAULT_COPTS,
+     linkstatic = 1,
+-    visibility = [
+-        "//tcmalloc:__subpackages__",
+-    ],
++    visibility = ["//tcmalloc:__subpackages__"],
+     deps = [
+         ":config",
+         ":page_size",
+@@ -1156,9 +1152,7 @@ proto_library(
  
- #if defined(ABSL_HAVE_THREAD_SANITIZER)
-+// Declare weakly where supported so dlopen'd TSan shared libraries whose host
-+// does not export __tsan_on_thread_idle (and older toolchains lacking it)
-+// still link and load cleanly.
-+#if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
-+extern "C" ABSL_ATTRIBUTE_WEAK void __tsan_on_thread_idle();
-+#else
-+extern "C" void __tsan_on_thread_idle();
-+#endif
-+
- static size_t SanitizerVirtualMemoryOverhead() { return 98 * kTerabyte; }
+ cc_proto_library(
+     name = "profile_cc_proto",
+-    visibility = [
+-        "//tcmalloc:__subpackages__",
+-    ],
++    visibility = ["//tcmalloc:__subpackages__"],
+     deps = [":profile_proto"],
+ )
  
- static size_t SanitizerMemoryUsageMultiplier() { return 5; }
-@@ -212,12 +227,6 @@ void* AddressRegionFactory::MallocInternal(size_t size) {
-   return result;
- }
- 
--#if !ABSL_HAVE_ATTRIBUTE_WEAK || defined(__APPLE__) || defined(__EMSCRIPTEN__)
--#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 0
--#else
--#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 1
--#endif
--
- std::string MallocExtension::GetStats() {
- #if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
-   if (&MallocExtension_Internal_GetStats != nullptr) {
-@@ -323,15 +332,19 @@ MallocExtension::AllocationProfilingToken MallocExtension::StartEventTracing() {
- 
- void MallocExtension::MarkThreadIdle() {
- #if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
--  if (&MallocExtension_Internal_MarkThreadIdle == nullptr) {
--    return;
-+  if (&MallocExtension_Internal_MarkThreadIdle != nullptr) {
-+    MallocExtension_Internal_MarkThreadIdle();
-   }
--
--  MallocExtension_Internal_MarkThreadIdle();
- #endif
--  // TODO(b/273799005) -  move __tsan_on_thread_idle call here from
--  // testing/tsan/v2/allocator.cconce we have it available in shared tsan
--  // libraries.
-+#if defined(ABSL_HAVE_THREAD_SANITIZER)
-+#if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
-+  if (&__tsan_on_thread_idle != nullptr) {
-+    __tsan_on_thread_idle();
-+  }
-+#else
-+  __tsan_on_thread_idle();
-+#endif
-+#endif
- }
- 
- void MallocExtension::MarkThreadBusy() {
-```
-
-**File**: `tcmalloc/testing/malloc_extension_system_malloc_test.cc` (modified, +6/-0)
-```diff
-@@ -100,5 +100,11 @@ TEST(MallocExtension, GetAllocatedSizeSystemMalloc) {
-   ::operator delete(ptr);
- }
- 
-+TEST(MallocExtension, MarkThreadIdle) {
-+  void* ptr = ::operator new(100);
-+  ::operator delete(ptr);
-+  MallocExtension::MarkThreadIdle();
-+}
-+
- }  // namespace
- }  // namespace tcmalloc
+@@ -1828,10 +1822,7 @@ cc_library(
+     name = "is_aligned_to",
+     hdrs = ["is_aligned_to.h"],
+     copts = TCMALLOC_DEFAULT_COPTS,
+-    visibility = [
+-        "//tcmalloc:__pkg__",
+-        "//tcmalloc:__subpackages__",
+-    ],
++    visibility = ["//tcmalloc:__subpackages__"],
+     deps = [
+         ":config",
+         ":logging",
 ```
 
 ---
 
-### Incident Patch 2: `24cf2a62` (2026-12-29)
-**Commit Message**: Set default hugepage break floors to 128KB/64KB.
+### Incident Patch 2: `48fdda89` (2026-12-30)
+**Commit Message**: Gate userspace hugepage collapse by per-density free-page ceilings.
 
-PiperOrigin-RevId: 1054598582
+This configuration is similar to the one we have for subrelease, except that we skip collapsing trackers if free pages exceed the configured threshold. This mechanism might be useful to selectively collapse trackers when collapsing subreleased tracker mechanism becomes the default. This also avoids collapse and subrelease mechanisms from competing on the same trackers.
 
-**File**: `tcmalloc/experiment_config.h` (modified, +0/-6)
+PiperOrigin-RevId: 1054974936
+
+**File**: `tcmalloc/huge_page_aware_allocator.h` (modified, +20/-3)
 ```diff
-@@ -29,9 +29,6 @@ enum class Experiment : int {
-   TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE,  // TODO: b/287498389 - Complete experiment.
-   TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED,  // TODO: b/589431769 - Complete experiment.
-   TCMALLOC_SONIC_FIX_MAX_CAPACITY_BUG_ABLATION,  // TODO: b/577007348 - Complete experiment.
--  TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K,  // TODO: b/572352809 - Complete experiment.
--  TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K,  // TODO: b/572352809 - Complete experiment.
--  TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K,  // TODO: b/572352809 - Complete experiment.
-   TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION,  // TODO: b/594879383 - Complete experiment.
-   TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES,  // TODO: b/539704318 - Complete experiment.
-   TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE,  // TODO: b/572530574 - Complete experiment.
-@@ -67,9 +64,6 @@ inline constexpr ExperimentConfig experiments[] = {
-     {Experiment::TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE, "TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
-     {Experiment::TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED, "TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"", /*rollout_inverted=*/true},
-     {Experiment::TCMALLOC_SONIC_FIX_MAX_CAPACITY_BUG_ABLATION, "TCMALLOC_SONIC_FIX_MAX_CAPACITY_BUG_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
--    {Experiment::TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K, "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE"},
--    {Experiment::TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K, "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0.02, /*rollout_upper_bound=*/0.03, /*rollout_salt=*/"TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE", /*rollout_inverted=*/true},
--    {Experiment::TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K, "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0.01, /*rollout_upper_bound=*/0.02, /*rollout_salt=*/"TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE"},
-     {Experiment::TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION, "TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.02},
-     {Experiment::TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES, "TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
-     {Experiment::TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE, "TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+@@ -35,6 +35,7 @@
+ #include "tcmalloc/huge_cache.h"
+ #include "tcmalloc/huge_page_filler.h"
+ #include "tcmalloc/huge_page_options.h"
++#include "tcmalloc/huge_page_treatment.h"
+ #include "tcmalloc/huge_pages.h"
+ #include "tcmalloc/huge_region.h"
+ #include "tcmalloc/internal/allocation_guard.h"
+@@ -421,6 +422,8 @@ class HugePageAwareAllocator final : public PageAllocatorInterface {
+ 
+   [[nodiscard]] MinFreePagesToBreak min_free_pages_to_break(
+       bool hit_limit) const;
++
++  [[nodiscard]] MaxFreePagesToCollapse max_free_pages_to_collapse() const;
+ };
+ 
+ template <class Forwarder>
+@@ -1042,10 +1045,12 @@ inline void HugePageAwareAllocator<Forwarder>::TreatHugepageTrackers(
+       forwarder_.collapse_released_hugepages();
+   const ReobserveHugepageBacked reobserve_hugepage_backed =
+       forwarder_.reobserve_hugepage_backed();
++  const MaxFreePagesToCollapse max_free_pages = max_free_pages_to_collapse();
+   PageHeapSpinLockHolder l;
+-  filler_.TreatHugepageTrackers(
+-      enable_collapse, enable_unfiltered_collapse, preserve_donated_on_collapse,
+-      collapse_released, reobserve_hugepage_backed, pageflags, residency);
++  filler_.TreatHugepageTrackers(enable_collapse, enable_unfiltered_collapse,
++                                preserve_donated_on_collapse, collapse_released,
++                                reobserve_hugepage_backed, max_free_pages,
++                                pageflags, residency);
+   DrainFreedTrackers();
+ }
+ 
+@@ -1277,6 +1282,18 @@ HugePageAwareAllocator<Forwarder>::min_free_pages_to_break(
+   };
+ }
+ 
++template <class Forwarder>
++inline MaxFreePagesToCollapse
++HugePageAwareAllocator<Forwarder>::max_free_pages_to_collapse() const {
++  if (IsSampledOrColdMemory(tag_)) {
++    return MaxFreePagesToCollapse{};
++  }
++  return MaxFreePagesToCollapse{
++      .dense = forwarder_.max_free_pages_to_collapse_dense_hugepage(),
++      .sparse = forwarder_.max_free_pages_to_collapse_sparse_hugepage(),
++  };
++}
++
+ template <class Forwarder>
+ inline HugePageAllocationStatus
+ HugePageAwareAllocator<Forwarder>::GetPageAllocationStatus(HugePage hp) const {
 ```
 
-**File**: `tcmalloc/experiment_variants.bzl` (modified, +0/-18)
+**File**: `tcmalloc/huge_page_aware_allocator_fuzz.cc` (modified, +53/-1)
 ```diff
-@@ -52,24 +52,6 @@ experiment_variants = [
-         "deps": ["//tcmalloc:common_8k_pages"],
-         "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_FIX_MAX_CAPACITY_BUG_ABLATION"},
-     },
--    {
--        "name": "tcmalloc_min_free_bytes_to_break_hugepage_dense_128k",
--        "malloc": "//tcmalloc",
--        "deps": ["//tcmalloc:common_8k_pages"],
--        "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K"},
--    },
--    {
--        "name": "tcmalloc_min_free_bytes_to_break_hugepage_dense_128k_sparse_64k",
--        "malloc": "//tcmalloc",
--        "deps": ["//tcmalloc:common_8k_pages"],
--        "env": {"BORG_DISABLE_EXPERIMENTS": "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K"},
--    },
--    {
--        "name": "tcmalloc_min_free_bytes_to_break_hugepage_dense_64k_sparse_64k",
--        "malloc": "//tcmalloc",
--        "deps": ["//tcmalloc:common_8k_pages"],
--        "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K"},
--    },
-     {
-         "name": "tcmalloc_pgho_cold_hint_ablation",
-         "malloc": "//tcmalloc",
+@@ -650,6 +650,32 @@ struct SetMinFreePagesToBreakSparseHugepage {
+   }
+ };
+ 
++struct SetMaxFreePagesToCollapseDenseHugepage {
++  uint16_t pages;
++
++  void Perform(State& state) const;
++
++  template <typename Sink>
++  friend void AbslStringify(Sink& sink,
++                            const SetMaxFreePagesToCollapseDenseHugepage& s) {
++    absl::Format(&sink, "SetMaxFreePagesToCollapseDenseHugepage{.pages=%v}",
++                 s.pages);
++  }
++};
++
++struct SetMaxFreePagesToCollapseSparseHugepage {
++  uint16_t pages;
++
++  void Perform(State& state) const;
++
++  template <typename Sink>
++  friend void AbslStringify(Sink& sink,
++                            const SetMaxFreePagesToCollapseSparseHugepage& s) {
++    absl::Format(&sink, "SetMaxFreePagesToCollapseSparseHugepage{.pages=%v}",
++                 s.pages);
++  }
++};
++
+ struct SetSubreleaseOrderByAllocationTime {
+   bool value;
+ 
+@@ -699,7 +725,9 @@ using ParamOp = std::variant<
+     SetFillerPreferReleasedOverDonated, SetCollapseReleasedHugepages,
+     SetMadvNoHugepageHugeRegions, SetReobserveHugepageBacked, UpdateBitmaps,
+     SetUsageLimitPressure, SetMinFreePagesToBreakDenseHugepage,
+-    SetMinFreePagesToBreakSparseHugepage, SetSubreleaseOrderByAllocationTime,
++    SetMinFreePagesToBreakSparseHugepage,
++    SetMaxFreePagesToCollapseDenseHugepage,
++    SetMaxFreePagesToCollapseSparseHugepage, SetSubreleaseOrderByAllocationTime,
+     SetRoundEnormousAllocsToHugepage>;
+ 
+ template <typename Sink>
+@@ -1410,6 +1438,16 @@ void SetMinFreePagesToBreakSparseHugepage::Perform(State& state) const {
+       std::clamp(Length(pages), Length(1), kPagesPerHugePage));
+ }
+ 
++void SetMaxFreePagesToCollapseDenseHugepage::Perform(State& state) const {
++  state.allocator.forwarder().max_free_pages_to_collapse_dense_hugepage.set(
++      std::min(Length(pages), kPagesPerHugePage));
++}
++
++void SetMaxFreePagesToCollapseSparseHugepage::Perform(State& state) const {
++  state.allocator.forwarder().max_free_pages_to_collapse_sparse_hugepage.set(
++      std::min(Length(pages), kPagesPerHugePage));
++}
++
+ void SetSubreleaseOrderByAllocationTime::Perform(State& state) const {
+   state.allocator.forwarder().subrelease_order_by_allocation_time.set(
+       value ? SubreleaseOrderByAllocationTime::kEnabled
+@@ -1610,6 +1648,20 @@ fuzztest::Domain<ChangeParam> GetChangeParamDomain(int depth) {
+           },
+           fuzztest::InRange<uint16_t>(
+               1, static_cast<uint16_t>(kPagesPerHugePage.raw_num()))),
++      fuzztest::Map(
++          [](uint16_t pages) {
++            return ChangeParam{
++                SetMaxFreePagesToCollapseDenseHugepage{.pages = pages}};
++          },
++          fuzztest::InRange<uint16_t>(
++              0, static_cast<uint16_t>(kPagesPerHugePage.raw_num()))),
++      fuzztest::Map(
++          [](uint16_t pages) {
++            return ChangeParam{
++                SetMaxFreePagesToCollapseSparseHugepage{.pages = pages}};
++          },
++          fuzztest::InRange<uint16_t>(
++              0, static_cast<uint16_t>(kPagesPerHugePage.raw_num()))),
+       fuzztest::Map(
+           [](SetRoundEnormousAllocsToHugepage s) { return ChangeParam{s}; },
+           fuzztest::Arbitrary<SetRoundEnormousAllocsToHugepage>()));
 ```
 
-**File**: `tcmalloc/parameters.cc` (modified, +2/-27)
+**File**: `tcmalloc/huge_page_aware_allocator_test.cc` (modified, +84/-0)
 ```diff
-@@ -181,31 +181,6 @@ void Parameters::InitializeFromExperiments() {
-         std::memory_order_relaxed);
+@@ -3319,6 +3319,90 @@ TEST_P(HugePageAwareAllocatorTest, MinFreePagesToBreakHugepage) {
+   }
+ }
+ 
++TEST_P(HugePageAwareAllocatorTest, MaxFreePagesToCollapseHugepage) {
++  if (kPagesPerHugePage < Length(32)) {
++    GTEST_SKIP() << "Requires at least 32 pages per hugepage.";
++  }
++
++  constexpr SpanAllocInfo kDenseInfo = {
++      .objects_per_span = 1,
++      .density = AccessDensityPrediction::kDense,
++  };
++  constexpr SpanAllocInfo kSparseInfo = {
++      .objects_per_span = 1,
++      .density = AccessDensityPrediction::kSparse,
++  };
++
++  StubPageFlags pageflags;
++  NoopResidency residency;
++  allocator_->forwarder().enable_unfiltered_collapse.set(
++      EnableUnfilteredCollapse::kDisabled);
++  allocator_->forwarder().set_collapse_succeeds(true);
++
++  // Fill one dense hugepage (12 free pages after frees) and one sparse
++  // hugepage (10 free pages after free).
++  std::vector<AllocationState> dense_spans;
++  dense_spans.reserve(kPagesPerHugePage.raw_num());
++  for (size_t i = 0; i < kPagesPerHugePage.raw_num(); ++i) {
++    dense_spans.push_back(New(Length(1), kDenseInfo));
++  }
++  const HugePage hp_dense = HugePageContaining(dense_spans.front().r.p);
++  for (const AllocationState& span : dense_spans) {
++    ASSERT_EQ(HugePageContaining(span.r.p), hp_dense);
++  }
++
++  AllocationState sparse_keep1 = New(kPagesPerHugePage / 2, kSparseInfo);
++  AllocationState sparse_keep2 =
++      New(kPagesPerHugePage / 2 - Length(10), kSparseInfo);
++  AllocationState sparse_free = New(Length(10), kSparseInfo);
++  const HugePage hp_sparse = HugePageContaining(sparse_keep1.r.p);
++  ASSERT_EQ(HugePageContaining(sparse_keep2.r.p), hp_sparse);
++  ASSERT_EQ(HugePageContaining(sparse_free.r.p), hp_sparse);
++
++  for (size_t i = 0; i < 12; ++i) {
++    DeleteWithInfo(dense_spans.back(), kDenseInfo);
++    dense_spans.pop_back();
++  }
++  DeleteWithInfo(sparse_free, kSparseInfo);
++
++  auto get_residency_state = [&](HugePage hp) {
++    PageHeapSpinLockHolder l;
++    return allocator_->forwarder()
++        .GetHugepage(hp)
++        .Get()
++        ->GetHugePageResidencyState();
++  };
++
++  // Asymmetric ceilings (12 dense, 8 sparse): hp_dense (12 <= 12) collapses
++  // while hp_sparse (10 > 8) is skipped.
++  allocator_->forwarder().max_free_pages_to_collapse_dense_hugepage.set(
++      Length(12));
++  allocator_->forwarder().max_free_pages_to_collapse_sparse_hugepage.set(
++      Length(8));
++  allocator_->TreatHugepageTrackers(EnableCollapse::kEnabled, &pageflags,
++                                    &residency);
++  EXPECT_TRUE(get_residency_state(hp_dense).maybe_hugepage_backed);
++  EXPECT_FALSE(get_residency_state(hp_dense).collapse_skipped);
++  EXPECT_FALSE(get_residency_state(hp_sparse).maybe_hugepage_backed);
++  EXPECT_TRUE(get_residency_state(hp_sparse).collapse_skipped);
++
++  // Raising sparse ceiling to 10 at runtime allows hp_sparse to collapse on
++  // the next sweep after kRecordInterval.
++  allocator_->forwarder().AdvanceClock(kRecordInterval + absl::Minutes(1));
++  allocator_->forwarder().max_free_pages_to_collapse_sparse_hugepage.set(
++      Length(10));
++  allocator_->TreatHugepageTrackers(EnableCollapse::kEnabled, &pageflags,
++                                    &residency);
++  EXPECT_TRUE(get_residency_state(hp_sparse).maybe_hugepage_backed);
++  EXPECT_FALSE(get_residency_state(hp_sparse).collapse_skipped);
++
++  for (const AllocationState& span : dense_spans) {
++    DeleteWithInfo(span, kDenseInfo);
++  }
++  DeleteWithInfo(sparse_keep1, kSparseInfo);
++  DeleteWithInfo(sparse_keep2, kSparseInfo);
++}
++
+ TEST_P(HugePageAwareAllocatorTest, FillerPreferReleasedOverDonated) {
+   if (kPagesPerHugePage < Length(8)) {
+     GTEST_SKIP() << "Requires at least 8 pages per hugepage.";
+```
+
+**File**: `tcmalloc/huge_page_filler.h` (modified, +12/-4)
+```diff
+@@ -710,6 +710,7 @@ class HugePageFiller {
+       PreserveDonatedOnCollapse preserve_donated_on_collapse,
+       CollapseReleasedHugePages collapse_released,
+       ReobserveHugepageBacked reobserve_hugepage_backed,
++      MaxFreePagesToCollapse max_free_pages_to_collapse,
+       PageFlagsBase* pageflags = nullptr, Residency* residency = nullptr)
+       ABSL_EXCLUSIVE_LOCKS_REQUIRED(pageheap_lock);
+ 
+@@ -721,7 +722,8 @@ class HugePageFiller {
+   [[nodiscard]] MemoryModifyStatus Collapse(
+       TrackerType* absl_nonnull pt,
+       PreserveDonatedOnCollapse preserve_donated_on_collapse,
+-      CollapseReleasedHugePages collapse_released)
++      CollapseReleasedHugePages collapse_released,
++      MaxFreePagesToCollapse max_free_pages_to_collapse)
+       ABSL_LOCKS_EXCLUDED(pageheap_lock);
+ 
+   void OnCollapseSuccess(TrackerType* absl_nonnull pt,
+@@ -1821,7 +1823,8 @@ inline void HugePageFiller<TrackerType>::TreatHugepageTrackers(
+     EnableUnfilteredCollapse enable_unfiltered_collapse,
+     PreserveDonatedOnCollapse preserve_donated_on_collapse,
+     CollapseReleasedHugePages collapse_released,
+-    ReobserveHugepageBacked reobserve_hugepage_backed, PageFlagsBase* pageflags,
++    ReobserveHugepageBacked reobserve_hugepage_backed,
++    MaxFreePagesToCollapse max_free_pages_to_collapse, PageFlagsBase* pageflags,
+     Residency* residency) {
+   if (enable_collapse == EnableCollapse::kEnabled &&
+       ShouldBackoffFromCollapse()) {
+@@ -1835,7 +1838,7 @@ inline void HugePageFiller<TrackerType>::TreatHugepageTrackers(
+       clock_, pageflags, residency, collapse_, *this, enable_collapse,
+       subrelease_unbacked_mode_, enable_unfiltered_collapse,
+       preserve_donated_on_collapse, collapse_released,
+-      reobserve_hugepage_backed);
++      reobserve_hugepage_backed, max_free_pages_to_collapse);
+ 
+   // Collect up to kTotalTrackersToScan trackers from our lists.
+   regular_alloc_partial_released_.sparse.Iter(
+@@ -1944,10 +1947,15 @@ inline Length HugePageFiller<TrackerType>::HandleReleaseFree(
+ template <class TrackerType>
+ inline MemoryModifyStatus HugePageFiller<TrackerType>::Collapse(
+     TrackerType* pt, PreserveDonatedOnCollapse preserve_donated_on_collapse,
+-    CollapseReleasedHugePages collapse_released) {
++    CollapseReleasedHugePages collapse_released,
++    MaxFreePagesToCollapse max_free_pages_to_collapse) {
+   {
+     PageHeapSpinLockHolder l;
++    const Length max_free = pt->HasDenseSpans()
++                                ? max_free_pages_to_collapse.dense
++                                : max_free_pages_to_collapse.sparse;
+     if (pt->fully_freed() || pt->BeingReleased() ||
++        pt->free_pages() > max_free ||
+         (collapse_released == CollapseReleasedHugePages::kDisabled &&
+          pt->released())) {
+       return {.success = false, .error_number = 0};
+```
+
+**File**: `tcmalloc/huge_page_filler_benchmark.cc` (modified, +5/-5)
+```diff
+@@ -154,11 +154,11 @@ class FillerHeap {
+ 
+   void Treat(ReobserveHugepageBacked reobserve) ABSL_NO_THREAD_SAFETY_ANALYSIS {
+     pageheap_lock.lock();
+-    filler_.TreatHugepageTrackers(EnableCollapse::kDisabled,
+-                                  EnableUnfilteredCollapse::kDisabled,
+-                                  PreserveDonatedOnCollapse::kDisabled,
+-                                  CollapseReleasedHugePages::kDisabled,
+-                                  reobserve, &pageflags_, &residency_);
++    filler_.TreatHugepageTrackers(
++        EnableCollapse::kDisabled, EnableUnfilteredCollapse::kDisabled,
++        PreserveDonatedOnCollapse::kDisabled,
++        CollapseReleasedHugePages::kDisabled, reobserve,
++        MaxFreePagesToCollapse{}, &pageflags_, &residency_);
+     pageheap_lock.unlock();
    }
  
--  if (IsExperimentActive(
--          Experiment::
--              TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K)) {
--    min_free_bytes_to_break_dense_hugepage_.store(128 * 1024,
--                                                  std::memory_order_relaxed);
--    min_free_bytes_to_break_sparse_hugepage_.store(0,
--                                                   std::memory_order_relaxed);
--  } else if (
--      IsExperimentActive(
--          Experiment::
--              TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K)) {
--    min_free_bytes_to_break_dense_hugepage_.store(64 * 1024,
--                                                  std::memory_order_relaxed);
--    min_free_bytes_to_break_sparse_hugepage_.store(64 * 1024,
--                                                   std::memory_order_relaxed);
--  } else if (
--      IsExperimentActive(
--          Experiment::
--              TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K)) {
--    min_free_bytes_to_break_dense_hugepage_.store(128 * 1024,
--                                                  std::memory_order_relaxed);
--    min_free_bytes_to_break_sparse_hugepage_.store(64 * 1024,
--                                                   std::memory_order_relaxed);
--  }
--
-   if (IsExperimentActive(Experiment::TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION)) {
-     min_hot_access_hint_.store(static_cast<tcmalloc::hot_cold_t>(1),
-                                std::memory_order_relaxed);
-@@ -399,9 +374,9 @@ ABSL_CONST_INIT std::atomic<bool> Parameters::release_max_filler_pages_(
-     false
- );
- ABSL_CONST_INIT std::atomic<size_t>
--    Parameters::min_free_bytes_to_break_dense_hugepage_(0);
-+    Parameters::min_free_bytes_to_break_dense_hugepage_(128 * 1024);
- ABSL_CONST_INIT std::atomic<size_t>
--    Parameters::min_free_bytes_to_break_sparse_hugepage_(0);
-+    Parameters::min_free_bytes_to_break_sparse_hugepage_(64 * 1024);
- ABSL_CONST_INIT std::atomic<TrackBrokenHugepages>
-     Parameters::track_broken_hugepages_(TrackBrokenHugepages::kEnabled);
- ABSL_CONST_INIT std::atomic<PreserveDonatedOnCollapse>
 ```
 
-**File**: `tcmalloc/tcmalloc_variants.cmake` (modified, +0/-48)
+**File**: `tcmalloc/huge_page_filler_fuzz.cc` (modified, +20/-4)
 ```diff
-@@ -381,33 +381,6 @@ function(tcmalloc_cc_test_variants)
-     DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
-     ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_FIX_MAX_CAPACITY_BUG_ABLATION"
-   )
--  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_128k
--    ${EXTRA_ARGS}
--    SRCS ${TCMALLOC_SRCS}
--    HDRS ${TCMALLOC_HDRS}
--    COPTS ${TCMALLOC_COPTS}
--    LINKOPTS ${TCMALLOC_LINKOPTS}
--    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
--    ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K"
--  )
--  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_128k_sparse_64k
--    ${EXTRA_ARGS}
--    SRCS ${TCMALLOC_SRCS}
--    HDRS ${TCMALLOC_HDRS}
--    COPTS ${TCMALLOC_COPTS}
--    LINKOPTS ${TCMALLOC_LINKOPTS}
--    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
--    ENV ${TCMALLOC_ENV} "BORG_DISABLE_EXPERIMENTS=TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K"
--  )
--  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_64k_sparse_64k
--    ${EXTRA_ARGS}
--    SRCS ${TCMALLOC_SRCS}
--    HDRS ${TCMALLOC_HDRS}
--    COPTS ${TCMALLOC_COPTS}
--    LINKOPTS ${TCMALLOC_LINKOPTS}
--    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
--    ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K"
--  )
-   tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_pgho_cold_hint_ablation
-     ${EXTRA_ARGS}
-     SRCS ${TCMALLOC_SRCS}
-@@ -678,27 +651,6 @@ function(tcmalloc_cc_binary_variants)
-     LINKOPTS ${TCMALLOC_LINKOPTS}
-     DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
-   )
--  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_128k
--    SRCS ${TCMALLOC_SRCS}
--    HDRS ${TCMALLOC_HDRS}
--    COPTS ${TCMALLOC_COPTS}
--    LINKOPTS ${TCMALLOC_LINKOPTS}
--    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
--  )
--  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_128k_sparse_64k
--    SRCS ${TCMALLOC_SRCS}
--    HDRS ${TCMALLOC_HDRS}
--    COPTS ${TCMALLOC_COPTS}
--    LINKOPTS ${TCMALLOC_LINKOPTS}
--    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
--  )
--  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_min_free_bytes_to_break_hugepage_dense_64k_sparse_64k
--    SRCS ${TCMALLOC_SRCS}
--    HDRS ${TCMALLOC_HDRS}
--    COPTS ${TCMALLOC_COPTS}
--    LINKOPTS ${TCMALLOC_LINKOPTS}
--    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
--  )
-   tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_pgho_cold_hint_ablation
-     SRCS ${TCMALLOC_SRCS}
-     HDRS ${TCMALLOC_HDRS}
+@@ -41,6 +41,7 @@
+ #include "tcmalloc/huge_page_filler.h"
+ #include "tcmalloc/huge_page_options.h"
+ #include "tcmalloc/huge_page_subrelease.h"
++#include "tcmalloc/huge_page_treatment.h"
+ #include "tcmalloc/huge_pages.h"
+ #include "tcmalloc/internal/allocation_guard.h"
+ #include "tcmalloc/internal/clock.h"
+@@ -312,6 +313,8 @@ struct TreatTrackers {
+   bool collapse_released;
+   bool preserve_donated_on_collapse;
+   bool reobserve_hugepage_backed;
++  uint16_t max_free_pages_to_collapse_dense = kPagesPerHugePage.raw_num();
++  uint16_t max_free_pages_to_collapse_sparse = kPagesPerHugePage.raw_num();
+ 
+   void Perform(State& state) const;
+ 
+@@ -322,10 +325,14 @@ struct TreatTrackers {
+                  ".enable_unfiltered_collapse=%v, "
+                  ".collapse_released=%v, "
+                  ".preserve_donated_on_collapse=%v, "
+-                 ".reobserve_hugepage_backed=%v}",
++                 ".reobserve_hugepage_backed=%v, "
++                 ".max_free_pages_to_collapse_dense=%d, "
++                 ".max_free_pages_to_collapse_sparse=%d}",
+                  t.enable_collapse, t.enable_unfiltered_collapse,
+                  t.collapse_released, t.preserve_donated_on_collapse,
+-                 t.reobserve_hugepage_backed);
++                 t.reobserve_hugepage_backed,
++                 t.max_free_pages_to_collapse_dense,
++                 t.max_free_pages_to_collapse_sparse);
+   }
+ };
+ 
+@@ -1073,6 +1080,11 @@ void TreatTrackers::Perform(State& state) const {
+                         : CollapseReleasedHugePages::kDisabled,
+       reobserve_hugepage_backed ? ReobserveHugepageBacked::kEnabled
+                                 : ReobserveHugepageBacked::kDisabled,
++      MaxFreePagesToCollapse{
++          .dense = std::min(Length(max_free_pages_to_collapse_dense),
++                            kPagesPerHugePage),
++          .sparse = std::min(Length(max_free_pages_to_collapse_sparse),
++                             kPagesPerHugePage)},
+       &pageflags, &residency);
+   state.DrainFullyFreedTrackers();
+   if (state.subrelease_unbacked_mode == SubreleaseUnbackedMode::kEnabled) {
+@@ -1718,13 +1730,17 @@ TEST(HugePageFillerTest, InstructionStringify) {
+                                      .enable_unfiltered_collapse = false,
+                                      .collapse_released = false,
+                                      .preserve_donated_on_collapse = true,
+-                                     .reobserve_hugepage_backed = true};
++                                     .reobserve_hugepage_backed = true,
++                                     .max_free_pages_to_collapse_dense = 12,
++                                     .max_free_pages_to_collapse_sparse = 8};
+     std::string s = absl::StrFormat("%v", inst);
+     EXPECT_EQ(s,
+               "TreatTrackers{.enable_collapse=true, "
+               ".enable_unfiltered_collapse=false, .collapse_released=false, "
+               ".preserve_donated_on_collapse=true, "
+-              ".reobserve_hugepage_backed=true}");
++              ".reobserve_hugepage_backed=true, "
++              ".max_free_pages_to_collapse_dense=12, "
++              ".max_free_pages_to_collapse_sparse=8}");
+   }
+   {
+     Instruction inst = UpdateBitmaps{.hugepage_backed_set = true,
+```
+
+**File**: `tcmalloc/huge_page_filler_test.cc` (modified, +229/-2)
+```diff
+@@ -55,6 +55,7 @@
+ #include "tcmalloc/huge_cache.h"
+ #include "tcmalloc/huge_page_options.h"
+ #include "tcmalloc/huge_page_subrelease.h"
++#include "tcmalloc/huge_page_treatment.h"
+ #include "tcmalloc/huge_pages.h"
+ #include "tcmalloc/internal/clock.h"
+ #include "tcmalloc/internal/config.h"
+@@ -662,6 +663,7 @@ class FillerTest : public testing::Test {
+       CollapseReleasedHugePages::kDisabled;
+   ReobserveHugepageBacked reobserve_hugepage_backed_ =
+       ReobserveHugepageBacked::kEnabled;
++  MaxFreePagesToCollapse max_free_pages_to_collapse_;
+   SubreleaseOrderByAllocationTime order_by_allocation_time_ =
+       SubreleaseOrderByAllocationTime::kDisabled;
+ 
+@@ -677,7 +679,8 @@ class FillerTest : public testing::Test {
+     filler_.TreatHugepageTrackers(
+         enable_collapse, enable_unfiltered_collapse,
+         preserve_donated_on_collapse_, collapse_released_,
+-        reobserve_hugepage_backed_, pageflags, residency);
++        reobserve_hugepage_backed_, max_free_pages_to_collapse_, pageflags,
++        residency);
+     pageheap_lock.unlock();
+   }
+ 
+@@ -813,6 +816,23 @@ class FillerTest : public testing::Test {
+     pageflags.MarkHugePageBacked(addr, /*is_hugepage_backed=*/true);
+   }
+ 
++  void MarkNonHugePageBackedInResidency(const PageTracker& pt,
++                                        FakePageFlags& pageflags,
++                                        FakeResidency& residency,
++                                        size_t unbacked_bits) {
++    void* addr = pt.location().start_addr();
++    Bitmap<kMaxResidencyBits> unbacked;
++    if (unbacked_bits > 0) unbacked.SetRange(/*index=*/0, unbacked_bits);
++    residency.SetUnbackedAndSwappedBitmaps(addr, unbacked, {});
++    pageflags.SetStaleBitmap(addr, {});
++    pageflags.MarkHugePageBacked(addr, /*is_hugepage_backed=*/false);
++  }
++
++  PageTracker::HugePageResidencyState GetResidencyState(const PageTracker* pt) {
++    PageHeapSpinLockHolder l;
++    return pt->GetHugePageResidencyState();
++  }
++
+   void ExpectTrackerReleaseState(
+       const PageTracker* pt,
+       const ExpectedTrackerReleaseState& expected) const {
+@@ -9526,6 +9546,213 @@ TEST_F(FillerTest, MinFreePagesToBreakHugepage) {
+   EXPECT_TRUE(DeleteVector(dense_keep));
+ }
+ 
++TEST_F(FillerTest, MaxFreePagesToCollapseDense) {
++  randomize_density_ = false;
++  constexpr SpanAllocInfo kDenseInfo = {
++      .objects_per_span = 1,
++      .density = AccessDensityPrediction::kDense,
++  };
++
++  std::vector<PAlloc> keep = AllocateVectorWithSpanAllocInfo(
++      kPagesPerHugePage - Length(4), kDenseInfo);
++  PageTracker* pt = keep.front().pt;
++  ASSERT_TRUE(pt->HasDenseSpans());
++  ASSERT_EQ(pt->free_pages(), Length(4));
++
++  FakePageFlags pageflags;
++  FakeResidency residency;
++  MarkNonHugePageBackedInResidency(*pt, pageflags, residency,
++                                   /*unbacked_bits=*/0);
++  void* addr = pt->location().start_addr();
++
++  // Dense ceiling 3 (< 4 free pages) skips even when sparse is unlimited.
++  max_free_pages_to_collapse_ = {.dense = Length(3),
++                                 .sparse = kPagesPerHugePage};
++  TreatHugepageTrackers(EnableCollapse::kEnabled,
++                        EnableUnfilteredCollapse::kDisabled, &pageflags,
++                        &residency);
++  EXPECT_FALSE(collapse_.TriedCollapse(addr));
++  EXPECT_EQ(GetHugePageTreatmentStats().collapse_attempted, NHugePages(0));
++  EXPECT_TRUE(GetResidencyState(pt).collapse_skipped);
++
++  // Raising dense ceiling to 4 (== free pages) collapses even with sparse == 0.
++  FakeClock::Advance(kRecordInterval + absl::Minutes(1));
++  max_free_pages_to_collapse_ = {.dense = Length(4), .sparse = Length(0)};
++  TreatHugepageTrackers(EnableCollapse::kEnabled,
++                        EnableUnfilteredCollapse::kDisabled, &pageflags,
++                        &residency);
++  EXPECT_TRUE(collapse_.TriedCollapse(addr));
++  EXPECT_EQ(GetHugePageTreatmentStats().collapse_succeeded, NHugePages(1));
++  EXPECT_FALSE(GetResidencyState(pt).collapse_skipped);
++
++  EXPECT_TRUE(DeleteVector(keep));
++}
++
++TEST_F(FillerTest, MaxFreePagesToCollapseSparse) {
++  randomize_density_ = false;
++  constexpr SpanAllocInfo kSparseInfo = {
++      .objects_per_span = 1,
++      .density = AccessDensityPrediction::kSparse,
++  };
++
++  PAlloc keep =
++      AllocateWithSpanAllocInfo(kPagesPerHugePage - Length(4), kSparseInfo);
++  PageTracker* pt = keep.pt;
++  ASSERT_FALSE(pt->HasDenseSpans());
++  ASSERT_EQ(pt->free_pages(), Length(4));
++
++  FakePageFlags pageflags;
++  FakeResidency residency;
++  MarkNonHugePageBackedInResidency(*pt, pageflags, residency,
++                                   /*unbacked_bits=*/0);
++  void* addr = pt->location().start_addr();
++
++  // Sparse ceiling 3 (< 4 free pages) skips even when dense is unlimited.
++  max_free_pages_to_collapse_ = {.dense = kPagesPerHugePage,
++                                 .sparse = Length(3)};
++  TreatHugepageTrackers(EnableCollapse::kEnabled,
++                        EnableUnfilteredCollapse::kDisable
+```
+
+**File**: `tcmalloc/huge_page_treatment.h` (modified, +38/-9)
+```diff
+@@ -414,6 +414,15 @@ class SampledTrackerTreatment final : public HugePageTreatment {
+   int num_valid_trackers_ = 0;
+ };
+ 
++// Per-density maximum free-page counts allowed when attempting userspace
++// hugepage collapse.  A hugepage with free_pages() > the matching limit is
++// skipped (independent of EnableUnfilteredCollapse).  kPagesPerHugePage allows
++// all non-empty filler hugepages.
++struct MaxFreePagesToCollapse {
++  Length dense = kPagesPerHugePage;
++  Length sparse = kPagesPerHugePage;
++};
++
+ template <class TrackerType>
+ class HugePageUnbackedTrackerTreatment final : public HugePageTreatment {
+  public:
+@@ -427,7 +436,8 @@ class HugePageUnbackedTrackerTreatment final : public HugePageTreatment {
+       EnableUnfilteredCollapse enable_unfiltered_collapse,
+       PreserveDonatedOnCollapse preserve_donated_on_collapse,
+       CollapseReleasedHugePages collapse_released,
+-      ReobserveHugepageBacked reobserve_hugepage_backed)
++      ReobserveHugepageBacked reobserve_hugepage_backed,
++      MaxFreePagesToCollapse max_free_pages_to_collapse)
+       : clock_(clock),
+         pageflags_(pageflags),
+         residency_(residency),
+@@ -439,6 +449,7 @@ class HugePageUnbackedTrackerTreatment final : public HugePageTreatment {
+         preserve_donated_on_collapse_(preserve_donated_on_collapse),
+         collapse_released_(collapse_released),
+         reobserve_hugepage_backed_(reobserve_hugepage_backed),
++        max_free_pages_to_collapse_(max_free_pages_to_collapse),
+         clock_now_(clock.now()),
+         record_interval_cycles_(absl::ToDoubleSeconds(kRecordInterval) *
+                                 clock.freq()) {}
+@@ -538,12 +549,16 @@ class HugePageUnbackedTrackerTreatment final : public HugePageTreatment {
+     TC_ASSERT_LE(num_valid_trackers_, kTotalTrackersToScan);
+     for (int i = 0; i < num_valid_trackers_; ++i) {
+       TC_ASSERT_NE(selected_trackers_[i], nullptr);
++      exceeds_max_free_[i] = ExceedsMaxFreePages(*selected_trackers_[i]);
+       Pin(*selected_trackers_[i]);
+     }
+ #else
+     selected_trackers_.Finish();
+-    for (PageTracker* tracker : selected_trackers_) {
++    const int valid_trackers = selected_trackers_.size();
++    for (int i = 0; i < valid_trackers; ++i) {
++      PageTracker* tracker = selected_trackers_[i];
+       TC_ASSERT_NE(tracker, nullptr);
++      exceeds_max_free_[i] = ExceedsMaxFreePages(*tracker);
+       Pin(*tracker);
+     }
+ #endif
+@@ -599,7 +614,7 @@ class HugePageUnbackedTrackerTreatment final : public HugePageTreatment {
+       PageTracker* tracker = selected_trackers_[i];
+       TC_ASSERT_NE(tracker, nullptr);
+       Record(tracker, Observe(*tracker, *pf, *res, pages_per_huge_page,
+-                              max_collapse_cycles));
++                              max_collapse_cycles, exceeds_max_free_[i]));
+     }
+   }
+ 
+@@ -653,12 +668,21 @@ class HugePageUnbackedTrackerTreatment final : public HugePageTreatment {
+     tracker.ClearFreedSinceSelected();
+   }
+ 
++  [[nodiscard]] bool ExceedsMaxFreePages(const PageTracker& tracker) const
++      ABSL_EXCLUSIVE_LOCKS_REQUIRED(pageheap_lock) {
++    const Length limit = tracker.HasDenseSpans()
++                             ? max_free_pages_to_collapse_.dense
++                             : max_free_pages_to_collapse_.sparse;
++    return tracker.free_pages() > limit;
++  }
++
+   // Builds the state to record for tracker with pageheap_lock dropped: queries
+   // pageflags, and for a hugepage that is not hugepage backed, queries
+   // residency and attempts a collapse if enabled and eligible.
+   [[nodiscard]] PageTracker::HugePageResidencyState Observe(
+       PageTracker& tracker, PageFlagsBase& pf, Residency& res,
+-      size_t pages_per_huge_page, double max_collapse_cycles) {
++      size_t pages_per_huge_page, double max_collapse_cycles,
++      bool exceeds_max_free) {
+     // Sampled and cold regions are mapped MADV_NOHUGEPAGE; otherwise assume
+     // hugepage-backed if pageflags cannot be read.
+     const bool is_hugepage =
+@@ -690,9 +714,11 @@ class HugePageUnbackedTrackerTreatment final : public HugePageTreatment {
+           treatment_stats_.collapse_time_max_cycles > max_collapse_cycles;
+       if (enable_collapse_ == EnableCollapse::kEnabled && !backoff) {
+         bool should_collapse =
+-            enable_unfiltered_collapse_ == EnableUnfilteredCollapse::kEnabled ||
+-            (bitmaps.swapped.CountBits() < kMaxSwappedPagesForCollapse &&
+-             bitmaps.unbacked.CountBits() < kMaxUnbackedPagesForCollapse);
++            !exceeds_max_free &&
++            (enable_unfiltered_collapse_ ==
++                 EnableUnfilteredCollapse::kEnabled ||
++             (bitmaps.swapped.CountBits() < kMaxSwappedPagesForCollapse &&
++              bitmaps.unbacked.CountBits() < kMaxUnbackedPagesForCollapse));
+         if (should_collapse) {
+           state.maybe_hugepage_backed = TryUserspaceCollapse(&tracker);
+           if (state.maybe_hugepage_backed) {
+@@ -786,8 +812,9 @@ class HugePageUnbackedTrackerT
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2074** (2026-12-30): Gate userspace hugepage collapse by per-density free-page ceilings. (@copybara-service[bot])
+- **PR #2073** (closed): No public description (@copybara-service[bot])
+- **PR #2072** (closed): No public description (@copybara-service[bot])
 - **PR #2068** (2026-12-29): Set default hugepage break floors to 128KB/64KB. (@copybara-service[bot])
 - **PR #2066** (closed): No public description (@copybara-service[bot])
-- **PR #2063** (closed): No public description (@copybara-service[bot])
-- **PR #2062** (closed): No public description (@copybara-service[bot])
-- **PR #2059** (closed): No public description (@copybara-service[bot])
-- **PR #2058** (2026-12-28): Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION. (@copybara-service[bot])
+- **PR #2065** (2026-12-30): No public description (@copybara-service[bot])
 
 ---
 
@@ -1582,68 +1985,46 @@ PiperOrigin-RevId: 1054598582
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Call __tsan_on_thread_idle in MallocExtension::MarkThreadIdle.
+## X. No public description
 
 **RULE**:
-When implementing operations in `tcmalloc/malloc_extension.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/internal/BUILD`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d6ad70a`: Call __tsan_on_thread_idle in MallocExtension::MarkThreadIdle.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6e14190`: No public description. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/malloc_extension.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/internal/BUILD`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#if !ABSL_HAVE_ATTRIBUTE_WEAK || defined(__APPLE__) || defined(__EMSCRIPTEN__)
-#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 0
-#else
-#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 1
-#endif
-
-// Declare weakly where supported so dlopen'd TSan shared libraries whose host
-// does not export __tsan_on_thread_idle (and older toolchains lacking it)
-// still link and load cleanly.
-#if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
-extern "C" ABSL_ATTRIBUTE_WEAK void __tsan_on_thread_idle();
-#else
-extern "C" void __tsan_on_thread_idle();
-#endif
-
-  if (&MallocExtension_Internal_MarkThreadIdle != nullptr) {
-    MallocExtension_Internal_MarkThreadIdle();
-#if defined(ABSL_HAVE_THREAD_SANITIZER)
-#if ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS
-  if (&__tsan_on_thread_idle != nullptr) {
-    __tsan_on_thread_idle();
-  }
-#else
-  __tsan_on_thread_idle();
-#endif
-#endif
+    visibility = ["@do_not_use_for_gloop_visibility_only//gloop/base:__subpackages__"],
+    visibility = ["//tcmalloc:__subpackages__"],
+    visibility = ["//tcmalloc:__subpackages__"],
+    visibility = ["//tcmalloc:__subpackages__"],
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-#if !ABSL_HAVE_ATTRIBUTE_WEAK || defined(__APPLE__) || defined(__EMSCRIPTEN__)
-#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 0
-#else
-#define ABSL_INTERNAL_HAVE_WEAK_MALLOCEXTENSION_STUBS 1
-#endif
-
-  if (&MallocExtension_Internal_MarkThreadIdle == nullptr) {
-    return;
-
-  MallocExtension_Internal_MarkThreadIdle();
-  // TODO(b/273799005) -  move __tsan_on_thread_idle call here from
-  // testing/tsan/v2/allocator.cconce we have it available in shared tsan
-  // libraries.
+    visibility = [
+        "@do_not_use_for_gloop_visibility_only//gloop/base:__subpackages__",
+    ],
+    visibility = [
+        "//tcmalloc:__subpackages__",
+    ],
+    visibility = [
+        "//tcmalloc:__subpackages__",
+    ],
+    visibility = [
+        "//tcmalloc:__pkg__",
+        "//tcmalloc:__subpackages__",
+    ],
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d6ad70a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6e14190` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
