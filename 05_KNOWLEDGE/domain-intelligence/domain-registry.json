@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T10:06:50.461Z",
-  "total_records": 5166,
+  "last_updated": "2027-01-01T10:33:43.121Z",
+  "total_records": 5169,
   "domains": {
     "A": {
       "total": 66,
@@ -1793,7 +1793,7 @@
       ]
     },
     "F": {
-      "total": 262,
+      "total": 265,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2056,7 +2056,10 @@
         "DOM-F-A342E3B7",
         "domain_intelligence-design-intelligence-apache-maka-learnings-core-invariants",
         "domain_intelligence-design-intelligence-apache-pinot-core-invariants",
-        "domain_intelligence-design-intelligence-apache-pinot-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-apache-pinot-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-ibm-granite-granite-docling-v2-2b-core-invariants",
+        "DOM-F-43214507",
+        "domain_intelligence-design-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-core-invarian"
       ]
     },
     "G": {
@@ -67044,8 +67047,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "repository": "rerun-io/rerun",
-      "content_hash": "e4aec7a9894ad73c1358b67e42096638a60c6a7908dd9199d4cc16c33bdc586a",
-      "created_at": "2026-12-30T23:48:54.413Z"
+      "content_hash": "d7ea8cb6ad6db15daf37c7eeb484afb9e2c71cb3deb67a3fee75a508ce5cfeca",
+      "created_at": "2027-01-01T10:29:38.460Z"
     },
     "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
@@ -67851,8 +67854,8 @@
       "title": "Architecture Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-architecture-intelligence-jacklandrin-onlyswitch-core-inv.md",
       "repository": "jacklandrin/OnlySwitch",
-      "content_hash": "19c86abe2aef430761354b1d87f817f036231f65d8f11b841bee484072898d9f",
-      "created_at": "2026-12-28T08:18:51.357Z"
+      "content_hash": "b42093c95ceff9d1db50ff246126d2bc181855f306ed53a1a46b518c8ff26c96",
+      "created_at": "2027-01-01T10:29:29.959Z"
     },
     "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants",
@@ -67860,8 +67863,8 @@
       "title": "Architecture Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-learnings-architecture-intelligence-jacklandrin-onlyswitc.md",
       "repository": "jacklandrin-onlyswitch-learnings",
-      "content_hash": "41ed68ba98730a5a463cc7ccc9ea9bd046357d99ab479cc0d7a23b0211e00bb6",
-      "created_at": "2026-12-28T08:19:02.462Z"
+      "content_hash": "4ddf3d73f5858a4711defe1ea701db90c52b4f25a1fdd2d299caf8115c9e7a1a",
+      "created_at": "2027-01-01T10:33:43.121Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar",
@@ -88091,8 +88094,8 @@
       "title": "Design Intelligence: sheprd-labs/sheprd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sheprd-labs-sheprd-design-intelligence-sheprd-labs-sheprd-core-invariants.md",
       "repository": "sheprd-labs/sheprd",
-      "content_hash": "fd2ba57ea335800237dd0f757c69639e0edec0e3d24cae604cbf9c5c27af4b8f",
-      "created_at": "2026-12-30T10:27:07.258Z"
+      "content_hash": "4f8d4dfa8591294532415956f543ccc46a68b6559fcd87ab16e95005a176672d",
+      "created_at": "2027-01-01T10:31:46.360Z"
     },
     "domain_intelligence-design-intelligence-sheprd-labs-sheprd-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sheprd-labs-sheprd-learnings-core-invariants",
@@ -88100,8 +88103,8 @@
       "title": "Design Intelligence: sheprd-labs-sheprd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sheprd-labs-sheprd-learnings-design-intelligence-sheprd-labs-sheprd-learnings-co.md",
       "repository": "sheprd-labs-sheprd-learnings",
-      "content_hash": "17d4507e75964e1d147c6c16e4b34058758747febebde334a8da1fbc09da4986",
-      "created_at": "2026-12-30T10:27:24.573Z"
+      "content_hash": "4ad7141ab2150cfb976b26d5152d7a6afae35f288cde0a8b8ad93f7f69cea588",
+      "created_at": "2027-01-01T10:32:50.439Z"
     },
     "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-learnings-core-invariants",
@@ -94546,6 +94549,58 @@
       "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
       "content_hash": "118396acbdbf29bebdfafc1ce50aaed3cf46eaa745fb0d9142d15f3ae1f461a9",
       "created_at": "2027-01-01T10:06:41.172Z"
+    },
+    "domain_intelligence-design-intelligence-ibm-granite-granite-docling-v2-2b-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-ibm-granite-granite-docling-v2-2b-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: ibm-granite/granite-docling-v2-2b Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-ibm-granite-granite-docling-v2-2b-design-intelligence-ibm-granite-granite-doc.md",
+      "repository": "ibm-granite/granite-docling-v2-2b",
+      "content_hash": "34d02d39f983b33bbc08354381b195f96525d1af390fa9fa849c3d841137f33d",
+      "created_at": "2027-01-01T10:32:42.495Z"
+    },
+    "DOM-F-43214507": {
+      "record_id": "DOM-F-43214507",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "RoPE Frequency Inversion in Ultra-Long Contexts (BUG-ROPE-EXT-01)",
+      "content": "For context lengths exceeding $64k$ tokens, $\\theta$ must be scaled such that $2\\pi\\theta \\gg L_{\\max}$ (setting $\\theta = 10^7$ ensures $T_{\\max} \\approx 6.28 \\times 10^7 \\gg 1.31 \\times 10^5$), preventing periodic aliasing in RoPE embeddings.",
+      "content_hash": "69f3cd6390fa9c9ba3c43ec89fa07ff5a77b5bd0fcd656c024d7422753c6190d",
+      "summary": "The base frequency $\\theta$ controls the maximum period of the positional sinusoid ($T_{\\max} = 2\\pi \\theta$). For context length $L = 131,0 -> For context lengths exceeding $64k$ tokens, $\\theta$ must be scaled such that $2\\pi\\theta \\gg L_{\\max}$ (setting $\\theta = 10^7$ ensures $T_",
+      "provenance": {
+        "source_uri": "project://hf-ibm-granite-granite-docling-v2-2b/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T10:32:51.682Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ibm-granite-granite-docling-v2-2b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T10:33:36.005Z"
+    },
+    "domain_intelligence-design-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-core-invarian": {
+      "record_id": "domain_intelligence-design-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-core-invarian",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-ibm-granite-granite-docling-v2-2b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-ibm-granite-granite-docling-v2-2b-learnings-design-intelligence-hf-ibm-granit.md",
+      "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
+      "content_hash": "44f9a94b935ba40a4bb1a15926fe7adff82214d1f909ef9f99e32aaf86f756e9",
+      "created_at": "2027-01-01T10:33:38.623Z"
     }
   }
 }

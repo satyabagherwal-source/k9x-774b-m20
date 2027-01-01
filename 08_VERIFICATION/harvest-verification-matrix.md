@@ -23350,3 +23350,8 @@
 | `CYCLE-20270101-U22Z` | `2027-01-01T10:05:14.891Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16954, Rule 16955, Rule 16956` | Yes (`cfa92270...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T10:05:54.823Z` | `hf-sliderforthewin-looped-qwen3.8-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-D352F963` [Domain K] | Yes (`e27fc13c...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T10:06:39.531Z` | `hf-sliderforthewin-looped-qwen3.8-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-38990171` [Domain H] | Yes (`a8b7a927...`) |
+| `CYCLE-20270101-P7W9` | `2027-01-01T10:29:28.761Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16957` | Yes (`297cb64b...`) |
+| `CYCLE-20270101-PEIE` | `2027-01-01T10:29:37.334Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16958` | Yes (`0b7ed977...`) |
+| `CYCLE-20270101-S57D` | `2027-01-01T10:31:45.241Z` | `sheprd-labs/sheprd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16959` | Yes (`c294c655...`) |
+| `CYCLE-20270101-TCG4` | `2027-01-01T10:32:41.284Z` | `ibm-granite/granite-docling-v2-2b` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16960, Rule 16961, Rule 16962` | Yes (`eadfb8bf...`) |
+| `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T10:33:36.110Z` | `hf-ibm-granite-granite-docling-v2-2b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-43214507` [Domain F] | Yes (`69f3cd63...`) |

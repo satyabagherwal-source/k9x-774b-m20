@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T10:27:23.832Z",
+  "timestamp": "2027-01-01T10:32:49.680Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sheprd-labs-sheprd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sheprd-labs-sheprd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T10:27:23.832Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T10:32:49.680Z`  
 > **Learning ID**: `LEARN-EVO-sheprd-labs-sheprd-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md`  
 > **Source**: github ([https://github.com/sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd))  
-> **Source Version**: `210ae069`  
+> **Source Version**: `8b9a6323`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T10:27:04.112Z  
+> **Timestamp**: 2027-01-01T10:31:42.712Z  
 > **Learning ID**: `learn-github-sheprd-labs-sheprd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T10:27:04.103Z  
+> **Harvest Timestamp**: 2027-01-01T10:29:21.405Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Native client for Herdr on macOS, Linux, and Windows, built with Rust and GPUI. View terminal sessions, workspaces, Git worktrees, and agent activity through your local Herdr daemon.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2511 stars
+- **Stars / Engagement**: 2518 stars
 
 ---
 
@@ -698,11 +698,17 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -717,48 +723,31 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.sheprd.model.ChatItem
+import org.sheprd.model.ChatRowState
 import org.sheprd.model.ChatRowStatus
 import org.sheprd.model.RowText
 import org.sheprd.remote.data.MachineLinkState
 import org.sheprd.remote.ui.components.MachineStatusBadge
 import org.sheprd.remote.ui.components.rememberRowMarkdown
-import kotlin.math.roundToInt
 
-/** Where the connector drops from the caller's row, under the start of its text. */
-private val ConnectorStart = 20.dp
-private val ConnectorWidth = 11.dp
-private val ConnectorRadius = 7.dp
-
-/** Of the row's width, the most a status takes from the title. */
-private const val STATUS_SHARE = 0.6f
-
-/**
- * An agent another chat's agent runs, as a line under that chat's row: it is
- * the caller's to look after, so it says only what it does and how it goes.
- * With [arrives], the connector draws itself in and the words follow, for an
- * agent that was just started. A tap still opens the chat.
- */
+/** A status mark on the left leaves the full remaining line for the title. */
 @Composable
 fun WorkerRow(
     item: ChatItem,
     callerTitle: String,
-    /** Another line follows, so the connector runs on. */
+    first: Boolean,
     continues: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -768,35 +757,50 @@ fun WorkerRow(
     shape: Shape = MaterialTheme.shapes.medium,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
 ) {
-    NestedLine(continues, onClick, modifier.semantics { stateDescription = "Managed by $callerTitle" }, onLongClick, arrives, shape, containerColor) {
+    val state = remember(item.chat) { ChatRowStatus.worker(item.chat, 0L).state }
+    val spoken = modifier.semantics { stateDescription = "Managed by $callerTitle" }
+    NestedLine(first, continues, onClick, spoken, onLongClick, arrives, shape, containerColor, divider = first && state != ChatRowState.REPORTED) {
+        StatusGlyph(state, Modifier.size(Tokens.Icon.sm), differentiateWithoutColor = true)
         Text(
             text = rememberRowMarkdown(RowText.title(item)),
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f),
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         if (offline) MachineStatusBadge(MachineLinkState.OFFLINE)
-        StatusLine(item.chat, Modifier.atMost(STATUS_SHARE), read = ChatRowStatus::worker)
     }
 }
 
-/** The line that shows the workers folded past the first few, or hides them again. */
+/** The disclosure stays above the reports. Only its time ticks. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WorkerFoldRow(
-    hidden: Int,
+    count: Int,
+    latest: ChatItem,
+    expanded: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = MaterialTheme.shapes.medium,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
 ) {
-    NestedLine(false, onClick, modifier, null, false, shape, containerColor) {
-        Text(
-            text = if (hidden > 0) "$hidden more" else "Show fewer",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.semantics { contentDescription = if (hidden > 0) "Show $hidden more agents" else "Show fewer agents" },
+    val spoken = modifier.semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
+    NestedLine(true, false, onClick, spoken, null, false, shape, containerColor, divider = true) {
+        if (!expanded) StatusGlyph(ChatRowState.REPORTED, Modifier.size(Tokens.Icon.sm).clearAndSetSemantics {})
+        FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(
+                text = if (count == 1) "1 subagent" else "$count subagents",
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(end = Tokens.Space.m),
+            )
+            StatusLine(latest.chat, showGlyph = false, read = ChatRowStatus::worker)
+        }
+        Icon(
+            Icons.Rounded.ExpandMore,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(Tokens.Icon.md).rotate(if (expanded) 180f else 0f),
         )
     }
 }
@@ -804,6 +808,7 @@ fun WorkerFoldRow(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun NestedLine(
+    first: Boolean,
     continues: Boolean,
     onClick: () -> Unit,
     modifier: Modifier,
@@ -811,6 +816,7 @@ private fun NestedLine(
     arrives: Boolean,
     shape: Shape,
     containerColor: Color,
+    divider: Boolean,
     content: @Composable RowScope.() -> Unit,
 ) {
     // Saved, so a line that scrolled away and back does not arrive again.
@@ -827,52 +833,25 @@ private fun NestedLine(
             modifier = Modifier
                 .clip(shape)
                 .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-                .drawBehind { connector(line, continues, progress.value) }
                 .heightIn(min = Tokens.Size.tapTargetAndroid)
-                .padding(
-                    start = ConnectorStart + ConnectorWidth + Tokens.Space.s,
-                    end = Tokens.Space.m + Tokens.Icon.sm + Tokens.Space.s,
-                )
+                .padding(start = Tokens.Space.xxl, end = Tokens.Space.xl)
+                .drawBehind {
+                    if (divider) drawLine(line, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx())
+                    val radius = Tokens.Icon.sm.toPx() / 2
+                    val x = if (layoutDirection == LayoutDirection.Ltr) radius else size.width - radius
+                    val gap = radius + Tokens.Space.xs.toPx()
+                    val length = (center.y - gap) * progress.value
+                    if (!first) drawLine(line, Offset(x, 0f), Offset(x, length), 1.dp.toPx())
+                    if (continues) drawLine(line, Offset(x, center.y + gap), Offset(x, center.y + gap + length), 1.dp.toPx())
+                }
                 .graphicsLayer {
                     alpha = progress.value
                     translationY = (progress.value - 1f) * Tokens.Space.l.toPx()
                 },
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Tokens.Space.m),
+            horizontalArrangement = Arrangement.spacedBy(Tokens.Space.l),
             content = content,
         )
-    }
-}
-
-/** No wider than [share] of the room there is. */
-private fun Modifier.atMost(share: Float) = layout { measurable, constraints ->
-    val placeable = measurable.measure(constraints.copy(maxWidth = (constraints.maxWidth * share).roundToInt()))
-    layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
-}
-
-/** Down from the caller and round to the title, [progress] of the way; and on down when another line follows. */
-private fun DrawScope.connector(color: Color, continues: Boolean, progress: Float) {
-    val x = ConnectorStart.toPx()
-    val middle = size.height / 2f
-    val radius = ConnectorRadius.toPx()
-    val stroke = Stroke(width = 1.5.dp.toPx(), cap = StrokeCap.Round)
-    val elbow = Path().apply {
-        moveTo(x, 0f)
-        lineTo(x, middle - radius)
-        quadraticTo(x, middle, x + radius, middle)
-        lineTo(x + ConnectorWidth.toPx(), middle)
-    }
-    if (progress < 1f) {
-        val measure = PathMeasure().apply { setPath(elbow, false) }
-        val drawn = Path()
-        measure.getSegment(0f, measure.length * progress, drawn, true)
-        drawPath(drawn, color, style = stroke)
-    } else {
-        drawPath(elbow, color, style = stroke)
-    }
-    if (continues) {
-        val from = middle - radius
-        drawLine(color, Offset(x, from), Offset(x, from + (size.height - from) * progress), stroke.width)
     }
 }
 
@@ -1834,659 +1813,843 @@ class GitHubAuthClient(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c8e3082` (2026-12-30)
-**Commit Message**: ci(release): cancel a main beta when any build job fails
+### Incident Patch 1: `591dcc38` (2027-01-01)
+**Commit Message**: fix(chat): keep draft changes on the intended PR and out of concurrent merges
 
-A merge's beta previously cancelled itself only when ci-gate failed, so a build failure or timeout (e.g. Windows hitting its timeout) kept holding the main-beta lock while macOS runners stayed queued.
+Key draft buttons by URL and destination. Reserve each affected PR through merge dispatch, reject late reads from replaced credentials, preserve newer heads and checks, and update matching stack layers.
 
-- Add per-branch stop-failed-beta-{nix,macos,linux,windows,changelog,metadata} watchers alongside stop-failed-beta (ci-gate) so each fires immediately without waiting for other branches.
-- Match both failure and per-job timeout (cancelled) under !cancelled().
-- Set fail-fast: ${{ github.event_name == 'push' }} on macos-build, linux, and windows so a sibling leg stops immediately on main betas while manual dispatches keep all legs running.
-- Update test_auto_beta.py, test-release-security.py, and scripts/release/README.md.
+Add sheprd pr draft and sheprd pr ready with explicit user confirmation for a branch or a cached URL. Revalidate the target and account before submitting.
 
-**File**: `.github/workflows/release.yml` (modified, +122/-8)
+**File**: `crates/sheprd-control-protocol/src/protocol/hosts.rs` (modified, +6/-0)
 ```diff
-@@ -222,13 +222,127 @@ jobs:
-           EXPECTED_SHA: ${{ needs.validate.outputs.sha }}
-         run: python3 scripts/release/check-ci.py "$EXPECTED_SHA" --wait
- 
--  # A beta whose CI failed can never be signed, yet its builds could wait hours
--  # for a macOS runner while every newer beta waits behind this run. Cancel it.
--  # A dispatched release keeps its builds, to rerun only the gate after CI.
-+  # A beta whose CI gate or any pre-signing build/metadata job fails (or times
-+  # out, which GitHub marks cancelled on that job while the run itself is not
-+  # cancelled) can never be signed, yet its remaining builds could wait hours
-+  # for a macOS runner while every newer beta waits behind this run. Each
-+  # parallel branch gets its own cancel job because a single job with all of
-+  # them in `needs:` would wait for every branch — including queued macOS
-+  # runners — before firing. A dispatched release keeps its builds, to rerun
-+  # only the failed job.
-   stop-failed-beta:
-     needs: ci-gate
-     if: >-
--      !cancelled() && needs.ci-gate.result == 'failure' &&
-+      !cancelled() &&
-+      (needs.ci-gate.result == 'failure' || needs.ci-gate.result == 'cancelled') &&
-+      github.repository == 'sheprd-labs/sheprd' &&
-+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-+      github.actor == 'penso' && github.triggering_actor == 'penso'
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 5
-+    permissions:
-+      actions: write # cancel this run
-+    steps:
-+      - name: Cancel this beta, whose CI gate did not pass
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
-+
-+  stop-failed-beta-nix:
-+    needs: nix
-+    if: >-
-+      !cancelled() &&
-+      (needs.nix.result == 'failure' || needs.nix.result == 'cancelled') &&
-+      github.repository == 'sheprd-labs/sheprd' &&
-+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-+      github.actor == 'penso' && github.triggering_actor == 'penso'
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 5
-+    permissions:
-+      actions: write # cancel this run
-+    steps:
-+      - name: Cancel this beta, whose Nix build did not pass
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
-+
-+  stop-failed-beta-macos:
-+    needs: macos-build
-+    if: >-
-+      !cancelled() &&
-+      (needs.macos-build.result == 'failure' || needs.macos-build.result == 'cancelled') &&
-+      github.repository == 'sheprd-labs/sheprd' &&
-+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-+      github.actor == 'penso' && github.triggering_actor == 'penso'
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 5
-+    permissions:
-+      actions: write # cancel this run
-+    steps:
-+      - name: Cancel this beta, whose macOS build did not pass
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
-+
-+  stop-failed-beta-linux:
-+    needs: linux
-+    if: >-
-+      !cancelled() &&
-+      (needs.linux.result == 'failure' || needs.linux.result == 'cancelled') &&
-+      github.repository == 'sheprd-labs/sheprd' &&
-+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-+      github.actor == 'penso' && github.triggering_actor == 'penso'
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 5
-+    permissions:
-+      actions: write # cancel this run
-+    steps:
-+      - name: Cancel this beta, whose Linux build did not pass
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
-+
-+  stop-failed-beta-windows:
-+    needs: windows
-+    if: >-
-+      !cancelled() &&
-+      (needs.windows.result == 'failure' || needs.windows.result == 'cancelled') &&
-+      github.repository == 'sheprd-labs/sheprd' &&
-+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-+      github.actor == 'penso' && github.triggering_actor == 'penso'
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 5
-+    permissions:
-+      actions: write # cancel this run
-+    steps:
-+      - name: Cancel this beta, whose Windows build did not pass
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
-+
-+  stop-failed-beta-changelog:
-+    needs: changelog
-+    if: >-
-+      !cancelled() &&
-+      (needs.changelog.result == 'failure' || needs.changelog.result == 'cancelled') &&
-+      github.repository == 'sheprd-labs/sheprd' &&
-+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-+      github.actor == 'penso' && github.triggering_actor == 'penso'
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 5
-+    permissions:
-+      actions: write # cancel this run
-+   
+@@ -94,6 +94,12 @@ pub enum HostOp {
+     /// Open it in a browser tab.
+     PrOpen,
+     PrCreate {},
++    /// Ask the user to change the caller's branch PR or an explicit cached PR.
++    PrDraft {
++        draft: bool,
++        #[serde(default, skip_serializing_if = "Option::is_none")]
++        url: Option<String>,
++    },
+     /// Open the Git popup's merge dialog for it, which on a GitHub stack
+     /// lands the open layers below it too. Only the dialog opens: the user
+     /// picks the method and confirms there.
 ```
 
-**File**: `scripts/release/README.md` (modified, +5/-3)
+**File**: `crates/sheprd-control-protocol/src/protocol/hosts/tests/stack.rs` (modified, +27/-0)
 ```diff
-@@ -86,9 +86,11 @@ them: on `main` they would hold the account-wide macOS runners this workflow's
- own macOS builds wait for. `just release` dispatches without waiting, so the
- release builds overlap CI; `sign`, `windows-sign`, and everything after them
- wait behind `ci-gate`, so nothing is signed or published before CI passes.
--When the gate fails for a merge's beta, `stop-failed-beta` cancels the run, so
--its remaining builds do not hold up the next beta. A dispatched release keeps
--its builds, so its failed gate can be rerun once CI passes.
-+When the gate or any pre-signing build/metadata job fails or times out for a
-+merge's beta, its `stop-failed-beta*` job cancels the run immediately so
-+remaining builds do not hold up the next beta (and matrix builds fail fast on
-+pushes). A dispatched release keeps its builds, so only the failed job can be
-+rerun.
- 
- A release runs from its own branch. `dispatch.sh` creates `release/<sha>` on
- GitHub at the main commit it releases, starts a full manual CI run there, and
+@@ -64,3 +64,30 @@ fn a_stacked_pull_request_round_trips_its_layers_and_queue_entry() {
+     let (read_stack, read_queue): (StackInfo, QueueInfo) = serde_json::from_value(wire).unwrap();
+     assert_eq!((read_stack, read_queue), (stack, queue));
+ }
++
++#[test]
++fn draft_requests_require_a_destination_and_never_accept_confirmation() {
++    for (op, wire) in [
++        (
++            HostOp::PrDraft {
++                draft: true,
++                url: None,
++            },
++            r#"{"op":"pr_draft","draft":true}"#,
++        ),
++        (
++            HostOp::PrDraft {
++                draft: false,
++                url: Some("https://github.com/example/project/pull/8".into()),
++            },
++            r#"{"op":"pr_draft","draft":false,"url":"https://github.com/example/project/pull/8"}"#,
++        ),
++    ] {
++        assert_eq!(serde_json::to_string(&op).unwrap(), wire);
++        assert_eq!(serde_json::from_str::<HostOp>(wire).unwrap(), op);
++    }
++    assert!(serde_json::from_str::<HostOp>(r#"{"op":"pr_draft"}"#).is_err());
++    assert!(
++        serde_json::from_str::<HostOp>(r#"{"op":"pr_draft","draft":false,"yes":true}"#).is_err()
++    );
++}
 ```
 
-**File**: `scripts/release/test-release-security.py` (modified, +1/-1)
+**File**: `crates/sheprd-github/src/pr_actions.rs` (modified, +20/-4)
 ```diff
-@@ -362,7 +362,7 @@ def test_workflow_and_metadata_contract(self):
-             self.assertNotIn("secrets.", jobs[name])
-             self.assertNotIn("environment:", jobs[name])
-         for name, job in jobs.items():
--            if name in ("website", "stop-failed-beta"):
-+            if name == "website" or name.startswith("stop-failed-beta"):
-                 # Only dispatch site.yml on main, or cancel this run; no checkout or secrets.
-                 self.assertNotIn("actions/checkout", job)
-                 self.assertNotIn("secrets.", job)
+@@ -29,8 +29,9 @@ mod landing;
+ pub mod reviewers;
+ #[cfg(test)]
+ mod tests;
++mod writes;
+ 
+-pub use {error::Error, landing::Landing};
++pub use {error::Error, landing::Landing, writes::Writes};
+ 
+ const API_TIMEOUT: Duration = Duration::from_secs(30);
+ /// GitHub accepts far longer bodies; the dialog field is one line, so this is
+@@ -315,7 +316,7 @@ pub struct Comment {
+ 
+ enum Job {
+     Conversation,
+-    Run(Action),
++    Run(Action, Option<Arc<writes::Reservation>>),
+ }
+ 
+ enum Completion {
+@@ -453,6 +454,17 @@ impl Actions {
+         action: Action,
+         allowed: &[MergeMethod],
+         token: ServerToken,
++    ) -> crate::Result<()> {
++        self.start_with(action, allowed, token, &mut Writes::default())
++    }
++
++    /// Merges and queue changes share the app's reservations with draft changes.
++    pub fn start_with(
++        &mut self,
++        action: Action,
++        allowed: &[MergeMethod],
++        token: ServerToken,
++        writes: &mut Writes,
+     ) -> crate::Result<()> {
+         if self.running.is_some() {
+             return Err(Error::Busy.into());
+@@ -480,6 +492,10 @@ impl Actions {
+             | Action::Dequeue
+             | Action::RequestReview(_)) => action,
+         };
++        let reservation = match action {
++            Action::Merge(_) | Action::Land(_) | Action::Dequeue => Some(writes.merge(&target)?),
++            Action::Comment(_) | Action::RequestReview(_) => None,
++        };
+         // A queued read yields to the user's action; it can be reopened.
+         if matches!(self.waiting, Some((_, Job::Conversation, _))) {
+             self.waiting = None;
+@@ -488,7 +504,7 @@ impl Actions {
+         self.error = None;
+         self.outcome = None;
+         self.running = Some(action.clone());
+-        self.waiting = Some((target, Job::Run(action), token));
++        self.waiting = Some((target, Job::Run(action, reservation), token));
+         Ok(())
+     }
+ 
+@@ -588,7 +604,7 @@ fn spawn(current: Arc<AtomicU64>) -> crate::Result<Worker> {
+                     Job::Conversation => {
+                         Completion::Conversation(conversation(&target, &token, cancelled))
+                     }
+-                    Job::Run(action) => Completion::Action(perform(
++                    Job::Run(action, _reservation) => Completion::Action(perform(
+                         &target,
+                         action,
+                         |context, query, variables| {
 ```
 
-**File**: `scripts/release/tests/test_auto_beta.py` (modified, +42/-11)
+**File**: `crates/sheprd-github/src/pr_actions/tests.rs` (modified, +32/-2)
 ```diff
-@@ -135,18 +135,49 @@ def test_a_merge_is_always_a_beta(self):
+@@ -272,7 +272,7 @@ fn a_comment_is_trimmed_and_a_queued_read_yields_to_it() {
+     assert_eq!(actions.running(), Some(&Action::Comment("ship it".into())));
+     assert!(matches!(
+         actions.waiting,
+-        Some((_, Job::Run(Action::Comment(ref body)), _)) if body == "ship it"
++        Some((_, Job::Run(Action::Comment(ref body), _), _)) if body == "ship it"
+     ));
+ }
  
- 
- class FailedGate(unittest.TestCase):
--    def test_a_beta_whose_ci_failed_cancels_itself(self):
--        # Its builds would hold up newer betas, waiting for macOS runners. A
--        # dispatched release keeps them, to rerun only its gate.
-+    def test_a_beta_cancels_itself_when_any_pre_signing_job_fails(self):
-+        # Its remaining builds would hold up newer betas, waiting for macOS
-+        # runners. Each parallel branch needs its own cancel job so it fires
-+        # immediately rather than waiting for the other branches to finish. A
-+        # dispatched release keeps its builds, to rerun only the failed job.
-         jobs = dict(re.findall(r"^  ([\w-]+):\n((?:    .*\n|\n|  #.*\n)+)", RELEASE.split("\njobs:\n", 1)[1], re.M))
--        stop = jobs["stop-failed-beta"]
--        self.assertIn("    needs: ci-gate\n", stop)
--        self.assertIn("!cancelled() && needs.ci-gate.result == 'failure' &&", stop)
--        self.assertIn("github.event_name == 'push' && github.ref == 'refs/heads/main' &&", stop)
--        self.assertIn('actions/runs/$GITHUB_RUN_ID/cancel"', stop)
--        # Only that job may cancel a run.
--        self.assertEqual([name for name, job in jobs.items() if "actions: write # cancel" in job],
--                         ["stop-failed-beta"])
-+        watchers = {
-+            "stop-failed-beta": "ci-gate",
-+            "stop-failed-beta-nix": "nix",
-+            "stop-failed-beta-macos": "macos-build",
-+            "stop-failed-beta-linux": "linux",
-+            "stop-failed-beta-windows": "windows",
-+            "stop-failed-beta-changelog": "changelog",
-+            "stop-failed-beta-metadata": "metadata",
+@@ -318,7 +318,7 @@ fn a_running_action_keeps_its_place_when_the_pull_request_changes() {
+     actions.track(None);
+     assert!(actions.running().is_some());
+     assert!(
+-        matches!(actions.waiting, Some((_, Job::Run(_), _))),
++        matches!(actions.waiting, Some((_, Job::Run(..), _))),
+         "an explicit action is not dropped"
+     );
+ }
+@@ -421,3 +421,33 @@ fn draft_response_checks_the_action_identity_and_head() {
+         Err(crate::Error::PullRequest(pull_request::Error::Identity))
+     ));
+ }
++
++#[test]
++fn a_draft_change_and_a_merge_cannot_overtake_each_other() {
++    let mut writes = Writes::default();
++    let mut actions = Actions::default();
++    let top = Target::try_from(&pull_request::ready_stacked_fixture().unwrap()).unwrap();
++    let lower = Target::try_from(&pull_request::restack_fixture().unwrap()).unwrap();
++    actions.track(Some(top.clone()));
++    let draft = writes.draft(&lower).unwrap();
++    let merge = |actions: &mut Actions, writes: &mut Writes| {
++        actions.start_with(
++            Action::Merge(MergeMethod::Squash),
++            &MergeMethod::ALL,
++            token(),
++            writes,
++        )
++    };
++    assert!(matches!(
++        merge(&mut actions, &mut writes),
++        Err(crate::Error::PrActions(Error::Busy))
++    ));
++    assert!(actions.waiting.is_none());
++    drop(draft);
++    merge(&mut actions, &mut writes).unwrap();
++    assert!(writes.draft(&lower).is_err());
++    assert!(writes.draft(&top).is_err());
++    assert!(writes.draft(&target()).is_ok());
++    drop(actions);
++    assert!(writes.draft(&lower).is_ok());
++}
+```
+
+**File**: `crates/sheprd-github/src/pr_actions/writes.rs` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++//! Only one draft change or merge may be in flight for a PR. The queued
++//! job owns its reservation, even if its window goes away during the write.
++
++use crate::pr_actions::{Error, Target};
++use std::sync::{Arc, Weak};
++
++#[derive(Default)]
++pub struct Writes(Vec<Weak<Reservation>>);
++
++pub struct Reservation {
++    urls: Vec<String>,
++}
++
++impl Writes {
++    pub fn busy(&self, url: &str) -> bool {
++        self.0
++            .iter()
++            .filter_map(Weak::upgrade)
++            .any(|write| write.urls.iter().any(|held| held.eq_ignore_ascii_case(url)))
++    }
++
++    pub fn draft(&mut self, target: &Target) -> crate::Result<Arc<Reservation>> {
++        self.reserve(vec![target.url.clone()])
++    }
++
++    pub(super) fn merge(&mut self, target: &Target) -> crate::Result<Arc<Reservation>> {
++        let mut urls = vec![target.url.clone()];
++        if let Some(below) = &target.stack_below {
++            let (base, _) = target.url.rsplit_once('/').ok_or(Error::Target)?;
++            urls.extend(below.iter().map(|number| format!("{base}/{number}")));
 +        }
-+        for name, upstream in watchers.items():
-+            with self.subTest(job=name):
-+                stop = jobs[name]
-+                self.assertIn(f"    needs: {upstream}\n", stop)
-+                self.assertIn("!cancelled() &&", stop)
-+                self.assertIn(
-+                    f"(needs.{upstream}.result == 'failure' || needs.{upstream}.result == 'cancelled') &&",
-+                    stop,
-+                )
-+                self.assertIn("github.event_name == 'push' && github.ref == 'refs/heads/main' &&", stop)
-+                self.assertIn("github.actor == 'penso' && github.triggering_actor == 'penso'", stop)
-+                self.assertIn('actions/runs/$GITHUB_RUN_ID/cancel"', stop)
-+                self.assertNotIn("actions/checkout", stop)
-+                self.assertNotIn("secrets.", stop)
-+        # Only those jobs may cancel a run (website uses actions: write only to dispatch site.yml).
-+        self.assertEqual(
-+            sorted(name for name, job in jobs.items() if "actions: write # cancel" in job),
-+            sorted(watchers),
-+        )
-+        self.assertEqual(
-+            sorted(name for name, job in jobs.items() if "actions: write" in job),
-+            sorted([*watchers, "website"]),
-+        )
-+        # Matrix build jobs fail fast on main betas so a sibling leg does not
-+        # delay cancellation, while dispatched releases keep all legs running.
-+        for name in ("macos-build", "linux", "windows"):
-+            with self.subTest(matrix_job=name):
-+                self.assertIn("      fail-fast: ${{ github.event_name == 'push' }}\n", jobs[name])
++        self.reserve(urls)
++    }
++
++    fn reserve(&mut self, urls: Vec<String>) -> crate::Result<Arc<Reservation>> {
++        self.0.retain(|write| write.strong_count() != 0);
++        if urls.iter().any(|url| self.busy(url)) {
++            return Err(Error::Busy.into());
++        }
++        let write = Arc::new(Reservation { urls });
++        self.0.push(Arc::downgrade(&write));
++        Ok(write)
++    }
++}
+```
+
+**File**: `crates/sheprd-github/src/pull_request/cache.rs` (modified, +3/-5)
+```diff
+@@ -640,7 +640,7 @@ impl Cache {
+                         store.reconcile_draft(pr, started);
+                     }
+                     let due = now + freshness(value.as_ref());
+-                    store.record(&self.view, input, Some(value), None, (now, due));
++                    store.record_at(&self.view, input, Some(value), None, (started, now, due));
+                 }
+                 Err(error) => {
+                     let message = error.to_string();
+@@ -749,13 +749,11 @@ impl Cache {
+     /// refreshes it, as the one answer [`Self::by_url`] and every checkout
+     /// at that address give until something fresher comes.
+     /// Returns false if the read could not be stored or raced a draft change.
+-    pub fn record_read(&self, mut pr: PullRequest, started: Instant, now: Instant) -> bool {
++    pub fn record_read(&self, pr: PullRequest, started: Instant, now: Instant) -> bool {
+         let Ok(mut store) = self.store.try_borrow_mut() else {
+             return false;
+         };
+-        let current = store.reconcile_draft(&mut pr, started);
+-        store.record_read(pr, now);
+-        current
++        store.record_read(pr, started, now)
+     }
  
+     /// Whether a checkout's lookup here, which refreshes on its own, holds
+```
+
+**File**: `crates/sheprd-github/src/pull_request/store.rs` (modified, +134/-35)
+```diff
+@@ -53,6 +53,7 @@ pub(super) struct StoredPullRequest {
+     pub(super) branch: String,
+     pub(super) url: String,
+     pub(super) value: PullRequest,
++    started: Instant,
+     pub(super) checked: Instant,
+     /// Another device reported it rather than a lookup here reading GitHub:
+     /// it carries no checks or reviews (see [`super::reported`]).
+@@ -121,7 +122,7 @@ pub struct Store {
+     merge_revision: u64,
+     /// Unlike a merge, draft status is reversible. Only reads that were
+     /// already in flight when the write succeeded need correcting.
+-    draft_writes: std::collections::VecDeque<(String, Instant)>,
++    draft_writes: std::collections::VecDeque<DraftWrite>,
+     pub(super) entries: Vec<Entry>,
+     /// The view this computer's own lookups answer under, by the reported
+     /// view they fill in for: a device's report may leave checkouts out
+@@ -157,11 +158,58 @@ pub struct Store {
+     pub(super) revision: u64,
+ }
  
- class Notes(unittest.TestCase):
+-// Draft status belongs to the PR, but mergeability belongs to a specific commit.
+-fn apply_draft(pr: &mut PullRequest, draft: bool, head: &str, status: MergeState) {
+-    pr.is_draft = draft;
+-    if pr.head_ref_oid == head {
+-        pr.merge_state_status = status;
++struct DraftWrite {
++    url: String,
++    number: u64,
++    at: Instant,
++    draft: bool,
++    head: String,
++    status: MergeState,
++}
++
++impl DraftWrite {
++    // A stack repeats the status of each PR, including the PR being viewed.
++    // Draft status follows the PR, but mergeability belongs to one commit.
++    fn apply(&self, pr: &mut PullRequest, current: Option<&PullRequest>) -> bool {
++        let Some((repo, _)) = self.url.rsplit_once('/') else {
++            return false;
++        };
++        if !pr
++            .url
++            .rsplit_once('/')
++            .is_some_and(|(other, _)| repo.eq_ignore_ascii_case(other))
++        {
++            return false;
++        }
++        let (draft, head, status) = match current {
++            Some(latest) => (
++                latest.is_draft,
++                latest.head_ref_oid.as_str(),
++                latest.merge_state_status,
++            ),
++            None => (self.draft, self.head.as_str(), self.status),
++        };
++        let mut touched = false;
++        if pr.number == self.number && pr.state == State::Open {
++            pr.is_draft = draft;
++            if pr.head_ref_oid == head {
++                pr.merge_state_status = status;
++            }
++            touched = true;
++        }
++        if let Some(stack) = &mut pr.stack
++            && let Some(layer) = stack
++                .layers
++                .iter_mut()
++                .find(|layer| layer.number == self.number && layer.state == State::Open)
++        {
++            layer.is_draft = draft;
++            if layer.head_oid == head {
++                layer.merge = status;
++            }
++            touched = true;
++        }
++        touched
+     }
+ }
+ 
+@@ -204,44 +252,59 @@ impl Store {
+         status: MergeState,
+         now: Instant,
+     ) {
+-        let key = target.url.to_ascii_lowercase();
++        let write = DraftWrite {
++            url: target.url.to_ascii_lowercase(),
++            number: target.number,
++            at: now,
++            draft,
++            head: target.head().to_owned(),
++            status,
++        };
+         let mut found = false;
+-        for pr in self.at_url_mut(&key).filter(|pr| pr.state == State::Open) {
+-            apply_draft(pr, draft, target.head(), status);
+-            found = true;
++        for stored in self
++            .pull_requests
++            .iter_mut()
++            .chain(&mut self.recent)
++            .chain(&mut self.read)
++        {
++            found |= write.apply(&mut stored.value, None);
+         }
+         if !found {
+             return;
+         }
+-        self.draft_writes.retain(|(url, _)| url != &key);
++        self.draft_writes.retain(|old| old.url != write.url);
+         if self.draft_writes.len() == CACHE_LIMIT {
+             self.draft_writes.pop_front();
+         }
+-        self.draft_writes.push_back((key, now));
++        self.draft_writes.push_back(write);
+         self.changed();
+     }
+ 
+-    /// Keep new checks from a late answer, but take review readiness from
+-    /// the current cache. A newer read may already have superseded the write.
+-    /// Returns false when the answer predates a write and cannot authorize a merge.
++    /// Compare dispatch times, not completion times. Device reports have no
++    /// checks and must never displace an authoritative read this way.
++    fn newer_read(&self, url: &str, started: Instant) -> Option<&StoredPullRequest> {
++        self.pull_requests
++            .iter()
++            .chain(&self.read)
++            .chain(&self.recent)
++            .filter(|s| !s.reported && s.started > started && s.url.eq_ignore_ascii_case(url))
++            .max_by_key(|s| s.started)
++    }
++
++    /// A preflight racing a draft change cannot authorize a merge, even
++    /// when
+```
+
+**File**: `crates/sheprd-github/src/pull_request/tests/cache/shared.rs` (modified, +44/-8)
+```diff
+@@ -164,22 +164,26 @@ fn draft_confirmation_outlives_the_window_and_both_late_reads() {
+ 
+     // A subsequent GitHub change is authoritative. Even a still older
+     // response must not put the first confirmation back.
+-    let mut draft = other.cache.by_url(&target.url).unwrap().clone();
+-    assert!(other.cache.record_read(original, later(4), later(5)));
+-    assert!(!other.cache.get(&branch).unwrap().is_draft);
+-    draft.head_ref_oid = "new-head".into();
+-    draft.merge_state_status = MergeState::Dirty;
+-    assert!(!other.cache.record_read(draft, now, later(6)));
++    let mut pushed = crate::pull_request::ci_fixture().unwrap();
++    pushed.head_ref_oid = "new-head".into();
++    pushed.merge_state_status = MergeState::Dirty;
++    other.cache.refresh(branch.clone(), later(4));
++    other.cache.poll(later(4));
++    assert!(other.cache.record_read(pushed, later(5), later(6)));
++    other.complete(later(7), Ok(Some(original.clone())), None);
++    assert!(!other.cache.record_read(original, now, later(8)));
+     {
+-        let pr = other.cache.by_url(&target.url).unwrap();
++        let pr = other.cache.get(&branch).unwrap();
+         assert!(!pr.is_draft);
++        assert_eq!(pr.head_ref_oid, "new-head");
++        assert_eq!(pr.checks_outcome(), Some(Outcome::Failed));
+         assert_eq!(pr.merge_state_status, MergeState::Dirty);
+     }
+ 
+     // A write for the old head changes readiness but preserves the new head's conflict.
+     store
+         .borrow_mut()
+-        .mark_draft(&target, true, MergeState::Draft, later(7));
++        .mark_draft(&target, true, MergeState::Draft, later(9));
+     let pr = other.cache.by_url(&target.url).unwrap();
+     assert!(pr.is_draft);
+     assert_eq!(pr.merge_state_status, MergeState::Dirty);
+@@ -199,3 +203,35 @@ fn draft_confirmation_does_not_restore_a_signed_out_cache() {
+         .mark_draft(&target, true, MergeState::Draft, now);
+     assert!(peer.cache.by_url(&target.url).is_none());
+ }
++
++#[test]
++fn draft_changes_reach_sibling_stacks_even_when_their_reads_arrive_late() {
++    use crate::pull_request::{ready_stacked_fixture, restack_fixture};
++    let peer = Peer::new();
++    let now = Instant::now();
++    let later = |seconds| now + Duration::from_secs(seconds);
++    let mut lower = restack_fixture().unwrap();
++    lower.head_ref_oid = format!("{:040x}", lower.number);
++    let target = crate::pr_actions::Target::try_from(&lower).unwrap();
++    let top = ready_stacked_fixture().unwrap();
++    let mut other = top.clone();
++    other.url = other.url.replace("/example/", "/another/");
++    peer.cache.record_read(lower, now, now);
++    peer.cache.record_read(top.clone(), now, now);
++    peer.cache.record_read(other.clone(), now, now);
++    let store = peer.cache.shared_store();
++    store
++        .borrow_mut()
++        .mark_draft(&target, true, MergeState::Draft, later(1));
++    assert!(!peer.cache.by_url(&top.url).unwrap().stack_mergeable());
++    assert!(peer.cache.by_url(&other.url).unwrap().stack_mergeable());
++    assert!(!peer.cache.record_read(top.clone(), now, later(2)));
++    assert!(!peer.cache.by_url(&top.url).unwrap().stack_mergeable());
++    store
++        .borrow_mut()
++        .mark_draft(&target, false, MergeState::Clean, later(3));
++    assert!(peer.cache.by_url(&top.url).unwrap().stack_mergeable());
++    let lower = peer.cache.by_url(&target.url).unwrap();
++    let (stack, position) = lower.stack().unwrap();
++    assert!(!stack.landing(position).next().unwrap().is_draft);
++}
 ```
 
 ---
 
-### Incident Patch 2: `dbdbcb7a` (2026-12-30)
-**Commit Message**: ci(windows): speed up Windows builds and raise release timeout
+### Incident Patch 2: `f77e7720` (2027-01-01)
+**Commit Message**: fix(website): add aria-label to /vm/ GitHub link and caption intro/outro audio
 
-Windows (x86_64-pc-windows-msvc) release builds hit the 60-minute job timeout during the final installer smoke step (50m cargo build + 3m48s notices + 3m43s Inno Setup + 5m smoke).
+Add aria-label="GitHub" to the /vm/ masthead repository link so screen
+readers keep an accessible label below 40rem when .repo-name is hidden,
+and update the website regression test to assert it.
 
-- Add .github/actions/windows-build-env to exclude build/temp paths from Windows Defender and select lld-link when available, wired into release.yml and ci.yml Windows jobs.
-- Parallelize Inno Setup LZMA2 compression with LZMAUseSeparateProcess, CompressionThreads=auto, and LZMANumBlockThreads=4.
-- Raise the release.yml windows job timeout from 60 to 90 minutes.
-- Add regression tests in test-release-security.py, test_ci_policy.py, and test_windows_package.py.
+Add non-speech WebVTT cues for the instrumental intro and outro sections
+of the 44-second Sheprd VM hero video so viewers with captions enabled
+know those segments have music rather than missing spoken narration.
 
-**File**: `.github/actions/windows-build-env/action.yml` (added, +74/-0)
+**File**: `site/tests/test_website.py` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,74 @@
-+name: Windows build environment
-+description: >-
-+  Exclude build directories from Windows Defender real-time scanning and select
-+  LLVM's lld-link linker when available to speed up Windows Rust builds and tests.
-+
-+runs:
-+  using: composite
-+  steps:
-+    - name: Exclude build paths from Windows Defender
-+      shell: powershell
-+      run: |
-+        $ErrorActionPreference = 'Continue'
-+        $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
-+        $rustupHome = if ($env:RUSTUP_HOME) { $env:RUSTUP_HOME } else { Join-Path $env:USERPROFILE '.rustup' }
-+        $paths = @(
-+          $env:GITHUB_WORKSPACE,
-+          $cargoHome,
-+          $rustupHome,
-+          $env:RUNNER_TEMP,
-+          $env:TEMP
-+        ) | Where-Object { $_ } | Select-Object -Unique
-+        foreach ($path in $paths) {
-+          try {
-+            Add-MpPreference -ExclusionPath $path -ErrorAction Stop
-+          } catch {
-+            Write-Warning "Could not exclude '$path' from Windows Defender: $_"
-+          }
-+        }
-+        $processes = @(
-+          'rustc.exe',
-+          'cargo.exe',
-+          'lld-link.exe',
-+          'link.exe',
-+          'cargo-nextest.exe',
-+          'cargo-about.exe',
-+          'ISCC.exe'
-+        )
-+        foreach ($proc in $processes) {
-+          try {
-+            Add-MpPreference -ExclusionProcess $proc -ErrorAction Stop
-+          } catch {
-+            Write-Warning "Could not exclude '$proc' from Windows Defender: $_"
-+          }
-+        }
-+        try {
-+          Set-MpPreference -DisableRealtimeMonitoring $true -ErrorAction Stop
-+        } catch {
-+          Write-Warning "Could not disable Windows Defender real-time monitoring (expected with Tamper Protection): $_"
-+        }
-+
-+    - name: Use lld-link for Windows MSVC linking
-+      shell: pwsh
-+      run: |
-+        $ErrorActionPreference = 'Stop'
-+        $arch = $env:PROCESSOR_ARCHITECTURE
-+        if ($arch -eq 'ARM64') {
-+          $targetVar = 'CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_LINKER'
-+          $vsLlvmArch = 'ARM64'
-+        } else {
-+          $targetVar = 'CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'
-+          $vsLlvmArch = 'x64'
-+        }
-+        $candidates = @(
-+          (Get-ChildItem -Path "C:\Program Files\Microsoft Visual Studio\*\*\VC\Tools\Llvm\$vsLlvmArch\bin\lld-link.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
-+          (Get-Command lld-link.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source),
-+          'C:\Program Files\LLVM\bin\lld-link.exe'
-+        ) | Where-Object { $_ -and (Test-Path $_) }
-+        $lld = $candidates | Select-Object -First 1
-+        if ($lld) {
-+          [System.IO.File]::AppendAllText($env:GITHUB_ENV, "$targetVar=$lld`n")
-+          Write-Host "Using $targetVar=$lld"
-+        } else {
-+          Write-Warning "lld-link.exe not found; falling back to default MSVC link.exe"
-+        }
+@@ -180,7 +180,7 @@ def test_vm_standalone_page_is_self_contained_and_linked_from_homepage(self):
+         self.assertNotIn("style=", page)
+         self.assertIn("https://github.com/sheprd-labs/sheprd/releases?q=vm-menubar", page)
+         self.assertIn("https://github.com/sheprd-labs/sheprd/actions/workflows/vm-menubar.yml", page)
+-        self.assertIn('<a class="repo" href="https://github.com/sheprd-labs/sheprd">', page)
++        self.assertIn('<a class="repo" href="https://github.com/sheprd-labs/sheprd" aria-label="GitHub">', page)
+         self.assertIn("Sheprd VM.app", page)
+         self.assertIn("sheprd-machine-broker", page)
+         rule = (WEBSITE / "_headers").read_text().split("\n/vm/*\n", 1)[1].split("\n\n", 1)[0]
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +3/-0)
+**File**: `website/site/assets/shots/sheprd-vm.en.vtt` (modified, +6/-0)
 ```diff
-@@ -515,6 +515,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
-+      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
-       - name: Install pinned Rust toolchain
-         run: rustup show
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-@@ -575,6 +576,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
-+      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
-       - name: Install pinned Rust toolchain
-         run: rustup show
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-@@ -637,6 +639,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
-+      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
-       # The other jobs that run scripts/release/tests are macOS and Linux,
-       # where the shortcut test skips; run it here, before the slow build.
-       - name: Test the install script's Start menu shortcut
-```
-
-**File**: `.github/workflows/release.yml` (modified, +5/-1)
-```diff
-@@ -501,7 +501,10 @@ jobs:
-           - runner: windows-11-arm
-             target: aarch64-pc-windows-msvc
-     runs-on: ${{ matrix.runner }}
--    timeout-minutes: 60
-+    # A cold x64 release build plus notices, Inno Setup, and installer smoke
-+    # takes ~60 minutes on windows-2025; leave room so a slow runner doesn't
-+    # time out right before uploading the artifact.
-+    timeout-minutes: 90
-     permissions:
-       contents: read
-     env:
-@@ -519,6 +522,7 @@ jobs:
-         with:
-           ref: ${{ needs.validate.outputs.sha }}
-           persist-credentials: false
-+      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
-       - run: rustup show
-       - name: Require the declared native target
-         run: |
-```
-
-**File**: `scripts/release/sheprd.iss` (modified, +5/-0)
-```diff
-@@ -83,6 +83,11 @@ OutputDir={#OutputDir}
- OutputBaseFilename=Sheprd-{#Version}-{#Target}-setup
- Compression=lzma2/max
- SolidCompression=yes
-+; Parallelize LZMA2 across runner cores in a 64-bit helper process so packaging
-+; does not serialize inside 32-bit ISCC.exe.
-+LZMAUseSeparateProcess=yes
-+CompressionThreads=auto
-+LZMANumBlockThreads=4
- WizardStyle=modern
- ; Sheprd's icon in place of Inno's stock box: the setup file's own icon, the
- ; corner image on every page, and, centered rather than stretched, the welcome
-```
-
-**File**: `scripts/release/test-release-security.py` (modified, +1/-0)
-```diff
-@@ -256,6 +256,7 @@ def test_workflow_and_metadata_contract(self):
-         self.assertEqual(re.findall(r"- runner: (\S+)\n            target: (\S+)", windows), [
-             ("windows-2025", "x86_64-pc-windows-msvc"),
-             ("windows-11-arm", "aarch64-pc-windows-msvc")])
-+        self.assertGreaterEqual(int(re.search(r"^    timeout-minutes: (\d+)$", windows, re.M)[1]), 90)
-         for command in ('cargo build --locked --release -p sheprd-gpui -p sheprd-launcher -p sheprd-acp -p sheprd-remote-control -p sheprd-automate -p sheprd-notify -p sheprd-nearby --target "$TARGET"',
-                         'python scripts/release/smoke-cli.py "target/$TARGET/release/sheprd.exe"',
-                         'python scripts/release/fetch-herdr-core.py "$TARGET" "target/$TARGET/release"',
-```
-
-**File**: `scripts/release/tests/test_ci_policy.py` (modified, +15/-0)
-```diff
-@@ -419,3 +419,18 @@ def test_linux_checks_bound_cargo_memory_for_both_architectures(self):
-             "        run: echo \"CARGO_BUILD_JOBS=1\" >> \"$GITHUB_ENV\"\n",
-             checks,
-         )
-+
-+    def test_windows_jobs_use_fast_build_env(self):
-+        step = "uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]\n"
-+        for name in ("windows", "windows-native", "windows-package"):
-+            with self.subTest(workflow="ci.yml", job=name):
-+                self.assertIn(step, JOBS[name])
-+        release = (ROOT / ".github/workflows/release.yml").read_text()
-+        release_jobs = dict(re.findall(r"^  ([\w-]+):\n((?:    .*\n|\n|  #.*\n)+)",
-+                                       release.split("\njobs:\n", 1)[1], re.M))
-+        self.assertIn(step, release_jobs["windows"])
-+        action = (ROOT / ".github/actions/windows-build-env/action.yml").read_text()
-+        self.assertIn("Add-MpPreference -ExclusionPath", action)
-+        self.assertIn("CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER", action)
-+        self.assertIn("CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_LINKER", action)
-+        self.assertIn("lld-link.exe", action)
-```
-
-**File**: `scripts/release/tests/test_windows_package.py` (modified, +7/-0)
-```diff
-@@ -179,6 +179,13 @@ def test_the_inno_setup_pin_is_one_exact_release(self):
-         self.assertIn(f"/is-{INSTALLER.INNO_VERSION.replace('.', '_')}/", INSTALLER.INNO_URL)
-         self.assertTrue(INSTALLER.INNO_URL.startswith("https://github.com/jrsoftware/issrc/releases/download/"))
+@@ -1,5 +1,8 @@
+ WEBVTT
  
-+    def test_inno_setup_enables_multithreaded_lzma2(self):
-+        script = INSTALLER.SCRIPT.read_text()
-+        for directive in ("Compression=lzma2/max\n", "SolidCompression=yes\n",
-+                          "LZMAUseSeparateProcess=yes\n", "CompressionThreads=auto\n",
-+                          "LZMANumBlockThreads=4\n"):
-+            self.assertIn(directive, script)
++00:04.000 --> 00:10.600
++[Instrumental music]
 +
+ 00:10.800 --> 00:13.680
+ See which agent is using each virtual Mac.
  
- if __name__ == "__main__":
-     unittest.main()
+@@ -23,3 +26,6 @@ Make a new machine from an image, in seconds.
+ 
+ 00:34.250 --> 00:36.410
+ And check on them all from the menu bar.
++
++00:37.200 --> 00:41.200
++[Instrumental music fades to a chime]
+```
+
+**File**: `website/site/vm/index.html` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@
+     <nav aria-label="Site">
+       <ul>
+         <li class="nav-docs"><a href="/docs/">Docs</a></li>
+-        <li><a class="repo" href="https://github.com/sheprd-labs/sheprd"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span class="repo-name">GitHub</span></a></li>
++        <li><a class="repo" href="https://github.com/sheprd-labs/sheprd" aria-label="GitHub"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span class="repo-name">GitHub</span></a></li>
+         <li><a class="nav-install" href="/#get">Get Sheprd</a></li>
+       </ul>
+     </nav>
 ```
 
 ---
 
-### Incident Patch 3: `1cd47104` (2026-12-30)
-**Commit Message**: Merge pull request #2903 from sheprd-labs/ci/faster-windows-builds
+### Incident Patch 3: `ecfb7a2e` (2027-01-01)
+**Commit Message**: fix(chat): prevent duplicate history while restoring a conversation
 
-ci(windows): speed up Windows builds and raise release timeout
+Defer history pages and outlines until the provider's replay is matched
+to saved entries. Bound pending reads per connection, drop them on
+disconnect and reject them if opening the session fails. Answer the
+empty reconnect probe straight away.
 
-**File**: `.github/actions/windows-build-env/action.yml` (added, +69/-0)
+Cover a repeated prompt identified by its reply and a failed load.
+
+**File**: `crates/sheprd-acp/src/session.rs` (modified, +8/-0)
 ```diff
-@@ -0,0 +1,69 @@
-+name: Windows build environment
-+description: >-
-+  Exclude build directories from Windows Defender real-time scanning and select
-+  LLVM's lld-link linker when available to speed up Windows Rust builds and tests.
-+
-+runs:
-+  using: composite
-+  steps:
-+    - name: Exclude build paths from Windows Defender
-+      shell: powershell
-+      run: |
-+        $ErrorActionPreference = 'Continue'
-+        $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
-+        $rustupHome = if ($env:RUSTUP_HOME) { $env:RUSTUP_HOME } else { Join-Path $env:USERPROFILE '.rustup' }
-+        $paths = @(
-+          $env:GITHUB_WORKSPACE,
-+          $cargoHome,
-+          $rustupHome,
-+          $env:RUNNER_TEMP,
-+          $env:TEMP
-+        ) | Where-Object { $_ } | Select-Object -Unique
-+        foreach ($path in $paths) {
-+          try {
-+            Add-MpPreference -ExclusionPath $path -ErrorAction Stop
-+          } catch {
-+            Write-Warning "Could not exclude '$path' from Windows Defender: $_"
-+          }
-+        }
-+        $processes = @(
-+          'rustc.exe',
-+          'cargo.exe',
-+          'lld-link.exe',
-+          'link.exe',
-+          'cargo-nextest.exe',
-+          'cargo-about.exe',
-+          'ISCC.exe'
-+        )
-+        foreach ($proc in $processes) {
-+          try {
-+            Add-MpPreference -ExclusionProcess $proc -ErrorAction Stop
-+          } catch {
-+            Write-Warning "Could not exclude '$proc' from Windows Defender: $_"
-+          }
-+        }
-+
-+    - name: Use lld-link for Windows MSVC linking
-+      shell: pwsh
-+      run: |
-+        $ErrorActionPreference = 'Stop'
-+        $arch = $env:PROCESSOR_ARCHITECTURE
-+        if ($arch -eq 'ARM64') {
-+          $targetVar = 'CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_LINKER'
-+          $vsLlvmArch = 'ARM64'
-+        } else {
-+          $targetVar = 'CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'
-+          $vsLlvmArch = 'x64'
-+        }
-+        $candidates = @(
-+          (Get-ChildItem -Path "C:\Program Files\Microsoft Visual Studio\*\*\VC\Tools\Llvm\$vsLlvmArch\bin\lld-link.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
-+          (Get-Command lld-link.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source),
-+          'C:\Program Files\LLVM\bin\lld-link.exe'
-+        ) | Where-Object { $_ -and (Test-Path $_) }
-+        $lld = $candidates | Select-Object -First 1
-+        if ($lld) {
-+          [System.IO.File]::AppendAllText($env:GITHUB_ENV, "$targetVar=$lld`n")
-+          Write-Host "Using $targetVar=$lld"
-+        } else {
-+          Write-Warning "lld-link.exe not found; falling back to default MSVC link.exe"
-+        }
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +3/-0)
-```diff
-@@ -515,6 +515,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
-+      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
-       - name: Install pinned Rust toolchain
-         run: rustup show
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-@@ -575,6 +576,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
-+      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
-       - name: Install pinned Rust toolchain
-         run: rustup show
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-@@ -637,6 +639,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
-+      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
-       # The other jobs that run scripts/release/tests are macOS and Linux,
-       # where the shortcut test skips; run it here, before the slow build.
-       - name: Test the install script's Start menu shortcut
-```
-
-**File**: `.github/workflows/release.yml` (modified, +5/-1)
-```diff
-@@ -501,7 +501,10 @@ jobs:
-           - runner: windows-11-arm
-             target: aarch64-pc-windows-msvc
-     runs-on: ${{ matrix.runner }}
--    timeout-minutes: 60
-+    # A cold x64 release build plus notices, Inno Setup, and installer smoke
-+    # takes ~60 minutes on windows-2025; leave room so a slow runner doesn't
-+    # time out right before uploading the artifact.
-+    timeout-minutes: 90
-     permissions:
-       contents: read
-     env:
-@@ -519,6 +522,7 @@ jobs:
-         with:
-           ref: ${{ needs.validate.outputs.sha }}
-           persist-credentials: false
-+      - uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]
-       - run: rustup show
-       - name: Require the declared native target
-         run: |
-```
-
-**File**: `scripts/release/sheprd.iss` (modified, +5/-0)
-```diff
-@@ -83,6 +83,11 @@ OutputDir={#OutputDir}
- OutputBaseFilename=Sheprd-{#Version}-{#Target}-setup
- Compression=lzma2/max
- SolidCompression=yes
-+; Parallelize LZMA2 across runner cores in a 64-bit helper process so packaging
-+; does not serialize inside 32-bit ISCC.exe.
-+LZMAUseSeparateProcess=yes
-+CompressionThreads=auto
-+LZMANumBlockThreads=4
- WizardStyle=modern
- ; Sheprd's icon in place of Inno's stock box: the setup file's own icon, the
- ; corner image on every page, and, centered rather than stretched, the welcome
-```
-
-**File**: `scripts/release/test-release-security.py` (modified, +1/-0)
-```diff
-@@ -256,6 +256,7 @@ def test_workflow_and_metadata_contract(self):
-         self.assertEqual(re.findall(r"- runner: (\S+)\n            target: (\S+)", windows), [
-             ("windows-2025", "x86_64-pc-windows-msvc"),
-             ("windows-11-arm", "aarch64-pc-windows-msvc")])
-+        self.assertGreaterEqual(int(re.search(r"^    timeout-minutes: (\d+)$", windows, re.M)[1]), 90)
-         for command in ('cargo build --locked --release -p sheprd-gpui -p sheprd-launcher -p sheprd-acp -p sheprd-remote-control -p sheprd-automate -p sheprd-notify -p sheprd-nearby --target "$TARGET"',
-                         'python scripts/release/smoke-cli.py "target/$TARGET/release/sheprd.exe"',
-                         'python scripts/release/fetch-herdr-core.py "$TARGET" "target/$TARGET/release"',
-```
-
-**File**: `scripts/release/tests/test_ci_policy.py` (modified, +17/-0)
-```diff
-@@ -419,3 +419,20 @@ def test_linux_checks_bound_cargo_memory_for_both_architectures(self):
-             "        run: echo \"CARGO_BUILD_JOBS=1\" >> \"$GITHUB_ENV\"\n",
-             checks,
-         )
-+
-+    def test_windows_jobs_use_fast_build_env(self):
-+        step = "uses: ./.github/actions/windows-build-env # zizmor: ignore[self-repository]\n"
-+        for name in ("windows", "windows-native", "windows-package"):
-+            with self.subTest(workflow="ci.yml", job=name):
-+                self.assertIn(step, JOBS[name])
-+        release = (ROOT / ".github/workflows/release.yml").read_text()
-+        release_jobs = dict(re.findall(r"^  ([\w-]+):\n((?:    .*\n|\n|  #.*\n)+)",
-+                                       release.split("\njobs:\n", 1)[1], re.M))
-+        self.assertIn(step, release_jobs["windows"])
-+        action = (ROOT / ".github/actions/windows-build-env/action.yml").read_text()
-+        self.assertIn("Add-MpPreference -ExclusionPath", action)
-+        # Keep real-time monitoring active outside the excluded build paths.
-+        self.assertNotIn("DisableRealtimeMonitoring", action)
-+        self.assertIn("CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER", action)
-+        self.assertIn("CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_LINKER", action)
-+        self.assertIn("lld-link.exe", action)
-```
-
-**File**: `scripts/release/tests/test_windows_package.py` (modified, +7/-0)
-```diff
-@@ -179,6 +179,13 @@ def test_the_inno_setup_pin_is_one_exact_release(self):
-         self.assertIn(f"/is-{INSTALLER.INNO_VERSION.replace('.', '_')}/", INSTALLER.INNO_URL)
-         self.assertTrue(INSTALLER.INNO_URL.startswith("https://github.com/jrsoftware/issrc/releases/download/"))
+@@ -273,6 +273,8 @@ struct Subscriber {
+     /// Oldest entry id sent to a slim-tail subscriber; mutations to older
+     /// entries are replaced with a no-op cursor advance until paged in.
+     floor: Option<sheprd_chat_protocol::EntryId>,
++    /// Reads waiting for the saved IDs of a replay. Detaching drops them.
++    history_reads: Vec<(CommandId, Command)>,
+     local: bool,
+     media_budget: media::MediaBudget,
+     shares: sharing::Shares,
+@@ -868,6 +870,12 @@ impl<R: FnMut(Update)> Session<R> {
+     fn status(&mut self, status: Status) {
+         if self.transcript.status != status {
+             self.emit(Change::Status { status });
++            if matches!(
++                self.transcript.status,
++                Status::Failed { .. } | Status::Exited { .. }
++            ) {
++                self.finish_history_reads(Err(Rejection::NotReady));
++            }
+         }
+     }
  
-+    def test_inno_setup_enables_multithreaded_lzma2(self):
-+        script = INSTALLER.SCRIPT.read_text()
-+        for directive in ("Compression=lzma2/max\n", "SolidCompression=yes\n",
-+                          "LZMAUseSeparateProcess=yes\n", "CompressionThreads=auto\n",
-+                          "LZMANumBlockThreads=4\n"):
-+            self.assertIn(directive, script)
-+
+```
+
+**File**: `crates/sheprd-acp/src/session/agent.rs` (modified, +1/-0)
+```diff
+@@ -413,6 +413,7 @@ impl<R: FnMut(Update)> Session<R> {
+                 title: None,
+             }),
+         });
++        self.finish_history_reads(Ok(()));
+         // The session's answer replaces whatever the chat showed while it
+         // started, the agent's known settings included, even when it
+         // offers none.
+```
+
+**File**: `crates/sheprd-acp/src/session/commands.rs` (modified, +5/-0)
+```diff
+@@ -59,6 +59,11 @@ impl<R: FnMut(Update)> Session<R> {
+                 },
+             );
+         }
++        if let Command::LoadHistory { before, .. } | Command::LoadOutline { before } = &command
++            && self.wait_for_replay(*before)
++        {
++            return self.defer_history(conn, id, command);
++        }
+         if let Command::LoadHistory { before, limit } = command {
+             self.load_history(conn, id, before, limit);
+             self.send_to(
+```
+
+**File**: `crates/sheprd-acp/src/session/delta.rs` (modified, +1/-0)
+```diff
+@@ -188,6 +188,7 @@ impl<R: FnMut(Update)> Session<R> {
+             caps,
+             conn,
+             floor,
++            history_reads: Vec::new(),
+             local,
+             media_budget: MediaBudget::default(),
+             shares: super::sharing::Shares::default(),
+```
+
+**File**: `crates/sheprd-acp/src/session/keep.rs` (modified, +66/-15)
+```diff
+@@ -16,11 +16,12 @@ use std::{
+ };
  
- if __name__ == "__main__":
-     unittest.main()
+ use sheprd_chat_protocol::{
+-    Change, Entry, EntryId, EntryKind, OptionCategory, OptionKind, ToolContent, Transcript,
++    Change, Command, CommandId, Entry, EntryId, EntryKind, OptionCategory, OptionKind, Rejection,
++    ServerMessage, Status, ToolContent, Transcript,
+     thread::{self, Record, Thread, ThreadId, file},
+ };
+ 
+-use crate::session::{Session, Update, now_ms};
++use crate::session::{ConnId, Session, Update, now_ms};
+ 
+ /// Entries marked before they are written without waiting for the turn.
+ const MARKED: usize = 64;
+@@ -577,6 +578,64 @@ impl<R: FnMut(Update)> Session<R> {
+         file::Contents::read(keep.writer.path()).ok()
+     }
+ 
++    /// Until the provider finishes replaying, we cannot tell which saved rows
++    /// the client already sees. A zero cursor is just a reconnect barrier.
++    pub(super) fn wait_for_replay(&self, before: EntryId) -> bool {
++        before.0 != 0
++            && self.transcript.status == Status::Starting
++            && self
++                .keep
++                .as_ref()
++                .is_some_and(|keep| keep.replaying && !keep.recovery.is_empty())
++    }
++
++    pub(super) fn defer_history(&mut self, conn: ConnId, id: CommandId, command: Command) {
++        // Clients normally have one page and one outline in flight.
++        const MAX_READS: usize = 4;
++        let Some(subscriber) = self.subscribers.iter_mut().find(|s| s.conn == conn) else {
++            return;
++        };
++        let reads = &mut subscriber.history_reads;
++        if reads.iter().any(|(pending, _)| *pending == id) {
++            return;
++        }
++        if reads.len() >= MAX_READS {
++            return self.send_to(
++                conn,
++                ServerMessage::Ack {
++                    id,
++                    rejected: Some(Rejection::NotReady),
++                },
++            );
++        }
++        reads.push((id, command));
++    }
++
++    pub(super) fn finish_history_reads(&mut self, result: Result<(), Rejection>) {
++        // Sending a page can detach a slow subscriber. Take the requests out
++        // first and recheck guest access through the usual command path.
++        let pending: Vec<_> = self
++            .subscribers
++            .iter_mut()
++            .filter(|s| !s.history_reads.is_empty())
++            .map(|s| (s.conn, std::mem::take(&mut s.history_reads)))
++            .collect();
++        for (conn, reads) in pending {
++            for (id, command) in reads {
++                match result {
++                    Ok(()) => self.command(conn, id, command),
++                    Err(reason) => self.send_to(
++                        conn,
++                        ServerMessage::Ack {
++                            id,
++                            rejected: Some(reason),
++                        },
++                    ),
++                }
++            }
++        }
++    }
++
+     /// Where entries older than `before`, which a client holds, lie in the
+     /// thread's file, and the ids there to leave out: those the transcript
+     /// shows, recovered ones under the id they were saved with.
+@@ -605,8 +664,8 @@ impl<R: FnMut(Update)> Session<R> {
+     /// directly to `conn`.
+     pub(super) fn load_history(
+         &mut self,
+-        conn: super::ConnId,
+-        id: sheprd_chat_protocol::CommandId,
++        conn: ConnId,
++        id: CommandId,
+         before: EntryId,
+         limit: u32,
+     ) {
+@@ -699,7 +758,7 @@ impl<R: FnMut(Update)> Session<R> {
+         self.advance_subscriber_floor(conn, entries.first().map(|entry| entry.id), has_more);
+         self.send_to(
+             conn,
+-            sheprd_chat_protocol::ServerMessage::History {
++            ServerMessage::History {
+                 id,
+                 entries,
+                 has_more,
+@@ -710,12 +769,7 @@ impl<R: FnMut(Update)> Session<R> {
+ 
+     /// Names every prompt strictly before `before` in the kept thread file,
+     /// directly to `conn`: none for a thread not kept or that does not read.
+-    pub(super) fn load_outline(
+-        &mut self,
+-        conn: super::ConnId,
+-        id: sheprd_chat_protocol::CommandId,
+-        before: EntryId,
+-    ) {
++    pub(super) fn load_outline(&mut self, conn: ConnId, id: CommandId, before: EntryId) {
+         self.keep_batch();
+         let (start, exclude) = self.older_on_disk(before);
+         let (turns, gap) = self
+@@ -730,10 +784,7 @@ impl<R: FnMut(Update)> Session<R> {
+                     .ok()
+             })
+             .unwrap_or_default();
+-        self.send_to(
+-            conn,
+-            sheprd_chat_protocol::ServerMessage::Outline { id, turns, gap },
+-        );
++        self.send_to(conn, ServerMessage::Outline { id, turns, gap });
+     }
+ 
+     /// Drop only the acknowledged move after flushing the completed turn.
+```
+
+**File**: `crates/sheprd-acp/src/session/tests/kept/forks.rs` (modified, +77/-0)
+```diff
+@@ -246,3 +246,80 @@ fn replay_matches_a_repeated_prompt_across_the_batch_limit() {
+         );
+     }
+ }
++
++#[test]
++fn history_and_outline_wait_for_the_reply_that_identifies_a_replayed_prompt() {
++    let dir = tempfile::tempdir().unwrap();
++    let id = ThreadId::random();
++    repeated_prompt_history(dir.path(), id);
++    let (mut h, load) = loading(dir.path(), id);
++    h.update(
++        json!({"sessionUpdate":"user_message_chunk","content":{"type":"text","text":"again"}}),
++    );
++    let before = h.transcript().entries.last().unwrap().id;
++    let client = h.subscribe(1, false, None);
++    let _ = drain(&client);
++    let page = CommandId::random();
++    let outline = CommandId::random();
++    for (id, command) in [
++        (page, Command::LoadHistory { before, limit: 50 }),
++        (outline, Command::LoadOutline { before }),
++    ] {
++        h.input(Input::Command {
++            conn: ConnId(1),
++            id,
++            command,
++        });
++    }
++    let early = drain(&client);
++    assert!(early.is_empty(), "premature history: {early:?}");
++    h.agent_says("later answer");
++    h.respond(load, json!({}));
++    let messages = drain(&client);
++    for request in [page, outline] {
++        assert!(messages.iter().any(|m| matches!(m,
++            ServerMessage::Ack { id, rejected: None } if *id == request)));
++    }
++    let entries = messages
++        .iter()
++        .find_map(|m| match m {
++            ServerMessage::History { id, entries, .. } if *id == page => Some(entries),
++            _ => None,
++        })
++        .unwrap();
++    assert_eq!(
++        entries
++            .iter()
++            .filter_map(|e| e.kind.text())
++            .collect::<Vec<_>>(),
++        ["again", "first answer"]
++    );
++    assert!(messages.iter().any(|m| matches!(m,
++        ServerMessage::Outline { id, turns, .. } if *id == outline && turns.len() == 1)));
++}
++
++#[test]
++fn replay_answers_reconnect_immediately_and_rejects_pending_reads_on_failure() {
++    let dir = tempfile::tempdir().unwrap();
++    let id = ThreadId::random();
++    repeated_prompt_history(dir.path(), id);
++    let (mut h, _) = loading(dir.path(), id);
++    let client = h.subscribe(1, false, None);
++    let _ = drain(&client);
++    let barrier = CommandId::random();
++    let pending = CommandId::random();
++    for (id, before) in [(pending, EntryId(7)), (barrier, EntryId(0))] {
++        h.input(Input::Command {
++            conn: ConnId(1),
++            id,
++            command: Command::LoadOutline { before },
++        });
++    }
++    assert!(matches!(drain(&client).as_slice(), [
++        ServerMessage::Outline { id, turns, .. },
++        ServerMessage::Ack { id: ack, rejected: None }
++    ] if *id == barrier && *ack == barrier && turns.is_empty()));
++    h.session.fail("load failed");
++    assert!(drain(&client).iter().any(|m| matches!(m,
++        ServerMessage::Ack { id, rejected: Some(Rejection::NotReady) } if *id == pending)));
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2914** (2026-12-30): ci(macos): route auxiliary PR jobs to self-hosted Macs (@penso)
-- **PR #2907** (2026-12-30): ci(release): cancel a main beta when any build job fails (@penso)
-- **PR #2903** (2026-12-30): ci(windows): speed up Windows builds and raise release timeout (@penso)
-- **PR #2900** (2026-12-30): feat(chat): list started agents on the Board like the sidebar does (@penso)
-- **PR #2899** (2026-12-30): fix(vm): give Sheprd VM its own name and icon on macOS (@penso)
-- **PR #2896** (2026-12-30): test(chat): drop a needless path the shortcut tests fail lint on (@penso)
+- **PR #2986** (2027-01-01): ci(website): also deploy sheprd.org to Cloudflare (@penso)
+- **PR #2984** (2027-01-01): ci: fix Windows dispatch test cleanup and the iOS composer size check (@penso)
+- **PR #2982** (2027-01-01): feat(website): add GitHub button and new Bloodshot hero video to /vm/ (@penso)
+- **PR #2980** (2027-01-01): fix: deliver background results to their window after dialogs close (@penso)
+- **PR #2979** (2027-01-01): ci: let the repository owner skip PR checks with the skip-ci label (@penso)
+- **PR #2975** (2027-01-01): fix(chat): keep prompt markers on the timeline in large workspaces (@penso)
 
 ---
 
@@ -2506,57 +2669,36 @@ ci(windows): speed up Windows builds and raise release timeout
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(release): cancel a main beta when any build job fails
+## X. chat): keep draft changes on the intended PR and out of concurrent merges
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sheprd-labs/sheprd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/sheprd-control-protocol/src/protocol/hosts.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sheprd-labs/sheprd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c8e3082`: ci(release): cancel a main beta when any build job fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `591dcc38`: chat): keep draft changes on the intended PR and out of concurrent merges. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/sheprd-control-protocol/src/protocol/hosts.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  # A beta whose CI gate or any pre-signing build/metadata job fails (or times
-  # out, which GitHub marks cancelled on that job while the run itself is not
-  # cancelled) can never be signed, yet its remaining builds could wait hours
-  # for a macOS runner while every newer beta waits behind this run. Each
-  # parallel branch gets its own cancel job because a single job with all of
-  # them in `needs:` would wait for every branch — including queued macOS
-  # runners — before firing. A dispatched release keeps its builds, to rerun
-  # only the failed job.
-      !cancelled() &&
-      (needs.ci-gate.result == 'failure' || needs.ci-gate.result == 'cancelled') &&
-      github.repository == 'sheprd-labs/sheprd' &&
-      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      github.actor == 'penso' && github.triggering_actor == 'penso'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      actions: write # cancel this run
-    steps:
-      - name: Cancel this beta, whose CI gate did not pass
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
-
-  stop-failed-be
+    /// Ask the user to change the caller's branch PR or an explicit cached PR.
+    PrDraft {
+        draft: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        url: Option<String>,
+    },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  # A beta whose CI failed can never be signed, yet its builds could wait hours
-  # for a macOS runner while every newer beta waits behind this run. Cancel it.
-  # A dispatched release keeps its builds, to rerun only the gate after CI.
-      !cancelled() && needs.ci-gate.result == 'failure' &&
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c8e3082` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `591dcc38` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

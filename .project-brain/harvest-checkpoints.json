@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T10:05:14.909Z",
+  "last_updated": "2027-01-01T10:32:41.306Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12127,14 +12127,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jacklandrin-onlyswitch",
-      "content_hash": "917a1fa9cb464f2fd5dcec67ab26df991451a85511b6e084c10f4501786a3e72",
-      "verified_at": "2026-12-28T08:18:50.272Z",
+      "content_hash": "297cb64ba985b9b4a8b9770a744a727e9128a736f08f261d89686299d4ab02e3",
+      "verified_at": "2027-01-01T10:29:28.783Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T08:18:50.272Z"
+      "last_updated": "2027-01-01T10:29:28.783Z"
     },
     "alin23/Lunar": {
       "repository": "alin23/Lunar",
@@ -20782,14 +20782,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
-      "content_hash": "9b405fc5fbcee84de1d3153541174f1835ed22bcc429599c8c5f8eb449befb02",
-      "verified_at": "2026-12-18T03:22:30.353Z",
+      "content_hash": "eadfb8bf067d5cb828e1d8f28912792aa1b6d6804717ae6b395ca3b6b81fa211",
+      "verified_at": "2027-01-01T10:32:41.305Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T03:22:30.353Z"
+      "last_updated": "2027-01-01T10:32:41.305Z"
     },
     "mistralai/Mistral-Multimodal-Embed-1B": {
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
@@ -21937,14 +21937,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rerun-io-rerun",
-      "content_hash": "c3e3c6fdf1abb62f052a1218cedbba2d581a4857bb6107f3efbae54777dcfe84",
-      "verified_at": "2026-12-30T23:48:53.626Z",
+      "content_hash": "0b7ed977de90bfec568457b60e48a41c2c90b2ad6ddbf116d82d0b3438df3bba",
+      "verified_at": "2027-01-01T10:29:37.355Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T23:48:53.626Z"
+      "last_updated": "2027-01-01T10:29:37.355Z"
     },
     "jesdga/Qwen4-35B-A3B-Basalt": {
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",
@@ -23587,14 +23587,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sheprd-labs-sheprd",
-      "content_hash": "6e3eafbba80d4c72edd9fc7dc33cb88b3fdd8d2ded317d2a9b467adf94f56d4c",
-      "verified_at": "2026-12-30T10:27:06.277Z",
+      "content_hash": "c294c655ee1ef714bda6f5ca4a3f4cf1fc86fdf346a499260ed885ff134e12e4",
+      "verified_at": "2027-01-01T10:31:45.262Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T10:27:06.277Z"
+      "last_updated": "2027-01-01T10:31:45.262Z"
     },
     "Zyphra/ZONOS3-Small": {
       "repository": "Zyphra/ZONOS3-Small",

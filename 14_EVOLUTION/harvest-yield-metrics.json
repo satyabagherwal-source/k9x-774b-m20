@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T10:05:14.905Z",
-  "total_cycles_completed": 21881,
-  "total_learnings_persisted": 21881,
-  "total_rules_promoted": 18332,
+  "last_updated": "2027-01-01T10:32:41.301Z",
+  "total_cycles_completed": 21885,
+  "total_learnings_persisted": 21885,
+  "total_rules_promoted": 18338,
   "history": [
-    {
-      "timestamp": "2026-12-31T16:09:57.538Z",
-      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
-      "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T16:10:10.331Z",
-      "repository": "mitmproxy/mitmproxy",
-      "learningId": "learn-github-mitmproxy-mitmproxy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T16:10:14.518Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T16:26:03.875Z",
-      "repository": "n4ze3m/tiny-voca",
-      "learningId": "learn-huggingface-n4ze3m-tiny-voca",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T16:26:13.378Z",
       "repository": "open-ani/animeko",
@@ -1402,6 +1374,34 @@
       "timestamp": "2027-01-01T10:05:14.905Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T10:29:28.779Z",
+      "repository": "jacklandrin/OnlySwitch",
+      "learningId": "learn-github-jacklandrin-onlyswitch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T10:29:37.351Z",
+      "repository": "rerun-io/rerun",
+      "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T10:31:45.258Z",
+      "repository": "sheprd-labs/sheprd",
+      "learningId": "learn-github-sheprd-labs-sheprd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T10:32:41.301Z",
+      "repository": "ibm-granite/granite-docling-v2-2b",
+      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

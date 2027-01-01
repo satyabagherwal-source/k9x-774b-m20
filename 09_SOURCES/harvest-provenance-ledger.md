@@ -23383,3 +23383,8 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `51311a57` | Multi-dimensional audit evidence | 2027-01-01T10:05:14.898Z |
 | `learn-dom-k-d352f963` | `project://hf-sliderforthewin-looped-qwen3.8-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | 2027-01-01T10:05:54.823Z |
 | `learn-dom-h-38990171` | `project://hf-sliderforthewin-looped-qwen3.8-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | 2027-01-01T10:06:39.531Z |
+| `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `4cb24dc1` | Multi-dimensional audit evidence | 2027-01-01T10:29:28.768Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `be5d8f43` | Multi-dimensional audit evidence | 2027-01-01T10:29:37.341Z |
+| `learn-github-sheprd-labs-sheprd` | `https://github.com/sheprd-labs/sheprd` | `8b9a6323` | Multi-dimensional audit evidence | 2027-01-01T10:31:45.248Z |
+| `learn-huggingface-ibm-granite-granite-docling-v2-2b` | `https://huggingface.co/ibm-granite/granite-docling-v2-2b` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2027-01-01T10:32:41.291Z |
+| `learn-dom-f-43214507` | `project://hf-ibm-granite-granite-docling-v2-2b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | 2027-01-01T10:33:36.110Z |

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-1WHU",
-    "timestamp": "2026-12-30T09:40:00.834Z",
-    "repository": "mengangs/ipadn",
-    "learningId": "learn-github-mengangs-ipadn",
-    "contentHash": "19ddb1fc62aeb74714fbff0a3320a7460b0f6b0cb6ad6be339e0e4037ae08ae7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-YGJA",
-    "timestamp": "2026-12-30T10:05:19.798Z",
-    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-    "contentHash": "e878075613d99c33b26d5ffead814b8a4510267d6535ee3338f9fa25c46736e3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-YJS6",
-    "timestamp": "2026-12-30T10:05:24.006Z",
-    "repository": "anshpay/simbox",
-    "learningId": "learn-github-anshpay-simbox",
-    "contentHash": "88e02bd3c8fed454879a7371743b3f7e1fcb7298bfd215510693f8274c57dace",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-QEOV",
-    "timestamp": "2026-12-30T10:27:03.775Z",
-    "repository": "Comfy-Org/Fibo-2.0",
-    "learningId": "learn-huggingface-comfy-org-fibo-2-0",
-    "contentHash": "2fc5e3009510963a74b8ad95666e719c0ad348312fc35c05a48c2ae14b3830cd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-QGLW",
     "timestamp": "2026-12-30T10:27:06.260Z",
     "repository": "sheprd-labs/sheprd",
@@ -7490,6 +7430,66 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "cfa92270197f3c99c9bb481d0aadfed100618a918e8cda5b0587183c90bf44e6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-P7W9",
+    "timestamp": "2027-01-01T10:29:28.761Z",
+    "repository": "jacklandrin/OnlySwitch",
+    "learningId": "learn-github-jacklandrin-onlyswitch",
+    "contentHash": "297cb64ba985b9b4a8b9770a744a727e9128a736f08f261d89686299d4ab02e3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-PEIE",
+    "timestamp": "2027-01-01T10:29:37.334Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "0b7ed977de90bfec568457b60e48a41c2c90b2ad6ddbf116d82d0b3438df3bba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-S57D",
+    "timestamp": "2027-01-01T10:31:45.241Z",
+    "repository": "sheprd-labs/sheprd",
+    "learningId": "learn-github-sheprd-labs-sheprd",
+    "contentHash": "c294c655ee1ef714bda6f5ca4a3f4cf1fc86fdf346a499260ed885ff134e12e4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-TCG4",
+    "timestamp": "2027-01-01T10:32:41.284Z",
+    "repository": "ibm-granite/granite-docling-v2-2b",
+    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
+    "contentHash": "eadfb8bf067d5cb828e1d8f28912792aa1b6d6804717ae6b395ca3b6b81fa211",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

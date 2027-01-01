@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T10:06:42.231Z",
+  "updated_at": "2027-01-01T10:32:49.171Z",
   "stats": {
-    "total_discovered": 25323,
-    "approved_pending_harvest": 24084,
+    "total_discovered": 25326,
+    "approved_pending_harvest": 24087,
     "harvested_count": 0,
     "rejected_count": 1239,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24073,
+      "COMMUNITY_AND_EXPERT": 24076,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -548469,6 +548469,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-8E635FD11CCC": {
+      "id": "SRC-8E635FD11CCC",
+      "url": "https://github.com/example/project/pull/8",
+      "title": "https://github.com/example/project/pull/8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T10:32:48.537Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-23564D9AC90C": {
+      "id": "SRC-23564D9AC90C",
+      "url": "https://github.com/sheprd-labs/sheprd/releases?q=vm-menubar",
+      "title": "https://github.com/sheprd-labs/sheprd/releases?q=vm-menubar",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T10:32:48.869Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-E4147A46A000": {
+      "id": "SRC-E4147A46A000",
+      "url": "https://github.com/sheprd-labs/sheprd/actions/workflows/vm-menubar.yml",
+      "title": "https://github.com/sheprd-labs/sheprd/actions/workflows/vm-menubar.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T10:32:49.171Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
       }
     }
   }

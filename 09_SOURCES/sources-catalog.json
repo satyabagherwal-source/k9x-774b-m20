@@ -8063,10 +8063,10 @@
     "repository": "jacklandrin/OnlySwitch",
     "platform": "github",
     "sourceUrl": "https://github.com/jacklandrin/OnlySwitch",
-    "sourceVersion": "6cfe0556",
+    "sourceVersion": "4cb24dc1",
     "license": "MIT",
-    "contentHash": "917a1fa9cb464f2fd5dcec67ab26df991451a85511b6e084c10f4501786a3e72",
-    "lastHarvestedAt": "2026-12-28T08:18:50.258Z",
+    "contentHash": "297cb64ba985b9b4a8b9770a744a727e9128a736f08f261d89686299d4ab02e3",
+    "lastHarvestedAt": "2027-01-01T10:29:28.768Z",
     "learningId": "learn-github-jacklandrin-onlyswitch"
   },
   "alin23-lunar": {
@@ -13745,8 +13745,8 @@
     "sourceUrl": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
     "sourceVersion": "hf-ibm-granite-granite-docling-v2-2b",
     "license": "Open-Source",
-    "contentHash": "9b405fc5fbcee84de1d3153541174f1835ed22bcc429599c8c5f8eb449befb02",
-    "lastHarvestedAt": "2026-12-18T03:22:30.332Z",
+    "contentHash": "eadfb8bf067d5cb828e1d8f28912792aa1b6d6804717ae6b395ca3b6b81fa211",
+    "lastHarvestedAt": "2027-01-01T10:32:41.291Z",
     "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b"
   },
   "hf-mistralai-mistral-multimodal-embed-1b": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "36243c8e",
+    "sourceVersion": "be5d8f43",
     "license": "Apache-2.0",
-    "contentHash": "c3e3c6fdf1abb62f052a1218cedbba2d581a4857bb6107f3efbae54777dcfe84",
-    "lastHarvestedAt": "2026-12-30T23:48:53.489Z",
+    "contentHash": "0b7ed977de90bfec568457b60e48a41c2c90b2ad6ddbf116d82d0b3438df3bba",
+    "lastHarvestedAt": "2027-01-01T10:29:37.341Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {
@@ -15583,10 +15583,10 @@
     "repository": "sheprd-labs/sheprd",
     "platform": "github",
     "sourceUrl": "https://github.com/sheprd-labs/sheprd",
-    "sourceVersion": "210ae069",
+    "sourceVersion": "8b9a6323",
     "license": "Apache-2.0",
-    "contentHash": "6e3eafbba80d4c72edd9fc7dc33cb88b3fdd8d2ded317d2a9b467adf94f56d4c",
-    "lastHarvestedAt": "2026-12-30T10:27:06.266Z",
+    "contentHash": "c294c655ee1ef714bda6f5ca4a3f4cf1fc86fdf346a499260ed885ff134e12e4",
+    "lastHarvestedAt": "2027-01-01T10:31:45.248Z",
     "learningId": "learn-github-sheprd-labs-sheprd"
   },
   "hf-zyphra-zonos3-small": {

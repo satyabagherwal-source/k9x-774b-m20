@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T10:06:51.238Z",
+  "last_updated": "2027-01-01T10:33:43.629Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43801,
+  "total_items": 43818,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -270999,8 +270999,8 @@
       "slug": "jacklandrin-onlyswitch",
       "platform": "github",
       "source_url": "https://github.com/jacklandrin/OnlySwitch",
-      "source_version": "6cfe0556",
-      "content_hash": "917a1fa9cb464f2fd5dcec67ab26df991451a85511b6e084c10f4501786a3e72",
+      "source_version": "4cb24dc1",
+      "content_hash": "297cb64ba985b9b4a8b9770a744a727e9128a736f08f261d89686299d4ab02e3",
       "dossier_path": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "promoted_rules": [
@@ -271053,6 +271053,11 @@
           "number": 16255,
           "title": "let models be chosen and keys kept on the Model Providers page",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16957,
+          "title": "Empirical Invariant Guard in LowPowerModeSwitch.swift",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271060,7 +271065,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T08:18:49.559Z",
+      "verified_at": "2027-01-01T10:29:28.146Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271114,10 +271119,10 @@
       "relative_path": "08_VERIFICATION/jacklandrin-onlyswitch-verification-protocol-empirical-defect-shield-for-jacklan.md",
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin/OnlySwitch",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "6cfe0556",
-      "content_hash": "413ba4c47aedc66bd1655583452bee158f955ea6502ce052435dd2516bd8fc19",
+      "source_version": "4cb24dc1",
+      "content_hash": "be4b6889fc0fa93dbc33cf614dd09be50eee9c400903d3fd44039a881648b241",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T08:18:51.875Z"
+      "persisted_at": "2027-01-01T10:29:30.433Z"
     },
     "rule-8631": {
       "learning_id": "rule-8631",
@@ -271201,9 +271206,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin-onlyswitch-learnings",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "b30dca6888b175a926f32b87ea89c9c95709f9e742668413c0e68a8a24b2fe1a",
+      "content_hash": "880eaeb0a65a62307e0b00b97cc9cea598d046fd60efae62882213caf16e7d3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T08:19:02.955Z"
+      "persisted_at": "2027-01-01T10:33:43.629Z"
     },
     "learn-github-actix-actix-web": {
       "learning_id": "learn-github-actix-actix-web",
@@ -412718,16 +412723,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
       "source_version": "hf-ibm-granite-granite-docling-v2-2b",
-      "content_hash": "9b405fc5fbcee84de1d3153541174f1835ed22bcc429599c8c5f8eb449befb02",
+      "content_hash": "eadfb8bf067d5cb828e1d8f28912792aa1b6d6804717ae6b395ca3b6b81fa211",
       "dossier_path": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 16960,
+          "title": "Invariant Multiplier Normalization in Deep Transformer Backbones",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16961,
+          "title": "Multi-Layer DeepStack Visual Feature Aggregation Contract",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16962,
+          "title": "XML-Style Markup Tag Boundary Tokenization Invariance",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T03:22:29.873Z",
+      "verified_at": "2027-01-01T10:32:40.743Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -471137,8 +471158,8 @@
       "slug": "rerun-io-rerun",
       "platform": "github",
       "source_url": "https://github.com/rerun-io/rerun",
-      "source_version": "36243c8e",
-      "content_hash": "c3e3c6fdf1abb62f052a1218cedbba2d581a4857bb6107f3efbae54777dcfe84",
+      "source_version": "be5d8f43",
+      "content_hash": "0b7ed977de90bfec568457b60e48a41c2c90b2ad6ddbf116d82d0b3438df3bba",
       "dossier_path": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "promoted_rules": [
@@ -471231,6 +471252,11 @@
           "number": 16420,
           "title": "Bump zbus to 5.19.1 for RUSTSEC-2026-0724",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16958,
+          "title": "Pin egui_markdown exactly",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -471238,7 +471264,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T23:48:53.063Z",
+      "verified_at": "2027-01-01T10:29:36.715Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -471292,10 +471318,10 @@
       "relative_path": "08_VERIFICATION/rerun-io-rerun-verification-protocol-empirical-defect-shield-for-rerun-io-rerun.md",
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io/rerun",
       "repository": "rerun-io/rerun",
-      "source_version": "36243c8e",
-      "content_hash": "a310a14726017f34367e2bd3dadc6c3f858cd1724daf14021db0a297a349878f",
+      "source_version": "be5d8f43",
+      "content_hash": "a6f48d3e8b3b82e04961f461bdcc5b1ee101b6dd272c235c50bae6916024d59b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T23:48:54.757Z"
+      "persisted_at": "2027-01-01T10:29:38.922Z"
     },
     "rule-12979": {
       "learning_id": "rule-12979",
@@ -480250,10 +480276,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "repository": "rerun-io/rerun",
-      "source_version": "36243c8e",
-      "content_hash": "e4aec7a9894ad73c1358b67e42096638a60c6a7908dd9199d4cc16c33bdc586a",
+      "source_version": "be5d8f43",
+      "content_hash": "d7ea8cb6ad6db15daf37c7eeb484afb9e2c71cb3deb67a3fee75a508ce5cfeca",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T23:48:54.413Z"
+      "persisted_at": "2027-01-01T10:29:38.460Z"
     },
     "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages": {
       "item_id": "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages",
@@ -486454,10 +486480,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-architecture-intelligence-jacklandrin-onlyswitch-core-inv.md",
       "title": "Architecture Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "6cfe0556",
-      "content_hash": "19c86abe2aef430761354b1d87f817f036231f65d8f11b841bee484072898d9f",
+      "source_version": "4cb24dc1",
+      "content_hash": "b42093c95ceff9d1db50ff246126d2bc181855f306ed53a1a46b518c8ff26c96",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T08:18:51.357Z"
+      "persisted_at": "2027-01-01T10:29:29.959Z"
     },
     "rule-13394": {
       "learning_id": "rule-13394",
@@ -486493,9 +486519,9 @@
       "title": "Architecture Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "41ed68ba98730a5a463cc7ccc9ea9bd046357d99ab479cc0d7a23b0211e00bb6",
+      "content_hash": "4ddf3d73f5858a4711defe1ea701db90c52b4f25a1fdd2d299caf8115c9e7a1a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T08:19:02.462Z"
+      "persisted_at": "2027-01-01T10:33:43.121Z"
     },
     "rule-13395": {
       "learning_id": "rule-13395",
@@ -584150,8 +584176,8 @@
       "slug": "sheprd-labs-sheprd",
       "platform": "github",
       "source_url": "https://github.com/sheprd-labs/sheprd",
-      "source_version": "210ae069",
-      "content_hash": "6e3eafbba80d4c72edd9fc7dc33cb88b3fdd8d2ded317d2a9b467adf94f56d4c",
+      "source_version": "8b9a6323",
+      "content_hash": "c294c655ee1ef714bda6f5ca4a3f4cf1fc86fdf346a499260ed885ff134e12e4",
       "dossier_path": "07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
       "promoted_rules": [
@@ -584179,6 +584205,11 @@
           "number": 16605,
           "title": "ci(release): cancel a main beta when any build job fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16959,
+          "title": "keep draft changes on the intended PR and out of concurrent merges",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -584186,7 +584217,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T10:27:05.713Z",
+      "verified_at": "2027-01-01T10:31:44.608Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -584228,10 +584259,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sheprd-labs-sheprd-design-intelligence-sheprd-labs-sheprd-core-invariants.md",
       "title": "Design Intelligence: sheprd-labs/sheprd Core Invariants",
       "repository": "sheprd-labs/sheprd",
-      "source_version": "210ae069",
-      "content_hash": "fd2ba57ea335800237dd0f757c69639e0edec0e3d24cae604cbf9c5c27af4b8f",
+      "source_version": "8b9a6323",
+      "content_hash": "4f8d4dfa8591294532415956f543ccc46a68b6559fcd87ab16e95005a176672d",
       "domain_letter": "F",
-      "persisted_at": "2026-12-30T10:27:07.258Z"
+      "persisted_at": "2027-01-01T10:31:46.360Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sheprd-labs-sheprd": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sheprd-labs-sheprd",
@@ -584252,10 +584283,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/sheprd-labs-sheprd-agent-contract-sheprd-labs-sheprd-autonomous-specialist-perso.md",
       "title": "Agent Contract: sheprd-labs/sheprd Autonomous Specialist Persona",
       "repository": "sheprd-labs/sheprd",
-      "source_version": "210ae069",
-      "content_hash": "094d513a4b1e2eb6a3621778f842b7143fa52038b54734248be903803d322367",
+      "source_version": "8b9a6323",
+      "content_hash": "33beacefcb985d2a5d50bd0e09dc6a66660313eb5c90212122024ac6a2244b5c",
       "domain_letter": "F",
-      "persisted_at": "2026-12-30T10:27:07.871Z"
+      "persisted_at": "2027-01-01T10:31:46.825Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sheprd-labs-sheprd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sheprd-labs-sheprd",
@@ -584264,10 +584295,10 @@
       "relative_path": "08_VERIFICATION/sheprd-labs-sheprd-verification-protocol-empirical-defect-shield-for-sheprd-labs.md",
       "title": "Verification Protocol: Empirical Defect Shield for sheprd-labs/sheprd",
       "repository": "sheprd-labs/sheprd",
-      "source_version": "210ae069",
-      "content_hash": "440d32e95c90ce6822aeeae47a6ee2e901d225f35ccd7276c7a19a76afd4004f",
+      "source_version": "8b9a6323",
+      "content_hash": "859f138d731b43df76e852dc3aa67a9b4602f6bac7dbbd5752edd67e34e20d8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T10:27:08.311Z"
+      "persisted_at": "2027-01-01T10:31:47.225Z"
     },
     "candidate_directive-android-delete-a-computer-s-chat-drafts-when-it-unpairs-this-phone": {
       "item_id": "candidate_directive-android-delete-a-computer-s-chat-drafts-when-it-unpairs-this-phone",
@@ -584289,9 +584320,9 @@
       "title": "Design Intelligence: sheprd-labs-sheprd-learnings Core Invariants",
       "repository": "sheprd-labs-sheprd-learnings",
       "source_version": "HEAD",
-      "content_hash": "17d4507e75964e1d147c6c16e4b34058758747febebde334a8da1fbc09da4986",
+      "content_hash": "4ad7141ab2150cfb976b26d5152d7a6afae35f288cde0a8b8ad93f7f69cea588",
       "domain_letter": "F",
-      "persisted_at": "2026-12-30T10:27:24.573Z"
+      "persisted_at": "2027-01-01T10:32:50.439Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sheprd-labs-sheprd-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sheprd-labs-sheprd-learnings",
@@ -584313,9 +584344,9 @@
       "title": "Agent Contract: sheprd-labs-sheprd-learnings Autonomous Specialist Persona",
       "repository": "sheprd-labs-sheprd-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fa3d2f82f9e248663e262c121b16073811c935b4b0f2b6646a3a24b5bb1015c",
+      "content_hash": "94d07e9b37c08f3368a1a1657aedb65a1e6f3625b9af0e425e4a9fc875513716",
       "domain_letter": "F",
-      "persisted_at": "2026-12-30T10:27:25.032Z"
+      "persisted_at": "2027-01-01T10:32:50.896Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sheprd-labs-sheprd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sheprd-labs-sheprd-learnings",
@@ -584325,9 +584356,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sheprd-labs-sheprd-learnings",
       "repository": "sheprd-labs-sheprd-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c74c436a6be68a13264ac4357c428a5048e4a49fc9c8678aa3d2702fb1a38d7",
+      "content_hash": "ec00aa80efec52762421f61594ad41e882d2ca4665d5851d99fa5dec93c5a1f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T10:27:25.438Z"
+      "persisted_at": "2027-01-01T10:32:51.287Z"
     },
     "rule-16002": {
       "learning_id": "rule-16002",
@@ -618585,6 +618616,222 @@
       "content_hash": "118396acbdbf29bebdfafc1ce50aaed3cf46eaa745fb0d9142d15f3ae1f461a9",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T10:06:41.172Z"
+    },
+    "rule-16957": {
+      "learning_id": "rule-16957",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16957,
+      "title": "Empirical Invariant Guard in LowPowerModeSwitch.swift",
+      "source_url": "https://github.com/jacklandrin/OnlySwitch",
+      "source_version": "4cb24dc1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:29:28.146Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-lowpowermodeswitch-swift": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-lowpowermodeswitch-swift",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UNQ1-empirical-invariant-guard-in-lowpowermodeswitch-swift.md",
+      "title": "Empirical Invariant Guard in LowPowerModeSwitch.swift",
+      "repository": "jacklandrin-onlyswitch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ca99b5ad47bc850587df2a478e370b99c3a4474a63c691af3e51c3f5f5c7cab3",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T10:33:42.554Z"
+    },
+    "rule-16958": {
+      "learning_id": "rule-16958",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16958,
+      "title": "Pin egui_markdown exactly",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "be5d8f43",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:29:36.716Z"
+    },
+    "candidate_directive-pin-egui_markdown-exactly": {
+      "item_id": "candidate_directive-pin-egui_markdown-exactly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PEZ6-pin-egui_markdown-exactly.md",
+      "title": "Pin egui_markdown exactly",
+      "repository": "rerun-io/rerun",
+      "source_version": "be5d8f43",
+      "content_hash": "4e39aadd79c45a6adbc53015de4233f31465a822c11f572bb869f12b892bf364",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T10:29:37.940Z"
+    },
+    "rule-16959": {
+      "learning_id": "rule-16959",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16959,
+      "title": "keep draft changes on the intended PR and out of concurrent merges",
+      "source_url": "https://github.com/sheprd-labs/sheprd",
+      "source_version": "8b9a6323",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:31:44.608Z"
+    },
+    "candidate_directive-keep-draft-changes-on-the-intended-pr-and-out-of-concurrent-merges": {
+      "item_id": "candidate_directive-keep-draft-changes-on-the-intended-pr-and-out-of-concurrent-merges",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S5O4-keep-draft-changes-on-the-intended-pr-and-out-of-concurrent-merges.md",
+      "title": "keep draft changes on the intended PR and out of concurrent merges",
+      "repository": "sheprd-labs/sheprd",
+      "source_version": "8b9a6323",
+      "content_hash": "f04c7ddd317cad03f2caa493438ee9d156031a59ef3d561bf450b35aec9a6cca",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T10:31:45.846Z"
+    },
+    "rule-16960": {
+      "learning_id": "rule-16960",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16960,
+      "title": "Invariant Multiplier Normalization in Deep Transformer Backbones",
+      "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "source_version": "hf-ibm-granite-granite-docling-v2-2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:32:40.743Z"
+    },
+    "rule-16961": {
+      "learning_id": "rule-16961",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16961,
+      "title": "Multi-Layer DeepStack Visual Feature Aggregation Contract",
+      "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "source_version": "hf-ibm-granite-granite-docling-v2-2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:32:40.743Z"
+    },
+    "rule-16962": {
+      "learning_id": "rule-16962",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16962,
+      "title": "XML-Style Markup Tag Boundary Tokenization Invariance",
+      "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "source_version": "hf-ibm-granite-granite-docling-v2-2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:32:40.743Z"
+    },
+    "domain_intelligence-design-intelligence-ibm-granite-granite-docling-v2-2b-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-ibm-granite-granite-docling-v2-2b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-ibm-granite-granite-docling-v2-2b-design-intelligence-ibm-granite-granite-doc.md",
+      "title": "Design Intelligence: ibm-granite/granite-docling-v2-2b Core Invariants",
+      "repository": "ibm-granite/granite-docling-v2-2b",
+      "source_version": "hf-ibm-granite-granite-docling-v2-2b",
+      "content_hash": "34d02d39f983b33bbc08354381b195f96525d1af390fa9fa849c3d841137f33d",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T10:32:42.495Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ibm-granite-granite-docling-v2": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ibm-granite-granite-docling-v2",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ibm-granite-granite-docling-v2-2b-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ibm-granite/granite-docling-v2-2b",
+      "repository": "ibm-granite/granite-docling-v2-2b",
+      "source_version": "hf-ibm-granite-granite-docling-v2-2b",
+      "content_hash": "a05c2f177c30d68efcbaebb30487df6c7c8d5bbf879f07e614121b2515b202bd",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T10:32:43.017Z"
+    },
+    "candidate_directive-chat-keep-draft-changes-on-the-intended-pr-and-out-of-concurrent-merges": {
+      "item_id": "candidate_directive-chat-keep-draft-changes-on-the-intended-pr-and-out-of-concurrent-merges",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TJ47-chat-keep-draft-changes-on-the-intended-pr-and-out-of-concurrent-merges.md",
+      "title": "chat): keep draft changes on the intended PR and out of concurrent merges",
+      "repository": "sheprd-labs-sheprd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "83906c8219709d5623a41044121b948f5ef4ad350b5f694a4725112ff3a01d40",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T10:32:49.929Z"
+    },
+    "candidate_directive-invariant-multiplier-normalization-in-deep-transformer-backbones": {
+      "item_id": "candidate_directive-invariant-multiplier-normalization-in-deep-transformer-backbones",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UJDA-invariant-multiplier-normalization-in-deep-transformer-backbones.md",
+      "title": "Invariant Multiplier Normalization in Deep Transformer Backbones",
+      "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8900764ef0e233d88a735041b28379c86bd3e5e81fb009ac06d91e708152e9b",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T10:33:36.912Z"
+    },
+    "candidate_directive-multi-layer-deepstack-visual-feature-aggregation-contract": {
+      "item_id": "candidate_directive-multi-layer-deepstack-visual-feature-aggregation-contract",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UJDA-multi-layer-deepstack-visual-feature-aggregation-contract.md",
+      "title": "Multi-Layer DeepStack Visual Feature Aggregation Contract",
+      "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cf09989a19db9aac904aa36cb2394191cb8db650487ac6fb819932bd0e7e9236",
+      "domain_letter": "B",
+      "persisted_at": "2027-01-01T10:33:37.476Z"
+    },
+    "candidate_directive-xml-style-markup-tag-boundary-tokenization-invariance": {
+      "item_id": "candidate_directive-xml-style-markup-tag-boundary-tokenization-invariance",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UJDB-xml-style-markup-tag-boundary-tokenization-invariance.md",
+      "title": "XML-Style Markup Tag Boundary Tokenization Invariance",
+      "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "65f1724edeed4cc02a7021993daa7bb7745a44bbb77b4c05dd41ace72cc15f88",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T10:33:38.054Z"
+    },
+    "domain_intelligence-design-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-core-invarian": {
+      "item_id": "domain_intelligence-design-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-ibm-granite-granite-docling-v2-2b-learnings-design-intelligence-hf-ibm-granit.md",
+      "title": "Design Intelligence: hf-ibm-granite-granite-docling-v2-2b-learnings Core Invariants",
+      "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "44f9a94b935ba40a4bb1a15926fe7adff82214d1f909ef9f99e32aaf86f756e9",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T10:33:38.623Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ibm-granite-granite-docling": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ibm-granite-granite-docling",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ibm-granite-granite-docling-v2-2b-learnings-verification-protocol-empirical-d.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-ibm-granite-granite-docling-v2-2b-learnings",
+      "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "052bd913c80cc71157371a79c362b6694922b010d6adcbb69f5aa881599a428c",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T10:33:39.154Z"
     }
   },
   "ai-builder-brain": {

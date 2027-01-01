@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-01T10:06:39.525Z",
+  "updated_at": "2027-01-01T10:33:36.102Z",
   "statistics": {
-    "total_nodes": 1350,
+    "total_nodes": 1351,
     "total_edges": 465,
     "domain_distribution": {
       "D": 621,
@@ -14,7 +14,7 @@
       "K": 126,
       "L": 43,
       "G": 1,
-      "F": 88,
+      "F": 89,
       "B": 20,
       "E": 3,
       "I": 30,
@@ -30084,6 +30084,28 @@
       ],
       "created_at": "2027-01-01T10:06:39.525Z",
       "updated_at": "2027-01-01T10:06:39.525Z"
+    },
+    "DOM-F-43214507": {
+      "id": "DOM-F-43214507",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "RoPE Frequency Inversion in Ultra-Long Contexts (BUG-ROPE-EXT-01)",
+      "summary": "The base frequency $\\theta$ controls the maximum period of the positional sinusoid ($T_{\\max} = 2\\pi \\theta$). For context length $L = 131,0 -> For context lengths exceeding $64k$ tokens, $\\theta$ must be scaled such that $2\\pi\\theta \\gg L_{\\max}$ (setting $\\theta = 10^7$ ensures $T_",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ibm-granite-granite-docling-v2-2b/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T10:32:51.682Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ibm-granite-granite-docling-v2-2b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2027-01-01T10:33:36.102Z",
+      "updated_at": "2027-01-01T10:33:36.102Z"
     }
   },
   "edges": [

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T10:06:51.594Z",
+  "last_updated": "2027-01-01T10:33:44.068Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -803,7 +803,7 @@
       "staged_for_review": 1
     },
     "jacklandrin-onlyswitch-learnings.md": {
-      "processed_at": "2026-12-28T08:19:00.878Z",
+      "processed_at": "2027-01-01T10:33:39.713Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4143,8 +4143,8 @@
       "staged_for_review": 0
     },
     "hf-ibm-granite-granite-docling-v2-2b-learnings.md": {
-      "processed_at": "2026-12-18T03:22:53.649Z",
-      "promoted_canonical": 0,
+      "processed_at": "2027-01-01T10:33:36.111Z",
+      "promoted_canonical": 1,
       "staged_for_review": 0
     },
     "hf-mistralai-mistral-multimodal-embed-1b-learnings.md": {
@@ -5363,7 +5363,7 @@
       "staged_for_review": 1
     },
     "sheprd-labs-sheprd-learnings.md": {
-      "processed_at": "2026-12-30T10:27:22.094Z",
+      "processed_at": "2027-01-01T10:32:47.021Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15285,
-  "total_canonical_promoted": 1330,
-  "total_staged_for_review": 11315
+  "total_dossiers_evaluated": 15288,
+  "total_canonical_promoted": 1331,
+  "total_staged_for_review": 11317
 }

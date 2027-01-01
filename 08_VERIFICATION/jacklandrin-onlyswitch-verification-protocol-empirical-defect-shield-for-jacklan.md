@@ -4,22 +4,22 @@
 {
   "source_repository": "jacklandrin/OnlySwitch",
   "source_url": "https://github.com/jacklandrin/OnlySwitch",
-  "source_version": "6cfe0556",
+  "source_version": "4cb24dc1",
   "license": "MIT",
-  "timestamp": "2026-12-28T08:18:50.778Z",
+  "timestamp": "2027-01-01T10:29:29.400Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jacklandrin-onlyswitch",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch) (Revision: `6cfe0556`).  
-> **License**: MIT | **Timestamp**: `2026-12-28T08:18:50.778Z`  
+> **Provenance**: Harvested from [jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch) (Revision: `4cb24dc1`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T10:29:29.400Z`  
 > **Learning ID**: `learn-github-jacklandrin-onlyswitch`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `jacklandrin/OnlySwitch` (Commit: `6cfe0556`)
+- **Target Repository**: `jacklandrin/OnlySwitch` (Commit: `4cb24dc1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T08:18:09.481Z  
+> **Harvest Timestamp**: 2027-01-01T10:29:26.155Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 👑 The all-in-one macOS menu bar companion: customizable controls, system monitor, AI Agent, Shortcuts, widgets, remote control, and more.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6134 stars
+- **Stars / Engagement**: 6139 stars
 
 ---
 
@@ -1293,853 +1293,112 @@ extension EvolutionEditorReducer.State {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `49b0f8da` (2026-12-26)
-**Commit Message**: fix: let models be chosen and keys kept on the Model Providers page
+### Incident Patch 1: `a90b7a09` (2027-01-01)
+**Commit Message**: Merge pull request #251 from y-u-s-u-f/fix/168-low-power-mode-status
 
-- Models of all five providers can be clicked to use them
-- API keys are saved while they are entered, and a failed save is shown
-- A failed check says why
-- OpenAI-compatible services are checked without a GPT model and list
-  their own models; addresses are completed
-- Ollama is asked again after its address changes, and problems are shown
+Show the right Low Power Mode state on Macs with High Power Mode
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `Localization/Localizable.xcstrings` (modified, +1000/-0)
+**File**: `Modules/Sources/AppFeature/EverySwitch/LowPowerModeSwitch.swift` (modified, +13/-1)
 ```diff
-@@ -1,6 +1,1006 @@
- {
-   "sourceLanguage" : "en",
-   "strings" : {
-+    "The API key could not be saved in the keychain." : {
-+      "extractionState" : "manual",
-+      "localizations" : {
-+        "cs" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Klíč API se nepodařilo uložit do klíčenky."
-+          }
-+        },
-+        "de" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Der API-Schlüssel konnte nicht im Schlüsselbund gesichert werden."
-+          }
-+        },
-+        "en" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "The API key could not be saved in the keychain."
-+          }
-+        },
-+        "es" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "No se pudo guardar la clave API en el llavero."
-+          }
-+        },
-+        "fil" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Hindi ma-save ang API key sa keychain."
-+          }
-+        },
-+        "fr" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "La clé API n’a pas pu être enregistrée dans le trousseau."
-+          }
-+        },
-+        "hr" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "API ključ nije se mogao spremiti u privjesak ključeva."
-+          }
-+        },
-+        "it" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Impossibile salvare la chiave API nel portachiavi."
-+          }
-+        },
-+        "ja" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "APIキーをキーチェーンに保存できませんでした。"
-+          }
-+        },
-+        "ko" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "API 키를 키체인에 저장할 수 없습니다."
-+          }
-+        },
-+        "nl" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "De API-sleutel kon niet in de sleutelhanger worden bewaard."
-+          }
-+        },
-+        "pl" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Nie udało się zapisać klucza API w pęku kluczy."
-+          }
-+        },
-+        "pt-BR" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Não foi possível salvar a chave de API nas Chaves."
-+          }
-+        },
-+        "ru" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Не удалось сохранить ключ API в связке ключей."
-+          }
-+        },
-+        "sk" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Kľúč API sa nepodarilo uložiť do kľúčenky."
-+          }
-+        },
-+        "so" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Furaha API laguma kaydin karin keychain-ka."
-+          }
-+        },
-+        "tr" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "API anahtarı anahtar zincirine kaydedilemedi."
-+          }
-+        },
-+        "uk" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Не вдалося зберегти ключ API у в’язці ключів."
-+          }
-+        },
-+        "zh-Hans" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "无法将 API 密钥保存到钥匙串。"
-+          }
-+        },
-+        "zh-Hant" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "無法將 API 金鑰儲存到鑰匙圈。"
-+          }
-+        }
-+      }
-+    },
-+    "The service did not accept this API key. Check the key, and the address if there is one." : {
-+      "extractionState" : "manual",
-+      "localizations" : {
-+        "cs" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Služba tento klíč API nepřijala. Zkontrolujte klíč a případně i adresu."
-+          }
-+        },
-+        "de" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Der Dienst hat diesen API-Schlüssel nicht akzeptiert. Prüfe den Schlüssel und gegebenenfalls die Adresse."
-+          }
-+        },
-+        "en" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "The service did not accept this API key. Check the key, and the address if there is one."
-+          }
-+        },
-+        "es" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "El servicio no aceptó esta clave API. Comprueba la clave y, si la hay, la dirección."
-+          }
-+        },
-+        "fil" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Hindi tinanggap ng serbisyo ang API key na ito. Suriin ang key, at ang address kung may
-```
-
-**File**: `Modules/Sources/OnlyAgent/Conversation/AgentConversationClient.swift` (modified, +12/-5)
-```diff
-@@ -46,12 +46,19 @@ extension AgentConversationClient: DependencyKey {
-                         save: { models in $ollamaModels.withLock { $0 = models } }
-                     )
-                 }
--                for provider in [ModelProvider.openai, .codex, .gemini, .claude] {
--                    do {
--                        tags[provider] = try await providerService.models(provider).map(\.model)
--                    } catch {
--                        Logger.onlyAgentDebug.warning("Loading \(provider.rawValue, privacy: .public) models failed: \(error)")
-+                // At the same time, so that services which do not answer do not add up.
-+                await withTaskGroup(of: (ModelProvider, [String]?).self) { group in
-+                    for provider in [ModelProvider.openai, .codex, .gemini, .claude] {
-+                        group.addTask {
-+                            do {
-+                                return (provider, try await providerService.models(provider).map(\.model))
-+                            } catch {
-+                                Logger.onlyAgentDebug.warning("Loading \(provider.rawValue, privacy: .public) models failed: \(error)")
-+                                return (provider, nil)
-+                            }
-+                        }
-                     }
-+                    for await (provider, models) in group { tags[provider] = models }
-                 }
-                 return tags
-             },
-```
-
-**File**: `Modules/Sources/OnlyAgent/ModelProviderService.swift` (modified, +7/-4)
-```diff
-@@ -84,7 +84,8 @@ public struct ModelProviderService: Sendable {
-             continuation.finish()
-         }
-     }
--    public var test: @Sendable (ModelProvider) async -> Bool = { _ in true }
-+    /// Why the provider cannot be used, or nil when it can.
-+    public var test: @Sendable (ModelProvider) async -> ModelRequestFailure? = { _ in nil }
-     public var codexSignIn: @Sendable () async throws -> ChatGPTSession = {
-         throw CodexError.uninitialized
-     }
-@@ -120,6 +121,8 @@ extension ModelProviderService: DependencyKey {
-                 case .ollama:
-                     return try await ollamaClient.models()
-                 case .openai:
-+                    // A service without a list may still know OpenAI's names.
-+                    if let own = try await openAIClient.ownModels(), !own.isEmpty { return own.map(ProviderModel.init(model:)) }
-                     return try await providerModelsRemoteService.models(for: .openai).map(ProviderModel.init(model:))
-                 case .codex:
-                     return try await providerModelsRemoteService.models(for: .codex).map(ProviderModel.init(model:))
-@@ -197,11 +200,11 @@ extension ModelProviderService: DependencyKey {
-         } test: { provider in
-             switch provider {
-                 case .ollama:
--                    return true
-+                    return nil
-                 case .openai:
-                     return await openAIClient.test()
-                 case .codex:
--                    return await codexClient.test()
-+                    return await codexClient.test() ? nil : .missingCredentials
-                 case .gemini:
-                     return await geminiClient.test()
-                 case .claude:
-@@ -226,7 +229,7 @@ extension ModelProviderService: DependencyKey {
-         chat: { _, _, _ in throw ModelProviderServiceError.unsupportedPlatform },
-         generateApp: { _ in throw ModelProviderServiceError.unsupportedPlatform },
-         instructedChatStream: { _ in throw ModelProviderServiceError.unsupportedPlatform },
--        test: { _ in false },
-+        test: { _ in .other },
-         codexSignIn: { throw ModelProviderServiceError.unsupportedPlatform },
-         codexSignOut: { throw ModelProviderServiceError.unsupportedPlatform },
-         codexCurrentSession: { nil }
-```
-
-**File**: `Modules/Sources/OnlyAgent/ModelRequestFailure.swift` (modified, +2/-0)
-```diff
-@@ -48,6 +48,8 @@ extension ModelRequestFailure {
-         case 429, 503, 529: return .rateLimited
-         case 400, 404, 415, 422:
-             let text = body.lowercased()
-+            // Gemini's answer to a wrong key.
-+            if text.contains("api_key_invalid") || text.contains("api key not valid") { return .missingCredentials }
-             return ["image", "vision", "multimodal"].contains(where: text.contains) ? .imageUnsupported : .other
-         default: return .other
-         }
-```
-
-**File**: `Modules/Sources/OnlyAgent/Settings/ClaudeSettings/ClaudeService.swift` (modified, +4/-4)
-```diff
-@@ -142,12 +142,12 @@ final class ClaudeLive: Sendable {
-     }
- 
-     @Sendable
--    func test() async -> Bool {
-+    func test() async -> ModelRequestFailure? {
+@@ -66,11 +66,23 @@ final class LowPowerModeSwitch: SwitchProvider, @unchecked Sendable {
+     private static func readUnprivilegedStatus() async -> Bool {
          do {
--            let _ = try await chat("claude-haiku-4-5-20251001", "Hello")
--            return true
-+            _ = try await chat("claude-haiku-4-5-20251001", "Hello")
-+            return nil
+             let result = try await LowpowerModeCMD.status.runAppleScript(isShellCMD: true)
+-            return result.contains("1")
++            return isLowPowerModeOn(pmsetOutput: result)
          } catch {
--            return false
-+            return ModelRequestFailure(error)
-         }
-     }
- }
-```
-
-**File**: `Modules/Sources/OnlyAgent/Settings/ClaudeSettings/ClaudeSettingReducer.swift` (modified, +38/-36)
-```diff
-@@ -16,41 +16,39 @@ public struct ClaudeSettingReducer {
-     public struct State: Equatable {
-         public var apiKey: String = ""
-         public var models: [String] = []
--        public var verified: Bool? = nil
--        public var isVerifying: Bool = false
-+        public var check: ModelKeyCheck?
-         public init() {}
-     }
- 
--    public init() {}
--
-     @CasePathable
-     public enum Action: BindableAction {
-         case appear
-         case check
-         case getModels(TaskResult<[String]>)
--        case verify(TaskResult<Bool>)
-+        case checked(ModelRequestFailure?)
-         case binding(BindingAction<State>)
-     }
- 
-     @Dependency(\.modelProviderService) var modelProviderService
--    @Shared(.claudeAPIKey) var apiKey: String = ""
-+    @Shared var apiKey: String
-+
-+    public init() {
-+        self.init(apiKey: Shared(wrappedValue: "", .claudeAPIKey))
-+    }
-+
-+    init(apiKey: Shared<String>) {
-+        _apiKey = apiKey
-+    }
-+
-+    private enum CancelID { case check }
- 
-     public var body: some ReducerOf<Self> {
-         BindingReducer()
-         Reduce { state, action in
-             switch action {
-             case .appear:
-                 state.apiKey = apiKey
--                let service = modelProviderService
--                return .run { send in
--                    await send(
--                        .getModels(
--                            TaskResult {
--                                try await service.models(.claude).map(\.model)
--                            }
--                        )
--                    )
--                }
-+                return loadModels()
- 
-             case .getModels(.success(let models)):
-                 state.models = models
-@@ -59,34 +57,38 @@ public struct ClaudeSettingReducer {
-             case .getModels(.failure):
-                 return .none
- 
-+            // Kept at once: nothing tells the user that a key is lost without "Check".
-+            case .binding(\.apiKey):
-+                $apiKey.withLock { $0 = state.apiKey.pasted }
-+                state.check = $apiKey.saveError == nil ? nil : .notSaved
-+                return .cancel(id: CancelID.check)
-+
-             case .check:
--                state.isVerifying = true
--                modelProviderService.setAPIKey(.claude, state.apiKey, "")
--                $apiKey.withLock { $0 = state.apiKey }
--                let service = modelProviderService
--                return .run { send in
--                    await send(
--                        .verify(
--                            TaskResult {
--                                await service.test(.claude)
--                            }
--                        )
--                    )
-+                // Saving again may work now. A key that is not kept must not look fine.
-+                $apiKey.withLock { $0 = state.apiKey.pasted }
-+                guard $apiKey.saveError == nil else {
-+                    state.check = .notSaved
-+                    return .none
-                 }
-+                state.check = .running
-+                return .run { [modelProviderService] send in
-+                    await send(.checked(await modelProviderService.test(.claude)))
-+                }
-+                .cancellable(id: CancelID.check, cancelInFlight: true)
- 
--            case let .verify(.success(result)):
--                state.isVerifying = false
--                state.verified = result
--                return .none
--
--            case .verify(.failure):
--                state.isVerifying = false
--                state.verified = false
-+            case let .checked(failure):
-+                state.check = failure.map { .failed($0) } ?? .passed
-                 return .none
- 
-             case .binding:
-                 return .none
-             }
+             return false
          }
      }
 +
-+    private func loadModels() -> Effect<Action> {
-+        .run { [modelProviderService] send in
-+            await send(.getModels(TaskResult { try await modelProviderService.models(.claude).map(\.model) }))
++    /// Macs that support High Power Mode report `powermode` (0 normal, 1 low, 2 high)
++    /// in place of `lowpowermode` (0 or 1).
++    static func isLowPowerModeOn(pmsetOutput: String) -> Bool {
++        var settings: [Substring: Substring] = [:]
++        for line in pmsetOutput.split(whereSeparator: \.isNewline) {
++            let fields = line.split(whereSeparator: \.isWhitespace)
++            guard fields.count >= 2 else { continue }
++            settings[fields[0]] = fields[1]
 +        }
++        return (settings["powermode"] ?? settings["lowpowermode"]) == "1"
 +    }
+     
+     func isVisible() -> Bool {
+         return true
+```
+
+**File**: `Modules/Sources/Switches/ShellCommandDefine.swift` (modified, +1/-1)
+```diff
+@@ -119,7 +119,7 @@ public struct SmallLaunchpadCMD:SwitchCMD {
  }
+ 
+ public struct LowpowerModeCMD {
+-    public static let status: String = "pmset -g | grep lowpowermode"
++    public static let status: String = "pmset -g"
+ }
+ 
+ 
 ```
 
-**File**: `Modules/Sources/OnlyAgent/Settings/ClaudeSettings/ClaudeSettingView.swift` (modified, +4/-23)
+**File**: `Modules/Tests/AppFeatureTests/PrivilegedOperations/LowPowerModeSwitchTests.swift` (modified, +19/-1)
 ```diff
-@@ -29,41 +29,22 @@ public struct ClaudeSettingView: View {
-                     HStack {
-                         SecureInputView("sk-ant-...", text: $store.apiKey)
+@@ -50,7 +50,25 @@ struct LowPowerModeSwitchTests {
  
--                        if store.isVerifying {
--                            AppKitProgressView()
--                                .scaleEffect(0.6)
--                        } else {
--                            if let verified = store.verified {
--                                if verified {
--                                    Text("✅")
--                                } else {
--                                    Text("❌")
--                                }
--                            }
--                        }
-+                        ModelKeyCheckMark(check: store.check)
+         #expect(status == true)
+         #expect(reads.withLock { $0 } == 1)
+-        #expect(LowpowerModeCMD.status == "pmset -g | grep lowpowermode")
++        #expect(LowpowerModeCMD.status == "pmset -g")
++    }
++
++    @Test(arguments: [
++        (" powernap             1\n lowpowermode         0\n womp                 1", false),
++        (" powernap             1\n lowpowermode         1\n womp                 1", true),
++        (" powernap             1\n powermode            0\n womp                 1", false),
++        (" powernap             1\n powermode            1\n womp                 1", true),
++        // High Power Mode
++        (" powernap             1\n powermode            2\n womp                 1", false),
++        // `do shell script` returns carriage returns instead of line feeds.
++        (" powernap             1\r powermode            1\r womp                 1", true),
++        (" lowpowermode         0\n powermode            1", true),
++        (" lowpowermode         1\n powermode            2", false),
++        (" powernap             1\n womp                 1", false),
++        ("", false),
++    ])
++    func statusIsReadFromEitherPowerModeKey(pmsetOutput: String, isOn: Bool) {
++        #expect(LowPowerModeSwitch.isLowPowerModeOn(pmsetOutput: pmsetOutput) == isOn)
+     }
  
-                         Button {
-                             store.send(.check)
-                         } label: {
-                             Text("Check".localized())
-                         }
-                     }
--                    .padding(.bottom, 10)
-+                    ModelKeyCheckMessage(check: store.check)
-+                        .padding(.bottom, 10)
- 
-                     HStack {
-                         Text("Models:".localized())
-                         Spacer()
-                     }
--                    ForEach(store.models, id: \.self) { model in
--                        VStack {
--                            HStack {
--                                Text(model)
--                                Spacer()
--                            }
--                            .frame(height: 26)
--                            Divider()
--                        }
--                    }
-+                    ProviderModelList(.claude, models: store.models)
-                 }
-                 .padding()
-             }
-```
-
-**File**: `Modules/Sources/OnlyAgent/Settings/CodexSettings/CodexSettingView.swift` (modified, +1/-10)
-```diff
-@@ -69,16 +69,7 @@ public struct CodexSettingView: View {
-                         Text("Models:".localized())
-                         Spacer()
-                     }
--                    ForEach(store.models, id: \.self) { model in
--                        VStack {
--                            HStack {
--                                Text(model)
--                                Spacer()
--                            }
--                            .frame(height: 26)
--                            Divider()
--                        }
--                    }
-+                    ProviderModelList(.codex, models: store.models)
- 
-                     if let authError = store.authError {
-                         HStack {
+     @Test
 ```
 
 ---
 
-### Incident Patch 2: `8c96823b` (2026-12-25)
-**Commit Message**: fix: keep the Customize search field out of the window toolbar
-
-Swapping the Settings toolbar while its search field was being edited ended
-the input method session in a nested run loop. SwiftUI then re-entered its
-toolbar update, removed the same observer twice and crashed.
+### Incident Patch 2: `bc9c9d92` (2026-12-31)
+**Commit Message**: Let the app quit after downloading an update
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `Modules/Sources/AppFeature/Features/Settings/Customize/CustomizeSearchField.swift` (added, +41/-0)
+**File**: `Modules/Sources/AppFeature/Features/Update/UpdateVM.swift` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,41 @@
-+//
-+//  CustomizeSearchField.swift
-+//  OnlySwitch
-+//
-+
-+import Extensions
-+import SwiftUI
-+
-+/// The Customize page's search field, kept in the page instead of the window toolbar.
-+///
-+/// Do not replace it with `.searchable(placement: .toolbar)`. Leaving the page then swaps the Settings
-+/// window's toolbar while its field is still being edited. Ending an input method session (such as Pinyin)
-+/// spins a nested run loop, SwiftUI re-enters its toolbar update, removes the same observer twice and crashes.
-+struct CustomizeSearchField: View {
-+    let prompt: String
-+    @Binding var text: String
-+
-+    var body: some View {
-+        HStack(spacing: 6) {
-+            Image(systemName: "magnifyingglass")
-+                .foregroundStyle(.secondary)
-+                .accessibilityHidden(true)
-+            TextField(prompt, text: $text)
-+                .textFieldStyle(.plain)
-+                .onExitCommand(perform: clear)
-+            if !text.isEmpty {
-+                Button("Clear".localized(), systemImage: "xmark.circle.fill", action: clear)
-+                    .labelStyle(.iconOnly)
-+                    .buttonStyle(.plain)
-+                    .foregroundStyle(.secondary)
-+            }
-+        }
-+        .padding(.horizontal, 10)
-+        .padding(.vertical, 6)
-+        .background(.quaternary.opacity(0.5), in: .capsule)
-+    }
-+
-+    private func clear() {
-+        text = ""
-+    }
-+}
-```
-
-**File**: `Modules/Sources/AppFeature/Features/Settings/Customize/CustomizeView.swift` (modified, +2/-5)
-```diff
-@@ -26,6 +26,8 @@ struct CustomizeView: View {
-         VStack(alignment: .leading) {
-             Text("To add or remove any switches on list".localized())
-                 .padding(10)
-+            CustomizeSearchField(prompt: "Search Built-In Switches".localized(), text: $searchText)
-+                .padding(.horizontal)
-             ScrollView {
-                 LazyVStack(alignment: .leading, spacing: 16) {
-                     if sections.isEmpty {
-@@ -65,11 +67,6 @@ struct CustomizeView: View {
-             Divider()
-                 .padding(.bottom, 10)
-         }
--        .searchable(
--            text: $searchText,
--            placement: .toolbar,
--            prompt: Text("Search Built-In Switches".localized())
--        )
-         .environment(\.locale, Locale(identifier: currentLanguage))
-         .toast(isPresenting: $customizeVM.showErrorToast) {
-             AlertToast(displayMode: .alert,
-```
-
----
-
-### Incident Patch 3: `4d0efe22` (2026-12-25)
-**Commit Message**: fix: refresh settings pages as soon as a value changes
-
-Preferences became a class in the Swift 6 migration, so @Published no
-longer noticed changes to its properties. New values were saved, but the
-controls kept showing the old ones until the page was reopened. Announce
-the change in the Keep Awake, Dim Screen, Night Shift, Back Noises, Radio,
-Pomodoro Timer and General settings, the Customize page buttons and the
-app menu.
-
-Isolate two remote host tests from preference writes in parallel tests.
-
-Fixes #245
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `Modules/Sources/AppFeature/Features/Settings/BackNoises/BackNoisesSettingVM.swift` (modified, +3/-0)
-```diff
-@@ -32,6 +32,8 @@ class BackNoisesSettingVM:ObservableObject {
-         }
-         
-         set {
-+            // Preferences is a class, so changing its property doesn't fire @Published.
-+            objectWillChange.send()
-             preferences.automaticallyStopPlayNoiseTime = newValue
-         }
-     }
-@@ -41,6 +43,7 @@ class BackNoisesSettingVM:ObservableObject {
-             preferences.volume
-         }
-         set {
-+            objectWillChange.send()
-             preferences.volume = newValue
-         }
-     }
-```
-
-**File**: `Modules/Sources/AppFeature/Features/Settings/Customize/CustomizeView.swift` (modified, +3/-0)
-```diff
-@@ -115,13 +115,16 @@ private struct CustomizeRowView: View {
-     private var extraSettingsButton: some View {
-         if item.type == .hideMenubarIcons {
-             Button {
-+                // Preferences is a class, so changing its property doesn't fire @Published.
-+                preferencesvm.objectWillChange.send()
-                 preferencesvm.preferences.menubarCollaspable.toggle()
-             } label: {
-                 Text(extraSettingsActionTitle)
-             }
-             .accessibilityLabel(Text(extraSettingsAccessibilityLabel))
-         } else if item.type == .radioStation || item.type == .backNoises {
-             Button {
-+                preferencesvm.objectWillChange.send()
-                 preferencesvm.preferences.radioEnable.toggle()
-                 if preferencesvm.preferences.radioEnable {
-                     OwnPlaybackController.shared.setRemoteCommandsEnabled(true)
-```
-
-**File**: `Modules/Sources/AppFeature/Features/Settings/DimScreen/DimScreenSettingVM.swift` (modified, +3/-0)
-```diff
-@@ -64,6 +64,8 @@ class DimScreenSettingVM: ObservableObject {
-             preferences.autoDimScreenTime
-         }
-         set {
-+            // Preferences is a class, so changing its property doesn't fire @Published.
-+            objectWillChange.send()
-             preferences.autoDimScreenTime = newValue
-         }
-     }
-@@ -73,6 +75,7 @@ class DimScreenSettingVM: ObservableObject {
-             preferences.syncExternalBrightness
-         }
-         set {
-+            objectWillChange.send()
-             preferences.syncExternalBrightness = newValue
-         }
-     }
-```
-
-**File**: `Modules/Sources/AppFeature/Features/Settings/General/GeneralVM.swift` (modified, +5/-0)
-```diff
-@@ -78,6 +78,8 @@ class GeneralVM: ObservableObject {
-             preferences.currentMenubarIcon
-         }
-         set {
-+            // Preferences is a class, so changing its property doesn't fire @Published.
-+            objectWillChange.send()
-             preferences.currentMenubarIcon = newValue
-         }
-     }
-@@ -87,6 +89,7 @@ class GeneralVM: ObservableObject {
-             preferences.showAds
-         }
-         set {
-+            objectWillChange.send()
-             preferences.showAds = newValue
-         }
-     }
-@@ -96,6 +99,7 @@ class GeneralVM: ObservableObject {
-             preferences.showDesktopPet
-         }
-         set {
-+            objectWillChange.send()
-             preferences.showDesktopPet = newValue
-         }
-     }
-@@ -136,6 +140,7 @@ class GeneralVM: ObservableObject {
-         }
- 
-         set {
-+            objectWillChange.send()
-             preferences.checkUpdateOnLaunch = newValue
-         }
-     }
-```
-
-**File**: `Modules/Sources/AppFeature/Features/Settings/KeepAwake/KeepAwakeSettingVM.swift` (modified, +6/-0)
-```diff
-@@ -19,6 +19,8 @@ class KeepAwakeSettingVM: ObservableObject {
-             preferences.autoStopKeepAwakeMode.boolValue
-         }
-         set {
-+            // Preferences is a class, so changing its property doesn't fire @Published.
-+            objectWillChange.send()
-             preferences.autoStopKeepAwakeMode = newValue.intValue
-         }
-     }
-@@ -37,6 +39,7 @@ class KeepAwakeSettingVM: ObservableObject {
-             preferences.autoStopKeepAwakeTime
-         }
-         set {
-+            objectWillChange.send()
-             preferences.autoStopKeepAwakeTime = newValue
-         }
-     }
-@@ -48,6 +51,7 @@ class KeepAwakeSettingVM: ObservableObject {
-             return Date(timeIntervalSince1970: timestamp)
-         }
-         set {
-+            objectWillChange.send()
-             preferences.autoStopKeepAwakeStartDate = newValue.timeIntervalSince1970 + timeZoneDifference
-         }
-     }
-@@ -59,6 +63,7 @@ class KeepAwakeSettingVM: ObservableObject {
-         }
-         
-         set {
-+            objectWillChange.send()
-             preferences.autoStopKeepAwakeEndDate = newValue.timeIntervalSince1970 + timeZoneDifference
-         }
-     }
-@@ -68,6 +73,7 @@ class KeepAwakeSettingVM: ObservableObject {
-             preferences.autoStopKeepAwakeOnSleep
-         }
-         set {
-+            objectWillChange.send()
-             preferences.autoStopKeepAwakeOnSleep = newValue
-         }
-     }
-```
-
-**File**: `Modules/Sources/AppFeature/Features/Settings/NightShift/NightShiftSettingsVM.swift` (modified, +5/-0)
-```diff
-@@ -19,6 +19,8 @@ class NightShiftSettingsVM: ObservableObject {
-             preferences.nightShiftStrength
-         }
-         set {
-+            // Preferences is a class, so changing its property doesn't fire @Published.
-+            objectWillChange.send()
-             if newValue < 0.1 { // Strength isn't allow to set below 10%
-                 preferences.nightShiftStrength = 0.1
-             } else {
-@@ -32,6 +34,7 @@ class NightShiftSettingsVM: ObservableObject {
-             preferences.isNightShiftScheduleOn
-         }
-         set {
-+            objectWillChange.send()
-             preferences.isNightShiftScheduleOn = newValue
-         }
-     }
-@@ -42,6 +45,7 @@ class NightShiftSettingsVM: ObservableObject {
-             return Date(timeIntervalSince1970: timestamp)
-         }
-         set {
-+            objectWillChange.send()
-             preferences.nightShiftStartDate = newValue.timeIntervalSince1970 + timeZoneDifference
-         }
-     }
-@@ -53,6 +57,7 @@ class NightShiftSettingsVM: ObservableObject {
-         }
- 
-         set {
-+            objectWillChange.send()
-             preferences.nightShiftEndDate = newValue.timeIntervalSince1970 + timeZoneDifference
-         }
-     }
-```
-
-**File**: `Modules/Sources/AppFeature/Features/Settings/PomodoroTimer/PomodoroTimerSettingVM.swift` (modified, +7/-0)
-```diff
-@@ -33,6 +33,8 @@ class PomodoroTimerSettingVM:ObservableObject {
-             return preferences.workDuration
-         }
-         set {
-+            // Preferences is a class, so changing its property doesn't fire @Published.
-+            objectWillChange.send()
-             preferences.workDuration = newValue
-         }
-     }
-@@ -42,6 +44,7 @@ class PomodoroTimerSettingVM:ObservableObject {
-             return preferences.restDuration
-         }
-         set {
-+            objectWillChange.send()
-             preferences.restDuration = newValue
-         }
-     }
-@@ -51,6 +54,7 @@ class PomodoroTimerSettingVM:ObservableObject {
-             return preferences.restAlert
-         }
-         set {
-+            objectWillChange.send()
-             preferences.restAlert = newValue
-         }
-     }
-@@ -60,6 +64,7 @@ class PomodoroTimerSettingVM:ObservableObject {
-             return preferences.workAlert
-         }
-         set {
-+            objectWillChange.send()
-             preferences.workAlert = newValue
-         }
-     }
-@@ -69,6 +74,7 @@ class PomodoroTimerSettingVM:ObservableObject {
-             return preferences.allowNotificationAlert
-         }
-         set {
-+            objectWillChange.send()
-             preferences.allowNotificationAlert = newValue
-         }
-     }
-@@ -78,6 +84,7 @@ class PomodoroTimerSettingVM:ObservableObject {
-             return preferences.cycleCount
-         }
-         set {
-+            objectWillChange.send()
-             preferences.cycleCount = newValue
-         }
-     }
-```
-
-**File**: `Modules/Sources/AppFeature/Features/Settings/Radio/RadioSettingVM.swift` (modified, +4/-0)
-```diff
-@@ -20,6 +20,8 @@ class RadioSettingVM: ObservableObject {
-             preferences.volume
-         }
-         set {
-+            // Preferences is a class, so changing its property doesn't fire @Published.
-+            objectWillChange.send()
-             preferences.volume = newValue
-         }
-     }
-@@ -29,6 +31,7 @@ class RadioSettingVM: ObservableObject {
-             preferences.allNotificationChangingStation
-         }
-         set {
-+            objectWillChange.send()
-             preferences.allNotificationChangingStation = newValue
-         }
-     }
-@@ -38,6 +41,7 @@ class RadioSettingVM: ObservableObject {
-             preferences.allNotificationTrack
-         }
-         set {
-+            objectWillChange.send()
-             preferences.allNotificationTrack = newValue
-         }
-     }
+@@ -28,7 +28,8 @@ class UpdateVM: ObservableObject {
+             case let .success(path):
+                 self.openDMG(path: path)
+                 DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+-                    NSApp.terminate(self)
++                    // This block holds the main queue, which quitting has to wait for.
++                    AppRelauncher.onRunLoop { NSApp.terminate(nil) }
+                 }
+             case let .failure(error):
+                 Logger.settings.error("\(error.localizedDescription)")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #251** (2027-01-01): Show the right Low Power Mode state on Macs with High Power Mode (@y-u-s-u-f)
+- **PR #250** (closed): Support AI API in the OpenAI-compatible settings (@deepa-wagent)
+- **PR #247** (2026-12-28): Support MartLLM in the OpenAI-compatible settings (@al-global-tech)
 - **PR #246** (2026-12-27): Support TrustedRouter in the OpenAI-compatible settings (@jperla)
 - **PR #236** (2026-11-18): Fix high CPU usage from system monitor menu bar indicators (@laakal)
 - **PR #233** (2026-11-14): Fix and improve Hide Menu Bar Icons feature (@seanjseymour)
-- **PR #229** (2026-10-28): Add option to turn off Keep Awake after manual sleep (@oecer)
-- **PR #221** (2026-09-24): Add settings export/import (Backup section) (@oecer)
-- **PR #219** (2026-09-19): Revise OnlyRemote section in README.md (@jacklandrin)
 
 ---
 
@@ -2159,70 +1418,43 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. let models be chosen and keys kept on the Model Providers page
+## X. Empirical Invariant Guard in LowPowerModeSwitch.swift
 
 **RULE**:
-When implementing operations in `Localization/Localizable.xcstrings`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Modules/Sources/AppFeature/EverySwitch/LowPowerModeSwitch.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `49b0f8da`: let models be chosen and keys kept on the Model Providers page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a90b7a09`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Localization/Localizable.xcstrings`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/AppFeature/EverySwitch/LowPowerModeSwitch.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    "The API key could not be saved in the keychain." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klíč API se nepodařilo uložit do klíčenky."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der API-Schlüssel konnte nicht im Schlüsselbund gesichert werden."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The API key could not be saved in the keychain."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo guardar la clave API en el llavero."
-          }
-        },
-        "fil" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hindi ma-save ang API key sa keychain."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La clé API n’a pas pu être enregistrée dans le trousseau."
-          }
-        },
-        "hr" : {
+            return isLowPowerModeOn(pmsetOutput: result)
+
+    /// Macs that support High Power Mode report `powermode` (0 normal, 1 low, 2 high)
+    /// in place of `lowpowermode` (0 or 1).
+    static func isLowPowerModeOn(pmsetOutput: String) -> Bool {
+        var settings: [Substring: Substring] = [:]
+        for line in pmsetOutput.split(whereSeparator: \.isNewline) {
+            let fields = line.split(whereSeparator: \.isWhitespace)
+            guard fields.count >= 2 else { continue }
+            settings[fields[0]] = fields[1]
+        }
+        return (settings["powermode"] ?? settings["lowpowermode"]) == "1"
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            return result.contains("1")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `49b0f8da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a90b7a09` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
