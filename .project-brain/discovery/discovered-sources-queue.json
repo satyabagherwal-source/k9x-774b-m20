@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T19:30:44.538Z",
+  "updated_at": "2027-01-01T20:04:45.399Z",
   "stats": {
-    "total_discovered": 25419,
-    "approved_pending_harvest": 24171,
+    "total_discovered": 25421,
+    "approved_pending_harvest": 24173,
     "harvested_count": 0,
     "rejected_count": 1248,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24165,
+      "COMMUNITY_AND_EXPERT": 24167,
       "OFFICIAL_DOCUMENTATION": 724,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -550518,6 +550518,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
         "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-337DB222BC43": {
+      "id": "SRC-337DB222BC43",
+      "url": "https://app.coderabbit.ai/change-stack/meshery/meshery/pull/28133?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "title": "https://app.coderabbit.ai/change-stack/meshery/meshery/pull/28133?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T20:04:44.864Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-4D8FF7728A10": {
+      "id": "SRC-4D8FF7728A10",
+      "url": "https://discuss.meshery.io`/",
+      "title": "https://discuss.meshery.io`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T20:04:45.399Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
       }
     }
   }

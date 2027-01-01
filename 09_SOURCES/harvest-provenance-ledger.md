@@ -23471,3 +23471,8 @@ Every entry in this ledger must capture:
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `551ea5b9` | Multi-dimensional audit evidence | 2027-01-01T19:30:24.966Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ebdf4efa` | Multi-dimensional audit evidence | 2027-01-01T19:30:38.820Z |
 | `learn-huggingface-black-forest-labs-flung-8b` | `https://huggingface.co/black-forest-labs/flung-8b` | `hf-black-f` | Multi-dimensional audit evidence | 2027-01-01T19:47:13.069Z |
+| `learn-huggingface-strata-engine-qwen4-35b-a3b-strata` | `https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2027-01-01T20:04:19.369Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `7e841c0b` | Multi-dimensional audit evidence | 2027-01-01T20:04:22.268Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `b29e62e2` | Multi-dimensional audit evidence | 2027-01-01T20:04:31.079Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `e88ecb79` | Multi-dimensional audit evidence | 2027-01-01T20:04:35.553Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `46592703` | Multi-dimensional audit evidence | 2027-01-01T20:04:36.908Z |

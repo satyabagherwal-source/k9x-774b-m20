@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T20:33:28.283Z",
+  "timestamp": "2027-01-01T20:04:45.703Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T20:33:28.283Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T20:04:45.703Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery-meshery-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `3d527731`  
+> **Source Version**: `b29e62e2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T20:33:18.697Z  
+> **Timestamp**: 2027-01-01T20:04:29.061Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T20:33:18.691Z  
+> **Harvest Timestamp**: 2027-01-01T20:04:29.056Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12676 stars
+- **Stars / Engagement**: 12846 stars
 
 ---
 
@@ -832,11 +832,17 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26917** (2026-12-25): **fix(server): handle ignored errors in RemoteProvider.GetConnections**
-  *Symptoms*: Fixes #26913  RemoteProvider.GetConnections ignored errors from url.Parse, http.NewRequest and io.ReadAll. These are now returned as MeshKit errors. Non-200 responses are still reported with their status code.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Connection retrieval now reports URL, request-construction, and response-body read errors instead of silently ignoring them.   * Non-successful responses continue to report the HTTP status and response details.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #28143** (2027-01-01): **[Docs] Clarify relationship folder path and versioning **
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #28070  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  <!-- Thank you for contributing to Meshery!   Contributing Conventions:  1. Include descriptive PR titles with [<component-name>] prepended. 2. Build and test your changes before submitting a PR.  3. Sign your commits. 4. Include before and after screenshots/terminal output.  By following the community's contribution conventions upfront, the review process will  be accelerated and your PR merged more quickly. --> 
+  **Post-Mortem & Fix Analysis**:
+  > Yay, your first pull request! :thumbsup: A contributor will be by to give feedback soon. In the meantime, you can find updates in the [#github-notifications](https://mesheryio.slack.com/archives/CLVT4TSG4) channel in the [community Slack](https://slack.meshery.io). Be sure to double-check that you have signed your commits. Here are instructions for [making signing an implicit activity while performing a commit](https://docs.meshery.io/project/contributing#general-contribution-flow). 
+  > ### ⚠️ Auto-Merge Not Possible  This pull request **cannot** be auto-merged because it contains files outside of the `docs/meetings/` directory.  **Files outside allowed directory:** - `docs/content/en/project/contributing/models/relationships.md`  **What to do:** - If this PR should only update meeting minutes, please remove the files that are not in `docs/meetings/` - If this PR intentionally includes other changes, it will need manual review and approval  The auto-merge workflow is designed **strictly** for meeting minutes updates only.
 
-- **Issue #26914** (2026-12-25): **fix(server): handle errors in GetConnections request creation and body reading**
-  *Symptoms*: Fixes #26913 ## What Changed  - Added error handling when creating the HTTP request in `GetConnections`. - Added error handling when reading the response body in `GetConnections`, distinguishing between HTTP OK and error status codes. - Added unit tests covering error scenarios for `GetConnections` request creation, body reading, and JSON parsing.  ✅ Low: The change is a well-bounded bug fix that improves error handling and robustness in GetConnections along with thorough test coverage.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"ca229413ee33a6f5f2df97874310c87c5080aa3d","steps":[{"step":"intent","status":"skipped"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live_validation":{"verdict":"go","live":3,"total":3}} -->  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Connection retrieval now reports failures to construct a request instead of silently continuing.   * Response body read failures now return an error for both successful and unsuccessful server responses. Errors for unsuccessful responses include t
+- **Issue #28133** (2027-01-01): **chore(server): remove unused helpers and channel constructors**
+  *Symptoms*: ## Intent  Remove server helpers and channel constructors that nothing calls, plus the types and imports only they used. Removals only, no behavior change.  ## What Changed  - Removed unused channel types and constructors (`BrokerPublishPayload`, `BrokerPublishChannel`, `NewBrokerPublishChannel`, and `BrokerPublishChannel.Stop` in `server/internal/channels/broker.go`; `MeshSyncChannel`, `NewMeshSyncChannel`, and `MeshSyncChannel.Stop` in `server/internal/channels/meshsync.go`). - Removed unused GraphQL broker event helpers (`CheckIfBrokerEventExistsInArray`, `GetMesheryBrokerEventTypesFromArray`, and `GetMesheryBrokerEventTypes`) and the unused `github.com/meshery/meshkit/broker` import from `server/internal/graphql/model/helpers.go`. - Deleted `server/models/configuration_helper.go` (`ConfigurationChannel`, `NewConfigurationHelper`, and its `Subscribe*`/`Publish*` methods) and removed `GetApplicationTypes` from `server/models/meshery_application.go` and `VerifyMesheryProvider` from `server/models/providers.go`.  ✅ Low: All 6 changed files contain only deletions of unreferenced symbols and one now-unused import (0 insertions, 158 deletions) with no remaining repository references and no behavioral change.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"25b395633690227b757a5fa87a6aff6e8cb643e8","steps":[{"step":"intent","status":"completed"},{"step":"rebase","status":"completed"},{"step":"r
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/28133?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <a href="https://app.coderabbit.ai/change-stack/mesh
+  >            **Commit SHA:** `25b395633690227b757a5fa87a6aff6e8cb643e8`      ### END-TO-END TESTS  - Testing started at: January 1st 2027, 7:07:09 pm  **📦 Test Result Summary**  - ✅ 27 passed - ❌ 0 failed - ⚠️ 0 flaked - ⏩ 0 skipped  ⌛ _Duration: 3 minutes and 31 seconds_  **Overall Result**: 👍 All tests passed.    <details>     <summary>[Show/Hide] Test Result Details</summary>     <div markdown="1">  | Test | Provider | Browser | Test Case | Tags | Result | | :---: | :---: | :---: | :--- | :---: | :---: | | 1 | Local | chromium-local-provider | an unknown resource category falls back to Overview |  | ✅ | | 2 | Local | chromium-local-provider | Apply a watch-scope and broker service override to a connected cluster | controllers-config, cut:api-connection-controllers-config, client:ui, required-in-ci | ✅ | | 3 | Local | chromium-local-provider | Clear a per-connection override and the server-wide default applies again | controllers-config, cut:api-connection-controllers-config, client:
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,795 +859,357 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `29a0adcf` (2026-12-25)
-**Commit Message**: fix(server): return 400 Bad Request for malformed client patternFile
+### Incident Patch 1: `10866acd` (2027-01-01)
+**Commit Message**: Merge pull request #28129 from Siddhesh-source/fix/analyzer-skip-ignored
 
-Return http.StatusBadRequest instead of http.StatusInternalServerError in PatternFileHandler when client-supplied patternFile fails IsDesignInAlpha2Format parsing, while preserving the structured MeshKit JSON error response via writeMeshkitError. Add TestPatternFileHandler_RejectsMalformedPatternFile regression test.
+[Server] Skip ignored components in the security analyzer
 
-Signed-off-by: zeroCache05 <[REDACTED_EMAIL]>
-
-**File**: `server/handlers/design_engine_handler.go` (modified, +1/-1)
+**File**: `server/policies/security/analyzer.go` (modified, +3/-2)
 ```diff
-@@ -110,7 +110,7 @@ func (h *Handler) PatternFileHandler(
- 		event := events.NewEvent().ActedUpon(payload.PatternID).FromSystem(*h.SystemID).FromOwner(userID).WithCategory("pattern").WithAction("view").WithDescription("Failed to parse design").WithMetadata(patternErrorEventMetadata(r, payload.PatternID, "", "", err)).Build()
- 		h.persistAndPublish(provider, token, userID, event)
- 		h.log.Error(err)
--		writeMeshkitError(rw, err, http.StatusInternalServerError)
-+		writeMeshkitError(rw, err, http.StatusBadRequest)
- 		return
- 	}
+@@ -46,12 +46,13 @@ type Report struct {
  
+ // Analyze evaluates d for pre-deploy security risks (SEC-RBAC-001, SEC-NET-001,
+ // SEC-SECRET-001) in deterministic order. Annotation-only components and
+-// relationships are ignored.
++// relationships are skipped, and so are components with status ignored, because
++// deploy leaves them out.
+ func Analyze(d design.PatternFile) Report {
+ 	var comps []*component.ComponentDefinition
+ 	byID := make(map[string]*component.ComponentDefinition, len(d.Components))
+ 	for _, c := range d.Components {
+-		if c == nil || c.Metadata.IsAnnotation {
++		if c == nil || c.Metadata.IsAnnotation || (c.Status != nil && *c.Status == component.Ignored) {
+ 			continue
+ 		}
+ 		comps = append(comps, c)
 ```
 
-**File**: `server/handlers/design_engine_handler_test.go` (modified, +62/-0)
+**File**: `server/policies/security/network_test.go` (modified, +50/-0)
 ```diff
-@@ -1022,3 +1022,65 @@ func TestExtractWaitTimeout(t *testing.T) {
- 		})
- 	}
- }
-+
-+// TestPatternFileHandler_RejectsMalformedPatternFile verifies that malformed
-+// client-supplied patternFile content returns HTTP 400 with the structured
-+// MeshKit error envelope rather than HTTP 500.
-+func TestPatternFileHandler_RejectsMalformedPatternFile(t *testing.T) {
-+	log, err := logger.New("design-engine-malformed-test", logger.Options{})
-+	if err != nil {
-+		t.Fatalf("failed to build a logger: %v", err)
-+	}
-+
-+	systemID := uuid.Must(uuid.NewV4())
-+	h := &Handler{
-+		log:      log,
-+		SystemID: &systemID,
-+	}
-+
-+	body, err := json.Marshal(models.MesheryPatternFileDeployPayload{
-+		PatternFile: "invalid: [",
-+	})
-+	if err != nil {
-+		t.Fatalf("failed to encode payload: %v", err)
-+	}
-+
-+	req := httptest.NewRequest(http.MethodPost, "/api/pattern/deploy", bytes.NewReader(body))
-+	req = req.WithContext(context.WithValue(req.Context(), models.TokenCtxKey, "test-token"))
-+	rw := httptest.NewRecorder()
-+
-+	h.PatternFileHandler(rw, req, &models.Preference{}, &models.User{ID: uuid.Must(uuid.NewV4())}, nil)
-+
-+	if rw.Code != http.StatusBadRequest {
-+		t.Fatalf("status = %d, want %d; body: %s", rw.Code, http.StatusBadRequest, rw.Body.String())
-+	}
-+
-+	if ct := rw.Header().Get("Content-Type"); !strings.HasPrefix(ct, "application/json") {
-+		t.Errorf("Content-Type = %q, want application/json", ct)
-+	}
-+
-+	var resp struct {
-+		Error                string   `json:"error"`
-+		Code                 string   `json:"code"`
-+		Severity             string   `json:"severity"`
-+		ProbableCause        []string `json:"probableCause"`
-+		SuggestedRemediation []string `json:"suggestedRemediation"`
-+		LongDescription      []string `json:"longDescription"`
-+	}
-+	if err := json.Unmarshal(rw.Body.Bytes(), &resp); err != nil {
-+		t.Fatalf("response is not valid JSON: %v; body: %s", err, rw.Body.String())
-+	}
-+
-+	if resp.Code != ErrPatternFileCode {
-+		t.Errorf("code = %q, want %q", resp.Code, ErrPatternFileCode)
-+	}
-+	if resp.Error == "" {
-+		t.Errorf("expected non-empty error field; body: %s", rw.Body.String())
-+	}
-+	if resp.Severity == "" {
-+		t.Errorf("expected non-empty severity field; body: %s", rw.Body.String())
-+	}
-+	if len(resp.ProbableCause) == 0 || len(resp.SuggestedRemediation) == 0 || len(resp.LongDescription) == 0 {
-+		t.Errorf("expected MeshKit metadata slices to be populated, got %+v", resp)
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `9daadaea` (2026-12-25)
-**Commit Message**: Merge pull request #26690 from Medhansh-741/fix/windows-docker-kubeconfig
-
-[mesheryctl] Mount the user's kubeconfig on Windows with Docker
-
-**File**: `docs/content/en/installation/docker/_index.md` (modified, +3/-1)
-```diff
-@@ -23,7 +23,7 @@ Start Meshery:
- 
- ### Customizing Kubernetes Configuration Location
- 
--By default, Meshery Server looks for Kubernetes configuration in the `$HOME/.kube` directory of the user it runs as, and `mesheryctl` mounts your `$HOME/.kube` there read-only. To use a different location, set the `KUBECONFIG_FOLDER` environment variable and mount the folder into the `meshery` container.
-+By default, Meshery Server looks for Kubernetes configuration in the `$HOME/.kube` directory of the user it runs as, and `mesheryctl` mounts your `$HOME/.kube` there read-only. On Windows, it mounts `%USERPROFILE%\.kube`, or `%HOME%\.kube` if `HOME` is set and that folder has a `config` file. To connect a minikube cluster on Windows, follow the [Minikube]({{< ref "installation/kubernetes/minikube/index.md" >}}) guide, including its steps for the Docker driver. Its `mesheryctl connection create --type minikube` command reads `%USERPROFILE%\.kube\config` unless `KUBECONFIG` is set. To use a different location, set the `KUBECONFIG_FOLDER` environment variable and mount the folder into the `meshery` container.
- 
- `mesheryctl system start` rewrites the `meshery` service in `~/.meshery/meshery.yaml` each time it starts, so edits to that file do not persist. To use a custom kubeconfig location, run Meshery with Docker Compose directly, using a copy of [`install/docker/docker-compose.yaml`](https://github.com/meshery/meshery/blob/master/install/docker/docker-compose.yaml), and change the `meshery` service:
- 
-@@ -34,6 +34,8 @@ By default, Meshery Server looks for Kubernetes configuration in the `$HOME/.kub
-     volumes:
-       - /custom/path/to/.kube:/custom/path/to/.kube:ro` >}}
- 
-+On Windows, also remove the `$HOME/.kube` and `$HOME/.minikube` volumes from your copy.
-+
- Then start it with `docker compose up -d`. A custom location is useful when you are:
- 
- - Providing a Meshery deployment with a predefined Kubernetes context
-```
-
-**File**: `mesheryctl/internal/cli/root/system/start.go` (modified, +1/-0)
-```diff
-@@ -311,6 +311,7 @@ func configureDockerServices(currCtx *config.Context, mesheryImageVersion, callb
- 	}
- 
- 	for name, service := range allowedServices {
-+		service.Volumes = utils.HostVolumes(service.Volumes)
- 		utils.ViperCompose.Set(fmt.Sprintf("services.%s", name), service)
- 		if err := utils.ViperCompose.WriteConfig(); err != nil {
- 			return "", "", ErrWriteConfig(err)
-```
-
-**File**: `mesheryctl/internal/cli/root/system/start_volume_test.go` (modified, +57/-0)
-```diff
-@@ -5,6 +5,7 @@ import (
- 	"maps"
+@@ -6,6 +6,7 @@ import (
  	"os"
  	"path/filepath"
-+	"runtime"
- 	"slices"
- 	"testing"
- 
-@@ -101,3 +102,59 @@ volumes:
- 		})
- 	}
- }
-+
-+// TestConfigureDockerServicesMountsKubeconfig verifies that the compose file
-+// mesheryctl writes on start mounts the user's .kube folder. Windows normally
-+// has no HOME, but some shells there set it, so both are covered.
-+func TestConfigureDockerServicesMountsKubeconfig(t *testing.T) {
-+	for _, homeSet := range []bool{true, false} {
-+		name := "HOME set"
-+		if !homeSet {
-+			name = "HOME not set"
-+		}
-+		t.Run(name, func(t *testing.T) {
-+			if !homeSet && runtime.GOOS != "windows" {
-+				t.Skip("only Windows finds the home folder without HOME")
-+			}
-+			isolateComposeGlobals(t)
-+
-+			home := t.TempDir()
-+			require.NoError(t, os.Mkdir(filepath.Join(home, ".kube"), 0o700))
-+			require.NoError(t, os.WriteFile(filepath.Join(home, ".kube", "config"), nil, 0o600))
-+			t.Setenv("HOMEDRIVE", "")
-+			t.Setenv("HOMEPATH", "")
-+			t.Setenv("USERPROFILE", home)
-+			t.Setenv("HOME", home)
-+			if !homeSet {
-+				require.NoError(t, os.Unsetenv("HOME"))
-+			}
-+
-+			composeFile := filepath.Join(t.TempDir(), "meshery.yaml")
-+			require.NoError(t, os.WriteFile(composeFile, []byte("services:\n  meshery:\n    image: meshery/meshery:stable-latest\n"), 0o600))
-+			utils.ViperCompose.SetConfigFile(composeFile)
-+			require.NoError(t, utils.ViperCompose.ReadInConfig())
-+
-+			_, _, err := configureDockerServices(&config.Context{
-+				Endpoint: "http://localhost:9081",
-+				Channel:  "stable",
-+			}, "latest", "")
-+			require.NoError(t, err)
-+
-+			project, err := utils.LoadProject(context.Background(), composeFile)
-+			require.NoError(t, err)
-+
-+			mounts := map[string]string{}
-+			for _, mount := range project.Services["meshery"].Volumes {
-+				mounts[mount.Target] = filepath.Clean(mount.Source)
-+			}
-+			want := map[string]string{
-+				"/home/appuser/.kube":           filepath.Join(home, ".kube"),
-+				"/home/appuser/.meshery/config": "meshery-config",
-+			}
-+			if runtime.GOOS != "windows" {
-+				want[filepath.Join(home, ".minikube")] = filepath.Join(home, ".minikube")
-+			}
-+			require.Equal(t, want, mounts)
-+		})
-+	}
-+}
-```
-
-**File**: `mesheryctl/pkg/utils/compose.go` (modified, +43/-0)
-```diff
-@@ -18,6 +18,7 @@ import (
- 	"context"
- 	"fmt"
- 	"io"
-+	"runtime"
- 	"sort"
- 	"strings"
- 	"sync"
-@@ -31,6 +32,7 @@ import (
- 	"github.com/docker/compose/v2/pkg/compose"
- 	"github.com/docker/docker/api/types/container"
- 	"github.com/docker/docker/api/types/filters"
-+	"k8s.io/client-go/util/homedir"
- )
- 
- // ComposeClient is a wrapper around the docker compose library
-@@ -65,6 +67,47 @@ func NewComposeClient() (*ComposeClient, error) {
- 	}, nil
- }
- 
-+// HostVolumes returns the volumes of a built-in service in a form Docker can
-+// mount on this machine. Only Windows needs a change, see windowsVolumes.
-+func HostVolumes(volumes []string) []string {
-+	if runtime.GOOS != "windows" {
-+		return volumes
-+	}
-+	return windowsVolumes(homedir.HomeDir(), volumes)
-+}
-+
-+// windowsVolumes puts the home folder into volumes that start with $HOME.
-+// Windows normally does not set HOME, and compose then mounts an empty folder
-+// instead of the user's .kube folder. HostVolumes finds the home folder the way
-+// kubectl does. As on other systems, KUBECONFIG is not read.
-+//
-+// A volume with $HOME on both sides is left out. That is the .minikube mount: it
-+// repeats the host path because a minikube kubeconfig holds absolute certificate
-+// paths, but a Windows path cannot exist inside a Linux container and Docker
-+// refuses to start one with such a mount.
-+func windowsVolumes(home string, volumes []string) []string {
-+	// Not expected in practice: HomeDir falls back to USERPROFILE, and mesheryctl
-+	// exits at startup when that is not set (SetFileLocation). There is no folder
-+	// to put in, so the volumes stay as they are.
-+	if home == "" {
-+		return volumes
-+	}
-+	// compose reads a single $ as the start of a variable
-+	home = strings.ReplaceAll(home, "$", "$$")
-+
-+	converted := make([]string, 0, len(volumes))
-+	for _, volume := range volumes {
-+		if path, ok := strings.CutPrefix(volume, "$HOME/"); ok {
-+			if strings.Contains(path, ":$HOME/") {
-+				continue
-+			}
-+			volume = home + "/" + path
-+		}
-+		converted = append(converted, volume)
-+	}
-+	return converted
-+}
-+
- // LoadProject loads a compose project from the given file path
- func LoadProject(ctx context.Context, composefile string) (*types.Project, error) {
- 	projectOptions, err := cli.NewProjectOptions(
-```
-
-**File**: `mesheryctl/pkg/utils/compose_test.go` (modified, +83/-0)
-```diff
-@@ -1,6 +1,10 @@
- package utils
- 
- import (
-+	"context"
-+	"os"
-+	"path/filepath"
+ 	"reflect"
 +	"slices"
+ 	"sort"
  	"testing"
  
- 	"github.com/docker/compose/v2/pkg/api"
-@@ -245,3 +249,82 @@ func Test_canonicalContainerName(t *testing.T) {
- 		})
+@@ -357,6 +358,55 @@ func TestAnalyze_NetworkExposureAndPolicyTypes(t *testing.T) {
  	}
  }
+ 
++// Deploy leaves out ignored components, such as a Helm chart's disabled
++// NetworkPolicy, so they must neither protect a workload nor be reported.
++func TestAnalyze_SkipsIgnoredComponents(t *testing.T) {
++	exposed := []*component.ComponentDefinition{
++		webWorkload("00000000-0000-4000-8000-000000000101", "prod"),
++		webService("00000000-0000-4000-8000-000000000102", "prod", "LoadBalancer"),
++	}
++	policy := makeComp("00000000-0000-4000-8000-000000000103", "NetworkPolicy", "web-np", map[string]interface{}{
++		"metadata": map[string]interface{}{"name": "web-np", "namespace": "prod"},
++		"spec": map[string]interface{}{
++			"podSelector": map[string]interface{}{"matchLabels": map[string]interface{}{"app": "web"}},
++			"policyTypes": []interface{}{"Ingress"},
++			"ingress": []interface{}{map[string]interface{}{
++				"from": []interface{}{map[string]interface{}{"podSelector": map[string]interface{}{}}},
++			}},
++		},
++	}, false)
++	role := makeComp("00000000-0000-4000-8000-000000000104", "ClusterRole", "admin", map[string]interface{}{
++		"rules": []interface{}{map[string]interface{}{
++			"apiGroups": []interface{}{"*"}, "resources": []interface{}{"*"}, "verbs": []interface{}{"*"},
++		}},
++	}, false)
 +
-+func Test_windowsVolumes(t *testing.T) {
-+	tests := []struct {
-+		name    string
-+		home    string
-+		volumes []string
-+		want    []string
++	for _, tc := range []struct {
++		name      string
++		component *component.ComponentDefinition
++		status    component.ComponentDefinitionStatus
++		wantRules []string
 +	}{
-+		{
-+			name:    "built-in meshery service",
-+			home:    `C:\Users\me`,
-+			volumes: Services["meshery"].Volumes,
-+			want:    []string{`C:\Users\me/.kube:/home/appuser/.kube:ro`, "meshery-config:/home/appuser/.meshery/config"},
-+		},
-+		{
-+			name:    "volumes without HOME are kept",
-+			home:    `C:\Users\me`,
-+			volumes: []string{"/var/run/docker.sock:/var/run/docker.sock"},
-+			want:    []string{"/var/run/docker.sock:/var/run/docker.sock"},
-+		},
-+		{
-+			name: "only a volume with HOME on both sides is left out",
-+			home: `C:\Users\me`,
-+			volumes: []string{
-+				"$HOME/.minikube:$HOME/.minikube:ro",
-+				"minikube-data:$HOME/.minikube",
-+				"/data/minikube:$HOME/.minikube",
-+			},
-+			want: []string{"minikube-data:$HOME/.minikube", "/data/minikube:$HOME/.minikube"},
-+		},
-+		{
-+			name:    "unknown home changes nothing",
-+			home:    "",
-+			volumes: []string{"$HOME/.kube:/home/appuser/.kube:ro"},
-+			want:    []string{"$HOME/.kube:/home/appuser/.kube:ro"},
-+		},
-+	}
-+
-+	for _, tc := range tests {
++		{"enabled policy protects the workload", policy, component.Enabled, nil},
++		{"ignored policy does not", policy, component.Ignored, []string{RuleNetUnrestrictedIngress}},
++		{"enabled wildcard role is reported", role, component.Enabled, []string{RuleNetUnrestrictedIngress, RuleRBACWildcard}},
++		{"ignored wildcard role is not", role, component.Ignored, []string{RuleNetUnrestrictedIngress}},
++	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			before := slices.Clone(tc.volumes)
-+			got := windowsVolumes(tc.home, tc.volumes)
-+			if diff := cmp.Diff(tc.want, got); diff != "" {
-+				t.Errorf("windowsVolumes() mismatch (-want +got):\n%s", diff)
++			tc.component.Status = &tc.status
++			report := Analyze(design.PatternFile{Components: append(slices.Clone(exposed), tc.component)})
++			var rules []string
++			for _, f := range report.Findings {
++				rules = append(rules, f.RuleID)
 +			}
-+			if diff := cmp.Diff(before, tc.volumes); diff != "" {
-+				t.Errorf("windowsVolumes() changed its input (-before +after):\n%s", diff)
++			slices.Sort(rules)
++			if !slices.Equal(rules, tc.wantRules) {
++				t.Errorf("rules = %v, want %v", rules, tc.wantRules)
 +			}
 +		})
 +	}
 +}
 +
-+// The paths must survive compose, which splits a volume at its colons and
-+// replaces variables.
-+func Test_windowsVolumes_readByCompose(t *testing.T) {
-+	for _, home := range []string{`C:\Users\me`, `C:\Users\First Last`, `C:\Users\ca$h`} {
-+		t.Run(filepath.Base(home), func(t *testing.T) {
-+			volume := windowsVolumes(home, []string{"$HOME/.kube:/home/appuser/.kube:ro"})[0]
-+			file := filepath.Join(t.TempDir(), "meshery.yaml")
-+			content := "services:\n  meshery:\n    image: meshery\n    volumes:\n      - '" + volume + "'\n"
-+			if err := os.WriteFile(file, []byte(content), 0o600); err != nil {
-+				t.Fatal(err)
-+			}
-+
-+			project, err := LoadProject(context.Background(), file)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			volumes := project.Services["meshery"].Volumes
-+			if len(volumes) != 1 {
-+				t.Fatalf("got %d volumes, want 1", len(volumes))
-+			}
-+			got := volumes[0]
-+			if got.Type != "bind" || got.Source != home+"/.kube" || got.Target != "/home/appuser/.kube" || !got.ReadOnly {
-+				t.Errorf("got %s mount %q -> %q (read-only %t)", got.Type, got.Source, got.Target, got.ReadOnly)
-+			}
-+		})
-+	}
-+}
+ func TestAnalyze_ExplicitTemplateLabelsOverrideSelectorFallback(t *testing.T) {
+ 	w := makeComp("00000000-0000-4000-8000-000000000111", "Deployment", "web", map[string]interface{}{
+ 		"metadata": map[string]interface{}{"name": "web", "namespace": "prod"},
 ```
 
 ---
 
-### Incident Patch 3: `23191284` (2026-12-25)
-**Commit Message**: Merge pull request #26243 from Medhansh-741/fix/helm-import-incomplete-notice
+### Incident Patch 2: `799e172f` (2026-12-30)
+**Commit Message**: fix(server): skip ignored components in the security analyzer
 
-[Server] Warn when a Helm import may be missing disabled resources
+Deploy leaves out components with status ignored, but the analyzer still
+counted them. A disabled NetworkPolicy from a Helm chart hid an exposed
+workload, and a disabled ClusterRole was reported as critical.
 
-**File**: `docs/content/en/guides/configuration-management/import-export-designs.md` (modified, +3/-1)
+Fixes #27759
+
+Signed-off-by: Siddhesh-source <[REDACTED_EMAIL]>
+
+**File**: `server/policies/security/analyzer.go` (modified, +3/-2)
 ```diff
-@@ -92,7 +92,9 @@ as well. Deleting shop will take the worker down with it.
- **I've imported the chart and there's no worker. Will it show up if I open
- the design again?**
+@@ -46,12 +46,13 @@ type Report struct {
  
--No. Look for `metadata.helmDiscoveryIncomplete` in the design.
-+No. Did the import end with a warning that some disabled resources
-+may be missing? Open the notification to see why. You can also look
-+for `metadata.helmDiscoveryIncomplete` in the design.
- Did you get `true` there? See how far you get with `helm template`
- and the same settings in the values file. Say you can turn on
- the worker but as soon as you set `debugging.enabled` to `true`
-```
-
-**File**: `server/handlers/design_import.go` (modified, +52/-16)
-```diff
-@@ -14,6 +14,7 @@ import (
- 	"path"
- 	"strings"
- 	"time"
-+	"unicode/utf8"
- 
- 	"github.com/gofrs/uuid"
- 	serverutils "github.com/meshery/meshery/server/helpers/utils"
-@@ -198,10 +199,13 @@ const (
- 
- // ConvertFileToDesign returns the design file, the type of file that was identified during conversion, and any error
- func ConvertFileToDesign(fileToImport FileToImport, registry *registry.RegistryManager, logger logger.Handler) (pattern.PatternFile, core.IaCFileTypes, error) {
--	return convertFileToDesign(context.Background(), fileToImport, registry, logger, helmDiscoverDisabled)
-+	design, fileType, _, err := convertFileToDesign(context.Background(), fileToImport, registry, logger, helmDiscoverDisabled)
-+	return design, fileType, err
- }
- 
--func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registry *registry.RegistryManager, logger logger.Handler, mode helmConversionMode) (pattern.PatternFile, core.IaCFileTypes, error) {
-+// convertFileToDesign also returns why the search for a Helm chart's disabled
-+// resources was incomplete. That does not fail the conversion.
-+func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registry *registry.RegistryManager, logger logger.Handler, mode helmConversionMode) (_ pattern.PatternFile, _ core.IaCFileTypes, incomplete error, _ error) {
- 
- 	defer trackTime(logger, time.Now(), "ConvertFileToDesign")
- 
-@@ -219,7 +223,7 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
- 
- 	tempDir, err := os.MkdirTemp("", "temp-import")
- 	if err != nil {
--		return emptyDesign, "", fmt.Errorf("failed to create tmp directory %w", err)
-+		return emptyDesign, "", nil, fmt.Errorf("failed to create tmp directory %w", err)
- 	}
- 	defer func() {
- 		if err := os.RemoveAll(tempDir); err != nil && logger != nil {
-@@ -233,20 +237,20 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
- 	trackTime(logger, now, "SanitizeFile")
- 
- 	if err != nil {
--		return emptyDesign, "", err
-+		return emptyDesign, "", nil, err
- 	}
- 
- 	now = time.Now()
- 	identifiedFile, err := files.IdentifyFile(sanitizedFile)
- 	trackTime(logger, now, "IdentifyFile")
- 
- 	if err != nil {
--		return emptyDesign, "", err
-+		return emptyDesign, "", nil, err
- 	}
- 
- 	if identifiedFile.Type == core.MesheryDesign {
- 		design := identifiedFile.ParsedFile.(pattern.PatternFile)
--		return design, identifiedFile.Type, nil
-+		return design, identifiedFile.Type, nil, nil
- 	}
- 
- 	now = time.Now()
-@@ -262,7 +266,7 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
- 	trackTime(logger, now, "ConvertFileToManifest")
- 
- 	if err != nil {
--		return emptyDesign, "", err
-+		return emptyDesign, "", nil, err
- 	}
- 
- 	now = time.Now()
-@@ -271,29 +275,30 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
- 
- 	ch, isChart := identifiedFile.ParsedFile.(*chart.Chart)
- 	if isChart && ctx.Err() != nil {
--		return emptyDesign, "", context.Cause(ctx)
-+		return emptyDesign, "", nil, context.Cause(ctx)
- 	}
- 	empty := errors.Is(err, pCore.ErrEmptyK8sManifest)
- 	if isChart && mode == helmDefaultsOnly && empty {
--		return design, identifiedFile.Type, nil
-+		return design, identifiedFile.Type, nil, nil
- 	}
- 	if isChart && mode == helmDiscoverDisabled && (err == nil || empty) {
- 		now = time.Now()
- 		disabled, discoveryErr := disabledHelmComponents(ctx, ch, manifest, registry, design.Components)
- 		trackTime(logger, now, "FindDisabledHelmResources")
- 		if err := context.Cause(ctx); err != nil {
--			return emptyDesign, "", err
-+			return emptyDesign, "", nil, err
+ // Analyze evaluates d for pre-deploy security risks (SEC-RBAC-001, SEC-NET-001,
+ // SEC-SECRET-001) in deterministic order. Annotation-only components and
+-// relationships are ignored.
++// relationships are skipped, and so are components with status ignored, because
++// deploy leaves them out.
+ func Analyze(d design.PatternFile) Report {
+ 	var comps []*component.ComponentDefinition
+ 	byID := make(map[string]*component.ComponentDefinition, len(d.Components))
+ 	for _, c := range d.Components {
+-		if c == nil || c.Metadata.IsAnnotation {
++		if c == nil || c.Metadata.IsAnnotation || (c.Status != nil && *c.Status == component.Ignored) {
+ 			continue
  		}
- 		if discoveryErr != nil {
- 			// Keep independent settings when Helm rejects an override. A
- 			// conflict or an invalid manifest discards all optional resources.
- 			if empty && len(disabled) == 0 {
--				return emptyDesign, "", discoveryErr
-+				return emptyDesign, "", nil, discoveryErr
- 			}
- 			if design.Metadata == nil {
- 				design.Metadata = &pattern.PatternFile_Metadata{}
- 			}
- 			design.Metadata.Set("helmDiscoveryIncomplete", true)
-+			incomplete = discoveryErr
- 			if logger != nil {
- 				logger.Warn(fmt.Errorf("could not import all disabled resources of the Helm chart: %w", discoveryErr))
- 			}
-@@ -307,10 +312,10 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
- 	}
- 
- 	if err != nil {
--		return emptyDesign, "", err
-+		return emptyDesign, "", nil, err
- 	}
- 
--	return design, identifiedFile.Type, err
-+	return design, identifiedFile.Type, incomplete, err
- }
- 
- func (h *Handler) logErrorGettingUserToken(rw http.ResponseWriter, provider models.Provider, err error, userID core.Uuid, eventBuilder *events.EventBuilder) {
-@@ -429,15 +434,19 @@ func (h *Handler) DesignFileImportHandler(
- 
- 	fileToImport := variant.File
- 
--	design, sourceFileType, err := convertFileToDesign(r.Context(), fileToImport, h.registryManager, h.log, helmDiscoverDisabled)
-+	design, sourceFileType, helmIncomplete, err := convertFileToDesign(r.Co
+ 		comps = append(comps, c)
 ```
 
-**File**: `server/handlers/design_import_helm.go` (modified, +18/-4)
+**File**: `server/policies/security/network_test.go` (modified, +50/-0)
 ```diff
-@@ -221,7 +221,17 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
- 		manifest string
- 		err      error
+@@ -6,6 +6,7 @@ import (
+ 	"os"
+ 	"path/filepath"
+ 	"reflect"
++	"slices"
+ 	"sort"
+ 	"testing"
+ 
+@@ -357,6 +358,55 @@ func TestAnalyze_NetworkExposureAndPolicyTypes(t *testing.T) {
  	}
--	var rejected error
-+	var rejected []error
-+	// Many settings can fail for the same reason, which is kept only once.
-+	seen := map[string]bool{}
-+	reject := func(errs ...error) {
-+		for _, err := range errs {
-+			if err != nil && !seen[err.Error()] {
-+				seen[err.Error()] = true
-+				rejected = append(rejected, err)
-+			}
-+		}
-+	}
- 	var recheckDefaults bool
- 	found := map[helmResourceID]int{}
- 	var disabled []string
-@@ -248,7 +258,7 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
- 	candidates:
- 		for _, candidate := range batch {
- 			if candidate.err != nil {
--				rejected = errHelmSettingRejected
-+				reject(candidate.err)
- 				continue
- 			}
- 			if candidate.manifest == "" {
-@@ -278,7 +288,7 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
- 				}
- 				wg.Wait()
- 				if pair[0].err != nil || pair[1].err != nil {
--					rejected = errHelmSettingRejected
-+					reject(pair[0].err, pair[1].err)
- 					continue
- 				}
- 				for i, expected := range [2]map[helmResourceID]string{again, alternate} {
-@@ -339,7 +349,11 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
- 			return "", err
- 		}
- 	}
--	return strings.Join(disabled, "\n---\n"), rejected
-+	var discoveryErr error
-+	if renderErr := errors.Join(rejected...); renderErr != nil {
-+		discoveryErr = fmt.Errorf("%w: %w", errHelmSettingRejected, renderErr)
-+	}
-+	return strings.Join(disabled, "\n---\n"), discoveryErr
  }
  
- // Kubernetes places a namespaced resource without a namespace in "default".
-```
-
-**File**: `server/handlers/design_import_helm_event_test.go` (added, +211/-0)
-```diff
-@@ -0,0 +1,211 @@
-+package handlers
-+
-+import (
-+	"bytes"
-+	"encoding/json"
-+	"errors"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"testing"
-+	"unicode/utf8"
-+
-+	"github.com/gofrs/uuid"
-+	"github.com/meshery/meshery/server/models"
-+	"github.com/meshery/meshkit/encoding"
-+	"github.com/meshery/meshkit/models/events"
-+	design "github.com/meshery/schemas/models/v1beta3/design"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestImportHelmChartEvent(t *testing.T) {
-+	const imported = "Imported design 'shop' of type 'helm-chart'"
-+	const missing = imported + ". Some of the chart's disabled resources may be missing from it."
-+	api := deploymentTemplate("api", "api:1")
-+	worker := "{{- if .Values.worker.enabled }}\n" + deploymentTemplate("worker", "worker:1") + "{{- end }}\n"
-+	unknownKind := "{{- if .Values.worker.enabled }}\n---\napiVersion: example.com/v1\nkind: ShopWorker\nmetadata: {name: worker}\n{{- end }}\n"
-+	rejected := "{{- if .Values.debugging.enabled }}{{ required \"set logPath\" .Values.logPath }}{{- end }}\n"
++// Deploy leaves out ignored components, such as a Helm chart's disabled
++// NetworkPolicy, so they must neither protect a workload nor be reported.
++func TestAnalyze_SkipsIgnoredComponents(t *testing.T) {
++	exposed := []*component.ComponentDefinition{
++		webWorkload("00000000-0000-4000-8000-000000000101", "prod"),
++		webService("00000000-0000-4000-8000-000000000102", "prod", "LoadBalancer"),
++	}
++	policy := makeComp("00000000-0000-4000-8000-000000000103", "NetworkPolicy", "web-np", map[string]interface{}{
++		"metadata": map[string]interface{}{"name": "web-np", "namespace": "prod"},
++		"spec": map[string]interface{}{
++			"podSelector": map[string]interface{}{"matchLabels": map[string]interface{}{"app": "web"}},
++			"policyTypes": []interface{}{"Ingress"},
++			"ingress": []interface{}{map[string]interface{}{
++				"from": []interface{}{map[string]interface{}{"podSelector": map[string]interface{}{}}},
++			}},
++		},
++	}, false)
++	role := makeComp("00000000-0000-4000-8000-000000000104", "ClusterRole", "admin", map[string]interface{}{
++		"rules": []interface{}{map[string]interface{}{
++			"apiGroups": []interface{}{"*"}, "resources": []interface{}{"*"}, "verbs": []interface{}{"*"},
++		}},
++	}, false)
 +
 +	for _, tc := range []struct {
-+		name       string
-+		templates  string
-+		severity   events.EventSeverity
-+		message    string
-+		reason     string
-+		components int
++		name      string
++		component *component.ComponentDefinition
++		status    component.ComponentDefinitionStatus
++		wantRules []string
 +	}{
-+		{"all disabled resources imported", api + worker, events.Success, imported, "", 2},
-+		{"disabled kind not registered", api + unknownKind, events.Warning, missing, "ShopWorker", 1},
-+		{"Helm rejects one setting", api + worker + rejected, events.Warning, missing, "set logPath", 2},
-+		{"every default disabled and one setting rejected", worker + rejected, events.Warning, missing, "set logPath", 1},
++		{"enabled policy protects the workload", policy, component.Enabled, nil},
++		{"ignored policy does not", policy, component.Ignored, []string{RuleNetUnrestrictedIngress}},
++		{"enabled wildcard role is reported", role, component.Enabled, []string{RuleNetUnrestrictedIngress, RuleRBACWildcard}},
++		{"ignored wildcard role is not", role, component.Ignored, []string{RuleNetUnrestrictedIngress}},
 +	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			f := newImportFixture(t)
-+
-+			var body design.MesheryPatternImportRequestBody
-+			name := "shop"
-+			require.NoError(t, body.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
-+				Name: &name, FileName: "shop.tgz", File: packageHelmChart(t, map[string]string{
-+					"Chart.yaml":          "apiVersion: v2\nname: shop\nversion: 0.1.0\n",
-+					"values.yaml":         "worker:\n  enabled: false\ndebugging:\n  enabled: false\n",
-+					"templates/shop.yaml": tc.templates,
-+				}),
-+			}))
-+			saved := postImport(t, f, body)
-+			var file design.PatternFile
-+			require.NoError(t, encoding.Unmarshal([]byte(saved.PatternFile), &file))
-+			assert.Len(t, file.Components, tc.components)
-+
-+			var event events.Event
-+			require.NoError(t, f.db.First(&event).Error)
-+			assert.Equal(t, tc.severity, event.Severity)
-+			assert.Equal(t, tc.message, event.Description)
-+			if tc.reason == "" {
-+				assert.NotContains(t, event.Metadata, "helmDiscoveryError")
-+			} else {
-+				assert.Contains(t, event.Metadata["helmDiscoveryError"], tc.reason)
++			tc.component.Status = &tc.status
++			report := Analyze(design.PatternFile{Components: append(slices.Clone(exposed), tc.component)})
++			var rules []string
++			for _, f := range report.Findings {
++				rules = append(rules, f.RuleID)
++			}
++			slices.Sort(rules)
++			if !slices.Equal(rules, tc.wantRules) {
++				t.Errorf("rules = %v, want %v", rules, tc.wantRules)
 +			}
 +		})
 +	}
 +}
 +
-+func TestReimportIncompleteHelmDesignEvent(t *testing.T) {
-+	// Only a chart import searches for disabled resources, so importing the
-+	// saved design again does not warn.
-+	f := newImportFixture(t)
-+	var chartBody design.MesheryPatternImportRequestBody
-+	require.NoError(t, chartBody.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
-+		FileName: "shop.tgz", File: packageHelmChart(t, map[string]string{
-+			"Chart.yaml":          "apiVersion: v2\nname: shop\nversion: 0.1.0\n",
-+			"values.yaml":         "debugging:\n  enabled: false\n",
-+			"templates/shop.yaml": deploymentTemplate("api", "api:1") + "{{- if .Values.debugging.enabled }}{{ required \"set logPath\" .Values.logPath }}{{- end }}\n",
-+		}),
-+	}))
-+	first := postImport(t, f, chartBody)
-+	var firstEvent events.Event
-+	require.NoError(t, f.db.First(&firstEvent).Error)
-+	require.Equal(t, events.Warning, firstEvent.Severity)
-+	assert.Contains(t, firstEvent.Metadata["helmDiscoveryError"], "set logPath")
-+
-+	var fileBody design.MesheryPatternImportRequestBody
-+	require.NoError(t, fileBody.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
-+		FileName: "shop.yml", File: []byte(first.PatternFile),
-+	}))
-+	postImport(t, f, fileBody)
-+
-+	var stored []events.Event
-+	require.NoError(t, f.db.Find(&stored).Error)
-+	require.Len(t, stored, 2)
-+	var secondEvent events.Event
-+	require.NoError(t, f.db.First(&secondEvent, "id <> ?", firstEvent.ID).Error)
-+	assert.Equal(t, events.Success, secondEvent.Severity)
-+	assert.NotContains(t, secondEvent.Metadata, "helmDiscoveryError")
-+}
-+
-+func TestImportHelmChartEventTruncatesDiscoveryError(t *testing.T) {
-+	f := newImportFixture(t)
-+	var body design.MesheryPatternImportRequestBody
-+	require.NoError(t, body.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
-+		FileName: "shop.tgz", File: packageHelmChart(t, map[string]string{
-+			"Chart.yaml":  "apiVersion: v2\nname: shop\nversion: 0.1.0\n",
-+			"values.yaml": "debugging:\n  enabled: false\n",
-+			"templates/shop.yaml": deploymentTemplate("api", "api:1") +
-+				`{{- if .Values.debugging.enabled }}{{ required "set logPath ` + strings.Repeat("界", 8192) + `" .Value
+ func TestAnalyze_ExplicitTemplateLabelsOverrideSelectorFallback(t *testing.T) {
+ 	w := makeComp("00000000-0000-4000-8000-000000000111", "Deployment", "web", map[string]interface{}{
+ 		"metadata": map[string]interface{}{"name": "web", "namespace": "prod"},
 ```
 
-**File**: `server/handlers/design_import_helm_test.go` (modified, +41/-3)
+---
+
+### Incident Patch 3: `9b443078` (2027-01-01)
+**Commit Message**: Merge pull request #28122 from debojitdey037/fix/meeting-minutes-auto-merge
+
+ci: enable queued auto-merge with fail-closed head validation for meeting minutes
+
+**File**: `.github/workflows/auto-merge-meeting-minutes.yml` (modified, +273/-49)
 ```diff
-@@ -761,7 +761,7 @@ func TestCanceledLegacyHelmRead(t *testing.T) {
- 	})}
- 	ctx, cancel := context.WithCancel(t.Context())
- 	cancel()
--	_, _, err := convertFileToDesign(ctx, file, nil, nil, helmDefaultsOnly)
-+	_, _, _, err := convertFileToDesign(ctx, file, nil, nil, helmDefaultsOnly)
- 	require.ErrorIs(t, err, context.Canceled)
- }
+@@ -2,8 +2,9 @@
+ # Purpose: Automatically merges pull requests that ONLY modify files in docs/meetings/ directory
+ # This helps expedite the routine process of updating weekly meeting minutes and attendance records.
+ #
+-# Security: Uses COMMUNITY_MANAGER_TOKEN PAT to bypass branch protection for this specific use case.
+-# Validation: Strictly validates that ALL changed files are within docs/meetings/ before merging.
++# Security: Uses COMMUNITY_MANAGER_TOKEN PAT to approve and enable auto-merge for this specific use case.
++# Validation: Strictly validates that ALL changed files are within docs/meetings/ before enabling auto-merge.
++# Merge queue: Auto-merge waits for required checks and merges through GitHub's merge queue.
  
-@@ -777,7 +777,7 @@ func TestLegacyHelmChartWithoutDefaultResources(t *testing.T) {
- 				"values.yaml":         "worker:\n  enabled: false\n",
- 				"templates/shop.yaml": template,
- 			})}
--			design, _, err := convertFileToDesign(t.Context(), file, rm, nil, helmDefaultsOnly)
-+			design, _, _, err := convertFileToDesign(t.Context(), file, rm, nil, helmDefaultsOnly)
- 			require.NoError(t, err)
- 			assert.NotEmpty(t, design.SchemaVersion)
- 			assert.Equal(t, "shop", design.Name)
-@@ -812,7 +812,7 @@ metadata: {name: worker}
- 	ctx, cancel := context.WithCancel(t.Context())
- 	cancel()
- 	for _, mode := range []helmConversionMode{helmDefaultsOnly, helmDiscoverDisabled} {
--		design, _, err = convertFileToDesign(ctx, file, rm, nil, mode)
-+		design, _, _, err = convertFileToDesign(ctx, file, rm, nil, mode)
- 		require.ErrorIs(t, err, context.Canceled)
- 		assert.Empty(t, design.Components)
- 	}
-@@ -842,11 +842,49 @@ func TestHelmIncompleteComparison(t *testing.T) {
- 			}
- 			disabled, err := searchHelmResources(t.Context(), api("random"), nil, settings, render)
- 			assert.ErrorIs(t, err, tc.want)
-+			if tc.err != nil {
-+				assert.ErrorIs(t, err, tc.err)
-+			}
- 			assert.Empty(t, disabled)
- 		})
- 	}
- }
+ name: Auto-Merge Meeting Minutes
  
-+func TestHelmRejectedSettingsPreserveCauses(t *testing.T) {
-+	firstErr := fmt.Errorf("missing log path")
-+	secondErr := fmt.Errorf("missing credentials")
-+	api := deploymentTemplate("api", "api:1")
-+	worker := deploymentTemplate("worker", "worker:1")
-+	settings := func(yield func(map[string]any) bool) {
-+		for _, name := range []string{"logging", "audit", "auth", "worker"} {
-+			if !yield(map[string]any{"setting": name}) {
-+				return
-+			}
-+		}
-+	}
-+	render := func(override map[string]any, _ string) (string, error) {
-+		switch override["setting"] {
-+		case "logging":
-+			return "", firstErr
-+		case "audit":
-+			return "", fmt.Errorf("missing log path")
-+		case "auth":
-+			return "", secondErr
-+		case "worker":
-+			return api + worker, nil
-+		default:
-+			return api, nil
-+		}
-+	}
-+	disabled, err := searchHelmResources(t.Context(), api, nil, settings, render)
-+	require.ErrorIs(t, err, errHelmSettingRejected)
-+	assert.ErrorIs(t, err, firstErr)
-+	assert.ErrorIs(t, err, secondErr)
-+	assert.Equal(t, 1, strings.Count(err.Error(), "missing log path"), "the same cause is reported once")
-+	assert.Contains(t, disabled, "name: worker")
-+	assert.NotContains(t, disabled, "name: api")
-+}
+@@ -16,6 +17,12 @@ on:
+     paths:
+       - 'docs/meetings/**'
+ 
++# Serialize runs per PR so an older run's fail-closed cleanup cannot race with
++# a newer run that validated the current head and enabled auto-merge.
++concurrency:
++  group: auto-merge-meeting-minutes-${{ github.event.pull_request.number }}
++  cancel-in-progress: false
 +
- func TestHelmDefaultChangesDuringSearch(t *testing.T) {
- 	settings := func(yield func(map[string]any) bool) { yield(map[string]any{"enabled": true}) }
- 	api := func(stamp string) string {
+ permissions:
+   contents: write
+   pull-requests: write
+@@ -87,8 +94,20 @@ jobs:
+               return;
+             }
+ 
+-            core.info(`Validating PR #${prNumber} for ${owner}/${repo}`);
++            const baseRef = context.payload.pull_request?.base?.ref;
++            const headSha = context.payload.pull_request?.head?.sha;
++            if (baseRef !== 'master') {
++              core.setFailed(`PR #${prNumber} targets '${baseRef}', expected 'master'. Refusing to auto-merge.`);
++              return;
++            }
++            if (!headSha) {
++              core.setFailed(`No head commit SHA found for PR #${prNumber}. Refusing to auto-merge.`);
++              return;
++            }
++
++            core.info(`Validating PR #${prNumber} for ${owner}/${repo} at commit ${headSha}`);
+             core.setOutput('pr_number', prNumber);
++            core.setOutput('validated_head_sha', headSha);
+ 
+             try {
+               // Enumerate EVERY changed file (follows pagination). A single-page
+@@ -137,98 +156,207 @@ jobs:
+       # Approve the PR using the community manager token
+       - name: ✅ Auto-Approve PR
+         if: steps.validate.outputs.is_valid == 'true'
++        env:
++          PR_NUMBER: ${{ steps.validate.outputs.pr_number }}
++          VALIDATED_HEAD_SHA: ${{ steps.validate.outputs.validated_head_sha }}
+         uses: actions/github-script@v8
+         with:
+           github-token: ${{ secrets.COMMUNITY_MANAGER_TOKEN }}
+           script: |
+             const { owner, repo } = context.repo;
+-            const prNumber = ${{ steps.validate.outputs.pr_number }};
+-            
+-            core.info(`Approving PR #${prNumber}`);
+-            
++            const safeLog = (value) => String(value || '').replace(/[\r\n]/g, ' ').replace(/::/g, ';');
++            const prNumber = parseInt(process.env.PR_NUMBER, 10);
++            const expectedHeadSha = process.env.VALIDATED_HEAD_SHA;
++
++            if (!prNumber || Number.isNaN(prNumber) || prNumber <= 0) {
++              core.setFailed(`Invalid PR number: ${safeLog(process.env.PR_NUMBER)}`);
++              return;
++            }
++            if (!expectedHeadSha) {
++              core.setFailed('Missing validated head SHA from validation step.');
++              return;
++            }
++
++            core.info(`Approving PR #${prNumber} bound to validated commit ${expectedHeadSha}`);
++
+             try {
+-              await github.rest.pulls.createReview({
++              const { data: pr } = await github.rest.pulls.get({
+                 owner,
+                 repo,
+-                pull_number: prNumber,
+-                event: 'APPROVE',
+-                body: '✅ Auto-approved: This PR contains only meeting minutes updates in `docs/meetings/`.'
++                pull_number: prNumber
+               });
+-              
+-              core.info(`Successfully approved PR #${prNumber}`);
++
++              if (pr.merged) {
++                core.info(`PR #${prNumber} is already merged.`);
++                return;
++              }
++              if (pr.state !== 'open') {
++                core.setFailed(`PR #${prNumber} is not open (state: ${safeLog(pr.state)}). Aborting approval.`);
++                return;
++              }
++              if (pr.base?.ref !== 'master') {
++                core.setFailed(`PR #${prNumber} targets '${safeLog(pr.base?.ref)}', expected 'master'. Aborting approval.`);
++                return;
++              }
++              if (pr.head?.sha !== expectedHeadSha) {
++                core.setFailed(`PR #${prNumber} head changed from ${expectedHeadSha} to ${safeLog(pr.head?.sha)}. Aborting approval.`);
++                return;
++              }
++
++              try {
++                await github.rest.pulls.createReview({
++                  owner,
++                  repo,
++                  pull_number: prNumber,
++                  commit_id
 ```
 
-**File**: `server/handlers/meshery_pattern_handler.go` (modified, +1/-1)
+**File**: `docs/content/en/project/contributing/build-and-release.md` (modified, +3/-3)
 ```diff
-@@ -545,7 +545,7 @@ func (h *Handler) VerifyAndConvertToDesign(
- 		}
+@@ -39,7 +39,7 @@ Some portions of the workflow require secrets to accomplish their tasks. These s
+ - `IMAGE_NAME`: appropriate image name for each of the Docker container images. All are under the `meshery` org.
+ - `SLACK_BOT_TOKEN`: Used for notification of new GitHub stars given to the Meshery repo.
+ - `GLOBAL_TOKEN`: Used for securely transmitting performance test results for the None Provider.
+-- `COMMUNITY_MANAGER_TOKEN`: GitHub token for the meeting workflows. It commits meeting minutes (`meeting-minutes-update.yml`) and newcomers meeting directories (`auto-newcomers-meet-dir.yml`), and approves and merges meeting minutes pull requests (`auto-merge-meeting-minutes.yml`).
++- `COMMUNITY_MANAGER_TOKEN`: GitHub token for the meeting workflows. It commits meeting minutes (`meeting-minutes-update.yml`) and newcomers meeting directories (`auto-newcomers-meet-dir.yml`), and approves and enables queued auto-merge for meeting minutes pull requests (`auto-merge-meeting-minutes.yml`).
+ - `COPILOT_GITHUB_TOKEN`: Authenticates GitHub Copilot, which runs the pull request reviewer (`pull-request-reviewer.lock.yml`).
+ - `DISCOURSE_URL`: Address of the Discourse forum that meeting minutes are fetched from (`meeting-minutes-update.yml`). Defaults to `https://discuss.meshery.io` when it is not set.
+ - `GH_ACCESS_TOKEN`: GitHub access token for various operations
+@@ -73,9 +73,9 @@ In `meshery/meshery`, the repository Actions policy **Allow pull_request_target
+ | `labeler.yml` | Adds area labels to pull requests from forks |
+ | `welcome-first-time-contributors.yml` | Comments on a contributor's first pull request |
+ | `label-commenter.yml` | Comments when a label is added to a pull request |
+-| `auto-merge-meeting-minutes.yml` | Merges pull requests that change only `docs/meetings/` |
++| `auto-merge-meeting-minutes.yml` | Approves and enables queued auto-merge for pull requests targeting `master` that change only `docs/meetings/` |
  
- 		// Opening or downloading a legacy chart shouldn't wait for an import's optional renders.
--		design, sourceType, err := convertFileToDesign(ctx, fileToImport, h.registryManager, h.log, helmDefaultsOnly)
-+		design, sourceType, _, err := convertFileToDesign(ctx, fileToImport, h.registryManager, h.log, helmDefaultsOnly)
- 		if err != nil {
- 			// ConvertFileToDesign returns a mix of bare and MeshKit-wrapped
- 			// errors depending on which import-pipeline stage failed. Wrap
+-None of the four checks out, builds or runs pull request code. `labeler.yml` and `welcome-first-time-contributors.yml` check out nothing. `label-commenter.yml` checks out only `.github/label-commenter-config.yml` from `master`. On `pull_request_target`, `auto-merge-meeting-minutes.yml` checks out the default branch and runs its own `.github/scripts/validate-meeting-minutes.js`, which reads the pull request's changed file list through the API and refuses to merge if any file lies outside `docs/meetings/`. It has no `workflow_dispatch` trigger, so only the workflow definition from `master` can run the token-using steps.
++None of the four checks out, builds or runs pull request code. `labeler.yml` and `welcome-first-time-contributors.yml` check out nothing. `label-commenter.yml` checks out only `.github/label-commenter-config.yml` from `master`. On `pull_request_target`, `auto-merge-meeting-minutes.yml` checks out the default branch and runs its own `.github/scripts/validate-meeting-minutes.js`, which reads the pull request's changed file list through the API and refuses to approve or enable auto-merge if any file lies outside `docs/meetings/`. It has no `workflow_dispatch` trigger, so only the workflow definition from `master` can run the token-using steps.
+ 
+ The policy is a repository setting, not a file, so a pull request cannot change it, and only a repository administrator can edit it. A workflow outside the list keeps GitHub's default and cannot use `pull_request_target`. To add a workflow that uses `pull_request_target`, or another event to one listed above:
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26917** (closed): fix(server): handle ignored errors in RemoteProvider.GetConnections (@abhishek5127-hash)
-- **PR #26914** (2026-12-25): fix(server): handle errors in GetConnections request creation and body reading (@patelshivani2283-lab)
-- **PR #26908** (closed): fix(server): list re-imported kubeconfig contexts in existing states (@KaushalGoud)
-- **PR #26905** (closed): fix(mesheryctl): show N/A for zero timestamps in FormatTime (@KaushalGoud)
-- **PR #26901** (2026-12-25): [Docs] Use shell-safe quotes in DCO sign-off example (@muskan-creates352)
-- **PR #26899** (2026-12-25): fix(mesheryctl): resolve UUID-shaped workspace names (@ksoha)
+- **PR #28143** (closed): [Docs] Clarify relationship folder path and versioning  (@erzer12)
+- **PR #28133** (2027-01-01): chore(server): remove unused helpers and channel constructors (@Nixantsingh943)
+- **PR #28129** (2027-01-01): [Server] Skip ignored components in the security analyzer (@Siddhesh-source)
+- **PR #28128** (2027-01-01): fix(ui): reset performance form validation errors on Clear (@ArushSingla)
+- **PR #28125** (2027-01-01): fix(server): handle URL/request errors and propagate context in RemoveEnvironmentFromWorkspace and RemoveDesignFromWorkspace (@Harsh-07-Raja)
+- **PR #28122** (2027-01-01): ci: enable queued auto-merge with fail-closed head validation for meeting minutes (@debojitdey037)
 
 ---
 
@@ -1661,31 +1229,34 @@ Signed-off-by: zeroCache05 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): return 400 Bad Request for malformed client patternFile
+## X. Empirical Invariant Guard in analyzer.go
 
 **RULE**:
-When implementing operations in `server/handlers/design_engine_handler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/policies/security/analyzer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `29a0adcf`: server): return 400 Bad Request for malformed client patternFile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `10866acd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/design_engine_handler.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/policies/security/analyzer.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		writeMeshkitError(rw, err, http.StatusBadRequest)
+// relationships are skipped, and so are components with status ignored, because
+// deploy leaves them out.
+		if c == nil || c.Metadata.IsAnnotation || (c.Status != nil && *c.Status == component.Ignored) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		writeMeshkitError(rw, err, http.StatusInternalServerError)
+// relationships are ignored.
+		if c == nil || c.Metadata.IsAnnotation {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `29a0adcf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `10866acd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

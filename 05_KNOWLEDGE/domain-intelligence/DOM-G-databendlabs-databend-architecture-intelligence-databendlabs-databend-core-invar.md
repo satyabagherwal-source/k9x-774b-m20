@@ -4,24 +4,24 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "68213981",
+  "source_version": "e88ecb79",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T06:49:14.784Z",
+  "timestamp": "2027-01-01T20:04:35.993Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `68213981`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T06:49:14.784Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `e88ecb79`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T20:04:35.993Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from databendlabs/databend:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T06:49:12.235Z  
+> **Harvest Timestamp**: 2027-01-01T20:04:33.452Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, Agent.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9544 stars
+- **Stars / Engagement**: 9546 stars
 
 ---
 
@@ -156,72 +156,6 @@ def main(repo_root: Path | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-```
-
-### Core Architecture Module: `src/bendsave/src/utils.rs`
-```
-// Copyright 2023 Databend Cloud
-//
-// Licensed under the Elastic License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     https://www.elastic.co/licensing/elastic-license
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-use anyhow::Result;
-use futures::SinkExt;
-use futures::StreamExt;
-use log::info;
-use opendal::Operator;
-
-/// The backup path for databend meta.
-pub static DATABEND_META_BACKUP_PATH: &str = "databend_meta.db";
-
-/// Copy the entire storage from one operator to another.
-pub async fn storage_copy(src: Operator, dst: Operator) -> Result<()> {
-    let mut list = src.lister_with("/").recursive(true).await?;
-    while let Some(entry) = list.next().await.transpose()? {
-        if entry.metadata().is_dir() {
-            continue;
-        }
-
-        let src_meta = src.stat(entry.path()).await?;
-
-        // Skip if the file is already exists.
-        if let Ok(dst_meta) = dst.stat(entry.path()).await {
-            if src_meta.content_length() == dst_meta.content_length()
-                && src_meta.etag() == dst_meta.etag()
-            {
-                continue;
-            }
-        }
-
-        let mut stream = src
-            .reader_with(entry.path())
-            .chunk(8 * 1024 * 1024)
-            .await?
-            .into_bytes_stream(..)
-            .await?;
-
-        let mut file = dst
-            .writer_with(entry.path())
-            .chunk(8 * 1024 * 1024)
-            .await?
-            .into_bytes_sink();
-        file.send_all(&mut stream).await?;
-        file.close().await?;
-        info!("file {} has been copied", entry.path());
-    }
-    info!("storage copy has been finished");
-    Ok(())
-}
 
 ```
 
@@ -1273,17 +1207,100 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ```
 
+### Core Architecture Module: `src/common/column/src/bitmap/utils/chunks_exact_mut.rs`
+```
+// Copyright 2020-2022 Jorge C. Leitão
+// Copyright 2021 Datafuse Labs
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+use super::BitChunk;
+
+/// An iterator over mutable slices of bytes of exact size.
+///
+/// # Safety
+/// The slices returned by this iterator are guaranteed to have length equal to
+/// `std::mem::size_of::<T>()`.
+#[derive(Debug)]
+pub struct BitChunksExactMut<'a, T: BitChunk> {
+    chunks: std::slice::ChunksExactMut<'a, u8>,
+    remainder: &'a mut [u8],
+    remainder_len: usize,
+    marker: std::marker::PhantomData<T>,
+}
+
+impl<'a, T: BitChunk> BitChunksExactMut<'a, T> {
+    /// Returns a new [`BitChunksExactMut`]
+    #[inline]
+    pub fn new(bitmap: &'a mut [u8], length: usize) -> Self {
+        assert!(length <= bitmap.len() * 8);
+        let size_of = std::mem::size_of::<T>();
+
+        let bitmap = &mut bitmap[..length.saturating_add(7) / 8];
+
+        let split = (length / 8 / size_of) * size_of;
+        let (chunks, remainder) = bitmap.split_at_mut(split);
+        let remainder_len = length - chunks.len() * 8;
+
+        let chunks = chunks.chunks_exact_mut(size_of);
+        Self {
+            chunks,
+            remainder,
+            remainder_len,
+            marker: std::marker::PhantomData,
+        }
+    }
+
+    /// The remainder slice
+    #[inline]
+    pub fn remainder(&mut self) -> &mut [u8] {
+        self.remainder
+    }
+
+    /// The length of the remainder slice in bits.
+    #[inline]
+    pub fn remainder_len(&mut self) -> usize {
+        self.remainder_len
+    }
+}
+
+impl<'a, T: BitChunk> Iterator for BitChunksExactMut<'a, T> {
+    type Item = &'a mut [u8];
+
+    #[inline]
+    fn next(&mut self) -> Option<Self::Item> {
+        self.chunks.next()
+    }
+
+    #[inline]
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        self.chunks.size_hint()
+    }
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21621** (2026-12-28): **ci(build): stop repeating link and C/C++ work in release builds**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Follow-up to #21529. In the last 12 Main runs the final link stage took 18-20 min, with 5 or with 73 `sccache` misses.  - **Link cache**: runners start with an empty ThinLTO cache. Keep its objects on S3; only `main` writes them. - **`databend-bendsave`**: it linked the query engine only to check a license. The check is now a small crate, and user management no longer pulls in the function library. - **Helper binaries** (`bendsave`, `planner-replay`): link without LTO optimization, as they never run queries. - **`sccache`**: C/C++ in build scripts is cached again (lost in #21529). v0.22.0 no longer blocks Cargo pipelining on a miss.  ```text One source-only commit on Main, 7 release binaries main:    Rust (sccache) + C/C++ rebuilt -> link query, all modules                                         -> link bendsave with engine, all modules this PR: Rust (sccache) + C/C++ cached  -> link query, changed modules  [8 of 99]                                         -> link bendsave, no engine     [no LTO opt] ```  | Local, 24 threads, single runs | `main` | This PR | | --- | --- | --- | | Cold build, 7 binaries | 856 s | 707 s | | `bendsave` compile + link, in that build | 467 s | 41 s | | `query` link after a source-only commit | ~300 s | 99 s | | `query` link after a dependency bump in `common-functions` | ~300 s | 294 s | | 3 dependent crates, all `sccache` misses | 46.9 s
+- **Issue #21675** (2026-12-31): **refactor(expression): unify function overload selection and isolate column preferences**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Share lazy registration-order overload resolution across named lookups, `local_fn!`, and planner type inference through `FunctionFamily`, and instantiate factories only when earlier overloads fail to match. - Restrict column-preserving overload selection to `minus`, `contains`, and `get` (guarded against new conflicts by an independent binary signature test), and require a `Vector` operand in vector distance factories so `(NULL, NULL)` resolves to the array overload. - Match planner `FunctionCall` return-type resolution with expression lowering, and materialize disambiguating casts at bind time so optimizer constant or cast inlining preserves the bound overload.  | Case | `main` | This PR | | --- | --- | --- | | Overload resolution & `local_fn!` | Multi-candidate calls scan expression trees to count cast columns; `local_fn!` duplicates candidate merging and fast paths | Shared type-based resolution in registration order; column preference isolated to `minus`, `contains`, and `get` | | Planner & optimizer rewrites on `minus` / `contains` / `get` | `infer_function_return_type` fabricates column refs for all arguments, and constant/cast inlining can switch the lowered overload | Planner resolution consults argument shape and bind-time casts pin competing overloads across optimizer rewrites | | `cosine_distance(NULL, NULL)` (`l1_distance`, `l2_distance`, `inner_product`
 
-- **Issue #21616** (2026-12-26): **refactor(storage): modularize FUSE recluster with VKR lineage slicing and in-memory bucket sort**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Modularize FUSE reclustering into `recluster/{base,range,hilbert,vector}` and retire legacy `Linear` execution and settings (`enable_range_recluster`, `enable_recluster_multiway_merge`, `recluster_depth_reduction`). - Add Virtual Key-Range (`[lo, hi)`) multi-node lineage slicing (`2..=64` overlapping blocks) for 1-round zero-shuffle wide merges with dead-page skip. - Unify 1D scalar `CLUSTER BY` onto pure in-memory Phase-A/B `Range` bucket sort with `FastZstd` `FlightData` pass-through. - Add deterministic standalone and distributed `EXPLAIN` / `EXPLAIN FRAGMENTS` plans for `RECLUSTER`.  ```text -- 3 nodes, 12 overlapping wide sorted blocks (480k rows, 1.24 GiB); RECLUSTER FINAL main:    12 blks -> PreMerge(3n) -> 3 blks -> Merge(1n) -> depth 1.0 [2x S3 write] this PR: 12 blks -> KeyRangeSlice(3n, 0 shuffle)        -> depth 1.0 [1x S3 write]  -- 3 nodes, 8 wide sorted blocks (3.95 GiB, 1.5 GiB/node cap); RECLUSTER FINAL main:     8 blks -> 1-node fit gate (< 4N) -> skipped                [stuck 8.0] this PR:  8 blks -> KeyRangeSlice(3n, dead-page skip)   -> depth 1.0 [1 commit] ```  AWS S3 (`us-east-2`, `--profile ci`, `data_cache_storage = "none"`, `8 vCPU`/node):  | Scenario | `main` | This PR | Delta | | --- | --- | --- | --- | | 1-node `8` blks, wide + VC + 2x FTS (`322 MiB`) | `700 ms` (`1` commit) | `686 ms` (`1` commit) | Non-regression
+- **Issue #21670** (2026-12-30): **refactor: query: make Flight status encoding explicit**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Remove the blanket `ErrorCode` to `tonic::Status` conversion so Flight handlers explicitly choose how to encode query errors. The Flight status code and JSON details, incoming status decoding, and Meta RPCs stay unchanged.  <!-- x-pr-ship: target=main; predecessor=none; old-base-oid=3ec0f1cc5e04b2040d15fbe96c92cf05b6918e86 -->  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test  <!-- Passed: 32 databend-common-exception tests, databend-query lib cargo check, make lint-fast, and git diff --check. Storage backend: not exercised (Flight codec and metadata refactor). -->  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: AI-assisted code review  ## AI assistance  - AI usage: An AI coding agent traced the conversion callers, drafted the Flight refactor, and updated the status and redaction tests. - Responsible human: @drmingdrmer - [x] The responsible human has
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1300,593 +1317,445 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08bcc6b9` (2026-12-28)
-**Commit Message**: ci(build): stop repeating link and C/C++ work in release builds (#21621)
+### Incident Patch 1: `e88ecb79` (2027-01-01)
+**Commit Message**: feat(storage): sweep the HNSW graph for filtered vector search to raise recall (#21566)
 
-* ci(build): stop repeating link and C work in release builds
+* feat(storage): sweep the HNSW graph for filtered vector search to raise recall
 
-The final link takes 18-20 min of every Main build because each runner starts
-with an empty ThinLTO cache, and databend-bendsave links the query engine only
-to check a license. Keep the ThinLTO objects on S3, take the engine and the
-function library out of bendsave, and lower the LTO effort of helper binaries.
+* fix review
 
-Build scripts lost the C/C++ cache when RUSTC_WRAPPER stopped being named
-sccache, and sccache 0.12 blocks Cargo pipelining on each miss. Fix both.
+* fix
 
-Generated with [Devin](https://devin.ai)
+* add tmp metrics
 
-Co-Authored-By: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>
+* remove unused
 
-* refactor(license): pass the embedded public keys to the license manager
+* fix
 
-A crate that depends on databend-common-version is rebuilt on every commit, and
-CI rejects new ones. The two binaries that need the keys already depend on it.
+* fix
 
-Generated with [Devin](https://devin.ai)
-
-Co-Authored-By: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>
-
----------
-
-Co-authored-by: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>
-
-**File**: `.github/actions/build_linux/action.yml` (modified, +32/-0)
+**File**: `src/query/storages/common/index/src/hnsw_index/common/fixed_length_priority_queue.rs` (modified, +1/-1)
 ```diff
-@@ -71,6 +71,26 @@ runs:
-         target=${{ inputs.target }}
-         echo "BUILD_ARCH=${target/-unknown-linux-*}" >> $GITHUB_ENV
+@@ -102,7 +102,7 @@ impl<T: Ord> FixedLengthPriorityQueue<T> {
+         self.heap.peek().map(|x| &x.0)
+     }
  
-+    # Objects of the ThinLTO link, named by a hash of all that they are made from. Only modules
-+    # that changed since the last build on main are optimized again. PR builds only read them.
-+    - name: Restore ThinLTO cache
-+      if: env.RUNNER_PROVIDER == 'aws' && env.BUILD_PROFILE == 'release' && endsWith(inputs.target, '-linux-gnu')
-+      shell: bash
-+      run: |
-+        uri="s3://databend-ci/cache/thinlto/${{ inputs.target }}-${{ inputs.features }}.tar.zst"
-+        echo "THINLTO_CACHE_URI=${uri}" >> $GITHUB_ENV
-+        mkdir -p target/thinlto-cache
-+        # A partial download may leave a truncated object, so start empty instead.
-+        if ! aws s3 cp --no-progress "${uri}" - | tar --use-compress-program=unzstd -xf - -C target/thinlto-cache; then
-+          echo "no ThinLTO cache restored"
-+          find target/thinlto-cache -type f -delete
-+        fi
-+        # Saving picks the objects that this build reads, by access time. With `relatime`, a read
-+        # updates that time only if it is over a day old. After each link, lld deletes objects not
-+        # read for a week, so an older time would drop what the links still to come need.
-+        find target/thinlto-cache -type f -exec touch -a -d '2 days ago' {} +
-+        touch target/thinlto-cache.stamp
-+
-     - name: Build Release
-       if: inputs.artifacts == 'all'
-       shell: bash
-@@ -100,6 +120,18 @@ runs:
-           ls -lh ./target/${{ inputs.target }}/${{ env.BUILD_PROFILE }}/databend-$artifact
-         done
- 
-+    - name: Save ThinLTO cache
-+      if: env.THINLTO_CACHE_URI != '' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request_target' && (inputs.artifacts == 'all' || contains(format(',{0},', inputs.artifacts), ',query,'))
-+      shell: bash
-+      continue-on-error: true
-+      run: |
-+        cd target/thinlto-cache
-+        echo "ThinLTO objects: $(find . -name 'llvmcache-*' -newer ../thinlto-cache.stamp | wc -l) new, $(find . -name 'llvmcache-*' -anewer ../thinlto-cache.stamp | wc -l) used"
-+        find . -name 'llvmcache-*' -anewer ../thinlto-cache.stamp -print0 \
-+          | tar --null --files-from=- --use-compress-program=zstdmt -cf ../thinlto-cache.tar.zst
-+        aws s3 cp --no-progress ../thinlto-cache.tar.zst "${THINLTO_CACHE_URI}"
-+        rm -f ../thinlto-cache.tar.zst
-+
-     - name: Check Binary Info
-       shell: bash
-       run: |
+-    #[cfg(test)]
++    /// Returns actual length of the queue
+     pub(crate) fn len(&self) -> usize {
+         self.heap.len()
+     }
 ```
 
-**File**: `Cargo.lock` (modified, +18/-7)
+**File**: `src/query/storages/common/index/src/hnsw_index/graph_layers.rs` (modified, +240/-18)
 ```diff
-@@ -2816,19 +2816,18 @@ dependencies = [
-  "bytes",
-  "clap",
-  "databend-common-base",
-- "databend-common-catalog",
-  "databend-common-config",
-  "databend-common-license",
-  "databend-common-meta-control",
-+ "databend-common-settings",
-  "databend-common-storage",
-  "databend-common-users",
-  "databend-common-version",
-- "databend-enterprise-query",
-+ "databend-enterprise-license",
-  "databend-meta",
-  "databend-meta-cli-config",
-  "databend-meta-client",
-  "databend-meta-runtime",
-- "databend-query",
-  "form_urlencoded",
-  "futures",
-  "http 1.6.0",
-@@ -3487,7 +3486,6 @@ dependencies = [
-  "databend-common-base",
-  "databend-common-exception",
-  "databend-common-expression",
-- "databend-common-functions",
-  "databend-common-meta-api",
-  "databend-common-meta-app",
-  "databend-common-meta-store",
-@@ -4525,16 +4523,29 @@ dependencies = [
-  "databend-meta-client",
- ]
+@@ -15,12 +15,12 @@
  
-+[[package]]
-+name = "databend-enterprise-license"
-+version = "0.1.0"
-+dependencies = [
-+ "base64 0.22.1",
-+ "dashmap 6.1.0",
-+ "databend-common-base",
-+ "databend-common-exception",
-+ "databend-common-license",
-+ "jsonwebtoken",
-+ "jwt-simple",
-+ "log",
-+ "serde_json",
-+]
+ use std::borrow::Cow;
+ use std::cmp::max;
++use std::collections::BinaryHeap;
+ use std::ops::ControlFlow;
+ use std::sync::atomic::AtomicBool;
+ 
+ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+-use itertools::Itertools;
+ use serde::Deserialize;
+ use serde::Serialize;
+ 
+@@ -44,10 +44,32 @@ pub type FilteredPoints<'a> = dyn Fn(usize) -> Vec<PointOffsetType> + 'a;
+ /// How many [`FilteredPoints`] to start from, per `ef`.
+ const SEEDS_PER_EF: usize = 2;
+ 
++/// Max rejected points scored per passing point (plus `ef`) before sweeping falls
++/// back to the plain filtered search. Bounds traversal when the query sits in a
++/// rejected region.
++const SWEEPING_REJECTED_PER_PASSING: usize = 8;
 +
- [[package]]
- name = "databend-enterprise-query"
- version = "0.1.0"
- dependencies = [
-  "anyhow",
-  "async-backtrace",
-  "async-trait",
-- "base64 0.22.1",
-  "chrono",
-- "dashmap 6.1.0",
-  "databend-common-ast",
-  "databend-common-base",
-  "databend-common-catalog",
-@@ -4555,6 +4566,7 @@ dependencies = [
-  "databend-common-users",
-  "databend-common-version",
-  "databend-enterprise-features",
-+ "databend-enterprise-license",
-  "databend-enterprise-query",
-  "databend-meta-client",
-  "databend-meta-runtime",
-@@ -4567,7 +4579,6 @@ dependencies = [
-  "futures",
-  "futures-util",
-  "http 1.6.0",
-- "jsonwebtoken",
-  "jwt-simple",
-  "log",
-  "opendal 0.55.0",
-```
-
-**File**: `Cargo.toml` (modified, +1/-0)
-```diff
-@@ -120,6 +120,7 @@ databend-common-users = { path = "src/query/users" }
- databend-common-vector = { path = "src/common/vector" }
- databend-common-version = { path = "src/common/version" }
- databend-enterprise-features = { path = "src/query/ee_features" }
-+databend-enterprise-license = { path = "src/query/ee/license" }
- databend-enterprise-query = { path = "src/query/ee" }
- databend-functions-scalar-arithmetic = { path = "src/query/functions/src/scalars/arithmetic" }
- databend-functions-scalar-datetime = { path = "src/query/functions/src/scalars/timestamp" }
-```
-
-**File**: `scripts/build/databend_rustc_wrapper.rs` (modified, +47/-0)
-```diff
-@@ -129,6 +129,12 @@ fn is_hot_native_crate(name: &str) -> bool {
-         .any(|prefix| name == *prefix || name.starts_with(prefix))
- }
- 
-+/// Binaries that link the execution crates but never run queries, so the ThinLTO backend only has
-+/// to lower their bitcode. Optimizing it again costs about as much as for `databend-query`.
-+fn is_auxiliary_bin(name: &str) -> bool {
-+    matches!(name, "databend_bendsave" | "databend_planner_replay")
++/// Result of [`GraphLayersBase::search_on_level_sweeping`].
++#[derive(Debug)]
++pub enum SweepOutcome {
++    Finished(FixedLengthPriorityQueue<ScoredPointOffset>),
++    BudgetSpent(FixedLengthPriorityQueue<ScoredPointOffset>),
 +}
 +
- struct WrapperEnv {
-     disable_selective_lto: bool,
-     thinlto_cache_dir: String,
-@@ -421,6 +427,14 @@ where
-         "-C".into(),
-         "link-arg=-Wl,--thinlto-cache-policy=cache_size_bytes=8g".into(),
-     ]);
-+    if is_auxiliary_bin(&cname) {
-+        args.extend([
-+            "-C".into(),
-+            "link-arg=-Wl,--lto-O0".into(),
-+            "-C".into(),
-+            "link-arg=-Wl,--lto-CGO0".into(),
-+        ]);
-+    }
- 
-     PlannedAction::Rewrite {
-         args,
-@@ -805,5 +819,38 @@ mod tests {
-         assert!(!link_out
-             .iter()
-             .any(|x| x.contains("--compress-debug-sections")));
-+        assert!(!link_out.iter().any(|x| x.contains("--lto-")));
-+    }
++#[cfg(test)]
++thread_local! {
++    /// Per-thread count of sweeping budget fallbacks, for tests.
++    pub(crate) static SWEEPING_FALLBACKS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
++}
 +
-+    #[test]
-+    fn links_auxiliary_bins_without_lto_optimization() {
-+        let env_cfg = test_env();
-+        for (name, auxiliary) in [
-+            ("databend_bendsave", true),
-+            ("databend_planner_replay", true),
-+            ("databend_meta", false),
-+            ("databend_metactl", false),
-+        ] {
-+            let bin_in = to_vec(&[
-+                "--crate-name",
-+                name,
-+                "--crate-type",
-+                "bin",
-+                "-C",
-+                "opt-level=s",
-+                "-C",
-+                "lto=thin",
-+            ]);
-+            let PlannedAction::Rewrite { args, .. } =
-+                plan_invocation("rustc", &bin_in, &env_cfg, || {
-+                    Some("/sysroot/gcc-ld".to_string())
-+                })
-+            else {
-+                panic!("expected Rewrite for {name}");
-+            };
-+            for flag in ["link-arg=-Wl,--lto-O0", "link-arg=-Wl,--lto-CGO0"] {
-+                assert_eq!(args.contains(&flag.to_string()), auxiliary, "{name} {flag}");
+ #[derive(Debug, Clone, Copy, Eq, PartialEq)]
+ pub enum SearchAlgorithm {
++    /// Classic HNSW; skips rejected points.
+     Hnsw,
++    /// Sparse filters: also expands 2-hop neighbors through rejected points.
+     Acorn,
++    /// Dense filters: scores and expands rejected points without returning them.
++    Sweeping,
+ }
+ 
+ /// Where a search enters the graph.
+@@ -274,6 +296,85 @@ pub trait GraphLayersBase {
+         Ok(search_context.nearest)
+     }
+ 
++    /// Level search for [`SearchAlgorithm::Sweeping`]: scores and expands rejected
++    /// points, keeps only passing ones toward `ef`, and returns
++    /// [`SweepOutcome::BudgetSpent`] if rejected scores exceed the budget.
++    fn search_on_level_sweeping(
++        &self,
++        level_entries: &[ScoredPointOffset],
++        level: usize,
++        ef: usize,
++        points_scorer: &mut FilteredScorer,
++        is_stopped: &AtomicBool,
++    ) -> Result<SweepOutcome> {
++        let limit = self.get_m(level);
++        let filter = points_scorer.filter();
++        let passes = |point_id: PointOffsetType| {
++            filter.is_none_or(|filter| filter.get_bit(point_id as usize))
++        };
++        // Farthest of `ef` passing points, or `None` while fewer than `ef`.
++        let bound = |nearest: &FixedLengthPriorityQueue<ScoredPointOffset>| {
++            (nearest.len() >= ef)
++                .then(|| nearest.top().map(|point| point.score))
++                .flatten()
++        };
++        let (mut passing_scored, mut rejected_scored) = (0usize, 0usize);
++
++        let mut visited_list = self.get_visited_list_from_pool();
++        let mut nearest = FixedLengthPriorityQueue::new(ef);
++        let mut candidates = BinaryHeap::new();
++        for &entry in level_entries {
++            if !visited_list.check_and_update_visited(entry.idx) {
++                candidates.push(entry);
++                if passes(entry.idx) {
++                    nearest.push(entry);
++                }
 +            }
 +        }
++
++        let mut points_ids: Vec<PointOffsetType> = Vec::with_capacity(limit);
++        while let Some(candidate) = candidates.pop() {
++            check_process_stopped(is_stopped)?;
++
++            if bound(&nearest).is_some_and(|bound| candidate.score < bound) {
++                break;
++            }
++
++            points_ids.clear();
++            _ = self.try_for_each_link(candidate.idx, level, |link| {
++                if !visited_list.check_and_update_visited(link) {
++                    points_ids.push(link);
++                    if limit != 0 && points_ids.len() >= limit {
++                        return ControlFlow::Break(());
++                    }
++                }
++                ControlFlow::Continue(())
++            });
++
++            for &point in points_scorer.score_points_unfiltered(&points_ids) {
++                let passing = passes(point.idx);
++                if passing {
++                    passing_scored += 1;
++                } else {
++                    rejected_scored += 1;
++                }
++                if bound(&nearest).is_none_or(|bound| point.score > bound) {
++                    candidates.push(point);
++                    if passing {
++                        nearest.push(point);
++                    }
++                }
++            }
++            let budget =
++                ef.saturating_add(SWEEPING_REJECTED_PER_PASSING.saturating_mul(passing_scored));
++            if rejected_scored > budget {
++                return Ok(SweepOutcome::BudgetSpent(nearest));
++            }
++        }
++
++        Ok(SweepOutcome::Finished(nearest))
++    }
++
+     /// Greedy searches for entry point of level `target_level`.
+     /// Beam size is 1.
+     fn search_entry(
+@@ -418,46 +519,136 @@ impl GraphLayers {
+         None
      }
+ 
+-    pub fn search(
++    /// Le
+```
+
+**File**: `src/query/storages/common/index/src/hnsw_index/hnsw.rs` (modified, +165/-32)
+```diff
+@@ -142,7 +142,7 @@ pub struct HNSWIndex {
  }
+ 
+ /// Maximum fraction of non-NULL rows that may pass the filter for ACORN to run.
+-/// Above this threshold, the recall gain rarely justifies the extra graph traversal.
++/// Above it, sweeping crosses the rejected points at less cost.
+ pub const ACORN_MAX_SELECTIVITY: f64 = 0.4;
+ 
+ /// Fewest candidates the HNSW search keeps without `vector_search_ef`: a small
+@@ -156,10 +156,8 @@ pub fn default_search_ef(limit: usize) -> usize {
+     limit.saturating_mul(2).max(MIN_DEFAULT_SEARCH_EF)
+ }
+ 
+-/// The graph search algorithm for a filter that passes `passing` of the `points`
+-/// of the graph: ACORN when it passes at most `max_selectivity` of them, as the
+-/// links of the points it rejects are then needed to reach the points it passes.
+-/// NULL rows are not points: not linked in the graph, they make no hole.
++/// Picks the graph search algorithm for `passing` of `points` non-NULL rows:
++/// ACORN at or below `max_selectivity`, sweeping below 1.0, plain HNSW otherwise.
+ pub fn filtered_graph_algorithm(
+     passing: usize,
+     points: usize,
+@@ -172,6 +170,8 @@ pub fn filtered_graph_algorithm(
+     };
+     if selectivity <= max_selectivity {
+         SearchAlgorithm::Acorn
++    } else if passing < points {
++        SearchAlgorithm::Sweeping
+     } else {
+         SearchAlgorithm::Hnsw
+     }
+@@ -244,13 +244,10 @@ impl HNSWIndex {
+     /// found at the distance of the farthest of them: another sort key, such as
+     /// `id` in `ORDER BY d, id`, may choose any tied row.
+     ///
+-    /// With `filter`, one bit per row of the block, only its rows are found: the
+-    /// search neither scores nor returns the others. A filter that passes few
+-    /// rows leaves the graph with holes, so the search then explores the links
+-    /// of the rejected rows too (ACORN, when the filter passes at most
+-    /// [`ACORN_MAX_SELECTIVITY`] of the non-NULL rows, see `filtered_graph_algorithm`);
+-    /// callers score blocks with very few passing rows with `generate_scores`
+-    /// instead. NULL rows are never found, even if `filter` passes them.
++    /// With `filter`, one bit per row of the block, only its rows are returned:
++    /// see `filtered_graph_algorithm` for the graph search it takes. Callers score
++    /// blocks with very few passing rows with `generate_scores` instead. NULL rows
++    /// are never found, even if `filter` passes them.
+     pub fn search_with_ef(
+         &self,
+         limit: usize,
+@@ -260,8 +257,8 @@ impl HNSWIndex {
+         filter: Option<&Bitmap>,
+     ) -> Result<Vec<ScoredPointOffset>> {
+         let rows = self.valid_rows(filter);
+-        // Only a row filter takes ACORN: NULL rows are not linked in the graph, so
+-        // leaving them out makes no hole to cross.
++        // Only a row filter crosses rejected points: NULL rows are not linked in
++        // the graph, so leaving them out makes no hole to cross.
+         let algorithm = match (filter, rows.as_deref()) {
+             (Some(_), Some(rows)) => {
+                 let nulls = self.validity.as_ref().map_or(0, Bitmap::null_count);
+@@ -317,10 +314,8 @@ impl HNSWIndex {
+         }
+     }
+ 
+-    /// [`Self::search_with_ef`] with the given search algorithm, on `rows` from
+-    /// `valid_rows`, which pass no NULL row. The search scores and returns rows
+-    /// of `rows` only, and starts from its first rows when no entry point of the
+-    /// graph passes it: a NULL row there would be scored by its placeholder vector.
++    /// [`Self::search_with_ef`] with `algorithm` on non-NULL `rows` from `valid_rows`.
++    /// Sweeping may score rejected graph points, never NULL rows (which are not linked).
+     fn search_valid_rows(
+         &self,
+         limit: usize,
+@@ -370,7 +365,6 @@ impl HNSWIndex {
+             filtered_points,
+             &is_stopped,
+         )?;
+-
+         let values = Self::postprocess_score(self.distance_type, values);
+         Ok(truncate_with_ties(values, limit))
+     }
+@@ -773,11 +767,7 @@ mod tests {
+         let index = HNSWIndex::open(DistanceType::L2, 4, vectors.len(), &components, None)?;
+         let query = [0.0; 4];
+ 
+-        // Rows 5, 7, 9, ... pass: odd rows from 5. On a line, the graph links a row
+-        // mostly to its adjacent rows, which the filter rejects: the plain filtered
+-        // search cannot leave its entry point, while ACORN crosses one rejected row
+-        // to the next passing one. 14 of 32 rows pass, above `ACORN_MAX_SELECTIVITY`,
+-        // so `search_with_ef` would take the plain search: the algorithm is given.
++        // Odd rows >= 5 pass: ACORN and sweeping cross rejected neighbors on a line.
+         let filter: Bitmap = (0..vectors.len()).map(|i| i % 2 == 1 && i >= 5).collect();
+         let search = |algorithm| {
+             index.search_with_algorithm(
+@@ -789,11 +779,13 @@ mod tests {
+                 algorithm,
+             )
+         };
+-        let found = search(SearchAlgorithm::Acorn)?;
+-        let mut ids: 
 ```
 
-**File**: `scripts/setup/dev_setup.sh` (modified, +1/-1)
+**File**: `src/query/storages/common/index/src/hnsw_index/point_scorer.rs` (modified, +12/-2)
 ```diff
-@@ -887,7 +887,7 @@ if [[ "$INSTALL_BUILD_TOOLS" == "true" ]]; then
- 	# Any call to cargo will make rustup install the correct toolchain
- 	cargo version
+@@ -123,8 +123,8 @@ impl RawScorer<'_> {
+ pub struct FilteredScorer<'a> {
+     raw_scorer: &'a RawScorer<'a>,
+     /// One bit per row marks the points the search may return. `None` allows
+-    /// every point. Rejected points are neither scored nor expanded, so callers
+-    /// bypass the graph when few points pass.
++    /// every point. Only ACORN and sweeping expand rejected points, see
++    /// `SearchAlgorithm`.
+     filter_context: Option<&'a Bitmap>,
+     points_buffer: Vec<ScoredPointOffset>,
+ }
+@@ -138,6 +138,16 @@ impl<'a> FilteredScorer<'a> {
+         }
+     }
  
--	install_sccache "v0.12.0"
-+	install_sccache "v0.22.0"
- 	install_cargo_nextest
- 	install_cargo_valgrind
- fi
-```
-
-**File**: `scripts/setup/run_build_tool.sh` (modified, +4/-0)
-```diff
-@@ -79,6 +79,10 @@ if [[ -f "${WRAPPER_SRC}" ]]; then
- 	BOOTSTRAP_WRAPPER="if [[ ! -x ${WRAPPER_CONTAINER_BIN} || /workspace/${WRAPPER_SRC} -nt ${WRAPPER_CONTAINER_BIN} ]]; then /opt/rust/cargo/bin/rustc --edition=2021 -O /workspace/${WRAPPER_SRC} -o ${WRAPPER_CONTAINER_BIN}.\$\$ && mv -f ${WRAPPER_CONTAINER_BIN}.\$\$ ${WRAPPER_CONTAINER_BIN}; fi"
- 	if [[ $ENABLE_SCCACHE == "true" ]]; then
- 		env | grep -E "^SCCACHE_" >"${CARGO_HOME}/sccache.env"
-+		# The cc crate puts C and C++ through sccache by itself only if RUSTC_WRAPPER is named so.
-+		for arch in x86_64 aarch64; do
-+			printf '%s\n' "CC_${arch}_unknown_linux_gnu=sccache cc" "CXX_${arch}_unknown_linux_gnu=sccache c++" >>"${CARGO_HOME}/sccache.env"
-+		done
- 		EXTRA_ARGS="${EXTRA_ARGS} --env RUSTC_WRAPPER=${WRAPPER_CONTAINER_BIN} --env DATABEND_INNER_SCCACHE=sccache --env-file ${CARGO_HOME}/sccache.env"
- 		if [[ $COMMAND == "cargo" ]]; then
- 			COMMAND_ARGS="${COMMAND_ARGS} && sccache --show-adv-stats"
-```
-
-**File**: `src/bendsave/Cargo.toml` (modified, +2/-3)
-```diff
-@@ -8,19 +8,18 @@ edition = "2024"
- 
- [dependencies]
- databend-common-base = { workspace = true }
--databend-common-catalog = { workspace = true }
- databend-common-config = { workspace = true }
- databend-common-license = { workspace = true }
- databend-common-meta-control = { workspace = true }
-+databend-common-settings = { workspace = true }
- databend-common-storage = { workspace = true }
- databend-common-users = { workspace = true }
- databend-common-version = { workspace = true }
--databend-enterprise-query = { workspace = true }
-+databend-enterprise-license = { workspace = true }
- databend-meta = { workspace = true }
- databend-meta-cli-config = { workspace = true }
- databend-meta-client = { workspace = true }
- databend-meta-runtime = { workspace = true }
--databend-query = { workspace = true }
- 
- anyhow = { workspace = true }
- bytes = { workspace = true }
-```
-
-**File**: `src/bendsave/src/storage.rs` (modified, +10/-11)
-```diff
-@@ -22,29 +22,28 @@ use anyhow::anyhow;
- use bytes::BufMut;
- use bytes::Bytes;
- use bytes::BytesMut;
-+use databend_common_base::base::BuildInfoRef;
- use databend_common_base::base::GlobalInstance;
- use databend_common_base::runtime::GlobalIORuntime;
--use databend_common_catalog::session_type::SessionType;
- use databend_common_config::CacheConfig;
- use databend_common_config::Config;
- use databend_common_config::GlobalConfig;
- use databend_common_config::InnerConfig;
- use databend_common_license::license::Feature;
--use databend_common_license::license_manager::LicenseManager;
- use databend_common_license::license_manager::LicenseManagerSwitch;
-+use databend_common_settings::Settings;
- use databend_common_storage::init_operator;
- use databend_common_users::UserApiProvider;
- use databend_common_users::builtin::BuiltIn;
- use databend_common_version::BUILD_INFO;
--use databend_enterprise_query::license::RealLicenseManager;
-+use databend_common_version::DATABEND_ENTERPRISE_LICENSE_PUBLIC_KEY;
-+use databend_enterprise_license::RealLicenseManager;
- use databend_meta::configs::MetaServiceConfig;
- use databend_meta_cli_config::MetaConfig;
- use databend_meta_client::ClientHandle;
- use databend_meta_client::MetaGrpcClient;
- use databend_meta_client::types::protobuf::ExportRequest;
- use databend_meta_runtime::DatabendRuntime;
--use databend_query::sessions::BuildInfoRef;
--use databend_query::sessions::SessionManager;
- use futures::TryStream;
- use futures::TryStreamExt;
- use log::debug;
-@@ -111,8 +110,10 @@ pub fn init_query(cfg: &InnerConfig) -> Result<()> {
- /// We only need to call it while backup since we can't access metasrv while
- /// restoring.
- pub async fn verify_query_license(cfg: &InnerConfig, version: BuildInfoRef) -> Result<()> {
--    RealLicenseManager::init(cfg.query.tenant_id.tenant_name().to_string())?;
--    SessionManager::init(cfg)?;
-+    RealLicenseManager::init(
-+        cfg.query.tenant_id.tenant_name().to_string(),
-+        DATABEND_ENTERPRISE_LICENSE_PUBLIC_KEY,
-+    )?;
-     UserApiProvider::init(
-         cfg.meta.to_meta_grpc_client_conf(),
-         &CacheConfig::default(),
-@@ -122,10 +123,8 @@ pub async fn verify_query_license(cfg: &InnerConfig, version: BuildInfoRef) -> R
-     )
-     .await?;
- 
--    let session_manager = SessionManager::create(cfg);
--    let session = session_manager.create_session(SessionType::Dummy).await?;
--    let session = session_manager.register_session(session)?;
--    let settings = session.get_settings();
-+    let settings = Settings::create(cfg.query.tenant_id.clone());
-+    settings.load_session_changes().await?;
- 
-     LicenseManagerSwitch::instance().check_enterprise_enabled(
-         settings.get_enterprise_license(version),
++    /// The filter, `None` when every point passes.
++    pub fn filter(&self) -> Option<&'a Bitmap> {
++        self.filter_context
++    }
++
++    /// A scorer of the same query that passes every point.
++    pub fn unfiltered(&self) -> FilteredScorer<'a> {
++        FilteredScorer::new(self.raw_scorer, None)
++    }
++
+     /// Return true if vector satisfies current search context for given point:
+     /// it satisfies the filter context.
+     pub fn check_vector(&self, point_id: PointOffsetType) -> bool {
 ```
 
 ---
 
-### Incident Patch 2: `aecea976` (2026-12-27)
-**Commit Message**: fix(query): preserve duplicate grouping set results (#21586)
+### Incident Patch 2: `f3229398` (2026-12-31)
+**Commit Message**: refactor(expression): unify function overload selection and isolate column preferences (#21675)
 
-* fix(query): preserve duplicate grouping set results
+* refactor(expression): isolate column-sensitive overload selection by function family
 
-Fixes #21360. Aggregate distinct sets once and repeat finished groups by multiplicity before HAVING, windows and DISTINCT.
+Share type-based resolution between named and cached calls. Keep the legacy column preference only for minus, contains and get, and test for new conflicts independently of that preference.
 
-* fix(query): merge key-less grouping sets on one node
+Require a vector operand in distance factories so array overloads handle two NULL inputs.
 
-A grouping-sets aggregate whose sets are all empty, such as
-`GROUPING SETS ((), ())`, groups only by `_grouping_id`. Distributed
-planning hashed the aggregate input by its first group item, which is
-then `_grouping_id`. The expansion before the partial aggregate computes
-that column, so the plan failed with a column scope violation in the
-exchange. Treat such an aggregate like a scalar one and merge it on one
-node: it has at most one group per grouping set.
+* refactor(expression): resolve overloads lazily in registration order
 
-Also update the 03_0003 expectation that recorded the old deduplication
-of repeated grouping sets; the new rows match DuckDB.
+Use the canonical function name for cast rules and column preferences. Share the first-match fast path between named and cached calls, and defer factory creation and column scans until needed.
 
-* fix(query): shuffle key-less grouping sets by a constant key
+Cover mixed registrations, aliases and diagnostics, and benchmark named and cached resolution.
 
-The previous commit merged a grouping-sets aggregate without keys on one
-node by giving it the distribution of a scalar aggregate. Its partial
-aggregate still installs the aggregate exchange injector, which only
-supports the global shuffle, so a 3-n
+* fix(sql): align planner overload selection with expression lowering
 
-**File**: `src/query/sql/src/planner/binder/aggregate.rs` (modified, +100/-22)
+Consult argument shape lazily when constructing or refreshing planner calls. Use bound facts rather than synthetic casts for overload selection, while retaining casts for pre-fold validation.
+
+Cover column-sensitive return types, aliases and identity casts in planner and binder tests.
+
+* fix(sql): ke
+
+**File**: `src/query/expression/src/filter/select_expr.rs` (modified, +3/-6)
 ```diff
-@@ -23,11 +23,14 @@ use databend_common_ast::ast::GroupBy;
- use databend_common_ast::ast::Literal;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
-+use databend_common_expression::FromData;
- use databend_common_expression::Scalar;
- use databend_common_expression::types::DataType;
- use databend_common_expression::types::NumberDataType;
- use databend_common_expression::types::NumberScalar;
-+use databend_common_expression::types::number::UInt8Type;
- use indexmap::Equivalent;
-+use indexmap::IndexMap;
+@@ -56,12 +56,9 @@ pub struct SelectExprBuilder {
+ 
+ impl SelectExprBuilder {
+     pub fn new(fn_registry: &'static FunctionRegistry) -> Self {
+-        let funcs =
+-            fn_registry.search_candidates("not", &[], &[Expr::<usize>::Constant(Constant {
+-                span: None,
+-                scalar: Scalar::Boolean(true),
+-                data_type: DataType::Boolean,
+-            })]);
++        let funcs = fn_registry
++            .family("not")
++            .candidates(&[], [&DataType::Boolean].into_iter());
+ 
+         SelectExprBuilder {
+             not_function: funcs
+```
+
+**File**: `src/query/expression/src/function.rs` (modified, +7/-40)
+```diff
+@@ -37,12 +37,9 @@ use enum_as_inner::EnumAsInner;
  use itertools::Itertools;
+ use serde::Deserialize;
+ use serde::Serialize;
+-use smallvec::SmallVec;
  
- use super::Any;
-@@ -65,10 +68,12 @@ use crate::plans::AggregateFunction;
- use crate::plans::AggregateFunctionScalarSortDesc;
- use crate::plans::BoundColumnRef;
- use crate::plans::CastExpr;
-+use crate::plans::ConstantExpr;
- use crate::plans::EvalScalar;
- use crate::plans::FunctionCall;
- use crate::plans::GroupingSets;
- use crate::plans::MAX_GROUPING_KEYS;
-+use crate::plans::ProjectSet;
- use crate::plans::ScalarExpr;
- use crate::plans::ScalarItem;
- use crate::plans::UDAFCall;
-@@ -135,6 +140,8 @@ pub struct GroupingSetsInfo {
-     /// pre-aggregate expression. Aggregate arguments and sort keys never read
-     /// the output symbols.
-     pub sets: Vec<Vec<Symbol>>,
-+    /// Number of occurrences of each distinct set, in the same order as `sets`.
-+    multiplicities: Vec<usize>,
- }
+ use self::function_factory::FunctionFactoryHelper;
+-use crate::ColumnIndex;
+ use crate::ContextDeps;
+-use crate::Expr;
+ use crate::FunctionDomain;
+ use crate::Scalar;
+ use crate::cast_plan::RegisteredCast;
+@@ -67,6 +64,10 @@ pub mod function_stat;
+ pub mod register;
+ pub mod register_comparison;
+ pub mod register_vectorize;
++pub(crate) mod selection;
++pub use selection::ArgumentShape;
++pub use selection::FunctionFamily;
++pub use selection::ResolvedFunction;
+ pub mod stat_distribution;
  
- /// A GROUP BY item, lowered with the other clauses of its SELECT, see
-@@ -1365,9 +1372,88 @@ impl Binder {
-                 sets: g.sets.clone(),
-             }),
-         };
--        new_expr = SExpr::create_unary(Arc::new(aggregate_plan.into()), Arc::new(new_expr));
-+        let new_expr = new_expr.build_unary(aggregate_plan);
-+        let Some(grouping) = &agg_info.grouping_sets else {
-+            return Ok(new_expr);
-+        };
-+        self.repeat_grouping_set_results(
-+            grouping,
-+            agg_info.group_items.iter().map(|i| i.index),
-+            new_expr,
-+        )
-+    }
+ pub type AutoCastRules<'a> = &'a [(DataType, DataType)];
+@@ -430,6 +431,9 @@ pub struct FunctionRegistry {
+     /// Aliases map from alias function name to original function name.
+     pub aliases: HashMap<String, String>,
  
--        Ok(new_expr)
-+    // Aggregate each distinct set once, then emit one row per occurrence. This keeps the
-+    // grouping mask unchanged and prevents duplicate input rows from inflating aggregates.
-+    fn repeat_grouping_set_results(
-+        &mut self,
-+        grouping: &GroupingSetsInfo,
-+        group_bys: impl IntoIterator<Item = Symbol>,
-+        input: SExpr,
-+    ) -> Result<SExpr> {
-+        if grouping.multiplicities.iter().all(|&n| n == 1) {
-+            return Ok(input);
-+        }
-+        let ids = GroupingSets {
-+            grouping_id_index: grouping.grouping_id_column.index,
-+            sets: grouping.sets.clone(),
-+        }
-+        .grouping_ids(group_bys);
-+        let copies = |n| {
-+            ScalarExpr::from(ConstantExpr {
-+                span: None,
-+                value: Scalar::Array(UInt8Type::from_data(std::iter::repeat_n(0, n))),
-+            })
-+        };
-+        let mut args = Vec::new();
-+        for (id, &n) in ids.into_iter().zip(&grouping.multiplicities) {
-+            if n == 1 {
-+                continue;
-+            }
-+            args.push(
-+                FunctionCall::new(None, "eq", vec![], vec![
-+                    BoundColumnRef {
-+                        span: None,
-+                        column: grouping.grouping_id_column.clone(),
-+                    }
-+                    .into(),
-+                    ConstantExpr {
-+                        span: None,
-+                        value: Scalar::Number(NumberScalar::UInt32(id)),
-+                    }
-+                    .into(),
-+                ])?
-+                .into(),
-+            );
-+            args.push(copies(n));
-+        }
-+        args.push(copies(1));
-+        let copies = FunctionCall::new(None, "if", vec![], args)?;
-+        let column = self.create_derived_column_binding(
-+            "_grouping_set_copies".to_string(),
-+            *copies.return_type.clone(),
-+        );
-+        let index = column.index;
-+        let unnest = FunctionCall::new(None, "unnest", vec![], vec![
-+            BoundColumnRef { span: None, column }.into(),
-+        ])?;
-+        let ordinal = self.create_derived_column_binding(
-+            "_grouping_set_copy".to_string(),
-+            *unnest.return_type.clone(),
-+        );
-+        Ok(input
-+            .build_unary(EvalScalar {
-+                items: vec![ScalarItem {
-+                    index,
-+                    scalar: copies.into(),
-+                }],
-+            })
-+            .build_unary(ProjectSet {
-+                srfs: vec![ScalarItem {
-+                    index: ordinal.index,
-+                    scalar: unnest.into(),
-+                }],
-+            }))
++    /// Binary families where avoiding a cast on a column can change the operation.
++    preserve_column: HashSet<String>,
++
+     /// Default cast rules for all functions.
+     default_cast_rules: Vec<(DataType, DataType)>,
+     /// Cast rules for specific functions, which will override the default cast rules.
+@@ -587,43 +591,6 @@ impl FunctionRegistry {
+         })
      }
  
-     fn resolve_grouping_sets(
-@@ -1394,25 +1480,16 @@ impl Binder {
-                 agg_info.group_items.len()
-             )));
-         }
--        let grouping_sets = build
--            .sets
--            .into_iter()
--            .map(|set| {
--                let mut set = set
--                    .into_iter()
--             
+-    pub fn search_candidates<Index: ColumnIndex>(
+-        &self,
+-        name: &str,
+-        params: &[Scalar],
+-        args: &[Expr<Index>],
+-    ) -> SmallVec<[Cow<'_, (FunctionID, Arc<Function>)>; 1]> {
+-        let name = name.to_lowercase();
+-
+-        let mut candidates: SmallVec<[Cow<'_, (FunctionID, Arc<Function>)>; 1]> = SmallVec::new();
+-
+-        if let Some(funcs) = self.funcs.get(&name) {
+-            candidates.extend(
+-                funcs
+-                    .iter()
+-                    .filter(|(_, func)| {
+-                        func.signature.name == name && func.signature.args_type.len() == args.len()
+-                    })
+-                    .map(Cow::Borrowed),
+-            );
+-        }
+-
+-        if let Some(factories) = self.factories.get(&name) {
+-            let args_type = args
+-                .iter()
+-                .map(Expr::data_type)
+-                .cloned()
+-                .collect::<Vec<_>>();
+-            candidates.extend(factories.iter().filter_map(|(factory, id)| {
+-                Self::create_by_factory(factory, &name, *id, params, &args_type).map(Cow::Owned)
+-            }));
+-        }
+-
+-        candidates.sort_by_key(|candidate| candidate.0.id());
+-
+-        candidates
+-    }
+-
+     /// The cast rules of functions without rules of their own. They also find the common type of
+     /// values that are not arguments of one function, e.g. the rows of `VALUES` or the sides of
+     /// `UNION`.
 ```
 
-**File**: `src/query/sql/src/planner/plans/aggregate.rs` (modified, +21/-3)
+**File**: `src/query/expression/src/function/selection.rs` (added, +407/-0)
 ```diff
-@@ -17,6 +17,8 @@ use std::sync::Arc;
- use databend_common_catalog::table_context::TableContext;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
-+use databend_common_expression::Scalar;
-+use databend_common_expression::types::NumberScalar;
- use databend_common_statistics::NdvEstimate;
- use databend_common_statistics::StatCount;
- use databend_common_statistics::TypedHistogram;
-@@ -36,6 +38,7 @@ use crate::optimizer::ir::RequiredProperty;
- use crate::optimizer::ir::StatContext;
- use crate::optimizer::ir::StatInfo;
- use crate::optimizer::ir::Statistics;
-+use crate::plans::ConstantExpr;
- use crate::plans::Operator;
- use crate::plans::PhysicalOperator;
- use crate::plans::RelOp;
-@@ -441,9 +444,24 @@ impl PhysicalAggregate {
-                 .map(|(index, item)| item.bound_column_expr(format!("_group_item_{}", index)))
-                 .collect()
-         } else {
--            Ok(vec![
--                self.aggregate.group_items[0].bound_column_expr("_group_item_0".to_string())?,
--            ])
-+            let first = &self.aggregate.group_items[0];
-+            // Under `GROUPING SETS ((), ...)` the only group item is `_grouping_id`,
-+            // which the expansion before the partial aggregate computes, so the
-+            // input cannot be hashed by it. Grouping sets shuffle after the partial
-+            // aggregate, by keys the physical plan takes from its output; a constant
-+            // stands in here and would keep every row on one node.
-+            if let Some(sets) = &self.aggregate.grouping_sets
-+                && is_grouping_id_item(first, sets.grouping_id_index)
-+            {
-+                return Ok(vec![
-+                    ConstantExpr {
-+                        span: None,
-+                        value: Scalar::Number(NumberScalar::UInt32(0)),
-+                    }
-+                    .into(),
-+                ]);
-+            }
-+            Ok(vec![first.bound_column_expr("_group_item_0".to_string())?])
-         }
-     }
- 
-```
-
-**File**: `src/query/sql/tests/it/optimizer/grouping_sets_duplicates.rs` (added, +139/-0)
-```diff
-@@ -0,0 +1,139 @@
+@@ -0,0 +1,407 @@
 +// Copyright 2021 Datafuse Labs
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -1901,963 +1770,564 @@ supports the global shuffle, so a 3-n
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+use databend_common_catalog::table_context::TableContextSettings;
++use std::borrow::Cow;
++use std::sync::Arc;
++
++use databend_common_ast::Span;
++use databend_common_exception::ErrorCode;
 +use databend_common_exception::Result;
++use smallvec::SmallVec;
 +
-+use crate::framework::LiteTableContext;
-+use crate::framework::golden::SqlTestCase;
-+use crate::framework::golden::open_golden_file;
-+use crate::framework::golden::write_case_title;
++use crate::AutoCastRules;
++use crate::ColumnIndex;
++use crate::DynamicCastRule;
++use crate::Expr;
++use crate::Function;
++use crate::FunctionCall;
++use crate::FunctionFactory;
++use crate::FunctionID;
++use crate::FunctionRegistry;
++use crate::Scalar;
++use crate::type_check::ArgCast;
++use crate::type_check::CheckedSignature;
++use crate::type_check::MAX_LISTED_CANDIDATES;
++use crate::type_check::cast_args;
++use crate::type_check::no_matching_overload;
++use crate::type_check::try_check_function;
++use crate::types::DataType;
 +
-+const TABLE: &str = "CREATE TABLE t(a INT, b INT)";
++type Overload = (FunctionID, Arc<Function>);
 +
-+const QUERIES: [&str; 4] = [
-+    "SELECT n FROM (SELECT sum(a) AS n FROM t GROUP BY GROUPING SETS (())) g",
-+    "SELECT count(*), count(DISTINCT n) FROM (SELECT sum(a) AS n FROM t GROUP BY GROUPING SETS ((), ())) g",
-+    "SELECT a, b, grouping(a, b), count(*) FROM t GROUP BY GROUPING SETS ((a, b), (b, a), (b), ())",
-+    "SELECT a, count(*) OVER () FROM t GROUP BY GROUPING SETS ((a), (a), ())",
-+];
-+
-+async fn write_optimized_case(
-+    file: &mut impl std::io::Write,
-+    case: &SqlTestCase,
-+    union: &str,
-+) -> Result<()> {
-+    let ctx = LiteTableContext::create().await?;
-+    ctx.set_cluster_node_num(3);
-+    ctx.set_table_warehouse_distribution(true);
-+    for setup_sql in case.setup_sqls {
-+        ctx.register_setup_sql(setup_sql).await?;
-+    }
-+    ctx.get_settings()
-+        .set_setting("grouping_sets_to_union".to_string(), union.to_string())?;
-+
-+    let raw_plan = ctx.bind_sql(case.sql).await?;
-+    let optimized_plan = ctx.optimize_plan(raw_plan.clone()).await?;
-+
-+    write_case_title(
-+        file,
-+        &format!("{}_union_{union}", case.name),
-+        case.description,
-+    )?;
-+    writeln!(file, "sql: {}", case.sql)?;
-+    writeln!(file, "nodes: 3")?;
-+    writeln!(file, "grouping_sets_to_union: {union}")?;
-+    writeln!(file, "raw_plan:")?;
-+    writeln!(
-+        file,
-+        "{}",
-+        raw_plan.format_indent(Default::default(), &ctx.stat_context()?)?
-+    )?;
-+    writeln!(file, "optimized_plan:")?;
-+    writeln!(
-+        file,
-+        "{}",
-+        optimized_plan.format_indent(Default::default(), &ctx.stat_context()?)?
-+    )?;
-+    writeln!(file)?;
-+
-+    Ok(())
++/// A borrowed view of a registered family, shared by named and cached calls.
++pub struct FunctionFamily<'a> {
++    pub(crate) registry: &'a FunctionRegistry,
++    name: &'a str,
++    builtins: &'a [Overload],
++    factories: &'a [(FunctionFactory, usize)],
++    auto_cast: AutoCastRules<'a>,
++    dynamic_cast: &'a [DynamicCastRule],
++    preserve_column: bool,
 +}
 +
-+/// A grouping-sets aggregate whose sets are all empty, such as
-+/// `GROUPING SETS ((), ())`, groups only by `_grouping_id`. The expansion before
-+/// the partial aggregate computes it, so a distributed plan must not hash the
-+/// aggregate input by it. Repeating duplicate sets also reads it above the
-+/// aggregate.
-+#[tokio::test(flavor = "multi_thread")]
-+async fn test_grouping_sets_without_keys_plan_in_cluster() -> Result<()> {
-+    for union in ["0", "1"] {
-+        for nodes in [1, 3] {
-+            let ctx = LiteTableContext::create().await?;
-+            ctx.set_cluster_node_num(nodes);
-+            ctx.set_table_warehouse_distribution(true);
-+            ctx.register_setup_sql(TABLE).await?;
-+            ctx.get_settings()
-+                .set_setting("grouping_sets_to_union".to_string(), union.to_string())?;
-+            for sql in QUERIES {
-+                let plan = ctx.bind_sql(sql).await?;
-+                ctx.optimize_plan(plan).await.map_err(|e| {
-+                    e.add_message_back(format!(
-+                        " (grouping_sets_to_union={union}, nodes={nodes}, sql={sql})"
-+                    ))
-+                })?;
-+            }
++/// Shape after lowering, including dummy columns and excluding identity casts.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum ArgumentShape {
++    ColumnFree,
++    ColumnDependent,
++    CastOfColumn,
++}
++
++impl ArgumentShape {
++    pub fn of<I: ColumnIndex>(arg: &Expr<I>) -> Self {
++        if !arg.contains_column_ref() {
++            Self::ColumnFree
++        } else if arg.is_cast() {
++            Self::CastOfColumn
++        } else {
++            Self::ColumnDependent
 +        }
 +    }
-+    Ok(())
 +}
 +
-+/// Record the 3-node optimized plans so the exchange key and the `ProjectSet`
-+/// above the aggregate stay asserted, not only that optimization returns `Ok`.
-+#[tokio::test(flavor = "multi_thread", worker_threads = 1)]
-+async fn test_grouping_sets_duplicates_optimizer_plans() -> Result<()> {
-+    let mut file = open_golden_file("optimizer", "grouping_sets_duplicates.txt")?;
-+    let cases = [
-+        SqlTestCase {
-+            name: "empty_grouping_set",
-+            description: "A single empty grouping set has no hash keys, so a 3-node plan must shuffle the aggregate by a constant.",
-+            setup_sqls: &[TABLE],
-+            sql: QUERIES[0],
-+        },
-+        SqlTestCase {
-+            name: "duplicate_empty_grouping_sets",
-+            description: "Duplicate empty grouping sets expand above the aggregate; the 3-node plan must keep that ProjectSet and the constant exchange key.",
-+            setup_sqls: &[TABLE],
-+            sql: QUERIES[1],
-+        },
-+        SqlTestCase {
-+            name: "duplicate_reordered_keys",
-+            description: "Duplicate grouping sets spelled in a different key order still expand above the aggregate af
++pub struct ResolvedFunction {
++    pub id: FunctionID,
++    pub function: Arc<Function>,
++    pub signature: CheckedSignature,
++}
++
++impl FunctionRegistry {
++    /// For competing binary overloads, prefer not casting the sole column-dependent
++    /// operand. This is a property of the family, not of an individual overload.
++    pub fn register_preserve_column(&mut self, name: &str) {
++        assert!(
++            (self.funcs.contains_key(name) || self.factories.contains_key(name))
++                && !self.aliases.contains_key(name),
++            "`{name}` is not a canonical function name"
++        );
++        self.preserve_column.insert(name.to_owned());
++    }
++
++    /// The spelling used in the plan, preserving aliases such as `substr`.
++    pub fn registered_name(&self, name: &str) -> Option<&str> {
++        let key = normalized_name(name);
++        let key = key.as_ref();
++        self.funcs
++            .get_key_value(key)
++            .map(|(name, _)| name.as_str())
++            .or_else(|| {
++                self.factories
++                    .get_key_value(key)
++                    .map(|(name, _)| name.as_str())
++            })
++            .or_else(|| {
++                self.aliases
++                    .get_key_value(key)
++                    .map(|(name, _)| name.as_str())
++            })
++    }
++
++    pub fn family<'a>(&'a self, name: &'a str) -> FunctionFamily<'a> {
++        let normalized = normalized_name(name);
++        let mut key = normalized.as_ref();
++        while let Some(original) = self.aliases.get(key) {
++            key = original;
++        }
++        let builtins = self.funcs.get_key_value(key);
++        let factories = self.factories.get_key_value(key);
++        // Borrow the canonical name from the registry, retaining the caller's
++        // spelling only for unknown-function diagnostics.
++        let name = builtins
++            .map(|(k, _)| k.as_str())
++            .or_else(|| factories.map(|(k, _)| k.as_str()))
++            .unwrap_or(name);
++        FunctionFamily {
++            registry: self,
++            name,
++            builtins: builtins.map_or(&[], |(_, entries)| entries.as_slice()),
++            factories: factories.map_or(&[], |(_, entries)| entries.as_slice()),
++            auto_cast: self.get_auto_cast_rules(name),
++            dynamic_cast: self.get_dynamic_cast_rules(name),
++            preserve_column: self.preserve_column.contains(name),
++        }
++    }
++}
++
++fn normalized_name(name: &str) -> Cow<'_, str> {
++    if name.is_ascii() && !name.bytes().any(|b| b.is_ascii_uppercase()) {
++        Cow::Borrowed(name)
++    } else {
++        Cow::Owned(name.to_lowercase())
++    }
++}
++
++impl<'a> FunctionFamily<'a> {
++    pub fn name(&self) 
 ```
 
-**File**: `src/query/sql/tests/it/optimizer/grouping_sets_duplicates.txt` (added, +498/-0)
+**File**: `src/query/expression/src/type_check.rs` (modified, +168/-164)
 ```diff
-@@ -0,0 +1,498 @@
-+=== empty_grouping_set_union_0 ===
-+description: A single empty grouping set has no hash keys, so a 3-node plan must shuffle the aggregate by a constant.
-+sql: SELECT n FROM (SELECT sum(a) AS n FROM t GROUP BY GROUPING SETS (())) g
-+nodes: 3
-+grouping_sets_to_union: 0
-+raw_plan:
-+EvalScalar
-+├── scalars: [sum(a) (#3) AS (#3)]
-+└── EvalScalar
-+    ├── scalars: [sum(a) (#3) AS (#3)]
-+    └── Aggregate(Initial)
-+        ├── group items: [_grouping_id (#2) AS (#2)]
-+        ├── aggregate functions: [sum(t.a (#0)) AS (#3)]
-+        └── EvalScalar
-+            ├── scalars: [t.a (#0) AS (#0)]
-+            └── Scan
-+                ├── table: default.t (#0)
-+                ├── filters: []
-+                ├── order by: []
-+                └── limit: NONE
-+
-+optimized_plan:
-+Exchange(Merge)
-+└── Aggregate(Final)
-+    ├── group items: [_grouping_id (#2) AS (#2)]
-+    ├── aggregate functions: [sum(t.a (#0)) AS (#3)]
-+    └── Aggregate(Partial)
-+        ├── group items: [_grouping_id (#2) AS (#2)]
-+        ├── aggregate functions: [sum(t.a (#0)) AS (#3)]
-+        └── Exchange(Hash)
-+            ├── Exchange(Hash): keys: [0]
-+            └── Scan
-+                ├── table: default.t (#0)
-+                ├── filters: []
-+                ├── order by: []
-+                └── limit: NONE
-+
-+
-+=== duplicate_empty_grouping_sets_union_0 ===
-+description: Duplicate empty grouping sets expand above the aggregate; the 3-node plan must keep that ProjectSet and the constant exchange key.
-+sql: SELECT count(*), count(DISTINCT n) FROM (SELECT sum(a) AS n FROM t GROUP BY GROUPING SETS ((), ())) g
-+nodes: 3
-+grouping_sets_to_union: 0
-+raw_plan:
-+EvalScalar
-+├── scalars: [COUNT(*) (#6) AS (#6), count(DISTINCT n) (#7) AS (#7)]
-+└── Aggregate(Initial)
-+    ├── group items: []
-+    ├── aggregate functions: [count() AS (#6), count_distinct(sum(a) (#3)) AS (#7)]
-+    └── EvalScalar
-+        ├── scalars: [sum(a) (#3) AS (#3)]
-+        └── EvalScalar
-+            ├── scalars: [sum(a) (#3) AS (#3)]
-+            └── ProjectSet(ProjectSet { srfs: [ScalarItem { scalar: FunctionCall(FunctionCall { span: None, func_name: "unnest", params: [], arguments: [BoundColumnRef(BoundColumnRef { span: None, column: ColumnBinding { database_name: None, table_name: None, column_position: None, table_index: None, column_name: "_grouping_set_copies", column_name_lower: None, index: 4, data_type: Array(Number(UInt8)), visibility: Visible, virtual_expr: None, is_srf: false } })] }), index: 5 }] })
-+                └── EvalScalar
-+                    ├── scalars: [if(eq(_grouping_id (#2), 0), [0, 0], [0]) AS (#4)]
-+                    └── Aggregate(Initial)
-+                        ├── group items: [_grouping_id (#2) AS (#2)]
-+                        ├── aggregate functions: [sum(t.a (#0)) AS (#3)]
-+                        └── EvalScalar
-+                            ├── scalars: [t.a (#0) AS (#0)]
-+                            └── Scan
-+                                ├── table: default.t (#0)
-+                                ├── filters: []
-+                                ├── order by: []
-+                                └── limit: NONE
-+
-+optimized_plan:
-+Aggregate(Final)
-+├── group items: []
-+├── aggregate functions: [count() AS (#6), count_distinct(sum(a) (#3)) AS (#7)]
-+└── Aggregate(Partial)
-+    ├── group items: []
-+    ├── aggregate functions: [count() AS (#6), count_distinct(sum(a) (#3)) AS (#7)]
-+    └── Exchange(Merge)
-+        └── ProjectSet(ProjectSet { srfs: [ScalarItem { scalar: FunctionCall(FunctionCall { span: None, func_name: "unnest", params: [], arguments: [BoundColumnRef(BoundColumnRef { span: None, column: ColumnBinding { database_name: None, table_name: None, column_position: None, table_index: None, column_name: "_grouping_set_copies", column_name_lower: None, index: 4, data_type: Array(Number(UInt8)), visibility: Visible, virtual_expr: None, is_srf: false } })] }), index: 5 }] })
-+            └── EvalScalar
-+                ├── scalars: [if(eq(_grouping_id (#2), 0), [0, 0], [0]) AS (#4)]
-+                └── Aggregate(Final)
-+                    ├── group items: [_grouping_id (#2) AS (#2)]
-+                    ├── aggregate functions: [sum(t.a (#0)) AS (#3)]
-+                    └── Aggregate(Partial)
-+                        ├── group items: [_grouping_id (#2) AS (#2)]
-+                        ├── aggregate functions: [sum(t.a (#0)) AS (#3)]
-+                        └── Exchange(Hash)
-+                            ├── Exchange(Hash): keys: [0]
-+                            └── Scan
-+                                ├── table: default.t (#0)
-+                                ├── filters: []
-+                                ├── order by: []
-+                                └── limit: NONE
-+
-+
-+=== duplicate_reordered_keys_union_0 ===
-+description: Duplicate grouping sets spelled in a different key order still expand above the aggregate after the distributed merge.
-+sql: SELECT a, b, grouping(a, b), count(*) FROM t GROUP BY 
-```
-
-**File**: `src/query/sql/tests/it/optimizer/mod.rs` (modified, +1/-0)
-```diff
-@@ -29,6 +29,7 @@ mod decorrelate_window;
- mod distributed_join;
- mod eager_aggregation;
- mod eliminate_eval_scalar;
-+mod grouping_sets_duplicates;
- mod heavy_hitter_aggregate;
- mod hierarchical_grouping_sets;
- mod insert_multi_table;
-```
-
-**File**: `tests/sqllogictests/suites/base/03_common/03_0003_select_group_by.test` (modified, +10/-1)
-```diff
-@@ -407,18 +407,27 @@ NULL XYZ Premium 100
+@@ -24,12 +24,14 @@ use databend_common_exception::Result;
+ use itertools::Itertools;
+ use smallvec::SmallVec;
  
++use crate::ArgumentShape;
+ use crate::AutoCastRules;
+ use crate::ColumnIndex;
+ use crate::DynamicCastRule;
+ use crate::ExprVisitor;
+ use crate::FoldRules;
+ use crate::FunctionContext;
++use crate::FunctionFamily;
+ use crate::Scalar;
+ use crate::auto_cast_rules::decimal_auto_cast;
+ use crate::auto_cast_rules::is_auto_try_cast;
+@@ -54,7 +56,7 @@ use crate::visit_expr;
  
+ const MAX_FUNCTION_MISMATCH_HINT_CANDIDATES: usize = 10;
+ /// The candidates that the error of a function call lists.
+-const MAX_LISTED_CANDIDATES: usize = 3;
++pub(crate) const MAX_LISTED_CANDIDATES: usize = 3;
  
--## results are deduplicated in grouping sets, the results are not standard but acceptable.
-+## Repeated grouping sets keep one result per occurrence: (brand, quantity)
-+## appears three times in the product of the clauses.
- query ITTI
- SELECT  quantity, brand, segment, SUM (quantity) FROM sales GROUP BY    brand, rollup(quantity), GROUPING sets(brand, segment, quantity) order by 1,2,3;
- ----
- 100 ABC Premium 100
- 100 ABC NULL 100
-+100 ABC NULL 100
-+100 ABC NULL 100
- 100 XYZ Premium 100
- 100 XYZ NULL 100
-+100 XYZ NULL 100
-+100 XYZ NULL 100
- 200 ABC Basic 200
- 200 ABC NULL 200
-+200 ABC NULL 200
-+200 ABC NULL 200
- 300 XYZ Basic 300
- 300 XYZ NULL 300
-+300 XYZ NULL 300
-+300 XYZ NULL 300
- NULL ABC Basic 200
- NULL ABC Premium 100
- NULL ABC NULL 300
-```
-
-**File**: `tests/sqllogictests/suites/query/grouping_sets/cte_consumers.test` (modified, +2/-2)
-```diff
-@@ -68,12 +68,12 @@ FROM (SELECT p, a, avg(v) AS m FROM t GROUP BY GROUPING SETS ((p), (a), ())) x
- ----
- 44 40 3
- 
--# Repeated sets.
-+# Each occurrence of a repeated set produces rows.
- query III
- SELECT count(*), count(p), count(a)
- FROM (SELECT p, a, sum(v) AS s FROM t GROUP BY GROUPING SETS ((p, a), (p), (p), (), ())) x
- ----
--161 160 120
-+202 200 120
- 
- # A plain key next to a CUBE leaves no empty set, so no level becomes a constant
- # scan and every reader is kept.
-```
-
-**File**: `tests/sqllogictests/suites/query/grouping_sets/duplicates.test` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+# run-with-settings: enable_cascading_grouping_sets=0
-+# run-with-settings: optimizer_skip_list=HierarchicalGroupingSetsToUnion
-+# run-with-settings: grouping_sets_to_union=0
-+
-+query I
-+SELECT count(*) GROUP BY GROUPING SETS ((), ())
-+----
-+1
-+1
-+
-+# The duplicate may be spelled in a different key order. Each occurrence
-+# gets the same grouping mask and aggregate values, including for real NULLs.
-+query IIII rowsort
-+SELECT a, b, grouping(a, b), count(*)
-+FROM (VALUES (1, 2), (1, 2), (NULL, 2)) AS t(a, b)
-+GROUP BY GROUPING SETS ((a,b), (b,a), (b), ())
-+----
-+1 2 0 2
-+1 2 0 2
-+NULL 2 0 1
-+NULL 2 0 1
-+NULL 2 2 3
-+NULL NULL 3 3
-+
-+query II
-+SELECT count(*), count(DISTINCT n) FROM (
-+  SELECT sum(a) AS n FROM (VALUES (1), (2)) AS t(a)
-+  GROUP BY GROUPING SETS ((), ())
-+) AS g
-+----
-+2 1
-+
-+query I
-+SELECT DISTINCT count(*) GROUP BY GROUPING SETS ((), ())
-+----
-+1
-+
-+# The window runs after the grouping set occurrences have been emitted.
-+query I
-+SELECT count(*) OVER () GROUP BY GROUPING SETS ((), ())
-+----
-+2
-+2
-+
-+# Queries without FROM or over VALUES stay serial. A real table reaches the
-+# aggregate exchange in cluster mode, where key-less grouping sets must still
-+# merge on one node.
-+statement ok
-+CREATE OR REPLACE TABLE t(a INT, b INT)
-+
-+statement ok
-+INSERT INTO t VALUES (1, 2), (1, 2), (NULL, 2)
-+
-+query I
-+SELECT count(*) FROM t GROUP BY GROUPING SETS ((), ())
-+----
-+3
-+3
-+
-+query I
-+SELECT count(*) FROM t GROUP BY GROUPING SETS (())
-+----
-+3
-+
-+statement ok
-+DROP TABLE t
-```
-
----
-
-### Incident Patch 3: `76b5fabf` (2026-12-26)
-**Commit Message**: refactor(storage): modularize FUSE recluster with VKR lineage slicing and in-memory bucket sort (#21616)
-
-* refactor(storage): modularize FUSE recluster with VKR lineage slicing and spillable bucket sort
-
-* feat(storage): add deterministic distributed EXPLAIN for FUSE recluster
-
-* refactor(storage): keep recluster mod.rs files free of logic
-
-* fix(storage): use pure in-memory range bucket sort and fix VKR row accounting
-
-* fix(storage): preserve small-block compaction precedence and VKR memory accounting
-
-* fix(storage): harden VKR timezone bounds, sliced string accounting, and in-memory wave retry
-
-* fix(storage): harden float VKR bounds, unpack shutdown race, and sliced buffer GC
-
-**File**: `src/query/catalog/src/plan/partition.rs` (modified, +0/-65)
-```diff
-@@ -27,7 +27,6 @@ use databend_common_config::GlobalConfig;
- use databend_common_exception::Result;
- use databend_common_metrics::cluster::metrics_inc_partition_placement;
- use databend_meta_client::types::NodeInfo;
--use databend_storages_common_table_meta::meta::BlockIndexMeta;
- use databend_storages_common_table_meta::meta::BlockMeta;
- use databend_storages_common_table_meta::meta::BlockTopN;
- use databend_storages_common_table_meta::meta::RawBlockHLL;
-@@ -38,8 +37,6 @@ use rand::prelude::SliceRandom;
- use rand::thread_rng;
- use sha2::Digest;
- 
--use crate::plan::PartStatistics;
--use crate::plan::VirtualColumnLayout;
- use crate::table_context::TableContext;
- 
- /// Partition information.
-@@ -641,45 +638,6 @@ impl ClusterLevelLogStats {
+ #[recursive::recursive]
+ pub fn check<Index: ColumnIndex>(
+@@ -101,16 +103,9 @@ pub fn check<Index: ColumnIndex>(
+             name,
+             args,
+             params,
+-        } => {
+-            let mut args_expr: Vec<_> = args
+-                .into_iter()
+-                .map(|arg| check(arg, fn_registry))
+-                .try_collect()?;
+-            if name == "eq" {
+-                cast_integer_literal_to_operand(&mut args_expr, fn_registry);
+-            }
+-            check_function(span, &name, &params, args_expr, fn_registry)
+-        }
++        } => fn_registry
++            .family(&name)
++            .check_raw(span, &params, args, |_, arg| Ok(ArgumentShape::of(arg))),
+         RawExpr::LambdaFunctionCall {
+             span,
+             name,
+@@ -137,14 +132,34 @@ pub fn check<Index: ColumnIndex>(
      }
  }
  
--/// Work performed by the row-sort stage of a recluster task.
--///
--/// Task plans are exchanged only between query processes running the same version;
--/// this enum is not part of persisted FUSE metadata.
--#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
--pub enum ReclusterTaskKind {
--    /// Establish row order. Ordinary linear FUSE tasks form output blocks first
--    /// and sort each one independently. Other layouts retain their existing
--    /// sort paths.
--    SortBlocks,
--    /// Merge blocks already ordered by the current linear cluster key, without
--    /// sorting their rows again.
--    MergeBlocks,
--}
--
--#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
--pub struct ReclusterTask {
--    pub parts: Partitions,
--    pub stats: PartStatistics,
--    pub total_rows: usize,
--    pub total_bytes: usize,
--    pub total_compressed: usize,
--    /// Base level; the serializer requests `level + 1` (perfect blocks may become -1).
--    pub level: i32,
--    /// Effective input levels under the current cluster key, not historical stored levels.
--    #[serde(default)]
--    pub input_level_stats: Vec<ClusterLevelLogStats>,
--    pub kind: ReclusterTaskKind,
--    /// The most selected blocks that overlap at one key, as task selection measured it; 0
--    /// when it was not measured. A chain of blocks is shallower than its block count.
--    #[serde(default)]
--    pub overlap_depth: usize,
--    pub virtual_column_layout: Option<VirtualColumnLayout>,
--    pub ttl_filter: bool,
--    /// Index metadata in original input-block order; absent when reuse is disabled.
--    #[serde(default)]
--    pub inverted_index_sources: Vec<Vec<BlockIndexMeta>>,
--}
--
- /// A surviving block keeps its segment-local virtual-column interpretation
- /// and per-block statistics when maintenance replaces the containing segment.
- #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-@@ -691,29 +649,6 @@ pub struct RetainedBlockMeta {
-     pub virtual_schema_index: usize,
- }
- 
--#[derive(Clone, Default)]
--pub struct ReclusterParts {
--    pub tasks: Vec<ReclusterTask>,
--    /// Placement witness: indices into `tasks`, grouped by executor. Scheduling
--    /// must preserve these batches rather than reshuffling individual tasks.
--    pub task_batches: Option<Vec<Vec<usize>>>,
--    pub remained_blocks: Vec<RetainedBlockMeta>,
--    pub virtual_schemas: Vec<Option<Arc<VirtualSegmentSchema>>>,
--    pub removed_segment_indexes: Vec<usize>,
--    pub removed_segment_summary: Statistics,
--    /// Rows dropped by metadata, excluding rows filtered by workers.
--    pub deleted_rows: u64,
--}
--
--impl ReclusterParts {
--    pub fn is_empty(&self) -> bool {
--        // A round may only drop segments that expired as a whole.
--        self.tasks.is_empty()
--            && self.remained_blocks.is_empty()
--            && self.removed_segment_indexes.is_empty()
--    }
--}
--
- #[derive(serde::Serialize, serde::Deserialize, Clone, Debug, Default)]
- pub struct ReclusterInfoSideCar {
-     pub merged_blocks: Vec<RetainedBlockMeta>,
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_explain.rs` (modified, +33/-0)
-```diff
-@@ -51,6 +51,7 @@ use super::InsertMultiTableInterpreter;
- use super::InterpreterFactory;
- use crate::interpreters::Interpreter;
- use crate::interpreters::QueryFinishHooks;
-+use crate::interpreters::ReclusterTableInterpreter;
- use crate::interpreters::common::result_cache_key;
- use crate::interpreters::interpreter_mutation::MutationInterpreter;
- use crate::interpreters::interpreter_mutation::build_mutation_info;
-@@ -187,6 +188,22 @@ impl Interpreter for ExplainInterpreter {
-                             .await?;
-                         self.explain_physical_plan(&plan, metadata, &None).await?
-                     }
-+                    Plan::ReclusterTable(plan) => {
-+                        let interpreter = ReclusterTableInterpreter::try_create(
-+                            self.ctx.clone(),
-+                            (**plan).clone(),
-+                            false,
-+                        )?;
-+                        match interpreter.explain_physical_plan().await? {
-+                            Some((physical_plan, metadata)) => {
-+                                self.explain_physical_plan(&physical_plan, &metadata, &None)
-+                                    .await?
-+                            }
-+                            None => vec![DataBlock::new_from_columns(vec![StringType::from_data(
-+                                vec!["ReclusterNoOp"],
-+                            )])],
-+                        }
-+                    }
-                     _ => self.explain_plan(&self.plan)?,
-                 },
- 
-@@ -323,6 +340,22 @@ impl Interpreter for ExplainInterpreter {
-                         self.explain_physical_fragments(physical_plan, plan.meta_data.clone())
-                             .await?
-                     }
-+                    Plan::ReclusterTable(plan) => {
-+                        let interpreter = ReclusterTableInterpreter::try_create(
-+                            self.ctx.clone(),
-+                            (**plan).clone(),
-+                            false,
-+                        )?;
-+                        match interpreter.explain_physical_plan().await? {
-+                            Some((physical_plan, metadata)) => {
-+                                self.explain_physical_fragments(physical_plan, metadata)
-+                                    .await?
-+                            }
-+                            None => vec![DataBlock::new_from_columns(vec![StringType::from_data(
-+                                vec!["ReclusterNoOp"],
-+                            )])],
-+                        }
-+                    }
-                     _ => {
-                         return Err(ErrorCode::Unimplemented("Unsupported EXPLAIN statement"));
-                     }
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_table_recluster.rs` (modified, +399/-422)
-```diff
-@@ -28,7 +28,6 @@ use databend_common_catalog::plan::DataSourcePlan;
- use databend_common_catalog::plan::Filters;
- use databend_common_catalog::plan::PushDownInfo;
- use databend_common_catalog::plan::ReclusterInfoSideCar;
--use databend_common_catalog::plan::ReclusterParts;
- use databend_common_catalog::table::Table;
- use databend_common_catalog::table_context::TableContextCachePolicy;
- use databend_common_exception::ErrorCode;
-@@ -41,6 +40,7 @@ use databend_common_license::license_manager::LicenseManagerSwitch;
- use databend_common_metrics::storage::metrics_inc_segment_claim_conflicts;
- use databend_common_pipeline::core::ExecutionInfo;
- use databend_common_pipeline::core::always_callback;
-+use databend_common_sql::MetadataRef;
- use databend_common_sql::NameResolutionContext;
- use databend_common_sql::TypeChecker;
- use databend_common_sql::bind_table;
-@@ -50,9 +50,11 @@ use databend_common_sql::executor::physical_plans::MutationKind;
- use databend_common_sql::plans::ReclusterPlan;
- use databend_common_storages_fuse::FUSE_OPT_KEY_AGGRESSIVE_RECLUSTER;
- use databend_common_storages_fuse::FuseTable;
--use databend_common_storages_fuse::operations::DistributedRangeReclusterPlan;
--use databend_common_storages_fuse::operations::ReclusterFinalCarry;
-+use databend_common_storages_fuse::operations::RECLUSTER_LINEAGE_FALLBACK;
-+use databend_common_storages_fuse::operations::RECLUSTER_RANGE_BUCKET_OVERFLOW;
-+use databend_common_storages_fuse::operations::ReclusterCarry;
- use databend_common_storages_fuse::operations::ReclusterMode;
-+use databend_common_storages_fuse::operations::ReclusterRoundPlan;
- use databend_common_storages_fuse::operations::TtlDrop;
- use databend_common_storages_fuse::operations::VectorFinalPlan;
- use databend_common_storages_fuse::operations::VectorReclusterBlock;
-@@ -61,7 +63,6 @@ use databend_common_storages_fuse::operations::vector_final_plan;
- use databend_common_storages_fuse::segment_zone_map::RefreshOutcome;
- use databend_enterprise_features::vacuum::get_vacuum_handler;
- use databend_storages_common_index::INVERTED_INDEX_MERGE_SCHEMA_MISMATCH;
--use databend_storages_common_table_meta::meta::TableSnapshot;
- use log::error;
- use log::info;
- use log::warn;
-@@ -82,14 +83,13 @@ use crate::physical_plans::CommitType;
- use crate::physical_plans::Exchange;
- use crate::physical_plans::PhysicalPlan;
- use crate::physical_plans::PhysicalPlanMeta;
--use crate::physical_plans::RECLUSTER_RANGE_BUCKET_OVERFLOW;
- use crate::physical_plans::Recluster;
- use crate::physical_plans::ReclusterRangeSink;
- use crate::physical_plans::ReclusterRangeSource;
-+use crate::physical_plans::ReclusterTaskLayout;
- use crate::pipelines::PipelineBuildResult;
- use crate::pipelines::executor::ExecutorSettings;
- use crate::pipelines::executor::PipelineCompleteExecutor;
--use crate::pipelines::processors::recluster_lineage::RECLUSTER_LINEAGE_FALLBACK;
- use crate::schedulers::build_query_pipeline_without_render_result_set;
- use crate::sessions::QueryContext;
- use crate::sessions::TableContext;
-@@ -103,10 +103,7 @@ use crate::sessions::TableContextTableManagement;
- use crate::sessions::TableContextTelemetry;
- 
- const MAX_SEGMENT_CLAIM_RETRIES: usize = 3;
--/// Committed FINAL rounds between two segment zone map refreshes; the rounds
--/// after the last refresh are covered once the statement ends.
- const ZONE_MAP_REFRESH_ROUNDS: usize = 10;
--/// Live status update cadence while a recluster round pipeline is executing.
- const RECLUSTER_PROGRESS_INTERVAL: Duration = Duration::from_secs(5);
- 
- fn is_index_merge_schema_mismatch_retry(err: &ErrorCode, allow_index_merge_fallback: bool) -> bool {
-@@ -117,15 +114,23 @@ fn is_lineage_fallback_retry(err: &ErrorCode, allow_lineage_fallback: bool) -> b
-     allow_lineage_fallback && err.message().contains(RECLUSTER_LINEAGE_FALLBACK)
- }
- 
--fn is_retryable_recluster_error(err: &ErrorCode, allow_lineage_fallback: bool) -> bool {
-+fn is_range_overflow_retry(err: &ErrorCode, allow_range_shrink: bool) -> bool {
-+    allow_range_shrink && err.message().contains(RECLUSTER_RANGE_BUCKET_OVERFLOW)
+-/// In `eq` of an integer expression and an integer literal, cast the literal to the
+-/// type of the expression where it fits, so that `c = 12456` of an Int16 `c` compares
+-/// Int16 values instead of casting `c` to Int32, which bloom filters on `c` cannot use.
+-/// See https://github.com/datafuselabs/databend/issues/11541.
+-fn cast_integer_literal_to_operand<Index: ColumnIndex>(
+-    args: &mut [Expr<Index>],
+-    fn_registry: &FunctionRegistry,
++impl FunctionFamily<'_> {
++    /// Check a raw call over real arguments or the binder's one-level placeholders.
++    pub fn check_raw<I: ColumnIndex>(
++        &self,
++        span: Span,
++        params: &[Scalar],
++        args: impl IntoIterator<Item = RawExpr<I>>,
++        shape: impl Fn(usize, &Expr<I>) -> Result<ArgumentShape>,
++    ) -> Result<Expr<I>> {
++        let mut args: Vec<_> = args
++            .into_iter()
++            .map(|arg| check(arg, self.registry))
++            .try_collect()?;
++        normalize_literals(self.name(), &mut args, self.registry);
++        self.check_with_shapes(span, params, args, shape)
++    }
 +}
 +
-+fn is_retryable_recluster_error(
-+    err: &ErrorCode,
-+    allow_lineage_fallback: bool,
-+    allow_range_shrink: bool,
-+) -> bool {
-     matches!(
-         err.code(),
-         ErrorCode::LEASE_EXPIRED
-             | ErrorCode::TABLE_ALREADY_LOCKED
-             | ErrorCode::TABLE_VERSION_MISMATCHED
-             | ErrorCode::UNRESOLVABLE_CONFLICT
--    ) || err.message().contains(RECLUSTER_RANGE_BUCKET_OVERFLOW)
--        || is_lineage_fallback_retry(err, allow_lineage_fallback)
-+    ) || is_lineage_fallback_retry(err, allow_lineage_fallback)
-+        || is_range_overflow_retry(err, allow_range_shrink)
++/// Only normalize raw calls, not typed operands that may have been folded.
++fn normalize_literals<I: ColumnIndex>(
++    name: &str,
++    args: &mut [Expr<I>],
++    registry: &FunctionRegistry,
+ ) {
++    if name != "eq" {
++        return;
++    }
++    // Keep e.g. Int16 c = 12456 usable by the bloom filter on c (#11541).
+     let (operand, literal) = match args {
+         [operand, Expr::Constant(literal)] | [Expr::Constant(literal), operand] => {
+             (operand, literal)
+@@ -155,15 +170,14 @@ fn cast_integer_literal_to_operand<Index: ColumnIndex>(
+     if !operand_type.is_integer() || !literal.data_type.remove_nullable().is_integer() {
+         return;
+     }
+-    let is_nullable = literal.data_type.is_nullable();
+     if let Ok(scalar) = cast_scalar(
+         literal.span,
+         literal.scalar.clone(),
+         &operand_type,
+-        fn_registry,
++        registry,
+     ) {
+         let data_type = scalar.as_ref().infer_data_type();
+-        literal.data_type = if is_nullable {
++        literal.data_type = if literal.data_type.is_nullable() {
+             data_type.wrap_nullable()
+         } else {
+             data_type
+@@ -185,7 +199,7 @@ pub fn check_cast<Index: ColumnIndex>(
+ 
+ /// The type that `check_cast` casts a value of `src_type` to, or `None` if it keeps the
+ /// value. It depends on the types alone.
+-fn cast_type(
++pub fn cast_type(
+     span: Span,
+     is_try: bool,
+     src_type: &DataType,
+@@ -334,142 +348,39 @@ pub fn check_number<T: Number, Index: ColumnIndex>(
+     }
  }
  
- #[derive(Debug, PartialEq, Eq)]
-@@ -135,11 +140,6 @@ enum ReclusterRoundOutcome {
-     ClaimRetriesExhausted,
+-#[recursive::recursive]
+ pub fn check_function<Index: ColumnIndex>(
+     span: Span,
+     name: &str,
+     params: &[Scalar],
+     args: Vec<Expr<Index>>,
+     fn_registry: &FunctionRegistry,
+ ) -> Result<Expr<Index>> {
+-    if let Some(original_fn_name) = fn_registry.aliases.get(name) {
+-        return check_function(span, original_fn_name, params, args, fn_registry);
+-    }
+-
+-    let candidates = fn_registry.search_candidates(name, params, &args);
+-
+-    if candidates.is_empty() && !fn_registry.contains(name) {
+-        return Err(
+-            ErrorCode::UnknownFunction(format!("function `{name}` does not exist")).set_span(span),
+-        );
+-    }
+-
+-    let auto_cast_rules = fn_registry.get_auto_cast_rules(name);
+-    let dynamic_cast_rules = fn_registry.get_dynamic_cast_rules(name);
+-    check_function_with_
+```
+
+**File**: `src/query/functions/Cargo.toml` (modified, +4/-0)
+```diff
+@@ -82,6 +82,10 @@ harness = false
+ name = "flight_scatter_hash"
+ harness = false
+ 
++[[bench]]
++name = "function_resolution"
++harness = false
++
+ [lints]
+ workspace = true
+ 
+```
+
+**File**: `src/query/functions/benches/function_resolution.rs` (added, +98/-0)
+```diff
+@@ -0,0 +1,98 @@
++// Copyright 2021 Datafuse Labs
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++use databend_common_expression::ColumnRef;
++use databend_common_expression::Expr;
++use databend_common_expression::Scalar;
++use databend_common_expression::type_check::check_function;
++use databend_common_expression::types::DataType;
++use databend_common_expression::types::DecimalSize;
++use databend_common_expression::types::NumberDataType;
++use databend_common_functions::BUILTIN_FUNCTIONS;
++use databend_common_functions::local::LocalFunction;
++use databend_common_functions::local_fn;
++
++fn main() {
++    divan::main();
++}
++
++const CASES: &[&str] = &[
++    "not",
++    "plus",
++    "cast",
++    "generic",
++    "decimal",
++    "contains",
++    "nested_minus",
++];
++
++fn inputs(case: &str) -> (&'static LocalFunction, Vec<Expr>) {
++    let column = |id, data_type| {
++        Expr::ColumnRef(ColumnRef {
++            span: None,
++            id,
++            data_type,
++            display_name: format!("c{id}"),
++        })
++    };
++    let int = DataType::Number(NumberDataType::Int64);
++    let byte = DataType::Number(NumberDataType::UInt8);
++    let decimal = DataType::Decimal(DecimalSize::new_unchecked(15, 2));
++    let array = DataType::Array(Box::new(byte.clone()));
++    match case {
++        "not" => (local_fn!("not"), vec![column(0, DataType::Boolean)]),
++        "plus" => (local_fn!("plus"), vec![
++            column(0, int.clone()),
++            column(1, int),
++        ]),
++        "cast" => (local_fn!("eq"), vec![column(0, byte), column(1, int)]),
++        "generic" => (local_fn!("array_get"), vec![
++            column(0, array),
++            column(1, DataType::Number(NumberDataType::UInt64)),
++        ]),
++        "decimal" => (local_fn!("plus"), vec![
++            column(0, decimal.clone()),
++            column(1, decimal),
++        ]),
++        "contains" => (local_fn!("contains"), vec![
++            Expr::constant(Scalar::default_value(&array), None),
++            column(1, decimal),
++        ]),
++        "nested_minus" => {
++            let one = Expr::constant(Scalar::Number(1i64.into()), None);
++            let mut expr = column(0, int);
++            for _ in 0..16 {
++                expr = local_fn!("minus").call(vec![expr, one.clone()]).unwrap();
++            }
++            (local_fn!("minus"), vec![expr, one])
++        }
++        _ => unreachable!(),
++    }
++}
++
++#[divan::bench(args = CASES)]
++fn named(bencher: divan::Bencher, case: &str) {
++    let (function, args) = inputs(case);
++    bencher.with_inputs(|| args.clone()).bench_values(|args| {
++        check_function(None, function.name(), &[], args, &BUILTIN_FUNCTIONS).unwrap()
++    });
++}
++
++#[divan::bench(args = CASES)]
++fn cached(bencher: divan::Bencher, case: &str) {
++    let (function, args) = inputs(case);
++    bencher
++        .with_inputs(|| args.clone())
++        .bench_values(|args| function.call(args).unwrap());
++}
+```
+
+**File**: `src/query/functions/src/local.rs` (modified, +22/-262)
+```diff
+@@ -14,64 +14,30 @@
+ 
+ //! Builtin functions that the code calls by a fixed name, see [`local_fn!`](crate::local_fn).
+ 
+-use std::borrow::Borrow;
+-use std::borrow::Cow;
+-use std::sync::Arc;
+ use std::sync::LazyLock;
+ use std::sync::OnceLock;
+ 
+ use databend_common_ast::Span;
+ use databend_common_exception::Result;
+-use databend_common_expression::AutoCastRules;
+ use databend_common_expression::ColumnIndex;
+-use databend_common_expression::DynamicCastRule;
+ use databend_common_expression::Expr;
+-use databend_common_expression::Function;
+-use databend_common_expression::FunctionCall;
+ use databend_common_expression::FunctionContext;
+-use databend_common_expression::FunctionID;
+-use databend_common_expression::FunctionRegistry;
++use databend_common_expression::FunctionFamily;
+ use databend_common_expression::Scalar;
+ use databend_common_expression::Value;
+ use databend_common_expression::eval_function_call;
+-use databend_common_expression::type_check::check_function_with_candidates;
+-use databend_common_expression::type_check::try_check_function;
+ use databend_common_expression::types::AnyType;
+ use databend_common_expression::types::DataType;
+ #[doc(hidden)]
+ pub use inventory;
+-use itertools::Itertools;
+ 
+ use crate::BUILTIN_FUNCTIONS;
+ 
+-/// A builtin function that the code calls by a fixed name, with its overloads collected from
+-/// [`BUILTIN_FUNCTIONS`] once, so that a call does not look the function up by name.
+-///
+-/// The functions of all call sites are collected together at the first use of any of them.
++/// A fixed-name call site. Cache the family, never a particular overload:
++/// the parameters and argument types can change from call to call.
+ pub struct LocalFunction {
+-    /// The name of the calls, which may be an alias.
+     name: &'static str,
+-    overloads: OnceLock<Overloads>,
+-}
+-
+-struct Overloads {
+-    /// The name that the overloads are registered under.
+-    canonical_name: &'static str,
+-    /// The builtins by their numbers of arguments, and then in the order of their IDs, so
+-    /// that the builtins of a number of arguments are in the order that candidate search
+-    /// finds them.
+-    builtins: Vec<(FunctionID, Arc<Function>)>,
+-    /// The IDs of the factories, in order. A factory may create the function for any number
+-    /// of arguments.
+-    factories: Vec<usize>,
+-    auto_cast_rules: AutoCastRules<'static>,
+-    dynamic_cast_rules: &'static [DynamicCastRule],
+-}
+-
+-/// An overload of a number of arguments.
+-enum Candidate<'a> {
+-    Builtin(&'a (FunctionID, Arc<Function>)),
+-    Factory(usize),
++    family: OnceLock<FunctionFamily<'static>>,
  }
  
--enum ReclusterCandidate {
--    Linear(ReclusterParts),
--    DistributedRange(Box<DistributedRangeReclusterPlan>),
--}
--
- impl ReclusterRoundOutcome {
-     fn stop_reason(&self) -> Option<&'stat
-```
-
-**File**: `src/query/service/src/physical_plans/format/format_exchange.rs` (modified, +31/-9)
-```diff
-@@ -20,6 +20,7 @@ use databend_common_sql::executor::physical_plans::FragmentKind;
- use crate::physical_plans::Exchange;
- use crate::physical_plans::IPhysicalPlan;
- use crate::physical_plans::PhysicalPlanMeta;
-+use crate::physical_plans::ReclusterRangeSource;
- use crate::physical_plans::format::FormatContext;
- use crate::physical_plans::format::PhysicalFormat;
- use crate::physical_plans::format::format_output_columns;
-@@ -59,15 +60,36 @@ impl<'a> PhysicalFormat for ExchangeFormatter<'a> {
-                 ),
-                 FragmentKind::Expansive => "Broadcast".to_string(),
-                 FragmentKind::Merge => "Merge".to_string(),
--                FragmentKind::GlobalShuffle => format!(
--                    "Hash({})",
--                    self.inner
--                        .keys
--                        .iter()
--                        .map(|key| { key.as_expr(&BUILTIN_FUNCTIONS).sql_display() })
--                        .collect::<Vec<_>>()
--                        .join(", ")
--                ),
-+                FragmentKind::GlobalShuffle => {
-+                    if let Some(src) = self
-+                        .inner
-+                        .input
-+                        .as_any()
-+                        .downcast_ref::<ReclusterRangeSource>()
-+                    {
-+                        if src.total_phase_a_blocks == 0 {
-+                            "SliceDispatch(zero_network_shuffle)".to_string()
-+                        } else if src.fallback_global_sort {
-+                            "GlobalSortCollect".to_string()
-+                        } else {
-+                            format!(
-+                                "RangeShuffle(split_keys: {}, buckets: {}, pass_through: fast_zstd)",
-+                                src.split_keys.len(),
-+                                src.num_buckets
-+                            )
-+                        }
-+                    } else {
-+                        format!(
-+                            "Hash({})",
-+                            self.inner
-+                                .keys
-+                                .iter()
-+                                .map(|key| { key.as_expr(&BUILTIN_FUNCTIONS).sql_display() })
-+                                .collect::<Vec<_>>()
-+                                .join(", ")
-+                        )
-+                    }
-+                }
-             })),
-         ];
+ #[doc(hidden)]
+@@ -81,7 +47,7 @@ inventory::collect!(LocalFunctionRef);
  
-```
-
-**File**: `src/query/service/src/physical_plans/mod.rs` (modified, +3/-4)
-```diff
-@@ -50,7 +50,6 @@ mod physical_project_set;
- mod physical_r_cte_scan;
- mod physical_range_join;
- mod physical_recluster;
--mod physical_recluster_range;
- mod physical_refresh_source;
- mod physical_replace_async_source;
- mod physical_replace_deduplicate;
-@@ -107,9 +106,9 @@ pub use physical_project_set::ProjectSet;
- pub use physical_r_cte_scan::RecursiveCteScan;
- pub use physical_range_join::*;
- pub use physical_recluster::Recluster;
--pub use physical_recluster_range::RECLUSTER_RANGE_BUCKET_OVERFLOW;
--pub use physical_recluster_range::ReclusterRangeSink;
--pub use physical_recluster_range::ReclusterRangeSource;
-+pub use physical_recluster::ReclusterRangeSink;
-+pub use physical_recluster::ReclusterRangeSource;
-+pub use physical_recluster::ReclusterTaskLayout;
- pub use physical_refresh_source::RefreshCommitSpec;
- pub use physical_refresh_source::RefreshKind;
- pub use physical_refresh_source::RefreshSource;
-```
-
-**File**: `src/query/service/src/physical_plans/physical_recluster_range.rs` (removed, +0/-2224)
-```diff
-@@ -1,2224 +0,0 @@
--// Copyright 2021 Datafuse Labs
--//
--// Licensed under the Apache License, Version 2.0 (the "License");
--// you may not use this file except in compliance with the License.
--// You may obtain a copy of the License at
--//
--//     http://www.apache.org/licenses/LICENSE-2.0
--//
--// Unless required by applicable law or agreed to in writing, software
--// distributed under the License is distributed on an "AS IS" BASIS,
--// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--// See the License for the specific language governing permissions and
--// limitations under the License.
--
--databend_common_tracing::register_module_tag!("[FUSE-RECLUSTER]");
--
--use std::any::Any;
--use std::collections::VecDeque;
--use std::sync::Arc;
--use std::sync::Mutex;
--use std::sync::atomic::AtomicU64;
--use std::sync::atomic::AtomicUsize;
--use std::sync::atomic::Ordering;
--
--use arrow_flight::FlightData;
--use arrow_ipc::writer::IpcWriteOptions;
--use arrow_schema::Schema as ArrowSchema;
--use databend_common_base::base::Progress;
--use databend_common_base::base::ProgressValues;
--use databend_common_base::runtime::GLOBAL_MEM_STAT;
--use databend_common_base::runtime::GlobalIORuntime;
--use databend_common_catalog::cache_policy::CachePolicy;
--use databend_common_catalog::plan::DataSourcePlan;
--use databend_common_catalog::plan::PartInfoPtr;
--use databend_common_catalog::plan::Projection;
--use databend_common_catalog::plan::VirtualColumnLayout;
--use databend_common_catalog::table::Table;
--use databend_common_catalog::table_context::AbortChecker;
--use databend_common_catalog::table_context::TableContext;
--use databend_common_catalog::table_context::TableContextQueryState;
--use databend_common_exception::ErrorCode;
--use databend_common_exception::Result;
--use databend_common_expression::BlockIndex;
--use databend_common_expression::BlockMetaInfo;
--use databend_common_expression::BlockMetaInfoDowncast;
--use databend_common_expression::ChunkIndex;
--use databend_common_expression::DataBlock;
--use databend_common_expression::DataBlockVec;
--use databend_common_expression::DataSchema;
--use databend_common_expression::DataSchemaRef;
--use databend_common_expression::DataSchemaRefExt;
--use databend_common_expression::RemoteExpr;
--use databend_common_expression::TableDataType;
--use databend_common_expression::local_block_meta_serde;
--use databend_common_meta_app::schema::TableInfo;
--use databend_common_metrics::storage::metrics_inc_recluster_block_bytes_to_read;
--use databend_common_metrics::storage::metrics_inc_recluster_block_nums_to_read;
--use databend_common_metrics::storage::metrics_inc_recluster_row_nums_to_read;
--use databend_common_pipeline::basic::create_resize_item;
--use databend_common_pipeline::core::Event;
--use databend_common_pipeline::core::InputPort;
--use databend_common_pipeline::core::OutputPort;
--use databend_common_pipeline::core::Pipe;
--use databend_common_pipeline::core::PipeItem;
--use databend_common_pipeline::core::Processor;
--use databend_common_pipeline::core::ProcessorPtr;
--use databend_common_pipeline::sinks::EmptySink;
--use databend_common_pipeline::sources::EmptySource;
--use databend_common_pipeline_transforms::AccumulatingTransform;
--use databend_common_pipeline_transforms::TransformPipelineHelper;
--use databend_common_pipeline_transforms::blocks::CompoundBlockOperator;
--use databend_common_pipeline_transforms::columns::TransformAddStreamColumns;
--use databend_common_pipeline_transforms::sorts::core::RowConverter;
--use databend_common_pipeline_transforms::sorts::core::Rows;
--use databend_common_pipeline_transforms::sorts::core::SortKeyDescription;
--use databend_common_pipeline_transforms::sorts::core::VariableRowConverter;
--use databend_common_sql::StreamContext;
--use databend_common_storages_fuse::BlockReadResult;
--use databend_common_storages_fuse::FuseBlockPartInfo;
--use databend_common_storages_fuse::FuseStorageFormat;
--use databend_common_storages_fuse::FuseTable;
--use databend_common_storages_fuse::io::BlockReader;
--use databend_common_storages_fuse::operations::NodeTightBlocks;
--use databend_common_storages_fuse::operations::ReclusterIndexMergeInputs;
--use databend_common_storages_fuse::operations::ReclusterIndexMergeState;
--use databend_common_storages_fuse::operations::TransformTtlFilter;
--use databend_common_storages_fuse::operations::route_key_to_bucket;
--use databend_common_storages_fuse::statistics::ClusterStatsGenerator;
--use databend_storages_common_io::ReadSettings;
--use databend_storages_common_table_meta::meta::TableMetaTimestamps;
--use futures::StreamExt;
--use futures::stream::FuturesUnordered;
--use log::debug;
--use tokio::sync::Notify;
--use tokio::sync::OwnedSemaphorePermit;
--use tokio::sync::Semaphore;
--use tokio::task::JoinHandle;
--
--use crate::clusters::ClusterHelper;
--use crate::physical_plans::physical_plan::IPhysicalPlan;
--use crate::physical_plans::physical_plan::PhysicalPlan;
--use crate::physical_plans::physical_plan::PhysicalPlanMeta;
--use crate::pipelines
-```
-
-**File**: `src/query/service/src/pipelines/processors/horizontal_recluster.rs` (removed, +0/-2046)
-```diff
-@@ -1,2046 +0,0 @@
--// Copyright 2021 Datafuse Labs
--//
--// Licensed under the Apache License, Version 2.0 (the "License");
--// you may not use this file except in compliance with the License.
--// You may obtain a copy of the License at
--//
--//     http://www.apache.org/licenses/LICENSE-2.0
--//
--// Unless required by applicable law or agreed to in writing, software
--// distributed under the License is distributed on an "AS IS" BASIS,
--// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--// See the License for the specific language governing permissions and
--// limitations under the License.
--
--//! Task-local external merge of independently ordered FUSE blocks. Temporary
--//! runs are sequences of bounded spill chunks, never whole in-memory runs.
--
--use std::cmp::Reverse;
--use std::collections::VecDeque;
--use std::mem;
--use std::ops::Range;
--use std::sync::Arc;
--use std::sync::atomic::AtomicUsize;
--use std::sync::atomic::Ordering;
--
--use databend_common_base::base::ProgressValues;
--use databend_common_catalog::cache_policy::CachePolicy;
--use databend_common_catalog::plan::Projection;
--use databend_common_catalog::plan::ReclusterTask;
--use databend_common_catalog::table::Table;
--use databend_common_catalog::table_context::AbortChecker;
--use databend_common_catalog::table_context::TableContextPartitionStats;
--use databend_common_catalog::table_context::TableContextProgress;
--use databend_common_catalog::table_context::TableContextQueryState;
--use databend_common_exception::ErrorCode;
--use databend_common_exception::Result;
--use databend_common_expression::Column;
--use databend_common_expression::DataBlock;
--use databend_common_expression::DataField;
--use databend_common_expression::DataSchemaRefExt;
--use databend_common_expression::FromData;
--use databend_common_expression::Scalar;
--use databend_common_expression::TableDataType;
--use databend_common_expression::TableSchemaRef;
--use databend_common_expression::types::DataType;
--use databend_common_expression::types::NumberColumn;
--use databend_common_expression::types::NumberDataType;
--use databend_common_expression::types::UInt32Type;
--use databend_common_expression::types::UInt64Type;
--use databend_common_pipeline::core::OutputPort;
--use databend_common_pipeline::core::Pipe;
--use databend_common_pipeline::core::PipeItem;
--use databend_common_pipeline::core::Pipeline;
--use databend_common_pipeline::sources::SyncSource;
--use databend_common_pipeline::sources::SyncSourcer;
--use databend_common_pipeline_transforms::Transform;
--use databend_common_pipeline_transforms::blocks::CompoundBlockOperator;
--use databend_common_pipeline_transforms::sorts::core::LoserTreeMerger;
--use databend_common_pipeline_transforms::sorts::core::RowConverter;
--use databend_common_pipeline_transforms::sorts::core::Rows;
--use databend_common_pipeline_transforms::sorts::core::RowsTypeVisitor;
--use databend_common_pipeline_transforms::sorts::core::SortKeyDescription;
--use databend_common_pipeline_transforms::sorts::core::SortedStream;
--use databend_common_pipeline_transforms::sorts::core::select_row_type;
--use databend_common_pipeline_transforms::sorts::try_add_multi_sort_merge_with_flush_before_refill;
--use databend_common_pipeline_transforms::traits::SortSpiller;
--use databend_common_pipeline_transforms::traits::SpillReader;
--use databend_common_storages_fuse::FuseBlockPartInfo;
--use databend_common_storages_fuse::FuseTable;
--use databend_common_storages_fuse::io::BlockReader;
--use databend_common_storages_fuse::io::FuseLowLevelBlockReadOptions;
--use databend_common_storages_fuse::io::FuseLowLevelBlockReader;
--use databend_common_storages_fuse::io::FuseLowLevelFullRowReader;
--use databend_common_storages_fuse::operations::ReclusterIndexInput;
--use databend_common_storages_fuse::operations::ReclusterIndexRowRange;
--use databend_common_storages_fuse::operations::TransformTtlFilter;
--use databend_common_storages_fuse::statistics::ClusterStatsGenerator;
--use databend_storages_common_io::ReadSettings;
--use databend_storages_common_table_meta::meta::BlockMeta;
--use databend_storages_common_table_meta::meta::Versioned;
--
--use crate::sessions::QueryContext;
--use crate::sessions::TableContextSettings;
--use crate::spillers::SortSpillerImpl;
--
--#[derive(Clone)]
--struct ReclusterMergeInputBlock {
--    meta: Arc<BlockMeta>,
--    ordinal: u32,
--}
--
--#[derive(Clone)]
--struct ReclusterMergeConfig {
--    ctx: Arc<QueryContext>,
--    abort_checker: AbortChecker,
--    table: FuseTable,
--    schema: TableSchemaRef,
--    defaults: Vec<Scalar>,
--    eval: CompoundBlockOperator,
--    keys: SortKeyDescription,
--    read_settings: ReadSettings,
--    batch_rows: usize,
--    output_batch_rows: usize,
--    minimum_batch: bool,
--    lineage: bool,
--    emit_order: bool,
--    ttl: Option<ReclusterMergeTtl>,
--}
--
--/// Removes expired rows as the inputs are read, so they are neither merged nor spilled.
--#[derive(Clone)]
--struct ReclusterMergeTtl {
--    filter: TransformTtlFilter,
--    /// The row
-```
-
-**File**: `src/query/service/src/pipelines/processors/mod.rs` (modified, +0/-2)
-```diff
-@@ -12,8 +12,6 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+ static LOCAL_FUNCTIONS: LazyLock<()> = LazyLock::new(|| {
+     for function in inventory::iter::<LocalFunctionRef> {
+-        function.0.collect();
++        function.0.family();
+     }
+ });
  
--pub mod horizontal_recluster;
--pub mod recluster_lineage;
- pub mod transforms;
+@@ -94,16 +60,28 @@ pub fn resolve_local_functions() {
+ impl LocalFunction {
+     #[doc(hidden)]
+     pub const fn new(name: &'static str) -> Self {
+-        LocalFunction {
++        Self {
+             name,
+-            overloads: OnceLock::new(),
++            family: OnceLock::new(),
+         }
+     }
  
- pub use transforms::HashJoinDesc;
+     pub fn name(&self) -> &'static str {
+         self.name
+     }
+ 
++    fn family(&self) -> &FunctionFamily<'static> {
++        self.family.get_or_init(|| {
++            let family = BUILTIN_FUNCTIONS.family(self.name);
++            assert!(
++                !family.is_empty(),
++                "function `{}` does not exist",
++                self.name
++            );
++            family
++        })
++    }
++
+     /// [`Self::check`] without parameters.
+     pub fn call<I: ColumnIndex>(&self, args: Vec<Expr<I>>) -> Result<Expr<I>> {
+         self.check(&[], args)
+@@ -123,51 +101,15 @@ impl LocalFunction {
+         self.check_with_span(None, params, args)
+     }
+ 
+-    /// The call of the function on `args` at `span`, as [`check_function`] checks it.
+-    ///
+-    /// An overload that takes the arguments as they are is the one that `check_function`
+-    /// chooses, unless a generic builtin or a factory comes before it, see
+-    /// [`Overloads::take_as_is`]. Otherwise the call chooses among the overloads as
+-    /// `check_function` does, casting the arguments.
+-    ///
+-    /// [`check_function`]: databend_common_expression::type_check::check_function
++    /// Check the call using the same overloads and cast rules as a lookup by name.
+     pub fn check_with_span<I: ColumnIndex>(
+         &self,
+         span: Span,
+         params: &[Scalar],
+         args: Vec<Expr<I>>,
+     ) -> Result<Expr<I>> {
+-        let overloads = self.overloads();
+-        // The types of the arguments, which only the factories take.
+-        let mut args_type = None;
+-        // `check_function` takes the first overload of grouping whatever the arguments.
+-        if overloads.canonical_name != "grouping"
+-            && let Some((id, function, generics, return_type)) =
+-        
+```
+
+**File**: `src/query/functions/src/scalars/array.rs` (modified, +4/-0)
+```diff
+@@ -120,7 +120,11 @@ const ARRAY_SORT_FUNCTIONS: &[(&str, (bool, bool)); 4] = &[
+ ];
+ 
+ pub fn register(registry: &mut FunctionRegistry) {
++    // Numeric and generic overloads can differ in comparison domain and nullability.
++    registry.register_preserve_column("contains");
+     registry.register_aliases("contains", &["array_contains"]);
++    // A NULL container can match both an indexed lookup and a generic lookup.
++    registry.register_preserve_column("get");
+     registry.register_aliases("get", &["array_get"]);
+     registry.register_aliases("length", &["array_length", "array_size"]);
+     registry.register_aliases("slice", &["array_slice"]);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21621** (2026-12-28): ci(build): stop repeating link and C/C++ work in release builds (@sundy-li)
-- **PR #21616** (2026-12-26): refactor(storage): modularize FUSE recluster with VKR lineage slicing and in-memory bucket sort (@bohutang)
-- **PR #21615** (2026-12-26): refactor: meta: simplify key and KV API imports (@drmingdrmer)
-- **PR #21613** (2026-12-27): fix(storage): keep stream offsets aligned with batch snapshots (@zhyass)
-- **PR #21612** (2026-12-27): chore: meta: align client and server on v261129.1.0 (@drmingdrmer)
-- **PR #21611** (2026-12-26): fix: binaries: scope limits-rs to non-macOS targets (@drmingdrmer)
+- **PR #21675** (2026-12-31): refactor(expression): unify function overload selection and isolate column preferences (@forsaken628)
+- **PR #21670** (2026-12-30): refactor: query: make Flight status encoding explicit (@drmingdrmer)
+- **PR #21669** (2026-12-31): feat(storage): support full-text search on partially built inverted indexes (@zhyass)
+- **PR #21667** (2026-12-30): feat(query): reject CREATE OR REPLACE TASK (@TCeason)
+- **PR #21666** (2026-12-30): fix(query): stream system.columns/databases and offload Iceberg IO/CPU off GlobalIORuntime (@bohutang)
+- **PR #21665** (2026-12-31): fix(metrics): run the collectors of a scrape outside the registry lock (@dqhl76)
 
 ---
 
@@ -2877,48 +2347,31 @@ supports the global shuffle, so a 3-n
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(build): stop repeating link and C/C++ work in release builds
+## X. storage): sweep the HNSW graph for filtered vector search to raise recall
 
 **RULE**:
-When implementing operations in `.github/actions/build_linux/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/storages/common/index/src/hnsw_index/common/fixed_length_priority_queue.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08bcc6b9`: ci(build): stop repeating link and C/C++ work in release builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e88ecb79`: storage): sweep the HNSW graph for filtered vector search to raise recall. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/build_linux/action.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/storages/common/index/src/hnsw_index/common/fixed_length_priority_queue.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    # Objects of the ThinLTO link, named by a hash of all that they are made from. Only modules
-    # that changed since the last build on main are optimized again. PR builds only read them.
-    - name: Restore ThinLTO cache
-      if: env.RUNNER_PROVIDER == 'aws' && env.BUILD_PROFILE == 'release' && endsWith(inputs.target, '-linux-gnu')
-      shell: bash
-      run: |
-        uri="s3://databend-ci/cache/thinlto/${{ inputs.target }}-${{ inputs.features }}.tar.zst"
-        echo "THINLTO_CACHE_URI=${uri}" >> $GITHUB_ENV
-        mkdir -p target/thinlto-cache
-        # A partial download may leave a truncated object, so start empty instead.
-        if ! aws s3 cp --no-progress "${uri}" - | tar --use-compress-program=unzstd -xf - -C target/thinlto-cache; then
-          echo "no ThinLTO cache restored"
-          find target/thinlto-cache -type f -delete
-        fi
-        # Saving picks the objects that this build reads, by access time. With `relatime`, a read
-        # updates that time only if it is over a day old. After each link, lld deletes objects not
-        # read for a week, so an older time would drop what the links still to come need.
-        find target/thinlto-cache -type f -e
+    /// Returns actual length of the queue
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    #[cfg(test)]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08bcc6b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e88ecb79` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

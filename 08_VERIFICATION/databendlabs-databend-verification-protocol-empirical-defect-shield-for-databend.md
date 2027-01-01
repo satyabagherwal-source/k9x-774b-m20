@@ -4,22 +4,22 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "186f38ba",
+  "source_version": "e88ecb79",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T07:52:53.301Z",
+  "timestamp": "2027-01-01T20:04:35.993Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `186f38ba`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T07:52:53.301Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `e88ecb79`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T20:04:35.993Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `databendlabs/databend` (Commit: `186f38ba`)
+- **Target Repository**: `databendlabs/databend` (Commit: `e88ecb79`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T07:52:50.115Z  
+> **Harvest Timestamp**: 2027-01-01T20:04:33.452Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, Agent.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9544 stars
+- **Stars / Engagement**: 9546 stars
 
 ---
 
@@ -1293,14 +1293,11 @@ impl<'a, T: BitChunk> Iterator for BitChunksExactMut<'a, T> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #21675** (2026-12-31): **refactor(expression): unify function overload selection and isolate column preferences**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Share lazy registration-order overload resolution across named lookups, `local_fn!`, and planner type inference through `FunctionFamily`, and instantiate factories only when earlier overloads fail to match. - Restrict column-preserving overload selection to `minus`, `contains`, and `get` (guarded against new conflicts by an independent binary signature test), and require a `Vector` operand in vector distance factories so `(NULL, NULL)` resolves to the array overload. - Match planner `FunctionCall` return-type resolution with expression lowering, and materialize disambiguating casts at bind time so optimizer constant or cast inlining preserves the bound overload.  | Case | `main` | This PR | | --- | --- | --- | | Overload resolution & `local_fn!` | Multi-candidate calls scan expression trees to count cast columns; `local_fn!` duplicates candidate merging and fast paths | Shared type-based resolution in registration order; column preference isolated to `minus`, `contains`, and `get` | | Planner & optimizer rewrites on `minus` / `contains` / `get` | `infer_function_return_type` fabricates column refs for all arguments, and constant/cast inlining can switch the lowered overload | Planner resolution consults argument shape and bind-time casts pin competing overloads across optimizer rewrites | | `cosine_distance(NULL, NULL)` (`l1_distance`, `l2_distance`, `inner_product`
+
 - **Issue #21670** (2026-12-30): **refactor: query: make Flight status encoding explicit**
   *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Remove the blanket `ErrorCode` to `tonic::Status` conversion so Flight handlers explicitly choose how to encode query errors. The Flight status code and JSON details, incoming status decoding, and Meta RPCs stay unchanged.  <!-- x-pr-ship: target=main; predecessor=none; old-base-oid=3ec0f1cc5e04b2040d15fbe96c92cf05b6918e86 -->  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test  <!-- Passed: 32 databend-common-exception tests, databend-query lib cargo check, make lint-fast, and git diff --check. Storage backend: not exercised (Flight codec and metadata refactor). -->  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: AI-assisted code review  ## AI assistance  - AI usage: An AI coding agent traced the conversion callers, drafted the Flight refactor, and updated the status and redaction tests. - Responsible human: @drmingdrmer - [x] The responsible human has
-
-- **Issue #21669** (2026-12-31): **feat(storage): support full-text search on partially built inverted indexes**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Currently, `MATCH` and `QUERY` fail if any block is missing its inverted index, even when most blocks are already indexed.  This PR adds a block-level fallback that evaluates supported text queries directly on the original columns of unindexed blocks, while keeping the existing index path for indexed blocks. No temporary index is built.  **Execution Paths (main vs this PR)**  ```text SELECT id, SCORE() FROM docs WHERE MATCH(body, 'needle') ORDER BY SCORE() DESC LIMIT 23 OFFSET 7;  -- 64 blocks, 21 indexed                main                          this PR 21 indexed     index -> hits                 index -> hits 43 uncovered   missing index -> error        body -> tokenize -> hits [fallback] result         error                         combine -> rank -> 23 rows ```  | Real S3, 32,768 rows | main | This PR | |---|---:|---:| | Indexed blocks needed for this query | 64/64 | 0, 21 or 64/64: identical 28,670 scores and Top 23 on two nodes | | Full index, score-only TopK, uncached median (dev) | 506 ms | 491 ms | | Same query, storage reads / raw column bytes | 274 reads, 1,915,478 B / 0 B | unchanged | | Same query, warm median / p90 (dev) | 35 / 37 ms | 36 / 37 ms |  ## Tests  - [x] Unit Test - [x] Logic Test - [x] Benchmark Test - [ ] No Test  ## Type of change  - [x] Feature or behavior change  ## Compatibility  - [ ] Breaking change  ## Harden Review  Before merge,
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"4a0cc5de34fc1d779dad8ed4a05b6dc5dcb0a0cb","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-30T16:33:32.531772Z">2026-12-30T16:33:32.531772Z</relative-time> | `4a0cc5d` | Manual request |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready -
-  > ## ⏱ CI timing · Dev  ### ✅ [run 52791101546](https://github.com/databendlabs/databend/actions/runs/52791101546) · **17.6 min** vs main **18.0 min**  ```text Parallel:  test_unit 15.3m            build 6.7m ──► tests 10.1m  (16.8m)  ◄── bottleneck ```  | stage | this PR | main | Δ (≥1m) | |---|--:|--:|--:| | **total** | **17.6 min** | **18.0 min** | — | | **test_unit** *(2 shards: 15.3m, 11.6m)* | 15.3 min | 15.3 min | — | | **build** *(crates 1.4m · query 1.4m · link 0.2m · sccache 99.5%)* | 6.7 min | 7.6 min | — | | **tests after build** *(50 jobs, queue 0.4m)* | 10.1 min | 9.5 min | — | | ├ stateful *([`stateful_cluster`](https://github.com/databendlabs/databend/actions/runs/52791101546/job/163408859152))* | 9.1 min | 9.1 min | — | | ├ sqllogic cluster *([`base, 4c`](https://github.com/databendlabs/databend/actions/runs/52791101546/job/163408860650))* | 9.0 min | 7.0 min | **+2.0 min** | | ├ sqllogic standalone *([`base, 2c`](https://github.com/databendlabs/databend/actions/runs/527
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1317,1083 +1314,445 @@ impl<'a, T: BitChunk> Iterator for BitChunksExactMut<'a, T> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f8d715e` (2026-12-30)
-**Commit Message**: fix(query): label UDF server errors as ServerError and peer resets as ConnectionReset (#21576)
+### Incident Patch 1: `e88ecb79` (2027-01-01)
+**Commit Message**: feat(storage): sweep the HNSW graph for filtered vector search to raise recall (#21566)
 
-* feat(query): describe failed UDF requests and record UDF retries in query history
+* feat(storage): sweep the HNSW graph for filtered vector search to raise recall
 
-A failed UDF request now appends its shape to the error: its position among
-the requests split from the block, rows, argument bytes, elapsed time,
-external_server_request_batch_rows / max_threads, whether the error is
-retried, and the last error it was retried on (abbreviated).
+* fix review
 
-error_kind no longer labels server-reported errors that mention a timeout
-(e.g. a connection pool timeout inside the UDF server) as RequestTimeout;
-they are ServerError. Streams reset by the peer are ConnectionReset
-instead of Other.
+* fix
 
-query_history.resource_usage gains external_server_request_count and
-external_server_retry_count, so queries that only succeeded after
-retries can be found and alerted on.
+* add tmp metrics
 
-* perf(query): compute UDF argument bytes only when a request fails
+* remove unused
 
-The argument byte count in a failed request's error walks the string
-views of every argument column. Successful requests no longer pay for
-it; the request closure now borrows the arguments so the error path can
-still read them after the retries end.
+* fix
 
-* fix(query
+* fix
 
-**File**: `Cargo.lock` (modified, +2/-0)
+**File**: `src/query/storages/common/index/src/hnsw_index/common/fixed_length_priority_queue.rs` (modified, +1/-1)
 ```diff
-@@ -3227,6 +3227,7 @@ dependencies = [
-  "geo",
-  "geozero",
-  "goldenfile",
-+ "h2",
-  "hex",
-  "hyper-util",
-  "itertools 0.13.0",
-@@ -3250,6 +3251,7 @@ dependencies = [
-  "simple_hll",
-  "smallvec",
-  "terminal_size",
-+ "tokio",
-  "tonic",
-  "typetag",
-  "unicode-segmentation",
-```
-
-**File**: `src/query/expression/Cargo.toml` (modified, +2/-0)
-```diff
-@@ -72,9 +72,11 @@ databend-common-expression-test-support = { workspace = true }
- databend-common-functions = { workspace = true }
- divan = { workspace = true }
- goldenfile = { workspace = true }
-+h2 = { workspace = true }
- pretty_assertions = { workspace = true }
- proptest = { workspace = true }
- roaring = { workspace = true }
-+tokio = { workspace = true }
- 
- [[bench]]
- name = "bench"
-```
-
-**File**: `src/query/expression/src/utils/udf_client.rs` (modified, +199/-20)
-```diff
-@@ -85,6 +85,7 @@ const TRANSPORT_ERROR_SNIPPETS: &[&str] = &[
- enum FlightDecodeIssue {
-     TransportInterrupted,
-     ServerStatus(String),
-+    LocalFailure(String),
-     SchemaMismatch,
-     MalformedData,
-     Other,
-@@ -388,7 +389,12 @@ impl UDFFlightClient {
-             .build(stream::iter(batches))
-             .map(|data| data.unwrap());
-         let request = self.make_request(flight_data_stream);
--        let flight_data_stream = self.inner.do_exchange(request).await?.into_inner();
-+        let flight_data_stream = self
-+            .inner
-+            .do_exchange(request)
-+            .await
-+            .map_err(handle_exchange_status)?
-+            .into_inner();
-         let record_batch_stream = FlightRecordBatchStream::new_from_flight_data(
-             flight_data_stream.map_err(|err| err.into()),
-         )
-@@ -444,11 +450,17 @@ fn handle_flight_decode_error(func_name: &str, err: FlightError) -> ErrorCode {
- 
-     match issue {
-         FlightDecodeIssue::TransportInterrupted => ErrorCode::UDFDataError(format!(
--            "The user-defined function \"{func_name}\" stopped responding before it finished. Retry the query; if it keeps failing, ensure the UDF server is running or review its logs. (details: {err_text})"
-+            "The response stream for the user-defined function \"{func_name}\" was interrupted. \
-+             The function may already have executed. Check the UDF server and any intermediaries. \
-+             Retry only if replay is safe. (details: {err_text})"
-         )),
-         FlightDecodeIssue::ServerStatus(status) => ErrorCode::UDFDataError(format!(
-             "The user-defined function \"{func_name}\" reported an error: {status}. Review the UDF server logs."
-         )),
-+        // Only the failure text, not its source details: retries decide on this message.
-+        FlightDecodeIssue::LocalFailure(message) => ErrorCode::UDFDataError(format!(
-+            "The request to the user-defined function \"{func_name}\" failed: {message}"
-+        )),
-         FlightDecodeIssue::SchemaMismatch => ErrorCode::UDFDataError(format!(
-             "The user-defined function \"{func_name}\" returned an unexpected schema. Ensure the UDF definition matches the server output. (details: {err_text})"
-         )),
-@@ -490,8 +502,29 @@ fn classify_arrow_error(err: &ArrowError) -> FlightDecodeIssue {
-     }
- }
- 
-+// tonic decodes both Trailers-Only and final trailers without a source. Transport
-+// errors, including the local request timeout, retain their underlying cause.
-+fn is_server_status(status: &Status) -> bool {
-+    status.source().is_none()
-+}
-+
-+fn handle_exchange_status(status: Status) -> ErrorCode {
-+    // Keep the original code and details: retry_on treats UDFDataError differently.
-+    let from_server = is_server_status(&status);
-+    let err = ErrorCode::from(status);
-+    if from_server {
-+        err.add_message("The UDF server reported an error:")
-+    } else {
-+        err
-+    }
-+}
-+
- fn classify_status(status: &Status) -> FlightDecodeIssue {
--    classify_error_message(status.message())
-+    if is_server_status(status) {
-+        FlightDecodeIssue::ServerStatus(status.message().to_string())
-+    } else {
-+        classify_error_message(status.message())
-+    }
- }
- 
- fn classify_external_error(error: &(dyn StdError + Send + Sync + 'static)) -> FlightDecodeIssue {
-@@ -506,11 +539,12 @@ fn classify_external_error(error: &(dyn StdError + Send + Sync + 'static)) -> Fl
-     }
- }
- 
-+/// Classifies a local failure by its text.
- fn classify_error_message(message: &str) -> FlightDecodeIssue {
-     if is_transport_error_message(message) {
-         FlightDecodeIssue::TransportInterrupted
-     } else {
--        FlightDecodeIssue::ServerStatus(message.to_string())
-+        FlightDecodeIssue::LocalFailure(message.to_string())
-     }
- }
- 
-@@ -520,47 +554,88 @@ pub fn is_transport_error_message(message: &str) -> bool {
-         .iter()
-         .any(|snippet| lower.contains(snippet))
- }
--pub fn error_kind(message: &str) -> &str {
-+
-+/// Metric label (`error_kind`) of an external server error, used by both UDFs and UDTFs.
-+///
-+/// "Server" is the far end of the Flight connection: the UDF server, or a proxy in front
-+/// of it. Failures on the databend-query side (connect, DNS, request timeout) have their
-+/// own labels.
-+///
-+/// - `ServerError`: the far end returned an error before or during the result stream
-+///   (wrapped as `reported an error`), whatever its text says. Server failures such as
-+///   a connection pool timeout or a reset connection to an API it calls belong here.
-+/// - `ConnectTimeout` / `ConnectError`: `UDFFlightClient::connect` failed (`Cannot connect`).
-+/// - `ConnectionReset`: the far end reset the HTTP/2 stream or the TCP connection.
-+/// - Other local failures (`The request ... failed`) are labeled by their text only, as
-+///   their source details are left out of the message.
-+/// - `RequestTimeout`: the request exceeded `external_server_reque
-```
-
-**File**: `src/query/expression/tests/it/main.rs` (modified, +1/-0)
-```diff
-@@ -57,6 +57,7 @@ mod sort;
- mod stream_partition;
- mod topk;
- mod types;
-+mod udf_transport;
- 
- mod like_pattern_escape;
- 
-```
-
-**File**: `src/query/expression/tests/it/udf_transport.rs` (added, +84/-0)
-```diff
-@@ -0,0 +1,84 @@
-+// Copyright 2022 Datafuse Labs.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use std::future::poll_fn;
-+use std::time::Duration;
-+
-+use databend_common_expression::BlockEntry;
-+use databend_common_expression::Column;
-+use databend_common_expression::types::DataType;
-+use databend_common_expression::udf_client::UDFFlightClient;
-+use databend_common_expression::udf_client::error_kind;
-+use tokio::net::TcpListener;
-+use tokio::time::timeout;
-+use tonic::codegen::http::Response;
-+
-+async fn exchange_failure(reset: bool) -> anyhow::Result<String> {
-+    let listener = TcpListener::bind("127.0.0.1:0").await?;
-+    let addr = format!("http://{}", listener.local_addr()?);
-+    let endpoint = UDFFlightClient::build_endpoint(&addr, 3, 1, "udf-test")?;
-+    let client = async {
-+        let mut client = UDFFlightClient::connect("f", endpoint, 3, 1024).await?;
-+        let args = vec![BlockEntry::from(Column::Null { len: 1 })];
-+        let result = client
-+            .do_exchange("f", "f", Some(1), args, &DataType::Null)
-+            .await;
-+        anyhow::Ok(result.unwrap_err().message())
-+    };
-+    let server = async {
-+        let (socket, _) = listener.accept().await?;
-+        let mut conn = h2::server::handshake(socket).await?;
-+        let (_request, mut respond) = conn.accept().await.unwrap()?;
-+        if reset {
-+            let headers = Response::builder()
-+                .header("content-type", "application/grpc")
-+                .body(())?;
-+            let mut stream = respond.send_response(headers, false)?;
-+            // Drive the connection first so headers are flushed before the PING.
-+            let mut ping = conn.ping_pong().unwrap();
-+            tokio::select! {
-+                biased;
-+                _ = poll_fn(|cx| conn.poll_closed(cx)) => anyhow::bail!("closed before reset"),
-+                pong = ping.ping(h2::Ping::opaque()) => pong?,
-+            };
-+            stream.send_reset(h2::Reason::INTERNAL_ERROR);
-+        }
-+        // Without a response the client must hit its own request timeout.
-+        poll_fn(|cx| conn.poll_closed(cx)).await?;
-+        anyhow::bail!("unexpected disconnect")
-+    };
-+    tokio::select! {
-+        result = server => result,
-+        result = timeout(Duration::from_secs(5), client) => result?,
-+    }
-+}
-+
-+#[tokio::test]
-+async fn local_request_timeout() -> anyhow::Result<()> {
-+    let message = exchange_failure(false).await?;
-+    assert_eq!(error_kind(&message), "RequestTimeout", "{message}");
-+    Ok(())
-+}
-+
-+#[tokio::test]
-+async fn remote_reset_after_response_headers() -> anyhow::Result<()> {
-+    let message = exchange_failure(true).await?;
-+    assert!(message.contains("may already have executed"), "{message}");
-+    assert!(
-+        message.contains("Retry only if replay is safe"),
-+        "{message}"
-+    );
-+    assert_eq!(error_kind(&message), "ConnectionReset", "{message}");
-+    Ok(())
-+}
-```
-
-**File**: `src/query/service/tests/it/pipelines/udf_transport.rs` (modified, +33/-33)
-```diff
-@@ -50,6 +50,7 @@ use databend_common_expression::DataBlock;
- use databend_common_expression::Symbol;
- use databend_common_expression::types::DataType;
- use databend_common_expression::udf_client::UDFFlightClient;
-+use databend_common_expression::udf_client::error_kind;
- use databend_common_meta_app::principal::AuthInfo;
- use databend_common_meta_app::principal::UDFDefinition;
- use databend_common_meta_app::principal::UserInfo;
-@@ -81,8 +82,8 @@ use tonic::transport::Server;
- #[derive(Clone)]
- enum MockMode {
-     EchoString,
--    Transport,
--    ServerStatus(String),
-+    ImmediateStatus(Status),
-+    ServerStatus(Status),
-     MalformedData,
-     SchemaMismatch,
- }
-@@ -188,17 +189,8 @@ impl FlightService for MockFlightService {
-         _request: Request<tonic::Streaming<FlightData>>,
-     ) -> std::result::Result<Response<Self::DoExchangeStream>, Status> {
-         let stream: FlightStream<FlightData> = match &self.mode {
--            MockMode::Transport => Box::pin(stream::once(async {
--                Err(Status::internal(
--                    "h2 protocol error: error reading a body from connection",
--                ))
--            })),
--            MockMode::ServerStatus(message) => {
--                let message = message.clone();
--                Box::pin(stream::once(async move {
--                    Err(Status::invalid_argument(message))
--                }))
--            }
-+            MockMode::ImmediateStatus(status) => return Err(status.clone()),
-+            MockMode::ServerStatus(status) => Box::pin(stream::iter([Err(status.clone())])),
-             MockMode::MalformedData => {
-                 let invalid = FlightData::default();
-                 Box::pin(stream::iter(vec![Ok(invalid)]))
-@@ -245,31 +237,40 @@ impl FlightService for MockFlightService {
- }
- 
- #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
--async fn transport_error_returns_friendly_hint() -> Result<()> {
--    let message = run_mock_exchange(MockMode::Transport).await?;
--    assert!(
--        message.contains("stopped responding before it finished"),
--        "unexpected transport message: {message}"
--    );
-+async fn trailers_only_status_is_server_error() -> Result<()> {
-+    for status in [
-+        Status::internal("psycopg_pool.PoolTimeout: no connection"),
-+        Status::unavailable("Connection reset by peer"),
-+        Status::cancelled("Timeout expired"),
-+        ErrorCode::PermissionDenied("Access denied")
-+            .add_detail("missing grant")
-+            .into(),
-+    ] {
-+        let expected = ErrorCode::from(status.clone());
-+        let err = run_mock_exchange(MockMode::ImmediateStatus(status)).await?;
-+        assert_eq!(err.code(), expected.code());
-+        assert!(err.message().ends_with(&expected.message()), "{err}");
-+        assert_eq!(error_kind(&err.message()), "ServerError", "{err}");
-+    }
-     Ok(())
- }
- 
- #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
--async fn server_status_error_includes_message() -> Result<()> {
--    let message = run_mock_exchange(MockMode::ServerStatus(
--        "remote validation failed".to_string(),
--    ))
--    .await?;
--    assert!(
--        message.contains("reported an error: remote validation failed"),
--        "unexpected server status message: {message}"
--    );
-+async fn streamed_status_is_server_error() -> Result<()> {
-+    for status in [
-+        Status::internal("h2 protocol error: error reading a body from connection"),
-+        Status::invalid_argument("remote validation failed"),
-+    ] {
-+        let err = run_mock_exchange(MockMode::ServerStatus(status.clone())).await?;
-+        assert!(err.message().contains(status.message()), "{err}");
-+        assert_eq!(error_kind(&err.message()), "ServerError", "{err}");
-+    }
-     Ok(())
- }
- 
- #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
- async fn malformed_data_returns_parse_hint() -> Result<()> {
--    let message = run_mock_exchange(MockMode::MalformedData).await?;
-+    let message = run_mock_exchange(MockMode::MalformedData).await?.message();
-     assert!(
-         message.contains("could not parse"),
-         "unexpected malformed data message: {message}"
-@@ -279,7 +280,7 @@ async fn malformed_data_returns_parse_hint() -> Result<()> {
- 
- #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
- async fn schema_mismatch_returns_schema_hint() -> Result<()> {
--    let message = run_mock_exchange(MockMode::SchemaMismatch).await?;
-+    let message = run_mock_exchange(MockMode::SchemaMismatch).await?.message();
-     assert!(
-         message.contains("return incorrect type"),
-         "unexpected schema mismatch message: {message}"
-@@ -708,7 +709,7 @@ async fn external_access_rechecks_already_built_transform() -> Result<()> {
-     Ok(())
- }
- 
--async fn run_mock_exchange(mode: MockMode) -> Result<String> {
-+async fn run_mock_exchange(mode: MockMode) -> Result<ErrorCode> {
-     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
-     let address = listener.
-```
-
----
-
-### Incident Patch 2: `7c500546` (2026-12-31)
-**Commit Message**: fix(metrics): run the collectors of a scrape outside the registry lock (#21665)
-
-* fix(metrics): run the collectors of a scrape outside the registry lock
-
-A scrape held the lock of the metrics registry while it ran the collectors. The session collector waits for the session map, and the first session of a server registers its first metric while it holds that map, so the two could wait for each other for good and hang the server.
-
-* test(metrics): cover registering a metric while a scrape waits for its lock
-
-Also document what a collector must not do while it is encoded.
-
-**File**: `src/common/base/src/runtime/metrics/registry.rs` (modified, +23/-18)
-```diff
-@@ -25,6 +25,8 @@ use parking_lot::MutexGuard;
- use parking_lot::RwLock;
- use prometheus_client::collector::Collector;
- use prometheus_client::encoding::DescriptorEncoder;
-+use prometheus_client::encoding::text::encode_eof;
-+use prometheus_client::encoding::text::encode_registry;
- use prometheus_client::registry::Metric as PMetrics;
- use prometheus_client::registry::Registry;
- 
-@@ -80,8 +82,8 @@ struct GlobalMetric {
- /// Both must describe the same samples: counters named with a `_total` suffix, as the scrape
- /// encodes them, and no `databend_` prefix, as the other samples of `dump_sample`.
- ///
--/// `encode` runs under the registry's lock, so neither method may touch a metric of the
--/// registry; `sample` runs outside it. Its values are not reset by `GlobalRegistry::reset`.
-+/// `encode` has the limits of `GlobalRegistry::register_collector`; `sample` runs under no lock of
-+/// the registry. Its values are not reset by `GlobalRegistry::reset`.
- pub trait SampleCollector: Collector {
-     fn sample(&self, samples: &mut Vec<MetricSample>);
- }
-@@ -104,18 +106,22 @@ struct GlobalRegistryInner {
- 
- pub struct GlobalRegistry {
-     inner: Mutex<GlobalRegistryInner>,
-+    // Encoded without holding `inner`: a collector may wait for a lock whose holder is
-+    // registering a metric, or register one itself.
-+    collectors: Mutex<Registry>,
- }
- 
- impl GlobalRegistry {
-     pub fn create() -> GlobalRegistry {
--        let mut registry = Registry::with_prefix("databend");
--        registry.register_collector(ProcessCollector::new());
-+        let mut collectors = Registry::with_prefix("databend");
-+        collectors.register_collector(ProcessCollector::new());
-         GlobalRegistry {
-             inner: Mutex::new(GlobalRegistryInner {
-                 metrics: vec![],
--                registry,
-+                registry: Registry::with_prefix("databend"),
-                 sample_collectors: vec![],
-             }),
-+            collectors: Mutex::new(collectors),
-         }
+@@ -102,7 +102,7 @@ impl<T: Ord> FixedLengthPriorityQueue<T> {
+         self.heap.peek().map(|x| &x.0)
      }
  
-@@ -138,17 +144,17 @@ impl GlobalRegistry {
- 
-     /// Registers a collector exported by the Prometheus scrape only. A collector whose metrics
-     /// `system.metrics` must also show uses `register_sample_collector`.
-+    ///
-+    /// `encode` runs under the lock of the collectors: it may register metrics, but registering a
-+    /// collector or rendering the metrics from it deadlocks.
-     pub fn register_collector(&self, collector: Box<dyn Collector>) {
--        self.inner.lock().registry.register_collector(collector);
-+        self.collectors.lock().register_collector(collector);
+-    #[cfg(test)]
++    /// Returns actual length of the queue
+     pub(crate) fn len(&self) -> usize {
+         self.heap.len()
      }
- 
-     /// Registers a collector exported by both the Prometheus scrape and `dump_sample`.
-     pub fn register_sample_collector(&self, collector: Arc<dyn SampleCollector>) {
--        let mut inner = self.inner.lock();
--        inner
--            .registry
--            .register_collector(Box::new(SharedCollector(collector.clone())));
--        inner.sample_collectors.push(collector);
-+        self.register_collector(Box::new(SharedCollector(collector.clone())));
-+        self.inner.lock().sample_collectors.push(collector);
-     }
- 
-     pub(crate) fn new_scoped_metric(
-@@ -205,14 +211,13 @@ impl GlobalRegistry {
-     }
- 
-     pub fn render_metrics(&self) -> Result<String> {
-+        let failed = |err| ErrorCode::Internal(format!("Failed to encode metrics: {}", err));
-         let mut text = String::new();
--        match prometheus_client::encoding::text::encode(&mut text, &self.inner.lock().registry) {
--            Ok(_) => Ok(text),
--            Err(err) => Err(ErrorCode::Internal(format!(
--                "Failed to encode metrics: {}",
--                err
--            ))),
--        }
-+        // Separate statements, so that the first lock is released before the collectors run.
-+        encode_registry(&mut text, &self.inner.lock().registry).map_err(failed)?;
-+        encode_registry(&mut text, &self.collectors.lock()).map_err(failed)?;
-+        encode_eof(&mut text).map_err(failed)?;
-+        Ok(text)
-     }
- }
- 
 ```
 
-**File**: `src/common/base/tests/it/metrics/registry.rs` (modified, +83/-0)
+**File**: `src/query/storages/common/index/src/hnsw_index/graph_layers.rs` (modified, +240/-18)
 ```diff
-@@ -35,6 +35,7 @@ use databend_common_base::runtime::metrics::register_counter_family;
- use databend_common_base::runtime::metrics::register_gauge;
- use databend_common_base::runtime::metrics::register_histogram_in_milliseconds;
- use databend_common_base::runtime::metrics::register_histogram_in_seconds;
-+use parking_lot::Mutex;
- use prometheus_client::collector::Collector;
- use prometheus_client::encoding::DescriptorEncoder;
- use prometheus_client::encoding::EncodeMetric;
-@@ -510,6 +511,9 @@ struct RegistersOnRead {
+@@ -15,12 +15,12 @@
  
- impl Collector for RegistersOnRead {
-     fn encode(&self, _encoder: DescriptorEncoder) -> Result<(), std::fmt::Error> {
-+        self.registered.call_once(|| {
-+            register_counter(&format!("{}_registered", self.name)).inc();
-+        });
-         Ok(())
-     }
- }
-@@ -553,3 +557,82 @@ fn test_sample_collector_reads_outside_registry_lock() -> anyhow::Result<()> {
-     );
-     Ok(())
- }
-+
-+/// The scrape reads the collectors after releasing the registry's lock too. Holding it hung the
-+/// whole server when a session, under the lock of the session map that a collector reads,
-+/// registered its first metric.
-+#[test]
-+fn test_scrape_reads_collectors_outside_registry_lock() -> anyhow::Result<()> {
-+    let name = format!("registers_{}", GlobalUniq::unique());
-+    GLOBAL_METRICS_REGISTRY.register_collector(Box::new(RegistersOnRead {
-+        name: name.clone(),
-+        registered: Once::new(),
-+    }));
-+
-+    let (sender, receiver) = mpsc::channel();
-+    Thread::spawn(move || {
-+        let _ = sender.send(GLOBAL_METRICS_REGISTRY.render_metrics());
-+    });
-+    receiver
-+        .recv_timeout(Duration::from_secs(30))
-+        .expect("render_metrics held the registry lock while reading a collector")?;
-+    let text = GLOBAL_METRICS_REGISTRY.render_metrics()?;
-+    assert!(
-+        text.contains(&format!("databend_{name}_registered")),
-+        "{text}"
-+    );
-+    Ok(())
-+}
-+
-+/// Waits for a lock on every read, as the session collector waits for the session map.
-+#[derive(Debug)]
-+struct WaitsOnRead {
-+    entered: mpsc::Sender<()>,
-+    lock: Arc<Mutex<()>>,
-+}
-+
-+impl Collector for WaitsOnRead {
-+    fn encode(&self, _encoder: DescriptorEncoder) -> Result<(), std::fmt::Error> {
-+        let _ = self.entered.send(());
-+        drop(self.lock.lock());
-+        Ok(())
-+    }
-+}
-+
-+/// The interleaving of the first session and a scrape: a metric is registered under the lock
-+/// that the collector of a running scrape waits for.
-+#[test]
-+fn test_register_metric_while_scrape_waits_for_lock() -> anyhow::Result<()> {
-+    let timeout = Duration::from_secs(30);
-+    let lock = Arc::new(Mutex::new(()));
-+    let (entered, scrape_entered) = mpsc::channel();
-+    GLOBAL_METRICS_REGISTRY.register_collector(Box::new(WaitsOnRead {
-+        entered,
-+        lock: lock.clone(),
-+    }));
-+
-+    let guard = lock.lock();
-+    let (sender, scraped) = mpsc::channel();
-+    Thread::spawn(move || {
-+        let _ = sender.send(GLOBAL_METRICS_REGISTRY.render_metrics());
-+    });
-+    scrape_entered
-+        .recv_timeout(timeout)
-+        .expect("the scrape did not reach the collector");
-+
-+    // On its own thread, so that a deadlock fails the test instead of hanging it.
-+    let (sender, registered) = mpsc::channel();
-+    Thread::spawn(move || {
-+        register_counter(&format!("registered_{}", GlobalUniq::unique()));
-+        let _ = sender.send(());
-+    });
-+    registered
-+        .recv_timeout(timeout)
-+        .expect("registering a metric waited for the scrape");
-+    drop(guard);
-+
-+    scraped
-+        .recv_timeout(timeout)
-+        .expect("the scrape did not finish")?;
-+    Ok(())
-+}
-```
-
-**File**: `src/query/storages/common/cache/src/manager.rs` (modified, +2/-3)
-```diff
-@@ -197,9 +197,8 @@ impl CacheManager {
-             .collect()
-     }
+ use std::borrow::Cow;
+ use std::cmp::max;
++use std::collections::BinaryHeap;
+ use std::ops::ControlFlow;
+ use std::sync::atomic::AtomicBool;
  
--    /// `rows` without the access, hit and miss counts, which live in metric families: reading
--    /// one the first time registers it with the global metrics registry. The metrics collector
--    /// runs under that registry's lock, so it reads this instead.
-+    /// `rows` without the access, hit and miss counts, which live in metric families and are
-+    /// exported by them. The metrics collector reads this.
-     pub(crate) fn composition(&self) -> Vec<CacheRow> {
-         let mut rows = Vec::new();
-         for kind in CacheKind::all() {
-```
-
-**File**: `src/query/storages/common/cache/src/metrics.rs` (modified, +2/-4)
-```diff
-@@ -21,10 +21,8 @@
- //! reads in-cache counts under the shard read locks; a reclaim on another thread only tries
- //! those locks and skips the busy shards.
- //!
--//! The collector runs under the global metrics registry's lock, so it must not touch a metric:
--//! the first use of one registers it, which takes that lock again. It reads
--//! `CacheManager::composition`, which leaves out the access, hit and miss counts; those are
--//! exported by their own families.
-+//! The collector reads `CacheManager::composition`, which leaves out the access, hit and miss
-+//! counts; those are exported by their own families.
- //!
- //! Gauges, per kind in memory and on disk, labelled by `cache_name` and `pool` (`meta`, `index`,
- //! `data`, or `disk`): `cache_items`, `cache_resident_bytes` (charged, including values evicted
-```
-
-**File**: `src/query/storages/common/cache/tests/metrics_scrape.rs` (modified, +5/-6)
-```diff
-@@ -33,8 +33,8 @@ use databend_storages_common_cache::kinds::column;
- use prometheus_client::collector::Collector;
- use prometheus_client::encoding::DescriptorEncoder;
- 
--/// Reclaims cache memory while the registry is locked for a scrape, as an allocation made under
--/// that lock would under memory pressure.
-+/// Reclaims cache memory during a scrape, as an allocation made by a collector would under
-+/// memory pressure.
- #[derive(Debug)]
- struct ReclaimDuringScrape {
-     freed: Arc<AtomicUsize>,
-@@ -59,11 +59,10 @@ fn scrape() -> String {
-         .expect("the metrics scrape hangs")
- }
- 
--/// Neither the cache metrics collector nor a reclaim may touch a metric while the registry is
--/// locked: the first use of one registers it, which takes the registry lock again. Reading hit
--/// counts in the collector once hung every scrape, and logins with it.
-+/// A scrape that reads the cache and reclaims its memory must not hang, although the first use of
-+/// a metric registers it. It once hung every scrape, and logins with it.
- #[test]
--fn test_scrape_and_reclaim_under_the_registry_lock() {
-+fn test_scrape_and_reclaim() {
-     // Production mode: the scrape runs on another thread, as it does in the server.
-     GlobalInstance::init_production();
-     let config = CacheConfig {
-```
-
----
-
-### Incident Patch 3: `186f38ba` (2026-12-31)
-**Commit Message**: feat(storage): support full-text search on partially built inverted indexes (#21669)
-
-* feat(storage): evaluate text queries on blocks missing an inverted index
-
-Use the existing index for each covered block and read only the required text columns for uncovered blocks. Reuse the writer’s tokenizer and compute single-term BM25 and TopK with block-local statistics. Keep unsupported queries and published index read failures explicit.
-
-* refactor(storage): simplify inverted index fallback reads and field mapping
-
-Reuse the existing block read and decode APIs, borrow the projected schema and stored column dependencies, and read metadata directly from tuple columns. Keep term maps in projection order with IndexMap.
-
-* refactor(storage): reuse Tantivy fields in inverted index fallback
-
-Resolve field names only when projecting text columns. Compare Boolean query results on unindexed and partially indexed blocks against the fully indexed table.
-
-**File**: `src/query/storages/fuse/src/io/mod.rs` (modified, +1/-0)
-```diff
-@@ -102,6 +102,7 @@ pub use write::build_column_hlls;
- pub(crate) use write::build_virtual_segment_schema;
- pub(crate) use write::create_index_schema;
- pub(crate) use write::create_inverted_index_builders;
-+pub(crate) use write::create_text_analyzer;
- pub(crate) use write::create_tokenizer_manager;
- pub use write::serialize_block;
- pub use write::write_data;
-```
-
-**File**: `src/query/storages/fuse/src/io/write/inverted_index_writer.rs` (modified, +23/-21)
-```diff
-@@ -415,30 +415,37 @@ impl InvertedIndexWriter {
-     }
- }
- 
--// Create tokenizers for English, Chinese, and Japanese.
--//
--// `user_dictionary` is the dictionary referenced by `index_options`,
--// it only affects the Japanese tokenizer.
- pub(crate) fn create_tokenizer_manager(
-     index_options: &BTreeMap<String, String>,
-     user_dictionary: Option<Arc<UserDictionary>>,
- ) -> TokenizerManager {
--    let tokenizer_manager = TokenizerManager::new();
--    let filters = index_options
--        .get(INVERTED_INDEX_OPT_FILTERS)
--        .map(|filters| filters.split(',').collect::<HashSet<_>>())
--        .unwrap_or_default();
--
-     let tokenizer = index_options
-         .get(INVERTED_INDEX_OPT_TOKENIZER)
-         .map(String::as_str)
-         .unwrap_or("english");
-+    let manager = TokenizerManager::new();
-+    manager.register(
-+        tokenizer,
-+        create_text_analyzer(tokenizer, index_options, user_dictionary),
-+    );
-+    manager
-+}
-+
-+/// Build the same analyzer for indexing and raw text matching. Construct it
-+/// directly for the latter: `TokenizerManager::get` clones the user dictionary.
-+pub(crate) fn create_text_analyzer(
-+    tokenizer: &str,
-+    index_options: &BTreeMap<String, String>,
-+    user_dictionary: Option<Arc<UserDictionary>>,
-+) -> TextAnalyzer {
-+    let filters = index_options
-+        .get(INVERTED_INDEX_OPT_FILTERS)
-+        .map(|filters| filters.split(',').collect::<HashSet<_>>())
-+        .unwrap_or_default();
-     match tokenizer {
--        "english" => tokenizer_manager.register("english", create_english_analyzer(&filters)),
--        "chinese" => tokenizer_manager.register("chinese", create_chinese_analyzer(&filters)),
--        "whitespace" => {
--            tokenizer_manager.register("whitespace", create_whitespace_analyzer(&filters))
--        }
-+        "english" => create_english_analyzer(&filters),
-+        "chinese" => create_chinese_analyzer(&filters),
-+        "whitespace" => create_whitespace_analyzer(&filters),
-         "japanese" => {
-             // Validated by the binder; anything else falls back to the default.
-             let mode = match index_options
-@@ -448,15 +455,10 @@ pub(crate) fn create_tokenizer_manager(
-                 Some("decompose") => Mode::Decompose(Penalty::default()),
-                 _ => Mode::Normal,
-             };
--            tokenizer_manager.register(
--                "japanese",
--                create_japanese_analyzer(&filters, mode, user_dictionary),
--            )
-+            create_japanese_analyzer(&filters, mode, user_dictionary)
-         }
-         _ => unreachable!("Invalid tokenizer {}", tokenizer),
-     }
--
--    tokenizer_manager
- }
- 
- fn create_english_analyzer(filters: &HashSet<&str>) -> TextAnalyzer {
-```
-
-**File**: `src/query/storages/fuse/src/io/write/mod.rs` (modified, +1/-0)
-```diff
-@@ -42,6 +42,7 @@ pub use inverted_index_writer::InvertedIndexBuilder;
- pub use inverted_index_writer::InvertedIndexWriter;
- pub(crate) use inverted_index_writer::create_index_schema;
- pub(crate) use inverted_index_writer::create_inverted_index_builders;
-+pub(crate) use inverted_index_writer::create_text_analyzer;
- pub(crate) use inverted_index_writer::create_tokenizer_manager;
- pub use meta_writer::CachedMetaWriter;
- pub use meta_writer::MetaWriter;
-```
-
-**File**: `src/query/storages/fuse/src/pruning/block_pruner.rs` (modified, +11/-0)
-```diff
-@@ -396,9 +396,20 @@ impl BlockPruner {
-                     .measure_async(
-                         PruningCostKind::BlocksInverted,
-                         inverted_index_pruner.should_keep(
-+                            &pruning_ctx,
-                             &block_meta.location.0,
-                             block_meta.inverted_index_metas.as_deref(),
-                             row_count,
-+                            block_meta.block_size,
-+                            async |reader, settings| {
-+                                reader
-+                                    .read_by_meta(
-+                                        settings,
-+                                        &block_meta,
-+                                        &crate::FuseStorageFormat::Parquet,
-+                                    )
-+                                    .await
-+                            },
-                         ),
-                     )
-                     .await?;
-```
-
-**File**: `src/query/storages/fuse/src/pruning/fuse_pruner.rs` (modified, +1/-0)
-```diff
-@@ -306,6 +306,7 @@ impl PruningContext {
-                 read_settings,
-                 ctx.cache_policy(),
-                 push_down,
-+                table_schema.clone(),
-             )?
-         };
- 
-```
-
-**File**: `src/query/storages/fuse/src/pruning/inverted_index_pruner.rs` (modified, +68/-30)
-```diff
-@@ -12,14 +12,20 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+mod column_reader;
-+mod matcher;
-+
-+use std::collections::BTreeMap;
- use std::sync::Arc;
-+use std::sync::OnceLock;
- 
- use databend_common_catalog::plan::InvertedIndexInfo;
- use databend_common_catalog::plan::PushDownInfo;
--use databend_common_exception::ErrorCode;
+ use databend_common_exception::ErrorCode;
  use databend_common_exception::Result;
-+use databend_common_expression::DataBlock;
- use databend_common_expression::RemoteExpr;
- use databend_common_expression::SEARCH_MATCHED_COL_NAME;
-+use databend_common_expression::TableSchemaRef;
- use databend_storages_common_cache::CachePolicy;
- use databend_storages_common_index::INVERTED_INDEX_FILE_FORMAT_VERSION;
- use databend_storages_common_io::ReadSettings;
-@@ -32,28 +38,40 @@ use tantivy::query::QueryClone;
- use tantivy::query::QueryParser;
- use tantivy::query::QueryParserError;
- use tantivy::query_grammar::parse_query_lenient;
-+use tantivy::schema::Field;
-+use tantivy::schema::Schema;
+-use itertools::Itertools;
+ use serde::Deserialize;
+ use serde::Serialize;
  
-+use self::column_reader::InvertedColumnReader;
-+use crate::io::BlockReader;
- use crate::io::create_index_schema;
- use crate::io::create_tokenizer_manager;
- use crate::io::read::InvertedIndexReader;
- use crate::io::read::InvertedIndexWarmupInfo;
- use crate::io::resolve_inverted_index_user_dictionary_blocking;
-+use crate::pruning::PruningContext;
+@@ -44,10 +44,32 @@ pub type FilteredPoints<'a> = dyn Fn(usize) -> Vec<PointOffsetType> + 'a;
+ /// How many [`FilteredPoints`] to start from, per `ef`.
+ const SEEDS_PER_EF: usize = 2;
  
--// Each block file has a corresponding index file,
--// the data in the index file is generated by tantivy.
--// Index searcher return matched docIds and scores for query text.
--// If no docId is matched and the filter requires a match, the corresponding
--// block can be pruned.
-+/// Both block readers share the resolved query and the writer's field mapping.
- pub struct PreparedInvertedIndexQuery {
-     pub query: Box<dyn Query>,
-     pub warmup: InvertedIndexWarmupInfo,
-+    schema: Schema,
-+    query_fields: Vec<Field>,
++/// Max rejected points scored per passing point (plus `ef`) before sweeping falls
++/// back to the plain filtered search. Bounds traversal when the query sits in a
++/// rejected region.
++const SWEEPING_REJECTED_PER_PASSING: usize = 8;
++
++/// Result of [`GraphLayersBase::search_on_level_sweeping`].
++#[derive(Debug)]
++pub enum SweepOutcome {
++    Finished(FixedLengthPriorityQueue<ScoredPointOffset>),
++    BudgetSpent(FixedLengthPriorityQueue<ScoredPointOffset>),
++}
++
++#[cfg(test)]
++thread_local! {
++    /// Per-thread count of sweeping budget fallbacks, for tests.
++    pub(crate) static SWEEPING_FALLBACKS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
++}
++
+ #[derive(Debug, Clone, Copy, Eq, PartialEq)]
+ pub enum SearchAlgorithm {
++    /// Classic HNSW; skips rejected points.
+     Hnsw,
++    /// Sparse filters: also expands 2-hop neighbors through rejected points.
+     Acorn,
++    /// Dense filters: scores and expands rejected points without returning them.
++    Sweeping,
  }
  
- pub struct InvertedIndexPruner {
-     index_name: String,
-     index_version: String,
-     reader: InvertedIndexReader,
-     query: Box<dyn Query>,
-+    table_schema: TableSchemaRef,
-+    index_schema: Schema,
-+    query_fields: Vec<Field>,
-+    // Keep the shared dictionary, not Lindera's private copy in the query parser.
-+    index_options: BTreeMap<String, String>,
-+    user_dictionary: Option<Arc<UserDictionary>>,
-+    read_settings: ReadSettings,
-+    top_k: Option<usize>,
-+    column_reader: OnceLock<Result<Box<InvertedColumnReader>>>,
-     /// The filter of the query is the index match alone: the rows the index did
-     /// not match fail it, so the scan outputs only the matched rows.
-     rows_only: bool,
-@@ -70,24 +88,25 @@ impl InvertedIndexPruner {
-         read_settings: ReadSettings,
-         cache_policy: CachePolicy,
-         push_down: &Option<PushDownInfo>,
-+        table_schema: TableSchemaRef,
-     ) -> Result<Option<Arc<InvertedIndexPruner>>> {
-         let inverted_index_info = push_down.as_ref().and_then(|p| p.inverted_index.as_ref());
-         if let Some(inverted_index_info) = inverted_index_info {
-             let user_dictionary = resolve_inverted_index_user_dictionary_blocking(
-                 &dal,
-                 &inverted_index_info.index_options,
-             )?;
--            let prepared = create_inverted_index_query(inverted_index_info, user_dictionary)?;
-+            let prepared =
-+                create_inverted_index_query(inverted_index_info, user_dictionary.clone())?;
-             let has_score = inverted_index_info.has_score;
-             let index_name = inverted_index_info.index_name.clone();
-             let index_version = inverted_index_info.index_version.clone();
-+            let top_k = push_down
-+                .as_ref()
-+                .and_then(PushDownInfo::inverted_index_top_k);
-             let reader = InvertedIndexReader::create(dal, cache_policy, has_score, prepared.warmup)
-                 .with_read_settings(read_settings)
--                .with_top_k(
--                    push_down
--                        .as_ref()
--                        .and_then(PushDownInfo::inverted_index_top_k),
--                );
-+                .with_top_k(top_k);
+ /// Where a search enters the graph.
+@@ -274,6 +296,85 @@ pub trait GraphLayersBase {
+         Ok(search_context.nearest)
+     }
  
-             let rows_only = push_down
-                 .as_ref()
-@@ -102,6 +121,14 @@ impl InvertedIndexPruner {
-                 index_version,
-                 reader,
-                 query: prepared.query,
-+                table_schema,
-+                index_schema: prepared.schema,
-+                query_fields: prepared.query_fields,
-+                index_options: inverted_index_info.index_options.clone(),
-+                user_dictionary,
-+                read_settings,
-+                top_k,
-+                column_reader: OnceLock::new(),
-                 rows_only,
-                 drop_unmatched,
-                 has_score,
-@@ -113,37 +140,43 @@ impl InvertedIndexPruner {
-     #[async_backtrace::framed]
-     pub async fn should_keep(
-         &self,
-+        ctx: &PruningContext,
-         block_location: &s
-```
-
-**File**: `src/query/storages/fuse/src/pruning/inverted_index_pruner/column_reader.rs` (added, +161/-0)
-```diff
-@@ -0,0 +1,161 @@
-+// Copyright 2021 Datafuse Labs
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use std::sync::Arc;
-+use std::sync::atomic::AtomicU64;
-+use std::sync::atomic::Ordering;
-+use std::time::Instant;
-+
-+use databend_common_catalog::plan::Projection;
-+use databend_common_exception::ErrorCode;
-+use databend_common_exception::Result;
-+use databend_common_expression::DataBlock;
-+use databend_common_metrics::storage::metrics_inc_block_inverted_index_search_milliseconds;
-+use databend_storages_common_io::ReadSettings;
-+use log::warn;
-+use tokio::sync::Semaphore;
-+
-+use super::InvertedIndexPruner;
-+use super::matcher::TextMatcher;
-+use crate::io::BlockReader;
-+use crate::io::create_text_analyzer;
-+use crate::io::read::InvertedIndexFilterResult;
-+use crate::operations::recluster::base::current_node_memory_budget;
-+use crate::pruning::PruningContext;
-+
-+/// Shared only by the blocks of this search that need the original text.
-+/// Both pruning paths run their block tasks on the pruning runtime, not IO workers.
-+pub(super) struct InvertedColumnReader {
-+    reader: Option<Arc<BlockReader>>,
-+    matcher: TextMatcher,
-+    settings: ReadSettings,
-+    top_k: Option<usize>,
-+    index_name: String,
-+    blocks: AtomicU64,
-+    rows: AtomicU64,
-+    budget: Semaphore,
-+    permits: u32,
-+    bytes_per_permit: u64,
-+}
-+
-+impl InvertedColumnReader {
-+    pub fn try_create(
-+        ctx: &PruningContext,
-+        pruner: &InvertedIndexPruner,
-+        block_location: &str,
-+    ) -> Result<Box<Self>> {
-+        let matcher = TextMatcher::compile(
-+            pruner.query.as_ref(),
-+            &pruner.index_schema,
-+            &pruner.query_fields,
-+            |name| create_text_analyzer(name, &pruner.index_options, pruner.user_dictionary.clone()),
-+            pruner.has_score,
-+        )
-+        .ok_or_else(|| {
-+            ErrorCode::RefreshIndexError(format!(
-+                "inverted index `{}` is missing or outdated on block {block_location}; this query requires a current index",
-+                pruner.index_name
-+            ))
-+        })?;
-+        let projection = matcher
-+            .fields()
-+            .map(|field| pruner.index_schema.get_field_name(field))
-+            .map(|name| pruner.table_schema.index_of(name))
-+            .collect::<Result<Vec<_>>>()?;
-+        let reader = if projection.is_empty() {
-+            None // AllQuery and EmptyQuery do not need a physical column.
-+        } else {
-+            Some(BlockReader::create(
-+                ctx.ctx.clone(),
-+                ctx.file_owner.clone(),
-+                ctx.dal.clone(),
-+                pruner.table_schema.clone(),
-+                Projection::Columns(projection),
-+                ctx.ctx.cache_policy(),
-+            )?)
++    /// Level search for [`SearchAlgorithm::Sweeping`]: scores and expands rejected
++    /// points, keeps only passing ones toward `ef`, and returns
++    /// [`SweepOutcome::BudgetSpent`] if rejected scores exceed the budget.
++    fn search_on_level_sweeping(
++        &self,
++        level_entries: &[ScoredPointOffset],
++        level: usize,
++        ef: usize,
++        points_scorer: &mut FilteredScorer,
++        is_stopped: &AtomicBool,
++    ) -> Result<SweepOutcome> {
++        let limit = self.get_m(level);
++        let filter = points_scorer.filter();
++        let passes = |point_id: PointOffsetType| {
++            filter.is_none_or(|filter| filter.get_bit(point_id as usize))
 +        };
-+        // A text scan can consume much more memory than a postings lookup. Limit
-+        // concurrent decodes by both CPU parallelism and estimated uncompressed
-+        // size, reserving half the query budget for the rest of the pipeline.
-+        let settings = ctx.ctx.get_settings();
-+        let permits = settings.get_max_threads()?.max(1) as u32;
-+        let memory = current_node_memory_budget(&ctx.ctx, 100, 1)? as u64;
-+        let bytes_per_permit = (memory / 2 / u64::from(permits)).max(1);
-+        Ok(Box::new(Self {
-+            reader,
-+            matcher,
-+            settings: pruner.read_settings,
-+            top_k: pruner.top_k,
-+            index_name: pruner.index_name.clone(),
-+            blocks: AtomicU64::default(),
-+            rows: AtomicU64::default(),
-+            budget: Semaphore::new(permits as usize),
-+            permits,
-+            bytes_per_permit,
-+        }))
++        // Farthest of `ef` passing points, or `None` while fewer than `ef`.
++        let bound = |nearest: &FixedLengthPriorityQueue<ScoredPointOffset>| {
++            (nearest.len() >= ef)
++                .then(|| nearest.top().map(|point| point.score))
++                .flatten()
++        };
++        let (mut passing_scored, mut rejected_scored) = (0usize, 0usize);
++
++        let mut visited_list = self.get_visited_list_from_pool();
++        let mut nearest = FixedLengthPriorityQueue::new(ef);
++        let mut candidates = BinaryHeap::new();
++        for &entry in level_entries {
++            if !visited_list.check_and_update_visited(entry.idx) {
++                candidates.push(entry);
++                if passes(entry.idx) {
++                    nearest.push(entry);
++                }
++            }
++        }
++
++        let mut points_ids: Vec<PointOffsetType> = Vec::with_capacity(limit);
++        while let Some(candidate) = candidates.pop() {
++            check_process_stopped(is_stopped)?;
++
++            if bound(&nearest).is_some_and(|bound| candidate.score < bound) {
++                break;
++            }
++
++            points_ids.clear();
++            _ = self.try_for_each_link(candidate.idx, level, |link| {
++                if !visited_list.check_and_update_visited(link) {
++                    points_ids.push(link);
++                    if limit != 0 && points_ids.len() >= limit {
++                        return ControlFlow::Break(());
++                    }
++                }
++                ControlFlow::Continue(())
++            });
++
++            for &point in points_scorer.score_points_unfiltered(&points_ids) {
++                let passing = passes(point.idx);
++                if passing {
++                    passing_scored += 1;
++                } else {
++                    rejected_scored += 1;
++                }
++                if bound(&nearest).is_none_or(|bound| point.score > bound) {
++                    candidates.push(point);
++                    if passing {
++                        nearest.push(point);
++                    }
++                }
++            }
++            let budget =
++                ef.saturating_add(SWEEPING_REJECTED_PER_PASSING.saturating_mul(passing_scored));
++            if rejected_scored > budget {
++                return Ok(SweepOutcome::BudgetSpent(nearest));
++            }
++        }
++
++        Ok(SweepOutcome::Finished(nearest))
 +    }
 +
-+    pub async fn search(
-+        &self,
-+        ctx: &PruningContext,
-+        row_count: u64,
-+        block_size: u64,
-+        read: impl AsyncFnOnce(&BlockReader, &ReadSettings) -> Result<DataBlock>,
-+    ) -> Result<InvertedIndexFilterResult> {
-+        let rows = u32::try_from(row_count)
-+            .map_err(|_| ErrorCode::StorageOther("Invalid full-text block row count"))?;
-+        // A single oversized block runs alone rather than waiting for more
-+        // permits than the semaphore owns. The query tracker enforces hard limits.
-+        let decode_bytes = if self.reader.is_some() { block_size } else { 0 };
-+        let permits = decode_bytes
-+            .saturating_add(self.matcher.match_bytes(rows))
-+            .div_ceil(self.bytes_per_permit)
-
+     /// Greedy searches for entry point of level `target_level`.
+     /// Beam size is 1.
+     fn search_entry(
+@@ -418,46 +519,136 @@ impl GraphLayers {
+         None
+     }
+ 
+-    pub fn search(
++    /// Le
 ```
 
-**File**: `src/query/storages/fuse/src/pruning/inverted_index_pruner/matcher.rs` (added, +552/-0)
+**File**: `src/query/storages/common/index/src/hnsw_index/hnsw.rs` (modified, +165/-32)
 ```diff
-@@ -0,0 +1,552 @@
+@@ -142,7 +142,7 @@ pub struct HNSWIndex {
+ }
+ 
+ /// Maximum fraction of non-NULL rows that may pass the filter for ACORN to run.
+-/// Above this threshold, the recall gain rarely justifies the extra graph traversal.
++/// Above it, sweeping crosses the rejected points at less cost.
+ pub const ACORN_MAX_SELECTIVITY: f64 = 0.4;
+ 
+ /// Fewest candidates the HNSW search keeps without `vector_search_ef`: a small
+@@ -156,10 +156,8 @@ pub fn default_search_ef(limit: usize) -> usize {
+     limit.saturating_mul(2).max(MIN_DEFAULT_SEARCH_EF)
+ }
+ 
+-/// The graph search algorithm for a filter that passes `passing` of the `points`
+-/// of the graph: ACORN when it passes at most `max_selectivity` of them, as the
+-/// links of the points it rejects are then needed to reach the points it passes.
+-/// NULL rows are not points: not linked in the graph, they make no hole.
++/// Picks the graph search algorithm for `passing` of `points` non-NULL rows:
++/// ACORN at or below `max_selectivity`, sweeping below 1.0, plain HNSW otherwise.
+ pub fn filtered_graph_algorithm(
+     passing: usize,
+     points: usize,
+@@ -172,6 +170,8 @@ pub fn filtered_graph_algorithm(
+     };
+     if selectivity <= max_selectivity {
+         SearchAlgorithm::Acorn
++    } else if passing < points {
++        SearchAlgorithm::Sweeping
+     } else {
+         SearchAlgorithm::Hnsw
+     }
+@@ -244,13 +244,10 @@ impl HNSWIndex {
+     /// found at the distance of the farthest of them: another sort key, such as
+     /// `id` in `ORDER BY d, id`, may choose any tied row.
+     ///
+-    /// With `filter`, one bit per row of the block, only its rows are found: the
+-    /// search neither scores nor returns the others. A filter that passes few
+-    /// rows leaves the graph with holes, so the search then explores the links
+-    /// of the rejected rows too (ACORN, when the filter passes at most
+-    /// [`ACORN_MAX_SELECTIVITY`] of the non-NULL rows, see `filtered_graph_algorithm`);
+-    /// callers score blocks with very few passing rows with `generate_scores`
+-    /// instead. NULL rows are never found, even if `filter` passes them.
++    /// With `filter`, one bit per row of the block, only its rows are returned:
++    /// see `filtered_graph_algorithm` for the graph search it takes. Callers score
++    /// blocks with very few passing rows with `generate_scores` instead. NULL rows
++    /// are never found, even if `filter` passes them.
+     pub fn search_with_ef(
+         &self,
+         limit: usize,
+@@ -260,8 +257,8 @@ impl HNSWIndex {
+         filter: Option<&Bitmap>,
+     ) -> Result<Vec<ScoredPointOffset>> {
+         let rows = self.valid_rows(filter);
+-        // Only a row filter takes ACORN: NULL rows are not linked in the graph, so
+-        // leaving them out makes no hole to cross.
++        // Only a row filter crosses rejected points: NULL rows are not linked in
++        // the graph, so leaving them out makes no hole to cross.
+         let algorithm = match (filter, rows.as_deref()) {
+             (Some(_), Some(rows)) => {
+                 let nulls = self.validity.as_ref().map_or(0, Bitmap::null_count);
+@@ -317,10 +314,8 @@ impl HNSWIndex {
+         }
+     }
+ 
+-    /// [`Self::search_with_ef`] with the given search algorithm, on `rows` from
+-    /// `valid_rows`, which pass no NULL row. The search scores and returns rows
+-    /// of `rows` only, and starts from its first rows when no entry point of the
+-    /// graph passes it: a NULL row there would be scored by its placeholder vector.
++    /// [`Self::search_with_ef`] with `algorithm` on non-NULL `rows` from `valid_rows`.
++    /// Sweeping may score rejected graph points, never NULL rows (which are not linked).
+     fn search_valid_rows(
+         &self,
+         limit: usize,
+@@ -370,7 +365,6 @@ impl HNSWIndex {
+             filtered_points,
+             &is_stopped,
+         )?;
+-
+         let values = Self::postprocess_score(self.distance_type, values);
+         Ok(truncate_with_ties(values, limit))
+     }
+@@ -773,11 +767,7 @@ mod tests {
+         let index = HNSWIndex::open(DistanceType::L2, 4, vectors.len(), &components, None)?;
+         let query = [0.0; 4];
+ 
+-        // Rows 5, 7, 9, ... pass: odd rows from 5. On a line, the graph links a row
+-        // mostly to its adjacent rows, which the filter rejects: the plain filtered
+-        // search cannot leave its entry point, while ACORN crosses one rejected row
+-        // to the next passing one. 14 of 32 rows pass, above `ACORN_MAX_SELECTIVITY`,
+-        // so `search_with_ef` would take the plain search: the algorithm is given.
++        // Odd rows >= 5 pass: ACORN and sweeping cross rejected neighbors on a line.
+         let filter: Bitmap = (0..vectors.len()).map(|i| i % 2 == 1 && i >= 5).collect();
+         let search = |algorithm| {
+             index.search_with_algorithm(
+@@ -789,11 +779,13 @@ mod tests {
+                 algorithm,
+             )
+         };
+-        let found = search(SearchAlgorithm::Acorn)?;
+-        let mut ids: 
+```
+
+**File**: `src/query/storages/common/index/src/hnsw_index/point_scorer.rs` (modified, +12/-2)
+```diff
+@@ -123,8 +123,8 @@ impl RawScorer<'_> {
+ pub struct FilteredScorer<'a> {
+     raw_scorer: &'a RawScorer<'a>,
+     /// One bit per row marks the points the search may return. `None` allows
+-    /// every point. Rejected points are neither scored nor expanded, so callers
+-    /// bypass the graph when few points pass.
++    /// every point. Only ACORN and sweeping expand rejected points, see
++    /// `SearchAlgorithm`.
+     filter_context: Option<&'a Bitmap>,
+     points_buffer: Vec<ScoredPointOffset>,
+ }
+@@ -138,6 +138,16 @@ impl<'a> FilteredScorer<'a> {
+         }
+     }
+ 
++    /// The filter, `None` when every point passes.
++    pub fn filter(&self) -> Option<&'a Bitmap> {
++        self.filter_context
++    }
++
++    /// A scorer of the same query that passes every point.
++    pub fn unfiltered(&self) -> FilteredScorer<'a> {
++        FilteredScorer::new(self.raw_scorer, None)
++    }
++
+     /// Return true if vector satisfies current search context for given point:
+     /// it satisfies the filter context.
+     pub fn check_vector(&self, point_id: PointOffsetType) -> bool {
+```
+
+---
+
+### Incident Patch 2: `f3229398` (2026-12-31)
+**Commit Message**: refactor(expression): unify function overload selection and isolate column preferences (#21675)
+
+* refactor(expression): isolate column-sensitive overload selection by function family
+
+Share type-based resolution between named and cached calls. Keep the legacy column preference only for minus, contains and get, and test for new conflicts independently of that preference.
+
+Require a vector operand in distance factories so array overloads handle two NULL inputs.
+
+* refactor(expression): resolve overloads lazily in registration order
+
+Use the canonical function name for cast rules and column preferences. Share the first-match fast path between named and cached calls, and defer factory creation and column scans until needed.
+
+Cover mixed registrations, aliases and diagnostics, and benchmark named and cached resolution.
+
+* fix(sql): align planner overload selection with expression lowering
+
+Consult argument shape lazily when constructing or refreshing planner calls. Use bound facts rather than synthetic casts for overload selection, while retaining casts for pre-fold validation.
+
+Cover column-sensitive return types, aliases and identity casts in planner and binder tests.
+
+* fix(sql): ke
+
+**File**: `src/query/expression/src/filter/select_expr.rs` (modified, +3/-6)
+```diff
+@@ -56,12 +56,9 @@ pub struct SelectExprBuilder {
+ 
+ impl SelectExprBuilder {
+     pub fn new(fn_registry: &'static FunctionRegistry) -> Self {
+-        let funcs =
+-            fn_registry.search_candidates("not", &[], &[Expr::<usize>::Constant(Constant {
+-                span: None,
+-                scalar: Scalar::Boolean(true),
+-                data_type: DataType::Boolean,
+-            })]);
++        let funcs = fn_registry
++            .family("not")
++            .candidates(&[], [&DataType::Boolean].into_iter());
+ 
+         SelectExprBuilder {
+             not_function: funcs
+```
+
+**File**: `src/query/expression/src/function.rs` (modified, +7/-40)
+```diff
+@@ -37,12 +37,9 @@ use enum_as_inner::EnumAsInner;
+ use itertools::Itertools;
+ use serde::Deserialize;
+ use serde::Serialize;
+-use smallvec::SmallVec;
+ 
+ use self::function_factory::FunctionFactoryHelper;
+-use crate::ColumnIndex;
+ use crate::ContextDeps;
+-use crate::Expr;
+ use crate::FunctionDomain;
+ use crate::Scalar;
+ use crate::cast_plan::RegisteredCast;
+@@ -67,6 +64,10 @@ pub mod function_stat;
+ pub mod register;
+ pub mod register_comparison;
+ pub mod register_vectorize;
++pub(crate) mod selection;
++pub use selection::ArgumentShape;
++pub use selection::FunctionFamily;
++pub use selection::ResolvedFunction;
+ pub mod stat_distribution;
+ 
+ pub type AutoCastRules<'a> = &'a [(DataType, DataType)];
+@@ -430,6 +431,9 @@ pub struct FunctionRegistry {
+     /// Aliases map from alias function name to original function name.
+     pub aliases: HashMap<String, String>,
+ 
++    /// Binary families where avoiding a cast on a column can change the operation.
++    preserve_column: HashSet<String>,
++
+     /// Default cast rules for all functions.
+     default_cast_rules: Vec<(DataType, DataType)>,
+     /// Cast rules for specific functions, which will override the default cast rules.
+@@ -587,43 +591,6 @@ impl FunctionRegistry {
+         })
+     }
+ 
+-    pub fn search_candidates<Index: ColumnIndex>(
+-        &self,
+-        name: &str,
+-        params: &[Scalar],
+-        args: &[Expr<Index>],
+-    ) -> SmallVec<[Cow<'_, (FunctionID, Arc<Function>)>; 1]> {
+-        let name = name.to_lowercase();
+-
+-        let mut candidates: SmallVec<[Cow<'_, (FunctionID, Arc<Function>)>; 1]> = SmallVec::new();
+-
+-        if let Some(funcs) = self.funcs.get(&name) {
+-            candidates.extend(
+-                funcs
+-                    .iter()
+-                    .filter(|(_, func)| {
+-                        func.signature.name == name && func.signature.args_type.len() == args.len()
+-                    })
+-                    .map(Cow::Borrowed),
+-            );
+-        }
+-
+-        if let Some(factories) = self.factories.get(&name) {
+-            let args_type = args
+-                .iter()
+-                .map(Expr::data_type)
+-                .cloned()
+-                .collect::<Vec<_>>();
+-            candidates.extend(factories.iter().filter_map(|(factory, id)| {
+-                Self::create_by_factory(factory, &name, *id, params, &args_type).map(Cow::Owned)
+-            }));
+-        }
+-
+-        candidates.sort_by_key(|candidate| candidate.0.id());
+-
+-        candidates
+-    }
+-
+     /// The cast rules of functions without rules of their own. They also find the common type of
+     /// values that are not arguments of one function, e.g. the rows of `VALUES` or the sides of
+     /// `UNION`.
+```
+
+**File**: `src/query/expression/src/function/selection.rs` (added, +407/-0)
+```diff
+@@ -0,0 +1,407 @@
 +// Copyright 2021 Datafuse Labs
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -2408,142 +1767,564 @@ Resolve field names only when projecting text columns. Compare Boolean query res
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+use std::cmp::Reverse;
++use std::borrow::Cow;
++use std::sync::Arc;
 +
-+use ahash::AHashMap;
++use databend_common_ast::Span;
 +use databend_common_exception::ErrorCode;
 +use databend_common_exception::Result;
-+use databend_common_expression::DataBlock;
-+use databend_common_expression::ScalarRef;
-+use databend_common_expression::types::F32;
-+use indexmap::IndexMap;
-+use parking_lot::Mutex;
-+use tantivy::fieldnorm::FieldNormReader;
-+use tantivy::query::AllQuery;
-+use tantivy::query::Bm25Weight;
-+use tantivy::query::BooleanQuery;
-+use tantivy::query::EmptyQuery;
-+use tantivy::query::Occur;
-+use tantivy::query::Query;
-+use tantivy::query::TermQuery;
-+use tantivy::schema::Field;
-+use tantivy::schema::FieldType;
-+use tantivy::schema::Schema;
-+use tantivy::tokenizer::MAX_TOKEN_LEN;
-+use tantivy::tokenizer::TextAnalyzer;
++use smallvec::SmallVec;
 +
-+use crate::io::read::InvertedIndexFilterResult;
++use crate::AutoCastRules;
++use crate::ColumnIndex;
++use crate::DynamicCastRule;
++use crate::Expr;
++use crate::Function;
++use crate::FunctionCall;
++use crate::FunctionFactory;
++use crate::FunctionID;
++use crate::FunctionRegistry;
++use crate::Scalar;
++use crate::type_check::ArgCast;
++use crate::type_check::CheckedSignature;
++use crate::type_check::MAX_LISTED_CANDIDATES;
++use crate::type_check::cast_args;
++use crate::type_check::no_matching_overload;
++use crate::type_check::try_check_function;
++use crate::types::DataType;
 +
-+/// Compile the *resolved* Tantivy tree, never the SQL text or a flat list of
-+/// query_terms (which loses negation, phrase positions, boosts, etc.).
-+enum Predicate {
-+    Constant(bool),
-+    Term(usize),
-+    Boolean {
-+        clauses: Vec<(Occur, Predicate)>,
-+        min_should: usize,
-+    },
++type Overload = (FunctionID, Arc<Function>);
++
++/// A borrowed view of a registered family, shared by named and cached calls.
++pub struct FunctionFamily<'a> {
++    pub(crate) registry: &'a FunctionRegistry,
++    name: &'a str,
++    builtins: &'a [Overload],
++    factories: &'a [(FunctionFactory, usize)],
++    auto_cast: AutoCastRules<'a>,
++    dynamic_cast: &'a [DynamicCastRule],
++    preserve_column: bool,
 +}
 +
-+// Insertion order is the column order of the block reader's projection.
-+type TextFields = IndexMap<Field, AHashMap<String, usize>>;
++/// Shape after lowering, including dummy columns and excluding identity casts.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum ArgumentShape {
++    ColumnFree,
++    ColumnDependent,
++    CastOfColumn,
++}
 +
-+impl Predicate {
-+    fn compile(query: &dyn Query, fields: &mut TextFields, count: &mut usize) -> Option<Self> {
-+        if let Some(q) = query.downcast_ref::<TermQuery>() {
-+            let term = q.term();
-+            let text = term.value().as_str()?.to_owned();
-+            let terms = fields.entry(term.field()).or_default();
-+            let slot = terms.entry(text).or_insert_with(|| {
-+                let slot = *count;
-+                *count += 1;
-+                slot
-+            });
-+            return Some(Self::Term(*slot));
++impl ArgumentShape {
++    pub fn of<I: ColumnIndex>(arg: &Expr<I>) -> Self {
++        if !arg.contains_column_ref() {
++            Self::ColumnFree
++        } else if arg.is_cast() {
++            Self::CastOfColumn
++        } else {
++            Self::ColumnDependent
 +        }
-+        if query.is::<EmptyQuery>() || query.is::<AllQuery>() {
-+            return Some(Self::Constant(query.is::<AllQuery>()));
++    }
++}
++
++pub struct ResolvedFunction {
++    pub id: FunctionID,
++    pub function: Arc<Function>,
++    pub signature: CheckedSignature,
++}
++
++impl FunctionRegistry {
++    /// For competing binary overloads, prefer not casting the sole column-dependent
++    /// operand. This is a property of the family, not of an individual overload.
++    pub fn register_preserve_column(&mut self, name: &str) {
++        assert!(
++            (self.funcs.contains_key(name) || self.factories.contains_key(name))
++                && !self.aliases.contains_key(name),
++            "`{name}` is not a canonical function name"
++        );
++        self.preserve_column.insert(name.to_owned());
++    }
++
++    /// The spelling used in the plan, preserving aliases such as `substr`.
++    pub fn registered_name(&self, name: &str) -> Option<&str> {
++        let key = normalized_name(name);
++        let key = key.as_ref();
++        self.funcs
++            .get_key_value(key)
++            .map(|(name, _)| name.as_str())
++            .or_else(|| {
++                self.factories
++                    .get_key_value(key)
++                    .map(|(name, _)| name.as_str())
++            })
++            .or_else(|| {
++                self.aliases
++                    .get_key_value(key)
++                    .map(|(name, _)| name.as_str())
++            })
++    }
++
++    pub fn family<'a>(&'a self, name: &'a str) -> FunctionFamily<'a> {
++        let normalized = normalized_name(name);
++        let mut key = normalized.as_ref();
++        while let Some(original) = self.aliases.get(key) {
++            key = original;
 +        }
-+        let q = query.downcast_ref::<BooleanQuery>()?;
-+        let mut clauses = Vec::with_capacity(q.clauses().len());
-+        let mut has_must = false;
-+        for (occur, child) in q.clauses() {
-+            has_must |= *occur == Occur::Must;
-+            clauses.push((*occur, Self::compile(child.as_ref(), fields, count)?));
++        let builtins = self.funcs.get_key_value(key);
++        let factories = self.factories.get_key_value(key);
++        // Borrow the canonical name from the registry, retaining the caller's
++        // spelling only for unknown-function diagnostics.
++        let name = builtins
++            .map(|(k, _)| k.as_str())
++            .or_else(|| factories.map(|(k, _)| k.as_str()))
++            .unwrap_or(name);
++        FunctionFamily {
++            registry: self,
++            name,
++            builtins: builtins.map_or(&[], |(_, entries)| entries.as_slice()),
++            factories: factories.map_or(&[], |(_, entries)| entries.as_slice()),
++            auto_cast: self.get_auto_cast_rules(name),
++            dynamic_cast: self.get_dynamic_cast_rules(name),
++            preserve_column: self.preserve_column.contains(name),
 +        }
-+        // Without a required positive clause, at least one SHOULD must hit,
-+        // even when the parser set minimum_should_match to zero for MUST_NOT.
-+        let min_should = q
-+            .get_minimum_number_should_match()
-+            .max(usize::from(!has_must));
-+        Some(Self::Boolean {
-+            clauses,
-+            min_should,
++    }
++}
++
++fn normalized_name(name: &str) -> Cow<'_, str> {
++    if name.is_ascii() && !name.bytes().any(|b| b.is_ascii_uppercase()) {
++        Cow::Borrowed(name)
++    } else {
++        Cow::Owned(name.to_lowercase())
++    }
++}
++
++impl<'a> FunctionFamily<'a> {
++    pub fn name(&self) 
+```
+
+**File**: `src/query/expression/src/type_check.rs` (modified, +168/-164)
+```diff
+@@ -24,12 +24,14 @@ use databend_common_exception::Result;
+ use itertools::Itertools;
+ use smallvec::SmallVec;
+ 
++use crate::ArgumentShape;
+ use crate::AutoCastRules;
+ use crate::ColumnIndex;
+ use crate::DynamicCastRule;
+ use crate::ExprVisitor;
+ use crate::FoldRules;
+ use crate::FunctionContext;
++use crate::FunctionFamily;
+ use crate::Scalar;
+ use crate::auto_cast_rules::decimal_auto_cast;
+ use crate::auto_cast_rules::is_auto_try_cast;
+@@ -54,7 +56,7 @@ use crate::visit_expr;
+ 
+ const MAX_FUNCTION_MISMATCH_HINT_CANDIDATES: usize = 10;
+ /// The candidates that the error of a function call lists.
+-const MAX_LISTED_CANDIDATES: usize = 3;
++pub(crate) const MAX_LISTED_CANDIDATES: usize = 3;
+ 
+ #[recursive::recursive]
+ pub fn check<Index: ColumnIndex>(
+@@ -101,16 +103,9 @@ pub fn check<Index: ColumnIndex>(
+             name,
+             args,
+             params,
+-        } => {
+-            let mut args_expr: Vec<_> = args
+-                .into_iter()
+-                .map(|arg| check(arg, fn_registry))
+-                .try_collect()?;
+-            if name == "eq" {
+-                cast_integer_literal_to_operand(&mut args_expr, fn_registry);
+-            }
+-            check_function(span, &name, &params, args_expr, fn_registry)
+-        }
++        } => fn_registry
++            .family(&name)
++            .check_raw(span, &params, args, |_, arg| Ok(ArgumentShape::of(arg))),
+         RawExpr::LambdaFunctionCall {
+             span,
+             name,
+@@ -137,14 +132,34 @@ pub fn check<Index: ColumnIndex>(
+     }
+ }
+ 
+-/// In `eq` of an integer expression and an integer literal, cast the literal to the
+-/// type of the expression where it fits, so that `c = 12456` of an Int16 `c` compares
+-/// Int16 values instead of casting `c` to Int32, which bloom filters on `c` cannot use.
+-/// See https://github.com/datafuselabs/databend/issues/11541.
+-fn cast_integer_literal_to_operand<Index: ColumnIndex>(
+-    args: &mut [Expr<Index>],
+-    fn_registry: &FunctionRegistry,
++impl FunctionFamily<'_> {
++    /// Check a raw call over real arguments or the binder's one-level placeholders.
++    pub fn check_raw<I: ColumnIndex>(
++        &self,
++        span: Span,
++        params: &[Scalar],
++        args: impl IntoIterator<Item = RawExpr<I>>,
++        shape: impl Fn(usize, &Expr<I>) -> Result<ArgumentShape>,
++    ) -> Result<Expr<I>> {
++        let mut args: Vec<_> = args
++            .into_iter()
++            .map(|arg| check(arg, self.registry))
++            .try_collect()?;
++        normalize_literals(self.name(), &mut args, self.registry);
++        self.check_with_shapes(span, params, args, shape)
++    }
++}
++
++/// Only normalize raw calls, not typed operands that may have been folded.
++fn normalize_literals<I: ColumnIndex>(
++    name: &str,
++    args: &mut [Expr<I>],
++    registry: &FunctionRegistry,
+ ) {
++    if name != "eq" {
++        return;
++    }
++    // Keep e.g. Int16 c = 12456 usable by the bloom filter on c (#11541).
+     let (operand, literal) = match args {
+         [operand, Expr::Constant(literal)] | [Expr::Constant(literal), operand] => {
+             (operand, literal)
+@@ -155,15 +170,14 @@ fn cast_integer_literal_to_operand<Index: ColumnIndex>(
+     if !operand_type.is_integer() || !literal.data_type.remove_nullable().is_integer() {
+         return;
+     }
+-    let is_nullable = literal.data_type.is_nullable();
+     if let Ok(scalar) = cast_scalar(
+         literal.span,
+         literal.scalar.clone(),
+         &operand_type,
+-        fn_registry,
++        registry,
+     ) {
+         let data_type = scalar.as_ref().infer_data_type();
+-        literal.data_type = if is_nullable {
++        literal.data_type = if literal.data_type.is_nullable() {
+             data_type.wrap_nullable()
+         } else {
+             data_type
+@@ -185,7 +199,7 @@ pub fn check_cast<Index: ColumnIndex>(
+ 
+ /// The type that `check_cast` casts a value of `src_type` to, or `None` if it keeps the
+ /// value. It depends on the types alone.
+-fn cast_type(
++pub fn cast_type(
+     span: Span,
+     is_try: bool,
+     src_type: &DataType,
+@@ -334,142 +348,39 @@ pub fn check_number<T: Number, Index: ColumnIndex>(
+     }
+ }
+ 
+-#[recursive::recursive]
+ pub fn check_function<Index: ColumnIndex>(
+     span: Span,
+     name: &str,
+     params: &[Scalar],
+     args: Vec<Expr<Index>>,
+     fn_registry: &FunctionRegistry,
+ ) -> Result<Expr<Index>> {
+-    if let Some(original_fn_name) = fn_registry.aliases.get(name) {
+-        return check_function(span, original_fn_name, params, args, fn_registry);
+-    }
+-
+-    let candidates = fn_registry.search_candidates(name, params, &args);
+-
+-    if candidates.is_empty() && !fn_registry.contains(name) {
+-        return Err(
+-            ErrorCode::UnknownFunction(format!("function `{name}` does not exist")).set_span(span),
+-        );
+-    }
+-
+-    let auto_cast_rules = fn_registry.get_auto_cast_rules(name);
+-    let dynamic_cast_rules = fn_registry.get_dynamic_cast_rules(name);
+-    check_function_with_
+```
+
+**File**: `src/query/functions/Cargo.toml` (modified, +4/-0)
+```diff
+@@ -82,6 +82,10 @@ harness = false
+ name = "flight_scatter_hash"
+ harness = false
+ 
++[[bench]]
++name = "function_resolution"
++harness = false
++
+ [lints]
+ workspace = true
+ 
+```
+
+**File**: `src/query/functions/benches/function_resolution.rs` (added, +98/-0)
+```diff
+@@ -0,0 +1,98 @@
++// Copyright 2021 Datafuse Labs
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++use databend_common_expression::ColumnRef;
++use databend_common_expression::Expr;
++use databend_common_expression::Scalar;
++use databend_common_expression::type_check::check_function;
++use databend_common_expression::types::DataType;
++use databend_common_expression::types::DecimalSize;
++use databend_common_expression::types::NumberDataType;
++use databend_common_functions::BUILTIN_FUNCTIONS;
++use databend_common_functions::local::LocalFunction;
++use databend_common_functions::local_fn;
++
++fn main() {
++    divan::main();
++}
++
++const CASES: &[&str] = &[
++    "not",
++    "plus",
++    "cast",
++    "generic",
++    "decimal",
++    "contains",
++    "nested_minus",
++];
++
++fn inputs(case: &str) -> (&'static LocalFunction, Vec<Expr>) {
++    let column = |id, data_type| {
++        Expr::ColumnRef(ColumnRef {
++            span: None,
++            id,
++            data_type,
++            display_name: format!("c{id}"),
++        })
++    };
++    let int = DataType::Number(NumberDataType::Int64);
++    let byte = DataType::Number(NumberDataType::UInt8);
++    let decimal = DataType::Decimal(DecimalSize::new_unchecked(15, 2));
++    let array = DataType::Array(Box::new(byte.clone()));
++    match case {
++        "not" => (local_fn!("not"), vec![column(0, DataType::Boolean)]),
++        "plus" => (local_fn!("plus"), vec![
++            column(0, int.clone()),
++            column(1, int),
++        ]),
++        "cast" => (local_fn!("eq"), vec![column(0, byte), column(1, int)]),
++        "generic" => (local_fn!("array_get"), vec![
++            column(0, array),
++            column(1, DataType::Number(NumberDataType::UInt64)),
++        ]),
++        "decimal" => (local_fn!("plus"), vec![
++            column(0, decimal.clone()),
++            column(1, decimal),
++        ]),
++        "contains" => (local_fn!("contains"), vec![
++            Expr::constant(Scalar::default_value(&array), None),
++            column(1, decimal),
++        ]),
++        "nested_minus" => {
++            let one = Expr::constant(Scalar::Number(1i64.into()), None);
++            let mut expr = column(0, int);
++            for _ in 0..16 {
++                expr = local_fn!("minus").call(vec![expr, one.clone()]).unwrap();
++            }
++            (local_fn!("minus"), vec![expr, one])
++        }
++        _ => unreachable!(),
++    }
++}
++
++#[divan::bench(args = CASES)]
++fn named(bencher: divan::Bencher, case: &str) {
++    let (function, args) = inputs(case);
++    bencher.with_inputs(|| args.clone()).bench_values(|args| {
++        check_function(None, function.name(), &[], args, &BUILTIN_FUNCTIONS).unwrap()
++    });
++}
++
++#[divan::bench(args = CASES)]
++fn cached(bencher: divan::Bencher, case: &str) {
++    let (function, args) = inputs(case);
++    bencher
++        .with_inputs(|| args.clone())
++        .bench_values(|args| function.call(args).unwrap());
++}
+```
+
+**File**: `src/query/functions/src/local.rs` (modified, +22/-262)
+```diff
+@@ -14,64 +14,30 @@
+ 
+ //! Builtin functions that the code calls by a fixed name, see [`local_fn!`](crate::local_fn).
+ 
+-use std::borrow::Borrow;
+-use std::borrow::Cow;
+-use std::sync::Arc;
+ use std::sync::LazyLock;
+ use std::sync::OnceLock;
+ 
+ use databend_common_ast::Span;
+ use databend_common_exception::Result;
+-use databend_common_expression::AutoCastRules;
+ use databend_common_expression::ColumnIndex;
+-use databend_common_expression::DynamicCastRule;
+ use databend_common_expression::Expr;
+-use databend_common_expression::Function;
+-use databend_common_expression::FunctionCall;
+ use databend_common_expression::FunctionContext;
+-use databend_common_expression::FunctionID;
+-use databend_common_expression::FunctionRegistry;
++use databend_common_expression::FunctionFamily;
+ use databend_common_expression::Scalar;
+ use databend_common_expression::Value;
+ use databend_common_expression::eval_function_call;
+-use databend_common_expression::type_check::check_function_with_candidates;
+-use databend_common_expression::type_check::try_check_function;
+ use databend_common_expression::types::AnyType;
+ use databend_common_expression::types::DataType;
+ #[doc(hidden)]
+ pub use inventory;
+-use itertools::Itertools;
+ 
+ use crate::BUILTIN_FUNCTIONS;
+ 
+-/// A builtin function that the code calls by a fixed name, with its overloads collected from
+-/// [`BUILTIN_FUNCTIONS`] once, so that a call does not look the function up by name.
+-///
+-/// The functions of all call sites are collected together at the first use of any of them.
++/// A fixed-name call site. Cache the family, never a particular overload:
++/// the parameters and argument types can change from call to call.
+ pub struct LocalFunction {
+-    /// The name of the calls, which may be an alias.
+     name: &'static str,
+-    overloads: OnceLock<Overloads>,
+-}
+-
+-struct Overloads {
+-    /// The name that the overloads are registered under.
+-    canonical_name: &'static str,
+-    /// The builtins by their numbers of arguments, and then in the order of their IDs, so
+-    /// that the builtins of a number of arguments are in the order that candidate search
+-    /// finds them.
+-    builtins: Vec<(FunctionID, Arc<Function>)>,
+-    /// The IDs of the factories, in order. A factory may create the function for any number
+-    /// of arguments.
+-    factories: Vec<usize>,
+-    auto_cast_rules: AutoCastRules<'static>,
+-    dynamic_cast_rules: &'static [DynamicCastRule],
+-}
+-
+-/// An overload of a number of arguments.
+-enum Candidate<'a> {
+-    Builtin(&'a (FunctionID, Arc<Function>)),
+-    Factory(usize),
++    family: OnceLock<FunctionFamily<'static>>,
+ }
+ 
+ #[doc(hidden)]
+@@ -81,7 +47,7 @@ inventory::collect!(LocalFunctionRef);
+ 
+ static LOCAL_FUNCTIONS: LazyLock<()> = LazyLock::new(|| {
+     for function in inventory::iter::<LocalFunctionRef> {
+-        function.0.collect();
++        function.0.family();
+     }
+ });
+ 
+@@ -94,16 +60,28 @@ pub fn resolve_local_functions() {
+ impl LocalFunction {
+     #[doc(hidden)]
+     pub const fn new(name: &'static str) -> Self {
+-        LocalFunction {
++        Self {
+             name,
+-            overloads: OnceLock::new(),
++            family: OnceLock::new(),
+         }
+     }
+ 
+     pub fn name(&self) -> &'static str {
+         self.name
+     }
+ 
++    fn family(&self) -> &FunctionFamily<'static> {
++        self.family.get_or_init(|| {
++            let family = BUILTIN_FUNCTIONS.family(self.name);
++            assert!(
++                !family.is_empty(),
++                "function `{}` does not exist",
++                self.name
++            );
++            family
 +        })
 +    }
 +
-+    fn matches(&self, hits: &[bool]) -> bool {
-+        match self {
-+            Self::Constant(value) => *value,
-+            Self::Term(slot) => hits[*slot],
-+            Self::Boolean {
-+                clauses,
-+                min_should,
-+            } => {
-+                let mut should = 0;
-+                for (occur, child) in clauses {
-+                    match occur {
-+                        Occur::Must if !child.matches(hits) => return false,
-+                        Occur::MustNot if child.matches(hits) => return false,
-+                        Occur::Should if should < *min_should => {
-+                            should += usize::from(child.matches(hits))
-+                        }
-+                        _ => (),
-+                    }
-+                }
-+                should >= *min_should
-+            }
-+        }
-+    }
-+}
-+
-+struct TermHit {
-+    row: u32,
-+    freq: u32,
-+    norm: u8,
-+}
-+
-+const ABORT_CHECK_BYTES: usize = 64 * 1024;
-+const ABORT_CHECK_TOKENS: usize = 4096;
-+
-+pub(super) struct TextMatcher {
-+    fields: TextFields,
-+    predicate: Predicate,
-+    term_count: usize,
-+    // No term slots means the entire predicate is independent of the row.
-+    analyzer: Option<TextAnalyzer>,
-+    // Lindera clones its user dictionary by value. Only keep copies for this
-+    // query, bounded by the number of concurrently admitted block searches.
-+    idle_analyzers: Option<Mutex<Vec<TextAnalyzer>>>,
-+    /// Only a single exact term can be scored. Basic postings have implicit TF=1.
-+    score_with_freqs: Option<bool>,
-+}
-+
-+impl TextMatcher {
-+    pub fn compile(
-+        query: &dyn Query,
-+        schema: &Schema,
-+        query_fields: &[Field],
-+
+     /// [`Self::check`] without parameters.
+     pub fn call<I: ColumnIndex>(&self, args: Vec<Expr<I>>) -> Result<Expr<I>> {
+         self.check(&[], args)
+@@ -123,51 +101,15 @@ impl LocalFunction {
+         self.check_with_span(None, params, args)
+     }
+ 
+-    /// The call of the function on `args` at `span`, as [`check_function`] checks it.
+-    ///
+-    /// An overload that takes the arguments as they are is the one that `check_function`
+-    /// chooses, unless a generic builtin or a factory comes before it, see
+-    /// [`Overloads::take_as_is`]. Otherwise the call chooses among the overloads as
+-    /// `check_function` does, casting the arguments.
+-    ///
+-    /// [`check_function`]: databend_common_expression::type_check::check_function
++    /// Check the call using the same overloads and cast rules as a lookup by name.
+     pub fn check_with_span<I: ColumnIndex>(
+         &self,
+         span: Span,
+         params: &[Scalar],
+         args: Vec<Expr<I>>,
+     ) -> Result<Expr<I>> {
+-        let overloads = self.overloads();
+-        // The types of the arguments, which only the factories take.
+-        let mut args_type = None;
+-        // `check_function` takes the first overload of grouping whatever the arguments.
+-        if overloads.canonical_name != "grouping"
+-            && let Some((id, function, generics, return_type)) =
+-        
+```
+
+**File**: `src/query/functions/src/scalars/array.rs` (modified, +4/-0)
+```diff
+@@ -120,7 +120,11 @@ const ARRAY_SORT_FUNCTIONS: &[(&str, (bool, bool)); 4] = &[
+ ];
+ 
+ pub fn register(registry: &mut FunctionRegistry) {
++    // Numeric and generic overloads can differ in comparison domain and nullability.
++    registry.register_preserve_column("contains");
+     registry.register_aliases("contains", &["array_contains"]);
++    // A NULL container can match both an indexed lookup and a generic lookup.
++    registry.register_preserve_column("get");
+     registry.register_aliases("get", &["array_get"]);
+     registry.register_aliases("length", &["array_length", "array_size"]);
+     registry.register_aliases("slice", &["array_slice"]);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #21675** (2026-12-31): refactor(expression): unify function overload selection and isolate column preferences (@forsaken628)
 - **PR #21670** (2026-12-30): refactor: query: make Flight status encoding explicit (@drmingdrmer)
 - **PR #21669** (2026-12-31): feat(storage): support full-text search on partially built inverted indexes (@zhyass)
 - **PR #21667** (2026-12-30): feat(query): reject CREATE OR REPLACE TASK (@TCeason)
 - **PR #21666** (2026-12-30): fix(query): stream system.columns/databases and offload Iceberg IO/CPU off GlobalIORuntime (@bohutang)
 - **PR #21665** (2026-12-31): fix(metrics): run the collectors of a scrape outside the registry lock (@dqhl76)
-- **PR #21664** (2026-12-31): fix(optimizer): preserve column value semantics during filter constant substitution (@forsaken628)
 
 ---
 
@@ -2563,32 +2344,31 @@ Resolve field names only when projecting text columns. Compare Boolean query res
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): label UDF server errors as ServerError and peer resets as ConnectionRese
+## X. storage): sweep the HNSW graph for filtered vector search to raise recall
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/storages/common/index/src/hnsw_index/common/fixed_length_priority_queue.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f8d715e`: query): label UDF server errors as ServerError and peer resets as ConnectionReset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e88ecb79`: storage): sweep the HNSW graph for filtered vector search to raise recall. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/storages/common/index/src/hnsw_index/common/fixed_length_priority_queue.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "h2",
- "tokio",
+    /// Returns actual length of the queue
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    #[cfg(test)]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f8d715e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e88ecb79` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T12:27:16.898Z",
+  "timestamp": "2027-01-01T20:04:45.703Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T12:27:16.898Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T20:04:45.703Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `f1582b42`  
+> **Source Version**: `b29e62e2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T12:23:21.553Z  
+> **Timestamp**: 2027-01-01T20:04:29.061Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T12:23:21.390Z  
+> **Harvest Timestamp**: 2027-01-01T20:04:29.056Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12819 stars
+- **Stars / Engagement**: 12846 stars
 
 ---
 
@@ -829,11 +829,17 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #27845** (2026-12-31): **fix(models): write the Workspace reference in Prometheus Service edges**
-  *Symptoms*: ## Intent  Fix the Prometheus Service relationships reported in meshery/meshery#27843.  Problem: AlertManagerDefinition -> Workspace (pfrjo), LoggingConfiguration -> Workspace (dvvpv) and RuleGroupsNamespace -> Workspace (dpsas) read spec.workspaceARN and wrote to the Workspace's status.ackResourceMetadata.arn. Neither field exists in the component schemas, so the edges had no effect on the design.  Fix: read the Workspace's displayName and write it to spec.workspaceRef.from.name. This field exists as a string in all three components, in all 11 shipped versions, v1.5.2 to v1.11.0. It is a single reference, not a list, so the limitation in meshery/meshery#27384 does not apply.  Tests: a new engine test evaluates each relationship in every version. It fails on the old files (33 of 33 cases) and passes on the new ones. The model is also added to the schema conformance test. This was not tried in a running Meshery instance.  Known limitation: the matching rows in the Integrations spreadsheet need the same change, or the model sync may revert these files. That needs someone with edit access to the sheet.  This is the same approach as meshery/meshery#27382.  ## What Changed  - Fixed three `aws-prometheusservice-controller` relationships in all 11 shipped versions (v1.5.2 to v1.11.0): AlertManagerDefinition → Workspace (`pfrjo`), LoggingConfiguration → Workspace (`dvvpv`) and RuleGroupsNamespace → Workspace (`dpsas`). They used to read `spec.workspaceARN` and write to the Workspace'
+- **Issue #28143** (2027-01-01): **[Docs] Clarify relationship folder path and versioning **
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #28070  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  <!-- Thank you for contributing to Meshery!   Contributing Conventions:  1. Include descriptive PR titles with [<component-name>] prepended. 2. Build and test your changes before submitting a PR.  3. Sign your commits. 4. Include before and after screenshots/terminal output.  By following the community's contribution conventions upfront, the review process will  be accelerated and your PR merged more quickly. --> 
+  **Post-Mortem & Fix Analysis**:
+  > Yay, your first pull request! :thumbsup: A contributor will be by to give feedback soon. In the meantime, you can find updates in the [#github-notifications](https://mesheryio.slack.com/archives/CLVT4TSG4) channel in the [community Slack](https://slack.meshery.io). Be sure to double-check that you have signed your commits. Here are instructions for [making signing an implicit activity while performing a commit](https://docs.meshery.io/project/contributing#general-contribution-flow). 
+  > ### ⚠️ Auto-Merge Not Possible  This pull request **cannot** be auto-merged because it contains files outside of the `docs/meetings/` directory.  **Files outside allowed directory:** - `docs/content/en/project/contributing/models/relationships.md`  **What to do:** - If this PR should only update meeting minutes, please remove the files that are not in `docs/meetings/` - If this PR intentionally includes other changes, it will need manual review and approval  The auto-merge workflow is designed **strictly** for meeting minutes updates only.
 
-- **Issue #27843** (2026-12-31): **[Models] Prometheus Service relationships to Workspace read a field that doesn't exist**
-  *Symptoms*: **### Current Behavior  In `aws-prometheusservice-controller`, connecting any of these components to a Workspace has no effect on the design:  | File | From | To | | --- | --- | --- | | `edge-binding-reference-pfrjo.json` | AlertManagerDefinition | Workspace | | `edge-binding-reference-dvvpv.json` | LoggingConfiguration | Workspace | | `edge-non-binding-reference-dpsas.json` | RuleGroupsNamespace | Workspace |  All three read `spec.workspaceARN` and write to the Workspace's `status.ackResourceMetadata.arn`. Neither field exists in the component schemas. The files are the same in all 11 shipped versions (v1.5.2 to v1.11.0).  I ran each relationship through the Go policy engine in every version, and neither component changed. I have not tried this in a running Meshery instance.  ### Expected Behavior  Connecting one of these components to a Workspace should fill in its reference to that Workspace.  ### Proposed Fix  Read the Workspace's `displayName` and write it to `spec.workspaceRef.from.name`. This field exists as a string in all three components, in all 11 versions. With these paths, the engine wrote the correct name in all 33 cases.  `workspaceRef` is a single reference, not a list, so the limitation in #27384 does not apply here.  I would also add an engine test and include this model in the relationship schema conformance test. This is the same approach as #27382.  ### Related  - #20624 adds a separate AlertManagerDefinition to Workspace relationship that writes `spec.wo
+- **Issue #28133** (2027-01-01): **chore(server): remove unused helpers and channel constructors**
+  *Symptoms*: ## Intent  Remove server helpers and channel constructors that nothing calls, plus the types and imports only they used. Removals only, no behavior change.  ## What Changed  - Removed unused channel types and constructors (`BrokerPublishPayload`, `BrokerPublishChannel`, `NewBrokerPublishChannel`, and `BrokerPublishChannel.Stop` in `server/internal/channels/broker.go`; `MeshSyncChannel`, `NewMeshSyncChannel`, and `MeshSyncChannel.Stop` in `server/internal/channels/meshsync.go`). - Removed unused GraphQL broker event helpers (`CheckIfBrokerEventExistsInArray`, `GetMesheryBrokerEventTypesFromArray`, and `GetMesheryBrokerEventTypes`) and the unused `github.com/meshery/meshkit/broker` import from `server/internal/graphql/model/helpers.go`. - Deleted `server/models/configuration_helper.go` (`ConfigurationChannel`, `NewConfigurationHelper`, and its `Subscribe*`/`Publish*` methods) and removed `GetApplicationTypes` from `server/models/meshery_application.go` and `VerifyMesheryProvider` from `server/models/providers.go`.  ✅ Low: All 6 changed files contain only deletions of unreferenced symbols and one now-unused import (0 insertions, 158 deletions) with no remaining repository references and no behavioral change.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"25b395633690227b757a5fa87a6aff6e8cb643e8","steps":[{"step":"intent","status":"completed"},{"step":"rebase","status":"completed"},{"step":"r
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/28133?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <a href="https://app.coderabbit.ai/change-stack/mesh
+  >            **Commit SHA:** `25b395633690227b757a5fa87a6aff6e8cb643e8`      ### END-TO-END TESTS  - Testing started at: January 1st 2027, 7:07:09 pm  **📦 Test Result Summary**  - ✅ 27 passed - ❌ 0 failed - ⚠️ 0 flaked - ⏩ 0 skipped  ⌛ _Duration: 3 minutes and 31 seconds_  **Overall Result**: 👍 All tests passed.    <details>     <summary>[Show/Hide] Test Result Details</summary>     <div markdown="1">  | Test | Provider | Browser | Test Case | Tags | Result | | :---: | :---: | :---: | :--- | :---: | :---: | | 1 | Local | chromium-local-provider | an unknown resource category falls back to Overview |  | ✅ | | 2 | Local | chromium-local-provider | Apply a watch-scope and broker service override to a connected cluster | controllers-config, cut:api-connection-controllers-config, client:ui, required-in-ci | ✅ | | 3 | Local | chromium-local-provider | Clear a per-connection override and the server-wide default applies again | controllers-config, cut:api-connection-controllers-config, client:
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -850,668 +856,357 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `747e2f17` (2026-12-31)
-**Commit Message**: fix(policies): generate removal reasons only when asked for
+### Incident Patch 1: `10866acd` (2027-01-01)
+**Commit Message**: Merge pull request #28129 from Siddhesh-source/fix/analyzer-skip-ignored
 
-Reasons were built on every evaluation, and an approved relationship
-without selectors caused a nil pointer panic. They are now built after
-the evaluation, only when the caller asks for them.
+[Server] Skip ignored components in the security analyzer
 
-- Handle relationships with a missing endpoint and aliases whose target
-  is not in the design.
-- Report near misses for binding definitions when no component fits one
-  side.
-- Show the ID of components that share a kind and name, so their lines
-  are not merged.
-- Log a warning and return the evaluated design when explaining the
-  unmatched pairs fails.
-
-Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
-
-**File**: `server/handlers/policy_relationship_explain_test.go` (modified, +4/-2)
+**File**: `server/policies/security/analyzer.go` (modified, +3/-2)
 ```diff
-@@ -121,9 +121,11 @@ func TestEvaluateDesign_ReasonsAreOptIn(t *testing.T) {
- 	}
- }
+@@ -46,12 +46,13 @@ type Report struct {
  
--func TestMergeTraceUniqueKeepsOneOfEachPolicyAction(t *testing.T) {
-+// Two relationships removed in one pass can read the same, so both lines stay. A
-+// line that an earlier pass already reported is not repeated.
-+func TestMergeTraceUniqueSkipsPolicyActionsOfEarlierPasses(t *testing.T) {
- 	dst := pattern.Trace{PolicyActions: []string{"a"}}
- 	mergeTraceUnique(&dst, &pattern.Trace{PolicyActions: []string{"b", "a", "b"}})
- 	mergeTraceUnique(&dst, &pattern.Trace{PolicyActions: []string{"c", "b"}})
--	assert.Equal(t, []string{"a", "b", "c"}, dst.PolicyActions)
-+	assert.Equal(t, []string{"a", "b", "b", "c"}, dst.PolicyActions)
- }
-```
-
-**File**: `server/handlers/policy_relationship_handler.go` (modified, +9/-4)
-```diff
-@@ -223,8 +223,11 @@ func mergeTraceUnique(dst, src *pattern.Trace) {
- 			dst.RelationshipsUpdated = append(dst.RelationshipsUpdated, r)
- 		}
- 	}
-+	// Policy actions have no ID. Two in one pass can read the same and still
-+	// be separate, so only those of earlier passes are skipped.
-+	earlierActions := dst.PolicyActions
- 	for _, action := range src.PolicyActions {
--		if !slices.Contains(dst.PolicyActions, action) {
-+		if !slices.Contains(earlierActions, action) {
- 			dst.PolicyActions = append(dst.PolicyActions, action)
- 		}
- 	}
-@@ -557,11 +560,13 @@ func (h *Handler) EvaluateDesign(
- 	}
- 
- 	// Explain missing relationships once, against the settled design. A pair
--	// that fails in one pass can match in the next, after a patch.
-+	// that fails in one pass can match in the next, after a patch. The design is
-+	// already evaluated, so a failure here only leaves out these reasons. The
-+	// check before returning still ends a canceled request.
- 	if enableTrace {
- 		unmatched, err := h.GoEngine.ExplainUnmatched(ctx, &lastEvaluationResponse.Design, convertedRels)
--		if err != nil {
--			return pattern.EvaluationResponse{}, err
-+		if err != nil && h.log != nil {
-+			h.log.Warnf("failed to explain unmatched relationships: %v", err)
- 		}
- 		lastEvaluationResponse.Trace.PolicyActions = append(lastEvaluationResponse.Trace.PolicyActions, unmatched...)
- 	}
-```
-
-**File**: `server/policies/actions.go` (modified, +0/-3)
-```diff
-@@ -39,9 +39,6 @@ type PolicyAction struct {
- 	// For component update ops (UpdateComponentOp, UpdateComponentConfigurationOp).
- 	UpdatePath  []string
- 	UpdateValue interface{}
--	// Reason says why validation retired a relationship. It is not part of
--	// the API action; WithRemovalReasons reports it.
--	Reason string
- }
- 
- // toPatternAction converts a typed PolicyAction to the API response format.
-```
-
-**File**: `server/policies/engine.go` (modified, +1/-1)
-```diff
-@@ -102,7 +102,7 @@ func (e *GoEngine) EvaluateDesign(
- 
- 	resp.Trace = buildTrace(allActions, &design, resultDesign)
- 	if options.removalReasons {
--		resp.Trace.PolicyActions = removalReasons(allActions, &design)
-+		resp.Trace.PolicyActions = e.removalReasons(allActions, &design)
- 	}
- 
- 	if err := ctx.Err(); err != nil {
-```
-
-**File**: `server/policies/explain.go` (modified, +110/-50)
-```diff
-@@ -34,11 +34,14 @@ func WithRemovalReasons() EvaluateOption {
- // removalReason says why validation retires a relationship. It repeats the
- // checks behind [RelationshipPolicy.IsInvalid], so it is only called for a
- // relationship that has already failed them.
--func removalReason(policy RelationshipPolicy, rel *relationship.RelationshipDefinition, design *pattern.PatternFile) string {
-+func removalReason(policy RelationshipPolicy, rel *relationship.RelationshipDefinition, design *pattern.PatternFile, labels componentLabels) string {
- 	if getRelStatus(rel) == StatusDeleted {
--		return markedDeletedReason
-+		return "it was marked deleted in the design"
- 	}
--	if missing := missingEndpoints(rel, design); len(missing) == 1 {
-+	if fromComponentID(rel) == "" || toComponentID(rel) == "" {
-+		return "it does not name both of the components it links"
-+	}
-+	if missing := missingEndpoints(rel, design, labels); len(missing) == 1 {
- 		return missing[0] + " is not in the design"
- 	} else if len(missing) > 1 {
- 		return strings.Join(missing, " and ") + " are not in the design"
-@@ -58,27 +61,28 @@ func removalReason(policy RelationshipPolicy, rel *relationship.RelationshipDefi
- 			return fmt.Sprintf("its status is %q, not %q", status, StatusApproved)
- 		}
- 		toComp := componentDeclarationByID(design, toComponentID(rel))
-+		if toComp == nil {
-+			break
-+		}
- 		config := getComponentConfiguration(toComp, design)
- 		for _, ref := range aliasRefsFromRelationship(rel) {
- 			if objectGetNested(config, popFirst(ref), nil) == nil {
--				return fmt.Sprintf("%s is not set on %s", formatConfigPath(ref), componentLabel(toComp))
-+				return fmt.Sprintf("%s is not set on %s", formatConfigPath(ref), labels[toComp.ID.String()])
- 			}
- 		}
- 	}
- 	return "it is no longer valid under the " + policy.Identifier() + " policy"
- }
- 
--const markedDeletedReason = "it was marked deleted in the design"
--
- // missingEndpoints labels the endpoints of a relationship that the design does
- // not contain.
--func missingEndpoints(rel *relationship.RelationshipDefinition, design *pattern.PatternFile) []string {
-+func missingEndpoints(rel *relationship.RelationshipDefinition, design *pattern.PatternFile, labels componentLabels) []string {
- 	var missing []string
- 	forEachEndpoint(rel, func(sel relationship.SelectorItem) {
- 		if componentDeclarationByID(design, selectorItemID(sel)) != nil {
- 			return
- 		}
--		if label := endpointLabel(sel, design); !slices.Contains(missing, label) {
-+		if label := endpointLabel(sel, labels); !slices.Contains(missing, label) {
- 			missing = append(missing, label)
- 		}
- 	})
-@@ -99,30 +103,33 @@ func forEachEndpoint(rel *relationship.RelationshipDefinition, visit func(relati
- 	}
- }
- 
--// removalReasons describes the relationships that an evaluation deleted. The
--// reason comes from the validation action that retired the relationship. A
--// deleted relationship without one arrived already marked deleted.
--func removalReasons(actions []PolicyAction, design *pattern.PatternFile) []string {
--	reasons := make(map[string]string)
-+// removalReasons describes the relationships of a design that an evaluation
-+// deleted. design is the one that was evaluated, so the reasons reflect the
-+// state that validation saw.
-+func (e *GoEngine) removalReasons(actions []PolicyAction, design *pattern.PatternFile) []string {
-+	deleted := make(map[string]bool)
- 	for _, action := range actions {
--		if action.Op == UpdateRelationshipOp && action.Reason != "" {
--			reasons[action.ID] = action.Reason
-+		if action.Op == DeleteRelationshipOp {
-+			deleted[action.ID] = true
- 		}
- 	}
-+	if len(deleted) == 0 {
-+		return nil
-+	}
- 
-+	labels := newComponentLabels(design)
- 	var lines []string
--	seen := make(map[string]bool)
--	for _, action := range actions {
--		if action.Op != DeleteRelationshipOp || action.Relationship == nil || seen[action.ID] {
-+	for _, rel := range design.Relationships {
-+		if rel == nil || !deleted[rel.ID.String()] {
+ // Analyze evaluates d for pre-deploy security risks (SEC-RBAC-001, SEC-NET-001,
+ // SEC-SECRET-001) in deterministic order. Annotation-only components and
+-// relationships are ignored.
++// relationships are skipped, and so are components with status ignored, because
++// deploy leaves them out.
+ func Analyze(d design.PatternFile) Report {
+ 	var comps []*component.ComponentDefinition
+ 	byID := make(map[string]*component.ComponentDefinition, len(d.Components))
+ 	for _, c := range d.Components {
+-		if c == nil || c.Metadata.IsAnnotation {
++		if c == nil || c.Metadata.IsAnnotation || (c.Status != nil && *c.Status == component.Ignored) {
  			continue
  		}
--		seen[action.ID] = true
--		reason := reasons[action.ID]
--		if reason == "" {
--			reason = markedDeletedReason
-+		for _, policy := range e.policies {
-+			if policy.IsImplicatedBy(rel) {
-+				lines = append(lines, fmt.Sprintf("removed %s %s: %s",
-+					relationshipLabel(rel), endpointsLabel(rel, labels), removalReason(policy, rel, design, labels)))
-+				break
-+			}
- 		}
--		lines = append(lines, fmt.Sprintf("removed %s %s: %s",
--			relationshipLabel(action.Relationship), endpointsLabel(action.Relationship, design), reason))
- 	}
- 	return lines
- }
-@@ -185,6 +192,7 @@ func (e *GoEngine) ExplainUnmatched(
- type explainer struct {
- 	design *pattern.PatternFile
- 	comps  []*component.ComponentDefinition
-+	labels componentLabels
- 	linked map[linkKey]bool
- 	maps   componentMapCache
- 	lines  map[string]bool
-@@ -201,6 +209,7 @@ type linkKey struct {
- func newExplainer(design *pattern.PatternFile) *explainer {
- 	x := &explainer{
- 		design: design,
-+		labels: newComponentLabels(design),
- 		linked: make(map[linkKey]bool),
- 		ma
+ 		comps = append(comps, c)
 ```
 
-**File**: `server/policies/explain_test.go` (modified, +152/-0)
+**File**: `server/policies/security/network_test.go` (modified, +50/-0)
 ```diff
-@@ -284,6 +284,56 @@ func TestExplainUnmatchedBinding(t *testing.T) {
+@@ -6,6 +6,7 @@ import (
+ 	"os"
+ 	"path/filepath"
+ 	"reflect"
++	"slices"
+ 	"sort"
+ 	"testing"
+ 
+@@ -357,6 +358,55 @@ func TestAnalyze_NetworkExposureAndPolicyTypes(t *testing.T) {
  	}
  }
  
-+// A binding reports the components that come close to a side that nothing in the
-+// design fits.
-+func TestExplainUnmatchedBindingNearMisses(t *testing.T) {
-+	tests := []struct {
-+		name string
-+		edit func(role, account *component.ComponentDefinition)
-+		want string
-+	}{
-+		{
-+			name: "expected kind from another model",
-+			edit: func(_, account *component.ComponentDefinition) { inModel(account, "openshift") },
-+			want: "not matched edge/binding/permission from RoleBinding/read-pods to ServiceAccount/bot: " +
-+				`the selector expects model "kubernetes", but ServiceAccount/bot is from "openshift"`,
-+		},
-+		{
-+			name: "cluster-scoped form of the expected kind",
-+			edit: func(role, _ *component.ComponentDefinition) { role.Component.Kind = "ClusterRole" },
-+			want: "not matched edge/binding/permission from ClusterRole/reader to RoleBinding/read-pods: " +
-+				`the selector expects kind "Role", got "ClusterRole"`,
-+		},
++// Deploy leaves out ignored components, such as a Helm chart's disabled
++// NetworkPolicy, so they must neither protect a workload nor be reported.
++func TestAnalyze_SkipsIgnoredComponents(t *testing.T) {
++	exposed := []*component.ComponentDefinition{
++		webWorkload("00000000-0000-4000-8000-000000000101", "prod"),
++		webService("00000000-0000-4000-8000-000000000102", "prod", "LoadBalancer"),
 +	}
++	policy := makeComp("00000000-0000-4000-8000-000000000103", "NetworkPolicy", "web-np", map[string]interface{}{
++		"metadata": map[string]interface{}{"name": "web-np", "namespace": "prod"},
++		"spec": map[string]interface{}{
++			"podSelector": map[string]interface{}{"matchLabels": map[string]interface{}{"app": "web"}},
++			"policyTypes": []interface{}{"Ingress"},
++			"ingress": []interface{}{map[string]interface{}{
++				"from": []interface{}{map[string]interface{}{"podSelector": map[string]interface{}{}}},
++			}},
++		},
++	}, false)
++	role := makeComp("00000000-0000-4000-8000-000000000104", "ClusterRole", "admin", map[string]interface{}{
++		"rules": []interface{}{map[string]interface{}{
++			"apiGroups": []interface{}{"*"}, "resources": []interface{}{"*"}, "verbs": []interface{}{"*"},
++		}},
++	}, false)
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			role, binding, account, relDef := explainBindingFixture()
-+			allow := &(*relDef.Selectors)[0].Allow
-+			model := modelv1beta1.ModelReference{Name: "kubernetes"}
-+			allow.From[0].Model, allow.To[0].Model = &model, &model
-+			tt.edit(role, account)
-+			comps := []*component.ComponentDefinition{role, binding, account}
-+			assert.Equal(t, []string{tt.want}, explainEvaluated(t, comps, relDef))
++	for _, tc := range []struct {
++		name      string
++		component *component.ComponentDefinition
++		status    component.ComponentDefinitionStatus
++		wantRules []string
++	}{
++		{"enabled policy protects the workload", policy, component.Enabled, nil},
++		{"ignored policy does not", policy, component.Ignored, []string{RuleNetUnrestrictedIngress}},
++		{"enabled wildcard role is reported", role, component.Enabled, []string{RuleNetUnrestrictedIngress, RuleRBACWildcard}},
++		{"ignored wildcard role is not", role, component.Ignored, []string{RuleNetUnrestrictedIngress}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			tc.component.Status = &tc.status
++			report := Analyze(design.PatternFile{Components: append(slices.Clone(exposed), tc.component)})
++			var rules []string
++			for _, f := range report.Findings {
++				rules = append(rules, f.RuleID)
++			}
++			slices.Sort(rules)
++			if !slices.Equal(rules, tc.wantRules) {
++				t.Errorf("rules = %v, want %v", rules, tc.wantRules)
++			}
 +		})
 +	}
 +}
 +
-+// Components that share a kind and name must not hide each other's reason.
-+func TestExplainUnmatchedTellsComponentsWithTheSameNameApart(t *testing.T) {
-+	first := explainComp("PersistentVolumeClaim", "data", nil)
-+	second := explainComp("PersistentVolumeClaim", "data", nil)
-+	second.ID = staticUUID("another claim named data")
-+	comps := []*component.ComponentDefinition{explainComp("Deployment", "web", nil), first, second}
-+
-+	var want []string
-+	for _, claim := range []*component.ComponentDefinition{first, second} {
-+		want = append(want, "not matched edge/non-binding/reference from Deployment/web to PersistentVolumeClaim/data ("+
-+			claim.ID.String()+"): configuration.spec.claimName is not set on Deployment/web")
-+	}
-+	assert.ElementsMatch(t, want, explainEvaluated(t, comps, claimDefinition()))
-+}
-+
- // An alias stands for a field of another component. It is never the reason a
- // relationship is missing, so it must not appear in the output.
- func TestExplainUnmatchedSkipsAliases(t *testing.T) {
-@@ -452,6 +502,28 @@ func TestRemovalReasons(t *testing.T) {
- 			want: "removed hierarchical/parent/alias from Volume/web-claim to Deployment/web: " +
- 				"configuration.spec.volumes[0] is not set on Deployment/web",
- 		},
-+		{
-+			name: "alias that names no target",
-+			setup: func(t *testing.T) (pattern.PatternFile, []*relationship.RelationshipDefinition) {
-+				parent := explainComp("Deployment", "web", claims("data"))
-+				alias := explainComp("Volume", "web-claim", nil)
-+				rel := aliasOf(alias, parent, "configuration", "spec", "claimName")
-+				(*rel.Selectors)[0].Allow.To = nil
-+				return *makePatternFile([]*component.ComponentDefinition{parent, alias}, []*relationship.RelationshipDefinition{rel}), nil
-+			},
-+			want: "removed hierarchical/parent/alias with missing endpoints: it does not name both of the components it links",
-+		},
-+		{
-+			name: "alias whose target is not in the design",
-+			setup: func(t *testing.T) (pattern.PatternFile, []*relationship.RelationshipDefinition) {
-+				parent := explainComp("Deployment", "web", claims("data"))
-+				alias := explainComp("Volume", "web-claim", nil)
-+				rel := aliasOf(alias, parent, "configuration", "spec", "claimName")
-+				return *makePatternFile([]*component.ComponentDefinition{alias}, []*relationship.RelationshipDefinition{rel}), nil
-+			},
-+			want: "removed hierarchical/parent/alias from Volume/web-claim to component " + staticUUID("Deployment/web").String() +
-+				": component " + staticUUID("Deployment/web").String() + " is not in the design",
-+		},
- 		{
- 			name: "alias with an unknown status",
- 			setup: func(t *testing.T) (pattern.PatternFile, []*relationship.RelationshipDefinition) {
-@@ -489,6 +561,86 @@ func TestRemovalReasons(t *testing.T) {
+ func TestAnalyze_ExplicitTemplateLabelsOverrideSelectorFallback(t *testing.T) {
+ 	w := makeComp("00000000-0000-4000-8000-000000000111", "Deployment", "web", map[string]interface{}{
+ 		"metadata": map[string]interface{}{"name": "web", "namespace": "prod"},
+```
+
+---
+
+### Incident Patch 2: `799e172f` (2026-12-30)
+**Commit Message**: fix(server): skip ignored components in the security analyzer
+
+Deploy leaves out components with status ignored, but the analyzer still
+counted them. A disabled NetworkPolicy from a Helm chart hid an exposed
+workload, and a disabled ClusterRole was reported as critical.
+
+Fixes #27759
+
+Signed-off-by: Siddhesh-source <[REDACTED_EMAIL]>
+
+**File**: `server/policies/security/analyzer.go` (modified, +3/-2)
+```diff
+@@ -46,12 +46,13 @@ type Report struct {
+ 
+ // Analyze evaluates d for pre-deploy security risks (SEC-RBAC-001, SEC-NET-001,
+ // SEC-SECRET-001) in deterministic order. Annotation-only components and
+-// relationships are ignored.
++// relationships are skipped, and so are components with status ignored, because
++// deploy leaves them out.
+ func Analyze(d design.PatternFile) Report {
+ 	var comps []*component.ComponentDefinition
+ 	byID := make(map[string]*component.ComponentDefinition, len(d.Components))
+ 	for _, c := range d.Components {
+-		if c == nil || c.Metadata.IsAnnotation {
++		if c == nil || c.Metadata.IsAnnotation || (c.Status != nil && *c.Status == component.Ignored) {
+ 			continue
+ 		}
+ 		comps = append(comps, c)
+```
+
+**File**: `server/policies/security/network_test.go` (modified, +50/-0)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"os"
+ 	"path/filepath"
+ 	"reflect"
++	"slices"
+ 	"sort"
+ 	"testing"
+ 
+@@ -357,6 +358,55 @@ func TestAnalyze_NetworkExposureAndPolicyTypes(t *testing.T) {
  	}
  }
  
-+// identifierSpy rejects every relationship and counts how often it is asked for
-+// its name, which only happens when a reason is written.
-+type identifierSpy struct {
-+	RelationshipPolicy
-+	calls int
++// Deploy leaves out ignored components, such as a Helm chart's disabled
++// NetworkPolicy, so they must neither protect a workload nor be reported.
++func TestAnalyze_SkipsIgnoredComponents(t *testing.T) {
++	exposed := []*component.ComponentDefinition{
++		webWorkload("00000000-0000-4000-8000-000000000101", "prod"),
++		webService("00000000-0000-4000-8000-000000000102", "prod", "LoadBalancer"),
++	}
++	policy := makeComp("00000000-0000-4000-8000-000000000103", "NetworkPolicy", "web-np", map[string]interface{}{
++		"metadata": map[string]interface{}{"name": "web-np", "namespace": "prod"},
++		"spec": map[string]interface{}{
++			"podSelector": map[string]interface{}{"matchLabels": map[string]interface{}{"app": "web"}},
++			"policyTypes": []interface{}{"Ingress"},
++			"ingress": []interface{}{map[string]interface{}{
++				"from": []interface{}{map[string]interface{}{"podSelector": map[string]interface{}{}}},
++			}},
++		},
++	}, false)
++	role := makeComp("00000000-0000-4000-8000-000000000104", "ClusterRole", "admin", map[string]interface{}{
++		"rules": []interface{}{map[string]interface{}{
++			"apiGroups": []interface{}{"*"}, "resources": []interface{}{"*"}, "verbs": []interface{}{"*"},
++		}},
++	}, false)
++
++	for _, tc := range []struct {
++		name      string
++		component *component.ComponentDefinition
++		status    component.ComponentDefinitionStatus
++		wantRules []string
++	}{
++		{"enabled policy protects the workload", policy, component.Enabled, nil},
++		{"ignored policy does not", policy, component.Ignored, []string{RuleNetUnrestrictedIngress}},
++		{"enabled wildcard role is reported", role, component.Enabled, []string{RuleNetUnrestrictedIngress, RuleRBACWildcard}},
++		{"ignored wildcard role is not", role, component.Ignored, []string{RuleNetUnrestrictedIngress}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			tc.component.Status = &tc.status
++			report := Analyze(design.PatternFile{Components: append(slices.Clone(exposed), tc.component)})
++			var rules []string
++			for _, f := range report.Findings {
++				rules = append(rules, f.RuleID)
++			}
++			slices.Sort(rules)
++			if !slices.Equal(rules, tc.wantRules) {
++				t.Errorf("rules = %v, want %v", rules, tc.wantRules)
++			}
++		})
++	}
 +}
 +
-+func (p *identifierSpy) Identifier() string {
-+	p.calls++
-+	return "spy"
-+}
-+
-+func (p *identifierSpy) IsInvalid(*relationship.RelationshipDefinition, *pattern.PatternFile) bool {
-+	return true
-+}
-+
-+func TestEvaluationWithoutReasonsDoesNotGenerateThem(t *testing.T) {
-+	relDefs := []*relationship.RelationshipDefinition{claimDefinition()}
-+	design := evaluateForReasons(t, *makePatternFile([]*component.ComponentDefinition{
-+		explainComp("Deployment", "web", claims("data")),
-+		explainComp("PersistentVolumeClaim
-```
-
-**File**: `server/policies/policy.go` (modified, +1/-3)
-```diff
-@@ -33,9 +33,7 @@ func validateRelationshipsInDesign(design *pattern.PatternFile, policy Relations
- 	var actions []PolicyAction
- 	for _, rel := range implicated {
- 		if getRelStatus(rel) != StatusPending && (policy.IsInvalid(rel, design) || fromOrToComponentsDontExist(rel, design)) {
--			action := newUpdateRelationshipAction(rel.ID.String(), "/status", StatusDeleted)
--			action.Reason = removalReason(policy, rel, design)
--			actions = append(actions, action)
-+			actions = append(actions, newUpdateRelationshipAction(rel.ID.String(), "/status", StatusDeleted))
- 		}
- 	}
- 	return actions
+ func TestAnalyze_ExplicitTemplateLabelsOverrideSelectorFallback(t *testing.T) {
+ 	w := makeComp("00000000-0000-4000-8000-000000000111", "Deployment", "web", map[string]interface{}{
+ 		"metadata": map[string]interface{}{"name": "web", "namespace": "prod"},
 ```
 
 ---
 
-### Incident Patch 2: `526e7063` (2026-12-31)
-**Commit Message**: Merge pull request #27845 from fizae47-arch/fix/prometheus-workspace-refs
+### Incident Patch 3: `9b443078` (2027-01-01)
+**Commit Message**: Merge pull request #28122 from debojitdey037/fix/meeting-minutes-auto-merge
 
-fix(models): write the Workspace reference in Prometheus Service edges
+ci: enable queued auto-merge with fail-closed head validation for meeting minutes
 
-**File**: `models/aws-prometheusservice-controller/v1.10.0/v1.0.0/relationships/edge-binding-reference-dvvpv.json` (modified, +6/-7)
+**File**: `.github/workflows/auto-merge-meeting-minutes.yml` (modified, +273/-49)
 ```diff
-@@ -46,11 +46,13 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatorRef": [
-+              "mutatedRef": [
-                 [
-                   "configuration",
-                   "spec",
--                  "workspaceARN"
-+                  "workspaceRef",
-+                  "from",
-+                  "name"
-                 ]
-               ],
-               "patchStrategy": "replace"
-@@ -76,12 +78,9 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatedRef": [
-+              "mutatorRef": [
-                 [
--                  "configuration",
--                  "status",
--                  "ackResourceMetadata",
--                  "arn"
-+                  "displayName"
-                 ]
-               ],
-               "patchStrategy": "replace"
-```
-
-**File**: `models/aws-prometheusservice-controller/v1.10.0/v1.0.0/relationships/edge-binding-reference-pfrjo.json` (modified, +6/-7)
-```diff
-@@ -46,11 +46,13 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatorRef": [
-+              "mutatedRef": [
-                 [
-                   "configuration",
-                   "spec",
--                  "workspaceARN"
-+                  "workspaceRef",
-+                  "from",
-+                  "name"
-                 ]
-               ],
-               "patchStrategy": "replace"
-@@ -76,12 +78,9 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatedRef": [
-+              "mutatorRef": [
-                 [
--                  "configuration",
--                  "status",
--                  "ackResourceMetadata",
--                  "arn"
-+                  "displayName"
-                 ]
-               ],
-               "patchStrategy": "replace"
-```
-
-**File**: `models/aws-prometheusservice-controller/v1.10.0/v1.0.0/relationships/edge-non-binding-reference-dpsas.json` (modified, +6/-7)
-```diff
-@@ -46,11 +46,13 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatorRef": [
-+              "mutatedRef": [
-                 [
-                   "configuration",
-                   "spec",
--                  "workspaceARN"
-+                  "workspaceRef",
-+                  "from",
-+                  "name"
-                 ]
-               ],
-               "patchStrategy": "replace"
-@@ -76,12 +78,9 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatedRef": [
-+              "mutatorRef": [
-                 [
--                  "configuration",
--                  "status",
--                  "ackResourceMetadata",
--                  "arn"
-+                  "displayName"
-                 ]
-               ],
-               "patchStrategy": "replace"
-```
-
-**File**: `models/aws-prometheusservice-controller/v1.11.0/v1.0.0/relationships/edge-binding-reference-dvvpv.json` (modified, +6/-7)
-```diff
-@@ -46,11 +46,13 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatorRef": [
-+              "mutatedRef": [
-                 [
-                   "configuration",
-                   "spec",
--                  "workspaceARN"
-+                  "workspaceRef",
-+                  "from",
-+                  "name"
-                 ]
-               ],
-               "patchStrategy": "replace"
-@@ -76,12 +78,9 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatedRef": [
-+              "mutatorRef": [
-                 [
--                  "configuration",
--                  "status",
--                  "ackResourceMetadata",
--                  "arn"
-+                  "displayName"
-                 ]
-               ],
-               "patchStrategy": "replace"
-```
-
-**File**: `models/aws-prometheusservice-controller/v1.11.0/v1.0.0/relationships/edge-binding-reference-pfrjo.json` (modified, +6/-7)
-```diff
-@@ -46,11 +46,13 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatorRef": [
-+              "mutatedRef": [
-                 [
-                   "configuration",
-                   "spec",
--                  "workspaceARN"
-+                  "workspaceRef",
-+                  "from",
-+                  "name"
-                 ]
-               ],
-               "patchStrategy": "replace"
-@@ -76,12 +78,9 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatedRef": [
-+              "mutatorRef": [
-                 [
--                  "configuration",
--                  "status",
--                  "ackResourceMetadata",
--                  "arn"
-+                  "displayName"
-                 ]
-               ],
-               "patchStrategy": "replace"
-```
-
-**File**: `models/aws-prometheusservice-controller/v1.11.0/v1.0.0/relationships/edge-non-binding-reference-dpsas.json` (modified, +6/-7)
-```diff
-@@ -46,11 +46,13 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatorRef": [
-+              "mutatedRef": [
-                 [
-                   "configuration",
-                   "spec",
--                  "workspaceARN"
-+                  "workspaceRef",
-+                  "from",
-+                  "name"
-                 ]
-               ],
-               "patchStrategy": "replace"
-@@ -76,12 +78,9 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatedRef": [
-+              "mutatorRef": [
-                 [
--                  "configuration",
--                  "status",
--                  "ackResourceMetadata",
--                  "arn"
-+                  "displayName"
-                 ]
-               ],
-               "patchStrategy": "replace"
-```
-
-**File**: `models/aws-prometheusservice-controller/v1.5.2/v1.0.0/relationships/edge-binding-reference-dvvpv.json` (modified, +6/-7)
-```diff
-@@ -46,11 +46,13 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatorRef": [
-+              "mutatedRef": [
-                 [
-                   "configuration",
-                   "spec",
--                  "workspaceARN"
-+                  "workspaceRef",
-+                  "from",
-+                  "name"
-                 ]
-               ],
-               "patchStrategy": "replace"
-@@ -76,12 +78,9 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatedRef": [
-+              "mutatorRef": [
-                 [
--                  "configuration",
--                  "status",
--                  "ackResourceMetadata",
--                  "arn"
-+                  "displayName"
-                 ]
-               ],
-               "patchStrategy": "replace"
-```
-
-**File**: `models/aws-prometheusservice-controller/v1.5.2/v1.0.0/relationships/edge-binding-reference-pfrjo.json` (modified, +6/-7)
-```diff
-@@ -46,11 +46,13 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatorRef": [
-+              "mutatedRef": [
-                 [
-                   "configuration",
-                   "spec",
--                  "workspaceARN"
-+                  "workspaceRef",
-+                  "from",
-+                  "name"
-                 ]
-               ],
-               "patchStrategy": "replace"
-@@ -76,12 +78,9 @@
-               "version": ""
-             },
-             "patch": {
--              "mutatedRef": [
-+              "mutatorRef": [
-                 [
--                  "configuration",
--                  "status",
--                  "ackResourceMetadata",
--                  "arn"
-+                  "displayName"
-                 ]
-               ],
-               "patchStrategy": "replace"
-```
-
----
-
-### Incident Patch 3: `efa7c307` (2026-12-31)
-**Commit Message**: no-mistakes(document): Document relationship evaluation trace reasons
-
-Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
-
-**File**: `docs/content/en/project/contributing/models/relationships.md` (modified, +2/-0)
-```diff
-@@ -307,6 +307,8 @@ Meshery evaluates designs with a built-in policy engine, written in Go. The engi
+@@ -2,8 +2,9 @@
+ # Purpose: Automatically merges pull requests that ONLY modify files in docs/meetings/ directory
+ # This helps expedite the routine process of updating weekly meeting minutes and attendance records.
+ #
+-# Security: Uses COMMUNITY_MANAGER_TOKEN PAT to bypass branch protection for this specific use case.
+-# Validation: Strictly validates that ALL changed files are within docs/meetings/ before merging.
++# Security: Uses COMMUNITY_MANAGER_TOKEN PAT to approve and enable auto-merge for this specific use case.
++# Validation: Strictly validates that ALL changed files are within docs/meetings/ before enabling auto-merge.
++# Merge queue: Auto-merge waits for required checks and merges through GitHub's merge queue.
  
- For `POST /api/registry/relationships/evaluate`, setting `options.returnDiffOnly` to `true` returns the net changes in `design.relationships`. Meshery evaluates the complete design on each pass and matches active relationships by ID. It compares the public JSON captured before evaluation with the final public JSON, including metadata such as styles and descriptions. Changes confined to internal fields have no effect on the diff. Added and updated relationships use their final state. Relationships that were active in the submitted design and are no longer active are returned with `status: deleted`. Unchanged relationships and deletion markers for relationships that were already inactive are omitted.
+ name: Auto-Merge Meeting Minutes
  
-+Set `options.enableTrace` to `true` to include reasons in the response's existing `trace.policyActions` field. The reasons cover relationships removed during evaluation and component pairs considered by registered definitions but not linked. This is opt-in; without it, evaluation keeps its previous response behavior. Reasons identify components and configuration paths, but do not include configuration values.
+@@ -16,6 +17,12 @@ on:
+     paths:
+       - 'docs/meetings/**'
+ 
++# Serialize runs per PR so an older run's fail-closed cleanup cannot race with
++# a newer run that validated the current head and enabled auto-merge.
++concurrency:
++  group: auto-merge-meeting-minutes-${{ github.event.pull_request.number }}
++  cancel-in-progress: false
 +
- In diff mode, `design.components` contains only newly added components that were successfully hydrated from the registry and are present in the final design. Omit `options.returnDiffOnly` or set it to `false` to return the complete evaluated design.
+ permissions:
+   contents: write
+   pull-requests: write
+@@ -87,8 +94,20 @@ jobs:
+               return;
+             }
  
- **What value should `evaluationQuery` carry?**
+-            core.info(`Validating PR #${prNumber} for ${owner}/${repo}`);
++            const baseRef = context.payload.pull_request?.base?.ref;
++            const headSha = context.payload.pull_request?.head?.sha;
++            if (baseRef !== 'master') {
++              core.setFailed(`PR #${prNumber} targets '${baseRef}', expected 'master'. Refusing to auto-merge.`);
++              return;
++            }
++            if (!headSha) {
++              core.setFailed(`No head commit SHA found for PR #${prNumber}. Refusing to auto-merge.`);
++              return;
++            }
++
++            core.info(`Validating PR #${prNumber} for ${owner}/${repo} at commit ${headSha}`);
+             core.setOutput('pr_number', prNumber);
++            core.setOutput('validated_head_sha', headSha);
+ 
+             try {
+               // Enumerate EVERY changed file (follows pagination). A single-page
+@@ -137,98 +156,207 @@ jobs:
+       # Approve the PR using the community manager token
+       - name: ✅ Auto-Approve PR
+         if: steps.validate.outputs.is_valid == 'true'
++        env:
++          PR_NUMBER: ${{ steps.validate.outputs.pr_number }}
++          VALIDATED_HEAD_SHA: ${{ steps.validate.outputs.validated_head_sha }}
+         uses: actions/github-script@v8
+         with:
+           github-token: ${{ secrets.COMMUNITY_MANAGER_TOKEN }}
+           script: |
+             const { owner, repo } = context.repo;
+-            const prNumber = ${{ steps.validate.outputs.pr_number }};
+-            
+-            core.info(`Approving PR #${prNumber}`);
+-            
++            const safeLog = (value) => String(value || '').replace(/[\r\n]/g, ' ').replace(/::/g, ';');
++            const prNumber = parseInt(process.env.PR_NUMBER, 10);
++            const expectedHeadSha = process.env.VALIDATED_HEAD_SHA;
++
++            if (!prNumber || Number.isNaN(prNumber) || prNumber <= 0) {
++              core.setFailed(`Invalid PR number: ${safeLog(process.env.PR_NUMBER)}`);
++              return;
++            }
++            if (!expectedHeadSha) {
++              core.setFailed('Missing validated head SHA from validation step.');
++              return;
++            }
++
++            core.info(`Approving PR #${prNumber} bound to validated commit ${expectedHeadSha}`);
++
+             try {
+-              await github.rest.pulls.createReview({
++              const { data: pr } = await github.rest.pulls.get({
+                 owner,
+                 repo,
+-                pull_number: prNumber,
+-                event: 'APPROVE',
+-                body: '✅ Auto-approved: This PR contains only meeting minutes updates in `docs/meetings/`.'
++                pull_number: prNumber
+               });
+-              
+-              core.info(`Successfully approved PR #${prNumber}`);
++
++              if (pr.merged) {
++                core.info(`PR #${prNumber} is already merged.`);
++                return;
++              }
++              if (pr.state !== 'open') {
++                core.setFailed(`PR #${prNumber} is not open (state: ${safeLog(pr.state)}). Aborting approval.`);
++                return;
++              }
++              if (pr.base?.ref !== 'master') {
++                core.setFailed(`PR #${prNumber} targets '${safeLog(pr.base?.ref)}', expected 'master'. Aborting approval.`);
++                return;
++              }
++              if (pr.head?.sha !== expectedHeadSha) {
++                core.setFailed(`PR #${prNumber} head changed from ${expectedHeadSha} to ${safeLog(pr.head?.sha)}. Aborting approval.`);
++                return;
++              }
++
++              try {
++                await github.rest.pulls.createReview({
++                  owner,
++                  repo,
++                  pull_number: prNumber,
++                  commit_id
+```
+
+**File**: `docs/content/en/project/contributing/build-and-release.md` (modified, +3/-3)
+```diff
+@@ -39,7 +39,7 @@ Some portions of the workflow require secrets to accomplish their tasks. These s
+ - `IMAGE_NAME`: appropriate image name for each of the Docker container images. All are under the `meshery` org.
+ - `SLACK_BOT_TOKEN`: Used for notification of new GitHub stars given to the Meshery repo.
+ - `GLOBAL_TOKEN`: Used for securely transmitting performance test results for the None Provider.
+-- `COMMUNITY_MANAGER_TOKEN`: GitHub token for the meeting workflows. It commits meeting minutes (`meeting-minutes-update.yml`) and newcomers meeting directories (`auto-newcomers-meet-dir.yml`), and approves and merges meeting minutes pull requests (`auto-merge-meeting-minutes.yml`).
++- `COMMUNITY_MANAGER_TOKEN`: GitHub token for the meeting workflows. It commits meeting minutes (`meeting-minutes-update.yml`) and newcomers meeting directories (`auto-newcomers-meet-dir.yml`), and approves and enables queued auto-merge for meeting minutes pull requests (`auto-merge-meeting-minutes.yml`).
+ - `COPILOT_GITHUB_TOKEN`: Authenticates GitHub Copilot, which runs the pull request reviewer (`pull-request-reviewer.lock.yml`).
+ - `DISCOURSE_URL`: Address of the Discourse forum that meeting minutes are fetched from (`meeting-minutes-update.yml`). Defaults to `https://discuss.meshery.io` when it is not set.
+ - `GH_ACCESS_TOKEN`: GitHub access token for various operations
+@@ -73,9 +73,9 @@ In `meshery/meshery`, the repository Actions policy **Allow pull_request_target
+ | `labeler.yml` | Adds area labels to pull requests from forks |
+ | `welcome-first-time-contributors.yml` | Comments on a contributor's first pull request |
+ | `label-commenter.yml` | Comments when a label is added to a pull request |
+-| `auto-merge-meeting-minutes.yml` | Merges pull requests that change only `docs/meetings/` |
++| `auto-merge-meeting-minutes.yml` | Approves and enables queued auto-merge for pull requests targeting `master` that change only `docs/meetings/` |
+ 
+-None of the four checks out, builds or runs pull request code. `labeler.yml` and `welcome-first-time-contributors.yml` check out nothing. `label-commenter.yml` checks out only `.github/label-commenter-config.yml` from `master`. On `pull_request_target`, `auto-merge-meeting-minutes.yml` checks out the default branch and runs its own `.github/scripts/validate-meeting-minutes.js`, which reads the pull request's changed file list through the API and refuses to merge if any file lies outside `docs/meetings/`. It has no `workflow_dispatch` trigger, so only the workflow definition from `master` can run the token-using steps.
++None of the four checks out, builds or runs pull request code. `labeler.yml` and `welcome-first-time-contributors.yml` check out nothing. `label-commenter.yml` checks out only `.github/label-commenter-config.yml` from `master`. On `pull_request_target`, `auto-merge-meeting-minutes.yml` checks out the default branch and runs its own `.github/scripts/validate-meeting-minutes.js`, which reads the pull request's changed file list through the API and refuses to approve or enable auto-merge if any file lies outside `docs/meetings/`. It has no `workflow_dispatch` trigger, so only the workflow definition from `master` can run the token-using steps.
+ 
+ The policy is a repository setting, not a file, so a pull request cannot change it, and only a repository administrator can edit it. A workflow outside the list keeps GitHub's default and cannot use `pull_request_target`. To add a workflow that uses `pull_request_target`, or another event to one listed above:
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #27845** (2026-12-31): fix(models): write the Workspace reference in Prometheus Service edges (@fizae47-arch)
-- **PR #27836** (2026-12-31): fix(server): propagate request context and handle errors in DeleteEnvironment (@patelshivani2283-lab)
-- **PR #27835** (2026-12-31): feat(policies): explain removed and unmatched relationships (@BarbieRajput)
-- **PR #27827** (2026-12-31): [Docs] Import a local Kubernetes manifest from Kanvas (@Unaccepted02)
-- **PR #27826** (2026-12-31): [Docs] Clarify how to start Kanvas examples without a local install (@Unaccepted02)
-- **PR #27811** (2026-12-31): [CI] Include UI unit test output in failure artifacts (@ManshaAgarwal716)
+- **PR #28143** (closed): [Docs] Clarify relationship folder path and versioning  (@erzer12)
+- **PR #28133** (2027-01-01): chore(server): remove unused helpers and channel constructors (@Nixantsingh943)
+- **PR #28129** (2027-01-01): [Server] Skip ignored components in the security analyzer (@Siddhesh-source)
+- **PR #28128** (2027-01-01): fix(ui): reset performance form validation errors on Clear (@ArushSingla)
+- **PR #28125** (2027-01-01): fix(server): handle URL/request errors and propagate context in RemoveEnvironmentFromWorkspace and RemoveDesignFromWorkspace (@Harsh-07-Raja)
+- **PR #28122** (2027-01-01): ci: enable queued auto-merge with fail-closed head validation for meeting minutes (@debojitdey037)
 
 ---
 
@@ -1531,35 +1226,34 @@ Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. policies): generate removal reasons only when asked for
+## X. Empirical Invariant Guard in analyzer.go
 
 **RULE**:
-When implementing operations in `server/handlers/policy_relationship_explain_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/policies/security/analyzer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `747e2f17`: policies): generate removal reasons only when asked for. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `10866acd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/policy_relationship_explain_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/policies/security/analyzer.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Two relationships removed in one pass can read the same, so both lines stay. A
-// line that an earlier pass already reported is not repeated.
-func TestMergeTraceUniqueSkipsPolicyActionsOfEarlierPasses(t *testing.T) {
-	assert.Equal(t, []string{"a", "b", "b", "c"}, dst.PolicyActions)
+// relationships are skipped, and so are components with status ignored, because
+// deploy leaves them out.
+		if c == nil || c.Metadata.IsAnnotation || (c.Status != nil && *c.Status == component.Ignored) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func TestMergeTraceUniqueKeepsOneOfEachPolicyAction(t *testing.T) {
-	assert.Equal(t, []string{"a", "b", "c"}, dst.PolicyActions)
+// relationships are ignored.
+		if c == nil || c.Metadata.IsAnnotation {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `747e2f17` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `10866acd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

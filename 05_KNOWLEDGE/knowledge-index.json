@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T19:47:31.381Z",
+  "last_updated": "2027-01-01T20:04:46.658Z",
   "total_verified_learnings": 9470,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43971,
+  "total_items": 43979,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "0a0cbd30",
-      "content_hash": "8e52b2d7d707ba80d2d1a5c90dbd21abdd2f69b34cb8c5d038b3a9ca3929572a",
+      "source_version": "46592703",
+      "content_hash": "c4d663132ee0572cde7d92880033ccc3a3ad51868b4913e9e0b7e71a73da922c",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T17:35:48.883Z"
+      "persisted_at": "2027-01-01T20:04:38.150Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfe4335bd069e90e93ea82002c28d0fff5bc0aa4aaffda738b76e0bfafddca3d",
+      "content_hash": "ab1e3e12a6af113866d44dc88c9c5ff57d1d32da734b6985f40f45e83b10aa3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T12:27:17.988Z"
+      "persisted_at": "2027-01-01T20:04:46.658Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -221468,8 +221468,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "186f38ba",
-      "content_hash": "11d554f6ec142102ac537f03a5780089af76488dd09864923b298bce98cf6e4c",
+      "source_version": "e88ecb79",
+      "content_hash": "6d7a8b603e9428503ecb1d1df4d2ac5726601381f1b89b09e25a06f0b89db673",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -221687,6 +221687,11 @@
           "number": 16749,
           "title": "label UDF server errors as ServerError and peer resets as ConnectionRese",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17014,
+          "title": "sweep the HNSW graph for filtered vector search to raise recall",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221694,7 +221699,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T07:52:52.003Z",
+      "verified_at": "2027-01-01T20:04:35.029Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221748,10 +221753,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "186f38ba",
-      "content_hash": "e104febfa3d7ee6c731582147e99c8cf206d0725492897d93da5d845dec9d35c",
+      "source_version": "e88ecb79",
+      "content_hash": "a48c2b6ff4fd72407c056b22943ec8c7cca6ab4bda3e9b4b22b58ebb2ed3ee74",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T07:52:54.359Z"
+      "persisted_at": "2027-01-01T20:04:36.752Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -225298,8 +225303,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "0a0cbd30",
-      "content_hash": "55b8372790e6d4fd468929c9e41a2c538f7be0b6ee660fb4adebe551e0a6e8a7",
+      "source_version": "46592703",
+      "content_hash": "27de27162ab8a0e76963e2e969fd10169b3dd4782c819aad7891916d13712afe",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -226047,6 +226052,11 @@
           "number": 16999,
           "title": "schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17015,
+          "title": "profile, viz): compute stats with QSV_STATSCACHE_MODE=none",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226054,7 +226064,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T17:35:46.699Z",
+      "verified_at": "2027-01-01T20:04:36.448Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255204,8 +255214,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "f1582b42",
-      "content_hash": "08ee0ce4b27ff5fdcd749ed8050afafe76dfc328b224d5f63753355170d1f5b8",
+      "source_version": "b29e62e2",
+      "content_hash": "9947ccde305e8b7d2b2780974e6ce6d1d3b559b56d0f6aac771330ec11e58093",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -255428,6 +255438,11 @@
           "number": 16785,
           "title": "generate removal reasons only when asked for",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17013,
+          "title": "Empirical Invariant Guard in analyzer.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255435,7 +255450,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T12:23:23.090Z",
+      "verified_at": "2027-01-01T20:04:30.628Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255489,10 +255504,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "f1582b42",
-      "content_hash": "7779b7440f2d3d9f86ffc108116525ee5c432db12a905a14528772238df32bab",
+      "source_version": "b29e62e2",
+      "content_hash": "a6f03adfabbbe1be67201349ae28fdf04608a9dc7d8c1c486828575cba583a40",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T12:23:24.803Z"
+      "persisted_at": "2027-01-01T20:04:32.308Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -257240,10 +257255,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "6b909931",
-      "content_hash": "e58082d3e3bbacf3a825d26fca95d62c522ba2045bf05ab252eb5c3706ae8f30",
+      "source_version": "46592703",
+      "content_hash": "17b1fef4d4f7f878b279ddf33b3be4049d3599b1561c0a5e8e5f96fce742e7c7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T18:57:38.225Z"
+      "persisted_at": "2027-01-01T20:04:37.746Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants",
@@ -262991,8 +263006,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "b24f613c",
-      "content_hash": "1586e34bb68844b7b054633a619461f5e7ee4d21588ec58670cc9ff11897f3bf",
+      "source_version": "7e841c0b",
+      "content_hash": "5b4474d3ad04b2737d635730182475f5656d922a6089abb8e3d97aea32474c37",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -263130,6 +263145,11 @@
           "number": 16676,
           "title": "keep the pull lock out of the service's directory",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17012,
+          "title": "show the installed build in list -a and point to flox show (ECO-458)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263137,7 +263157,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T20:33:31.610Z",
+      "verified_at": "2027-01-01T20:04:21.755Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263179,10 +263199,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "b24f613c",
-      "content_hash": "d054b7cdf7255de8a16dca25f50f7640445d123a4ae51851f2d8918d49b93f6e",
+      "source_version": "7e841c0b",
+      "content_hash": "8b54e201df301feaf88c625c4edd1ccefcd465dcf46fee78b93b5ecf682ad7ea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T20:33:33.034Z"
+      "persisted_at": "2027-01-01T20:04:23.112Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -263191,10 +263211,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "b24f613c",
-      "content_hash": "1e12498625f6be5fadf5ff6b31c7b4578abf686ee61882e11f524d6dc45b1c6f",
+      "source_version": "7e841c0b",
+      "content_hash": "5e4fe88d11b81f25c68de6f909e27f77890049c4a81e1319528fb167da02b3c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T20:33:33.455Z"
+      "persisted_at": "2027-01-01T20:04:23.480Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -263242,9 +263262,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7e9421caf74bea7f3bb98ee997325ee4eda8b3d8a67b41a5b7a2d66841b14d5",
+      "content_hash": "ae920d69192eadcaa6d5e07c80044801960e91d07ab6a5e2745366ff8371d62b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T20:33:52.525Z"
+      "persisted_at": "2027-01-01T20:04:42.636Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -263254,9 +263274,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb48abe2ccbe9ac3a26cf2bc70d72cf04389523d8399d537a8457d84f8a1a960",
+      "content_hash": "60e9c6c2add5b6518a730384735efdca02bd36b2f37a81e77a3e7c1ada45c1df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T20:33:52.910Z"
+      "persisted_at": "2027-01-01T20:04:42.979Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -301173,10 +301193,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "3d527731",
-      "content_hash": "0fe5c43f11c1daee9c3864c69eed0ded7d518c659445c25f341dd8999e95faf1",
+      "source_version": "b29e62e2",
+      "content_hash": "fa1fd606abdeba836ca25712e73912967b5b30098283dde6c89d295266177523",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T20:33:21.723Z"
+      "persisted_at": "2027-01-01T20:04:31.902Z"
     },
     "rule-8954": {
       "learning_id": "rule-8954",
@@ -301248,9 +301268,9 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "961fbe76472a2273889947c02df5d98353d93cef9b1bb746c4bed813830ae6a1",
+      "content_hash": "a7df5282331f86a029f5d675b7deb5c811f3d2bd482764b5496d5107fef2f9c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T20:33:28.998Z"
+      "persisted_at": "2027-01-01T20:04:46.302Z"
     },
     "rule-8955": {
       "learning_id": "rule-8955",
@@ -450761,7 +450781,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
       "source_version": "hf-strata-engine-qwen4-35b-a3b-strata",
-      "content_hash": "c27215fa76fa8f91455034c12d3a372ed9115d376190049a54e0ae97239c8206",
+      "content_hash": "63caae7f19afb68944b5f34d022e4295c20dcc2de5441cb440dfa30000736393",
       "dossier_path": "07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md",
       "promoted_rules": [],
@@ -450770,7 +450790,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T10:18:19.100Z",
+      "verified_at": "2027-01-01T20:04:18.911Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -450787,9 +450807,9 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Qwen4-35B-A3B-Strata Core Invariants",
       "repository": "strata-engine/Qwen4-35B-A3B-Strata",
       "source_version": "hf-strata-engine-qwen4-35b-a3b-strata",
-      "content_hash": "386d4a39c872a3ea04fd187c7c8905c08e840fe20f50ef70cf1d8b03720e804a",
+      "content_hash": "337071edb3750e3f134bef82297bcf0d1f9bdd452e77c7fbdfe34548fb7ba71f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T10:18:20.227Z"
+      "persisted_at": "2027-01-01T20:04:19.811Z"
     },
     "rule-12447": {
       "learning_id": "rule-12447",
@@ -450825,9 +450845,9 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-qwen4-35b-a3b-strata-learnings Core Invariants",
       "repository": "hf-strata-engine-qwen4-35b-a3b-strata-learnings",
       "source_version": "HEAD",
-      "content_hash": "bcdefe27a06eb4b96d2cb48a99e7f7ddda8338dbecd4728bc95f21bfd0ecc2ea",
+      "content_hash": "e169b003d72ad47c67a8cf7117e091bcacbc89cc2157ebdd3bb9483640ba1065",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T10:18:35.545Z"
+      "persisted_at": "2027-01-01T20:04:43.814Z"
     },
     "rule-12448": {
       "learning_id": "rule-12448",
@@ -621091,6 +621111,110 @@
       "content_hash": "b36f2d37ed210d56557247878c3f9c6a77856d7dcd3417c07844af93615697dc",
       "domain_letter": "G",
       "persisted_at": "2027-01-01T19:30:45.311Z"
+    },
+    "rule-17012": {
+      "learning_id": "rule-17012",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17012,
+      "title": "show the installed build in list -a and point to flox show (ECO-458)",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "7e841c0b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T20:04:21.755Z"
+    },
+    "candidate_directive-show-the-installed-build-in-list-a-and-point-to-flox-show-eco-458": {
+      "item_id": "candidate_directive-show-the-installed-build-in-list-a-and-point-to-flox-show-eco-458",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8JLA-show-the-installed-build-in-list-a-and-point-to-flox-show-eco-458.md",
+      "title": "show the installed build in list -a and point to flox show (ECO-458)",
+      "repository": "flox/flox",
+      "source_version": "7e841c0b",
+      "content_hash": "c0b1d0759f9307c4a6f328980d322657f0fbd5b5dca4d2f1e352ad4861937eec",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T20:04:22.703Z"
+    },
+    "rule-17013": {
+      "learning_id": "rule-17013",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17013,
+      "title": "Empirical Invariant Guard in analyzer.go",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "b29e62e2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T20:04:30.628Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-analyzer-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-analyzer-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-91I3-empirical-invariant-guard-in-analyzer-go.md",
+      "title": "Empirical Invariant Guard in analyzer.go",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a67660534b4ac11b18dc400cc7b771af2e19788928c571e25ece85f1d03350f0",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T20:04:45.915Z"
+    },
+    "rule-17014": {
+      "learning_id": "rule-17014",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17014,
+      "title": "sweep the HNSW graph for filtered vector search to raise recall",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "e88ecb79",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T20:04:35.029Z"
+    },
+    "rule-17015": {
+      "learning_id": "rule-17015",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17015,
+      "title": "profile, viz): compute stats with QSV_STATSCACHE_MODE=none",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "46592703",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T20:04:36.448Z"
+    },
+    "candidate_directive-profile-viz-compute-stats-with-qsv_statscache_mode-none": {
+      "item_id": "candidate_directive-profile-viz-compute-stats-with-qsv_statscache_mode-none",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8UW6-profile-viz-compute-stats-with-qsv_statscache_mode-none.md",
+      "title": "profile, viz): compute stats with QSV_STATSCACHE_MODE=none",
+      "repository": "dathere/qsv",
+      "source_version": "46592703",
+      "content_hash": "1c7aa6fa5ba2f40438a92c15700026b5f1c80465480ebeff94b6942ec4eee7a6",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T20:04:37.351Z"
+    },
+    "candidate_directive-list-show-the-installed-build-in-list-a-and-point-to-flox-show-eco-458": {
+      "item_id": "candidate_directive-list-show-the-installed-build-in-list-a-and-point-to-flox-show-eco-458",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8YO6-list-show-the-installed-build-in-list-a-and-point-to-flox-show-eco-458.md",
+      "title": "list): show the installed build in list -a and point to flox show (ECO-458)",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0efcaa5d6e2d0c00cd99fbb1844b3d2aa129691da99035f8a04c0e7597268ddd",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T20:04:42.247Z"
     }
   },
   "ai-builder-brain": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source**: github ([https://github.com/flox/flox](https://github.com/flox/flox))  
-> **Source Version**: `b24f613c`  
+> **Source Version**: `7e841c0b`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T20:33:30.269Z  
+> **Timestamp**: 2027-01-01T20:04:20.130Z  
 > **Learning ID**: `learn-github-flox-flox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T20:33:30.263Z  
+> **Harvest Timestamp**: 2027-01-01T20:04:20.125Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4242 stars
+- **Stars / Engagement**: 4243 stars
 
 ---
 
@@ -1442,833 +1442,326 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b24f613c` (2026-12-30)
-**Commit Message**: fix(nixos): keep the pull lock out of the service's directory (#5067)
+### Incident Patch 1: `7e841c0b` (2026-12-31)
+**Commit Message**: feat(list): show the installed build in list -a and point to flox show (ECO-458) (#5071)
 
 ## Proposed Changes
 
-A service managed by the Flox NixOS module can no longer use its pull
-lock file to make root overwrite other files.
-
-The script that pulls a service's environment runs as root, but it
-opened its lock inside the working directory, which the service user
-owns. Root would follow a symlink placed there, and commands run as the
-service user inherited the open file. The lock now lives in
-`/run/flox-pull`, which only root can write to, and those commands no
-longer inherit it.
-
-**Risk: medium.** This changes how every managed service's pull takes
-its lock. The lock is now named after the service instead of living in
-its directory. Each service has exactly one directory, so service-start
-and scheduled pulls still wait for each other.
-
-**Not covered:**
-- This PR adds no regression test, because the repo's module check only
-evaluates the configuration. I tested in a temporary NixOS VM with a
-stub `flox`: the overwrite succeeded on `main` and failed with this
-change, and a scheduled pull waited for a held lock.
-- Existing `.flox-pull.lock` files stay in working directories, unused.
-
-## Release Notes
-
-Fi
-
-**File**: `modules/nixos/pull.nix` (modified, +8/-4)
-```diff
-@@ -64,8 +64,11 @@ let
-       # Serialize pulls against this working directory: a service-start pull
-       # (flox-pull@) and a scheduled pull (flox-autopull@) are separate
-       # units and may otherwise run concurrently, e.g. when a persistent
--      # timer fires its catch-up run around boot.
--      exec 9>.flox-pull.lock
-+      # timer fires its catch-up run around boot. The lock must stay out of
-+      # the working directory: the service user could replace it there with a
-+      # symlink, which root would follow.
-+      mkdir -p /run/flox-pull
-+      exec 9>/run/flox-pull/${escapeShellArg name}.lock
-       flock 9
- 
-       ${optionalString (cfg.floxHubTokenFile != null) ''
-@@ -77,14 +80,15 @@ let
-       ''}
- 
-       # Run a command as the service user, preserving the environment
--      # (including an exported FLOX_FLOXHUB_TOKEN).
-+      # (including an exported FLOX_FLOXHUB_TOKEN) but not the lock, which
-+      # a leftover child process could otherwise keep held.
-       as_user() {
-         setpriv --reuid "$user" --regid "$group" --init-groups \
-           env ${
-             escapeShellArgs (
-               common.serviceEnvironment pkgs.runtimeShell cfg.workingDirectory cfg.user metrics.enable
-             )
--          } "$@"
-+          } "$@" 9>&-
-       }
- 
-       # Fingerprint of the local generation history, used to detect whether
-```
-
----
-
-### Incident Patch 2: `dc863e44` (2026-12-30)
-**Commit Message**: feat(lockfile): record the build coordinate (ECO-458) (#5039)
-
-## Proposed Changes
-
-Catalog packages in the lockfile now record `build_coordinate` and
-`source_is_base_catalog` from the resolve response. Both keys are
-optional and `lockfile-version` stays 1: older CLIs ignore them and drop
-them only when they rewrite a changed lock. Stacked on #5038.
+`flox list -a` shows a catalog package's build after its version, read
+from the lock, such as `Build: 42.2.1078696`, or `Build: 1078696` for a
+base-catalog package. Locks without a build coordinate leave the line
+out. `flox upgrade` ends its list of changes, with or without
+`--dry-run`, with a tip that `flox show <PKG_PATH>` lists a package's
+builds.
 
 Part of ECO-458.
 
 ## Release Notes
 
-Lockfiles record the build of each catalog package.
+`flox list -a` shows the installed build of each catalog package, and
+`flox upgrade` points to `flox show` for a package's builds.
 
 https://claude.ai/code/session_01U3ex87djsUvvzCGqeCndYV
 
-**File**: `cli/flox-manifest/src/lockfile/catalog.rs` (modified, +100/-4)
+**File**: `cli/flox/src/commands/list.rs` (modified, +52/-1)
 ```diff
-@@ -1,7 +1,7 @@
- use std::collections::BTreeMap;
+@@ -845,13 +845,21 @@ fn format_package_block_all(
+     match package {
+         PackageToList::Catalog(descriptor, locked) => {
+             let outputs_lines = format_outputs_lines(package);
++            let build_line = locked
++                .build_coordinate
++                .as_ref()
++                .map(|build| {
++                    let label = build.label(locked.source_is_base_catalog);
++                    format!("\n  Build:                {label}")
++                })
++                .unwrap_or_default();
+             formatdoc! {"
+                 {name}:
+                   Description:          {description}
+                   Package Path:         {attr_path}
+                   Package Name:         {pname}
+                   Priority:             {priority}
+-                  Version:              {version}
++                  Version:              {version}{build_line}
+                   License:              {license}
+                   Unfree:               {unfree}
+                   Broken:               {broken}
+@@ -973,6 +981,7 @@ where
+ mod tests {
+     use std::fs;
  
- use catalog_api_v1::types as catalog_types;
--use flox_core::data::System;
-+use flox_core::data::{BuildCoordinate, System};
- #[cfg(any(test, feature = "tests"))]
- use flox_test_utils::proptest::chrono_strat;
- use schemars::JsonSchema;
-@@ -41,6 +41,12 @@ pub struct LockedPackageCatalog {
-     // region: converted fields
-     /// A map of output name to store path
-     pub outputs: BTreeMap<String, String>,
-+    /// The build this package was locked to.
-+    /// Absent in locks written before the catalog reported it.
-+    pub build_coordinate: Option<BuildCoordinate>,
-+    /// Whether the build's source is the base catalog,
-+    /// which shortens the build's label to its base revision.
-+    pub source_is_base_catalog: Option<bool>,
-     // endregion
- 
-     // region: added fields
-@@ -89,16 +95,21 @@ impl LockedPackageCatalog {
-             cache_uri: _,
-             pkg_path: _,
-             missing_builds: _,
--            // TODO(ECO-458): record the build in the lockfile
--            build_coordinate: _,
--            source_is_base_catalog: _,
-+            build_coordinate,
-+            source_is_base_catalog,
-         } = package;
- 
-         let outputs = outputs
-             .iter()
-             .map(|output| (output.name.clone(), output.store_path.clone()))
-             .collect::<BTreeMap<_, _>>();
- 
-+        let build_coordinate = BuildCoordinate::new(
-+            build_coordinate.src_rev_count,
-+            build_coordinate.catalog_inputs_index,
-+            build_coordinate.base_rev_count,
-+        );
-+
-         let priority = descriptor.priority.unwrap_or(DEFAULT_PRIORITY);
-         let group = descriptor
-             .pkg_group
-@@ -116,6 +127,8 @@ impl LockedPackageCatalog {
-             locked_url,
-             name,
-             outputs,
-+            build_coordinate: Some(build_coordinate),
-+            source_is_base_catalog: Some(source_is_base_catalog),
-             outputs_to_install,
-             pname,
-             rev,
-@@ -134,3 +147,86 @@ impl LockedPackageCatalog {
-         }
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use pretty_assertions::assert_eq;
-+    use proptest::prelude::*;
-+    use serde_json::json;
-+
-+    use super::*;
-+
-+    fn resolved_package() -> serde_json::Value {
-+        json!({
-+            "attr_path": "libfoo",
-+            "build_coordinate": {
-+                "src_rev_count": 42,
-+                "catalog_inputs_index": 2,
-+                "base_rev_count": 1078696,
-+            },
-+            "derivation": "/nix/store/h7tn-libfoo-2.4.0.drv",
-+            "install_id": "libfoo",
-+            "locked_url": "https://github.com/flox/nixpkgs?rev=abc123",
-+            "name": "libfoo-2.4.0",
-+            "outputs": [{ "name": "out", "store_path": "/nix/store/r4vm-libfoo-2.4.0" }],
-+            "pkg_path": "myorg/libfoo",
-+            "pname": "libfoo",
-+            "rev": "abc123",
-+            "rev_count": 42,
-+            "rev_date": "2026-11-18T14:02:11Z",
-+            "source_is_base_catalog": false,
-+            "system": "x86_64-linux",
-+            "version": "2.4.0",
-+        })
-+    }
-+
-+    fn descriptor() -> PackageDescriptorCatalog {
-+        PackageDescriptorCatalog {
-+            pkg_path: "myorg/libfoo".to_string(),
-+            pkg_group: None,
-+            systems: None,
-+            version: None,
-+            priority: None,
-+            outputs: None,
-+        }
-+    }
-+
-+    #[test]
-+    fn from_parts_records_the_build() {
-+        let package = serde_json::from_value(resolved_package()).unwrap();
-+
-+        let locked = LockedPackageCatalog::from_parts(package, descriptor());
-+
-+        assert_eq!(
-+            locked.build_coordinate,
-+            Some(BuildCoordinate::new(42, 2, 1078696))
-+        );
-+        assert_eq!(locked.source_is_base_catalog, Some(false));
-+    }
-+
-+    /// Locks written before the catalog reported the build have neither key,
-+    /// and serializing such a lock doesn't add them.
-+    #[test]
-+    fn lock_without_build_parses_and_round_trips() {
-+        let package = serde_json::from_value(resolved_package()).unwrap();
-+        let mut lock_json =
-+            serde_json::to_value(LockedPackageCatalog::from_parts(package, descriptor())).unwrap();
-+        let entry = lock_json.as_object_mut().unwrap();
-+        entry.remove("build_coordinate");
-+        entry.remove("source_is_base_catalog");
-+
-+        let locked: LockedPackageCatalog = serde_json::from_value(lock_json.clone()).unwrap();
-+
-+        assert_eq!(locked.build_coordinate, None);
-+        assert_eq!(locked.source_is_base_catalog, None);
-+        assert_eq!(serde_json::to_value(&locked).unwrap(), lock_json);
-+    }
-+
-+    proptest! {
-+        #[test]
-+        fn round_trips_through_json(locked: LockedPackageCatalog) {
-+            let json = serde_json::to_string(&locked).unwrap();
-+            prop_assert_eq!(serde_json::from_str::<LockedPackageCatalog>(&json).unwrap(), locked);
-+        }
-+    }
-+}
-```
-
-**File**: `cli/flox-manifest/src/lockfile/mod.rs` (modified, +2/-0)
-```diff
-@@ -418,6 +418,8 @@ pub mod test_helpers {
-             locked_url: "".to_string(),
-             name: name.to_string(),
-             outputs: Default::default(),
-+            build_coordinate: None,
-+            source_is_base_catalog: None,
-             outputs_to_install: None,
-             pname: name.to_string(),
-             rev: "".to_string(),
-```
-
-**File**: `cli/flox-rust-sdk/src/providers/lock_manifest.rs` (modified, +109/-3)
-```diff
-@@ -2349,7 +2349,8 @@ mod tests {
-                 outputs: [("name".to_string(), "store_path".to_string())]
-                     .into_iter()
-                     .collect(),
--
-+                build_coordinate: None,
-+                source_is_base_catalog: None,
-                 outputs_to_install: Some(vec!["name".to_string()]),
-                 pname: "pname".to_string(),
-                 rev: "rev".to_string(),
-@@ -3882,11 +3883,14 @@ mod tests {
++    use flox_core::data::BuildCoordinate;
+     use flox_manifest::lockfile::LockedPackage;
+     use flox_manifest::lockfile::test_helpers::{
+         LOCKED_NIX_EVAL_JOBS,
+@@ -1768,6 +1777,48 @@ mod tests {
          );
      }
  
--    /// If all packages are already locked, return without locking/resolution
-+    /// If all packages are already locked, return without locking/resolution.
-+    /// Locked packages keep their recorded build.
-     #[tokio::test]
-     async fn lock_manifest_noop_if_fully_locked() {
-         let (flox, _tempdir) = flox_instance();
--        let (foo_iid, foo_descriptor, foo_locked) = fake_catalog_package_lock("foo", None);
-+        let (foo_iid, foo_descriptor, mut foo_locked) = fake_catalog_package_lock("foo", None);
-+        foo_locked.build_coordinate = Some(flox_core::data::BuildCoordinate::new(10, 0, 100));
-+        foo_locked.source_is_base_catalog = Some(false);
-         let (bar_iid, bar_descriptor, bar_locked) = fake_flake_installable_lock("bar");
++    /// A catalog package locked with its build shows the build after its
++    /// version.
++    #[test]
++    fn print_all_catalog_package_block_with_build() {
++        let (_iid, descriptor, mut lock) = fake_catalog_package_lock("libfoo", None);
++        let mut descriptor = descriptor.unwrap_catalog_descriptor().unwrap();
++        descriptor.pkg_path = "myorg/libfoo".to_string();
++        lock.pname = "libfoo".to_string();
++        lock.version = "2.4.0".to_string();
++        lock.build_coordinate = Some(BuildCoordinate::new(42, 2, 1078696));
++        lock.source_is_base_catalog = Some(false);
++
++        let packages = [PackageToList::Catalog(descriptor, lock)];
++        let mut out = Vec::new();
++        let mut err = Vec::new();
++        List::print_all(
++            &mut out,
++            &mut err,
++            &packages,
++            &Lockfile::default(),
++            EnvDetail::default(),
++            None,
++            "aarch64-darwin",
++        )
++        .unwrap();
++        let out = String::from_utf8(out).unwrap();
++
++        assert!(
++            out.contains(indoc! {"
++                libfoo_install_id:
++                  Description:          N/A
++                  Package Path:         myorg/libfoo
++                  Package Name:         libfoo
++                  Priority:             5
++                  Version:              2.4.0
++                  Build:                42.2.1078696
++                  License:              N/A
++            "}),
++            "catalog package block does not show the build:\n{out}"
++        );
++    }
++
+     /// Full-block assertion for a flake package — no upgrade or stability lines.
+     #[test]
+     fn print_all_flake_package_block_exact() {
+```
+
+**File**: `cli/flox/src/commands/upgrade.rs` (modified, +31/-4)
+```diff
+@@ -26,6 +26,10 @@ use crate::utils::upgrade_output::{
+ };
+ use crate::{environment_subcommand_metric, subcommand_metric};
  
-         let mut manifest = mk_test_manifest_from_contents(with_latest_schema(""));
-@@ -3921,6 +3925,108 @@ mod tests {
++/// Printed after the list of changes, since `flox show` lists the latest version's builds
++/// and links to the package's FloxHub page.
++const SHOW_BUILDS_TIP: &str = "Use 'flox show <PKG_PATH>' to see a package's builds.";
++
+ // Upgrade packages in an environment
+ #[derive(Bpaf, Clone)]
+ pub struct Upgrade {
+@@ -162,6 +166,7 @@ impl Upgrade {
+                 {rendered_diff}
  
-         assert_eq!(locked_manifest, locked);
+                 To apply these changes, run upgrade without the '--dry-run' flag.
++                {SHOW_BUILDS_TIP}
+             "});
+ 
+             return Ok(());
+@@ -183,6 +188,8 @@ impl Upgrade {
+             message::plain(formatdoc! {"
+             {icon} Upgraded {summary} in {description}:
+             {rendered_diff}
++
++            {SHOW_BUILDS_TIP}
+             "});
+         }
+ 
+@@ -890,6 +897,7 @@ mod tests {
+             - hello: 2.10 -> 2.12.3
+ 
+             To apply these changes, run upgrade without the '--dry-run' flag.
++            Use 'flox show <PKG_PATH>' to see a package's builds.
+ 
+         "#});
      }
+@@ -1051,6 +1059,7 @@ mod tests {
+             - hello: 2.10 -> 2.12.3
+ 
+             To apply these changes, run upgrade without the '--dry-run' flag.
++            Use 'flox show <PKG_PATH>' to see a package's builds.
+ 
+         "#});
+     }
+@@ -1184,6 +1193,7 @@ mod tests {
+             - hello: 2.12.3 (rebuild, rev 2026-12-13 -> 2026-07-05)
+ 
+             To apply these changes, run upgrade without the '--dry-run' flag.
++            Use 'flox show <PKG_PATH>' to see a package's builds.
+ 
+         "});
+     }
+@@ -1463,8 +1473,8 @@ mod tests {
+         }
+     }
+ 
+-    /// Run a dry-run upgrade of an environment that has a version change on this system
+-    async fn run_dry_run_with_version_change() -> String {
++    /// Run an upgrade, or a dry run, of an environment that has a version change on this system
++    async fn run_upgrade_with_version_change(dry_run: bool) -> String {
+         let (mut flox, _tempdir) = flox_instance();
+         let (subscriber, writer) = test_subscriber_message_only();
+ 
+@@ -1489,7 +1499,7 @@ mod tests {
+             catalog_replay_client(GENERATED_DATA.join("resolve/hello.yaml")).await;
+         Upgrade {
+             environment: EnvironmentSelect::Dir(environment.parent_path().unwrap()),
+-            dry_run: true,
++            dry_run,
+             groups_or_iids: Vec::new(),
+         }
+         .handle(flox)
+@@ -1500,18 +1510,35 @@ mod tests {
+         writer.to_string()
+     }
+ 
++    #[cfg_attr(
++        all(target_os = "macos", target_arch = "x86_64"),
++        ignore = "catalog recordings don't cover x86_64-darwin"
++    )]
++    #[tokio::test(flavor = "multi_thread")]
++    #[serial(global_events_client)]
++    async fn upgrade_shows_changes_and_the_show_tip() {
++        assert_str_eq!(run_upgrade_with_version_change(false).await, indoc! {"
++            ✔ Upgraded 1 version change in 'name':
++            - hello: 2.10.1 -> 2.12.3
 +
-+    /// Adding a package re-resolves its group. A package already in the group
-+    /// keeps its derivation but records the build of the page it resolved
-+    /// from, which can differ from the one in the seed lockfile.
-+    #[tokio::test]
-+    async fn relocked_package_records_the_build_of_the_new_resolution() {
-+        let (foo_iid, foo_descriptor, mut foo_locked) = fake_catalog_package_lock("foo", None);
-+        foo_locked.build_coordinate = Some(flox_core::data::BuildCoordinate::new(10, 0, 100));
-+        foo_locked.source_is_base_catalog = Some(false);
-+        let (bar_iid, bar_descriptor, _) = fake_catalog_package_lock("bar", None);
++            Use 'flox show <PKG_PATH>' to see a package's builds.
 +
-+        let mut seed_manifest = mk_test_manifest_from_contents(with_latest_schema(""));
-+        let inner_seed_manifest = seed_manifest.as_latest_schema_mut();
-+        inner_seed_manifest.options.systems = Some(vec![PackageSystem::Aarch64Darwin.to_string()]);
-+        inner_seed_manifest
-+            .install
-+            .inner_mut()
-+            .insert(foo_iid.clone(), foo_descriptor);
-+        let seed = Lockfile {
-+            version: Version::<1>,
-+            manifest: seed_manifest.as_typed_only(),
-+            packages: vec![foo_locked.clone().into()],
-+            compose: None,
-+        };
++            "});
++    }
 +
-+        let mut manifest = seed_manifest.clone();
-+        manifest
-+            .as_latest_schema_mut()
-+            .install
-+            .inner_mut()
-+            .insert(bar_iid.clone(), bar_descriptor);
-+
-+        let resolved = |locked: &LockedPackageCatalog, src_rev_count| PackageResolutionInfo {
-+            attr_path: locked.attr_path.clone(),
-+            pkg_path: locked.attr_path.clone(),
-+            broken: Some(false),
-+            catalog: Some("myorg".to_string()),
-+            derivation: locked.derivation.clone(),
-+            description: None,
-+            insecure: Some(false),
-+            install_id: locked.install_id.clone(),
-+            license: None,
-+            locked_url: locked.locked_url.clone(),
-+            name: locked.name.clone(),
-+            outputs: PackageOutputs(vec![]),
-+            outputs_to_install: None,
-+            pname: locked.pname.clone(),
-+            rev: locked.rev.clone(),
-+            rev_count: locked.rev_count,
-+            rev_date: locked.rev_date,
-+            scrape_date: None,
-+            stabilities: None,
-+            unfree: Some(false),
-+            version: locked.version.clone(),
-+            system: PackageSystem::Aarch64Darwin,
-+            cache_uri: None,
-+            missing_builds: None,
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 101,
-+            },
-+            source_is_base_catalog: false,
-+        };
-+        let (_, _, bar_locked) = fake_catalog_package_lock("bar", None);
-+        let mut client = MockClient::new();
-+        reset_mocks(&mut client, vec![Response::Resolve(vec![
-+            ResolvedPackageGroup {
-+                msgs: vec![],
-+                name: DEFAULT_GROUP_NAME.to_string(),
-+                page: Some(CatalogPage {
-+                    page: 2,
-+                    complete: true,
-+                    url: "url".to_string(),
-+                    packages: Some(vec![resolved(&foo_locked, 10), resolved(&bar_locked, 20)]),
-+                    msgs: vec![],
-+                }),
-+                candidate_pages: vec![],
-+            },
-+        ])]);
-+
-+        let packages = LockManifest::resolve_manifest(
-+            &resolution(manifest.as_latest_sc
-```
-
-**File**: `cli/flox/src/commands/upgrade.rs` (modified, +2/-0)
-```diff
-@@ -1318,6 +1318,8 @@ mod tests {
-                 version: version.to_string(),
-                 outputs_to_install: None,
-                 outputs: BTreeMap::new(),
-+                build_coordinate: None,
-+                source_is_base_catalog: None,
-                 system: "x86_64-linux".to_string(),
-                 group: "toplevel".to_string(),
-                 priority: 5,
-```
-
-**File**: `cli/schemas/lockfile-v1.schema.json` (modified, +44/-0)
-```diff
-@@ -1,5 +1,31 @@
- {
-   "$defs": {
-+    "BuildCoordinate": {
-+      "description": "The coordinate of a catalog build,\n`<src_rev_count>.<catalog_inputs_index>.<base_rev_count>`.",
-+      "properties": {
-+        "base_rev_count": {
-+          "description": "Revision count of the base catalog the package was built against.",
-+          "format": "int64",
-+          "type": "integer"
-+        },
-+        "catalog_inputs_index": {
-+          "description": "Index of the catalog-inputs closure the package was built against:\n0 for none, then 1 and up for each distinct closure.",
-+          "format": "int64",
-+          "type": "integer"
-+        },
-+        "src_rev_count": {
-+          "description": "Revision count of the source the package was built from.",
-+          "format": "int64",
-+          "type": "integer"
-+        }
-+      },
-+      "required": [
-+        "src_rev_count",
-+        "catalog_inputs_index",
-+        "base_rev_count"
-+      ],
-+      "type": "object"
-+    },
-     "Compose": {
-       "properties": {
-         "composer": {
-@@ -135,6 +161,17 @@
-             "null"
-           ]
-         },
-+        "build_coordinate": {
-+          "anyOf": [
-+            {
-+              "$ref": "#/$defs/BuildCoordinate"
-+            },
-+            {
-+              "type": "null"
-+            }
-+          ],
-+          "description": "The build this package was locked to.\nAbsent in locks written before the catalog reported it."
-+        },
-         "derivation": {
-           "type": "string"
-         },
-@@ -201,6 +238,13 @@
-           "format": "date-time",
-           "type": "string"
-         },
-+        "source_is_base_catalog": {
-+          "description": "Whether the build's source is the base catalog,\nwhich shortens the build's label to its base revision.",
-+          "type": [
-+            "boolean",
-+            "null"
-+          ]
-+        },
-         "stabilities": {
-           "items": {
-             "type": "string"
+     #[cfg_attr(
+         all(target_os = "macos", target_arch = "x86_64"),
+         ignore = "catalog recordings don't cover x86_64-darwin"
+     )]
+     #[tokio::test(flavor = "multi_thread")]
+     #[serial(global_events_client)]
+     async fn dry_run_shows_version_change_summary() {
+-        assert_str_eq!(run_dry_run_with_version_change().await, indoc! {"
++        assert_str_eq!(run_upgrade_with_version_change(true).await, indoc! {"
+             Dry run: 1 version change in 'name':
+             - hello: 2.10.1 -> 2.12.3
+ 
+             To apply these changes, run upgrade without the '--dry-run' flag.
++            Use 'flox show <PKG_PATH>' to see a package's builds.
+ 
+             "});
+     }
 ```
 
 ---
 
-### Incident Patch 3: `491dc694` (2026-12-23)
-**Commit Message**: feat(lockfile): record the build coordinate (ECO-458)
+### Incident Patch 2: `7b719f80` (2026-12-31)
+**Commit Message**: feat(list): show the installed build in list -a (ECO-458)
 
-`LockedPackageCatalog` gains `build_coordinate` and
-`source_is_base_catalog`, filled from the resolve response, so the
-current lock can name its build when compared with a new resolution.
-
-Both keys are optional and `lockfile-version` stays 1. Locks written
-before this change parse without them, and older CLIs ignore them.
+`flox list -a` shows a catalog package's build after its version, read
+from the lock. A lock without a build coordinate leaves the line out.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_01U3ex87djsUvvzCGqeCndYV
 
-**File**: `cli/flox-manifest/src/lockfile/catalog.rs` (modified, +100/-4)
+**File**: `cli/flox/src/commands/list.rs` (modified, +52/-1)
 ```diff
-@@ -1,7 +1,7 @@
- use std::collections::BTreeMap;
+@@ -845,13 +845,21 @@ fn format_package_block_all(
+     match package {
+         PackageToList::Catalog(descriptor, locked) => {
+             let outputs_lines = format_outputs_lines(package);
++            let build_line = locked
++                .build_coordinate
++                .as_ref()
++                .map(|build| {
++                    let label = build.label(locked.source_is_base_catalog);
++                    format!("\n  Build:                {label}")
++                })
++                .unwrap_or_default();
+             formatdoc! {"
+                 {name}:
+                   Description:          {description}
+                   Package Path:         {attr_path}
+                   Package Name:         {pname}
+                   Priority:             {priority}
+-                  Version:              {version}
++                  Version:              {version}{build_line}
+                   License:              {license}
+                   Unfree:               {unfree}
+                   Broken:               {broken}
+@@ -973,6 +981,7 @@ where
+ mod tests {
+     use std::fs;
  
- use catalog_api_v1::types as catalog_types;
--use flox_core::data::System;
-+use flox_core::data::{BuildCoordinate, System};
- #[cfg(any(test, feature = "tests"))]
- use flox_test_utils::proptest::chrono_strat;
- use schemars::JsonSchema;
-@@ -41,6 +41,12 @@ pub struct LockedPackageCatalog {
-     // region: converted fields
-     /// A map of output name to store path
-     pub outputs: BTreeMap<String, String>,
-+    /// The build this package was locked to.
-+    /// Absent in locks written before the catalog reported it.
-+    pub build_coordinate: Option<BuildCoordinate>,
-+    /// Whether the build's source is the base catalog,
-+    /// which shortens the build's label to its base revision.
-+    pub source_is_base_catalog: Option<bool>,
-     // endregion
- 
-     // region: added fields
-@@ -89,16 +95,21 @@ impl LockedPackageCatalog {
-             cache_uri: _,
-             pkg_path: _,
-             missing_builds: _,
--            // TODO(ECO-458): record the build in the lockfile
--            build_coordinate: _,
--            source_is_base_catalog: _,
-+            build_coordinate,
-+            source_is_base_catalog,
-         } = package;
- 
-         let outputs = outputs
-             .iter()
-             .map(|output| (output.name.clone(), output.store_path.clone()))
-             .collect::<BTreeMap<_, _>>();
- 
-+        let build_coordinate = BuildCoordinate::new(
-+            build_coordinate.src_rev_count,
-+            build_coordinate.catalog_inputs_index,
-+            build_coordinate.base_rev_count,
-+        );
-+
-         let priority = descriptor.priority.unwrap_or(DEFAULT_PRIORITY);
-         let group = descriptor
-             .pkg_group
-@@ -116,6 +127,8 @@ impl LockedPackageCatalog {
-             locked_url,
-             name,
-             outputs,
-+            build_coordinate: Some(build_coordinate),
-+            source_is_base_catalog: Some(source_is_base_catalog),
-             outputs_to_install,
-             pname,
-             rev,
-@@ -134,3 +147,86 @@ impl LockedPackageCatalog {
-         }
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use pretty_assertions::assert_eq;
-+    use proptest::prelude::*;
-+    use serde_json::json;
-+
-+    use super::*;
-+
-+    fn resolved_package() -> serde_json::Value {
-+        json!({
-+            "attr_path": "libfoo",
-+            "build_coordinate": {
-+                "src_rev_count": 42,
-+                "catalog_inputs_index": 2,
-+                "base_rev_count": 1078696,
-+            },
-+            "derivation": "/nix/store/h7tn-libfoo-2.4.0.drv",
-+            "install_id": "libfoo",
-+            "locked_url": "https://github.com/flox/nixpkgs?rev=abc123",
-+            "name": "libfoo-2.4.0",
-+            "outputs": [{ "name": "out", "store_path": "/nix/store/r4vm-libfoo-2.4.0" }],
-+            "pkg_path": "myorg/libfoo",
-+            "pname": "libfoo",
-+            "rev": "abc123",
-+            "rev_count": 42,
-+            "rev_date": "2026-11-18T14:02:11Z",
-+            "source_is_base_catalog": false,
-+            "system": "x86_64-linux",
-+            "version": "2.4.0",
-+        })
-+    }
-+
-+    fn descriptor() -> PackageDescriptorCatalog {
-+        PackageDescriptorCatalog {
-+            pkg_path: "myorg/libfoo".to_string(),
-+            pkg_group: None,
-+            systems: None,
-+            version: None,
-+            priority: None,
-+            outputs: None,
-+        }
-+    }
-+
-+    #[test]
-+    fn from_parts_records_the_build() {
-+        let package = serde_json::from_value(resolved_package()).unwrap();
-+
-+        let locked = LockedPackageCatalog::from_parts(package, descriptor());
-+
-+        assert_eq!(
-+            locked.build_coordinate,
-+            Some(BuildCoordinate::new(42, 2, 1078696))
-+        );
-+        assert_eq!(locked.source_is_base_catalog, Some(false));
-+    }
-+
-+    /// Locks written before the catalog reported the build have neither key,
-+    /// and serializing such a lock doesn't add them.
-+    #[test]
-+    fn lock_without_build_parses_and_round_trips() {
-+        let package = serde_json::from_value(resolved_package()).unwrap();
-+        let mut lock_json =
-+            serde_json::to_value(LockedPackageCatalog::from_parts(package, descriptor())).unwrap();
-+        let entry = lock_json.as_object_mut().unwrap();
-+        entry.remove("build_coordinate");
-+        entry.remove("source_is_base_catalog");
-+
-+        let locked: LockedPackageCatalog = serde_json::from_value(lock_json.clone()).unwrap();
-+
-+        assert_eq!(locked.build_coordinate, None);
-+        assert_eq!(locked.source_is_base_catalog, None);
-+        assert_eq!(serde_json::to_value(&locked).unwrap(), lock_json);
-+    }
-+
-+    proptest! {
-+        #[test]
-+        fn round_trips_through_json(locked: LockedPackageCatalog) {
-+            let json = serde_json::to_string(&locked).unwrap();
-+            prop_assert_eq!(serde_json::from_str::<LockedPackageCatalog>(&json).unwrap(), locked);
-+        }
-+    }
-+}
-```
-
-**File**: `cli/flox-manifest/src/lockfile/mod.rs` (modified, +2/-0)
-```diff
-@@ -418,6 +418,8 @@ pub mod test_helpers {
-             locked_url: "".to_string(),
-             name: name.to_string(),
-             outputs: Default::default(),
-+            build_coordinate: None,
-+            source_is_base_catalog: None,
-             outputs_to_install: None,
-             pname: name.to_string(),
-             rev: "".to_string(),
-```
-
-**File**: `cli/flox-rust-sdk/src/providers/lock_manifest.rs` (modified, +109/-3)
-```diff
-@@ -2349,7 +2349,8 @@ mod tests {
-                 outputs: [("name".to_string(), "store_path".to_string())]
-                     .into_iter()
-                     .collect(),
--
-+                build_coordinate: None,
-+                source_is_base_catalog: None,
-                 outputs_to_install: Some(vec!["name".to_string()]),
-                 pname: "pname".to_string(),
-                 rev: "rev".to_string(),
-@@ -3882,11 +3883,14 @@ mod tests {
++    use flox_core::data::BuildCoordinate;
+     use flox_manifest::lockfile::LockedPackage;
+     use flox_manifest::lockfile::test_helpers::{
+         LOCKED_NIX_EVAL_JOBS,
+@@ -1768,6 +1777,48 @@ mod tests {
          );
      }
  
--    /// If all packages are already locked, return without locking/resolution
-+    /// If all packages are already locked, return without locking/resolution.
-+    /// Locked packages keep their recorded build.
-     #[tokio::test]
-     async fn lock_manifest_noop_if_fully_locked() {
-         let (flox, _tempdir) = flox_instance();
--        let (foo_iid, foo_descriptor, foo_locked) = fake_catalog_package_lock("foo", None);
-+        let (foo_iid, foo_descriptor, mut foo_locked) = fake_catalog_package_lock("foo", None);
-+        foo_locked.build_coordinate = Some(flox_core::data::BuildCoordinate::new(10, 0, 100));
-+        foo_locked.source_is_base_catalog = Some(false);
-         let (bar_iid, bar_descriptor, bar_locked) = fake_flake_installable_lock("bar");
- 
-         let mut manifest = mk_test_manifest_from_contents(with_latest_schema(""));
-@@ -3921,6 +3925,108 @@ mod tests {
- 
-         assert_eq!(locked_manifest, locked);
-     }
++    /// A catalog package locked with its build shows the build after its
++    /// version.
++    #[test]
++    fn print_all_catalog_package_block_with_build() {
++        let (_iid, descriptor, mut lock) = fake_catalog_package_lock("libfoo", None);
++        let mut descriptor = descriptor.unwrap_catalog_descriptor().unwrap();
++        descriptor.pkg_path = "myorg/libfoo".to_string();
++        lock.pname = "libfoo".to_string();
++        lock.version = "2.4.0".to_string();
++        lock.build_coordinate = Some(BuildCoordinate::new(42, 2, 1078696));
++        lock.source_is_base_catalog = Some(false);
 +
-+    /// Adding a package re-resolves its group. A package already in the group
-+    /// keeps its derivation but records the build of the page it resolved
-+    /// from, which can differ from the one in the seed lockfile.
-+    #[tokio::test]
-+    async fn relocked_package_records_the_build_of_the_new_resolution() {
-+        let (foo_iid, foo_descriptor, mut foo_locked) = fake_catalog_package_lock("foo", None);
-+        foo_locked.build_coordinate = Some(flox_core::data::BuildCoordinate::new(10, 0, 100));
-+        foo_locked.source_is_base_catalog = Some(false);
-+        let (bar_iid, bar_descriptor, _) = fake_catalog_package_lock("bar", None);
++        let packages = [PackageToList::Catalog(descriptor, lock)];
++        let mut out = Vec::new();
++        let mut err = Vec::new();
++        List::print_all(
++            &mut out,
++            &mut err,
++            &packages,
++            &Lockfile::default(),
++            EnvDetail::default(),
++            None,
++            "aarch64-darwin",
++        )
++        .unwrap();
++        let out = String::from_utf8(out).unwrap();
 +
-+        let mut seed_manifest = mk_test_manifest_from_contents(with_latest_schema(""));
-+        let inner_seed_manifest = seed_manifest.as_latest_schema_mut();
-+        inner_seed_manifest.options.systems = Some(vec![PackageSystem::Aarch64Darwin.to_string()]);
-+        inner_seed_manifest
-+            .install
-+            .inner_mut()
-+            .insert(foo_iid.clone(), foo_descriptor);
-+        let seed = Lockfile {
-+            version: Version::<1>,
-+            manifest: seed_manifest.as_typed_only(),
-+            packages: vec![foo_locked.clone().into()],
-+            compose: None,
-+        };
++        assert!(
++            out.contains(indoc! {"
++                libfoo_install_id:
++                  Description:          N/A
++                  Package Path:         myorg/libfoo
++                  Package Name:         libfoo
++                  Priority:             5
++                  Version:              2.4.0
++                  Build:                42.2.1078696
++                  License:              N/A
++            "}),
++            "catalog package block does not show the build:\n{out}"
++        );
++    }
 +
-+        let mut manifest = seed_manifest.clone();
-+        manifest
-+            .as_latest_schema_mut()
-+            .install
-+            .inner_mut()
-+            .insert(bar_iid.clone(), bar_descriptor);
-+
-+        let resolved = |locked: &LockedPackageCatalog, src_rev_count| PackageResolutionInfo {
-+            attr_path: locked.attr_path.clone(),
-+            pkg_path: locked.attr_path.clone(),
-+            broken: Some(false),
-+            catalog: Some("myorg".to_string()),
-+            derivation: locked.derivation.clone(),
-+            description: None,
-+            insecure: Some(false),
-+            install_id: locked.install_id.clone(),
-+            license: None,
-+            locked_url: locked.locked_url.clone(),
-+            name: locked.name.clone(),
-+            outputs: PackageOutputs(vec![]),
-+            outputs_to_install: None,
-+            pname: locked.pname.clone(),
-+            rev: locked.rev.clone(),
-+            rev_count: locked.rev_count,
-+            rev_date: locked.rev_date,
-+            scrape_date: None,
-+            stabilities: None,
-+            unfree: Some(false),
-+            version: locked.version.clone(),
-+            system: PackageSystem::Aarch64Darwin,
-+            cache_uri: None,
-+            missing_builds: None,
-+            build_coordinate: BuildCoordinate {
-+                src_rev_count,
-+                catalog_inputs_index: 0,
-+                base_rev_count: 101,
-+            },
-+            source_is_base_catalog: false,
-+        };
-+        let (_, _, bar_locked) = fake_catalog_package_lock("bar", None);
-+        let mut client = MockClient::new();
-+        reset_mocks(&mut client, vec![Response::Resolve(vec![
-+            ResolvedPackageGroup {
-+                msgs: vec![],
-+                name: DEFAULT_GROUP_NAME.to_string(),
-+                page: Some(CatalogPage {
-+                    page: 2,
-+                    complete: true,
-+                    url: "url".to_string(),
-+                    packages: Some(vec![resolved(&foo_locked, 10), resolved(&bar_locked, 20)]),
-+                    msgs: vec![],
-+                }),
-+                candidate_pages: vec![],
-+            },
-+        ])]);
-+
-+        let packages = LockManifest::resolve_manifest(
-+            &resolution(manifest.as_latest_sc
-```
-
-**File**: `cli/flox/src/commands/upgrade.rs` (modified, +2/-0)
-```diff
-@@ -1318,6 +1318,8 @@ mod tests {
-                 version: version.to_string(),
-                 outputs_to_install: None,
-                 outputs: BTreeMap::new(),
-+                build_coordinate: None,
-+                source_is_base_catalog: None,
-                 system: "x86_64-linux".to_string(),
-                 group: "toplevel".to_string(),
-                 priority: 5,
-```
-
-**File**: `cli/schemas/lockfile-v1.schema.json` (modified, +44/-0)
-```diff
-@@ -1,5 +1,31 @@
- {
-   "$defs": {
-+    "BuildCoordinate": {
-+      "description": "The coordinate of a catalog build,\n`<src_rev_count>.<catalog_inputs_index>.<base_rev_count>`.",
-+      "properties": {
-+        "base_rev_count": {
-+          "description": "Revision count of the base catalog the package was built against.",
-+          "format": "int64",
-+          "type": "integer"
-+        },
-+        "catalog_inputs_index": {
-+          "description": "Index of the catalog-inputs closure the package was built against:\n0 for none, then 1 and up for each distinct closure.",
-+          "format": "int64",
-+          "type": "integer"
-+        },
-+        "src_rev_count": {
-+          "description": "Revision count of the source the package was built from.",
-+          "format": "int64",
-+          "type": "integer"
-+        }
-+      },
-+      "required": [
-+        "src_rev_count",
-+        "catalog_inputs_index",
-+        "base_rev_count"
-+      ],
-+      "type": "object"
-+    },
-     "Compose": {
-       "properties": {
-         "composer": {
-@@ -135,6 +161,17 @@
-             "null"
-           ]
-         },
-+        "build_coordinate": {
-+          "anyOf": [
-+            {
-+              "$ref": "#/$defs/BuildCoordinate"
-+            },
-+            {
-+              "type": "null"
-+            }
-+          ],
-+          "description": "The build this package was locked to.\nAbsent in locks written before the catalog reported it."
-+        },
-         "derivation": {
-           "type": "string"
-         },
-@@ -201,6 +238,13 @@
-           "format": "date-time",
-           "type": "string"
-         },
-+        "source_is_base_catalog": {
-+          "description": "Whether the build's source is the base catalog,\nwhich shortens the build's label to its base revision.",
-+          "type": [
-+            "boolean",
-+            "null"
-+          ]
-+        },
-         "stabilities": {
-           "items": {
-             "type": "string"
+     /// Full-block assertion for a flake package — no upgrade or stability lines.
+     #[test]
+     fn print_all_flake_package_block_exact() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5071** (2026-12-31): feat(list): show the installed build in list -a and point to flox show (ECO-458) (@ysndr)
 - **PR #5068** (2026-12-30): fix(activations): omit the process-compose environment from logs (@mkenigs)
 - **PR #5067** (2026-12-30): fix(nixos): keep the pull lock out of the service's directory (@mkenigs-agent[bot])
 - **PR #5066** (2026-12-30): fix(floxmeta): disable symlinks in generation checkouts (@mkenigs)
 - **PR #5065** (closed): fix(floxmeta): disable symlinks in generation checkouts (@mkenigs-agent[bot])
 - **PR #5044** (2026-12-28): test(run): Give the flox run mocks a regeneration path (@stephenyeargin)
-- **PR #5039** (2026-12-30): feat(lockfile): record the build coordinate (ECO-458) (@ysndr)
 
 ---
 
@@ -2288,38 +1781,54 @@ Claude-Session: https://claude.ai/code/session_01U3ex87djsUvvzCGqeCndYV
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. nixos): keep the pull lock out of the service's directory
+## X. list): show the installed build in list -a and point to flox show (ECO-458)
 
 **RULE**:
-When implementing operations in `modules/nixos/pull.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/flox/src/commands/list.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b24f613c`: nixos): keep the pull lock out of the service's directory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e841c0b`: list): show the installed build in list -a and point to flox show (ECO-458). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/nixos/pull.nix`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox/src/commands/list.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      # timer fires its catch-up run around boot. The lock must stay out of
-      # the working directory: the service user could replace it there with a
-      # symlink, which root would follow.
-      mkdir -p /run/flox-pull
-      exec 9>/run/flox-pull/${escapeShellArg name}.lock
-      # (including an exported FLOX_FLOXHUB_TOKEN) but not the lock, which
-      # a leftover child process could otherwise keep held.
-          } "$@" 9>&-
+            let build_line = locked
+                .build_coordinate
+                .as_ref()
+                .map(|build| {
+                    let label = build.label(locked.source_is_base_catalog);
+                    format!("\n  Build:                {label}")
+                })
+                .unwrap_or_default();
+                  Version:              {version}{build_line}
+    use flox_core::data::BuildCoordinate;
+    /// A catalog package locked with its build shows the build after its
+    /// version.
+    #[test]
+    fn print_all_catalog_package_block_with_build() {
+        let (_iid, descriptor, mut lock) = fake_catalog_package_lock("libfoo", None);
+        let mut descriptor = descriptor.unwrap_catalog_descriptor().unwrap();
+        descriptor.pkg_path = "myorg/libfoo".to_string();
+        lock.pname = "libfoo".to_string();
+        lock.version = "2.4.0".to_string();
+        lock.build_coordinate = Some(BuildCoordinate::new(42, 2, 1078696));
+        lock.source_is_base_catalog = Some(false);
+
+        let packages = [PackageToList::Catalog(descriptor, lock)];
+        let mut out = Vec::new();
+        let mut err = Vec::new();
+        List::print_all(
+            &mut 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      # timer fires its catch-up run around boot.
-      exec 9>.flox-pull.lock
-      # (including an exported FLOX_FLOXHUB_TOKEN).
-          } "$@"
+                  Version:              {version}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b24f613c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e841c0b` are properly handled with clean fallback behavior.

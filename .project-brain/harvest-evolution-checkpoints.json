@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T19:47:31.815Z",
+  "last_updated": "2027-01-01T20:04:46.958Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -468,7 +468,7 @@
       "staged_for_review": 1
     },
     "flox-flox-learnings.md": {
-      "processed_at": "2026-12-30T20:33:51.131Z",
+      "processed_at": "2027-01-01T20:04:41.283Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1058,7 +1058,7 @@
       "staged_for_review": 0
     },
     "meshery-meshery-learnings.md": {
-      "processed_at": "2026-12-31T12:27:16.504Z",
+      "processed_at": "2027-01-01T20:04:44.241Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4443,7 +4443,7 @@
       "staged_for_review": 1
     },
     "hf-strata-engine-qwen4-35b-a3b-strata-learnings.md": {
-      "processed_at": "2026-12-18T10:18:34.992Z",
+      "processed_at": "2027-01-01T20:04:43.313Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5603,7 +5603,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15372,
+  "total_dossiers_evaluated": 15375,
   "total_canonical_promoted": 1334,
-  "total_staged_for_review": 11371
+  "total_staged_for_review": 11373
 }
