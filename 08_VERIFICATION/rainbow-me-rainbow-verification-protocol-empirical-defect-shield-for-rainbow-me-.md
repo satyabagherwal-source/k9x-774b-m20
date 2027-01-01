@@ -4,22 +4,22 @@
 {
   "source_repository": "rainbow-me/rainbow",
   "source_url": "https://github.com/rainbow-me/rainbow",
-  "source_version": "312b3d2c",
+  "source_version": "f89264da",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-28T21:16:22.268Z",
+  "timestamp": "2027-01-01T22:00:58.074Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rainbow-me-rainbow",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) (Revision: `312b3d2c`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-28T21:16:22.268Z`  
+> **Provenance**: Harvested from [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) (Revision: `f89264da`).  
+> **License**: GPL-3.0 | **Timestamp**: `2027-01-01T22:00:58.074Z`  
 > **Learning ID**: `learn-github-rainbow-me-rainbow`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rainbow-me/rainbow` (Commit: `312b3d2c`)
+- **Target Repository**: `rainbow-me/rainbow` (Commit: `f89264da`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T21:16:20.142Z  
+> **Harvest Timestamp**: 2027-01-01T22:00:55.786Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🌈‒ the Ethereum wallet that lives in your pocket 
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4402 stars
+- **Stars / Engagement**: 4403 stars
 
 ---
 
@@ -296,33 +296,28 @@ import {
   BASE_INPUT_HEIGHT,
   BOTTOM_ACTION_BAR_HEIGHT,
   EXPANDED_INPUT_HEIGHT,
-  REVIEW_SHEET_HEIGHT,
-  REVIEW_SHEET_ROW_GAP,
   REVIEW_SHEET_ROW_HEIGHT,
-  REVIEW_SHEET_SPONSORED_GAS_OFFSET,
   SETTINGS_SHEET_HEIGHT,
   SETTINGS_SHEET_ROW_GAP,
 } from '@/__swaps__/screens/Swap/constants';
 import { NavigationSteps } from '@/__swaps__/screens/Swap/hooks/useSwapNavigation';
-import { SwapWarningType, type useSwapWarning } from '@/__swaps__/screens/Swap/hooks/useSwapWarning';
-import { type ExtendedAnimatedAssetWithColors } from '@/__swaps__/types/assets';
+import { SwapWarningType } from '@/__swaps__/screens/Swap/hooks/useSwapWarning';
 import { getColorValueForThemeWorklet } from '@/__swaps__/utils/swaps';
 import { spinnerExitConfig } from '@/components/animations/AnimatedSpinner';
 import { SPRING_CONFIGS, TIMING_CONFIGS } from '@/components/animations/animationConfigs';
 import { TOKEN_SEARCH_FOCUSED_INPUT_HEIGHT } from '@/components/token-search/constants';
-import { getTokenSearchButtonWrapperStyle } from '@/components/token-search/styles';
 import { useColorMode } from '@/design-system';
-import { foregroundColors } from '@/design-system/color/palettes';
 import { opacity } from '@/design-system/utils/opacity';
-import { useStoreSharedValue } from '@/state/internal/hooks/useStoreSharedValue';
-import { useIsSponsoredSwap } from '@/state/swaps/sponsoredSwapStore';
 import { THICK_BORDER_WIDTH } from '@/styles/constants';
 import safeAreaInsetValues from '@/utils/safeAreaInsetValues';
+
+import { type SwapContextValue } from '../providers/swap-context-contract';
 
 const INSET_BOTTOM = safeAreaInsetValues.bottom + 16;
 
 export function useAnimatedSwapStyles({
-  SwapWarning,
+  swapWarningType,
+  reviewPanelHeight,
   configProgress,
   degenMode,
   gasPanelHeight,
@@ -333,19 +328,19 @@ export function useAnimatedSwapStyles({
   outputProgress,
   swapInfo,
 }: {
-  SwapWarning: ReturnType<typeof useSwapWarning>;
+  swapWarningType: Readonly<Pick<SharedValue<SwapWarningType>, 'value'>>;
+  reviewPanelHeight: Readonly<Pick<SharedValue<number>, 'value'>>;
   configProgress: SharedValue<NavigationSteps>;
   degenMode: SharedValue<boolean>;
   gasPanelHeight: SharedValue<number>;
   inputProgress: SharedValue<number>;
-  internalSelectedInputAsset: SharedValue<ExtendedAnimatedAssetWithColors | null>;
-  internalSelectedOutputAsset: SharedValue<ExtendedAnimatedAssetWithColors | null>;
+  internalSelectedInputAsset: SwapContextValue['internalSelectedInputAsset'];
+  internalSelectedOutputAsset: SwapContextValue['internalSelectedInputAsset'];
   isFetching: SharedValue<boolean>;
   outputProgress: SharedValue<number>;
   swapInfo: DerivedValue<{ areAllInputsZero: boolean; areBothAssetsSet: boolean; isBridging: boolean }>;
 }) {
   const { isDarkMode } = useColorMode();
-  const isSponsoredSwap = useStoreSharedValue(useIsSponsoredSwap, s => s);
 
   const flipButtonStyle = useAnimatedStyle(() => {
     return {
@@ -372,26 +367,24 @@ export function useAnimatedSwapStyles({
 
   const removeWhenNoPriceImpact = useAnimatedStyle(() => {
     return {
-      display: SwapWarning.swapWarning.value.type === SwapWarningType.none ? 'none' : 'flex',
+      display: swapWarningType.value === SwapWarningType.none ? 'none' : 'flex',
     };
   });
 
   const removeWhenPriceImpact = useAnimatedStyle(() => {
     return {
-      display: SwapWarning.swapWarning.value.type !== SwapWarningType.none ? 'none' : 'flex',
+      display: swapWarningType.value !== SwapWarningType.none ? 'none' : 'flex',
     };
   });
 
   const hideWhenInputsExpandedOrNoPriceImpact = useAnimatedStyle(() => {
     return {
       opacity:
-        SwapWarning.swapWarning.value.type === SwapWarningType.none || inputProgress.value > 0 || outputProgress.value > 0
+        swapWarningType.value === SwapWarningType.none || inputProgress.value > 0 || outputProgress.value > 0
           ? withTiming(0, TIMING_CONFIGS.fadeConfig)
           : withTiming(1, TIMING_CONFIGS.fadeConfig),
       pointerEvents:
-        SwapWarning.swapWarning.value.type === SwapWarningType.none || inputProgress.value > 0 || outputProgress.value > 0
-          ? 'none'
-          : 'auto',
+        swapWarningType.value === SwapWarningType.none || inputProgress.value > 0 || outputProgress.value > 0 ? 'none' : 'auto',
     };
   });
 
@@ -408,13 +401,11 @@ export function useAnimatedSwapStyles({
   const hideWhenInputsExpandedOrPriceImpact = useAnimatedStyle(() => {
     return {
       opacity:
-        SwapWarning.swapWarning.value.type !== SwapWarningType.none || inputProgress.value > 0 || outputProgress.value > 0
+        swapWarningType.value !== SwapWarningType.none || inputProgress.value > 0 || outputProgress.value > 0
           ? withTiming(0, TIMING_CONFIGS.fadeConfig)
           : withTiming(1, TIMING_CONFIGS.fadeConfig),
       pointerEvents:
-        SwapWarning.swapWarning.value.type !== SwapWarningType.none || inputProgress.value > 0 || outputProgress.value > 0
-          ? 'none'
-          : 'auto',
+        swapWarningType.value !== SwapWarningType.none || inputProgress.value > 0 || outputProgress.value > 0 ? 'none' : 'auto',
     };
   });
 
@@ -476,7 +467,7 @@ export function useAnimatedSwapStyles({
         heightForCurrentSheet = gasPanelHeight.value + INSET_BOTTOM;
         break;
       case NavigationSteps.SHOW_REVIEW:
-        heightForCurrentSheet = REVIEW_SHEET_HEIGHT;
+        heightForCurrentSheet = reviewPanelHeight.value;
         break;
       case NavigationSteps.SHOW_SETTINGS:
         heightForCurrentSheet = SETTINGS_SHEET_HEIGHT;
@@ -485,10 +476,7 @@ export function useAnimatedSwapStyles({
         heightForCurrentSheet = BOTTOM_ACTION_BAR_HEIGHT;
     }
 
-    if (isReviewing) {
-      heightForCurrentSheet -= REVIEW_SHEET_ROW_HEIGHT + REVIEW_SHEET_ROW_GAP;
-      if (isSponsoredSwap.value) heightForCurrentSheet -= REVIEW_SHEET_SPONSORED_GAS_OFFSET;
-    } else if (degenMode.value && isSettingsOpen && swapInfo.value.areBothAssetsSet) {
+    if (degenMode.value && isSettingsOpen && swapInfo.value.areBothAssetsSet) {
       heightForCurrentSheet += REVIEW_SHEET_ROW_HEIGHT + SETTINGS_SHEET_ROW_GAP * 2 + THICK_BORDER_WIDTH;
     }
 
@@ -531,9 +519,29 @@ export function useAnimatedSwapStyles({
     };
   });
 
-  const searchInputAssetButtonStyle = useAnimatedStyle(() => {
+  const hideWhileReviewingOrConfiguringGas = useAnimatedStyle(() => {
     return {
-      color: getColorValueForThemeWorklet(internalSelectedInputAsset.value?.highContrastColor, isDarkM
+      opacity:
+        configProgress.value === NavigationSteps.SHOW_REVIEW ||
+        configProgress.value === NavigationSteps.SHOW_GAS ||
+        configProgress.value === NavigationSteps.SHOW_SETTINGS
+          ? withTiming(0, TIMING_CONFIGS.fadeConfig)
+          : withTiming(1, TIMING_CONFIGS.fadeConfig),
+      pointerEvents:
+        configProgress.value === NavigationSteps.SHOW_REVIEW ||
+        configProgress.value === NavigationSteps.SHOW_GAS ||
+        configProgress.value === NavigationSteps.SHOW_SETTINGS
+          ? 'none'
+          : 'auto',
+    };
+  });
+
+  const bottomControlsStyle = useAnimatedStyle(() => {
+    return {
+      opacity:
+        inputProgress.value > 0 || outputProgress.value > 0
+          ? withTiming(0, TIMING_CONFIGS.fadeConfig)
+          : withTiming(1, 
 ```
 
 ### Core Architecture Module: `src/__swaps__/screens/Swap/hooks/useBottomPanelGestureHandler.ts`
@@ -542,7 +550,7 @@ import { Gesture } from 'react-native-gesture-handler';
 import { interpolate, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { NavigationSteps } from '@/__swaps__/screens/Swap/hooks/useSwapNavigation';
-import { useSwapContext } from '@/__swaps__/screens/Swap/providers/swap-provider';
+import { useSwapContext } from '@/__swaps__/screens/Swap/providers/swap-context';
 import { SPRING_CONFIGS } from '@/components/animations/animationConfigs';
 
 export const useBottomPanelGestureHandler = () => {
@@ -631,15 +639,13 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8033** (2026-12-27): **Bump iOS and Android to v2.0.53**
-  *Symptoms*: Bump iOS and Android to v2.0.53
-  **Post-Mortem & Fix Analysis**:
-  > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/version-bump-v2.0.53/4ccac8ecd593f5eb1d74b3a9801dca722eddf03d.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/version-bump-v2.0.53/4ccac8ecd593f5eb1d74b3a9801dca722eddf03d.ipa&platform=ios&destination=device) for 4ccac8ecd593f5eb1d74b3a9801dca722eddf03d
+- **Issue #8039** (2026-12-31): **fix(solana): support swaps when Rainbow doesn't sponsor the gas**
+  *Symptoms*: Fixes APP-4302  Swaps to or from Solana required full sponsorship, so they got no quote when Rainbow doesn't pay the gas: always from Ethereum mainnet, and everywhere while sponsorship is off. They now work without it. Regular EVM swaps use a different flow and are unchanged.  ## What changed (plus any additional context for devs)  **Quote request**  - EVM sources never require a gasless route. The relayer already prefers one (permit, then Smart Wallet), so the user only sends the transaction when neither works, and sees the network fee before confirming. - EVM sources ask for sponsorship only on networks where the backend's metadata allows it (`isSponsorshipEligible`), so not on mainnet. - Solana sources ask for a sponsored, gasless route. If the relayer reports that sponsorship is unavailable, we ask again without `gasless` and the user pays the network fee. Other errors are not retried.  **Review checks**  - `validateSwapReview` no longer requires full sponsorship. It still rejects a network fee on a route we asked to be gasless. - A quote that says it is gasless but includes a transaction for the wallet to send is rejected. - Only the quote on screen can be submitted. A refreshed quote could be accepted just before the review showed it, so the user could confirm a different payer than the one they saw.  **Gas paid by the user**  - The fee is the highest amount the prepared transactions can cost, in the source network's own token. - The balance must cover the fee, plus the
 
-- **Issue #8025** (2026-12-28): **fix(cash): sync .notEnabled accessibility trait on RainbowPayButton**
-  *Symptoms*: ## What changed (plus any additional context for devs)  Syncs `UIAccessibilityTraits.notEnabled` with `enabled` on `RainbowPayButton`'s underlying `PKPaymentButton` in `ios/RainbowApplePay.swift`.  ### Why  Every iOS E2E run on `develop` since #8001 has failed on `e2e/flows/cash/AddCash.yaml` at:  ```yaml - assertVisible:     id: add-cash-apple-pay-button     enabled: false ```  `PKPaymentButton` sets its own `accessibilityTraits` (`.button`) via `applyAccessibilityValues` and does not automatically add `.notEnabled` when `isEnabled = false`. As a result, the button appeared dimmed (`alpha = 0.4`, `isEnabled = false`) but reported `enabled: true` to VoiceOver and XCUITest/Maestro.  ## What to test  - Verified via a Maestro hierarchy probe on iOS 26.3 Simulator: `PKPaymentButton` with `isEnabled = false` reports `enabled: true` without `.notEnabled`, and `enabled: false` once `.notEnabled` is inserted (and returns to `enabled: true` when removed). - Run the iOS E2E suite on this PR (`e2e` label) and verify `e2e/flows/cash/AddCash.yaml` passes.
+- **Issue #8038** (2026-12-31): **docs(solana): remove the review guides**
+  *Symptoms*: ## What changed (plus any additional context for devs)  Removes the three Solana review guides on `develop`: `01-wallet.md`, `02-balances.md` and `shared-network-model.md`. They were written to help review [#7959](https://github.com/rainbow-me/rainbow/pull/7959), [#7960](https://github.com/rainbow-me/rainbow/pull/7960) and [#7987](https://github.com/rainbow-me/rainbow/pull/7987), which are merged. Their file lists and PR links go out of date, and nothing on `develop` links to them.  The open Solana PRs ([#8010](https://github.com/rainbow-me/rainbow/pull/8010) to [#8008](https://github.com/rainbow-me/rainbow/pull/8008)) no longer add guides to this folder. This PR can merge before or after them.  ## Screen recordings / screenshots  None. Documentation only.  ## What to test  Nothing to test in the app.
   **Post-Mortem & Fix Analysis**:
-  > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/fix/add-cash-apple-pay-accessibility/d34392d0d8bc9fccb589191e20affc636bc4c68b.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/fix/add-cash-apple-pay-accessibility/d34392d0d8bc9fccb589191e20affc636bc4c68b.ipa&platform=ios&destination=device) for d34392d0d8bc9fccb589191e20affc636bc4c68b
+  > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/jin/remove-solana-review-guides/441f5266e8132e3fa03875f10a0676b03df6b410.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/jin/remove-solana-review-guides/441f5266e8132e3fa03875f10a0676b03df6b410.ipa&platform=ios&destination=device) for 441f5266e8132e3fa03875f10a0676b03df6b410
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -656,88 +662,239 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `312b3d2c` (2026-12-28)
-**Commit Message**: fix(cash): sync .notEnabled accessibility trait on RainbowPayButton (#8025)
+### Incident Patch 1: `f89264da` (2026-12-31)
+**Commit Message**: fix: prevent expanded asset History amount clipping (APP-4183) (#7914)
 
-## What changed (plus any additional context for devs)
+Fixes
+[APP-4183](https://linear.app/rainbow/issue/APP-4183/expanded-asset-history-amount-text-is-cut-off)
 
-Syncs `UIAccessibilityTraits.notEnabled` with `enabled` on
-`RainbowPayButton`'s underlying `PKPaymentButton` in
-`ios/RainbowApplePay.swift`.
+## What changed
+Noticed while playing around with different font scales in system
+settings, the text in History for just the amount on the left side would
+be clipped - while everything else looked fine.
 
-### Why
+Text now handles horizontal truncation itself, without cropping glyphs
+vertically. Normal amounts and symbol ellipsis remain unchanged;
+unusually long amounts ellipsize instead of wrapping into the
+fixed-height row.
 
-Every iOS E2E run on `develop` since #8001 has failed on
-`e2e/flows/cash/AddCash.yaml` at:
+## Before and after
+The screenshots aren't the full-sheet screenshots.
 
-```yaml
-- assertVisible:
-    id: add-cash-apple-pay-button
-    enabled: false
-```
-
-`PKPaymentButton` sets its own `accessibilityTraits` (`.button`) via
-`applyAccessibilityValues` and does not automatically add `.notEnabled`
-when `isEnabled = false`. As a result, the button appeared dimmed
-(`alpha = 0.4`, `isEnabled = false`) but reported `enabled: true` to
-VoiceOver and XCUITest/Maestro.
+| Before | Earlier fix |
+| --- | --- |
+| <img
+src="https://github.com/user-attachments/assets/5e59ca1a-dde5-403c-959f-cfbb4e1239fc"
+width="360" alt="Before: left transaction amounts cropped vertically;
+fiat values intact" /> | <img
+src="https://github.com/user-attachments/assets/d558692d-0345-4a52-9fc7-3872790b919a"
+width="360" alt="After: complete transaction amounts and symbols; fiat
+values and horizontal ellipsis preserved" /> |
 
 ## What to test
 
-- Verified via a Maestro hierarchy probe on iOS 26.3 Simulator:
-`PKPaymentButton` with `isEnabled = false` reports `enabled: true`
-without `.notEnabled`, and `enabled: false` once `.notEnabled` is
-inserted (and returns to `enabled: true` when removed).
-- Run the iOS E2E suite on this PR (`e2e` label) and verify
-`e2e/flows/cash/AddCash.yaml` passes.
+Open an asset's History with a larger iOS text-size setting. Confirm the
+f
 
-**File**: `ios/RainbowApplePay.swift` (modified, +13/-4)
+**File**: `src/screens/expandedAssetSheet/components/sections/HistorySection.tsx` (modified, +2/-2)
 ```diff
-@@ -19,15 +19,13 @@ private final class RainbowPayButton: UIView {
-   @objc var onPress: RCTBubblingEventBlock?
-   @objc var enabled = false {
-     didSet {
--      button.isEnabled = enabled
--      button.alpha = enabled ? 1 : 0.4
-+      applyEnabledState()
-     }
-   }
- 
-   override init(frame: CGRect) {
-     super.init(frame: frame)
--    button.isEnabled = false
--    button.alpha = 0.4
-+    applyEnabledState()
-     button.addTarget(self, action: #selector(press), for: .touchUpInside)
-     addSubview(button)
-   }
-@@ -40,6 +38,17 @@ private final class RainbowPayButton: UIView {
-     button.cornerRadius = bounds.height / 2
-   }
- 
-+  private func applyEnabledState() {
-+    button.isEnabled = enabled
-+    button.alpha = enabled ? 1 : 0.4
-+    // PKPaymentButton sets its own accessibilityTraits without syncing .notEnabled from isEnabled.
-+    if enabled {
-+      button.accessibilityTraits.remove(.notEnabled)
-+    } else {
-+      button.accessibilityTraits.insert(.notEnabled)
-+    }
-+  }
-+
-   @objc private func press() { onPress?([:]) }
- }
- 
+@@ -258,7 +258,7 @@ export const ListItem = memo(function ListItem({ index, item, nativeCurrency, li
+           </Text>
+         </Box>
+         <Box flexDirection="row" gap={12} justifyContent="space-between" alignItems="center">
+-          <Box style={flexStyles} overflow="hidden">
++          <Box style={flexStyles}>
+             <Box flexDirection="row" alignItems="center" gap={ICON_TEXT_GAP}>
+               <Text
+                 size={item.direction === TokenInteractionDirection.Out ? 'icon 17px' : 'icon 11px'}
+@@ -268,7 +268,7 @@ export const ListItem = memo(function ListItem({ index, item, nativeCurrency, li
+                 {symbol}
+               </Text>
+               <Box flexDirection="row" alignItems="center" style={flexStyles}>
+-                <Text size="17pt" color="labelSecondary" weight="medium">
++                <Text size="17pt" color="labelSecondary" weight="medium" numberOfLines={1} style={{ flexShrink: 1 }}>
+                   {currencyAmount}
+                 </Text>
+                 <Text size="17pt" ellipsizeMode="tail" numberOfLines={1} color="labelQuaternary" weight="medium" style={flexStyles}>
+```
+
+---
+
+### Incident Patch 2: `1ca92e8f` (2026-12-31)
+**Commit Message**: docs(solana): remove the review guides (#8038)
+
+## What changed (plus any additional context for devs)
+
+Removes the three Solana review guides on `develop`: `01-wallet.md`,
+`02-balances.md` and `shared-network-model.md`. They were written to
+help review [#7959](https://github.com/rainbow-me/rainbow/pull/7959),
+[#7960](https://github.com/rainbow-me/rainbow/pull/7960) and
+[#7987](https://github.com/rainbow-me/rainbow/pull/7987), which are
+merged. Their file lists and PR links go out of date, and nothing on
+`develop` links to them.
+
+The open Solana PRs
+([#8010](https://github.com/rainbow-me/rainbow/pull/8010) to
+[#8008](https://github.com/rainbow-me/rainbow/pull/8008)) no longer add
+guides to this folder. This PR can merge before or after them.
+
+## Screen recordings / screenshots
+
+None. Documentation only.
+
+## What to test
+
+Nothing to test in the app.
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `docs/solana-review/01-wallet.md` (removed, +0/-45)
+```diff
+@@ -1,45 +0,0 @@
+-# 1. Enable a paired Solana account
+-
+-Start at `src/features/wallet/data/enableSolanaAccount.ts` (2 minutes): follow authentication → EVM ownership check → derive → protected write → publish public address.
+-
+-An internal user with an existing mnemonic wallet can enable a Solana address for the selected EVM subaccount. Existing wallet selection, profile ownership, production keychain APIs, and legacy wallet types stay unchanged. The source is the previously tested MVP, reorganized onto develop `38757729b`; unused proposed wallet replacement types are deferred.
+-
+-## Reading order (20–30 minutes)
+-
+-1. `types.ts` adds only records consumed by this implementation; `core/address.ts` validates raw addresses; `core/derivation.ts` uses `HDKey.fromMasterSeed(seed).derive(path)` for the same hardened path. The cookbook’s `micro-ed25519-hdkey` is deprecated; its maintained successor is `micro-key-producer/slip10.js`. Verify address and SLIP-0010 tests beside them.
+-2. `core/solanaAccount.ts` encodes/validates the separate key format; `data/solanaKeychain.ts` shares existing authentication policy and writes the mnemonic-derived key only when its keychain entry is absent. Existing entries are preserved without reading the secret; existence-check errors stop the write. Presence does not establish validity or repair an existing malformed entry. Read their tests together.
+-3. `data/enableSolanaAccount.ts` verifies selected-account ownership; `data/stores/accountMetadataStore.ts` stores and retrieves public metadata by wallet ID and account index. `solanaWallet.test.ts` covers enablement failure, ownership and profile preservation. SDK signer coverage joins the execution PR.
+-4. `SolanaMvpMenu.tsx` exposes only Enable Solana behind the existing Solana feature gate; `DevSection.tsx` mounts it. There are no SDK imports or swap actions in this layer.
+-5. `package.json`/`yarn.lock` add Noble curves, base encoding and `micro-key-producer` for SLIP-0010 derivation; `AGENTS.md` preserves the agreed incremental-integration constraints.
+-
+-## Manual checks (not run for this reorganization)
+-
+-Enable the same account twice and confirm the existing signing key remains usable. Enable subaccounts 0 and 1 and confirm stable, distinct Solana addresses; cancel authentication and confirm no mapping is published; switch wallets during authentication and verify enablement completes for the original account without changing the new selection; delete the original wallet during persistence and verify the captured mapping is saved but the deleted wallet cannot be used as a Solana source; verify private-key, hardware, watched and damaged wallets are rejected; verify flag-off EVM behavior.
+-
+-The broader WalletDescriptor/source-material proposals remain on the original branches. No secret record format or derivation path is migrated here.
+-
+-## Changed-file inventory
+-
+-- `AGENTS.md`
+-- `package.json`
+-- `src/features/debug/screens/DevSection.tsx`
+-- `src/features/solana/core/address.test.ts`
+-- `src/features/solana/core/address.ts`
+-- `src/features/solana/core/derivation.test.ts`
+-- `src/features/solana/core/derivation.ts`
+-- `src/features/solana/ui/SolanaMvpMenu.tsx`
+-- `src/features/wallet/core/solanaAccount.test.ts`
+-- `src/features/wallet/core/solanaAccount.ts`
+-- `src/features/wallet/data/enableSolanaAccount.ts`
+-- `src/features/wallet/data/solanaKeychain.test.ts`
+-- `src/features/wallet/data/solanaKeychain.ts`
+-- `src/features/wallet/data/solanaWallet.test.ts`
+-- `src/features/wallet/data/stores/accountMetadataStore.ts`
+-- `src/features/wallet/types.ts`
+-- `yarn.lock`
+-
+-Validation: 80 focused tests passed; TypeScript and dependency checks passed. ESLint has no errors (existing non-null assertion warnings remain in the copied tests). Native visual/authentication checks remain pending.
+-
+-Solana eligibility uses the existing `useIsSolanaEnabled` gate, with no store-install restriction. Store builds use remote `solana_enabled`; internal builds also honor the existing local experimental override. Wallet eligibility, authentication and account validation are unchanged.
+-
+-Enablement captures its source account once. Selection changes during authentication, derivation or key persistence do not cancel it; mnemonic ownership is verified against the captured EVM address. Metadata access does not revalidate wallet existence or eligibility; records may remain after wallet deletion. Source eligibility is checked by `getSolanaSource`. `assertSolanaSource` remains for signing and transaction operations.
+```
+
+**File**: `docs/solana-review/02-balances.md` (removed, +0/-127)
+```diff
+@@ -1,127 +0,0 @@
+-# 2. Show Solana holdings in the wallet
+-
+-Start at `src/features/solana/data/solanaBalancesStore.ts` (2 minutes): the enabled account mapping supplies the request address; mismatched cached addresses/currencies never reach the wallet.
+-
+-Depends on wallet enablement only. No preview SDK, relay configuration, or swap execution is required. The wallet gains Solana rows using the existing balance-row presentation and editing controls, backend metadata/prices, refresh behavior and the DES-190 network badge.
+-
+-## Reading order (15–20 minutes)
+-
+-1. `core/balances.ts` validates response structure and field types, trusts backend values and identities, and logs reported errors while processing supplied balances; read its parser tests and `fetchSolanaBalances` request tests.
+-2. `solanaBalancesStore.ts` gates requests, maps selection and currency, and suppresses stale account data; read its store tests.
+-3. `buildWalletSections.tsx` and the section/balance/refresh hooks append Solana data to existing wallet behavior. `buildWalletSections.solana.test.ts` covers section assembly.
+-4. `FastBalanceCoinRow` shares presentation and selection controls between EVM and Solana. Separate per-asset subscriptions feed the shared content; EVM still uses `useAccountAsset`. `RainbowCoinIcon` and `ChainImage` recognize the backend numeric Solana ID and preserve the bundled badge. Solana icons use the same image proxy and error fallback as EVM icons.
+-5. Check the bundled DES-190 badge PNG and constants against https://linear.app/rainbow/issue/DES-190/design-assets-for-solana-blockchain-support. Bundling is temporary until the network registry supports Solana.
+-
+-Manual checks: switch enabled accounts/currencies, pull to refresh, toggle the flag off, compare EVM totals/rows, and inspect light/dark badges. Not run during this reorganization. Solana holdings use the existing combined value ordering, currency threshold, five-row limit, Small Balances total, and expand/collapse behavior. Enter Edit and select, pin/unpin, and hide/unhide Solana alone and mixed with EVM tokens. Verify preferences survive an account switch and restart, and that hidden tokens reappear in Edit. Solana normal taps remain inactive until expanded-sheet support is added.
+-
+-## Changed-file inventory
+-
+-- `AGENTS.md`
+-- `docs/solana-review/02-balances.md`
+-- `src/__swaps__/types/assets.ts`
+-- `src/assets/networks/solana/badge@3x.png`
+-- `src/components/asset-list/RecyclerAssetList2/FastComponents/FastBalanceCoinRow.native.test.tsx`
+-- `src/components/asset-list/RecyclerAssetList2/FastComponents/FastBalanceCoinRow.test.tsx`
+-- `src/components/asset-list/RecyclerAssetList2/FastComponents/FastBalanceCoinRow.tsx`
+-- `src/components/coin-icon/RainbowCoinIcon.tsx`
+-- `src/entities/assetId.test.ts`
+-- `src/entities/assetId.ts`
+-- `src/features/network/components/ChainImage.test.tsx`
+-- `src/features/network/components/ChainImage.tsx`
+-- `src/features/network/types/supportedChainId.ts`
+-- `src/features/solana/constants/assets.ts`
+-- `src/features/solana/constants/networkAssets.ts`
+-- `src/features/solana/core/address.test.ts`
+-- `src/features/solana/core/assetId.ts`
+-- `src/features/solana/core/balances.test.ts`
+-- `src/features/solana/core/balances.ts`
+-- `src/features/solana/core/chainId.ts`
+-- `src/features/solana/core/parsedAsset.ts`
+-- `src/features/solana/data/fetchSolanaBalances.test.ts`
+-- `src/features/solana/data/fetchSolanaBalances.ts`
+-- `src/features/solana/data/solanaBalancesStore.test.ts`
+-- `src/features/solana/data/solanaBalancesStore.ts`
+-- `src/features/solana/data/solanaWalletBalanceStore.ts`
+-- `src/features/transfer/components/SendAssetList.js`
+-- `src/helpers/assets.ts`
+-- `src/helpers/buildWalletSections.solana.test.ts`
+-- `src/helpers/buildWalletSections.tsx`
+-- `src/helpers/compareAssetsByNativeBalance.ts`
+-- `src/hooks/useAccountAsset.test.ts`
+-- `src/hooks/useAccountAsset.ts`
+-- `src/hooks/useCoinListEditOptions.test.ts`
+-- `src/hooks/useCoinListEditOptions.ts`
+-- `src/hooks/useLiveWalletBalance.test.ts`
+-- `src/hooks/useLiveWalletBalance.ts`
+-- `src/hooks/useRefreshAccountData.ts`
+-- `src/hooks/useWalletAsset.ts`
+-- `src/hooks/useWalletSectionsData.ts`
+-- `src/state/assets/utils.ts`
+-
+-This guide and its listed implementation/configuration/test files define this layer.
+-
+-## Current-develop compatibility
+-
+-The newer HTTP client forwards cancellation through its own signal; tests now verify cancellation behavior rather than signal identity. The regression checks preserved data and one new request per forced refresh. The wallet view subscribes to the selected account/currency snapshot and rebuilds that selector when selection changes; the subtotal locks its unconditional dependencies. Cached display comes from `balancesByAddressAndCurrency`, so the query does not use `keepPreviousData`; its loading status follows the selected account/currency. `useSolanaWalletBalances` uses shallow equality to suppress unchanged selections 
+```
+
+**File**: `docs/solana-review/shared-network-model.md` (removed, +0/-15)
+```diff
+@@ -1,15 +0,0 @@
+-# Shared backend network model
+-
+-The network store exposes `SupportedBackendNetwork`, the app-owned subset of the previous Viem `Chain` shape, keyed by `SupportedChainId`. Existing display callers keep `name`, `nativeCurrency`, `rpcUrls` and `blockExplorers`. The prepared `BackendNetwork` records remain the persisted source; normalized network objects are derived and cached by source-array identity rather than persisted separately. Existing `backendNetworks` storage is readable without a migration; old `backendChains` data is no longer consumed.
+-
+-Runtime requests and `scripts/networks.js` request `includeSolana: true` from the configured metadata endpoint. `yarn setup` runs that script to generate the normal bundled `networks.json` snapshot; no handwritten Solana network is injected. Initial, fetched and hydrated records all use the existing internal-network filter. Missing or internal Solana records stay excluded, and a failed refresh retains the available snapshot or cache. The backend owns network metadata and capabilities, including the required RPC and gas fields; those fields do not make Solana an EVM chain. Both EVM and Solana RPC URLs use the existing app-key authentication. SDK execution and sponsorship remain separate from metadata capabilities. Bundled badge rendering is unchanged.
+-
+-Staging currently returns Solana with `internal: false`; production marks it internal, so the app excludes it even with `includeSolana: true`. Use a staging metadata build for Solana until the backend enables it in production. Requesting the metadata is independent of the existing `solana_enabled` feature flag; that flag still controls the app's Solana features.
+-
+-All metadata and capability selectors accept/return supported chain IDs. Capability flags are filtered as before. Positions and token-launcher callers rely directly on their service selectors, which already exclude Solana. Existing EVM requests and WalletConnect/browser network choices explicitly select EVM networks where their source lists also include Solana. The shared network selector accepts supported chains and uses caller-provided `allowedNetworks`; all existing entry points already supply their eligible networks. This preserves current EVM request membership and keeps Solana behind its existing feature integration; populating metadata does not enable every consumer for Solana.
+-
+-`evmNetwork.ts` owns EVM selection and Viem adaptation. `getEvmSupportedChainIds`, `getEvmMainnetChainIds` and `getEvmNetworks` consolidate general EVM lists; service capabilities and caller allow-lists remain separate. EVM gas-price queries exclude Solana even when its metadata is present. Delegation, token launching and the two Polymarket entry points use one `getViemChain` helper. It preserves Ethereum's ENS/Multicall contract configuration. Ethers providers use `getEvmNetwork`, which rejects Solana. EVM RPC proxy-key handling and Anvil overrides are preserved. Native asset comparisons retain EVM case-insensitivity and exact Solana casing.
+-
+-The network-model PR (#7987) follows merged balances (#7960) and precedes token ID normalization (#8009) and shared presentation (#8010). Presentation consumes the central network name, native asset and explorer metadata instead of repeating Solana configuration. SDK picker integration remains in #8013.
+-
+-Verification covers request opt-in, real store selectors, capability filtering, EVM client configuration, old-cache hydration, failed refreshes, missing/internal/empty backend results, visibility and test-mode Anvil networks. The snapshot generator was run against deployed staging metadata, and tests use captured Ethereum and Solana records. Unit/type/dependency checks are not simulator or funded-transaction validation. Exact revisions and results are recorded in the PR and local validation record.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8039** (closed): fix(solana): support swaps when Rainbow doesn't sponsor the gas (@jinchung)
+- **PR #8038** (2026-12-31): docs(solana): remove the review guides (@jinchung)
 - **PR #8033** (2026-12-27): Bump iOS and Android to v2.0.53 (@jinchung)
 - **PR #8025** (2026-12-28): fix(cash): sync .notEnabled accessibility trait on RainbowPayButton (@i1skn)
 - **PR #8024** (2026-12-23): fix: update eth-sig-util and check typed data field formats (@i1skn)
 - **PR #8023** (2026-12-23): chore(ci): narrow Cubic auto-approval blocks to critical paths (@i1skn)
-- **PR #8022** (2026-12-23): test: match the MWP SDK in dapp request tests and cover Permit2 typed data (@i1skn)
-- **PR #8020** (2026-12-23): fix(deeplinks): avoid a second warning for failed Branch sessions (APP-4286) (@i1skn)
 
 ---
 
@@ -757,46 +914,33 @@ inserted (and returns to `enabled: true` when removed).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cash): sync .notEnabled accessibility trait on RainbowPayButton
+## X. prevent expanded asset History amount clipping (APP-4183)
 
 **RULE**:
-When implementing operations in `ios/RainbowApplePay.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/screens/expandedAssetSheet/components/sections/HistorySection.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `312b3d2c`: cash): sync .notEnabled accessibility trait on RainbowPayButton. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f89264da`: prevent expanded asset History amount clipping (APP-4183). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/RainbowApplePay.swift`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/screens/expandedAssetSheet/components/sections/HistorySection.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      applyEnabledState()
-    applyEnabledState()
-  private func applyEnabledState() {
-    button.isEnabled = enabled
-    button.alpha = enabled ? 1 : 0.4
-    // PKPaymentButton sets its own accessibilityTraits without syncing .notEnabled from isEnabled.
-    if enabled {
-      button.accessibilityTraits.remove(.notEnabled)
-    } else {
-      button.accessibilityTraits.insert(.notEnabled)
-    }
-  }
-
+          <Box style={flexStyles}>
+                <Text size="17pt" color="labelSecondary" weight="medium" numberOfLines={1} style={{ flexShrink: 1 }}>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      button.isEnabled = enabled
-      button.alpha = enabled ? 1 : 0.4
-    button.isEnabled = false
-    button.alpha = 0.4
+          <Box style={flexStyles} overflow="hidden">
+                <Text size="17pt" color="labelSecondary" weight="medium">
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `312b3d2c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f89264da` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

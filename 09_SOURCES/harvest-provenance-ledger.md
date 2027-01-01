@@ -23495,3 +23495,5 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `b27264fa` | Multi-dimensional audit evidence | 2027-01-01T21:43:34.916Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `d1fc03b6` | Multi-dimensional audit evidence | 2027-01-01T21:43:47.064Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d2480a0f` | Multi-dimensional audit evidence | 2027-01-01T21:43:50.089Z |
+| `learn-huggingface-blackfrost-ai-cyber-frost-35b` | `https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B` | `hf-blackfr` | Multi-dimensional audit evidence | 2027-01-01T22:00:48.502Z |
+| `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `f89264da` | Multi-dimensional audit evidence | 2027-01-01T22:00:57.654Z |

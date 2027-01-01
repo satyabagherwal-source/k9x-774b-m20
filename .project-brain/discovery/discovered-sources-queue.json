@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T21:27:54.174Z",
+  "updated_at": "2027-01-01T22:01:04.930Z",
   "stats": {
-    "total_discovered": 25452,
-    "approved_pending_harvest": 24204,
+    "total_discovered": 25459,
+    "approved_pending_harvest": 24209,
     "harvested_count": 0,
-    "rejected_count": 1248,
+    "rejected_count": 1250,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24188,
+      "COMMUNITY_AND_EXPERT": 24195,
       "OFFICIAL_DOCUMENTATION": 724,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -551244,6 +551244,146 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md",
         "fileName": "thebaselab-codeapp-learnings.md"
+      }
+    },
+    "SRC-A28258F83E01": {
+      "id": "SRC-A28258F83E01",
+      "url": "https://github.com/rainbow-me/rainbow/pull/7959",
+      "title": "https://github.com/rainbow-me/rainbow/pull/7959",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T22:01:03.182Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-2EE493D77B0C": {
+      "id": "SRC-2EE493D77B0C",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fremove-solana-review-guides%2F441f5266e8132e3fa03875f10a0676b03df6b410.app.zip&platform=ios&destination=simulator",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fremove-solana-review-guides%2F441f5266e8132e3fa03875f10a0676b03df6b410.app.zip&platform=ios&destination=simulator",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-01T22:01:03.784Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-5E3171727936": {
+      "id": "SRC-5E3171727936",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fremove-solana-review-guides%2F441f5266e8132e3fa03875f10a0676b03df6b410.ipa&platform=ios&destination=device",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fremove-solana-review-guides%2F441f5266e8132e3fa03875f10a0676b03df6b410.ipa&platform=ios&destination=device",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-01T22:01:04.057Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-3C76252D909D": {
+      "id": "SRC-3C76252D909D",
+      "url": "https://linear.app/rainbow/issue/APP-4183/expanded-asset-history-amount-text-is-cut-off",
+      "title": "https://linear.app/rainbow/issue/APP-4183/expanded-asset-history-amount-text-is-cut-off",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T22:01:04.285Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-E79E3C24489B": {
+      "id": "SRC-E79E3C24489B",
+      "url": "https://github.com/user-attachments/assets/5e59ca1a-dde5-403c-959f-cfbb4e1239fc",
+      "title": "https://github.com/user-attachments/assets/5e59ca1a-dde5-403c-959f-cfbb4e1239fc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T22:01:04.499Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-E47AB6D84003": {
+      "id": "SRC-E47AB6D84003",
+      "url": "https://github.com/user-attachments/assets/d558692d-0345-4a52-9fc7-3872790b919a",
+      "title": "https://github.com/user-attachments/assets/d558692d-0345-4a52-9fc7-3872790b919a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T22:01:04.705Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-AFB328A2710D": {
+      "id": "SRC-AFB328A2710D",
+      "url": "https://linear.app/rainbow/issue/DES-190/design-assets-for-solana-blockchain-support",
+      "title": "https://linear.app/rainbow/issue/DES-190/design-assets-for-solana-blockchain-support",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T22:01:04.930Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
       }
     }
   }

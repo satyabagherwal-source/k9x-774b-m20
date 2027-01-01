@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-QNF2",
-    "timestamp": "2026-12-30T20:15:07.022Z",
-    "repository": "infinitered/reactotron",
-    "learningId": "learn-github-infinitered-reactotron",
-    "contentHash": "b343dff3691a89e040775e9c6befcf65d5a9431f3501292adef4065de59eeb46",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-QUQJ",
-    "timestamp": "2026-12-30T20:15:16.507Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "b24dbd64e1bf1e5aa63d790bb455548e3b4b872f9ddbb3d215476ee8f2acbc06",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-QVXV",
     "timestamp": "2026-12-30T20:15:18.067Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "9df83e33ef77b150f345c9c874623b2e13d43b1b99f46e5ebec200a69a24548a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-E9V5",
+    "timestamp": "2027-01-01T22:00:48.497Z",
+    "repository": "Blackfrost-AI/Cyber-Frost-35B",
+    "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
+    "contentHash": "d4725ad3180cc5ffa5a9ea041d5c2dbfc6c4b85e06a8281aebc913f55ee86d1b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-EGXE",
+    "timestamp": "2027-01-01T22:00:57.650Z",
+    "repository": "rainbow-me/rainbow",
+    "learningId": "learn-github-rainbow-me-rainbow",
+    "contentHash": "e6591204028984d80fe482dd30b5ec917539bef5c3f09aa1a13f8ba5376cf4bc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

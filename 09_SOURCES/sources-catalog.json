@@ -8503,10 +8503,10 @@
     "repository": "rainbow-me/rainbow",
     "platform": "github",
     "sourceUrl": "https://github.com/rainbow-me/rainbow",
-    "sourceVersion": "312b3d2c",
+    "sourceVersion": "f89264da",
     "license": "GPL-3.0",
-    "contentHash": "ffbc30fdc4b7961b9b5b1b10cda9322ce1cbcfde7ded76a97a9e2874d44f20be",
-    "lastHarvestedAt": "2026-12-28T21:16:21.865Z",
+    "contentHash": "e6591204028984d80fe482dd30b5ec917539bef5c3f09aa1a13f8ba5376cf4bc",
+    "lastHarvestedAt": "2027-01-01T22:00:57.654Z",
     "learningId": "learn-github-rainbow-me-rainbow"
   },
   "zoontek-react-native-permissions": {
@@ -14375,8 +14375,8 @@
     "sourceUrl": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
     "sourceVersion": "hf-blackfrost-ai-cyber-frost-35b",
     "license": "Open-Source",
-    "contentHash": "e2be60f4841a0af926e9ddd413c0cead18ee0765cf5fde8367bdd61a34cba0bd",
-    "lastHarvestedAt": "2026-12-18T13:02:57.843Z",
+    "contentHash": "d4725ad3180cc5ffa5a9ea041d5c2dbfc6c4b85e06a8281aebc913f55ee86d1b",
+    "lastHarvestedAt": "2027-01-01T22:00:48.502Z",
     "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b"
   },
   "mhss1-mybrain": {

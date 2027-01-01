@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-01T20:51:35.878Z",
-    "lastVerified": "2027-01-01T20:51:35.878Z",
+    "lastChecked": "2027-01-01T22:00:59.923Z",
+    "lastVerified": "2027-01-01T22:00:59.923Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T21:43:54.956Z",
-    "lastVerified": "2027-01-01T21:43:54.956Z",
+    "lastChecked": "2027-01-01T22:01:01.808Z",
+    "lastVerified": "2027-01-01T22:01:01.808Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1028,9 +1028,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2027-01-01T13:20:57.860Z",
+    "lastChecked": "2027-01-01T22:00:54.597Z",
     "revisionIdentifier": "f3cb6f80",
-    "lastVerified": "2027-01-01T13:20:57.860Z"
+    "lastVerified": "2027-01-01T22:00:54.597Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2748,12 +2748,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "giancarloerra-socraticode": {
-    "name": "giancarloerra/SocratiCode",
+    "name": "SocratiCode",
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-31T10:40:39.547Z",
-    "lastVerified": "2026-12-31T10:40:39.547Z",
+    "lastChecked": "2027-01-01T22:00:56.991Z",
+    "lastVerified": "2027-01-01T22:00:56.991Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-giancarloerra-socraticode",
@@ -2762,7 +2762,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0f760df1"
   },
   "sharkdp-hyperfine": {
     "name": "hyperfine",
@@ -2943,9 +2944,9 @@
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
     "officialUrl": "https://github.com/Rigellute/spotify-tui",
-    "lastChecked": "2026-12-30T22:32:47.448Z",
+    "lastChecked": "2027-01-01T22:00:44.575Z",
     "revisionIdentifier": "c4dcf6b9",
-    "lastVerified": "2026-12-30T22:32:47.448Z"
+    "lastVerified": "2027-01-01T22:00:44.575Z"
   },
   "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
     "name": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
@@ -5691,9 +5692,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-31T14:35:12.903Z",
+    "lastChecked": "2027-01-01T22:00:51.975Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-31T14:35:12.903Z"
+    "lastVerified": "2027-01-01T22:00:51.975Z"
   },
   "trinodb-trino": {
     "name": "trinodb/trino",
@@ -10037,14 +10038,14 @@
     "officialUrl": "https://github.com/rainbow-me/rainbow",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-28T21:16:20.142Z",
-    "lastVerified": "2026-12-28T21:16:20.142Z",
+    "lastChecked": "2027-01-01T22:00:55.786Z",
+    "lastVerified": "2027-01-01T22:00:55.786Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rainbow-me-rainbow",
-    "contentHash": "ffbc30fdc4b7961b9b5b1b10cda9322ce1cbcfde7ded76a97a9e2874d44f20be",
+    "contentHash": "e6591204028984d80fe482dd30b5ec917539bef5c3f09aa1a13f8ba5376cf4bc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -16658,6 +16659,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
     "contentHash": "c3d69ebbde23ad3e1a83bb25865269beb5820b6c023559c8c184eae631c7a66f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-blackfrost-ai-cyber-frost-35b": {
+    "name": "Blackfrost-AI/Cyber-Frost-35B",
+    "officialUrl": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T22:00:47.333Z",
+    "lastVerified": "2027-01-01T22:00:47.333Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
+    "contentHash": "d4725ad3180cc5ffa5a9ea041d5c2dbfc6c4b85e06a8281aebc913f55ee86d1b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
