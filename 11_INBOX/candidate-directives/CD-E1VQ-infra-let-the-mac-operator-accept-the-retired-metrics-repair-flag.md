@@ -1,0 +1,179 @@
+# Candidate Directive: [CD-E1VQ] infra): let the Mac operator accept the retired metrics repair flag
+
+<!-- PROVENANCE_START
+{
+  "source_repository": "tuist-tuist-learnings",
+  "source_url": "unknown",
+  "source_version": "HEAD",
+  "license": "Open-Source",
+  "timestamp": "2027-01-01T06:08:51.000Z",
+  "ai_provider": "universal-multi-artifact-distributor",
+  "generator_version": "2.0.0-universal",
+  "learning_id": "LEARN-EVO-tuist-tuist-learnings",
+  "canonical_classification": "candidate_directive"
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist-tuist-learnings](unknown) (Revision: `HEAD`).  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T06:08:51.000Z`  
+> **Learning ID**: `LEARN-EVO-tuist-tuist-learnings`
+
+
+## Lifecycle Status
+- **Current Status**: `QUARANTINED_REJECT`
+- **Rejection / Holding Reason**: Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records
+- **Retry Eligibility**: `YES`
+- **Candidate Domain**: Domain G
+
+## Original Learning Payload (100% Preserved)
+**RULE**:
+When implementing operations in `infra/cluster-api-provider-tuist/cmd/manager/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `27e5d579`: infra): let the Mac operator accept the retired metrics repair flag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/cluster-api-provider-tuist/cmd/manager/main.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```elixir
+// Verified production-grade fix pattern:
+	// Accepted and ignored. A deploy moves the live Deployment to a new image
+	// before Helm updates its args (runner-kvm-prepare.sh), so removing a flag
+	// production still passes crash-loops the new Pod and fails the deploy.
+	// Remove this once no live Deployment passes the flag.
+	flag.String("rackhost-metrics-job-repair-hosts", "", "Ignored: every Mac gets the metrics job repairs.")
+```
+
+**NEGATIVE CONSTRAINT**:
+```elixir
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `27e5d579` are properly handled with clean fallback behavior.
+
+## Quality Gate Validation Dimensions
+```json
+{
+  "validator_version": "0.1.0",
+  "validated_at": "2027-01-01T06:08:51.202Z",
+  "decision": "REJECT",
+  "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+  "recommended_action": "REJECT_FAIL_CLOSED",
+  "confidence_score": 0,
+  "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
+  "item": {
+    "id": "cand-1798783731202",
+    "title": "infra): let the Mac operator accept the retired metrics repair flag",
+    "category": "ENGINEERING_PATTERN",
+    "domain": "ARCHITECTURE",
+    "source_id": "tuist-tuist-learnings",
+    "source_uri": "",
+    "source_version": "HEAD",
+    "content_hash": "b25f4ab66f3bebecb49c867b2d8c35824b5be515024ada10ad25a1affa398e4e"
+  },
+  "evidence_fingerprint": "NO_EVIDENCE",
+  "dimensions": {
+    "source_reliability": {
+      "status": "FAIL",
+      "score": 0,
+      "tier": "UNTRUSTED_EXTERNAL",
+      "findings": [
+        "MISSING_SOURCE_URI: Knowledge has no source URL or locator"
+      ],
+      "details": [
+        "Source is completely untraceable; origin cannot be verified."
+      ]
+    },
+    "evidence_quality": {
+      "status": "WARN",
+      "score": 0.2,
+      "corroboration_tier": "INDEPENDENCE_UNVERIFIED",
+      "effective_sources": 0,
+      "direct_evidence_ratio": 0,
+      "findings": [
+        "NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records"
+      ],
+      "details": [
+        "Claim is uncorroborated; relies solely on raw unverified source text."
+      ]
+    },
+    "technical_correctness": {
+      "status": "PASS",
+      "score": 1,
+      "is_adversarial": false,
+      "has_dangerous_security": false,
+      "directive_opposition": false,
+      "opposing_rule": null,
+      "unsupported_assumptions": [],
+      "findings": [],
+      "details": [
+        "No direct opposition with canonical operating directives",
+        "Substantive technical content verified (> 40 chars)"
+      ]
+    },
+    "reusability": {
+      "status": "PASS",
+      "score": 1,
+      "is_generic_pattern": true,
+      "has_local_paths": false,
+      "findings": [],
+      "details": [
+        "Free of local workstation path artifacts",
+        "Expresses generalized engineering invariants (4 architectural markers)",
+        "Explicit WHEN TO APPLY scope defined"
+      ]
+    },
+    "completeness": {
+      "status": "PASS",
+      "score": 1,
+      "has_rule": true,
+      "has_why": true,
+      "has_when": true,
+      "missing_fields": [],
+      "details": [
+        "Preserves normative RULE declaration",
+        "Preserves technical rationale (WHY)",
+        "Preserves operational boundary (WHEN TO APPLY)",
+        "Includes explicit negative example / anti-pattern contrast"
+      ]
+    },
+    "freshness": {
+      "status": "WARN",
+      "score": 1,
+      "staleness_risk": "MEDIUM",
+      "findings": [],
+      "details": [
+        "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
+        "Harvested/verified timestamp recorded: 2027-01-01T06:08:51.203Z"
+      ]
+    },
+    "duplication_and_conflict": {
+      "status": "PASS",
+      "score": 1,
+      "is_duplicate": false,
+      "duplicate_target": null,
+      "is_contradiction": false,
+      "conflicting_rule": null,
+      "findings": [],
+      "details": []
+    }
+  },
+  "detected_contradictions": [],
+  "missing_information": [
+    "Source provenance",
+    "Empirical evidence records"
+  ],
+  "limitations": [
+    "Staleness risk: MEDIUM"
+  ],
+  "evidence_references": [],
+  "auth_token": "6faedfed3283c36a106f257da1f9801921ef7fb2548f02437465ed1fd6567bfc"
+}
+```
+
+## Remediation Checklist to Enable Promotion
+- [ ] Verify empirical reproducibility on isolated sandbox fixture.
+- [ ] Add missing implementation code block or negative constraint.
+- [ ] Authorize human signature token if targeting Core laws or Domain M.

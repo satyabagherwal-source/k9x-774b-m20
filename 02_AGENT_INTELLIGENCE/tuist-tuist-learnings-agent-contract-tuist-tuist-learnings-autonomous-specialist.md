@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T05:54:40.214Z",
+  "timestamp": "2027-01-01T06:08:51.000Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tuist-tuist-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tuist-tuist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T05:54:40.214Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T06:08:51.000Z`  
 > **Learning ID**: `LEARN-EVO-tuist-tuist-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source**: github ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
-> **Source Version**: `695a495a`  
+> **Source Version**: `99eb7dc7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T05:54:19.435Z  
+> **Timestamp**: 2027-01-01T06:08:32.361Z  
 > **Learning ID**: `learn-github-tuist-tuist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T05:54:19.429Z  
+> **Harvest Timestamp**: 2027-01-01T06:08:32.356Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5896 stars
+- **Stars / Engagement**: 5900 stars
 
 ---
 
@@ -633,13 +633,14 @@ struct AppPreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15921** (2026-12-27): **chore(l10n): update translations**
-  *Symptoms*: Translations generated from the current base branch using L10N.md.  Review the language changes and merge this PR to record the updated per-source translation locks. This branch is maintained by l10n; make terminology and voice corrections in L10N.md or L10N/<locale>.md.
+- **Issue #15929** (2026-12-28): **feat(cli)!: replace tuist runner secret with tuist secret (4.222 backport)**
+  *Symptoms*: ## What changes  This backports `tuist secret` to the 4.222 line and removes `tuist runner secret` (`set`, `list` and `delete`). It is a clean cherry-pick of the CLI commit from the account vaults work; that work reaches `main` separately.  ``` tuist secret vault create ios tuist secret set NPM_TOKEN --vault ios tuist secret vault connect ios --project app tuist secret list ```  ## Why  The server is moving account secrets into vaults and dropping `/runners/secrets`. After that deploy, `tuist runner secret` only answers "Not Found". 4.222 is due to become stable on Monday 4 January at 06:00 UTC, so without this the new stable CLI would ship a command that can't work and lack the one that replaces it.  We considered keeping the old command working for a release. The decision was to remove it now: it first shipped in 4.221.0, on 28 December, and hosted Tuist holds no stored secrets.  ## Impact  - `tuist runner secret` is gone from 4.222. `tuist secret` replaces it. - Adding a secret or connecting a vault needs a signed-in person. Account tokens can change the values of secrets that exist. - `tuist secret` needs a server with vaults.  ## Order  **Merge this only after the vaults server deploy is healthy in production.** Then publish the next 4.222 release candidate from `releases/4.222.x` with `cli-rc.yml`. Published earlier, `tuist secret` would answer "Not Found" too.  ## Validation  On the source commit, `TuistRunnerCommandTests`, `TuistLoggingTests` and `TuistServerTests` pa
   **Post-Mortem & Fix Analysis**:
-  > Superseded by 78ab2d5766, which the Tuist Translations App pushed to main. It contains all 72 files from this PR. Translations now push to main directly, so translation PRs are no longer opened.
+  > ### 🛠️ Tuist Run Report 🛠️  #### Tests 🧪  | Scheme | Status | Module cache hit rate | Xcode cache hit rate | Ran test modules | Commit | |:-:|:-:|:-:|:-:|:-:|:-:| | [`TuistAcceptanceTests`](https://tuist.dev/tuist/tuist/tests/test-runs/a41dc296-f1e2-45ae-9fb1-e0c43ba54d73) | ✅ | 78 % | 56 % | 6/6 | [60df00e34](https://github.com/tuist/tuist/commit/60df00e34f8d861e6c07bfe0160955a13d460078) | | [`TuistApp`](https://tuist.dev/tuist/tuist/tests/test-runs/da69dfc4-699c-4358-8a65-e6daf3750e44) | ✅ | 82 % | 45 % | 1/1 | [60df00e34](https://github.com/tuist/tuist/commit/60df00e34f8d861e6c07bfe0160955a13d460078) | | [`TuistAppSnapshots`](https://tuist.dev/tuist/tuist/tests/test-runs/18755f3b-9a8f-4adb-83ce-e61a57049957) | ✅ | 83 % | 54 % | 1/1 | [60df00e34](https://github.com/tuist/tuist/commit/60df00e34f8d861e6c07bfe0160955a13d460078) | | [`TuistUnitTests`](https://tuist.dev/tuist/tuist/tests/test-runs/cf36bf1f-9951-40c0-aa7c-70baad296e40) | ✅ | 78 % | 66 % | 42/50 | [60df00e34](https://git
+  > Closing: this lands on `releases/4.222.x` without a PR, after the server with vaults is deployed.
 
-- **Issue #15920** (2026-12-26): **chore(l10n): update translations**
-  *Symptoms*: Translations generated from the current base branch using L10N.md.  Review the language changes and merge this PR to record the updated per-source translation locks. This branch is maintained by l10n; make terminology and voice corrections in L10N.md or L10N/<locale>.md.
+- **Issue #15923** (2026-12-28): **fix(kura): refuse to clean the cache for credentials that may only write (0.62)**
+  *Symptoms*: ## What changed  Cherry-pick of a06c4cf11c from `main` onto the 0.62 release line. Cleaning the cache is now its own access level in Kura, above write. A credential that may only write gets a 403 that says which credentials can clean.  ## Why it needs to be in 0.62  The server stops letting `ci` tokens and CI sign-in clean the remote cache on 4 January 2027 at 08:00 UTC. It tells cache nodes through a `clean` flag in the grants. Hosted Kura gets the change from `main`, but self-hosted Kura follows the release candidates and stable releases. 0.62.0-rc.1 was cut before this change landed, so without this PR nodes on 0.62.0 would ignore the flag and a `ci` token could still clean through them.  The alternative is to wait for 0.63.0, which leaves self-hosted nodes open until operators upgrade to it.  ## Root cause  Deleting a namespace needed the same access as uploading to it, and every CI run has that access.  ## Impact  - `ci` tokens can still read and write the cache. From the date above they can no longer clean it. - Organization members with cache write access, project tokens, and account tokens that name the cache write scope can still clean. - Server and nodes can be upgraded in either order. A server that doesn't send the flag keeps today's behavior. - Every node of a mesh needs this version, because a clean accepted by one node is replicated to the others.  ## Validation  - The cherry-pick had no conflicts, and `kura/` on this branch is identical to `kura/` on `main` at
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -656,527 +657,299 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1942fae` (2026-12-16)
-**Commit Message**: fix(server): delete the CLI session before saving an Orb prebuild's disks
+### Incident Patch 1: `27e5d579` (2026-12-31)
+**Commit Message**: fix(infra): let the Mac operator accept the retired metrics repair flag
 
-An Orb prebuild (Linux) gets the same snapshot-build identity token as a
-Mac build: the CI preset on all of the account's projects. The Linux CLI
-exchanges it and stores the account token in
-~/.config/tuist/credentials, and that token lives until the build
-command's deadline (up to an hour), past the end of the build. The Mac
-build script deletes the file before its disks are saved; the Linux one
-exec'd the prebuild and saved the file into the snapshot. Since Linux
-sandboxes for a repository boot from its Orb prebuild, any member or
-token that may create sandboxes could read it and write any project's
-cache.
+Production deploys fail since d95f0069f1 removed
+--rackhost-metrics-job-repair-hosts. runner-kvm-prepare.sh sets the new
+operator image on the live Deployment and waits for it before Helm updates the
+args, so the new Pod still gets the flag, exits with "flag provided but not
+defined", and the deploy never reaches Helm.
 
-The Linux build script now runs the prebuild, deletes the session as the
-runner's user in a login shell (so XDG_CONFIG_HOME resolves as it did
-for the prebuild), and exits with the prebuild's status. A cleanup that
-fails fails the build, which saves nothing.
+Accept the flag and ignore it, so the new image starts with the old args and
+Helm can then drop them. Run with the args production passes today, the
+operator without this change exits on the flag and with it parses all of them.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a27d79-e060-77dd-94a1-153193ffa33c
+Reverting d95f0069f1 would also unblock deploys, but would leave the metrics
+repairs on four Macs only.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2a297-05dd-76ef-a704-402401353975
 Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
-
-**File**: `server/lib/tuist/sandboxes/claude_code_snapshots.ex` (modified, +12/-3)
-```diff
-@@ -34,7 +34,9 @@ defmodule Tuist.Sandboxes.ClaudeCodeSnapshots do
-   signed-in session's does, the session's build reuses the snapshot's, and
-   the compilation cache publishes what the build compiled;
-   the build deletes the session the CLI stored from it before the disks are
--  saved.
-+  saved. An Orb prebuild's script gets the same grant, and its build deletes
-+  that session too: any member's Linux sandbox for the repository boots from
-+  its disks.
- 
-   A Linux environment's `macos_setup_script` prepares the Macs its sessions
-   create with the `create_sandbox` MCP tool (`Tuist.Sandboxes.Query`) for a
-@@ -95,7 +97,11 @@ defmodule Tuist.Sandboxes.ClaudeCodeSnapshots do
- 
-   # Clones beside the final path as the runner's user, so a clone cut short
-   # never looks like the runner's repository, then drops the token and runs
--  # the script.
-+  # the script. An Orb prebuild's script gets the CI preset on the account's
-+  # cache, and any member's Linux sandbox for the repository boots from its
-+  # disks (`Tuist.Sandboxes.Query`), so the build then deletes the session the
-+  # CLI stored from it, whose token outlives the build, as a Mac build does.
-+  # A cleanup that fails fails the build, which saves nothing.
-   @build_script """
-   set -eu
-   path=$1 url=$2 script=$3
-@@ -106,7 +112,10 @@ defmodule Tuist.Sandboxes.ClaudeCodeSnapshots do
-   mv "$path.sbx-clone" "$path"
-   unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
-   cd "$path"
--  exec runuser -u #{@user} -- /bin/bash -c 'exec > >(tee "$HOME/.claude-code-setup.log") 2>&1; exec /bin/bash -l -c "$1" setup' sh "$script"
-+  status=0
-+  runuser -u #{@user} -- /bin/bash -c 'exec > >(tee "$HOME/.claude-code-setup.log") 2>&1; exec /bin/bash -l -c "$1" setup' sh "$script" || status=$?
-+  runuser -u #{@user} -- /bin/bash -l -c 'rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/tuist/credentials"'
-+  exit "$status"
-   """
- 
-   # A macOS guest runs every command as the runner's user already, in a
-```
-
-**File**: `server/lib/tuist/sandboxes/command_credentials.ex` (modified, +3/-2)
-```diff
-@@ -28,8 +28,9 @@ defmodule Tuist.Sandboxes.CommandCredentials do
-   as a signed-in session's and Xcode reuses what the build compiled, and the
-   compilation cache's publications reach the remote cache before the build
-   saves its disks: a Mac booted from the snapshot can only fetch an object
--  its store lacks from there. The build removes the session the CLI stored
--  before its disks are saved.
-+  its store lacks from there. An Orb prebuild's build (Linux) gets the same
-+  grant. Both builds remove the session the CLI stored before their disks
-+  are saved: the token it holds outlives the build's command.
- 
-   A Mac created for a repository (`Sandbox.repository`) starts the command
-   that signs its compilation cache proxy in (`Devices.boot_in_background/2`)
-```
-
-**File**: `server/test/tuist/sandboxes/claude_code_snapshots_test.exs` (modified, +15/-0)
-```diff
-@@ -643,6 +643,21 @@ defmodule Tuist.Sandboxes.ClaudeCodeSnapshotsTest do
-     build =
-       Repo.one!(from(d in DiskSnapshot, where: d.state == :building and d.platform == :linux and d.id != ^agent_build.id))
- 
-+    # The prebuild signs in with the CI preset on the account's cache, and,
-+    # since any member's sandbox boots from its disks, the build removes the
-+    # session the CLI stored before saving them.
-+    node_calls()
-+    assert {:snooze, 30} = advance(build)
-+    assert {:exec, start} = List.keyfind(node_calls(), :exec, 0)
-+    command = start.env["TUIST_COMMAND"]
-+    assert command =~ "'/workspace/amp/repo' 'https://github.com/acme/app'"
-+    stub(Tuist.FeatureFlags, :sandboxes_enabled?, fn _account -> true end)
-+    assert {:ok, %{sandbox_command: claims}} = CommandCredentials.claims(start.env["TUIST_OIDC_TOKEN"])
-+    assert {:ok, _account, %{"all_projects" => true, "scopes" => ["ci"]}} = CommandCredentials.account_grant(claims)
-+
-+    assert command =~
-+             ~r/sh "\$script" \|\| status=\$\?\n.*rm -rf "\$\{XDG_CONFIG_HOME:-\$HOME\/.config\}\/tuist\/credentials"/s
-+
-     snapshot =
-       build
-       |> Ecto.Changeset.change(state: :ready, node_name: "node-a", template_tag: "sha-new", commit_sha: "c1")
-```
-
----
-
-### Incident Patch 2: `04ed11cf` (2026-12-27)
-**Commit Message**: fix(infra): run the rebuilt ingress-nginx images on canary
-
-v1.15.16-tuist.4 is the same nginx version, patches and settings as the
-running tuist.2, built with Go 1.26.12 (CVE-2026-97047, CVE-2026-97048) on
-an isolated runner that starts without Docker data other jobs can save.
-
-This moves canary's web, gRPC and ca-east controllers first. Production
-follows controller by controller, so a problem stays in one region and only
-that region has to be reverted. ca-east runs one host-network gateway, so its
-cache is briefly unreachable while the gateway restarts.
-
-Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
-Amp-Thread-ID: https://ampcode.com/threads/T-01a2a296-fac3-77d1-a5b4-1a4972f2438a
-
-**File**: `infra/helm/platform/values-tuist-canary.yaml` (modified, +12/-0)
-```diff
-@@ -56,6 +56,16 @@ ciliumEgressGateway:
- 
- ingress-nginx:
-   controller:
-+    # Rolled out controller by controller; values.yaml takes these pins once
-+    # every one runs them.
-+    image: &rebuiltIngressNginxImage
-+      tag: v1.15.16-tuist.4
-+      digest: sha256:f504a5605ce40dd82da3c3c9fa6cc9cbac123edf14e7b5d5ec12597976d6a0cf
-+    admissionWebhooks:
-+      patch:
-+        image:
-+          tag: v1.15.16-tuist.4
-+          digest: sha256:ad6916279079f716a0519be15891df9652664172f0d9ea0302df1bc4c2e7f8e6
-     # Take the client address only from the PROXY header, which a client
-     # cannot write. See the staging overlay and the base http-snippet for
-     # why: with forwarded headers on, a direct client that sends
-@@ -77,6 +87,7 @@ ingress-nginx:
- grpc-ingress-nginx:
-   enabled: true
-   controller:
-+    image: *rebuiltIngressNginxImage
-     service:
-       annotations:
-         load-balancer.hetzner.cloud/location: fsn1
-@@ -89,6 +100,7 @@ kura-eu-west-ingress-nginx:
- kura-ca-east-ingress-nginx:
-   enabled: true
-   controller:
-+    image: *rebuiltIngressNginxImage
-     # ca-east runs on the OVH bare-metal box: the regional gateway runs on the
-     # box's host network so serving traffic hits the box NIC directly (OVH has no
-     # Hetzner LB). The DaemonSet binds
-```
-
----
-
-### Incident Patch 3: `fa34bf4b` (2026-12-27)
-**Commit Message**: fix(infra): repair the metrics jobs on chosen rack Macs
-
-Two metrics jobs fail on a few rack Macs, and the installer reports
-success either way.
-
-macOS kills node_exporter at launch with OS_REASON_CODESIGNING on
-larch-runner-a02 and ber1-runner-b03, although the file on disk verifies.
-The installer overwrites the binary at the same inode without re-signing
-it, unlike the log shipper and host sensors installers. That cause is
-likely, not proven: the other Macs get the same overwrite and are fine.
-
-The host sensors job stopped on ber1-runner-b03, b05 and b06 during the
-host agent update of 16 December. On all three launchd refuses every start
-with EX_CONFIG and marks the job as needing a launch constraint update. The
-installer only restarts a job whose plist is unchanged, which never
-replaces that constraint, so register a refused job again.
-
-Installer changes restart the host agent on every Mac, so
-rackFleet.metricsJobRepairHosts names the ones that take them first. It is
-temporary and goes away once both repairs are the default. Nobody is named
-here, which leaves every Mac's config unchanged. The hosts are named in a
-later commit, because the operator must know the flag before the 
 
 **File**: `infra/cluster-api-provider-tuist/cmd/manager/main.go` (modified, +5/-0)
 ```diff
-@@ -488,6 +488,10 @@ func main() {
+@@ -488,6 +488,11 @@ func main() {
  			rackHostActionsCacheStores[site] = store
  			return nil
  		})
-+	var rackHostMetricsJobRepairHostsRaw string
-+	flag.StringVar(&rackHostMetricsJobRepairHostsRaw, "rackhost-metrics-job-repair-hosts", "",
-+		"Comma-separated RackHost names whose node_exporter is re-signed after install and whose refused host sensors job is re-registered. Empty names none. "+
-+			"Flows from the chart's rackFleet.metricsJobRepairHosts.")
++	// Accepted and ignored. A deploy moves the live Deployment to a new image
++	// before Helm updates its args (runner-kvm-prepare.sh), so removing a flag
++	// production still passes crash-loops the new Pod and fails the deploy.
++	// Remove this once no live Deployment passes the flag.
++	flag.String("rackhost-metrics-job-repair-hosts", "", "Ignored: every Mac gets the metrics job repairs.")
  	rackHostVMNetworkGuards := map[string]string{}
  	flag.Func("rackhost-vm-network-guard",
  		"<host>=<off|observe|enforce>: how the tart-kubelet of RackHost <host>, or * for every host not named, pins its VMs to their "+
-@@ -1113,6 +1117,7 @@ func main() {
- 		ImageMirrorHosts:              parseCommaList(rackHostImageMirrorHostsRaw),
- 		SiteImageMirrors:              rackHostSiteImageMirrors,
- 		ActionsCacheStores:            rackHostActionsCacheStores,
-+		MetricsJobRepairHosts:         parseCommaList(rackHostMetricsJobRepairHostsRaw),
- 		VMNetworkGuards:               rackHostVMNetworkGuards,
- 		DefaultGuestCapacity:          tartKubeletGuestCapacity,
- 		TartKubeletBinarySHA:          binarySHA,
 ```
 
-**File**: `infra/cluster-api-provider-tuist/controllers/macos/rack_node_cluster_test.go` (modified, +13/-0)
+---
+
+### Incident Patch 2: `9d51f541` (2026-12-24)
+**Commit Message**: fix(server): give an idle macOS execution VM's room to a waiting project
+
+VMs stay warm for 10 minutes, and each holds a share of the account's limits and a Mac's slot. A second project, or a second Xcode, then waited out that retention: on staging a build sat 100 s behind another project's idle VMs. When no VM can be prepared, the scheduler now retires the VM idle longest that nothing waits for, once it has been idle for 15 s, and prepares the next one as soon as it is gone.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e8ed-3dd3-73a1-9f9d-17699d5bf6c5
+Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+
+**File**: `infra/sandbox-image/remote-execution-macos.md` (modified, +6/-5)
 ```diff
-@@ -186,6 +186,19 @@ func TestVMNetworkGuardReachesOnlyTheHostsItNames(t *testing.T) {
- 	}
- }
+@@ -71,11 +71,12 @@ like it keeps operations only in memory. Its VMs:
+ - Stay warm between builds: retire after `TUIST_REMOTE_EXECUTION_MACOS_IDLE_SECONDS`
+   idle with nothing queued for them (30 to 3600, default 600), or after 15
+   seconds idle once CI has reserved their Mac (`MacosCapacity.ci_reserved?/1`),
+-  so CI gets its host back. They also retire after an hour, after 1,000
+-  actions, or once an executor fails or asks to drain. A warm VM keeps its
+-  share of the account's limits while it waits. A retired
+-  VM is deleted and its row removed, which frees the account's limits and
+-  the Mac's slot.
++  so CI gets its host back, or once another project or Xcode of the account
++  cannot get a VM (`yield_idle/1`; the one idle longest goes). They also
++  retire after an hour, after 1,000 actions, or once an executor fails or
++  asks to drain. A warm VM keeps its share of the account's limits while it
++  waits. A retired VM is deleted and its row removed, which frees the
++  account's limits and the Mac's slot.
+ - Can wait minutes for a slot another execution VM just freed. If CI keeps a
+   warm runner there, one boots into the slot, and the grant hides it until it
+   has polled for `preemptionGrace` (2 minutes, `nativeSandboxRoom` in the
+```
+
+**File**: `server/lib/tuist/remote_execution/macos_scheduler.ex` (modified, +38/-5)
+```diff
+@@ -38,7 +38,9 @@ defmodule Tuist.RemoteExecution.MacosScheduler do
+   @tasks Tuist.RemoteExecution.Tasks
+   @slot_memory_gb 4
+   # An idle VM gives its Mac back this soon once CI has reserved the host.
+-  @ci_yield_ms 15_000
++  # How long a VM must be idle before CI or another of the account's projects
++  # gets its room.
++  @yield_ms 15_000
+   @max_age_ms 3_600_000
+   @max_actions 1_000
+   # Enough to widen within a build: a VM boots in about 20 s, so two at a time
+@@ -469,14 +471,21 @@ defmodule Tuist.RemoteExecution.MacosScheduler do
+         %{state | prepare_after: now_ms() + @prepare_backoff_ms}
+         |> put_vm(%{id: sandbox.id, key: key, sandbox: sandbox, state: :retiring, busy: 0, actions: 0, slot_ms: 0})
+         |> destroy(sandbox.id)
++        |> yield_idle()
  
-+// Repairing the metrics jobs restarts only the hosts it names.
-+func TestMetricsJobRepairDriftsOnlyTheHostsItNames(t *testing.T) {
-+	before := &RackAppleSiliconMachineReconciler{DefaultGuestCapacity: 1}
-+	r := &RackAppleSiliconMachineReconciler{MetricsJobRepairHosts: []string{"mini-01"}, DefaultGuestCapacity: 1}
-+	for name, drifts := range map[string]bool{"mini-01": true, "mini-02": false} {
-+		host := rackHost(name, func(*infrav1.RackHost) {})
-+		changed := hostConfigHashFor(r.rackFleetConfig(host), hostSizing{}) != hostConfigHashFor(before.rackFleetConfig(host), hostSizing{})
-+		if changed != drifts {
-+			t.Errorf("%s drifts = %v, want %v", name, changed, drifts)
-+		}
-+	}
-+}
+       # At the account's limits: the queue waits for one of its VMs to retire.
+       _busy_or_crashed ->
+-        %{state | prepare_after: now_ms() + @prepare_backoff_ms}
++        yield_idle(%{state | prepare_after: now_ms() + @prepare_backoff_ms})
+     end
+   end
+ 
+-  defp handle_task({:destroy, vm_id}, :ok, state), do: dispatch(%{state | vms: Map.delete(state.vms, vm_id)})
++  # A VM that ran leaves room for the next one, so nothing waits out the
++  # backoff. The row of a failed preparation leaves none.
++  defp handle_task({:destroy, vm_id}, :ok, state) do
++    {vm, vms} = Map.pop(state.vms, vm_id)
++    state = %{state | vms: vms}
++    dispatch(if is_map_key(vm || %{}, :started_mono), do: %{state | prepare_after: now_ms()}, else: state)
++  end
+ 
+   defp handle_task({:destroy, vm_id}, _error, state) do
+     Process.send_after(self(), {:destroy, vm_id}, @destroy_retry_ms)
+@@ -529,7 +538,7 @@ defmodule Tuist.RemoteExecution.MacosScheduler do
+   # rarely waits for a boot or for a retired VM's room on the Mac; CI, which
+   # shares the Macs, gets an idle VM's host back within seconds.
+   defp retire_idle(state, now) do
+-    waiting = MapSet.new(state.queue, &vm_key(Map.fetch!(state.ops, &1)))
++    waiting = waiting_keys(state)
+     retention_ms = Environment.remote_execution_macos_idle_seconds() * 1000
+ 
+     Enum.reduce(Map.values(state.vms), state, fn vm, state ->
+@@ -546,9 +555,33 @@ defmodule Tuist.RemoteExecution.MacosScheduler do
+ 
+     not MapSet.member?(waiting, vm.key) and
+       (idle_ms >= retention_ms or
+-         (idle_ms >= min(retention_ms, @ci_yield_ms) and MacosCapacity.ci_reserved?(vm.sandbox.node_name)))
++         (idle_ms >= min(retention_ms, @yield_ms) and MacosCapacity.ci_reserved?(vm.sandbox.node_name)))
++  end
 +
- func TestLendingDriftsTheHostOntoTheOtherCluster(t *testing.T) {
- 	r := &RackAppleSiliconMachineReconciler{DefaultGuestCapacity: 1}
- 	host := rackHost("mini-01")
-```
-
-**File**: `infra/cluster-api-provider-tuist/controllers/macos/rackapplesiliconmachine_controller.go` (modified, +5/-0)
-```diff
-@@ -122,6 +122,10 @@ type RackAppleSiliconMachineReconciler struct {
- 	// one host can enforce before the others. A host it does not name is off.
- 	VMNetworkGuards map[string]string
- 
-+	// MetricsJobRepairHosts are the RackHosts that get
-+	// bootstrap.Config.RepairMetricsJobs ahead of the other hosts.
-+	MetricsJobRepairHosts []string
++  # No VM could be prepared, at the account's limits or on a full fleet, so
++  # the VM nothing waits for that has been idle longest gives up its room.
++  # Without this a project waits out the retention of another one's VMs.
++  defp yield_idle(%{queue: []} = state), do: state
 +
- 	// DefaultGuestCapacity is the fleet-wide fallback for a Machine that does
- 	// not set spec.guestCapacity.
- 	DefaultGuestCapacity int
-@@ -1207,6 +1211,7 @@ func (r *RackAppleSiliconMachineReconciler) rackFleetConfig(host *infrav1.RackHo
- 		cfg.ActionsCacheStoreURL = r.ActionsCacheStores[host.Spec.Location.Site]
- 	}
- 	cfg.VMNetworkGuard = vmNetworkGuard(r.VMNetworkGuards, host.Name)
-+	cfg.RepairMetricsJobs = slices.Contains(r.MetricsJobRepairHosts, host.Name)
- 	return cfg
- }
- 
-```
-
-**File**: `infra/helm/tuist/templates/capi-scaleway-applesilicon.yaml` (modified, +3/-0)
-```diff
-@@ -778,6 +778,9 @@ spec:
-             {{- end }}
-             {{- end }}
-             {{- end }}
-+            {{- with .Values.rackFleet.metricsJobRepairHosts }}
-+            - --rackhost-metrics-job-repair-hosts={{ join "," . }}
-+            {{- end }}
-             {{- range $host, $mode := .Values.rackFleet.vmNetworkGuard }}
-             {{- /* YAML reads an unquoted off as false. */}}
-             - {{ printf "--rackhost-vm-network-guard=%s=%s" $host (ternary "off" (toString $mode) (eq (toString $mode) "false")) | quote }}
-```
-
-**File**: `infra/helm/tuist/values.yaml` (modified, +5/-0)
-```diff
-@@ -2512,6 +2512,11 @@ rackFleet:
-   vmNetworkGuard: {}
-   #   ber1-runner-b01: observe
- 
-+  # The rack Macs whose node_exporter is re-signed after install and whose host
-+  # sensors job is registered again when launchd refuses to start it, by name.
-+  # Temporary: once it holds on these, every Mac does it and this goes away.
-+  metricsJobRepairHosts: []
++  defp yield_idle(state) do
++    waiting = waiting_keys(state)
++    idle_ms = min(Environment.remote_execution_macos_idle_seconds() * 1000, @yield_ms)
++    now = now_ms()
 +
-   sites: {}
-   #   larch:
-   #     nodeFleet: ""                  # default: <fleet name>-larch
++    state.vms
++    |> Map.values()
++    |> Enum.filter(
++      &(&1.state == :ready and &1.busy == 0 and now - &1.idle_since >= idle_ms and not MapSet.member?(waiting, &1.key))
++    )
++    |> Enum.min_by(& &1.idle_since, fn -> nil end)
++    |> case do
++      nil -> state
++      vm -> retire(state, vm)
++    end
+   end
+ 
++  defp waiting_keys(state), do: MapSet.new(state.queue, &vm_key(Map.fetch!(state.ops, &1)))
++
+   # The VM's time, for pricing: how long it lived and how many slot-seconds
+   # its actions held.
+   defp retire(state, vm) do
 ```
 
-**File**: `infra/macos-host-bootstrap/bootstrap.go` (modified, +16/-4)
+**File**: `server/test/tuist/remote_execution/macos_scheduler_test.exs` (modified, +16/-0)
 ```diff
-@@ -484,6 +484,11 @@ type Config struct {
- 	// Empty leaves it off.
- 	VMNetworkGuard string
+@@ -219,6 +219,22 @@ defmodule Tuist.RemoteExecution.MacosSchedulerTest do
+     assert message =~ "Xcode 26.4 is not available"
+   end
  
-+	// RepairMetricsJobs re-signs node_exporter after installing it and
-+	// re-registers a host sensors job launchd refuses to start. Temporary: it
-+	// lets chosen rack hosts take the change before every host does.
-+	RepairMetricsJobs bool
++  test "a project at the account's limits gets the room of the VM idle longest", %{project: project} do
++    stub_node()
++    stub(Tuist.Environment, :remote_execution_macos_idle_seconds, fn -> 1 end)
++    other = project_fixture(account: project.account)
 +
- 	// HostSSHCAPublicKey is the public half of Tuist's host SSH CA
- 	// (`ssh-ed25519 …`), whose private half only tuist-ops holds. Set, it
- 	// lets the hidden tuist-diag user accept certificates for this host's
-@@ -939,7 +944,7 @@ func hostConfigMaterial(cfg Config) string {
- 		{"launchd", renderTartKubeletLaunchdScript(cfg)},
- 		{"launchd-plist", renderLaunchdPlist(cfg)},
- 		{"tailscale", renderTailscaleScript(cfg)},
--		{"node-exporter", renderNodeExporterScript()},
-+		{"node-exporter", renderNodeExporterScript(cfg)},
- 		{"tailnet-resolver", renderTailnetResolverScript()},
- 		{"local-network-allowlist", renderLocalNetworkAllowlistScript()},
- 		{"software-update-policy", renderSoftwareUpdatePolicyScript()},
-@@ -2841,7 +2846,7 @@ func installNodeExporter(ctx context.Context, client *ssh.Client, cfg Config) er
- 	if len(cfg.NodeExporterBinary) == 0 || cfg.TailscaleAuthKey == "" {
++    assert {:ok, %{done: true, sandbox_id: first}} = submit(project, %{})
++    assert {:ok, %{done: true, sandbox_id: second}} = submit(project, %{"xcode_version" => "27.3"})
++    Process.sleep(1_100)
++
++    # Well before the 15 s after which a preparation would be tried again.
++    assert {:ok, %{done: true, code: 0, sandbox_id: third}} = submit(other, %{}, wait: 3_000)
++    refute third in [first, second]
++    assert_received {:node, "delete", %{sandbox_id: ^first}}
++    refute_received {:node, "delete", %{sandbox_id: ^second}}
++  end
++
+   test "macOS actions need the account's flag", %{project: project} do
+     stub(FeatureFlags, :macos_remote_execution_enabled?, fn _ -> false end)
+     reject(&Nodes.call/4)
+```
+
+---
+
+### Incident Patch 3: `1c3d7d71` (2026-12-29)
+**Commit Message**: fix(infra): stop DNS timeouts after a sandbox's egress policy is removed
+
+Removing a policy left the guest's tracked lookups pointing at the DNS
+filter, which no longer answers it. A lookup that reused one of their source
+ports timed out: about 4% did in bursts on staging, for up to a minute. The
+daemon now deletes those entries with the rules.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a28318-0d2b-754a-bc1e-aaec5b508454
+Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+
+**File**: `infra/sandboxd/internal/network/egress.go` (modified, +7/-2)
+```diff
+@@ -158,10 +158,10 @@ func (m *Manager) ChangeEgress(ctx context.Context, ns string, slot int, policy
+ 	if parsed.Observe {
  		return nil
  	}
--	return RunCommandWithStdin(ctx, client, renderNodeExporterScript(), bytes.NewReader(cfg.NodeExporterBinary))
-+	return RunCommandWithStdin(ctx, client, renderNodeExporterScript(cfg), bytes.NewReader(cfg.NodeExporterBinary))
- }
- 
- // logShippingConfigured reports whether the CHART asked for host logs: the
-@@ -3267,15 +3272,22 @@ done
- `
- }
- 
--func renderNodeExporterScript() string {
-+func renderNodeExporterScript(cfg Config) string {
-+	resign := ""
-+	if cfg.RepairMetricsJobs {
-+		resign = `# Re-sign for the same reason as the log shipper: after an overwrite at the
-+# same inode, the kernel can kill the next launch as OS_REASON_CODESIGNING.
-+sudo codesign --force --sign - /usr/local/bin/node_exporter
-+`
-+	}
- 	// The textfile collector serves the readings the host sensors job writes
- 	// (host_sensors.go). The directory is created here, by the reader, because
- 	// a missing directory is a scrape error on a host without that job.
- 	return `set -euo pipefail
- sudo mkdir -p /usr/local/bin ` + hostSensorsDir + `
- sudo tee /usr/local/bin/node_exporter >/dev/null
- sudo chmod 0755 /usr/local/bin/node_exporter
--sudo tee /usr/local/bin/tuist-node-exporter-wrapper >/dev/null <<'WRAPPER'
-+` + resign + `sudo tee /usr/local/bin/tuist-node-exporter-wrapper >/dev/null <<'WRAPPER'
- #!/bin/sh
- # Resolve the Mac mini's tailnet IPv4 fresh on every (re)start so
- # Tailscale daemon restarts that re-allocate the address still leave
-```
-
-**File**: `infra/macos-host-bootstrap/host_sensors.go` (modified, +23/-5)
-```diff
-@@ -38,7 +38,7 @@ func installHostSensors(ctx context.Context, client *ssh.Client, cfg Config) err
- 	if !hostSensorsEnabled(cfg) {
- 		return RunCommand(ctx, client, renderHostSensorsUninstallScript())
+-	allowed := func(dst netip.Addr) bool {
++	keep := func(dst, _ netip.Addr) bool {
+ 		return dst == addrs.Pod || parsed.AllowsAddr(dst) || slices.Contains(kept, dst)
  	}
--	return RunCommandWithStdin(ctx, client, renderHostSensorsInstallScript(), bytes.NewReader(cfg.HostSensorsBinary))
-+	return RunCommandWithStdin(ctx, client, renderHostSensorsInstallScript(cfg), bytes.NewReader(cfg.HostSensorsBinary))
- }
- 
- // renderHostSensorsScript is the half HostConfigHash folds in: install when
-@@ -47,7 +47,7 @@ func renderHostSensorsScript(cfg Config) string {
- 	if !hostSensorsConfigured(cfg) {
- 		return renderHostSensorsUninstallScript()
+-	if err := m.dropConnections(ns, allowed); err != nil {
++	if err := m.dropConnections(ns, keep); err != nil {
+ 		m.Log.Warn("ending a sandbox's connections its new egress policy refuses failed", "ns", ns, "error", err)
  	}
--	return renderHostSensorsInstallScript()
-+	return renderHostSensorsInstallScript(cfg)
- }
- 
- // renderHostSensorsUninstallScript removes the job, its last readings, which
-@@ -72,7 +72,25 @@ sudo rm -f %[3]s/host_sensors.prom %[3]s/disk_io_state.json
- // The reload is the log shipper's: compare the plist and kickstart an
- // unchanged job rather than re-registering it, because Background Task
- // Management stops honouring a job that re-registers too often.
--func renderHostSensorsInstallScript() string {
-+func renderHostSensorsInstallScript(cfg Config) string {
-+	repair := ""
-+	if cfg.RepairMetricsJobs {
-+		repair = `  # launchd can keep the launch constraint it recorded for the old binary and
-+  # refuse every start with EX_CONFIG. Only registering the job again replaces
-+  # it. "needs LWCR update" shows first; the 78 follows at a later start. The
-+  # label can outlive the bootout for a moment, so try the bootstrap again.
-+  sleep 2
-+  case "$(sudo launchctl print system/` + hostSensorsLabel + ` 2>/dev/null)" in
-+    *"last exit code = 78"*|*"needs LWCR update"*)
-+      sudo launchctl bootout system "$PLIST" 2>/dev/null || true
-+      for _ in 1 2 3 4 5; do
-+        sudo launchctl bootstrap system "$PLIST" 2>/dev/null && break
-+        sleep 1
-+      done
-+      ;;
-+  esac
-+`
+ 	return nil
+@@ -207,6 +207,11 @@ func (m *Manager) openEgress(ctx context.Context, ns string, slot int) error {
+ 			return err
+ 		}
+ 	}
++	// Lookups the kernel still tracks would go on to the filter, which answers
++	// this guest no more, whenever it reuses their source port.
++	if err := m.dropConnections(ns, func(_, answering netip.Addr) bool { return answering != addrs.Pod }); err != nil {
++		m.Log.Warn("ending a sandbox's lookups through the DNS filter failed", "ns", ns, "error", err)
 +	}
- 	return fmt.Sprintf(`set -euo pipefail
- sudo mkdir -p /usr/local/bin %[3]s
- sudo tee %[2]s >/dev/null
-@@ -106,12 +124,12 @@ HOSTSENSORS_PLIST
- 
- if cmp -s "$NEW" "$PLIST" && sudo launchctl print system/%[1]s >/dev/null 2>&1; then
-   sudo launchctl kickstart -k system/%[1]s 2>/dev/null || true
--else
-+%[4]selse
-   sudo cp "$NEW" "$PLIST"
-   sudo chown root:wheel "$PLIST"
-   sudo chmod 0644 "$PLIST"
-   sudo launchctl bootout system "$PLIST" 2>/dev/null || true
-   sudo launchctl bootstrap system "$PLIST" 2>/dev/null || true
- fi
--`, hostSensorsLabel, hostSensorsBinaryPath, hostSensorsDir)
-+`, hostSensorsLabel, hostSensorsBinaryPath, hostSensorsDir, repair)
+ 	// Its proxied connections go on, now whatever they reach.
+ 	return m.WebProxy.Set(ns, nil)
  }
 ```
 
-**File**: `infra/macos-host-bootstrap/host_sensors_test.go` (modified, +77/-1)
+**File**: `infra/sandboxd/internal/network/egress_e2e_linux_test.go` (modified, +1/-1)
 ```diff
-@@ -4,6 +4,7 @@ import (
- 	"os"
- 	"os/exec"
- 	"path/filepath"
-+	"slices"
- 	"strings"
- 	"testing"
- )
-@@ -13,7 +14,7 @@ import (
- // because it is the reader: a missing directory is a scrape error even on a
- // host that runs no sensors job.
- func TestRenderNodeExporterScript_ReadsTheHostSensorsTextfile(t *testing.T) {
--	out := renderNodeExporterScript()
-+	out := renderNodeExporterScript(Config{})
- 	created := false
- 	for _, line := range strings.Split(out, "\n") {
- 		if strings.HasPrefix(line, "sudo mkdir -p ") && strings.Contains(line, " "+hostSensorsDir) {
-@@ -33,6 +34,22 @@ func TestRenderNodeExporterScript_ReadsTheHostSensorsTextfile(t *testing.T) {
+@@ -510,7 +510,7 @@ func TestEgressEndToEnd(t *testing.T) {
+ 	if err := e.m.ChangeEgress(ctx, e.ns, 5, &protocol.Egress{}); err != nil {
+ 		t.Fatal(err)
  	}
+-	if errors.Is(e.m.dropConnections(e.ns, func(netip.Addr) bool { return true }), unix.EPROTONOSUPPORT) {
++	if errors.Is(e.m.dropConnections(e.ns, func(_, _ netip.Addr) bool { return true }), unix.EPROTONOSUPPORT) {
+ 		t.Skip("this kernel cannot end tracked connections (NF_CT_NETLINK)")
+ 	}
+ 	refused("a connection from before the sandbox went offline", expectEcho(held, "hello"))
+```
+
+**File**: `infra/sandboxd/internal/network/egress_linux.go` (modified, +8/-7)
+```diff
+@@ -266,9 +266,9 @@ func trimNUL(b []byte) []byte {
  }
  
-+func TestRenderNodeExporterScript_SignsTheBinaryBeforeStartingIt(t *testing.T) {
-+	out := renderNodeExporterScript(Config{RepairMetricsJobs: true})
-+	last := -1
-+	for _, step := range []string{
-+		"sudo tee /usr/local/bin/node_exporter ",
-+		"sudo codesign --force --sign - /usr/local/bin/node_exporter\n",
-+		"sudo launchctl bootstrap system ",
-+	} {
-+		at := strings.Index(out, step)
-+		if at <= last {
-+			t.Fatalf("node_exporter script must run %q after the previous step\n%s", step, out)
-+		}
-+		last = at
-+	}
-+}
-+
- func TestHostSensorsEnabled_RequiresBinaryNodeExporterAndTailnet(t *testing.T) {
- 	full := Config{
- 		HostSensorsBinary:  []byte("sensors"),
-@@ -129,3 +146,62 @@ func TestHostConfigHash_ChangesWithHostSensors(t *testing.T) {
- 		t.Fatal("HostConfigHash must change when the sensors binary is re-baked")
- 	}
+ // dropConnections deletes the conntrack entries of the guest's connections
+-// in ns to destinations allowed refuses, so their next packet meets the
+-// new chains as a new connection and is refused there.
+-func (m *Manager) dropConnections(ns string, allowed func(netip.Addr) bool) error {
++// in ns that keep refuses, by where the guest sent them and who answers, so
++// their next packet meets the rules as a new connection.
++func (m *Manager) dropConnections(ns string, keep func(dst, answering netip.Addr) bool) error {
+ 	target, err := netns.GetFromName(ns)
+ 	if err != nil {
+ 		return err
+@@ -281,13 +281,13 @@ func (m *Manager) dropConnections(ns string, allowed func(netip.Addr) bool) erro
+ 	defer handle.Close()
+ 	_ = handle.SetSocketTimeout(5 * time.Second)
+ 	guest := net.ParseIP(GuestAddr)
+-	_, err = handle.ConntrackDeleteFilters(netlink.ConntrackTable, unix.AF_INET, refusedFlows{guest: guest, allowed: allowed})
++	_, err = handle.ConntrackDeleteFilters(netlink.ConntrackTable, unix.AF_INET, refusedFlows{guest: guest, keep: keep})
+ 	return err
  }
-+
-+// An unchanged job is only restarted, which never clears a launch constraint
-+// launchd recorded for the old binary, so a refused job is registered again.
-+func TestHostSensorsInstall_RegistersARefusedJobAgain(t *testing.T) {
-+	const (
-+		restart  = "launchctl kickstart"
-+		remove   = "launchctl bootout"
-+		register = "launchctl bootstrap"
-+	)
-+	for name, tc := range map[string]struct {
-+		printed  string
-+		repair   bool
-+		failures string
-+		want     []string
-+	}{
-+		"refused":                   {"last exit code = 78: EX_CONFIG", true, "0", []string{restart, remove, register}},
-+		"refused at the next start": {"properties = needs LWCR update | has LWCR", true, "0", []string{restart, remove, register}},
-+		"label still held":          {"last exit code = 78: EX_CONFIG", true, "2", []string{restart, remove, register, register, register}},
-+		"never registers":           {"last exit code = 78: EX_CONFIG", true, "9", []string{restart, remove, register, register, register, register, register}},
-+		"healthy":                   {"last exit code = 0", true, "0", []string{restart}},
-+		"refused, not enabled":      {"last exit code = 78: EX_CONFIG", false, "0", []string{restart}},
-+	} {
-+		t.Run(name, func(t *testing.T) {
-+			bin := t.TempDir()
-+			calls := filepath.Join(bin, "calls")
-+			for tool, body := range map[string]string{
-+				"sudo": `echo "$1 $2" >>"$CALLS"
-+case "$1 $2" in
-+"launchctl print") echo "	$PRINTED" ;;
-+"launchctl bootstrap") [ "$(grep -c "launchctl bootstrap" "$CALLS")" -gt "$FAILURES" ] ;;
-+esac`,
-+				"cmp":   "exit 0",
-+				"sleep": "exit 0",
-+			} {
-+				if err := os.WriteFile(filepath.Join(bin, tool), []byte("#!/bin/sh\n"+body+"\n"), 0o755); err != nil {
-+					t.Fatal(err)
-+				}
-+			}
-+			cmd := exec.Command("bash", "-c", renderHostSensorsInstallScript(Config{RepairMetricsJobs: tc.repair}))
-+			cmd.Env = append(os.Environ(), "PATH="+bin+":"+os.Getenv("PATH"), "CALLS="+calls, "PRINTED="+tc.printed, "FAILURES="+tc.failures)
-+			if out, err := cmd.CombinedOutput(); err != nil {
-+				t.Fatalf("install: %v\n%s", err, out)
-+			}
-+			logged, err := os.ReadFile(calls)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			var got []string
-+			for _, call := range strings.Split(strings.TrimSpace(string(logged)), "\n") {
-+				if call == restart || call == remove || call == register {
-+					got = append(got, call)
-+				}
-+			}
-+			if !slices.Equal(got, tc.want) {
-+				t.Fatalf("launchctl calls = %v, want %v", got, tc.want)
-+			}
-+		})
-+	}
-+}
+ 
+ type refusedFlows struct {
+-	guest   net.IP
+-	allowed func(netip.Addr) bool
++	guest net.IP
++	keep  func(dst, answering netip.Addr) bool
+ }
+ 
+ func (f refusedFlows) MatchConntrackFlow(flow *netlink.ConntrackFlow) bool {
+@@ -299,5 +299,6 @@ func (f refusedFlows) MatchConntrackFlow(flow *netlink.ConntrackFlow) bool {
+ 		return false
+ 	}
+ 	dst, ok := netip.AddrFromSlice(flow.Forward.DstIP.To4())
+-	return ok && !f.allowed(dst)
++	answering, answered := netip.AddrFromSlice(flow.Reverse.SrcIP.To4())
++	return ok && answered && !f.keep(dst, answering)
+ }
+```
+
+**File**: `infra/sandboxd/internal/network/egress_other.go` (modified, +1/-1)
+```diff
+@@ -11,6 +11,6 @@ func (m *Manager) watchEgress(string) {}
+ 
+ func (m *Manager) unwatchEgress(string) {}
+ 
+-func (m *Manager) dropConnections(string, func(netip.Addr) bool) error {
++func (m *Manager) dropConnections(string, func(dst, answering netip.Addr) bool) error {
+ 	return errors.New("ending connections requires Linux")
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15929** (closed): feat(cli)!: replace tuist runner secret with tuist secret (4.222 backport) (@pepicrft)
+- **PR #15923** (2026-12-28): fix(kura): refuse to clean the cache for credentials that may only write (0.62) (@pepicrft)
 - **PR #15921** (closed): chore(l10n): update translations (@github-actions[bot])
 - **PR #15920** (2026-12-26): chore(l10n): update translations (@github-actions[bot])
 - **PR #15915** (2026-12-23): fix(cli): keep secrets out of session archives and run reports (4.221.x backport) (@pepicrft)
 - **PR #15913** (2026-12-23): fix(cli): accept module cache symlinks into later directories under /private roots (4.221.x backport) (@fortmarek)
-- **PR #15912** (2026-12-23): fix(cli): accept module cache symlinks into later directories under /private roots (4.220.x backport) (@fortmarek)
-- **PR #15909** (2026-12-23): fix(cli): compile project description helpers as a whole module (4.220.x backport) (@fortmarek)
 
 ---
 
@@ -1196,44 +969,35 @@ later commit, because the operator must know the flag before the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): delete the CLI session before saving an Orb prebuild's disks
+## X. infra): let the Mac operator accept the retired metrics repair flag
 
 **RULE**:
-When implementing operations in `server/lib/tuist/sandboxes/claude_code_snapshots.ex`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `infra/cluster-api-provider-tuist/cmd/manager/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1942fae`: server): delete the CLI session before saving an Orb prebuild's disks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27e5d579`: infra): let the Mac operator accept the retired metrics repair flag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/lib/tuist/sandboxes/claude_code_snapshots.ex`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/cluster-api-provider-tuist/cmd/manager/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-  saved. An Orb prebuild's script gets the same grant, and its build deletes
-  that session too: any member's Linux sandbox for the repository boots from
-  its disks.
-  # the script. An Orb prebuild's script gets the CI preset on the account's
-  # cache, and any member's Linux sandbox for the repository boots from its
-  # disks (`Tuist.Sandboxes.Query`), so the build then deletes the session the
-  # CLI stored from it, whose token outlives the build, as a Mac build does.
-  # A cleanup that fails fails the build, which saves nothing.
-  status=0
-  runuser -u #{@user} -- /bin/bash -c 'exec > >(tee "$HOME/.claude-code-setup.log") 2>&1; exec /bin/bash -l -c "$1" setup' sh "$script" || status=$?
-  runuser -u #{@user} -- /bin/bash -l -c 'rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/tuist/credentials"'
-  exit "$status"
+	// Accepted and ignored. A deploy moves the live Deployment to a new image
+	// before Helm updates its args (runner-kvm-prepare.sh), so removing a flag
+	// production still passes crash-loops the new Pod and fails the deploy.
+	// Remove this once no live Deployment passes the flag.
+	flag.String("rackhost-metrics-job-repair-hosts", "", "Ignored: every Mac gets the metrics job repairs.")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-  saved.
-  # the script.
-  exec runuser -u #{@user} -- /bin/bash -c 'exec > >(tee "$HOME/.claude-code-setup.log") 2>&1; exec /bin/bash -l -c "$1" setup' sh "$script"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1942fae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27e5d579` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T05:53:47.238Z",
+  "last_updated": "2027-01-01T06:08:56.998Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43660,
+  "total_items": 43664,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112250,10 +112250,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "3f1c6dab",
-      "content_hash": "fa5a5aa4a63078ebc5f1fafa9aa27a6d22925312ea92c95c60b9901dd5312296",
+      "source_version": "14169459",
+      "content_hash": "7508f0833864bbcfcbcb3ae4315bbef34c998a504883d21dcab5c2b2c918a084",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T19:58:01.944Z"
+      "persisted_at": "2027-01-01T06:08:44.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly",
@@ -112262,10 +112262,10 @@
       "relative_path": "08_VERIFICATION/dragonflydb-dragonfly-verification-protocol-empirical-defect-shield-for-dragonfl.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb/dragonfly",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "3f1c6dab",
-      "content_hash": "22fb82ede5568c94cfe17b1596a219ca076486e7eac56c673aae39191cd085ab",
+      "source_version": "14169459",
+      "content_hash": "44ee605502f4b40be9610c0405379fa93545661f730e869328cef5f9e61617b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T19:58:02.282Z"
+      "persisted_at": "2027-01-01T06:08:45.429Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -112287,9 +112287,9 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6c679f9d4fda9d726bdce34a78f3829af8a53c2cd9ee23cce9faf4de90efb69",
+      "content_hash": "e6cdc26dbde275ca3a5d9df67172f949abcf5d405bacfbefae537cfed9ac1dee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T19:58:48.098Z"
+      "persisted_at": "2027-01-01T06:08:56.532Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning",
@@ -112299,9 +112299,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb-dragonfly-learnings",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "73e8efd10500c6c48886063591db577c69749a866655cbba07a5642033cb3cec",
+      "content_hash": "2493c8c5f29a42439a044d428fd82dda0ce23ebc7e7b2f9622bfe5ba6acf614b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T19:58:48.477Z"
+      "persisted_at": "2027-01-01T06:08:56.998Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -256826,8 +256826,8 @@
       "slug": "dragonflydb-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflydb/dragonfly",
-      "source_version": "3f1c6dab",
-      "content_hash": "80137318e32e77eda21545f4bd81d404561860620944dbac7ade260553452ef6",
+      "source_version": "14169459",
+      "content_hash": "8be3a94b37c79ea21473c4f761388ff04e0088b7ee406a5b22650d067f7edf3b",
       "dossier_path": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "promoted_rules": [
@@ -256992,7 +256992,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T19:58:00.672Z",
+      "verified_at": "2027-01-01T06:08:43.330Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266404,8 +266404,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "48893b3b",
-      "content_hash": "366a99dc21649a5148b68986b29ef5c13ae544ab2e7b8c0afa54b208f9f0d206",
+      "source_version": "99eb7dc7",
+      "content_hash": "d3c51e359b8daceca392d95db21e1d3445d23cd9ed80c4421f0761f30d8b6386",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -266578,6 +266578,11 @@
           "number": 16568,
           "title": "log the outcome of second-factor and reauthentication attempts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16902,
+          "title": "let the Mac operator accept the retired metrics repair flag",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266585,7 +266590,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T05:57:42.714Z",
+      "verified_at": "2027-01-01T06:08:34.102Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266627,10 +266632,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "695a495a",
-      "content_hash": "e8138210cf70568639dd7628fd7561a79b9cbd57794f7675338da07031028f52",
+      "source_version": "99eb7dc7",
+      "content_hash": "7ad4e389ff50879f687e78925738db96adb7bd9fab9569933313c8ff22a68205",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T05:54:22.953Z"
+      "persisted_at": "2027-01-01T06:08:35.703Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -266639,10 +266644,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "48893b3b",
-      "content_hash": "f67c6e98ff76509c5dded47ea92a26018f3a39b63ed33c8da380f1b9e6ea31b9",
+      "source_version": "99eb7dc7",
+      "content_hash": "6ca81ed3c362126eb284c880487e05014da316e2716bfb8f3ef0322bafdf4413",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T05:57:44.943Z"
+      "persisted_at": "2027-01-01T06:08:36.621Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -266970,9 +266975,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c37b210ec5da0f57a2514e909e9d005f0c10dc259a24e200cde6860f70415dc",
+      "content_hash": "dcda5343af58ccae88d16b0f2e35bbcb41dd07122a0842db9f3a8e6127608907",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T05:54:41.059Z"
+      "persisted_at": "2027-01-01T06:08:51.742Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -266982,9 +266987,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "5543434b0c30ad4a0b07b9f3a7b974f8e8ad424262c0636507feeb84885d16f2",
+      "content_hash": "45d52b5d1ffd7066ba7d85f034a22f0527636f1eda42662b2a2b6ac2f9718ccf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T05:58:35.773Z"
+      "persisted_at": "2027-01-01T06:08:52.619Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -328759,10 +328764,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/tuist-tuist-agent-contract-tuist-tuist-autonomous-specialist-persona.md",
       "title": "Agent Contract: tuist/tuist Autonomous Specialist Persona",
       "repository": "tuist/tuist",
-      "source_version": "695a495a",
-      "content_hash": "cc7511e33e25d7be28511cccbc679a0900b12640482b7dc97a10716d62ae488e",
+      "source_version": "99eb7dc7",
+      "content_hash": "05fdbc70c310ce0b2b518daa7957944c81573bf59d061acdf465cccf65c9bcd8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T05:54:23.513Z"
+      "persisted_at": "2027-01-01T06:08:36.181Z"
     },
     "candidate_directive-add-introspection-benchmarks": {
       "item_id": "candidate_directive-add-introspection-benchmarks",
@@ -328808,9 +328813,9 @@
       "title": "Agent Contract: tuist-tuist-learnings Autonomous Specialist Persona",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "13db5f88d003bac9f0cfaa46961228789adccaaade2fc3325ddcbcb538614c80",
+      "content_hash": "377d75dd971003c1e41c18f587c43b1a7f154942224f848d623f7b3f17a49f41",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T05:54:41.612Z"
+      "persisted_at": "2027-01-01T06:08:52.203Z"
     },
     "candidate_directive-docs-add-latest-release-badge-to-readme": {
       "item_id": "candidate_directive-docs-add-latest-release-badge-to-readme",
@@ -377887,7 +377892,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KRAFTON/Raon-1-mini",
       "source_version": "hf-krafton-raon-1-mini",
-      "content_hash": "e11e7ec2164548b3205f3f726b9aabe480923ff508ee07c325520f0310df9cc7",
+      "content_hash": "1199919ecd927bc5079a325bfdc0730825e47b22711907a29a63def84b2e9671",
       "dossier_path": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md",
       "promoted_rules": [],
@@ -377896,7 +377901,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T23:44:15.270Z",
+      "verified_at": "2027-01-01T06:08:29.694Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -377913,9 +377918,9 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini Core Invariants",
       "repository": "KRAFTON/Raon-1-mini",
       "source_version": "hf-krafton-raon-1-mini",
-      "content_hash": "db9b8ab5a598bd2a25cee090956fdd90a2714a5007c44bd09a43ab4a52f8f370",
+      "content_hash": "cc6fdd981f0fee77f61478a87305cb5af63d597a0583979f2c796826947f2cd1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T23:44:15.998Z"
+      "persisted_at": "2027-01-01T06:08:30.827Z"
     },
     "rule-10553": {
       "learning_id": "rule-10553",
@@ -378015,9 +378020,9 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-learnings Core Invariants",
       "repository": "hf-krafton-raon-1-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "6297adede9cb0a3e6ffd69764d3b05b5f1707f811efd0bdf9e654b51bd051c44",
+      "content_hash": "0649f736da67edd5b1063b2cb02c3b75585817d1034cc73afb139bf55390c56b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T23:44:29.453Z"
+      "persisted_at": "2027-01-01T06:08:53.648Z"
     },
     "rule-10556": {
       "learning_id": "rule-10556",
@@ -553840,13 +553845,13 @@
       "item_id": "candidate_directive-add-a-security-policy",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-G4UJ-add-a-security-policy.md",
-      "title": "Add a security policy",
-      "repository": "ouch-org-ouch-learnings",
-      "source_version": "HEAD",
-      "content_hash": "2ad6ecee8e624b8f120da6b6b177d65b827e12f4fb4c2d15e476dfe17b081305",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:50:14.157Z"
+      "relative_path": "11_INBOX/candidate-directives/CD-DWQ0-add-a-security-policy.md",
+      "title": "add a security policy",
+      "repository": "dragonflydb/dragonfly",
+      "source_version": "14169459",
+      "content_hash": "ecff39afa19c52d386144d1d5d37d7c875ac5955e9fb34edb6835a89937f11a0",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T06:08:44.522Z"
     },
     "rule-15167": {
       "learning_id": "rule-15167",
@@ -616532,6 +616537,56 @@
       "content_hash": "8e92632f5b50e39fe163b735473afba1b537e43c5529557ffe1a796555df27bb",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T05:53:46.288Z"
+    },
+    "rule-16902": {
+      "learning_id": "rule-16902",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16902,
+      "title": "let the Mac operator accept the retired metrics repair flag",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "99eb7dc7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T06:08:34.102Z"
+    },
+    "candidate_directive-let-the-mac-operator-accept-the-retired-metrics-repair-flag": {
+      "item_id": "candidate_directive-let-the-mac-operator-accept-the-retired-metrics-repair-flag",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DPKL-let-the-mac-operator-accept-the-retired-metrics-repair-flag.md",
+      "title": "let the Mac operator accept the retired metrics repair flag",
+      "repository": "tuist/tuist",
+      "source_version": "99eb7dc7",
+      "content_hash": "3f0d330782042a27a9469f4eb521f0ce46f736bf087b308547594584a6a78246",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T06:08:35.254Z"
+    },
+    "candidate_directive-infra-let-the-mac-operator-accept-the-retired-metrics-repair-flag": {
+      "item_id": "candidate_directive-infra-let-the-mac-operator-accept-the-retired-metrics-repair-flag",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E1VQ-infra-let-the-mac-operator-accept-the-retired-metrics-repair-flag.md",
+      "title": "infra): let the Mac operator accept the retired metrics repair flag",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3b80cc4276f76c1945ea405951f1851ee1787e8523e65467e3016752a0d78d09",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T06:08:51.207Z"
+    },
+    "candidate_directive-docs-add-a-security-policy": {
+      "item_id": "candidate_directive-docs-add-a-security-policy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E5N1-docs-add-a-security-policy.md",
+      "title": "docs: add a security policy",
+      "repository": "dragonflydb-dragonfly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a38361852541a68134f8f70525099033796c9f558d0589e39580a9a52b271252",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T06:08:56.078Z"
     }
   },
   "ai-builder-brain": {

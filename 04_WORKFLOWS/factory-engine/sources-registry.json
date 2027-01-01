@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T05:53:39.692Z",
-    "lastVerified": "2027-01-01T05:53:39.692Z",
+    "lastChecked": "2027-01-01T06:08:48.428Z",
+    "lastVerified": "2027-01-01T06:08:48.428Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,9 +280,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T04:59:12.886Z",
+    "lastChecked": "2027-01-01T06:08:41.343Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T04:59:12.886Z"
+    "lastVerified": "2027-01-01T06:08:41.343Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1669,8 +1669,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T22:02:53.487Z",
-    "lastVerified": "2026-12-31T22:02:53.487Z",
+    "lastChecked": "2027-01-01T06:08:36.849Z",
+    "lastVerified": "2027-01-01T06:08:36.849Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -2566,9 +2566,9 @@
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-12-30T23:18:17.903Z",
+    "lastChecked": "2027-01-01T06:08:34.241Z",
     "revisionIdentifier": "b2615316",
-    "lastVerified": "2026-12-30T23:18:17.903Z"
+    "lastVerified": "2027-01-01T06:08:34.241Z"
   },
   "crate-crate": {
     "name": "crate/crate",
@@ -6948,14 +6948,14 @@
     "officialUrl": "https://github.com/dragonflydb/dragonfly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-30T19:57:59.126Z",
-    "lastVerified": "2026-12-30T19:57:59.126Z",
+    "lastChecked": "2027-01-01T06:08:42.739Z",
+    "lastVerified": "2027-01-01T06:08:42.739Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "80137318e32e77eda21545f4bd81d404561860620944dbac7ade260553452ef6",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "contentHash": "8be3a94b37c79ea21473c4f761388ff04e0088b7ee406a5b22650d067f7edf3b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8688,9 +8688,9 @@
   "sindresorhus-gifski": {
     "name": "Gifski",
     "officialUrl": "https://github.com/sindresorhus/Gifski",
-    "lastChecked": "2026-12-28T04:33:59.486Z",
+    "lastChecked": "2027-01-01T06:08:31.672Z",
     "revisionIdentifier": "e184b284",
-    "lastVerified": "2026-12-28T04:33:59.486Z"
+    "lastVerified": "2027-01-01T06:08:31.672Z"
   },
   "mrjackwills-oxker": {
     "name": "oxker",
@@ -8861,12 +8861,12 @@
     "officialUrl": "https://github.com/tuist/tuist",
     "sourceType": "github",
     "technology": "Elixir",
-    "lastChecked": "2026-12-30T05:57:40.884Z",
-    "lastVerified": "2026-12-30T05:57:40.884Z",
+    "lastChecked": "2027-01-01T06:08:32.356Z",
+    "lastVerified": "2027-01-01T06:08:32.356Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tuist-tuist",
-    "contentHash": "366a99dc21649a5148b68986b29ef5c13ae544ab2e7b8c0afa54b208f9f0d206",
+    "contentHash": "d3c51e359b8daceca392d95db21e1d3445d23cd9ed80c4421f0761f30d8b6386",
     "promotedRulesCount": 1,
     "recentFixesCount": 18,
     "closedIssuesCount": 2,
@@ -15619,6 +15619,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
     "contentHash": "5180b67379e6ecc2be6d863af8ba040f85ddec9878c9e8399d7296bb89bd1dc8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-krafton-raon-1-mini": {
+    "name": "KRAFTON/Raon-1-mini",
+    "officialUrl": "https://huggingface.co/KRAFTON/Raon-1-mini",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T06:08:28.948Z",
+    "lastVerified": "2027-01-01T06:08:28.948Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-krafton-raon-1-mini",
+    "contentHash": "1199919ecd927bc5079a325bfdc0730825e47b22711907a29a63def84b2e9671",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "3f1c6dab",
+  "source_version": "14169459",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-30T19:58:01.578Z",
+  "timestamp": "2027-01-01T06:08:44.521Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `3f1c6dab`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-30T19:58:01.578Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `14169459`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T06:08:44.521Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflydb/dragonfly` (Commit: `3f1c6dab`)
+- **Target Repository**: `dragonflydb/dragonfly` (Commit: `14169459`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T19:57:59.126Z  
+> **Harvest Timestamp**: 2027-01-01T06:08:42.739Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32090 stars
+- **Stars / Engagement**: 32092 stars
 
 ---
 
@@ -2326,548 +2326,228 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f1c6dab` (2026-12-30)
-**Commit Message**: fix(server): clamp unsigned bitfield underflow to zero (#9037)
+### Incident Patch 1: `d63acebf` (2026-12-31)
+**Commit Message**: docs: add a security policy (#9040)
 
-* fix(server): clamp unsigned bitfield underflow to zero
-
-Distinguish unsigned underflow from upward overflow when applying saturation. WRAP and FAIL
-behavior remains unchanged, and add regression coverage for missing and existing fields.
-
-Signed-off-by: NginxL <[REDACTED_EMAIL]>
-
-* test(server): fold bitfield underflow checks into the existing test
-
-Move the unsigned SAT/WRAP underflow assertions into BitFieldOverflowUnderflow and
-update the WRAP comment, which only explained the overflow case.
+Describe how to report vulnerabilities, the security model, supported deployments, what is in
+scope and how reports are scored.
 
 Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
----------
-
-Signed-off-by: NginxL <[REDACTED_EMAIL]>
-Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
-Co-authored-by: NginxL <[REDACTED_EMAIL]>
-
-**File**: `src/server/bitops_family.cc` (modified, +8/-5)
+**File**: `SECURITY.md` (added, +93/-0)
 ```diff
-@@ -640,14 +640,17 @@ bool Overflow::UIntOverflow(int64_t incr, size_t total_bits, int64_t* value) con
-   const uint64_t max = (1UL << total_bits) - 1;
+@@ -0,0 +1,93 @@
++# Security Policy
++
++## Reporting a vulnerability
++
++Please report vulnerabilities privately by email to
++[security@dragonflydb.io](mailto:security@dragonflydb.io).
++Do not open a public issue or pull request for an undisclosed vulnerability.
++
++Fixes are released in the latest version. We may backport them to older release lines, depending
++on severity. Please check that the issue reproduces on the
++[latest release](https://github.com/dragonflydb/dragonfly/releases/latest) before you report it.
++
++## Security model
++
++Dragonfly is designed to run in a trusted network and to be accessed by trusted clients.
++
++| Deployment | Status |
++|---|---|
++| Trusted network | Recommended |
++| Public access with both TLS and authentication enabled | Supported, but not recommended |
++| Public access without TLS or without authentication | Not supported |
++
++If you do allow public access:
++
++- Enable `--tls` and require authentication for every user, including `default`.
++- Limit the source addresses with a firewall where you can.
++- Disable the HTTP console on the main port with `--primary_port_http_enabled=false`.
++- Do not expose the admin port or the Memcached port.
++
++Keep in mind:
++
++- **Authentication is off by default.** Without a password or ACL rules, every client that can
++  connect has full control of the instance: it can read and delete all data, change the
++  configuration and run `SHUTDOWN`. This is documented behavior, not a vulnerability.
++- **To restrict access**, set `--requirepass` or configure ACL users, limit the listening address
++  with `--bind`, and use TLS and network rules where needed.
++- **When started by systemd** with neither a password nor `--bind`, Dragonfly listens for clients
++  on localhost only. This does not apply to containers, to manually started binaries or to the
++  admin port.
++- **The Memcached port** (`--memcached_port`, off by default) has no authentication, even when
++  `--requirepass` is set. The Unix socket (`--unixsocket`) skips authentication and ACL checks.
++  Restrict access to both.
++
++## What we consider a vulnerability
++
++- Bypassing authentication, or crashing or reading data from a password-protected instance before
++  authenticating.
++- An ACL user running commands, or accessing keys, channels or databases, that their rules deny.
++- Memory corruption, or disclosure of server memory, triggered by client input. This holds even
++  without a password: access to Dragonfly must not give control over the host it runs on.
++- A crash that an authenticated user can trigger without administrative permissions.
++
++## What we do not consider a vulnerability
++
++Please open a regular [issue](https://github.com/dragonflydb/dragonfly/issues) for these:
++
++- The lack of authentication in the default configuration, or the consequences of public access
++  without TLS or without authentication.
++- Documented effects of a command on a client that is allowed to run it, such as `FLUSHALL`,
++  `SHUTDOWN` or `DEBUG`.
++- High memory or CPU usage from expensive but valid commands or scripts, or from large values.
++- Issues that require control of the host, the configuration, or the files Dragonfly loads at
++  startup.
++- Reports from scanners or AI tools without a reproduction that you have verified yourself.
++
++## Severity
++
++We score reports with CVSS 3.1 against an instance that has authentication configured, because an
++instance without it already gives every client full control. We may change the severity suggested
++in a report before we publish it.
++
++- Use `PR:N` only if the issue can be triggered **before** authentication on such an instance.
++- Use `PR:L` if it needs an authenticated user without administrative permissions.
++- Use `PR:H` if it needs administrative commands, such as `REPLICAOF`, `CONFIG`, `DEBUG` or `ACL`.
++
++Typical scores for common reports:
++
++| Issue | Vector | Score |
++|---|---|---|
++| Crash before authentication | `AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` | 7.5 High |
++| Crash by an authenticated user | `AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H` | 6.5 Medium |
++| Crash that needs administrative commands | `AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H` | 4.9 Medium |
++
++## What to include in a report
++
++- The Dragonfly version, the flags it was started with, and any ACL rules.
++- The exact commands or a script that reproduces the issue, and the resulting output or stack
++  trace.
++- The minimum permissions needed to trigger it.
++- A CVSS 3.1 vector that follows the rules above.
++
++Please send one report per root cause, and check the
++[published advisories](https://github.com/dragonflydb/dragonfly/security/advisories) first.
+```
+
+---
+
+### Incident Patch 2: `2f91229e` (2026-12-31)
+**Commit Message**: fix(lua): reset _ENV between runs and hide scripts from each other (#9029)
+
+A script can assign _ENV, and the cached function kept the assigned table, so a later run could read
+the KEYS of an earlier caller. Reset _ENV to the globals before each run.
+
+Keep the compiled scripts in the Lua registry instead of in globals named f_<sha>, so that scripts
+can not call each other by that name.
+
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+
+**File**: `src/core/interpreter.cc` (modified, +11/-5)
+```diff
+@@ -841,7 +841,7 @@ auto Interpreter::AddFunction(string_view sha, string_view body, string* result)
+   memcpy(funcname + 2, sha.data(), sha.size());
+   funcname[42] = '\0';
  
-   uint64_t incr_value = incr;
--  if (incr_value + *value > max) {
-+  uint64_t result = incr_value + *value;
-+  bool underflow = incr < 0 && incr < -*value;
-+  if (underflow || result > max) {
-     switch (type) {
-       case Overflow::WRAP:
--        // safe to do, won't overflow, both incr and value are <= than 2^63 - 1
--        *value = (incr_value + *value) & max;
-+        // Modular uint64 addition; masking with max yields the wrapped value for both overflow
-+        // and underflow.
-+        *value = result & max;
-         break;
-       case Overflow::SAT:
--        *value = max;
-+        *value = underflow ? 0 : max;
-         break;
-       case Overflow::FAIL:
-         *value = 0;
-@@ -656,7 +659,7 @@ bool Overflow::UIntOverflow(int64_t incr, size_t total_bits, int64_t* value) con
-     return true;
+-  int type = lua_getglobal(lua_, funcname);
++  int type = lua_getfield(lua_, LUA_REGISTRYINDEX, funcname);
+   lua_pop(lua_, 1);
+ 
+   if (type == LUA_TNIL && !AddInternal(funcname, body, result))
+@@ -862,7 +862,7 @@ bool Interpreter::Exists(string_view sha) const {
+   fname[42] = '\0';
+   memcpy(fname + 2, sha.data(), 40);
+ 
+-  int type = lua_getglobal(lua_, fname);
++  int type = lua_getfield(lua_, LUA_REGISTRYINDEX, fname);
+   lua_pop(lua_, 1);
+ 
+   return type == LUA_TFUNCTION;
+@@ -897,14 +897,19 @@ auto Interpreter::RunFunction(string_view sha, std::string* error) -> RunResult
+   memcpy(fname + 2, sha.data(), 40);
+   fname[42] = '\0';
+ 
+-  int type = lua_getglobal(lua_, fname);
++  int type = lua_getfield(lua_, LUA_REGISTRYINDEX, fname);
+   if (type != LUA_TFUNCTION) {
+     lua_pop(lua_, 2);
+ 
+     return NOT_EXISTS;
    }
  
--  *value = incr_value + *value;
-+  *value = result;
+-  // At this point lua stack has 2 globals.
++  // Reset _ENV, the only upvalue of the function, to the globals. Otherwise the function would keep
++  // an _ENV that an earlier run assigned.
++  lua_pushglobaltable(lua_);
++  lua_setupvalue(lua_, -2, 1);
++
++  // At this point the stack holds the error handler and the function.
+ 
+   aborted_ = false;
+   if (abort_check_)
+@@ -1178,7 +1183,8 @@ bool Interpreter::AddInternal(const char* f_id, string_view body, string* error)
+     return false;
+   }
+ 
+-  SetGlobalUnprotected(lua_, f_id);
++  // Keep the function in the registry, so that scripts can not call each other.
++  lua_setfield(lua_, LUA_REGISTRYINDEX, f_id);
    return true;
  }
  
 ```
 
-**File**: `src/server/bitops_family_test.cc` (modified, +19/-0)
+**File**: `src/core/interpreter_test.cc` (modified, +31/-0)
 ```diff
-@@ -808,6 +808,25 @@ TEST_F(BitOpsFamilyTest, BitFieldOverflowUnderflow) {
-               RespElementsAre(IntArg(255)));
-   ASSERT_THAT(Run({"bitfield", "foo", "get", "u8", "0"}), RespElementsAre(IntArg(255)));
- 
-+  // unsigned underflow saturates to 0, for both existing and missing keys
-+  ASSERT_THAT(Run({"bitfield", "foo", "overflow", "sat", "incrby", "u8", "0", "-300"}),
-+              RespElementsAre(IntArg(0)));
-+  ASSERT_THAT(Run({"bitfield", "foo", "get", "u8", "0"}), RespElementsAre(IntArg(0)));
-+  ASSERT_THAT(Run({"bitfield", "missing", "overflow", "sat", "incrby", "u16", "0", "-1"}),
-+              RespElementsAre(IntArg(0)));
-+  ASSERT_THAT(Run({"bitfield", "missing", "get", "u16", "0"}), RespElementsAre(IntArg(0)));
-+
-+  // decrementing exactly to 0 is not an underflow, and the field is usable after saturation
-+  Run({"bitfield", "foo", "set", "u32", "0", "3"});
-+  ASSERT_THAT(Run({"bitfield", "foo", "overflow", "sat", "incrby", "u32", "0", "-3", "incrby",
-+                   "u32", "0", "-4", "incrby", "u32", "0", "1"}),
-+              RespArray(ElementsAre(IntArg(0), IntArg(0), IntArg(1))));
-+
-+  // unsigned underflow with wrap
-+  Run({"bitfield", "foo", "set", "u8", "0", "5"});
-+  ASSERT_THAT(Run({"bitfield", "foo", "overflow", "wrap", "incrby", "u8", "0", "-10"}),
-+              RespElementsAre(IntArg(251)));
-+
-   // unsigned 63 bit
-   Run({"bitfield", "foo", "set", "u63", "0", "0"});
-   ASSERT_THAT(Run({"bitfield", "foo", "overflow", "sat", "set", "u63", "0", StrCat(max)}),
-```
-
----
-
-### Incident Patch 2: `47cd8f00` (2026-12-29)
-**Commit Message**: fix(tiering): keep offloading on fragmented files and split grow metrics (#8992)
-
-Report growth blocked by tiered_max_file_size separately from failed
-fallocate calls in INFO TIERED and Prometheus.
-
-Stop speculative growth at the limit. After an allocation miss, suppress
-repeated growth requests while continuing to try existing blocks. This
-lets other size classes reuse space down to a single 4 KiB block.
-
-Cover block reuse, growth retries and I/O failures in regression tests.
-
-Fixes #8985
-
-Signed-off-by: Aayush Khanna <[REDACTED_EMAIL]>
-
-**File**: `docs/async-tiering.md` (modified, +15/-0)
-```diff
-@@ -151,6 +151,21 @@ Consider issuing a `Read` request for a key (e.g., during `GET`). This triggers
- 
- These problems do not exist for `Stash` operations because they write to newly allocated pages that no other actor references yet.
- 
-+#### Monitoring backing file growth
-+
-+`INFO TIERED` and the Prometheus counter `dragonfly_tiered_overload` distinguish two reasons a backing file did not grow:
-+
-+| `INFO TIERED` | Prometheus `type` | What happened |
-+|---|---|---|
-+| `tiered_total_grow_limit_hits` | `grow limit hits` | The requested growth would reach or exceed the shard's share of `tiered_max_file_size`. No I/O was submitted. |
-+| `tiered_total_failed_grows` | `failed grows` | The operating system rejected an asynchronous `fallocate` request. |
-+
-+Switch capacity alerts from `failed grows` to `grow limit hits`. A limit hit can occur before the file fills up: Dragonfly requests space in advance, and different size classes may need separate 256 MiB segments.
-+
-+Once the smallest growth request would hit the limit, Dragonfly stops speculative growth. After an allocation miss at that point, it suppresses repeated growth requests for 100 ms or until space is freed. Several allocation misses can therefore count as one limit hit.
-+
-+Background scans continue as long as at least one 4 KiB block could fit. A miss for one size class does not delay other values or databases on the shard. When the file is full, scans resume as soon as a block is freed.
-+
- ## API->Ops translation table
- 
- Those that require I/O are colored in **bold**.
-```
-
-**File**: `src/server/metrics.cc` (modified, +2/-0)
-```diff
-@@ -820,6 +820,8 @@ void Metrics::Print(uint64_t uptime, const CommandRegistry* registry, DflyCmd* d
-                       {"client throttling"}, &resp->body());
-     AppendMetricValue("tiered_overload", m.tiered_stats.total_stash_overflows, {"type"},
-                       {"stash overflows"}, &resp->body());
-+    AppendMetricValue("tiered_overload", m.tiered_stats.total_grow_limit_hits, {"type"},
-+                      {"grow limit hits"}, &resp->body());
-     AppendMetricValue("tiered_overload", m.tiered_stats.total_failed_grows, {"type"},
-                       {"failed grows"}, &resp->body());
- 
-```
-
-**File**: `src/server/server_family.cc` (modified, +1/-0)
-```diff
-@@ -3656,6 +3656,7 @@ string ServerFamily::FormatInfoMetrics(
-     append("tiered_total_repacks", m.tiered_stats.total_repacks);
- 
-     append("tiered_total_stash_overflows", m.tiered_stats.total_stash_overflows);
-+    append("tiered_total_grow_limit_hits", m.tiered_stats.total_grow_limit_hits);
-     append("tiered_total_failed_grows", m.tiered_stats.total_failed_grows);
-     append("tiered_heap_buf_allocations", m.tiered_stats.total_heap_buf_allocs);
-     append("tiered_registered_buf_allocations", m.tiered_stats.total_registered_buf_allocs);
-```
-
-**File**: `src/server/stats.cc` (modified, +2/-1)
-```diff
-@@ -12,7 +12,7 @@ namespace dfly {
- #define UMAX(x) (x) = std::max((x), o.x)
- 
- TieredStats& TieredStats::operator+=(const TieredStats& o) {
--  static_assert(sizeof(TieredStats) == 288);
-+  static_assert(sizeof(TieredStats) == 296);
- 
-   ADD(total_stashes);
-   ADD(total_fetches);
-@@ -49,6 +49,7 @@ TieredStats& TieredStats::operator+=(const TieredStats& o) {
-   ADD(total_offloading_stashes);
-   ADD(total_offloading_runs);
-   ADD(total_offloading_visited);
-+  ADD(total_grow_limit_hits);
-   ADD(total_failed_grows);
-   ADD(total_repacks);
-   ADD(total_repack_usec);
-```
-
-**File**: `src/server/stats.h` (modified, +4/-2)
-```diff
-@@ -54,8 +54,10 @@ struct TieredStats {
-   // Entries visited by background offloading scans.
-   uint64_t total_offloading_visited = 0;
- 
--  // Disk file grow requests that failed, either rejected because the file would exceed
--  // tiered_max_file_size or because fallocate failed.
-+  // Backing file grows rejected by the configured tiered_max_file_size limit.
-+  uint64_t total_grow_limit_hits = 0;
-+
-+  // Backing file grows that failed during fallocate.
-   uint64_t total_failed_grows = 0;
- 
-   // Fragmented bin buckets re-uploaded by the background repack scan to regroup small values
-```
-
-**File**: `src/server/tiered_storage.cc` (modified, +7/-10)
-```diff
-@@ -30,6 +30,7 @@
- #include "server/table.h"
- #include "server/tiering/common.h"
- #include "server/tiering/decoders.h"
-+#include "server/tiering/external_alloc.h"
- #include "server/tiering/op_manager.h"
- #include "server/tiering/small_bins.h"
- #include "strings/human_readable.h"
-@@ -690,6 +691,7 @@ TieredStats TieredStorage::GetStats() const {
-     stats.pending_stash_bytes = op_stats.disk_stats.pending_stash_bytes;
-     stats.total_heap_buf_allocs = op_stats.disk_stats.heap_buf_alloc_count;
-     stats.total_registered_buf_allocs = op_stats.disk_stats.registered_buf_alloc_count;
-+    stats.total_grow_limit_hits = op_stats.disk_stats.grow_limit_hits;
-     stats.total_failed_grows = op_stats.disk_stats.grow_failures;
-     if (op_stats.disk_stats.max_file_size > 0) {
-       stats.max_shard_file_utilization =
-@@ -820,19 +822,13 @@ void TieredStorage::Heartbeat() {
+@@ -1319,6 +1319,37 @@ TEST_F(InterpreterTest, ErrorHandlerNotReplaceable) {
+   EXPECT_THAT(error_, testing::HasSubstr("boom"));
  }
  
- void TieredStorage::RunOffloading(DbIndex dbid) {
--  using namespace tiering::literals;
-   if (SliceSnapshot::IsSnaphotInProgress())
-     return;
- 
-   // Takes up a small bounded amount of time and is best done before offloading (to be picked up)
-   RunDefragScan();
- 
--  // Don't run offloading if there's only very little space left
--  auto disk_stats = op_manager_->GetStats().disk_stats;
--  if (disk_stats.allocated_bytes + 1_MB > disk_stats.max_file_size)
--    return;
--
--  if (config_.offload_scan_budget_us == 0)
-+  if (config_.offload_scan_budget_us == 0 || !op_manager_->CanOffload())
-     return;
- 
-   const bool low_memory = UploadBudget() + int64_t(CoolMemoryUsage()) <= 0;
-@@ -874,7 +870,7 @@ void TieredStorage::RunOffloading(DbIndex dbid) {
-     cycles = base::CycleClock::Now() - start_cycles;
-     if (base::CycleClock::ToUsec(cycles) >= config_.offload_scan_budget_us)
-       break;
--  } while (offloading_cursor_);
-+  } while (offloading_cursor_ && op_manager_->CanOffload());
- 
-   stats_.offloading_usec += base::CycleClock::ToUsec(cycles);
- }
-@@ -1103,9 +1099,10 @@ auto TieredStorage::ShouldStash(const tiering::FragmentRef& fragment_ref,
-       return std::nullopt;
-   }
- 
--  if (disk_stats.allocated_bytes + tiering::kPageSize + estimated_size < disk_stats.max_file_size) {
-+  // An exact fit in the existing file needs no extra page for growth.
-+  const size_t block_size = tiering::ExternalAllocator::GoodSize(estimated_size);
-+  if (disk_stats.allocated_bytes + block_size <= disk_stats.max_file_size)
-     return blobs;
--  }
-   return nullopt;
- }
- 
-```
-
-**File**: `src/server/tiered_storage_test.cc` (modified, +67/-2)
-```diff
-@@ -1091,7 +1091,7 @@ class FullDiskTSTest : public TieredStorageTest {
- TEST_F(FullDiskTSTest, SmallBinStashFailure) {
-   const string big_value = BuildString(4_MB);
-   int num_big = 0;
--  while (GetMetrics().tiered_stats.total_failed_grows == 0) {
-+  while (GetMetrics().tiered_stats.total_grow_limit_hits == 0) {
-     ASSERT_LT(num_big, 100) << "disk never filled up";
-     Run({"SET", absl::StrCat("big", num_big++), big_value});
-   }
-@@ -1104,6 +1104,7 @@ TEST_F(FullDiskTSTest, SmallBinStashFailure) {
- 
-   auto metrics = GetMetrics();
-   EXPECT_GT(metrics.tiered_stats.total_cancels, cancels_before);
-+  EXPECT_EQ(metrics.tiered_stats.total_failed_grows, 0u);
- 
-   // Free disk space and wait for background offloading to stash the small values.
-   for (int i = 0; i < num_big; i++)
-@@ -1119,20 +1120,84 @@ TEST_F(FullDiskTSTest, SmallBinStashFailure) {
- 
- TEST_F(FullDiskTSTest, FileUtilization) {
-   const string value = BuildString(64_KB);
--  for (int i = 0; GetMetrics().tiered_stats.total_failed_grows == 0; i++) {
-+  for (int i = 0; GetMetrics().tiered_stats.total_grow_limit_hits == 0; i++) {
-     ASSERT_LT(i, 10000) << "disk never filled up";
-     Run({"SET", absl::StrCat("k", i), value});
-   }
- 
-   // The 256MB file can't grow within the 300MB limit, so it's mostly full.
-   EXPECT_GT(GetMetrics().tiered_stats.max_shard_file_utilization, 0.6);
-+  EXPECT_EQ(GetMetrics().tiered_stats.total_failed_grows, 0u);
- 
-   string shards = Run({"DEBUG", "SHARDS"}).GetString();
-   EXPECT_THAT(shards, HasSubstr("shard0_tiered_entries: "));
-   EXPECT_THAT(shards, HasSubstr("max_tiered_used_bytes: "));
-   EXPECT_THAT(shards, Not(HasSubstr("max_tiered_used_bytes: 0\n")));
- }
- 
-+TEST_F(FullDiskTSTest, FragmentedFileScansAllDbs) {
-+  SetTestFlag("tiered_offload_scan_budget_us", "0");
-+  UpdateFromFlags();
-+
-+  // The only segment now serves small blocks. A 128 KiB value needs another segment.
-+  const string small(4_KB, '\xff');
-+  Run({"SET", "seed", small});
-+  ExpectConditionWithinTimeout([&] {
-+    return pp_->at(0)->AwaitBrief([] {
-+      auto* ts = EngineShard::tlocal()->tiered_storage();
-+      return ts->ShouldOffload() && ts->GetStats().total_stashes == 1;
-+    });
-+  });
-+
-+  // APPEND leaves new values in RAM for the background scan.
-+  constexpr unsigned kMisses = 8;
-+  const string medium(128_KB, '\xff');
-+  for (unsigned i = 0; i < kMisses; ++i)
-+    Run({"APPEND", absl::StrCat("medium", i), medium});
-+  Run({"APPEND", "small", small});
-+  Run({"SELECT", "1"});
-+  Run({"APPEND", "small", small});
-+
-+  // Give each DB time for a full pass and inspect the allocations in the same heartbeat.
-+  SetTestFlag("tiered_offload_scan_budget_us", "100000");
-+  auto stats = pp_->at(0)->AwaitBrief([] {
-+    auto* ts = EngineShard::tlocal()->tiered_storage();
-+    ts->UpdateFromFlags();
-+    ts->Heartbeat();
-+    return ts->GetStats();
-+  });
-+  EXPECT_EQ(stats.total_cancels, kMisses);
-+  EXPECT_EQ(stats.total_grow_limit_hits, 1u);
-+  EXPECT_EQ(stats.allocated_bytes, 3 * 4_KB);
-+  ExpectConditionWithinTimeout([&] { return GetMetrics().db_stats[1].tiered_entries == 1; });
-+  EXPECT_EQ(Run({"GET", "small"}), small);
-+}
-+
-+TEST_F(FullDiskTSTest, ReuseSmallBlockAtLimit) {
-+  constexpr size_t kBlockSize = 512_KB;
-+  constexpr size_t kNum = 256_MB / kBlockSize;
-+  const string value(kBlockSize, '\xff');  // Avoid ASCII packing so the file fills exactly.
-+  for (size_t i = 0; i < kNum; ++i)
-+    Run({"SET", absl::StrCat("k", i), value});
-+
-+  ExpectConditionWithinTimeout([&] { return GetMetrics().tiered_stats.total_stashes == kNum; });
-+  auto full = GetMetrics().tiered_stats;
-+  ASSERT_EQ(full.allocated_bytes, full.capacity_bytes);
-+
-+  // The write can't be stashed until a background scan reuses the one freed block.
-+  Run({"SET", "next", value});
-+  auto blocked = GetMetrics().tiered_stats;
-+  ASSERT_GT(blocked.total_grow_limit_hits, full.total_grow_limit_hits);
-+  Run({"DEL", "k0"});
-+
-+  ExpectConditionWithinTimeout([&] { return GetMetrics().tiered_stats.total_stashes == kNum + 1; });
-+  auto stats = GetMetrics().tiered_stats;
-+  EXPECT_EQ(stats.total_offloading_stashes, blocked.total_offloading_stashes + 1);
-+  EXPECT_EQ(stats.total_grow_limit_hits, blocked.total_grow_limit_hits);
-+  EXPECT_EQ(stats.allocated_bytes, full.capacity_bytes);
-+  EXPECT_EQ(Run({"GET", "next"}), value);
-+}
-+
- TEST_F(TieredStorageTest, Expiry) {
-   string val = BuildString(100);
-   Run({"psetex", "key1", "1", val});
-```
-
-**File**: `src/server/tiering/disk_storage.cc` (modified, +22/-14)
-```diff
-@@ -40,6 +40,7 @@ using namespace ::util::fb2;
- namespace {
- 
- constexpr unsigned kHeapSliceId = UINT_MAX;
-+constexpr uint64_t kGrowRetryUsec = 100'000;  // 100 ms
- 
- size_t AlignUp(size_t value, size_t alignment) {
-   return (value + alignment - 1) & ~(alignment - 1);
-@@ -191,6 +192,13 @@ void DiskStorage::MarkAsFree(DiskSegment segment) {
-   DCHECK_EQ(segment.offset % kPageSize, 0u);
- 
-   alloc_.Free(segment.offset, segment.length);
-+  grow_.limit_retry_cycles = 0;
-+}
-+
-+bool DiskStorage::CanOffload() const {
-+  // A miss in one size class doesn't rule out free blocks in another.
-+  const size_t limit = grow_.at_limit ? alloc_.capacity() : static_cast<size_t>(max_size_);
-+  return alloc_.allocated_bytes() + ExternalAllocator::kMinBlockSize <= limit;
- }
- 
- io::Result<std::pair<size_t, RegisteredSlice>> DiskStorage::PrepareStash(size_t length) {
-@@ -200,19 +208,15 @@ io::Result<std::pair<size_t, RegisteredSlice>> DiskStorage::PrepareStash(size_t
-   if (offset >= 0)
-     return std::make_pair(offset, PrepareBuf(length));
- 
--  // If we don't have "enough space", request grow and return to avoid blocking.
--  // Note that `alloc_.Malloc` may fail even if we have enough space due to fragmentation,
--  // as internally it uses different 256MB segments for different block sizes.
--  if (offset < 0) {
--    auto ec = RequestGrow(-offset);
--    return make_unexpected(ec ? ec : make_error_code(errc::operation_would_block));
--  }
--
--  offset = alloc_.Malloc(length);
--  if (offset < 0)  // we can't fit it even after resizing
-+  // Suppress only repeated grows. Foreground writes must be able to retry without a scan.
-+  if (grow_.at_limit && base::CycleClock::Now() < grow_.limit_retry_cycles)
-     return make_unexpected(make_error_code(errc::file_too_large));
- 
--  return std::make_pair(offset, PrepareBuf(length));
-+  auto ec = RequestGrow(-offset);
-+  if (ec == errc::file_too_large && grow_.at_limit)
-+    grow_.limit_retry_cycles = base::CycleClock::Now() + base::CycleClock::FromUsec(kGrowRetryUsec);
-+
-+  return make_unexpected(ec ? ec : make_error_code(errc::operation_would_block));
- }
- 
- void DiskStorage::Stash(DiskSegment segment, RegisteredSlice buf, StashCb cb) {
-@@ -240,7 +244,7 @@ void DiskStorage::Stash(DiskSegment segment, RegisteredSlice buf, StashCb cb) {
-   size_t capacity = alloc_.capacity();
-   size_t available = capacity - alloc_.allocated_bytes();
-   if ((available < ExternalAllocator::kExtAlignment) && (available < capacity * 0.15) &&
--      !grow_.pending) {
-+      !grow_.pending && !grow_.at_limit) {
-     auto ec = RequestGrow(ExternalAllocator::kExtAlignment);
-     LOG_IF(ERROR, ec && ec != errc::file_too_large) << "Could not call grow :" << ec.message();
-   }
-@@ -259,6 +263,7 @@ DiskStorage::Stats DiskStorage::GetStats() const {
-                .segment_bytes = alloc_stats.segment_bytes,
-                .large_allocated_bytes = alloc_stats.large_allocated_bytes,
-                .free_extent_bytes = alloc_stats.free_extent_bytes,
-+               .grow_limit_hits = grow_limit_hits_,
-                .grow_failures = grow_failures_};
- }
- 
-@@ -280,12 +285,14 @@ error_code DiskStorage::RequestGrow(off_t min_size) {
- 
-   DCHECK_EQ(grow_size % ExternalAllocator::kExtAlignment, 0u);
-   if (alloc_.capacity() + grow_size >= static_cast<size_t>(max_size_)) {
--    ++grow_failures_;
-+    ++grow_limit_hits_;
-+    if (min_size == ExternalAllocator::kExtAlignment)
-+      grow_.at_limit = true;
-     return make_error_code(errc::file_too_large);
-   }
- 
-   // Don't try again immediately, most likely it won't succeed ever.
--  const uint64_t kCooldownCycles = base::CycleClock::FromUsec(100'000);  // 100ms
-+  const uint64_t kCooldownCycles = base::CycleClock::FromUsec(kGrowRetryUsec);
-   if (grow_.last_err && (base::CycleClock::Now() - grow_.timestamp_cycles) < kCooldownCycles)
-     return make_error_code(errc::operation_canceled);
- 
-@@ -305,6 +312,7 @@ error_code DiskStorage::RequestGrow(off_t min_size) {
-       ++grow_failures_;
-     } else {
-       alloc_.AddStorage(end, grow_size);
-+      grow_.limit_retry_cycles = 0;
-     }
-   });
- 
-```
-
----
-
-### Incident Patch 3: `2046823e` (2026-12-30)
-**Commit Message**: fix(zset): reject NaN, Inf, and out-of-range timeouts in BZPOPMIN/BZPOPMAX/BZMPOP (#9035)
-
-**File**: `src/server/zset_family.cc` (modified, +15/-8)
-```diff
-@@ -54,7 +54,16 @@ using ScoredArray = ZSetFamily::ScoredArray;
- using ScoredMemberView = ZSetFamily::ScoredMemberView;
- using ScoredMemberSpan = ZSetFamily::ScoredMemberSpan;
- 
--using ZPopTimeout = Validated<float, NonNegative<kTimeoutNegativeErr>>;
-+// unsigned(timeout * 1000) feeds the blocking layer's millisecond counter, so cap the seconds to
-+// keep the float->unsigned conversion in range.
-+constexpr float kMaxBlockingTimeoutSec = std::numeric_limits<unsigned>::max() / 1000;
-+
-+RuleError WithinTimeoutLimit(float v) {
-+  return {v > kMaxBlockingTimeoutSec, kTimeoutOutOfRangeErr};  // also rejects +inf
-+}
-+
-+using ZPopTimeout = Validated<float, NotNan<kTimeoutNotFloatErr>, NonNegative<kTimeoutNegativeErr>,
-+                              WithinTimeoutLimit>;
- 
- inline zrangespec GetZrangeSpec(bool reverse, const ZSetFamily::ScoreInterval& si) {
-   auto interval = si;
-@@ -1139,13 +1148,11 @@ ScoredArray OpBZPop(Transaction* t, EngineShard* shard, std::string_view key, bo
- void BZPopMinMax(facade::ParsedArgs args, bool is_max, CommandContext* cmd_cntx) {
-   DCHECK_GE(args.size(), 2u);
- 
--  float timeout;
--  auto timeout_str = args[args.size() - 1];
--  if (!absl::SimpleAtof(timeout_str, &timeout)) {
--    return cmd_cntx->SendError("timeout is not a float or out of range");
--  }
--  if (timeout < 0) {
--    return cmd_cntx->SendError("timeout is negative");
-+  CmdArgParser parser(args);
-+  parser.Skip(args.size() - 1);
-+  float timeout = parser.Next<ZPopTimeout>(kTimeoutNotFloatErr);
-+  if (auto err = parser.TakeError(); err) {
-+    return cmd_cntx->SendError(err.MakeReply());
-   }
-   VLOG(1) << "BZPop timeout(" << timeout << ")";
- 
-```
-
-**File**: `src/server/zset_family_test.cc` (modified, +20/-0)
-```diff
-@@ -1659,4 +1659,24 @@ TEST_F(ZSetFamilyTest, EmptyStoreDeletesForeignTypeDest) {
-   EXPECT_THAT(Run({"EXISTS", "dest"}), IntArg(0));
- }
- 
-+TEST_F(ZSetFamilyTest, BlockingInvalidTimeouts) {
-+  for (std::string_view cmd : {"BZPOPMIN"sv, "BZPOPMAX"sv}) {
-+    EXPECT_THAT(Run({cmd, "z", "nan"}), ErrArg("timeout is not a float or out of range")) << cmd;
-+    EXPECT_THAT(Run({cmd, "z", "-nan"}), ErrArg("timeout is not a float or out of range")) << cmd;
-+    EXPECT_THAT(Run({cmd, "z", "-1"}), ErrArg("timeout is negative")) << cmd;
-+    EXPECT_THAT(Run({cmd, "z", "-inf"}), ErrArg("timeout is negative")) << cmd;
-+    EXPECT_THAT(Run({cmd, "z", "inf"}), ErrArg("timeout is out of range")) << cmd;
-+    EXPECT_THAT(Run({cmd, "z", "5000000"}), ErrArg("timeout is out of range")) << cmd;
++// A script that assigns _ENV must not pass its keys to later runs.
++TEST_F(InterpreterTest, EnvironmentIsNotKept) {
++  const string_view kKeepKey = "if _ENV.rawget then _ENV = {key = KEYS[1]} end; return _ENV.key";
++  for (string_view key : {"first", "second"}) {
++    SetGlobalArray("KEYS", {key});
++    ASSERT_TRUE(Execute(kKeepKey)) << error_;
++    EXPECT_EQ(absl::StrCat("str(", key, ")"), ser_.res);
++    intptr_.ResetStack();
 +  }
 +
-+  EXPECT_THAT(Run({"BZMPOP", "nan", "1", "z", "MIN"}),
-+              ErrArg("timeout is not a float or out of range"));
-+  EXPECT_THAT(Run({"BZMPOP", "-nan", "1", "z", "MIN"}),
-+              ErrArg("timeout is not a float or out of range"));
-+  EXPECT_THAT(Run({"BZMPOP", "-1", "1", "z", "MIN"}), ErrArg("timeout is negative"));
-+  EXPECT_THAT(Run({"BZMPOP", "-inf", "1", "z", "MIN"}), ErrArg("timeout is negative"));
-+  EXPECT_THAT(Run({"BZMPOP", "inf", "1", "z", "MIN"}), ErrArg("timeout is out of range"));
-+  EXPECT_THAT(Run({"BZMPOP", "5000000", "1", "z", "MIN"}), ErrArg("timeout is out of range"));
++  // Also after a run that failed.
++  const string_view kFail = "local fail = error; _ENV = {}; fail('boom')";
++  for (int i = 0; i < 2; ++i) {
++    EXPECT_FALSE(Execute(kFail));
++    EXPECT_THAT(error_, testing::HasSubstr("boom"));
++    intptr_.ResetStack();
++  }
 +}
 +
- }  // namespace dfly
++// Scripts can't call each other.
++TEST_F(InterpreterTest, ScriptsAreNotGlobals) {
++  const string_view kCallee = "return 1";
++  ASSERT_TRUE(Execute(kCallee)) << error_;
++  intptr_.ResetStack();
++
++  auto sha_buf = Interpreter::FuncSha1(kCallee);
++  string_view sha{sha_buf.data(), sha_buf.size()};
++  EXPECT_FALSE(Execute(absl::StrCat("return f_", sha, "()"))) << ser_.res;
++  EXPECT_THAT(error_, testing::HasSubstr("nonexistent global variable"));
++}
++
+ TEST_F(InterpreterTest, ClearedRedisFunc) {
+   intptr_.SetRedisFunc([](auto ca) { ca.translator->OnStatus("OK"); });
+   intptr_.ResetStack();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9037** (2026-12-30): fix(server): clamp unsigned bitfield underflow to zero (@romange)
-- **PR #9036** (2026-12-30): fix(stream): report exact consumer group lag after XDEL and XTRIM (@romange)
-- **PR #9035** (2026-12-30): fix(zset): reject NaN, Inf, and out-of-range timeouts in BZPOPMIN/BZPOPMAX/BZMPOP (@zhang-shiyang)
-- **PR #9030** (2026-12-29): fix(bitops): treat missing keys as zeros in same-shard BITOP AND (@zaidrain06)
-- **PR #9028** (2026-12-28): fix(stream): do not scan the whole stream for an empty XREVRANGE (@romange)
-- **PR #9027** (2026-12-27): fix(facade): replace line breaks in error replies and logged errors (@romange)
+- **PR #9048** (2026-12-31): chore(deps): bump golang.org/x/text from 0.37.0 to 0.39.0 in /contrib/charts/dragonfly (@dependabot[bot])
+- **PR #9047** (2026-12-31): chore(deps): bump golang.org/x/text from 0.26.0 to 0.39.0 in /tools/vector-benches (@dependabot[bot])
+- **PR #9044** (2026-12-31): chore(helm-chart): update to v2.2.3 (@github-actions[bot])
+- **PR #9041** (2026-12-31): ci: run signature and pre-commit checks before approval (@romange)
+- **PR #9040** (2026-12-31): docs: add a security policy (@romange)
+- **PR #9039** (closed): fix(server): load the latest snapshot after the clock steps back (@MujeerAhmed)
 
 ---
 
@@ -2887,42 +2567,62 @@ Signed-off-by: Aayush Khanna <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): clamp unsigned bitfield underflow to zero
+## X. docs: add a security policy
 
 **RULE**:
-When implementing operations in `src/server/bitops_family.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f1c6dab`: server): clamp unsigned bitfield underflow to zero. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d63acebf`: docs: add a security policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/bitops_family.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  uint64_t result = incr_value + *value;
-  bool underflow = incr < 0 && incr < -*value;
-  if (underflow || result > max) {
-        // Modular uint64 addition; masking with max yields the wrapped value for both overflow
-        // and underflow.
-        *value = result & max;
-        *value = underflow ? 0 : max;
-  *value = result;
+# Security Policy
+
+## Reporting a vulnerability
+
+Please report vulnerabilities privately by email to
+[security@dragonflydb.io](mailto:security@dragonflydb.io).
+Do not open a public issue or pull request for an undisclosed vulnerability.
+
+Fixes are released in the latest version. We may backport them to older release lines, depending
+on severity. Please check that the issue reproduces on the
+[latest release](https://github.com/dragonflydb/dragonfly/releases/latest) before you report it.
+
+## Security model
+
+Dragonfly is designed to run in a trusted network and to be accessed by trusted clients.
+
+| Deployment | Status |
+|---|---|
+| Trusted network | Recommended |
+| Public access with both TLS and authentication enabled | Supported, but not recommended |
+| Public access without TLS or without authentication | Not supported |
+
+If you do allow public access:
+
+- Enable `--tls` and require authentication for every user, including `default`.
+- Limit the source addresses with a firewall where you can.
+- Disable the HTTP console on the main port with `--primary_port_http_enabled=false`.
+- Do not expose the admin port or the Memcached port.
+
+Keep in mind:
+
+- **Authentication is off by default.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  if (incr_value + *value > max) {
-        // safe to do, won't overflow, both incr and value are <= than 2^63 - 1
-        *value = (incr_value + *value) & max;
-        *value = max;
-  *value = incr_value + *value;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f1c6dab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d63acebf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

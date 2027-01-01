@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T05:53:46.794Z",
+  "last_updated": "2027-01-01T06:08:56.532Z",
   "total_records": 5139,
   "domains": {
     "A": {
@@ -10972,8 +10972,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "fa5a5aa4a63078ebc5f1fafa9aa27a6d22925312ea92c95c60b9901dd5312296",
-      "created_at": "2026-12-30T19:58:01.944Z"
+      "content_hash": "7508f0833864bbcfcbcb3ae4315bbef34c998a504883d21dcab5c2b2c918a084",
+      "created_at": "2027-01-01T06:08:44.959Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -10990,8 +10990,8 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-learnings-technical-construction-intelligence-dragonflydb-.md",
       "repository": "dragonflydb-dragonfly-learnings",
-      "content_hash": "e6c679f9d4fda9d726bdce34a78f3829af8a53c2cd9ee23cce9faf4de90efb69",
-      "created_at": "2026-12-30T19:58:48.098Z"
+      "content_hash": "e6cdc26dbde275ca3a5d9df67172f949abcf5d405bacfbefae537cfed9ac1dee",
+      "created_at": "2027-01-01T06:08:56.532Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -23475,8 +23475,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "e8138210cf70568639dd7628fd7561a79b9cbd57794f7675338da07031028f52",
-      "created_at": "2026-12-28T05:54:22.953Z"
+      "content_hash": "7ad4e389ff50879f687e78925738db96adb7bd9fab9569933313c8ff22a68205",
+      "created_at": "2027-01-01T06:08:35.703Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -23502,8 +23502,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "4c37b210ec5da0f57a2514e909e9d005f0c10dc259a24e200cde6860f70415dc",
-      "created_at": "2026-12-28T05:54:41.059Z"
+      "content_hash": "dcda5343af58ccae88d16b0f2e35bbcb41dd07122a0842db9f3a8e6127608907",
+      "created_at": "2027-01-01T06:08:51.742Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",
@@ -47688,8 +47688,8 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-research-knowledge-intelligence-krafton-raon-1-mini-core-.md",
       "repository": "KRAFTON/Raon-1-mini",
-      "content_hash": "db9b8ab5a598bd2a25cee090956fdd90a2714a5007c44bd09a43ab4a52f8f370",
-      "created_at": "2026-12-17T23:44:15.998Z"
+      "content_hash": "cc6fdd981f0fee77f61478a87305cb5af63d597a0583979f2c796826947f2cd1",
+      "created_at": "2027-01-01T06:08:30.827Z"
     },
     "DOM-D-67959B26": {
       "record_id": "DOM-D-67959B26",
@@ -47790,8 +47790,8 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-learnings-research-knowledge-intelligence-hf-krafton-raon.md",
       "repository": "hf-krafton-raon-1-mini-learnings",
-      "content_hash": "6297adede9cb0a3e6ffd69764d3b05b5f1707f811efd0bdf9e654b51bd051c44",
-      "created_at": "2026-12-17T23:44:29.453Z"
+      "content_hash": "0649f736da67edd5b1063b2cb02c3b75585817d1034cc73afb139bf55390c56b",
+      "created_at": "2027-01-01T06:08:53.648Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prunaai-p-image-oss-comfy-core-invariants",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T05:53:45.576Z",
+  "updated_at": "2027-01-01T06:08:55.450Z",
   "stats": {
-    "total_discovered": 25284,
-    "approved_pending_harvest": 24049,
+    "total_discovered": 25290,
+    "approved_pending_harvest": 24055,
     "harvested_count": 0,
     "rejected_count": 1235,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24034,
+      "COMMUNITY_AND_EXPERT": 24040,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -547639,6 +547639,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
         "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-CDD7BC2F9681": {
+      "id": "SRC-CDD7BC2F9681",
+      "url": "https://ampcode.com/threads/T-01a2a297-05dd-76ef-a704-402401353975",
+      "title": "https://ampcode.com/threads/T-01a2a297-05dd-76ef-a704-402401353975",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:08:49.907Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-D6B21CD19577": {
+      "id": "SRC-D6B21CD19577",
+      "url": "https://ampcode.com/threads/T-01a1e8ed-3dd3-73a1-9f9d-17699d5bf6c5",
+      "title": "https://ampcode.com/threads/T-01a1e8ed-3dd3-73a1-9f9d-17699d5bf6c5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:08:50.269Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-E8754C503FEC": {
+      "id": "SRC-E8754C503FEC",
+      "url": "https://ampcode.com/threads/T-01a28318-0d2b-754a-bc1e-aaec5b508454",
+      "title": "https://ampcode.com/threads/T-01a28318-0d2b-754a-bc1e-aaec5b508454",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:08:50.574Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-9D06D0DD7416": {
+      "id": "SRC-9D06D0DD7416",
+      "url": "https://github.com/dragonflydb/dragonfly/releases/latest",
+      "title": "https://github.com/dragonflydb/dragonfly/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:08:54.870Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
+      }
+    },
+    "SRC-39F3D59BC651": {
+      "id": "SRC-39F3D59BC651",
+      "url": "https://github.com/dragonflydb/dragonfly/issues",
+      "title": "https://github.com/dragonflydb/dragonfly/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:08:55.199Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
+      }
+    },
+    "SRC-096B3C332125": {
+      "id": "SRC-096B3C332125",
+      "url": "https://github.com/dragonflydb/dragonfly/security/advisories",
+      "title": "https://github.com/dragonflydb/dragonfly/security/advisories",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:08:55.450Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
       }
     }
   }

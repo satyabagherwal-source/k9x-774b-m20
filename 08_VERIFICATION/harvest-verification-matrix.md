@@ -23292,3 +23292,6 @@
 | `CYCLE-20270101-U4ZU` | `2027-01-01T05:53:22.122Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16899` | Yes (`fb2db1a6...`) |
 | `CYCLE-20270101-UBXB` | `2027-01-01T05:53:31.103Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16900` | Yes (`5fce1c95...`) |
 | `CYCLE-20270101-UF2G` | `2027-01-01T05:53:35.176Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16901` | Yes (`b5cfc56c...`) |
+| `CYCLE-20270101-DLRF` | `2027-01-01T06:08:30.315Z` | `KRAFTON/Raon-1-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md` | Yes (`1199919e...`) |
+| `CYCLE-20270101-DP6I` | `2027-01-01T06:08:34.746Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16902` | Yes (`d3c51e35...`) |
+| `CYCLE-20270101-DW81` | `2027-01-01T06:08:43.873Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md` | Yes (`8be3a94b...`) |

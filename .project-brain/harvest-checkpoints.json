@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T05:53:35.197Z",
+  "last_updated": "2027-01-01T06:08:44.031Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9307,14 +9307,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "80137318e32e77eda21545f4bd81d404561860620944dbac7ade260553452ef6",
-      "verified_at": "2026-12-30T19:58:01.167Z",
+      "content_hash": "8be3a94b37c79ea21473c4f761388ff04e0088b7ee406a5b22650d067f7edf3b",
+      "verified_at": "2027-01-01T06:08:44.030Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T19:58:01.167Z"
+      "last_updated": "2027-01-01T06:08:44.030Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -18742,14 +18742,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "366a99dc21649a5148b68986b29ef5c13ae544ab2e7b8c0afa54b208f9f0d206",
-      "verified_at": "2026-12-30T05:57:43.258Z",
+      "content_hash": "d3c51e359b8daceca392d95db21e1d3445d23cd9ed80c4421f0761f30d8b6386",
+      "verified_at": "2027-01-01T06:08:34.764Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T05:57:43.258Z"
+      "last_updated": "2027-01-01T06:08:34.764Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",
@@ -20347,14 +20347,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-krafton-raon-1-mini",
-      "content_hash": "e11e7ec2164548b3205f3f726b9aabe480923ff508ee07c325520f0310df9cc7",
-      "verified_at": "2026-12-17T23:44:15.656Z",
+      "content_hash": "1199919ecd927bc5079a325bfdc0730825e47b22711907a29a63def84b2e9671",
+      "verified_at": "2027-01-01T06:08:30.334Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T23:44:15.656Z"
+      "last_updated": "2027-01-01T06:08:30.334Z"
     },
     "oshai/kotlin-logging": {
       "repository": "oshai/kotlin-logging",

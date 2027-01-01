@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T05:53:35.191Z",
-  "total_cycles_completed": 21834,
-  "total_learnings_persisted": 21834,
-  "total_rules_promoted": 18276,
+  "last_updated": "2027-01-01T06:08:44.026Z",
+  "total_cycles_completed": 21837,
+  "total_learnings_persisted": 21837,
+  "total_rules_promoted": 18277,
   "history": [
-    {
-      "timestamp": "2026-12-31T10:15:58.420Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T10:16:22.080Z",
-      "repository": "Comfy-Org/RelayVSR",
-      "learningId": "learn-huggingface-comfy-org-relayvsr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T10:40:23.293Z",
-      "repository": "Zyphra/ZONOS3-Mini",
-      "learningId": "learn-huggingface-zyphra-zonos3-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T10:40:27.692Z",
       "repository": "salvo-rs/salvo",
@@ -1403,6 +1382,27 @@
       "repository": "RediSearch/RediSearch",
       "learningId": "learn-github-redisearch-redisearch",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T06:08:30.330Z",
+      "repository": "KRAFTON/Raon-1-mini",
+      "learningId": "learn-huggingface-krafton-raon-1-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T06:08:34.761Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T06:08:44.026Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

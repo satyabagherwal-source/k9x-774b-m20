@@ -23325,3 +23325,6 @@ Every entry in this ledger must capture:
 | `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `e26cdffa` | Multi-dimensional audit evidence | 2027-01-01T05:53:22.129Z |
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `d6ca63ca` | Multi-dimensional audit evidence | 2027-01-01T05:53:31.110Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `8267360e` | Multi-dimensional audit evidence | 2027-01-01T05:53:35.183Z |
+| `learn-huggingface-krafton-raon-1-mini` | `https://huggingface.co/KRAFTON/Raon-1-mini` | `hf-krafton` | Multi-dimensional audit evidence | 2027-01-01T06:08:30.322Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `99eb7dc7` | Multi-dimensional audit evidence | 2027-01-01T06:08:34.752Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `14169459` | Multi-dimensional audit evidence | 2027-01-01T06:08:43.879Z |
