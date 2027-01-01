@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "0cae3689",
+    "sourceVersion": "658892b5",
     "license": "Apache-2.0",
-    "contentHash": "a6304a88108091112afbd01c7e36906f4eb5f499deb4360427994f925d808950",
-    "lastHarvestedAt": "2027-01-01T05:14:02.541Z",
+    "contentHash": "2d43464ddcb3b018a6b62d7e0660374b44e1427bc3865363eae5aecfb8430b8f",
+    "lastHarvestedAt": "2027-01-01T06:24:53.660Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "b9d35b27",
+    "sourceVersion": "cab8beba",
     "license": "MIT",
-    "contentHash": "b24dbd64e1bf1e5aa63d790bb455548e3b4b872f9ddbb3d215476ee8f2acbc06",
-    "lastHarvestedAt": "2026-12-30T20:15:16.514Z",
+    "contentHash": "d5081af4939ec4c7434d9f2f0a51c4a36e15af47b80d4ab6c844101870c85f1e",
+    "lastHarvestedAt": "2027-01-01T06:24:51.875Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -13515,8 +13515,8 @@
     "sourceUrl": "https://huggingface.co/sand-ai/MAGI-2-preview",
     "sourceVersion": "hf-sand-ai-magi-2-preview",
     "license": "Open-Source",
-    "contentHash": "87ace6583c7395bc013a8c895e3e34842147e494307f2557e9408db26dace7d8",
-    "lastHarvestedAt": "2026-12-17T23:58:59.631Z",
+    "contentHash": "03cddb90352d8d5bc45aae61dcbb1bce82a03658f2b57ca57fe096f7c400317e",
+    "lastHarvestedAt": "2027-01-01T06:24:35.651Z",
     "learningId": "learn-huggingface-sand-ai-magi-2-preview"
   },
   "kividbio-kividb": {

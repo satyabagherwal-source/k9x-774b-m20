@@ -23295,3 +23295,6 @@
 | `CYCLE-20270101-DLRF` | `2027-01-01T06:08:30.315Z` | `KRAFTON/Raon-1-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md` | Yes (`1199919e...`) |
 | `CYCLE-20270101-DP6I` | `2027-01-01T06:08:34.746Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16902` | Yes (`d3c51e35...`) |
 | `CYCLE-20270101-DW81` | `2027-01-01T06:08:43.873Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md` | Yes (`8be3a94b...`) |
+| `CYCLE-20270101-YAM2` | `2027-01-01T06:24:35.642Z` | `sand-ai/MAGI-2-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md` | Yes (`03cddb90...`) |
+| `CYCLE-20270101-YN4Q` | `2027-01-01T06:24:51.866Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16903` | Yes (`d5081af4...`) |
+| `CYCLE-20270101-YOIC` | `2027-01-01T06:24:53.652Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16904` | Yes (`2d43464d...`) |

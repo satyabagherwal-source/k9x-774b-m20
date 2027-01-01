@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T06:08:44.026Z",
-  "total_cycles_completed": 21837,
-  "total_learnings_persisted": 21837,
-  "total_rules_promoted": 18277,
+  "last_updated": "2027-01-01T06:24:53.670Z",
+  "total_cycles_completed": 21840,
+  "total_learnings_persisted": 21840,
+  "total_rules_promoted": 18279,
   "history": [
-    {
-      "timestamp": "2026-12-31T10:40:27.692Z",
-      "repository": "salvo-rs/salvo",
-      "learningId": "learn-github-salvo-rs-salvo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T10:40:42.156Z",
-      "repository": "giancarloerra/SocratiCode",
-      "learningId": "learn-github-giancarloerra-socraticode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T11:02:23.733Z",
-      "repository": "react/metro",
-      "learningId": "learn-github-react-metro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T11:02:27.448Z",
       "repository": "aws/aws-cdk",
@@ -1403,6 +1382,27 @@
       "repository": "dragonflydb/dragonfly",
       "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T06:24:35.660Z",
+      "repository": "sand-ai/MAGI-2-preview",
+      "learningId": "learn-huggingface-sand-ai-magi-2-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T06:24:51.883Z",
+      "repository": "duckdb/duckdb",
+      "learningId": "learn-github-duckdb-duckdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T06:24:53.670Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

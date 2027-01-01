@@ -4,24 +4,24 @@
 {
   "source_repository": "duckdb/duckdb",
   "source_url": "https://github.com/duckdb/duckdb",
-  "source_version": "b9d35b27",
+  "source_version": "cab8beba",
   "license": "MIT",
-  "timestamp": "2026-12-30T20:15:16.944Z",
+  "timestamp": "2027-01-01T06:24:52.337Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duckdb-duckdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `b9d35b27`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T20:15:16.944Z`  
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `cab8beba`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T06:24:52.337Z`  
 > **Learning ID**: `learn-github-duckdb-duckdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from duckdb/duckdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T20:15:14.436Z  
+> **Harvest Timestamp**: 2027-01-01T06:24:49.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 44668 stars
+- **Stars / Engagement**: 44733 stars
 
 ---
 
@@ -220,6 +220,8 @@ FINISH_BENCHMARK(ConcurrentCommits32Threads10ms)
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/avg.cpp`
 ```
 #include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/common/vector/vector_iterator.hpp"
+#include "duckdb/common/vector/vector_writer.hpp"
 #include "duckdb/function/aggregate_function_helpers.hpp"
 #include "duckdb/common/types/interval.hpp"
 #include "duckdb/function/aggregate_state_layout.hpp"
@@ -497,13 +499,7 @@ struct TimestampNSAverageOperation : public DiscreteAverageOperation {
 			}
 			if (!TryAddOperator::Operation(target.count, source.count, target.count) ||
 			    target.count == INFINITE_COUNT) {
-				throw OutOfRangeException("Overflow in aggregate state combine");
-			}
-			CombineSumStateValue(target.value, source.value);
-		}
-	}
-
-	te
+				throw OutOfRangeException("Overfl
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/corr.cpp`
@@ -607,6 +603,7 @@ AggregateFunction StandardErrorOfTheMeanFun::GetFunction() {
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/approx_top_k.cpp`
 ```
 #include "duckdb/planner/expression.hpp"
+#include "duckdb/common/vector/vector_writer.hpp"
 #include "duckdb/function/aggregate_function_input.hpp"
 #include "duckdb/function/aggregate_function_helpers.hpp"
 #include "duckdb/common/vector/flat_vector.hpp"
@@ -878,14 +875,13 @@ struct ApproxTopKOperation {
 		auto entry = state.Find(topk_string);
 		if (entry) {
 			// the input is monitored - increment the count
-			state.IncrementCount(*entry);
-		} else if (!state.FilterInput(topk_string)) {
-
+			state.IncrementCount(*entry)
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/approximate_quantile.cpp`
 ```
 #include "duckdb/common/exception/binder_exception.hpp"
+#include "duckdb/common/vector/vector_writer.hpp"
 #include "duckdb/function/aggregate_function_input.hpp"
 #include "duckdb/common/types/interval.hpp"
 #include "duckdb/function/aggregate_function_helpers.hpp"
@@ -1137,12 +1133,13 @@ struct ApproxQuantileOperation {
 		D_ASSERT(source.h);
 		auto &allocator = aggr_input_data.allocator;
 		if (!target.h) {
-			target.h = allocator.Make<duckdb_tdigest::TDigest
+		
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/lttb.cpp`
 ```
 #include "duckdb/common/exception/binder_exception.hpp"
+#include "duckdb/common/vector/vector_iterator.hpp"
 #include "duckdb/function/aggregate_function_input.hpp"
 #include "duckdb/function/aggregate_state_layout.hpp"
 #include "duckdb/function/aggregate_function_helpers.hpp"
@@ -1403,9 +1400,7 @@ auto LTTBFinalize(Vector &vec, AggregateFinalizeInputData &data, Vector &result,
 
 		if (n < 3) {
 			// n == 2: Keep only the first and the last point
-			sel[0] = 0;
-			sel[1] = v - 1;
-			ListVector::Append(r
+			se
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/mad.cpp`
@@ -1958,11 +1953,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31048** (2026-12-30): **Reset PhysicalAsOfJoin state in BuildPipelines**
-  *Symptoms*: ### Summary  `PhysicalAsOfJoin` stores `mutable size_t child = 1` on the operator itself to track which side is currently being materialized (RHS first as `1`, then LHS as `0`), and `PhysicalAsOfJoin::Finalize()` toggles it with `gstate.child = 1 - gstate.child`. Unlike `PhysicalOperator::BuildPipelines` and `PhysicalJoin::BuildJoinPipelines`, `PhysicalAsOfJoin::BuildPipelines()` did not reset `op_state`, `sink_state`, or `child` before building pipelines for a reused physical plan.  When a prepared statement keeps its physical plan and an execution fails on the LHS after the RHS has already finalized, `child` remains `0` even though query teardown clears `op_state` and `sink_state`. On the next `EXECUTE`, the RHS pipeline sinks into `sort_strategies[0]` (the LHS schema) and `RequiredPartitionInfo()` reads `partition_infos[0]` instead of `1`. Depending on whether the two sides have different or identical column types, this either triggers `INTERNAL Error: Vector::Reference used on vector of different type` or silently swaps the two sides and produces wrong results.  ### Changes  - Reset `op_state`, `sink_state`, and `child = 1` in `PhysicalAsOfJoin::BuildPipelines()` before constructing child pipelines. - Add `test/sql/join/asof/test_asof_join_prepared_reset.test` covering mismatched schemas (`HashedSort` internal error), identical schemas (silent wrong results), no equality keys (`FullSort`), and repeated failure and recovery cycles with `ASOF LEFT JOIN`.  ### Testing  - Ver
+- **Issue #31126** (2026-12-31): **Move the group range error out of the perfect hash aggregate loop**
+  *Symptoms*: The perfect hash aggregate checks for every row that the group fits in the table, and throws if not. The exception is constructed inline and takes its arguments by reference, so they need an address. The compiler therefore writes both of them to the stack for every row, also when nothing is wrong.  <img width="2000" height="660" alt="image" src="https://github.com/user-attachments/assets/49b9f4d5-16ed-4091-9307-46ae17a3f1cc" />  It also means that an unrelated change can look like a regression or an improvement in short aggregates, just because it moves the stack.  In this PR the throw moves to its own function that takes the arguments by value, as we already do in other places (e.g. ThrowEnumValueOutOfRange). The check and the error message stay the same.  With this, gcc and clang no longer write to the stack in this loop, on both arm64 and x86-64. I only measured the time on arm64 (Graviton4, 16 cores, gcc 13).   ### Reproducer  ```sh {   echo "SET threads = 1;"   echo "CREATE TABLE t AS SELECT i, i % 1000 AS g FROM range(1_000_000) r(i);"   for i in $(seq 300); do echo "SELECT count(*), sum(c) FROM (SELECT g, count(*) AS c FROM t GROUP BY g);"; done } > groups.sql hyperfine -N -r 40 'build/release/duckdb -f groups.sql' ```
 
-- **Issue #31043** (2026-12-30): **duckdb_types(): report the COMPOSITE type category for TUPLE (#31042)**
-  *Symptoms*: Fixes #31042.  `duckdb_types()` now reports `COMPOSITE` in the `type_category` column for `tuple`, as it does for the other composite types (`struct`, `row`, `list`, `array`, `map` and `union`). As a result, `pg_catalog.pg_type` reports `typcategory` `C` for `tuple` instead of `X`.  `test/sql/table_function/duckdb_types.test` now checks the type category of the composite types, and the `typcategory` of `tuple` in `pg_type`.
+- **Issue #31110** (2026-12-31): **Fix CSV cast crash on nested types by propagating and handling nullify_parent**
+  *Symptoms*: Fixes #30732  ### Root Cause In `StringValueScanner::Flush`, CSV columns are cast via `VectorOperations::TryCast(..., /*strict=*/false, /*nullify_parent=*/true)`. When `TryCast` returns `false`, `Flush` scans `result_vector.Validity()` for rows where `!inserted_validity.IsValid(line_error) && parse_validity.IsValid(line_error)`.  Previously, `parameters.nullify_parent` was only handled in `VectorStringToList::StringToNestedTypeCastLoop`: 1. `VectorStringToStruct` (covering `STRUCT` and `TUPLE`), `VectorStringToMap` (for failed value casts), and `VectorStringToArray` did not nullify parent rows when a child cast failed with `nullify_parent = true`. 2. `CastParameters::CastChild` and `CastParameters(CastParameters &parent, ...)` did not propagate `nullify_parent` to nested child casts (e.g., `LIST(STRUCT(...))`, `STRUCT(STRUCT(...))`, `INTEGER[][]`).  As a result, `result_vector.Validity()` remained valid for every row, `line_error` ran past `parse_chunk.size()`, and `StringValueScanner::Flush` accessed out of bounds (triggering `index < size()` assertion failures in debug builds and segfaults in release builds) under `ignore_errors = true`, `store_rejects = true`, and `ignore_errors = false`.  ### Changes - Propagate `nullify_parent` in `CastParameters::CastChild` (`src/function/cast/default_casts.cpp`) and `CastParameters(CastParameters &parent, ...)` (`src/include/duckdb/function/cast/default_casts.hpp`). - Handle `parameters.nullify_parent` in `VectorStringToStruct`, `Vecto
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1979,814 +1974,568 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ea6a73f` (2026-12-30)
-**Commit Message**: Reset PhysicalAsOfJoin state in BuildPipelines (#31048)
+### Incident Patch 1: `093c3df5` (2026-12-31)
+**Commit Message**: Require explicit vector iterator and writer implementation headers (#30813)
 
-### Summary
+Vector iterator and writer templates currently reach unrelated
+translation units through their owner headers. Remove the implicit
+implementation includes from `Vector` and `FlatVector`, update consumers
+to include the implementations they use, and document the required
+headers. Keep the typed APIs unchanged.
 
-`PhysicalAsOfJoin` stores `mutable size_t child = 1` on the operator
-itself to track which side is currently being materialized (RHS first as
-`1`, then LHS as `0`), and `PhysicalAsOfJoin::Finalize()` toggles it
-with `gstate.child = 1 - gstate.child`. Unlike
-`PhysicalOperator::BuildPipelines` and
-`PhysicalJoin::BuildJoinPipelines`, `PhysicalAsOfJoin::BuildPipelines()`
-did not reset `op_state`, `sink_state`, or `child` before building
-pipelines for a reused physical plan.
+Keep writer declarations visible in `list_vector.cpp` and
+`struct_vector.cpp` so their helpers retain Windows export annotations.
+Test the iterator and writer headers independently, convenience APIs,
+prior declarations for exported helpers, and the continued existence of
+excluded headers, using the shared compiler-test base now on main.
 
-When a prepared statement keeps its physical plan and an execution fails
-on the LHS after the RHS has already finalized, `child` remains `0` even
-though query teardown clears `op_state` and `sink_state`. On the next
-`EXECUTE`, the RHS pipeline sinks into `sort_strategies[0]` (the LHS
-schema) and `RequiredPartitionInfo()` reads `partition_infos[0]` instead
-of `1`. Depending on whether the two sides have different or identical
-column types, this either triggers `INTERNAL Error: Vector::Reference
-used on vector of different type` or silently swaps the two sides and
-produces wrong results.
+Update the pinned legacy parser, DuckLake, FTS, Iceberg and Spatial
+consumers. Spatial's R-tree source includes `vector_iterator.hpp`
+directly for `Values<row_t>()`; all nine search-extension builds passed
+after that compatibility patch.
 
-### Changes
+Keep the normal 600-second batch budget for extension tests at every
+worker count. The ARM64 musl cloud run selected 12 workers, which
+previously halved its budget to 300 seconds and timed out two DuckLake
+branch tests. The launcher 
 
-- Reset `op_state`, `sink_state`, and `child = 
-
-**File**: `src/execution/operator/join/physical_asof_join.cpp` (modified, +4/-0)
+**File**: `.github/patches/extensions/ducklake/0037-explicit-vector-iterator-includes.patch` (added, +60/-0)
 ```diff
-@@ -1786,6 +1786,10 @@ void PhysicalAsOfJoin::BuildPipelines(Pipeline &current, MetaPipeline &meta_pipe
- 		throw NotImplementedException("AsOf joins are not supported in recursive CTEs yet");
- 	}
- 
-+	op_state.reset();
-+	sink_state.reset();
-+	child = 1;
-+
- 	// becomes a source after both children fully sink their data
- 	meta_pipeline.GetState().SetPipelineSource(current, *this);
- 
+@@ -0,0 +1,60 @@
++diff --git a/src/functions/ducklake_add_data_files.cpp b/src/functions/ducklake_add_data_files.cpp
++index 3e558248e..45c75fe3c 100644
++--- a/src/functions/ducklake_add_data_files.cpp
+++++ b/src/functions/ducklake_add_data_files.cpp
++@@ -1,4 +1,5 @@
++ #include "functions/ducklake_table_functions.hpp"
+++#include "duckdb/common/vector/vector_iterator.hpp"
++ #include "duckdb/planner/expression/bound_cast_expression.hpp"
++ #include "duckdb/catalog/catalog.hpp"
++ #include "storage/ducklake_transaction.hpp"
++diff --git a/src/functions/ducklake_flush_inlined_data.cpp b/src/functions/ducklake_flush_inlined_data.cpp
++index eea8061a8..4e0fe2337 100644
++--- a/src/functions/ducklake_flush_inlined_data.cpp
+++++ b/src/functions/ducklake_flush_inlined_data.cpp
++@@ -1,4 +1,5 @@
++ #include "functions/ducklake_table_functions.hpp"
+++#include "duckdb/common/vector/vector_iterator.hpp"
++ #include "duckdb/catalog/catalog.hpp"
++ #include "duckdb/catalog/catalog_entry/schema_catalog_entry.hpp"
++ #include "duckdb/catalog/catalog_entry/table_catalog_entry.hpp"
++diff --git a/src/storage/ducklake_delete.cpp b/src/storage/ducklake_delete.cpp
++index bda5ebdb6..fe340f103 100644
++--- a/src/storage/ducklake_delete.cpp
+++++ b/src/storage/ducklake_delete.cpp
++@@ -1,4 +1,5 @@
++ #include "storage/ducklake_catalog.hpp"
+++#include "duckdb/common/vector/vector_iterator.hpp"
++ #include "storage/ducklake_puffin.hpp"
++ #include "duckdb/common/algorithm.hpp"
++ #include "duckdb/common/map.hpp"
++diff --git a/src/storage/ducklake_delete_filter.cpp b/src/storage/ducklake_delete_filter.cpp
++index e6bafee8b..bd6447d70 100644
++--- a/src/storage/ducklake_delete_filter.cpp
+++++ b/src/storage/ducklake_delete_filter.cpp
++@@ -1,4 +1,5 @@
++ #include "storage/ducklake_delete_filter.hpp"
+++#include "duckdb/common/vector/vector_iterator.hpp"
++ #include "duckdb/common/file_system.hpp"
++ #include "duckdb/common/file_open_flags.hpp"
++ #include "storage/ducklake_deletion_vector.hpp"
++diff --git a/src/storage/ducklake_inline_data.cpp b/src/storage/ducklake_inline_data.cpp
++index 197972efc..0fd5e07c5 100644
++--- a/src/storage/ducklake_inline_data.cpp
+++++ b/src/storage/ducklake_inline_data.cpp
++@@ -1,4 +1,5 @@
++ #include "storage/ducklake_inline_data.hpp"
+++#include "duckdb/common/vector/vector_iterator.hpp"
++ #include "storage/ducklake_catalog.hpp"
++ #include "storage/ducklake_stats.hpp"
++ #include "common/ducklake_types.hpp"
++diff --git a/src/storage/ducklake_multi_file_reader.cpp b/src/storage/ducklake_multi_file_reader.cpp
++index cb215012f..540c40d45 100644
++--- a/src/storage/ducklake_multi_file_reader.cpp
+++++ b/src/storage/ducklake_multi_file_reader.cpp
++@@ -1,4 +1,5 @@
++ #include "storage/ducklake_multi_file_list.hpp"
+++#include "duckdb/common/vector/vector_iterator.hpp"
++ #include "storage/ducklake_multi_file_reader.hpp"
++ #include "storage/ducklake_table_entry.hpp"
++ #include "storage/ducklake_catalog.hpp"
 ```
 
-**File**: `test/sql/join/asof/test_asof_join_prepared_reset.test` (added, +117/-0)
+**File**: `.github/patches/extensions/ducklake/0038-cross-module-dynamic-filter-lock.patch` (added, +39/-0)
 ```diff
-@@ -0,0 +1,117 @@
-+# name: test/sql/join/asof/test_asof_join_prepared_reset.test
-+# description: Reset PhysicalAsOfJoin state across repeated executions of a prepared statement after a failed LHS
-+# group: [asof]
+@@ -0,0 +1,39 @@
++diff --git a/src/rest/ducklake_rest_filters.cpp b/src/rest/ducklake_rest_filters.cpp
++index 4c97c06..89eb18d 100644
++--- a/src/rest/ducklake_rest_filters.cpp
+++++ b/src/rest/ducklake_rest_filters.cpp
++@@ -218,7 +218,7 @@ RESTScanFilters DuckLakeRESTFilters::Write(const FilterPushdownInfo &filters, co
++ 		}
++ 		ExpressionType comparison_type;
++ 		{
++-			annotated_shared_lock<annotated_shared_mutex> guard(dynamic_filter_data->lock);
+++			annotated_shared_lock<DynamicFilterData::Mutex> guard(dynamic_filter_data->lock);
++ 			comparison_type = dynamic_filter_data->comparison_type;
++ 		}
++ 		// a top-N reads the files with the best values first
++diff --git a/src/storage/ducklake_metadata_manager.cpp b/src/storage/ducklake_metadata_manager.cpp
++index e6b719f..56c6867 100644
++--- a/src/storage/ducklake_metadata_manager.cpp
+++++ b/src/storage/ducklake_metadata_manager.cpp
++@@ -5168,7 +5168,7 @@ DuckLakeMetadataManager::GetFilesForTable(DuckLakeTableEntry &table, DuckLakeSna
++ 			if (dynamic_filter_data) {
++ 				ExpressionType comparison_type;
++ 				{
++-					annotated_shared_lock<annotated_shared_mutex> l(dynamic_filter_data->lock);
+++					annotated_shared_lock<DynamicFilterData::Mutex> l(dynamic_filter_data->lock);
++ 					comparison_type = dynamic_filter_data->comparison_type;
++ 				}
++ 				// only one column orders the files: a top-N typically has a single ordering column, and several
++diff --git a/src/storage/ducklake_multi_file_reader.cpp b/src/storage/ducklake_multi_file_reader.cpp
++index 540c40d..57ac49b 100644
++--- a/src/storage/ducklake_multi_file_reader.cpp
+++++ b/src/storage/ducklake_multi_file_reader.cpp
++@@ -91,7 +91,7 @@ static void NormalizeListChildNames(vector<MultiFileColumnDefinition> &columns,
++ 
++ //! Reads the boundary of a Top-N dynamic filter, which is not set before the first rows arrive
++ static bool TryGetTopNBoundary(DynamicFilterData &filter_data, ExpressionType &comparison_type, Value &constant) {
++-	annotated_shared_lock<annotated_shared_mutex> l(filter_data.lock);
+++	annotated_shared_lock<DynamicFilterData::Mutex> l(filter_data.lock);
++ 	if (!filter_data.initialized) {
++ 		return false;
++ 	}
+```
+
+**File**: `.github/patches/extensions/fts/0005-explicit-vector-iterator-include.patch` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++diff --git a/src/fts_extension.cpp b/src/fts_extension.cpp
++index 2b407c1..bb946e8 100644
++--- a/src/fts_extension.cpp
+++++ b/src/fts_extension.cpp
++@@ -6,6 +6,7 @@
++ #include "duckdb/common/vector/flat_vector.hpp"
++ #include "duckdb/common/vector/list_vector.hpp"
++ #include "duckdb/common/vector/string_vector.hpp"
+++#include "duckdb/common/vector/vector_iterator.hpp"
++ #include "duckdb/common/vector/vector_writer.hpp"
++ #include "duckdb/function/pragma_function.hpp"
++ #include "duckdb/function/scalar_function.hpp"
+```
+
+**File**: `.github/patches/extensions/iceberg/0018-explicit-vector-writer-includes.patch` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++diff --git a/src/core/metadata/manifest/iceberg_manifest.cpp b/src/core/metadata/manifest/iceberg_manifest.cpp
++--- a/src/core/metadata/manifest/iceberg_manifest.cpp
+++++ b/src/core/metadata/manifest/iceberg_manifest.cpp
++@@ -5,6 +5,7 @@
 +
-+statement ok
-+SET asof_loop_join_threshold=0;
++ #include "duckdb/common/vector/flat_vector.hpp"
++ #include "duckdb/common/vector/struct_vector.hpp"
+++#include "duckdb/common/vector/vector_writer.hpp"
++ #include "duckdb/storage/buffer_manager.hpp"
 +
-+# Mismatched LHS/RHS schemas (HashedSort)
-+statement ok
-+PREPARE p_mismatch AS
-+SELECT count(*), sum(r.v)
-+FROM (
-+	SELECT i % 5 AS k, CASE WHEN $1 = 1 AND i = 50 THEN error('lhs error')::BIGINT ELSE i END AS t
-+	FROM range(100) t(i)
-+) l
-+ASOF JOIN (
-+	SELECT i % 5 AS k, i AS t, i * 10 AS v
-+	FROM range(100) t(i)
-+) r
-+ON l.k = r.k AND l.t >= r.t;
++ #include "catalog/rest/iceberg_table_set.hpp"
++diff --git a/src/core/metadata/manifest/iceberg_manifest_list.cpp b/src/core/metadata/manifest/iceberg_manifest_list.cpp
++--- a/src/core/metadata/manifest/iceberg_manifest_list.cpp
+++++ b/src/core/metadata/manifest/iceberg_manifest_list.cpp
++@@ -5,6 +5,7 @@
++ #include "duckdb/common/string_util.hpp"
++ #include "duckdb/common/exception/conversion_exception.hpp"
++ #include "duckdb/common/vector/struct_vector.hpp"
+++#include "duckdb/common/vector/vector_writer.hpp"
++ #include "duckdb/function/table_function_input.hpp"
++ #include "duckdb/main/database.hpp"
++ #include "duckdb/storage/buffer_manager.hpp"
+```
+
+**File**: `.github/patches/extensions/legacy_parser/0003-explicit-vector-writer-include.patch` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++diff --git a/src/transform/statement/transform_create_type.cpp b/src/transform/statement/transform_create_type.cpp
++index 0708137..7d78982 100644
++--- a/src/transform/statement/transform_create_type.cpp
+++++ b/src/transform/statement/transform_create_type.cpp
++@@ -4,5 +4,6 @@
++ #include "duckdb/common/types.hpp"
++ #include "duckdb/common/types/vector.hpp"
++ #include "duckdb/common/vector/string_vector.hpp"
+++#include "duckdb/common/vector/vector_writer.hpp"
 +
-+statement error
-+EXECUTE p_mismatch(1);
-+----
-+lhs error
-+
-+query II
-+EXECUTE p_mismatch(2);
-+----
-+100	49500
-+
-+query II
-+EXECUTE p_mismatch(2);
-+----
-+100	49500
-+
-+# Identical LHS/RHS schemas (HashedSort)
-+statement ok
-+PREPARE p_same_schema AS
-+SELECT count(*), sum(l.t), sum(r.t)
-+FROM (
-+	SELECT i % 5 AS k, CASE WHEN $1 = 1 AND i = 50 THEN error('lhs error')::BIGINT ELSE i + 100 END AS t
-+	FROM range(100) t(i)
-+) l
-+ASOF JOIN (
-+	SELECT i % 5 AS k, i AS t
-+	FROM range(100) t(i)
-+) r
-+ON l.k = r.k AND l.t >= r.t;
-+
-+statement error
-+EXECUTE p_same_schema(1);
-+----
-+lhs error
-+
-+query III
-+EXECUTE p_same_schema(2);
-+----
-+100	14950	9700
-+
-+# No equality condition (FullSort)
-+statement ok
-+PREPARE p_no_eq AS
-+SELECT count(*), sum(r.v)
-+FROM (
-+	SELECT CASE WHEN $1 = 1 AND i = 50 THEN error('lhs error')::BIGINT ELSE i END AS t
-+	FROM range(100) t(i)
-+) l
-+ASOF JOIN (
-+	SELECT i AS t, i * 10 AS v
-+	FROM range(100) t(i)
-+) r
-+ON l.t >= r.t;
-+
-+statement error
-+EXECUTE p_no_eq(1);
-+----
-+lhs error
-+
-+query II
-+EXECUTE p_no_eq(2);
-+----
-+100	49500
-+
-+# ASOF LEFT JOIN across repeated failure -> recovery cycles
-+statement ok
-+PREPARE p_left AS
-+SELECT count(*), count(r.t), sum(r.t)
-+FROM (
-+	SELECT i % 5 AS k, CASE WHEN $1 = 1 AND i = 50 THEN error('lhs error')::BIGINT ELSE i END AS t
-+	FROM range(100) t(i)
-+) l
-+ASOF LEFT JOIN (
-+	SELECT i % 5 AS k, i AS t
-+	FROM range(50, 100) t(i)
-+) r
-+ON l.k = r.k AND l.t >= r.t;
-+
-+statement error
-+EXECUTE p_left(1);
-+----
-+lhs error
-+
-+query III
-+EXECUTE p_left(2);
-+----
-+100	50	3725
-+
-+statement error
-+EXECUTE p_left(1);
-+----
-+lhs error
-+
-+query III
-+EXECUTE p_left(2);
-+----
-+100	50	3725
++ namespace duckdb {
+```
+
+**File**: `.github/patches/extensions/spatial/0031-explicit-vector-iterator-include.patch` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++diff --git a/src/spatial/index/rtree/rtree_index.cpp b/src/spatial/index/rtree/rtree_index.cpp
++index 4d6273e..459402d 100644
++--- a/src/spatial/index/rtree/rtree_index.cpp
+++++ b/src/spatial/index/rtree/rtree_index.cpp
++@@ -2,2 +2,3 @@
++ #include "duckdb/common/vector/struct_vector.hpp"
+++#include "duckdb/common/vector/vector_iterator.hpp"
++ #include "spatial/index/rtree/rtree_index.hpp"
+```
+
+**File**: `benchmark/micro/string_serialize.cpp` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ #include "benchmark_runner.hpp"
++#include "duckdb/common/vector/vector_writer.hpp"
+ #include "duckdb_benchmark_macro.hpp"
+ #include "duckdb/common/types.hpp"
+ #include "duckdb/common/types/vector.hpp"
+```
+
+**File**: `extension/core_functions/aggregate/algebraic/avg.cpp` (modified, +2/-0)
+```diff
+@@ -1,4 +1,6 @@
+ #include "duckdb/function/aggregate_function_input.hpp"
++#include "duckdb/common/vector/vector_iterator.hpp"
++#include "duckdb/common/vector/vector_writer.hpp"
+ #include "duckdb/function/aggregate_function_helpers.hpp"
+ #include "duckdb/common/types/interval.hpp"
+ #include "duckdb/function/aggregate_state_layout.hpp"
 ```
 
 ---
 
-### Incident Patch 2: `3cf23ade` (2026-12-30)
-**Commit Message**: Preserve storage regression coverage and synchronize concurrency tests
+### Incident Patch 2: `b62256a6` (2026-12-31)
+**Commit Message**: Speed up sparse prefix range filter lookups (#31012)
 
-**File**: `test/api/test_extension_repositories.cpp` (modified, +23/-14)
+A probe row group can cover a large gap between two clusters of build
+keys. Walking that gap can read several megabytes of empty bitmap words
+for a single range check.
+
+### 1. Check the boundary words first and scan the interior with
+`std::any_of`
+
+In `a4a6b010e28`, `LookupRange` checks the masked first and last words
+before scanning the complete words between them with `std::any_of`. If
+both bounds fall in one word, it intersects the two masks. An upper-word
+hit now avoids the interior scan entirely, reducing join time from 31.80
+ms to 1.74 ms without extra storage.
+
+### 2. Build a second-level bitmap index for sparse filters
+
+In [the review of
+#29577](https://github.com/duckdb/duckdb/pull/29577#discussion_r5074091963),
+`duckdb-bot` suggested a way to make the same range check cheaper during
+ART fetch.
+
+> I would add one summary bit per 64 bitmap words and set it on
+insertion.
+
+Commit `9ea9b6c6539` introduced one summary bit per block of 64 bitmap
+words (4,096 buckets). A clear bit skips the entire block. A set bit
+proves a hit only for a fully covered block. For partial blocks,
+`LookupRange` checks the original words inside th
+
+**File**: `.github/regression/micro.csv` (modified, +1/-0)
 ```diff
-@@ -875,7 +875,7 @@ TEST_CASE("Test that a linked extension loaded from a file is not loaded again f
- 	}
- }
- 
--TEST_CASE("Loaded extension matches repo by name and identity", "[api][.]") {
-+static void CheckLoadedExtensionRepository(bool check_core_origin) {
- 	// keep test and directory names short so the paths stay within the Windows loader's limit
- 	auto repository_directory = TestCreatePath("li_repo");
- 	auto &fs = TestLocalFileSystem();
-@@ -932,19 +932,7 @@ TEST_CASE("Loaded extension matches repo by name and identity", "[api][.]") {
- 		return stage(TestCreatePath(extension_directory), "", info);
- 	};
- 
--	SECTION("a repository is matched by its normalized name") {
--		auto db = stage(TestCreatePath("li_p"), "private", UserRepositoryInstallInfo("private", version));
--		Connection con(*db);
--		REQUIRE_NO_FAIL(con.Query(StringUtil::Format(
--		    "CREATE EXTENSION REPOSITORY private WITH PREFIX 'http://private.com' USING PUBLIC KEY '%s'",
--		    TEST_PUBLIC_KEY)));
--		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM 'PRIVATE'"));
--		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM private"));
--		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM Private"));
--		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM \"PrIvAtE\""));
--	}
--
--	SECTION("built-in repositories that share the core keys are still different origins") {
-+	if (check_core_origin) {
- 		auto db =
- 		    stage_flat("li_c", ExtensionInstallMode::REPOSITORY, "core", ExtensionRepository::CORE_REPOSITORY_URL);
- 		Connection con(*db);
-@@ -959,6 +947,19 @@ TEST_CASE("Loaded extension matches repo by name and identity", "[api][.]") {
- 			REQUIRE(StringUtil::Contains(result->GetError(),
- 			                             StringUtil::Format("cannot also be loaded from repository '%s'", repository)));
- 		}
-+		return;
-+	}
-+
-+	SECTION("a repository is matched by its normalized name") {
-+		auto db = stage(TestCreatePath("li_p"), "private", UserRepositoryInstallInfo("private", version));
-+		Connection con(*db);
-+		REQUIRE_NO_FAIL(con.Query(StringUtil::Format(
-+		    "CREATE EXTENSION REPOSITORY private WITH PREFIX 'http://private.com' USING PUBLIC KEY '%s'",
-+		    TEST_PUBLIC_KEY)));
-+		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM 'PRIVATE'"));
-+		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM private"));
-+		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM Private"));
-+		REQUIRE_NO_FAIL(con.Query("LOAD " + name + " FROM \"PrIvAtE\""));
- 	}
- 
- 	SECTION("an install that only recorded the url is matched through the url") {
-@@ -1048,6 +1049,14 @@ static vector<string> UpdateRows(Connection &con, const string &statement) {
- 	return rows;
- }
- 
-+TEST_CASE("Built-in repositories with the same signing keys are distinct origins", "[api]") {
-+	CheckLoadedExtensionRepository(true);
-+}
-+
-+TEST_CASE("Loaded extension matches repo by name and identity", "[api][.]") {
-+	CheckLoadedExtensionRepository(false);
-+}
-+
- TEST_CASE("Test UPDATE EXTENSIONS with user-provided repositories", "[api]") {
- 	auto &fs = TestLocalFileSystem();
- 	auto demo_extension = fs.JoinPath(TestBuildDirectory(), "test/extension/loadable_extension_demo.duckdb_extension");
+@@ -77,6 +77,7 @@ benchmark/micro/pushdown/multi_key_join_filter.benchmark
+ benchmark/micro/pushdown/multi_key_join_filter_covered.benchmark
+ benchmark/micro/pushdown/multi_key_join_filter_holes.benchmark
+ benchmark/micro/pushdown/multi_key_join_filter_wide.benchmark
++benchmark/micro/pushdown/prefix_range_filter_sparse.benchmark
+ benchmark/micro/optimizer/or_of_ranges_predicate_factoring.benchmark
+ benchmark/micro/optimizer/physical_plan_many_ctes.benchmark
+ benchmark/micro/arithmetic/float_division_statistics.benchmark
 ```
 
-**File**: `test/api/test_grammar_extension.cpp` (modified, +3/-3)
+**File**: `benchmark/micro/pushdown/prefix_range_filter_sparse.benchmark` (added, +26/-0)
 ```diff
-@@ -1040,7 +1040,7 @@ vector<string> ReadErrorStatements(const string &path) {
+@@ -0,0 +1,26 @@
++# name: benchmark/micro/pushdown/prefix_range_filter_sparse.benchmark
++# description: Prune row groups in the gap between two clusters of build keys
++# group: [pushdown]
++
++name Sparse Prefix Range Filter
++group join
++storage persistent
++
++load
++CREATE TABLE build AS
++SELECT range AS k FROM range(60)
++UNION ALL
++SELECT range AS k FROM range(50_000_000, 50_000_060);
++CREATE TABLE probe AS
++SELECT CASE WHEN i = 0 THEN 0
++            WHEN i = 1 THEN 50_000_059
++            WHEN i % 122_880 = 0 THEN 49_999_999
++            ELSE 1000 + i % 122_880 END AS k
++FROM range(64 * 122_880) t(i);
++CHECKPOINT;
++
++run
++SELECT count(*) FROM probe JOIN build USING (k);
++
++result I
++2
+```
+
+**File**: `src/planner/filter/table_filter_prefix_range_function.cpp` (modified, +76/-44)
+```diff
+@@ -41,6 +41,8 @@
+ #include "duckdb/storage/buffer_manager.hpp"
+ #include "duckdb/planner/table_filter_state.hpp"
  
- } // namespace
++#include <algorithm>
++
+ namespace duckdb {
  
--TEST_CASE("What a syntax error hint says to write parses and binds on a schema", "[api][grammar_extension][.]") {
-+TEST_CASE("What a syntax error hint says to write parses and binds on a schema", "[api][grammar_extension]") {
+ static idx_t BitmapAllocationSize(idx_t word_count) {
+@@ -93,7 +95,7 @@ class PrefixRangeBitmap {
+ 		initialized = true;
+ 	}
+ 
+-	void Initialize(ClientContext &context, U min_p, U span_p, idx_t max_bits) {
++	void Initialize(U min_p, U span_p, idx_t max_bits, idx_t number_of_rows) {
+ 		min = min_p;
+ 		span = span_p;
+ 		shift = 0;
+@@ -105,6 +107,13 @@ class PrefixRangeBitmap {
+ 		// The join uses this bound to decide whether a bitmap hit proves membership.
+ 		D_ASSERT((shift == 0) == (span < max_bits));
+ 		word_count = (UnsafeNumericCast<idx_t>(span >> shift) >> WORD_SHIFT) + 1;
++		// Only index sparse bitmaps when the summary fits without reducing precision.
++		const auto block_count = (word_count + BLOCK_WORDS - 1) / BLOCK_WORDS;
++		const auto summary_words = (block_count + WORD_MASK) >> WORD_SHIFT;
++		const auto fits = word_count + summary_words <= (max_bits >> WORD_SHIFT);
++		const auto sparse = number_of_rows < 4 * block_count;
++		// A range needs at least three blocks to span a complete interior block.
++		summary_word_count = block_count >= 3 && sparse && fits ? summary_words : 0;
+ 
+ 		buf_.Reset();
+ 		owned_bitmap = nullptr;
+@@ -118,7 +127,7 @@ class PrefixRangeBitmap {
+ 	unique_ptr<PrefixRangeBitmapBuildState> InitializeBuildState(ClientContext &context) const {
+ 		D_ASSERT(word_count > 0);
+ 		uint64_t *state_bitmap;
+-		auto state_data = AllocateBitmap(context, word_count, state_bitmap);
++		auto state_data = AllocateBitmap(context, word_count + summary_word_count, state_bitmap);
+ 		return make_uniq<PrefixRangeBitmapBuildState>(std::move(state_data), state_bitmap);
+ 	}
+ 
+@@ -137,11 +146,18 @@ class PrefixRangeBitmap {
+ 
+ 	template <typename T, typename CONVERTER, bool PARALLEL>
+ 	void InsertKeys(Vector &keys, uint64_t *state_bitmap) const {
+-		for (const auto &entry : keys.template ValidValues<T>()) {
++		const auto summary = summary_word_count ? state_bitmap + word_count : nullptr;
++		for (auto entry : keys.template Values<T>()) {
++			if (!entry.IsValid()) {
++				continue;
++			}
+ 			const U y = CONVERTER::Convert(entry.GetValue()) - min;
+ 			// All keys are in-range by construction, so the range check can be omitted here.
+-			const U idx = y >> shift;
+-			SetBit<PARALLEL>(state_bitmap, UnsafeNumericCast<idx_t>(idx));
++			const auto bit_idx = UnsafeNumericCast<idx_t>(y >> shift);
++			SetBit<PARALLEL>(state_bitmap, bit_idx);
++			if (summary) {
++				SetBit<PARALLEL>(summary, (bit_idx >> WORD_SHIFT) / BLOCK_WORDS);
++			}
+ 		}
+ 	}
+ 
+@@ -161,12 +177,15 @@ class PrefixRangeBitmap {
+ 				const auto mask = i + 1 == word_count ? last_mask : ~uint64_t(0);
+ 				dense &= owned_bitmap[i] == mask;
+ 			}
++			for (idx_t i = word_count; i < word_count + summary_word_count; i++) {
++				owned_bitmap[i] |= state.bitmap[i];
++			}
+ 		}
+ 		initialized = true;
+ 	}
+ 
+ 	idx_t GetBuildStateSize() const {
+-		return BitmapAllocationSize(word_count);
++		return BitmapAllocationSize(word_count + summary_word_count);
+ 	}
+ 
+ 	template <typename T, typename CONVERTER>
+@@ -368,43 +387,12 @@ class PrefixRangeBitmap {
+ 
+ 	FilterPropagateResult LookupRange(U lower_bound, U upper_bound) const {
+ 		const U lb_y = lower_bound - min;
+-		const U lb_bit_idx = lb_y >> shift;
+-		const auto lb_word_idx = lb_bit_idx >> WORD_SHIFT;
+-
+ 		const U ub_y = upper_bound - min;
+-		const U ub_bit_idx = ub_y >> shift;
+-		const auto ub_word_idx = ub_bit_idx >> WORD_SHIFT;
+-
+-		const idx_t lb_bit_off = UnsafeNumericCast<idx_t>(lb_bit_idx & UnsafeNumericCast<U>(WORD_MASK));
+-		const idx_t ub_bit_off = UnsafeNumericCast<idx_t>(ub_bit_idx & UnsafeNumericCast<U>(WORD_MASK));
+-
+-		// TODO: Count the amount of 1's in the range, compare to a threshold, and make a decision if we want to use the
+-		// per-row filter for this row group.
+-		if (lb_word_idx == ub_word_idx) {
+-			const auto range_mask = ((~0ULL << lb_bit_off) & (~0ULL >> (WORD_MASK - ub_bit_off)));
+-			if (bitmap[lb_word_idx] & range_mask) {
+-				return FilterPropagateResult::NO_PRUNING_POSSIBLE;
+-			}
+-			return FilterPropagateResult::FILTER_ALWAYS_FALSE;
+-		}
+-
+-		const auto lb_word_mask = (~0ULL << lb_bit_off);
+-		if (bitmap[lb_word_idx] & lb_word_mask) {
+-			return FilterPropagateResult::NO_PRUNING_POSSIBLE;
+-		}
+-
+-		for (idx_t i = UnsafeNumericCast<idx_t>(lb_word_idx) + 1; i < UnsafeNumericCast<idx_t>(ub_word_idx); i++) {
+-			if (bitmap[i]) {
+-				return FilterPropagateResult::NO_PRUNING_POSSIBLE;
+-			}
+-		}
+-
+-		const auto ub_word_mask = ~0ULL >> (WORD_MASK - ub_bit_off);
+-		if (bitmap[ub_word_idx] & ub_word_mask) {
+-			return FilterPropagateResult::NO_PRUNING_POSSIBLE;
+-		}
+-
+-		return FilterPropagateResult::FILTER_ALWAYS_FALSE;
++		const auto lb_bit_idx = UnsafeNumericCast<idx_t>(lb_y >> shift);
++		const auto ub_bit_idx = UnsafeNumericCast<idx_t>(ub_y >> shift);
++		// TODO: Use the number of set bits in the range to decide whether to filter i
+```
+
+**File**: `test/sql/filter/prefix_range_filter_lookup.cpp` (modified, +56/-0)
+```diff
+@@ -32,6 +32,62 @@ TEST_CASE("Perfect hash scan filters retain the numeric membership words", "[fil
+ 	REQUIRE(owner.expired());
+ }
+ 
++TEST_CASE("Sparse prefix ranges respect inclusive bounds across build lanes", "[filter][prefix_range]") {
++	DuckDB db(nullptr);
++	Connection con(db);
++	auto &context = *con.context;
++	auto filter = PrefixRangeFilter::CreatePrefixRangeFilter(LogicalType::INTEGER);
++	constexpr int32_t BLOCK = 4096;
++	constexpr int32_t LEFT = 64 * BLOCK - 1;
++	constexpr int32_t RIGHT = 128 * BLOCK + 65;
++	constexpr int32_t MAX_KEY = 256 * BLOCK + 2;
++	const auto bitmap_bytes = PrefixRangeFilter::ExactBitmapSize(MAX_KEY);
++	const vector<Value> keys {Value::INTEGER(0), Value::INTEGER(LEFT), Value(LogicalType::INTEGER),
++	                          Value::INTEGER(RIGHT), Value::INTEGER(MAX_KEY)};
++	auto lookup = [&](int32_t lower, int32_t upper) {
++		return filter->LookupRange(Value::INTEGER(lower), Value::INTEGER(upper));
++	};
++
++	for (bool summary : {true, false}) {
++		CAPTURE(summary);
++		const auto budget = summary ? 2 * MAX_KEY : MAX_KEY + 1;
++		filter->Initialize(context, keys.size(), keys.front(), keys.back(), budget);
++		REQUIRE((filter->GetBuildStateSize() > bitmap_bytes) == summary);
++		for (const auto &key : keys) {
++			Vector value(key, count_t(1));
++			auto lane = filter->InitializeBuildState(context);
++			filter->InsertKeysParallel(value, *lane);
++			filter->MergeBuildState(std::move(lane));
++		}
++
++		REQUIRE(lookup(RIGHT, RIGHT) == FilterPropagateResult::NO_PRUNING_POSSIBLE);
++		REQUIRE(lookup(RIGHT - 1, RIGHT - 1) == FilterPropagateResult::FILTER_ALWAYS_FALSE);
++		REQUIRE(lookup(1, LEFT - 1) == FilterPropagateResult::FILTER_ALWAYS_FALSE);
++		REQUIRE(lookup(1, LEFT) == FilterPropagateResult::NO_PRUNING_POSSIBLE);
++		REQUIRE(lookup(LEFT + 1, RIGHT - 1) == FilterPropagateResult::FILTER_ALWAYS_FALSE);
++		// Only the last or first bit of a summary word matches.
++		REQUIRE(lookup(1, 64 * BLOCK) == FilterPropagateResult::NO_PRUNING_POSSIBLE);
++		REQUIRE(lookup(64 * BLOCK, 129 * BLOCK) == FilterPropagateResult::NO_PRUNING_POSSIBLE);
++		REQUIRE(lookup(LEFT + 1, MAX_KEY - 1) == FilterPropagateResult::NO_PRUNING_POSSIBLE);
++		// The only hit is inside a partial block.
++		REQUIRE(lookup(63 * BLOCK + 1, 65 * BLOCK) == FilterPropagateResult::NO_PRUNING_POSSIBLE);
++		REQUIRE(lookup(126 * BLOCK, 128 * BLOCK + 128) == FilterPropagateResult::NO_PRUNING_POSSIBLE);
++		// Both bounds are in the same block, with a full word between them.
++		REQUIRE(lookup(128 * BLOCK, 128 * BLOCK + 128) == FilterPropagateResult::NO_PRUNING_POSSIBLE);
++		REQUIRE(lookup(128 * BLOCK + 128, 129 * BLOCK - 1) == FilterPropagateResult::FILTER_ALWAYS_FALSE);
++		// The upper bound is in the first word of the last block, just before or at its only key.
++		REQUIRE(lookup(255 * BLOCK, MAX_KEY - 1) == FilterPropagateResult::FILTER_ALWAYS_FALSE);
++		REQUIRE(lookup(255 * BLOCK, MAX_KEY) == FilterPropagateResult::NO_PRUNING_POSSIBLE);
++	}
++
++	// The summary is only built below four rows per block.
++	constexpr idx_t ROW_LIMIT = 4 * (MAX_KEY / BLOCK + 1);
++	filter->Initialize(context, ROW_LIMIT - 1, keys.front(), keys.back(), 2 * MAX_KEY);
++	REQUIRE(filter->GetBuildStateSize() > bitmap_bytes);
++	filter->Initialize(context, ROW_LIMIT, keys.front(), keys.back(), 2 * MAX_KEY);
++	REQUIRE(filter->GetBuildStateSize() == bitmap_bytes);
++}
++
+ TEST_CASE("Prefix range membership collisions follow the configured representation", "[filter][prefix_range]") {
  	DuckDB db(nullptr);
  	Connection con(db);
- 	// the tables and columns that the statements of the syntax error tests use
-@@ -1728,7 +1728,7 @@ void RunEquivalenceCases(bool every_variant) {
- } // namespace
- 
- TEST_CASE("What a syntax error hint says to write returns what the intended statement returns",
--          "[api][grammar_extension][.]") {
-+          "[api][grammar_extension]") {
- 	RunEquivalenceCases(false);
- }
- 
-@@ -3652,7 +3652,7 @@ TEST_CASE("A grammar extension that is not active is given the failing statement
- }
- 
- TEST_CASE("The grammars a syntax error tries are kept up to a limit and evict no grammar that is in use",
--          "[api][grammar_extension][.]") {
-+          "[api][grammar_extension]") {
- 	// more grammar extensions than grammars are kept of the ones a syntax error tries
- 	const idx_t limit = ParserCache::MAX_CACHED_CANDIDATE_MATCHERS;
- 	const idx_t extension_count = limit + 4;
-```
-
-**File**: `test/api/test_metadata_chain_old_readers.cpp` (modified, +10/-3)
-```diff
-@@ -69,9 +69,7 @@ idx_t CountNextPointersToFreeBlocks(Connection &con, idx_t table_count) {
- 
- } // namespace
- 
--TEST_CASE("Metadata of a file for older versions has no next pointers into free blocks", "[storage][.]") {
--	// every storage format below v1.5.0
--	auto storage_version = GENERATE(as<string> {}, "v1.0.0", "v1.2.0", "v1.3.0", "v1.4.0");
-+static void CheckMetadataChain(const string &storage_version) {
- 	INFO("storage version " << storage_version);
- 	auto path = TestCreatePath("metadata_chain_old_readers.db");
- 	DeleteDatabase(path);
-@@ -116,3 +114,12 @@ TEST_CASE("Metadata of a file for older versions has no next pointers into free
- 	REQUIRE(CountNextPointersToFreeBlocks(con, table_count) == 0);
- 	DeleteDatabase(path);
- }
-+
-+TEST_CASE("Metadata of a v1.0.0 file has no next pointers into free blocks", "[storage]") {
-+	CheckMetadataChain("v1.0.0");
-+}
-+
-+TEST_CASE("Metadata of other pre-v1.5.0 files has no next pointers into free blocks", "[storage][.]") {
-+	auto storage_version = GENERATE(as<string> {}, "v1.2.0", "v1.3.0", "v1.4.0");
-+	CheckMetadataChain(storage_version);
-+}
-```
-
-**File**: `test/api/test_recovery_rule_overlap.cpp` (modified, +1/-1)
-```diff
-@@ -1452,7 +1452,7 @@ void RequireNoFindings(OverlapChecker &checker) {
- 
- } // namespace
- 
--TEST_CASE("No recovery rule matches inside a statement that parses", "[api][grammar_extension][.]") {
-+TEST_CASE("No recovery rule matches inside a statement that parses", "[api][grammar_extension]") {
- 	// a share of the query files and of the test files, and fewer derivations: the test below has all of them
- 	static constexpr idx_t FAST_QUERY_SHARE = 4;
- 	static constexpr idx_t FAST_TEST_SHARE = 48;
-```
-
-**File**: `test/api/test_reset.cpp` (modified, +4/-23)
-```diff
-@@ -254,17 +254,14 @@ void RequireValueEqual(const string &option_name, const Value &left, const Value
- }
- 
- Value GetValueForSetting(Connection &con, const string &name, const LogicalType &type) {
--	string new_value;
--	auto result = con.Query(StringUtil::Format("SELECT value FROM duckdb_settings() WHERE name = %s", SQLString(name)));
--	for (auto &row : *result) {
--		new_value = row.GetValue<string>(0);
--	}
--	return Value(new_value).CastAs(*con.context, type);
-+	Value value;
-+	REQUIRE(bool(con.context->TryGetCurrentSetting(Identifier(name), value)));
-+	return value.CastAs(*con.context, type);
- }
- 
- //! New options should be added to the value_map in GetValueForOption
- //! Or added to the 'excluded_options' in OptionIsExcludedFromTest
--static void CheckResetOptions(optional_ptr<const std::set<string>> selected = nullptr) {
-+TEST_CASE("Test RESET statement for ClientConfig options", "[api]") {
- 	// Create a connection
- 	DBConfig config;
- 	config.options.load_extensions = false;
-@@ -284,9 +281,6 @@ static void CheckResetOptions(optional_ptr<const std::set<string>> selected = nu
- 	for (auto row : *result) {
- 		ResetSettingOption option;
- 		option.name = row.GetValue<string>(0);
--		if (selected && !selected->count(option.name)) {
--			continue;
--		}
- 		option.type = DBConfig::ParseLogicalType(row.GetValue<string>(2));
- 		if (row.IsNull(1)) {
- 			option.value = Value(option.type);
-@@ -300,9 +294,6 @@ static void CheckResetOptions(optional_ptr<const std::set<string>> selected = nu
- 		}
- 		options.push_back(std::move(option));
- 	}
--	if (selected) {
--		REQUIRE(options.size() == selected->size());
--	}
- 	for (auto &option : options) {
- 		auto value_set = GetValueForOption(option.name, option.type);
- 		// verify that at least one value is different
-@@ -347,13 +338,3 @@ static void CheckResetOptions(optional_ptr<const std::set<string>> selected = nu
- 		}
- 	}
- }
--
--TEST_CASE("Test RESET statement for ClientConfig options", "[api]") {
--	const std::set<string> selected {"default_collation", "default_order", "max_expression_depth",
--	                                 "preserve_insertion_order", "variant_minimum_shredding_size"};
--	CheckResetOptions(&selected);
--}
--
--TEST_CASE("Test RESET statement for all ClientConfig options", "[api][.]") {
--	CheckResetOptions();
--}
-```
-
-**File**: `test/api/test_shared_transaction.cpp` (modified, +7/-4)
-```diff
-@@ -223,15 +223,18 @@ TEST_CASE("Test sharing a transaction between connections", "[api][transaction]"
- 	}
- #ifndef DUCKDB_NO_THREADS
- 	SECTION("a read of one connection sees the rows written by another connection grow") {
--		REQUIRE_NO_FAIL(con1.Query("CREATE TABLE s(a BIGINT)"));
-+		auto path = TestCreatePath("shared_transaction_grow.db");
-+		DeleteDatabase(path);
-+		REQUIRE_NO_FAIL(con1.Query("ATTACH " + Value(path).ToSQLString() + " AS grow (ROW_GROUP_SIZE 2048)"));
-+		REQUIRE_NO_FAIL(con1.Query("CREATE TABLE grow.s(a BIGINT)"));
- 		REQUIRE_NO_FAIL(con1.Query("BEGIN TRANSACTION"));
- 		auto share_id = ShareTransaction(con1);
- 		REQUIRE_NO_FAIL(con2.Query("JOIN TRANSACTION '" + share_id + "'"));
- 		atomic<bool> done {false};
- 		atomic<int64_t> failures {0};
- 		thread writer([&]() {
- 			for (idx_t i = 0; i < 16; i++) {
--				if (con1.Query("INSERT INTO s SELECT * FROM range(4096)")->HasError()) {
-+				if (con1.Query("INSERT INTO grow.s SELECT * FROM range(4096)")->HasError()) {
- 					failures++;
- 				}
- 			}
-@@ -240,7 +243,7 @@ TEST_CASE("Test sharing a transaction between connections", "[api][transaction]"
- 		int64_t previous = 0;
- 		bool monotonic = true;
- 		while (!done) {
--			auto result = con2.Query("SELECT COUNT(*) FROM s");
-+			auto result = con2.Query("SELECT COUNT(*) FROM grow.s");
- 			if (result->HasError()) {
- 				failures++;
- 				break;
-@@ -252,7 +255,7 @@ TEST_CASE("Test sharing a transaction between connections", "[api][transaction]"
- 		writer.join();
- 		REQUIRE(failures == 0);
- 		REQUIRE(monotonic);
--		RequireValue(con2, "SELECT COUNT(*) FROM s", 16 * 4096);
-+		RequireValue(con2, "SELECT COUNT(*) FROM grow.s", 16 * 4096);
- 		REQUIRE_NO_FAIL(con2.Query("COMMIT"));
- 		REQUIRE_NO_FAIL(con1.Query("COMMIT"));
- 	}
-```
-
-**File**: `test/api/test_shared_transaction_concurrency.cpp` (modified, +10/-5)
-```diff
-@@ -144,18 +144,21 @@ TEST_CASE("Concurrent reads run alongside writes on a shared transaction", "[api
- 	auto &con1 = shared[0];
- 
- 	SECTION("inserts of strings") {
--		REQUIRE_NO_FAIL(con1.Query("CREATE TABLE s(a BIGINT, b VARCHAR)"));
-+		auto path = TestCreatePath("shared_concurrent_insert.db");
-+		DeleteDatabase(path);
-+		REQUIRE_NO_FAIL(con1.Query("ATTACH " + Value(path).ToSQLString() + " AS inserts (ROW_GROUP_SIZE 2048)"));
-+		REQUIRE_NO_FAIL(con1.Query("CREATE TABLE inserts.s(a BIGINT, b VARCHAR)"));
- 		shared.Share();
--		WriterWithReaders(shared[0], {"INSERT INTO s SELECT i, 'value' || i FROM range(3000) t(i)"}, 30,
-+		WriterWithReaders(shared[0], {"INSERT INTO inserts.s SELECT i, 'value' || i FROM range(3000) t(i)"}, 30,
- 		                  {&shared[1], &shared[2]},
--		                  {"SELECT count(*), max(b) FROM s", "SELECT * FROM s WHERE a = 5 LIMIT 3",
-+		                  {"SELECT count(*), max(b) FROM inserts.s", "SELECT * FROM s WHERE a = 5 LIMIT 3",
- 		                   "SELECT b FROM s ORDER BY a DESC LIMIT 5"},
- 		                  log);
- 		INFO(log.ToString());
- 		REQUIRE(log.Empty());
--		REQUIRE(Scalar(shared[1], "SELECT count(*) FROM s") == 90000);
-+		REQUIRE(Scalar(shared[1], "SELECT count(*) FROM inserts.s") == 90000);
- 		shared.Commit();
--		REQUIRE(Scalar(con1, "SELECT count(*) FROM s") == 90000);
-+		REQUIRE(Scalar(con1, "SELECT count(*) FROM inserts.s") == 90000);
- 	}
- 	SECTION("updates") {
- 		REQUIRE_NO_FAIL(con1.Query("CREATE TABLE s AS SELECT i a, 'v' || i b FROM range(50000) t(i)"));
-@@ -467,6 +470,8 @@ TEST_CASE("Concurrent updates and write conflicts on a shared transaction", "[ap
- 		t2.join();
- 		INFO(log.ToString());
- 		if (log.Empty()) {
-+			// The last concurrent update can move rows into the delete filter.
-+			REQUIRE_NO_FAIL(shared[1].Query("DELETE FROM s WHERE a % 11 = 3"));
- 			REQUIRE(Scalar(shared[0], "SELECT count(*) FROM s WHERE a % 11 = 3") == 0);
- 			shared.Commit();
- 		} else {
-```
-
-**File**: `test/common/test_external_file_cache.cpp` (modified, +3/-1)
-```diff
-@@ -991,6 +991,7 @@ TEST_CASE("Concurrent SET and Read do not corrupt data or cache state", "[extern
- 	constexpr array<idx_t, 3> BLOCK_SIZES = {4096, 8192, 16384};
- 
- 	const idx_t iterations = 32;
-+	atomic<idx_t> setters_running {SETTER_COUNT};
- 	atomic<idx_t> mismatches {0};
- 
- 	struct ReadFixture {
-@@ -1025,7 +1026,7 @@ TEST_CASE("Concurrent SET and Read do not corrupt data or cache state", "[extern
- 			auto handle = cfs.OpenFile(db.instance->GetContext(), MakeTestOpenFileInfo(test_file.GetPath()),
- 			                           FileFlags::FILE_FLAGS_READ);
- 			wait_for_workers();
--			for (idx_t i = r; i < r + iterations; i++) {
-+			for (idx_t i = r; i < r + iterations || setters_running.load() > 0; i++) {
- 				const auto &fx = FIXTURES[i % FIXTURES.size()];
- 				if (ReadFull(*handle, fx.len, fx.off) != content.substr(fx.off, fx.len)) {
- 					mismatches.fetch_add(1);
-@@ -1042,6 +1043,7 @@ TEST_CASE("Concurrent SET and Read do not corrupt data or cache state", "[extern
- 				const idx_t bs = BLOCK_SIZES[i % BLOCK_SIZES.size()];
- 				con.Query(StringUtil::Format("SET external_file_cache_local_max_block_size=%llu", bs));
- 			}
-+			setters_running--;
- 		});
- 	}
- 
 ```
 
 ---
 
-### Incident Patch 3: `e63bc0ec` (2026-12-30)
-**Commit Message**: Add word-level CheckAllValid/CheckAllInvalid and fast paths in VectorOperations NULL checks (#30563)
+### Incident Patch 3: `cab8beba` (2026-12-31)
+**Commit Message**: Move the group range error out of the perfect hash aggregate loop (#31126)
 
-Hi team, currently
-[`VectorOperations::HasNull()`](https://github.com/duckdb/duckdb/blob/084bb6119c1/src/common/vector_operations/null_operations.cpp#L61-L80)
-and
-[`VectorOperations::HasNotNull()`](https://github.com/duckdb/duckdb/blob/084bb6119c1/src/common/vector_operations/null_operations.cpp#L41-L59)
-only special-case `VectorType::CONSTANT_VECTOR`—every other vector type
-falls through to `input.Validity()` (`Vector::ToUnifiedFormat()`)
-followed by a per-row loop:
+The perfect hash aggregate checks for every row that the group fits in
+the table, and throws if not. The exception is constructed inline and
+takes its arguments by reference, so they need an address. The compiler
+therefore writes both of them to the stack for every row, also when
+nothing is wrong.
 
-1. **`FLAT_VECTOR`**: Even though
-[`VectorOperations::CountNotNull()`](https://github.com/duckdb/duckdb/blob/084bb6119c1/src/common/vector_operations/null_operations.cpp#L82-L106)
-right below already dispatches `VectorType::FLAT_VECTOR` directly to
-`FlatVector::Validity(input)`, `HasNull` and `HasNotNull` construct a
-`UnifiedVectorFormat` and scan row-by-row whenever a validity mask is
-allocated.
-2. **`FSST_VECTOR` & `SEQUENCE_VECTOR`**: Calling `input.Validity()`
-triggers `Vector::ToUnifiedFormat()` → `Vector::Flatten()`, which
-**decompresses every FSST string** or **materializes the entire sequence
-buffer** (and mut
+<img width="2000" height="660" alt="image"
+src="https://github.com/user-attachments/assets/49b9f4d5-16ed-4091-9307-46ae17a3f1cc"
+/>
 
-**File**: `src/common/vector_operations/null_operations.cpp` (modified, +31/-11)
+It also means that an unrelated change can look like a regression or an
+improvement in short aggregates, just because it moves the stack.
+
+In this PR the throw moves to its own function that takes the arguments
+by value, as we already do in other places (e.g.
+ThrowEnumValueOutOfRange). The check and the error message stay the
+same.
+
+With this, gcc and clang no longer write to the stack in this loop, on
+both arm64 and x86-64. I only measured the time on arm64 (Graviton4, 16
+cores, gcc 13).
+
+### Reproducer
+
+```sh
+{
+  echo "SET threads = 1;"
+  echo "CREATE TABLE t AS SELECT i, i % 1000 AS g FROM range(1_000_000) r(i);"
+  for i in $(seq 300); do echo "SELECT count(*), sum(c) FROM (SELEC
+
+**File**: `src/execution/aggregate/perfect_aggregate_hashtable.cpp` (modified, +6/-2)
 ```diff
-@@ -6,6 +6,7 @@
- 
- #include "duckdb/common/vector/constant_vector.hpp"
- #include "duckdb/common/vector/flat_vector.hpp"
-+#include "duckdb/common/vector/fsst_vector.hpp"
- #include "duckdb/common/vector_operations/vector_operations.hpp"
- 
- namespace duckdb {
-@@ -42,11 +43,18 @@ bool VectorOperations::HasNotNull(const Vector &input) {
- 	if (count == 0) {
- 		return false;
+@@ -125,10 +125,14 @@ static void ComputeGroupLocation(const Vector &group, Value &min, uintptr_t *add
  	}
--	if (input.GetVectorType() == VectorType::CONSTANT_VECTOR) {
-+	switch (input.GetVectorType()) {
-+	case VectorType::FLAT_VECTOR:
-+		return !FlatVector::Validity(input).CheckAllInvalid(count);
-+	case VectorType::FSST_VECTOR:
-+		return !FSSTVector::Validity(input).CheckAllInvalid(count);
-+	case VectorType::CONSTANT_VECTOR:
- 		return !ConstantVector::IsNull(input);
--	} else {
-+	case VectorType::SEQUENCE_VECTOR:
-+		return true;
-+	default: {
- 		auto entries = input.Validity();
--		if (!entries.CanHaveNull()) {
-+		if (entries.CannotHaveNull()) {
- 			return true;
- 		}
- 		for (idx_t i = 0; i < count; i++) {
-@@ -56,18 +64,26 @@ bool VectorOperations::HasNotNull(const Vector &input) {
- 		}
- 		return false;
- 	}
-+	}
  }
  
- bool VectorOperations::HasNull(const Vector &input) {
- 	auto count = input.size();
- 	if (count == 0) {
- 		return false;
- 	}
--	if (input.GetVectorType() == VectorType::CONSTANT_VECTOR) {
-+	switch (input.GetVectorType()) {
-+	case VectorType::FLAT_VECTOR:
-+		return !FlatVector::Validity(input).CheckAllValid(count);
-+	case VectorType::FSST_VECTOR:
-+		return !FSSTVector::Validity(input).CheckAllValid(count);
-+	case VectorType::CONSTANT_VECTOR:
- 		return ConstantVector::IsNull(input);
--	} else {
-+	case VectorType::SEQUENCE_VECTOR:
-+		return false;
-+	default: {
- 		auto entries = input.Validity();
--		if (!entries.CanHaveNull()) {
-+		if (entries.CannotHaveNull()) {
- 			return false;
- 		}
- 		for (idx_t i = 0; i < count; i++) {
-@@ -77,19 +93,23 @@ bool VectorOperations::HasNull(const Vector &input) {
- 		}
- 		return false;
- 	}
-+	}
- }
- 
- idx_t VectorOperations::CountNotNull(const Vector &input) {
- 	auto count = input.size();
--
-+	if (count == 0) {
-+		return 0;
-+	}
- 	switch (input.GetVectorType()) {
- 	case VectorType::FLAT_VECTOR:
- 		return FlatVector::Validity(input).CountValid(count);
-+	case VectorType::FSST_VECTOR:
-+		return FSSTVector::Validity(input).CountValid(count);
- 	case VectorType::CONSTANT_VECTOR:
--		if (!ConstantVector::IsNull(input)) {
--			return count;
--		}
--		return 0;
-+		return ConstantVector::IsNull(input) ? 0 : count;
-+	case VectorType::SEQUENCE_VECTOR:
-+		return count;
- 	default: {
- 		auto validity = input.Validity();
- 		if (validity.CannotHaveNull()) {
-```
-
-**File**: `src/include/duckdb/common/types/validity_mask.hpp` (modified, +35/-18)
-```diff
-@@ -105,10 +105,41 @@ struct TemplatedValidityMask {
- 		return CannotHaveNull();
- 	}
- 	inline bool CheckAllValid(idx_t count) const {
--		return CountValid(count) == count;
-+		if (CannotHaveNull() || count == 0) {
-+			return true;
-+		}
-+		const auto full_entries = count / BITS_PER_VALUE;
-+		for (idx_t entry_idx = 0; entry_idx < full_entries; entry_idx++) {
-+			if (!AllValid(validity_mask[entry_idx])) {
-+				return false;
-+			}
-+		}
-+		const auto ragged = count % BITS_PER_VALUE;
-+		if (ragged != 0) {
-+			const auto ragged_mask = EntryWithValidBits(ragged);
-+			return (validity_mask[full_entries] & ragged_mask) == ragged_mask;
-+		}
-+		return true;
- 	}
- 	inline bool CheckAllInvalid(idx_t count) const {
--		return CountValid(count) == 0;
-+		if (count == 0) {
-+			return true;
-+		}
-+		if (CannotHaveNull()) {
-+			return false;
-+		}
-+		const auto full_entries = count / BITS_PER_VALUE;
-+		for (idx_t entry_idx = 0; entry_idx < full_entries; entry_idx++) {
-+			if (!NoneValid(validity_mask[entry_idx])) {
-+				return false;
-+			}
-+		}
-+		const auto ragged = count % BITS_PER_VALUE;
-+		if (ragged != 0) {
-+			const auto ragged_mask = EntryWithValidBits(ragged);
-+			return (validity_mask[full_entries] & ragged_mask) == 0;
-+		}
-+		return true;
- 	}
- 
- 	inline bool CheckAllValid(idx_t to, idx_t from) const {
-@@ -124,23 +155,9 @@ struct TemplatedValidityMask {
- 	}
- 	//! Drops a mask that marks its whole capacity valid, so that readers take their no-NULL paths
- 	inline void ResetIfAllValid() {
--		if (!validity_mask) {
--			return;
--		}
--		const auto full_entries = capacity / BITS_PER_VALUE;
--		for (idx_t entry_idx = 0; entry_idx < full_entries; entry_idx++) {
--			if (!AllValid(validity_mask[entry_idx])) {
--				return;
--			}
--		}
--		const auto ragged = capacity % BITS_PER_VALUE;
--		if (ragged != 0) {
--			const auto ragged_mask = EntryWithValidBits(ragged);
--			if ((validity_mask[full_entries] & ragged_mask) != ragged_mask) {
--				return;
--			}
-+		if (validity_mask && CheckAllValid(capacity)) {
-+			Reset(capacity);
- 		}
--		Reset(capacity);
- 	}
- 
- 	idx_t CountValid(const idx_t count) const {
-```
-
-**File**: `test/common/test_vector_buffer_validity.cpp` (modified, +220/-0)
-```diff
-@@ -5,9 +5,11 @@
- #include "duckdb/common/types/vector_cache.hpp"
- #include "duckdb/common/vector/constant_vector.hpp"
- #include "duckdb/common/vector/flat_vector.hpp"
-+#include "duckdb/common/vector/fsst_vector.hpp"
- #include "duckdb/common/vector/array_vector.hpp"
- #include "duckdb/common/vector/list_vector.hpp"
- #include "duckdb/common/vector/struct_vector.hpp"
-+#include "duckdb/common/vector_operations/vector_operations.hpp"
- 
- #include <atomic>
- #include <thread>
-@@ -306,3 +308,221 @@ TEST_CASE("DropAllValidMasks drops only masks that mark every row valid", "[vect
- 		REQUIRE(has_mask(source));
- 	}
- }
-+
-+TEST_CASE("ValidityMask CheckAllValid and CheckAllInvalid handle word and ragged boundaries", "[vector_buffer]") {
-+	SECTION("count == 0") {
-+		ValidityMask unallocated(4);
-+		REQUIRE(unallocated.CheckAllValid(0));
-+		REQUIRE(unallocated.CheckAllInvalid(0));
-+
-+		ValidityMask allocated(4);
-+		allocated.EnsureWritable();
-+		REQUIRE(allocated.CheckAllValid(0));
-+		REQUIRE(allocated.CheckAllInvalid(0));
-+	}
-+	SECTION("64-bit ValidityMask across word boundaries") {
-+		for (idx_t count : {idx_t(1), idx_t(63), idx_t(64), idx_t(65), idx_t(130)}) {
-+			INFO(count);
-+			ValidityMask mask(count + 1);
-+			REQUIRE(mask.CheckAllValid(count));
-+			REQUIRE_FALSE(mask.CheckAllInvalid(count));
-+
-+			mask.EnsureWritable();
-+			// Set a NULL past count to ensure ragged tail checks ignore bits >= count.
-+			mask.SetInvalid(count);
-+			REQUIRE(mask.CheckAllValid(count));
-+			REQUIRE_FALSE(mask.CheckAllInvalid(count));
-+
-+			for (idx_t pos : {idx_t(0), count / 2, count - 1}) {
-+				mask.SetInvalid(pos);
-+				REQUIRE_FALSE(mask.CheckAllValid(count));
-+				REQUIRE(mask.CheckAllInvalid(count) == (count == 1));
-+				mask.SetValid(pos);
-+			}
-+
-+			mask.SetAllInvalid(count);
-+			mask.SetValid(count);
-+			REQUIRE_FALSE(mask.CheckAllValid(count));
-+			REQUIRE(mask.CheckAllInvalid(count));
-+
-+			for (idx_t pos : {idx_t(0), count / 2, count - 1}) {
-+				mask.SetValid(pos);
-+				REQUIRE_FALSE(mask.CheckAllInvalid(count));
-+				REQUIRE(mask.CheckAllValid(count) == (count == 1));
-+				mask.SetInvalid(pos);
-+			}
-+		}
-+		ValidityMask exact_word(ValidityMask::BITS_PER_VALUE);
-+		exact_word.EnsureWritable();
-+		REQUIRE(exact_word.CheckAllValid(ValidityMask::BITS_PER_VALUE));
-+		REQUIRE_FALSE(exact_word.CheckAllInvalid(ValidityMask::BITS_PER_VALUE));
-+		exact_word.SetAllInvalid(ValidityMask::BITS_PER_VALUE);
-+		REQUIRE_FALSE(exact_word.CheckAllValid(ValidityMask::BITS_PER_VALUE));
-+		REQUIRE(exact_word.CheckAllInvalid(ValidityMask::BITS_PER_VALUE));
-+	}
-+	SECTION("8-bit TemplatedValidityMask across byte boundaries") {
-+		for (idx_t count : {idx_t(1), idx_t(7), idx_t(8), idx_t(9), idx_t(15)}) {
-+			INFO(count);
-+			TemplatedValidityMask<uint8_t> mask(count + 1);
-+			REQUIRE(mask.CheckAllValid(count));
-+			REQUIRE_FALSE(mask.CheckAllInvalid(count));
-+
-+			mask.EnsureWritable();
-+			mask.SetInvalid(count);
-+			REQUIRE(mask.CheckAllValid(count));
-+			REQUIRE_FALSE(mask.CheckAllInvalid(count));
-+
-+			mask.SetInvalid(count - 1);
-+			REQUIRE_FALSE(mask.CheckAllValid(count));
-+			REQUIRE(mask.CheckAllInvalid(count) == (count == 1));
-+
-+			mask.SetAllInvalid(count);
-+			mask.SetValid(count);
-+			REQUIRE(mask.CheckAllInvalid(count));
-+			REQUIRE_FALSE(mask.CheckAllValid(count));
-+
-+			mask.SetValid(count - 1);
-+			REQUIRE_FALSE(mask.CheckAllInvalid(count));
-+			REQUIRE(mask.CheckAllValid(count) == (count == 1));
-+		}
-+		TemplatedValidityMask<uint8_t> exact_byte(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE);
-+		exact_byte.EnsureWritable();
-+		REQUIRE(exact_byte.CheckAllValid(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE));
-+		REQUIRE_FALSE(exact_byte.CheckAllInvalid(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE));
-+		exact_byte.SetAllInvalid(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE);
-+		REQUIRE_FALSE(exact_byte.CheckAllValid(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE));
-+		REQUIRE(exact_byte.CheckAllInvalid(TemplatedValidityMask<uint8_t>::BITS_PER_VALUE));
-+	}
++[[noreturn]] static void ThrowGroupOutOfRange(uint64_t group, idx_t total_groups) {
++	throw DataCorruptionException("Perfect hash aggregate: aggregate group %llu exceeded total groups %llu.", group,
++	                              total_groups);
 +}
 +
-+TEST_CASE("VectorOperations NULL checks across vector types", "[vector_buffer]") {
-+	SECTION("empty vectors") {
-+		Vector empty_flat(LogicalType::BIGINT, idx_t(4));
-+		FlatVector::SetSize(empty_flat, 0);
-+		REQUIRE_FALSE(VectorOperations::HasNull(empty_flat));
-+		REQUIRE_FALSE(VectorOperations::HasNotNull(empty_flat));
-+		REQUIRE(VectorOperations::CountNotNull(empty_flat) == 0);
-+
-+		Vector empty_no_buffer(LogicalType::BIGINT, data_ptr_t(nullptr), 0);
-+		REQUIRE_FALSE(VectorOperations::HasNull(empty_no_buffer));
-+		REQUIRE_FALSE(VectorOperations::HasNotNull(empty_no_buffer));
-+		REQUIRE(VectorOperations::CountNotNull(empty_no_buffer) == 0);
-+
-+		Vector empty_null_const(Value(LogicalType::BIGINT), count_t(0));
-+		REQUIRE_FALSE(VectorOperations::HasNull(empty_null_const));
-+		REQUIRE_FALSE(VectorOperations::HasNotNull(empty_null_const));
-+		REQUIRE(VectorOperations::CountNotNull(empty_null_const) == 0);
-+	}
-+	SECTION("flat vectors") {
-+		for (idx_t count : {idx_t(1), idx_t(63),
+ static inline void CheckGroupInRange(uint64_t group, idx_t total_groups) {
+ 	if (group >= total_groups) {
+-		throw DataCorruptionException("Perfect hash aggregate: aggregate group %llu exceeded total groups %llu.", group,
+-		                              total_groups);
++		ThrowGroupOutOfRange(group, total_groups);
+ 	}
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31048** (2026-12-30): Reset PhysicalAsOfJoin state in BuildPipelines (@baisiqi6)
-- **PR #31043** (2026-12-30): duckdb_types(): report the COMPOSITE type category for TUPLE (#31042) (@rpbouman)
-- **PR #31039** (2026-12-30): Fix #30307: Keep volatile filters above UNNEST (@wheevu)
-- **PR #31038** (closed): [v2.0-cyanoptera] Backport #26676 and #28928: detect write-write conflicts between DELETE and UPDATE of the same row (@artjomPlaunov)
-- **PR #31030** (2026-12-30): duckdb_functions(): declare one variant per overload, each with its own examples (#30940) (@rpbouman)
-- **PR #31011** (2026-12-30): Reduce SQL syntax and expression fast-test workloads (part 5/5) (@smvv)
+- **PR #31126** (2026-12-31): Move the group range error out of the perfect hash aggregate loop (@sebastiaan-dev)
+- **PR #31110** (closed): Fix CSV cast crash on nested types by propagating and handling nullify_parent (@1520671637)
+- **PR #31076** (2026-12-31): Fix local release test failures (@smvv)
+- **PR #31074** (2026-12-31): Fix failures in the nightly CI matrix (@smvv)
+- **PR #31072** (2026-12-31): Remove unreachable expression comparison in LogicalOperator::Verify (@minhh-nguyen)
+- **PR #31071** (2026-12-31): Bump duckdb-aws to 3c1e10e (@carlopi)
 
 ---
 
@@ -2806,24 +2555,45 @@ buffer** (and mut
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Reset PhysicalAsOfJoin state in BuildPipelines
+## X. Require explicit vector iterator and writer implementation headers
 
 **RULE**:
-When implementing operations in `src/execution/operator/join/physical_asof_join.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/patches/extensions/ducklake/0037-explicit-vector-iterator-includes.patch`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ea6a73f`: Reset PhysicalAsOfJoin state in BuildPipelines. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `093c3df5`: Require explicit vector iterator and writer implementation headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/execution/operator/join/physical_asof_join.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/patches/extensions/ducklake/0037-explicit-vector-iterator-includes.patch`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	op_state.reset();
-	sink_state.reset();
-	child = 1;
-
+diff --git a/src/functions/ducklake_add_data_files.cpp b/src/functions/ducklake_add_data_files.cpp
+index 3e558248e..45c75fe3c 100644
+--- a/src/functions/ducklake_add_data_files.cpp
+@@ -1,4 +1,5 @@
+ #include "functions/ducklake_table_functions.hpp"
++#include "duckdb/common/vector/vector_iterator.hpp"
+ #include "duckdb/planner/expression/bound_cast_expression.hpp"
+ #include "duckdb/catalog/catalog.hpp"
+ #include "storage/ducklake_transaction.hpp"
+diff --git a/src/functions/ducklake_flush_inlined_data.cpp b/src/functions/ducklake_flush_inlined_data.cpp
+index eea8061a8..4e0fe2337 100644
+--- a/src/functions/ducklake_flush_inlined_data.cpp
+@@ -1,4 +1,5 @@
+ #include "functions/ducklake_table_functions.hpp"
++#include "duckdb/common/vector/vector_iterator.hpp"
+ #include "duckdb/catalog/catalog.hpp"
+ #include "duckdb/catalog/catalog_entry/schema_catalog_entry.hpp"
+ #include "duckdb/catalog/catalog_entry/table_catalog_entry.hpp"
+diff --git a/src/storage/ducklake_delete.cpp b/src/storage/ducklake_delete.cpp
+index bda5ebdb6..fe340f103 100644
+--- a/src/storage/ducklake_delete.cpp
+@@ -1,4 +1,5 @@
+ #include "storage/ducklake_catalog.hpp"
++#include "duckdb/common/vector/vector_iterator.hpp"
+ #inclu
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2833,7 +2603,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ea6a73f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `093c3df5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

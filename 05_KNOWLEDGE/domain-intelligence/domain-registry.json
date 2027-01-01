@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T06:08:56.532Z",
+  "last_updated": "2027-01-01T06:25:04.897Z",
   "total_records": 5139,
   "domains": {
     "A": {
@@ -11035,8 +11035,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "5a2a050de00f1b5bb3b6756e3d28630d4516b272129ba0f790c95d0a2c1d7229",
-      "created_at": "2026-12-30T20:15:17.340Z"
+      "content_hash": "da701a0fad87e35ad7ce8c7a26919663ffa77d716c411be900139f217c47625d",
+      "created_at": "2027-01-01T06:24:52.808Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -18962,8 +18962,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "1b4cfb324cce696f20c95f79c8714db6f08cfcc68f24c00d7557a8bd51051513",
-      "created_at": "2027-01-01T05:14:12.292Z"
+      "content_hash": "5ea17878ad1c5eaa9ad4327de89349fb5335ea5b521c50349645288901663100",
+      "created_at": "2027-01-01T06:25:04.897Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -21312,8 +21312,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "e8ad8d00be240da0d3dde720d53674c5fb7c7ae9badff4a1ea0a12eca25ab962",
-      "created_at": "2026-12-30T20:15:29.467Z"
+      "content_hash": "d629d57a84ef847ee10b3f864e895385dbb509847c212f8c47f1e30264f8e3cf",
+      "created_at": "2027-01-01T06:25:01.384Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",
@@ -45146,8 +45146,8 @@
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "dcba1c93da69abc737ad0691791c95f0067deff192e739614042382dd052400f",
-      "created_at": "2027-01-01T03:10:35.435Z"
+      "content_hash": "5f05eac5b0e6e75c107c56e86f95e80a8330c865e2bed52e46fc88582fc0e236",
+      "created_at": "2027-01-01T06:24:54.578Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -48435,8 +48435,8 @@
       "title": "Research & Knowledge Intelligence: sand-ai/MAGI-2-preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-preview-research-knowledge-intelligence-sand-ai-magi-2-preview.md",
       "repository": "sand-ai/MAGI-2-preview",
-      "content_hash": "138ee9438cdfd011950531b0a803406520d85c6d3e0206651337740c9077ff6c",
-      "created_at": "2026-12-17T23:59:00.132Z"
+      "content_hash": "cd796beae5380593d05a11d0f5cbd298fa4793163e6f620aa2ca1ea5746aec5b",
+      "created_at": "2027-01-01T06:24:36.083Z"
     },
     "DOM-D-B8D29B23": {
       "record_id": "DOM-D-B8D29B23",
@@ -48486,8 +48486,8 @@
       "title": "Research & Knowledge Intelligence: hf-sand-ai-magi-2-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-preview-learnings-research-knowledge-intelligence-hf-sand-ai-m.md",
       "repository": "hf-sand-ai-magi-2-preview-learnings",
-      "content_hash": "00a670844d347d38ff8abd1c877a6d38ec5a43fde53c31c74d8d6a4f2092404f",
-      "created_at": "2026-12-17T23:59:23.388Z"
+      "content_hash": "03442f6f85259991d5dcaf272210a730aa005e8e9f8f7b4b06cadd0be32df205",
+      "created_at": "2027-01-01T06:24:59.205Z"
     },
     "domain_intelligence-technical-construction-intelligence-sentence-transformers-all-minilm-l6-v2-core-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sentence-transformers-all-minilm-l6-v2-core-",

@@ -23328,3 +23328,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-krafton-raon-1-mini` | `https://huggingface.co/KRAFTON/Raon-1-mini` | `hf-krafton` | Multi-dimensional audit evidence | 2027-01-01T06:08:30.322Z |
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `99eb7dc7` | Multi-dimensional audit evidence | 2027-01-01T06:08:34.752Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `14169459` | Multi-dimensional audit evidence | 2027-01-01T06:08:43.879Z |
+| `learn-huggingface-sand-ai-magi-2-preview` | `https://huggingface.co/sand-ai/MAGI-2-preview` | `hf-sand-ai` | Multi-dimensional audit evidence | 2027-01-01T06:24:35.651Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `cab8beba` | Multi-dimensional audit evidence | 2027-01-01T06:24:51.875Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `658892b5` | Multi-dimensional audit evidence | 2027-01-01T06:24:53.660Z |

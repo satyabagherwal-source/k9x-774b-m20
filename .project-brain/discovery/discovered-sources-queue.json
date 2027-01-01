@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T06:08:55.450Z",
+  "updated_at": "2027-01-01T06:25:00.284Z",
   "stats": {
-    "total_discovered": 25290,
-    "approved_pending_harvest": 24055,
+    "total_discovered": 25292,
+    "approved_pending_harvest": 24057,
     "harvested_count": 0,
     "rejected_count": 1235,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24040,
+      "COMMUNITY_AND_EXPERT": 24042,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -547771,6 +547771,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
         "fileName": "dragonflydb-dragonfly-learnings.md"
+      }
+    },
+    "SRC-7D8D975250D5": {
+      "id": "SRC-7D8D975250D5",
+      "url": "https://github.com/user-attachments/assets/49b9f4d5-16ed-4091-9307-46ae17a3f1cc",
+      "title": "https://github.com/user-attachments/assets/49b9f4d5-16ed-4091-9307-46ae17a3f1cc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:25:00.054Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
+        "fileName": "duckdb-duckdb-learnings.md"
+      }
+    },
+    "SRC-E0EB0B98EB9B": {
+      "id": "SRC-E0EB0B98EB9B",
+      "url": "https://github.com/duckdb/duckdb/pull/29577",
+      "title": "https://github.com/duckdb/duckdb/pull/29577",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T06:25:00.284Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
+        "fileName": "duckdb-duckdb-learnings.md"
       }
     }
   }
