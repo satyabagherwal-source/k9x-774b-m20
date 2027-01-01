@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-31Z9",
-    "timestamp": "2026-12-30T21:20:44.997Z",
-    "repository": "fission/fission",
-    "learningId": "learn-github-fission-fission",
-    "contentHash": "52a044113ff35a8e3a05aa02cc9a8a3bed043b5835d3eb1bb88c82092c17e56a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-361G",
-    "timestamp": "2026-12-30T21:20:50.260Z",
-    "repository": "Open-Source-Legal/OpenContracts",
-    "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "2c1e542f3ab23626bf3ea1d6abd871dbfaf8b93926c09a1304b3614391c5f628",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-M0JQ",
-    "timestamp": "2026-12-30T21:35:29.606Z",
-    "repository": "Edge0/Audio8-TTS-Realistic-Air",
-    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
-    "contentHash": "22ebc129b8f9e14128ff31ac6df8096dd4bb107051ad94128b4ed0bb16ebb8fa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-M8L5",
-    "timestamp": "2026-12-30T21:35:40.025Z",
-    "repository": "chaos-mesh/chaos-mesh",
-    "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "ae3c276fee2ec4322300bc4cfcdb2b05b56d038802abc1282519d27f414dcd39",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-MCGC",
     "timestamp": "2026-12-30T21:35:45.036Z",
     "repository": "tickernelz/opencode-mem",
@@ -7492,6 +7432,66 @@
     "contentHash": "e874848f518854223bbe52361cdd38ef5c0fac7da7ed8b8112937833ac77654e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-M6DX",
+    "timestamp": "2027-01-01T23:58:55.701Z",
+    "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
+    "contentHash": "11b4e884de22628ee690f5d30394281de6a84392b34a0c47f2a56334f655c2aa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-M8UJ",
+    "timestamp": "2027-01-01T23:58:58.891Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "a9d92b70c212ec6b94205eb7b8b9f6fc043c02469774e66c23c5588e4ce1c895",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-MJTY",
+    "timestamp": "2027-01-01T23:59:13.126Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "4f6b3fe6b79d9f68204c7f7da48754d7f9aa4bb72c678d660d9678d0afed2349",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-MKOR",
+    "timestamp": "2027-01-01T23:59:14.235Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "1a8b50008716b2cf4fa5ff80e799bae68973fc670051183fec19c88225bdc9fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

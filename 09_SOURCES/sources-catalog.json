@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "bcd34c37",
+    "sourceVersion": "fe67a3f9",
     "license": "Apache-2.0",
-    "contentHash": "e334622ff6224da4ef5e46feaf88cb2e1753b4a2d86f741659981e663accf325",
-    "lastHarvestedAt": "2027-01-01T22:49:02.592Z",
+    "contentHash": "1a8b50008716b2cf4fa5ff80e799bae68973fc670051183fec19c88225bdc9fd",
+    "lastHarvestedAt": "2027-01-01T23:59:14.242Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "afa56d3a",
+    "sourceVersion": "620d16cb",
     "license": "NOASSERTION",
-    "contentHash": "9a2cf202b16729d7ec77f953ebd81dc41b6c0b0f0456b56591cd1da4e7cb5e43",
-    "lastHarvestedAt": "2026-12-31T13:03:17.073Z",
+    "contentHash": "4f6b3fe6b79d9f68204c7f7da48754d7f9aa4bb72c678d660d9678d0afed2349",
+    "lastHarvestedAt": "2027-01-01T23:59:13.133Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "071b4390",
+    "sourceVersion": "4ee71e9e",
     "license": "MIT",
-    "contentHash": "608e1ea6e30bf3114f05fccc7018452481988019b707285df537922a4eaf1669",
-    "lastHarvestedAt": "2026-12-29T00:21:05.801Z",
+    "contentHash": "a9d92b70c212ec6b94205eb7b8b9f6fc043c02469774e66c23c5588e4ce1c895",
+    "lastHarvestedAt": "2027-01-01T23:58:58.898Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {
@@ -14525,8 +14525,8 @@
     "sourceUrl": "https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
     "sourceVersion": "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf",
     "license": "Open-Source",
-    "contentHash": "49d841aa0f82936a5496cb7445bdc1194b45bb79ad4851bbb0bb8a35342c4da1",
-    "lastHarvestedAt": "2026-12-18T15:15:41.953Z",
+    "contentHash": "11b4e884de22628ee690f5d30394281de6a84392b34a0c47f2a56334f655c2aa",
+    "lastHarvestedAt": "2027-01-01T23:58:55.708Z",
     "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf"
   },
   "hf-syzygyresearch-majorana-1": {

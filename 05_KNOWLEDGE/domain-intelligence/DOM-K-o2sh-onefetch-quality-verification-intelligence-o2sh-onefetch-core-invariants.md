@@ -4,24 +4,24 @@
 {
   "source_repository": "o2sh/onefetch",
   "source_url": "https://github.com/o2sh/onefetch",
-  "source_version": "c16b3a71",
+  "source_version": "4ee71e9e",
   "license": "MIT",
-  "timestamp": "2026-12-23T10:56:56.770Z",
+  "timestamp": "2027-01-01T23:58:59.516Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-o2sh-onefetch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `c16b3a71`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T10:56:56.770Z`  
+> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `4ee71e9e`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T23:58:59.516Z`  
 > **Learning ID**: `learn-github-o2sh-onefetch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
 - **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 59%
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from o2sh/onefetch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T10:56:53.999Z  
+> **Harvest Timestamp**: 2027-01-01T23:58:56.199Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12121 stars
+- **Stars / Engagement**: 12133 stars
 
 ---
 
@@ -55,12 +55,12 @@ The following architectural invariants have been empirically discovered and reco
 ```
 //! The ascii art.
 //!
-//! Turns an ascii template into lines: the text after a `{n}` token is styled
-//! `Style::AsciiArt(Some(n))`, which `--ascii-colors` colors.
+//! Turns an ascii template into lines: the text after a `{n}` token takes the
+//! n-th color.
 //!
 //! ```rust,no_run
 //! use onefetch::render::ascii::AsciiArt;
-//! use onefetch::render::style::Line;
+//! use onefetch::render::text::Line;
 //!
 //! const ASCII: &str = r#"
 //! {2}            .:--::////::--.`
@@ -85,20 +85,23 @@ The following architectural invariants have been empirically discovered and reco
 //! {0}            ``.---::::---..`
 //! "#;
 //!
-//! let lines: Vec<Line> = AsciiArt::new(ASCII).collect();
+//! let lines: Vec<Line> = AsciiArt::new(ASCII, &[]).collect();
 //! ```
 //!
 
-use super::style::{Line, Segment, Style};
+use super::colors::DEFAULT;
+use super::text::{Line, Segment};
+use owo_colors::DynColors;
 
 /// The lines of an ascii template, truncated to the correct width.
 pub struct AsciiArt<'a> {
     content: Box<dyn 'a + Iterator<Item = &'a str>>,
     start: usize,
     end: usize,
+    colors: &'a [DynColors],
 }
 impl<'a> AsciiArt<'a> {
-    pub fn new(input: &'a str) -> AsciiArt<'a> {
+    pub fn new(input: &'a str, colors: &'a [DynColors]) -> AsciiArt<'a> {
         let mut lines: Vec<_> = input
             .lines()
             .skip_while(|line| Tokens(line).is_empty())
@@ -117,6 +120,7 @@ impl<'a> AsciiArt<'a> {
             content: Box::new(lines.into_iter()),
             start,
             end,
+            colors,
         }
     }
 
@@ -149,7 +153,7 @@ impl Iterator for AsciiArt<'_> {
     fn next(&mut self) -> Option<Line> {
         self.content
             .next()
-            .map(|line| Tokens(line).render(self.start, self.end))
+            .map(|line| Tokens(line).render(self.start, self.end, self.colors))
     }
 }
 
@@ -244,17 +248,18 @@ impl<'a> Tokens<'a> {
             true
         })
     }
-    /// render a truncated line of tokens.
-    fn render(self, start: usize, end: usize) -> Line {
+    /// render a truncated line of tokens. The text before the first color token,
+    /// or after one past the last color, takes the terminal's default color.
+    fn render(self, start: usize, end: usize, colors: &[DynColors]) -> Line {
         assert!(start <= end);
         let mut width = end - start;
-        let mut text = String::new();
+        let mut chars = String::new();
         let mut segments = Vec::new();
-        let mut color = None;
+        let mut color = DEFAULT;
 
-        let mut push_segment = |text: &mut String, color| {
-            if !text.is_empty() {
-                segments.push(Segment::new(std::mem::take(text), Style::AsciiArt(color)));
+        let mut push_segment = |chars: &mut String, color| {
+            if !chars.is_empty() {
+                segments.push(Segment::new(std::mem::take(chars)).color(color).bold());
             }
         };
 
@@ -262,22 +267,22 @@ impl<'a> Tokens<'a> {
             match token {
                 Token::Char(chr) => {
                     width = width.saturating_sub(1);
-                    text.push(chr);
+                    chars.push(chr);
                 }
                 Token::Color(col) => {
-                    push_segment(&mut text, color);
-                    color = Some(col as usize);
+                    push_segment(&mut chars, color);
+                    color = colors.get(col as usize).copied().unwrap_or(DEFAULT);
                 }
                 Token::Space => {
                     width = width.saturating_sub(1);
-                    text.push(' ');
+                    chars.push(' ');
                 }
             }
         }
 
-        push_segment(&mut text, color);
+        push_segment(&mut chars, color);
         if width > 0 {
-            segments.push(Segment::plain(" ".repeat(width)));
+            segments.push(Segment::new(" ".repeat(width)));
         }
         Line::from(segments)
     }
@@ -325,6 +330,7 @@ fn char_token<'a>(s: &'a str) -> ParseResult<'a, Token> {
 #[cfg(test)]
 mod test {
     use super::*;
+    use crate::render::colors::ansi_color;
 
     #[test]
     fn test_get_min_start_max_end() {
@@ -342,7 +348,7 @@ mod test {
     #[test]
     fn blank_art_has_no_lines_and_zero_width() {
         for input in ["", "   ", "{0}", "\n\n", "  \n{1}  \n"] {
-            let mut art = AsciiArt::new(input);
+            let mut art = AsciiArt::new(input, &[]);
             assert_eq!(art.width(), 0, "input: {input:?}");
             assert!(art.next().is_none(), "input: {input:?}");
         }
@@ -367,7 +373,7 @@ mod test {
         assert_eq!(color_token("{10} "), Some((" ", Token::Color(10))));
         assert_eq!(color_token("{15}rest"), Some(("rest", Token::Color(15))));
         assert_eq!(
-            Tokens("{10}ab").render(0, 2),
+            Tokens("{10}ab").render(0, 2, &colors()),
             Line::from(vec![ascii("ab", Some(10))])
         );
     }
@@ -382,142 +388,70 @@ mod test {
     #[test]
     fn leading_spaces_counts_correctly() {
         assert_eq!(Tokens("").leading_spaces(), 0);
-        assert_eq!(Tokens("     ").leading_spaces(), 5);
-        assert_eq!(Tokens("     a;lksjf;a").leading_spaces(), 5);
-        assert_eq!(Tokens("  {1} {5}  {9} a").leading_spaces(), 6);
-    }
-
-    fn ascii(text: &str, color: Option<usize>) -> Segment {
-        Segment::new(text, Style::AsciiArt(color))
-    }
-
-    #[test]
-    fn
+      
 ```
 
 ### Core Architecture Module: `src/render/colors.rs`
 ```
-//! What each `Style` looks like: its color, and whether it is bold.
+//! The colors set by `--text-colors`, `--ascii-colors` and the language.
 
 use super::RenderOptions;
-use super::style::{LanguageEntry, Style};
 use crate::language::Language;
-use owo_colors::{AnsiColors, DynColors, Style as AnsiStyle};
+use owo_colors::{AnsiColors, DynColors};
 
-/// The 8 standard terminal colors.
-const COLOR_PALETTE: [DynColors; 8] = [
-    DynColors::Ansi(AnsiColors::Black),
-    DynColors::Ansi(AnsiColors::Red),
-    DynColors::Ansi(AnsiColors::Green),
-    DynColors::Ansi(AnsiColors::Yellow),
-    DynColors::Ansi(AnsiColors::Blue),
-    DynColors::Ansi(AnsiColors::Magenta),
-    DynColors::Ansi(AnsiColors::Cyan),
-    DynColors::Ansi(AnsiColors::White),
-];
+/// The terminal's default text color.
+pub const DEFAULT: DynColors = DynColors::Ansi(AnsiColors::Default);
 
-pub struct Colors {
-    ascii: Vec<DynColors>,
-    text: TextColors,
-    bold: bool,
-    true_color: bool,
+/// The colors of the info lines, in the order of `--text-colors`.
+#[derive(Debug, PartialEq)]
+pub struct TextColors {
+    pub title: DynColors,
+    pub tilde: DynColors,
+    pub underline: DynColors,
+    pub key: DynColors,
+    pub separator: DynColors,
+    pub value: DynColors,
 }
 
-impl Colors {
-    /// The ascii art takes the colors of `--ascii-language`, or else of the
-    /// main language, overridden by `--ascii-colors`. The title and the
-    /// keys take the art's first color, unless `--text-colors` says otherwise.
+impl TextColors {
+    /// The title and the keys default to the first color of the ascii art.
     pub fn new(options: &RenderOptions, main_language: Option<Language>) -> Self {
-        let ascii = get_ascii_colors(
-            main_language.as_ref(),
-            options.ascii_language.as_ref(),
-            &options.ascii_colors,
-            options.true_color,
-        );
-        let primary_color = ascii
+        let primary = ascii_colors(options, main_language)
             .first()
             .copied()
-            .unwrap_or(DynColors::Ansi(AnsiColors::Default));
+            .unwrap_or(DEFAULT);
+        let color = |index: usize, default| {
+            options
+                .text_colors
+                .get(index)
+                .map_or(default, |&number| ansi_color(number))
+        };
         Self {
-            text: TextColors::new(&options.text_colors, primary_color),
-            ascii,
-            bold: !options.no_bold,
-            true_color: options.true_color,
-        }
-    }
-
-    pub fn style(&self, style: Style) -> AnsiStyle {
-        match style {
-            Style::Title => colored(self.text.title, self.bold),
-            Style::Tilde => colored(self.text.tilde, self.bold),
-            Style::Underline => colored(self.text.underline, false),
-            Style::Key => colored(self.text.key, self.bold),
-            Style::Separator => colored(self.text.separator, self.bold),
-            Style::Value => colored(self.text.value, false),
-            Style::AsciiArt(index) => {
-                let color = index
-                    .and_then(|i| self.ascii.get(i))
-                    .copied()
-                    .unwrap_or(DynColors::Ansi(AnsiColors::Default));
-                colored(color, self.bold)
-            }
-            Style::LanguageChip(entry) => AnsiStyle::new().color(self.language_color(entry)),
-            Style::LanguageBar(entry) => AnsiStyle::new().on_color(self.language_color(entry)),
-            // Green, like a contribution graph, whatever the language.
-            Style::Sparkline => AnsiStyle::new().color(DynColors::Ansi(AnsiColors::Green)),
-            Style::Palette(index) => {
-                let color = COLOR_PALETTE
-                    .get(index)
-                    .copied()
-                    .unwrap_or(DynColors::Ansi(AnsiColors::Default));
-                AnsiStyle::new().on_color(color)
-            }
-            Style::Plain => AnsiStyle::new(),
-        }
-    }
-
-    /// A language's own color with true colors, otherwise the palette's colors
-    /// in turn. "Other" is white.
-    fn language_color(&self, entry: LanguageEntry) -> DynColors {
-        let palette = &COLOR_PALETTE[1..7];
-        match entry.language {
-            Some(language) if self.true_color => language.chip_color(),
-            Some(_) => palette[entry.rank % palette.len()],
-            None => DynColors::Ansi(AnsiColors::White),
+            title: color(0, primary),
+            tilde: color(1, DEFAULT),
+            underline: color(2, DEFAULT),
+            key: color(3, primary),
+            separator: color(4, DEFAULT),
+            value: color(5, DEFAULT),
         }
     }
 }
 
-fn colored(color: DynColors, bold: bool) -> AnsiStyle {
-    let style = AnsiStyle::new().color(color);
-    if bold { style.bold() } else { style }
-}
-
-pub fn get_ascii_colors(
-    language_opt: Option<&Language>,
-    override_language_opt: Option<&Language>,
-    ascii_colors: &[u8],
-    true_color: bool,
-) -> Vec<DynColors> {
-    let language_colors = match override_language_opt.or(language_opt) {
-        Some(lang) => lang.colors(true_color),
+/// The colors of `--ascii-colors`, completed by those of `--ascii-language`,
+/// or else of the main language.
+pub fn ascii_colors(options: &RenderOptions, main_language: Option<Language>) -> Vec<DynColors> {
+    let language_colors = match options.ascii_language.or(main_language) {
+        Some(language) => language.colors(options.true_color),
         None => vec![DynColors::Ansi(AnsiColors::White)],
     };
-    if ascii_colors.is_empty() {
-        return language_colors;
-    }
-
-    let mut colors: Vec<DynColors> = ascii_colors.iter().copied().map(num_to_color).collect();
-
-    if language_colors.len() > colors.len() {
-        colors.extend(language_colors.into_iter().skip(colors.len()));
-    }
-
-    colors
+    let custom = options.ascii_colors.iter().copied().map(ansi_color);
+    let missing = language_colors.into_iter().skip(custom.len());
+    custom.chain(missing).collect()
 }
 
-fn num_to_color(num: u8) -> DynColors {
-    let ansi_color = match num {
+/// One of the 16 terminal colors, numbered as on the command line.
+pub fn ansi_color(number: u8) -> DynColors {
+    DynColors::Ansi(match number {
         0 => AnsiColors::Black,
         1 => AnsiColors::Red,
         2 => AnsiColors::Green,
@@ -535,159 +469,78 @@ fn num_to_color(num: u8) -> DynColors {
         14 => AnsiColors::BrightCyan,
         15 => AnsiColors::BrightWhite,
         _ => AnsiColors::Default,
-    };
-    DynColors::Ansi(ansi_color)
-}
-
-pub struct TextColors {
-    pub title: DynColors,
-    pub tilde: DynColors,
-    pub underline: DynColors,
-    pub key: DynColors,
-    pub separator: DynColors,
-    pub value: DynColors,
-}
-
-impl TextColors {
-    pub fn new(colors: &[u8], primary_color: DynColors) -> Self {
-        let mut text_colors = Self {
-            title: primary_color,
-            tilde: DynColors::Ansi(AnsiColors::Default),
-            underline: DynColors::Ansi(AnsiColors::Default),
-            key: primary_color,
-            separator: DynColors::Ansi(AnsiColors::Default),
-            value: DynColors::Ansi(AnsiColors::Default),
-        };
-
-        if !colors.is_empty() {
-            let custom_color = colors
-                .iter()
-                .copied()
-                .map(num_to_color)
-                .collect::<Vec<DynColors>>();
-
-            text_colors.title = *custom_color.first().unwrap_or(&primary_color);
-            text_colors.tilde = *custom_color
-                .get(1)
-                .unwrap_or(&DynColors::Ansi(AnsiColors::Default));
-            text_colors.underline = *custom_color
-                .get(2)
-                .unwrap_or(&DynColors::Ansi(AnsiColors::Default));
-            text_colors.key = *custom_color.get(3).unwrap_or(&primary_color);
-            text_colors.separator = *custom_color
-                .get(4)
-                .unwrap_or(&DynColors::Ansi(AnsiColors::Default));
-            text_colors.value = *custom_color
-                .get(5)
-                .unwrap_or(&DynColors::Ansi(AnsiColors::Default));
-        }
-        text_colors
-    }
+    })
 }
 
 #[cfg(test)]
 mod test {
     use super::*;
+    use rstest::rstest;
 
-    #[test]
-    fn test_num_to_color() {
-        assert_eq!(num_to_color(2), DynColors::Ansi(AnsiColors::Green));
-        assert_eq!(num_to_color(u8::MAX), DynColors::Ansi(AnsiColors::Default));
-    }
+    /// Stands for `DEFAULT` in the expected color numbers.
+    const D: u8 = u8::MAX;
 
-    #[test]
-    fn get_ascii_colors_no_language_no_custom_language_custom_colors() {
-        let colors = get_ascii_colors(None, None, &[3, 5, 8], false);
-        assert_eq!(colors.len(), 3);
+    // Rust's first color is red (1).
+    #[rstest]
+    #[case(&[], [1, D, D, 1, D, D])]
+    #[case(&[9, 10, 11], [9, 10, 11, 1, D, D])]
+    #[case(&[9, 10, 11, 12, 13, 14], [9, 10, 11, 12, 13, 14])]
+    fn test_text_colors(#[case] text_colors: &[u8], #[case] expected: [u8; 6]) {
+        let options = RenderOptions {
+            text_colors: text_colors.to_vec(),
+            ..Default::default()
+        };
+        let [title, tilde, underline, key, separator, value] = expected.map(ansi_color);
         assert_eq!(
-            colors,
-            vec![num_to_color(3), num_to_color(5), num_to_color(8)]
+            TextColors::new(&options, Some(Language::Rust)),
+            TextColors {
+                title,
+                tilde,
+                underline,
+                key,
+                separator,
+                value
+            }
         );
     }
 
-    #[test]
-    fn get_ascii_colors_no_language_no_custom_language() {
-        let colors = get_ascii_colors(None, None, &[], false);
-        assert_eq!(colors.len(), 1);
-        assert_eq!(colors, vec![DynColors::Ansi(AnsiColors::White)]);
+    #[rstest]
+    #[case(None, None, &[], &[7])]
+    #[case(None, None, &[3, 5, 8], &[3, 5, 8])]
+    #[case(None, Some(Language::Python), &[], &[4, 3])]
+    #[case(Some(Language::Rust), None, &[], &[1, D])]
+    #[case(Some(Language::Rust), Some(Language::Sh), &[], &[2])]
+    #[case(Some(Language::Rust), None, &[2, 3], &[2, 3])]
+    // The language's colors fill in for the missing custom ones.
+    #[case(Some(Language::Go), None, &[0], &[0, D, 3])]
+    fn test_ascii_colors(
+        #[case] main_language: Option<Language>,
+        #[case] ascii_language: Option<Language>,
+        #[case] custom: &[u8],
+        #[case] expected: &[u8],
+    ) {
+        let options = RenderOptions {
+            ascii_language,
+            ascii_colors: custom.to_vec(),
+            ..Default::default()
+        };
+        let expected: Vec<_> = expected.iter().copied().map(ansi_color).collect();
+        assert_eq!(ascii_colors(&options, main_language), expected);
     }
 
     #[test]
-    fn get_ascii_colors_no_language_with_custom_language() {
-        let colors = get_ascii_colors(None, Some(&Language::Python), &[], false);
-        assert_eq!(colors.len(), 2);
+    fn test_ascii_colors_true_color() {
+        let options = RenderOptions {
+            true_color: true,
+            ..Default::default()
+        };
         assert_eq!(
-            colors,
-            vec![
-                DynColors::Ansi(AnsiColors::Blue),
-                DynColors::Ansi(AnsiColors::Yellow)
-            ]
+            ascii_colors(&options, Some(Language::Rust)),
+            [DynColors::Rgb(228, 55, 23), DynColors::Rgb(255, 255, 255)]
         );
     }
+}
 
-    #[test]
-    fn get_ascii_colors_no_custom_language_no_custom_colors_no_true_color() {
-        let colors = get_ascii_colors(Some(&Language::Rust), None, &[], false);
-        assert_eq!(colors.len(), 2);
-        assert_eq!(
-            colors,
-            vec![
-                DynColors::Ansi(AnsiColors::Red),
-                DynColors::Ansi(AnsiColors::Default)
-            ]
-        );
-    }
-
-    #[test]
-    fn get_ascii_colors_no_custom_language_no_custom_colors_true_color() {
-        let colors = get_ascii_colors(Some(&Language::Rust), None, &[], true);
-        assert_eq!(colors.len(), 2);
-        assert_eq!(
-            colors,
-            vec![DynColors::Rgb(228, 55, 23), DynColors::Rgb(255, 255, 255)]
-        );
-    }
-
-    #[test]
-    fn get_ascii_colors_custom_language_no_custom_colors_no_true_color() {
-        let colors = get_ascii_colors(Some(&Language::Rust), Some(&Language::Sh), &[], false);
-        assert_eq!(colors.len(), 1);
-        assert_eq!(colors, vec![DynColors::Ansi(AnsiColors::Green)]);
-    }
-
-    #[test]
-    fn get_ascii_colors_no_custom_language_custom_colors_no_true_color() {
-        let colors = get_ascii_colors(Some(&Language::Rust), None, &[2, 3], false);
-        assert_eq!(colors.len(), 2);
-        assert_eq!(colors, vec![num_to_color(2), num_to_color(3)]);
-    }
-
-    #[test]
-    fn get_ascii_colors_fill_custom_colors_with_language_colors() {
-        // When custom ascii colors are not enough for the given language,
-        // language colors should be used as default
-        let colors = get_ascii_colors(Some(&Language::Go), None, &[0], false);
-        assert_eq!(colors.len(), 3);
-        assert_eq!(
-            colors,
-            vec![
-                num_to_color(0),
-                DynColors::Ansi(AnsiColors::Default),
-                DynColors::Ansi(AnsiColors::Yellow)
-            ]
-        );
-    }
-
-    #[test]
-    fn ascii_colors_follow_main_language() {
-        // The default `RenderOptions` have true colors off.
-        let colors = Colors::new(&RenderOptions::default(), Some(Language::Rust));
-        assert_eq!(colors.ascii, Language::Rust.colors(false));
-    }
-
-    #[test]
-    fn test_style() {
-   
 ```
 
 ### Core Architecture Module: `src/render/fields/activity.rs`
@@ -695,45 +548,43 @@ mod test {
 use super::FieldView;
 use crate::data::fields::activity::Activity;
 use crate::render::RenderOptions;
-use crate::render::style::{Line, Segment, Style};
+use crate::render::text::{Line, Segment};
 
+const NO_COMMITS: char = '·';
 const BARS: [char; 8] = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
 
 impl FieldView for Activity {
     fn value(&self, options: &RenderOptions) -> Vec<Line> {
-        let period = match self.commits_by_month.len() {
-            12 => "1y".to_string(),
-            months => format!("{months}m"),
-        };
-        let summary = match self.total() {
-            1 => format!("1 commit ({period})"),
-            n => format!("{} commits ({period})", options.number(&n)),
+        let commits = match self.total() {
+            1 => "1 commit".to_string(),
+            n => format!("{} commits", options.number(&n)),
         };
         vec![Line::from(vec![
-            Segment::new(sparkline(&self.commits_by_month), Style::Sparkline),
-            Segment::value(format!(" {summary}")),
+            Segment::new(sparkline(&self.commits_by_month)),
+            Segment::new(format!(" {commits}")),
         ])]
     }
 
     fn key(&self) -> String {
-        "Activity".into()
+        match self.commits_by_month.len() {
+            12 => "Activity (1y)".into(),
+            months => format!("Activity ({months}m)"),
+        }
     }
 }
 
-/// One bar per month, scaled to the busiest month. Months without commits get
-/// the lowest bar and any month with commits at least the second lowest, so a
-/// single commit still shows.
+/// One bar per month, scaled to the busiest month. Months without commits get a
+/// dot instead of a bar.
 fn sparkline(counts: &[usize]) -> String {
     let max = counts.iter().copied().max().unwrap_or(0);
     counts
         .iter()
         .map(|&count| {
             if count == 0 {
-                return BARS[0];
+                return NO_COMMITS;
             }
-            let steps = BARS.len() - 1;
-            let level = (count * steps).div_ceil(max);
-            BARS[level]
+            let level = (count * BARS.len()).div_ceil(max);
+            BARS[level - 1]
         })
         .collect()
 }
@@ -744,32 +595,29 @@ mod test {
     use rstest::rstest;
 
     #[rstest]
-    #[case(&[0, 0, 0], "▁▁▁")]
-    #[case(&[0, 1, 7], "▁▂█")]
-    #[case(&[1, 100, 50], "▂█▅")]
+    #[case(&[0, 0, 0], "···")]
+    #[case(&[0, 1, 4, 8], "·▁▄█")]
+    #[case(&[1, 100, 50], "▁█▄")]
     #[case(&[3, 3, 3], "███")]
     fn test_sparkline(#[case] counts: &[usize], #[case] expected: &str) {
         assert_eq!(sparkline(counts), expected);
     }
 
     #[rstest]
-    #[case(vec![0; 12], "▁▁▁▁▁▁▁▁▁▁▁▁", " 0 commits (1y)")]
-    #[case(vec![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "▁▁▁▁▁▁▁▁▁▁▁█", " 1 commit (1y)")]
-    #[case(vec![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2], "▁▁▁▁▁▁▁▁▁▁▅█", " 3 commits (1y)")]
-    #[case(vec![0, 1, 2, 0, 0, 4], "▁▃▅▁▁█", " 7 commits (6m)")]
-    #[case(vec![1, 0, 0], "█▁▁", " 1 commit (3m)")]
+    #[case(vec![0; 12], "Activity (1y)", "············", " 0 commits")]
+    #[case(vec![0, 1, 2, 0, 0, 4], "Activity (6m)", "·▂▄··█", " 7 commits")]
+    #[case(vec![1, 0, 0], "Activity (3m)", "█··", " 1 commit")]
     fn test_display_activity(
         #[case] commits_by_month: Vec<usize>,
+        #[case] key: &str,
         #[case] bars: &str,
-        #[case] summary: &str,
+        #[case] total: &str,
     ) {
         let activity = Activity { commits_by_month };
+        assert_eq!(activity.key(), key);
         assert_eq!(
             activity.value(&RenderOptions::default()),
-            vec![Line::from(vec![
-                Segment::new(bars, Style::Sparkline),
-                Segment::value(summary),
-            ])]
+            vec![Line::from(vec![Segment::new(bars), Segment::new(total),])]
         );
     }
 }
@@ -781,7 +629,7 @@ mod test {
 use super::FieldView;
 use crate::data::fields::authors::Authors;
 use crate::render::RenderOptions;
-use crate::render::style::Line;
+use crate::render::text::Line;
 
 impl FieldView for Authors {
     fn value(&self, options: &RenderOptions) -> Vec<Line> {
@@ -892,7 +740,7 @@ mod test {
 use super::FieldView;
 use crate::data::fields::churn::Churn;
 use crate::render::RenderOptions;
-use crate::render::style::Line;
+use crate::render::text::Line;
 
 impl FieldView for Churn {
     fn value(&self, options: &RenderOptions) -> Vec<Line> {
@@ -977,7 +825,7 @@ mod test {
 use super::FieldView;
 use crate::data::fields::commits::Commits;
 use crate::render::RenderOptions;
-use crate::render::style::Line;
+use crate::render::text::Line;
 
 impl FieldView for Commits {
     fn value(&self, options: &RenderOptions) -> Vec<Line> {
@@ -1026,7 +874,7 @@ mod test {
 use super::FieldView;
 use crate::data::fields::contributors::Contributors;
 use crate::render::RenderOptions;
-use crate::render::style::Line;
+use crate::render::text::Line;
 
 impl FieldView for Contributors {
     fn value(&self, options: &RenderOptions) -> Vec<Line> {
@@ -1071,7 +919,7 @@ mod test {
 use super::FieldView;
 use crate::data::fields::created::Created;
 use crate::render::RenderOptions;
-use crate::render::style::Line;
+use crate::render::text::Line;
 
 impl FieldView for Created {
     fn value(&self, options: &RenderOptions) -> Vec<Line> {
@@ -1112,7 +960,7 @@ mod test {
 use super::FieldView;
 use crate::data::fields::dependencies::Dependencies;
 use crate::render::RenderOptions;
-use crate::render::style::Line;
+use crate::render::text::Line;
 
 impl FieldView for Dependencies {
     fn value(&self, options: &RenderOptions) -> Vec<Line> {
@@ -1158,7 +1006,7 @@ mod test {
 use super::FieldView;
 use crate::data::fields::description::Description;
 use crate::render::RenderOptions;
-use crate::render::style::Line;
+use crate::render::text::Line;
 
 const NUMBER_OF_WORDS_PER_LINE: usize = 5;
 
@@ -1250,37 +1098,169 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c16b3a71` (2026-12-22)
-**Commit Message**: test: quote the clone URL in the partial repo fixture (#1994)
+### Incident Patch 1: `4ee71e9e` (2027-01-01)
+**Commit Message**: fix(data): strip CRLF from git version title (#2003)
 
-Co-authored-by: Leonardo Palmieri <[REDACTED_EMAIL]>
+Co-authored-by: o2sh <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `tests/fixtures/make_partial_repo.sh` (modified, +2/-2)
+**File**: `src/data/title.rs` (modified, +1/-1)
 ```diff
-@@ -27,12 +27,12 @@ mkdir base
-     git config uploadpack.allowfilter true
- )
+@@ -28,7 +28,7 @@ fn get_git_version() -> String {
+     let version = std::process::Command::new("git").arg("--version").output();
  
--git clone --filter=blob:none file://$PWD/base partial
-+git clone --filter=blob:none "file://$PWD/base" partial
- (cd partial
-     git config diff.renames true
- )
+     match version {
+-        Ok(v) => String::from_utf8_lossy(&v.stdout).replace('\n', ""),
++        Ok(v) => String::from_utf8_lossy(&v.stdout).trim_end().to_string(),
+         Err(_) => String::new(),
+     }
+ }
+```
+
+---
+
+### Incident Patch 2: `cc4340be` (2027-01-01)
+**Commit Message**: fix(licenses): detect license files that are not UTF-8 (#2006)
+
+**File**: `src/data/fields/licenses.rs` (modified, +15/-4)
+```diff
+@@ -39,8 +39,9 @@ impl Detector {
+                         .is_some_and(is_license_file)
+             })
+             .filter_map(|entry| {
+-                let contents = fs::read_to_string(entry).unwrap_or_default();
+-                self.analyze(&contents)
++                fs::read(entry)
++                    .ok()
++                    .and_then(|contents| self.analyze(&contents))
+             })
+             .collect::<Vec<_>>();
  
--git clone --filter=tree:0 file://$PWD/base partial_treeless
-+git clone --filter=tree:0 "file://$PWD/base" partial_treeless
- (cd partial_treeless
-     git config diff.renames true
- )
+@@ -52,8 +53,10 @@ impl Detector {
+         Ok(licenses)
+     }
+ 
+-    fn analyze(&self, text: &str) -> Option<String> {
+-        let matched = self.store.analyze(&TextData::from(text));
++    fn analyze(&self, contents: &[u8]) -> Option<String> {
++        // License files may use a legacy encoding, often for a name such as "André".
++        let text = String::from_utf8_lossy(contents);
++        let matched = self.store.analyze(&TextData::from(text.as_ref()));
+ 
+         if matched.score >= MIN_THRESHOLD {
+             Some(self.names(matched.name))
+@@ -109,6 +112,14 @@ mod test {
+         Ok(())
+     }
+ 
++    #[test]
++    fn test_analyze_license_not_utf8() -> Result<()> {
++        let mut contents = b"Copyright (c) 1998 Andr\xe9\n\n".to_vec();
++        contents.extend(fs::read("LICENSE.md")?);
++        assert_eq!(Detector::new()?.analyze(&contents), Some("MIT".to_owned()));
++        Ok(())
++    }
++
+     #[test]
+     fn test_is_license_file() {
+         for file_name in &LICENSE_FILES {
+```
+
+---
+
+### Incident Patch 3: `f717d6c0` (2026-12-31)
+**Commit Message**: Revert "fix(languages): leave the `.git` directory out of `--include-hidden`" (#2008)
+
+This reverts commit fcb01d2eb17ed94830ba6dc5e426cea723e4326a.
+
+`.git` is a hidden directory, so it is already skipped unless
+`--include-hidden` is passed. Excluding it on every run is redundant and
+suggests that it was counted by default.
+
+With `--include-hidden`, hooks installed in `.git` are counted again.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `src/data/loc.rs` (modified, +1/-6)
+```diff
+@@ -82,12 +82,7 @@ fn get_locs(
+         hidden: Some(include_hidden),
+         ..tokei::Config::default()
+     };
+-    // `.git` is hidden too, but the hooks in it are not part of the project.
+-    let ignored: Vec<&str> = globs_to_exclude
+-        .iter()
+-        .map(AsRef::as_ref)
+-        .chain([".git"])
+-        .collect();
++    let ignored: Vec<&str> = globs_to_exclude.iter().map(AsRef::as_ref).collect();
+     languages.get_statistics(&[&dir], &ignored, &tokei_config);
+     languages
+ }
+```
+
+**File**: `tests/fixtures/make_repo_with_hooks.sh` (removed, +0/-17)
+```diff
+@@ -1,17 +0,0 @@
+-set -eu -o pipefail
+-
+-mkdir repo_with_hooks
+-cd repo_with_hooks
+-
+-git init -q
+-git checkout -b main
+-
+-echo 'fn main() {}' > main.rs
+-mkdir .github
+-echo 'echo ci' > .github/ci.sh
+-git add .
+-git commit -q -m c1
+-
+-# What `git lfs install` leaves behind
+-mkdir -p .git/hooks
+-printf '#!/bin/sh\ngit lfs pre-push "$@"\n' > .git/hooks/pre-push
+```
+
+**File**: `tests/repo.rs` (modified, +0/-25)
+```diff
+@@ -345,28 +345,3 @@ fn test_repo_without_code() -> Result<()> {
+     let _info = build_info(&info_options).expect("no error");
+     Ok(())
+ }
+-
+-#[test]
+-fn test_include_hidden_leaves_out_the_git_directory() -> Result<()> {
+-    let repo = named_repo("make_repo_with_hooks.sh", "repo_with_hooks")?;
+-    let cli: Cli = Cli {
+-        input: repo.path().to_path_buf(),
+-        info: InfoArgs {
+-            include_hidden: true,
+-            ..Default::default()
+-        },
+-        ..Default::default()
+-    };
+-    let (info_options, _) = options::new(cli, Config::default())?;
+-    let info = serde_json::to_value(build_info(&info_options)?)?;
+-    let lines_of_code = info["infoFields"]
+-        .as_array()
+-        .and_then(|fields| fields.iter().find_map(|field| field.get("LocInfo")));
+-    // `main.rs` and `.github/ci.sh`, but not the hook in `.git/hooks`.
+-    assert_eq!(
+-        lines_of_code,
+-        Some(&serde_json::json!({ "linesOfCode": 2 }))
+-    );
+-
+-    Ok(())
+-}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1994** (2026-12-22): test: quote the clone URL in the partial repo fixture (@leopalmieri-spec)
-- **PR #1993** (2026-12-21): perf: restore the git object cache (@o2sh)
-- **PR #1991** (2026-12-19): fix(project): fall back to manifest name when repository has no remote (@dashitongzhi)
-- **PR #1989** (2026-12-19): refactor(site): migrate to Svelte 5 runes (@o2sh)
-- **PR #1987** (2026-12-19): chore(deps): Update site (@renovate[bot])
-- **PR #1986** (2026-12-19): chore(deps): Update Rust crate serde to 1.0.230 (@renovate[bot])
+- **PR #2010** (2026-12-31): feat(activity): show empty months as dots and the window in the key (@o2sh)
+- **PR #2009** (2026-12-31): fix: no escape codes when piped or when NO_COLOR is set (@o2sh)
+- **PR #2008** (2026-12-31): fix(languages): leave the `.git` directory out of `--include-hidden` (@karthikodes)
+- **PR #2006** (2027-01-01): fix(licenses): detect license files that are not UTF-8 (@glime32)
+- **PR #2004** (2026-12-27): fix(title): read the username from user.name (@o2sh)
+- **PR #2003** (2027-01-01): fix(data): strip CRLF from git version title (@dashitongzhi)
 
 ---
 
@@ -1300,33 +1280,31 @@ Co-authored-by: Leonardo Palmieri <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: quote the clone URL in the partial repo fixture
+## X. data): strip CRLF from git version title
 
 **RULE**:
-When implementing operations in `tests/fixtures/make_partial_repo.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/data/title.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c16b3a71`: test: quote the clone URL in the partial repo fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4ee71e9e`: data): strip CRLF from git version title. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/fixtures/make_partial_repo.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/data/title.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-git clone --filter=blob:none "file://$PWD/base" partial
-git clone --filter=tree:0 "file://$PWD/base" partial_treeless
+        Ok(v) => String::from_utf8_lossy(&v.stdout).trim_end().to_string(),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-git clone --filter=blob:none file://$PWD/base partial
-git clone --filter=tree:0 file://$PWD/base partial_treeless
+        Ok(v) => String::from_utf8_lossy(&v.stdout).replace('\n', ""),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c16b3a71` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4ee71e9e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

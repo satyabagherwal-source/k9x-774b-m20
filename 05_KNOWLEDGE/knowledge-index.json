@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T23:41:35.061Z",
+  "last_updated": "2027-01-01T23:59:25.165Z",
   "total_verified_learnings": 9471,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44035,
+  "total_items": 44040,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228849,8 +228849,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "afa56d3a",
-      "content_hash": "9a2cf202b16729d7ec77f953ebd81dc41b6c0b0f0456b56591cd1da4e7cb5e43",
+      "source_version": "620d16cb",
+      "content_hash": "4f6b3fe6b79d9f68204c7f7da48754d7f9aa4bb72c678d660d9678d0afed2349",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -229028,6 +229028,11 @@
           "number": 16790,
           "title": "upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic inject",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17037,
+          "title": "Empirical Invariant Guard in dynamicToolRegistry.test.js",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229035,7 +229040,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T13:03:16.342Z",
+      "verified_at": "2027-01-01T23:59:12.545Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229089,10 +229094,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "afa56d3a",
-      "content_hash": "f1bfddd767e78a7a8fbbdcd5eacb62a8b1b9b0d3d9d51aec598f923c420685fc",
+      "source_version": "620d16cb",
+      "content_hash": "d54405776a690144e17c7ab267e6225582924f90d33614ab5dbd135d6aa17b80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T13:03:18.647Z"
+      "persisted_at": "2027-01-01T23:59:14.926Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -242249,10 +242254,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bcd34c37",
-      "content_hash": "e2e60b940327ed08baa7ae2c3e71725ecf8ca8112b3141505fc08d73cfd14b36",
+      "source_version": "fe67a3f9",
+      "content_hash": "897ff7ef2b052e1c1ee9a599ceee7702c5ad20f0ccb883dbea661ba6fadbe3db",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T22:49:04.663Z"
+      "persisted_at": "2027-01-01T23:59:16.276Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244625,10 +244630,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bcd34c37",
-      "content_hash": "bb7e4dd6ebfc55a153493087be24ea9aba8a4ed9339411019b883684d6387325",
+      "source_version": "fe67a3f9",
+      "content_hash": "3690eca1c2bdc7ab8226b9d571cb35193a9c1c30e54f3c1fe2dd2aeab1f4956c",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T22:49:03.697Z"
+      "persisted_at": "2027-01-01T23:59:15.408Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -270609,9 +270614,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "06da726c795a8e078cc1743f8cfc71c8b750d71212b4ec3b9c33bfe42d87539e",
+      "content_hash": "89175e7ffb4303bd1cf388024584beb12b5f57abf916bd84a91c18092e22191d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T13:03:27.540Z"
+      "persisted_at": "2027-01-01T23:59:25.165Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -316227,8 +316232,8 @@
       "slug": "o2sh-onefetch",
       "platform": "github",
       "source_url": "https://github.com/o2sh/onefetch",
-      "source_version": "071b4390",
-      "content_hash": "608e1ea6e30bf3114f05fccc7018452481988019b707285df537922a4eaf1669",
+      "source_version": "4ee71e9e",
+      "content_hash": "a9d92b70c212ec6b94205eb7b8b9f6fc043c02469774e66c23c5588e4ce1c895",
       "dossier_path": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "promoted_rules": [
@@ -316316,6 +316321,11 @@
           "number": 16338,
           "title": "read the username from user.name",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17036,
+          "title": "strip CRLF from git version title",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -316323,7 +316333,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T00:21:05.131Z",
+      "verified_at": "2027-01-01T23:58:58.210Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -320793,10 +320803,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-content-information-intelligence-lioensky-vcptoolbox-core-in.md",
       "title": "Content & Information Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "ad613e66",
-      "content_hash": "496fb160263143fa83a3d12fb7d1753e2e7177a2f9b0bb9cfcd135a820c27010",
+      "source_version": "620d16cb",
+      "content_hash": "af028f430fbd5ddd70edc2fb8b1cb61a6158c3f19d125fd14ce335b5e84bce7a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-24T01:54:27.840Z"
+      "persisted_at": "2027-01-01T23:59:14.309Z"
     },
     "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants",
@@ -320806,9 +320816,9 @@
       "title": "Content & Information Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "715beb2c936d812c0d6be656f847c838ae2b49e91bbad26f65e921c9c0fd3f9d",
+      "content_hash": "6dcf2e7a74cc54f58247c516d8bcc99fce38cf30d3939b6434b7595a4e5df6a8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-24T01:54:39.360Z"
+      "persisted_at": "2027-01-01T23:59:24.699Z"
     },
     "rule-9254": {
       "learning_id": "rule-9254",
@@ -320932,10 +320942,10 @@
       "relative_path": "08_VERIFICATION/o2sh-onefetch-verification-protocol-empirical-defect-shield-for-o2sh-onefetch.md",
       "title": "Verification Protocol: Empirical Defect Shield for o2sh/onefetch",
       "repository": "o2sh/onefetch",
-      "source_version": "071b4390",
-      "content_hash": "898e2b4fc25fbc521c3938c697f4832f9350cff2df213d874fb048660e117f62",
+      "source_version": "4ee71e9e",
+      "content_hash": "a49485fa899306ba6265ec69dbf0003e2acda603d2a5414b6326490bae2b1bfd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:21:07.369Z"
+      "persisted_at": "2027-01-01T23:59:00.501Z"
     },
     "learn-github-rustcrypto-hashes": {
       "learning_id": "learn-github-rustcrypto-hashes",
@@ -321098,9 +321108,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for o2sh-onefetch-learnings",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "d04fd5926c2a8d3d5cfb466eca7ef67c718ad61d14d89ff19fbac0d030d91cc9",
+      "content_hash": "7f5ae15a626e88254d974c5eaaffd68bcb50dae426b69c24dab9d1a642e62bfc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:21:28.339Z"
+      "persisted_at": "2027-01-01T23:59:21.646Z"
     },
     "candidate_directive-sha2-refactor-riscv_zknh-backends": {
       "item_id": "candidate_directive-sha2-refactor-riscv_zknh-backends",
@@ -379882,10 +379892,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bcd34c37",
-      "content_hash": "0bbe9462fa163d3c5d0ae03375df8207b1b53536f5029331b8935b9844bb091c",
+      "source_version": "fe67a3f9",
+      "content_hash": "bbce7ca41e474101dc98e921c6d1bacec76d13fbd130e9c035e689a4f561e23e",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T22:49:04.262Z"
+      "persisted_at": "2027-01-01T23:59:15.874Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -477127,7 +477137,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
       "source_version": "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf",
-      "content_hash": "49d841aa0f82936a5496cb7445bdc1194b45bb79ad4851bbb0bb8a35342c4da1",
+      "content_hash": "11b4e884de22628ee690f5d30394281de6a84392b34a0c47f2a56334f655c2aa",
       "dossier_path": "07_PROJECT_LEARNING/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md",
       "promoted_rules": [],
@@ -477136,7 +477146,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T15:15:41.493Z",
+      "verified_at": "2027-01-01T23:58:55.087Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -477153,9 +477163,9 @@
       "title": "Research & Knowledge Intelligence: sergiogmn/Qwen4-35B-A3B-Cyber-GGUF Core Invariants",
       "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
       "source_version": "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf",
-      "content_hash": "015da1ff5cfa03f861f2a897f91f1c603a62521b2dc34d24269a0cafe7155cb1",
+      "content_hash": "360cd63ae951a86f48c9df8cc55f37ae279fd9e0a343450b5c78f8eba40db446",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T15:15:42.498Z"
+      "persisted_at": "2027-01-01T23:58:56.319Z"
     },
     "rule-13137": {
       "learning_id": "rule-13137",
@@ -477203,9 +477213,9 @@
       "title": "Research & Knowledge Intelligence: hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings Core Invariants",
       "repository": "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "09994274322332a87f0cad0a119d51c6b1794cc19189c2b91fb09ee6ea3ab2ec",
+      "content_hash": "2854b8cfbc1223f84e2c06658edfe9065310744384d34815ae9eee406d74c4ca",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T15:15:58.998Z"
+      "persisted_at": "2027-01-01T23:59:22.787Z"
     },
     "domain_intelligence-quality-verification-intelligence-expo-expo-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-expo-expo-learnings-core-invariants",
@@ -488839,10 +488849,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-o2sh-onefetch-quality-verification-intelligence-o2sh-onefetch-core-invariants.md",
       "title": "Quality & Verification Intelligence: o2sh/onefetch Core Invariants",
       "repository": "o2sh/onefetch",
-      "source_version": "c16b3a71",
-      "content_hash": "47417406395174705536c59cea1b8c30e296b27608a1d593cfb912e291bfb807",
+      "source_version": "4ee71e9e",
+      "content_hash": "e29786eb59994a1453502827939c9f74e73d0d316815e418bc0fd2413f23d811",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T10:56:57.259Z"
+      "persisted_at": "2027-01-01T23:59:00.033Z"
     },
     "rule-13446": {
       "learning_id": "rule-13446",
@@ -488968,9 +488978,9 @@
       "title": "Quality & Verification Intelligence: o2sh-onefetch-learnings Core Invariants",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "4dec205da3a82f39c34678d85a2a50fcafdbdebfa1d666c8d068008e93fefcf2",
+      "content_hash": "8aed3164758371f1f546c7ee3a26f0dced616eda1dfde403bb2a1110b57652b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:21:27.913Z"
+      "persisted_at": "2027-01-01T23:59:21.190Z"
     },
     "candidate_directive-decoupled-frame-rate-upsampling-invariant-in-flow-matching-neural-vocoders": {
       "item_id": "candidate_directive-decoupled-frame-rate-upsampling-invariant-in-flow-matching-neural-vocoders",
@@ -622042,6 +622052,70 @@
       "content_hash": "e763ef05c2b6c8f8ed514cf0d6f56b5e02c3d575d2cee9585937260c4ab022d6",
       "domain_letter": "D",
       "persisted_at": "2027-01-01T23:41:28.103Z"
+    },
+    "rule-17036": {
+      "learning_id": "rule-17036",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17036,
+      "title": "strip CRLF from git version title",
+      "source_url": "https://github.com/o2sh/onefetch",
+      "source_version": "4ee71e9e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T23:58:58.210Z"
+    },
+    "candidate_directive-strip-crlf-from-git-version-title": {
+      "item_id": "candidate_directive-strip-crlf-from-git-version-title",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M9BW-strip-crlf-from-git-version-title.md",
+      "title": "strip CRLF from git version title",
+      "repository": "o2sh/onefetch",
+      "source_version": "4ee71e9e",
+      "content_hash": "478f8857d37da8f95788d2bf2f8250278bf73b5921131bb2fdb9573821231cd0",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T23:58:59.517Z"
+    },
+    "rule-17037": {
+      "learning_id": "rule-17037",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17037,
+      "title": "Empirical Invariant Guard in dynamicToolRegistry.test.js",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "620d16cb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T23:59:12.545Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-dynamictoolregistry-test-js": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-dynamictoolregistry-test-js",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MSC3-empirical-invariant-guard-in-dynamictoolregistry-test-js.md",
+      "title": "Empirical Invariant Guard in dynamicToolRegistry.test.js",
+      "repository": "lioensky-vcptoolbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d2faff3c375fedb09d4f5a363d33914b24df87c7dfc2da6345c0ce3126f274a",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T23:59:24.148Z"
+    },
+    "candidate_directive-data-strip-crlf-from-git-version-title": {
+      "item_id": "candidate_directive-data-strip-crlf-from-git-version-title",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MPNT-data-strip-crlf-from-git-version-title.md",
+      "title": "data): strip CRLF from git version title",
+      "repository": "o2sh-onefetch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "436de91d2ddfd67a88a4171a483e3871e593550c2b73b45e141574be56b506b1",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T23:59:20.682Z"
     }
   },
   "ai-builder-brain": {

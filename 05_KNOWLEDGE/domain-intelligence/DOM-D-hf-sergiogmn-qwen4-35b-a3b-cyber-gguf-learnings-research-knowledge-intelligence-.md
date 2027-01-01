@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T15:15:58.775Z",
+  "timestamp": "2027-01-01T23:59:22.535Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T15:15:58.775Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T23:59:22.535Z`  
 > **Learning ID**: `LEARN-EVO-hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-sergiogmn`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T15:15:40.880Z  
+> **Timestamp**: 2027-01-01T23:58:54.404Z  
 > **Learning ID**: `learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T15:15:40.751Z  
+> **Harvest Timestamp**: 2027-01-01T23:58:54.189Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1794919 downloads | 642 likes
+- **Stars / Engagement**: 3793366 downloads | 774 likes
 
 ---
 

@@ -4,22 +4,22 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "afa56d3a",
+  "source_version": "620d16cb",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-31T13:03:17.575Z",
+  "timestamp": "2027-01-01T23:59:13.739Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `afa56d3a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-31T13:03:17.575Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `620d16cb`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T23:59:13.739Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lioensky/VCPToolBox` (Commit: `afa56d3a`)
+- **Target Repository**: `lioensky/VCPToolBox` (Commit: `620d16cb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T13:03:14.782Z  
+> **Harvest Timestamp**: 2027-01-01T23:59:10.597Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1796,11 +1796,16 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #852** (2026-12-31): **feat(VMP): 详细程度后缀、默认快速档、默认参数面板与模型预设**
-  *Symptoms*: ## 变更内容  VMP 目前可以按模型名后缀选择推理档位和快速档，但无法控制回复的详细程度，基础模型名也无法默认使用快速档；想在模型列表中直接选用某组参数，只能为整个模型开启「展开后缀」，列出全部档位 × 快速组合。本 PR 增加详细程度、按模型的默认参数和模型预设，并把后缀改为可任意顺序组合。  - 详细程度后缀：模型名可加 `-verbosity(low|medium|high)`，由 VMPChatGPT 发送为 Responses 的 `text.verbosity`。账户目录写明 `support_verbosity: false` 的模型不发送该字段，带该后缀的名字按“模型不在目录”处理；目录未写明时视为支持。 - 后缀组合：`-<档位>`、`-fast`、`-verbosity(...)` 顺序任意，每种最多一个，例如 `gpt-6.3-astra-verbosity(low)-high`。写错、重复或该模型不支持时按“模型不在目录”处理。档位与 `-fast` 后缀仍需先开启「展开后缀」；`-verbosity(...)` 不需要，也不列入 `/v1/models`。 - 按模型的默认参数：面板可为每个模型设置默认推理档位（原有）、默认详细程度与默认快速档。   - 默认详细程度作用于名字中未写 `-verbosity(...)` 的调用；请求体或后缀显式给出时以显式值为准。   - 默认快速档只作用于基础模型名（不带档位后缀），请求附带 `service_tier: priority`，与 `-fast` 变体相同；仅在目录提供 priority 档的模型上生效。   - 两项设置与默认档位存于同一 `state.json`（`verbosityDefaults`、`fastDefaults`），经现有的 `setModelReasoning` 一次写盘，失败时整体回滚并返回 `VMP_STATE_WRITE_FAILED`。 - 预设：每个模型可存若干组参数（推理档位、详细程度、快速），每组作为一个模型名列入 `/v1/models`，不需要开启「展开后缀」。   - 名称可留空，此时使用后缀写法（如 `gpt-6.3-astra-high-fast`），调用效果与手写同名后缀一致；也可自定义（英文字母、数字及 `. _ -`），不得与基础模型名、任一模型的后缀写法或其他预设重名。   - 预设未设定的参数沿用该模型的默认参数；参数按当前目录校验（档位须支持、快速须有 priority 档、详细程度须声明支持）。   - 基础模型隐藏时其预设一并隐藏并拒绝调用；关闭显示的预设不再列出，也不能调用，报错说明会指出是哪个预设被隐藏。目录变化后不再支持的预设暂不列出，数据保留。   - 存于 `state.json` 的 `presets`（`[{ id, model, name, effort, verbosity, fast, visible }]`）；管理接口新增 `savePreset` / `removePreset`，校验失败返回 `VMP_PRESET_INVALID`、`VMP_PRESET_NAME_INVALID`、`VMP_PRESET_NAME_TAKEN`、`VMP_PRESET_EMPTY`、`VMP_PRESET_NOT_FOUND`，写盘失败回滚。 - 面板：模型目录的「推理档位」列改为「默认参数」，推理档位、详细程度、快速模式、展开后缀各占一行，快速模式与展开后缀使用与「显示」列相同的开关；原先逐
+- **Issue #861** (2027-01-01): **feat(timeline): 支持按月（默认）与按天可调节时间尺度及总览条目上限**
+  *Symptoms*: ## 动机  目前 `VCPTimeLine`（包含 `VCPTimeLineSummary`、`VCPTimeLineRecall` 与 `VCPTimeLine`）全链路固定为按月（`YYYY-MM`）粒度。对于高频交互、每日产出多篇日记或连续多日推进复杂任务的场景，单月压缩成一句摘要容易丢失近期的日级时间锚点与节奏，用户也无法将 `VCPTimeLineSummary` 或时间线生成调整为按天（`YYYY-MM-DD`）粒度。  ## 改动摘要（100% 向后兼容）  1. **配置与尺度优先级（`Plugin/VCPTimeLine/VCPTimeLine.js`）**    - 新增可选配置 `granularity: "month" | "day"`（默认 `"month"`）、`agentGranularity: Record<string, "month" | "day">`（按 Agent 覆盖）、`summaryRecentLimit`（默认 `0` 不限，用于限制总览最近条目数，避免按天模式长期累积撑爆上下文）。    - 生效优先级：**占位符显式指定 > `agentGranularity[Agent]` > `granularity`（默认 `"month"`）**。    - `saveConfig` 自动保留旧版前端未发送的新字段，兼容旧管理端。 2. **按天生成、摘要、精简与存储隔离（`Plugin/VCPTimeLine/VCPTimeLine.js`）**    - `parseMemoryHeader` 同时提取合法 `month`（`YYYY-MM`）与 `day`（`YYYY-MM-DD`），并校验真实日历日期（拒绝 `2026-02-31` 等非法日期）。    - `day` 模式生成 `<Agent>timeline/YYYY-MM-DD.md` 并在 `timeline_summaries.json` 以 `YYYY-MM-DD` 键落盘；与已有 `YYYY-MM.md` / `YYYY-MM` 月度资产天然共存、互不覆盖。    - 新增 `summarizeDay` 与按日默认摘要/精简提示词；`renderPromptTemplate` 新增 `{{period}}` / `{{day}}` / `{{date}}` / `{{granularity}}`（`{{month}}` 在日模式下也会回填周期键以兼容既有自定义模板）。    - `autoSync` 按各 Agent 生效尺度分流：按月保持当月/上月逻辑不变，按天巡检昨日（立即收敛）与今日（按新增 `currentDayMinIntervalHours`，默认 `6` 小时节流）。 3. **占位符可选尺度与条数覆盖（`Plugin/RAGDiaryPlugin/TimelinePlaceholderProcessor.js`、`Plugin/VCPTimeLine/VCPTimeLine.js`）**    - `[[VCPTimeLineSummary::Agent]]` 保持原有行为；可选扩展 `[[VCPTimeLineSummary::Agent:day]]`、`[[VCPTimeLineSummary::Agent:day:14]]`、`[[VCPTimeLineSummary::Agent:14]]`。    - `[[VCPTimeLineRecall::Agent:day:3:0.5]]` / `[[VCPT
+  **Post-Mortem & Fix Analysis**:
+  > 感觉有点没必要
 
-- **Issue #851** (2026-12-31): **修复 Toolbox 管理器对子目录映射路径的校验误报；Toolbox 路径映射支持全部 mklink 类型**
-  *Symptoms*: 修复 Toolbox 管理器对子目录映射路径的校验误报：将整条路径校验改为逐段文件名校验，保留扩展名和非法路径限制，不修改后端映射及新建文件规则。 Toolbox 路径映射支持全部 mklink 类型：仅 Toolbox 允许跟随管理员创建的本地链接，保留相对路径词法校验，不改变共享安全模块及其他功能的链接限制；扫描支持文件符号链接、目录符号链接、硬链接和目录联接，并以真实祖先路径避免目录循环。
+- **Issue #858** (2026-12-31): **add: Toolbox 管理器的每个映射单独添加折叠开关**
+  *Symptoms*: ToolBox 中的每个占位符都是强制折叠的。有时候不需要折叠，还是会触发 Embedding 模型。 现在添加了对每一个映射的单独开关：如果需要全量注入，则关闭这个开关，就不会触发 Embedding 模型。
+  **Post-Mortem & Fix Analysis**:
+  > 有一个专门的占位符处理这个。
+  > > 有一个专门的占位符处理这个。  你说的是不是下面这种用法？ 这种用法无法避免触发 Eembedding 模型。  [[VCPStaticFold::Full]] {{VCPFileToolBox}}
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1817,1055 +1822,434 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2c804af7` (2026-12-30)
-**Commit Message**: feat(TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic injection & MemoryThinkingTray compatibility)
+### Incident Patch 1: `620d16cb` (2027-01-01)
+**Commit Message**: Merge pull request #835 from qGesPenSTp/phase1/fix-dynamic-config-watcher-test
 
-**File**: `AdminPanel-Vue/src/api/timeGrain.ts` (modified, +6/-0)
+让动态工具热更新测试匹配现行监听范围
+
+**File**: `tests/dynamicToolRegistry.test.js` (modified, +2/-3)
 ```diff
-@@ -839,6 +839,7 @@ export interface RecallDiagnoseResponse {
-   readOnly: boolean;
-   scene: string;
-   budget: number;
-+  placement?: "tail" | "inline";
-   usedChars: number;
-   charCount: number;
-   text: string;
-@@ -891,6 +892,11 @@ export interface RecallDiagnosticSummary {
-   conflictCount: number;
-   usedChars: number;
-   budget: number;
-+  placement?: "tail" | "inline";
-+  tailInserted?: boolean;
-+  systemPrefixHash?: string;
-+  systemPrefixStable?: boolean;
-+  systemPrefixStreak?: number;
-   trace: RecallDiagnosticTraceItem[];
- }
- 
-```
-
-**File**: `AdminPanel-Vue/src/features/timeGrain/TimeGrainEngineDrawer.vue` (modified, +7/-0)
-```diff
-@@ -496,6 +496,9 @@ function runMetabolism() {
-               <span class="tg-pill">向量 {{ formatVectorMode(diagResult.vectorPrep.mode) }} · {{ diagResult.vectorPrep.elapsedMs }}ms</span>
-               <span class="tg-pill">渲染/覆盖 {{ diagResult.renderedFactCount }}/{{ diagResult.coveredFactCount }}</span>
-               <span class="tg-pill">动态预算 {{ diagResult.usedChars }}/{{ diagResult.budget }} 字</span>
-+              <span class="tg-pill" :class="diagResult.placement === 'inline' ? '' : 'pill-green'">
-+                {{ diagResult.placement === "inline" ? "系统原位模式" : "尾部护缓存模式" }}
-+              </span>
-             </div>
-             <div class="eng-table-wrap">
-               <table class="eng-table">
-@@ -519,6 +522,10 @@ function runMetabolism() {
-             <span class="tg-muted">最近实时请求摘要（{{ recentDiagnostics.length }} 条）</span>
-             <div v-for="d in recentDiagnostics.slice(0, 5)" :key="d.requestId" class="tg-muted">
-               {{ formatTime(d.timestamp) }} · {{ d.conversationId }} · {{ d.scene }} · {{ formatVectorMode(d.vectorPrep.mode) }} {{ d.vectorPrep.elapsedMs }}ms · {{ d.usedChars }}/{{ d.budget }} 字
-+              <span v-if="d.placement === 'tail'" class="tg-pill pill-green" style="margin-left: 0.35rem;">
-+                {{ d.systemPrefixStable ? `尾部护缓存 · 前缀恒定 (${d.systemPrefixStreak || 2}轮)` : "尾部护缓存 · 首轮锚定" }}
-+              </span>
-+              <span v-else-if="d.placement === 'inline'" class="tg-pill" style="margin-left: 0.35rem;">系统原位</span>
-             </div>
-           </div>
-         </div>
-```
-
-**File**: `AdminPanel-Vue/src/features/timeGrain/timeGrainShared.css` (modified, +21/-4)
-```diff
-@@ -92,16 +92,33 @@
- 
- .tg-form-row { display: flex; gap: 0.48rem; flex-wrap: wrap; align-items: center; }
- 
--.tg-input, .tg-select, .tg-textarea {
--  padding: 0.38rem 0.62rem;
--  border-radius: 0.5rem;
-+.tg-input,
-+input.tg-input,
-+input[type="text"].tg-input,
-+input[type="number"].tg-input,
-+.tg-select,
-+select.tg-select,
-+.tg-textarea,
-+textarea.tg-textarea {
-+  box-sizing: border-box;
-+  padding: 0.38rem 0.65rem;
-+  border-radius: 0.52rem;
-   border: 1px solid var(--soul-border);
-   background: var(--soul-card-bg);
-   color: var(--primary-text);
-   font-size: 0.81rem;
-+  line-height: 1.3;
-   outline: none;
- }
--.tg-input:focus, .tg-select:focus, .tg-textarea:focus {
-+.tg-input,
-+input.tg-input,
-+input[type="text"].tg-input,
-+input[type="number"].tg-input,
-+.tg-select,
-+select.tg-select {
-+  height: 2.2rem;
-+}
-+:is(.tg-input, .tg-select, .tg-textarea):focus {
-   border-color: color-mix(in srgb, #f59e0b 65%, var(--soul-border));
- }
- .tg-input.grow { flex: 1; min-width: 11rem; }
-```
-
-**File**: `AdminPanel-Vue/src/views/TimeGrainManager.vue` (modified, +75/-8)
-```diff
-@@ -635,12 +635,28 @@ onUnmounted(() => lifetime.abort());
-           <UiButton variant="primary" :disabled="busy" @click="saveGlobalConfig">保存全局配置</UiButton>
-         </div>
-         <div class="cfg-grid">
--          <label class="cfg-field"><span>启用名单</span><input v-model="globalConfig.TIMEGRAIN_ENABLED_AGENTS" class="tg-input" /></label>
-+          <label class="cfg-field cfg-span-2"><span>启用名单</span><input v-model="globalConfig.TIMEGRAIN_ENABLED_AGENTS" class="tg-input" type="text" /></label>
-           <label class="cfg-field"><span>字数预算</span><input v-model="globalConfig.TIMEGRAIN_CONTEXT_BUDGET" class="tg-input" type="number" /></label>
--          <label class="cfg-field"><span>安静时段</span><div class="pair-row"><input v-model="globalConfig.TIMEGRAIN_QUIET_START" class="tg-input" placeholder="23:00" /><input v-model="globalConfig.TIMEGRAIN_QUIET_END" class="tg-input" placeholder="08:30" /></div></label>
-+          <label class="cfg-field">
-+            <span>注入模式（护缓存）</span>
-+            <select v-model="globalConfig.TIMEGRAIN_INJECT_PLACEMENT" class="tg-select">
-+              <option value="">尾部动态托盘（默认护缓存）</option>
-+              <option value="tail">尾部动态托盘（护缓存）</option>
-+              <option value="inline">系统原位（旧版兼容）</option>
-+            </select>
-+          </label>
-+          <label class="cfg-field">
-+            <span>Claude 缓存书签</span>
-+            <select v-model="globalConfig.TIMEGRAIN_CACHE_BREAKPOINT" class="tg-select">
-+              <option value="">关闭（自动缓存模型免开）</option>
-+              <option value="false">关闭</option>
-+              <option value="true">开启（附 ephemeral 断点）</option>
-+            </select>
-+          </label>
-+          <label class="cfg-field"><span>安静时段</span><div class="pair-row"><input v-model="globalConfig.TIMEGRAIN_QUIET_START" class="tg-input" type="text" placeholder="23:00" /><span class="pair-sep" aria-hidden="true">~</span><input v-model="globalConfig.TIMEGRAIN_QUIET_END" class="tg-input" type="text" placeholder="08:30" /></div></label>
-           <label class="cfg-field"><span>主动总开关</span><select v-model="globalConfig.TIMEGRAIN_PROACTIVE_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
-           <label class="cfg-field"><span>闲时反刍</span><select v-model="globalConfig.TIMEGRAIN_REFLECT_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
--          <label class="cfg-field"><span>反刍模型</span><input v-model="globalConfig.TIMEGRAIN_REFLECT_MODEL" class="tg-input" placeholder="留空自动回退" /></label>
-+          <label class="cfg-field"><span>反刍模型</span><input v-model="globalConfig.TIMEGRAIN_REFLECT_MODEL" class="tg-input" type="text" placeholder="留空自动回退" /></label>
-           <label class="cfg-field"><span>闲暇总开关</span><select v-model="globalConfig.TIMEGRAIN_LEISURE_ENABLED" class="tg-select"><option value="true">开启</option><option value="false">关闭</option></select></label>
-           <label class="cfg-field"><span>保底小时</span><input v-model="globalConfig.TIMEGRAIN_LEISURE_FLOOR_HOURS" class="tg-input" type="number" /></label>
-           <label class="cfg-field"><span>每日上限</span><input v-model="globalConfig.TIMEGRAIN_LEISURE_DAILY_GLOBAL_LIMIT" class="tg-input" type="number" /></label>
-@@ -1162,21 +1178,72 @@ onUnmounted(() => lifetime.abort());
- 
- .cfg-grid {
-   display: grid;
--  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
--  gap: 0.55rem;
-+  grid-template-columns: repeat(6, minmax(0, 1fr));
-+  gap: 0.62rem 0.72rem;
-+  align-items: end;
- }
- 
- .cfg-field {
-   display: flex;
-   flex-direction: column;
--  gap: 0.22rem;
-+  gap: 0.26rem;
-+  min-width: 0;
-   font-size: 0.76rem;
-   color: var(--secondary-text);
- }
- 
-+.cfg-field.cfg-span-2 {
-+  grid-column: span 2;
-+}
-+
-+.cfg-field > .tg-input,
-+.cfg-field > .tg-select {
-+  width: 100%;
-+  min-width: 0;
-+}
-+
- .pair-row {
--  display: flex;
--  gap: 0.32rem;
-+  display: grid;
-+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-+  align-items: center;
-+  gap: 0.28rem;
-+  width: 100%;
-+  min-width: 0;
-+}
-+
-+.pair-row .tg-input {
-+  width: 100%;
-+  min-width: 0;
-+  text-align: center;
-+  padding-left: 0.35rem;
-+  padding-right: 0.35rem;
-+}
-+
-+.pair-sep {
-+  color: var(--secondary-text);
-+  font-size: 0.76rem;
-+  user-select: none;
-+}
-+
-+@media (max-width: 1280px) {
-+  .cfg-grid {
-+    grid-template-columns: repeat(4, minmax(0, 1fr));
-+  }
-+}
-+
-+@media (max-width: 860px) {
-+  .cfg-grid {
-+    grid-template-columns: repeat(2, minmax(0, 1fr));
-+  }
-+}
-+
-+@media (max-width: 540px) {
-+  .cfg-grid {
-+    grid-template-columns: 1fr;
-+  }
-+  .cfg-field.cfg-span-2 {
-+    grid-column: span 1;
-+  }
- }
- 
- @keyframes fadeDrawer {
-```
-
-**File**: `Plugin/TimeGrain/README.md` (modified, +5/-1)
-```diff
-@@ -1159,13 +1159,17 @@ Plugin/TimeGrain/config.env
- |---|---|---|
- | `TIMEGRAIN_ENABLED_AGENTS` | 留空 | 成员启用名单；留空或 `*` 按槽位启用，逗号分隔指定名单，`none` 全部停用 |
- | `TIMEGRAIN_CONTEXT_BUDGET` | 1100 | 动态状态字符预算 |
-+| `TIMEGRAIN_INJECT_PLACEMENT` | tail | 动态注入模式：`tail`（默认护缓存，System Prompt 仅留恒定静态锚点，动态状态以 `[系统提示:]` 置入当轮用户消息之前，保护 Prefix Cache）；`inline`（旧版兼容，原位写入 `messages[0]`） |
-+| `TIMEGRAIN_CACHE_BREAKPOINT` | false | `tail` 模式下若上游尚未打标 `cache_control`，是否在尾部动态块前最近历史消息附加 `ephemeral` 缓存断点（适用于 Claude / OpenRouter 等需显式断点的接口；DeepSeek / OpenAI / Gemini 自动前缀缓存无需开启） |
- | `TIMEGRAIN_DRIFT_CHECK_TURNS` | 20 | 人格自省提示间隔 |
- | `TIMEGRAIN_REFLECT_NUDGE_TURNS` | 8 | 未更新状态时的轻量提醒间隔 |
--| `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数 |
-+| `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数（活跃同会话窗口 15 分钟内保持稳态不闪烁） |
- | `TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL` | false | 注入透视详细召回诊断明细开关 |
- | `TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT` | false | 群聊场景下是否允许注入私人状态（默认关闭，防止私聊偏好与约定外溢至群聊） |
- | `TIMEGRAIN_DEBUG` | false | 调试输出 |
- 
-+> **前缀缓存（Prefix Cache）满血搭配提示**：TimeGrain 默认 `tail` 模式已保证自身对 `messages[0]` 零动态污染；若希望整个请求吃满前缀缓存，建议同时启用 VCP 自带的 `MemoryThinkingTray`（将日记/元思考等动态记忆也迁至对话尾部）、为动态工具箱加上 `[[VCPStaticFold::Lite]]`，并避免在 System Prompt 中放入 `{{Time}}` 等高频变化变量。使用 Claude 系列接口时可按需将 `TIMEGRAIN_CACHE_BREAKPOINT` 设为 `true`。
-+
- </details>
- 
- <details>
-```
-
-**File**: `Plugin/TimeGrain/config.env.example` (modified, +5/-1)
-```diff
-@@ -1,7 +1,11 @@
--# TimeGrain 1.1.2 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
-+# TimeGrain 1.1.3 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
- # 向下兼容旧版 AGENTSOUL_* 变量；三态语义：留空或 * = 按槽位全部启用，逗号名单 = 指定成员启用，none = 显式全部停用
- TIMEGRAIN_ENABLED_AGENTS=
- TIMEGRAIN_CONTEXT_BUDGET=1100
-+# 注入模式：tail（默认，护缓存：动态状态注入当轮用户消息前，System Prompt 恒定不变）| inline（旧版原位写入）
-+TIMEGRAIN_INJECT_PLACEMENT=tail
-+# 可选显式缓存断点（仅 Claude / OpenRouter 等需手动 cache_control 的接口按需开启，DeepSeek/OpenAI/Gemini 自动缓存无需开启）
-+TIMEGRAIN_CACHE_BREAKPOINT=false
- TIMEGRAIN_DRIFT_CHECK_TURNS=20
- TIMEGRAIN_MENTION_COOLDOWN_HOURS=4
- TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL=false
-```
-
-**File**: `Plugin/TimeGrain/core/context.js` (modified, +15/-5)
-```diff
-@@ -11,6 +11,11 @@ const {
- const TECHNICAL_PATTERN = /代码|源码|数据库|报错|调试|编译|测试|接口|函数|部署|重构|架构|SQLite|JavaScript|TypeScript|Node\.js|Python|\bbug\b|\bPR\b|\bgit\b/i;
- const CASUAL_HINT_PATTERN = /晚安|早安|吃饭|累了|烦死|开心|无聊|聊聊|想你|陪我| weekend|周末|电影|书|歌|散步|下雨|天气/i;
- 
-+const STATIC_TOOL_HINT =
-+  '【记录速查】有变化时静默调 TimeGrain（勿提“系统/记录”）：' +
-+  'affect(mood,reason)|remember(category,key,value,mode,temporaryHours)|thread(open|resolve|no_follow_up,title,id)|pill(text)|experience(trigger,guidance)|interest(topic)|milestone(title,date)|leisure(record|continue,topic,summary)|share(title,message)';
-+const PAUSED_NOTICE_TEXT = '（当前已暂停动态状态注入；正常交流即可。）';
-+
- function detectScene(lastUserText = '') {
-   const text = String(lastUserText || '').trim();
-   if (!text) return 'casual';
-@@ -100,9 +105,11 @@ function renderSoulContext({
-   }
- 
-   if (paused) {
--    fixedBlocks.push('（当前已暂停动态状态注入；正常交流即可。）');
-+    fixedBlocks.push(PAUSED_NOTICE_TEXT);
-     return {
-       text: sanitizeSlotLiterals(fixedBlocks.join('\n\n')),
-+      staticAnchorText: PAUSED_NOTICE_TEXT,
-+      dynamicText: '',
-       scene,
-       consumedPillIds: [],
-       mentionedThreadIds: [],
-@@ -484,16 +491,17 @@ function renderSoulContext({
-     skippedFactEntries
-   );
- 
-+  const dynamicBlocksJoined = [...fixedBlocks, ...kept].join('\n\n');
-+  const dynamicText = dynamicBlocksJoined ? sanitizeSlotLiterals(dynamicBlocksJoined) : '';
-   const allBlocks = [...fixedBlocks, ...kept];
-   if (includeToolHint) {
--    allBlocks.push(
--      '【记录速查】有变化时静默调 TimeGrain（勿提“系统/记录”）：' +
--      'affect(mood,reason)|remember(category,key,value,mode,temporaryHours)|thread(open|resolve|no_follow_up,title,id)|pill(text)|experience(trigger,guidance)|interest(topic)|milestone(title,date)|leisure(record|continue,topic,summary)|share(title,message)'
--    );
-+    allBlocks.push(STATIC_TOOL_HINT);
-   }
- 
-   return {
-     text: sanitizeSlotLiterals(allBlocks.join('\n\n')),
-+    staticAnchorText: includeToolHint ? STATIC_TOOL_HINT : '',
-+    dynamicText,
-     scene,
-     consumedPillIds: selectedPills.map((p) => p.id),
-     mentionedThreadIds,
-@@ -510,6 +518,8 @@ function renderSoulContext({
- }
- 
- module.exports = {
-+  STATIC_TOOL_HINT,
-+  PAUSED_NOTICE_TEXT,
-   detectScene,
-   renderSoulContext
- };
-```
-
-**File**: `Plugin/TimeGrain/core/identity.js` (modified, +88/-11)
-```diff
-@@ -1,8 +1,16 @@
- 'use strict';
- 
-+const crypto = require('node:crypto');
- const { findSlots } = require('./inject');
- const { inspectQueryCleanup, TRUSTED_SEGMENT_MARK } = require('./cognition-view');
- 
-+const TRUSTED_TRAY_SYMBOL = Symbol.for('vcp.memoryThinkingTray.trusted');
-+const TIMEGRAIN_SYNTHETIC_SYMBOL = Symbol.for('vcp.timegrain.synthetic');
-+
-+const PREPROCESSOR_CARRIER_PREFIX_RE = /^\s*\[系统提示:\](?:\r?\n|\[OneRing通知:|【岁月有痕|$)/;
-+const TRAY_MESSAGE_HEADER_RE = /^\s*\[系统提示:\]\r?\n/;
-+const CLOSED_RAG_BLOCK_RE = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/;
-+
- const TRIGGER_PREFIXES = Object.freeze([
-   '[HeartbeatTrigger]',
-   '[SparkTrigger]',
-@@ -81,25 +89,70 @@ function collectSystemText(messages) {
-   return collectSystemSegments(messages).map((s) => s.text).join('\n');
- }
- 
--function getLastUserText(messages) {
-+function normalizeSentHash(hash) {
-+  if (typeof hash !== 'string') return '';
-+  const trimmed = hash.trim().toLowerCase();
-+  const normalized = trimmed.startsWith('sha256:') ? trimmed.slice(7) : trimmed;
-+  return /^[a-f0-9]{64}$/.test(normalized) ? normalized : '';
-+}
-+
-+function buildClientSentHashSet(requestConfig = {}) {
-+  const set = new Set();
-+  const bindings = requestConfig?.vcpchatExtensions?.messageTimestampBindings;
-+  if (!Array.isArray(bindings)) return set;
-+  for (const b of bindings) {
-+    const h = normalizeSentHash(b?.sentMessageHash);
-+    if (h) set.add(h);
-+  }
-+  return set;
-+}
-+
-+function sha256Text(text) {
-+  return crypto.createHash('sha256').update(String(text || ''), 'utf8').digest('hex');
-+}
-+
-+function matchesClientSentHash(rawText, clientHashSet) {
-+  if (!clientHashSet || clientHashSet.size === 0) return false;
-+  const text = typeof rawText === 'string' ? rawText : '';
-+  if (clientHashSet.has(sha256Text(text))) return true;
-+  const trimmedEnd = text.trimEnd();
-+  if (trimmedEnd !== text && clientHashSet.has(sha256Text(trimmedEnd))) return true;
-+  return false;
-+}
-+
-+function isPreprocessorCarrierUserMessage(msg, clientHashSet = null) {
-+  if (!msg || typeof msg !== 'object') return false;
-+  if (msg[TRUSTED_TRAY_SYMBOL] === true || msg[TIMEGRAIN_SYNTHETIC_SYMBOL] === true) return true;
-+  if (msg.role !== 'user') return false;
-+  const txt = getTextContent(msg.content);
-+  if (!PREPROCESSOR_CARRIER_PREFIX_RE.test(txt)) return false;
-+  if (clientHashSet && clientHashSet.size > 0 && matchesClientSentHash(txt, clientHashSet)) return false;
-+  return true;
-+}
-+
-+function getLastUserText(messages, options = {}) {
-   if (!Array.isArray(messages)) return '';
-+  const clientHashSet = options?.clientHashSet || null;
-   for (let i = messages.length - 1; i >= 0; i--) {
--    if (messages[i]?.role === 'user') {
--      return getTextContent(messages[i].content);
--    }
-+    const msg = messages[i];
-+    if (msg?.role !== 'user') continue;
-+    if (isPreprocessorCarrierUserMessage(msg, clientHashSet)) continue;
-+    return getTextContent(msg.content);
-   }
-   return '';
- }
- 
--function inspectTurnTail(messages) {
-+function inspectTurnTail(messages, options = {}) {
-   if (!Array.isArray(messages) || messages.length === 0) {
--    return { lastUserText: '', isToolContinuation: false };
-+    return { lastUserText: '', isToolContinuation: false, realUserIndex: -1 };
-   }
-+  const clientHashSet = options?.clientHashSet || null;
-   let sawPostUserStep = false;
-   let sawAnyNonSystem = false;
-   for (let i = messages.length - 1; i >= 0; i--) {
-     const msg = messages[i];
-     if (!msg?.role || msg.role === 'system') continue;
-+    if (isPreprocessorCarrierUserMessage(msg, clientHashSet)) continue;
-     sawAnyNonSystem = true;
-     if (msg.role !== 'user') {
-       sawPostUserStep = true;
-@@ -110,11 +163,12 @@ function inspectTurnTail(messages) {
-       sawPostUserStep = true;
-       continue;
-     }
--    return { lastUserText: txt, isToolContinuation: sawPostUserStep };
-+    return { lastUserText: txt, isToolContinuation: sawPostUserStep, realUserIndex: i };
-   }
-   return {
--    lastUserText: getLastUserText(messages),
--    isToolContinuation: sawAnyNonSystem
-+    lastUserText: '',
-+    isToolContinuation: sawAnyNonSystem,
-+    realUserIndex: -1
-   };
- }
- 
-@@ -235,7 +289,8 @@ function resolveRequestIdentity(messages, requestConfig = {}) {
-     conversationIdSource = 'unknown';
-   }
- 
--  const { lastUserText, isToolContinuation } = inspectTurnTail(messages);
-+  const clientHashSet = buildClientSentHashSet(requestConfig);
-+  const { lastUserText, isToolContinuation, realUserIndex } = inspectTurnTail(messages, { clientHashSet });
-   const trimmedUser = lastUserText.trim();
-   const unwrappedUser = stripHostWrapperPrefixes(trimmedUser);
-   const queryCleanup = inspectQueryCleanup(unwrappedUser || trimmedUser);
-@@ -259,8 +314,23 @@ function resolveRequestIdentity(messages, requestConfig = {}) {
-     requestConfig?.isCron === true ||
-     requestConfig?.internalTask === true;
- 
-+  const explicitTrustedFn = typeof requestConfig?.isTrustedDiaryMessa
-```
-
----
-
-### Incident Patch 2: `163b44a1` (2026-12-30)
-**Commit Message**: fix(TimeGrain): upgrade to v1.1.2 (fix #840, partial #839 & concurrency/reflector hardening)
-
-**File**: `Plugin/TimeGrain/README.md` (modified, +1/-0)
-```diff
-@@ -1163,6 +1163,7 @@ Plugin/TimeGrain/config.env
- | `TIMEGRAIN_REFLECT_NUDGE_TURNS` | 8 | 未更新状态时的轻量提醒间隔 |
- | `TIMEGRAIN_MENTION_COOLDOWN_HOURS` | 4 | 同一未完事项的提及冷却小时数 |
- | `TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL` | false | 注入透视详细召回诊断明细开关 |
-+| `TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT` | false | 群聊场景下是否允许注入私人状态（默认关闭，防止私聊偏好与约定外溢至群聊） |
- | `TIMEGRAIN_DEBUG` | false | 调试输出 |
- 
- </details>
-```
-
-**File**: `Plugin/TimeGrain/config.env.example` (modified, +2/-1)
-```diff
-@@ -1,10 +1,11 @@
--# TimeGrain 1.0.0 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
-+# TimeGrain 1.1.2 · 岁月有痕 配置示例（复制为 config.env 或直接在管理端修改）
- # 向下兼容旧版 AGENTSOUL_* 变量；三态语义：留空或 * = 按槽位全部启用，逗号名单 = 指定成员启用，none = 显式全部停用
- TIMEGRAIN_ENABLED_AGENTS=
- TIMEGRAIN_CONTEXT_BUDGET=1100
- TIMEGRAIN_DRIFT_CHECK_TURNS=20
- TIMEGRAIN_MENTION_COOLDOWN_HOURS=4
- TIMEGRAIN_RECALL_DIAGNOSTICS_DETAIL=false
-+TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT=false
- 
- # 主动节律（回响 / 分享 / 灵光 / 心跳）：默认关闭，建议聊天跑稳后再开启
- TIMEGRAIN_PROACTIVE_ENABLED=false
-```
-
-**File**: `Plugin/TimeGrain/core/context.js` (modified, +1/-1)
-```diff
-@@ -168,7 +168,7 @@ function renderSoulContext({
-   const filteredExp = experiences
-     .map((e) => ({ e, score: expScores.get(e) || 0 }))
-     .filter(({ e, score }) => {
--      if (e.status === 'trial' && hasExpQuery && score < 0.18) {
-+      if (hasExpQuery && score < 0.18) {
-         return false;
-       }
-       return !e.scene || e.scene === 'global' || e.scene === 'all' || e.scene === scene || score >= 0.35;
-```
-
-**File**: `Plugin/TimeGrain/core/experience-policy.js` (modified, +4/-2)
-```diff
-@@ -2,8 +2,9 @@
- 
- const OPERATIONAL_CLI_RE = /\b(?:git\s+(?:push|pull|commit|checkout|reset|rebase|tag|status|diff|merge|clone)|npm\s+(?:run|install|test|ci|exec)|npx\s+|node\s+(?:--?[a-z]|\S+\.m?js)|pnpm\s+|yarn\s+|docker\s+|curl\s+-|powershell|pwsh|chmod\s+|mkdir\s+|rm\s+-rf|select\s+\*|sqlite3\s+)\b/i;
- const TECH_PROPER_NOUN_RE = /\b(?:node|vue|react|next|nuxt|three|chart|d3|p5|electron|express|nest|solid|svelte|ember|backbone|babylon|pixi|anime|day|moment)\.js\b/gi;
--const OPERATIONAL_PATH_RE = /(?:[A-Za-z]:[\\/]|\/(?:usr|etc|var|home|opt|src|Plugin|routes|modules|services|store)\/|\b[\w.-]+\.(?:m?js|cjs|ts|tsx|vue|py|json|sqlite3?|sql|sh|ps1|bat|env)(?::\d+)?\b)/;
--const OPERATIONAL_PARAM_RE = /\b[A-Z][A-Z0-9_]{4,}\s*=|(?:^|[\s，。；：、（）()'"`]|[^\x00-\x7F])--[a-z0-9][\w-]{2,}(?:=|\b)|\b(?:localhost|127\.0\.0\.1):\d{2,5}\b|\bcommit\s+[0-9a-f]{7,40}\b/i;
-+const OPERATIONAL_PATH_RE = /(?:[A-Za-z]:[\\/]|\/(?:usr|etc|var|home|opt|src|Plugin|routes|modules|services|store)\/|(?<![.\w])[A-Za-z0-9_][\w.-]*\.(?:m?js|cjs|ts|tsx|vue|py|json|sqlite3?|sql|sh|ps1|bat|env)(?::\d+)?\b)/;
-+const OPERATIONAL_ENV_RE = /(?:^|[\s，。；：、（）()'"`]|[\u0080-\uFFFF])[A-Z][A-Z0-9_]{1,}\s*=\s*[^\s，。；：、（）()'"`]+/;
-+const OPERATIONAL_PARAM_RE = /(?:^|[\s，。；：、（）()'"`]|[\u0080-\uFFFF])--[a-z0-9][\w-]{2,}(?:=|\b)|\b(?:localhost|127\.0\.0\.1):\d{2,5}\b|\bcommit\s+[0-9a-f]{7,40}\b/i;
- 
- const SOURCE_TOKEN_RE = /\[src:([^\]]+)\]/g;
- const BOILERPLATE_PREFIX_RE = /^(?:闲时反刍(?:自动提炼|印证|再次印证)?|管理端添加|管理端升格|历史经验整理)[:：]?\s*/;
-@@ -55,6 +56,7 @@ function assessExperienceAdmission({ scene = 'global', triggerCue = '', guidance
-   if (
-     OPERATIONAL_CLI_RE.test(combined) ||
-     OPERATIONAL_PATH_RE.test(sanitizedForPath) ||
-+    OPERATIONAL_ENV_RE.test(combined) ||
-     OPERATIONAL_PARAM_RE.test(combined)
-   ) {
-     return { allowed: false, reason: 'operational_command_or_path' };
-```
-
-**File**: `Plugin/TimeGrain/core/inject.js` (modified, +1/-1)
-```diff
-@@ -148,7 +148,7 @@ function injectContext(messages, contextText, signal, options = {}) {
- 
-   const skip = (reason) => ({ messages, injected: false, reason, count: 0 });
-   if (!Array.isArray(messages) || messages.length === 0) return skip('empty_messages');
--  if (typeof contextText !== 'string' || !contextText.trim() || new RegExp(SLOT_REGEX.source).test(contextText)) {
-+  if (typeof contextText !== 'string' || (!options?.allowEmpty && !contextText.trim()) || new RegExp(SLOT_REGEX.source).test(contextText)) {
-     return skip('invalid_context');
-   }
- 
-```
-
-**File**: `Plugin/TimeGrain/index.js` (modified, +135/-56)
-```diff
-@@ -188,14 +188,22 @@ function loadEnvFile(envPath) {
- 
- const QUIET_SKIP_RE = /\[\[QuietSkip\]\]/i;
- 
--function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther = null } = {}) {
--  if (reservationId && chk?.runId && chk.runId === reservationId) return true;
--  if (chk?.sourceNode === 'TimeGrain') {
--    if (typeof isClaimedByOther === 'function' && isClaimedByOther(chk, 'proactive', reservationId)) {
--      return false;
--    }
--    return true;
-+function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther = null, expectedTopicName = '', expectedMessage = '' } = {}) {
-+  // Explicit runId conflict ALWAYS rejects first (even if sourceNode === 'TimeGrain').
-+  if (reservationId && chk?.runId && chk.runId !== reservationId) {
-+    return false;
-+  }
-+  if (typeof isClaimedByOther === 'function' && isClaimedByOther(chk, 'proactive', reservationId)) {
-+    return false;
-   }
-+  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
-+  if (expectedTopicName && chk?.topicName && chk.topicName !== expectedTopicName) {
-+    return false;
-+  }
-+  if (expectedMessage && chk?.initialMessage && norm(chk.initialMessage) !== norm(expectedMessage)) {
-+    return false;
-+  }
-+  if (reservationId && chk?.runId && chk.runId === reservationId) return true;
-   if (result && typeof result === 'object') {
-     const ids = [];
-     if (result.recordId) ids.push(String(result.recordId).trim());
-@@ -210,6 +218,15 @@ function hasDirectRunBinding(result, rec, chk, reservationId, { isClaimedByOther
-     const directTopic = String(result.topicId || result.topic_id || '').trim();
-     if (directTopic && chk?.topicId && directTopic === chk.topicId) return true;
-   }
-+  if (chk?.sourceNode === 'TimeGrain' && !chk?.runId) {
-+    if (expectedTopicName || expectedMessage) {
-+      return Boolean(
-+        (!expectedTopicName || chk?.topicName === expectedTopicName) &&
-+        (!expectedMessage || (chk?.initialMessage && norm(chk.initialMessage) === norm(expectedMessage)))
-+      );
-+    }
-+    return true;
-+  }
-   return false;
- }
- 
-@@ -265,6 +282,8 @@ function createVcpAgentDispatcher(
-       };
-     }
- 
-+    const structuredHint = extractCreateTopicBlock(text);
-+
-     // Priority 2: Inspect host TopicSponsor records (including failed/running to explain evidence accurately)
-     const recStore = toolCallRecordStore || loadToolCallRecordStore(projectRoot);
-     const toolQuery = queryHostToolCallRecords(recStore, {
-@@ -286,9 +305,16 @@ function createVcpAgentDispatcher(
-         if (chk.verified && typeof isShareClaimedByOther === 'function' && isShareClaimedByOther(chk, 'proactive', ownerId)) {
-           continue;
-         }
-+        if (chk.verified && ownerId && chk.runId && chk.runId !== ownerId) {
-+          continue;
-+        }
-         sawTopicAttempt = true;
-         if (chk.verified) {
--          if (hasDirectRunBinding(result, rec, chk, ownerId, { isClaimedByOther: isShareClaimedByOther })) {
-+          if (hasDirectRunBinding(result, rec, chk, ownerId, {
-+            isClaimedByOther: isShareClaimedByOther,
-+            expectedTopicName: structuredHint?.topicName || '',
-+            expectedMessage: structuredHint?.initialMessage || ''
-+          })) {
-             return {
-               status: 'sent',
-               delivered: true,
-@@ -435,6 +461,9 @@ function createTimeGrainPlugin(options = {}) {
-   const recentRecallDiagnostics = new Map(); // agentId -> bounded array (max 20)
-   const inFlightPills = new Set();
-   const lastLoggedInjectionByAgent = new Map();
-+  const recentTurnRenderCache = new Map(); // agentId -> { key, renderedText, renderedAt }
-+  const lastMutationAtByAgent = new Map(); // agentId -> timestamp of last mutating tool call
-+  const TOOL_CONTINUATION_CACHE_TTL_MS = 120 * 1000;
-   let reqSeq = 0;
-   const clock = typeof options.clock === 'function' ? options.clock : Date.now;
- 
-@@ -522,7 +551,8 @@ function createTimeGrainPlugin(options = {}) {
-       mentionCooldownHours: Math.max(0, toNum(pickCfg(cfg, 'MENTION_COOLDOWN_HOURS'), 4)),
-       proactiveEnabled: toBool(pickCfg(cfg, 'PROACTIVE_ENABLED'), false),
-       leisureEnabled: toBool(pickCfg(cfg, 'LEISURE_ENABLED'), false),
--      detailedRecallDiagnostics: toBool(pickCfg(cfg, 'RECALL_DIAGNOSTICS_DETAIL'), false)
-+      detailedRecallDiagnostics: toBool(pickCfg(cfg, 'RECALL_DIAGNOSTICS_DETAIL'), false),
-+      allowGroupPrivateContext: toBool(pickCfg(cfg, 'ALLOW_GROUP_PRIVATE_CONTEXT'), false)
-     };
- 
-     const worksRoot = options.worksDir || (dbPath !== ':memory:' ? path.join(path.dirname(dbPath), 'works') : null);
-@@ -741,7 +771,7 @@ function createTimeGrainPlugin(options = {}) {
-     console.log(
-       `[TimeGrain] Initialized. db=${dbPath}, agents=${enabledSpec.mode === 'none' ? 'none' : enabledSpec.mode === 'list' ? enabledAgents.join(',') : 'all'}, contextBridge=${memoryBridge.hasContextBridge}, proactive=${runtimeConfig.proactiveEnabled}`
-     );
--    return { status: 'initialized', vers
-```
-
-**File**: `Plugin/TimeGrain/plugin-manifest.json.block` (modified, +7/-2)
-```diff
-@@ -1,8 +1,8 @@
- {
-   "manifestVersion": "1.0.0",
-   "name": "TimeGrain",
--  "version": "1.1.0",
--  "displayName": "TimeGrain 1.1.0 · 岁月有痕",
-+  "version": "1.1.2",
-+  "displayName": "TimeGrain 1.1.2 · 岁月有痕",
-   "icon": "auto_stories",
-   "description": "VCP 原生融合精简版数字人格连续性与成长插件：有原因且会衰减的混合情绪、用户认知与纠偏、未完事项与情绪联动解除、单轮即焚药盒、经验成长、个人兴趣与作品档案、四源主动节律（心房/心室/回响/分享）。复用 DailyNote / RiverMemo / OneRing，默认零额外分析模型调用（可选开启闲时反刍与闲暇时光）。",
-   "author": "慈珩 & 冬竹子",
-@@ -88,6 +88,11 @@
-       "description": "是否在注入透视的召回诊断中保留详细条目明细（默认关闭，仅保存在受限内存中）。",
-       "default": false
-     },
-+    "TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT": {
-+      "type": "boolean",
-+      "description": "群聊场景下是否允许注入成员私人心境、认知与未完事项（默认关闭，保护私聊隐私不外溢至群聊）。",
-+      "default": false
-+    },
-     "TIMEGRAIN_REFLECT_ENABLED": {
-       "type": "boolean",
-       "description": "闲时与日记反刍器开关（默认关闭；开启后将产生额外模型调用）。",
-```
-
-**File**: `Plugin/TimeGrain/routes/admin.js` (modified, +4/-2)
-```diff
-@@ -17,6 +17,7 @@ const EDITABLE_CONFIG_KEYS = new Set([
-   'TIMEGRAIN_CONTEXT_BUDGET',
-   'TIMEGRAIN_DRIFT_CHECK_TURNS',
-   'TIMEGRAIN_MENTION_COOLDOWN_HOURS',
-+  'TIMEGRAIN_ALLOW_GROUP_PRIVATE_CONTEXT',
-   'TIMEGRAIN_PROACTIVE_ENABLED',
-   'TIMEGRAIN_QUIET_START',
-   'TIMEGRAIN_QUIET_END',
-@@ -793,7 +794,7 @@ function createTimeGrainRouter(options = {}) {
- 
-     return res.json({
-       status: 'success',
--      version: '1.1.0',
-+      version: '1.1.2',
-       live,
-       contextBudget: inspectData?.config?.budget || getConfiguredBudget(),
-       globalProactiveToday: store.countGlobalProactiveToday(now),
-@@ -1887,7 +1888,8 @@ function createTimeGrainRouter(options = {}) {
-       triggerCue: req.body?.triggerCue || '',
-       guidance: req.body?.guidance,
-       evidenceNote: req.body?.evidenceNote || '管理端添加',
--      status: req.body?.status === 'active' ? 'active' : 'trial'
-+      status: req.body?.status === 'active' ? 'active' : 'trial',
-+      allowResurrectRetired: true
+@@ -1310,9 +1310,8 @@ test('config file watcher canonicalizes Windows 8.3 short paths and survives hot
      });
-     return res.json({ status: 'success', experience: row });
-   }));
+ 
+     const canonicalToolConfigsDir = fsSync.realpathSync.native(path.join(longRoot, 'ToolConfigs'));
+-    const canonicalPrivateDir = fsSync.realpathSync.native(privateConfigDir);
+-    assert.equal(watchedDirs.includes(canonicalToolConfigsDir), true);
+-    assert.equal(watchedDirs.includes(canonicalPrivateDir), true);
++    // Only the public tool configuration is watched. Vault-backed settings are loaded separately.
++    assert.deepEqual(watchedDirs, [canonicalToolConfigsDir]);
+     for (const dir of watchedDirs) {
+       assert.equal(dir.includes('~'), false, `watched directory should not retain 8.3 short segment: ${dir}`);
+     }
 ```
 
 ---
 
-### Incident Patch 3: `64709148` (2026-12-31)
-**Commit Message**: fix4 迭代2 统一1
+### Incident Patch 2: `adc5d762` (2026-12-31)
+**Commit Message**: Merge pull request #855 from InSciTech/fix/onering-dedupe-skip-tool-batch
 
-**File**: `Plugin.js` (modified, +2/-1)
+fix(onering): 邻近去重跳过托管工具返回批次，避免误删回执与模糊匹配卡顿
+
+**File**: `Plugin/OneRing/OneRing.js` (modified, +3/-0)
 ```diff
-@@ -1512,7 +1512,8 @@ class PluginManager extends EventEmitter {
-         if (referencesVault(toolArgs) || trust.shellInputReferencesVaultDirectory(toolName, toolArgs)) {
-             throw new Error('Tool arguments reference a protected resource.');
-         }
--        const shouldManageToolCallRecord = !executionOptions?.toolCallRecordHandle;
-+        // 旧调用方传 null 仍由 Plugin 建档；外层明确接管后，即使没有句柄也不重试。
-+        const shouldManageToolCallRecord = !executionOptions?.toolCallRecordHandle && executionOptions?.toolCallRecordManaged !== true;
-         const managedToolCallRecord = shouldManageToolCallRecord
-             ? toolCallRecordStore.beginRecord({ toolName, args: toolArgs || {}, requestIp, sourceNode })
-             : null;
+@@ -16,6 +16,7 @@ const { RawClientTimelineStrategy, probeRawClientTimestampBindings } = require('
+ const { ServerInferredTimelineStrategy } = require('./OneRingServerInferredTimeline.js');
+ const oneRingMemo = require('./OneRingMemo.js');
+ const { isMetaThinkingV3Message } = require(path.resolve(__dirname, '../../modules/messageProcessor.js'));
++const { isToolResultBatchMessage } = require(path.resolve(__dirname, '../../modules/toolResultBatch.js'));
+ 
+ // ─── 触发语法解析 ────────────────────────────────────────────────────────────
+ // 每个字段都必须被限制在同一个 [[...]] 内，尤其不能吞入右方括号或换行。
+@@ -908,6 +909,8 @@ async function dedupeAdjacentSimilarConversation(messages, threshold = 0.98) {
+             prev &&
+             prev.role === message.role &&
+             (prev.role === 'user' || prev.role === 'assistant') &&
++            !isToolResultBatchMessage(prev) &&
++            !isToolResultBatchMessage(message) &&
+             await fuzzyPool.similarity(fuzzy.extractText(prev.content), fuzzy.extractText(message.content)) >= threshold
+         ) {
+             result[result.length - 1] = choosePreferredDuplicateMessage(prev, message);
 ```
 
-**File**: `Plugin/WorkflowManager/index.js` (modified, +1/-0)
+**File**: `tests/oneRingDedupeToolBatch.test.js` (added, +120/-0)
 ```diff
-@@ -14,6 +14,7 @@ const INTERNAL_EPHEMERAL_ARG_KEYS = new Set([
-     'toolName',
-     'valet',
-     'ink',
-+    'river_context', // 旧审计记录可能包含整段运行时上下文
-     '__vcpRequestIp',
-     '__vcpSourceNode'
- ]);
-```
-
-**File**: `modules/handlers/nonStreamHandler.js` (modified, +9/-7)
-```diff
-@@ -328,7 +328,8 @@ class NonStreamHandler {
-       ? `\n\n⚠️ 本轮上游曾 ${firstReadResult.silenceSeconds} 秒无任何返回，可能响应缓慢或中途卡顿。如后续仍无内容，建议改用流式输出。\n`
-       : '';
-     let lastSuccessfulAttemptModel = firstAiAPIResponse?.ok ? (firstAiAPIResponse?.vcpAttemptModel || null) : null;
--    const noteUpstreamUsage = (responseText, isInitial = false, responseObj = null) => {
-+    const noteUpstreamUsage = (responseText, requestKind, responseObj = null) => {
-+      const isInitial = requestKind === 'initial';
-       const attemptModel = responseObj?.vcpAttemptModel ?? (isInitial ? firstAiAPIResponse?.vcpAttemptModel : undefined);
-       if (responseObj?.ok && responseObj?.vcpAttemptModel) {
-         lastSuccessfulAttemptModel = responseObj.vcpAttemptModel;
-@@ -337,10 +338,11 @@ class NonStreamHandler {
-         const usage = JSON.parse(responseText)?.usage;
-         if (isInitial) finalContextStore.recordUpstreamUsage(originalBody.requestId || originalBody.messageId, usage);
-         budgetGuard?.noteUsage(usage, attemptModel);
--        this.context.loopCompaction?.noteUsage(usage); // 断点压缩按每轮的实际用量判断有没有过线
-+        // 协议纠偏没有登记新的 noteSent，保留正式请求的 usage 或本地估算。
-+        if (requestKind !== 'recovery') this.context.loopCompaction?.noteUsage(usage);
-       } catch (_) { /* 非 JSON 响应没有 usage，面板保留本地估算 */ }
-     };
--    noteUpstreamUsage(aiResponseText, true, firstAiAPIResponse);
-+    noteUpstreamUsage(aiResponseText, 'initial', firstAiAPIResponse);
- 
-     /**
-      * 工具循环每次再发上游之前的预算检查。超预算时先压缩本轮之前的工具结果，
-@@ -511,7 +513,7 @@ class NonStreamHandler {
-           if (!retryReadResult.response.ok) break;
-           validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(retryReadResult);
-           const retryText = retryReadResult.text;
--          noteUpstreamUsage(retryText, false, retryReadResult.response);
-+          noteUpstreamUsage(retryText, 'recovery', retryReadResult.response);
-           const retryParsedResponse = extractedResponse(retryText);
-           currentParsedResponse = retryParsedResponse;
-           const retryMessage = retryParsedResponse.message;
-@@ -608,7 +610,7 @@ class NonStreamHandler {
-           if (!retryReadResult.response.ok) break;
-           validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(retryReadResult);
-           const retryText = retryReadResult.text;
--          noteUpstreamUsage(retryText, false, retryReadResult.response);
-+          noteUpstreamUsage(retryText, 'recovery', retryReadResult.response);
-           const retryParsedResponse = extractedResponse(retryText);
-           currentParsedResponse = retryParsedResponse;
-           const retryMessage = retryParsedResponse.message;
-@@ -722,7 +724,7 @@ class NonStreamHandler {
-           if (recursionAiResponse.ok) {
-             validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(recursionReadResult);
-             const recursionText = recursionReadResult.text;
--            noteUpstreamUsage(recursionText, false, recursionAiResponse);
-+            noteUpstreamUsage(recursionText, 'loop', recursionAiResponse);
-             const recursionParsedResponse = extractedResponse(recursionText);
-             currentParsedResponse = recursionParsedResponse;
-             const recursionMessage = recursionParsedResponse.message;
-@@ -876,7 +878,7 @@ class NonStreamHandler {
- 
-         validUpstreamTurns = validUpstreamTurns && isCompleteNonStreamResponse(recursionReadResult);
-         const recursionText = recursionReadResult.text;
--        noteUpstreamUsage(recursionText, false, recursionAiResponse);
-+        noteUpstreamUsage(recursionText, 'loop', recursionAiResponse);
-         const recursionParsedResponse = extractedResponse(recursionText);
-         currentParsedResponse = recursionParsedResponse;
-         const recursionMessage = recursionParsedResponse.message;
-```
-
-**File**: `modules/handlers/streamHandler.js` (modified, +12/-12)
-```diff
-@@ -204,7 +204,7 @@ class StreamHandler {
-     };
- 
-     // 辅助函数：处理 AI 响应流 (优化版：直通转发 + 后台解析 + chunk 空闲超时保护)
--    const readAIResponseStream = async (aiResponse, isInitialCall) => {
-+    const readAIResponseStream = async (aiResponse, requestKind) => {
-       let auditSent = false;
-       if (!res.writableEnded && !res.destroyed) {
-         try {
-@@ -332,11 +332,11 @@ class StreamHandler {
-         };
-         const observePayload = (parsedData) => {
-           // 首个上游调用的 usage 就是「最终上下文」快照那份请求体的真实计数。
--          if (isInitialCall && parsedData?.usage) finalContextStore.recordUpstreamUsage(id, parsedData.usage);
-+          if (requestKind === 'initial' && parsedData?.usage) finalContextStore.recordUpstreamUsage(id, parsedData.usage);
-           // 每一轮的真实用量都用来校准下一轮的预算估算。
-           if (parsedData?.usage) budgetGuard?.noteUsage(parsedData.usage, aiResponse?.vcpAttemptModel);
--          // 断点压缩按每轮的实际用量判断有没有过线。
--          this.context.loopCompaction?.noteUsage(parsedData?.usage);
-+          // 纠偏请求未登记 noteSent，不能把它的用量结算到当前正式快照。
-+          if (requestKind !== 'recovery') this.context.loopCompaction?.noteUsage(parsedData?.usage);
-           if (parsedData?.error) {
-             sawErrorPayload = true;
-             invalidPayload = true;
-@@ -961,8 +961,8 @@ class StreamHandler {
-     };
- 
-     // Semantic recovery is per upstream turn, separate from transport retries and tool execution.
--    const processAIResponseStreamHelper = async (aiResponse, isInitialCall) => {
--      let data = await readAIResponseStream(aiResponse, isInitialCall);
-+    const processAIResponseStreamHelper = async (aiResponse, requestKind) => {
-+      let data = await readAIResponseStream(aiResponse, requestKind);
-       if (data.streamAborted) return { ...data, content: '', completed: false };
- 
-       if (!data.malformedFunctionCall) return data;
-@@ -1019,7 +1019,7 @@ class StreamHandler {
-           await streamUpstreamErrorAndEnd(res, response, originalBody.model, 'Malformed FC Recovery');
-           return { ...data, content: '', completed: false };
-         }
--        data = await readAIResponseStream(response, false);
-+        data = await readAIResponseStream(response, 'recovery');
-         if (data.streamAborted) return { ...data, content: '', completed: false };
-         if (!data.malformedFunctionCall) return data;
-         const acceptedRecovery = acceptMalformedToolTurn(data);
-@@ -1041,7 +1041,7 @@ class StreamHandler {
- 
-     // --- 初始 AI 调用 ---
-     if (DEBUG_MODE) console.log('[VCP Stream Loop] Processing initial AI call.');
--    let initialAIResponseData = await processAIResponseStreamHelper(firstAiAPIResponse, true);
-+    let initialAIResponseData = await processAIResponseStreamHelper(firstAiAPIResponse, 'initial');
-     let lastAIResponseData = initialAIResponseData;
-     let lastTurnSawNativeToolCall = Boolean(initialAIResponseData.sawNativeToolCall);
-     let lastTurnFinishReason = initialAIResponseData.finishReason || null;
-@@ -1140,7 +1140,7 @@ class StreamHandler {
-           completed = false;
-           break;
-         }
--        const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, false);
-+        const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, 'recovery');
-         lastAIResponseData = retryAIResponseData;
-         lastTurnSawNativeToolCall = Boolean(retryAIResponseData.sawNativeToolCall);
-         lastTurnFinishReason = retryAIResponseData.finishReason || null;
-@@ -1247,7 +1247,7 @@ class StreamHandler {
-             completed = false;
-             break;
-           }
--          const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, false);
-+          const retryAIResponseData = await processAIResponseStreamHelper(retryAiResponse, 'recovery');
-           lastAIResponseData = retryAIResponseData;
-           lastTurnSawNativeToolCall = Boolean(retryAIResponseData.sawNativeToolCall);
-           lastTurnFinishReason = retryAIResponseData.finishReason || null;
-@@ -1449,7 +1449,7 @@ class StreamHandler {
-         );
- 
-         if (nextAiAPIResponse.ok) {
--          let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, false);
-+          let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, 'loop');
-           lastAIResponseData = nextAIResponseData;
-           lastTurnSawNativeToolCall = Boolean(nextAIResponseData.sawNativeToolCall);
-           lastTurnFinishReason = nextAIResponseData.finishReason || null;
-@@ -1633,7 +1633,7 @@ class StreamHandler {
-         break;
-       }
- 
--      let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, false);
-+      let nextAIResponseData = await processAIResponseStreamHelper(nextAiAPIResponse, 'loop');
-       lastAIResponseData = nextAIResponseData;
-       lastTurnSawNativeToolCall = Boolean(nextAIResponseData.sawNativeToolCall);
-       lastTurnFinishReason = nextAIResponseData.finishReason || null;
-```
-
-**File**: `modules/toolCallRecordStore.js` (modified, +41/-19)
-```diff
-@@ -136,6 +136,17 @@ function initDb() {
-   if (db) return db;
- 
-   db = new Database(DB_PATH);
-+  try {
-+    configureDatabase(db);
-+  } catch (error) {
-+    db.close();
-+    db = null;
-+    throw error;
-+  }
-+  return db;
+@@ -0,0 +1,120 @@
++'use strict';
++
++const test = require('node:test');
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const path = require('node:path');
++const vm = require('node:vm');
++
++const filename = path.resolve(__dirname, '../Plugin/OneRing/OneRing.js');
++const fuzzy = require('../Plugin/OneRing/OneRingFuzzy.js');
++const timelineCommon = require('../Plugin/OneRing/OneRingTimelineCommon.js');
++
++const batch = (ts, body = '[本轮工具调用摘要:]\nFileOperator 调用成功 (记录ID: tcr-1)。\n[本轮工具调用摘要结束]') => ({
++    role: 'user',
++    content: `<<<[VCP_TOOL_BATCH_START:${ts}]>>>\n\n${body}\n\n<<<[VCP_TOOL_BATCH_END:${ts}]>>>`
++});
++
++function loadRingWithSimilaritySpy() {
++    const similarityCalls = [];
++    const sandbox = {
++        module: { exports: {} },
++        __dirname: path.dirname(filename),
++        console,
++        process,
++        require(name) {
++            if (name === './OneRingFuzzy.js') return fuzzy;
++            if (name === './OneRingFuzzyPool.js') {
++                return {
++                    async similarity(a, b) {
++                        similarityCalls.push([a, b]);
++                        return fuzzy.similarity(a, b);
++                    },
++                    close() {}
++                };
++            }
++            if (name === './OneRingTimelineCommon.js') return timelineCommon;
++            if (name === './OneRingMemo.js') {
++                return { DEFAULT_CONFIG: {}, injectMemo: messages => messages };
++            }
++            if (name.startsWith('./') || name === 'chokidar') return {};
++            if (name.startsWith('.')) return require(path.resolve(path.dirname(filename), name));
++            return require(name);
++        }
++    };
++    vm.runInNewContext(fs.readFileSync(filename, 'utf8'), sandbox, { filename });
++    const ring = sandbox.module.exports;
++    ring._extractLocalPostBlocks = () => [];
++    ring._createTimelineStrategy = () => ({
++        hasClientTimestampTruth: false,
++        bindPostBlocks: () => ({ verifiedBindings: [] })
++    });
++    ring._findRetryTargetTurn = () => null;
++    ring._createPendingTurn = () => null;
++    return { ring, similarityCalls };
 +}
 +
-+function configureDatabase(db) {
-   db.function('human_record_allowed', (name, raw) => humanScope.canReadRecord(name, raw) ? 1 : 0);
-   db.pragma('journal_mode = WAL');
-   db.pragma('foreign_keys = ON');
-@@ -169,23 +180,15 @@ function initDb() {
-     CREATE INDEX IF NOT EXISTS idx_tool_call_records_status ON tool_call_records(status);
-     CREATE INDEX IF NOT EXISTS idx_tool_call_records_success ON tool_call_records(success);
-   `);
--  try {
--    db.transaction(() => {
--      if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'distributed_target_json')) {
--        db.exec('ALTER TABLE tool_call_records ADD COLUMN distributed_target_json TEXT');
--      }
--      if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'outcome_code')) {
--        db.exec('ALTER TABLE tool_call_records ADD COLUMN outcome_code TEXT');
--      }
--      db.exec('CREATE INDEX IF NOT EXISTS idx_tool_call_outcome ON tool_call_records(outcome_code, started_at_ms) WHERE outcome_code IS NOT NULL');
--    }).immediate();
--  } catch (error) {
--    db.close();
--    db = null;
--    throw error;
--  }
--
--  return db;
-+  db.transaction(() => {
-+    if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'distributed_target_json')) {
-+      db.exec('ALTER TABLE tool_call_records ADD COLUMN distributed_target_json TEXT');
-+    }
-+    if (!db.pragma('table_info(tool_call_records)').some(column => column.name === 'outcome_code')) {
-+      db.exec('ALTER TABLE tool_call_records ADD COLUMN outcome_code TEXT');
-+    }
-+    db.exec('CREATE INDEX IF NOT EXISTS idx_tool_call_outcome ON tool_call_records(outcome_code, started_at_ms) WHERE outcome_code IS NOT NULL');
-+  }).immediate();
- }
- 
- function startWatcher() {
-@@ -338,6 +341,18 @@ function detectCaller(args = {}) {
-   return { callerSignature: null, callerType: null };
- }
- 
-+// 只隔离执行旁路的审计写入；查询、权限过滤和显式初始化仍向调用方报告异常。
-+function bestEffortWrite(write) {
-+  return (...params) => {
-+    try {
-+      return write(...params);
-+    } catch (err) {
-+      console.warn(`[ToolCallRecordStore] ${write.name} failed:`, err?.code || err?.name || 'unknown');
-+      return null;
-+    }
-+  };
-+}
++test('dedupe skips adjacent hosted tool result batches without invoking fuzzy similarity', async () => {
++    const { ring, similarityCalls } = loadRingWithSimilaritySpy();
++    const first = batch('2026-12-31T23:00:01.000+08:00');
++    const second = batch('2026-12-31T23:00:02.000+08:00');
 +
- function beginRecord({ toolName, args, requestIp = null, sourceNode = null }) {
-   if (!shouldRecord(toolName, args)) return null;
- 
-@@ -349,6 +364,13 @@ function beginRecord({ toolName, args, requestIp = null, sourceNode = null }) {
-     arguments: args || {}
-   };
- 
-+  // river_context 是运行时注入载荷，不是可重放参数。扫描多模态前先投影。
-+  if (args && Object.hasOwn(args, 'river_context')) {
-+    const { river_context: river, ...recordedArgs } = args;
-+    callContent.arguments = recordedArgs;
-+    callContent.injected = { river_context: { omitted: true, count: Array.isArray(river) ? river.length : null } };
-+  }
++    const result = await ring._processOnlyMessagesForUpstream([first, second], 'Nova', 'Vchat', 'Spike', 0.98, null);
 +
-   const database = initDb();
-   database.prepare(`
-     INSERT INTO tool_call_records (
-@@ -770,9 +792,9 @@ module.exports = {
-   getConfig,
-   saveConfig,
-   getStatus,
--  beginRecord,
-+  beginRecord: bestEffortWrite(beginRecord),
-   recordDistributedTarget,
--  finishRecord,
-+  finishRecord: bestEffortWrite(finishRecord),
-   queryRecords,
-   getCardById,
-   getRecordById,
-```
-
-**File**: `modules/vcpLoop/toolExecutor.js` (modified, +1/-0)
-```diff
-@@ -450,6 +450,7 @@ class ToolExecutor {
-       const result = await this.pluginManager.processToolCall(name, args, clientIp, 'post', {
-         ...executionMeta,
-         archeryNoReply: !!archeryNoReply,
-+        toolCallRecordManaged: true,
-         toolCallRecordHandle: recordHandle
-       });
-       const processedResult = this._processResult(name, result);
-```
-
-**File**: `tests/distributedToolRecord.test.js` (modified, +29/-0)
-```diff
-@@ -55,3 +55,32 @@ test('distributed target survives record completion and is only returned by admi
-     assert.deepEqual(store.getRecordById(record.id), visibleRecord);
-     assert.equal(Object.hasOwn(store.queryRecords({ id: record.id, detail: true }).records[0], 'distributedTarget'), false);
- });
++    assert.equal(result.length, 2);
++    assert.deepEqual(Array.from(result, m => m.content), [first.content, second.content]);
++    assert.equal(similarityCalls.length, 0);
++});
 +
-+test('#844 audit projection and failed writes are isolated from callers', t => {
-+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vcp-audit-failure-'));
-+    const filename = require.resolve('../modules/toolCallRecordStore');
-+    const mod = { exports: {} };
-+    const env = { ...process.env, VCP_TOOL_CALL_RECORDS_DB_PATH: path.join(root, 'audit.db'), VCP_TOOL_CALL_RECORDS_CONFIG_PATH: path.join(root, 'config.json') };
-+    compileFunction(fs.readFileSync(filename, 'utf8'), ['require', 'module', '__dirname', 'process'], { filename })(
-+        createRequire(filename), mod, path.join(root, 'modules'), { env });
-+    const store = mod.exports;
-+    const db = new Database(store.DB_PATH);
-+    t.after(() => { db.close(); store.shutdown(); fs.rmSync(root, { recursive: true, force: true }); });
-+    fs.writeFileSync(store.CONFIG_PATH, JSON.stringify({ enabled: true, autoCleanupEnabled: false }));
-+    const river = Object.freeze(['private-history'.repeat(80000)]);
-+    const args = Object.freeze({ command: 'read', river_context: river });
-+    const handle = store.beginRecord({ toolName: 'demo', args });
-+    const raw = db.prepare('SELECT call_content_json FROM tool_call_records WHERE id=?').pluck().get(handle.id);
-+    assert.ok(raw.length < 512);
-+    assert.deepEqual(JSON.parse(raw), { tool_name: 'demo', arguments: { command: 'read' }, injected: { river_context: { omitted: true, count: 1 } } });
-+    assert.equal(args.river_context, river);
-+    const warnings = t.mock.method(console, 'warn', () => {});
-+    db.exec(`CREATE TRIGGER deny_start BEFORE INSERT ON tool_call_records BEGIN SELECT RAISE(ABORT, 'no insert'); END;
-+             CREATE TRIGGER deny_finish BEFORE UPDATE ON tool_call_records BEGIN SELECT RAISE(ABORT, 'no update'); END;`);
-+    assert.equal(store.beginRecord({ toolName: 'demo' }), null);
-+    assert.equal(store.finishRecord(handle, { success: true }), null);
-+    assert.equal(store.finishRecord(null, { success: false }), null);
-+    assert.equal(warnings.mock.callCount(), 2);
-+    db.exec('DROP TRIGGER deny_start; DROP TRIGGER deny_finish');
-+    assert.equal(store.finishRecord(handle, { success: true }), handle.id);
++test('dedupe skips pairs between a tool result batch and adjacent user messages', async () => {
++    const { ring, similarityCalls } = loadRingWithSimilaritySpy();
++    const toolBatch = batch('2026-12-31T23:00:03.000+08:00');
++    const sameUser = { role: 'user', content: toolBatch.content.trim() + ' 请帮我看看' };
++    const repeatedUser = { role: 'user', content: '请帮我看看这个报错' };
++
++    const result = await ring._processOnlyMessagesForUpstream(
++        [sameUser, toolBatch, repeatedUser, { ...toolBatch }, { ...repeatedUser }],
++        'Nova',
++        'Vchat',
++        'Spike',
++        0.98,
++        null
++    );
++
++    assert.equal(result.length, 5);
++    assert.equal(similarityCalls.length, 0);
++});
++
++test('dedupe still merges adjacent duplicate normal user messages', async () => {
++    const { ring, similarityCalls } = loadRingWithSimilaritySpy();
++    const msg = { role: 'user', content: '你好，帮我查一下配置' };
++
++    const result = await ring._processOnlyMessagesForUpstream([msg, { ...msg }], 'Nova', 'Vchat', 'Spike', 0.98, null);
++
++    assert.equal(result.length, 1);
++    assert.equal(similarityCalls.length, 1);
++});
++
++test('dedupe does not treat multimodal user messages containing batch text as tool batches', async () => {
++    const { ring, similarityCalls } = loadRingWithSimilaritySpy();
++    const toolBatch = batch('2026-12-31T23:00:04.000+08:00');
++    const imageWithBatch = {
++        role: 'user',
++        content: [
++            { type: 'text', text: toolBatch.content },
++            { type: 'image_url', image_url: { url: 'data:image/png;base64,AAAA' } }
++        ]
++    };
++
++    const result = await ring._processOnlyMessagesForUpstream(
++        [imageWithBatch, { ...imageWithBatch }],
++        'Nova',
++        'Vchat',
++        'Spike',
++        0.98,
++        null
++    );
++
++    assert.equal(result.length, 1);
++    assert.equal(similarityCalls.length, 1);
 +});
 ```
 
-**File**: `tests/internalPluginMethods.test.js` (modified, +4/-2)
+---
+
+### Incident Patch 3: `fdc1732e` (2026-12-31)
+**Commit Message**: Merge pull request #854 from InSciTech/fix/rag-skip-hosted-tool-result-batch
+
+fix(rag): 识别并跳过独立 user 托管工具返回批次，避免误作真人提问与污染历史向量
+
+**File**: `Plugin/RAGDiaryPlugin/ContextVectorManager.js` (modified, +3/-1)
 ```diff
-@@ -5,7 +5,7 @@ test.after(() => require.cache[require.resolve('../Plugin')]?.exports.toolApprov
- const assert = require('node:assert/strict');
- const bridge = require('../Plugin/VCPToolBridge/index.js');
+@@ -11,6 +11,7 @@ const crypto = require('crypto');
+ const { extractTextFromContent } = require('./MessageContentUtils');
+ const { projectContextEmbeddingInput } = require('../../modules/contextEmbeddingInput');
+ const { isMetaThinkingV3Message } = require('../../modules/messageProcessor');
++const { isToolResultBatchMessage } = require('../../modules/toolResultBatch');
  
--test('internal plugins keep backend discovery and stay out of model calls', async () => {
-+test('internal plugins keep backend discovery and stay out of model calls', async t => {
-     const ToolExecutor = require('../modules/vcpLoop/toolExecutor');
-     const manager = Object.create(require('../Plugin'));
-     const internal = {
-@@ -40,7 +40,9 @@ test('internal plugins keep backend discovery and stay out of model calls', asyn
-     assert.equal(timed.error, result.error);
-     // A route can resolve to a different manifest than the original name.
-     manager.distributedRouter = { prepareToolCall: () => ({ plugin: internal }) };
-+    const begin = t.mock.method(require('../modules/toolCallRecordStore'), 'beginRecord', () => null);
-     await assert.rejects(manager.processToolCall(normal.name, args, null, 'post', {
--        toolCallRecordHandle: {}
-+        toolCallRecordManaged: true, toolCallRecordHandle: null
-     }), /未开放模型调用/);
-+    assert.equal(begin.mock.callCount(), 0);
- });
+ class ContextVectorManager {
+     constructor(plugin, maxVectorMapSize = 1000) {
+@@ -54,6 +55,7 @@ class ContextVectorManager {
+             msg.__vcpMetaThinkingV3__
+             || /^\s*\[系统/.test(text)
+             || /^\s*<!--\s*VCP_TOOL_PAYLOAD\s*-->/.test(text)
++            || isToolResultBatchMessage(msg)
+         ) {
+             return true;
+         }
+@@ -63,7 +65,7 @@ class ContextVectorManager {
+                 if (!next || next.role === 'assistant') break;
+                 if (next.role !== 'user' || next.__vcpMetaThinkingV3__ || isMetaThinkingV3Message(next)) continue;
+                 const nextText = this._extractContent(next);
+-                if (/^\s*\[系统/.test(nextText) || /^\s*<!--\s*VCP_TOOL_PAYLOAD\s*-->/.test(nextText)) continue;
++                if (/^\s*\[系统/.test(nextText) || /^\s*<!--\s*VCP_TOOL_PAYLOAD\s*-->/.test(nextText) || isToolResultBatchMessage(next)) continue;
+                 return true;
+             }
+         }
+```
+
+**File**: `modules/messageProcessor.js` (modified, +2/-1)
+```diff
+@@ -1,4 +1,5 @@
+ const { projectContextEmbeddingInput } = require('./contextEmbeddingInput');
++const { isToolResultBatchMessage } = require('./toolResultBatch');
+ const {
+     computeSurvivingIntentBindings,
+     recordPostReplaceIntentHash,
+@@ -294,7 +295,7 @@ function resolveLatestIntentMessage(messages, options = {}) {
+             continue;
+         }
+ 
+-        if (skipToolPayload && VCP_TOOL_PAYLOAD_PREFIX_REGEX.test(rawContent.trim())) {
++        if (skipToolPayload && (VCP_TOOL_PAYLOAD_PREFIX_REGEX.test(rawContent.trim()) || isToolResultBatchMessage(message))) {
+             continue;
+         }
+ 
+```
+
+**File**: `modules/toolResultBatch.js` (modified, +77/-1)
+```diff
+@@ -6,6 +6,8 @@ const { projectNativeToolResultMedia } = require('./nativeToolResultMedia.js');
+ let lastTimestampMs = 0;
+ const START_PREFIX = '<<<[VCP_TOOL_BATCH_START:';
+ const END_PREFIX = '<<<[VCP_TOOL_BATCH_END:';
++const ROLE_DIVIDE_USER_OPEN = '<<<[ROLE_DIVIDE_USER]>>>';
++const ROLE_DIVIDE_USER_CLOSE = '<<<[END_ROLE_DIVIDE_USER]>>>';
+ const timestampPattern = '\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}(?:Z|[+-]\\d{2}:\\d{2})';
+ let cachedTimezone;
+ let cachedFormatter;
+@@ -62,6 +64,74 @@ function findBatchEnd(text, match) {
+     return index === -1 ? text.length : index + marker.length;
+ }
+ 
++function skipAsciiAndUnicodeWhitespace(text, start) {
++    let cursor = start;
++    while (cursor < text.length && /\s/.test(text[cursor])) cursor++;
++    return cursor;
++}
++
++/**
++ * O(N) zero-backtracking check: true only when the entire text consists of
++ * 1..N strictly paired tool-result batch blocks (with optional paired
++ * ROLE_DIVIDE_USER wrappers) separated solely by whitespace.
++ * Aligns token pairing with frontend toolBatchRegions / Rust content.rs.
++ */
++function isWholeToolResultBatchText(text) {
++    if (typeof text !== 'string' || !text) return false;
++    let cursor = skipAsciiAndUnicodeWhitespace(text, 0);
++    let batchCount = 0;
++    let inRoleWrapper = false;
++    let wrapperBatchCount = 0;
++
++    while (cursor < text.length) {
++        if (text.startsWith(ROLE_DIVIDE_USER_OPEN, cursor)) {
++            if (inRoleWrapper) return false;
++            inRoleWrapper = true;
++            wrapperBatchCount = 0;
++            cursor = skipAsciiAndUnicodeWhitespace(text, cursor + ROLE_DIVIDE_USER_OPEN.length);
++            continue;
++        }
++        if (text.startsWith(ROLE_DIVIDE_USER_CLOSE, cursor)) {
++            if (!inRoleWrapper || wrapperBatchCount === 0) return false;
++            inRoleWrapper = false;
++            cursor = skipAsciiAndUnicodeWhitespace(text, cursor + ROLE_DIVIDE_USER_CLOSE.length);
++            continue;
++        }
++        if (!text.startsWith(START_PREFIX, cursor)) return false;
++        const tokenStart = cursor + START_PREFIX.length;
++        const tokenEnd = text.indexOf(']>>>', tokenStart);
++        if (tokenEnd <= tokenStart) return false;
++        const token = text.slice(tokenStart, tokenEnd);
++        if (!token.trim() || /[\]\r\n]/.test(token)) return false;
++        const bodyStart = tokenEnd + 4;
++        const endMarker = `${END_PREFIX}${token}]>>>`;
++        const endIndex = text.indexOf(endMarker, bodyStart);
++        if (endIndex === -1) return false;
++        batchCount++;
++        if (inRoleWrapper) wrapperBatchCount++;
++        cursor = skipAsciiAndUnicodeWhitespace(text, endIndex + endMarker.length);
++    }
++
++    return batchCount > 0 && !inRoleWrapper;
++}
++
++/**
++ * Message-level predicate for standalone hosted tool-result batch `user` messages.
++ * Multimodal arrays with non-text parts (e.g. screenshot + pasted batch) return false.
++ */
++function isToolResultBatchMessage(message) {
++    if (!message || message.role !== 'user') return false;
++    const content = message.content;
++    if (typeof content === 'string') return isWholeToolResultBatchText(content);
++    if (Array.isArray(content)) {
++        return content.length === 1
++            && content[0]?.type === 'text'
++            && typeof content[0].text === 'string'
++            && isWholeToolResultBatchText(content[0].text);
++    }
++    return false;
++}
++
+ /**
+  * Project only wrapper boundaries, never protocol-looking text inside a payload.
+  * This is structural recognition, not authentication of server origin.
+@@ -174,5 +244,11 @@ async function buildToolPayloadMessage(groups, translateMedia) {
+ }
+ 
+ module.exports = {
+-    formatToolResultBatch, createBatchStartScanner, findBatchEnd, projectToolBatchForUpstream, buildToolPayloadMessage
++    formatToolResultBatch,
++    createBatchStartScanner,
++    findBatchEnd,
++    isWholeToolResultBatchText,
++    isToolResultBatchMessage,
++    projectToolBatchForUpstream,
++    buildToolPayloadMessage
+ };
+\ No newline at end of file
+```
+
+**File**: `tests/toolResultBatch.test.js` (modified, +114/-2)
+```diff
+@@ -2,7 +2,15 @@
+ const test = require('node:test');
+ const assert = require('node:assert/strict');
+ const { Readable } = require('node:stream');
+-const { formatToolResultBatch, createBatchStartScanner, findBatchEnd } = require('../modules/toolResultBatch');
++const {
++    formatToolResultBatch,
++    createBatchStartScanner,
++    findBatchEnd,
++    isWholeToolResultBatchText,
++    isToolResultBatchMessage
++} = require('../modules/toolResultBatch');
++const { resolveLatestIntentMessage, isMetaThinkingV3Message } = require('../modules/messageProcessor');
++const ContextVectorManager = require('../Plugin/RAGDiaryPlugin/ContextVectorManager');
+ const roleDivider = require('../modules/roleDivider');
+ const StreamHandler = require('../modules/handlers/streamHandler');
+ const NonStreamHandler = require('../modules/handlers/nonStreamHandler');
+@@ -131,4 +139,108 @@ for (const stream of [false, true]) {
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
++
++test('isWholeToolResultBatchText handles adversarial cases strictly in linear time', () => {
++    const batch = (tok, body = '[本轮工具调用摘要:]\nDemo 调用成功。\n[本轮工具调用摘要结束]') =>
++        `<<<[VCP_TOOL_BATCH_START:${tok}]>>>\n${body}\n<<<[VCP_TOOL_BATCH_END:${tok}]>>>`;
++    const b1 = batch('2026-12-30T18:03:22.926+08:00');
++    const b2 = batch('fc_2');
++    const b1Other = batch('2026-12-30T18:03:22.926+08:00', 'second');
++
++    // True cases
++    assert.equal(isWholeToolResultBatchText(b1), true);
++    assert.equal(isWholeToolResultBatchText(`  \n${b1}\n  `), true);
++    assert.equal(isWholeToolResultBatchText(`${b1}\n\n${b2}`), true);
++    assert.equal(isWholeToolResultBatchText(`<<<[ROLE_DIVIDE_USER]>>>\n${b1}\n<<<[END_ROLE_DIVIDE_USER]>>>`), true);
++    assert.equal(isWholeToolResultBatchText(`<<<[ROLE_DIVIDE_USER]>>>\n${b1}\n${b2}\n<<<[END_ROLE_DIVIDE_USER]>>>`), true);
++    assert.equal(isWholeToolResultBatchText(batch('outer', `源码引用 ${b2}`)), true);
++
++    // False cases (must never swallow human text or malformed wrappers)
++    assert.equal(isWholeToolResultBatchText(`${b1}\n用户夹心提问\n${b2}`), false);
++    assert.equal(isWholeToolResultBatchText(`${b1}\n用户夹心提问\n${b1Other}`), false);
++    assert.equal(isWholeToolResultBatchText(`前置提问\n${b1}`), false);
++    assert.equal(isWholeToolResultBatchText(`${b1}\n后置提问`), false);
++    assert.equal(isWholeToolResultBatchText(b1.slice(0, -10)), false);
++    assert.equal(isWholeToolResultBatchText(`<<<[ROLE_DIVIDE_USER]>>>\n${b1}`), false);
++    assert.equal(isWholeToolResultBatchText(`${b1}\n<<<[END_ROLE_DIVIDE_USER]>>>`), false);
++    assert.equal(isWholeToolResultBatchText('<<<[ROLE_DIVIDE_USER]>>>\n<<<[END_ROLE_DIVIDE_USER]>>>'), false);
++    assert.equal(isWholeToolResultBatchText(`<<<[ROLE_DIVIDE_USER]>>>\n<<<[ROLE_DIVIDE_USER]>>>\n${b1}\n<<<[END_ROLE_DIVIDE_USER]>>>\n<<<[END_ROLE_DIVIDE_USER]>>>`), false);
++    assert.equal(isWholeToolResultBatchText(batch('   ')), false);
++    assert.equal(isWholeToolResultBatchText(batch('a]b')), false);
++    assert.equal(isWholeToolResultBatchText(batch('a\nb')), false);
++    assert.equal(isWholeToolResultBatchText('【工具返回批次开始｜时间：2026-12-30T18:03:22.926+08:00】\n摘要\n【工具返回批次结束｜时间：2026-12-30T18:03:22.926+08:00】'), false);
++    assert.equal(isWholeToolResultBatchText('[本轮工具调用摘要:]\nDemo 调用成功。\n[本轮工具调用摘要结束]'), false);
++
++    // Linear-time anti-ReDoS sanity check (would hang with backtracking regexes)
++    const repeatedSame = Array.from({ length: 20 }, () => b1).join('\n') + '!';
++    const t0 = Date.now();
++    assert.equal(isWholeToolResultBatchText(repeatedSame), false);
++    assert.ok(Date.now() - t0 < 50, 'must complete linearly without catastrophic backtracking');
++});
++
++test('isToolResultBatchMessage guards roles and multimodal arrays', () => {
++    const raw = formatToolResultBatch(['[本轮工具调用摘要:]\nDemo 调用成功。\n[本轮工具调用摘要结束]'], false);
++    assert.equal(isToolResultBatchMessage({ role: 'user', content: raw }), true);
++    assert.equal(isToolResultBatchMessage({ role: 'assistant', content: raw }), false);
++    assert.equal(isToolResultBatchMessage({ role: 'user', content: [{ type: 'text', text: raw }] }), true);
++    assert.equal(isToolResultBatchMessage({
++        role: 'user',
++        content: [{ type: 'text', text: raw }, { type: 'image_url', image_url: { url: 'https://example.com/a.png' } }]
++    }), false);
++    assert.equal(isToolResultBatchMessage({
++        role: 'user',
++        content: [{ type: 'text', text: raw }, { type: 'text', text: '这是什么？' }]
++    }), false);
++});
++
++test('resolveLatestIntentMessage and ContextVectorManager skip standalone hosted tool batches', async () => {
++    const batch = formatToolResultBatch(['[本轮工具调用摘要:]\nWeatherReporter 调用成功 (记录ID: tcr-1)。\n[本轮工具调用摘要结束]'], false);
++    const messages = [
++        { role: 'user', content: '帮我查一下苍南明天天气怎么样' },
++        { role: 'assistant', content: '我帮你查一下。' },
++        { role: 'user', content: batch },
++        { role: 'assistant', content: '[Nova的发言]: 分身回信' },
++        { role: 'user', content: '[系统提示:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #861** (closed): feat(timeline): 支持按月（默认）与按天可调节时间尺度及总览条目上限 (@qGesPenSTp)
+- **PR #858** (closed): add: Toolbox 管理器的每个映射单独添加折叠开关 (@Wooden-Gear)
+- **PR #855** (2026-12-31): fix(onering): 邻近去重跳过托管工具返回批次，避免误删回执与模糊匹配卡顿 (@InSciTech)
+- **PR #854** (2026-12-31): fix(rag): 识别并跳过独立 user 托管工具返回批次，避免误作真人提问与污染历史向量 (@InSciTech)
 - **PR #852** (2026-12-31): feat(VMP): 详细程度后缀、默认快速档、默认参数面板与模型预设 (@CI-IISATO)
 - **PR #851** (2026-12-31): 修复 Toolbox 管理器对子目录映射路径的校验误报；Toolbox 路径映射支持全部 mklink 类型 (@Wooden-Gear)
-- **PR #848** (2026-12-31): fix(VideoGenerator): 视频下载失败时重试，不再留下半截文件 (@samuelxiong630)
-- **PR #847** (2026-12-31): fix(ScheduleBriefing): keep date-only schedules until the day ends (@ahad-hossin)
-- **PR #846** (2026-12-31): TimeGrain: 为成员接口增加动态 aliases 字段 (@934842025)
-- **PR #845** (2026-12-31): feat(TimeGrain): 升级至 v1.1.3（尾部动态注入保护前缀缓存，兼容记忆思维托盘与断点压缩） (@atmyrx)
 
 ---
 
@@ -2885,36 +2269,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic inject
+## X. Empirical Invariant Guard in dynamicToolRegistry.test.js
 
 **RULE**:
-When implementing operations in `AdminPanel-Vue/src/api/timeGrain.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/dynamicToolRegistry.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2c804af7`: TimeGrain): upgrade to v1.1.3 (preserve LLM prefix cache via tail dynamic injection & MemoryThinkingTray compatibility). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `620d16cb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AdminPanel-Vue/src/api/timeGrain.ts`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/dynamicToolRegistry.test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-  placement?: "tail" | "inline";
-  placement?: "tail" | "inline";
-  tailInserted?: boolean;
-  systemPrefixHash?: string;
-  systemPrefixStable?: boolean;
-  systemPrefixStreak?: number;
+    // Only the public tool configuration is watched. Vault-backed settings are loaded separately.
+    assert.deepEqual(watchedDirs, [canonicalToolConfigsDir]);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    const canonicalPrivateDir = fsSync.realpathSync.native(privateConfigDir);
+    assert.equal(watchedDirs.includes(canonicalToolConfigsDir), true);
+    assert.equal(watchedDirs.includes(canonicalPrivateDir), true);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2c804af7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `620d16cb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

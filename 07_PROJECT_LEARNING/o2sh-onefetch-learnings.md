@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source**: github ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
-> **Source Version**: `071b4390`  
+> **Source Version**: `4ee71e9e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T00:21:03.325Z  
+> **Timestamp**: 2027-01-01T23:58:56.209Z  
 > **Learning ID**: `learn-github-o2sh-onefetch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T00:21:03.136Z  
+> **Harvest Timestamp**: 2027-01-01T23:58:56.199Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12129 stars
+- **Stars / Engagement**: 12133 stars
 
 ---
 
@@ -534,47 +534,43 @@ mod test {
 use super::FieldView;
 use crate::data::fields::activity::Activity;
 use crate::render::RenderOptions;
-use crate::render::colors::ansi_color;
 use crate::render::text::{Line, Segment};
 
+const NO_COMMITS: char = '·';
 const BARS: [char; 8] = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
 
 impl FieldView for Activity {
     fn value(&self, options: &RenderOptions) -> Vec<Line> {
-        let period = match self.commits_by_month.len() {
-            12 => "1y".to_string(),
-            months => format!("{months}m"),
-        };
-        let summary = match self.total() {
-            1 => format!("1 commit ({period})"),
-            n => format!("{} commits ({period})", options.number(&n)),
+        let commits = match self.total() {
+            1 => "1 commit".to_string(),
+            n => format!("{} commits", options.number(&n)),
         };
         vec![Line::from(vec![
-            // Green, like a contribution graph, whatever the language.
-            Segment::new(sparkline(&self.commits_by_month)).color(ansi_color(2)),
-            Segment::new(format!(" {summary}")),
+            Segment::new(sparkline(&self.commits_by_month)),
+            Segment::new(format!(" {commits}")),
         ])]
     }
 
     fn key(&self) -> String {
-        "Activity".into()
+        match self.commits_by_month.len() {
+            12 => "Activity (1y)".into(),
+            months => format!("Activity ({months}m)"),
+        }
     }
 }
 
-/// One bar per month, scaled to the busiest month. Months without commits get
-/// the lowest bar and any month with commits at least the second lowest, so a
-/// single commit still shows.
+/// One bar per month, scaled to the busiest month. Months without commits get a
+/// dot instead of a bar.
 fn sparkline(counts: &[usize]) -> String {
     let max = counts.iter().copied().max().unwrap_or(0);
     counts
         .iter()
         .map(|&count| {
             if count == 0 {
-                return BARS[0];
+                return NO_COMMITS;
             }
-            let steps = BARS.len() - 1;
-            let level = (count * steps).div_ceil(max);
-            BARS[level]
+            let level = (count * BARS.len()).div_ceil(max);
+            BARS[level - 1]
         })
         .collect()
 }
@@ -585,32 +581,29 @@ mod test {
     use rstest::rstest;
 
     #[rstest]
-    #[case(&[0, 0, 0], "▁▁▁")]
-    #[case(&[0, 1, 7], "▁▂█")]
-    #[case(&[1, 100, 50], "▂█▅")]
+    #[case(&[0, 0, 0], "···")]
+    #[case(&[0, 1, 4, 8], "·▁▄█")]
+    #[case(&[1, 100, 50], "▁█▄")]
     #[case(&[3, 3, 3], "███")]
     fn test_sparkline(#[case] counts: &[usize], #[case] expected: &str) {
         assert_eq!(sparkline(counts), expected);
     }
 
     #[rstest]
-    #[case(vec![0; 12], "▁▁▁▁▁▁▁▁▁▁▁▁", " 0 commits (1y)")]
-    #[case(vec![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "▁▁▁▁▁▁▁▁▁▁▁█", " 1 commit (1y)")]
-    #[case(vec![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2], "▁▁▁▁▁▁▁▁▁▁▅█", " 3 commits (1y)")]
-    #[case(vec![0, 1, 2, 0, 0, 4], "▁▃▅▁▁█", " 7 commits (6m)")]
-    #[case(vec![1, 0, 0], "█▁▁", " 1 commit (3m)")]
+    #[case(vec![0; 12], "Activity (1y)", "············", " 0 commits")]
+    #[case(vec![0, 1, 2, 0, 0, 4], "Activity (6m)", "·▂▄··█", " 7 commits")]
+    #[case(vec![1, 0, 0], "Activity (3m)", "█··", " 1 commit")]
     fn test_display_activity(
         #[case] commits_by_month: Vec<usize>,
+        #[case] key: &str,
         #[case] bars: &str,
-        #[case] summary: &str,
+        #[case] total: &str,
     ) {
         let activity = Activity { commits_by_month };
+        assert_eq!(activity.key(), key);
         assert_eq!(
             activity.value(&RenderOptions::default()),
-            vec![Line::from(vec![
-                Segment::new(bars).color(ansi_color(2)),
-                Segment::new(summary),
-            ])]
+            vec![Line::from(vec![Segment::new(bars), Segment::new(total),])]
         );
     }
 }
@@ -1091,50 +1084,169 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `071b4390` (2026-12-27)
-**Commit Message**: fix(title): read the username from user.name (#2004)
+### Incident Patch 1: `4ee71e9e` (2027-01-01)
+**Commit Message**: fix(data): strip CRLF from git version title (#2003)
 
+Co-authored-by: o2sh <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `src/data/title.rs` (modified, +3/-3)
+**File**: `src/data/title.rs` (modified, +1/-1)
 ```diff
-@@ -18,9 +18,9 @@ impl Title {
- }
+@@ -28,7 +28,7 @@ fn get_git_version() -> String {
+     let version = std::process::Command::new("git").arg("--version").output();
  
- fn get_git_username(repo: &Repository) -> String {
--    repo.committer()
--        .and_then(Result::ok)
--        .map(|c| c.name.to_string())
-+    repo.config_snapshot()
-+        .string("user.name")
-+        .map(|name| name.to_string())
-         .unwrap_or_default()
+     match version {
+-        Ok(v) => String::from_utf8_lossy(&v.stdout).replace('\n', ""),
++        Ok(v) => String::from_utf8_lossy(&v.stdout).trim_end().to_string(),
+         Err(_) => String::new(),
+     }
  }
- 
 ```
 
-**File**: `tests/fixtures/make_repo.sh` (modified, +1/-3)
+---
+
+### Incident Patch 2: `cc4340be` (2027-01-01)
+**Commit Message**: fix(licenses): detect license files that are not UTF-8 (#2006)
+
+**File**: `src/data/fields/licenses.rs` (modified, +15/-4)
 ```diff
-@@ -5,9 +5,7 @@ cd repo
+@@ -39,8 +39,9 @@ impl Detector {
+                         .is_some_and(is_license_file)
+             })
+             .filter_map(|entry| {
+-                let contents = fs::read_to_string(entry).unwrap_or_default();
+-                self.analyze(&contents)
++                fs::read(entry)
++                    .ok()
++                    .and_then(|contents| self.analyze(&contents))
+             })
+             .collect::<Vec<_>>();
  
- git init -q
+@@ -52,8 +53,10 @@ impl Detector {
+         Ok(licenses)
+     }
  
--# BOTH NAME AND EMAIL ARE NEEDED FOR RECOGNITION
--git config --local --add "committer.name" "onefetch-committer-name"
--git config --local --add "committer.email" "onefetch-committer-email@onefetch.com"
-+git config --local --add "user.name" "onefetch-committer-name"
+-    fn analyze(&self, text: &str) -> Option<String> {
+-        let matched = self.store.analyze(&TextData::from(text));
++    fn analyze(&self, contents: &[u8]) -> Option<String> {
++        // License files may use a legacy encoding, often for a name such as "André".
++        let text = String::from_utf8_lossy(contents);
++        let matched = self.store.analyze(&TextData::from(text.as_ref()));
  
- git remote add origin https://github.com/user/repo.git
+         if matched.score >= MIN_THRESHOLD {
+             Some(self.names(matched.name))
+@@ -109,6 +112,14 @@ mod test {
+         Ok(())
+     }
  
++    #[test]
++    fn test_analyze_license_not_utf8() -> Result<()> {
++        let mut contents = b"Copyright (c) 1998 Andr\xe9\n\n".to_vec();
++        contents.extend(fs::read("LICENSE.md")?);
++        assert_eq!(Detector::new()?.analyze(&contents), Some("MIT".to_owned()));
++        Ok(())
++    }
++
+     #[test]
+     fn test_is_license_file() {
+         for file_name in &LICENSE_FILES {
+```
+
+---
+
+### Incident Patch 3: `f717d6c0` (2026-12-31)
+**Commit Message**: Revert "fix(languages): leave the `.git` directory out of `--include-hidden`" (#2008)
+
+This reverts commit fcb01d2eb17ed94830ba6dc5e426cea723e4326a.
+
+`.git` is a hidden directory, so it is already skipped unless
+`--include-hidden` is passed. Excluding it on every run is redundant and
+suggests that it was counted by default.
+
+With `--include-hidden`, hooks installed in `.git` are counted again.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `src/data/loc.rs` (modified, +1/-6)
+```diff
+@@ -82,12 +82,7 @@ fn get_locs(
+         hidden: Some(include_hidden),
+         ..tokei::Config::default()
+     };
+-    // `.git` is hidden too, but the hooks in it are not part of the project.
+-    let ignored: Vec<&str> = globs_to_exclude
+-        .iter()
+-        .map(AsRef::as_ref)
+-        .chain([".git"])
+-        .collect();
++    let ignored: Vec<&str> = globs_to_exclude.iter().map(AsRef::as_ref).collect();
+     languages.get_statistics(&[&dir], &ignored, &tokei_config);
+     languages
+ }
+```
+
+**File**: `tests/fixtures/make_repo_with_hooks.sh` (removed, +0/-17)
+```diff
+@@ -1,17 +0,0 @@
+-set -eu -o pipefail
+-
+-mkdir repo_with_hooks
+-cd repo_with_hooks
+-
+-git init -q
+-git checkout -b main
+-
+-echo 'fn main() {}' > main.rs
+-mkdir .github
+-echo 'echo ci' > .github/ci.sh
+-git add .
+-git commit -q -m c1
+-
+-# What `git lfs install` leaves behind
+-mkdir -p .git/hooks
+-printf '#!/bin/sh\ngit lfs pre-push "$@"\n' > .git/hooks/pre-push
+```
+
+**File**: `tests/repo.rs` (modified, +0/-25)
+```diff
+@@ -345,28 +345,3 @@ fn test_repo_without_code() -> Result<()> {
+     let _info = build_info(&info_options).expect("no error");
+     Ok(())
+ }
+-
+-#[test]
+-fn test_include_hidden_leaves_out_the_git_directory() -> Result<()> {
+-    let repo = named_repo("make_repo_with_hooks.sh", "repo_with_hooks")?;
+-    let cli: Cli = Cli {
+-        input: repo.path().to_path_buf(),
+-        info: InfoArgs {
+-            include_hidden: true,
+-            ..Default::default()
+-        },
+-        ..Default::default()
+-    };
+-    let (info_options, _) = options::new(cli, Config::default())?;
+-    let info = serde_json::to_value(build_info(&info_options)?)?;
+-    let lines_of_code = info["infoFields"]
+-        .as_array()
+-        .and_then(|fields| fields.iter().find_map(|field| field.get("LocInfo")));
+-    // `main.rs` and `.github/ci.sh`, but not the hook in `.git/hooks`.
+-    assert_eq!(
+-        lines_of_code,
+-        Some(&serde_json::json!({ "linesOfCode": 2 }))
+-    );
+-
+-    Ok(())
+-}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2010** (2026-12-31): feat(activity): show empty months as dots and the window in the key (@o2sh)
+- **PR #2009** (2026-12-31): fix: no escape codes when piped or when NO_COLOR is set (@o2sh)
+- **PR #2008** (2026-12-31): fix(languages): leave the `.git` directory out of `--include-hidden` (@karthikodes)
+- **PR #2006** (2027-01-01): fix(licenses): detect license files that are not UTF-8 (@glime32)
 - **PR #2004** (2026-12-27): fix(title): read the username from user.name (@o2sh)
-- **PR #2000** (2026-12-26): chore(deps): Update site (@renovate[bot])
-- **PR #1999** (2026-12-26): chore(deps): Update Rust crate rustix to 1.1.7 (@renovate[bot])
-- **PR #1998** (2026-12-26): refactor(pending): remove colors from staged and unstaged counts (@o2sh)
-- **PR #1997** (2026-12-26): fix(head): show the upstream branch instead of the push target (@karthikodes)
-- **PR #1996** (2026-12-25): refactor(render): simplify text styling (@o2sh)
+- **PR #2003** (2027-01-01): fix(data): strip CRLF from git version title (@dashitongzhi)
 
 ---
 
@@ -1154,13 +1266,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. title): read the username from user.name
+## X. data): strip CRLF from git version title
 
 **RULE**:
 When implementing operations in `src/data/title.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `071b4390`: title): read the username from user.name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4ee71e9e`: data): strip CRLF from git version title. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/data/title.rs`.
@@ -1168,18 +1280,14 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    repo.config_snapshot()
-        .string("user.name")
-        .map(|name| name.to_string())
+        Ok(v) => String::from_utf8_lossy(&v.stdout).trim_end().to_string(),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    repo.committer()
-        .and_then(Result::ok)
-        .map(|c| c.name.to_string())
+        Ok(v) => String::from_utf8_lossy(&v.stdout).replace('\n', ""),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `071b4390` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4ee71e9e` are properly handled with clean fallback behavior.

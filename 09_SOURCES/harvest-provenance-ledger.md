@@ -23515,3 +23515,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-alissonerdx-magi-2-comfyui` | `https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI` | `hf-alisson` | Multi-dimensional audit evidence | 2027-01-01T23:40:31.156Z |
 | `learn-huggingface-jesdga-qwen4-35b-a3b-basalt` | `https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt` | `hf-jesdga-` | Multi-dimensional audit evidence | 2027-01-01T23:40:34.162Z |
 | `learn-dom-d-b96f3318` | `project://hf-alissonerdx-magi-2-comfyui` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-alissonerdx-magi-2-comfyui-learnings.md` | 2027-01-01T23:41:27.093Z |
+| `learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf` | `https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF` | `hf-sergiog` | Multi-dimensional audit evidence | 2027-01-01T23:58:55.708Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `4ee71e9e` | Multi-dimensional audit evidence | 2027-01-01T23:58:58.898Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `620d16cb` | Multi-dimensional audit evidence | 2027-01-01T23:59:13.133Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fe67a3f9` | Multi-dimensional audit evidence | 2027-01-01T23:59:14.242Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T23:40:34.176Z",
+  "last_updated": "2027-01-01T23:59:14.257Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "e334622ff6224da4ef5e46feaf88cb2e1753b4a2d86f741659981e663accf325",
-      "verified_at": "2027-01-01T22:49:02.605Z",
+      "content_hash": "1a8b50008716b2cf4fa5ff80e799bae68973fc670051183fec19c88225bdc9fd",
+      "verified_at": "2027-01-01T23:59:14.256Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T22:49:02.605Z"
+      "last_updated": "2027-01-01T23:59:14.256Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4612,14 +4612,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "9a2cf202b16729d7ec77f953ebd81dc41b6c0b0f0456b56591cd1da4e7cb5e43",
-      "verified_at": "2026-12-31T13:03:17.085Z",
+      "content_hash": "4f6b3fe6b79d9f68204c7f7da48754d7f9aa4bb72c678d660d9678d0afed2349",
+      "verified_at": "2027-01-01T23:59:13.146Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T13:03:17.085Z"
+      "last_updated": "2027-01-01T23:59:13.146Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -6112,14 +6112,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-o2sh-onefetch",
-      "content_hash": "608e1ea6e30bf3114f05fccc7018452481988019b707285df537922a4eaf1669",
-      "verified_at": "2026-12-29T00:21:05.812Z",
+      "content_hash": "a9d92b70c212ec6b94205eb7b8b9f6fc043c02469774e66c23c5588e4ce1c895",
+      "verified_at": "2027-01-01T23:58:58.913Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T00:21:05.812Z"
+      "last_updated": "2027-01-01T23:58:58.913Z"
     },
     "RunanywhereAI/runanywhere-sdks": {
       "repository": "RunanywhereAI/runanywhere-sdks",
@@ -21982,14 +21982,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
-      "content_hash": "49d841aa0f82936a5496cb7445bdc1194b45bb79ad4851bbb0bb8a35342c4da1",
-      "verified_at": "2026-12-18T15:15:41.975Z",
+      "content_hash": "11b4e884de22628ee690f5d30394281de6a84392b34a0c47f2a56334f655c2aa",
+      "verified_at": "2027-01-01T23:58:55.722Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T15:15:41.975Z"
+      "last_updated": "2027-01-01T23:58:55.722Z"
     },
     "SyzygyResearch/Majorana-1": {
       "repository": "SyzygyResearch/Majorana-1",

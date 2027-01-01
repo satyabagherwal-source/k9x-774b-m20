@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T23:40:34.171Z",
-  "total_cycles_completed": 22006,
-  "total_learnings_persisted": 22006,
-  "total_rules_promoted": 18411,
+  "last_updated": "2027-01-01T23:59:14.252Z",
+  "total_cycles_completed": 22010,
+  "total_learnings_persisted": 22010,
+  "total_rules_promoted": 18414,
   "history": [
-    {
-      "timestamp": "2027-01-01T03:38:57.573Z",
-      "repository": "ytsaurus/ytsaurus",
-      "learningId": "learn-github-ytsaurus-ytsaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T03:57:06.576Z",
-      "repository": "baidu/ERNIE-5.5-Flash-Preview",
-      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T03:57:14.033Z",
-      "repository": "meta/folly",
-      "learningId": "learn-github-meta-folly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T04:09:40.686Z",
-      "repository": "AtomicChat/Inkling-2-Mini-GGUF",
-      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T04:09:43.658Z",
       "repository": "google/tcmalloc",
@@ -1403,6 +1375,34 @@
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",
       "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:58:55.718Z",
+      "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+      "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:58:58.908Z",
+      "repository": "o2sh/onefetch",
+      "learningId": "learn-github-o2sh-onefetch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:59:13.142Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:59:14.252Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

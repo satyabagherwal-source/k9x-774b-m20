@@ -23482,3 +23482,7 @@
 | `CYCLE-20270101-YI3X` | `2027-01-01T23:40:31.149Z` | `Alissonerdx/MAGI-2-ComfyUI` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-magi-2-comfyui-learnings.md` | Yes (`63209a5e...`) |
 | `CYCLE-20270101-YKFF` | `2027-01-01T23:40:34.155Z` | `jesdga/Qwen4-35B-A3B-Basalt` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md` | Yes (`e874848f...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T23:41:27.093Z` | `hf-alissonerdx-magi-2-comfyui` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B96F3318` [Domain D] | Yes (`b1c7ec4f...`) |
+| `CYCLE-20270101-M6DX` | `2027-01-01T23:58:55.701Z` | `sergiogmn/Qwen4-35B-A3B-Cyber-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md` | Yes (`11b4e884...`) |
+| `CYCLE-20270101-M8UJ` | `2027-01-01T23:58:58.891Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17036` | Yes (`a9d92b70...`) |
+| `CYCLE-20270101-MJTY` | `2027-01-01T23:59:13.126Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17037` | Yes (`4f6b3fe6...`) |
+| `CYCLE-20270101-MKOR` | `2027-01-01T23:59:14.235Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17038` | Yes (`1a8b5000...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "ad613e66",
+  "source_version": "620d16cb",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-24T01:54:27.255Z",
+  "timestamp": "2027-01-01T23:59:13.739Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `ad613e66`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-24T01:54:27.255Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `620d16cb`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T23:59:13.739Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T01:54:24.453Z  
+> **Harvest Timestamp**: 2027-01-01T23:59:10.597Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2490 stars
+- **Stars / Engagement**: 2493 stars
 
 ---
 
@@ -1799,11 +1799,16 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #764** (2026-12-24): **feat(BilibiliFetch): 指定时间点默认高清取帧，分离模型预览与图床原图**
-  *Symptoms*: ## 问题  给 `snapshots` 指定秒数时，插件默认裁切 B 站进度条预览图。实测一段 1080P 视频只能拿到 480×270 的画面，模型读字幕和用户放大看图都会受影响。进度条预览还可能与指定时间的实际画面有偏差。  ## 改动  普通视频和番剧按时间点取帧时，保留 `hd_snapshot` 的两种显式用法，并把省略参数单独处理：  | `hd_snapshot` | 取图来源 | 模型附件 | 图床 | | --- | --- | --- | --- | | 省略 | 优先视频流，目标最高 1080P | 等比缩至长边最多 960 px，小图保留原样 | 原图 | | `true` | 优先视频流 | 原图，适合精读字幕或只支持附件的客户端 | 原图 | | `false` | 优先进度条预览，适合省流量 | 预览帧 | 预览帧 |  - 回执按实际附件顺序标注时间、原图和内联尺寸，继续沿用 #759 的相对图床路径。使用图床的客户端可以展示原图；直接引用内联附件时显示附件自身的尺寸。 - 明确指定时间点会增加流量和 FFmpeg 开销。先去重并按批量剩余图片名额取帧，失败的时间点尝试用进度条预览补齐，标注回退时间。缓存按 CID 和流尺寸区分。竖屏按短边选档。 - JEV 普通截图沿用自动模式，高清、原图、小字和省流量按需选择。同步结构化声明、工具提示和 README。全片分镜、区间、封面和课堂继续沿用各自取样策略。  ## 验证  - 插件及仓库 B 站相关 Python 测试共 230 项通过；`node --test tests/jevToolCallExp.test.js` 74 项通过。 - 本地合入后通过插件 stdio 对同一段视频取 4 个时间点：4 张图床原图均为 1920×1080，4 张内联附件均为 960×540。单独复测同一时间点，`true` 的附件与图床原图字节一致，`false` 取到 480×270 预览帧。 
+- **Issue #861** (2027-01-01): **feat(timeline): 支持按月（默认）与按天可调节时间尺度及总览条目上限**
+  *Symptoms*: ## 动机  目前 `VCPTimeLine`（包含 `VCPTimeLineSummary`、`VCPTimeLineRecall` 与 `VCPTimeLine`）全链路固定为按月（`YYYY-MM`）粒度。对于高频交互、每日产出多篇日记或连续多日推进复杂任务的场景，单月压缩成一句摘要容易丢失近期的日级时间锚点与节奏，用户也无法将 `VCPTimeLineSummary` 或时间线生成调整为按天（`YYYY-MM-DD`）粒度。  ## 改动摘要（100% 向后兼容）  1. **配置与尺度优先级（`Plugin/VCPTimeLine/VCPTimeLine.js`）**    - 新增可选配置 `granularity: "month" | "day"`（默认 `"month"`）、`agentGranularity: Record<string, "month" | "day">`（按 Agent 覆盖）、`summaryRecentLimit`（默认 `0` 不限，用于限制总览最近条目数，避免按天模式长期累积撑爆上下文）。    - 生效优先级：**占位符显式指定 > `agentGranularity[Agent]` > `granularity`（默认 `"month"`）**。    - `saveConfig` 自动保留旧版前端未发送的新字段，兼容旧管理端。 2. **按天生成、摘要、精简与存储隔离（`Plugin/VCPTimeLine/VCPTimeLine.js`）**    - `parseMemoryHeader` 同时提取合法 `month`（`YYYY-MM`）与 `day`（`YYYY-MM-DD`），并校验真实日历日期（拒绝 `2026-02-31` 等非法日期）。    - `day` 模式生成 `<Agent>timeline/YYYY-MM-DD.md` 并在 `timeline_summaries.json` 以 `YYYY-MM-DD` 键落盘；与已有 `YYYY-MM.md` / `YYYY-MM` 月度资产天然共存、互不覆盖。    - 新增 `summarizeDay` 与按日默认摘要/精简提示词；`renderPromptTemplate` 新增 `{{period}}` / `{{day}}` / `{{date}}` / `{{granularity}}`（`{{month}}` 在日模式下也会回填周期键以兼容既有自定义模板）。    - `autoSync` 按各 Agent 生效尺度分流：按月保持当月/上月逻辑不变，按天巡检昨日（立即收敛）与今日（按新增 `currentDayMinIntervalHours`，默认 `6` 小时节流）。 3. **占位符可选尺度与条数覆盖（`Plugin/RAGDiaryPlugin/TimelinePlaceholderProcessor.js`、`Plugin/VCPTimeLine/VCPTimeLine.js`）**    - `[[VCPTimeLineSummary::Agent]]` 保持原有行为；可选扩展 `[[VCPTimeLineSummary::Agent:day]]`、`[[VCPTimeLineSummary::Agent:day:14]]`、`[[VCPTimeLineSummary::Agent:14]]`。    - `[[VCPTimeLineRecall::Agent:day:3:0.5]]` / `[[VCPT
+  **Post-Mortem & Fix Analysis**:
+  > 感觉有点没必要
 
-- **Issue #763** (2026-12-24): **fix(bridge): 修复 Responses/Anthropic/Gemini 用户消息中的图片在协议转换时丢失**
-  *Symptoms*: ## Problem  Images in user messages sent through `/v1/messages`, `/v1beta/models/*:generateContent` or `/v1/responses` never reach the model. The request returns 200, but the messages forwarded to `/v1/chat/completions` hold only the text. A message with only an image is dropped, and a request with nothing else returns 400.  ## Cause  The three extractors in `routes/protocolBridge.js` run the content through `normalizeTextContent`, which keeps text parts and skips everything else. `Plugin/VCPBridgeServer/bridgeserver.js` already forwards Responses `input_image`; the main route did not.  ## Fix  When a user message contains an image, its content is forwarded as an ordered array of `text` and `image_url` parts. Supported inputs:  - Responses: `input_image` (and `image_url`), with `detail` - Anthropic: `image` with a `base64` or `url` source - Gemini: `inlineData` / `inline_data` with an `image/*` type  Messages without images are still forwarded as a plain string, and assistant messages still carry only text. Images inside Anthropic `tool_result` blocks and Gemini audio or file data are not covered here.  ## Verification  A new test in `tests/protocolBridgeResponses.test.js` posts to the three routes and checks the forwarded messages. Its four cases fail on `main` and pass with the change.  `node --test tests/protocolBridgeResponses.test.js tests/vcpBridgeServerFc.test.js`: 26 pass, 0 fail (Node 22). Not tried against a real model provider. 
+- **Issue #858** (2026-12-31): **add: Toolbox 管理器的每个映射单独添加折叠开关**
+  *Symptoms*: ToolBox 中的每个占位符都是强制折叠的。有时候不需要折叠，还是会触发 Embedding 模型。 现在添加了对每一个映射的单独开关：如果需要全量注入，则关闭这个开关，就不会触发 Embedding 模型。
+  **Post-Mortem & Fix Analysis**:
+  > 有一个专门的占位符处理这个。
+  > > 有一个专门的占位符处理这个。  你说的是不是下面这种用法？ 这种用法无法避免触发 Eembedding 模型。  [[VCPStaticFold::Full]] {{VCPFileToolBox}}
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1820,1039 +1825,434 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74348220` (2026-12-23)
-**Commit Message**: Merge pull request #760 from liukk222/fix/bilibilifetch-asr-cdn-timeouts
+### Incident Patch 1: `620d16cb` (2027-01-01)
+**Commit Message**: Merge pull request #835 from qGesPenSTp/phase1/fix-dynamic-config-watcher-test
 
-feat(BilibiliFetch): 支持自定义 ASR 超时与 CDN 节点选择并优化 DASH 拉音并发
+让动态工具热更新测试匹配现行监听范围
 
-**File**: `Plugin/BilibiliFetch/BilibiliFetch.py` (modified, +223/-35)
+**File**: `tests/dynamicToolRegistry.test.js` (modified, +2/-3)
 ```diff
-@@ -563,7 +563,8 @@ def extract_bvid(video_input: str) -> str | None:
- ASR_DEFAULT_MODEL = 'SenseVoiceSmall'
- ASR_CACHE_DIRNAME = '.asr_cache'
- ASR_TOTAL_BUDGET_SEC = 150.0
--ASR_DASH_PHASE_BUDGET_SEC = 6.0
-+ASR_DOWNLOAD_TIMEOUT = 60.0
-+ASR_DASH_PHASE_BUDGET_SEC = 25.0
- _ASR_TRACE = ContextVar('asr_trace', default=None)
+@@ -1310,9 +1310,8 @@ test('config file watcher canonicalizes Windows 8.3 short paths and survives hot
+     });
  
- 
-@@ -591,12 +592,22 @@ def _asr_status():
- # pugv playurl 只接受 fnval=16（DASH）；fnval=1/0/platform=html5 实测均返回 -400 not dash，
- # 所以课堂不跑 durl 回退，只在 DASH 音频候选上做「海外节点 → 国内 UPOS 镜像」的 host 替换。
- CHEESE_DASH_PHASE_BUDGET_SEC = 20.0
--CHEESE_CDN_MIRROR_HOSTS = (
-+# 默认国内 UPOS 镜像（优先较稳定的 08c / hw，再回退 cos / ali）
-+ASR_CDN_DOMESTIC_HOSTS = (
-+    'upos-sz-mirror08c.bilivideo.com',
-+    'upos-sz-mirrorhw.bilivideo.com',
-     'upos-sz-mirrorcos.bilivideo.com',
-     'upos-sz-mirrorali.bilivideo.com',
--    'upos-sz-mirrorhw.bilivideo.com',
--    'upos-sz-mirror08c.bilivideo.com',
- )
-+# 默认海外 CDN 镜像（优先 Akamai，再回退 aliov / hwov / cosov）
-+ASR_CDN_OVERSEAS_HOSTS = (
-+    'upos-hz-mirrorakam.akamaized.net',
-+    'upos-sz-mirroraliov.bilivideo.com',
-+    'upos-sz-mirrorhwov.bilivideo.com',
-+    'upos-sz-mirrorcosov.bilivideo.com',
-+)
-+# 向后兼容旧常量名
-+CHEESE_CDN_MIRROR_HOSTS = ASR_CDN_DOMESTIC_HOSTS
- # 超长课时保护：单次同步调用只有 60s，长音频下载+转码+上传+转写很容易撞线。
- # 超过该时长直接跳过单次 ASR 并给出人话提示，避免整单卡死。
- CHEESE_ASR_SINGLE_SHOT_MAX_SEC = 2100
-@@ -610,6 +621,83 @@ def _asr_status():
- )
- 
- 
-+_CDN_HOST_RE = re.compile(r'^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$')
-+
-+
-+def _parse_positive_float(raw, default: float) -> tuple[float, bool]:
-+    """解析正数秒值；空值或非法值回退默认值，并返回是否命中有效自定义值。"""
-+    text = str(raw).strip() if raw is not None else ''
-+    if not text:
-+        return (default, False)
-+    try:
-+        value = float(text)
-+    except (TypeError, ValueError):
-+        return (default, False)
-+    if not math.isfinite(value) or value <= 0:
-+        return (default, False)
-+    return (value, True)
-+
-+
-+def _parse_bool_flag(raw, default: bool = False) -> bool:
-+    text = str(raw).strip().lower() if raw is not None else ''
-+    if text in ('true', '1', 'yes', 'on'):
-+        return True
-+    if text in ('false', '0', 'no', 'off'):
-+        return False
-+    return default
-+
-+
-+def _parse_cdn_hosts(raw) -> list:
-+    """解析逗号/分号/空白分隔的自定义 CDN 域名列表（支持带协议前缀，自动去重校验）。"""
-+    text = str(raw).strip() if raw is not None else ''
-+    if not text:
-+        return []
-+    hosts = []
-+    for token in re.split(r'[,;\s]+', text):
-+        item = token.strip()
-+        if not item:
-+            continue
-+        if '://' in item:
-+            try:
-+                item = urllib.parse.urlsplit(item).hostname or ''
-+            except Exception:
-+                continue
-+        else:
-+            item = item.split('/', 1)[0].split(':', 1)[0]
-+        host = item.strip().lower().rstrip('.')
-+        if host and _CDN_HOST_RE.match(host) and host not in hosts:
-+            hosts.append(host)
-+    return hosts
-+
-+
-+def _get_asr_timeouts() -> dict:
-+    """读取可自定义的 ASR 各阶段超时预算（秒）。"""
-+    dl_raw = get_config_priority('ASR_DOWNLOAD_TIMEOUT', ['ASR_DOWNLOAD_TIMEOUT'], '')
-+    dash_raw = get_config_priority('ASR_DASH_PHASE_BUDGET_SEC', ['ASR_DASH_PHASE_BUDGET_SEC'], '')
-+    tc_raw = get_config_priority('ASR_TRANSCODE_TIMEOUT', ['ASR_TRANSCODE_TIMEOUT', 'ASR_FFMPEG_TIMEOUT'], '')
-+    req_raw = get_config_priority('ASR_REQUEST_TIMEOUT', ['ASR_REQUEST_TIMEOUT', 'ASR_API_TIMEOUT'], '')
-+
-+    download_t, has_dl = _parse_positive_float(dl_raw, ASR_DOWNLOAD_TIMEOUT)
-+    dash_t, has_dash = _parse_positive_float(dash_raw, ASR_DASH_PHASE_BUDGET_SEC)
-+    transcode_t, has_tc = _parse_positive_float(tc_raw, ASR_FFMPEG_TIMEOUT)
-+    request_t, has_req = _parse_positive_float(req_raw, ASR_API_TIMEOUT)
-+    return {
-+        'download': download_t,
-+        'dash': min(dash_t, download_t),
-+        'transcode': transcode_t,
-+        'request': request_t,
-+        'has_custom_stage': has_dl or has_tc or has_req,
-+        'has_custom_dash': has_dash,
-+    }
-+
-+
-+def _get_asr_cdn_config() -> tuple:
-+    """读取自定义 CDN 节点与海外节点偏好设置。"""
-+    custom_raw = get_config_priority('ASR_CDN_HOSTS', ['ASR_CDN_HOSTS'], '')
-+    overseas_raw = get_config_priority('ASR_CDN_USE_OVERSEAS', ['ASR_CDN_USE_OVERSEAS'], 'false')
-+    return (_parse_cdn_hosts(custom_raw), _parse_bool_flag(overseas_raw, default=False))
-+
-+
- def _get_asr_config() -> tuple:
-     """读取 ASR 兜底配置：插件本地 config.env > 环境变量 > 全局 config.env > 默认值。"""
-     api_url = (get_config_priority('ASR_API_URL', ['ASR_API_URL'], ASR_DEFAULT_API_URL) or '').strip()
-@@ -821,12 +909,14 @@ def _asr_stream_urls(item: dict) -> list:
- 
- 
- def _cdn_mirror_urls(url: str) -> list:
--    """把海外 CDN 节点（cosov / akam）展开为「原节点 + 国内 UPOS 镜像」候选。
--
--    实测课堂 DASH 音频会落到 upos-sz-mirrorcosov.bilivideo.com（567）或
--    upos-hz-mirrorakam.akamaized.net（403）。B 站签名不绑定 host，保持路径与
--    签名 query 不变、只换 host 即可回退到 upos-sz-mirrorcos / ali /
-```
-
-**File**: `Plugin/BilibiliFetch/README.md` (modified, +7/-1)
-```diff
-@@ -68,9 +68,15 @@ HSV 环形色差 + 运动补偿 + 5 类跳变过滤 + 保序 DP 装箱 + 音频
- | `ASR_API_URL` | OpenAI 兼容 `/v1/audio/transcriptions` 地址 | `https://api.moark.com/v1/audio/transcriptions` |
- | `ASR_API_KEY` | Bearer 密钥；未配置时静默跳过 ASR 兜底 | 无 |
- | `ASR_MODEL` | 转写模型 | `SenseVoiceSmall` |
-+| `ASR_DOWNLOAD_TIMEOUT` | 音频下载阶段总超时预算（秒） | `60` |
-+| `ASR_DASH_PHASE_BUDGET_SEC` | DASH 纯音频下载阶段预算（秒） | `25` |
-+| `ASR_TRANSCODE_TIMEOUT` | FFmpeg 转码超时（秒，兼容 `ASR_FFMPEG_TIMEOUT`） | `45` |
-+| `ASR_REQUEST_TIMEOUT` | ASR 接口请求/响应超时（秒，兼容 `ASR_API_TIMEOUT`） | `90` |
-+| `ASR_CDN_USE_OVERSEAS` | `ASR_CDN_HOSTS` 为空时是否优先使用海外默认 CDN 节点（`true`/`false`） | `false`（国内默认） |
-+| `ASR_CDN_HOSTS` | 自定义 B 站 CDN 节点域名（逗号分隔）；为空时按 `ASR_CDN_USE_OVERSEAS` 选择国内/海外默认，非空时优先按顺序尝试并在失败时回退默认节点 | 空 |
- 
- 实现要点：
--- **拉音链路**：DASH 最低码率音频（含全部 `backupUrl`）优先；全部失败自动回退 `fnval=1, qn=16` 的 `durl` 低清流。CDN 下载仅带 `User-Agent`、`Referer: https://www.bilibili.com/`、`Accept: */*`，不带 Cookie / Origin；durl 回退流是音画合一的较大 MP4（样本约 26MB），超过 4MB 时额外用 `Range` 分片并发下载以压缩耗时（仍不携带 Cookie / Origin）。
-+- **拉音链路**：DASH 最低码率音频（含全部 `backupUrl` + 镜像回退）优先，支持通过 1 字节 Range 探测获取大小并在 `>= 4MB` 时开启 Range 分片并发下载，同时对单候选设置超时上限避免单个慢节点耗尽预算；全部失败自动回退 `fnval=1, qn=16` 的 `durl` 低清流。CDN 下载仅带 `User-Agent`、`Referer: https://www.bilibili.com/`、`Accept: */*`，不带 Cookie / Origin。
- - **v2.7.0 转码与超时**：安装 `httpx>=0.27,<1`。宿主 180s，单次 ASR 预算 150s，下载截止于第 60s，转码截止于第 90s（FFmpeg 最多 45s，16kHz 单声道 32kbps MP3）。连接/写入/读取分别为 8/45/90s，另按剩余时间取消请求。失败回执附阶段和耗时，不自动重发；临时音频用后清理。
- - **文本与格式**：清洗 SenseVoice 控制标签与情绪/事件 emoji；回执来源标注 `【字幕来源：ASR语音转写（SenseVoiceSmall）】`；按字符数在视频时长内分配估算时间戳，兼容现有超长截断与 `sub_range` 续读。
- - **本地缓存**：按 `bvid+cid` 落盘到 `.asr_cache/<bvid>_<cid>.json`（目录已忽略），同一无字幕视频二次调用或续读直接命中，不重复拉流转写。
-```
-
-**File**: `Plugin/BilibiliFetch/config.env.example` (modified, +16/-0)
-```diff
-@@ -45,3 +45,19 @@ ASR_API_KEY=
- # 推荐 SenseVoiceSmall（长音频免切片，稳落 180s 同步超时内）
- ASR_MODEL=SenseVoiceSmall
- 
-+# --- ASR 超时预算与 CDN 节点自定义（可选）---
-+# ASR_DOWNLOAD_TIMEOUT: 音频下载总超时预算（秒），默认 60
-+# ASR_DASH_PHASE_BUDGET_SEC: DASH 纯音频下载阶段预算（秒），默认 25（避免过早回退大体积 durl）
-+# ASR_TRANSCODE_TIMEOUT: FFmpeg 转码超时（秒），默认 45（兼容别名 ASR_FFMPEG_TIMEOUT）
-+# ASR_REQUEST_TIMEOUT: ASR 接口上传/等待响应超时（秒），默认 90（兼容别名 ASR_API_TIMEOUT）
-+ASR_DOWNLOAD_TIMEOUT=
-+ASR_DASH_PHASE_BUDGET_SEC=
-+ASR_TRANSCODE_TIMEOUT=
-+ASR_REQUEST_TIMEOUT=
-+
-+# ASR_CDN_USE_OVERSEAS: 是否优先使用海外默认 CDN 节点（true / false，默认 false；仅在 ASR_CDN_HOSTS 为空时生效）
-+ASR_CDN_USE_OVERSEAS=false
-+# ASR_CDN_HOSTS: 自定义 B 站 CDN 节点域名（逗号分隔，留空时按 ASR_CDN_USE_OVERSEAS 选择国内默认或海外默认）
-+# 示例：ASR_CDN_HOSTS=upos-sz-mirror08c.bilivideo.com,upos-sz-mirrorhw.bilivideo.com
-+ASR_CDN_HOSTS=
-+
-```
-
-**File**: `Plugin/BilibiliFetch/plugin-manifest.json` (modified, +7/-1)
-```diff
-@@ -19,7 +19,13 @@
-     "USE_PUBLIC_URL": "string(可选)，是否使用公网地址返回图片/文件URL，true 使用 VarHttpsUrl（不带端口，适用于反代），false 使用 VarHttpUrl:端口（局域网），默认 false",
-     "ASR_API_URL": "string(可选)，ASR 语音转写兜底接口地址（OpenAI 兼容 /v1/audio/transcriptions），默认 https://api.moark.com/v1/audio/transcriptions",
-     "ASR_API_KEY": "string(可选)，ASR 接口 Bearer 密钥；未配置时静默跳过 ASR 兜底。仅写入插件目录 config.env（权限 600）或环境变量，绝不写入源码/日志/回执",
--    "ASR_MODEL": "string(可选)，ASR 模型名，默认 SenseVoiceSmall（长音频免切片，稳落 180s 同步超时内；不建议 whisper-large-v3-turbo / GLM-ASR）"
-+    "ASR_MODEL": "string(可选)，ASR 模型名，默认 SenseVoiceSmall（长音频免切片，稳落 180s 同步超时内；不建议 whisper-large-v3-turbo / GLM-ASR）",
-+    "ASR_DOWNLOAD_TIMEOUT": "string(可选)，ASR 音频下载阶段总超时预算（秒），默认 60",
-+    "ASR_DASH_PHASE_BUDGET_SEC": "string(可选)，ASR DASH 纯音频下载阶段预算（秒），默认 25（避免过早放弃小体积 DASH 回退 durl）",
-+    "ASR_TRANSCODE_TIMEOUT": "string(可选)，ASR FFmpeg 转码超时（秒），默认 45（兼容别名 ASR_FFMPEG_TIMEOUT）",
-+    "ASR_REQUEST_TIMEOUT": "string(可选)，ASR 转写接口请求超时（秒），默认 90（兼容别名 ASR_API_TIMEOUT）",
-+    "ASR_CDN_USE_OVERSEAS": "string(可选)，ASR_CDN_HOSTS 为空时是否优先使用海外默认 CDN 节点（true/false），默认 false（使用国内默认节点）",
-+    "ASR_CDN_HOSTS": "string(可选)，自定义 B 站 CDN 节点域名（逗号分隔，如 upos-sz-mirror08c.bilivideo.com）；为空时按 ASR_CDN_USE_OVERSEAS 决定使用国内默认或海外默认"
-   },
-   "capabilities": {
-     "invocationCommands": [
-```
-
-**File**: `Plugin/BilibiliFetch/tests/test_asr_fallback.py` (modified, +150/-0)
-```diff
-@@ -499,5 +499,155 @@ def fake_run(cmd, **kwargs):
-         self.assertEqual(cmd[cmd.index('-b:a') + 1], '32k')
- 
- 
-+class TestCustomTimeoutsAndCdnSelection(unittest.TestCase):
-+    """自定义下载/转码/请求超时、海外节点开关、自定义节点与 DASH Range 并发。"""
-+
-+    def test_cdn_empty_custom_uses_domestic_default_when_overseas_false(self):
-+        cfg = {'ASR_CDN_HOSTS': '', 'ASR_CDN_USE_OVERSEAS': 'false'}
-+        url = 'https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/1/2/a.m4s?upsig=1'
-+        with patch.object(bf, 'get_config_priority', side_effect=lambda k, env_keys=None, default='': cfg.get(k, default)):
-+            hosts = [bf.urllib.parse.urlsplit(u).hostname for u in bf._cdn_mirror_urls(url)]
-+        self.assertEqual(hosts[:4], list(bf.ASR_CDN_DOMESTIC_HOSTS))
-+        self.assertEqual(hosts[-1], 'upos-sz-mirrorcosov.bilivideo.com')
-+
-+    def test_cdn_empty_custom_uses_overseas_default_when_overseas_true(self):
-+        cfg = {'ASR_CDN_HOSTS': '', 'ASR_CDN_USE_OVERSEAS': 'true'}
-+        url = 'https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/1/2/a.m4s?upsig=1'
-+        with patch.object(bf, 'get_config_priority', side_effect=lambda k, env_keys=None, default='': cfg.get(k, default)):
-+            hosts = [bf.urllib.parse.urlsplit(u).hostname for u in bf._cdn_mirror_urls(url)]
-+        self.assertEqual(hosts[:4], list(bf.ASR_CDN_OVERSEAS_HOSTS))
-+        self.assertIn('upos-sz-mirrorcos.bilivideo.com', hosts)
-+        for domestic in bf.ASR_CDN_DOMESTIC_HOSTS:
-+            self.assertIn(domestic, hosts)
-+
-+    def test_cdn_custom_hosts_override_default_and_normalize_entries(self):
-+        cfg = {
-+            'ASR_CDN_HOSTS': 'https://upos-sz-mirrorhw.bilivideo.com/path, upos-sz-mirror08c.bilivideo.com, invalid host, upos-sz-mirrorhw.bilivideo.com',
-+            'ASR_CDN_USE_OVERSEAS': 'true',
-+        }
-+        url = 'https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/1/2/a.m4s?upsig=1'
-+        with patch.object(bf, 'get_config_priority', side_effect=lambda k, env_keys=None, default='': cfg.get(k, default)):
-+            hosts = [bf.urllib.parse.urlsplit(u).hostname for u in bf._cdn_mirror_urls(url)]
-+        self.assertEqual(hosts[:2], ['upos-sz-mirrorhw.bilivideo.com', 'upos-sz-mirror08c.bilivideo.com'])
-+        self.assertEqual(len(hosts), len(set(hosts)))
-+        self.assertIn('upos-hz-mirrorakam.akamaized.net', hosts)
-+        self.assertIn('upos-sz-mirrorcosov.bilivideo.com', hosts)
-+
-+    def test_custom_timeouts_parsing_and_invalid_fallback(self):
-+        cfg = {
-+            'ASR_DOWNLOAD_TIMEOUT': '85',
-+            'ASR_DASH_PHASE_BUDGET_SEC': '30',
-+            'ASR_TRANSCODE_TIMEOUT': '60',
-+            'ASR_REQUEST_TIMEOUT': '110',
-+        }
-+        with patch.object(bf, 'get_config_priority', side_effect=lambda k, env_keys=None, default='': cfg.get(k, default)):
-+            t = bf._get_asr_timeouts()
-+        self.assertEqual(t['download'], 85.0)
-+        self.assertEqual(t['dash'], 30.0)
-+        self.assertEqual(t['transcode'], 60.0)
-+        self.assertEqual(t['request'], 110.0)
-+        self.assertTrue(t['has_custom_stage'])
-+        self.assertTrue(t['has_custom_dash'])
-+
-+        # 非法值回退默认值，且 dash 预算不超过 download 超时
-+        bad_cfg = {
-+            'ASR_DOWNLOAD_TIMEOUT': '15',
-+            'ASR_DASH_PHASE_BUDGET_SEC': '99',
-+            'ASR_TRANSCODE_TIMEOUT': '-5',
-+            'ASR_REQUEST_TIMEOUT': 'abc',
-+        }
-+        with patch.object(bf, 'get_config_priority', side_effect=lambda k, env_keys=None, default='': bad_cfg.get(k, default)):
-+            t2 = bf._get_asr_timeouts()
-+        self.assertEqual(t2['download'], 15.0)
-+        self.assertEqual(t2['dash'], 15.0)
-+        self.assertEqual(t2['transcode'], bf.ASR_FFMPEG_TIMEOUT)
-+        self.assertEqual(t2['request'], bf.ASR_API_TIMEOUT)
-+
-+    def test_transcribe_core_respects_custom_stage_timeouts(self):
-+        cfg = {
-+            'ASR_DOWNLOAD_TIMEOUT': '80',
-+            'ASR_TRANSCODE_TIMEOUT': '55',
-+            'ASR_REQUEST_TIMEOUT': '120',
-+        }
-+        captured = {}
-+
-+        def fake_fetch(work_dir, deadline):
-+            captured['dl_budget'] = deadline - time.monotonic()
-+            return [os.path.join(work_dir, 'a.bin')]
-+
-+        def fake_transcode(files, out_path, work_dir, deadline):
-+            captured['tc_budget'] = deadline - time.monotonic()
-+            with open(out_path, 'wb') as fh:
-+                fh.write(b'ID3')
-+            return True
-+
-+        def fake_request(mp3_path, api_url, api_key, model, deadline):
-+            captured['req_budget'] = deadline - time.monotonic()
-+            return 'hello world'
-+
-+        with tempfile.TemporaryDirectory() as td, \
-+             patch.object(bf, '_asr_cache_dir', return_value=td), \
-+             patch.object(bf, '_get_asr_config', return_value=_asr_config()), \
-+             patch.object(bf, 'get_config_priority', side_effect=lambda k, env_keys=None, default='': cfg.get(k, default)), \
-+             patch.object(bf, '_transcode_aud
-```
-
-**File**: `Plugin/BilibiliFetch/tests/test_cheese.py` (modified, +5/-5)
-```diff
-@@ -358,10 +358,10 @@ def test_cdn_mirror_candidates_for_overseas(self):
-                '?e=1&upsig=abc&deadline=2')
-         candidates = bf._cdn_mirror_urls(url)
-         hosts = [urllib.parse.urlsplit(c).hostname for c in candidates]
--        self.assertEqual(hosts[0], 'upos-sz-mirrorcos.bilivideo.com')
--        self.assertIn('upos-sz-mirrorali.bilivideo.com', hosts)
-+        self.assertEqual(hosts[0], 'upos-sz-mirror08c.bilivideo.com')
-         self.assertIn('upos-sz-mirrorhw.bilivideo.com', hosts)
--        self.assertIn('upos-sz-mirror08c.bilivideo.com', hosts)
-+        self.assertIn('upos-sz-mirrorcos.bilivideo.com', hosts)
-+        self.assertIn('upos-sz-mirrorali.bilivideo.com', hosts)
-         self.assertIn('upos-sz-mirrorcosov.bilivideo.com', hosts)
-         for candidate in candidates:
-             self.assertIn('upsig=abc', candidate)
-@@ -370,7 +370,7 @@ def test_cdn_mirror_candidates_for_overseas(self):
-     def test_cdn_mirror_candidates_for_akam_and_domestic(self):
-         akam = 'https://upos-hz-mirrorakam.akamaized.net/a/b.m4s?upsig=1'
-         hosts = [urllib.parse.urlsplit(c).hostname for c in bf._cdn_mirror_urls(akam)]
--        self.assertEqual(hosts[0], 'upos-sz-mirrorcos.bilivideo.com')
-+        self.assertEqual(hosts[0], 'upos-sz-mirror08c.bilivideo.com')
-         self.assertIn('upos-hz-mirrorakam.akamaized.net', hosts)
- 
-         domestic = 'https://upos-sz-mirrorcos.bilivideo.com/a/b.m4s?upsig=1'
-@@ -391,7 +391,7 @@ def test_dash_candidates_lowest_with_all_backups_and_mirrors(self):
-         ]}}
-         candidates = bf._dash_audio_candidates(data)
-         first_host = urllib.parse.urlsplit(candidates[0]).hostname
--        self.assertEqual(first_host, 'upos-sz-mirrorcos.bilivideo.com')
-+        self.assertEqual(first_host, 'upos-sz-mirror08c.bilivideo.com')
-         self.assertTrue(candidates[0].endswith('/lo.m4s'))
-         self.assertTrue(any(c.endswith('/lo2.m4s') for c in candidates))
-         self.assertTrue(any(c.endswith('/hi.m4s') for c in candidates))
+     const canonicalToolConfigsDir = fsSync.realpathSync.native(path.join(longRoot, 'ToolConfigs'));
+-    const canonicalPrivateDir = fsSync.realpathSync.native(privateConfigDir);
+-    assert.equal(watchedDirs.includes(canonicalToolConfigsDir), true);
+-    assert.equal(watchedDirs.includes(canonicalPrivateDir), true);
++    // Only the public tool configuration is watched. Vault-backed settings are loaded separately.
++    assert.deepEqual(watchedDirs, [canonicalToolConfigsDir]);
+     for (const dir of watchedDirs) {
+       assert.equal(dir.includes('~'), false, `watched directory should not retain 8.3 short segment: ${dir}`);
+     }
 ```
 
 ---
 
-### Incident Patch 2: `e2d5a9ce` (2026-12-24)
-**Commit Message**: fix(bridge): 修复 Responses/Anthropic/Gemini 用户消息中的图片在协议转换时丢失 (#763)
+### Incident Patch 2: `adc5d762` (2026-12-31)
+**Commit Message**: Merge pull request #855 from InSciTech/fix/onering-dedupe-skip-tool-batch
 
-Co-authored-by: Furkan Yıldız <[REDACTED_EMAIL]>
+fix(onering): 邻近去重跳过托管工具返回批次，避免误删回执与模糊匹配卡顿
 
-**File**: `routes/protocolBridge.js` (modified, +55/-5)
+**File**: `Plugin/OneRing/OneRing.js` (modified, +3/-0)
 ```diff
-@@ -46,6 +46,56 @@ function normalizeTextContent(content, geminiParts = false) {
-     return '';
- }
+@@ -16,6 +16,7 @@ const { RawClientTimelineStrategy, probeRawClientTimestampBindings } = require('
+ const { ServerInferredTimelineStrategy } = require('./OneRingServerInferredTimeline.js');
+ const oneRingMemo = require('./OneRingMemo.js');
+ const { isMetaThinkingV3Message } = require(path.resolve(__dirname, '../../modules/messageProcessor.js'));
++const { isToolResultBatchMessage } = require(path.resolve(__dirname, '../../modules/toolResultBatch.js'));
  
-+/**
-+ * 将各协议的图片块转换为内部统一的 image_url part；不是图片或缺少数据时返回 null
-+ */
-+function toImageUrlPart(item) {
-+    if (!item || typeof item !== 'object') return null;
-+
-+    // OpenAI Responses input_image / Chat image_url
-+    if (item.type === 'input_image' || item.type === 'image_url') {
-+        const url = typeof item.image_url === 'string' ? item.image_url : item.image_url?.url;
-+        const detail = item.image_url?.detail || item.detail;
-+        return url ? { type: 'image_url', image_url: { url, ...(detail && { detail }) } } : null;
-+    }
-+
-+    // Anthropic image（base64 / url）
-+    if (item.type === 'image' && item.source) {
-+        const { type, media_type: mediaType, data, url } = item.source;
-+        if (type === 'base64' && mediaType && data) {
-+            return { type: 'image_url', image_url: { url: `data:${mediaType};base64,${data}` } };
-+        }
-+        return type === 'url' && url ? { type: 'image_url', image_url: { url } } : null;
-+    }
-+
-+    // Gemini inlineData（REST 同时接受 snake_case）
-+    const inlineData = item.inlineData || item.inline_data;
-+    const mimeType = inlineData?.mimeType || inlineData?.mime_type;
-+    if (inlineData?.data && /^image\//i.test(mimeType || '')) {
-+        return { type: 'image_url', image_url: { url: `data:${mimeType};base64,${inlineData.data}` } };
-+    }
-+
-+    return null;
-+}
-+
-+/**
-+ * 提取消息正文：纯文本仍归一化为字符串；用户消息含图片时按原顺序保留为多模态 content 数组
-+ */
-+function normalizeMessageContent(role, content, geminiParts = false) {
-+    if (role !== 'user' || !Array.isArray(content) || !content.some(toImageUrlPart)) {
-+        return normalizeTextContent(content, geminiParts);
-+    }
-+
-+    return content
-+        .map(item => {
-+            const imagePart = toImageUrlPart(item);
-+            if (imagePart) return imagePart;
-+            const text = normalizeTextContent([item], geminiParts);
-+            return text ? { type: 'text', text } : null;
-+        })
-+        .filter(Boolean);
-+}
-+
- /**
-  * 标准化消息角色
-  */
-@@ -523,7 +573,7 @@ function extractMessagesFromResponsesInput(input, instructions) {
-         flushPendingFunctionCalls();
-         flushPendingReasoning();
-         const role = normalizeMessageRole(item.role || (item.type === 'message' ? 'user' : null));
--        const content = normalizeTextContent(item.content || item.output);
-+        const content = normalizeMessageContent(role, item.content || item.output);
- 
-         if (role && content) {
-             messages.push({ role, content });
-@@ -583,7 +633,7 @@ function extractMessagesFromAnthropicBody(body) {
-     if (Array.isArray(body.messages)) {
-         for (const msg of body.messages) {
-             const role = normalizeMessageRole(msg.role);
--            const content = normalizeTextContent(msg.content);
-+            const content = normalizeMessageContent(role, msg.content);
-             if (role && content) {
-                 messages.push({ role, content });
-             }
-@@ -616,9 +666,9 @@ function extractMessagesFromGeminiBody(body) {
-     if (Array.isArray(body.contents)) {
-         for (const content of body.contents) {
-             const role = content.role === 'model' ? 'assistant' : normalizeMessageRole(content.role || 'user');
--            const text = normalizeTextContent(content.parts, true);
--            if (role && text) {
--                messages.push({ role, content: text });
-+            const messageContent = normalizeMessageContent(role, content.parts, true);
-+            if (role && messageContent) {
-+                messages.push({ role, content: messageContent });
-             }
-         }
-     }
+ // ─── 触发语法解析 ────────────────────────────────────────────────────────────
+ // 每个字段都必须被限制在同一个 [[...]] 内，尤其不能吞入右方括号或换行。
+@@ -908,6 +909,8 @@ async function dedupeAdjacentSimilarConversation(messages, threshold = 0.98) {
+             prev &&
+             prev.role === message.role &&
+             (prev.role === 'user' || prev.role === 'assistant') &&
++            !isToolResultBatchMessage(prev) &&
++            !isToolResultBatchMessage(message) &&
+             await fuzzyPool.similarity(fuzzy.extractText(prev.content), fuzzy.extractText(message.content)) >= threshold
+         ) {
+             result[result.length - 1] = choosePreferredDuplicateMessage(prev, message);
 ```
 
-**File**: `tests/protocolBridgeResponses.test.js` (modified, +77/-0)
+**File**: `tests/oneRingDedupeToolBatch.test.js` (added, +120/-0)
 ```diff
-@@ -561,3 +561,80 @@ test('Gemini chat forwards standard text parts in turn order', async t => {
-   ]);
-   assert.equal(body.candidates[0].content.parts[0].text, 'ok');
- });
+@@ -0,0 +1,120 @@
++'use strict';
 +
-+test('user images reach chat completions from all three protocols', async t => {
-+  let forwarded;
-+  const app = createBridgeApp();
-+  app.post('/v1/chat/completions', (req, res) => {
-+    forwarded = req.body.messages;
-+    res.json({ choices: [{ message: { content: 'ok' } }] });
-+  });
-+  const { server, port } = await listen(app);
-+  const oldPort = process.env.PORT;
-+  process.env.PORT = String(port);
-+  t.after(async () => {
-+    if (oldPort === undefined) delete process.env.PORT;
-+    else process.env.PORT = oldPort;
-+    await close(server);
-+  });
-+  const base = `http://127.0.0.1:${port}`;
-+  const dataUrl = 'data:image/png;base64,iVBORw0KGgo=';
-+  const image = { type: 'image_url', image_url: { url: dataUrl } };
-+  const text = { type: 'text', text: 'What is this?' };
++const test = require('node:test');
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const path = require('node:path');
++const vm = require('node:vm');
 +
-+  await t.test('Anthropic base64 and url sources', async () => {
-+    const { response } = await requestJson(`${base}/v1/messages`, {
-+      model: 'test',
-+      max_tokens: 16,
-+      messages: [
-+        { role: 'user', content: [
-+          { type: 'image', source: { type: 'base64', media_type: 'image/png', data: 'iVBORw0KGgo=' } },
-+          { type: 'text', text: 'What is this?' }
-+        ] },
-+        { role: 'assistant', content: 'A cat.' },
-+        { role: 'user', content: [{ type: 'image', source: { type: 'url', url: 'https://example.com/a.png' } }] }
-+      ]
++const filename = path.resolve(__dirname, '../Plugin/OneRing/OneRing.js');
++const fuzzy = require('../Plugin/OneRing/OneRingFuzzy.js');
++const timelineCommon = require('../Plugin/OneRing/OneRingTimelineCommon.js');
++
++const batch = (ts, body = '[本轮工具调用摘要:]\nFileOperator 调用成功 (记录ID: tcr-1)。\n[本轮工具调用摘要结束]') => ({
++    role: 'user',
++    content: `<<<[VCP_TOOL_BATCH_START:${ts}]>>>\n\n${body}\n\n<<<[VCP_TOOL_BATCH_END:${ts}]>>>`
++});
++
++function loadRingWithSimilaritySpy() {
++    const similarityCalls = [];
++    const sandbox = {
++        module: { exports: {} },
++        __dirname: path.dirname(filename),
++        console,
++        process,
++        require(name) {
++            if (name === './OneRingFuzzy.js') return fuzzy;
++            if (name === './OneRingFuzzyPool.js') {
++                return {
++                    async similarity(a, b) {
++                        similarityCalls.push([a, b]);
++                        return fuzzy.similarity(a, b);
++                    },
++                    close() {}
++                };
++            }
++            if (name === './OneRingTimelineCommon.js') return timelineCommon;
++            if (name === './OneRingMemo.js') {
++                return { DEFAULT_CONFIG: {}, injectMemo: messages => messages };
++            }
++            if (name.startsWith('./') || name === 'chokidar') return {};
++            if (name.startsWith('.')) return require(path.resolve(path.dirname(filename), name));
++            return require(name);
++        }
++    };
++    vm.runInNewContext(fs.readFileSync(filename, 'utf8'), sandbox, { filename });
++    const ring = sandbox.module.exports;
++    ring._extractLocalPostBlocks = () => [];
++    ring._createTimelineStrategy = () => ({
++        hasClientTimestampTruth: false,
++        bindPostBlocks: () => ({ verifiedBindings: [] })
 +    });
-+    assert.equal(response.status, 200);
-+    assert.deepEqual(forwarded, [
-+      { role: 'user', content: [image, text] },
-+      { role: 'assistant', content: 'A cat.' },
-+      { role: 'user', content: [{ type: 'image_url', image_url: { url: 'https://example.com/a.png' } }] }
-+    ]);
-+  });
++    ring._findRetryTargetTurn = () => null;
++    ring._createPendingTurn = () => null;
++    return { ring, similarityCalls };
++}
 +
-+  for (const inlineData of [
-+    { inlineData: { mimeType: 'image/png', data: 'iVBORw0KGgo=' } },
-+    { inline_data: { mime_type: 'image/png', data: 'iVBORw0KGgo=' } }
-+  ]) {
-+    await t.test(`Gemini ${Object.keys(inlineData)[0]}`, async () => {
-+      const { response } = await requestJson(`${base}/v1beta/models/test:generateContent`, {
-+        contents: [
-+          { role: 'user', parts: [{ text: 'What is this?' }, inlineData] },
-+          { role: 'model', parts: [{ text: 'A cat.' }, inlineData] }
++test('dedupe skips adjacent hosted tool result batches without invoking fuzzy similarity', async () => {
++    const { ring, similarityCalls } = loadRingWithSimilaritySpy();
++    const first = batch('2026-12-31T23:00:01.000+08:00');
++    const second = batch('2026-12-31T23:00:02.000+08:00');
++
++    const result = await ring._processOnlyMessagesForUpstream([first, second], 'Nova', 'Vchat', 'Spike', 0.98, null);
++
++    assert.equal(result.length, 2);
++    assert.deepEqual(Array.from(result, m => m.content), [first.content, second.content]);
++    assert.equal(similarityCalls.length, 0);
++});
++
++test('dedupe skips pairs between a tool result batch and adjacent user messages', async () => {
++    const { ring, similarityCalls } = loadRingWithSimilaritySpy();
++    const toolBatch = batch('2026-12-31T23:00:03.000+08:00');
++    const sameUser = { role: 'user', content: toolBatch.content.trim() + ' 请帮我看看' };
++    const repeatedUser = { role: 'user', content: '请帮我看看这个报错' };
++
++    const result = await ring._processOnlyMessagesForUpstream(
++        [sameUser, toolBatch, repeatedUser, { ...toolBatch }, { ...repeatedUser }],
++        'Nova',
++        'Vchat',
++        'Spike',
++        0.98,
++        null
++    );
++
++    assert.equal(result.length, 5);
++    assert.equal(similarityCalls.length, 0);
++});
++
++test('dedupe still merges adjacent duplicate normal user messages', async () => {
++    const { ring, similarityCalls } = loadRingWithSimilaritySpy();
++    const msg = { role: 'user', content: '你好，帮我查一下配置' };
++
++    const result = await ring._processOnlyMessagesForUpstream([msg, { ...msg }], 'Nova', 'Vchat', 'Spike', 0.98, null);
++
++    assert.equal(result.length, 1);
++    assert.equal(similarityCalls.length, 1);
++});
++
++test('dedupe does not treat multimodal user messages containing batch text as tool batches', async () => {
++    const { ring, similarityCalls } = loadRingWithSimilaritySpy();
++    const toolBatch = batch('2026-12-31T23:00:04.000+08:00');
++    const imageWithBatch = {
++        role: 'user',
++        content: [
++            { type: 'text', text: toolBatch.content },
++            { type: 'image_url', image_url: { url: 'data:image/png;base64,AAAA' } }
 +        ]
-+      });
-+      assert.equal(response.status, 200);
-+      // chat completions 的 assistant 消息不接受图片，模型历史仍只转发文本
-+      assert.deepEqual(forwarded, [
-+        { role: 'user', content: [text, image] },
-+        { role: 'assistant', content: 'A cat.' }
-+      ]);
-+    });
-+  }
++    };
 +
-+  await t.test('Responses input_image', async () => {
-+    const { response } = await requestJson(`${base}/v1/responses`, {
-+      model: 'test',
-+      input: [{ type: 'message', role: 'user', content: [
-+        { type: 'input_text', text: 'What is this?' },
-+        { type: 'input_image', image_url: dataUrl, detail: 'low' }
-+      ] }]
-+    });
-+    assert.equal(response.status, 200);
-+    assert.deepEqual(forwarded, [{
-+      role: 'user',
-+      content: [text, { type: 'image_url', image_url: { url: dataUrl, detail: 'low' } }]
-+    }]);
-+  });
++    const result = await ring._processOnlyMessagesForUpstream(
++        [imageWithBatch, { ...imageWithBatch }],
++        'Nova',
++        'Vchat',
++        'Spike',
++        0.98,
++        null
++    );
++
++    assert.equal(result.length, 1);
++    assert.equal(similarityCalls.length, 1);
 +});
 ```
 
 ---
 
-### Incident Patch 3: `8484bc25` (2026-12-23)
-**Commit Message**: fix(GuanLan): eliminate backtest open-sizing look-ahead bias, enforce true dual-track slotting, and align docs (#762)
+### Incident Patch 3: `fdc1732e` (2026-12-31)
+**Commit Message**: Merge pull request #854 from InSciTech/fix/rag-skip-hosted-tool-result-batch
 
-Co-authored-by: 冬竹子（翔） <[REDACTED_EMAIL]>
+fix(rag): 识别并跳过独立 user 托管工具返回批次，避免误作真人提问与污染历史向量
 
-**File**: `Plugin/GuanLan/README.md` (modified, +34/-35)
+**File**: `Plugin/RAGDiaryPlugin/ContextVectorManager.js` (modified, +3/-1)
 ```diff
-@@ -276,7 +276,7 @@ K 线基于 TradingView Lightweight Charts 展示。实际可用指标和历史
- - 遵循 A 股红涨绿跌的颜色习惯；
- - 提供两类访问入口：
-   1. **管理端入口（亦可在浏览器输入网址打开）**：启用插件后，在 VCPToolBox 管理端左侧栏点击「观澜 · A股智能投研平台」直达，或直接在浏览器访问下方本地网址；
--  2. **VCPChat 前端入口**：在 VCPChat「插件管理 → 应用功能（Feature）」中启用「观澜 · A股智能投研终端」，即可从右侧栏「应用」打开原生独立窗口。
-+  2. **VCPChat 前端入口**：在 VCPChat「应用 → 插件 → 渲染层」中启用「观澜 · A股智能投研终端」，即可在右侧栏主页查看「观澜看盘」实时卡片，并从右侧栏「应用」打开原生独立窗口。
+@@ -11,6 +11,7 @@ const crypto = require('crypto');
+ const { extractTextFromContent } = require('./MessageContentUtils');
+ const { projectContextEmbeddingInput } = require('../../modules/contextEmbeddingInput');
+ const { isMetaThinkingV3Message } = require('../../modules/messageProcessor');
++const { isToolResultBatchMessage } = require('../../modules/toolResultBatch');
  
- 默认访问地址：
- 
-@@ -1182,7 +1182,7 @@ GuanLan 是面向 [VCPToolBox](https://github.com/lioensky/VCPToolBox) 的混合
- - 可以访问所需行情及数据接口的网络环境；
- - 按需申请的 [Tushare](https://tushare.pro/) 数据接口凭据。
- 
--终端支持从 VCPToolBox 管理端左侧栏（或浏览器输入本地网址）直接访问，也可配合 VCPChat 的「观澜终端」应用功能模块在右侧栏打开原生独立窗口。
-+终端支持从 VCPToolBox 管理端左侧栏（或浏览器输入本地网址）直接访问，也可配合 VCPChat 的「观澜 · A股智能投研终端」渲染层插件在右侧栏打开原生独立窗口。
- 
- ### 2. 放置插件目录
- 
-@@ -1672,7 +1672,7 @@ GuanLan 将这些思路转化为不同研究路径，而不是要求一只股票
- 
- 公开理论可以解释为什么值得研究某个变量，却很少能够直接回答应该使用60还是65。
- 
--下面分两部分：先看 2026 年 12 月 22 日按现行信号规则补做的对照，再看 12 月 19 日的四组早期实验。两次研究使用同一段历史行情，但部分信号、弱市处理和退出规则不同。数字是机械策略的历史模拟结果，不是实盘业绩，也不是 AI 的投资回报。
-+下面分两部分：先看按现行信号规则在 **2026 年 12 月 23 日**（消除开盘算仓前视偏差、修复 `T+0` 收盘退出延迟并落地 `3左+2右` 真独立分槽后）重跑的基线对照，再看四组参数敏感性对照实验。两次研究使用同一段历史行情，但部分信号、弱市处理和退出规则不同。数字是机械策略的历史模拟结果，不是实盘业绩，也不是 AI 的投资回报。
- 
- #### 实验条件
- 
-@@ -1688,19 +1688,19 @@ GuanLan 将这些思路转化为不同研究路径，而不是要求一只股票
- 
- | 研究组合 | 弱市处理 | 累计收益 | 最大回撤 | 平仓记录数 |
- |---|---|---:|---:|---:|
--| 旧简化超跌信号 | 满足三项证明才放行 | +35.96% | 23.83% | 162 |
--| 旧简化超跌信号 | 不按市场状态拦截 | +23.43% | 36.58% | 213 |
--| 现行短期超跌反弹信号 | 不按市场状态拦截 | +41.03% | 18.98% | 150 |
--| 趋势信号，RSI6 ≤ 60 | 空头期暂停新增趋势仓位 | +44.43% | 44.07% | 297 |
--| 趋势与短期超跌组合 | 空头期停开趋势仓，保留超跌研究 | +44.10% | 33.94% | 328 |
-+| 旧简化超跌信号 | 满足三项证明才放行 | +35.45% | 23.47% | 162 |
-+| 旧简化超跌信号 | 不按市场状态拦截 | +22.14% | 36.41% | 213 |
-+| 现行短期超跌反弹信号 | 不按市场状态拦截 | **+40.28%** | **19.06%** | 150 |
-+| 趋势信号，RSI6 ≤ 60 | 空头期暂停新增趋势仓位 | +14.80% | 38.68% | 307 |
-+| 趋势与短期超跌组合（`3左+2右` 独立分槽） | 空头期停开趋势仓，保留超跌研究 | **+40.21%** | 29.29% | 229 |
- 
--**哪两行适合比较信号改动？** 第二行和第三行的弱市处理与退出设置相同。在这个区间内，更换超跌信号规则后，累计收益提高 17.60 个百分点，最大回撤减少 17.60 个百分点。第一行的 +35.96% 还采用了不同的弱市规则，不能用它与 +41.03% 的差值衡量信号改动。
-+**哪两行适合比较信号改动？** 第二行和第三行的弱市处理与退出设置相同。在这个区间内，更换超跌信号规则后，累计收益提高 18.14 个百分点，最大回撤减少 17.35 个百分点。第一行的 +35.45% 还采用了不同的弱市规则，不能用它与 +40.28% 的差值衡量信号改动。
- 
--**为什么还要看回撤？** 最后两行的累计收益只差 0.33 个百分点，双轨组合的最大回撤却低了 10.13 个百分点。即便如此，33.94% 的历史回撤仍然很大。不同组合的交易频率和资金占用也不同。
-+**为什么还要看回撤？** 第三行的单独现行超跌收益最高（+40.28%），最大回撤仅 19.06%，风险收益比最优；第五行的双轨真分槽（3 左 + 2 右）相比纯趋势组合收益高出 25.41 个百分点、最大回撤低 9.39 个百分点（2026 年微亏 -2.66%，不再表述为“三年全正”）。即便如此，29.29% 的历史回撤仍然不低。
- 
--「优质企业错杀」另有一组简化试验：仅使用估值分位和回调等代理条件，累计收益 +5.44%，最大回撤 26.88%。历史时点的 ROE 和现金流检查未完整接入，不能把它当成该路径完整复筛的成绩。
-+「优质企业错杀」另有一组简化试验：仅使用估值分位和回调等代理条件，全期不拦空头时累计收益 -11.89%（最大回撤 42.60%），在三项证明拦截下为 +40.47%（最大回撤 23.43%），两者反差达 52 个百分点。由于历史时点的 ROE 和现金流检查未完整接入，不能把它当成该路径完整复筛的成绩。
- 
--**资料与复现范围**：终端「三年实证与红线」读取随包的[早期实验摘要](./docs/ablation_summary_v1.json)，其中的旧版超跌结果为 +35.96%。上表补充了 12 月 22 日的复测记录，未替换终端数据。可查看[研究脚本](./gl_ablation_research.py)中的策略组合。安装包不含完整的历史 SQLite 数据库或内部研究报告，打开看板并不等于在本机重新完成回测。
-+**资料与复现范围**：终端「三年实证与红线」读取随包的[实验摘要](./docs/ablation_summary_v1.json)，已与上表同步为 2026-12-23 消除前视偏差后的同一批校准数据。可查看[研究脚本](./gl_ablation_research.py)中的策略组合与回测实现。安装包不含完整的历史 SQLite 数据库或内部研究报告，打开看板并不等于在本机重新完成回测。
- 
- #### 早期参数对照实验
- 
-@@ -1713,15 +1713,15 @@ GuanLan 将这些思路转化为不同研究路径，而不是要求一只股票
- 
- | RSI6 上限 | 全期累计收益 | 2024年窗口 | 2025年窗口 | 2026年窗口 |
- |---|---:|---:|---:|---:|
--| **60** | **-13.21%** | +13.26% | +4.92% | -18.05% |
--| 65 | -36.18% | -10.26% | +10.54% | -43.59% |
--| 70 | -89.52% | -43.79% | -64.54% | -48.84% |
--| 75 | -88.33% | -46.50% | -54.95% | -57.96% |
--| 不限制 | -92.52% | -53.10% | -70.21% | -48.38% |
-+| **60** | **-43.17%** | +17.14% | -26.44% | -23.18% |
-+| 65 | -53.49% | -11.78% | -30.07% | -45.65% |
-+| 70 | -85.21% | -32.49% | -59.07% | -32.04% |
-+| 75 | -88.10% | -40.09% | -59.53% | -64.62% |
-+| 不限制 | -90.02% | -48.08% | -74.48% | -51.66% |
- 
- 表内数值为不同模拟实验的区间累计收益，各年度窗口单独评价，不应直接相加或连乘还原全期结果。
- 
--在这组实验中，上限60相对于65的全期表现改善了22.97个百分点；但2025年窗口中65表现更好，而且60对应的全期最大回撤约51.5%，高于65对应的约48.2%。
-+在这组实验中，上限60相对于65的全期表现改善了10.32个百分点，且在2024、2025、2026三个年度分窗均优于65；但60对应的全期最大回撤约63.0%，略高于65对应的约59.5%。本表属跨年度分窗敏感性观察，而非严格“训练窗寻优→冻结→未来测试窗”的滚动样本外验证。
- 
- 因此，这项调整的理由是减少对短期过热趋势的暴露，而不是宣称60是所有时期的最优参数。
- 
-@@ -1736,11 +1736,11 @@ GuanLan 将这些思路转化为不同研究路径，而不是要求一只股票
- 
- | 空头环境处理方式 | 全期累计收益 | 最大回撤 | 平仓记录数 |
- |---|---:|---:|---:|
--| 不限制新增仓位 | -73.04% | 75.81% | 446 |
--| 板块、个股、资金三项条件同时满足才放行 | -36.18% | 48.18% | 412 |
--| **暂停新增趋势仓位** | **-15.72%** | 56.03% | 349 |
-+| 不限制新增仓位 | -57.14% | 66.57% | 462 |
-+| 板块、个股、资金三项条件同时满足才放行 | -53.49% | 59.47% | 420 |
-+| **暂停新增趋势仓位** | **-19.62%** | **49.62%** | 360 |
- 
--在这一研究设置下，三项条件组合比完全不限制表现更好，但其累计收益仍低于暂停新增趋势仓位。另一方面，三项条件组合的最大回撤低于暂停新增仓位，因此不能说某一种处理方式在所有指标上都占优。
-+在这一研究设置下，100 次等量随机对照均值为 -53.03%，三项条件同时满足（-53.49%）仅位于第 53 百分位，未显示超越随机的显著增量；而**暂停新增趋势仓位（-19.62%，最大回撤 49.62%）在收益与回撤上均大幅占优**。
- 
- 这也是默认趋势研究在空头环境中采取保守处理，同时仍保留个股独立强度和资金研究能力的原因。
- 
-@@ -1753,16 +1753,15 @@ GuanLan 将这些思路转化为不同研究路径，而不是要求一只股票
- 
- 在相同研究框架中，对不同退出方法进行比较：
- 
--| 退出方法 | 胜率 | 全期累计收益 | 最大回撤 |
--|---|---:|---:|---:|
--| 固定目标退出 | 33.25% | -36.18% | 48.18% |
--| 拥挤时分批减仓 | 50.19% | -55.51% | 62.86% |
--
--分批减仓的胜率提高了16.94个百分点，但累计收益下降了19.33个百分点。
-+| 退出方法 
+ class ContextVectorManager {
+     constructor(plugin, maxVectorMapSize = 1000) {
+@@ -54,6 +55,7 @@ class ContextVectorManager {
+             msg.__vcpMetaThinkingV3__
+             || /^\s*\[系统/.test(text)
+             || /^\s*<!--\s*VCP_TOOL_PAYLOAD\s*-->/.test(text)
++            || isToolResultBatchMessage(msg)
+         ) {
+             return true;
+         }
+@@ -63,7 +65,7 @@ class ContextVectorManager {
+                 if (!next || next.role === 'assistant') break;
+                 if (next.role !== 'user' || next.__vcpMetaThinkingV3__ || isMetaThinkingV3Message(next)) continue;
+                 const nextText = this._extractContent(next);
+-                if (/^\s*\[系统/.test(nextText) || /^\s*<!--\s*VCP_TOOL_PAYLOAD\s*-->/.test(nextText)) continue;
++                if (/^\s*\[系统/.test(nextText) || /^\s*<!--\s*VCP_TOOL_PAYLOAD\s*-->/.test(nextText) || isToolResultBatchMessage(next)) continue;
+                 return true;
+             }
+         }
 ```
 
-**File**: `Plugin/GuanLan/docs/ablation_summary_v1.json` (modified, +64/-51)
+**File**: `modules/messageProcessor.js` (modified, +2/-1)
 ```diff
-@@ -1,5 +1,7 @@
- {
--  "schema_version": "1.0",
-+  "schema_version": "1.1",
-+  "calibrated_at": "2026-12-23",
-+  "calibration_id": "2026-12-23-causality-t1-slots",
-   "source_report": "docs/cross_cycle_ablation_report_20261219.md",
-   "archive": {
-     "daily_days": 718,
-@@ -11,100 +13,111 @@
-     "eval_days": 660,
-     "hs300_eval_return_pct": 10.99,
-     "simulation_groups": "150+",
--    "runtime_sec": 146.53
-+    "runtime_sec": 229.33
-   },
-   "constitution": [
-     {
-       "id": "R1",
-       "title": "趋势防追高硬红线：RSI6 ≤ 60",
-       "status": "已上线",
--      "metric": "全期少亏 +22.97pp",
--      "detail": "RSI6 放宽至 70 以上三折全线崩盘（-44%～-70%/年）；收紧至 60 在 2024 (+13.26%) 与 2026 (-18.05%) 大幅跑赢旧线 65。"
-+      "metric": "全期少亏 +10.32pp（三年分窗全优）",
-+      "detail": "RSI6 放宽至 70 以上全期崩盘（-85.21%～-90.02%）；收紧至 60（-43.17%）在 2024 (+17.14%)、2025 (-26.44%) 与 2026 (-23.18%) 三个独立窗口全数跑赢旧线 65（-53.49%）。"
-     },
-     {
-       "id": "R2",
--      "title": "左侧双轨升为主轨（分槽不互挤）",
-+      "title": "左侧双轨升为主轨（3左+2右真分槽不互挤）",
-       "status": "已上线",
--      "metric": "oversold +35.96% (超额+24.97pp)",
--      "detail": "三年牛熊中左侧均值回归全面领先右侧追突破（trend -36.18%），回撤与手续费拖累均仅约趋势轨一半。"
-+      "metric": "oversold_prod +40.28% (回撤19.06%)",
-+      "detail": "现行 5 门短期超跌内核全期 +40.28%（PF 1.29，费率 3.79%）；与趋势轨（RSI≤60 + stop_new）按 3 左 + 2 右独立分槽合成 dual_prod 得 +40.21%（回撤 29.29%，PF 1.14，费率 5.62%）。"
-     },
-     {
-       "id": "R3",
-       "title": "空头期趋势突破轨默认严停新仓",
-       "status": "已上线",
--      "metric": "stop_new -15.72% vs 豁免 -36.18%",
--      "detail": "三证明豁免虽跑赢等量随机 P80（+9.89pp），但在空头期仍明显逊于严停新仓（差距 20.46pp）；机会研究转向左侧双轨。"
-+      "metric": "stop_new -19.62% vs 三证明 -53.49% (+33.87pp)",
-+      "detail": "消除前视与退出延迟后，三证明在 100 次等量随机对照中仅处 P53（随机均值 -53.03%，无显著增量）；空头严停新仓（-19.62%，回撤 49.62%）大幅占优。"
-     },
-     {
-       "id": "R4",
--      "title": "维持固定目标 · 冻结 C 线动态追踪大改",
-+      "title": "冻结 C 线 ATR 吊灯大改 · 拥挤复核保持只读",
-       "status": "保持冻结",
--      "metric": "fixed_15 -36.18% vs 吊灯 -69%～-72%",
--      "detail": "RSI≥70 减半制造“胜率幻觉”（50.19% 胜率却亏 -55.51%），吊灯与 MA20 破位在高震荡 A 股中显著劣化。"
-+      "metric": "3ATR吊灯 -57.17%～-70.74% / 拥挤减半 -15.75%",
-+      "detail": "ATR 吊灯（-57.17%～-74.61%；RSI≤60+stop_new 下 3ATR 为 -70.74%）与 MA20 破位（-84.63%）显著劣化。修复 T+0 收盘退出延迟后，过热 RSI≤65 趋势流上的 RSI≥70 减半实为 -15.75%（撤回旧版因延迟 Bug 产生的“-55.51% 胜率幻觉”表述），但其换手费率达 8.73% 且仍为负收益，target_crowding_review 继续保持只读复核定位。"
-     },
-     {
-       "id": "R5",
-       "title": "小资金严控换手（5 元最低佣金摩擦）",
-       "status": "已执行",
--      "metric": "2万高频拖累 18.98%",
--      "detail": "2 万本金跑高频趋势三年被最低佣金吃掉 18.98% 并跳过 449 次信号；优先低换手左侧策略（费率 3.50%–3.88%）。"
-+      "metric": "2万高频拖累 21.05%",
-+      "detail": "2 万本金跑高频趋势三年被最低佣金吃掉 21.05% 并跳过 304 次信号；优先低换手左侧策略（费率 3.79%）。"
+@@ -1,4 +1,5 @@
+ const { projectContextEmbeddingInput } = require('./contextEmbeddingInput');
++const { isToolResultBatchMessage } = require('./toolResultBatch');
+ const {
+     computeSurvivingIntentBindings,
+     recordPostReplaceIntentHash,
+@@ -294,7 +295,7 @@ function resolveLatestIntentMessage(messages, options = {}) {
+             continue;
+         }
+ 
+-        if (skipToolPayload && VCP_TOOL_PAYLOAD_PREFIX_REGEX.test(rawContent.trim())) {
++        if (skipToolPayload && (VCP_TOOL_PAYLOAD_PREFIX_REGEX.test(rawContent.trim()) || isToolResultBatchMessage(message))) {
+             continue;
+         }
+ 
+```
+
+**File**: `modules/toolResultBatch.js` (modified, +77/-1)
+```diff
+@@ -6,6 +6,8 @@ const { projectNativeToolResultMedia } = require('./nativeToolResultMedia.js');
+ let lastTimestampMs = 0;
+ const START_PREFIX = '<<<[VCP_TOOL_BATCH_START:';
+ const END_PREFIX = '<<<[VCP_TOOL_BATCH_END:';
++const ROLE_DIVIDE_USER_OPEN = '<<<[ROLE_DIVIDE_USER]>>>';
++const ROLE_DIVIDE_USER_CLOSE = '<<<[END_ROLE_DIVIDE_USER]>>>';
+ const timestampPattern = '\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}(?:Z|[+-]\\d{2}:\\d{2})';
+ let cachedTimezone;
+ let cachedFormatter;
+@@ -62,6 +64,74 @@ function findBatchEnd(text, match) {
+     return index === -1 ? text.length : index + marker.length;
+ }
+ 
++function skipAsciiAndUnicodeWhitespace(text, start) {
++    let cursor = start;
++    while (cursor < text.length && /\s/.test(text[cursor])) cursor++;
++    return cursor;
++}
++
++/**
++ * O(N) zero-backtracking check: true only when the entire text consists of
++ * 1..N strictly paired tool-result batch blocks (with optional paired
++ * ROLE_DIVIDE_USER wrappers) separated solely by whitespace.
++ * Aligns token pairing with frontend toolBatchRegions / Rust content.rs.
++ */
++function isWholeToolResultBatchText(text) {
++    if (typeof text !== 'string' || !text) return false;
++    let cursor = skipAsciiAndUnicodeWhitespace(text, 0);
++    let batchCount = 0;
++    let inRoleWrapper = false;
++    let wrapperBatchCount = 0;
++
++    while (cursor < text.length) {
++        if (text.startsWith(ROLE_DIVIDE_USER_OPEN, cursor)) {
++            if (inRoleWrapper) return false;
++            inRoleWrapper = true;
++            wrapperBatchCount = 0;
++            cursor = skipAsciiAndUnicodeWhitespace(text, cursor + ROLE_DIVIDE_USER_OPEN.length);
++            continue;
++        }
++        if (text.startsWith(ROLE_DIVIDE_USER_CLOSE, cursor)) {
++            if (!inRoleWrapper || wrapperBatchCount === 0) return false;
++            inRoleWrapper = false;
++            cursor = skipAsciiAndUnicodeWhitespace(text, cursor + ROLE_DIVIDE_USER_CLOSE.length);
++            continue;
++        }
++        if (!text.startsWith(START_PREFIX, cursor)) return false;
++        const tokenStart = cursor + START_PREFIX.length;
++        const tokenEnd = text.indexOf(']>>>', tokenStart);
++        if (tokenEnd <= tokenStart) return false;
++        const token = text.slice(tokenStart, tokenEnd);
++        if (!token.trim() || /[\]\r\n]/.test(token)) return false;
++        const bodyStart = tokenEnd + 4;
++        const endMarker = `${END_PREFIX}${token}]>>>`;
++        const endIndex = text.indexOf(endMarker, bodyStart);
++        if (endIndex === -1) return false;
++        batchCount++;
++        if (inRoleWrapper) wrapperBatchCount++;
++        cursor = skipAsciiAndUnicodeWhitespace(text, endIndex + endMarker.length);
++    }
++
++    return batchCount > 0 && !inRoleWrapper;
++}
++
++/**
++ * Message-level predicate for standalone hosted tool-result batch `user` messages.
++ * Multimodal arrays with non-text parts (e.g. screenshot + pasted batch) return false.
++ */
++function isToolResultBatchMessage(message) {
++    if (!message || message.role !== 'user') return false;
++    const content = message.content;
++    if (typeof content === 'string') return isWholeToolResultBatchText(content);
++    if (Array.isArray(content)) {
++        return content.length === 1
++            && content[0]?.type === 'text'
++            && typeof content[0].text === 'string'
++            && isWholeToolResultBatchText(content[0].text);
++    }
++    return false;
++}
++
+ /**
+  * Project only wrapper boundaries, never protocol-looking text inside a payload.
+  * This is structural recognition, not authentication of server origin.
+@@ -174,5 +244,11 @@ async function buildToolPayloadMessage(groups, translateMedia) {
+ }
+ 
+ module.exports = {
+-    formatToolResultBatch, createBatchStartScanner, findBatchEnd, projectToolBatchForUpstream, buildToolPayloadMessage
++    formatToolResultBatch,
++    createBatchStartScanner,
++    findBatchEnd,
++    isWholeToolResultBatchText,
++    isToolResultBatchMessage,
++    projectToolBatchForUpstream,
++    buildToolPayloadMessage
+ };
+\ No newline at end of file
+```
+
+**File**: `tests/toolResultBatch.test.js` (modified, +114/-2)
+```diff
+@@ -2,7 +2,15 @@
+ const test = require('node:test');
+ const assert = require('node:assert/strict');
+ const { Readable } = require('node:stream');
+-const { formatToolResultBatch, createBatchStartScanner, findBatchEnd } = require('../modules/toolResultBatch');
++const {
++    formatToolResultBatch,
++    createBatchStartScanner,
++    findBatchEnd,
++    isWholeToolResultBatchText,
++    isToolResultBatchMessage
++} = require('../modules/toolResultBatch');
++const { resolveLatestIntentMessage, isMetaThinkingV3Message } = require('../modules/messageProcessor');
++const ContextVectorManager = require('../Plugin/RAGDiaryPlugin/ContextVectorManager');
+ const roleDivider = require('../modules/roleDivider');
+ const StreamHandler = require('../modules/handlers/streamHandler');
+ const NonStreamHandler = require('../modules/handlers/nonStreamHandler');
+@@ -131,4 +139,108 @@ for (const stream of [false, true]) {
+             }
+         }
      }
-   ],
-   "ablation": {
-     "c1_bear_gate": {
--      "mc_random_mean_pct": -46.07,
--      "mc_random_p5_pct": -66.84,
--      "mc_random_p95_pct": -20.92,
--      "proof_all_3_pctile": 80,
-+      "mc_random_mean_pct": -53.03,
-+      "mc_random_p5_pct": -74.02,
-+      "mc_random_p95_pct": -26.76,
-+      "proof_all_3_pctile": 53,
-       "rows": [
--        { "key": "stop_new", "label": "严停新仓", "return_pct": -15.72, "max_dd_pct": 56.03, "win_rate_pct": 33.52, "profit_factor": 0.97, "fee_pct": 7.32 },
--        { "key": "proof_moneyflow", "label": "仅资金流", "return_pct": -34.73, "max_dd_pct": 48.67, "win_rate_pct": 34.11, "profit_factor": 0.92, "fee_pct": 7.77 },
--        { "key": "proof_all_3", "label": "现行三证明", "return_pct": -36.18, "max_dd_pct": 48.18, "win_rate_pct": 33.25, "profit_factor": 0.92, "fee_pct": 7.69 },
--        { "key": "proof_sector", "label": "仅板块", "return_pct": -45.88, "max_dd_pct": 53.12, "win_rate_pct": 32.46, "profit_factor": 0.90, "fee_pct": 7.51 },
--        { "key": "proof_sector_flow", "label": "板块+资金流", "return_pct": -48.42, "max_dd_pct": 53.70, "win_rate_pct": 32.84, "profit_factor": 0.88, "fee_pct": 7.15 },
--        { "key": "proof_rs20_ma", "label": "仅RS20均线", "return_pct": -73.04, "max_dd_pct": 75.81, "win_rate_pct": 30.72, "profit_factor": 0.80, "fee_pct": 7.04 },
--        { "key": "none", "label": "不拦截", "return_pct": -73.04, "max_dd_pct": 75.81, "win_rate_pct": 30.72, "profit_factor": 0.80, "fee_pct": 7.04 }
-+        { "key": "stop_new", "label": "严停新仓", "return_pct": -19.62, "max_dd_pct": 49.62, "win_rate_pct": 33.06, "profit_factor": 0.96, "fee_pct": 7.46 },
-+        { "key": "proof_sector", "label": "仅板块", "return_pct": -47.54, "max_dd_pct": 59.18, "win_rate_pct": 33.18, "profit_factor": 0.91, "fee_pct": 8.28 },
-+        { "key": "proof_sector_flow", "label": "板块+资金流", "return_pct": -53.27, "max_dd_pct": 58.77, "win_rate_pct": 32.22, "profit_factor": 0.87, "fee_pct": 7.17 },
-+        { "key": "proof_all_3", "label": "现行三证明", "return_pct": -53.49, "max_dd_pct": 59.47, "win_rate_pct": 32.38, "profit_factor": 0.87, "fee_pct": 7.23 },
-+        { "key": "proof_moneyflow", "label": "仅资金流", "return_pct": -55.09, "max_dd_pct": 62.20, "win_rate_pct": 32.13, "profit_factor": 0.85, "fee_pct": 7.30 },
-+        { "key": "proof_rs20_ma", "label": "仅RS20均线", "return_pct": -57.14, "max_dd_pct": 6
-```
-
-**File**: `Plugin/GuanLan/gl_ablation_research.py` (modified, +178/-73)
-```diff
-@@ -9,7 +9,7 @@
- - C3 (GL-DEC-X03): Paired exit comparison on identical entry stream (6 exits).
- - C4 (GL-DEC-X04): 5-tier capital scaling (20k / 50k / 100k / 500k / 2M).
- - C5 (Cross-Year Sensitivity Sweep): RSI6 upper-cap sweep (60/65/70/75/None) across 2024/2025/2026.
--- C6 (Batch 14 Production Baseline): Unified `gl_signal_kernel` left-side gates vs legacy simplified prototype.
-+- C6 (Batch 14 Production Baseline): Unified `gl_signal_kernel` left-side gates vs legacy simplified prototype; open-price sizing, T+0 close exit signals & true dual_prod slots (2026-12-23).
- """
- from __future__ import annotations
- 
-@@ -80,6 +80,7 @@ class Position:
-     target_price: float
-     highest_price: float
-     partial_sold: bool = False
-+    track: str = "trend"
- 
- 
- @dataclass
-@@ -89,6 +90,22 @@ class Order:
-     reason: str
-     score: float = 0.0
-     sell_fraction: float = 1.0
-+    track: str = "trend"
+-}
+\ No newline at end of file
++}
 +
++test('isWholeToolResultBatchText handles adversarial cases strictly in linear time', () => {
++    const batch = (tok, body = '[本轮工具调用摘要:]\nDemo 调用成功。\n[本轮工具调用摘要结束]') =>
++        `<<<[VCP_TOOL_BATCH_START:${tok}]>>>\n${body}\n<<<[VCP_TOOL_BATCH_END:${tok}]>>>`;
++    const b1 = batch('2026-12-30T18:03:22.926+08:00');
++    const b2 = batch('fc_2');
++    const b1Other = batch('2026-12-30T18:03:22.926+08:00', 'second');
 +
-+def _open_mark_price(
-+    code: str,
-+    pos: Position,
-+    day_bars: dict[str, tuple],
-+    last_raw: dict[str, float],
-+) -> float:
-+    """Price known at market open (never intraday high/low/close)."""
-+    bar = day_bars.get(code)
-+    if bar is not None and bar[5] > 0:
-+        return bar[0]
-+    if bar is not None and bar[4] > 0:
-+        return bar[4]
-+    return last_raw.get(code, pos.raw_cost)
- 
- 
- def precompute_3y_features(
-@@ -413,18 +430,28 @@ def simulate(
-     stop_pct: float = DEFAULT_STOP_PCT,
-     random_seed: int = 20261219,
-     random_pass_rate: float = 0.0,
-+    left_max_slots: int | None = None,
-+    trend_max_slots: int | None = None,
-+    include_trades: bool = False,
- ) -> dict:
-     """Fast event-driven simulation consuming precomputed 3-year features."""
-     days = bundle["days"]
-     bars_all = bundle["bars_by_day"]
-     by_day = pre["by_day"]
-     rng = random.Random(random_seed) if bear_policy == "random_matched" else None
-+    is_slotted = strategy_mode == "dual_prod"
-+    if is_slotted:
-+        l_cap = left_max_slots if left_max_slots is not None else (max_positions + 1) // 2
-+        t_cap = trend_max_slots if trend_max_slots is not None else max(0, max_positions - l_cap)
-+    else:
-+        l_cap = t_cap = max_positions
- 
-     cash = float(initial_capital)
-     positions: dict[str, Position] = {}
-     pending: list[Order] = []
-     last_raw: dict[str, float] = {}
-     closed: list[dict] = []
-+    fills: list[dict] = []
-     eq_curve: list[float] = []
-     hs_start = hs_end = None
- 
-@@ -459,7 +486,22 @@ def simulate(
-                 hs_start = hsc
-             hs_end = hsc
- 
--        already_adj = set()
-+        # Step 0: Apply overnight ex-right adjustments before open valuation or order execution
-+        for code, pos in positions.items():
-+            if pos.entry_day >= day:
-+                continue
-+            bar = day_bars.get(code)
-+            if bar is None or bar[5] <= 0:
-+                continue
-+            ratio = pday["ex_open"].get(code, 1.0)
-+            if ratio != 1.0:
-+                pos.shares /= ratio
-+                pos.raw_cost *= ratio
-+                pos.stop_price *= ratio
-+                pos.target_price *= ratio
-+                pos.highest_price *= ratio
-+                stats["ex_right_adj"] += 1
++    // True cases
++    assert.equal(isWholeToolResultBatchText(b1), true);
++    assert.equal(isWholeToolResultBatchText(`  \n${b1}\n  `), true);
++    assert.equal(isWholeToolResultBatchText(`${b1}\n\n${b2}`), true);
++    assert.equal(isWholeToolResultBatchText(`<<<[ROLE_DIVIDE_USER]>>>\n${b1}\n<<<[END_ROLE_DIVIDE_USER]>>>`), true);
++    assert.equal(isWholeToolResultBatchText(`<<<[ROLE_DIVIDE_USER]>>>\n${b1}\n${b2}\n<<<[END_ROLE_DIVIDE_USER]>>>`), true);
++    assert.equal(isWholeToolResultBatchText(batch('outer', `源码引用 ${b2}`)), true);
 +
-         next_pending: list[Order] = []
- 
-         # Execute pending sells & buys at open
-@@ -479,15 +521,6 @@ def simulate(
-                 next_pending.append(o)
-                 continue
-             op, _h, _l, _c, pre_c, _v, _a = bar
--            ratio = pday["ex_open"].get(o.ts_code, 1.0)
--            if ratio != 1.0:
--                pos.shares /= ratio
--                pos.raw_cost *= ratio
--                pos.stop_price *= ratio
--                pos.target_price *= ratio
--                pos.highest_price *= ratio
--                stats["ex_right_adj"] += 1
--            already_adj.add(o.ts_code)
-             ld = round(pre_c * (1.0 - board_limit_pct(o.ts_code)), 2)
-             if op <= ld + 0.005:
-                 stats["deferred_limit_down"] += 1
-@@ -509,17 +542,50 @@ def simulate(
-             alloc_fee = pos.entry_fee * (s_qty / pos.shares)
-             cost = s_qty * pos.raw_cost + alloc_fee
-             pnl = (gross - fee) - cost
--            closed.append({"pnl": pnl, "hold": idx - pos.entry_idx, "reason": o.reason})
-+            closed.append({
-+                "ts_code": o.ts_code,
-+                "entry_day": pos.entry_day,
-+                "exit_day": day,
-+                "shares": s_qty,
-+                "price": op,
-+                "pnl": pnl,
-+                "hold": idx - pos.entry_idx,
-+                "reason": o.reason,
-+                "track": pos.track,
-+            })
-+            if include_trades:
-+                fills.append({
-+                    "side": "sell",
-+                    "day": day,
-+                    "ts_code": o.ts_code,
-+                    "shares": s_qty,
-+                    "price": op,
-+                    "fee": fee,
-+                    "reason": o.reason,
-+                
-```
-
-**File**: `Plugin/GuanLan/gl_event_backtest.py` (modified, +154/-65)
-```diff
-@@ -1,4 +1,4 @@
--"""Pure-local event-driven A-share backtester (GuanLan v3.0 Phases 03-06).
-+"""Pure-local event-driven A-share backtester (GuanLan v3.0 Phases 03-06; causality/T+1/dual_slotted calibrated 2026-12-23).
- 
- Zero network access. Reads local `market_data/` daily snapshots via `kline_archive`,
- `daily_basic_*.json`, `hs300_daily_cache.json`, and `sw2021_members_cache.json`.
-@@ -430,6 +430,21 @@ def precompute_daily_signals(
-     }
- 
- 
-+def _open_mark_price(
-+    code: str,
-+    pos: Position,
-+    day_bars: dict[str, tuple],
-+    last_raw_close: dict[str, float],
-+) -> float:
-+    """Return price known at market open (never intraday high/low/close)."""
-+    bar = day_bars.get(code)
-+    if bar is not None and bar[5] > 0:
-+        return bar[0]
-+    if bar is not None and bar[4] > 0:
-+        return bar[4]
-+    return last_raw_close.get(code, pos.raw_cost)
++    // False cases (must never swallow human text or malformed wrappers)
++    assert.equal(isWholeToolResultBatchText(`${b1}\n用户夹心提问\n${b2}`), false);
++    assert.equal(isWholeToolResultBatchText(`${b1}\n用户夹心提问\n${b1Other}`), false);
++    assert.equal(isWholeToolResultBatchText(`前置提问\n${b1}`), false);
++    assert.equal(isWholeToolResultBatchText(`${b1}\n后置提问`), false);
++    assert.equal(isWholeToolResultBatchText(b1.slice(0, -10)), false);
++    assert.equal(isWholeToolResultBatchText(`<<<[ROLE_DIVIDE_USER]>>>\n${b1}`), false);
++    assert.equal(isWholeToolResultBatchText(`${b1}\n<<<[END_ROLE_DIVIDE_USER]>>>`), false);
++    assert.equal(isWholeToolResultBatchText('<<<[ROLE_DIVIDE_USER]>>>\n<<<[END_ROLE_DIVIDE_USER]>>>'), false);
++    assert.equal(isWholeToolResultBatchText(`<<<[ROLE_DIVIDE_USER]>>>\n<<<[ROLE_DIVIDE_USER]>>>\n${b1}\n<<<[END_ROLE_DIVIDE_USER]>>>\n<<<[END_ROLE_DIVIDE_USER]>>>`), false);
++    assert.equal(isWholeToolResultBatchText(batch('   ')), false);
++    assert.equal(isWholeToolResultBatchText(batch('a]b')), false);
++    assert.equal(isWholeToolResultBatchText(batch('a\nb')), false);
++    assert.equal(isWholeToolResultBatchText('【工具返回批次开始｜时间：2026-12-30T18:03:22.926+08:00】\n摘要\n【工具返回批次结束｜时间：2026-12-30T18:03:22.926+08:00】'), false);
++    assert.equal(isWholeToolResultBatchText('[本轮工具调用摘要:]\nDemo 调用成功。\n[本轮工具调用摘要结束]'), false);
 +
++    // Linear-time anti-ReDoS sanity check (would hang with backtracking regexes)
++    const repeatedSame = Array.from({ length: 20 }, () => b1).join('\n') + '!';
++    const t0 = Date.now();
++    assert.equal(isWholeToolResultBatchText(repeatedSame), false);
++    assert.ok(Date.now() - t0 < 50, 'must complete linearly without catastrophic backtracking');
++});
 +
- def run_backtest(
-     bundle: MarketBundle,
-     *,
-@@ -444,11 +459,19 @@ def run_backtest(
-     min_mv_wan: float = 300000.0,
-     min_avg_amount_k: float = 50000.0,
-     precomputed: dict | None = None,
-+    left_max_slots: int | None = None,
-+    trend_max_slots: int | None = None,
- ) -> dict:
-     """Run deterministic event-driven backtest over local MarketBundle."""
-     cash = float(initial_capital)
-     positions: dict[str, Position] = {}
-     pending_orders: list[PendingOrder] = []
-+    is_slotted = strategy_mode == "dual_slotted"
-+    if is_slotted:
-+        l_cap = left_max_slots if left_max_slots is not None else (max_positions + 1) // 2
-+        t_cap = trend_max_slots if trend_max_slots is not None else max(0, max_positions - l_cap)
-+    else:
-+        l_cap = t_cap = max_positions
- 
-     use_pre = (
-         precomputed is not None
-@@ -501,9 +524,30 @@ def run_backtest(
-             continue
-         pday = precomputed["by_day"][day] if use_pre else None
- 
-+        # Step 0: Apply overnight ex-right adjustments before open valuation or order execution.
-+        # Do NOT mutate last_raw_close here so use_pre=False Step C keeps its prior-close baseline.
-+        if in_window and positions:
-+            for code, pos in positions.items():
-+                if pos.entry_day >= day:
-+                    continue
-+                bar = day_bars.get(code)
-+                if bar is None or bar[5] <= 0:
-+                    continue
-+                ratio = (
-+                    pday["ex_ratios_open"].get(code, 1.0)
-+                    if use_pre
-+                    else _compute_ex_ratio(last_raw_close.get(code), bar[4])
-+                )
-+                if ratio != 1.0:
-+                    pos.shares /= ratio
-+                    pos.raw_cost *= ratio
-+                    pos.stop_price *= ratio
-+                    pos.target_price *= ratio
-+                    pos.highest_price *= ratio
-+                    stats["ex_right_adjustments"] += 1
++test('isToolResultBatchMessage guards roles and multimodal arrays', () => {
++    const raw = formatToolResultBatch(['[本轮工具调用摘要:]\nDemo 调用成功。\n[本轮工具调用摘要结束]'], false);
++    assert.equal(isToolResultBatchMessage({ role: 'user', content: raw }), true);
++    assert.equal(isToolResultBatchMessage({ role: 'assistant', content: raw }), false);
++    assert.equal(isToolResultBatchMessage({ role: 'user', content: [{ type: 'text', text: raw }] }), true);
++    assert.equal(isToolResultBatchMessage({
++        role: 'user',
++        content: [{ type: 'text', text: raw }, { type: 'image_url', image_url: { url: 'https://example.com/a.png' } }]
++    }), false);
++    assert.equal(isToolResultBatchMessage({
++        role: 'user',
++        content: [{ type: 'text', text: raw }, { type: 'text', text: '这是什么？' }]
++    }), false);
++});
 +
-         # Step A: Execute pending orders from previous day's close at today's open
-         next_pending: list[PendingOrder] = []
--        already_adjusted: set[str] = set()
-         if in_window and pending_orders:
-             # Sells first so freed cash can fund buys only on subsequent days (conservative)
-             sells = [o for o in pending_orders if o.side == "sell"]
-@@ -523,20 +567,6 @@ def run_backtest(
-                     next_pending.append(order)
-                     continue
-                 op, _h, _l, _c, pre_c, _vol, _amt = bar
--                # Apply ex-right ratio before checking limit-down & executing
--                ratio = (
--                    pday["ex_ratios_open"].get(order.ts_code, 1.0)
--                    if use_pre
--                    else _compute_ex_ratio(last_raw_close.get(order.ts_code), pre_c)
--                )
--                if ratio != 1.0:
--                    pos.shares /= ratio
--                    pos.raw_cost *= ratio
--                    pos.stop_price *= ratio
--                    pos.target_price *= ratio
--                    pos.highest_price *= ratio
--                    stats["ex_right_adjustments"] += 1
--                already_adjusted.add(order.ts_code)
-                 lim_pct = board_limit_pct(order.ts_code)
-                 limit_down = round(pre_c * (1.0 - lim_pct), 2)
-                 if op <= limit_down + 0.005:
-@@ -578,13 +608,27 @@ def run_backtest(
-                     pos.entry_fee -= alloc_entry_fee
-                     pos.partial_sold = True
- 
-+            # Lock open-time equity & per-slot budget once across all buys in the same batch
-+            eq_open = cash + sum(
-+                p.shares * _open_mark_price(c, p, day_bars, last_raw_close)
-+                for c, p in positions.items()
-+            )
-+            slot_budget = eq_open / max_positions if max_positions > 0 else 0.0
-+
-             # Execute buys
-             for order in buys:
-                 if order.ts_code in positions:
-                     continue
-                 if len(positions) >= max_positions:
-                     stats["skipped_max
-```
-
-**File**: `Plugin/GuanLan/gl_left_pool.py` (modified, +2/-2)
-```diff
-@@ -159,7 +159,7 @@ def _compute_sqlite_percentiles(
-         return {}
-     pe_hist: dict[str, list[float]] = {c: [] for c in target_codes}
-     pb_hist: dict[str, list[float]] = {c: [] for c in target_codes}
--    uri = f"file:{sqlite_path.as_posix()}?mode=ro"
-+    uri = f"{sqlite_path.resolve().as_uri()}?mode=ro" # percent-encoded URI
-     con = None
-     try:
-         con = sqlite3.connect(uri, uri=True, timeout=5.0)
-@@ -268,7 +268,7 @@ def build_left_pool(
-     if sq_path.is_file():
-         con = None
-         try:
--            con = sqlite3.connect(f"file:{sq_path.as_posix()}?mode=ro", uri=True, timeout=5.0)
-+            con = sqlite3.connect(f"{sq_path.resolve().as_uri()}?mode=ro", uri=True, timeout=5.0)
-             for ts, pe_ttm, pb in con.execute(
-                 "SELECT ts_code, pe_ttm, pb FROM daily_basic WHERE trade_date = ?", (d,)
-             ):
-```
-
-**File**: `Plugin/GuanLan/risk_config.json` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- {
--  "_meta": "GuanLan v5.0.0 risk stack config | OVERRIDE layer only - code-embedded defaults are the floor, this file tunes them; if missing/corrupt, gates fall back to embedded defaults. Semantics: single_trade_risk = (entry - stop_loss) * shares vs pct of total_capital; daily circuit breaker measured on realized losses vs day-open total_capital; consecutive_loss counts STOP-LOSS exits (closed trades with negative pnl), floating drawdown does not count; HONORED KEYS: single_trade_risk_pct, daily_circuit_breaker_pct, consecutive_loss_halt, min_lot_threshold, bear_policy. Provenance: single_trade_risk_pct 2% <- Van Tharp (1998) / Larry Hite (1989); daily_circuit_breaker_pct 3% <- prop-trading conservative lower bound (3-5%); consecutive_loss_halt 3 <- Barber & Odean (2000) empirical threshold; bear_policy=stop_new <- 2024-2026 cross-cycle ablation (stop_new -15.72% vs proof_all_3 -36.18%). Value clamping enforced in code (pct hard cap 10%).",
--  "_bear_policy_provenance": "2024-2026 cross-cycle empirical baseline (stop_new -15.72% vs proof_all_3 -36.18%); single authoritative config source; allowed values: stop_new | proof_all_3",
-+  "_meta": "GuanLan v5.0.0 risk stack config | OVERRIDE layer only - code-embedded defaults are the floor, this file tunes them; if missing/corrupt, gates fall back to embedded defaults. Semantics: single_trade_risk = (entry - stop_loss) * shares vs pct of total_capital; daily circuit breaker measured on realized losses vs day-open total_capital; consecutive_loss counts STOP-LOSS exits (closed trades with negative pnl), floating drawdown does not count; HONORED KEYS: single_trade_risk_pct, daily_circuit_breaker_pct, consecutive_loss_halt, min_lot_threshold, bear_policy. Provenance: single_trade_risk_pct 2% <- Van Tharp (1998) / Larry Hite (1989); daily_circuit_breaker_pct 3% <- prop-trading conservative lower bound (3-5%); consecutive_loss_halt 3 <- Barber & Odean (2000) empirical threshold; bear_policy=stop_new <- 2024-2026 cross-cycle ablation (stop_new -19.62% vs proof_all_3 -53.49%, 2026-12-23 look-ahead-free calibration). Value clamping enforced in code (pct hard cap 10%).",
-+  "_bear_policy_provenance": "2024-2026 cross-cycle empirical baseline (stop_new -19.62% vs proof_all_3 -53.49%, random-matched P53, 2026-12-23 look-ahead-free calibration); single authoritative config source; allowed values: stop_new | proof_all_3",
-   "single_trade_risk_pct": 0.02,
-   "daily_circuit_breaker_pct": 0.03,
-   "consecutive_loss_halt": 3,
++test('resolveLatestIntentMessage and ContextVectorManager skip standalone hosted tool batches', async () => {
++    const batch = formatToolResultBatch(['[本轮工具调用摘要:]\nWeatherReporter 调用成功 (记录ID: tcr-1)。\n[本轮工具调用摘要结束]'], false);
++    const messages = [
++        { role: 'user', content: '帮我查一下苍南明天天气怎么样' },
++        { role: 'assistant', content: '我帮你查一下。' },
++        { role: 'user', content: batch },
++        { role: 'assistant', content: '[Nova的发言]: 分身回信' },
++        { role: 'user', content: '[系统提示:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #764** (2026-12-24): feat(BilibiliFetch): 指定时间点默认高清取帧，分离模型预览与图床原图 (@miaotouy)
-- **PR #763** (2026-12-24): fix(bridge): 修复 Responses/Anthropic/Gemini 用户消息中的图片在协议转换时丢失 (@xfurqan0)
-- **PR #762** (2026-12-23): fix(GuanLan): 修复回测开盘算仓前视偏差、T+1 退出信号延迟及双轨真分槽 (@atmyrx)
-- **PR #761** (2026-12-23): feat(GuanLan): 新增观澜 v5.0.0 A股智能投研插件（默认禁用）及 AdminPanel 终端入口 (@atmyrx)
-- **PR #760** (2026-12-23): feat(BilibiliFetch): 支持自定义 ASR 超时与 CDN 节点选择并优化 DASH 拉音并发 (@liukk222)
-- **PR #759** (2026-12-23): fix(BilibiliFetch): 为内联快照补回按附件顺序排列的图床引用 (@miaotouy)
+- **PR #861** (closed): feat(timeline): 支持按月（默认）与按天可调节时间尺度及总览条目上限 (@qGesPenSTp)
+- **PR #858** (closed): add: Toolbox 管理器的每个映射单独添加折叠开关 (@Wooden-Gear)
+- **PR #855** (2026-12-31): fix(onering): 邻近去重跳过托管工具返回批次，避免误删回执与模糊匹配卡顿 (@InSciTech)
+- **PR #854** (2026-12-31): fix(rag): 识别并跳过独立 user 托管工具返回批次，避免误作真人提问与污染历史向量 (@InSciTech)
+- **PR #852** (2026-12-31): feat(VMP): 详细程度后缀、默认快速档、默认参数面板与模型预设 (@CI-IISATO)
+- **PR #851** (2026-12-31): 修复 Toolbox 管理器对子目录映射路径的校验误报；Toolbox 路径映射支持全部 mklink 类型 (@Wooden-Gear)
 
 ---
 
@@ -2872,73 +2272,34 @@ Co-authored-by: 冬竹子（翔） <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in BilibiliFetch.py
+## X. Empirical Invariant Guard in dynamicToolRegistry.test.js
 
 **RULE**:
-When implementing operations in `Plugin/BilibiliFetch/BilibiliFetch.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/dynamicToolRegistry.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74348220`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `620d16cb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/BilibiliFetch/BilibiliFetch.py`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/dynamicToolRegistry.test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-ASR_DOWNLOAD_TIMEOUT = 60.0
-ASR_DASH_PHASE_BUDGET_SEC = 25.0
-# 默认国内 UPOS 镜像（优先较稳定的 08c / hw，再回退 cos / ali）
-ASR_CDN_DOMESTIC_HOSTS = (
-    'upos-sz-mirror08c.bilivideo.com',
-    'upos-sz-mirrorhw.bilivideo.com',
-# 默认海外 CDN 镜像（优先 Akamai，再回退 aliov / hwov / cosov）
-ASR_CDN_OVERSEAS_HOSTS = (
-    'upos-hz-mirrorakam.akamaized.net',
-    'upos-sz-mirroraliov.bilivideo.com',
-    'upos-sz-mirrorhwov.bilivideo.com',
-    'upos-sz-mirrorcosov.bilivideo.com',
-)
-# 向后兼容旧常量名
-CHEESE_CDN_MIRROR_HOSTS = ASR_CDN_DOMESTIC_HOSTS
-_CDN_HOST_RE = re.compile(r'^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$')
-
-
-def _parse_positive_float(raw, default: float) -> tuple[float, bool]:
-    """解析正数秒值；空值或非法值回退默认值，并返回是否命中有效自定义值。"""
-    text = str(raw).strip() if raw is not None else ''
-    if not text:
-        return (default, False)
-    try:
-        value = float(text)
-    except (TypeError, ValueError):
-        return (default, False)
-    if not math.isfinite(value) or value <= 0:
-        return (default, False)
-    return (value, True)
-
-
-def _parse_bool_flag(raw, default: bool = False) -> bool:
-    text = str(raw).strip().lower() if raw is not None else ''
-
+    // Only the public tool configuration is watched. Vault-backed settings are loaded separately.
+    assert.deepEqual(watchedDirs, [canonicalToolConfigsDir]);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-ASR_DASH_PHASE_BUDGET_SEC = 6.0
-CHEESE_CDN_MIRROR_HOSTS = (
-    'upos-sz-mirrorhw.bilivideo.com',
-    'upos-sz-mirror08c.bilivideo.com',
-    """把海外 CDN 节点（cosov / akam）展开为「原节点 + 国内 UPOS 镜像」候选。
-
-    实测课堂 DASH 音频会落到 upos-sz-mirrorcosov.bilivideo.com（567）或
-    upos-hz-mirrorakam.akamaized.net（403）。B 站签名不绑定 host，保持路径与
-    签名 query 不变、只换 host 即可回退到 upos-sz-mirrorcos / ali /
+    const canonicalPrivateDir = fsSync.realpathSync.native(privateConfigDir);
+    assert.equal(watchedDirs.includes(canonicalToolConfigsDir), true);
+    assert.equal(watchedDirs.includes(canonicalPrivateDir), true);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74348220` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `620d16cb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T23:41:35.489Z",
+  "last_updated": "2027-01-01T23:59:25.593Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -1398,7 +1398,7 @@
       "staged_for_review": 1
     },
     "lioensky-vcptoolbox-learnings.md": {
-      "processed_at": "2026-12-31T13:03:25.857Z",
+      "processed_at": "2027-01-01T23:59:23.347Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3413,7 +3413,7 @@
       "staged_for_review": 0
     },
     "o2sh-onefetch-learnings.md": {
-      "processed_at": "2026-12-29T00:21:26.378Z",
+      "processed_at": "2027-01-01T23:59:19.691Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4643,7 +4643,7 @@
       "staged_for_review": 1
     },
     "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md": {
-      "processed_at": "2026-12-18T15:15:58.434Z",
+      "processed_at": "2027-01-01T23:59:22.089Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5608,7 +5608,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15414,
+  "total_dossiers_evaluated": 15417,
   "total_canonical_promoted": 1337,
-  "total_staged_for_review": 11397
+  "total_staged_for_review": 11399
 }
