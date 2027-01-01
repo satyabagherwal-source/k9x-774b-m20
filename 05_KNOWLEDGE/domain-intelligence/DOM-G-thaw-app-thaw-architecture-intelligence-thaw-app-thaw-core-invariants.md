@@ -4,24 +4,24 @@
 {
   "source_repository": "thaw-app/Thaw",
   "source_url": "https://github.com/thaw-app/Thaw",
-  "source_version": "5b0a3cbe",
+  "source_version": "b3f73863",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-28T03:06:36.444Z",
+  "timestamp": "2027-01-01T04:41:37.683Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-thaw-app-thaw",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `5b0a3cbe`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-28T03:06:36.444Z`  
+> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `b3f73863`).  
+> **License**: GPL-3.0 | **Timestamp**: `2027-01-01T04:41:37.683Z`  
 > **Learning ID**: `learn-github-thaw-app-thaw`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from thaw-app/Thaw:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/thaw-app-thaw-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/thaw-app/Thaw](https://github.com/thaw-app/Thaw))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T03:06:33.836Z  
+> **Harvest Timestamp**: 2027-01-01T04:41:35.284Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open source menu bar manager. Home of Thaw and Punkto
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13438 stars
+- **Stars / Engagement**: 13499 stars
 
 ---
 
@@ -1028,18 +1028,19 @@ extension HIDEventManager {
         if BlankMenuBarPress.completes(number: press.number, with: event) {
             capturedBlankMenuBarPress = nil
             if !press.dragged { completeShowOnClick(press, dismissedThawBar: false) }
-            stopShowOnClickTapIfIdle()
+            synchronizeShowOnClickTap()
             return true
         }
         if event.type == .leftMouseDown {
             capturedBlankMenuBarPress = nil
-            stopShowOnClickTapIfIdle()
+            synchronizeShowOnClickTap()
         }
         return false
     }
 
     func handleShowOnClickGuard(_ event: CGEvent) -> CGEvent? {
         guard !MenuBarEventReplay.isReplay(event) else { return event }
+        defer { showOnClickGuardTap.holdsPress = holdsBackPress }
         expireShowOnClickGuardIfNeeded()
 
         if handleCapturedBlankPress(event) { return nil }
@@ -1165,837 +1166,789 @@ extension HIDEventManager {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b11e7ec1` (2026-12-27)
-**Commit Message**: fix: let an expanded Live Activity take clicks and end the settings process (#2038)
+### Incident Patch 1: `d1ad4b3c` (2026-12-31)
+**Commit Message**: fix(overflow): measure a shortfall against the whole room again (#2113)
 
-* refactor(menubar): drop the result toggleZenMode never varied
+A pill that leaves the bar keeps its room for ten seconds. #2015 took that
+room off every budget, the one a shortfall is measured against included. A
+shortfall lasts longer than the held room, so one measured in that window
+came out too small by the pill's width.
 
-It always returned true, so the refusal branches in the shortcut and the
-Swap Bar could not run.
+On a full 27.3 bar with two Live Activities, three of three runs learned 94.5
+points where 140.5 were missing, with 46 held for the microphone.
 
-Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+The shortfall is measured against the whole room again, as in #1996. What a
+pass plans with still leaves the held room out, also while a fold waits for
+confirmation, so no app comes back into it.
 
-* fix(modules): ignore a listening reply while Scripts is not running
-
-Any process can post that notification. Thaw then sent profile switches
-to nobody instead of holding them, so the profile scripts did not run.
-
-The module can announce itself before its launch returns, so Thaw now asks
-again once it runs.
-
-Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
-
-* fix(overflow): bring items back after a Live Activity ends
-
-On macOS 27.3 the bar's window list does not change when a Live Activity
-leaves, and the item signature leaves its pill out. Thaw kept the items
-that had made room for it hidden until something else read the bar.
-
-While overflow hides items, Thaw now reads the bar about every eight
-seconds and refreshes once a pill is missing from two reads in a row.
-
-Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
-
-* refactor: clear low-risk SonarCloud maintainability issues
-
-Names the reason fo
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -32,11 +32,15 @@ the items under New and Fixed.
- 
- - The menu and sidebar you open from the Thaw icon use the same glass as Control Center, and their text turns light or dark with the menu bar.
- - The sidebar's bar shows Thaw's cube as a plain shape in place of the small app icon.
-+- Thaw checks for Dock badges and Mission Control less often while nothing changes, to use less CPU.
- 
- ### Fixed
- 
- - Another app can no longer make Thaw skip your profile scripts by claiming the Scripts module is ready when it isn’t running.
- - Items hidden because the menu bar was full come back after a Live Activity ends.
-+- Buttons in an expanded Live Activity work where they overlap the menu bar while Click shows hidden items. Reported by @avocadoattack in [#2032](https://github.com/thaw-app/Thaw/issues/2032).
-+- Settings opens again when its process is shutting down or fails to start.
-+- Closing Settings always ends its process, which could stay open and keep its memory.
- 
- ## [3.1.0-beta.2] - 2026-12-26
- 
-```
-
-**File**: `Thaw/Input/Events/HIDEventManager+DrawnBar.swift` (modified, +18/-7)
-```diff
-@@ -23,26 +23,37 @@ extension HIDEventManager {
-             ownPID: getpid(),
-             destinationDisplay: context.destination,
-             displayBounds: context.all,
--            laneMinX: context.laneMinX
-+            laneMinX: context.laneMinX,
-+            barHeight: NSScreen.screen(containingCGPoint: location)?.getMenuBarHeightEstimate()
-         )
-     }
- 
-     /// The pointer is already inside the bar, so only x is compared: an item's
-     /// frame is shorter than the bar and a click above it still lands on it.
-+    ///
-+    /// Only an expanded Live Activity is taller than the bar. It surrounds the notch, so it starts before the
-+    /// lane without being in the overflow, and it is on one display only.
-     static nonisolated func drawnBarContains(
-         _ location: CGPoint,
-         entries: [MenuBarAgentWindow.Entry],
-         ownPID: pid_t,
-         destinationDisplay: CGRect?,
-         displayBounds: [CGRect],
--        laneMinX: CGFloat?
-+        laneMinX: CGFloat?,
-+        barHeight: CGFloat? = nil
-     ) -> Bool {
-         entries.contains { entry in
--            guard entry.ownerPID != ownPID,
--                  entry.frame.width <= maxReasonableItemWidth,
--                  let drawn = MirroredBarGeometry.drawnFrame(
--                      entry.frame, on: destinationDisplay, displayBounds: displayBounds, laneMinX: laneMinX
--                  )
-+            guard entry.ownerPID != ownPID, entry.frame.width <= maxReasonableItemWidth else {
-+                return false
-+            }
-+            if let destinationDisplay, let barHeight, entry.frame.height > barHeight,
-+               destinationDisplay.contains(CGPoint(x: entry.frame.midX, y: entry.frame.midY))
-+            {
-+                return entry.frame.minX <= location.x && location.x < entry.frame.maxX
-+            }
-+            guard let drawn = MirroredBarGeometry.drawnFrame(
-+                entry.frame, on: destinationDisplay, displayBounds: displayBounds, laneMinX: laneMinX
-+            )
-             else {
-                 return false
-             }
-```
-
-**File**: `Thaw/Items/Badges/HiddenAppBadges.swift` (modified, +1/-1)
-```diff
-@@ -91,7 +91,7 @@ nonisolated enum DockBadgeReader {
- @MainActor
- @Observable
- final class HiddenAppBadges {
--    private static let pollInterval = Duration.seconds(3)
-+    private static let pollInterval = Duration.seconds(6)
- 
-     /// Badge labels keyed by the bundle identifier of a hidden app.
-     private(set) var labels: [String: String] = [:]
-```
-
-**File**: `Thaw/Items/Manager/MenuBarItemManager+OverflowPacing.swift` (modified, +10/-3)
-```diff
-@@ -183,6 +183,7 @@ extension MenuBarItemManager {
-                 try? await Task.sleep(for: Self.arrowWatchInterval)
-                 guard let self else { return }
-                 let isUp = await isOverflowArrowUp()
-+                if isUp { roomReads.pause() }
-                 let isMenuOpen = isUp ? await menuOpenMonitor.isAnyMenuOpen() : false
-                 switch patience.step(isUp: isUp, isBusy: isMenuOpen || isBarChangingForUser, at: .now) {
-                 case .wait:
-@@ -242,15 +243,20 @@ nonisolated struct OverflowRoomReads {
-     /// Cached pills the last read did not find.
-     private var missing = Set<String>()
- 
--    /// A missing pill is looked for again at once. A miss from before a pause in the reads no longer counts.
-+    /// A miss from before a pause in the reads doesn't count toward two in a row.
-+    mutating func pause() {
-+        missing = []
-+    }
-+
-+    /// A missing pill is looked for again at once.
-     mutating func isDue(isConcealing: Bool, at now: ContinuousClock.Instant) -> Bool {
-         guard isConcealing else {
-             self = Self()
-             return false
-         }
-         if let lastRead {
-             if lastRead.duration(to: now) >= Self.interval {
--                missing = []
-+                pause()
-             } else if missing.isEmpty {
-                 return false
-             }
-@@ -286,7 +292,8 @@ extension MenuBarItemManager {
-     ) async {
-         let isConcealing = host.isNativeHidingActive() && configuration.enableMenuBarItemOverflow == true
-             && sectionController?.overflowHiddenIdentifiers.isEmpty == false
--        guard !isBarChangingForUser, reads.isDue(isConcealing: isConcealing, at: .now) else { return }
-+        guard !isBarChangingForUser else { return reads.pause() }
-+        guard reads.isDue(isConcealing: isConcealing, at: .now) else { return }
-         // Makes the next cache tick compare the other items.
-         periodicWindowListSignature = nil
-         let items = await read()
-```
-
-**File**: `Thaw/Panels/Appearance/MenuBarOverlayProbe.swift` (modified, +4/-4)
-```diff
-@@ -84,9 +84,9 @@ final class MissionControlShieldProbe {
-     /// displaced, calibrating, or only briefly settled.
-     static nonisolated let activeInterval: TimeInterval = 0.1
- 
--    /// The rate once the probe has been at rest for restSettleInterval: a fifth
--    /// of the wakeups, catching Mission Control within half a second.
--    static nonisolated let restInterval: TimeInterval = 0.5
-+    /// The rate once the probe has been at rest for restSettleInterval: a tenth
-+    /// of the wakeups, catching Mission Control within about a second.
-+    static nonisolated let restInterval: TimeInterval = 1
- 
-     /// How long the probe must sit exactly at rest before its poll slows from
-     /// activeInterval to restInterval.
-@@ -257,7 +257,7 @@ final class MissionControlShieldProbe {
-     /// where it was left.
-     ///
-     /// The active rate until the probe has rested for restSettleInterval; the
--    /// cost is noticing Mission Control up to half a second late after that.
-+    /// cost is noticing Mission Control about a second late after that.
-     static nonisolated func tickInterval(atRestFor restDuration: Duration?) -> TimeInterval {
-         guard let restDuration,
-               restDuration >= restSettleInterval
-```
-
-**File**: `Thaw/Settings/Process/SettingsLinkEndpoint.swift` (modified, +6/-3)
-```diff
-@@ -74,13 +74,16 @@ final class SettingsLinkEndpoint {
-         }
-     }
- 
--    /// A failed write means the other end has gone, so nothing more is sent.
--    func send(_ message: SettingsLinkMessage) {
--        guard !isClosed else { return }
-+    /// A failed write means the other end has gone, so nothing more is sent. Returns whether this message was.
-+    @discardableResult
-+    func send(_ message: SettingsLinkMessage) -> Bool {
-+        guard !isClosed else { return false }
-         do {
-             try output.write(contentsOf: message.line)
-+            return true
-         } catch {
-             close()
-+            return false
-         }
-     }
- 
-```
-
-**File**: `Thaw/Settings/Process/SettingsProcessApp.swift` (modified, +14/-0)
-```diff
-@@ -63,6 +63,7 @@ private final class SettingsProcessDelegate: NSObject, NSApplicationDelegate {
-         )
-     )
-     private let appPID = getppid()
-+    private var windowWatch: Task<Void, Never>?
- 
-     override init() {
-         super.init()
-@@ -84,6 +85,7 @@ private final class SettingsProcessDelegate: NSObject, NSApplicationDelegate {
-         NSApp.activate()
-         // The app writes to standard input. When it closes, the app has gone, and so does this process.
-         session.start(input: .standardInput, output: .standardOutput, onClose: { exit(0) })
-+        endAfterLastWindow()
-         if let target = SettingsProcessRoute.launchPane(in: ProcessInfo.processInfo.arguments),
-            SettingsProcessRoute.windowTargets.contains(target)
-         {
-@@ -93,6 +95,18 @@ private final class SettingsProcessDelegate: NSObject, NSApplicationDelegate {
-         }
-     }
- 
-+    private func endAfterLastWindow() {
-+        let watch = SettingsProcessWindowWatch(
-+            isWindowOpen: { [appState] in appState.hasOpenWindow },
-+            isWindowWaiting: { SettingsProcessWindowWatch.isWaiting(in: NSApp) }
-+        )
-+        windowWatch = Task {
-+            await watch.untilLastWindowCloses()
-+            guard !Task.isCancelled else { return }
-+            NSApp.terminate(nil)
-+        }
-+    }
-+
-     func applicationShouldTerminateAfterLastWindowClosed(_: NSApplication) -> Bool {
-         true
-     }
-```
-
-**File**: `Thaw/Settings/Process/SettingsProcessHost.swift` (modified, +29/-11)
-```diff
-@@ -30,6 +30,10 @@ final class SettingsProcessHost {
-     /// Counts the launches, so a process that ends after another has started is not taken for it.
-     private var generation = 0
-     private var link: SettingsLinkEndpoint?
-+    /// The pane asked for last, and when the process started.
-+    private var requested: (pane: String, launchedAt: ContinuousClock.Instant)?
-+    /// A process that fails this soon after its launch may never have shown its window.
-+    private let startupGrace: Duration
-     /// Whether messages still reach the settings process.
-     var isLinked: Bool {
-         link != nil
-@@ -46,10 +50,12 @@ final class SettingsProcessHost {
-     init(
-         app: AppSide,
-         isEnabled: @escaping @MainActor () -> Bool = { SettingsProcessHost.isEnabledInDefaults() },
-+        startupGrace: Duration = .seconds(5),
-         launch: @escaping Launch = SettingsProcessHost.launchExecutable
-     ) {
-         self.app = app
-         isEnabledNow = isEnabled
-+        self.startupGrace = startupGrace
-         launchChild = launch
-     }
- 
-@@ -62,19 +68,19 @@ final class SettingsProcessHost {
-         )
-     }
- 
--    static nonisolated func isEnabled(settingOn: Bool, isSettingsProcess: Bool, isTestHost: Bool) -> Bool {
--        settingOn && !isSettingsProcess && !isTestHost
--    }
--
-     /// Shows Settings in its own process. Returns false when the app should show it instead.
-     func show(pane: String) -> Bool {
-         guard SettingsProcessRoute.runsInOwnProcess(pane: pane, isEnabled: isEnabledNow()) else {
-             return false
-         }
-         if let child, child.isRunning() {
--            link?.send(.show(pane: pane))
--            yieldActivation(to: child.processIdentifier)
--            return true
-+            if link?.send(.show(pane: pane)) == true {
-+                requested?.pane = pane
-+                yieldActivation(to: child.processIdentifier)
-+                return true
-+            }
-+            // It no longer hears the app, as while it quits. Launching lets go of it, and it ends with its pipe.
-+            diagLog.warning("The settings process (pid \(child.processIdentifier)) no longer answers; starting another")
-         }
-         return launch(pane: pane)
-     }
-@@ -120,14 +126,15 @@ final class SettingsProcessHost {
-         let child: Child
-         do {
-             child = try launchChild([SettingsProcessRoute.launchArgument, pane]) { [weak self] status in
--                Task { @MainActor in self?.ended(generation: launched, status: status) }
-+                Task { @MainActor [now = ContinuousClock.now] in self?.ended(generation: launched, status: status, at: now) }
-             }
-         } catch {
-             diagLog.error("Couldn't start the settings process: \(error)")
-             return false
-         }
-         generation = launched
-         self.child = child
-+        requested = (pane, .now)
-         link = SettingsLinkEndpoint(
-             input: child.fromChild,
-             output: child.toChild,
-@@ -173,15 +180,21 @@ final class SettingsProcessHost {
-         link = nil
-     }
- 
--    private func ended(generation ended: Int, status: Int32) {
-+    private func ended(generation ended: Int, status: Int32, at time: ContinuousClock.Instant) {
-         guard ended == generation, child != nil else { return }
-         diagLog.info("The settings process ended with status \(status)")
-+        let last = requested
-         retire()
-+        if status != 0, let last, last.launchedAt.duration(to: time) < startupGrace, !SettingsProcessRoute.windowTargets.contains(last.pane) {
-+            diagLog.error("The settings process failed as it started; the app shows \(last.pane) instead")
-+            app.openInApp(last.pane)
-+        }
-     }
- 
-     /// Lets go of the current settings process: its link, its watches, and what each page kept for it.
-     private func retire() {
-         child = nil
-+        requested = nil
-         link?.close()
-         link = nil
-         updatesWatch?.cancel()
-@@ -214,6 +227,7 @@ final class SettingsProcessHost {
-             }
-         case let .openInApp(pane, frame):
-             handedOverFrame = frame
-+            requested = nil
-             app.openInApp(pane)
-         case let .pageChanged(pane):
-             app.pageChanged(pane)
-@@ -296,16 +310,20 @@ final class SettingsProcessHost {
-             }
-         }
-     }
-+}
-+
-+extension SettingsProcessHost {
-+    static nonisolated func isEnabled(settingOn: Bool, isSettingsProcess: Bool, isTestHost: Bool) -> Bool {
-+        settingOn && !isSettingsProcess && !isTestHost
-+    }
- 
-     /// The system may hold back activation for a process the user didn't start.
-     private func yieldActivation(to processIdentifier: pid_t) {
-         if let app = NSRunningApplication(processIdentifier: processIdentifier) {
-             NSApp.yieldActivation(to: app)
-         }
-     }
--}
- 
--extension SettingsProcessHost {
-     /// What the app does for the settings process.
-     struct App
-```
-
----
-
-### Incident Patch 2: `262cb58d` (2026-12-27)
-**Commit Message**: fix: bring items back after a Live Activity and clear SonarCloud issues (#2034)
-
-* refactor(menubar): drop the result toggleZenMode never varied
-
-It always returned true, so the refusal branches in the shortcut and the
-Swap Bar could not run.
-
-Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
-
-* fix(modules): ignore a listening reply while Scripts is not running
-
-Any process can post that notification. Thaw then sent profile switches
-to nobody instead of holding them, so the profile scripts did not run.
-
-The module can announce itself before its launch returns, so Thaw now asks
-again once it runs.
-
-Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
-
-* fix(overflow): bring items back after a Live Activity ends
-
-On macOS 27.3 the bar's window list does not change when a Live Activity
-leaves, and the item signature leaves its pill out. Thaw kept the items
-that had made room for it hidden until something else read the bar.
-
-While overflow hides items, Thaw now reads the bar about every eight
-seconds and refreshes once a pill is missing from two reads in a row.
-
-Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
-
-* refactor: clear low-risk SonarCloud maintainability issues
-
-Names the reason for em
-
-**File**: `.swiftlint.baseline` (modified, +12/-12)
-```diff
-@@ -82,7 +82,7 @@
-     "file": "Thaw/Input/Hotkeys/HotkeyAction.swift",
-     "line": 66
-    },
--   "reason": "Function should have complexity 10 or less; currently complexity is 17",
-+   "reason": "Function should have complexity 10 or less; currently complexity is 16",
-    "ruleDescription": "Complexity of function bodies should be limited.",
-    "ruleIdentifier": "cyclomatic_complexity",
-    "ruleName": "Cyclomatic Complexity",
-@@ -97,7 +97,7 @@
-     "file": "Thaw/Input/Hotkeys/HotkeyAction.swift",
-     "line": 66
-    },
--   "reason": "Function body should span 50 lines or less excluding comments and whitespace: currently spans 63 lines",
-+   "reason": "Function body should span 50 lines or less excluding comments and whitespace: currently spans 61 lines",
-    "ruleDescription": "Function bodies should not span too many lines",
-    "ruleIdentifier": "function_body_length",
-    "ruleName": "Function Body Length",
-@@ -860,9 +860,9 @@
-    "location": {
-     "character": 1,
-     "file": "Thaw/MenuBar/ControlItem/ControlItem.swift",
--    "line": 1472
-+    "line": 1471
-    },
--   "reason": "File should contain 1000 lines or less: currently contains 1472",
-+   "reason": "File should contain 1000 lines or less: currently contains 1471",
-    "ruleDescription": "Files should not span too many lines.",
-    "ruleIdentifier": "file_length",
-    "ruleName": "File Length",
-@@ -892,7 +892,7 @@
-     "file": "Thaw/MenuBar/MenuBarManager.swift",
-     "line": 21
-    },
--   "reason": "Class body should span 350 lines or less excluding comments and whitespace: currently spans 614 lines",
-+   "reason": "Class body should span 350 lines or less excluding comments and whitespace: currently spans 612 lines",
-    "ruleDescription": "Type bodies should not span too many lines",
-    "ruleIdentifier": "type_body_length",
-    "ruleName": "Type Body Length",
-@@ -935,9 +935,9 @@
-    "location": {
-     "character": 1,
-     "file": "Thaw/MenuBar/MenuBarManager.swift",
--    "line": 862
-+    "line": 859
-    },
--   "reason": "File should contain 400 lines or less: currently contains 862",
-+   "reason": "File should contain 400 lines or less: currently contains 859",
-    "ruleDescription": "Files should not span too many lines.",
-    "ruleIdentifier": "file_length",
-    "ruleName": "File Length",
-@@ -1162,7 +1162,7 @@
-     "file": "Thaw/Panels/LayoutBar/LayoutBarItemView.swift",
-     "line": 18
-    },
--   "reason": "Class body should span 350 lines or less excluding comments and whitespace: currently spans 682 lines",
-+   "reason": "Class body should span 350 lines or less excluding comments and whitespace: currently spans 681 lines",
-    "ruleDescription": "Type bodies should not span too many lines",
-    "ruleIdentifier": "type_body_length",
-    "ruleName": "Type Body Length",
-@@ -1205,9 +1205,9 @@
-    "location": {
-     "character": 1,
-     "file": "Thaw/Panels/LayoutBar/LayoutBarItemView.swift",
--    "line": 918
-+    "line": 917
-    },
--   "reason": "File should contain 400 lines or less: currently contains 918",
-+   "reason": "File should contain 400 lines or less: currently contains 917",
-    "ruleDescription": "Files should not span too many lines.",
-    "ruleIdentifier": "file_length",
-    "ruleName": "File Length",
-@@ -1310,9 +1310,9 @@
-    "location": {
-     "character": 1,
-     "file": "Thaw/Panels/SwapBar/SwapBarManager.swift",
--    "line": 428
-+    "line": 426
-    },
--   "reason": "File should contain 400 lines or less: currently contains 428",
-+   "reason": "File should contain 400 lines or less: currently contains 426",
-    "ruleDescription": "Files should not span too many lines.",
-    "ruleIdentifier": "file_length",
-    "ruleName": "File Length",
-```
-
-**File**: `CHANGELOG.md` (modified, +5/-0)
-```diff
-@@ -33,6 +33,11 @@ the items under New and Fixed.
- - The menu and sidebar you open from the Thaw icon use the same glass as Control Center, and their text turns light or dark with the menu bar.
- - The sidebar's bar shows Thaw's cube as a plain shape in place of the small app icon.
- 
-+### Fixed
-+
-+- Another app can no longer make Thaw skip your profile scripts by claiming the Scripts module is ready when it isn’t running.
-+- Items hidden because the menu bar was full come back after a Live Activity ends.
-+
- ## [3.1.0-beta.2] - 2026-12-26
- 
- **macOS 27 only · Build 142**
-```
-
-**File**: `Thaw/App/AppProcessApplication.swift` (modified, +1/-1)
-```diff
-@@ -17,6 +17,6 @@ final class AppProcessApplication: NSApplication {
-         get { super.windowsMenu }
-         // SwiftUI sets it at launch and again as it updates its menus. Once set, AppKit ignores
-         // a later nil, so the menu is never passed on.
--        set {}
-+        set { /* Ignored, as above. */ }
-     }
- }
-```
-
-**File**: `Thaw/App/AppState.swift` (modified, +1/-1)
-```diff
-@@ -691,7 +691,7 @@ final class AppState {
-               !navigationState.isSettingsPresented,
-               !navigationState.isThawBarPresented,
-               !navigationState.isSearchPresented,
--              !(menuBarManager.layoutEditorPanelIfCreated?.isShown == true),
-+              menuBarManager.layoutEditorPanelIfCreated?.isShown != true,
-               !menuBarManager.applicationMenuHider.isHidingApplicationMenus,
-               NSApp.modalWindow == nil,
-               !NSApp.windows.contains(where: {
-```
-
-**File**: `Thaw/App/LatencyBench.swift` (modified, +2/-1)
-```diff
-@@ -210,7 +210,8 @@ extension LatencyBench {
- 
-         static func line(for result: Result) -> String {
-             let budget = result.row.budget.map { "\(format($0.median)) \(format($0.worst))" } ?? "- -"
--            let verdict = result.row.budget == nil ? "macOS" : result.problems.isEmpty ? "ok" : "fail"
-+            let outcome = result.problems.isEmpty ? "ok" : "fail"
-+            let verdict = result.row.budget == nil ? "macOS" : outcome
-             return "\(prefix) \(result.row.rawValue) first \(format(result.first)) median \(format(result.median)) "
-                 + "worst \(format(result.worst)) missed \(result.missed) budget \(budget) \(verdict)"
-         }
-```
-
-**File**: `Thaw/Environment/IdleGate.swift` (modified, +6/-4)
-```diff
-@@ -60,10 +60,12 @@ final class IdleGate {
- 
-     init(center: NotificationCenter = NSWorkspace.shared.notificationCenter) {
-         self.center = center
--        observers = Self.signals.map { name, signal in
--            center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
--                MainActor.assumeIsolated { self?.note(signal) }
--            }
-+        observers = Self.signals.map { name, signal in observe(name, as: signal) }
-+    }
-+
-+    private func observe(_ name: Notification.Name, as signal: IdleGateState.Signal) -> NSObjectProtocol {
-+        center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-+            MainActor.assumeIsolated { self?.note(signal) }
-         }
-     }
- 
-```
-
-**File**: `Thaw/Input/Events/MenuBarDragPreview.swift` (modified, +34/-14)
-```diff
-@@ -17,10 +17,20 @@ final class MenuBarDragPreview {
-     private var preview: Task<Void, Never>?
-     private var panel: NSPanel?
-     private var lastMove = ContinuousClock.now
-+    private let isPressed: () -> Bool
-+    private let sample: () async -> ScreenCapture.DragPreview?
- 
-     /// About three seconds of pointer movement without a drag window.
-     static let awaitingLimit = 66
- 
-+    init(
-+        isPressed: @escaping () -> Bool = { CGEventSource.buttonState(.combinedSessionState, button: .left) },
-+        sample: @escaping () async -> ScreenCapture.DragPreview? = MenuBarDragPreview.sampleDragPreview
-+    ) {
-+        self.isPressed = isPressed
-+        self.sample = sample
-+    }
-+
-     /// A recent seat can outlive its item. Never pair its pixels with a different item's cached icon.
-     /// Without a seat the item's frame is rebased to the pointer's display, like the hit test that found it.
-     nonisolated static func source(
-@@ -39,14 +49,17 @@ final class MenuBarDragPreview {
- 
-     /// Read the seat before the system lifts the icon and its neighbors slide across.
-     func prepare(displayID: CGDirectDisplayID, bounds: CGRect, cached: MenuBarItemGlyphCapture?) {
--        source = Task {
--            let seat = await ScreenCapture.withOneshotCaptureTicket {
-+        prepare(cached: cached) {
-+            await ScreenCapture.withOneshotCaptureTicket {
-                 await MenuBarCaptureServiceClient.liveGeometry.captureDragSource(displayID: displayID, bounds: bounds)
-             }
--            return Self.sourceImage(seat: seat, cached: cached)
-         }
-     }
- 
-+    func prepare(cached: MenuBarItemGlyphCapture?, readSeat: @escaping () async -> ScreenCapture.MenuBarHostingCapture?) {
-+        source = Task { await Self.sourceImage(seat: readSeat(), cached: cached) }
-+    }
-+
-     static func sourceImage(seat: ScreenCapture.MenuBarHostingCapture?, cached: MenuBarItemGlyphCapture?) -> MenuBarItemGlyphCapture? {
-         if let seat, !seat.image.isTransparent() {
-             return MenuBarItemGlyphCapture(cgImage: seat.image, scale: seat.scale)
-@@ -63,30 +76,37 @@ final class MenuBarDragPreview {
-             return
-         }
-         guard preview == nil else { return }
--        preview = Task { [weak self] in
-+        preview = Task { [weak self, isPressed, sample] in
-             guard let image = await source.value,
--                  let id = await Self.replacementWindowID(whilePressed: {
--                      CGEventSource.buttonState(.combinedSessionState, button: .left)
--                  }, isMoving: {
--                      self.map { ContinuousClock.now - $0.lastMove < .seconds(1) } ?? false
--                  }, sample: {
--                      await ScreenCapture.withOneshotCaptureTicket {
--                          await MenuBarCaptureServiceClient.liveGeometry.dragPreview()
--                      }
--                  }) else { return }
-+                  let id = await Self.replacementWindowID(
-+                      whilePressed: isPressed,
-+                      isMoving: { self?.hasJustMoved ?? false },
-+                      sample: sample
-+                  )
-+            else { return }
-             self?.show(image)
-             // Escape can dismiss the drag window before the button comes up.
-             while !Task.isCancelled {
-                 try? await Task.sleep(for: .milliseconds(100))
-                 guard !Task.isCancelled else { return }
--                if !CGEventSource.buttonState(.combinedSessionState, button: .left) || !Bridging.isWindowOnScreen(id) {
-+                if !isPressed() || !Bridging.isWindowOnScreen(id) {
-                     self?.stop()
-                     return
-                 }
-             }
-         }
-     }
- 
-+    private var hasJustMoved: Bool {
-+        ContinuousClock.now - lastMove < .seconds(1)
-+    }
-+
-+    static func sampleDragPreview() async -> ScreenCapture.DragPreview? {
-+        await ScreenCapture.withOneshotCaptureTicket {
-+            await MenuBarCaptureServiceClient.liveGeometry.dragPreview()
-+        }
-+    }
-+
-     /// A slow move may send several mouse-dragged events before macOS lifts the icon.
-     /// Retry a failed capture once per press, but never sample a visible preview again.
-     /// A held press asks nothing while the pointer rests, and a press that never gets a drag window stops asking.
-```
-
-**File**: `Thaw/Input/Hotkeys/HotkeyAction.swift` (modified, +1/-3)
-```diff
-@@ -107,9 +107,7 @@ nonisolated enum HotkeyAction: String, Codable, CaseIterable {
-         case .toggleAutoRehide:
-             toggleRehiding(appState: appState)
-         case .toggleZenMode:
--            guard appState.menuBarManager.toggleZenMode() else {
--                return
--            }
-+            appState.menuBarManager.toggleZenMode()
-             let isActive = appState.menuBarManager.isZenModeActive
-             appState.userNotificationManager.requestAuthorization()
-             appState.userNotificationManager.addRequest(
-```
-
----
-
-### Incident Patch 3: `7c410cd2` (2026-12-27)
-**Commit Message**: fix(layout): measure oversized groups against an empty bar (#2043)
-
-The notch overflow planner marked a group oversized when it did not fit beside the profile items, not when it could not fit an empty bar. The scan skipped it and could leave a smaller item to its left visible, breaking the trailing run. Measure against the chevron alone, as the doc comment says.
-
-Signed-off-by: Elior Ashkenazi <[REDACTED_EMAIL]>
+Signed-off-by: mackid1993 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -45,6 +45,7 @@ the items under New and Fixed.
- - Buttons in an expanded Live Activity work where they overlap the menu bar while Click shows hidden items. Reported by @avocadoattack in [#2032](https://github.com/thaw-app/Thaw/issues/2032).
- - Settings opens again when its process is shutting down or fails to start.
- - Closing Settings always ends its process, which could stay open and keep its memory.
-+- When the menu bar is full on a Mac with a notch, a new item no longer stays visible beside a group of new items that was moved out, which left a gap in the order.
+@@ -26,6 +26,7 @@ the items under New and Fixed.
  
- ## [3.1.0-beta.2] - 2026-12-26
+ ### Fixed
+ 
++- On a full menu bar with Native hiding, Thaw again measures how much room is missing correctly just after a Live Activity or the microphone indicator leaves.
+ - Reset Triggers no longer brings back old rules on the next launch if Thaw’s settings were unavailable during the reset.
+ - Scripts now imports global scripts on a later launch if it couldn’t read Thaw’s settings the first time.
+ - Concealed menu bar snapshots no longer override live on-screen icons when Thaw determines position weight order, preventing repeated left-to-right flips after a divider repair.
+```
+
+**File**: `Thaw/Items/Manager/MenuBarItemManager+LayoutReset.swift` (modified, +4/-4)
+```diff
+@@ -159,7 +159,7 @@ extension MenuBarItemManager {
+             items: items,
+             overflowControlBounds: []
+         )
+-        let referenceBudget = reservations.room(in: arrowFreeCapacity)
++        let referenceBudget = reservations.measuredRoom(in: arrowFreeCapacity)
+         let capacity = MenuBarCapacitySnapshot.capture(
+             on: screen,
+             items: items,
+@@ -304,10 +304,10 @@ extension MenuBarItemManager {
+                 sectionMap: sectionMap,
+                 uidWidths: uidWidths,
+                 trailingLaneItemWidth: trailingLaneItemWidth,
+-                collapsedWidthCount: collapsedWidthCount
++                collapsedWidthCount: collapsedWidthCount,
++                pillShortfall: reservations.pillShortfall
+             ),
+-            controller: controller,
+-            pillShortfall: reservations.pillShortfall
++            controller: controller
+         )
+         Self.logOverflowDiagnostics(overflowResult)
  
 ```
 
-**File**: `packages/ThawLayout/Sources/ThawLayout/LayoutSolver+NotchOverflow.swift` (modified, +7/-2)
+**File**: `Thaw/Items/Manager/MenuBarItemManager+OverflowBudget.swift` (modified, +7/-2)
 ```diff
-@@ -165,6 +165,7 @@ extension LayoutSolver {
-             let fitted = fitFromTrailingEdge(
-                 profileUnits,
-                 startingWidth: chevronWidth,
-+                emptyBarWidth: chevronWidth,
-                 availableWidth: availableWidth,
-                 oversized: &oversized
-             )
-@@ -175,6 +176,7 @@ extension LayoutSolver {
-             let fitted = fitFromTrailingEdge(
-                 unmanagedUnits,
-                 startingWidth: profileBaseline,
-+                emptyBarWidth: chevronWidth,
-                 availableWidth: availableWidth,
-                 oversized: &oversized
-             )
-@@ -302,13 +304,16 @@ extension LayoutSolver {
-     /// trailing run with no holes, the contract the caller's "leftmost
-     /// overflows first" rebuild depends on.
-     ///
--    /// The one exception is a group that could not fit even in an empty bar.
-+    /// The one exception is a group that could not fit even in an empty bar,
-+    /// meaning `emptyBarWidth` (the chevron) plus the group, not
-+    /// `startingWidth`, which may already hold the profile items.
-     /// Breaking on it would cascade every unit to its left into hidden and empty
-     /// the visible section over one oversized cluster, so it overflows whole and
-     /// the scan continues past it.
-     private static nonisolated func fitFromTrailingEdge(
-         _ units: [OverflowUnit],
-         startingWidth: CGFloat,
-+        emptyBarWidth: CGFloat,
-         availableWidth: CGFloat,
-         oversized: inout [OverflowUnit]
-     ) -> Set<[String]> {
-@@ -321,7 +326,7 @@ extension LayoutSolver {
-                 fitted.insert(unit.members)
-                 continue
-             }
--            if unit.isGroup, startingWidth + unit.width > availableWidth {
-+            if unit.isGroup, emptyBarWidth + unit.width > availableWidth {
-                 oversized.append(unit)
-                 continue
-             }
-```
-
-**File**: `packages/ThawLayout/Tests/ThawLayoutTests/NotchOverflowTests.swift` (modified, +58/-0)
-```diff
-@@ -70,6 +70,64 @@ struct NotchOverflowGroupTests {
+@@ -164,9 +164,14 @@ struct OverflowReservations {
+     let bounds: [CGRect]
+     let pillShortfall: CGFloat
+ 
+-    /// Every budget a pass plans with leaves out the held room, or an app comes back into it.
++    /// What a shortfall is measured against. It outlives the held room, so measured without that room it comes out too small.
++    func measuredRoom(in capacity: MenuBarCapacitySnapshot) -> CGFloat? {
++        capacity.availableWidth(applicationMenus: .visible, reserving: bounds)
++    }
++
++    /// What a pass plans with leaves out the held room, or an app comes back into it.
+     func room(in capacity: MenuBarCapacitySnapshot) -> CGFloat? {
+-        capacity.availableWidth(applicationMenus: .visible, reserving: bounds).map { $0 - pillShortfall }
++        measuredRoom(in: capacity).map { $0 - pillShortfall }
      }
  }
  
-+@Suite("Notch overflow oversized group check")
-+struct NotchOverflowOversizedTests {
-+    private static var controls: ControlUIDs {
-+        ControlUIDs(visible: "chevron", hidden: "H", alwaysHidden: "AH")
+```
+
+**File**: `Thaw/Items/Manager/MenuBarItemManager+OverflowPlanning.swift` (modified, +5/-4)
+```diff
+@@ -31,14 +31,15 @@ extension MenuBarItemManager {
+         let uidWidths: [String: CGFloat]
+         let trailingLaneItemWidth: CGFloat
+         let collapsedWidthCount: Int
++        /// Room held for a pill that just left. `referenceBudget` still has it; the available widths do not.
++        var pillShortfall: CGFloat = 0
+     }
+ 
+     func planMacOS27Overflow(
+         context: OverflowPlanContext,
+         controller: any MenuBarSectionControlling,
+         screens: [CGRect] = BarAxis.liveDisplayBounds(),
+-        lastRead: BarReadRecord? = nil,
+-        pillShortfall: CGFloat = 0
++        lastRead: BarReadRecord? = nil
+     ) -> LayoutSolver.NotchOverflowResult {
+         let readRecord = lastRead ?? cacheCycleState.lastRead
+         let occludedWidth = context.items
+@@ -52,7 +53,7 @@ extension MenuBarItemManager {
+         let competingUIDs = Set(context.visibleLive.map { MenuBarItemTag.canonicalPersistentIdentifier($0.uniqueIdentifier) }).union(foldedAbsenteeWidths().keys)
+         let reassignedOutOfVisible = OverflowDeficits.reassignedOutOfVisibleUIDs(from: controller.sectionAssignment, competingUIDs: competingUIDs)
+         overflowDeficits.pruneParkedLane(for: context.display, competingUIDs: competingUIDs, isCompleteRead: isCompleteRead, reassignedOutOfVisibleUIDs: reassignedOutOfVisible)
+-        let returnReading = prepareNativeReturn(context, controller: controller, mayObserve: isBarSettled && hasFreshRead, pillShortfall: pillShortfall)
++        let returnReading = prepareNativeReturn(context, controller: controller, mayObserve: isBarSettled && hasFreshRead, pillShortfall: context.pillShortfall)
+         let prePlanTrusted = prePlanTrustedWidths(context: context, readGeneration: readGeneration, allowPending: hasFreshRead)
+         var candidate = overflowDeficits
+         let occlusion = updateNotchOcclusion(&candidate, occludedWidth: occludedWidth, context: context, controller: controller)
+@@ -255,7 +256,7 @@ extension MenuBarItemManager {
+         // While waiting for 3-read parked confirmation or rejecting a newly learned deficit,
+         // use referenceBudget instead of the transient arrow-reduced geometric width so
+         // borderline items do not conceal early, clear the arrow, and oscillate back in.
+-        let geometricAvailable = useReferenceBudget ? context.referenceBudget : context.geometricAvailableWidth
++        let geometricAvailable = useReferenceBudget ? context.referenceBudget - context.pillShortfall : context.geometricAvailableWidth
+         let budget = OverflowDeficits.effectiveBudget(geometricAvailable: geometricAvailable, referenceBudget: context.referenceBudget, parkedDeficit: parkedDeficit, notchDeficit: notchDeficit, confirmedSeatedWidth: confirmedSeatedWidth)
+         let result = LayoutSolver.planNotchOverflow(desiredFiltered: context.desiredFiltered, unmanagedUIDs: context.unmanagedUIDs, controlUIDs: context.controlUIDs, sectionMap: context.sectionMap, uidWidths: context.uidWidths, availableWidth: budget, groups: groupPolicy)
+         return (budget, result)
+```
+
+**File**: `ThawTests/Items/OverflowPillReservationsTests.swift` (modified, +54/-4)
+```diff
+@@ -113,9 +113,10 @@ struct OverflowPillReservationsTests {
+         let start = ContinuousClock.now
+         let before = manager.overflowReservations([Self.pill], on: display, isProfileItem: { _ in false }, now: start)
+         let after = manager.overflowReservations([], on: display, isProfileItem: { _ in false }, now: start.advanced(by: .seconds(2)))
+-        let reference = try #require(after.room(in: capacity([])))
++        let reference = try #require(after.measuredRoom(in: capacity([])))
+         let available = try #require(after.room(in: capacity([arrow])))
+-        #expect(reference == before.room(in: capacity([])))
++        #expect(reference == 400)
++        #expect(after.room(in: capacity([])) == before.room(in: capacity([])))
+         #expect(available == before.room(in: capacity([arrow])))
+ 
+         // 336 points with the pill's room held, 400 without it.
+@@ -141,14 +142,63 @@ struct OverflowPillReservationsTests {
+                 desiredFiltered: ([thaw] + lane).map(\.uniqueIdentifier) + ["H"], unmanagedUIDs: [],
+                 controlUIDs: ControlUIDs(visible: thaw.uniqueIdentifier, hidden: "H", alwaysHidden: nil),
+                 sectionMap: widths.mapValues { _ in MenuBarSection.Name.visible.rawValue }, uidWidths: widths,
+-                trailingLaneItemWidth: 360, collapsedWidthCount: 0
++                trailingLaneItemWidth: 360, collapsedWidthCount: 0, pillShortfall: after.pillShortfall
+             ),
+-            controller: controller, screens: [bounds], lastRead: read, pillShortfall: after.pillShortfall
++            controller: controller, screens: [bounds], lastRead: read
+         )
+         #expect(manager.overflowDeficits.hasPendingConfirmation)
+         #expect(result.overflowUIDs == [concealed.uniqueIdentifier])
+     }
+ 
++    /// Three of three runs on a full 27.3 bar: 94.5 points were learned instead of 140.5, with 46 held for the microphone.
++    @Test("A shortfall measured while a pill's room is held does not come out smaller by that room")
++    func shortfallIsMeasuredAgainstTheWholeRoom() throws {
++        let display = CGMainDisplayID()
++        let bounds = CGDisplayBounds(display)
++        let arrow = CGRect(x: 100, y: 1, width: 18, height: 30)
++        func capacity(_ overflowControls: [CGRect]) -> MenuBarCapacitySnapshot {
++            MenuBarCapacitySnapshot(
++                displayID: display, displayBounds: bounds, notchFrame: nil,
++                applicationMenuFrame: CGRect(x: 0, y: 0, width: 100, height: 30), trailingBoundary: 500, overflowControlBounds: overflowControls
++            )
++        }
++        let manager = Self.nativeManager()
++        let start = ContinuousClock.now
++        _ = manager.overflowReservations([Self.pill], on: display, isProfileItem: { _ in false }, now: start)
++        let held = manager.overflowReservations([], on: display, isProfileItem: { _ in false }, now: start.advanced(by: .seconds(2)))
++        #expect(held.pillShortfall == 64)
++
++        // macOS fits 260 of 400 points.
++        let thaw = ItemsFixture.item("Thaw.ControlItem.Visible", bundle: "com.stonerl.Thaw", x: 120, width: 30, windowID: 1)
++        let folded = ItemsFixture.item("held-p", x: -1, width: 30, windowID: 2)
++        let seated = ItemsFixture.item("held-s", x: 150, width: 230, windowID: 3)
++        let lane = [folded, seated]
++        let controller = RecordingSectionController()
++        for item in [thaw] + lane {
++            controller.authoredSections[item.uniqueIdentifier] = .visible
++        }
++        let widths = Dictionary(uniqueKeysWithValues: ([thaw] + lane).map { ($0.uniqueIdentifier, $0.bounds.width) })
++        let reference = try #require(held.measuredRoom(in: capacity([])))
++        let available = try #require(held.room(in: capacity([arrow])))
++        var read = BarReadRecord()
++        for _ in 0 ..< NotShownOnBar.notShownStreakThreshold {
++            read.note(.init(hasFreshKnownInventory: true))
++            _ = manager.planMacOS27Overflow(
++                context: .init(
++                    display: .init(id: display, width: bounds.width), capacity: capacity([arrow]), referenceBudget: reference,
++                    availableWidth: available, geometricAvailableWidth: available, overflowControlBounds: [arrow],
++                    isNativeOverflowActive: true, usesCacheInventory: true, items: [thaw] + lane, visibleLive: lane, visibleControlWidth: 30,
++                    desiredFiltered: ([thaw] + lane).map(\.uniqueIdentifier) + ["H"], unmanagedUIDs: [],
++                    controlUIDs: ControlUIDs(visible: thaw.uniqueIdentifier, hidden: "H", alwaysHidden: nil),
++                    sectionMap: widths.mapValues { _ in MenuBarSection.Name.visible.rawValue }, uidWidths: widths,
++                    trailingLaneItemWidth: 290, collapsedWidthCount: 0, pillShortfall: held.pillShortfall
++                ),
++                controller: controller, screens: [bounds], lastRead: read
++            )
++        }
++        #expect(manager.ov
+```
+
+---
+
+### Incident Patch 2: `cdbca7a9` (2026-12-30)
+**Commit Message**: refactor(items): group overflow planning and picture-hold parameters (#2102)
+
+Signed-off-by: Krish Patel <[REDACTED_EMAIL]>
+
+**File**: `Thaw/Items/Manager/MenuBarItemManager+OverflowHolds.swift` (modified, +66/-30)
+```diff
+@@ -10,31 +10,73 @@ import MenuBarModel
+ import ThawLayout
+ 
+ extension MenuBarItemManager {
++    /// Shared per-pass inputs passed across overflow plan resolution, deferral, and fallback helpers.
++    nonisolated struct OverflowResolutionInput {
++        let context: OverflowPlanContext
++        let candidate: OverflowDeficits
++        let partition: NotShownOnBar.VisibleLanePartition
++        let occlusion: OverflowDeficits.Update
++        let occludedWidth: CGFloat
++        let parked: OverflowDeficits.Update
++        let carriedAfterPrune: CGFloat?
++        let confirmedSeatedWidth: CGFloat?
++        let wasPendingOnDisplay: Bool
++        let readGeneration: UInt64?
++        let groupPolicy: MenuBarItemGroupPolicy.GroupSet
 +    }
 +
-+    private static func plan(
-+        lane: [String],
-+        unmanaged: [String],
-+        widths: [String: CGFloat],
-+        groups: [[String]],
-+        availableWidth: CGFloat
-+    ) -> LayoutSolver.NotchOverflowResult {
-+        LayoutSolver.planNotchOverflow(
-+            desiredFiltered: lane + ["chevron", "H", "AH"],
-+            unmanagedUIDs: unmanaged,
-+            controlUIDs: controls,
-+            sectionMap: [:],
-+            uidWidths: widths.merging(["chevron": 10]) { $1 },
-+            availableWidth: availableWidth,
-+            groups: MenuBarItemGroupPolicy.GroupSet(groups: groups)
++    /// Lane state and budget needed to spare confirmed-seated items from an overflow plan.
++    nonisolated struct SeatedProtectionInput {
++        let seatedCanonicalUIDs: Set<String>
++        let parkedCanonicalUIDs: Set<String>
++        let groups: MenuBarItemGroupPolicy.GroupSet
++        let originalDesiredFiltered: [String]
++        let originalSectionMap: [String: String]
++        var alwaysHiddenControlUID: String?
++        var uidWidths: [String: CGFloat]?
++        var budget: CGFloat?
++    }
++
++    /// Budget, group policy, and reserved sets for keeping confirmed-failed or held items in overflow.
++    nonisolated struct ReservedFailedInput {
++        let budget: CGFloat
++        let seatedCanonicalUIDs: Set<String>
++        let concealedFailedCanonicalUIDs: Set<String>
++        let groups: MenuBarItemGroupPolicy.GroupSet
++        var desiredFiltered: [String]?
++        var heldReturns: Set<String> = []
++    }
++
++    /// Budget, partition, and return-hold state applied on top of a baseline overflow plan.
++    nonisolated struct PictureHoldInput {
++        let budget: CGFloat
++        let groups: MenuBarItemGroupPolicy.GroupSet
++        let partition: NotShownOnBar.VisibleLanePartition
++        let failed: Set<String>
++        let concealed: Set<String>
++        let reading: OverflowStuckArrow.Reading?
++    }
++
+     func planWithPictureHold(
+         _ baseline: LayoutSolver.NotchOverflowResult,
+         context: OverflowPlanContext,
+-        budget: CGFloat,
+-        groups: MenuBarItemGroupPolicy.GroupSet,
+-        partition: NotShownOnBar.VisibleLanePartition,
+-        failed: Set<String>,
+-        concealed: Set<String>,
+-        reading: OverflowStuckArrow.Reading?
++        using input: PictureHoldInput
+     ) -> LayoutSolver.NotchOverflowResult {
+-        let leaving = itemsLeavingFirst(context, planned: baseline.overflowUIDs, groups: groups)
++        let leaving = itemsLeavingFirst(context, planned: baseline.overflowUIDs, groups: input.groups)
+         let held = blockedNativeReturns(
+             visibleLive: context.visibleLive,
+-            concealed: concealed,
++            concealed: input.concealed,
+             display: context.display,
+-            reading: reading
++            reading: input.reading
+         ).union(leaving)
+         // Drawn or not, they are meant to go, so nothing may keep them for being drawn.
+-        let staying = partition.seatedCanonicalUIDs.subtracting(leaving.map(MenuBarItemTag.canonicalPersistentIdentifier))
++        let staying = input.partition.seatedCanonicalUIDs.subtracting(leaving.map(MenuBarItemTag.canonicalPersistentIdentifier))
+         return planKeepingAppsForPictures(
+             desiredFiltered: context.desiredFiltered,
+             controlUIDs: context.controlUIDs,
+             uidWidths: context.uidWidths,
+-            availableWidth: budget,
+-            groups: groups,
++            availableWidth: input.budget,
++            groups: input.groups,
+             heldReturns: held
+         ) { desired, groups, available, kept in
+             let replanned = kept.isEmpty ? baseline : LayoutSolver.planNotchOverflow(
+@@ -48,26 +90,20 @@ extension MenuBarItemManager {
+             )
+             guard !kept.isEmpty || !held.isEmpty else { return baseline }
+             let seated = staying.subtracting(kept)
+-            let reserved = Self.reservingConcealedFailedItems(
+-                in: replanned,
+-                context: context,
+-                budget: available,
+-                seatedCanonicalUIDs: seated,
+-                concealedFailedCanonicalUIDs: failed.intersection(concealed).subtracting(kept),
+-                groups: groups,
+-                desiredFiltered: desired,
+-                heldReturns: held
+-            )
++            let concealedFailed = input.failed.intersection(input.concealed).subtracting(kept)
++            let reserved = Self.reservingConcealedFailedItems(in: replanned, context: context, using: .init(budget: available, seatedCanonicalUIDs: seated, concealedFailedCanonicalUIDs: concealedFailed, groups: groups, desiredFiltered: desired, heldReturns: held))
+             return Self.protectingSeatedItems(
+                 in: reserved,
+-                seatedCanonicalUIDs: seated,
+-   
+```
+
+**File**: `Thaw/Items/Manager/MenuBarItemManager+OverflowPlanning.swift` (modified, +68/-73)
+```diff
+@@ -59,8 +59,23 @@ extension MenuBarItemManager {
+         let partition = partitionVisibleLane(context: context, controller: controller, screens: screens, lastRead: readRecord, isBarSettled: isBarSettled)
+         let parked = candidate.updateParkedLane(parkedItems: partition.parkedItems, isNativeOverflowActive: context.isNativeOverflowActive, referenceBudget: context.referenceBudget, seatedWidth: partition.seatedWidth, competingUIDs: competingUIDs, reassignedOutOfVisibleUIDs: reassignedOutOfVisible, display: context.display, isBarSettled: isBarSettled, isCompleteRead: isCompleteRead, hasFreshRead: hasFreshRead, readGeneration: readGeneration, lastUnfreshGeneration: context.usesCacheInventory && host.isNativeHidingActive() ? readRecord.lastUnfreshGeneration : nil, requiredConfirmations: NotShownOnBar.notShownStreakThreshold)
+         let groupPolicy = overflowGroups(context.visibleLive)
+-        let (budget, result, accepted, isPending) = resolveOverflowPlan(context: context, candidate: candidate, partition: partition, occlusion: occlusion, occludedWidth: occludedWidth, parked: parked, carriedAfterPrune: overflowDeficits.parkedLanes[context.display.id]?.width, confirmedSeatedWidth: (isBarSettled && hasFreshRead) ? partition.seatedWidth : nil, wasPendingOnDisplay: overflowDeficits.pendingParkedObservation?.displayID == context.display.id, readGeneration: readGeneration, groupPolicy: groupPolicy, controller: controller)
+-        let final = planWithPictureHold(result, context: context, budget: budget, groups: groupPolicy, partition: partition, failed: overflowDeficits.parkedLanes[context.display.id]?.failedUIDs ?? [], concealed: Set(controller.overflowHiddenIdentifiers.map(MenuBarItemTag.canonicalPersistentIdentifier)), reading: returnReading)
++        let resolutionInput = OverflowResolutionInput(
++            context: context,
++            candidate: candidate,
++            partition: partition,
++            occlusion: occlusion,
++            occludedWidth: occludedWidth,
++            parked: parked,
++            carriedAfterPrune: overflowDeficits.parkedLanes[context.display.id]?.width,
++            confirmedSeatedWidth: (isBarSettled && hasFreshRead) ? partition.seatedWidth : nil,
++            wasPendingOnDisplay: overflowDeficits.pendingParkedObservation?.displayID == context.display.id,
++            readGeneration: readGeneration,
++            groupPolicy: groupPolicy
 +        )
++        let (budget, result, accepted, isPending) = resolveOverflowPlan(resolutionInput, controller: controller)
++        let failed = overflowDeficits.parkedLanes[context.display.id]?.failedUIDs ?? []
++        let concealed = Set(controller.overflowHiddenIdentifiers.map(MenuBarItemTag.canonicalPersistentIdentifier))
++        let final = planWithPictureHold(result, context: context, using: .init(budget: budget, groups: groupPolicy, partition: partition, failed: failed, concealed: concealed, reading: returnReading))
+         overflowDeficits.recordConcealedTrustedWidths(for: final.overflowUIDs, measuredWidths: context.visibleLive.map { (MenuBarItemTag.canonicalPersistentIdentifier($0.uniqueIdentifier), $0.bounds.width) }, fallbackWidths: prePlanTrusted)
+         if accepted {
+             logParkedDeficitChange(parked: parked, parkedCount: partition.parkedItems.count, isNativeOverflowActive: context.isNativeOverflowActive)
+@@ -140,50 +155,41 @@ extension MenuBarItemManager {
+     }
+ 
+     private func resolveOverflowPlan(
+-        context: OverflowPlanContext,
+-        candidate: OverflowDeficits,
+-        partition: NotShownOnBar.VisibleLanePartition,
+-        occlusion: OverflowDeficits.Update,
+-        occludedWidth: CGFloat,
+-        parked: OverflowDeficits.Update,
+-        carriedAfterPrune: CGFloat?,
+-        confirmedSeatedWidth: CGFloat?,
+-        wasPendingOnDisplay: Bool,
+-        readGeneration: UInt64?,
+-        groupPolicy: MenuBarItemGroupPolicy.GroupSet,
++        _ input: OverflowResolutionInput,
+         controller: any MenuBarSectionControlling
+     ) -> (CGFloat, LayoutSolver.NotchOverflowResult, Bool, Bool) {
+-        let seatedUIDs = partition.seatedCanonicalUIDs
+-        let parkedUIDs = Set(partition.parkedItems.map(\.canonicalUID))
++        let context = input.context
++        let seatedUIDs = input.partition.seatedCanonicalUIDs
++        let parkedUIDs = Set(input.partition.parkedItems.map(\.canonicalUID))
+         let concealedCanonical = Set(controller.overflowHiddenIdentifiers.map(MenuBarItemTag.canonicalPersistentIdentifier))
+-        let candidateFailed = candidate.parkedLanes[context.display.id]?.failedUIDs ?? []
+-        let rawInitial = runNotchOverflowPlan(context: context, parkedDeficit: parked.width, notchDeficit: occlusion.width, confirmedSeatedWidth: confirmedSeatedWidth, useReferenceBudget: parked.isPendingConfirmation, groupPolicy: groupPolicy)
+-        let initial = (rawInitial.0, Self.reservingConcealedFailedItems(in: rawInitial.1, context: context, budget: rawInitial.0, seatedCanonicalU
+```
+
+**File**: `ThawTests/Items/OverflowDeficitsTests.swift` (modified, +66/-50)
+```diff
+@@ -684,11 +684,13 @@ struct OverflowDeficitsTests {
+ 
+         let protected = MenuBarItemManager.protectingSeatedItems(
+             in: raw,
+-            seatedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(seatedA)],
+-            parkedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(foldedItem)],
+-            groups: .empty,
+-            originalDesiredFiltered: desired,
+-            originalSectionMap: sectionMap
++            using: .init(
++                seatedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(seatedA)],
++                parkedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(foldedItem)],
++                groups: .empty,
++                originalDesiredFiltered: desired,
++                originalSectionMap: sectionMap
++            )
+         )
+         #expect(protected.sparedSeated == [seatedA])
+         #expect(protected.result.overflowUIDs.isEmpty)
+@@ -697,11 +699,13 @@ struct OverflowDeficitsTests {
+         // When no parked item exists (pure geometric overcommitment), seated items are not spared.
+         let pureGeometric = MenuBarItemManager.protectingSeatedItems(
+             in: raw,
+-            seatedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(seatedA)],
+-            parkedCanonicalUIDs: [],
+-            groups: .empty,
+-            originalDesiredFiltered: desired,
+-            originalSectionMap: sectionMap
++            using: .init(
++                seatedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(seatedA)],
++                parkedCanonicalUIDs: [],
++                groups: .empty,
++                originalDesiredFiltered: desired,
++                originalSectionMap: sectionMap
++            )
+         )
+         #expect(pureGeometric.sparedSeated.isEmpty)
+         #expect(pureGeometric.result.overflowUIDs == [seatedA])
+@@ -747,12 +751,14 @@ struct OverflowDeficitsTests {
+         // Strict subset: seatedS is spared while itemX remains overflowed before the Always Hidden divider.
+         let strictSubset = MenuBarItemManager.protectingSeatedItems(
+             in: rawWithAH,
+-            seatedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(seatedS)],
+-            parkedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(parkedP)],
+-            groups: .empty,
+-            originalDesiredFiltered: desiredWithAH,
+-            originalSectionMap: sectionMap,
+-            alwaysHiddenControlUID: ahCtrl
++            using: .init(
++                seatedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(seatedS)],
++                parkedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(parkedP)],
++                groups: .empty,
++                originalDesiredFiltered: desiredWithAH,
++                originalSectionMap: sectionMap,
++                alwaysHiddenControlUID: ahCtrl
++            )
+         )
+         #expect(strictSubset.sparedSeated == [seatedS])
+         #expect(strictSubset.result.overflowUIDs == [itemX])
+@@ -766,15 +772,17 @@ struct OverflowDeficitsTests {
+         // All overflowed items spared: original order and section map are preserved intact.
+         let allSpared = MenuBarItemManager.protectingSeatedItems(
+             in: rawWithAH,
+-            seatedCanonicalUIDs: [
+-                MenuBarItemTag.canonicalPersistentIdentifier(itemX),
+-                MenuBarItemTag.canonicalPersistentIdentifier(seatedS),
+-            ],
+-            parkedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(parkedP)],
+-            groups: .empty,
+-            originalDesiredFiltered: desiredWithAH,
+-            originalSectionMap: sectionMap,
+-            alwaysHiddenControlUID: ahCtrl
++            using: .init(
++                seatedCanonicalUIDs: [
++                    MenuBarItemTag.canonicalPersistentIdentifier(itemX),
++                    MenuBarItemTag.canonicalPersistentIdentifier(seatedS),
++                ],
++                parkedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(parkedP)],
++                groups: .empty,
++                originalDesiredFiltered: desiredWithAH,
++                originalSectionMap: sectionMap,
++                alwaysHiddenControlUID: ahCtrl
++            )
+         )
+         #expect(allSpared.sparedSeated == [itemX, seatedS])
+         #expect(allSpared.result.overflowUIDs.isEmpty)
+@@ -793,11 +801,13 @@ struct OverflowDeficitsTests {
+         )
+         let noAH = MenuBarItemManager.protectingSeatedItems(
+             in: rawNoAH,
+-            seatedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(seatedS)],
+-            parkedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(parkedP)],
+-            groups: .empty,
+-            originalDesiredFiltered: desiredNoAH,
+-            originalSectionMap: sectionMap
++            using: .init(
++                seatedCanonicalUIDs: [MenuBarItemTag.canonicalPersistentIdentifier(seatedS)],
++                parkedC
+```
+
+**File**: `ThawTests/Items/OverflowReturnAnswerTests.swift` (modified, +7/-5)
+```diff
+@@ -121,11 +121,13 @@ struct OverflowReturnAnswerTests {
+         let replanned = MenuBarItemManager.reservingConcealedFailedItems(
+             in: raw,
+             context: context,
+-            budget: 100,
+-            seatedCanonicalUIDs: [seated],
+-            concealedFailedCanonicalUIDs: [],
+-            groups: groups,
+-            heldReturns: [failed]
++            using: .init(
++                budget: 100,
++                seatedCanonicalUIDs: [seated],
++                concealedFailedCanonicalUIDs: [],
++                groups: groups,
++                heldReturns: [failed]
++            )
+         )
+         #expect(replanned.overflowUIDs == [failed])
+     }
+```
+
+---
+
+### Incident Patch 3: `37eef4f4` (2026-12-30)
+**Commit Message**: fix: list updated apps once in Layout and let slow apps open from the Punkto Bar (#2087)
+
+* fix(l10n): point the menu path arrow the way the language is read
+
+The arrow between menu names always pointed right, so in Arabic it pointed back at the previous step. It is put into the text as an argument, which translators can't change. Part of #1301.
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* test(swapbar): set the bar's size again after a display change
+
+The test moved the panel without resizing it, so its wait for the settled size passed at once.
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* fix(layout): list a hidden app once after it updates
+
+While an app updates, its old and new process can each show the item, and the second gets a copy number. A hidden app may not be read again for a long time, so Layout kept both once the old process quit.
+
+Thaw now remembers which process each copy belongs to and leaves out the copy of the one that quits. If the remaining item comes back under the other name, that name is kept instead.
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* fix(punkto): don't report a failed write when an app has no record
+
+Native hiding writes the app l
+
+**File**: `.swiftlint.yml` (modified, +1/-0)
+```diff
+@@ -19,6 +19,7 @@ included:
+   - packages/PunktoEngine/Sources/PunktoEngine/PunktoEngine.swift
+   - packages/PunktoEngine/Sources/PunktoEngine/PunktoEngineState.swift
+   - packages/PunktoEngine/Sources/PunktoEngine/PunktoItemOwner.swift
++  - packages/PunktoEngine/Sources/PunktoEngine/PunktoPressReaction.swift
+   - packages/PunktoEngine/Sources/PunktoEngine/PunktoOverrideIndicator.swift
+   - packages/PunktoEngine/Sources/PunktoEngine/Vendored/App/AppState+ItemManager+Live.swift
+   - packages/ThawLayout
+```
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -30,6 +30,7 @@ the items under New and Fixed.
+ - With more than one display, the Thaw Bar opens under Thaw's icon instead of at the right edge when macOS reports the icon's place on another display.
+ - After a display change, the Swap Bar stays centred under the status items.
+ - The Thaw Bar opens under Thaw's icon right after you move the icon, instead of where it was before.
++- A hidden app no longer shows twice in Layout after it updates.
+ 
+ ## [3.1.0-rc] - 2026-12-29
+ 
+```
+
+**File**: `Thaw/Items/Manager/MenuBarItemManager+AppLaunch.swift` (modified, +1/-0)
+```diff
+@@ -26,6 +26,7 @@ extension MenuBarItemManager {
+                 // At once, so a relaunch re-reads the icon and Layout drops the rows without waiting.
+                 OverflowFallbackIcon.forgetIcon(forPID: app.processIdentifier)
+                 ItemPressWatch.noteQuit(pid: app.processIdentifier)
++                self?.noteDoubledItems(afterExitOf: app.processIdentifier)
+                 self?.purgeItemsOwnedBy(app)
+             }
+             // Noted as they arrive: the refresh is debounced, and keeping only the last launch of a
+```
+
+**File**: `Thaw/Items/Manager/MenuBarItemManager+VolatileTitles.swift` (modified, +7/-0)
+```diff
+@@ -64,9 +64,16 @@ extension MenuBarItemManager {
+         MenuBarItemManager.diagLog.info("Not listing \(copies.sorted()): the app lists that item only once")
+     }
+ 
++    func noteDoubledItems(afterExitOf pid: pid_t) {
++        let copies = cacheCycleState.retiredItemNames.doubledItems.noteExit(of: pid)
++        guard !copies.isEmpty else { return }
++        MenuBarItemManager.diagLog.info("Not listing \(copies.sorted()): another process of the app shows the same item")
 +    }
 +
-+    @Test("A group that fits an empty bar but not beside the profile items stops the scan")
-+    func groupThatDoesNotFitStopsTheScan() {
-+        // Chevron 10 plus profile items 80 leaves 10 of 100. The group (20)
-+        // fits an empty bar, so it is not oversized: it overflows and the scan
-+        // stops, taking the smaller item to its left with it.
-+        let result = Self.plan(
-+            lane: ["s", "g1", "g2", "p1", "p2"],
-+            unmanaged: ["s", "g1", "g2"],
-+            widths: ["s": 5, "g1": 10, "g2": 10, "p1": 40, "p2": 40],
-+            groups: [["g1", "g2"]],
-+            availableWidth: 100
-+        )
-+
-+        #expect(result.overflowUIDs == ["s", "g1", "g2"])
-+        #expect(result.oversizedGroups.isEmpty)
-+        #expect(result.updatedDesiredFiltered == ["p1", "p2", "chevron", "H", "s", "g1", "g2", "AH"])
+     /// Collapse retitled single-item owners so changing counts or dates do not trigger new-arrival sorting.
+     /// Takes fresh answers only: the cache keeps old titles, which look like extra items.
+     func learnVolatileTitleOwners(fresh: [MenuBarItem], current: inout [MenuBarItem]) {
++        cacheCycleState.retiredItemNames.doubledItems.noteOwners(current)
+         noteDoubledItems(fresh: fresh)
+         let learned = Self.freshVolatileTitleLearner.observe(fresh, displays: BarAxis.liveDisplayBounds())
+             .filter { !Self.isThawBundle($0) }
+```
+
+**File**: `Thaw/Items/Support/DoubledItems.swift` (modified, +50/-0)
+```diff
+@@ -5,6 +5,7 @@
+ //  Copyright (Thaw) © 2026 Toni Förster
+ //  Licensed under the GNU GPLv3
+ 
++import Foundation
+ import MenuBarModel
+ 
+ /// An app macOS is just switching on can give two items one name for a moment, and the second is saved with a copy number.
+@@ -19,13 +20,62 @@ nonisolated struct DoubledItems {
+     /// One that was listed long enough keeps its place when it goes away.
+     private var real = Set<String>()
+     private(set) var leftOut: Set<String>
++    /// The names one item has while its app runs twice, as during an update, each with its process.
++    private var sharedNames = [String: [String: pid_t]]()
++    /// Those names once a process quit, and how many of them are still in use.
++    private var namesAfterExit = [String: (names: Set<String>, inUse: Int)]()
+ 
+     init(leftOut: Set<String> = []) {
+         self.leftOut = leftOut
+     }
+ 
+     mutating func noteListed(_ fresh: Set<String>) {
+         leftOut.subtract(fresh)
++        // The numbers go by place on the bar, so the item that stays can come back under the other name.
++        for (original, after) in namesAfterExit {
++            let listed = after.names.intersection(fresh)
++            if listed.count > after.inUse {
++                namesAfterExit[original] = nil
++            } else if listed.count == after.inUse {
++                leftOut.formUnion(after.names.subtracting(fresh))
++            }
++        }
 +    }
 +
-+    @Test("A group wider than an empty bar overflows alone and the scan continues")
-+    func groupWiderThanEmptyBarIsSkipped() {
-+        // Chevron 10 plus the group (100) can never fit in 100.
-+        let result = Self.plan(
-+            lane: ["s", "g1", "g2", "p1"],
-+            unmanaged: ["s", "g1", "g2"],
-+            widths: ["s": 5, "g1": 50, "g2": 50, "p1": 40],
-+            groups: [["g1", "g2"]],
-+            availableWidth: 100
-+        )
-+
-+        #expect(result.overflowUIDs == ["g1", "g2"])
-+        #expect(result.oversizedGroups == [["g1", "g2"]])
++    mutating func noteOwners(_ items: [MenuBarItem]) {
++        for (original, copies) in Dictionary(grouping: items.filter { $0.ownerPID > 0 }, by: Self.nameWithoutCopyNumber) {
++            var owners = Dictionary(copies.map { ($0.uniqueIdentifier, $0.ownerPID) }) { first, _ in first }
++            // A process that still runs without its item keeps a name the others don't use now.
++            let known = sharedNames[original] ?? [:]
++            let freeNames = known.keys.filter { owners[$0] == nil }.sorted()
++            let withoutItem = known.values.filter { !owners.values.contains($0) }.sorted()
++            owners.merge(zip(freeNames, withoutItem)) { current, _ in current }
++            sharedNames[original] = Set(owners.values).count > 1 ? owners : nil
++        }
 +    }
-+}
 +
- @Suite("Notch overflow with dividers out of order")
- struct NotchOverflowDividerOrderTests {
-     @Test("Always Hidden ahead of Hidden leaves the layout as it is instead of crashing")
++    /// Leaves out the names a process that quit had for items another process of its app still shows.
++    /// A hidden app may not be read again for long, so this doesn't wait for an answer.
++    @discardableResult
++    mutating func noteExit(of pid: pid_t) -> Set<String> {
++        var gone = Set<String>()
++        for (original, owners) in sharedNames {
++            let staying = owners.filter { $0.value != pid }
++            guard staying.count < owners.count else { continue }
++            sharedNames[original] = Set(staying.values).count > 1 ? staying : nil
++            let names = namesAfterExit[original]?.names ?? []
++            namesAfterExit[original] = (names.union(owners.keys), staying.count)
++            gone.formUnion(Set(owners.keys).subtracting(staying.keys))
++        }
++        real.subtract(gone)
++        leftOut.formUnion(gone)
++        return gone
++    }
++
++    private static func nameWithoutCopyNumber(_ item: MenuBarItem) -> String {
++        let name = item.uniqueIdentifier
++        let suffix = ":\(item.tag.instanceIndex)"
++        return item.tag.instanceIndex > 0 && name.hasSuffix(suffix) ? String(name.dropLast(suffix.count)) : name
+     }
+ 
+     mutating func confirmed(saved: [String], fresh: Set<String>, now: ContinuousClock.Instant = .now) -> Set<String> {
+```
+
+**File**: `Thaw/Utilities/Constants.swift` (modified, +6/-1)
+```diff
+@@ -221,5 +221,10 @@ nonisolated enum Constants {
+ 
+     /// The arrow character used in menu path descriptions (→).
+     /// Extracted so translators see %@ instead of a unicode arrow.
+-    static let menuArrow = "\u{2192}"
++    static let menuArrow = menuArrow(inLanguage: Bundle.main.preferredLocalizations.first ?? "en")
++
++    /// Follows the language the text is in, which can differ from the system's. Unicode doesn't mirror arrows.
++    static func menuArrow(inLanguage identifier: String) -> String {
++        Locale.Language(identifier: identifier).characterDirection == .rightToLeft ? "\u{2190}" : "\u{2192}"
++    }
+ }
+```
+
+**File**: `ThawTests/Items/Support/DoubledItemsTests.swift` (modified, +79/-0)
+```diff
+@@ -109,6 +109,85 @@ struct DoubledItemsTests {
+         #expect(after == [Self.copy])
+     }
+ 
++    private static func item(copy: Int, pid: pid_t) -> MenuBarItem {
++        let tag = MenuBarItemTag(namespace: .string("com.example.app"), title: "Item-0", instanceIndex: copy)
++        return ItemsFixture.item("Item-0", tag: tag, ownerPID: pid, sourcePID: pid, isOnScreen: false)
++    }
++
++    @Test("When an app's old process quits after an update, its item is listed once, whichever name it keeps", arguments: [0, 1])
++    func processQuits(oldCopy: Int) {
++        let names = ["com.example.app:Item-0", "com.example.app:Item-0:1"]
++        var items = DoubledItems()
++        items.noteOwners([Self.item(copy: oldCopy, pid: 10), Self.item(copy: 1 - oldCopy, pid: 20)])
++        #expect(items.noteExit(of: 30).isEmpty)
++        #expect(items.noteExit(of: 10) == [names[oldCopy]])
++        #expect(items.leftOut == [names[oldCopy]])
++
++        items.noteListed([names[0]])
++        #expect(items.leftOut == [names[1]])
++        items.noteListed(Set(names))
++        #expect(items.leftOut.isEmpty, "the app runs twice again")
++        items.noteListed([names[0]])
++        #expect(items.leftOut.isEmpty)
++    }
++
++    @Test("A process that takes its item away before it quits doesn't cost the other one its name")
++    func itemLeavesBeforeProcess() {
++        var items = DoubledItems()
++        items.noteOwners([Self.item(copy: 0, pid: 10), Self.item(copy: 1, pid: 20)])
++        items.noteOwners([Self.item(copy: 0, pid: 20)])
++        #expect(items.noteExit(of: 10) == ["com.example.app:Item-0:1"])
++    }
++
++    @Test("Names that all went to one process stay listed when the other quits")
++    func oneProcessTakesEveryName() {
++        var items = DoubledItems()
++        items.noteOwners([Self.item(copy: 0, pid: 10), Self.item(copy: 1, pid: 20)])
++        items.noteOwners([Self.item(copy: 0, pid: 20), Self.item(copy: 1, pid: 20)])
++        #expect(items.noteExit(of: 10).isEmpty)
++        #expect(items.leftOut.isEmpty)
++    }
++
++    @Test("An item listed long enough keeps its place after another process of its app quits")
++    func realTwinOfStayingProcess() {
++        let names = ["com.example.app:Item-0", "com.example.app:Item-0:1", "com.example.app:Item-0:2"]
++        let start = ContinuousClock.now
++        var items = DoubledItems()
++        for second in [0, 10, 20] {
++            items.noteListed(Set(names))
++            _ = items.confirmed(saved: names, fresh: Set(names), now: start + .seconds(second))
++        }
++        items.noteOwners([Self.item(copy: 0, pid: 20), Self.item(copy: 1, pid: 20), Self.item(copy: 2, pid: 10)])
++        #expect(items.noteExit(of: 10) == [names[2]])
++        for second in [30, 40, 50] {
++            #expect(items.confirmed(saved: names, fresh: [names[0]], now: start + .seconds(second)).isEmpty)
++        }
++        #expect(items.leftOut == [names[2]])
++    }
++
++    @Test("After two of three processes quit, only the name still in use is listed")
++    func twoProcessesQuit() {
++        let names = ["com.example.app:Item-0", "com.example.app:Item-0:1", "com.example.app:Item-0:2"]
++        var items = DoubledItems()
++        items.noteOwners([Self.item(copy: 0, pid: 10), Self.item(copy: 1, pid: 20), Self.item(copy: 2, pid: 30)])
++        items.noteExit(of: 10)
++        items.noteExit(of: 20)
++        #expect(items.leftOut == Set(names.prefix(2)))
++
++        items.noteListed([names[0]])
++        #expect(items.leftOut == Set(names.suffix(2)))
++        items.noteListed([names[1]])
++        #expect(items.leftOut == [names[0], names[2]])
++    }
++
++    @Test("Two items of one process are both kept when it quits")
++    func oneProcessQuits() {
++        var items = DoubledItems()
++        items.noteOwners([Self.item(copy: 0, pid: 10), Self.item(copy: 1, pid: 10)])
++        #expect(items.noteExit(of: 10).isEmpty)
++        #expect(items.leftOut.isEmpty)
++    }
++
+     @MainActor
+     @Test("A copy left out stays so after a relaunch, until its app shows it again")
+     func leftOutAcrossLaunches() {
+```
+
+**File**: `ThawTests/Panels/SwapBar/SwapBarManagerTests.swift` (modified, +2/-1)
+```diff
+@@ -96,8 +96,9 @@ struct SwapBarManagerTests {
+         let panel = try #require(recorder.presented.first as? SwapBarPanel)
+         await waitUntil { panel.frame.size == panel.fittingContentSize }
+         let placed = panel.frame
+-        let moved = placed.offsetBy(dx: -5000, dy: -5000)
++        let moved = CGRect(x: placed.minX - 5000, y: placed.minY - 5000, width: placed.width / 2, height: placed.height / 2)
+         panel.setFrame(moved, display: false)
++        #expect(panel.frame.size != placed.size, "the size has to be set again too")
+ 
+         displaySettlements.send(.rearranged)
+         await waitUntil { panel.frame.origin != moved.origin }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2057** (2026-12-28): fix(menubar): show on hover over Screen Sharing (@gagan-baghel)
-- **PR #2056** (2026-12-28): fix(layout): turn off Undo and Redo when the history is cleared (@berkguneey)
-- **PR #2055** (closed): test(settings): measure HidingMethodSection's coverage (@berkguneey)
-- **PR #2054** (2026-12-28): fix(layout): wait for a Shortcut's icon to go before moving items (@aik099)
-- **PR #2051** (2026-12-28): fix(punkto): cancel pending drag reads on quit (@pybash1)
-- **PR #2050** (2026-12-27): chore(lint): lint ThawAXProvider's tests (@elior-esh)
+- **PR #2124** (2027-01-01): chore(release): prepare 3.1.0-rc.4 (@diazdesandi)
+- **PR #2122** (2027-01-01): chore(l10n): update translations from Crowdin (@diazdesandi)
+- **PR #2121** (2027-01-01): fix(items): skip unneeded captures and wait for open menus (@diazdesandi)
+- **PR #2120** (2027-01-01): fix(menubar): hide overlays from Siri, skip macOS's mic use, keep module windows closed (@diazdesandi)
+- **PR #2118** (2027-01-01): fix(input): recheck the hovered menu bar item after the tooltip delay (@krxshp)
+- **PR #2117** (2027-01-01): fix(appearance): keep the menu bar overlay visible when switching Spaces (@krxshp)
 
 ---
 
@@ -2015,13 +1968,13 @@ Signed-off-by: Elior Ashkenazi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. let an expanded Live Activity take clicks and end the settings process
+## X. overflow): measure a shortfall against the whole room again
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thaw-app/Thaw. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b11e7ec1`: let an expanded Live Activity take clicks and end the settings process. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d1ad4b3c`: overflow): measure a shortfall against the whole room again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2029,10 +1982,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-- Thaw checks for Dock badges and Mission Control less often while nothing changes, to use less CPU.
-- Buttons in an expanded Live Activity work where they overlap the menu bar while Click shows hidden items. Reported by @avocadoattack in [#2032](https://github.com/thaw-app/Thaw/issues/2032).
-- Settings opens again when its process is shutting down or fails to start.
-- Closing Settings always ends its process, which could stay open and keep its memory.
+- On a full menu bar with Native hiding, Thaw again measures how much room is missing correctly just after a Live Activity or the microphone indicator leaves.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2042,7 +1992,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b11e7ec1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d1ad4b3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

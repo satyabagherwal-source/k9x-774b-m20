@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T04:27:20.984Z",
+  "last_updated": "2027-01-01T04:41:49.310Z",
   "total_records": 5139,
   "domains": {
     "A": {
@@ -20492,8 +20492,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "ed67a8b40053d67286d8b00f89b1a7655502514aabd090b3aa16db26abdc1684",
-      "created_at": "2026-12-30T04:42:24.703Z"
+      "content_hash": "0328b1b9db1cd0cd1b314f5c37939fbba1dc780f410e780859303478f382bf17",
+      "created_at": "2027-01-01T04:41:32.842Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -20510,8 +20510,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "972b6a24fde00af9f15f296b58ab050f35380bffc51922979f2f82d7607efc8e",
-      "created_at": "2026-12-30T04:42:35.597Z"
+      "content_hash": "596ad1f396a66520eda4d88aa8b58c33959e3ada85f08cdcbb62d62f70ef756f",
+      "created_at": "2027-01-01T04:41:46.786Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -36542,8 +36542,8 @@
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "9cf9e0c0f7231a46ac81e92e3def222bedc7028d08d4635152ed4c60b32be5a2",
-      "created_at": "2026-12-28T03:06:36.965Z"
+      "content_hash": "a48e6128111fd2946de8b074735586c5f321c90083ab7bd99016024761e234c7",
+      "created_at": "2027-01-01T04:41:38.068Z"
     },
     "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants",
@@ -36644,8 +36644,8 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-learnings-architecture-intelligence-thaw-app-thaw-learnings-core-i.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "e5f597f178791e200d03c83a5a62e8ac2a45bc84dc37ea732993f495c762be2f",
-      "created_at": "2026-12-28T03:06:50.681Z"
+      "content_hash": "72fa496470c2722b40860fd95b45b6dd0f96d6856237c0bd651c5474c7b9dabe",
+      "created_at": "2027-01-01T04:41:49.310Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -46035,8 +46035,8 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2.5-27B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-5-27b-gguf-research-knowledge-intelligence-prism-ml.md",
       "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "content_hash": "40be8e1850c0e519e0a0d43780bd10d291e18124cfd66aabbdfabdf038f219f2",
-      "created_at": "2026-12-17T22:30:27.367Z"
+      "content_hash": "a406eb7b3370c5b4672d8e2e97e9abe62519752e6af724dc65085a33759a9892",
+      "created_at": "2027-01-01T04:41:29.211Z"
     },
     "DOM-D-C22BA2DB": {
       "record_id": "DOM-D-C22BA2DB",
@@ -46086,8 +46086,8 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-5-27b-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings",
-      "content_hash": "4f7c47e1c492730a0d3be4c17c153aaba9663a5674c479325a9fcd19509f681c",
-      "created_at": "2026-12-17T22:30:47.599Z"
+      "content_hash": "eb6b4df15c9626e75d9ce90496dd348eae29d010c69037016411cf61b1416dc9",
+      "created_at": "2027-01-01T04:41:47.936Z"
     },
     "domain_intelligence-content-information-intelligence-rollup-rollup-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-rollup-rollup-core-invariants",

@@ -23310,3 +23310,6 @@ Every entry in this ledger must capture:
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `738374da` | Multi-dimensional audit evidence | 2027-01-01T04:27:02.023Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `75cb88f9` | Multi-dimensional audit evidence | 2027-01-01T04:27:04.501Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `ec8e9e68` | Multi-dimensional audit evidence | 2027-01-01T04:27:09.082Z |
+| `learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | `hf-prism-m` | Multi-dimensional audit evidence | 2027-01-01T04:41:28.775Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `edb9b7a8` | Multi-dimensional audit evidence | 2027-01-01T04:41:32.007Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `b3f73863` | Multi-dimensional audit evidence | 2027-01-01T04:41:37.267Z |

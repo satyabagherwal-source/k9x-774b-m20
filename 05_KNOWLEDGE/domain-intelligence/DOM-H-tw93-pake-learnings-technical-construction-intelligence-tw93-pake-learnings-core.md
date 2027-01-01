@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T04:42:34.995Z",
+  "timestamp": "2027-01-01T04:41:46.195Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-pake-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-pake-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T04:42:34.995Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T04:41:46.195Z`  
 > **Learning ID**: `LEARN-EVO-tw93-pake-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tw93-pake-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `46419d3c`  
+> **Source Version**: `edb9b7a8`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T04:42:21.777Z  
+> **Timestamp**: 2027-01-01T04:41:29.912Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T04:42:21.772Z  
+> **Harvest Timestamp**: 2027-01-01T04:41:29.905Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64869 stars
+- **Stars / Engagement**: 64922 stars
 
 ---
 
@@ -342,6 +342,143 @@ function frameLooksLikePng(entry: IcoEntry): boolean {
   );
 }
 
+function frameDepth(entry: IcoEntry): number {
+  // Some encoders leave the directory depth unset. Read it from the frame.
+  const { data, bitCount } = entry;
+  if (bitCount) return bitCount;
+  if (frameLooksLikePng(entry) && data.length >= 26) {
+    // PNG IHDR stores bits per sample and color type, not bits per pixel.
+    const channels = [1, 0, 3, 1, 2, 0, 4][data[25]] ?? 0;
+    return data[24] * channels;
+  }
+  return data.length >= 40 && data.readUInt32LE(0) === 40
+    ? data.readUInt16LE(14)
+    : 0;
+}
+
+function largestFrame(entries: IcoEntry[]): IcoEntry {
+  return entries.reduce((largest, entry) => {
+    const size = Math.max(entry.width, entry.height);
+    const largestSize = Math.max(largest.width, largest.height);
+    return size > largestSize ||
+      (size === largestSize && frameDepth(entry) > frameDepth(largest))
+      ? entry
+      : largest;
+  });
+}
+
+async function dibFrameToPng({
+  data,
+  width,
+  height,
+}: IcoEntry): Promise<Buffer> {
+  if (
+    data.length < 40 ||
+    data.readUInt32LE(0) !== 40 ||
+    data.readInt32LE(4) !== width ||
+    data.readInt32LE(8) !== height * 2 ||
+    data.readUInt16LE(12) !== 1 ||
+    data.readUInt32LE(16) !== 0
+  ) {
+    throw new Error('Invalid or unsupported ICO bitmap header.');
+  }
+
+  const depth = data.readUInt16LE(14);
+  if (![1, 4, 8, 24, 32].includes(depth)) {
+    throw new Error('Unsupported ICO bitmap depth.');
+  }
+  const indexed = depth <= 8;
+  const colorsUsed = data.readUInt32LE(32);
+  const paletteSize = indexed ? colorsUsed || 2 ** depth : 0;
+  if (indexed ? paletteSize > 2 ** depth : colorsUsed !== 0) {
+    throw new Error('Invalid or unsupported ICO bitmap palette.');
+  }
+  const stride = Math.ceil((width * depth) / 32) * 4;
+  const maskStride = Math.ceil(width / 32) * 4;
+  const pixelStart = 40 + paletteSize * 4;
+  const maskStart = pixelStart + stride * height;
+  const hasMask = data.length >= maskStart + maskStride * height;
+  if (!hasMask && (depth !== 32 || data.length !== maskStart)) {
+    throw new Error('Truncated ICO bitmap.');
+  }
+
+  // Legacy 32-bit frames store zero alpha and use the AND mask instead.
+  const hasAlpha =
+    depth === 32 &&
+    data
+      .subarray(pixelStart, maskStart)
+      .some((value, i) => i % 4 === 3 && value !== 0);
+  if (!hasMask && !hasAlpha) {
+    throw new Error('ICO bitmap is missing transparency data.');
+  }
+
+  const rgba = Buffer.alloc(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    const row = height - 1 - y;
+    for (let x = 0; x < width; x++) {
+      const bit = x * depth;
+      const pixel = pixelStart + row * stride + (bit >> 3);
+      const mask = data[maskStart + row * maskStride + (x >> 3)];
+      const dest = (y * width + x) * 4;
+      let color = pixel;
+      if (indexed) {
+        const index =
+          (data[pixel] >> (8 - depth - (bit % 8))) & (2 ** depth - 1);
+        if (index >= paletteSize)
+          throw new Error('Invalid ICO bitmap palette index.');
+        color = 40 + index * 4;
+      }
+      rgba[dest] = data[color + 2];
+      rgba[dest + 1] = data[color + 1];
+      rgba[dest + 2] = data[color];
+      rgba[dest + 3] = hasAlpha
+        ? data[pixel + 3]
+        : mask & (0x80 >> (x % 8))
+          ? 0
+          : 255;
+    }
+  }
+  const sharp = await loadSharp();
+  return sharp(rgba, { raw: { width, height, channels: 4 } })
+    .png()
+    .toBuffer();
+}
+
+export async function assertVisibleIco(input: Buffer | string): Promise<void> {
+  const sharp = await loadSharp();
+  const alpha = await sharp(input)
+    .ensureAlpha()
+    .extractChannel('alpha')
+    .raw()
+    .toBuffer();
+  // Alpha 0–3 changes an 8-bit channel by at most three levels, even
+  // at full contrast. Check the peak so thin strokes still count.
+  if (!alpha.some((value) => value >= 4)) {
+    throw new Error('ICO frame is fully transparent or nearly invisible.');
+  }
+}
+
+export async function readIcoAsPng(inputPath: string): Promise<Buffer | null> {
+  const buffer = await fsExtra.readFile(inputPath);
+  if (buffer.length < 4 || buffer.readUInt32LE(0) !== 0x00010000) {
+    return null;
+  }
+
+  const entries = parseIcoBuffer(buffer);
+  const entry = largestFrame(entries);
+  if (
+    entry.imageOffset <
+    ICO_HEADER_SIZE + entries.length * ICO_DIR_ENTRY_SIZE
+  ) {
+    throw new Error('Invalid ICO: frame overlaps the directory.');
+  }
+  const png = frameLooksLikePng(entry)
+    ? entry.data
+    : await dibFrameToPng(entry);
+  await assertVisibleIco(png);
+  return png;
+}
+
 async function decodeFrameToPng(entry: IcoEntry): Promise<Buffer | null> {
   if (frameLooksLikePng(entry)) {
     return Buffer.from(entry.data);
@@ -357,134 +494,7 @@ async function pickLargestFrameAsPng(
   entries: IcoEntry[],
 ): Promise<Buffer | null> {
   const largest = [...entries].sort(
-    (a, b) => Math.max(b.width, b.height) - Math.max(a.width, a.height),
-  )[0];
-  if (largest) {
-    const decoded = await decodeFrameToPng(largest);
-    if (decoded) {
-      return decoded;
-    }
-  }
-
-  // Fallback: let sharp render directly from the ICO buffer. sharp picks the
-  // largest embedded frame on its own.
-  try {
-    const sharp = await loadSharp();
-    return await sharp(buffer).png().toBuffer();
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Ensures the produced ICO carries every Windows standard size so the OS
- * never has to downsample a 256x256 frame to 16x16 for the tray.
- * Falls back to `writeIcoWithPreferredSize` if rendering fails.
- *
- * Issue #1190.
- */
-export async function ensureMultiResolutionIco(
-  sourcePath: string,
-  outputPath: string,
-  preferredSize: number = 256,
-  desiredSizes: readonly number[] = WIN_STANDARD_ICO_SIZES,
-): Promise<boolean> {
-  try {
-    const sourceBuffer = await fsExtra.readFile(sourcePath);
-    const entries = parseIcoBuffer(sourceBuffer);
-
-    const sourcePng = await pickLargestFrameAsPng(sourceBuffer, entries);
-    if (!sourcePng) {
-      return await writeIcoWithPreferredSize(
-        sourcePath,
-        outputPath,
-        preferredSize,
-      );
-    }
-
-    const sharp = await loadSharp();
-    const frames = await Promise.all(
-      desiredSizes.map(async (size) => {
-        // Reuse an existing exact-size PNG frame when possible to keep any
-        // hand-tuned small icon (e.g. a 16x16 with deliberate pixel hinting).
-        const exact = entries.find(
-          (entry) => entry.width === size && entry.height === size,
-        );
-        if (exact && frameLooksLikePng(exact)) {
-          return { size, png: Buffer.from(exact.data) };
-        }
-        const png = await sharp(sourcePng)
-          .resize(size, size, {
-            fit: 'contain',
-            background: { r: 0, g: 0, b: 0, alpha: 0 },
-          })
-          .ensureAlpha()
-          .png()
-          .toBuffer();
-        return { size, png };
-      }),
-    );
-
-    // Order frames so the preferred size lands first (Windows shell uses the
-    // first-listed frame as a quality hint when choosing which to display).
-    frames.sort((a, b) => {
-      const aExact = a.size === preferredSize ? 0 : 1;
-      const bExact = b.size === preferredSize ? 0 : 1;
-      if (aExact !== bExact) return aExact - bExact;
-      return b.size - a.size;
-    });
-
-    const icoBuffer = buildIcoFromPngBuffers(frames);
-    await fsExtra.ensureDir(path.dirname(outputPath));
-    await fsExtra.outputFile(outputPath, icoBuffer);
-    return true;
-  } catch {
-    return await writeIcoWithPreferredSize(
-      sourcePath,
-      outputPath,
-      preferredSize,
-    );
-  }
-}
-
-/**
- * Builds an ICO file from an array of PNG buffers using the PNG-in-ICO format
- * (supported since Windows Vista). This preserves alpha transparency.
- */
-export function buildIcoFromPngBuffers(
-  frames: Array<{ size: number; png: Buffer }>,
-): Buffer {
-  const count = frames.length;
-  const headerSize = ICO_HEADER_SIZE + count * ICO_DIR_ENTRY_SIZE;
-  const totalPayload = frames.reduce((acc, f) => acc + f.png.length, 0);
-  const output = Buffer.alloc(headerSize + totalPayload);
-
-  output.writeUInt16LE(0, 0);
-  output.writeUInt16LE(ICO_TYPE_ICON, 2);
-  output.writeUInt16LE(count, 4);
-
-  let currentOffset = headerSize;
-  for (let i = 0; i < count; i++) {
-    const { size, png } = frames[i];
-    const entryOffset = ICO_HEADER_SIZE + i * ICO_DIR_ENTRY_SIZE;
-    const sizeByte = size >= 256 ? 0 : size;
-
-    output.writeUInt8(sizeByte, entryOffset);
-    output.writeUInt8(sizeByte, entryOffset + 1);
-    output.writeUInt8(0, entryOffset + 2);
-    output.writeUInt8(0, entryOffset + 3);
-    output.writeUInt16LE(1, entryOffset + 4);
-    output.writeUInt16LE(32, entryOffset + 6);
-    output.writeUInt32LE(png.length, entryOffset + 8);
-    output.writeUInt32LE(currentOffset, entryOffset + 12);
-
-    png.copy(output, currentOffset);
-    currentOffset += png.length;
-  }
-
-  return output;
-}
-
+    (a, b) => Math.max(b.width, b.height) - Math.max(a.width, a.height
 ```
 
 ### Core Architecture Module: `bin/utils/icon-source.ts`
@@ -974,296 +984,441 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a79cbac2` (2026-12-29)
-**Commit Message**: fix(cli): warn about URL-encoded assets omitted from local HTML (#1496)
+### Incident Patch 1: `c3ff82a4` (2026-12-31)
+**Commit Message**: fix(cli): use the default app name for an IP address (#1502)
 
-Decode URL-encoded relative asset paths after stripping query strings and fragments in findLocalReference, falling back to literal percent paths on URIError.
+Use the default app name when the target URL host is an IP address or IDN so packaging does not fail on invalid default names.
 
-**File**: `bin/helpers/merge.ts` (modified, +8/-1)
+**File**: `bin/utils/url.ts` (modified, +3/-0)
 ```diff
-@@ -275,8 +275,15 @@ export async function findLocalReference(
-   );
-   for (const [, reference] of references) {
-     if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(reference)) continue;
--    const file = reference.replace(/[?#].*$/, '');
-+    let file = reference.replace(/[?#].*$/, '');
-     if (!file) continue;
-+    // Strip the query and fragment first: an encoded # belongs to the filename.
-+    try {
-+      file = decodeURIComponent(file);
-+    } catch (error) {
-+      // A literal % (e.g. 100%.png) is valid on disk. Keep the original path.
-+      if (!(error instanceof URIError)) throw error;
-+    }
-     if (await fsExtra.pathExists(path.join(path.dirname(htmlPath), file))) {
-       return file;
-     }
-```
-
-**File**: `dist/cli.js` (modified, +10/-1)
-```diff
-@@ -1539,9 +1539,18 @@ async function findLocalReference(htmlPath) {
-     for (const [, reference] of references) {
-         if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(reference))
-             continue;
--        const file = reference.replace(/[?#].*$/, '');
-+        let file = reference.replace(/[?#].*$/, '');
-         if (!file)
-             continue;
-+        // Strip the query and fragment first: an encoded # belongs to the filename.
-+        try {
-+            file = decodeURIComponent(file);
-+        }
-+        catch (error) {
-+            // A literal % (e.g. 100%.png) is valid on disk. Keep the original path.
-+            if (!(error instanceof URIError))
-+                throw error;
-+        }
-         if (await fsExtra.pathExists(path.join(path.dirname(htmlPath), file))) {
-             return file;
-         }
-```
-
-**File**: `tests/unit/local-reference.test.ts` (modified, +15/-0)
-```diff
-@@ -29,6 +29,21 @@ it('names a file beside the page that a single-file package leaves out', async (
-   expect(await findLocalReference(file)).toBe('css/site.css');
- });
- 
-+it('finds a URL-encoded asset after removing the query and fragment', async () => {
-+  const asset = '主题 #1.css';
-+  fs.writeFileSync(path.join(folder, asset), '');
-+  const file = page(
-+    `<link rel="stylesheet" href="${encodeURIComponent(asset)}?v=2#theme">`,
-+  );
-+  expect(await findLocalReference(file)).toBe(asset);
-+});
-+
-+it('still finds a file with a literal percent sign', async () => {
-+  fs.writeFileSync(path.join(folder, '100%.png'), '');
-+  const file = page('<img src="100%.png">');
-+  expect(await findLocalReference(file)).toBe('100%.png');
-+});
-+
- it('says nothing about a page that stands on its own', async () => {
-   const file = page(
-     '<a href="other.html">x</a><img src="data:image/png;base64,AA"><script src="//cdn.example/a.js"></script><img src="gone.png">',
-```
-
----
-
-### Incident Patch 2: `7b79d629` (2026-12-29)
-**Commit Message**: fix: match internationalized hosts in --safe-domain (#1494)
-
-Convert internationalized domain names to ASCII punycode before escaping them into the --safe-domain matcher so WebView URLs match properly (#1494).
-
-**File**: `bin/utils/url.ts` (modified, +8/-0)
-```diff
-@@ -1,3 +1,4 @@
-+import { domainToASCII } from 'node:url';
+@@ -1,10 +1,13 @@
++import { isIPv4 } from 'node:net';
+ import { domainToASCII } from 'node:url';
  import * as psl from 'psl';
  
  // Extracts the domain from a given URL.
-@@ -59,6 +60,13 @@ export function safeDomainsToRegex(domains: string): string {
-     .split(',')
-     .map((domain) => domain.trim().toLowerCase())
-     .filter(Boolean)
-+    .map((domain) => {
-+      // Match the ASCII host in URL.href. domainToASCII would discard a path.
-+      if (/\P{ASCII}/u.test(domain) && !/[\\/?#]/.test(domain)) {
-+        return domainToASCII(domain) || domain;
-+      }
-+      return domain;
-+    })
-     .map((domain) => domain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-   return escaped.length
-     ? `^https?:\\/\\/(?:[^/?#@]+\\.)*(?:${escaped.join('|')})(?::\\d+)?(?:[/?#]|$)`
+ export function getDomain(inputUrl: string): string | null {
+   try {
+     const url = new URL(inputUrl);
++    // PSL reads 192.168.1.10 as the domain "1.10", which named the app "1".
++    if (isIPv4(url.hostname)) return null;
+     // Use PSL to parse domain names.
+     const parsed = psl.parse(url.hostname);
+ 
 ```
 
-**File**: `dist/cli.js` (modified, +8/-0)
+**File**: `dist/cli.js` (modified, +4/-0)
 ```diff
 @@ -15,6 +15,7 @@ import { fileURLToPath } from 'url';
  import { setTimeout as setTimeout$1 } from 'timers/promises';
  import fs$1 from 'fs/promises';
  import { InvalidArgumentError, program as program$1, Option } from 'commander';
-+import { domainToASCII } from 'node:url';
++import { isIPv4 } from 'node:net';
+ import { domainToASCII } from 'node:url';
  import * as psl from 'psl';
  import { dir } from 'tmp-promise';
- import { fileTypeFromBuffer } from 'file-type';
-@@ -995,6 +996,13 @@ function safeDomainsToRegex(domains) {
-         .split(',')
-         .map((domain) => domain.trim().toLowerCase())
-         .filter(Boolean)
-+        .map((domain) => {
-+        // Match the ASCII host in URL.href. domainToASCII would discard a path.
-+        if (/\P{ASCII}/u.test(domain) && !/[\\/?#]/.test(domain)) {
-+            return domainToASCII(domain) || domain;
-+        }
-+        return domain;
-+    })
-         .map((domain) => domain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-     return escaped.length
-         ? `^https?:\\/\\/(?:[^/?#@]+\\.)*(?:${escaped.join('|')})(?::\\d+)?(?:[/?#]|$)`
+@@ -947,6 +948,9 @@ function resolveLinuxBundleTargets(targets) {
+ function getDomain(inputUrl) {
+     try {
+         const url = new URL(inputUrl);
++        // PSL reads 192.168.1.10 as the domain "1.10", which named the app "1".
++        if (isIPv4(url.hostname))
++            return null;
+         // Use PSL to parse domain names.
+         const parsed = psl.parse(url.hostname);
+         // If domain is available, split it and return the SLD.
 ```
 
 **File**: `docs/incidents.md` (modified, +1/-0)
 ```diff
-@@ -66,3 +66,4 @@ When a review skill, its prompt or the model running it changes, rerun it on the
- | I-43 | 2026-12-26 | An empty repeated `--inject` argument in pake-cli 3.23.0 discarded earlier files and hid missing-file errors (review, no user report)                                                                                                                          | 93b82c44   | c7cb432d | unit   | `keeps files across an empty repeated --inject argument`, `still reports a missing file before an empty --inject argument`                                                                                                        |
- | I-44 | 2026-12-27 | With `--targets deb,zst`, a failed deb build could repackage a previous build under the new version. With `--targets zst`, the temporary deb overwrote and then removed an existing deb in the output directory (review, no user report)                       | unknown    | 27671191 | unit   | `does not repack a stale deb when the requested deb fails`, `cleans only the private deb after extraction fails`                                                                                                                  |
- | I-45 | 2026-12-28 | In pake-cli 3.23.0, an injected CSS file saved with a byte order mark lost its first rule, and a `--config` file saved that way was refused as invalid JSON (review, no user report)                                                                           | unknown    | dbac4ceb | unit   | `drops a byte order mark, which would break the first CSS rule`, `loads a file saved with a byte order mark`                                                                                                                      |
-+| I-46 | 2026-12-29 | In pake-cli 3.23.0, `--safe-domain` opened links to internationalized domains in the browser because the rule used the typed domain while the WebView supplied an ASCII hostname (review, no user report)                                                      | 30e35f26   | 232d1a3b | unit   | `matches internationalized domains as serialized by the browser`                                                                                                                                                                  |
+@@ -70,3 +70,4 @@ When a review skill, its prompt or the model running it changes, rerun it on the
+ | I-47 | 2026-12-29 | On macOS and Linux, pake-cli 3.23.0 used the default icon for a valid ICO supplied by `--icon` or skipped it during favicon discovery (review, no user report)                                                                                                 | unknown    | 17e9500a | unit   | `converts the largest PNG frame in an ICO into the Linux app icon`                                                                                                                                                                |
+ | I-48 | 2026-12-30 | On Windows, pake-cli 3.23.0 left the `--system-tray-icon` file out of the installer, so the installed app showed its window icon in the tray instead (review, no user report)                                                                                  | unknown    | 42082fe2 | unit   | `registers the staged custom tray icon as a Windows bundle resource`                                                                                                                                                              |
+ | I-49 | 2026-12-30 | Without `--icon`, pake-cli 3.23.0 gave an app for a private address or a URL with a port (`http://192.168.1.10:8096`) a gray placeholder or the default icon: it asked the site for its favicon without the scheme and port (review, no user report)           | unknown    | 3f067447 | unit   | `asks a private host for its own favicon instead of public services`, `keeps the port when it asks a public site for its favicon`                                                                                                 |
++| I-50 | 2026-12-31 | In pake-cli 3.23.0, packaging a site by its IPv4 address without `--name` called the app after one octet, for example `1` for `http://192.168.1.10:3000` (review, no user report)                                                                              | unknown    | d911e8ed | unit   | `returns null for an IP address: %s`                                                                                                                                                                                              |
 ```
 
-**File**: `tests/unit/safe-domains.test.ts` (modified, +18/-0)
+**File**: `tests/unit/url.test.ts` (modified, +13/-0)
 ```diff
-@@ -41,6 +41,24 @@ describe('safeDomainsToRegex', () => {
-     expect(pattern.test('https://example.com/dashboard')).toBe(false);
+@@ -33,6 +33,19 @@ describe('getDomain', () => {
+   it('returns null for a single-label host such as localhost', () => {
+     expect(getDomain('https://localhost')).toBeNull();
    });
- 
-+  it('matches internationalized domains as serialized by the browser', () => {
-+    const pattern = new RegExp(safeDomainsToRegex('例子.中国, bücher.de'));
 +
-+    expect(pattern.test(new URL('https://例子.中国/').href)).toBe(true);
-+    expect(pattern.test(new URL('https://shop.bücher.de:8443/').href)).toBe(
-+      true,
-+    );
-+    expect(pattern.test(new URL('https://bücher.de.example/').href)).toBe(
-+      false,
-+    );
++  it.each([
++    'http://192.168.1.10:3000',
++    'http://127.0.0.1/admin',
++    'https://10.0.0.5',
++    'http://[::1]:8080',
++  ])('returns null for an IP address: %s', (input) => {
++    expect(getDomain(input)).toBeNull();
 +  });
 +
-+  it('does not turn a path into a domain rule', () => {
-+    const pattern = new RegExp(safeDomainsToRegex('bücher.de/catalog'));
-+
-+    expect(pattern.test(new URL('https://bücher.de/').href)).toBe(false);
++  it('keeps a domain name made of digits', () => {
++    expect(getDomain('https://www.163.com')).toBe('163');
 +  });
-+
-   it('does not match domains embedded in unrelated hosts or URL text', () => {
-     const pattern = new RegExp(safeDomainsToRegex('slack.com,okta.com'));
+ });
  
+ describe('appendProtocol', () => {
 ```
 
 ---
 
-### Incident Patch 3: `dbac4ceb` (2026-12-29)
-**Commit Message**: fix(cli): read CSS and config files saved with a byte order mark (#1492)
+### Incident Patch 2: `3f067447` (2026-12-31)
+**Commit Message**: fix(cli): take the icon of a private or ported site from the site itself (#1501)
 
-**File**: `bin/helpers/config-file.ts` (modified, +3/-1)
+Fetch favicons directly from the target origin for private or non-standard port sites before falling back to external icon services.
+
+**File**: `bin/options/icon.ts` (modified, +15/-6)
 ```diff
-@@ -200,7 +200,9 @@ export async function loadConfigFile(
+@@ -12,6 +12,7 @@ import { IS_LINUX, IS_WIN } from '@/utils/platform';
+ import {
+   generateDashboardIconSlugs,
+   getIconSourcePriority,
++  isLikelyLocalHostname,
+   type IconSource,
+ } from '@/utils/icon-source';
+ import { generateLinuxPackageName, getSafeAppName } from '@/utils/name';
+@@ -530,9 +531,17 @@ export async function handleIcon(
+ }
  
-   let parsed: unknown;
-   try {
--    parsed = JSON.parse(await fsExtra.readFile(configPath, 'utf8'));
-+    // Windows editors and PowerShell may save UTF-8 with a byte order mark.
-+    const content = await fsExtra.readFile(configPath, 'utf8');
-+    parsed = JSON.parse(content.replace(/^\uFEFF/, ''));
-   } catch (error) {
-     const detail = error instanceof Error ? error.message : String(error);
-     throw new PakeError(`Config file is not valid JSON: ${detail}`, {
+ /**
+- * Generates icon service URLs for a domain
++ * Generates icon service URLs for a site
+  */
+-function generateIconServiceUrls(domain: string): string[] {
++function generateIconServiceUrls(url: string): string[] {
++  const { hostname: domain, origin } = new URL(url);
++  // Keep the scheme and port: http://192.168.1.10:8096 serves no https on 443.
++  const siteIconUrl = `${origin}/favicon.ico`;
++
++  // Public services cannot see a private host, and favicon.is answers for one
++  // with a gray placeholder, which would hide the site's own icon.
++  if (isLikelyLocalHostname(domain)) return [siteIconUrl];
++
+   const logoDevUrls = [...API_KEYS.logoDev]
+     .sort(() => Math.random() - 0.5)
+     .map(
+@@ -549,7 +558,7 @@ function generateIconServiceUrls(domain: string): string[] {
+     ...brandfetchUrls,
+     `https://www.google.com/s2/favicons?domain=${domain}&sz=256`,
+     `https://favicon.is/${domain}`,
+-    `https://${domain}/favicon.ico`,
++    siteIconUrl,
+     `https://www.${domain}/favicon.ico`,
+   ];
+ }
+@@ -621,14 +630,14 @@ async function detectDownloadedIconExtension(
+ 
+ async function tryResolveIconSource(
+   source: IconSource,
+-  domain: string,
++  url: string,
+   appName: string,
+   downloadTimeout: number,
+ ): Promise<string | null> {
+   const iconUrls =
+     source === 'dashboard'
+       ? generateDashboardIconUrls(appName)
+-      : generateIconServiceUrls(domain);
++      : generateIconServiceUrls(url);
+ 
+   const label = source === 'dashboard' ? 'Dashboard icon' : 'Icon service';
+   const convert = async (
+@@ -712,7 +721,7 @@ async function tryGetFavicon(
+     for (const source of sourcePriority) {
+       const resolvedIconPath = await tryResolveIconSource(
+         source,
+-        domain,
++        url,
+         appName,
+         downloadTimeout,
+       );
 ```
 
-**File**: `bin/utils/combine.ts` (modified, +5/-1)
+**File**: `dist/cli.js` (modified, +13/-6)
 ```diff
-@@ -4,7 +4,11 @@ export default async function combineFiles(files: string[], output: string) {
-   const contents = await Promise.all(
-     files.map(async (file) => {
-       if (file.toLowerCase().endsWith('.css')) {
--        const fileContent = await fs.readFile(file, 'utf-8');
-+        // A byte order mark would become part of the first selector.
-+        const fileContent = (await fs.readFile(file, 'utf-8')).replace(
-+          /^\uFEFF/,
-+          '',
-+        );
-         return `window.addEventListener('DOMContentLoaded', (_event) => {
-         const css = ${JSON.stringify(fileContent)};
-         if (typeof window.__PAKE_INJECT_STYLE__ === 'function') {
-```
-
-**File**: `dist/cli.js` (modified, +5/-2)
-```diff
-@@ -853,7 +853,8 @@ function hasWindowsGnuToolchain() {
- async function combineFiles(files, output) {
-     const contents = await Promise.all(files.map(async (file) => {
-         if (file.toLowerCase().endsWith('.css')) {
--            const fileContent = await fs$1.readFile(file, 'utf-8');
-+            // A byte order mark would become part of the first selector.
-+            const fileContent = (await fs$1.readFile(file, 'utf-8')).replace(/^\uFEFF/, '');
-             return `window.addEventListener('DOMContentLoaded', (_event) => {
-         const css = ${JSON.stringify(fileContent)};
-         if (typeof window.__PAKE_INJECT_STYLE__ === 'function') {
-@@ -4434,7 +4435,9 @@ async function loadConfigFile(configPath, validKeys, loadOptions = {}) {
+@@ -3881,9 +3881,16 @@ async function handleIcon(options, url) {
+     return await getDefaultIcon();
+ }
+ /**
+- * Generates icon service URLs for a domain
++ * Generates icon service URLs for a site
+  */
+-function generateIconServiceUrls(domain) {
++function generateIconServiceUrls(url) {
++    const { hostname: domain, origin } = new URL(url);
++    // Keep the scheme and port: http://192.168.1.10:8096 serves no https on 443.
++    const siteIconUrl = `${origin}/favicon.ico`;
++    // Public services cannot see a private host, and favicon.is answers for one
++    // with a gray placeholder, which would hide the site's own icon.
++    if (isLikelyLocalHostname(domain))
++        return [siteIconUrl];
+     const logoDevUrls = [...API_KEYS.logoDev]
+         .sort(() => Math.random() - 0.5)
+         .map((token) => `https://img.logo.dev/${domain}?token=${token}&format=png&size=256`);
+@@ -3895,7 +3902,7 @@ function generateIconServiceUrls(domain) {
+         ...brandfetchUrls,
+         `https://www.google.com/s2/favicons?domain=${domain}&sz=256`,
+         `https://favicon.is/${domain}`,
+-        `https://${domain}/favicon.ico`,
++        siteIconUrl,
+         `https://www.${domain}/favicon.ico`,
+     ];
+ }
+@@ -3944,10 +3951,10 @@ async function detectDownloadedIconExtension(response, arrayBuffer, iconUrl) {
      }
-     let parsed;
-     try {
--        parsed = JSON.parse(await fsExtra.readFile(configPath, 'utf8'));
-+        // Windows editors and PowerShell may save UTF-8 with a byte order mark.
-+        const content = await fsExtra.readFile(configPath, 'utf8');
-+        parsed = JSON.parse(content.replace(/^\uFEFF/, ''));
-     }
-     catch (error) {
-         const detail = error instanceof Error ? error.message : String(error);
+     return null;
+ }
+-async function tryResolveIconSource(source, domain, appName, downloadTimeout) {
++async function tryResolveIconSource(source, url, appName, downloadTimeout) {
+     const iconUrls = source === 'dashboard'
+         ? generateDashboardIconUrls(appName)
+-        : generateIconServiceUrls(domain);
++        : generateIconServiceUrls(url);
+     const label = source === 'dashboard' ? 'Dashboard icon' : 'Icon service';
+     const convert = async (download, iconUrl) => {
+         try {
+@@ -4011,7 +4018,7 @@ async function tryGetFavicon(url, appName) {
+             : ICON_CONFIG.downloadTimeout.default;
+         const sourcePriority = getIconSourcePriority(url, appName);
+         for (const source of sourcePriority) {
+-            const resolvedIconPath = await tryResolveIconSource(source, domain, appName, downloadTimeout);
++            const resolvedIconPath = await tryResolveIconSource(source, url, appName, downloadTimeout);
+             if (!resolvedIconPath) {
+                 continue;
+             }
 ```
 
 **File**: `docs/incidents.md` (modified, +1/-0)
 ```diff
-@@ -65,3 +65,4 @@ When a review skill, its prompt or the model running it changes, rerun it on the
- | I-42 | 2026-12-25 | In a Messenger app, clicking Verify during login opened facebook.com/checkpoint/start/ in the external browser where the single-use webview session expired                                                                                                    | unknown    | 8031e00e | unit   | `keeps Messenger verification checkpoints on facebook.com inside the app`                                                                                                                                                         |
- | I-43 | 2026-12-26 | An empty repeated `--inject` argument in pake-cli 3.23.0 discarded earlier files and hid missing-file errors (review, no user report)                                                                                                                          | 93b82c44   | c7cb432d | unit   | `keeps files across an empty repeated --inject argument`, `still reports a missing file before an empty --inject argument`                                                                                                        |
- | I-44 | 2026-12-27 | With `--targets deb,zst`, a failed deb build could repackage a previous build under the new version. With `--targets zst`, the temporary deb overwrote and then removed an existing deb in the output directory (review, no user report)                       | unknown    | 27671191 | unit   | `does not repack a stale deb when the requested deb fails`, `cleans only the private deb after extraction fails`                                                                                                                  |
-+| I-45 | 2026-12-28 | In pake-cli 3.23.0, an injected CSS file saved with a byte order mark lost its first rule, and a `--config` file saved that way was refused as invalid JSON (review, no user report)                                                                           | unknown    | 8063eec8 | unit   | `drops a byte order mark, which would break the first CSS rule`, `loads a file saved with a byte order mark`                                                                                                                      |
+@@ -69,3 +69,4 @@ When a review skill, its prompt or the model running it changes, rerun it on the
+ | I-46 | 2026-12-29 | In pake-cli 3.23.0, `--safe-domain` opened links to internationalized domains in the browser because the rule used the typed domain while the WebView supplied an ASCII hostname (review, no user report)                                                      | 30e35f26   | 7b79d629 | unit   | `matches internationalized domains as serialized by the browser`                                                                                                                                                                  |
+ | I-47 | 2026-12-29 | On macOS and Linux, pake-cli 3.23.0 used the default icon for a valid ICO supplied by `--icon` or skipped it during favicon discovery (review, no user report)                                                                                                 | unknown    | 17e9500a | unit   | `converts the largest PNG frame in an ICO into the Linux app icon`                                                                                                                                                                |
+ | I-48 | 2026-12-30 | On Windows, pake-cli 3.23.0 left the `--system-tray-icon` file out of the installer, so the installed app showed its window icon in the tray instead (review, no user report)                                                                                  | unknown    | 42082fe2 | unit   | `registers the staged custom tray icon as a Windows bundle resource`                                                                                                                                                              |
++| I-49 | 2026-12-30 | Without `--icon`, pake-cli 3.23.0 gave an app for a private address or a URL with a port (`http://192.168.1.10:8096`) a gray placeholder or the default icon: it asked the site for its favicon without the scheme and port (review, no user report)           | unknown    | 54189c70 | unit   | `asks a private host for its own favicon instead of public services`, `keeps the port when it asks a public site for its favicon`                                                                                                 |
 ```
 
-**File**: `tests/unit/combine.test.ts` (modified, +11/-0)
+**File**: `tests/unit/icon.test.ts` (modified, +36/-0)
 ```diff
-@@ -74,6 +74,17 @@ describe('combineFiles', () => {
-     expect(result).toContain(JSON.stringify('body { color: red; }'));
-   });
+@@ -148,6 +148,42 @@ it('starts the next favicon source while a slow one is still waiting', async ()
+   }
+ });
  
-+  it('drops a byte order mark, which would break the first CSS rule', async () => {
-+    const cssFile = path.join(dir, 'bom.css');
-+    const out = path.join(dir, 'out-bom-css.js');
-+    await fs.writeFile(cssFile, '\uFEFFbody { color: red; }');
-+
-+    await combineFiles([cssFile], out);
-+    const result = await fs.readFile(out, 'utf-8');
-+
-+    expect(result).toContain(JSON.stringify('body { color: red; }'));
++async function requestedIconUrls(url: string): Promise<string[]> {
++  const fetchMock = vi.fn(async (_url: string) => {
++    return new Response('', { status: 404 });
 +  });
++  vi.stubGlobal('fetch', fetchMock);
++  await handleIcon(
++    {
++      ...DEFAULT_PAKE_OPTIONS,
++      name: 'OriginProbe',
++      identifier: 'com.pake.originprobe',
++    },
++    url,
++  );
++  return fetchMock.mock.calls.map(([iconUrl]) => iconUrl);
++}
 +
-   it('returns the input file list', async () => {
-     const jsFile = path.join(dir, 'ret.js');
-     const out = path.join(dir, 'out-ret.js');
++it('asks a private host for its own favicon instead of public services', async () => {
++  const dashboardIcon =
++    'https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/originprobe.png';
++  expect(await requestedIconUrls('http://192.168.1.10:8096/web/')).toEqual([
++    dashboardIcon,
++    'http://192.168.1.10:8096/favicon.ico',
++  ]);
++  expect(await requestedIconUrls('http://localhost:3000')).toEqual([
++    dashboardIcon,
++    'http://localhost:3000/favicon.ico',
++  ]);
++});
++
++it('keeps the port when it asks a public site for its favicon', async () => {
++  const urls = await requestedIconUrls('https://example.com:8443/app');
++  expect(urls).toContain('https://example.com:8443/favicon.ico');
++  expect(urls).not.toContain('https://example.com/favicon.ico');
++  expect(urls.some((url) => url.startsWith('https://favicon.is/'))).toBe(true);
++});
++
+ afterEach(() => {
+   vi.unstubAllGlobals();
+   vi.restoreAllMocks();
 ```
 
-**File**: `tests/unit/config-file.test.ts` (modified, +9/-0)
+---
+
+### Incident Patch 3: `42082fe2` (2026-12-30)
+**Commit Message**: fix(windows): include the custom tray icon in the installer (#1499)
+
+Register a staged custom Windows system tray icon in bundle.resources when the tray is enabled so MSI installs include the icon.
+
+**File**: `bin/helpers/merge.ts` (modified, +13/-2)
 ```diff
-@@ -94,6 +94,15 @@ describe('loadConfigFile', () => {
-     });
+@@ -572,11 +572,22 @@ export async function mergeIcons(
+   if (platform === 'darwin') {
+     await mergeMacOSTrayIcon(options, tauriConf);
+   } else {
+-    tauriConf.pake.system_tray_path = await resolveSystemTrayIconPath(
++    const defaultTrayIconPath = tauriConf.bundle.icon![0];
++    const trayIconPath = await resolveSystemTrayIconPath(
+       options.systemTrayIcon,
+-      tauriConf.bundle.icon![0],
++      defaultTrayIconPath,
+       safeAppName,
+     );
++    tauriConf.pake.system_tray_path = trayIconPath;
++    // The MSI shortcuts start the app in its install folder, where it opens
++    // this relative path, so a custom icon has to be installed there too.
++    if (
++      platform === 'win32' &&
++      options.showSystemTray &&
++      trayIconPath !== defaultTrayIconPath
++    ) {
++      (tauriConf.bundle.resources ??= []).push(trayIconPath);
++    }
+   }
+   delete tauriConf.app.trayIcon;
+ }
+```
+
+**File**: `dist/cli.js` (modified, +11/-1)
+```diff
+@@ -1675,6 +1675,7 @@ async function mergeMacOSTrayIcon(options, tauriConf) {
+     }
+ }
+ async function mergeIcons(options, name, tauriConf, platform, safeAppName) {
++    var _a;
+     const platformIconMap = {
+         win32: {
+             fileExt: '.ico',
+@@ -1764,7 +1765,16 @@ async function mergeIcons(options, name, tauriConf, platform, safeAppName) {
+         await mergeMacOSTrayIcon(options, tauriConf);
+     }
+     else {
+-        tauriConf.pake.system_tray_path = await resolveSystemTrayIconPath(options.systemTrayIcon, tauriConf.bundle.icon[0], safeAppName);
++        const defaultTrayIconPath = tauriConf.bundle.icon[0];
++        const trayIconPath = await resolveSystemTrayIconPath(options.systemTrayIcon, defaultTrayIconPath, safeAppName);
++        tauriConf.pake.system_tray_path = trayIconPath;
++        // The MSI shortcuts start the app in its install folder, where it opens
++        // this relative path, so a custom icon has to be installed there too.
++        if (platform === 'win32' &&
++            options.showSystemTray &&
++            trayIconPath !== defaultTrayIconPath) {
++            ((_a = tauriConf.bundle).resources ?? (_a.resources = [])).push(trayIconPath);
++        }
+     }
+     delete tauriConf.app.trayIcon;
+ }
+```
+
+**File**: `docs/incidents.md` (modified, +1/-0)
+```diff
+@@ -68,3 +68,4 @@ When a review skill, its prompt or the model running it changes, rerun it on the
+ | I-45 | 2026-12-28 | In pake-cli 3.23.0, an injected CSS file saved with a byte order mark lost its first rule, and a `--config` file saved that way was refused as invalid JSON (review, no user report)                                                                           | unknown    | dbac4ceb | unit   | `drops a byte order mark, which would break the first CSS rule`, `loads a file saved with a byte order mark`                                                                                                                      |
+ | I-46 | 2026-12-29 | In pake-cli 3.23.0, `--safe-domain` opened links to internationalized domains in the browser because the rule used the typed domain while the WebView supplied an ASCII hostname (review, no user report)                                                      | 30e35f26   | 7b79d629 | unit   | `matches internationalized domains as serialized by the browser`                                                                                                                                                                  |
+ | I-47 | 2026-12-29 | On macOS and Linux, pake-cli 3.23.0 used the default icon for a valid ICO supplied by `--icon` or skipped it during favicon discovery (review, no user report)                                                                                                 | unknown    | 17e9500a | unit   | `converts the largest PNG frame in an ICO into the Linux app icon`                                                                                                                                                                |
++| I-48 | 2026-12-30 | On Windows, pake-cli 3.23.0 left the `--system-tray-icon` file out of the installer, so the installed app showed its window icon in the tray instead (review, no user report)                                                                                  | unknown    | 6f9c528d | unit   | `registers the staged custom tray icon as a Windows bundle resource`                                                                                                                                                              |
+```
+
+**File**: `tests/unit/system-tray-icon.test.ts` (modified, +48/-4)
+```diff
+@@ -5,7 +5,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
+ 
+ import { DEFAULT_PAKE_OPTIONS } from '../../bin/defaults';
+ import { mergeIcons, resolveSystemTrayIconPath } from '../../bin/helpers/merge';
+-import type { PakeAppOptions, PakeTauriConfig } from '../../bin/types';
++import type {
++  PakeAppOptions,
++  PakeTauriConfig,
++  SupportedPlatform,
++} from '../../bin/types';
+ import { npmDirectory, setBuildDirectory } from '../../bin/utils/dir';
+ import logger from '../../bin/options/logger';
+ 
+@@ -116,7 +120,7 @@ describe('resolveSystemTrayIconPath', () => {
+   });
+ });
+ 
+-describe('macOS CLI tray resources', () => {
++describe('CLI tray resources', () => {
+   const originalDirectory = npmDirectory;
+ 
+   afterEach(async () => {
+@@ -125,7 +129,11 @@ describe('macOS CLI tray resources', () => {
+     await Promise.all(tempDirs.splice(0).map((dir) => fsExtra.remove(dir)));
    });
  
-+  it('loads a file saved with a byte order mark', async () => {
-+    const configPath = await writeConfig(
-+      '\uFEFF{"url":"https://weekly.tw93.fun"}',
-+      'bom.json',
+-  async function fixture(showSystemTray: boolean, fileName = '') {
++  async function fixture(
++    showSystemTray: boolean,
++    fileName = '',
++    platform: SupportedPlatform = 'darwin',
++  ) {
+     const dir = await makeTempDir();
+     setBuildDirectory(dir);
+     vi.spyOn(logger, 'warn').mockImplementation(() => {});
+@@ -147,7 +155,7 @@ describe('macOS CLI tray resources', () => {
+       source,
+       config,
+       tauriDir: path.join(dir, 'src-tauri'),
+-      merge: () => mergeIcons(options, 'Probe', config, 'darwin', 'probe'),
++      merge: () => mergeIcons(options, 'Probe', config, platform, 'probe'),
+     };
+   }
+ 
+@@ -168,6 +176,42 @@ describe('macOS CLI tray resources', () => {
+     ).toEqual({ source, resource });
+   });
+ 
++  it('registers the staged custom tray icon as a Windows bundle resource', async () => {
++    const { source, config, tauriDir, merge } = await fixture(
++      true,
++      'Tray.PNG',
++      'win32',
 +    );
-+    const loaded = await loadConfigFile(configPath, validKeys);
-+    expect(loaded.url).toBe('https://weekly.tw93.fun');
++    await fsExtra.writeFile(source, 'staged bytes');
++    await merge();
++
++    const resource = 'png/probe.png';
++    expect(config.bundle.resources).toEqual(['existing.txt', resource]);
++    expect(config.pake.system_tray_path).toBe(resource);
++    expect(await fsExtra.readFile(path.join(tauriDir, resource), 'utf8')).toBe(
++      'staged bytes',
++    );
 +  });
 +
-   it('accepts a runtime download directory without resolving the build user home', async () => {
-     const configPath = await writeConfig({ downloadDir: '~/Documents/My App' });
-     const loaded = await loadConfigFile(configPath, validKeys);
++  it.each([
++    ['the tray is disabled', false, 'tray.png'],
++    ['no custom icon is given', true, ''],
++    ['the custom icon is not usable', true, 'tray.jpg'],
++  ])(
++    'adds no Windows tray resource when %s',
++    async (_reason, showSystemTray, fileName) => {
++      const { source, config, merge } = await fixture(
++        showSystemTray,
++        fileName,
++        'win32',
++      );
++      if (source) await fsExtra.writeFile(source, 'staged bytes');
++      await merge();
++
++      expect(config.bundle.resources).toEqual(['existing.txt']);
++    },
++  );
++
+   it('stages a custom icon for validation without bundling it when disabled', async () => {
+     const { source, config, tauriDir, merge } = await fixture(
+       false,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1503** (closed): Update contributors list (@staycanuca)
+- **PR #1502** (2026-12-31): fix(cli): use the default app name for an IP address (@mansur-akhmadi)
+- **PR #1501** (2026-12-31): fix(cli): take the icon of a private or ported site from the site itself (@Ibrahem-al)
+- **PR #1499** (2026-12-30): fix(windows): include the custom tray icon in the installer (@iskhakovzak)
+- **PR #1498** (2026-12-30): fix: use visible ICO frames for macOS and Linux app icons (@xinxuxin)
 - **PR #1496** (2026-12-29): fix(cli): warn about URL-encoded assets omitted from local HTML (@wycoding)
-- **PR #1494** (2026-12-29): fix: match internationalized hosts in --safe-domain (@pentaoa)
-- **PR #1492** (2026-12-29): fix(cli): read CSS and config files saved with a byte order mark (@PettingFishV)
-- **PR #1491** (2026-12-28): fix(linux): let niri decide whether windows get a title bar (@untypequicode)
-- **PR #1490** (2026-12-28): fix(linux): use only the current build’s DEB for Arch packages (@wycoding)
-- **PR #1489** (closed): feat(nix): add a flake and support --install on Linux (@untypequicode)
 
 ---
 
@@ -1283,38 +1438,33 @@ Convert internationalized domain names to ASCII punycode before escaping them in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): warn about URL-encoded assets omitted from local HTML
+## X. cli): use the default app name for an IP address
 
 **RULE**:
-When implementing operations in `bin/helpers/merge.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bin/utils/url.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a79cbac2`: cli): warn about URL-encoded assets omitted from local HTML. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3ff82a4`: cli): use the default app name for an IP address. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/helpers/merge.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/utils/url.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let file = reference.replace(/[?#].*$/, '');
-    // Strip the query and fragment first: an encoded # belongs to the filename.
-    try {
-      file = decodeURIComponent(file);
-    } catch (error) {
-      // A literal % (e.g. 100%.png) is valid on disk. Keep the original path.
-      if (!(error instanceof URIError)) throw error;
-    }
+import { isIPv4 } from 'node:net';
+    // PSL reads 192.168.1.10 as the domain "1.10", which named the app "1".
+    if (isIPv4(url.hostname)) return null;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    const file = reference.replace(/[?#].*$/, '');
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a79cbac2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3ff82a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

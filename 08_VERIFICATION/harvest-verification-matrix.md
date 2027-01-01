@@ -23277,3 +23277,6 @@
 | `CYCLE-20270101-R3ZZ` | `2027-01-01T04:27:02.015Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16890` | Yes (`5fce21be...`) |
 | `CYCLE-20270101-R5WU` | `2027-01-01T04:27:04.494Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16891` | Yes (`e20a061b...`) |
 | `CYCLE-20270101-R9G1` | `2027-01-01T04:27:09.073Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16892` | Yes (`8e60ad93...`) |
+| `CYCLE-20270101-9OSG` | `2027-01-01T04:41:28.768Z` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md` | Yes (`eaa6fa92...`) |
+| `CYCLE-20270101-9RA8` | `2027-01-01T04:41:32.000Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16893` | Yes (`f5b5bdea...`) |
+| `CYCLE-20270101-9VCC` | `2027-01-01T04:41:37.260Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16894` | Yes (`59fbe326...`) |

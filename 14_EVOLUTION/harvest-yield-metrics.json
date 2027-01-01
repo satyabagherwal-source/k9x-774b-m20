@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T04:27:09.095Z",
-  "total_cycles_completed": 21819,
-  "total_learnings_persisted": 21819,
-  "total_rules_promoted": 18267,
+  "last_updated": "2027-01-01T04:41:37.274Z",
+  "total_cycles_completed": 21822,
+  "total_learnings_persisted": 21822,
+  "total_rules_promoted": 18269,
   "history": [
-    {
-      "timestamp": "2026-12-31T08:16:01.154Z",
-      "repository": "MiniMaxAI/MiniMax-H3-Image",
-      "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T08:45:15.927Z",
-      "repository": "Comfy-Org/MiniMax-H3-Image",
-      "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T08:51:05.855Z",
-      "repository": "erkamyaman/sleepytoken",
-      "learningId": "learn-github-erkamyaman-sleepytoken",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T09:12:10.494Z",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T04:27:09.095Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T04:41:28.783Z",
+      "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T04:41:32.014Z",
+      "repository": "tw93/Pake",
+      "learningId": "learn-github-tw93-pake",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T04:41:37.274Z",
+      "repository": "thaw-app/Thaw",
+      "learningId": "learn-github-thaw-app-thaw",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

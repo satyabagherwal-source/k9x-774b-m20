@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T04:27:21.440Z",
+  "last_updated": "2027-01-01T04:41:49.652Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43637,
+  "total_items": 43643,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -252415,8 +252415,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "46419d3c",
-      "content_hash": "52f2c8d0a873597caa4a1a166b8d1247b29e91e6e0f0aa0ff75bd6e30f5aad68",
+      "source_version": "edb9b7a8",
+      "content_hash": "f5b5bdea92bb3a7fad8c95d0f35f9a12f1fa9416417a7716fa102a0b20db365e",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -252549,6 +252549,11 @@
           "number": 16556,
           "title": "warn about URL-encoded assets omitted from local HTML",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16893,
+          "title": "use the default app name for an IP address",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252556,7 +252561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T04:42:23.358Z",
+      "verified_at": "2027-01-01T04:41:31.492Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252598,10 +252603,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "46419d3c",
-      "content_hash": "ed67a8b40053d67286d8b00f89b1a7655502514aabd090b3aa16db26abdc1684",
+      "source_version": "edb9b7a8",
+      "content_hash": "0328b1b9db1cd0cd1b314f5c37939fbba1dc780f410e780859303478f382bf17",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T04:42:24.703Z"
+      "persisted_at": "2027-01-01T04:41:32.842Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -252610,10 +252615,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "46419d3c",
-      "content_hash": "83234c305ff74333ef5ca88d41ee0ae763f266f3a07c86d82174f72cced73310",
+      "source_version": "edb9b7a8",
+      "content_hash": "3f1ce1e7bcea30fe7113dceaa1fcf7e510fd34e71d74a15613574491ee813722",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T04:42:25.058Z"
+      "persisted_at": "2027-01-01T04:41:33.200Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -252914,9 +252919,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "972b6a24fde00af9f15f296b58ab050f35380bffc51922979f2f82d7607efc8e",
+      "content_hash": "596ad1f396a66520eda4d88aa8b58c33959e3ada85f08cdcbb62d62f70ef756f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T04:42:35.597Z"
+      "persisted_at": "2027-01-01T04:41:46.786Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -252926,9 +252931,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "a383dca17dd61cd0b4cc35f337db4edd351ac106b2898649930da776f561e302",
+      "content_hash": "b423556d9355ab26cc7225d10a7daff7fdb3b4404a20aa18eb976596c25aae07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T04:42:35.948Z"
+      "persisted_at": "2027-01-01T04:41:47.117Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -267902,8 +267907,8 @@
       "slug": "thaw-app-thaw",
       "platform": "github",
       "source_url": "https://github.com/thaw-app/Thaw",
-      "source_version": "5b0a3cbe",
-      "content_hash": "b7637bb259bf10646dc0656b8ba12e6e022b3965f9e68577cb7be631b48da057",
+      "source_version": "b3f73863",
+      "content_hash": "59fbe3260fe0feef472fab90169ec4abbd6eeed45cb5f3fade25d3088825342f",
       "dossier_path": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "promoted_rules": [
@@ -267981,6 +267986,11 @@
           "number": 16224,
           "title": "let an expanded Live Activity take clicks and end the settings process",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16894,
+          "title": "measure a shortfall against the whole room again",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267988,7 +267998,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T03:06:35.409Z",
+      "verified_at": "2027-01-01T04:41:36.814Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268042,10 +268052,10 @@
       "relative_path": "08_VERIFICATION/thaw-app-thaw-verification-protocol-empirical-defect-shield-for-thaw-app-thaw.md",
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app/Thaw",
       "repository": "thaw-app/Thaw",
-      "source_version": "b36142bf",
-      "content_hash": "2d37da7c1b44f64730b32d57d3b4a9b1df81661cec59fc661063efc6cc673cf9",
+      "source_version": "b3f73863",
+      "content_hash": "a26ab685f200766182e95deaf4e5e194e514e0f614346b8b42c14087d68451e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:16:13.264Z"
+      "persisted_at": "2027-01-01T04:41:38.462Z"
     },
     "learn-github-open-policy-agent-gatekeeper": {
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
@@ -268293,9 +268303,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app-thaw-learnings",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9904af3fbcdb916a00f2c372cc2457e50c74bf3ee6639ea8419fde1a0177780",
+      "content_hash": "3a6587bc1a0bbb7784a8f5ac50d11c317356b76956594ee06da3e5f1c7898e2e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:06:51.128Z"
+      "persisted_at": "2027-01-01T04:41:49.652Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in": {
       "item_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in",
@@ -327496,10 +327506,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "repository": "thaw-app/Thaw",
-      "source_version": "5b0a3cbe",
-      "content_hash": "9cf9e0c0f7231a46ac81e92e3def222bedc7028d08d4635152ed4c60b32be5a2",
+      "source_version": "b3f73863",
+      "content_hash": "a48e6128111fd2946de8b074735586c5f321c90083ab7bd99016024761e234c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T03:06:36.965Z"
+      "persisted_at": "2027-01-01T04:41:38.068Z"
     },
     "rule-9402": {
       "learning_id": "rule-9402",
@@ -327585,9 +327595,9 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5f597f178791e200d03c83a5a62e8ac2a45bc84dc37ea732993f495c762be2f",
+      "content_hash": "72fa496470c2722b40860fd95b45b6dd0f96d6856237c0bd651c5474c7b9dabe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T03:06:50.681Z"
+      "persisted_at": "2027-01-01T04:41:49.310Z"
     },
     "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823": {
       "item_id": "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823",
@@ -370721,7 +370731,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "source_version": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf",
-      "content_hash": "11228c9b1548c3bca95150a6ff43bf5f15463fc6fa309f484e4ae406a67d21c5",
+      "content_hash": "eaa6fa92b463b1c9ed7f851902f8af89df33677e6e50b3429eddc485554fc52e",
       "dossier_path": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md",
       "promoted_rules": [],
@@ -370730,7 +370740,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T22:30:26.399Z",
+      "verified_at": "2027-01-01T04:41:28.330Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -370747,9 +370757,9 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2.5-27B-GGUF Core Invariants",
       "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "source_version": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf",
-      "content_hash": "c970daaac5cca04884e882f875bca9ee2f2ebb77f0f02307912ca56272aa2a66",
+      "content_hash": "a406eb7b3370c5b4672d8e2e97e9abe62519752e6af724dc65085a33759a9892",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T16:44:00.060Z"
+      "persisted_at": "2027-01-01T04:41:29.211Z"
     },
     "rule-10381": {
       "learning_id": "rule-10381",
@@ -370823,9 +370833,9 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings Core Invariants",
       "repository": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f7c47e1c492730a0d3be4c17c153aaba9663a5674c479325a9fcd19509f681c",
+      "content_hash": "eb6b4df15c9626e75d9ce90496dd348eae29d010c69037016411cf61b1416dc9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T22:30:47.599Z"
+      "persisted_at": "2027-01-01T04:41:47.936Z"
     },
     "candidate_directive-minify-close-more-one-pass-minifier-gaps-to-terser-and-fix-wrong-output": {
       "item_id": "candidate_directive-minify-close-more-one-pass-minifier-gaps-to-terser-and-fix-wrong-output",
@@ -616193,6 +616203,82 @@
       "content_hash": "41cc0cea62e0c68a2883124aaa191d76454fd6183ec705b80f0bb55cb6ea4038",
       "domain_letter": "G",
       "persisted_at": "2027-01-01T04:27:20.984Z"
+    },
+    "rule-16893": {
+      "learning_id": "rule-16893",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16893,
+      "title": "use the default app name for an IP address",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "edb9b7a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T04:41:31.492Z"
+    },
+    "candidate_directive-use-the-default-app-name-for-an-ip-address": {
+      "item_id": "candidate_directive-use-the-default-app-name-for-an-ip-address",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9RMW-use-the-default-app-name-for-an-ip-address.md",
+      "title": "use the default app name for an IP address",
+      "repository": "tw93/Pake",
+      "source_version": "edb9b7a8",
+      "content_hash": "d955b26f025db6830fb3c233311da567c012d9497bb1b61cad6d0d0830140f5f",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T04:41:32.457Z"
+    },
+    "rule-16894": {
+      "learning_id": "rule-16894",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16894,
+      "title": "measure a shortfall against the whole room again",
+      "source_url": "https://github.com/thaw-app/Thaw",
+      "source_version": "b3f73863",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T04:41:36.814Z"
+    },
+    "candidate_directive-measure-a-shortfall-against-the-whole-room-again": {
+      "item_id": "candidate_directive-measure-a-shortfall-against-the-whole-room-again",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9VO3-measure-a-shortfall-against-the-whole-room-again.md",
+      "title": "measure a shortfall against the whole room again",
+      "repository": "thaw-app/Thaw",
+      "source_version": "b3f73863",
+      "content_hash": "90f4468e350a5fa4f1e3635b22309ae6fd6c3a7f33ba8ec545f4b4c89eb9c36c",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T04:41:37.684Z"
+    },
+    "candidate_directive-cli-use-the-default-app-name-for-an-ip-address": {
+      "item_id": "candidate_directive-cli-use-the-default-app-name-for-an-ip-address",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A2EL-cli-use-the-default-app-name-for-an-ip-address.md",
+      "title": "cli): use the default app name for an IP address",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7bdd81381c48be6eccb025c8ee1d05fb001a643d96466d685f6a88ed3bea4370",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T04:41:46.414Z"
+    },
+    "candidate_directive-overflow-measure-a-shortfall-against-the-whole-room-again": {
+      "item_id": "candidate_directive-overflow-measure-a-shortfall-against-the-whole-room-again",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A4CI-overflow-measure-a-shortfall-against-the-whole-room-again.md",
+      "title": "overflow): measure a shortfall against the whole room again",
+      "repository": "thaw-app-thaw-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90246060cc4aea7c3cd8a51587bc24a1a2dd65954cf7503a0fba4a8821b1c830",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T04:41:48.931Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T04:27:09.102Z",
+  "last_updated": "2027-01-01T04:41:37.278Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2692,14 +2692,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-pake",
-      "content_hash": "52f2c8d0a873597caa4a1a166b8d1247b29e91e6e0f0aa0ff75bd6e30f5aad68",
-      "verified_at": "2026-12-30T04:42:23.898Z",
+      "content_hash": "f5b5bdea92bb3a7fad8c95d0f35f9a12f1fa9416417a7716fa102a0b20db365e",
+      "verified_at": "2027-01-01T04:41:32.017Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T04:42:23.898Z"
+      "last_updated": "2027-01-01T04:41:32.017Z"
     },
     "datalab-to/indra-ocr": {
       "repository": "datalab-to/indra-ocr",
@@ -11782,14 +11782,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-thaw-app-thaw",
-      "content_hash": "b7637bb259bf10646dc0656b8ba12e6e022b3965f9e68577cb7be631b48da057",
-      "verified_at": "2026-12-28T03:06:35.956Z",
+      "content_hash": "59fbe3260fe0feef472fab90169ec4abbd6eeed45cb5f3fade25d3088825342f",
+      "verified_at": "2027-01-01T04:41:37.277Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T03:06:35.956Z"
+      "last_updated": "2027-01-01T04:41:37.277Z"
     },
     "rtk-ai/rtk": {
       "repository": "rtk-ai/rtk",
@@ -20242,14 +20242,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
-      "content_hash": "11228c9b1548c3bca95150a6ff43bf5f15463fc6fa309f484e4ae406a67d21c5",
-      "verified_at": "2026-12-17T22:30:26.882Z",
+      "content_hash": "eaa6fa92b463b1c9ed7f851902f8af89df33677e6e50b3429eddc485554fc52e",
+      "verified_at": "2027-01-01T04:41:28.786Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T22:30:26.882Z"
+      "last_updated": "2027-01-01T04:41:28.786Z"
     },
     "MemTensor/MemT-1.0-Pro": {
       "repository": "MemTensor/MemT-1.0-Pro",

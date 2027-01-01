@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "46419d3c",
+    "sourceVersion": "edb9b7a8",
     "license": "GPL-3.0",
-    "contentHash": "52f2c8d0a873597caa4a1a166b8d1247b29e91e6e0f0aa0ff75bd6e30f5aad68",
-    "lastHarvestedAt": "2026-12-30T04:42:23.887Z",
+    "contentHash": "f5b5bdea92bb3a7fad8c95d0f35f9a12f1fa9416417a7716fa102a0b20db365e",
+    "lastHarvestedAt": "2027-01-01T04:41:32.007Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {
@@ -7833,10 +7833,10 @@
     "repository": "thaw-app/Thaw",
     "platform": "github",
     "sourceUrl": "https://github.com/thaw-app/Thaw",
-    "sourceVersion": "5b0a3cbe",
+    "sourceVersion": "b3f73863",
     "license": "GPL-3.0",
-    "contentHash": "b7637bb259bf10646dc0656b8ba12e6e022b3965f9e68577cb7be631b48da057",
-    "lastHarvestedAt": "2026-12-28T03:06:35.945Z",
+    "contentHash": "59fbe3260fe0feef472fab90169ec4abbd6eeed45cb5f3fade25d3088825342f",
+    "lastHarvestedAt": "2027-01-01T04:41:37.267Z",
     "learningId": "learn-github-thaw-app-thaw"
   },
   "rtk-ai-rtk": {
@@ -13415,8 +13415,8 @@
     "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
     "sourceVersion": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "11228c9b1548c3bca95150a6ff43bf5f15463fc6fa309f484e4ae406a67d21c5",
-    "lastHarvestedAt": "2026-12-17T22:30:26.861Z",
+    "contentHash": "eaa6fa92b463b1c9ed7f851902f8af89df33677e6e50b3429eddc485554fc52e",
+    "lastHarvestedAt": "2027-01-01T04:41:28.775Z",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf"
   },
   "hf-memtensor-memt-1.0-pro": {

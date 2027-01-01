@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-47QW",
-    "timestamp": "2026-12-30T04:05:53.336Z",
-    "repository": "sceneview/sceneview",
-    "learningId": "learn-github-sceneview-sceneview",
-    "contentHash": "56592b8f24a23b324ff03511e290e96222ff6058ce49946da9dbb8244fb88e35",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-4DTC",
-    "timestamp": "2026-12-30T04:06:01.200Z",
-    "repository": "authelia/authelia",
-    "learningId": "learn-github-authelia-authelia",
-    "contentHash": "67ea3350c24dd4151a71d56d335db518c65801f4d09d97abe3513c7cdd5b678f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-4DUR",
-    "timestamp": "2026-12-30T04:06:01.251Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "682463e7b3f1bf34734569a3912f485c357a4af78dcab7565596ec5d35c4aafb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-R58W",
     "timestamp": "2026-12-30T04:23:43.184Z",
     "repository": "autogluon/chronos-2",
@@ -7490,6 +7445,51 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "8e60ad9398bec64c3c27cf65a7285c1b8d95e43ff6470505286533e2c4cdd39d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-9OSG",
+    "timestamp": "2027-01-01T04:41:28.768Z",
+    "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
+    "contentHash": "eaa6fa92b463b1c9ed7f851902f8af89df33677e6e50b3429eddc485554fc52e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-9RA8",
+    "timestamp": "2027-01-01T04:41:32.000Z",
+    "repository": "tw93/Pake",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "f5b5bdea92bb3a7fad8c95d0f35f9a12f1fa9416417a7716fa102a0b20db365e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-9VCC",
+    "timestamp": "2027-01-01T04:41:37.260Z",
+    "repository": "thaw-app/Thaw",
+    "learningId": "learn-github-thaw-app-thaw",
+    "contentHash": "59fbe3260fe0feef472fab90169ec4abbd6eeed45cb5f3fade25d3088825342f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
