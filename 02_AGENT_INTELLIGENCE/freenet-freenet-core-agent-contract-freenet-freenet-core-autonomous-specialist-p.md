@@ -4,17 +4,17 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "ebd94534",
+  "source_version": "2e00fff2",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-27T06:22:56.978Z",
+  "timestamp": "2027-01-01T14:04:50.934Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `ebd94534`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-27T06:22:56.978Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `2e00fff2`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T14:04:50.934Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T06:22:54.984Z  
+> **Harvest Timestamp**: 2027-01-01T14:04:48.115Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,16 +38,250 @@ PROVENANCE_END -->
 - **Repository / Resource**: `freenet/freenet-core`
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml
-- **Stars / Engagement**: 3242 stars
+- **Discovered Manifests / Configurations**: Cargo.toml, README.md
+- **Stars / Engagement**: 3405 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml.
+- Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `crates/core/benches/transport/allocation_overhead.rs`
+```
+//! Allocation overhead microbenchmarks
+//!
+//! Measures the specific allocation patterns we're optimizing:
+//! 1. Arc<[u8]> vs Box<[u8]> for packet data
+//! 2. Vec::split_off vs Bytes::slice for stream fragmentation
+
+use bytes::Bytes;
+use criterion::{BenchmarkId, Criterion, Throughput};
+use std::hint::black_box;
+use std::sync::Arc;
+
+/// Maximum packet data size (same as transport layer MAX_PACKET_SIZE)
+const MAX_PACKET_SIZE: usize = 1200;
+
+/// Largest payload one packet carries: MAX_PACKET_SIZE minus the packet-type
+/// byte, the 12-byte nonce and the 16-byte tag (the transport's MAX_DATA_SIZE).
+const MAX_PAYLOAD_SIZE: usize = MAX_PACKET_SIZE - 1 - 12 - 16;
+
+/// Fragment size for stream tests (same as MAX_DATA_SIZE - overhead)
+const FRAGMENT_SIZE: usize = 1130;
+
+/// Benchmark Arc<[u8]> vs Box<[u8]> creation from a buffer
+///
+/// This simulates what happens in `prepared_send()`:
+/// - Current: `self.data[..self.size].into()` creates Arc<[u8]>
+/// - Proposed: Same but creates Box<[u8]>
+pub fn bench_packet_allocation(c: &mut Criterion) {
+    let mut group = c.benchmark_group("allocation/packet_data");
+
+    // Pre-allocate a buffer like PacketData does
+    let buffer: [u8; MAX_PACKET_SIZE] = [0xAB; MAX_PACKET_SIZE];
+    let sizes = [64, 256, 1024, MAX_PACKET_SIZE];
+
+    for &size in &sizes {
+        group.throughput(Throughput::Elements(1));
+
+        // Current: Arc<[u8]>
+        group.bench_with_input(BenchmarkId::new("arc", size), &size, |b, &sz| {
+            b.iter(|| {
+                let arc: Arc<[u8]> = buffer[..sz].into();
+                black_box(arc)
+            });
+        });
+
+        // Proposed: Box<[u8]>
+        group.bench_with_input(BenchmarkId::new("box", size), &size, |b, &sz| {
+            b.iter(|| {
+                let boxed: Box<[u8]> = buffer[..sz].into();
+                black_box(boxed)
+            });
+        });
+
+        // Alternative: Vec<u8>
+        group.bench_with_input(BenchmarkId::new("vec", size), &size, |b, &sz| {
+            b.iter(|| {
+                let vec: Vec<u8> = buffer[..sz].to_vec();
+                black_box(vec)
+            });
+        });
+    }
+
+    group.finish();
+}
+
+/// Benchmark Vec::split_off vs Bytes::slice for stream fragmentation
+///
+/// This simulates what happens in send_stream():
+/// - Current: `stream_to_send.split_off(MAX_DATA_SIZE)` allocates a new Vec
+/// - Proposed: `stream_to_send.slice(..MAX_DATA_SIZE)` is zero-copy
+pub fn bench_fragmentation(c: &mut Criterion) {
+    let mut group = c.benchmark_group("allocation/fragmentation");
+
+    // Test with various stream sizes (number of fragments)
+    let stream_sizes: [(usize, &str); 4] = [
+        (4 * 1024, "4KB"),     // ~3 fragments
+        (64 * 1024, "64KB"),   // ~45 fragments
+        (256 * 1024, "256KB"), // ~180 fragments
+        (1024 * 1024, "1MB"),  // ~720 fragments
+    ];
+
+    for (size, label) in stream_sizes {
+        let num_fragments = size.div_ceil(FRAGMENT_SIZE);
+        group.throughput(Throughput::Elements(num_fragments as u64));
+
+        // Current: Vec::split_off (allocates per fragment)
+        group.bench_with_input(BenchmarkId::new("vec_split_off", label), &size, |b, &sz| {
+            b.iter(|| {
+                let mut stream = vec![0xABu8; sz];
+                let mut fragments = Vec::new();
+
+                while !stream.is_empty() {
+                    let split_at = stream.len().min(FRAGMENT_SIZE);
+                    let rest = if stream.len() > split_at {
+                        let mut rest = stream.split_off(split_at);
+                        std::mem::swap(&mut stream, &mut rest);
+                        rest
+                    } else {
+                        std::mem::take(&mut stream)
+                    };
+                    fragments.push(rest);
+                }
+
+                black_box(fragments)
+            });
+        });
+
+        // Proposed: Bytes::slice (zero-copy)
+        group.bench_with_input(BenchmarkId::new("bytes_slice", label), &size, |b, &sz| {
+            b.iter(|| {
+                let stream = Bytes::from(vec![0xABu8; sz]);
+                let mut fragments = Vec::new();
+                let mut offset = 0;
+
+                while offset < stream.len() {
+                    let end = (offset + FRAGMENT_SIZE).min(stream.len());
+                    fragments.push(stream.slice(offset..end));
+                    offset = end;
+                }
+
+                black_box(fragments)
+            });
+        });
+
+        // Also test pre-allocated Bytes (simulates if caller provides Bytes)
+        group.bench_with_input(
+            BenchmarkId::new("bytes_slice_preallocated", label),
+            &size,
+            |b, &sz| {
+                // Pre-allocate outside the benchmark loop
+                let stream = Bytes::from(vec![0xABu8; sz]);
+
+                b.iter(|| {
+                    let mut fragments = Vec::new();
+                    let mut offset = 0;
+
+                    while offset < stream.len() {
+                        let end = (offset + FRAGMENT_SIZE).min(stream.len());
+                        fragments.push(stream.slice(offset..end));
+                        offset = end;
+                    }
+
+                    black_box(fragments)
+                });
+            },
+        );
+    }
+
+    group.finish();
+}
+
+/// Benchmark the full packet preparation path
+///
+/// Simulates the complete flow: serialize -> encrypt -> prepare for send
+/// This helps measure the relative contribution of allocation overhead.
+pub fn bench_packet_preparation(c: &mut Criterion) {
+    use aes_gcm::{Aes128Gcm, KeyInit, aead::AeadInPlace};
+
+    let mut group = c.benchmark_group("allocation/packet_preparation");
+
+    let key: [u8; 16] = [0x42u8; 16];
+    let cipher = Aes128Gcm::new(&key.into());
+    let nonce: [u8; 12] = [0u8; 12];
+
+    let sizes = [64, 256, 1024, MAX_PAYLOAD_SIZE];
+
+    for &size in &sizes {
+        group.throughput(Throughput::Bytes(size as u64));
+
+        // Current path: encrypt in place, then create Arc
+        group.bench_with_input(
+            BenchmarkId::new("encrypt_then_arc", size),
+            &size,
+            |b, &sz| {
+                let mut buffer = [0u8; MAX_PACKET_SIZE];
+                buffer[12..12 + sz].fill(0xAB);
+
+                b.iter(|| {
+                    // Reset buffer
+                    buffer[12..12 + sz].fill(0xAB);
+
+                    // Encrypt in place
+                    let tag = cipher
+                        .encrypt_in_place_detached((&nonce).into(), &[], &mut buffer[12..12 + sz])
+                        .unwrap();
+
+                    // Copy nonce and tag
+                    buffer[..12].copy_from_slice(&nonce);
+                    buffer[12 + sz..12 + sz + 16].copy_from_slice(&tag);
+
+                    // Create Arc (current behavior)
+                    let packet_size = 12 + sz + 16;
+                    let arc: Arc<[u8]> = buffer[..packet_size].into();
+                    black_box(arc)
+                });
+            },
+        );
+
+        // Proposed path: encrypt in place, then create Box
+        group.bench_with_input(
+            BenchmarkId::new("encrypt_then_box", size),
+            &size,
+            |b, &sz| {
+                let mut buffer = [0u8; MAX_PACKET_SIZE];
+                buffer[12..12 + sz].fill(0xAB);
+
+                b.iter(|| {
+                    // Reset buffer
+                    buffer[12..12 + sz].fill(0xAB);
+
+                    // Encrypt in place
+                    let tag = cipher
+                        .encrypt_in_place_detached((&nonce).into(), &[], &mut buffer[12..12 + sz])
+                        .unwrap();
+
+                    // Copy nonce and tag
+                    buffer[..12].copy_from_slice(&nonce);
+                    buffer[12 + sz..12 + sz + 16].copy_from_slice(&tag);
+
+                    // Create Box (proposed behavior)
+                    let packet_size = 12 + sz + 16;
+                    let boxed: Box<[u8]> = buffer[..packet_size].into();
+                    black_box(boxed)
+                });
+            },
+        );
+    }
+
+    group.finish();
+}
+
+```
 
 ### Core Architecture Module: `crates/core/benches/transport/blackbox.rs`
 ```
@@ -69,14 +303,15 @@ use freenet::simulation::{TimeSource, VirtualTime};
 use freenet::transport::mock_transport::{Channels, PacketDelayPolicy, PacketDropPolicy};
 use std::hint::black_box as std_black_box;
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use super::common::create_peer_pair_with_virtual_time;
 
-/// Benchmark connection establishment between two mock peers with VirtualTime.
+/// Benchmark connection establishment between two mock peers.
 ///
 /// This measures the full handshake: key exchange, encryption setup, etc.
-/// With VirtualTime, handshakes complete instantly while tracking virtual elapsed time.
+/// Reports wall-clock time: nothing advances the peers' VirtualTime here, so it
+/// would read zero, and Criterion drops a benchmark with a zero sample.
 pub fn bench_connection_establishment(c: &mut Criterion) {
     let rt = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(2)
@@ -94,7 +329,7 @@ pub fn bench_connection_establishment(c: &mut Criterion) {
         b.to_async(&rt).iter_custom(|iters| {
             let ts = ts.clone();
             async move {
-                let mut total_virtual_time = Duration::ZERO;
+                let mut total_time = Duration::ZERO;
 
                 for _ in 0..iters {
                     let channels: Channels = Arc::new(DashMap::new());
@@ -132,7 +367,7 @@ pub fn bench_connection_establishment(c: &mut Criterion) {
                             }
                         };
 
-                    let start_virtual = ts.now_nanos();
+                    let start = Instant::now();
 
                     // Establish connection from both sides
                     let (conn_a_inner, conn_b_inner) = futures::join!(
@@ -141,16 +376,14 @@ pub fn bench_connection_establishment(c: &mut Criterion) {
                     );
                     let (conn_a, conn_b) = futures::join!(conn_a_inner, conn_b_inner);
 
-                    let end_virtual = ts.now_nanos();
-                    total_virtual_time +=
-                        Duration::from_nanos(end_virtual.saturating_sub(start_virtual));
+                    total_time += start.elapsed();
 
                     // Connection established - drop the connections
                     drop(conn_a.ok());
                     drop(conn_b.ok());
                 }
 
-                total_virtual_time
+                total_time
             }
         });
     });
@@ -300,10 +533,10 @@ pub fn create_benchmark_runtime() -> tokio::runtime::Runtime {
 ///
 /// ```bash
 /// # Run benchmarks with BBR for comparison
-/// FREENET_CONGESTION_ALGO=bbr cargo bench --bench transport_ci
+/// FREENET_CONGESTION_ALGO=bbr cargo bench --bench transport_ci --features bench
 ///
 /// # Run benchmarks with production default
-/// cargo bench --bench transport_ci
+/// cargo bench --bench transport_ci --features bench
 /// ```
 pub fn get_congestion_algorithm() -> CongestionControlAlgorithm {
     match std::env::var("FREENET_CONGESTION_ALGO")
@@ -497,7 +730,7 @@ pub async fn create_peer_pair(channels: Channels) -> PeerPair {
             .expect("create peer A");
 
     let (peer_b_pub, peer_b, peer_b_addr) =
-        create_mock_peer(PacketDropPolicy::ReceiveAll, channels.clon
+        create_mock_peer(PacketDro
 ```
 
 ### Core Architecture Module: `crates/core/benches/transport/ledbat_validation.rs`
@@ -1516,11 +1749,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6962** (2026-12-27): **fix(subscribe): get the newer state from the peer that answers a subscribe**
-  *Symptoms*: ## Problem  When a peer that already holds an old copy of a contract subscribes to a peer holding a newer state, the `Subscribed` reply does not bring that state. The subscriber kept its old copy until the next update or the interest heartbeat, about 4 to 5 minutes later in simulation.  This is the first of the two gaps recorded in #6841 when #6943 added the simulation tests. It is not shown to be the cause of the slow live updates reported in that issue.  ## Solution  After each subscribe or renewal answered over the ring, the subscriber sends the answering peer one digest of its state summary. The peer's existing `SummaryDigests` handling does the rest:  - **Digests match:** nothing more is sent, so renewals do not resend large states. - **Digests differ:** the peer asks for the summary and, if the subscriber is behind, sends it the newer state or a delta through the existing targeted heal, with its existing limits. - **Peer not known to decode digests:** no check is sent, and the heartbeat remains the repair. Falling back to full summary bytes would ship a summary on every renewal (about every 6 minutes).  The check is spawned and best effort, so it does not delay the subscribe. Subscribe routing and the wire format are unchanged.  The removed `#[ignore]` comment said this needed a maintainer decision, because it changes what happens after a SUBSCRIBE. @sanity approved fixing it after 1.0 (Dec 25).  ## Testing  - `test_subscribe_to_a_host_with_newer_state_brings_that_state
+- **Issue #7105** (2027-01-01): **fix(delegates): one hosted user's wait no longer holds up others**
+  *Symptoms*: ## Problem  When a delegate run waits for something (a subscribe, a prompt, a related fetch), the node parks it and queues up to eight further requests behind it. Both were keyed by the delegate alone. On a hosted node every user shares River's one delegate, so one slow subscribe made all of them wait, and requests past the eighth were refused.  With 12 users opening River at the same moment on a test node, 1.0.3 refused 58 to 84 requests per run. In earlier trials some users saw an empty room list or lost a room they had just made.  ## Solution  Park, queue and lane gate are now keyed by delegate and hosted user, which is already the key of the context cache entry they protect. Runs with no user, so every node that is not hosted, behave as before.  The number of parks now grows with users, so there are new bounds: 256 parks in all, and for one hosted user 16 parks and half of the park byte budget. The total byte budget is unchanged, and the cap of 64 stays for runs with no user.  A hosted user's prompt that cannot be parked is now answered as unanswered, instead of holding the contract loop for everyone for up to 60 s.  Limits that remain: - Two users together can fill the byte budget, and 16 users the 256 parks. - A write that is refused a park still runs on the contract loop and can hold up everyone for up to 10 s. Because of the byte share, one user writing very large states from several delegates at once reaches that point sooner. - All users still share one queue of 100
 
-- **Issue #6961** (2026-12-27): **fix(server): require own origin and JSON content type on pull-import**
-  *Symptoms*: ## Problem  The node's state-changing JSON endpoints `bandwidth-limit` and `telemetry` require the node's own exact origin and a JSON content type. `POST /v{1,2}/hosted/pull-import` did not have the same two checks, and three endpoints each carried their own copy of the content type check.  ## Solution  - `pull-import` now requires the node's own origin (403 otherwise) and `Content-Type: application/json` (415 otherwise), as `bandwidth-limit` and `telemetry` do. Both checks run before the body is read. - One shared `is_json_content_type` helper replaces the copies in `bandwidth_limit`, `telemetry` and `app_grants`. - Doc comments now say what the shared import gate checks and what each endpoint adds.  The `/hosted/import` confirmation page already sends both headers, so it works as before. `/v1/import` is unchanged.  Compatibility: a local proxy that rewrites `Host` while the browser uses a different address now gets a 403 on this endpoint. The docs already ask proxies to pass `Host` through.  ## Testing  - New router tests cover origin and content type on the v1 and v2 paths, the confirmation page's own request, and a node behind a TLS proxy. The two refusal tests fail without the change and pass with it. - A new Playwright test sends the confirmation page's real request to the node. All 6 `playwright_shell` tests passed in Chromium, Firefox and WebKit on the first commit; the second changes only tests and comments. - `cargo fmt`, `cargo clippy --all-targets -- -D warnings` 
+- **Issue #7104** (2027-01-01): **feat(release): require the post-quantum signature in install scripts, gateway updates and Docker builds**
+  *Symptoms*: ## Problem  The auto-updater already refuses a release unless both its Ed25519 and its ML-DSA-87 (post-quantum) signature are good. `install.sh`, `gateway-auto-update.sh` and the Docker builds still checked only Ed25519, so someone able to forge that one signature could run code on new installs, on gateways and in images. `install.sh` also warned and continued when it found no tool to check a signature.  ## Solution  All of them now require `SHA256SUMS.txt.sigset` and stop if it is missing or bad.  Few systems have OpenSSL 3.5, which ML-DSA-87 needs. The scripts therefore run `freenet verify-release` from one pinned release, 1.0.3, whose archive SHA-256 is written into each of them. `install.sh` (unless run as root) and the gateway script ask the installed freenet first, which saves the download.  What this costs: - A first install downloads about 20 MB more. - These scripts can no longer install releases before 0.2.172, which have no post-quantum signature. - Release 1.0.3 must never be deleted. `docs/RELEASING.md` says so, and covers moving the pin when keys rotate.  Releases still carry `.sig` and `.sshsig`, for older nodes and for copies of the scripts already in use.  **Not included:** `install.ps1`. Releases up to 1.0.3 do not start on a PC without the Visual C++ runtime, so none can be its pinned verifier. It follows after the first release containing #7102.  **After merge:** the gateway script has to be copied to the gateways by hand, and `install.sh` synced to freene
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1537,1364 +1770,903 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebd94534` (2026-12-27)
-**Commit Message**: fix(subscribe): get the newer state from the peer that answers a subscribe (#6962)
+### Incident Patch 1: `2e00fff2` (2027-01-01)
+**Commit Message**: fix(delegates): one hosted user's wait no longer holds up others (#7105)
 
-**File**: `.claude/rules/operations.md` (modified, +11/-0)
+**File**: `.claude/rules/contracts.md` (modified, +4/-2)
 ```diff
-@@ -963,6 +963,17 @@ The INFO summary's per-contract lines are the top 8 by update activity, so a
- contract can fall into the "...and N others" rollup behind busier ones; the
- node-wide line and the `prop_*` telemetry fields still count it.
- 
-+### State check after a subscribe (`node::spawn_subscribe_state_check`)
-+
-+`Subscribed` carries no state, so `finalize_originator_subscribe` ends every
-+subscribe and renewal answered over the ring by sending the upstream one digest
-+of our summary (#6841). The upstream's `SummaryDigests` arm does the rest: equal
-+digests send nothing, and a subscriber found behind gets the targeted heal. Keep
-+it digest-only (a full-bytes fallback would ship a summary on every ~6 min
-+renewal), spawned (it must not delay the subscribe's completion), and never
-+replace it with an unconditional state send. A relay that forwarded a subscribe
-+sends none: it fetches the state from the responder.
-+
- ## Plumtree broadcast-tree pruning (`operations/update/broadcast_tree.rs`)
- 
- Co-hosts discovered through `NeighborHostingManager` start eager. When a
+@@ -681,10 +681,12 @@ MUST:
+     network GET in place, bounded by RELATED_FETCH_TIMEOUT.
+     Used by direct callers, and as a FALLBACK only: the delegate path
+     reaches it when there is no parking context (direct unit-test calls)
+-    or when a park was refused at the node-wide cap. Falling back means
++    or when a park was refused at a cap (node-wide, or one hosted user's
++    share). Falling back means
+     accepting the loop stall the deferral exists to remove, which is the
+     deliberate trade at that cap — losing a user's prompt or a delegate's
+-    write would be worse.
++    write would be worse. Exception: a hosted user's PROMPT is answered as
++    unanswered instead, since the loop it would hold is every user's.
+   * DELEGATE-DRIVEN PUTs AND UPDATEs USE THE DEFERRABLE PATH (#5544).
+     They used to be listed above as non-deferrable, and were: the delegate
+     arms called `upsert_contract_state` directly, so a related-contract
 ```
 
-**File**: `crates/core/src/message.rs` (modified, +4/-0)
+**File**: `.claude/rules/operations.md` (modified, +4/-4)
 ```diff
-@@ -813,6 +813,10 @@ pub enum SummariesEmitter {
-     /// per-emitter arms must SUM to `interest_sync_summaries`; an untagged
-     /// message would open a gap between the split and the arm it splits.
-     SummaryRequest,
-+    /// `node::spawn_subscribe_state_check`: one digest entry, sent to the peer
-+    /// that answered our SUBSCRIBE (first subscribe and every renewal), so that
-+    /// it sends us its state if ours is older (#6841). Digest form only.
-+    SubscribeCheck,
-     /// Residual: no emitter claimed this message. The `Default`, so it is also
-     /// what a decoded inbound message carries.
-     ///
+@@ -474,13 +474,13 @@ non-local scope or a hosted user, may fill only 7/8 of it,
+ `LOCAL_INTAKE_RESERVE`; on a hosted node the reserve therefore protects only
+ the operator's own local requests, and hosted users share the other 7/8 among
+ themselves). The lane runs a request itself only when its
+-delegate is free and fewer than `MAX_PENDING_UNITS` (16) continuations wait
++delegate is free for that hosted user and fewer than `MAX_PENDING_UNITS` (16) continuations wait
+ for the loop; every other request it FORWARDS, unchanged (same id, priority,
+ scope, user, responder), into this loop's admission lane for that priority
+ (the client lane for a `ClientLocal` request), with `try_send`: a full lane
+ answers the client with the typed `ContractQueueFull` refusal. The fair-queue
+ bounds above (capacity, per-slot cap, `CLIENT_LOCAL_RESERVE`) and, for a
+-parked delegate, the park's `queue_pending` cap and byte budget apply ONLY
++parked (delegate, user), the park's `queue_pending` cap and byte budget apply ONLY
+ to forwarded requests; a request the lane runs never enters the fair queue.
+ Keep tagging `DelegateRequest` ClientLocal at the send site: the tag rides
+ through the lane. A forwarded request carries a `LaneTicket` marking its
+@@ -496,8 +496,8 @@ the death (`delegate_lane_deaths`) and those requests
+ without a ticket. Units (continuations of lane runs) run at the
+ TOP of each loop iteration, ahead of the fair queue, at most
+ `MAX_LANE_UNITS_PER_ITERATION` (4) per iteration; every `claim_delegate` and
+-the inter-delegate hop may also run one pending unit for the delegate it
+-claims.
++the inter-delegate hop may also run one pending unit for the (delegate,
++user) it claims.
+ 
+ ## Critical Invariant: Initialize-Before-Send
+ 
 ```
 
-**File**: `crates/core/src/node.rs` (modified, +140/-4)
+**File**: `crates/core/src/contract.rs` (modified, +571/-178)
 ```diff
-@@ -4098,6 +4098,69 @@ pub(crate) fn summaries_reply_in_form(
-     }
- }
+@@ -69,6 +69,7 @@ pub(crate) use state_size_metrics::{
+ use freenet_stdlib::client_api::DelegateRequest;
+ use tracing::Instrument;
  
-+/// After `upstream` answered our SUBSCRIBE for `key`, tell it which state we
-+/// hold, so that it sends us its own if ours is older (#6841).
-+///
-+/// A `Subscribed` reply carries no state. Without this check a subscriber that
-+/// already had an old copy kept it until the next update or the ~5 min
-+/// interest heartbeat. The check is one digest of our summary, and the peer
-+/// handles it in its unchanged `SummaryDigests` arm: equal digests end it there,
-+/// so a renewal between converged peers sends no state and no summary bytes. A
-+/// different digest makes the peer ask for our summary and, if we are behind,
-+/// send a targeted `SyncStateToPeer` (a delta where it can).
-+///
-+/// Only for a peer known to decode digests. The full-bytes fallback would ship
-+/// a whole summary on every ~6 min lease renewal; such a peer keeps the heartbeat
-+/// as its only repair. (A refusal still counts in `hash_first_declined_*`.)
-+///
-+/// Best effort and spawned: the summarize runs on the contract handler's
-+/// background lane and must not delay the subscribe's own completion. A check
-+/// that is shed or dropped is made up for by the heartbeat or the next renewal.
-+pub(crate) fn spawn_subscribe_state_check(
-+    op_manager: &Arc<OpManager>,
-+    key: freenet_stdlib::prelude::ContractKey,
-+    upstream: std::net::SocketAddr,
-+) {
-+    let form = summary_reply_form(op_manager, upstream);
-+    if !matches!(form, SummaryReplyForm::Digests) {
-+        return;
-+    }
-+    let op_manager = op_manager.clone();
-+    crate::config::GlobalExecutor::spawn(async move {
-+        let SummaryProbeOutcome::Available(summary) =
-+            summary_if_hosted_or_in_use(&op_manager, &key).await
-+        else {
-+            return;
-+        };
-+        let entry = crate::message::SummaryEntry::from_summary(
-+            crate::ring::interest::contract_hash(&key),
-+            Some(&summary),
-+        );
-+        let message = summaries_reply_in_form(
-+            form,
-+            vec![entry],
-+            crate::message::SummariesEmitter::SubscribeCheck,
-+        );
-+        let queued =
-+            op_manager.try_notify_node_event(crate::message::NodeEvent::SendInterestMessage {
-+                target: upstream,
-+                message,
-+            });
-+        #[cfg(any(test, feature = "testing"))]
-+        if queued.is_ok() {
-+            stale_peer_heal_observations::record_subscribe_check(&key);
-+        }
-+        if let Err(error) = queued {
-+            tracing::debug!(
-+                contract = %key,
-+                %upstream,
-+                %error,
-+                "Failed to queue the state check after a subscribe (best-effort)"
-+            );
-+        }
-+    });
-+}
-+
- /// Build a full-bytes [`InterestMessage::Summaries`] and record the summary
- /// payload it puts on the wire (#4965).
++use self::delegate_lane::RunKey;
+ use self::executor::DelegateNotificationReceiver;
+ use self::user_input::{CallerIdentity, UserInputPrompter};
+ use crate::config::GlobalExecutor;
+@@ -1241,7 +1242,8 @@ pub(crate) fn delegate_interest_batch_release_closure(
+ /// first means no release can run against this hold before its increment.
  ///
-@@ -4306,6 +4369,11 @@ pub mod stale_peer_heal_observations {
-         pub peers_converged: u64,
-         /// `SyncStateToPeer` heals queued by `emit_stale_peer_syncs`.
-         pub heals_emitted: u64,
-+        /// State checks queued to the peer that answered a subscribe.
-+        pub subscribe_checks: u64,
-+        /// Sends of the contract's state to one peer, full or delta, whether a
-+        /// broadcast leg or a targeted heal.
-+        pub state_sends: u64,
-         /// Verify-soon `SummaryRequest`s queued, per target address.
-         pub verify_requests_to: std::collections::BTreeMap<std::net::SocketAddr, u64>,
-         /// Verify-soon replies that found the peer stale (including
-@@ -4411,6 +4479,14 @@ pub mod stale_peer_heal_observations {
-         }
-     }
+ /// Returns `false` if this node already held the pair's obligation (a boot-time
+-/// restore and a live subscribe raced, #5493). Both halves of THIS subscribe's
++/// restore and a live subscribe raced, #5493, or two hosted users' runs of one
++/// delegate subscribed to the same contract at once). Both halves of THIS subscribe's
+ /// demand are then given back, since the existing hold already accounts for
+ /// the pair.
+ pub(crate) fn record_delegate_demand(
+@@ -2377,7 +2379,8 @@ where
+         // nothing parks them, and it shares the
+         // `MAX_NETWORK_CONTRACT_OPS_PER_PARK` budget with the parked ops so the
+         // documented node-wide ceiling of MAX_PARKED_DELEGATES (64) x 4 = 256
+-        // is a statement about ALL delegate-originated network work.
++        // (MAX_PARKED_RUNS (256) x 4 = 1024 on a hosted node) is a statement
++        // about ALL delegate-originated network work.
+         //
+         // Declaring it here — inside the loop, as the first version of this fix
+         // did — reset it on every iteration and made the real ceiling 100x the
+@@ -3355,8 +3358,12 @@ where
+                 // The same holds for a target whose round-trip is SUSPENDED in
+                 // a hop further up this call chain (see the lane paragraph
+                 // below): it is mid-round-trip exactly as a parked one is.
++                //
++                // The target runs as THIS run's user (see the hop below), so
++                // only that user's round-trip of the target is in the way.
++                let target_run = RunKey::new(&target_key, user_context);
+                 if let Some(ctx) = parking.as_mut()
+-                    && (ctx.park.is_parked(&target_key) || ctx.park.is_mid_hop(&target_key))
++                    && (ctx.park.is_parked(&target_run) || ctx.park.is_mid_hop(&target_run))
+                 {
+                     let total = ctx.park.count_dropped_hop();
+                     tracing::info!(
+@@ -3401,7 +3408,7 @@ where
+                     && let Some(gate) = ctx.park.gate()
+                 {
+                     if ctx.park.in_hop_unit() {
+-                        match gate.claim_unless_pending(&target_key).await {
++                        match gate.claim_unless_pending(&target_run).await {
+                             Some(claim) => hop_claim = Some(claim),
+                             None => {
+                                 let total = ctx.park.count_dropped_hop();
+@@ -3418,14 +3425,16 @@ where
+                             }
+                         }
+                     } else {
+-                        let (claim, unit) = gate.claim(&target_key).await;
++                        let (claim, unit) = gate.claim(&target_run).await;
+                         hop_claim = Some(claim);
+                         if let Some(unit) = unit {
+-                            let mut scope = ctx.park.enter_hop_unit(delegate_key);
++                            let mut scope = ctx
++                                .park
++                                .enter_hop_unit(&RunKey::new(delegate_key, user_context));
+                             run_lane_unit_boxed(&mut *contract_handler, &mut scope, prompter, unit)
+                                 .await;
+                             drop(scope);
+-                            if ctx.park.is_parked(&target_key) {
++                            if ctx.park.is_parked(&target_run) {
+                                 let total = ctx.park.count_dropped_hop();
+                                 tracing::info!(
+                                     from_delegate = %delegate_key,
+@@ -3747,10 +3756,8 @@ where
+                     &pending_contract_ops,
+                     fetch_allowance,
+                 );
+-                match ctx
+-                    .park
+-                    .park(delegate_key.clone(), continuation, task_bytes)
+-                {
++                let run_key = RunKey::new(delegate_key, user_context);
++                match ctx.park.park(run_key.clone(), continuation, task_bytes) {
+                     delegate_park::ParkAdmission::Admitted { epoch } => {
+                         // What this park OWES. The guard synthesizes terminal
+                         // results for anything unresolved on EVERY exit —
+@@ -3798,7 +3805,7 @@ where
+                         > = Default::default();
+                         let guard = delegate_park::ParkGuard::new(
+                             ctx.park.resume_tx().clone(),
+-                            delegate_key.clone(),
++             
+```
+
+**File**: `crates/core/src/contract/capability_loop_tests.rs` (modified, +54/-15)
+```diff
+@@ -3,6 +3,7 @@
+ //! registration, `Installed`/`NodeStarted` delivery, and the unprompted-run
+ //! budget.
  
-+    pub(crate) fn record_subscribe_check(key: &ContractKey) {
-+        state().entry(*key).or_default().subscribe_checks += 1;
-+    }
-+
-+    pub(crate) fn record_state_send(key: &ContractKey) {
-+        state().entry(*key).or_default().state_sends += 1;
-+    }
-+
-     pub(crate) fn record_heal_emitted(key: &ContractKey) {
-         state().entry(*key).or_default().heals_emitted += 1;
-     }
-@@ -5059,7 +5135,8 @@ async fn handle_interest_sync_message(
-                 // the fleet is past the floor, so 95-99% of its sends arrive
-                 // here. Meanwhile a notification ships full bytes
-                 // unconditionally (`send_proactive_summary_notification`), so a
--                // single-entry observation on the digest leg is churn-leg BY
-+                // single-entry observation on the digest leg is churn-leg or a
-+                // check after a subscribe (`SubscribeCheck`, #6841) BY
-                 // CONSTRUCTION and is not the R4b population at all — which is
-                 // why `SummaryObservation::digest` keeps it in separate buckets
-                 // rather than folding it into `*_single`. Do not read this flag
-@@ -5324,7 +5401,8 @@ async fn handle_interest_sync_message(
-                                     // from the full-bytes one: a notification
-     
++use super::delegate_lane::RunKey;
+ use std::sync::Arc;
+ use std::sync::atomic::Ordering;
+ use std::time::Duration;
+@@ -2115,7 +2116,10 @@ async fn a_parked_notification_run_is_charged_to_its_delegate_only() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the notification run parked");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the notification run parked"
++    );
+     let (delegate_parked, node_parked) = caps.duty_balances_us(&key);
+     let delegate_parked = delegate_parked.expect("first leg charged to the delegate");
+ 
+@@ -2619,15 +2623,21 @@ async fn the_hop_cap_holds_across_a_park() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the run parked on its prompt");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the run parked on its prompt"
++    );
+     assert_eq!(runs_of(&observations, &other), before_park);
+ 
+     let resume = tokio::time::timeout(Duration::from_secs(10), resume_rx.recv())
+         .await
+         .expect("the prompt is answered")
+         .expect("resume");
+     super::handle_delegate_resume(&mut handler, &mut park, &prompter, resume).await;
+-    assert!(!park.is_parked(&key), "the resumed run finished");
++    assert!(
++        !park.is_parked(&RunKey::node_local(&key)),
++        "the resumed run finished"
++    );
+     assert_eq!(
+         runs_of(&observations, &other),
+         cap,
+@@ -2964,7 +2974,10 @@ async fn a_reply_survives_the_caller_parking() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the run parked on its prompt");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the run parked on its prompt"
++    );
+     assert_eq!(
+         runs_of(&observations, &other),
+         1,
+@@ -2976,7 +2989,10 @@ async fn a_reply_survives_the_caller_parking() {
+         .expect("the prompt is answered")
+         .expect("resume");
+     super::handle_delegate_resume(&mut handler, &mut park, &prompter, resume).await;
+-    assert!(!park.is_parked(&key), "the resumed run finished");
++    assert!(
++        !park.is_parked(&RunKey::node_local(&key)),
++        "the resumed run finished"
++    );
+     let runs = trace(&observations);
+     assert_eq!(
+         runs[runs.len() - 2..].to_vec(),
+@@ -3248,13 +3264,19 @@ async fn a_reply_produced_on_a_resumed_leg_reaches_the_caller() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the run parked on its prompt");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the run parked on its prompt"
++    );
+     let resume = tokio::time::timeout(Duration::from_secs(10), resume_rx.recv())
+         .await
+         .expect("the prompt is answered")
+         .expect("resume");
+     super::handle_delegate_resume(&mut handler, &mut park, &prompter, resume).await;
+-    assert!(!park.is_parked(&key), "the resumed run finished");
++    assert!(
++        !park.is_parked(&RunKey::node_local(&key)),
++        "the resumed run finished"
++    );
+     assert_eq!(
+         trace(&observations),
+         vec![
+@@ -3389,7 +3411,10 @@ async fn the_reply_allowance_holds_across_a_park() {
+         .expect("the prompt is answered")
+         .expect("resume");
+     super::handle_delegate_resume(&mut handler, &mut park, &prompter, resume).await;
+-    assert!(!park.is_parked(&key), "the resumed run finished");
++    assert!(
++        !park.is_parked(&RunKey::node_local(&key)),
++        "the resumed run finished"
++    );
+     assert_eq!(
+         received(&observations),
+         fit,
+@@ -3538,13 +3563,19 @@ async fn a_failing_reply_call_is_dropped_and_the_round_goes_on() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the run parked on its prompt");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the run parked on its prompt"
++    );
+     let resume = tokio::time::timeout(Duration::from_secs(10), resume_rx.recv())
+         .await
+         .expect("the prompt is answered")
+         .expect("resume");
+     super::handle_delegate_resume(&mut handler, &mut park, &prompter, resume).await;
+-    assert!(!park.is_parked(&key), "the resumed run finished");
++    assert!(
++        !park.is_parked(&RunKey::node_local(&key)),
++        "the resumed run finished"
++    );
+     let runs = trace(&observations);
+     assert_eq!(
+         runs[3..].to_vec(),
+@@ -3605,13 +3636,19 @@ async fn replies_behind_a_failed_batch_are_counted() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the run parked on its prompt");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the run parked on its prompt"
++    );
+     let resume = tokio::time::timeout(Duration::from_secs(10), resume_rx.recv())
+         .await
+         .expect("the prompt is a
 ```
 
-**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +2/-0)
+**File**: `crates/core/src/contract/delegate_lane.rs` (modified, +216/-132)
 ```diff
-@@ -6244,6 +6244,8 @@ fn record_delivery_to_interest<T: crate::util::time_source::TimeSource + Sync>(
-     payload_size: usize,
- ) {
-     // Track delta vs full state sends for testing (PR #2763)
-+    #[cfg(any(test, feature = "testing"))]
-+    crate::node::stale_peer_heal_observations::record_state_send(key);
-     if sent_delta {
-         interest_manager.record_delta_send(state_size, payload_size);
-         crate::config::GlobalTestMetrics::record_delta_send(payload_size);
+@@ -44,25 +44,27 @@
+ //!   lane's first `process()` result goes to the loop as a [`LaneUnit`] and the
+ //!   loop continues the round-trip exactly as it would have, starting from
+ //!   that result. Units are only such continuations: at most one per
+-//!   delegate, and at most [`MAX_PENDING_UNITS`] in all, because the lane
++//!   [`RunKey`], and at most [`MAX_PENDING_UNITS`] in all, because the lane
+ //!   checks that bound BEFORE starting a run; at the bound it forwards
+ //!   instead, which is the pre-lane behaviour, not a refusal or a stall.
+ //!
+-//! # Per-delegate exclusion and order: [`DelegateGate`]
++//! # Exclusion and order: [`DelegateGate`]
+ //!
+-//! `DelegateContextCache` is last-write-wins per delegate (and hosted user), so
+-//! a delegate's round-trip must never be interleaved with another run of the
+-//! SAME delegate (see `delegate_park`'s module docs). Before this lane that was
+-//! supplied by the serial loop plus the park registry. Now two tasks run
+-//! delegates, so the gate supplies it between them. The lane runs delegate
+-//! `D` only while `D` is entirely FREE:
++//! `DelegateContextCache` is last-write-wins per delegate and hosted user, so a
++//! round-trip must never be interleaved with another run of the SAME delegate
++//! for the SAME user (see `delegate_park`'s module docs). Before this lane that
++//! was supplied by the serial loop plus the park registry. Now two tasks run
++//! delegates, so the gate supplies it between them, keyed by that pair
++//! ([`RunKey`]). Below, `D` is a delegate as one user runs it; another user's
++//! runs of the same delegate are a different `D`. The lane runs `D` only while
++//! `D` is entirely FREE:
+ //!
+ //! * no loop CLAIM: the loop claims `D` around every delegate run it starts
+ //!   (client request, contract notification, lifecycle run, park resume,
+ //!   handed-off unit, inter-delegate hop target), and a park entry holds a
+ //!   claim for as long as it lives;
+ //! * no pending unit for `D`, and no loop claim waiting for a lane run of `D`;
+-//! * no LOOP-OWNED request for `D` from the SAME USER: a request the lane
++//! * no LOOP-OWNED request for `D`: a request the lane
+ //!   forwarded for `D` and the loop has not finished. The lane marks it before
+ //!   forwarding; the mark is a [`LaneTicket`] carried INSIDE the forwarded
+ //!   event, released wherever that event ends (the loop's `DelegateRequest`
+@@ -75,15 +77,15 @@
+ //!   different slots and may run in either order. Client delegate requests
+ //!   are all sent `ClientLocal`, so in practice that is one slot.
+ //!
+-//! The mark is per (delegate key, hosted user), the finest scope the event
+-//! carries: a `DelegateRequest` names no client or connection, only its user
++//! (Delegate key, hosted user) is the finest scope the event carries: a
++//! `DelegateRequest` names no client or connection, only its user
+ //! (`user_context`, `None` on a node that is not hosted). Order is promised per
+ //! client, every client belongs to one user, and `DelegateContextCache` is
+-//! itself keyed by (delegate, user), so nothing needs one user's forwarded
+-//! request to hold back another user's. On a hosted node that keeps one
+-//! user's forward from sending every other user of a shared delegate key (the
+-//! River chat delegate) to the loop. Exclusion between lane and loop RUNS
+-//! stays per key. A forged node-only message is forwarded WITHOUT a mark: the
++//! itself keyed by (delegate, user), so nothing needs one user's run or
++//! forwarded request to hold back another user's. On a hosted node that keeps
++//! one user's wait from holding up every other user of a shared delegate key
++//! (the River chat delegate). `process()` calls themselves still run one at a
++//! time, under the executor's lock. A forged node-only message is forwarded WITHOUT a mark: the
+ //! loop only refuses it, changing nothing a later request could observe.
+ //!
+ //! Claiming waits only for a lane run of `D` that is in progress (one
+@@ -117,14 +119,8 @@
+ //!   drain path for channels driven without `contract_handling` (tests, and
+ //!   the window before the runner exists); not done, since the effect is
+ //!   limited to start-up.
+-//! * Exclusion (claims, parks, lane runs) is per delegate KEY, the same
+-//!   granularity as the park registry: one user's round-trip on a shared
+-//!   delegate key sends every other user's requests for that key to the loop
+-//!   until it finishes. The loop-owned MARK is finer, per (key, user), since
+-//!   that is all the ordering it protects needs: a user's later request
+-//!   follows that user's forwarded one, and does not hold back other users.
+-//! * On a node that is not hosted, every client has user `None`, so the
+-//!   mark is effectively per key there: any client's forwarded request (a
++//! * On a node that is not hosted, every client has user `None`, so
++//!   exclusion and the mark are per delegate there: any client's forwarded request (a
+ //!   registration, say) sends every client'
 ```
 
-**File**: `crates/core/src/node/network_bridge/outbound_message_mix.rs` (modified, +20/-12)
+**File**: `crates/core/src/contract/delegate_park.rs` (modified, +310/-106)
 ```diff
-@@ -134,7 +134,7 @@ pub(crate) enum SummaryObservation {
-     SingleEntryFullBytes,
-     /// Single-entry `SummaryDigests`. Counted SEPARATELY and deliberately: it
-     /// cannot be notification traffic while notifications ship full bytes, so it
--    /// is churn-leg, and merging it into the full-bytes bucket would buy
-+    /// is churn-leg or a check after a subscribe (#6841), and merging it into the full-bytes bucket would buy
-     /// post-R4b series continuity by corrupting the pre-R4b measurement.
-     SingleEntryDigest,
- }
-@@ -471,7 +471,7 @@ const SUMMARIES_WIRE_FORMS: [SummariesWireForm; 2] =
- /// # `request_leg` is EXCLUDED, deliberately
+@@ -27,31 +27,38 @@
+ //! returns immediately, and the delegate is re-entered on a later iteration
+ //! when the result arrives.
+ //!
+-//! # Why this needs per-delegate exclusion
++//! # Why this needs exclusion, per delegate and hosted user
+ //!
+ //! The context cache has one entry per delegate and hosted user, and each entry
+ //! is last-write-wins. It is only sound while at most ONE round-trip per
+-//! delegate is in flight, and nothing in the runtime supplies that: there is no
++//! delegate and user ([`RunKey`]) is in flight, and nothing in the runtime supplies that: there is no
+ //! per-delegate lock in `prepare_delegate_call` and no mutex in
+ //! `wasm_runtime::delegate`. (The delegate executor's lock serializes single
+ //! `process()` CALLS, not round-trips.) It is supplied by the loop, by this
+ //! module's exclusion, and against the delegate lane by `DelegateGate`.
+ //!
+ //! So the moment a round-trip spans two loop iterations, that protection is
+-//! gone: a second request for the same delegate would run `process()` in the
++//! gone: the same user's second request for the delegate would run `process()` in the
+ //! middle of the round-trip, reading no context and writing one that is
+ //! overwritten when the parked run's context is put back. Silent state
+ //! corruption, not a crash.
+ //!
+-//! [`DelegateParkCtx`] therefore keeps its own per-delegate exclusion: while a
+-//! delegate is parked, further requests for it are QUEUED rather than run, and
+-//! drained when it resumes. With a delegate lane running, a parked delegate's
+-//! client requests still arrive here: the park's gate claim keeps the lane
+-//! off the delegate, so the lane forwards them to the loop's ordinary path.
+-//! That preserves the invariant the delegate author
+-//! already relies on, and converts a node-wide stall into a per-delegate one —
+-//! which is the correct semantics, not a compromise. Everything else on the
+-//! node keeps running.
++//! [`DelegateParkCtx`] therefore keeps its own exclusion, keyed the same way:
++//! while a user's run of a delegate is parked, that user's further requests for
++//! it are QUEUED rather than run, and drained when it resumes. With a delegate
++//! lane running, those requests still arrive here: the park's gate claim keeps
++//! the lane off that user's runs of the delegate, so the lane forwards them to
++//! the loop's ordinary path. That preserves the invariant the delegate author
++//! already relies on, and converts a node-wide stall into a wait for one user
++//! of one delegate, which is the correct semantics, not a compromise.
++//! Everything else on the node keeps running, other hosted users of the SAME
++//! delegate included. (Keyed by the delegate alone, as it first was, one user's
++//! slow subscribe made everybody using River on that node wait, and refused
++//! their requests once eight were queued.)
++//!
++//! On a node that is not hosted every run has user `None`, so there the
++//! exclusion is per delegate. Everywhere below, `this delegate is parked` means
++//! parked for the user in question.
+ //!
+ //! # What parking does NOT relax: `process()` stays globally serial
+ //!
+@@ -61,7 +68,7 @@
+ //! > **At most one delegate `process()` executes node-wide at any instant, and
+ //! > every one runs on the node's one delegate executor, under its lock. A
+ //! > delegate's round-trip is never interleaved with another run of the same
+-//! > delegate.**
++//! > delegate for the same hosted user.**
+ //!
+ //! Before the delegate lane (`super::delegate_lane`) the first sentence read
+ //! "...and it always executes on the `contract_handling` loop", and was held
+@@ -77,7 +84,8 @@
+ //!
+ //! What depends on the second sentence:
+ //!
+-//! * `DelegateContextCache` needs one round-trip per **delegate** in flight.
++//! * `DelegateContextCache` needs one round-trip per **delegate and user** in
++//!   flight.
+ //!   On the loop, [`DelegateParkCtx`]'s exclusion supplies the parked half: a
+ //!   request for a parked delegate is queued, not run. Between the loop and
+ //!   the lane, `DelegateGate` supplies it: every loop entry into a delegate
+@@ -134,13 +142,15 @@ use freenet_stdlib::prelude::{
+     StateDelta, UpdateData, WrappedState,
+ };
+ 
++use super::delegate_lane::RunKey;
+ use super::executor::ExecutorError;
+ 
+ use super::handler::{EventId, StashedResponder};
+ use crate::client_events::ConnectionScope;
+-use crate::wasm_runtime::UserSecretContext;
++use crate::wasm_runtime::{UserId, UserSecretContext};
+ 
+-/// Node-wide cap on simultaneously parked delegates.
++/// Cap on simultaneously parked delegates on a node that is not hosted: on
++/// parks that belong to no hosted user.
  ///
- /// `SummaryRequest` carries bare 32-bit hashes and no summary entries, so it is
--/// never observed as a comparison. Summing all seven census arms would put a
-+/// never observed as a comparison. Summing all census arms would put a
- /// population in the denominator that the numerator structurally cannot contain,
- /// inflating it and understating notification's share. [`Self::from_census`]
- /// drops it; asserted by `census_denominator_excludes_the_request_leg`.
-@@ -517,6 +517,7 @@ impl FleetSingleEntryTotals {
-                 | SummariesEmitter::ChangeInterestsReply
-                 | SummariesEmitter::Rejection
-                 | SummariesEmitter::SummaryRequestReply
-+                | SummariesEmitter::SubscribeCheck
-                 | SummariesEmitter::Other => {
-                     other_msgs = other_msgs.saturating_add(n);
-                 }
-@@ -602,7 +603,7 @@ pub(crate) struct SummariesDetail {
- /// Kept here rather than on [`SummariesEmitter`] itself: the enum is a
- /// protocol-adjacent type, the index and the field stem are facts about this
- /// rollup's wire-to-telemetry shape.
--const SUMMARIES_ARMS: [SummariesEmitter; 7] = [
-+const SUMMARIES_ARMS: [SummariesEmitter; 8] = [
-     SummariesEmitter::Notification,
-     SummariesEmitter::InterestsReply,
-     SummariesEmitter::ChangeInterestsReply,
-@@ -613,6 +614,8 @@ const SUMMARIES_ARMS: [SummariesEmitter; 7] = [
-     SummariesEmitter::SummaryRequestReply,
-     SummariesEmitter::SummaryRequest,
-     SummariesEmitter::Other,
-+    // Appended for the same reason (#6841).
-+    SummariesEmitter::SubscribeCheck,
+ /// Each park holds a continuation, at most one stashed client responder and up
+ /// to [`MAX_PENDING_PER_DELEGATE`] queued requests, so this bounds the whole
+@@ -151,10 +161,45 @@ use crate::wasm_runtime::UserSecretContext;
+ /// At the cap a new park is REFUSED and the caller falls back to answering the
+ /// delegate inline (the pre
+```
+
+**File**: `crates/core/src/contract/handler.rs` (modified, +8/-2)
+```diff
+@@ -2645,7 +2645,10 @@ pub mod test {
+         request.priority = crate::contract::fair_queue::Priority::Background;
+         let key = request.req.key().clone();
+         let gate = crate::contract::delegate_lane::DelegateGate::new();
+-        forwarder.forward(request, gate.ticket_for_test(&key, None));
++        forwarder.forward(
++            request,
++            gate.ticket_for_test(&crate::contract::delegate_lane::RunKey::node_local(&key)),
++        );
+         let (id, ev, priority) =
+             tokio::time::timeout(Duration::from_secs(5), rcv.recv_from_sender()).await??;
+         assert_eq!(id.id, 4242);
+@@ -2831,7 +2834,10 @@ pub mod test {
+         let key = request.req.key().clone();
+         let gate = crate::contract::delegate_lane::DelegateGate::new();
+         let before = lane_refusals(Lane::Client);
+-        forwarder.forward(request, gate.ticket_for_test(&key, None));
++        forwarder.forward(
++            request,
++            gate.ticket_for_test(&crate::contract::delegate_lane::RunKey::node_local(&key)),
++        );
+         let (_, answer) = tokio::time::timeout(Duration::from_secs(5), answer)
+             .await
+             .expect("the client is answered at once")
+```
+
+**File**: `crates/core/src/wasm_runtime/delegate_interest.rs` (modified, +2/-1)
+```diff
+@@ -185,7 +185,8 @@ fn record_batched_in(
+ /// already held one for the pair. Since #5493 a `false` is reachable: the
+ /// boot-time restore (`contract::delegate_restore`) takes and records a
+ /// refcount off-loop, and a live re-subscribe from the delegate can take its
+-/// own in the same window. A caller that sees `false` holds a refcount no hold
++/// own in the same window. On a hosted node two users' runs of one delegate can
++/// also subscribe to the same contract at once. A caller that sees `false` holds a refcount no hold
+ /// accounts for and must give it back, or it leaks.
+ ///
+ /// `batch_release` (when `Some`) must do exactly what `release` does for each
+```
+
+---
+
+### Incident Patch 2: `34656f0d` (2027-01-01)
+**Commit Message**: feat(release): require the post-quantum signature in install scripts, gateway updates and Docker builds (#7104)
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+```diff
+@@ -533,7 +533,7 @@ jobs:
+       # clean when they landed but were not actually in this list, so nothing
+       # held them to it. `-x` because the two test scripts `source` the canary.
+       - name: Lint install/uninstall scripts (shellcheck)
+-        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/check-windows-crt-imports.sh scripts/check-windows-crt-imports_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/install-e2e-linux_test.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/update-past-rate-limit.sh scripts/update-past-rate-limit_test.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/cache_warm_parity_test.sh .github/scripts/apt_update.sh scripts/ci_apt_update_test.sh .github/scripts/keep_pinned_toolchain.sh scripts/keep_pinned_toolchain_test.sh scripts/simulation_schedule_test.sh scripts/river_dev_notify_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/queue_unit_check.sh scripts/queue_unit_check_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
++        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/check-windows-crt-imports.sh scripts/check-windows-crt-imports_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/install-e2e-linux_test.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/update-past-rate-limit.sh scripts/update-past-rate-limit_test.sh scripts/release-sshsig-sign.sh scripts/release-sshsig-verify.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/cache_warm_parity_test.sh .github/scripts/apt_update.sh scripts/ci_apt_update_test.sh .github/scripts/keep_pinned_toolchain.sh scripts/keep_pinned_toolchain_test.sh scripts/simulation_schedule_test.sh scripts/river_dev_notify_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/queue_unit_check.sh scripts/queue_unit_check_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.
+```
+
+**File**: `.github/workflows/cross-compile.yml` (modified, +14/-19)
+```diff
+@@ -931,13 +931,12 @@ jobs:
+           fi
+ 
+       # The same Ed25519 release key as the `.sig` above, as an OpenSSH SSHSIG
+-      # signature (namespace "freenet-release"). scripts/install.sh verifies it
+-      # with `ssh-keygen -Y verify` where OpenSSL >= 3.0 is unavailable (stock
+-      # macOS, Linux distributions still on OpenSSL 1.1.1). The `.sig` and its step
+-      # are unchanged.
++      # signature (namespace "freenet-release"). Copies of install.sh from 1.0.3 and
++      # older verify it with `ssh-keygen -Y verify` where OpenSSL >= 3.0 is
++      # unavailable (stock macOS, Linux distributions still on OpenSSL 1.1.1).
+       # ssh-keygen cannot load the PKCS#8 PEM secret, so the script converts it
+       # to an OpenSSH key in a 0700 temp dir, signs, deletes it, and verifies the
+-      # result against the release public key pinned in install.sh.
++      # result against the committed release public key.
+       # What the key signs here is the SSHSIG structure ("SSHSIG" magic,
+       # namespace, and the SHA-512 of SHA256SUMS.txt), never attacker-chosen text.
+       - name: Sign SHA256SUMS.txt (OpenSSH signature for install.sh)
+@@ -949,7 +948,7 @@ jobs:
+             echo "::error::FREENET_RELEASE_SIGNING_KEY is not set."
+             exit 1
+           fi
+-          PUBKEY_HEX="$(sed -n 's/^RELEASE_PUBKEY_HEX="\([0-9a-f]\{64\}\)"$/\1/p' _src/scripts/install.sh)"
++          PUBKEY_HEX="$(tail -c 32 _src/docker/freenet-node/release-signing-key.der | od -An -v -tx1 | tr -d ' \n')"
+           KEY_FILE="$(mktemp)"
+           chmod 600 "$KEY_FILE"
+           trap 'shred -u "$KEY_FILE" 2>/dev/null || rm -f "$KEY_FILE"' EXIT
+@@ -964,9 +963,9 @@ jobs:
+       # release key set before writing it, so a seed that does not match the
+       # baked-in keys fails here, while the release is still a draft.
+       #
+-      # The `.sig` above stays: nodes older than #6564, install.sh/install.ps1,
+-      # gateway-auto-update.sh and the Docker builds verify only that, and
+-      # rolling back to a pre-#6564 release relies on it.
++      # The `.sig` above stays: nodes older than #6564, install.ps1, and copies of
++      # install.sh and gateway-auto-update.sh from 1.0.3 and older verify only
++      # that, and rolling back to a pre-#6564 release relies on it.
+       - name: Sign SHA256SUMS.txt (hybrid signature set)
+         env:
+           FREENET_RELEASE_SIGNING_KEY: ${{ secrets.FREENET_RELEASE_SIGNING_KEY }}
+@@ -1061,7 +1060,7 @@ jobs:
+             exit 1
+           fi
+           ASSETS="$ASSETS SHA256SUMS.txt.sigset"
+-          # install.sh needs it where OpenSSL >= 3.0 is unavailable.
++          # Older copies of install.sh need it where OpenSSL >= 3.0 is unavailable.
+           if [ ! -s SHA256SUMS.txt.sshsig ]; then
+             echo "::error::SHA256SUMS.txt.sshsig is missing or empty; refusing to upload."
+             exit 1
+@@ -1139,13 +1138,11 @@ jobs:
+           # here. The 0.2.172 cut failed at this step with exit 126.
+           chmod +x "$BIN_DIR/freenet"
+           "$BIN_DIR/freenet" verify-release "$DRAFT_DIR" --expect release
+-          # The OpenSSH signature install.sh uses where OpenSSL 3 is missing,
+-          # checked through install.sh's own verifier on the ssh-keygen path,
+-          # as served by the draft.
++          # The OpenSSH signature that older copies of install.sh use where
++          # OpenSSL 3 is missing, as served by the draft.
+           [ -s "$DRAFT_DIR/SHA256SUMS.txt.sshsig" ] \
+             || { echo "::error::the draft serves no SHA256SUMS.txt.sshsig"; exit 1; }
+-          FREENET_INSTALL_SH_LIB=1 sh -c '. _src/scripts/install.sh; find_openssl_v3() { return 1; }; verify_manifest_signature "$1" /dev/null "$2"' \
+-            _ "$DRAFT_DIR/SHA256SUMS.txt" "$DRAFT_DIR/SHA256SUMS.txt.sshsig"
++          bash _src/scripts/release-sshsig-verify.sh "$DRAFT_DIR/SHA256SUMS.txt" "$DRAFT_DIR/SHA256SUMS.txt.sshsig"
+ 
+       # #6564. The fleet updates FROM the previous release, so ITS verifier
+       # decides whether nodes can install this one. This is the gate against a
+@@ -1837,16 +1834,14 @@ jobs:
+           FREENET_RELEASE_SIGNING_KEY: ${{ secrets.FREENET_RELEASE_SIGNING_KEY }}
+         run: |
+           set -euo pipefail
+-          PUBKEY_HEX="$(sed -n 's/^RELEASE_PUBKEY_HEX="\([0-9a-f]\{64\}\)"$/\1/p' scripts/install.sh)"
++          PUBKEY_HEX="$(tail -c 32 docker/freenet-node/release-signing-key.der | od -An -v -tx1 | tr -d ' \n')"
+           WORK="$(mktemp -d)"
+           trap 'rm -rf "$WORK"' EXIT
+           (umask 077; printf '%s\n' "$FREENET_RELEASE_SIGNING_KEY" > "$WORK/key.pem")
+           M=release-signing-dry-run/sample/SHA256SUMS.txt
+           bash scripts/release-sigset-gate.sh fixture-manifest "$M"
+           bash scripts/release-sshsig-sign.sh "$WORK/key.pem" "$M" "$M.sshsig" "$PUBKEY_HEX"
+-          # And with install.sh's own verifier, on the ssh-keygen path.
+-          FREENET_INSTALL_SH_LIB=1 sh -c '. scripts/install.sh; find_openssl_v3() { return 1; }; verify_mani
+```
+
+**File**: `.github/workflows/install-e2e.yml` (modified, +1/-1)
+```diff
+@@ -447,7 +447,7 @@ jobs:
+           python3 -c 'import sys; print(f"TIMING mac_install_sh_s={round(float(sys.argv[2])-float(sys.argv[1]), 2)}")' "$t0" "$t1"
+ 
+           if ! grep -q 'Release manifest signature verified\.' "$SH_HOME/install.log"; then
+-            echo "::error::install.sh did not verify the Ed25519 release manifest signature"
++            echo "::error::install.sh did not verify the release manifest signatures"
+             exit 1
+           fi
+ 
+```
+
+**File**: `AGENTS.md` (modified, +16/-14)
+```diff
+@@ -329,20 +329,22 @@ cascade to fire automatically.
+   key set baked into the binary for BOTH Ed25519 and ML-DSA-87
+   (`crates/core/src/bin/commands/update/release_keys.rs`, `REQUIRED`). The
+   auto-updater, the staging cache and the setup wizard read ONLY this
+-  (`REQUIRE_RELEASE_SIGNATURE = true`). The **release** key set
++  (`REQUIRE_RELEASE_SIGNATURE = true`), and so do `scripts/install.sh`,
++  `scripts/gateway-auto-update.sh` and the Docker builds, through
++  `freenet verify-release` of a pinned release (`docs/RELEASING.md`, "The pinned
++  release verifier"). The **release** key set
+   (`release-keys/release-keyset.bin`) is the Ed25519 key of
+   `FREENET_RELEASE_SIGNING_KEY` plus an ML-DSA-87 key derived from
+   `FREENET_RELEASE_PQ_SIGNING_SEED`. The **recovery** key set
+   (`recovery-keyset.bin`) comes from a separate offline seed Ian holds and is
+   used only if the release key material is lost (`docs/RELEASING.md`,
+   "Recovery signing" and "Rotation after a loss").
+ - `SHA256SUMS.txt.sshsig`: the same Ed25519 key's OpenSSH SSHSIG signature
+-  (namespace `freenet-release`, `scripts/release-sshsig-sign.sh`), which
+-  `scripts/install.sh` verifies with `ssh-keygen -Y verify` when OpenSSL >= 3.0
+-  is unavailable.
++  (namespace `freenet-release`, `scripts/release-sshsig-sign.sh`), for copies of
++  `install.sh` from 1.0.3 and older on systems without OpenSSL >= 3.0.
+ - `SHA256SUMS.txt.sig`: the raw Ed25519 signature, for nodes older than #6564,
+-  `scripts/install.sh`, `scripts/install.ps1`, `scripts/gateway-auto-update.sh`,
+-  the Docker builds, and `.github/workflows/install-e2e.yml`. Keep it published
++  `scripts/install.ps1`, copies of `install.sh` and `gateway-auto-update.sh` from
++  1.0.3 and older, and `.github/workflows/install-e2e.yml`. Keep it published
+   and correct: rolling back to a pre-#6564 release means Ed25519-only checks.
+ 
+ **Main refuses every release until the key ceremony is done.** While
+@@ -358,14 +360,13 @@ Rules that are easy to break:
+ - **Every future signature set must fit the 0.1.0 decoder** the fleet runs: no
+   reserved id `0x0000`, at most 16 entries, unknown entries at most 64 KiB.
+ - **`freenet verify-release <dir> --expect <release|recovery>` is a stable
+-  interface**: later releases run it on older binaries.
++  interface**: later releases run it on older binaries, and the install and
++  gateway scripts look for its `OK: SHA256SUMS.txt.sigset in ` line.
+ 
+ Rotating the Ed25519 key means updating the secret AND every copy of the public
+ key: the baked-in `FREENET_RELEASE_PUBKEY`, the Ed25519 entry of
+ `release-keyset.bin` (re-derive it, then re-sign `release-keys/fixture/release`
+-through the `verify-signing-key` job), `docker/freenet-node/release-signing-key.der` (also read by `.github/workflows/install-e2e.yml`),
+-`docker/freenet-gateway/release-signing-key.der`, `RELEASE_PUBKEY_HEX` in
+-`scripts/gateway-auto-update.sh`, `RELEASE_PUBKEY_HEX` and `RELEASE_PUBKEY_SSH_ED25519` in `scripts/install.sh`,
++through the `verify-signing-key` job), `docker/freenet-node/release-signing-key.der` (read by `cross-compile.yml`, `install-e2e.yml` and `scripts/release-sshsig-verify.sh`),
+ `$releasePubkeyHex` in `scripts/install.ps1`, and `EXPECTED_PUBKEY_HEX` in
+ `.github/workflows/cross-compile.yml` (plus syncing the mirrored copies of
+ `install.sh` and `install.ps1` in `freenet/web` under `hugo-site/static/`;
+@@ -376,10 +377,11 @@ Rotating the PQ seed means a new `release-keyset.bin` and a re-signed release
+ fixture. A key set baked into a binary cannot be changed for nodes already
+ running it: a release signed only with new key material is refused by every
+ node that does not trust it, so rotate in a release still signed with the old
+-keys. A mismatch makes clients, image builds, installers, or gateway updates
+-refuse the release; tests in `update.rs`, `release_keys.rs`,
+-`scripts/test-install-sh.sh`, and `scripts/release-agent/gateway-auto-update_test.sh`
+-fail if the in-repo copies drift. To verify the secrets match the baked-in keys
++keys. Before the first release signed only with new keys, also move the pinned
++release verifier of the install script, gateway script and Docker builds
++(`docs/RELEASING.md`, "Rotation after a loss"). A mismatch makes clients, image
++builds, installers, or gateway updates refuse the release; tests in `update.rs`,
++`release_keys.rs` and `scripts/test-install-sh.sh` fail if the in-repo copies drift. To verify the secrets match the baked-in keys
+ without cutting a release, run `cross-compile.yml` via `workflow_dispatch` and
+ check the `verify-signing-key` job. The full prerequisites table is in
+ `docs/RELEASING.md`.
+```
+
+**File**: `crates/core/build/git_watch.rs` (modified, +2/-1)
+```diff
+@@ -449,7 +449,8 @@ mod tests {
+             "docker/freenet-node/Dockerfile",
+             "docker/freenet-node/release-signing-key.der",
+             "docker/freenet-gateway/Dockerfile",
+-            "docker/freenet-gateway/release-signing-key.der",
++            "scripts/install.sh",
++            "scripts/gateway-auto-update.sh",
+             // Shared freenet:// link-validation vectors, read only by the
+             // `commands::open_link` tests.
+             "crates/core/tests/data/share-link-vectors.json",
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +66/-96)
+```diff
+@@ -68,8 +68,8 @@ const GITHUB_API_TAG_URL_PREFIX: &str =
+ /// Ed25519 release public key (raw 32-byte, little-endian compressed point).
+ /// The matching private key lives only in the `FREENET_RELEASE_SIGNING_KEY` CI
+ /// secret; the release workflow signs the raw manifest bytes with it and
+-/// uploads `SHA256SUMS.txt.sig` (read by older nodes, the install scripts, the
+-/// gateway script and the Docker builds), and it also signs the Ed25519 entry
++/// uploads `SHA256SUMS.txt.sig` (read by older nodes, `install.ps1`, and older
++/// copies of `install.sh` and the gateway script), and it also signs the Ed25519 entry
+ /// of `SHA256SUMS.txt.sigset` (see `.github/workflows/cross-compile.yml`).
+ ///
+ /// Since #6564 this binary does not verify `.sig`: it trusts a manifest only
+@@ -133,8 +133,8 @@ static FREENET_REVOCATION_PUBKEY: [u8; 32] = [
+     0xea, 0x72, 0x14, 0x72, 0x70, 0xd1, 0xb3, 0x56, 0xbc, 0x36, 0x84, 0x55, 0xd1, 0x3d, 0x37, 0x22,
  ];
  
- const fn summaries_index(emitter: SummariesEmitter) -> usize {
-@@ -624,6 +627,7 @@ const fn summaries_index(emitter: SummariesEmitter) -> usize {
-         SummariesEmitter::SummaryRequestReply => 4,
-         SummariesEmitter::SummaryRequest => 5,
-         SummariesEmitter::Other => 6,
-+        SummariesEmitter::SubscribeCheck => 7,
-     }
+-/// Whether a release MUST carry a valid `SHA256SUMS.txt.sig` for the install
+-/// to proceed.
++/// Whether a release MUST carry a valid signature (since #6564,
++/// `SHA256SUMS.txt.sigset`) for the install to proceed.
+ ///
+ /// The two-release transition is complete: every release from `v0.2.116`
+ /// onward publishes `SHA256SUMS.txt.sig` (well below
+@@ -542,6 +542,10 @@ pub struct VerifyReleaseCommand {
+     pub expect: Option<String>,
  }
  
-@@ -642,6 +646,7 @@ const fn summaries_stem(emitter: SummariesEmitter) -> &'static str {
-         // the request arm. Free to fix now, breaking once emitted.
-         SummariesEmitter::SummaryRequest => "interest_sync_summaries_request_leg",
-         SummariesEmitter::Other => "interest_sync_summaries_other",
-+        SummariesEmitter::SubscribeCheck => "interest_sync_summaries_subscribe_check",
-     }
- }
- 
-@@ -879,8 +884,8 @@ struct Window {
-     /// notification ships full bytes unconditionally today
-     /// (`operations/update.rs::send_proactive_summary_notification`), while
-     /// `ChangeInterestsReply` does route through the version gate — so a
--    /// single-entry observation arriving on the digest leg is churn-leg by
--    /// construction. Folding these into `*_single` would have bought post-R4b
-+    /// single-entry observation arriving on the digest leg is churn-leg, or a
-+    /// check after a subscribe (`SubscribeCheck`, #6841), by construction. Folding these into `*_single` would have bought post-R4b
-     /// series continuity by corrupting the pre-R4b measurement, which is the one
-     /// the build/no-build decision rests on.
-     ///
-@@ -1561,7 +1566,7 @@ fn outbound_mix_json(w: &Window, window_secs: u64) -> serde_json::Value {
-         w.summary_entries_one_sided_single.into(),
-     );
-     // Digest-leg siblings, kept as separate keys rather than merged: today they
--    // are churn-leg traffic and NOT notifications, and after R4b ships the
-+    // are churn-leg traffic and subscribe checks, NOT notifications, and after R4b ships the
-     // notification population moves onto this leg. Emitting both makes that
-     // migration visible in the data instead of something an analyst has to
-     // assume happened.
-@@ -2684,6 +2689,7 @@ mod tests {
-         record_summaries(&mix, SummariesEmitter::SummaryRequestReply, 2, 1600);
-         record_summaries(&mix, SummariesEmitter::SummaryRequest, 5, 3200);
-         record_summaries(&mix, SummariesEmitter::Other, 1, 6400);
-+        record_summaries(&mix, SummariesEmitter::SubscribeCheck, 1, 12_800);
- 
-         let w = mix.take_window();
-         let bytes_of = |e| w.summaries_bytes[summaries_index(e)];
-@@ -2694,6 +2700,7 @@ mod tests {
-         assert_eq!(bytes_of(SummariesEmitter::SummaryRequestReply), 1600);
-         assert_eq!(bytes_of(SummariesEmitter::SummaryRequest), 3200);
-      
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +2/-0)
-```diff
-@@ -1669,6 +1669,8 @@ impl P2pConnManager {
-                     PropagationEvent::SentFull
-                 });
-                 // Track delta vs full state sends for testing (PR #2763)
-+                #[cfg(any(test, feature = "testing"))]
-+                crate::node::stale_peer_heal_observations::record_state_send(&key);
-                 if sent_delta {
-                     op_manager
-                         .interest_manager
-```
-
-**File**: `crates/core/src/operations/subscribe.rs` (modified, +9/-1)
-```diff
-@@ -818,7 +818,7 @@ pub(super) async fn fetch_contract_if_missing(
- /// explicit `subscribe=true` GETs now route through the ordinary subscribe
- /// driver, which reaches this helper.)
- pub(super) async fn finalize_originator_subscribe(
--    op_manager: &OpManager,
-+    op_manager: &std::sync::Arc<OpManager>,
-     key: ContractKey,
-     upstream_addr: std::net::SocketAddr,
-     is_renewal: bool,
-@@ -855,6 +855,7 @@ pub(super) async fn finalize_originator_subscribe(
-     // the same as on main (which never retries early); proving registration
-     // would need a wire-level registration ack (#2524).
-     let provisional = via_bootstrap_gateway || upstream.is_none();
-+    let answered_over_ring = upstream.is_some();
-     if let Some(pkl) = upstream {
-         let peer_key = crate::ring::interest::PeerKey::from(pkl.pub_key);
-         // Refresh-if-present, register-if-absent. A bare `register_peer_interest`
-@@ -961,6 +962,13 @@ pub(super) async fn finalize_originator_subscribe(
-     }
- 
-     take_subscribe_interest(op_manager, key, interest, is_renewal).await;
++/// How `verify-release` starts the line that says yes. `scripts/install.sh` and
++/// `scripts/gateway-auto-update.sh` look for it, so do not change it.
++const VERIFY_RELEASE_OK: &str = "OK: SHA256SUMS.txt.sigset in ";
 +
-+    // `Subscribed` carries no state, so if the upstream already held a newer
-+    // one we would not hear of it (#6841). Only a ring peer can act on the
-+    // check: the upstream resolves us among its own ring connections.
-+    if have_body && answered_over_ring {
-+        crate::node::spawn_subscribe_state_check(op_manager, key, upstream_addr);
-+    }
- }
- 
- /// Who owns the local interest a completed subscribe takes.
-```
-
-**File**: `crates/core/src/operations/subscribe/tests.rs` (modified, +12/-0)
-```diff
-@@ -354,6 +354,18 @@ fn finalize_originator_subscribe_contains_all_required_side_effects() {
-     ] {
-         assert!(take_body.contains(arm), "take_subscribe_interest: {why}");
-     }
-+    // (7) the state check (#6841): last, on first subscribes and renewals alike,
-+    // and only with a body to compare and a ring peer to compare it with.
-+    assert!(
-+        strip(body).ends_with(
-+            "take_subscribe_interest(op_manager,key,interest,is_renewal).await;\
-+             ifhave_body&&answered_over_ring{\
-+             crate::node::spawn_subscribe_state_check(op_manager,key,upstream_addr);}}"
-+        ),
-+        "finalize_originator_subscribe must end with the state check, gated only \
-+         on `have_body && answered_over_ring`: `Subscribed` carries no state, so \
-+         without it a newer state at the upstream waits for the heartbeat (#6841)"
-+    );
- }
- 
- /// Pin: the task-per-tx subscribe driver's `ReplyClass::Subscribed`
-```
-
----
-
-### Incident Patch 2: `8f3f0e8c` (2026-12-27)
-**Commit Message**: fix(hosted): raise per-contract subscriber cap to 4096 with 256 per-user cap (#6956)
-
-**File**: `.claude/rules/code-style.md` (modified, +3/-2)
-```diff
-@@ -157,8 +157,9 @@ CPU (WASM execution), and executor time. Per-key caps prevent
- amplification; per-client caps prevent resource spreading attacks.
- 
- See: executor.rs constants (MAX_SUBSCRIBERS_PER_CONTRACT,
--SUBSCRIBER_NOTIFICATION_CHANNEL_SIZE, MAX_DELTA_COMPUTATIONS_PER_FANOUT,
--FANOUT_WARNING_THRESHOLD, MAX_SUBSCRIPTIONS_PER_CLIENT)
-+MAX_HOSTED_SUBSCRIBERS_PER_CONTRACT, SUBSCRIBER_NOTIFICATION_CHANNEL_SIZE,
-+MAX_DELTA_COMPUTATIONS_PER_FANOUT, FANOUT_WARNING_THRESHOLD,
-+HOSTED_FANOUT_WARNING_THRESHOLD, MAX_SUBSCRIPTIONS_PER_CLIENT)
- and hosting.rs (MAX_DOWNSTREAM_SUBSCRIBERS_PER_CONTRACT)
- ```
- 
-```
-
-**File**: `crates/core/src/client_events.rs` (modified, +292/-31)
-```diff
-@@ -41,7 +41,10 @@ pub(crate) use error::{Error, ensure_peer_ready};
- pub(crate) use proxy::BoxedClient;
- pub use proxy::ClientEventsProxy;
- pub(crate) use types::HostIncomingMsg;
--pub use types::{AuthToken, ClientId, ConnectionScope, HostResult, OpenRequest, RequestId};
-+pub use types::{
-+    AuthToken, ClientId, ConnectionScope, HostNotification, HostResult, OpenRequest, RequestId,
-+    SharedNotification,
-+};
- 
- use either::Either;
- use freenet_stdlib::{
-@@ -131,7 +134,8 @@ async fn register_subscription_listener(
-     op_manager: &Arc<OpManager>,
-     instance_id: ContractInstanceId,
-     client_id: ClientId,
--    subscription_listener: mpsc::Sender<HostResult>,
-+    subscription_listener: mpsc::Sender<HostNotification>,
-+    user: Option<crate::wasm_runtime::UserId>,
-     operation_type: &str,
- ) -> Result<bool, Error> {
-     // The client's `Disconnect` may already have been handled: requests run as
-@@ -160,6 +164,7 @@ async fn register_subscription_listener(
-                 client_id,
-                 summary: None, // No summary for GET/PUT-based subscriptions
-                 subscriber_listener: subscription_listener,
-+                user,
-             },
-             crate::contract::Priority::ClientLocal,
-         )
-@@ -197,14 +202,19 @@ async fn register_subscription_listener(
-         // Forward the underlying RequestError so the client sees the real
-         // reason instead of a generic "unexpected op state".
-         Ok(ContractHandlerEvent::RegisterSubscriberListenerResponse { result: Err(e) }) => {
--            tracing::error!(
--                client_id = %client_id,
--                contract = %instance_id,
--                operation = operation_type,
--                error = %e,
--                phase = "registration_failed",
--                "Subscriber listener registration rejected"
--            );
-+            static REJECTED_LOG: crate::util::log_limiter::LogLimiter =
-+                crate::util::log_limiter::LogLimiter::once_a_minute();
-+            if let Some(suppressed) = REJECTED_LOG.permit() {
-+                tracing::error!(
-+                    client_id = %client_id,
-+                    contract = %instance_id,
-+                    operation = operation_type,
-+                    error = %e,
-+                    suppressed,
-+                    phase = "registration_failed",
-+                    "Subscriber listener registration rejected (logged at most once a minute)"
-+                );
-+            }
-             Err(Error::Registration(e))
-         }
-         _ => {
-@@ -1078,8 +1088,9 @@ async fn process_open_request(
-     let fut = async move {
-         let client_id = request.client_id;
-         let request_id = request.request_id;
-+        let subscriber_user = request.user_context.as_ref().map(|u| *u.user_id());
- 
--        let subscription_listener: Option<mpsc::Sender<HostResult>> =
-+        let subscription_listener: Option<mpsc::Sender<HostNotification>> =
-             request.notification_channel.take();
- 
-         match *request.request {
-@@ -1148,6 +1159,7 @@ async fn process_open_request(
-                                     *contract_key.id(),
-                                     client_id,
-                                     sl,
-+                                    subscriber_user,
-                                     "PUT",
-                                 )
-                                 .await?;
-@@ -1740,6 +1752,7 @@ async fn process_open_request(
-                                         *full_key.id(),
-                                         client_id,
-                                         subscription_listener,
-+                                        subscriber_user,
-                                         "local GET",
-                                     )
-                                     .await?
-@@ -1872,6 +1885,7 @@ async fn process_open_request(
-                                     key,
-                                     client_id,
-                                     sl,
-+                                    subscriber_user,
-                                     "GET",
-                                 )
-                                 .await?;
-@@ -2043,6 +2057,7 @@ async fn process_open_request(
-                                     client_id,
-                                     summary,
-                                     subscriber_listener,
-+                                    user: subscriber_user,
-                                 },
-                                 crate::contract::Priority::ClientLocal,
-                             )
-@@ -2092,14 +2107,20 @@ async fn process_open_request(
-                             Ok(ContractHandlerEvent::RegisterSubscriberListenerResponse {
-                                 result: Err(e),
-                             }) => {
--                                tracing::error!(
--                                    client_id = %client_id,
--                                    request_id =
-```
-
-**File**: `crates/core/src/client_events/test.rs` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ pub struct MemoryEventsGen<R = rand::rngs::SmallRng> {
-     /// Keeps subscription notification receivers alive so the sender half
-     /// (passed as `notification_channel`) isn't immediately broken.
-     #[allow(dead_code)]
--    subscription_receivers: Vec<tokio::sync::mpsc::Receiver<HostResult>>,
-+    subscription_receivers: Vec<tokio::sync::mpsc::Receiver<HostNotification>>,
- }
- 
- impl<R> MemoryEventsGen<R>
-```
-
-**File**: `crates/core/src/client_events/types.rs` (modified, +201/-3)
-```diff
-@@ -1,7 +1,9 @@
- use std::cell::Cell;
- use std::fmt::Display;
--use std::sync::Arc;
-+use std::ops::Deref;
-+use std::sync::{Arc, OnceLock};
- 
-+use bytes::Bytes;
- use freenet_stdlib::{
-     client_api::{ClientError, ClientRequest, HostResponse},
-     prelude::ContractInstanceId,
-@@ -14,6 +16,136 @@ use crate::wasm_runtime::UserSecretContext;
- 
- pub type HostResult = Result<HostResponse, ClientError>;
- 
-+/// A notification payload shared across multiple subscribers via `Arc`.
-+///
-+/// The inner wire encodings (Flatbuffers and Native bincode) are computed lazily
-+/// at most once per fan-out and cached as reference-counted [`Bytes`], so
-+/// fan-outs to up to `MAX_HOSTED_SUBSCRIBERS_PER_CONTRACT` (4096) subscribers do
-+/// not clone contract state or re-serialize the inner payload per recipient.
-+/// Payloads larger than `CHUNK_THRESHOLD` (512 KiB) still encode `StreamChunk`
-+/// envelopes per connection because `stream_id` is connection-local.
-+///
-+/// Because both cached encodings live inside the `Arc` until every recipient
-+/// drops it, a single stalled client on a mixed-encoding node can retain the
-+/// original `HostResult` plus both cached wire buffers per distinct queued
-+/// update, while aggregate memory across many subscribers stays O(1) per update.
-+#[derive(Debug)]
-+pub struct SharedNotification {
-+    result: HostResult,
-+    fbs_bytes: OnceLock<Result<Bytes, Box<ClientError>>>,
-+    native_bytes: OnceLock<Result<Bytes, String>>,
-+}
-+
-+impl SharedNotification {
-+    /// Wrap a [`HostResult`] in a shared notification with empty wire caches.
-+    pub fn new(result: HostResult) -> Arc<Self> {
-+        Arc::new(Self {
-+            result,
-+            fbs_bytes: OnceLock::new(),
-+            native_bytes: OnceLock::new(),
-+        })
-+    }
-+
-+    /// Borrow the underlying [`HostResult`].
-+    pub fn result(&self) -> &HostResult {
-+        &self.result
-+    }
-+
-+    /// Return the Flatbuffers wire encoding for this notification, computing
-+    /// and caching it on first access.
-+    ///
-+    /// Only the first caller's `encode_err` closure runs when `self.result` is
-+    /// `Err`; all callers must pass the same deterministic error encoder
-+    /// (`encode_client_error_fbs`).
-+    pub fn fbs_bytes(
-+        &self,
-+        encode_err: impl FnOnce(&ClientError) -> Vec<u8>,
-+    ) -> Result<Bytes, Box<ClientError>> {
-+        self.fbs_bytes
-+            .get_or_init(|| match &self.result {
-+                Ok(res) => res.clone().into_fbs_bytes().map(Bytes::from),
-+                Err(err) => Ok(Bytes::from(encode_err(err))),
-+            })
-+            .clone()
-+    }
-+
-+    /// Return the Native (bincode) wire encoding for this notification,
-+    /// computing and caching it on first access.
-+    pub fn native_bytes(&self) -> Result<Bytes, String> {
-+        self.native_bytes
-+            .get_or_init(|| {
-+                bincode::serialize(&self.result)
-+                    .map(Bytes::from)
-+                    .map_err(|err| err.to_string())
-+            })
-+            .clone()
-+    }
-+}
-+
-+/// Message carried over a subscriber notification channel.
-+///
-+/// Both variants are pointer-sized (`Box` and `Arc`) so bounded notification
-+/// channels stay compact while full-state fan-outs share one allocation across
-+/// every full-state subscriber.
-+#[derive(Debug, Clone)]
-+pub enum HostNotification {
-+    /// Per-subscriber notification (computed delta, error, or single recipient).
-+    Unique(Box<HostResult>),
-+    /// Shared notification across a multi-subscriber fan-out.
-+    Shared(Arc<SharedNotification>),
-+}
-+
-+impl HostNotification {
-+    /// Wrap a per-recipient notification without shared wire caching.
-+    pub fn unique(result: HostResult) -> Self {
-+        Self::Unique(Box::new(result))
-+    }
-+
-+    /// Wrap a notification in a fresh [`Arc<SharedNotification>`].
-+    pub fn shared(result: HostResult) -> Self {
-+        Self::Shared(SharedNotification::new(result))
-+    }
-+
-+    /// Construct a notification from an existing [`Arc<SharedNotification>`].
-+    pub fn from_shared(shared: Arc<SharedNotification>) -> Self {
-+        Self::Shared(shared)
-+    }
-+
-+    /// Borrow the underlying [`HostResult`].
-+    pub fn as_result(&self) -> &HostResult {
-+        match self {
-+            Self::Unique(res) => res,
-+            Self::Shared(shared) => shared.result(),
-+        }
-+    }
-+
-+    /// Consume this notification and return the owned [`HostResult`], cloning
-+    /// only if other [`Arc`] handles still reference a shared payload.
-+    pub fn into_result(self) -> HostResult {
-+        match self {
-+            Self::Unique(res) => *res,
-+            Self::Shared(shared) => match Arc::try_unwrap(shared) {
-+                Ok(inner) => inner.result,
-+                Err(arc) => arc.result.clone(),
-+            },
-+        }
-+    }
-+}
-+
-+impl From<HostResult> for HostNotification {
-+    fn from(result: HostResult) -> Self {
-+        Self::unique(result)
-+    }
-+}
-+
-+impl Deref for HostNot
-```
-
-**File**: `crates/core/src/client_events/unregister_dispatch_tests.rs` (modified, +26/-12)
-```diff
-@@ -16,7 +16,9 @@ use freenet_stdlib::client_api::{
- use freenet_stdlib::prelude::*;
- use tokio::sync::mpsc;
- 
--use super::{ClientId, ConnectionScope, Error, HostResult, OpenRequest, process_open_request};
-+use super::{
-+    ClientId, ConnectionScope, Error, HostNotification, OpenRequest, process_open_request,
-+};
- use crate::config::{ConfigArgs, GlobalExecutor};
- use crate::contract::OperationMode;
- use crate::contract::delegate_app_registry;
-@@ -109,7 +111,7 @@ impl Node {
-         client_id: ClientId,
-         req: DelegateRequest<'static>,
-         scope: ConnectionScope,
--        notification: Option<mpsc::Sender<HostResult>>,
-+        notification: Option<mpsc::Sender<HostNotification>>,
-     ) -> Result<(), Error> {
-         self.send_as(client_id, req, scope, notification, None)
-             .await
-@@ -121,7 +123,7 @@ impl Node {
-         client_id: ClientId,
-         req: DelegateRequest<'static>,
-         app: ContractInstanceId,
--        notification: Option<mpsc::Sender<HostResult>>,
-+        notification: Option<mpsc::Sender<HostNotification>>,
-     ) -> Result<(), Error> {
-         let mut open = OpenRequest::new(client_id, Box::new(ClientRequest::DelegateOp(req)))
-             .with_connection_scope(ConnectionScope::Local)
-@@ -142,7 +144,7 @@ impl Node {
-         client_id: ClientId,
-         req: DelegateRequest<'static>,
-         scope: ConnectionScope,
--        notification: Option<mpsc::Sender<HostResult>>,
-+        notification: Option<mpsc::Sender<HostNotification>>,
-         user: Option<UserSecretContext>,
-     ) -> Result<(), Error> {
-         let mut open = OpenRequest::new(client_id, Box::new(ClientRequest::DelegateOp(req)))
-@@ -165,7 +167,7 @@ struct Registered {
-     key: DelegateKey,
-     params: Vec<u8>,
-     app: ClientId,
--    app_rx: mpsc::Receiver<HostResult>,
-+    app_rx: mpsc::Receiver<HostNotification>,
- }
- 
- async fn register_delegate_and_app(node: &Node, params: &[u8]) -> Registered {
-@@ -221,7 +223,8 @@ async fn register_delegate_and_app_as(
-     .await
-     .expect("the delegate answers");
-     // That request's own reply arrives on the channel; drain it.
--    let reply = app_rx.recv().await.expect("the reply").expect("a success");
-+    let reply = app_rx.recv().await.expect("the reply");
-+    let reply = reply.as_result().as_ref().expect("a success");
-     assert!(
-         matches!(reply, HostResponse::DelegateResponse { .. }),
-         "got {reply:?}"
-@@ -253,7 +256,10 @@ fn assert_push_delivered(r: &mut Registered, after: &str) {
-         "{after}: the app's push registration must still deliver"
-     );
-     let pushed = r.app_rx.try_recv().expect("the push reached the app");
--    assert!(matches!(pushed, Ok(HostResponse::Ok)), "got {pushed:?}");
-+    assert!(
-+        matches!(pushed.as_result(), Ok(HostResponse::Ok)),
-+        "got {pushed:?}"
-+    );
- }
- 
- /// A non-local `UnregisterDelegate` sent through the client dispatch is
-@@ -392,7 +398,7 @@ async fn register_app_as(
-     key: &DelegateKey,
-     params: &[u8],
-     user: &UserSecretContext,
--) -> (ClientId, mpsc::Receiver<HostResult>) {
-+) -> (ClientId, mpsc::Receiver<HostNotification>) {
-     let client = ClientId::next();
-     let (tx, mut rx) = mpsc::channel(16);
-     node.send_as(
-@@ -404,7 +410,8 @@ async fn register_app_as(
-     )
-     .await
-     .expect("the delegate answers");
--    let reply = rx.recv().await.expect("the reply").expect("a success");
-+    let reply = rx.recv().await.expect("the reply");
-+    let reply = reply.as_result().as_ref().expect("a success");
-     assert!(
-         matches!(reply, HostResponse::DelegateResponse { .. }),
-         "got {reply:?}"
-@@ -455,12 +462,18 @@ async fn a_hosted_users_unregister_leaves_other_users_registration_and_delegate(
-         "the other two users still receive pushes"
-     );
-     let pushed = b_rx.try_recv().expect("the push reached the other user");
--    assert!(matches!(pushed, Ok(HostResponse::Ok)), "got {pushed:?}");
-+    assert!(
-+        matches!(pushed.as_result(), Ok(HostResponse::Ok)),
-+        "got {pushed:?}"
-+    );
-     let pushed = r
-         .app_rx
-         .try_recv()
-         .expect("the push reached the third user");
--    assert!(matches!(pushed, Ok(HostResponse::Ok)), "got {pushed:?}");
-+    assert!(
-+        matches!(pushed.as_result(), Ok(HostResponse::Ok)),
-+        "got {pushed:?}"
-+    );
-     node.send_as(
-         ClientId::next(),
-         ask(&r.key, PARAMS),
-@@ -603,7 +616,8 @@ async fn an_apps_unregister_removes_only_its_own_registration() {
-     node.send_from_app(app_client, ask(&r.key, PARAMS), app, Some(tx))
-         .await
-         .expect("the delegate answers the app");
--    let reply = app_rx.recv().await.expect("the reply").expect("a success");
-+    let reply = app_rx.recv().await.expect("the reply");
-+    let reply = reply.as_result().as_ref().expect("a success");
-     assert!(
-         matches!(reply, HostResponse::DelegateResponse { .. }),
-         "got {reply:?}"
-```
-
-**File**: `crates/core/src/client_events/websocket.rs` (modified, +381/-47)
-```diff
-@@ -445,7 +445,9 @@ use crate::{
- };
- 
- use super::chunk_reassembly::{BoundedReassembly, ReassemblyBudget};
--use super::{ClientError, ClientEventsProxy, ClientId, ConnectionScope, HostResult, OpenRequest};
-+use super::{
-+    ClientError, ClientEventsProxy, ClientId, ConnectionScope, HostNotification, OpenRequest,
-+};
- use crate::client_events::user_op_rate_limit::UserOpRateLimiter;
- use crate::contract::delegate_capabilities::is_extension_origin;
- use crate::server::client_api::OriginContractMap;
-@@ -2333,37 +2335,60 @@ async fn websocket_interface(
-             // `None`, the pattern does not match, and select! just disables this
-             // branch for the current pass: a closed listener never ends the
-             // connection.
--            Some(response) = listeners.next(), if !listeners.is_empty() => {
-+            Some(notification) = listeners.next(), if !listeners.is_empty() => {
-                 // `ApplicationMessages` successes arrive via the per-app
-                 // notification listener rather than `process_host_response`.
-                 // Decay any prior backoff streak on success so recovered
-                 // delegates do not remain penalized on long-lived connections.
--                if let Ok(HostResponse::DelegateResponse { key, .. }) = &response {
-+                let response_ref = notification.as_result();
-+                if let Ok(HostResponse::DelegateResponse { key, .. }) = response_ref {
-                     delegate_rate_limiter.record_success(key.bytes());
-                 }
--                match &response {
-+                match response_ref {
-                     Ok(res) => tracing::debug!(response = %res, cli_id = %client_id, "sending notification"),
-                     Err(err) => tracing::debug!(response = %err, cli_id = %client_id, "sending notification error"),
-                 }
--                let stream_content = extract_stream_content(&response);
--                let serialized_res = match conn_state.encoding_protoc {
--                    EncodingProtocol::Flatbuffers => match response {
--                        Ok(res) => match res.into_fbs_bytes() {
-+                let stream_content = extract_stream_content(response_ref);
-+                let serialized_res: bytes::Bytes = match (conn_state.encoding_protoc, notification) {
-+                    (EncodingProtocol::Flatbuffers, HostNotification::Shared(shared)) => {
-+                        match shared.fbs_bytes(encode_client_error_fbs) {
-                             Ok(b) => b,
-                             Err(err) => {
-                                 notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
-                                 return Err(err.into());
-                             }
--                        },
--                        Err(err) => encode_client_error_fbs(&err),
--                    },
--                    EncodingProtocol::Native => match bincode::serialize(&response) {
--                        Ok(b) => b,
--                        Err(err) => {
--                            notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
--                            return Err(err.into());
-                         }
--                    },
-+                    }
-+                    (EncodingProtocol::Native, HostNotification::Shared(shared)) => {
-+                        match shared.native_bytes() {
-+                            Ok(b) => b,
-+                            Err(err) => {
-+                                notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
-+                                return Err(anyhow::anyhow!(err));
-+                            }
-+                        }
-+                    }
-+                    (EncodingProtocol::Flatbuffers, HostNotification::Unique(response)) => {
-+                        match *response {
-+                            Ok(res) => match res.into_fbs_bytes() {
-+                                Ok(b) => bytes::Bytes::from(b),
-+                                Err(err) => {
-+                                    notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
-+                                    return Err(err.into());
-+                                }
-+                            },
-+                            Err(err) => bytes::Bytes::from(encode_client_error_fbs(&err)),
-+                        }
-+                    }
-+                    (EncodingProtocol::Native, HostNotification::Unique(response)) => {
-+                        match bincode::serialize(&*response) {
-+                            Ok(b) => bytes::Bytes::from(b),
-+                            Err(err) => {
-+                                notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
-+                                return Err(err.into());
-+ 
-```
-
-**File**: `crates/core/src/contract.rs` (modified, +134/-14)
-```diff
-@@ -8310,6 +8310,7 @@ where
-             client_id,
-             summary,
-             subscriber_listener,
-+            user,
-         } => {
-             // #4681: surface a registration failure to the client instead of
-             // returning a success response that client_events.rs would convert
-@@ -8320,15 +8321,21 @@ where
-                 client_id,
-                 subscriber_listener,
-                 summary,
-+                user,
+ impl VerifyReleaseCommand {
+     pub fn run(&self) -> Result<()> {
+         if let Err(alg) = release_keys::build_supports_required() {
+@@ -565,8 +569,7 @@ impl VerifyReleaseCommand {
              );
-             if let Err(err) = &result {
--                tracing::warn!(
--                    contract = %key,
--                    client = %client_id,
--                    error = %err,
--                    phase = "registration_failed",
--                    "Error registering subscriber listener"
--                );
-+                static REG_ERR_LOG: crate::util::log_limiter::LogLimiter =
-+                    crate::util::log_limiter::LogLimiter::once_a_minute();
-+                if let Some(suppressed) = REG_ERR_LOG.permit() {
-+                    tracing::warn!(
-+                        contract = %key,
-+                        client = %client_id,
-+                        error = %err,
-+                        suppressed,
-+                        phase = "registration_failed",
-+                        "Error registering subscriber listener (logged at most once a minute)"
-+                    );
-+                }
-             }
- 
-             // If the caller disconnected, just log and continue.
-@@ -11235,6 +11242,7 @@ mod tests {
-                 client_id: crate::client_events::ClientId::next(),
-                 summary: None,
-                 subscriber_listener: tokio::sync::mpsc::channel(64).0,
-+                user: None,
-             },
-         )
-         .await;
-@@ -13439,6 +13447,7 @@ mod hol_4391_tests {
-     /// success response, which `client_events.rs` converted into a fake
-     /// successful subscribe.
-     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+    #[serial_test::serial(subscriber_logs)]
-     async fn register_subscriber_listener_surfaces_registration_failure() {
-         use crate::contract::executor::{ContractExecutor, MAX_SUBSCRIBERS_PER_CONTRACT};
- 
-@@ -13458,6 +13467,7 @@ mod hol_4391_tests {
-                     crate::client_events::ClientId::next(),
-                     tx,
-                     None,
-+                    None,
-                 )
-                 .expect("registration within limit should succeed");
          }
-@@ -13470,6 +13480,7 @@ mod hol_4391_tests {
-             client_id: crate::client_events::ClientId::next(),
-             summary: None,
-             subscriber_listener: tx,
-+            user: None,
-         };
-         let send_fut = send_halve.send_to_handler(event);
-         let recv_fut = async {
-@@ -13502,6 +13513,115 @@ mod hol_4391_tests {
-         }
+         println!(
+-            "OK: {} in {} verified by the {} key set (Ed25519 + ML-DSA-87)",
+-            SIGSET_ASSET,
++            "{VERIFY_RELEASE_OK}{} verified by the {} key set (Ed25519 + ML-DSA-87)",
+             self.dir.display(),
+             role.name()
+         );
+@@ -1387,8 +1390,8 @@ impl UpdateCommand {
+         // downgrading to an unverified install — a signed manifest whose
+         // signature we merely failed to retrieve must not be trusted.
+         // Only the hybrid signature set is read. The legacy raw-Ed25519
+-        // `SHA256SUMS.txt.sig` is still published for older nodes and the
+-        // scripts, but this binary does not trust it on its own (#6564).
++        // `SHA256SUMS.txt.sig` is still published for older nodes and
++        // `install.ps1`, but this binary does not trust it on its own (#6564).
+         let signature = match release.assets.iter().find(|a| a.name == SIGSET_ASSET) {
+             Some(sig_asset) => Some(
+                 download_bytes(&sig_asset.browser_download_url)
+@@ -6809,61 +6812,47 @@ done
+             .expect("baked-in release public key must be a valid ed25519 point");
      }
  
-+    /// Verify that `handle_contract_event` forwards `RegisterSubscriberListener.user`
-+    /// verbatim into `executor().register_contract_notifier`: after saturating
-+    /// one hosted user's 256 slots, a different hosted user succeeds through the
-+    /// handler hop, while the same hosted user hits the per-user cap and a
-+    /// tokenless (`user: None`) caller hits the non-hosted 256 cap.
-+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+    #[serial_test::serial(subscriber_logs)]
-+    async fn register_subscriber_listener_forwards_hosted_user_to_executor() {
-+        use crate::contract::executor::{ContractExecutor, MAX_SUBSCRIBERS_PER_CONTRACT};
-+        use crate::wasm_runtime::UserSecretContext;
-+
-+        let (mut send_halve, rcv_halve, _) = handler::contract_handler_channel();
-+        let mut handler =
-+            MockWasmContractHandler::new_test(rcv_halve, None, "reg_hosted_hop").await;
-+        let instance_id = *make_contract(b"reg_hosted_hop").key().id();
-+
-+        let user_a = *UserSecretContext::from_token(b"handler-hop-user-a").user_id();
-+        let user_b = *UserSecretContext::from_token(b"handler-hop-user-b").user_id();
-+
-+        let mut receivers = Vec::with_capacity(MAX_SUBSCRIBERS_PER_CONTRACT + 1);
-+        for _ in 0..MAX_SUBSCRIBERS_PER_CONTRACT {
-+            let (tx, rx) = tokio::sync::mpsc::channel(64);
-+            handler
-+                .executor()
-+                .register_contract_notifier(
-+                    instance_id,
-+                    crate::client_events::ClientId::next(),
-+                    tx,
-+                    None,
-+                    Some(user_a),
-+                )
-+                .expect("registration within user_a cap should succeed");
-+            receivers.push(rx);
-+        }
-+
-+        async fn dispatch_reg(
-+            send_halve: &mut handler::ContractHandlerChannel<handler::SenderHalve>,
-+            handler: &mut MockWasmContractHandler,
-+            instance_id: freenet_stdlib::prelude::ContractInstanceId,
-+            user: Option<crate::wasm_runtime::UserId>,
-+        ) -> (
-+            Result<(), Box<freenet_stdlib
-```
-
-**File**: `crates/core/src/contract/capability_loop_tests.rs` (modified, +10/-9)
-```diff
-@@ -3973,7 +3973,7 @@ fn listen(
-     app: Option<ContractInstanceId>,
- ) -> (
-     crate::client_events::ClientId,
--    tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
-+    tokio::sync::mpsc::Receiver<crate::client_events::HostNotification>,
- ) {
-     let client = crate::client_events::ClientId::next();
-     let (tx, rx) = tokio::sync::mpsc::channel(8);
-@@ -3992,16 +3992,17 @@ fn listen(
- }
- 
- fn payloads(
--    rx: &mut tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
-+    rx: &mut tokio::sync::mpsc::Receiver<crate::client_events::HostNotification>,
- ) -> Vec<Vec<u8>> {
-     let mut out = Vec::new();
--    while let Ok(Ok(freenet_stdlib::client_api::HostResponse::DelegateResponse {
--        values, ..
--    })) = rx.try_recv()
--    {
--        for v in values {
--            if let OutboundDelegateMsg::ApplicationMessage(m) = v {
--                out.push(m.payload);
-+    while let Ok(msg) = rx.try_recv() {
-+        if let Ok(freenet_stdlib::client_api::HostResponse::DelegateResponse { values, .. }) =
-+            msg.as_result()
-+        {
-+            for v in values {
-+                if let OutboundDelegateMsg::ApplicationMessage(m) = v {
-+                    out.push(m.payload.clone());
-+                }
-             }
-         }
-     }
-```
-
----
-
-### Incident Patch 3: `4f8de139` (2026-12-27)
-**Commit Message**: fix(server): require own origin and JSON content type on pull-import (#6961)
-
-**File**: `crates/core/src/server/client_api/app_grants.rs` (modified, +3/-11)
-```diff
-@@ -222,8 +222,8 @@ use tokio_util::sync::CancellationToken;
- 
- use super::hosted_export::ExportOpManagerHandle;
- use super::permission_prompts::{
--    host_is_loopback, html_escape, origin_is_exactly_same_origin, peer_is_loopback,
--    refuse_when_hosted,
-+    host_is_loopback, html_escape, is_json_content_type, origin_is_exactly_same_origin,
-+    peer_is_loopback, refuse_when_hosted,
- };
- use crate::client_events::AuthToken;
- use crate::contract::delegate_capabilities::{
-@@ -1035,15 +1035,7 @@ fn parse_json_body<T: serde::de::DeserializeOwned>(
-     headers: &HeaderMap,
-     body: &[u8],
- ) -> Result<T, Box<Response>> {
--    let is_json = headers
--        .get(axum::http::header::CONTENT_TYPE)
--        .and_then(|v| v.to_str().ok())
--        .is_some_and(|v| {
--            v.split(';')
--                .next()
--                .is_some_and(|m| m.trim().eq_ignore_ascii_case("application/json"))
--        });
--    if !is_json {
-+    if !is_json_content_type(headers) {
-         return Err(Box::new(refuse(
-             StatusCode::UNSUPPORTED_MEDIA_TYPE,
-             "expected application/json",
-```
-
-**File**: `crates/core/src/server/client_api/bandwidth_limit.rs` (modified, +2/-10)
-```diff
-@@ -16,15 +16,15 @@
- use std::net::SocketAddr;
- 
- use axum::extract::{ConnectInfo, DefaultBodyLimit};
--use axum::http::{HeaderMap, StatusCode};
-+use axum::http::StatusCode;
- use axum::response::{IntoResponse, Response};
- use axum::routing::post;
- use axum::{Json, Router};
- use serde::{Deserialize, Deserializer, Serialize};
- 
- use super::hosted_export::ExportOpManagerHandle;
- use super::hosted_import::{import_gate_or_reject, refuse_on_hosted_node};
--use super::permission_prompts::origin_is_exactly_same_origin;
-+use super::permission_prompts::{is_json_content_type, origin_is_exactly_same_origin};
- use super::{ApiVersion, OriginContractMap};
- use crate::server::{AllowedHosts, AllowedSourceCidrs};
- use crate::transport::live_bandwidth::LiveBandwidthError;
-@@ -71,14 +71,6 @@ pub(super) fn routes(version: ApiVersion) -> Router {
-         .layer(DefaultBodyLimit::max(MAX_REQUEST_BYTES))
- }
- 
--fn is_json_content_type(headers: &HeaderMap) -> bool {
--    headers
--        .get(axum::http::header::CONTENT_TYPE)
--        .and_then(|v| v.to_str().ok())
--        .and_then(|v| v.split(';').next())
--        .is_some_and(|media| media.trim().eq_ignore_ascii_case("application/json"))
--}
+-    /// The container images verify the release manifest at BUILD time, before
+-    /// the freenet binary is ever in the image, so they cannot reuse
+-    /// [`FREENET_RELEASE_PUBKEY`] and carry their own DER copies of the same
+-    /// key (`docker/freenet-node/` and `docker/freenet-gateway/`).
+-    ///
+-    /// Multiple copies of a key are exactly the shape that rots: rotating the
+-    /// signing key and updating only this file would leave image builds failing
+-    /// signature verification, with an error that points at the download rather
+-    /// than at the stale key. Pin them together so the rotation fails here, in
+-    /// CI, instead.
++    /// `docker/freenet-node/release-signing-key.der` is the same key for
++    /// `openssl` and for the release workflows. Rotating the signing key and
++    /// missing that copy must fail here rather than in a release.
+     #[test]
+-    fn release_pubkey_matches_docker_image_key() {
+-        let docker_keys: &[(&str, &[u8])] = &[
+-            (
+-                "docker/freenet-node/release-signing-key.der",
+-                include_bytes!("../../../../../docker/freenet-node/release-signing-key.der"),
+-            ),
+-            (
+-                "docker/freenet-gateway/release-signing-key.der",
+-                include_bytes!("../../../../../docker/freenet-gateway/release-signing-key.der"),
+-            ),
+-        ];
 -
- async fn set_bandwidth_limit_handler(req: axum::extract::Request) -> Response {
-     if refuse_on_hosted_node(req.extensions()).is_some() {
-         return (
++    fn release_pubkey_matches_committed_der_key() {
+         // SubjectPublicKeyInfo for ed25519: a fixed 12-byte header (the
+         // AlgorithmIdentifier for id-Ed25519) followed by the raw 32-byte key.
+-        // Stored as DER rather than PEM so this comparison is a plain byte
+-        // check with no base64 dependency, and so `openssl pkeyutl -keyform
+-        // DER` in the Dockerfiles can read the very same file.
+         const ED25519_SPKI_PREFIX: [u8; 12] = [
+             0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00,
+         ];
+-        for (path, der) in docker
 ```
 
-**File**: `crates/core/src/server/client_api/hosted_import.rs` (modified, +19/-9)
+**File**: `crates/core/src/bin/commands/update/release_keys.rs` (modified, +2/-2)
 ```diff
-@@ -30,10 +30,10 @@
- //! HTTP API. The receiving node is a NORMAL single-user node (hosted mode OFF)
- //! importing into [`crate::wasm_runtime::secrets_store::SecretScope::Local`], so
- //! it does NOT reuse the hosted-export token gate (which needs hosted ON + a
--//! per-user token). Instead it must be reachable ONLY from the node's own
--//! dashboard/shell origin over loopback — NEVER from a per-contract `AuthToken`
--//! origin or a sandboxed contract iframe. The gate ([`import_gate_or_reject`])
--//! enforces, in order:
-+//! per-user token). Instead it must be reachable ONLY over loopback, from a
-+//! trusted origin and with the bundle key header — NEVER from a per-contract
-+//! `AuthToken` origin or a sandboxed contract iframe. The gate
-+//! ([`import_gate_or_reject`]) enforces, in order:
+@@ -19,8 +19,8 @@
  //!
- //! 1. **Loopback source IP**, read from the kernel-set `ConnectInfo<SocketAddr>`
- //!    (not spoofable off-host). A MISSING `ConnectInfo` (only in unit tests that
-@@ -180,8 +180,15 @@ pub(crate) fn refuse_on_hosted_node(extensions: &axum::http::Extensions) -> Opti
- ///
- /// `pub(crate)` so the magic-link migration's local `pull-import` endpoint
- /// (`hosted_migrate`) — which also WRITES secrets into the local store from a
--/// same-origin dashboard POST — reuses this EXACT gate rather than duplicating
-+/// same-origin dashboard POST — starts from this gate rather than duplicating
- /// (and drifting from) the loopback + trusted-origin + no-contract-token checks.
-+///
-+/// The origin check here accepts any trusted origin, not only the node's own.
-+/// `POST /import` also requires the [`BUNDLE_KEY_HEADER`] header. An endpoint
-+/// with no such header must add
-+/// [`super::permission_prompts::origin_is_exactly_same_origin`] and
-+/// [`super::permission_prompts::is_json_content_type`] after this gate, as
-+/// `pull-import`, `bandwidth_limit` and `telemetry` do.
- pub(crate) fn import_gate_or_reject(
-     headers: &HeaderMap,
-     source_ip: Option<IpAddr>,
-@@ -243,8 +250,9 @@ pub(crate) fn import_gate_or_reject(
-     // `freenet secrets import --live` CLI, curl in a migration script) omits it
-     // entirely. "Reject when missing" would break those clients; "enforce only
-     // when present" is weaker and needs a deliberate call. Left as a follow-up
--    // decision rather than a silent default. Until then the Origin gate (#2) is
--    // the CSRF boundary.
-+    // decision rather than a silent default. Until then the CSRF boundary is the
-+    // Origin gate (#2) plus what each endpoint requires after it (see the doc
-+    // comment above).
- 
-     Ok(())
- }
-@@ -541,8 +549,8 @@ mod tests {
- 
-     /// On a hosted node the live import and the migration pull-import are
-     /// refused, from a request that would otherwise pass their gate (loopback
--    /// source, localhost origin). On a node that is not hosted the same
--    /// request is not refused by this rule.
-+    /// source, the node's own origin, JSON). On a node that is not hosted the
-+    /// same request is not refused by this rule.
-     ///
-     /// FALSIFY by removing the `refuse_on_hosted_node` call from either
-     /// handler: that route answers with something else.
-@@ -553,7 +561,9 @@ mod tests {
- 
-         let request = |path: &str| {
-             axum::http::Request::post(path)
-+                .header("host", "localhost")
-                 .header("origin", "http://localhost")
-+                .header("content-type", "application/json")
-                 .extension(ConnectInfo(SocketAddr::from(([127, 0, 0, 1], 40000))))
-                 .body(Body::empty())
-                 .unwrap()
-```
-
-**File**: `crates/core/src/server/client_api/hosted_migrate.rs` (modified, +190/-11)
-```diff
-@@ -25,11 +25,13 @@
- //!    defeating drive-by / CSRF navigation to the link.
+ //! The legacy `SHA256SUMS.txt.sig` (a raw Ed25519 signature over the manifest
+ //! bytes) is still published for nodes older than this code, for
+-//! `scripts/install.sh`, `scripts/install.ps1`, `scripts/gateway-auto-update.sh`
+-//! and the Docker image builds. This binary does not read it. Rolling back to
++//! `scripts/install.ps1`, and for copies of `scripts/install.sh` and
++//! `scripts/gateway-auto-update.sh` from 1.0.3 and older. This binary does not read it. Rolling back to
+ //! a release that predates this code therefore means classical (Ed25519-only)
+ //! checks, which is why `.sig` must stay published and correct.
  //!
- //! 4. **Local PULL-IMPORT** — `POST /v{1,2}/hosted/pull-import` (on the user's
--//!    own peer). Gated by the SAME loopback + trusted-origin gate as the live
--//!    import (`hosted_import`), so only the node's own dashboard/confirmation
--//!    page can drive it. Fetches the bundle over HTTPS from an ALLOWLISTED
--//!    source (`web.freenet.org` or `try.freenet.org`, https, default port) — a strict SSRF
--//!    guard — then imports it into `Local` with `overwrite=false`
-+//!    own peer). Passes the live import's gate (`hosted_import`: loopback,
-+//!    trusted origin, no per-contract token), then requires the node's own exact
-+//!    origin and a JSON content type, as `bandwidth_limit` and `telemetry` do,
-+//!    so in a browser only a page on the node's own origin can drive it.
-+//!    Fetches the bundle over HTTPS from an ALLOWLISTED source
-+//!    (`web.freenet.org` or `try.freenet.org`, https, default port) — a strict SSRF guard — then
-+//!    imports it into `Local` with `overwrite=false`
- //!    (NON-DESTRUCTIVE: a secret already present locally is kept and reported
- //!    in `skipped`, never clobbered; a delegate's own list of what it holds is
- //!    combined with the bundle's instead, so the app can find the moved data).
-@@ -83,6 +85,7 @@ use super::hosted_import::{
-     BUNDLE_KEY_HEADER, BUNDLE_KEY_KIND_HEADER, MAX_IMPORT_BUNDLE_BYTES, import_gate_or_reject,
-     run_import,
- };
-+use super::permission_prompts::{is_json_content_type, origin_is_exactly_same_origin};
- use super::{ApiVersion, OriginContractMap};
- 
- /// How long a minted migration pull token stays valid. A focused "do it now"
-@@ -590,9 +593,9 @@ struct PullImportRequest {
- }
- 
- /// `POST /v{1,2}/hosted/pull-import` — the local peer fetches the bundle from
--/// the allowlisted hosting node and imports it (non-destructively). Gated by the
--/// SAME loopback + trusted-origin gate as the live import, so only the node's
--/// own confirmation page can drive it.
-+/// the allowlisted hosting node and imports it (non-destructively). Requires the
-+/// live import's gate, the node's own exact origin and a JSON content type, all
-+/// before the body is read or anything is fetched.
- async fn pull_import_handler(req: axum::extract::Request) -> Response {
-     // The pull-import writes the node-local scope, like the live import.
-     if let Some(refused) = super::hosted_import::refuse_on_hosted_node(req.extensions()) {
-@@ -609,9 +612,9 @@ async fn pull_import_handler(req: axum::extract::Request) -> Response {
-     let allowed_source_cidrs = parts.extensions.get::<AllowedSourceCidrs>();
-     let origin_contracts = parts.extensions.get::<OriginContractMap>();
- 
--    // Reuse the live-import gate verbatim: loopback + trusted first-party origin
--    // + no per-contract token. This is what makes the pull-import CSRF-safe (a
--    // sandboxed contract iframe presents Origin: null and is rejected).
-+    // The live-import gate: loopback + trusted origin + no per-contract token (a
-+    // sandboxed contract iframe presents Origin: null and is rejected). The two
-+    // checks after it narrow this to the node's own origin.
-     if let Err((status, reason)) = import_gate_or_reject(
-         headers,
-         source_ip,
-@@ -624,6 +627,28 @@ async fn pull_import_handler(req: axum::extract::Request) -> Response {
-         return (status, reason).into_response();
-     }
- 
-+    // The live import also needs a bundle key header; this endpoint does not, so
-+    // it requires the exact origin and a JSON body, as `bandwidth_limit` and
-+    // `telemetry` do.
-+    if !origin_is_exactly_same_origin(headers) {
-+        tracing::warn!(
-+            source_ip = ?source_ip,
-+            "Rejected migration pull-import: Origin is not the node's own"
-+        );
-+        return (
-+            StatusCode::FORBIDDEN,
-+            "import must come from this node's own import page",
-+        )
-+            .into_response();
-+    }
-+    if !is_json_content_type(headers) {
-+        return (
-+            StatusCode::UNSUPPORTED_MEDIA_TYPE,
-+            "Content-Type must be application/json",
-+        )
-+            .into_response();
-+    }
-+
-     let op_manager = parts
-         .extensions
-         .get::<ExportOpManagerHandle>()
-@@ -823,6 +848,160 @@ mod tests {
-         UserId::new([tag; 32])
-     }
- 
-+    /// POST a well-formed pull-import body through the `version` router from a
-+    /// loopback connection, returning the status and body text.
-+    ///
-+    /// No node is registered behind this router, so a request that passes every
-+    /// check answers 503 from the readiness step. That step runs before the body
-+    /// is read and before any fetch, so a 403 or 415 here was decided earlier
-+    /// than both.
-+    async fn post_pull_import(
-+        version: ApiVersion,
-+        host: &str,
-+        origin: Option<&str>,
-+        content_type: Option<&str>,
-+    ) -> (StatusCode, Stri
 ```
 
-**File**: `crates/core/src/server/client_api/permission_prompts.rs` (modified, +18/-4)
+**File**: `docker/freenet-gateway/Dockerfile` (modified, +24/-29)
 ```diff
-@@ -1336,10 +1336,14 @@ fn origin_matches_allowed_host(
- /// True iff the request carries an `Origin` whose authority is byte-equal
- /// (case-insensitively) to its `Host` header — i.e. exact same-origin.
- ///
--/// This is STRICTER than [`is_caller_trusted`] and exists solely for the
--/// permission-event WebSocket. `is_origin_trusted` accepts any localhost
--/// origin on ANY port, and on the SSE path that leniency was harmless because
--/// the trusted branch deliberately sets no `Access-Control-Allow-Origin` (see
-+/// This is STRICTER than [`is_caller_trusted`]. It was written for the
-+/// permission-event WebSocket, which the rest of this comment describes; the
-+/// node's own state-changing JSON endpoints (`bandwidth_limit`, `telemetry` and
-+/// the pull-import in `hosted_migrate`) and the approve and revoke actions in
-+/// `app_grants` require it too.
-+///
-+/// `is_origin_trusted` accepts any localhost origin on ANY port, and on the SSE
-+/// path that leniency was harmless because the trusted branch deliberately sets no `Access-Control-Allow-Origin` (see
- /// the rationale on [`pending_prompts`]): a page on `http://localhost:3000`
- /// passed the server gate but the BROWSER withheld the body. CORS was doing
- /// the real enforcement.
-@@ -1392,6 +1396,16 @@ pub(super) fn origin_is_exactly_same_origin(headers: &HeaderMap) -> bool {
-     origin_scheme_matches_forwarded_proto(headers, origin)
- }
+@@ -4,8 +4,8 @@
+ #
+ # The gateway binary is NOT rebuilt from source here. It is the exact
+ # statically-linked musl artifact published on the GitHub release, verified
+-# against that release's SHA256SUMS.txt manifest and the manifest's ed25519
+-# signature.
++# against that release's SHA256SUMS.txt manifest and the manifest's
++# signatures.
  
-+/// True iff the request declares its body as `application/json` (parameters such
-+/// as `charset` are allowed). A missing `Content-Type` is not JSON.
-+pub(super) fn is_json_content_type(headers: &HeaderMap) -> bool {
-+    headers
-+        .get(axum::http::header::CONTENT_TYPE)
-+        .and_then(|v| v.to_str().ok())
-+        .and_then(|v| v.split(';').next())
-+        .is_some_and(|media| media.trim().eq_ignore_ascii_case("application/json"))
-+}
-+
- /// The `Host` header carries no scheme, so an authority comparison alone treats
- /// `http://h` and `https://h` as the same origin. They are NOT the same origin,
- /// and on the reverse-proxy deployment `config.rs` documents as supported the
-```
-
-**File**: `crates/core/src/server/client_api/telemetry.rs` (modified, +2/-10)
-```diff
-@@ -16,15 +16,15 @@
- use std::net::SocketAddr;
+ ARG FREENET_VERSION=latest
  
- use axum::extract::{ConnectInfo, DefaultBodyLimit};
--use axum::http::{HeaderMap, StatusCode};
-+use axum::http::StatusCode;
- use axum::response::{IntoResponse, Response};
- use axum::routing::post;
- use axum::{Json, Router};
- use serde::{Deserialize, Serialize};
+@@ -22,16 +22,8 @@ RUN apt-get update \
+     && apt-get install -y --no-install-recommends \
+         ca-certificates \
+         curl \
+-        openssl \
+     && rm -rf /var/lib/apt/lists/*
  
- use super::hosted_export::ExportOpManagerHandle;
- use super::hosted_import::{import_gate_or_reject, refuse_on_hosted_node};
--use super::permission_prompts::origin_is_exactly_same_origin;
-+use super::permission_prompts::{is_json_content_type, origin_is_exactly_same_origin};
- use super::{ApiVersion, OriginContractMap};
- use crate::server::{AllowedHosts, AllowedSourceCidrs};
- 
-@@ -53,14 +53,6 @@ pub(super) fn routes(version: ApiVersion) -> Router {
-         .layer(DefaultBodyLimit::max(MAX_REQUEST_BYTES))
- }
- 
--fn is_json_content_type(headers: &HeaderMap) -> bool {
--    headers
--        .get(axum::http::header::CONTENT_TYPE)
--        .and_then(|v| v.to_str().ok())
--        .and_then(|v| v.split(';').next())
--        .is_some_and(|media| media.trim().eq_ignore_ascii_case("application/json"))
--}
+-# Public half of the release-signing key. The private half exists only as the
+-# FREENET_RELEASE_SIGNING_KEY CI secret. Pinned against the copy compiled into
+-# the binary by `release_pubkey_matches_docker_image_key` in
+-# crates/core/src/bin/commands/update.rs, so a key rotation that misses this
+-# file fails CI rather than breaking image builds with a bad signature.
+-COPY release-signing-key.der /etc/freenet/release-signing-key.der
 -
- async fn set_telemetry_preference_handler(req: axum::extract::Request) -> Response {
-     if refuse_on_hosted_node(req.extensions()).is_some() {
-         return (
-```
-
-**File**: `crates/core/tests/playwright/tests/hosted-import-page.spec.ts` (modified, +19/-3)
-```diff
-@@ -1,9 +1,9 @@
- import { test, expect, type Page } from "@playwright/test";
- 
- // The "Move to my peer" confirmation page, `/hosted/import`: what it tells the
--// user after the import. The import itself is stubbed, because the node pulls
--// only from the public hosting node. What the node does with a bundle is
--// covered by the `secret_export` unit tests.
-+// user after the import. The import itself is stubbed (except in the last test),
-+// because the node pulls only from the public hosting node. What the node does
-+// with a bundle is covered by the `secret_export` unit tests.
- 
- const shellUrl = process.env.FREENET_SHELL_URL;
- 
-@@ -68,4 +68,20 @@ test.describe("hosted import page", () => {
-     await expect(status).toHaveText("node is busy; retry the import shortly");
-     await expect(page.locator("#import-btn")).toBeEnabled();
-   });
-+
-+  // Not stubbed: the node answers. It checks the source only after the origin
-+  // and content type, so this reason means the page's own request passed both.
-+  // The source is not a hosting node, so nothing is fetched.
-+  test("the page's own request passes the node's request checks", async ({
-+    page,
-+  }) => {
-+    const url = new URL("/hosted/import", shellUrl!);
-+    url.searchParams.set("source", "https://example.com");
-+    url.searchParams.set("pt", "abc123");
-+    await page.goto(url.href);
-+    await page.locator("#import-btn").click();
-+    await expect(page.locator("#status")).toHaveText(
-+      "migration source is not an allowed origin",
-+    );
-+  });
- });
+ RUN set -eu; \
+     case "${TARGETARCH:-amd64}" in \
+         amd64) rust_target='x86_64-unknown-linux-musl' ;; \
+@@ -49,26 +41,29 @@ RUN set -eu; \
+     echo "Fetching ${asset} from ${base}"; \
+     curl -fsSL --retry 5 --retry-delay 2 -o "${asset}" "${base}/${asset}"; \
+     curl -fsSL --retry 5 --retry-delay 2 -o SHA256SUMS.txt "${base}/SHA256SUMS.txt"; \
+-    # Signature handling mirrors the node's own updater, which sets
+-    # REQUIRE_RELEASE_SIGNATURE = true: every release must publish a valid
+-    # SHA256SUMS.txt.sig. The manifest is the trust root here, since
+-    # `sha256sum -c` is only as good as the SHA256SUMS.txt it reads. Any
+-    # non-200 status (including 404, 403 rate limits, proxy/TLS errors, or DNS
+-    # blips) aborts the build so no unverified image can be produced.
+-    sig_status="$(curl -sSL --retry 3 --retry-delay 2 \
+-        -o SHA256SUMS.txt.sig -w '%{http_code}' \
+-        "${base}/SHA256SUMS.txt.sig" || echo 000)"; \
+-    case "${sig_status}" in \
+-        200) \
+-            openssl pkeyutl -verify -pubin -keyform DER \
+-                -inkey /etc/freenet/release-signing-key.der \
+-                -rawin -in SHA256SUMS.txt -sigfile SHA256SUMS.txt.sig; \
+-            echo "Release manifest signature verified"; \
+-            echo verified > /tmp/signature-status ;; \
+-        *) \
+-            echo "ERROR: could not fetch SHA256SUMS.txt.sig (HTTP ${sig_status}); refusing to build an unverified image" >&2; \
+-            exit 1 ;; \
++    curl -fsSL --retry 5 --retry-delay 2 -o SHA256SUMS.txt.sigset "${base}/SHA256SUMS.txt.sigset"; \
++    # The manifest is the trust root here: `sha256sum -c` is only as good as the
++    # SHA256SUMS.txt it reads. Like the node's own updater, require both its
++    # Ed25519 and its post-quantum ML-DSA-87 signature. Debian's openssl cannot
++    # check the second, so a pinned Freenet release checks both. It is trusted
++    # because its archive has the SHA-256 below. The same pins are in
++    # scripts/install.sh, which explains them; scripts/test-install-sh.sh fails
++    # if they differ. Any failure stops the build.
++    verifier_version='1.0.3'; \
++    case "$(uname -m)" in \
++        x86_64) verifier_target='x86_64-unknown-linux-musl'; verifier_sha256='7ee84517ae6ac28bbca5551b4eda224289fe386af52e1655d7d588a69d48444d' ;; \
++        aarch64) verifier_target='aarch64-unknown-linux-musl'; verifier_sha256='e06d86b50cecf8320deaff25bb2f87b309d6b7cee04986436fd02f9a9610db20' ;; \
++        *) echo "no release verifier for build machine: $(uname -m)" >&2; exit 1 ;; \
+     esac; \
++    mkdir /tmp/verifier; \
++    curl -fsSL --retry 5 --retry-delay 2 -o /tmp/verifier/verifier.tar.gz \
++        "${base_url}/download/v${verifier_version}/freenet-${verifier_target}.tar.gz"; \
++    echo "${verifier_sha256}  /tmp/verifier/verifier.tar.gz" | sha256sum -c -; \
++    tar xzf /tmp/verifier/verifier.tar.gz -C /tmp/verifier; \
++    chmod 0755 /tmp/verifier/freenet; \
++    /tmp/verifier/freenet verify-release /tmp \
++        || { echo "ERROR: the signatures of SHA256SUMS.txt are not good; refusing to build an unverified image" >&2; exit 1; }; \
++    echo verified > /tmp/signature-status; \
+     # Reduce the manifest to our one asset with an exact filename match on $2
+     # (stripping optional binary-mode '*'), asserting exactly one line matches
+     # before running sha256sum -c.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6962** (2026-12-27): fix(subscribe): get the newer state from the peer that answers a subscribe (@sanity)
-- **PR #6961** (2026-12-27): fix(server): require own origin and JSON content type on pull-import (@sanity)
-- **PR #6960** (2026-12-26): fix(server): back off and pause hidden fallback permission polling (@sanity)
-- **PR #6958** (2026-12-26): docs: rank install, update and service failures high in triage (@sanity)
-- **PR #6956** (2026-12-27): fix(hosted): raise per-contract subscriber cap to 4096 with 256 per-user cap (@sanity)
-- **PR #6953** (2026-12-26): fix(hosting): keep contracts until relayed subscribers register (@sanity)
+- **PR #7105** (2027-01-01): fix(delegates): one hosted user's wait no longer holds up others (@sanity)
+- **PR #7104** (2027-01-01): feat(release): require the post-quantum signature in install scripts, gateway updates and Docker builds (@sanity)
+- **PR #7103** (2027-01-01): feat(connect): let IPv6-only nodes use the network through gateways (@sanity)
+- **PR #7102** (2027-01-01): fix: start on Windows without the Visual C++ runtime (@sanity)
+- **PR #7093** (2027-01-01): fix(service): start a macOS agent that is loaded but stopped (@sanity)
+- **PR #7089** (2027-01-01): fix(ring): rank peers by what they can give when making room for summaries (@sanity)
 
 ---
 
@@ -2914,41 +2686,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. subscribe): get the newer state from the peer that answers a subscribe
+## X. delegates): one hosted user's wait no longer holds up others
 
 **RULE**:
-When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/contracts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebd94534`: subscribe): get the newer state from the peer that answers a subscribe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e00fff2`: delegates): one hosted user's wait no longer holds up others. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/contracts.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### State check after a subscribe (`node::spawn_subscribe_state_check`)
-
-`Subscribed` carries no state, so `finalize_originator_subscribe` ends every
-subscribe and renewal answered over the ring by sending the upstream one digest
-of our summary (#6841). The upstream's `SummaryDigests` arm does the rest: equal
-digests send nothing, and a subscriber found behind gets the targeted heal. Keep
-it digest-only (a full-bytes fallback would ship a summary on every ~6 min
-renewal), spawned (it must not delay the subscribe's completion), and never
-replace it with an unconditional state send. A relay that forwarded a subscribe
-sends none: it fetches the state from the responder.
-
+    or when a park was refused at a cap (node-wide, or one hosted user's
+    share). Falling back means
+    write would be worse. Exception: a hosted user's PROMPT is answered as
+    unanswered instead, since the loop it would hold is every user's.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    or when a park was refused at the node-wide cap. Falling back means
+    write would be worse.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebd94534` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e00fff2` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

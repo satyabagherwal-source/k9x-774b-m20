@@ -25582,5 +25582,17 @@
     "qualityScore": 1156,
     "verifiedOrg": false,
     "discoveredAt": "2027-01-01T12:20:18.080Z"
+  },
+  {
+    "name": "Agnes-AI/Agnes-3.1-Pro",
+    "fullName": "Agnes-AI/Agnes-3.1-Pro",
+    "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Agnes-AI/Agnes-3.1-Pro (163 likes, 65 downloads)",
+    "likes": 163,
+    "downloads": 65,
+    "qualityScore": 1695,
+    "discoveredAt": "2027-01-01T14:02:20.384Z"
   }
 ]

@@ -23411,3 +23411,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-amazon-fmr-ergo` | `https://huggingface.co/Amazon-FMR/Ergo` | `hf-amazon-` | Multi-dimensional audit evidence | 2027-01-01T13:45:15.546Z |
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `64d0213f` | Multi-dimensional audit evidence | 2027-01-01T13:45:17.172Z |
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `a554d199` | Multi-dimensional audit evidence | 2027-01-01T13:45:25.161Z |
+| `learn-huggingface-agnes-ai-agnes-3-1-pro` | `https://huggingface.co/Agnes-AI/Agnes-3.1-Pro` | `hf-agnes-a` | Multi-dimensional audit evidence | 2027-01-01T14:04:37.859Z |
+| `learn-huggingface-google-cellgemma-e4b` | `https://huggingface.co/google/cellgemma-e4b` | `hf-google-` | Multi-dimensional audit evidence | 2027-01-01T14:04:38.463Z |
+| `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `407286a1` | Multi-dimensional audit evidence | 2027-01-01T14:04:45.444Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `2e00fff2` | Multi-dimensional audit evidence | 2027-01-01T14:04:50.463Z |
+| `learn-dom-d-09465f7a` | `project://hf-agnes-ai-agnes-3.1-pro` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-pro-learnings.md` | 2027-01-01T14:05:29.151Z |

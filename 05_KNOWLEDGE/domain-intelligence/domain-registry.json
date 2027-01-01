@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T13:45:39.478Z",
-  "total_records": 5174,
+  "last_updated": "2027-01-01T14:05:34.538Z",
+  "total_records": 5177,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1620,
+      "total": 1623,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1778,7 +1778,10 @@
         "domain_intelligence-research-knowledge-intelligence-riverai-org-river-1-base-core-invariants",
         "DOM-D-1E20AADC",
         "domain_intelligence-research-knowledge-intelligence-hf-riverai-org-river-1-base-learnings-core-invar",
-        "DOM-D-63E92EC5"
+        "DOM-D-63E92EC5",
+        "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-pro-core-invariants",
+        "DOM-D-09465F7A",
+        "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-pro-learnings-core-invaria"
       ]
     },
     "E": {
@@ -12540,8 +12543,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "051bca22c63e8e7eb93ba3d14a882efe073c6d129f885c83d7e735c052502ab6",
-      "created_at": "2027-01-01T04:27:05.618Z"
+      "content_hash": "36dd62c102e53deb93b72cc0cd220025ed044ee1313d496d2a36031461ece6eb",
+      "created_at": "2027-01-01T14:04:51.414Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -55651,8 +55654,8 @@
       "title": "Research & Knowledge Intelligence: google/cellgemma-e4b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-research-knowledge-intelligence-google-cellgemma-e4b-cor.md",
       "repository": "google/cellgemma-e4b",
-      "content_hash": "95064154b6f07cb64c8db3a1a6833bf390f0312db69107d526d7ce179603c1ee",
-      "created_at": "2026-12-18T05:20:33.395Z"
+      "content_hash": "3c23c88d2f061edf56a8d68184888ca55e2a0a815b0b1834166c3750eb5ae6b5",
+      "created_at": "2027-01-01T14:04:38.953Z"
     },
     "DOM-D-53652A48": {
       "record_id": "DOM-D-53652A48",
@@ -55702,8 +55705,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-cellgemma-e4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-learnings-research-knowledge-intelligence-hf-google-cell.md",
       "repository": "hf-google-cellgemma-e4b-learnings",
-      "content_hash": "5b3d59fbd4d6079848419b785f6efceaa2af646b0bd1d8b761977a681b421720",
-      "created_at": "2026-12-18T05:20:46.404Z"
+      "content_hash": "ac1117a0ec119843d3be6cda63f56f375b82ad7e507e7cf962aee39ba9c62d66",
+      "created_at": "2027-01-01T14:05:31.172Z"
     },
     "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants",
@@ -64378,8 +64381,8 @@
       "title": "Architecture Intelligence: igorescodro/alkaa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-architecture-intelligence-igorescodro-alkaa-core-invariants.md",
       "repository": "igorescodro/alkaa",
-      "content_hash": "e0a9ea5560af8c2f0ed66282a842577556f904e73ec1aa7ab73d6939f8c8fadc",
-      "created_at": "2026-12-25T12:11:39.287Z"
+      "content_hash": "d0090b7f28d76614a5ae0641cf93fcfc226ae78e6d2ff2b2a00a6468690deb73",
+      "created_at": "2027-01-01T14:04:46.445Z"
     },
     "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants",
@@ -64396,8 +64399,8 @@
       "title": "Architecture Intelligence: igorescodro-alkaa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-learnings-architecture-intelligence-igorescodro-alkaa-learning.md",
       "repository": "igorescodro-alkaa-learnings",
-      "content_hash": "353fb6e1ada2cd899fc5ba6fdbe214af3f61105530e3bdcfea520317f79881e1",
-      "created_at": "2026-12-25T12:11:44.255Z"
+      "content_hash": "2f5ed83691041fb52972cf461acc5f8396e3ddf5181588fa1d0ded1666be9b88",
+      "created_at": "2027-01-01T14:05:34.538Z"
     },
     "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants",
@@ -94684,6 +94687,66 @@
       "repository": "hindsightai-flywheel-learnings",
       "content_hash": "45c920df77b74eeec0f628d87cd87390ad70f5b95ad89fbacd3c440879e21a5c",
       "created_at": "2027-01-01T12:24:07.494Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-pro-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-agnes-ai-agnes-3-1-pro-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Agnes-AI/Agnes-3.1-Pro Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-agnes-ai-agnes-3-1-pro-research-knowledge-intelligence-agnes-ai-agnes-3-1-pro.md",
+      "repository": "Agnes-AI/Agnes-3.1-Pro",
+      "content_hash": "92ae1e59ab08c20578e1205f396b018b2e1b81520deb26e2822ccbaee3bccbae",
+      "created_at": "2027-01-01T14:04:38.341Z"
+    },
+    "DOM-D-09465F7A": {
+      "record_id": "DOM-D-09465F7A",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Agnes-AI/Agnes-3.1-Pro",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-pro-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Agnes-AI/Agnes-3.1-Pro](https://huggingface.co/Agnes-AI/Agnes-3.1-Pro))  \n> **Source Version**: `hf-agnes-ai-`  \n> **License**: Open-Source  \n> **Synth",
+      "content_hash": "e5cb0f24b5f29228c1e490092f13461e00ee1e4cc98c2a40f6bac75abc296280",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-pro-learnings.md`  \n> **Source**: huggingface ([https://huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-pro-learnings.md`  \n> **Source**: huggingface ([https://huggin",
+      "provenance": {
+        "source_uri": "project://hf-agnes-ai-agnes-3.1-pro/hf-agnes-ai-agnes-3.1-pro-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T14:04:55.461Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-agnes-ai-agnes-3.1-pro)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-agnes-ai-agnes-3.1-pro"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T14:05:29.058Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-pro-learnings-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-agnes-ai-agnes-3-1-pro-learnings-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-agnes-ai-agnes-3.1-pro-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-agnes-ai-agnes-3-1-pro-learnings-research-knowledge-intelligence-hf-agnes-ai-.md",
+      "repository": "hf-agnes-ai-agnes-3.1-pro-learnings",
+      "content_hash": "b371d7634c4ff9f17cd180b5e1fcf0388ec77fc3f75b60b8b8dcfb48035508a8",
+      "created_at": "2027-01-01T14:05:30.005Z"
     }
   }
 }

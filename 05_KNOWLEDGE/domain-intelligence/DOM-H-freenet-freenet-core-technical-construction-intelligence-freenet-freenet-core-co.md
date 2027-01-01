@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "75cb88f9",
+  "source_version": "2e00fff2",
   "license": "NOASSERTION",
-  "timestamp": "2027-01-01T04:27:05.097Z",
+  "timestamp": "2027-01-01T14:04:50.933Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `75cb88f9`).  
-> **License**: NOASSERTION | **Timestamp**: `2027-01-01T04:27:05.097Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `2e00fff2`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T14:04:50.933Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T04:27:01.739Z  
+> **Harvest Timestamp**: 2027-01-01T14:04:48.115Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3404 stars
+- **Stars / Engagement**: 3405 stars
 
 ---
 
@@ -1751,11 +1751,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7102** (2027-01-01): **fix: start on Windows without the Visual C++ runtime**
-  *Symptoms*: ## Problem  The published `freenet.exe` and `fdev.exe` import `VCRUNTIME140.dll`, which Windows does not ship. On a PC where no other program has installed the Visual C++ runtime, `freenet.exe` does not start. It is also the installer, so a new user there cannot get Freenet running at all. A user reported this in the River room. Releases up to and including 1.0.3 are affected.  ## Solution  - The Windows job in `cross-compile.yml` links the C runtime statically into both binaries, so users have nothing extra to install. - A new script, `scripts/check-windows-crt-imports.sh`, reads the import tables of the built binaries. The job fails before signing if either one still needs a C runtime DLL. - `cross-compile.yml` does not run on pull requests, so the Windows service E2E job now builds `freenet.exe` the same way and runs the same check. - `docs/RELEASING.md` says what to do if the check fails.  ## Testing  - CI missed this because GitHub's Windows runners already have the DLLs, so running the binary there proves nothing. The import check closes that gap. It rejects both published 1.0.2 binaries. - Four new tests in `windows_signing_order.rs` guard the workflow settings. They fail without the fix and pass with it (32 passed in that file). - The script has a self-test, which `ci.yml` runs. Clippy, fmt and shellcheck are clean. - No Windows build was run locally. The Windows service E2E job on this PR is the first proof that `freenet.exe` links and runs this way, so this must not
+- **Issue #7105** (2027-01-01): **fix(delegates): one hosted user's wait no longer holds up others**
+  *Symptoms*: ## Problem  When a delegate run waits for something (a subscribe, a prompt, a related fetch), the node parks it and queues up to eight further requests behind it. Both were keyed by the delegate alone. On a hosted node every user shares River's one delegate, so one slow subscribe made all of them wait, and requests past the eighth were refused.  With 12 users opening River at the same moment on a test node, 1.0.3 refused 58 to 84 requests per run. In earlier trials some users saw an empty room list or lost a room they had just made.  ## Solution  Park, queue and lane gate are now keyed by delegate and hosted user, which is already the key of the context cache entry they protect. Runs with no user, so every node that is not hosted, behave as before.  The number of parks now grows with users, so there are new bounds: 256 parks in all, and for one hosted user 16 parks and half of the park byte budget. The total byte budget is unchanged, and the cap of 64 stays for runs with no user.  A hosted user's prompt that cannot be parked is now answered as unanswered, instead of holding the contract loop for everyone for up to 60 s.  Limits that remain: - Two users together can fill the byte budget, and 16 users the 256 parks. - A write that is refused a park still runs on the contract loop and can hold up everyone for up to 10 s. Because of the byte share, one user writing very large states from several delegates at once reaches that point sooner. - All users still share one queue of 100
 
-- **Issue #7093** (2027-01-01): **fix(service): start a macOS agent that is loaded but stopped**
-  *Symptoms*: ## Problem  On macOS, `freenet service start` could print "Freenet service started." and a dashboard address while the node stayed down. launchd keeps an agent loaded after a clean exit without restarting it, for example after `launchctl stop org.freenet.node` or when the wrapper gives up on a failing node. `launchctl bootstrap` then reports that the agent is already loaded, and the command took that as success.  `service start` and `service restart` also named the dashboard of a node that `freenet service disable` keeps idle, so the address did not answer.  The first problem was found by reading the code; it was not reproduced on a Mac beforehand.  ## Solution  "Loaded" does not mean "running", so a loaded agent now gets `launchctl kickstart`. It runs without `-k`, which leaves a running node alone. If the kickstart fails and the agent has no running process, the command fails with launchd's message.  On macOS, start and restart now say that a disabled node is disabled and name `freenet service enable`. This part is macOS only: Linux, Windows and `install.sh` still name the dashboard of a disabled node, and that is tracked separately.  Known limit, unchanged from before: if `service start` runs while a stopped agent is still shutting down, it can report success and the node then stays down. `service stop` and `service restart` wait for the agent to unload, so they are not affected. This is also tracked separately.  ## Testing  - New unit tests run the start logic against a f
+- **Issue #7104** (2027-01-01): **feat(release): require the post-quantum signature in install scripts, gateway updates and Docker builds**
+  *Symptoms*: ## Problem  The auto-updater already refuses a release unless both its Ed25519 and its ML-DSA-87 (post-quantum) signature are good. `install.sh`, `gateway-auto-update.sh` and the Docker builds still checked only Ed25519, so someone able to forge that one signature could run code on new installs, on gateways and in images. `install.sh` also warned and continued when it found no tool to check a signature.  ## Solution  All of them now require `SHA256SUMS.txt.sigset` and stop if it is missing or bad.  Few systems have OpenSSL 3.5, which ML-DSA-87 needs. The scripts therefore run `freenet verify-release` from one pinned release, 1.0.3, whose archive SHA-256 is written into each of them. `install.sh` (unless run as root) and the gateway script ask the installed freenet first, which saves the download.  What this costs: - A first install downloads about 20 MB more. - These scripts can no longer install releases before 0.2.172, which have no post-quantum signature. - Release 1.0.3 must never be deleted. `docs/RELEASING.md` says so, and covers moving the pin when keys rotate.  Releases still carry `.sig` and `.sshsig`, for older nodes and for copies of the scripts already in use.  **Not included:** `install.ps1`. Releases up to 1.0.3 do not start on a PC without the Visual C++ runtime, so none can be its pinned verifier. It follows after the first release containing #7102.  **After merge:** the gateway script has to be copied to the gateways by hand, and `install.sh` synced to freene
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1772,866 +1772,903 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c573285d` (2027-01-01)
-**Commit Message**: fix(ring): rank peers by what they can give when making room for summaries (#7089)
+### Incident Patch 1: `2e00fff2` (2027-01-01)
+**Commit Message**: fix(delegates): one hosted user's wait no longer holds up others (#7105)
 
-**File**: `crates/core/src/node.rs` (modified, +49/-21)
+**File**: `.claude/rules/contracts.md` (modified, +4/-2)
 ```diff
-@@ -5884,17 +5884,13 @@ async fn handle_interest_sync_message(
-                 // already deliver. So dedup is free here in exactly the way a
-                 // window is not.
-                 //
--                // It is worth doing because bounding the other four loops makes
--                // THIS the cheapest amplification path in the family: `added`
--                // is peer-supplied and long, and every entry costs one
--                // `summary_if_hosted_or_in_use` round trip that re-enters WASM
--                // on a memo miss, sequentially on the handler. Leaving it would
--                // repeat #5155's mistake one level up — bound the paths you
--                // measured and leave the equivalent one you did not.
--                //
--                // Dedup works by DISTINCT hash within one message.
--                // `take_change_summary_token` below limits summaries per
--                // peer. It leaves out summaries, never interests.
-+                // It is worth doing because `added` is peer-supplied and long.
-+                // The costly part of an entry, a `summary_if_hosted_or_in_use`
-+                // round trip that re-enters WASM on a memo miss, is limited per
-+                // peer by `take_change_summary_token` below, which leaves out
-+                // summaries, never interests. Without dedup, copies of one hash
-+                // would use up that allowance, and the other contracts in the
-+                // message would go without their summaries.
-                 let mut seen_added: HashSet<u32> = HashSet::new();
-                 for hash in added {
-                     if !seen_added.insert(hash) {
-@@ -14916,6 +14912,42 @@ mod tests {
-             );
-         }
- 
-+        /// One `ChangeInterests` naming many contracts after the allowance is
-+        /// used up: the summaries are left out, but every interest is recorded,
-+        /// not only those before the first summary left out.
-+        #[tokio::test]
-+        async fn change_interests_records_every_interest_after_the_allowance_is_used_up() {
-+            use crate::ring::interest::CHANGE_SUMMARIES_REFILL_INTERVAL;
-+            let h = build_harness("hf-change-many", 17965, vec![9u8; 64]).await;
-+            let keys = host_many(&h, 20);
-+            let added = distinct_hashes(&keys);
-+            let pk = h.peer_key_of(h.new_peer);
-+            let interests = &h.op_manager.interest_manager;
-+            // The clock is real here, so allow for what it earns meanwhile.
-+            let start = tokio::time::Instant::now();
-+            while interests.take_change_summary_token(&pk) {}
-+            let message = InterestMessage::ChangeInterests {
-+                added,
-+                removed: Vec::new(),
-+            };
-+            let sent = match receive_interest_sync_message(&h.op_manager, h.new_peer, message).await
-+            {
-+                Some(InterestMessage::Summaries { entries, .. }) => entries.len(),
-+                Some(InterestMessage::SummaryDigests { entries, .. }) => entries.len(),
-+                Some(other) => panic!("unexpected reply {other:?}"),
-+                None => 0,
-+            };
-+            let earned =
-+                start.elapsed().as_millis() / CHANGE_SUMMARIES_REFILL_INTERVAL.as_millis() + 1;
-+            assert!(sent as u128 <= earned, "{sent} > {earned}");
-+            for key in &keys {
-+                assert!(
-+                    interests.get_peer_interest(key, &pk).is_some(),
-+                    "interest in {key} was not recorded"
-+                );
-+            }
-+        }
-+
-         /// End-to-end #5157 digest-first `Interests` exchange:
-         /// 1. Cold `InterestsDigest` triggers `InterestsRequest`, and immediate repeats are
-         ///    per-peer rate-limited (`None`).
-@@ -17024,16 +17056,14 @@ mod tests {
-         ///
-         /// This arm is deliberately not windowed — it is churn-driven, so a
-         /// window could defer a newly-added interest indefinitely rather than
--        /// by a bounded number of heartbeats. That leaves it as the cheapest
--        /// amplification path in the family once the other four are bounded:
--        /// `added` is peer-supplied and long, and every entry costs a
--        /// `summary_if_hosted_or_in_use` round trip.
-+        /// by a bounded number of heartbeats. `added` is peer-supplied and long,
-+        /// and an entry can cost a `summary_if_hosted_or_in_use` round trip, up
-+        /// to the peer's allowance (`take_change_summary_token`).
-         ///
-         /// Dedup is the part that is free. A window can drop a real new
-         /// interest; a repeated hash carries nothing the first copy did not,
-         /// so collapsing it cannot lose anything. The assertion is therefore
--        /// on REPETITION only — a peer naming many genuinely distinct new
--        /// interests still pays per interest, by design.
-+        /// on REPETITION only.
-         #[tokio::test]
-         async fn c
+@@ -681,10 +681,12 @@ MUST:
+     network GET in place, bounded by RELATED_FETCH_TIMEOUT.
+     Used by direct callers, and as a FALLBACK only: the delegate path
+     reaches it when there is no parking context (direct unit-test calls)
+-    or when a park was refused at the node-wide cap. Falling back means
++    or when a park was refused at a cap (node-wide, or one hosted user's
++    share). Falling back means
+     accepting the loop stall the deferral exists to remove, which is the
+     deliberate trade at that cap — losing a user's prompt or a delegate's
+-    write would be worse.
++    write would be worse. Exception: a hosted user's PROMPT is answered as
++    unanswered instead, since the loop it would hold is every user's.
+   * DELEGATE-DRIVEN PUTs AND UPDATEs USE THE DEFERRABLE PATH (#5544).
+     They used to be listed above as non-deferrable, and were: the delegate
+     arms called `upsert_contract_state` directly, so a related-contract
 ```
 
-**File**: `crates/core/src/ring/interest.rs` (modified, +306/-42)
+**File**: `.claude/rules/operations.md` (modified, +4/-4)
 ```diff
-@@ -326,8 +326,8 @@ pub(crate) const PEER_SUMMARY_SHARE_DIVISOR: u64 = 64;
- /// summary is written. Our own summary's bytes are not counted and never
- /// refused. Summaries can therefore take at most a quarter of the resident
- /// budget, so no neighbour or group of neighbours can force a contract's
--/// eviction through the summaries they send. Beyond this, the peers holding the
--/// most give up summaries for peers that hold less
-+/// eviction through the summaries they send. Beyond this, peers that hold more
-+/// give up summaries for peers that hold less
- /// ([`InterestManager::make_room_for`]), or the summary is refused; whoever's
- /// summary is not kept gets full-state sends. At the 64 MiB floor
- /// budget this is 16 MiB; at a 2 GiB node's 256 MiB, 64 MiB.
-@@ -620,9 +620,13 @@ pub(crate) const INTERESTS_REFILL_INTERVAL: Duration = Duration::from_secs(30);
- pub(crate) const CHANGE_SUMMARIES_BURST: u32 = 256;
- pub(crate) const CHANGE_SUMMARIES_REFILL_INTERVAL: Duration = Duration::from_secs(1);
+@@ -474,13 +474,13 @@ non-local scope or a hosted user, may fill only 7/8 of it,
+ `LOCAL_INTAKE_RESERVE`; on a hosted node the reserve therefore protects only
+ the operator's own local requests, and hosted users share the other 7/8 among
+ themselves). The lane runs a request itself only when its
+-delegate is free and fewer than `MAX_PENDING_UNITS` (16) continuations wait
++delegate is free for that hosted user and fewer than `MAX_PENDING_UNITS` (16) continuations wait
+ for the loop; every other request it FORWARDS, unchanged (same id, priority,
+ scope, user, responder), into this loop's admission lane for that priority
+ (the client lane for a `ClientLocal` request), with `try_send`: a full lane
+ answers the client with the typed `ContractQueueFull` refusal. The fair-queue
+ bounds above (capacity, per-slot cap, `CLIENT_LOCAL_RESERVE`) and, for a
+-parked delegate, the park's `queue_pending` cap and byte budget apply ONLY
++parked (delegate, user), the park's `queue_pending` cap and byte budget apply ONLY
+ to forwarded requests; a request the lane runs never enters the fair queue.
+ Keep tagging `DelegateRequest` ClientLocal at the send site: the tag rides
+ through the lane. A forwarded request carries a `LaneTicket` marking its
+@@ -496,8 +496,8 @@ the death (`delegate_lane_deaths`) and those requests
+ without a ticket. Units (continuations of lane runs) run at the
+ TOP of each loop iteration, ahead of the fair queue, at most
+ `MAX_LANE_UNITS_PER_ITERATION` (4) per iteration; every `claim_delegate` and
+-the inter-delegate hop may also run one pending unit for the delegate it
+-claims.
++the inter-delegate hop may also run one pending unit for the (delegate,
++user) it claims.
  
--/// Most index entries looked at to make room once. Copies of the same bytes are
--/// chosen together, so more records than this can be cleared.
--const MAX_ROOM_SCAN: usize = 1024;
-+/// How many records a search for room may check before it judges no more
-+/// summaries. Judging one checks every record of its contract, and counts as at
-+/// least [`MIN_ROOM_CHECKS`]. Copies of the same bytes are judged and chosen
-+/// together, so meeting another copy is not counted: there are no more of those
-+/// than records already checked.
-+const MAX_ROOM_CHECKS: usize = 16 * 1024;
-+const MIN_ROOM_CHECKS: usize = 16;
+ ## Critical Invariant: Initialize-Before-Send
  
- /// How many times in quick succession one peer's summaries may have a full node
- /// search for room, and how often it earns another. A search that fails changes
-@@ -887,11 +891,12 @@ pub enum SummaryMissingReason {
-     /// them was provably wrong.
-     ClearedByDeltaApplyFailure,
- 
--    /// The peer sent a summary that would take the contract over
--    /// [`summary_cap_for_len`], or held more summary bytes on its own than
--    /// its share (#5647, #5781), so we stopped
--    /// holding its summary for this contract. Appended last so existing
--    /// telemetry positions do not move.
-+    /// We stopped holding the peer's summary for this contract to keep within a
-+    /// size bound: it would have taken the contract over
-+    /// [`summary_cap_for_len`], the peer held more summary bytes than its share
-+    /// (#5647, #5781), or the node-wide budget was full and the summary was
-+    /// cleared to make room for a peer that holds less. Appended last so
-+    /// existing telemetry positions do not move.
-     ClearedOverSizeBound,
- }
- 
-@@ -2787,14 +2792,15 @@ impl<T: TimeSource + Sync> InterestManager<T> {
- 
-     /// Before `peer`'s summary of `contract` becomes `summary`: if only the
-     /// node-wide budget stands in the way, clear summaries of peers that hold
--    /// more than `peer` would, largest first, until it fits. The budget is
--    /// then shared by what peers hold, not by the order in which they wrote.
-+    /// more than `peer` would, those that could give most first, until it fits.
-+    /// The budget is then shared by what peers hold, not by the order in which
-+    /// they wrote.
-     ///
-     /// Nothing is cleared when the peers holding more could not free enough:
-     /// dropping their summaries would then cost full-state sends and gain
--    /// nothing. The search is limited per write ([`MAX_ROOM_SCAN`]) and per peer
--    /// ([`ROOM_SEARCHES_BURST`]), so a very long summary may not get room from
--    /// very many short ones; it is then refused, as on any full node.
-+    /// nothing. The search is limited per write ([`MAX_ROOM_CHECKS`]) and per peer
-+    /// ([`ROOM_SEARCHES_BURST`]), so a very long summary can be refused although
-+    /// clearing very many short ones would make room for it.
-     ///
-     /// The budget is shared out per peer, so one peer holding a lot gives way
-     /// to many that hold less. Whole summaries are cleared, longest first, so a
-@@ -2895,59 +2901,78 @@ impl<T: TimeSource + Sync> InterestManager<T> {
-     }
- 
-     /// Choose what to clear for `room`, without clearing it: repeatedly the
--    /// longest remaining summary of whichever peer has the most left, while that
--    /// is more than `room.floor`. Returns one record for each summary, in the
--    /// order to clear them, and the bytes that frees.
-+    /// longest remaining summary of whichever peer could still give the most,
-+    /// while it has more than `room.floor` left. Returns one record for each
-+    /// summary, in the order to clear them, and the bytes that frees.
-+    ///
-+    /// A summary some holder must keep is passed over. Each holder is then ranked
-+    /// without it once the search meets its copy, so a peer whose summaries all
-+    /// have to stay gives way to the next one.
-+    ///
-+    /// The search can end before it reaches a summary that can go
-+    /// ([`MAX_ROOM_CHEC
 ```
 
-**File**: `crates/core/src/ring/interest/peer_records.rs` (modified, +27/-24)
+**File**: `crates/core/src/contract.rs` (modified, +571/-178)
 ```diff
-@@ -244,7 +244,7 @@ struct PeerHoldings {
- /// one record per contract, so no two of its records rank equal.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(super) struct RecordRank {
--    len: u64,
-+    pub(super) len: u64,
-     pub(super) contract: ContractKey,
- }
+@@ -69,6 +69,7 @@ pub(crate) use state_size_metrics::{
+ use freenet_stdlib::client_api::DelegateRequest;
+ use tracing::Instrument;
  
-@@ -285,11 +285,8 @@ pub(super) struct RoomRequest<'a> {
- 
- /// A stored summary that can be cleared to make room.
- pub(super) struct RoomFound {
--    /// Address of the shared allocation, to recognise copies of the same bytes.
--    /// Compared, never dereferenced.
--    pub(super) alloc: usize,
-     pub(super) len: u64,
--    /// Everyone who would lose a copy.
-+    /// Everyone who would lose a copy, in no particular order.
-     pub(super) holders: Vec<PeerKey>,
- }
- 
-@@ -877,6 +874,13 @@ impl ContractPeers {
-         cleared
-     }
- 
-+    /// Address of the allocation holding `peer`'s summary, to recognise copies
-+    /// of the same bytes. Compared, never dereferenced.
-+    pub(super) fn summary_address(&self, peer: &PeerKey) -> Option<usize> {
-+        let summary = self.peers.get(peer)?.summary.as_ref()?;
-+        Some(Arc::as_ptr(summary) as usize)
-+    }
-+
-     /// Whether clearing `peer`'s summary here helps `room`, and what it frees.
-     /// Bytes are only freed when every copy goes, so this is `None` when any
-     /// copy has to stay: it is our own summary, a holder would not be over
-@@ -896,29 +900,28 @@ impl ContractPeers {
-         // The write waiting for room replaces the writer's copy in its contract.
-         let replaced =
-             |holder: &PeerKey| holder == room.writer && self.contract == Some(room.contract);
--        let may_lose = |holder: &PeerKey| {
--            let left = self
--                .ledger
--                .peer_counted_bytes(holder)
--                .saturating_sub(losing.get(holder).copied().unwrap_or(0));
--            left > room.floor && holder != room.writer
--        };
--        // Usually decided by the first few holders, so before collecting them.
--        let must_stay = self.peers.iter().any(|(holder, record)| {
--            record
-+        let mut holders = Vec::new();
-+        // Locked once for all holders: there can be hundreds.
-+        let by_peer = self.ledger.by_peer.lock();
-+        for (holder, record) in &self.peers {
-+            let has_copy = record
-                 .summary
-                 .as_ref()
--                .is_some_and(|s| Arc::ptr_eq(s, summary))
--                && !replaced(holder)
--                && !may_lose(holder)
--        });
--        if must_stay {
--            return None;
-+                .is_some_and(|s| Arc::ptr_eq(s, summary));
-+            if !has_copy || replaced(holder) {
-+                continue;
-+            }
-+            let left = by_peer
-+                .get(holder)
-+                .map_or(0, |held| held.counted)
-+                .saturating_sub(losing.get(holder).copied().unwrap_or(0));
-+            if left <= room.floor || holder == room.writer {
-+                return None;
-+            }
-+            holders.push(holder.clone());
-         }
--        let mut holders = self.holders_of(summary);
--        holders.retain(|holder| !replaced(holder));
-+        drop(by_peer);
-         Some(RoomFound {
--            alloc: Arc::as_ptr(summary) as usize,
-             len: summary.as_ref().as_ref().len() as u64,
-             holders,
-         })
++use self::delegate_lane::RunKey;
+ use self::executor::DelegateNotificationReceiver;
+ use self::user_input::{CallerIdentity, UserInputPrompter};
+ use crate::config::GlobalExecutor;
+@@ -1241,7 +1242,8 @@ pub(crate) fn delegate_interest_batch_release_closure(
+ /// first means no release can run against this hold before its increment.
+ ///
+ /// Returns `false` if this node already held the pair's obligation (a boot-time
+-/// restore and a live subscribe raced, #5493). Both halves of THIS subscribe's
++/// restore and a live subscribe raced, #5493, or two hosted users' runs of one
++/// delegate subscribed to the same contract at once). Both halves of THIS subscribe's
+ /// demand are then given back, since the existing hold already accounts for
+ /// the pair.
+ pub(crate) fn record_delegate_demand(
+@@ -2377,7 +2379,8 @@ where
+         // nothing parks them, and it shares the
+         // `MAX_NETWORK_CONTRACT_OPS_PER_PARK` budget with the parked ops so the
+         // documented node-wide ceiling of MAX_PARKED_DELEGATES (64) x 4 = 256
+-        // is a statement about ALL delegate-originated network work.
++        // (MAX_PARKED_RUNS (256) x 4 = 1024 on a hosted node) is a statement
++        // about ALL delegate-originated network work.
+         //
+         // Declaring it here — inside the loop, as the first version of this fix
+         // did — reset it on every iteration and made the real ceiling 100x the
+@@ -3355,8 +3358,12 @@ where
+                 // The same holds for a target whose round-trip is SUSPENDED in
+                 // a hop further up this call chain (see the lane paragraph
+                 // below): it is mid-round-trip exactly as a parked one is.
++                //
++                // The target runs as THIS run's user (see the hop below), so
++                // only that user's round-trip of the target is in the way.
++                let target_run = RunKey::new(&target_key, user_context);
+                 if let Some(ctx) = parking.as_mut()
+-                    && (ctx.park.is_parked(&target_key) || ctx.park.is_mid_hop(&target_key))
++                    && (ctx.park.is_parked(&target_run) || ctx.park.is_mid_hop(&target_run))
+                 {
+                     let total = ctx.park.count_dropped_hop();
+                     tracing::info!(
+@@ -3401,7 +3408,7 @@ where
+                     && let Some(gate) = ctx.park.gate()
+                 {
+                     if ctx.park.in_hop_unit() {
+-                        match gate.claim_unless_pending(&target_key).await {
++                        match gate.claim_unless_pending(&target_run).await {
+                             Some(claim) => hop_claim = Some(claim),
+                             None => {
+                                 let total = ctx.park.count_dropped_hop();
+@@ -3418,14 +3425,16 @@ where
+                             }
+                         }
+                     } else {
+-                        let (claim, unit) = gate.claim(&target_key).await;
++                        let (claim, unit) = gate.claim(&target_run).await;
+                         hop_claim = Some(claim);
+                         if let Some(unit) = unit {
+-                            let mut scope = ctx.park.enter_hop_unit(delegate_key);
++                            let mut scope = ctx
++                                .park
++                                .enter_hop_unit(&RunKey::new(delegate_key, user_context));
+                             run_lane_unit_boxed(&mut *contract_handler, &mut scope, prompter, unit)
+                                 .await;
+                             drop(scope);
+-                            if ctx.park.is_parked(&target_key) {
++                            if ctx.park.is_parked(&target_run) {
+                                 let total = ctx.park.count_dropped_hop();
+                                 tracing::info!(
+                                     from_delegate = %delegate_key,
+@@ -3747,10 +3756,8 @@ where
+                     &pending_contract_ops,
+                     fetch_allowance,
+                 );
+-                match ctx
+-                    .park
+-                    .park(delegate_key.clone(), continuation, task_bytes)
+-                {
++                let run_key = RunKey::new(delegate_key, user_context);
++                match ctx.park.park(run_key.clone(), continuation, task_bytes) {
+                     delegate_park::ParkAdmission::Admitted { epoch } => {
+                         // What this park OWES. The guard synthesizes terminal
+                         // results for anything unresolved on EVERY exit —
+@@ -3798,7 +3805,7 @@ where
+                         > = Default::default();
+                         let guard = delegate_park::ParkGuard::new(
+                             ctx.park.resume_tx().clone(),
+-                            delegate_key.clone(),
++             
 ```
 
-**File**: `crates/core/src/router.rs` (modified, +2/-1)
+**File**: `crates/core/src/contract/capability_loop_tests.rs` (modified, +54/-15)
 ```diff
-@@ -731,7 +731,8 @@ pub(crate) struct RouterSnapshotInfo {
-     pub interest_summary_bound_trims_total: Option<u64>,
-     /// Distinct neighbour-summary bytes held node-wide, excluding our own
-     /// summaries (#5781). Capped at a quarter of
--    /// `hosting_resident_overhead_budget_bytes` by write-time refusal.
-+    /// `hosting_resident_overhead_budget_bytes`: at the cap, a write is refused
-+    /// unless clearing summaries of peers that hold more makes room for it.
-     pub interest_neighbour_summary_bytes: Option<u64>,
-     pub interest_summary_bound_trimmed_bytes_total: Option<u64>,
-     /// Neighbour summaries not stored since startup, by the bound that refused
-```
-
----
-
-### Incident Patch 2: `12f348e1` (2026-12-31)
-**Commit Message**: fix(get): store lost contract code again when the state is unchanged (#7078)
-
-**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +42/-0)
-```diff
-@@ -1348,6 +1348,48 @@ async fn v1_put_partial_store_params_and_delete_failure_preserves_code_and_clear
-     );
- }
+@@ -3,6 +3,7 @@
+ //! registration, `Installed`/`NodeStarted` delivery, and the unprompted-run
+ //! budget.
  
-+/// A PUT of the state already stored brings back lost code, without counting as
-+/// a state change. The GET reply path relies on it
-+/// (`cache_contract_locally` in `operations/get/op_ctx_task.rs`).
-+#[tokio::test(flavor = "current_thread")]
-+async fn reput_of_the_stored_state_restores_lost_code() {
-+    let contract = test_contract(b"reput_restores_lost_code");
-+    let key = contract.key();
-+    let state = WrappedState::new(vec![0x11u8; 24]);
-+    let mut executor = Executor::new_mock_wasm("t", MockStateStorage::new(), None, None)
-+        .await
-+        .expect("build mock-wasm executor");
-+    let put = (Either::Left(state.clone()), Some(contract));
-+    executor
-+        .upsert_contract_state(
-+            key,
-+            put.0.clone(),
-+            RelatedContracts::default(),
-+            put.1.clone(),
-+        )
-+        .await
-+        .expect("initial PUT must succeed");
-+    executor
-+        .mock_runtime_mut()
-+        .contract_store
-+        .lose_code(key.code_hash());
-+    let (held, code) = executor.fetch_contract(key, true).await.expect("GET");
-+    assert_eq!(held.as_ref(), Some(&state), "the state outlives the code");
-+    assert!(code.is_none(), "the fixture must have lost the code");
-+
-+    let result = executor
-+        .upsert_contract_state(key, put.0, RelatedContracts::default(), put.1)
-+        .await
-+        .expect("re-PUT must succeed");
++use super::delegate_lane::RunKey;
+ use std::sync::Arc;
+ use std::sync::atomic::Ordering;
+ use std::time::Duration;
+@@ -2115,7 +2116,10 @@ async fn a_parked_notification_run_is_charged_to_its_delegate_only() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the notification run parked");
 +    assert!(
-+        matches!(result, crate::contract::UpsertResult::NoChange),
-+        "got {result:?}"
++        park.is_parked(&RunKey::node_local(&key)),
++        "the notification run parked"
 +    );
-+    let (held, code) = executor.fetch_contract(key, true).await.expect("GET");
-+    assert_eq!(held, Some(state));
-+    assert_eq!(code.map(|code| code.key()), Some(key));
-+}
-+
- // ============================================================================
- // Direct `Executor<Runtime>::verify_and_store_contract` rollback tests
- // ============================================================================
+     let (delegate_parked, node_parked) = caps.duty_balances_us(&key);
+     let delegate_parked = delegate_parked.expect("first leg charged to the delegate");
+ 
+@@ -2619,15 +2623,21 @@ async fn the_hop_cap_holds_across_a_park() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the run parked on its prompt");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the run parked on its prompt"
++    );
+     assert_eq!(runs_of(&observations, &other), before_park);
+ 
+     let resume = tokio::time::timeout(Duration::from_secs(10), resume_rx.recv())
+         .await
+         .expect("the prompt is answered")
+         .expect("resume");
+     super::handle_delegate_resume(&mut handler, &mut park, &prompter, resume).await;
+-    assert!(!park.is_parked(&key), "the resumed run finished");
++    assert!(
++        !park.is_parked(&RunKey::node_local(&key)),
++        "the resumed run finished"
++    );
+     assert_eq!(
+         runs_of(&observations, &other),
+         cap,
+@@ -2964,7 +2974,10 @@ async fn a_reply_survives_the_caller_parking() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the run parked on its prompt");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the run parked on its prompt"
++    );
+     assert_eq!(
+         runs_of(&observations, &other),
+         1,
+@@ -2976,7 +2989,10 @@ async fn a_reply_survives_the_caller_parking() {
+         .expect("the prompt is answered")
+         .expect("resume");
+     super::handle_delegate_resume(&mut handler, &mut park, &prompter, resume).await;
+-    assert!(!park.is_parked(&key), "the resumed run finished");
++    assert!(
++        !park.is_parked(&RunKey::node_local(&key)),
++        "the resumed run finished"
++    );
+     let runs = trace(&observations);
+     assert_eq!(
+         runs[runs.len() - 2..].to_vec(),
+@@ -3248,13 +3264,19 @@ async fn a_reply_produced_on_a_resumed_leg_reaches_the_caller() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the run parked on its prompt");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the run parked on its prompt"
++    );
+     let resume = tokio::time::timeout(Duration::from_secs(10), resume_rx.recv())
+         .await
+         .expect("the prompt is answered")
+         .expect("resume");
+     super::handle_delegate_resume(&mut handler, &mut park, &prompter, resume).await;
+-    assert!(!park.is_parked(&key), "the resumed run finished");
++    assert!(
++        !park.is_parked(&RunKey::node_local(&key)),
++        "the resumed run finished"
++    );
+     assert_eq!(
+         trace(&observations),
+         vec![
+@@ -3389,7 +3411,10 @@ async fn the_reply_allowance_holds_across_a_park() {
+         .expect("the prompt is answered")
+         .expect("resume");
+     super::handle_delegate_resume(&mut handler, &mut park, &prompter, resume).await;
+-    assert!(!park.is_parked(&key), "the resumed run finished");
++    assert!(
++        !park.is_parked(&RunKey::node_local(&key)),
++        "the resumed run finished"
++    );
+     assert_eq!(
+         received(&observations),
+         fit,
+@@ -3538,13 +3563,19 @@ async fn a_failing_reply_call_is_dropped_and_the_round_goes_on() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the run parked on its prompt");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the run parked on its prompt"
++    );
+     let resume = tokio::time::timeout(Duration::from_secs(10), resume_rx.recv())
+         .await
+         .expect("the prompt is answered")
+         .expect("resume");
+     super::handle_delegate_resume(&mut handler, &mut park, &prompter, resume).await;
+-    assert!(!park.is_parked(&key), "the resumed run finished");
++    assert!(
++        !park.is_parked(&RunKey::node_local(&key)),
++        "the resumed run finished"
++    );
+     let runs = trace(&observations);
+     assert_eq!(
+         runs[3..].to_vec(),
+@@ -3605,13 +3636,19 @@ async fn replies_behind_a_failed_batch_are_counted() {
+         Some(&mut park),
+     )
+     .await;
+-    assert!(park.is_parked(&key), "the run parked on its prompt");
++    assert!(
++        park.is_parked(&RunKey::node_local(&key)),
++        "the run parked on its prompt"
++    );
+     let resume = tokio::time::timeout(Duration::from_secs(10), resume_rx.recv())
+         .await
+         .expect("the prompt is a
 ```
 
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +215/-26)
+**File**: `crates/core/src/contract/delegate_lane.rs` (modified, +216/-132)
 ```diff
-@@ -3185,10 +3185,10 @@ async fn build_host_response(
-         }
-         // The store accepted the contract and no longer has it: a node at its
-         // limit of unsubscribed contracts can evict one within a second of
--        // fetching it. Or it has the state but not the code: the reply's code
--        // is not stored when its state is the one already held. A state the
--        // store does hold wins over the copy's, since it may be newer; for the
--        // same reason any other failure is still an error.
-+        // fetching it. Or it has the state but not the code, and could not
-+        // store the reply's code (refused, or no room to host the contract). A
-+        // state the store does hold wins over the copy's, since it may be
-+        // newer; for the same reason any other failure is still an error.
-         Ok(ContractHandlerEvent::GetResponse {
-             response: Ok(StoreResponse { state, .. }),
-             ..
-@@ -3326,7 +3326,11 @@ fn note_reply_not_for_request() {
- ///    local store first. If the existing bytes match the incoming
- ///    state, skip `PutQuery` entirely so contracts that enforce
- ///    identical-state rejection in `update_state()` aren't invoked
--///    redundantly.
-+///    redundantly. The exception is a node that lost the contract's code
-+///    and gets it with this reply: the `PutQuery` then stores the code, and
-+///    the executor skips the merge for identical bytes. Only its
-+///    rate-limited idempotency probe may call `update_state()`, and it
-+///    discards the result.
- /// 2. **Hosting refresh** — `record_get_access` and interest-manager
- ///    eviction cleanup run when the state is held after this call
- ///    (state-matches short-circuit or an accepted write), and also for a
-@@ -3410,22 +3414,25 @@ async fn cache_contract_locally(
-     // A token, not the bare write count, which restarts when an evicted contract
-     // is stored again.
-     let token_before_read = op_manager.ring.state_hash_token(&key);
-+    // The code is asked for only to learn whether it is there, and only when
-+    // the reply could replace it. The store keeps recently used code in memory.
-     let local_state = op_manager
-         .notify_contract_handler(ContractHandlerEvent::GetQuery {
-             instance_id: *key.id(),
--            return_contract_code: false,
-+            return_contract_code: contract.is_some(),
-         })
-         .await;
--    let state_matches = matches!(
--        &local_state,
-+    let (state_matches, code_held) = match &local_state {
-         Ok(ContractHandlerEvent::GetResponse {
--            response: Ok(StoreResponse {
--                state: Some(local),
--                ..
--            }),
-+            response:
-+                Ok(StoreResponse {
-+                    state: Some(local),
-+                    contract: local_code,
-+                }),
-             ..
--        }) if local.as_ref() == state.as_ref(),
--    );
-+        }) => (local.as_ref() == state.as_ref(), local_code.is_some()),
-+        _ => (false, false),
-+    };
- 
-     // `for_subscription` and a `RemoteSubOp` fetch are a peer's demand, so they
-     // may not evict a contract that has subscribers. A loopback relay's store
-@@ -3462,13 +3469,13 @@ async fn cache_contract_locally(
-     let reply_code_size = contract
-         .as_ref()
-         .map_or(0, crate::operations::put::container_code_size);
--    if !state_matches
--        && contract.is_some()
--        && !op_manager.ring.is_hosting_contract(&key)
--        && !op_manager
--            .ring
--            .would_admit(&key, reply_size, reply_code_size, admission_policy)
--    {
-+    let may_host = || {
-+        op_manager.ring.is_hosting_contract(&key)
-+            || op_manager
-+                .ring
-+                .would_admit(&key, reply_size, reply_code_size, admission_policy)
-+    };
-+    if !state_matches && contract.is_some() && !may_host() {
-         op_manager.ring.record_offer_declined();
-         if admission_policy == crate::ring::AdmissionPolicy::RemoteDemand {
-             op_manager
-@@ -3487,14 +3494,17 @@ async fn cache_contract_locally(
-     // (2) Decide whether PutQuery must run. If local state already
-     // matches or we lack the contract code (issue #2306), skip the
-     // PutQuery; step (3) decides what hosting side effects still run.
-+    // Matching state whose code this node lost is sent all the same, to store
-+    // the code, unless the contract would not be hosted.
-+    let restore_code = state_matches && !code_held && contract.is_some() && may_host();
-     let pre_write_gen = op_manager.ring.state_generation(&key);
-     let client_contract = if is_client_requester {
-         contract.clone()
-     } else {
-         None
-     };
-     let mut client_state = state_matches.then(|| state.clone());
--    let (put_persisted, put_state_changed) = if state_matches {
-+    let (put_persisted, put_state_changed) = if state_matches && !restore_code {
-         tracing::debug!(
-             %key,
- 
+@@ -44,25 +44,27 @@
+ //!   lane's first `process()` result goes to the loop as a [`LaneUnit`] and the
+ //!   loop continues the round-trip exactly as it would have, starting from
+ //!   that result. Units are only such continuations: at most one per
+-//!   delegate, and at most [`MAX_PENDING_UNITS`] in all, because the lane
++//!   [`RunKey`], and at most [`MAX_PENDING_UNITS`] in all, because the lane
+ //!   checks that bound BEFORE starting a run; at the bound it forwards
+ //!   instead, which is the pre-lane behaviour, not a refusal or a stall.
+ //!
+-//! # Per-delegate exclusion and order: [`DelegateGate`]
++//! # Exclusion and order: [`DelegateGate`]
+ //!
+-//! `DelegateContextCache` is last-write-wins per delegate (and hosted user), so
+-//! a delegate's round-trip must never be interleaved with another run of the
+-//! SAME delegate (see `delegate_park`'s module docs). Before this lane that was
+-//! supplied by the serial loop plus the park registry. Now two tasks run
+-//! delegates, so the gate supplies it between them. The lane runs delegate
+-//! `D` only while `D` is entirely FREE:
++//! `DelegateContextCache` is last-write-wins per delegate and hosted user, so a
++//! round-trip must never be interleaved with another run of the SAME delegate
++//! for the SAME user (see `delegate_park`'s module docs). Before this lane that
++//! was supplied by the serial loop plus the park registry. Now two tasks run
++//! delegates, so the gate supplies it between them, keyed by that pair
++//! ([`RunKey`]). Below, `D` is a delegate as one user runs it; another user's
++//! runs of the same delegate are a different `D`. The lane runs `D` only while
++//! `D` is entirely FREE:
+ //!
+ //! * no loop CLAIM: the loop claims `D` around every delegate run it starts
+ //!   (client request, contract notification, lifecycle run, park resume,
+ //!   handed-off unit, inter-delegate hop target), and a park entry holds a
+ //!   claim for as long as it lives;
+ //! * no pending unit for `D`, and no loop claim waiting for a lane run of `D`;
+-//! * no LOOP-OWNED request for `D` from the SAME USER: a request the lane
++//! * no LOOP-OWNED request for `D`: a request the lane
+ //!   forwarded for `D` and the loop has not finished. The lane marks it before
+ //!   forwarding; the mark is a [`LaneTicket`] carried INSIDE the forwarded
+ //!   event, released wherever that event ends (the loop's `DelegateRequest`
+@@ -75,15 +77,15 @@
+ //!   different slots and may run in either order. Client delegate requests
+ //!   are all sent `ClientLocal`, so in practice that is one slot.
+ //!
+-//! The mark is per (delegate key, hosted user), the finest scope the event
+-//! carries: a `DelegateRequest` names no client or connection, only its user
++//! (Delegate key, hosted user) is the finest scope the event carries: a
++//! `DelegateRequest` names no client or connection, only its user
+ //! (`user_context`, `None` on a node that is not hosted). Order is promised per
+ //! client, every client belongs to one user, and `DelegateContextCache` is
+-//! itself keyed by (delegate, user), so nothing needs one user's forwarded
+-//! request to hold back another user's. On a hosted node that keeps one
+-//! user's forward from sending every other user of a shared delegate key (the
+-//! River chat delegate) to the loop. Exclusion between lane and loop RUNS
+-//! stays per key. A forged node-only message is forwarded WITHOUT a mark: the
++//! itself keyed by (delegate, user), so nothing needs one user's run or
++//! forwarded request to hold back another user's. On a hosted node that keeps
++//! one user's wait from holding up every other user of a shared delegate key
++//! (the River chat delegate). `process()` calls themselves still run one at a
++//! time, under the executor's lock. A forged node-only message is forwarded WITHOUT a mark: the
+ //! loop only refuses it, changing nothing a later request could observe.
+ //!
+ //! Claiming waits only for a lane run of `D` that is in progress (one
+@@ -117,14 +119,8 @@
+ //!   drain path for channels driven without `contract_handling` (tests, and
+ //!   the window before the runner exists); not done, since the effect is
+ //!   limited to start-up.
+-//! * Exclusion (claims, parks, lane runs) is per delegate KEY, the same
+-//!   granularity as the park registry: one user's round-trip on a shared
+-//!   delegate key sends every other user's requests for that key to the loop
+-//!   until it finishes. The loop-owned MARK is finer, per (key, user), since
+-//!   that is all the ordering it protects needs: a user's later request
+-//!   follows that user's forwarded one, and does not hold back other users.
+-//! * On a node that is not hosted, every client has user `None`, so the
+-//!   mark is effectively per key there: any client's forwarded request (a
++//! * On a node that is not hosted, every client has user `None`, so
++//!   exclusion and the mark are per delegate there: any client's forwarded request (a
+ //!   registration, say) sends every client'
 ```
 
-**File**: `crates/core/src/wasm_runtime/simulation_runtime.rs` (modified, +6/-0)
+**File**: `crates/core/src/contract/delegate_park.rs` (modified, +310/-106)
 ```diff
-@@ -52,6 +52,12 @@ impl InMemoryContractStore {
-         Self::default()
-     }
+@@ -27,31 +27,38 @@
+ //! returns immediately, and the delegate is re-entered on a later iteration
+ //! when the result arrives.
+ //!
+-//! # Why this needs per-delegate exclusion
++//! # Why this needs exclusion, per delegate and hosted user
+ //!
+ //! The context cache has one entry per delegate and hosted user, and each entry
+ //! is last-write-wins. It is only sound while at most ONE round-trip per
+-//! delegate is in flight, and nothing in the runtime supplies that: there is no
++//! delegate and user ([`RunKey`]) is in flight, and nothing in the runtime supplies that: there is no
+ //! per-delegate lock in `prepare_delegate_call` and no mutex in
+ //! `wasm_runtime::delegate`. (The delegate executor's lock serializes single
+ //! `process()` CALLS, not round-trips.) It is supplied by the loop, by this
+ //! module's exclusion, and against the delegate lane by `DelegateGate`.
+ //!
+ //! So the moment a round-trip spans two loop iterations, that protection is
+-//! gone: a second request for the same delegate would run `process()` in the
++//! gone: the same user's second request for the delegate would run `process()` in the
+ //! middle of the round-trip, reading no context and writing one that is
+ //! overwritten when the parked run's context is put back. Silent state
+ //! corruption, not a crash.
+ //!
+-//! [`DelegateParkCtx`] therefore keeps its own per-delegate exclusion: while a
+-//! delegate is parked, further requests for it are QUEUED rather than run, and
+-//! drained when it resumes. With a delegate lane running, a parked delegate's
+-//! client requests still arrive here: the park's gate claim keeps the lane
+-//! off the delegate, so the lane forwards them to the loop's ordinary path.
+-//! That preserves the invariant the delegate author
+-//! already relies on, and converts a node-wide stall into a per-delegate one —
+-//! which is the correct semantics, not a compromise. Everything else on the
+-//! node keeps running.
++//! [`DelegateParkCtx`] therefore keeps its own exclusion, keyed the same way:
++//! while a user's run of a delegate is parked, that user's further requests for
++//! it are QUEUED rather than run, and drained when it resumes. With a delegate
++//! lane running, those requests still arrive here: the park's gate claim keeps
++//! the lane off that user's runs of the delegate, so the lane forwards them to
++//! the loop's ordinary path. That preserves the invariant the delegate author
++//! already relies on, and converts a node-wide stall into a wait for one user
++//! of one delegate, which is the correct semantics, not a compromise.
++//! Everything else on the node keeps running, other hosted users of the SAME
++//! delegate included. (Keyed by the delegate alone, as it first was, one user's
++//! slow subscribe made everybody using River on that node wait, and refused
++//! their requests once eight were queued.)
++//!
++//! On a node that is not hosted every run has user `None`, so there the
++//! exclusion is per delegate. Everywhere below, `this delegate is parked` means
++//! parked for the user in question.
+ //!
+ //! # What parking does NOT relax: `process()` stays globally serial
+ //!
+@@ -61,7 +68,7 @@
+ //! > **At most one delegate `process()` executes node-wide at any instant, and
+ //! > every one runs on the node's one delegate executor, under its lock. A
+ //! > delegate's round-trip is never interleaved with another run of the same
+-//! > delegate.**
++//! > delegate for the same hosted user.**
+ //!
+ //! Before the delegate lane (`super::delegate_lane`) the first sentence read
+ //! "...and it always executes on the `contract_handling` loop", and was held
+@@ -77,7 +84,8 @@
+ //!
+ //! What depends on the second sentence:
+ //!
+-//! * `DelegateContextCache` needs one round-trip per **delegate** in flight.
++//! * `DelegateContextCache` needs one round-trip per **delegate and user** in
++//!   flight.
+ //!   On the loop, [`DelegateParkCtx`]'s exclusion supplies the parked half: a
+ //!   request for a parked delegate is queued, not run. Between the loop and
+ //!   the lane, `DelegateGate` supplies it: every loop entry into a delegate
+@@ -134,13 +142,15 @@ use freenet_stdlib::prelude::{
+     StateDelta, UpdateData, WrappedState,
+ };
  
-+    /// Lose the code blob but keep every instance's index entry.
-+    #[cfg(test)]
-+    pub(crate) fn lose_code(&self, code_hash: &CodeHash) {
-+        self.inner.lock().unwrap().code_by_hash.remove(code_hash);
-+    }
-+
-     /// Fetch a contract by key and parameters.
-     pub fn fetch_contract(
-         &self,
++use super::delegate_lane::RunKey;
+ use super::executor::ExecutorError;
+ 
+ use super::handler::{EventId, StashedResponder};
+ use crate::client_events::ConnectionScope;
+-use crate::wasm_runtime::UserSecretContext;
++use crate::wasm_runtime::{UserId, UserSecretContext};
+ 
+-/// Node-wide cap on simultaneously parked delegates.
++/// Cap on simultaneously parked delegates on a node that is not hosted: on
++/// parks that belong to no hosted user.
+ ///
+ /// Each park holds a continuation, at most one stashed client responder and up
+ /// to [`MAX_PENDING_PER_DELEGATE`] queued requests, so this bounds the whole
+@@ -151,10 +161,45 @@ use crate::wasm_runtime::UserSecretContext;
+ /// At the cap a new park is REFUSED and the caller falls back to answering the
+ /// delegate inline (the pre
+```
+
+**File**: `crates/core/src/contract/handler.rs` (modified, +8/-2)
+```diff
+@@ -2645,7 +2645,10 @@ pub mod test {
+         request.priority = crate::contract::fair_queue::Priority::Background;
+         let key = request.req.key().clone();
+         let gate = crate::contract::delegate_lane::DelegateGate::new();
+-        forwarder.forward(request, gate.ticket_for_test(&key, None));
++        forwarder.forward(
++            request,
++            gate.ticket_for_test(&crate::contract::delegate_lane::RunKey::node_local(&key)),
++        );
+         let (id, ev, priority) =
+             tokio::time::timeout(Duration::from_secs(5), rcv.recv_from_sender()).await??;
+         assert_eq!(id.id, 4242);
+@@ -2831,7 +2834,10 @@ pub mod test {
+         let key = request.req.key().clone();
+         let gate = crate::contract::delegate_lane::DelegateGate::new();
+         let before = lane_refusals(Lane::Client);
+-        forwarder.forward(request, gate.ticket_for_test(&key, None));
++        forwarder.forward(
++            request,
++            gate.ticket_for_test(&crate::contract::delegate_lane::RunKey::node_local(&key)),
++        );
+         let (_, answer) = tokio::time::timeout(Duration::from_secs(5), answer)
+             .await
+             .expect("the client is answered at once")
+```
+
+**File**: `crates/core/src/wasm_runtime/delegate_interest.rs` (modified, +2/-1)
+```diff
+@@ -185,7 +185,8 @@ fn record_batched_in(
+ /// already held one for the pair. Since #5493 a `false` is reachable: the
+ /// boot-time restore (`contract::delegate_restore`) takes and records a
+ /// refcount off-loop, and a live re-subscribe from the delegate can take its
+-/// own in the same window. A caller that sees `false` holds a refcount no hold
++/// own in the same window. On a hosted node two users' runs of one delegate can
++/// also subscribe to the same contract at once. A caller that sees `false` holds a refcount no hold
+ /// accounts for and must give it back, or it leaks.
+ ///
+ /// `batch_release` (when `Some`) must do exactly what `release` does for each
 ```
 
 ---
 
-### Incident Patch 3: `75cb88f9` (2027-01-01)
-**Commit Message**: fix: start on Windows without the Visual C++ runtime (#7102)
+### Incident Patch 2: `34656f0d` (2027-01-01)
+**Commit Message**: feat(release): require the post-quantum signature in install scripts, gateway updates and Docker builds (#7104)
 
-**File**: `.github/workflows/ci.yml` (modified, +7/-1)
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -327,6 +327,12 @@ jobs:
-       - name: Self-test no-testing-feature check
-         run: bash scripts/check-no-testing-feature_test.sh
- 
-+      # Releases up to 1.0.3 did not start on a Windows PC without the Visual
-+      # C++ runtime. The check itself runs on the real binaries in
-+      # cross-compile.yml; this tests the check.
-+      - name: Self-test Windows C runtime import check
-+        run: bash scripts/check-windows-crt-imports_test.sh
-+
-       # Which RustSec findings gate the advisory watch (rustsec-watch.yml):
-       # the WASM runtime and the QUIC/TLS stack gate, a baseline entry is
-       # tolerated through its expiry and fails after it. Runs the real
-@@ -527,7 +533,7 @@ jobs:
+@@ -533,7 +533,7 @@ jobs:
        # clean when they landed but were not actually in this list, so nothing
        # held them to it. `-x` because the two test scripts `source` the canary.
        - name: Lint install/uninstall scripts (shellcheck)
--        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/install-e2e-linux_test.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/update-past-rate-limit.sh scripts/update-past-rate-limit_test.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/cache_warm_parity_test.sh .github/scripts/apt_update.sh scripts/ci_apt_update_test.sh .github/scripts/keep_pinned_toolchain.sh scripts/keep_pinned_toolchain_test.sh scripts/simulation_schedule_test.sh scripts/river_dev_notify_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/queue_unit_check.sh scripts/queue_unit_check_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
-+        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/check-windows-crt-imports.sh scripts/check-windows-crt-imports_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/install-e2e-linux_test.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/update-past-rate-limit.sh scripts/update-past-rate-limit_test.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/cache_warm_parity_test.sh .github/scripts/apt_update.sh scripts/ci_apt_update_test.sh .github/scripts/keep_pinned_toolchain.sh scripts/keep_pinned_toolchain_test.sh scripts/simulation_schedule_test.sh scripts/river_dev_notify_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release
+-        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/check-windows-crt-imports.sh scripts/check-windows-crt-imports_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/install-e2e-linux_test.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/update-past-rate-limit.sh scripts/update-past-rate-limit_test.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/cache_warm_parity_test.sh .github/scripts/apt_update.sh scripts/ci_apt_update_test.sh .github/scripts/keep_pinned_toolchain.sh scripts/keep_pinned_toolchain_test.sh scripts/simulation_schedule_test.sh scripts/river_dev_notify_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/queue_unit_check.sh scripts/queue_unit_check_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
++        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/check-windows-crt-imports.sh scripts/check-windows-crt-imports_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/install-e2e-linux_test.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/update-past-rate-limit.sh scripts/update-past-rate-limit_test.sh scripts/release-sshsig-sign.sh scripts/release-sshsig-verify.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/cache_warm_parity_test.sh .github/scripts/apt_update.sh scripts/ci_apt_update_test.sh .github/scripts/keep_pinned_toolchain.sh scripts/keep_pinned_toolchain_test.sh scripts/simulation_schedule_test.sh scripts/river_dev_notify_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/queue_unit_check.sh scripts/queue_unit_check_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.
 ```
 
-**File**: `.github/workflows/cross-compile.yml` (modified, +12/-0)
+**File**: `.github/workflows/cross-compile.yml` (modified, +14/-19)
 ```diff
-@@ -309,6 +309,13 @@ jobs:
-       id-token: write
-       contents: read
+@@ -931,13 +931,12 @@ jobs:
+           fi
  
-+    env:
-+      # Link the C runtime into both binaries. Otherwise they need
-+      # VCRUNTIME140.dll, which Windows does not ship, and freenet.exe does not
-+      # start on a PC without it. Do not add a RUSTFLAGS variable to this job:
-+      # cargo would then ignore this one.
-+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
-+
-     steps:
-       - uses: actions/checkout@v7
+       # The same Ed25519 release key as the `.sig` above, as an OpenSSH SSHSIG
+-      # signature (namespace "freenet-release"). scripts/install.sh verifies it
+-      # with `ssh-keygen -Y verify` where OpenSSL >= 3.0 is unavailable (stock
+-      # macOS, Linux distributions still on OpenSSL 1.1.1). The `.sig` and its step
+-      # are unchanged.
++      # signature (namespace "freenet-release"). Copies of install.sh from 1.0.3 and
++      # older verify it with `ssh-keygen -Y verify` where OpenSSL >= 3.0 is
++      # unavailable (stock macOS, Linux distributions still on OpenSSL 1.1.1).
+       # ssh-keygen cannot load the PKCS#8 PEM secret, so the script converts it
+       # to an OpenSSH key in a 0700 temp dir, signs, deletes it, and verifies the
+-      # result against the release public key pinned in install.sh.
++      # result against the committed release public key.
+       # What the key signs here is the SSHSIG structure ("SSHSIG" magic,
+       # namespace, and the SHA-512 of SHA256SUMS.txt), never attacker-chosen text.
+       - name: Sign SHA256SUMS.txt (OpenSSH signature for install.sh)
+@@ -949,7 +948,7 @@ jobs:
+             echo "::error::FREENET_RELEASE_SIGNING_KEY is not set."
+             exit 1
+           fi
+-          PUBKEY_HEX="$(sed -n 's/^RELEASE_PUBKEY_HEX="\([0-9a-f]\{64\}\)"$/\1/p' _src/scripts/install.sh)"
++          PUBKEY_HEX="$(tail -c 32 _src/docker/freenet-node/release-signing-key.der | od -An -v -tx1 | tr -d ' \n')"
+           KEY_FILE="$(mktemp)"
+           chmod 600 "$KEY_FILE"
+           trap 'shred -u "$KEY_FILE" 2>/dev/null || rm -f "$KEY_FILE"' EXIT
+@@ -964,9 +963,9 @@ jobs:
+       # release key set before writing it, so a seed that does not match the
+       # baked-in keys fails here, while the release is still a draft.
+       #
+-      # The `.sig` above stays: nodes older than #6564, install.sh/install.ps1,
+-      # gateway-auto-update.sh and the Docker builds verify only that, and
+-      # rolling back to a pre-#6564 release relies on it.
++      # The `.sig` above stays: nodes older than #6564, install.ps1, and copies of
++      # install.sh and gateway-auto-update.sh from 1.0.3 and older verify only
++      # that, and rolling back to a pre-#6564 release relies on it.
+       - name: Sign SHA256SUMS.txt (hybrid signature set)
+         env:
+           FREENET_RELEASE_SIGNING_KEY: ${{ secrets.FREENET_RELEASE_SIGNING_KEY }}
+@@ -1061,7 +1060,7 @@ jobs:
+             exit 1
+           fi
+           ASSETS="$ASSETS SHA256SUMS.txt.sigset"
+-          # install.sh needs it where OpenSSL >= 3.0 is unavailable.
++          # Older copies of install.sh need it where OpenSSL >= 3.0 is unavailable.
+           if [ ! -s SHA256SUMS.txt.sshsig ]; then
+             echo "::error::SHA256SUMS.txt.sshsig is missing or empty; refusing to upload."
+             exit 1
+@@ -1139,13 +1138,11 @@ jobs:
+           # here. The 0.2.172 cut failed at this step with exit 126.
+           chmod +x "$BIN_DIR/freenet"
+           "$BIN_DIR/freenet" verify-release "$DRAFT_DIR" --expect release
+-          # The OpenSSH signature install.sh uses where OpenSSL 3 is missing,
+-          # checked through install.sh's own verifier on the ssh-keygen path,
+-          # as served by the draft.
++          # The OpenSSH signature that older copies of install.sh use where
++          # OpenSSL 3 is missing, as served by the draft.
+           [ -s "$DRAFT_DIR/SHA256SUMS.txt.sshsig" ] \
+             || { echo "::error::the draft serves no SHA256SUMS.txt.sshsig"; exit 1; }
+-          FREENET_INSTALL_SH_LIB=1 sh -c '. _src/scripts/install.sh; find_openssl_v3() { return 1; }; verify_manifest_signature "$1" /dev/null "$2"' \
+-            _ "$DRAFT_DIR/SHA256SUMS.txt" "$DRAFT_DIR/SHA256SUMS.txt.sshsig"
++          bash _src/scripts/release-sshsig-verify.sh "$DRAFT_DIR/SHA256SUMS.txt" "$DRAFT_DIR/SHA256SUMS.txt.sshsig"
  
-@@ -343,6 +350,11 @@ jobs:
-         shell: bash
-         run: bash scripts/check-no-testing-feature.sh --run target/release/freenet.exe
- 
-+      # The smoke test above cannot catch this: the runner has the DLLs.
-+      - name: Assert the binaries do not need the Visual C++ runtime
-+        shell: bash
-+        run: bash scripts/check-windows-crt-imports.sh target/release/freenet.exe target/release/fdev.exe
-+
-       # --- Authenticode signing (Azure Artifact Signing) -------------------
-       # freenet.exe IS the Windows installer, uninstaller, tray, service
-       # wrapper and updater -- they are all the same self-contained binary
+       # #6564. The fleet updates FROM the previous release, so ITS verifier
+       # decides whether nodes can install this one. This is the gate against a
+@@ -1837,16 +1834,14 @@ jobs:
+           FREENET_RELEASE_SIGNING_KEY: ${{ secrets.FREENET_RELEASE_SIGNING_KEY }}
+         run: |
+           set -euo pipefail
+-          PUBKEY_HEX="$(sed -n 's/^RELEASE_PUBKEY_HEX="\([0-9a-f]\{64\}\)"$/\1/p' scripts/install.sh)"
++          PUBKEY_HEX="$(tail -c 32 docker/freenet-node/release-signing-key.der | od -An -v -tx1 | tr -d ' \n')"
+           WORK="$(mktemp -d)"
+           trap 'rm -rf "$WORK"' EXIT
+           (umask 077; printf '%s\n' "$FREENET_RELEASE_SIGNING_KEY" > "$WORK/key.pem")
+           M=release-signing-dry-run/sample/SHA256SUMS.txt
+           bash scripts/release-sigset-gate.sh fixture-manifest "$M"
+           bash scripts/release-sshsig-sign.sh "$WORK/key.pem" "$M" "$M.sshsig" "$PUBKEY_HEX"
+-          # And with install.sh's own verifier, on the ssh-keygen path.
+-          FREENET_INSTALL_SH_LIB=1 sh -c '. scripts/install.sh; find_openssl_v3() { return 1; }; verify_mani
 ```
 
-**File**: `.github/workflows/windows-service-e2e.yml` (modified, +8/-0)
+**File**: `.github/workflows/install-e2e.yml` (modified, +1/-1)
 ```diff
-@@ -19,6 +19,7 @@ on:
-     paths:
-       - ".github/workflows/windows-service-e2e.yml"
-       - "scripts/windows-service-disable-e2e.ps1"
-+      - "scripts/check-windows-crt-imports.sh"
-       - "crates/core/src/config.rs"
-       - "crates/core/src/config/report_redaction.rs"
-       - "crates/core/src/bin/freenet.rs"
-@@ -55,6 +56,9 @@ jobs:
-       # Reported as a modified build, so the node does not update itself before
-       # the script tells it to.
-       FREENET_GIT_IS_DIRTY: "1"
-+      # As in cross-compile.yml, which does not run on pull requests: this job
-+      # shows that freenet.exe links and runs with the C runtime built in.
-+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
-     steps:
-       - uses: actions/checkout@v7
-         with:
-@@ -73,6 +77,10 @@ jobs:
-           RUST_MIN_STACK: 268435456
-         run: cargo build --locked -p freenet --bin freenet --config 'profile.dev.package.freenet.debug-assertions=false'
+@@ -447,7 +447,7 @@ jobs:
+           python3 -c 'import sys; print(f"TIMING mac_install_sh_s={round(float(sys.argv[2])-float(sys.argv[1]), 2)}")' "$t0" "$t1"
  
-+      - name: Assert freenet.exe does not need the Visual C++ runtime
-+        shell: bash
-+        run: bash scripts/check-windows-crt-imports.sh target/debug/freenet.exe
-+
-       - name: Service commands, update and uninstall
-         shell: pwsh
-         run: ./scripts/windows-service-disable-e2e.ps1 -Exe target\debug\freenet.exe
+           if ! grep -q 'Release manifest signature verified\.' "$SH_HOME/install.log"; then
+-            echo "::error::install.sh did not verify the Ed25519 release manifest signature"
++            echo "::error::install.sh did not verify the release manifest signatures"
+             exit 1
+           fi
+ 
 ```
 
-**File**: `crates/core/tests/windows_signing_order.rs` (modified, +161/-1)
+**File**: `AGENTS.md` (modified, +16/-14)
 ```diff
-@@ -40,12 +40,16 @@
- use std::path::PathBuf;
+@@ -329,20 +329,22 @@ cascade to fire automatically.
+   key set baked into the binary for BOTH Ed25519 and ML-DSA-87
+   (`crates/core/src/bin/commands/update/release_keys.rs`, `REQUIRED`). The
+   auto-updater, the staging cache and the setup wizard read ONLY this
+-  (`REQUIRE_RELEASE_SIGNATURE = true`). The **release** key set
++  (`REQUIRE_RELEASE_SIGNATURE = true`), and so do `scripts/install.sh`,
++  `scripts/gateway-auto-update.sh` and the Docker builds, through
++  `freenet verify-release` of a pinned release (`docs/RELEASING.md`, "The pinned
++  release verifier"). The **release** key set
+   (`release-keys/release-keyset.bin`) is the Ed25519 key of
+   `FREENET_RELEASE_SIGNING_KEY` plus an ML-DSA-87 key derived from
+   `FREENET_RELEASE_PQ_SIGNING_SEED`. The **recovery** key set
+   (`recovery-keyset.bin`) comes from a separate offline seed Ian holds and is
+   used only if the release key material is lost (`docs/RELEASING.md`,
+   "Recovery signing" and "Rotation after a loss").
+ - `SHA256SUMS.txt.sshsig`: the same Ed25519 key's OpenSSH SSHSIG signature
+-  (namespace `freenet-release`, `scripts/release-sshsig-sign.sh`), which
+-  `scripts/install.sh` verifies with `ssh-keygen -Y verify` when OpenSSL >= 3.0
+-  is unavailable.
++  (namespace `freenet-release`, `scripts/release-sshsig-sign.sh`), for copies of
++  `install.sh` from 1.0.3 and older on systems without OpenSSL >= 3.0.
+ - `SHA256SUMS.txt.sig`: the raw Ed25519 signature, for nodes older than #6564,
+-  `scripts/install.sh`, `scripts/install.ps1`, `scripts/gateway-auto-update.sh`,
+-  the Docker builds, and `.github/workflows/install-e2e.yml`. Keep it published
++  `scripts/install.ps1`, copies of `install.sh` and `gateway-auto-update.sh` from
++  1.0.3 and older, and `.github/workflows/install-e2e.yml`. Keep it published
+   and correct: rolling back to a pre-#6564 release means Ed25519-only checks.
  
- fn cross_compile_yml() -> String {
-+    workflow("cross-compile.yml")
-+}
-+
-+fn workflow(file: &str) -> String {
-     let workspace_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-         .parent()
-         .and_then(|p| p.parent())
-         .expect("workspace layout: crates/core/../../ should resolve")
-         .to_path_buf();
--    let path = workspace_root.join(".github/workflows/cross-compile.yml");
-+    let path = workspace_root.join(".github/workflows").join(file);
-     std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("failed to read {path:?}: {e}"))
+ **Main refuses every release until the key ceremony is done.** While
+@@ -358,14 +360,13 @@ Rules that are easy to break:
+ - **Every future signature set must fit the 0.1.0 decoder** the fleet runs: no
+   reserved id `0x0000`, at most 16 entries, unknown entries at most 64 KiB.
+ - **`freenet verify-release <dir> --expect <release|recovery>` is a stable
+-  interface**: later releases run it on older binaries.
++  interface**: later releases run it on older binaries, and the install and
++  gateway scripts look for its `OK: SHA256SUMS.txt.sigset in ` line.
+ 
+ Rotating the Ed25519 key means updating the secret AND every copy of the public
+ key: the baked-in `FREENET_RELEASE_PUBKEY`, the Ed25519 entry of
+ `release-keyset.bin` (re-derive it, then re-sign `release-keys/fixture/release`
+-through the `verify-signing-key` job), `docker/freenet-node/release-signing-key.der` (also read by `.github/workflows/install-e2e.yml`),
+-`docker/freenet-gateway/release-signing-key.der`, `RELEASE_PUBKEY_HEX` in
+-`scripts/gateway-auto-update.sh`, `RELEASE_PUBKEY_HEX` and `RELEASE_PUBKEY_SSH_ED25519` in `scripts/install.sh`,
++through the `verify-signing-key` job), `docker/freenet-node/release-signing-key.der` (read by `cross-compile.yml`, `install-e2e.yml` and `scripts/release-sshsig-verify.sh`),
+ `$releasePubkeyHex` in `scripts/install.ps1`, and `EXPECTED_PUBKEY_HEX` in
+ `.github/workflows/cross-compile.yml` (plus syncing the mirrored copies of
+ `install.sh` and `install.ps1` in `freenet/web` under `hugo-site/static/`;
+@@ -376,10 +377,11 @@ Rotating the PQ seed means a new `release-keyset.bin` and a re-signed release
+ fixture. A key set baked into a binary cannot be changed for nodes already
+ running it: a release signed only with new key material is refused by every
+ node that does not trust it, so rotate in a release still signed with the old
+-keys. A mismatch makes clients, image builds, installers, or gateway updates
+-refuse the release; tests in `update.rs`, `release_keys.rs`,
+-`scripts/test-install-sh.sh`, and `scripts/release-agent/gateway-auto-update_test.sh`
+-fail if the in-repo copies drift. To verify the secrets match the baked-in keys
++keys. Before the first release signed only with new keys, also move the pinned
++release verifier of the install script, gateway script and Docker builds
++(`docs/RELEASING.md`, "Rotation after a loss"). A mismatch makes clients, image
++builds, installers, or gateway updates refuse the release; tests in `update.rs`,
++`release_keys.rs` and `scripts/test-install-sh.sh` fail if the in-repo copies drift. To verify the secrets match the baked-in keys
+ without cutting a release, run `cross-compile.yml` via `workflow_dispatch` and
+ check the `verify-signing-key` job. The full prerequisites table is in
+ `docs/RELEASING.md`.
+```
+
+**File**: `crates/core/build/git_watch.rs` (modified, +2/-1)
+```diff
+@@ -449,7 +449,8 @@ mod tests {
+             "docker/freenet-node/Dockerfile",
+             "docker/freenet-node/release-signing-key.der",
+             "docker/freenet-gateway/Dockerfile",
+-            "docker/freenet-gateway/release-signing-key.der",
++            "scripts/install.sh",
++            "scripts/gateway-auto-update.sh",
+             // Shared freenet:// link-validation vectors, read only by the
+             // `commands::open_link` tests.
+             "crates/core/tests/data/share-link-vectors.json",
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +66/-96)
+```diff
+@@ -68,8 +68,8 @@ const GITHUB_API_TAG_URL_PREFIX: &str =
+ /// Ed25519 release public key (raw 32-byte, little-endian compressed point).
+ /// The matching private key lives only in the `FREENET_RELEASE_SIGNING_KEY` CI
+ /// secret; the release workflow signs the raw manifest bytes with it and
+-/// uploads `SHA256SUMS.txt.sig` (read by older nodes, the install scripts, the
+-/// gateway script and the Docker builds), and it also signs the Ed25519 entry
++/// uploads `SHA256SUMS.txt.sig` (read by older nodes, `install.ps1`, and older
++/// copies of `install.sh` and the gateway script), and it also signs the Ed25519 entry
+ /// of `SHA256SUMS.txt.sigset` (see `.github/workflows/cross-compile.yml`).
+ ///
+ /// Since #6564 this binary does not verify `.sig`: it trusts a manifest only
+@@ -133,8 +133,8 @@ static FREENET_REVOCATION_PUBKEY: [u8; 32] = [
+     0xea, 0x72, 0x14, 0x72, 0x70, 0xd1, 0xb3, 0x56, 0xbc, 0x36, 0x84, 0x55, 0xd1, 0x3d, 0x37, 0x22,
+ ];
+ 
+-/// Whether a release MUST carry a valid `SHA256SUMS.txt.sig` for the install
+-/// to proceed.
++/// Whether a release MUST carry a valid signature (since #6564,
++/// `SHA256SUMS.txt.sigset`) for the install to proceed.
+ ///
+ /// The two-release transition is complete: every release from `v0.2.116`
+ /// onward publishes `SHA256SUMS.txt.sig` (well below
+@@ -542,6 +542,10 @@ pub struct VerifyReleaseCommand {
+     pub expect: Option<String>,
  }
  
-@@ -553,6 +557,111 @@ fn signing_requests_an_rfc3161_timestamp() {
-     );
- }
++/// How `verify-release` starts the line that says yes. `scripts/install.sh` and
++/// `scripts/gateway-auto-update.sh` look for it, so do not change it.
++const VERIFY_RELEASE_OK: &str = "OK: SHA256SUMS.txt.sigset in ";
++
+ impl VerifyReleaseCommand {
+     pub fn run(&self) -> Result<()> {
+         if let Err(alg) = release_keys::build_supports_required() {
+@@ -565,8 +569,7 @@ impl VerifyReleaseCommand {
+             );
+         }
+         println!(
+-            "OK: {} in {} verified by the {} key set (Ed25519 + ML-DSA-87)",
+-            SIGSET_ASSET,
++            "{VERIFY_RELEASE_OK}{} verified by the {} key set (Ed25519 + ML-DSA-87)",
+             self.dir.display(),
+             role.name()
+         );
+@@ -1387,8 +1390,8 @@ impl UpdateCommand {
+         // downgrading to an unverified install — a signed manifest whose
+         // signature we merely failed to retrieve must not be trusted.
+         // Only the hybrid signature set is read. The legacy raw-Ed25519
+-        // `SHA256SUMS.txt.sig` is still published for older nodes and the
+-        // scripts, but this binary does not trust it on its own (#6564).
++        // `SHA256SUMS.txt.sig` is still published for older nodes and
++        // `install.ps1`, but this binary does not trust it on its own (#6564).
+         let signature = match release.assets.iter().find(|a| a.name == SIGSET_ASSET) {
+             Some(sig_asset) => Some(
+                 download_bytes(&sig_asset.browser_download_url)
+@@ -6809,61 +6812,47 @@ done
+             .expect("baked-in release public key must be a valid ed25519 point");
+     }
  
-+/// Links the C runtime into the Windows binaries. At job level (indent 6).
-+const STATIC_CRT_ENV: &str =
-+    "      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static";
-+const CRT_IMPORT_CHECK: &str = "run: bash scripts/check-windows-crt-imports.sh \
-+     target/release/freenet.exe target/release/fdev.exe";
-+
-+/// The Windows job must link the C runtime statically, and must check both
-+/// shipped binaries for C runtime imports before it spends signing quota.
-+///
-+/// Releases up to 1.0.3 needed VCRUNTIME140.dll, which Windows does not ship,
-+/// so `freenet.exe` did not start on a PC without it. No smoke test in CI can
-+/// see that: GitHub's Windows runners have the DLL.
-+fn check_c_runtime_is_static(yml: &str) -> Result<(), String> {
-+    let range = job_range(yml, "build-x86_64-windows")?;
-+    let lines: Vec<&str> = yml.lines().collect();
-+
-+    if !lines[range.0..range.1].contains(&STATIC_CRT_ENV) {
-+        return Err(format!(
-+            "build-x86_64-windows no longer sets, at job level:\n{STATIC_CRT_ENV}\n\
-+             Without it freenet.exe needs the Visual C++ runtime, which Windows does not ship."
-+        ));
-+    }
-+
-+    // Cargo reads rustflags from one source only, and a RUSTFLAGS variable wins
-+    // over the one above. So neither this job nor the workflow-level `env:` may
-+    // set any other.
-+    let jobs = lines
-+        .iter()
-+        .position(|l| *l == "jobs:")
-+        .ok_or("no `jobs:` line in the workflow")?;
-+    if let Some(i) = (0..jobs).chain(range.0..range.1).find(|i| {
-+        lines[*i].contains("RUSTFLAGS")
-+            && !lines[*i].trim_start().starts_with('#')
-+            && lines[*i] != STATIC_CRT_ENV
-+    }) {
-+        return Err(format!(
-+            "line {} sets other rustflags, which can make cargo ignore +crt-static:\n{}",
-+            i + 1,
-+            lines[i]
-+        ));
-+    }
-+
-+    let check = sole_index(yml, range, CRT_IMPORT_CHECK, 1)?[0];
-+    if lines[check].trim() != CRT_IMPORT_CHECK {
-+        return Err(format!(
-+            "the C runtime import check must be exactly `{CRT_IMPORT_CHECK}`, found:\n{}",
-+            lines[check]
-+        ));
-+    }
-+    let last_build = (range.0..range.1)
-+        .rfind(|i| lines[*i].trim().starts_with("cargo build"))
-+        .ok_or("no `cargo build` in build-x86_64-windows")?;
-+    let login = sole_index(yml, range, "azure/login", 1)?[0];
-+    if check < last_build || check > login {
-+        return Err(format!(
-+            "the C runtime import check (line {}) must run after the last build (line {}) and \
-+             before the Azure login (line {})",
-+            check + 1,
-+            last_build + 1,
-+            login + 1
-+        ));
-+    }
-+
-+    // The step must be able to fail the job.
-+    let start = (range.0..=check)
-+        .rfind(|i| lines[*i].starts_with("      - "))
-+        .ok_or("the C runtime import check is not inside a step")?;
-+    let end = (check + 1..range.1)
-+        .find(|i| lines[*i].starts_with("      - "))
-+        .unwrap_or(range.1);
-+    for line in &lines[start..end] {
-+        let key = line.trim_start().trim_start_matches("- ");
-+        if key.starts_with("if:") || key.starts_with("continue-on-error:") {
-+            return Err(format!(
-+                "the C runtime import check step must be unconditional, found `{key}`"
-+            ));
-+        }
-+    }
-+    Ok(())
-+}
-+
-+#[test]
-+fn windows_binaries_do_not_need_the_visual_cpp_runtime() {
-+    if let Err(e) = check_c_runtime_is_static(&cross_compile_yml()) {
-+        panic!("{e}");
-+    }
-+}
-+
-+/// cross-compile.yml does not run on pull requests. windows-service-e2e.yml
-+/// does, so it builds the same way to show that freenet.exe still links.
-+#[test]
-+fn windows_service_e2e_builds_with_the_static_c_runtime() {
-+    let yml = workflow("windows-service-e2e.yml");
-+    assert!(
-+        yml.lines().any(|l| l == STATIC_CRT_ENV),
-+        "windows-service-e2e.yml must set the same job-level variable as cross-compile.yml:\n\
-+         {STATIC_CRT_ENV}"
-+    );
-+    assert!(
-+        yml.lines().any(|l| l.trim()
-+            == "run: bash scripts/check-windows-crt-imports.sh target/debug/freenet.exe"),
-+        "windows-service-e2e.yml must run the C runtime import check on the binary it bu
+-    /// The container images verify the release manifest at BUILD time, before
+-    /// the freenet binary is ever in the image, so they cannot reuse
+-    /// [`FREENET_RELEASE_PUBKEY`] and carry their own DER copies of the same
+-    /// key (`docker/freenet-node/` and `docker/freenet-gateway/`).
+-    ///
+-    /// Multiple copies of a key are exactly the shape that rots: rotating the
+-    /// signing key and updating only this file would leave image builds failing
+-    /// signature verification, with an error that points at the download rather
+-    /// than at the stale key. Pin them together so the rotation fails here, in
+-    /// CI, instead.
++    /// `docker/freenet-node/release-signing-key.der` is the same key for
++    /// `openssl` and for the release workflows. Rotating the signing key and
++    /// missing that copy must fail here rather than in a release.
+     #[test]
+-    fn release_pubkey_matches_docker_image_key() {
+-        let docker_keys: &[(&str, &[u8])] = &[
+-            (
+-                "docker/freenet-node/release-signing-key.der",
+-                include_bytes!("../../../../../docker/freenet-node/release-signing-key.der"),
+-            ),
+-            (
+-                "docker/freenet-gateway/release-signing-key.der",
+-                include_bytes!("../../../../../docker/freenet-gateway/release-signing-key.der"),
+-            ),
+-        ];
+-
++    fn release_pubkey_matches_committed_der_key() {
+         // SubjectPublicKeyInfo for ed25519: a fixed 12-byte header (the
+         // AlgorithmIdentifier for id-Ed25519) followed by the raw 32-byte key.
+-        // Stored as DER rather than PEM so this comparison is a plain byte
+-        // check with no base64 dependency, and so `openssl pkeyutl -keyform
+-        // DER` in the Dockerfiles can read the very same file.
+         const ED25519_SPKI_PREFIX: [u8; 12] = [
+             0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00,
+         ];
+-        for (path, der) in docker
 ```
 
-**File**: `docs/RELEASING.md` (modified, +11/-0)
+**File**: `crates/core/src/bin/commands/update/release_keys.rs` (modified, +2/-2)
 ```diff
-@@ -1281,6 +1281,17 @@ Do not publish that build. It fails in one of two ways, and
-   function, or the release profile now strips symbols. Replace the name in
-   `DEFAULT_SENTINELS`.
+@@ -19,8 +19,8 @@
+ //!
+ //! The legacy `SHA256SUMS.txt.sig` (a raw Ed25519 signature over the manifest
+ //! bytes) is still published for nodes older than this code, for
+-//! `scripts/install.sh`, `scripts/install.ps1`, `scripts/gateway-auto-update.sh`
+-//! and the Docker image builds. This binary does not read it. Rolling back to
++//! `scripts/install.ps1`, and for copies of `scripts/install.sh` and
++//! `scripts/gateway-auto-update.sh` from 1.0.3 and older. This binary does not read it. Rolling back to
+ //! a release that predates this code therefore means classical (Ed25519-only)
+ //! checks, which is why `.sig` must stay published and correct.
+ //!
+```
+
+**File**: `docker/freenet-gateway/Dockerfile` (modified, +24/-29)
+```diff
+@@ -4,8 +4,8 @@
+ #
+ # The gateway binary is NOT rebuilt from source here. It is the exact
+ # statically-linked musl artifact published on the GitHub release, verified
+-# against that release's SHA256SUMS.txt manifest and the manifest's ed25519
+-# signature.
++# against that release's SHA256SUMS.txt manifest and the manifest's
++# signatures.
  
-+### `Assert the binaries do not need the Visual C++ runtime` failed
-+
-+Do not publish that build: on a Windows PC without the Visual C++ runtime it
-+does not start, as happened up to 1.0.3. The message names the DLLs.
-+`scripts/check-windows-crt-imports.sh` explains the check in its header. Look
-+for a change to `CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS` in
-+`build-x86_64-windows`, another source of rustflags that overrides it, or a new
-+dependency that links a prebuilt library.
-+
-+### A bad build has already been published
-+
- To stop a bad build that has already been published from reaching more nodes,
- mark the previous release as latest with `gh release edit <tag> --latest`.
- Without `--force`, nodes and gateways only move to a strictly newer version, so
-```
-
-**File**: `scripts/check-windows-crt-imports.sh` (added, +61/-0)
-```diff
-@@ -0,0 +1,61 @@
-+#!/usr/bin/env bash
-+# Fail if a Windows binary needs the Visual C++ runtime to start.
-+#
-+# Releases up to 1.0.3 imported VCRUNTIME140.dll, which Windows does not ship.
-+# On a PC where no other program had installed it, freenet.exe did not start at
-+# all, and freenet.exe is also the installer. The Windows builds now link the C
-+# runtime statically (`+crt-static`, in cross-compile.yml).
-+#
-+# Running the binary in CI cannot detect this, because GitHub's Windows runners
-+# have the Visual C++ runtime installed. So this reads the import table.
-+#
-+# The Universal CRT (ucrtbase.dll, api-ms-win-crt-*.dll) ships with Windows 10
-+# and later, but importing it means the static runtime was not used, so it fails
-+# too. Delay-loaded DLLs are not listed by objdump and not checked.
-+#
-+# Usage: check-windows-crt-imports.sh EXE...
-+# OBJDUMP overrides the tool (GNU objdump or llvm-objdump). Used by the test.
-+set -euo pipefail
-+
-+FORBIDDEN='^(vcruntime|msvcp|msvcr[0-9]|concrt|vccorlib|vcomp|ucrtbase|api-ms-win-crt-)'
-+
-+if [ "$#" -eq 0 ]; then
-+    echo "usage: $0 EXE..." >&2
-+    exit 64
-+fi
-+
-+objdump="${OBJDUMP:-}"
-+if [ -z "$objdump" ]; then
-+    objdump="$(command -v objdump || command -v llvm-objdump)" || {
-+        echo "FAIL: neither objdump nor llvm-objdump is on PATH" >&2
-+        exit 1
-+    }
-+fi
-+
-+failed=0
-+for exe in "$@"; do
-+    # Piped, not stored: GNU objdump prints about 100 MB for freenet.exe. With
-+    # pipefail, a failing objdump still fails here. A native Windows objdump
-+    # ends its lines with CRLF.
-+    if ! imports="$("$objdump" -p "$exe" | awk '$1 == "DLL" && $2 == "Name:" { sub(/\r$/, "", $3); print tolower($3) }')"; then
-+        echo "FAIL $exe: $objdump could not read it" >&2
-+        failed=1
-+        continue
-+    fi
-+    # Every Windows program imports kernel32.dll. If it is missing, the import
-+    # table was not read, and an empty list must not pass.
-+    if ! grep -qx 'kernel32\.dll' <<<"$imports"; then
-+        echo "FAIL $exe: kernel32.dll is not among the imports, so the import table was not read" >&2
-+        failed=1
-+        continue
-+    fi
-+    if bad="$(grep -E "$FORBIDDEN" <<<"$imports")"; then
-+        echo "FAIL $exe: needs C runtime DLLs: $(tr '\n' ' ' <<<"$bad")" >&2
-+        echo "     Was it built with target-feature=+crt-static? See the header of $0" >&2
-+        failed=1
-+    else
-+        echo "ok   $exe: no C runtime DLLs imported"
-+    fi
-+done
-+
-+exit "$failed"
-```
-
-**File**: `scripts/check-windows-crt-imports_test.sh` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+#!/usr/bin/env bash
-+# Tests for check-windows-crt-imports.sh. A stub stands in for objdump and prints
-+# the import lists in the fixtures, so no Windows binary or toolchain is needed.
-+set -uo pipefail
-+
-+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-+check="$here/check-windows-crt-imports.sh"
-+work="$(mktemp -d)"
-+trap 'rm -rf "$work"' EXIT
-+fails=0
-+
-+# Called as `objdump -p FILE`. Fails after printing partial*.exe.
-+cat >"$work/objdump" <<'STUB'
-+#!/usr/bin/env bash
-+[ "$1" = -p ] && cat "$2" && [[ "$2" != */partial*.exe ]]
-+STUB
-+chmod +x "$work/objdump"
-+
-+# fixture NAME DLL...
-+fixture() {
-+    local name="$1" dll
-+    shift
-+    {
-+        printf '\n%s:     file format pei-x86-64\n\nThe Import Tables:\n' "$name"
-+        for dll in "$@"; do printf '\tDLL Name: %s\n\tvma:  Hint/Ord Member-Name Bound-To\n' "$dll"; done
-+    } >"$work/$name"
-+}
-+
-+# expect EXIT_CODE OUTPUT_SUBSTRING DESCRIPTION ARGS...
-+expect() {
-+    local want="$1" needle="$2" desc="$3" got output
-+    shift 3
-+    output="$(OBJDUMP="$work/objdump" bash "$check" "$@" 2>&1)"
-+    got=$?
-+    if [ "$got" -ne "$want" ] || [[ "$output" != *"$needle"* ]]; then
-+        echo "not ok - $desc (exit $got, wanted $want)"
-+        echo "$output"
-+        fails=1
-+    else
-+        echo "ok - $desc"
-+    fi
-+}
-+
-+fixture static.exe advapi32.dll KERNEL32.dll api-ms-win-core-synch-l1-2-0.dll msvcrt.dll
-+expect 0 'ok   ' 'a statically linked binary passes' "$work/static.exe"
-+
-+# What the published 1.0.2 freenet.exe imports.
-+fixture v1_0_2.exe kernel32.dll VCRUNTIME140.dll VCRUNTIME140_1.dll api-ms-win-crt-heap-l1-1-0.dll
-+expect 1 'vcruntime140.dll vcruntime140_1.dll api-ms-win-crt-heap-l1-1-0.dll' \
-+    'the 1.0.2 imports fail and are all named' "$work/v1_0_2.exe"
-+
-+# One DLL from each group in FORBIDDEN, so removing a group fails here.
-+for dll in VCRUNTIME140.dll MSVCP140.dll MSVCR120.dll CONCRT140.dll VCCORLIB140.dll VCOMP140.dll \
-+    ucrtbase.dll api-ms-win-crt-runtime-l1-1-0.dll; do
-+    fixture one.exe KERNEL32.dll "$dll"
-+    expect 1 'needs C runtime DLLs' "forbids $dll" "$work/one.exe"
-+done
-+
-+sed 's/$/\r/' "$work/v1_0_2.exe" >"$work/crlf_bad.exe"
-+sed 's/$/\r/' "$work/static.exe" >"$work/crlf_good.exe"
-+expect 1 'vcruntime140.dll' 'CRLF output is still checked' "$work/crlf_bad.exe"
-+expect 0 'ok   ' 'CRLF output of a good binary passes' "$work/crlf_good.exe"
-+
-+expect 1 'vcruntime140.dll' 'one bad binary before a good one fails' "$work/v1_0_2.exe" "$work/static.exe"
-+expect 1 'vcruntime140.dll' 'one bad binary after a good one fails' "$work/static.exe" "$work/v1_0_2.exe"
-+
-+fixture empty.exe
-+expect 1 'was not read' 'an empty import list fails rather than passing' "$work/empty.exe"
-+expect 1 'could not read' 'a missing file fails' "$work/absent.exe"
-+cp "$work/static.exe" "$work/partial.exe"
-+expect 1 'could not read' 'objdump failing after a clean list fails' "$work/partial.exe"
-+expect 64 'usage' 'no arguments is a usage error'
-+
-+exit "$fails"
+ ARG FREENET_VERSION=latest
+ 
+@@ -22,16 +22,8 @@ RUN apt-get update \
+     && apt-get install -y --no-install-recommends \
+         ca-certificates \
+         curl \
+-        openssl \
+     && rm -rf /var/lib/apt/lists/*
+ 
+-# Public half of the release-signing key. The private half exists only as the
+-# FREENET_RELEASE_SIGNING_KEY CI secret. Pinned against the copy compiled into
+-# the binary by `release_pubkey_matches_docker_image_key` in
+-# crates/core/src/bin/commands/update.rs, so a key rotation that misses this
+-# file fails CI rather than breaking image builds with a bad signature.
+-COPY release-signing-key.der /etc/freenet/release-signing-key.der
+-
+ RUN set -eu; \
+     case "${TARGETARCH:-amd64}" in \
+         amd64) rust_target='x86_64-unknown-linux-musl' ;; \
+@@ -49,26 +41,29 @@ RUN set -eu; \
+     echo "Fetching ${asset} from ${base}"; \
+     curl -fsSL --retry 5 --retry-delay 2 -o "${asset}" "${base}/${asset}"; \
+     curl -fsSL --retry 5 --retry-delay 2 -o SHA256SUMS.txt "${base}/SHA256SUMS.txt"; \
+-    # Signature handling mirrors the node's own updater, which sets
+-    # REQUIRE_RELEASE_SIGNATURE = true: every release must publish a valid
+-    # SHA256SUMS.txt.sig. The manifest is the trust root here, since
+-    # `sha256sum -c` is only as good as the SHA256SUMS.txt it reads. Any
+-    # non-200 status (including 404, 403 rate limits, proxy/TLS errors, or DNS
+-    # blips) aborts the build so no unverified image can be produced.
+-    sig_status="$(curl -sSL --retry 3 --retry-delay 2 \
+-        -o SHA256SUMS.txt.sig -w '%{http_code}' \
+-        "${base}/SHA256SUMS.txt.sig" || echo 000)"; \
+-    case "${sig_status}" in \
+-        200) \
+-            openssl pkeyutl -verify -pubin -keyform DER \
+-                -inkey /etc/freenet/release-signing-key.der \
+-                -rawin -in SHA256SUMS.txt -sigfile SHA256SUMS.txt.sig; \
+-            echo "Release manifest signature verified"; \
+-            echo verified > /tmp/signature-status ;; \
+-        *) \
+-            echo "ERROR: could not fetch SHA256SUMS.txt.sig (HTTP ${sig_status}); refusing to build an unverified image" >&2; \
+-            exit 1 ;; \
++    curl -fsSL --retry 5 --retry-delay 2 -o SHA256SUMS.txt.sigset "${base}/SHA256SUMS.txt.sigset"; \
++    # The manifest is the trust root here: `sha256sum -c` is only as good as the
++    # SHA256SUMS.txt it reads. Like the node's own updater, require both its
++    # Ed25519 and its post-quantum ML-DSA-87 signature. Debian's openssl cannot
++    # check the second, so a pinned Freenet release checks both. It is trusted
++    # because its archive has the SHA-256 below. The same pins are in
++    # scripts/install.sh, which explains them; scripts/test-install-sh.sh fails
++    # if they differ. Any failure stops the build.
++    verifier_version='1.0.3'; \
++    case "$(uname -m)" in \
++        x86_64) verifier_target='x86_64-unknown-linux-musl'; verifier_sha256='7ee84517ae6ac28bbca5551b4eda224289fe386af52e1655d7d588a69d48444d' ;; \
++        aarch64) verifier_target='aarch64-unknown-linux-musl'; verifier_sha256='e06d86b50cecf8320deaff25bb2f87b309d6b7cee04986436fd02f9a9610db20' ;; \
++        *) echo "no release verifier for build machine: $(uname -m)" >&2; exit 1 ;; \
+     esac; \
++    mkdir /tmp/verifier; \
++    curl -fsSL --retry 5 --retry-delay 2 -o /tmp/verifier/verifier.tar.gz \
++        "${base_url}/download/v${verifier_version}/freenet-${verifier_target}.tar.gz"; \
++    echo "${verifier_sha256}  /tmp/verifier/verifier.tar.gz" | sha256sum -c -; \
++    tar xzf /tmp/verifier/verifier.tar.gz -C /tmp/verifier; \
++    chmod 0755 /tmp/verifier/freenet; \
++    /tmp/verifier/freenet verify-release /tmp \
++        || { echo "ERROR: the signatures of SHA256SUMS.txt are not good; refusing to build an unverified image" >&2; exit 1; }; \
++    echo verified > /tmp/signature-status; \
+     # Reduce the manifest to our one asset with an exact filename match on $2
+     # (stripping optional binary-mode '*'), asserting exactly one line matches
+     # before running sha256sum -c.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7105** (2027-01-01): fix(delegates): one hosted user's wait no longer holds up others (@sanity)
+- **PR #7104** (2027-01-01): feat(release): require the post-quantum signature in install scripts, gateway updates and Docker builds (@sanity)
+- **PR #7103** (2027-01-01): feat(connect): let IPv6-only nodes use the network through gateways (@sanity)
 - **PR #7102** (2027-01-01): fix: start on Windows without the Visual C++ runtime (@sanity)
 - **PR #7093** (2027-01-01): fix(service): start a macOS agent that is loaded but stopped (@sanity)
 - **PR #7089** (2027-01-01): fix(ring): rank peers by what they can give when making room for summaries (@sanity)
-- **PR #7088** (2027-01-01): feat(fdev): add a shared post-quantum web container (@sanity)
-- **PR #7086** (2027-01-01): fix(wasm): replace damaged contract and delegate code on disk (@sanity)
-- **PR #7085** (2027-01-01): fix(transport): stop outbound streams when their connection drops (@sanity)
 
 ---
 
@@ -2651,64 +2688,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ring): rank peers by what they can give when making room for summaries
+## X. delegates): one hosted user's wait no longer holds up others
 
 **RULE**:
-When implementing operations in `crates/core/src/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/contracts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c573285d`: ring): rank peers by what they can give when making room for summaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e00fff2`: delegates): one hosted user's wait no longer holds up others. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/contracts.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // It is worth doing because `added` is peer-supplied and long.
-                // The costly part of an entry, a `summary_if_hosted_or_in_use`
-                // round trip that re-enters WASM on a memo miss, is limited per
-                // peer by `take_change_summary_token` below, which leaves out
-                // summaries, never interests. Without dedup, copies of one hash
-                // would use up that allowance, and the other contracts in the
-                // message would go without their summaries.
-        /// One `ChangeInterests` naming many contracts after the allowance is
-        /// used up: the summaries are left out, but every interest is recorded,
-        /// not only those before the first summary left out.
-        #[tokio::test]
-        async fn change_interests_records_every_interest_after_the_allowance_is_used_up() {
-            use crate::ring::interest::CHANGE_SUMMARIES_REFILL_INTERVAL;
-            let h = build_harness("hf-change-many", 17965, vec![9u8; 64]).await;
-            let keys = host_many(&h, 20);
-            let added = distinct_hashes(&keys);
-            let pk = h.peer_key_of(h.new_peer);
-            let interests = &h
+    or when a park was refused at a cap (node-wide, or one hosted user's
+    share). Falling back means
+    write would be worse. Exception: a hosted user's PROMPT is answered as
+    unanswered instead, since the loop it would hold is every user's.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                // It is worth doing because bounding the other four loops makes
-                // THIS the cheapest amplification path in the family: `added`
-                // is peer-supplied and long, and every entry costs one
-                // `summary_if_hosted_or_in_use` round trip that re-enters WASM
-                // on a memo miss, sequentially on the handler. Leaving it would
-                // repeat #5155's mistake one level up — bound the paths you
-                // measured and leave the equivalent one you did not.
-                //
-                // Dedup works by DISTINCT hash within one message.
-                // `take_change_summary_token` below limits summaries per
-                // peer. It leaves out summaries, never interests.
-        /// by a bounded number of heartbeats. That leaves it as the cheapest
-        /// amplification path in the family once the other four are bounded:
-        /// `added` is peer-supplied and long, and every entry costs a
-        /// `summary_if_hosted_or_in_use` round trip.
-        /// on REPETITION only — a peer naming many genuinely distinct new
-        /// interests still pays per interest, by design.
+    or when a park was refused at the node-wide cap. Falling back means
+    write would be worse.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c573285d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e00fff2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

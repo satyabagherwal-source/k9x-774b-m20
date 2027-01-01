@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "75cb88f9",
+    "sourceVersion": "2e00fff2",
     "license": "NOASSERTION",
-    "contentHash": "e20a061b2dfc05d330b54d6dbb33d16180147a28b1542a7c3dce89ab234358c5",
-    "lastHarvestedAt": "2027-01-01T04:27:04.501Z",
+    "contentHash": "b95867333d67bdd6519c502c26bf0f7e159b20ea469aaacf9945b09bff51f9b7",
+    "lastHarvestedAt": "2027-01-01T14:04:50.463Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -8153,10 +8153,10 @@
     "repository": "igorescodro/alkaa",
     "platform": "github",
     "sourceUrl": "https://github.com/igorescodro/alkaa",
-    "sourceVersion": "73563f72",
+    "sourceVersion": "407286a1",
     "license": "Apache-2.0",
-    "contentHash": "52c8aefd535aaddb52ffa008c72e726fd569d79d1ed1c32f23f7428ba61d0fa3",
-    "lastHarvestedAt": "2026-12-25T12:11:38.379Z",
+    "contentHash": "37ec0e24e3f22a285f93fe209abe44934a22222887d5debb5c7b68715124896a",
+    "lastHarvestedAt": "2027-01-01T14:04:45.444Z",
     "learningId": "learn-github-igorescodro-alkaa"
   },
   "vanniktech-emoji": {
@@ -13875,8 +13875,8 @@
     "sourceUrl": "https://huggingface.co/google/cellgemma-e4b",
     "sourceVersion": "hf-google-cellgemma-e4b",
     "license": "Open-Source",
-    "contentHash": "290509ec5459ba554d137718ef4c868d335b24aab0885af544db0c60cf96aab7",
-    "lastHarvestedAt": "2026-12-18T05:20:33.028Z",
+    "contentHash": "c1be20461a7a069dd787ddc3734e34ca8eff3195465133a074e10201ab64ac6e",
+    "lastHarvestedAt": "2027-01-01T14:04:38.463Z",
     "learningId": "learn-huggingface-google-cellgemma-e4b"
   },
   "different-ai-openwork": {
@@ -15928,5 +15928,15 @@
     "contentHash": "514ecb86d39e213ddb6936421f3789bfc08b54297dba4479d2006b41df86e41b",
     "lastHarvestedAt": "2027-01-01T12:23:51.072Z",
     "learningId": "learn-github-hindsightai-flywheel"
+  },
+  "hf-agnes-ai-agnes-3.1-pro": {
+    "repository": "Agnes-AI/Agnes-3.1-Pro",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+    "sourceVersion": "hf-agnes-ai-agnes-3.1-pro",
+    "license": "Open-Source",
+    "contentHash": "fb23f293ae25ad7838b4d70c5f3c720cca87df70764b76bf368f7020a8444241",
+    "lastHarvestedAt": "2027-01-01T14:04:37.859Z",
+    "learningId": "learn-huggingface-agnes-ai-agnes-3-1-pro"
   }
 }

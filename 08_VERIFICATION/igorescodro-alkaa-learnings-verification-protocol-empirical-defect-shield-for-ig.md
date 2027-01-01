@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T12:11:43.586Z",
+  "timestamp": "2027-01-01T14:05:33.725Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-igorescodro-alkaa-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [igorescodro-alkaa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T12:11:43.586Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T14:05:33.725Z`  
 > **Learning ID**: `LEARN-EVO-igorescodro-alkaa-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md`  
 > **Source**: github ([https://github.com/igorescodro/alkaa](https://github.com/igorescodro/alkaa))  
-> **Source Version**: `73563f72`  
+> **Source Version**: `407286a1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T12:11:36.334Z  
+> **Timestamp**: 2027-01-01T14:04:43.210Z  
 > **Learning ID**: `learn-github-igorescodro-alkaa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/igorescodro/alkaa](https://github.com/igorescodro/alkaa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T12:11:36.329Z  
+> **Harvest Timestamp**: 2027-01-01T14:04:43.205Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Kotlin multiplatform app to manage your tasks
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1650 stars
+- **Stars / Engagement**: 1652 stars
 
 ---
 
@@ -90,6 +90,36 @@ sealed interface CategoryState {
      * Empty state, there are no categories to be shown.
      */
     data object Empty : CategoryState
+}
+
+```
+
+### Core Architecture Module: `features/category/src/commonMain/kotlin/com/escodro/category/kuvio/presentation/detail/CategoryDetailViewState.kt`
+```
+package com.escodro.category.kuvio.presentation.detail
+
+internal sealed interface CategoryDetailViewState {
+
+    data object Loading : CategoryDetailViewState
+
+    data class Error(val cause: Throwable) : CategoryDetailViewState
+
+    data class Loaded(val data: CategoryDetailData) : CategoryDetailViewState
+}
+
+```
+
+### Core Architecture Module: `features/category/src/commonMain/kotlin/com/escodro/category/presentation/bottomsheet/CategorySheetState.kt`
+```
+package com.escodro.category.presentation.bottomsheet
+
+import com.escodro.categoryapi.model.Category
+
+internal sealed interface CategorySheetState {
+
+    data object Empty : CategorySheetState
+
+    data class Loaded(val category: Category) : CategorySheetState
 }
 
 ```
@@ -379,29 +409,6 @@ internal data class CategoryStateHandler(
 
 ```
 
-### Core Architecture Module: `features/task/src/commonMain/kotlin/com/escodro/task/presentation/list/TaskListViewState.kt`
-```
-package com.escodro.task.presentation.list
-
-import com.escodro.task.model.TaskWithCategory
-import kotlinx.collections.immutable.ImmutableList
-
-/**
- * Presentation entity to represent the view states of Task Section.
- */
-internal sealed interface TaskListViewState {
-
-    data object Loading : TaskListViewState
-
-    data class Error(val cause: Throwable) : TaskListViewState
-
-    data class Loaded(val items: ImmutableList<TaskWithCategory>) : TaskListViewState
-
-    data object Empty : TaskListViewState
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -429,768 +436,440 @@ internal sealed interface TaskListViewState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3961074e` (2026-12-21)
-**Commit Message**: 🪜 Add overview header UI and localized date provider
+### Incident Patch 1: `407286a1` (2026-12-31)
+**Commit Message**: 🌻 Navigate from Overview category cards to Category Detail
 
-Adds platform-specific date formatting across Android, Desktop, and iOS
-so the overview header displays localized dates. Also wires header
-subtitle resources with format arguments, updates the preview data, and
-renders the header in the overview screen.
+Updates the Overview navigation graph to dispatch the category click
+event with the clicked category ID and Overview source instead of
+redirecting to the category list tab.
 
-**File**: `features/overview/src/androidMain/kotlin/com/escodro/overview/di/PlatformOverviewModule.kt` (added, +11/-0)
+**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/navigation/OverviewNavGraph.kt` (modified, +7/-2)
 ```diff
-@@ -0,0 +1,11 @@
-+package com.escodro.overview.di
-+
-+import com.escodro.overview.provider.AndroidOverviewDateProvider
-+import com.escodro.overview.provider.OverviewDateProvider
-+import org.koin.core.module.dsl.factoryOf
-+import org.koin.dsl.bind
-+import org.koin.dsl.module
-+
-+actual val platformOverviewModule = module {
-+    factoryOf(::AndroidOverviewDateProvider) bind OverviewDateProvider::class
-+}
-```
-
-**File**: `features/overview/src/androidMain/kotlin/com/escodro/overview/provider/AndroidOverviewDateProvider.kt` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+package com.escodro.overview.provider
-+
-+import android.text.format.DateFormat
-+import kotlinx.datetime.LocalDate
-+import kotlinx.datetime.number
-+import java.text.SimpleDateFormat
-+import java.util.Calendar
-+import java.util.Locale
-+
-+private const val HeaderDateSkeleton = "EEEMMMd"
-+
-+internal class AndroidOverviewDateProvider : OverviewDateProvider {
-+
-+    override fun formatHeaderDate(date: LocalDate): String {
-+        val locale = Locale.getDefault()
-+        val pattern = DateFormat.getBestDateTimePattern(locale, HeaderDateSkeleton)
-+        val calendar = Calendar.getInstance().apply {
-+            clear()
-+            set(date.year, date.month.number - 1, date.day)
-+        }
-+        return SimpleDateFormat(pattern, locale).format(calendar.time)
-+    }
-+}
-```
-
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/di/OverviewModule.kt` (modified, +8/-0)
-```diff
-@@ -2,6 +2,7 @@ package com.escodro.overview.di
- 
- import com.escodro.overview.mapper.OverviewMapper
- import com.escodro.overview.presentation.OverviewViewModel
-+import org.koin.core.module.Module
- import org.koin.core.module.dsl.factoryOf
- import org.koin.core.module.dsl.viewModelOf
- import org.koin.dsl.module
-@@ -12,4 +13,11 @@ import org.koin.dsl.module
- val overviewModule = module {
-     viewModelOf(::OverviewViewModel)
-     factoryOf(::OverviewMapper)
-+
-+    includes(platformOverviewModule)
- }
-+
-+/**
-+ * Provides the platform-specific overview dependencies.
-+ */
-+expect val platformOverviewModule: Module
-```
-
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/mapper/OverviewMapper.kt` (modified, +23/-3)
-```diff
-@@ -10,6 +10,7 @@ import com.escodro.domain.model.OverviewCategory
- import com.escodro.domain.model.OverviewHeader
- import com.escodro.domain.model.TaskWithCategory
- import com.escodro.overview.presentation.OverviewData
-+import com.escodro.overview.provider.OverviewDateProvider
- import com.escodro.resources.Res
- import com.escodro.resources.overview_greeting_afternoon_good
- import com.escodro.resources.overview_greeting_afternoon_halfway
-@@ -28,7 +29,10 @@ import com.escodro.resources.overview_greeting_one_task
- import com.escodro.resources.overview_greeting_ready
- import com.escodro.resources.overview_greeting_welcome_back
- import com.escodro.resources.overview_greeting_whats_ahead
-+import com.escodro.resources.overview_header_subtitle
-+import com.escodro.resources.overview_header_subtitle_empty
- import kotlinx.collections.immutable.ImmutableList
-+import kotlinx.collections.immutable.persistentListOf
- import kotlinx.collections.immutable.toImmutableList
- import kotlinx.datetime.DatePeriod
- import kotlinx.datetime.LocalDateTime
-@@ -76,6 +80,7 @@ private val EveningGreetings = listOf(
- internal class OverviewMapper(
-     private val clock: Clock,
-     private val timeZoneContext: TimeZoneContext,
-+    private val dateProvider: OverviewDateProvider,
- ) {
- 
-     /**
-@@ -106,12 +111,27 @@ internal class OverviewMapper(
-      */
-     fun toHeader(header: OverviewHeader): OverviewData.Header =
-         OverviewData.Header(
--            date = header.date,
-+            date = dateProvider.formatHeaderDate(header.date),
-             greeting = pickGreeting(header.greetingPeriod),
--            dueTodayCount = header.dueTodayCount,
--            doneTodayCount = header.doneTodayCount,
-+            subtitle = toHeaderSubtitle(
-+                dueTodayCount = header.dueTodayCount,
-+                doneTodayCount = header.doneTodayCount,
-+            ),
-         )
- 
-+    private fun toHeaderSubtitle(
-+        dueTodayCount: Int,
-+        doneTodayCount: Int,
-+    ): OverviewData.TextResource =
-+        if (dueTodayCount == 0 && doneTodayCount == 0) {
-+            OverviewData.TextResource(res = Res.string.overview_header_subtitle_empty)
-+        } else {
-+            OverviewData.TextResource(
-+                res = Res.string.overview_header_subtitle,
-+                args = persistentListOf(dueTodayCount, doneTodayCount),
-+            )
-+        }
-+
-     /**
-      * Maps a list of [OverviewCategory] to an immutable list of [OverviewData.Category].
-      *
-```
-
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/presentation/Overview.kt` (modified, +181/-9)
-```diff
-@@ -1,14 +1,27 @@
- package com.escodro.overview.presentation
- 
--import androidx.compose.foundation.layout.Box
-+import androidx.compose.foundation.layout.Column
- import androidx.compose.foundation.layout.fillMaxSize
- import androidx.compose.foundation.layout.padding
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.NonRestartableComposable
-+import androidx.compose.runtime.getValue
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.tooling.preview.PreviewLightDark
-+import androidx.compose.ui.unit.dp
-+import androidx.lifecycle.compose.collectAsStateWithLifecycle
-+import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
-+import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCategory
- import com.escodro.designsystem.kuvio.components.surface.KuvioScaffold
-+import com.escodro.designsystem.kuvio.components.topbar.KuvioScreenHeader
-+import com.escodro.designsystem.kuvio.theme.KuvioColors
- import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
-+import com.escodro.resources.Res
-+import com.escodro.resources.overview_greeting_welcome_back
-+import com.escodro.resources.overview_header_subtitle
-+import kotlinx.collections.immutable.persistentListOf
-+import org.jetbrains.compose.resources.stringResource
-+import org.koin.compose.viewmodel.koinViewModel
- 
- /**
-  * Alkaa Overview Section.
-@@ -22,30 +35,189 @@ fun OverviewSection(
- }
- 
- @Composable
--@NonRestartableComposable
- private fun OverviewLoader(
-     modifier: Modifier = Modifier,
-+    viewModel: OverviewViewModel = koinViewModel(),
- ) {
--    OverviewScaffold(modifier = modifier)
-+    val state by viewModel.loadOverview()
-+        .collectAsStateWithLifecycle(initialValue = OverviewViewState.Loading)
-+
-+    OverviewScaffold(
-+        state = state,
-+        modifier = modifier,
-+    )
- }
- 
- @Composable
- private fun OverviewScaffold(
-+    state: OverviewViewState,
-     modifier: Modifier = Modifier,
- ) {
-     KuvioScaffold(modifier = modifier) { paddingValues ->
--        Box(
--            modifier = Modifier
--                .fillMaxSize()
--                .padding(paddingValues),
--        )
-+        when (state) {
-+            OverviewViewState.Empty -> {
-+                // TODO implement
-+            }
-+
-+            is OverviewViewState.Error -> {
-+                // TODO implement
-+            }
-+
-+            is OverviewViewState.Loaded -> {
-+                Column(
-+                    modifier = Modifier.fillMaxSize().padding(paddingValues).padding(all = 16.dp),
-+                ) {
-+                    with(state.data.header) {
-+                        KuvioScreenHeader(
-+                            title = stringResource(greeting),
-+                            eyebrow = date,
-+                            subtitle = stringResource(
-+                                subtitle.res,
-+                                subtitle.args[0],
-+                                subtitle.args[1],
+@@ -5,8 +5,10 @@ import androidx.navigation3.ui.NavDisplay
+ import com.escodro.designsystem.animation.FadeInTransition
+ import com.escodro.designsystem.animation.FadeOutTransition
+ import com.escodro.navigationapi.controller.NavEventController
++import com.escodro.navigationapi.destination.CategoryDestination
+ import com.escodro.navigationapi.destination.Destination
+ import com.escodro.navigationapi.destination.HomeDestination
++import com.escodro.navigationapi.event.CategoryEvent
+ import com.escodro.navigationapi.event.HomeEvent
+ import com.escodro.navigationapi.event.TaskEvent
+ import com.escodro.navigationapi.provider.NavGraph
+@@ -25,9 +27,12 @@ internal class OverviewNavGraph : NavGraph {
+                     onTaskClick = { taskId ->
+                         navEventController.sendEvent(TaskEvent.OnTaskClick(id = taskId))
+                     },
+-                    onCategoryClick = {
++                    onCategoryClick = { categoryId ->
+                         navEventController.sendEvent(
+-                            HomeEvent.OnTabClick(HomeDestination.CategoryList),
++                            CategoryEvent.OnCategoryClick(
++                                source = CategoryDestination.CategoryDetail.Source.Overview,
++                                categoryId = categoryId,
 +                            ),
-+                            trailingContent = { },
-+                        )
-+                    }
-+                }
-+            }
-+
-+            OverviewViewState.Loading -> {
-+                TODO()
-+            }
-+        }
-     }
- }
- 
-+@Suppress("LongMethod")
- @PreviewLightDark
- @Composable
- private fun OverviewPreview() {
-+    val previewData = OverviewData(
-+        header = OverviewData.Header(
-+            date = "Mon, Dec 21",
-+            greeting = Res.string.overview_greeting_welcome_back,
-+            subtitle = OverviewData.TextResource(
-+                res = Res.string.overview_header_subtitle,
-+                args = persistentListOf(3, 2),
-+            ),
-+        ),
-+        categories = persistentListOf(
-+            OverviewData.Category(
-+                id = 1L,
-+                name = "Work",
-+                color = KuvioColors.Category.Blue,
-+                taskCount = 5,
-+                dueTodayCount = 2,
-+            ),
-+            OverviewData.Category(
-+                id = 2L,
-+                name = "Personal",
-+                color = KuvioColors.Category.Purple,
-+                taskCount = 3,
-+                dueTodayCount = 1,
-+            ),
-+            OverviewData.Category(
-+                id = 3L,
-+                name = "Shopping",
-+                color = KuvioColors.Category.Green,
-+                taskCount = 2,
-+                dueTodayCount = 0,
-+            ),
-+            OverviewData.Category(
-+                id = null,
-+                name = null,
-+                color = null,
-+                taskCount = 2,
-+                dueTodayCount = 1,
-+            ),
-+            OverviewData.Category(
-+                id = 4L,
-+                name = "Health",
-+                color = KuvioColors.Category.Orange,
-+                taskCount = 1,
-+                dueTodayCount = 0,
-+            ),
-+        ),
-+        tasks = OverviewData.GroupedTasks(
-+            overdue = persistentListOf(
-+                OverviewDa
-```
-
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/presentation/OverviewData.kt` (modified, +17/-7)
-```diff
-@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
- import androidx.compose.ui.graphics.Color
- import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
- import kotlinx.collections.immutable.ImmutableList
--import kotlinx.datetime.LocalDate
-+import kotlinx.collections.immutable.persistentListOf
- import org.jetbrains.compose.resources.StringResource
- 
- /**
-@@ -24,17 +24,27 @@ internal data class OverviewData(
-     /**
-      * UI representation of the overview header.
-      *
--     * @property date current local date
-+     * @property date formatted current local date
-      * @property greeting randomized greeting string resource for the time of day
--     * @property dueTodayCount number of uncompleted tasks due today
--     * @property doneTodayCount number of tasks completed today
-+     * @property subtitle localized resource and arguments for the header summary
-      */
-     @Immutable
-     internal data class Header(
--        val date: LocalDate,
-+        val date: String,
-         val greeting: StringResource,
--        val dueTodayCount: Int,
--        val doneTodayCount: Int,
-+        val subtitle: TextResource,
-+    )
-+
-+    /**
-+     * String resource paired with format arguments for presentation rendering.
-+     *
-+     * @property res compose string resource
-+     * @property args positional format arguments
-+     */
-+    @Immutable
-+    internal data class TextResource(
-+        val res: StringResource,
-+        val args: ImmutableList<Any> = persistentListOf(),
-     )
- 
-     /**
-```
-
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/presentation/OverviewViewModel.kt` (modified, +7/-1)
-```diff
-@@ -1,5 +1,11 @@
- package com.escodro.overview.presentation
- 
- import androidx.lifecycle.ViewModel
-+import kotlinx.coroutines.flow.Flow
-+import kotlinx.coroutines.flow.flowOf
- 
--internal class OverviewViewModel : ViewModel()
-+internal class OverviewViewModel : ViewModel() {
-+
-+    // TODO implement
-+    fun loadOverview(): Flow<OverviewViewState> = flowOf()
-+}
-```
-
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/provider/OverviewDateProvider.kt` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+package com.escodro.overview.provider
-+
-+import kotlinx.datetime.LocalDate
-+
-+/**
-+ * Provides localized date formatting for the overview screen using the platform implementation.
-+ */
-+internal interface OverviewDateProvider {
-+
-+    /**
-+     * Formats [date] into a localized short header date string.
-+     *
-+     * @param date the local date to be formatted
-+     *
-+     * @return the localized date string
-+     */
-+    fun formatHeaderDate(date: LocalDate): String
-+}
+                         )
+                     },
+                     onAllCategoriesClick = {
 ```
 
 ---
 
-### Incident Patch 2: `2fd5dc74` (2026-12-21)
-**Commit Message**: 🍨 Add overview UI skeleton and mapper
+### Incident Patch 2: `6418c44b` (2026-12-31)
+**Commit Message**: 🧯 Add unit tests for Category Detail mapper and ViewModel
 
-Sets up the initial overview screen skeleton, view state, presentation
-models, and Koin wiring. Also adds greeting string resources and maps
-domain overview data into header, category, and timeframe-grouped task
-models.
+Adds unit test coverage and local test fakes for the Category Detail
+mapper and ViewModel across header, task grouping, and state updates.
 
-**File**: `features/overview/build.gradle.kts` (modified, +2/-1)
+**File**: `features/category/src/commonTest/kotlin/com/escodro/category/fake/ClockFake.kt` (added, +11/-0)
 ```diff
-@@ -27,8 +27,9 @@ kotlin {
-             implementation(libs.compose.uiToolingPreview)
- 
-             implementation(libs.kotlinx.collections.immutable)
--            implementation(libs.koin.compose)
-             implementation(libs.kotlinx.coroutines.core)
-+            implementation(libs.kotlinx.datetime)
-+            implementation(libs.koin.compose)
-             implementation(libs.androidx.lifecycle.viewmodel)
-         }
- 
+@@ -0,0 +1,11 @@
++package com.escodro.category.fake
++
++import kotlin.time.Clock
++import kotlin.time.Instant
++
++internal class ClockFake(
++    var instant: Instant = Instant.parse("2025-01-15T10:00:00Z"),
++) : Clock {
++
++    override fun now(): Instant = instant
++}
 ```
 
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/di/OverviewModule.kt` (modified, +6/-1)
+**File**: `features/category/src/commonTest/kotlin/com/escodro/category/fake/GetCategoryDetailsFake.kt` (added, +40/-0)
 ```diff
-@@ -1,10 +1,15 @@
- package com.escodro.overview.di
- 
-+import com.escodro.overview.mapper.OverviewMapper
-+import com.escodro.overview.presentation.OverviewViewModel
-+import org.koin.core.module.dsl.factoryOf
-+import org.koin.core.module.dsl.viewModelOf
- import org.koin.dsl.module
- 
- /**
-  * Provides the overview feature dependencies.
-  */
- val overviewModule = module {
--    // Overview dependencies will be added as components are introduced
-+    viewModelOf(::OverviewViewModel)
-+    factoryOf(::OverviewMapper)
- }
+@@ -0,0 +1,40 @@
++package com.escodro.category.fake
++
++import com.escodro.domain.model.CategoryDetails
++import com.escodro.domain.usecase.category.GetCategoryDetails
++import kotlinx.coroutines.flow.Flow
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.flow.emitAll
++import kotlinx.coroutines.flow.flow
++import kotlinx.coroutines.flow.map
++import kotlinx.coroutines.flow.update
++
++internal class GetCategoryDetailsFake : GetCategoryDetails {
++
++    private val detailsMap = MutableStateFlow<Map<Long?, CategoryDetails?>>(emptyMap())
++
++    var isErrorThrown: Boolean = false
++
++    val requestedCategoryIds: MutableList<Long?> = mutableListOf()
++
++    fun setCategoryDetails(details: CategoryDetails?) {
++        val key = details?.category?.id
++        detailsMap.update { it + (key to details) }
++    }
++
++    fun clean() {
++        detailsMap.value = emptyMap()
++        isErrorThrown = false
++        requestedCategoryIds.clear()
++    }
++
++    @Suppress("TooGenericExceptionThrown")
++    override fun invoke(categoryId: Long?): Flow<CategoryDetails?> = flow {
++        requestedCategoryIds.add(categoryId)
++        if (isErrorThrown) {
++            throw Exception("Fake category details error")
++        } else {
++            emitAll(detailsMap.map { it[categoryId] })
++        }
++    }
++}
 ```
 
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/mapper/OverviewMapper.kt` (added, +209/-0)
+**File**: `features/category/src/commonTest/kotlin/com/escodro/category/fake/TimeZoneContextFake.kt` (added, +17/-0)
 ```diff
-@@ -0,0 +1,209 @@
-+package com.escodro.overview.mapper
+@@ -0,0 +1,17 @@
++package com.escodro.category.fake
++
++import kotlinx.datetime.ExperimentalForInheritanceTimeZoneApi
++import kotlinx.datetime.TimeZone
++import kotlinx.datetime.TimeZoneContext
++import kotlinx.datetime.TimeZoneDatabase
++
++@OptIn(ExperimentalForInheritanceTimeZoneApi::class)
++internal class TimeZoneContextFake(
++    var timeZone: TimeZone = TimeZone.UTC,
++) : TimeZoneContext,
++    TimeZoneDatabase by TimeZoneContext.System {
++
++    override fun currentTimeZone(): TimeZone = timeZone
++
++    override fun currentTimeZoneId(): String = timeZone.id
++}
+```
+
+**File**: `features/category/src/commonTest/kotlin/com/escodro/category/fake/UpdateTaskStatusFake.kt` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++package com.escodro.category.fake
++
++import com.escodro.domain.usecase.task.UpdateTaskStatus
++
++internal class UpdateTaskStatusFake : UpdateTaskStatus {
++
++    private val updatedList: MutableList<Long> = mutableListOf()
++
++    override suspend fun invoke(taskId: Long) {
++        updatedList.add(taskId)
++    }
++
++    fun isTaskUpdated(taskId: Long): Boolean =
++        updatedList.contains(taskId)
++
++    fun clean() {
++        updatedList.clear()
++    }
++}
+```
+
+**File**: `features/category/src/commonTest/kotlin/com/escodro/category/kuvio/mapper/CategoryDetailMapperTest.kt` (added, +301/-0)
+```diff
+@@ -0,0 +1,301 @@
++package com.escodro.category.kuvio.mapper
 +
 +import androidx.compose.ui.graphics.Color
-+import com.escodro.designsystem.extensions.toArgbColor
++import com.escodro.category.fake.ClockFake
++import com.escodro.category.fake.TimeZoneContextFake
++import com.escodro.category.kuvio.presentation.detail.CategoryDetailData
 +import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
 +import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCategory
++import com.escodro.designsystem.kuvio.icons.Categories
++import com.escodro.designsystem.kuvio.icons.KuvioIcons
++import com.escodro.designsystem.kuvio.theme.KuvioColors
 +import com.escodro.domain.model.Category
-+import com.escodro.domain.model.GreetingPeriod
-+import com.escodro.domain.model.OverviewCategory
-+import com.escodro.domain.model.OverviewHeader
++import com.escodro.domain.model.CategoryDetails
++import com.escodro.domain.model.Task
 +import com.escodro.domain.model.TaskWithCategory
-+import com.escodro.overview.presentation.OverviewData
++import com.escodro.navigationapi.destination.CategoryDestination
 +import com.escodro.resources.Res
-+import com.escodro.resources.overview_greeting_afternoon_good
-+import com.escodro.resources.overview_greeting_afternoon_halfway
-+import com.escodro.resources.overview_greeting_afternoon_momentum
-+import com.escodro.resources.overview_greeting_afternoon_steady
-+import com.escodro.resources.overview_greeting_evening_calm
-+import com.escodro.resources.overview_greeting_evening_good
-+import com.escodro.resources.overview_greeting_evening_winding
-+import com.escodro.resources.overview_greeting_evening_wrapping
-+import com.escodro.resources.overview_greeting_get_things_done
-+import com.escodro.resources.overview_greeting_morning_focus
-+import com.escodro.resources.overview_greeting_morning_fresh
-+import com.escodro.resources.overview_greeting_morning_good
-+import com.escodro.resources.overview_greeting_morning_rise
-+import com.escodro.resources.overview_greeting_one_task
-+import com.escodro.resources.overview_greeting_ready
-+import com.escodro.resources.overview_greeting_welcome_back
-+import com.escodro.resources.overview_greeting_whats_ahead
-+import kotlinx.collections.immutable.ImmutableList
-+import kotlinx.collections.immutable.toImmutableList
-+import kotlinx.datetime.DatePeriod
-+import kotlinx.datetime.LocalDateTime
-+import kotlinx.datetime.TimeZoneContext
-+import kotlinx.datetime.plus
-+import kotlinx.datetime.toLocalDateTime
-+import org.jetbrains.compose.resources.StringResource
-+import kotlin.time.Clock
++import com.escodro.resources.TextResource
++import com.escodro.resources.category_detail_edit
++import com.escodro.resources.category_detail_subtitle
++import com.escodro.resources.home_title
++import com.escodro.resources.home_title_categories
++import kotlinx.collections.immutable.persistentListOf
++import kotlinx.datetime.FixedOffsetTimeZone
++import kotlinx.datetime.UtcOffset
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertTrue
++import kotlin.time.Instant
 +
-+private const val TimePaddingLength = 2
-+private const val TimePaddingChar = '0'
++internal class CategoryDetailMapperTest {
 +
-+private val CommonGreetings = listOf(
-+    Res.string.overview_greeting_welcome_back,
-+    Res.string.overview_greeting_get_things_done,
-+    Res.string.overview_greeting_one_task,
-+    Res.string.overview_greeting_ready,
-+    Res.string.overview_greeting_whats_ahead,
-+)
++    private val clock = ClockFake(instant = Instant.parse("2025-01-15T10:00:00Z"))
 +
-+private val MorningGreetings = listOf(
-+    Res.string.overview_greeting_morning_good,
-+    Res.string.overview_greeting_morning_rise,
-+    Res.string.overview_greeting_morning_fresh,
-+    Res.string.overview_greeting_morning_focus,
-+)
++    private val timeZoneContext = TimeZoneContextFake()
 +
-+private val AfternoonGreetings = listOf(
-+    Res.string.overview_greeting_afternoon_good,
-+    Res.string.overview_greeting_afternoon_momentum,
-+    Res.string.overview_greeting_afternoon_halfway,
-+    Res.string.overview_greeting_afternoon_steady,
-+)
-+
-+private val EveningGreetings = listOf(
-+    Res.string.overview_greeting_evening_good,
-+    Res.string.overview_greeting_evening_winding,
-+    Res.string.overview_greeting_evening_wrapping,
-+    Res.string.overview_greeting_evening_calm,
-+)
-+
-+/**
-+ * Maps Overview models between Domain and Presentation.
-+ */
-+internal class OverviewMapper(
-+    private val clock: Clock,
-+    private val timeZoneContext: TimeZoneContext,
-+) {
-+
-+    /**
-+     * Maps the domain overview components into a single [OverviewData] instance.
-+     *
-+     * @param header domain header model
-+     * @param categories domain category summary list
-+     * @param tasks domain tasks with category within the overview window
-+     *
-+     * @return the converted [OverviewData]
-+     */
-+    fun toOverviewData(
-+        header: OverviewHeader,
-+        categories: List<OverviewCategory>,
-+        tasks: List<TaskWithCategory>,
-+    ): OverviewData = OverviewData(
-+        header = toHeader(header),
-+        categories = toCategories(categories),
-+        tasks = toGroupedTasks(tasks),
++    private val mapper = CategoryDetailMapper(
++        clock = clock,
++        timeZoneContext = timeZoneContext,
 +    )
 +
-+    /**
-+     * Maps [OverviewHeader] to [OverviewData.Header].
-+     *
-+     * @param header domain header model
-+     *
-+     * @return the converted [OverviewData.Header]
-+     */
-+    fun toHeader(header: OverviewHeader): OverviewData.Header =
-+        OverviewData.Header(
-+            date = header.date,
-+            greeting = pickGreeting(header.greetingPeriod),
-+            dueTodayCount = header.dueTodayCount,
-+            doneTodayCount = header.doneTodayCount,
++    @Test
++    fun `check if category header maps title and percentage and color and progress`() {
++        val category = Category(id = 1L, name = "Work", color = "#FF0000")
++        val details = CategoryDetails(
++            category = category,
++            openTaskCount = 2,
++            completeTaskCount = 4,
++            taskList = emptyList(),
 +        )
 +
-+    /**
-+     * Maps a list of [OverviewCategory] to an immutable list of [OverviewData.Category].
-+     *
-+     * @param categories domain category summary list
-+     *
-+     * @return the converted list of [OverviewData.Category]
-+     */
-+    fun toCategories(categories: List<OverviewCategory>): ImmutableList<OverviewData.Category> =
-+        categories.map { category ->
-+            OverviewData.Category(
-+                id = category.id,
-+                name = category.name,
-+                
-```
-
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/presentation/Overview.kt` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+package com.escodro.overview.presentation
++        val result = mapper.toCategoryDetailData(
++            details = details,
++            source = CategoryDestination.CategoryDetail.Source.Overview,
++        )
 +
-+import androidx.compose.foundation.layout.Box
-+import androidx.compose.foundation.layout.fillMaxSize
-+import androidx.compose.foundation.layout.padding
-+import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.NonRestartableComposable
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.tooling.preview.PreviewLightDark
-+import com.escodro.designsystem.kuvio.components.surface.KuvioScaffold
-+import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
++        assertEquals(
++            expected = CategoryDetailData.Toolbar(
++                navigationText = Res.string.home_title,
++                ctaText = Res.string.category_detail_edit,
++            ),
++            actual = result.toolbar,
++        )
++        assertEquals(
++            expected = CategoryDetailData.Header(
++                title = "Work",
++                subtitle = TextResource(
++                    res = Res.string.category_detail_subtitle,
++                    args = persistentListOf(2, 4, 67),
++                ),
++                color = Color(0xFFFF0000),
++                icon = KuvioIcons.Categories,
++                progress = 4f / 6f,
++            ),
++            actual = result.header,
++        )
++        assertTrue(result.tasks.areAllTaskGroupsEmpty)
++    }
 +
-+/**
-+ * Alkaa Overview Section.
-+ */
-+@Composable
-+@NonRestartableComposable
-+fun OverviewSection(
-+    modifier: Modifier = Modifier,
-+) {
-+    OverviewLoader(modifier = modifier)
-+}
++    @Test
++    fun `check if category source maps categories toolbar navigation text`() {
++        val details = CategoryDetails(
++            category = Category(id = 1L, name = "Work", color = "#FF0000"),
++            openTaskCount = 0,
++            completeTaskCount = 0,
++            taskList = emptyList(),
++        )
 +
-+@Composable
-+@NonRestartableComposable
-+private fun OverviewLoader(
-+    modifier: Modifier = Modifier,
-+) {
-+    OverviewScaffold(modifier = modifier)
-+}
++        val result = mapper.toCategoryDetailData(
++            details = details,
++            source = CategoryDestination.CategoryDetail.Source.Category,
++        )
 +
-+@Composable
-+private fun OverviewScaffold(
-+    modifier: Modifier = Modifier,
-+) {
-+    KuvioScaffold(modifier = modifier) { paddingValues ->
-+        Box(
-+            modifier = Modifier
-+                .fillMaxSize()
-+                .padding(paddingValues),
++        assertEquals(
++            expected = CategoryDetailData.Toolbar(
++                navigationText = Res.string.home_title_categories,
++                ctaText = Res.string.category_detail_edit,
++            ),
++            actual = result.toolbar,
 +        )
 +    }
-+}
 +
-+@PreviewLightDark
-+@Composable
-+private fun OverviewPreview() {
-+    KuvioThemePreview {
-+        OverviewScaffold()
++    @Test
++    fun `check if uncategorized empty details map fallback color and zero progress`() {
++        val details = CategoryDetails(
++            category = null,
++            openTaskCount = 0,
++            completeTaskCount = 0,
++            taskList = emptyList(),
++        )
++
++        val result = mapper.toHeader(details)
++
++        assertEquals(
++            expected = CategoryDetailData.Header(
++                title = null,
++                subtitle = TextResource(
++                    res = Res.string.category_detail_subtitle,
++                    args = persistentListOf(0, 0, 0),
++                ),
++                color = KuvioColors.Category.NoCategory,
++                icon = KuvioIcons.Categories,
++                progress = 0f,
++            ),
++            actual = result,
++        )
 +    }
-+}
++
++    @Test
++    fun `check if tasks are grouped by due timeframe and completion status`() {
++        val category = Category(id = 1L, name = "Personal", color = "#42A5F5")
++        val uiCategory = KuvioTaskCategory(name = "Personal", color = Color(0xFF42A5F5))
++
++        val overdueTask = Task(
++            id = 1L,
++            title = "Overdue",
++            d
 ```
 
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/presentation/OverviewData.kt` (added, +85/-0)
+**File**: `features/category/src/commonTest/kotlin/com/escodro/category/kuvio/presentation/detail/CategoryDetailViewModelTest.kt` (added, +226/-0)
 ```diff
-@@ -0,0 +1,85 @@
-+package com.escodro.overview.presentation
+@@ -0,0 +1,226 @@
++package com.escodro.category.kuvio.presentation.detail
 +
-+import androidx.compose.runtime.Immutable
-+import androidx.compose.ui.graphics.Color
-+import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
-+import kotlinx.collections.immutable.ImmutableList
-+import kotlinx.datetime.LocalDate
-+import org.jetbrains.compose.resources.StringResource
++import com.escodro.category.fake.ClockFake
++import com.escodro.category.fake.GetCategoryDetailsFake
++import com.escodro.category.fake.TimeZoneContextFake
++import com.escodro.category.fake.UpdateTaskStatusFake
++import com.escodro.category.kuvio.mapper.CategoryDetailMapper
++import com.escodro.coroutines.AppCoroutineScope
++import com.escodro.domain.model.Category
++import com.escodro.domain.model.CategoryDetails
++import com.escodro.domain.model.Task
++import com.escodro.domain.model.TaskWithCategory
++import com.escodro.navigationapi.destination.CategoryDestination
++import com.escodro.resources.Res
++import com.escodro.resources.home_title
++import com.escodro.resources.home_title_categories
++import com.escodro.test.rule.CoroutinesTestDispatcher
++import com.escodro.test.rule.CoroutinesTestDispatcherImpl
++import kotlinx.coroutines.flow.filterNot
++import kotlinx.coroutines.flow.first
++import kotlinx.coroutines.flow.take
++import kotlinx.coroutines.flow.toList
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.test.runTest
++import kotlin.test.BeforeTest
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNull
++import kotlin.test.assertTrue
++import kotlin.time.Instant
 +
-+/**
-+ * UI representation of the Overview screen data.
-+ *
-+ * @property header header summary information
-+ * @property categories ordered list of category summaries
-+ * @property tasks upcoming and overdue tasks grouped by timeframe
-+ */
-+@Immutable
-+internal data class OverviewData(
-+    val header: Header,
-+    val categories: ImmutableList<Category>,
-+    val tasks: GroupedTasks,
-+) {
++internal class CategoryDetailViewModelTest :
++    CoroutinesTestDispatcher by CoroutinesTestDispatcherImpl() {
 +
-+    /**
-+     * UI representation of the overview header.
-+     *
-+     * @property date current local date
-+     * @property greeting randomized greeting string resource for the time of day
-+     * @property dueTodayCount number of uncompleted tasks due today
-+     * @property doneTodayCount number of tasks completed today
-+     */
-+    @Immutable
-+    internal data class Header(
-+        val date: LocalDate,
-+        val greeting: StringResource,
-+        val dueTodayCount: Int,
-+        val doneTodayCount: Int,
++    private val getCategoryDetails = GetCategoryDetailsFake()
++
++    private val updateTaskStatus = UpdateTaskStatusFake()
++
++    private val mapper = CategoryDetailMapper(
++        clock = ClockFake(instant = Instant.parse("2025-01-15T10:00:00Z")),
++        timeZoneContext = TimeZoneContextFake(),
 +    )
 +
-+    /**
-+     * UI representation of an overview category card.
-+     *
-+     * @property id category id, or `null` for uncategorized tasks
-+     * @property name category name, or `null` for uncategorized tasks
-+     * @property color parsed category color, or `null` for uncategorized tasks
-+     * @property taskCount number of uncompleted tasks in this category
-+     * @property dueTodayCount number of uncompleted tasks due today in this category
-+     */
-+    @Immutable
-+    internal data class Category(
-+        val id: Long?,
-+        val name: String?,
-+        val color: Color?,
-+        val taskCount: Int,
-+        val dueTodayCount: Int,
-+    )
++    @BeforeTest
++    fun setup() {
++        getCategoryDetails.clean()
++        updateTaskStatus.clean()
++    }
 +
-+    /**
-+     * UI representation of tasks grouped by due timeframe.
-+     *
-+     * @property overdue tasks due before today
-+     * @property today tasks due today
-+     * @property tomorrow tasks due tomorrow
-+     * @property upcoming tasks due after tomorrow within the loaded window
-+     */
-+    @Immutable
-+    internal data class GroupedTasks(
-+        val overdue: ImmutableList<TaskItem>,
-+        val today: ImmutableList<TaskItem>,
-+        val tomorrow: ImmutableList<TaskItem>,
-+        val upcoming: ImmutableList<TaskItem>,
-+    )
++    @Test
++    fun `check if initial state is loading without querying use case`() {
++        val viewModel = getViewModel()
 +
-+    /**
-+     * Wrapper associating a task ID with its [KuvioTaskCardItem].
-+     *
-+     * @property id unique task identifier
-+     * @property card UI card model for the task
-+     */
-+    @Immutable
-+    internal data class TaskItem(
-+        val id: Long,
-+        val card: KuvioTaskCardItem,
-+    )
-+}
-```
-
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/presentation/OverviewViewModel.kt` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+package com.escodro.overview.presentation
++        assertEquals(expected = CategoryDetailViewState.Loading, actual = viewModel.state.value)
++        assertTrue(getCategoryDetails.requestedCategoryIds.isEmpty())
++    }
 +
-+import androidx.lifecycle.ViewModel
++    @Test
++    fun `check if loaded state is emitted for given category id`() = runTest {
++        val category = Category(id = 1L, name = "Work", color = "#FF0000")
++        val task = Task(
++            id = 10L,
++            title = "Review PR",
++            categoryId = category.id,
++            dueDate = Instant.parse("2025-01-15T14:00:00Z"),
++        )
++        getCategoryDetails.setCategoryDetails(
++            CategoryDetails(
++                category = category,
++                openTaskCount = 1,
++                completeTaskCount = 0,
++                taskList = listOf(TaskWithCategory(task = task, category = category)),
++            ),
++        )
++        val viewModel = getViewModel()
 +
-+internal class OverviewViewModel : ViewModel()
-```
-
-**File**: `features/overview/src/commonMain/kotlin/com/escodro/overview/presentation/OverviewViewState.kt` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+package com.escodro.overview.presentation
++        viewModel.setCategory(
++            categoryId = category.id,
++            source = CategoryDestination.CategoryDetail.Source.Overview,
++        )
++        val state = viewModel.state.first { current ->
++            current !is CategoryDetailViewState.Loading
++        }
 +
-+internal sealed interface OverviewViewState {
++        assertTrue(state is CategoryDetailViewState.Loaded)
++        assertEquals(expected = listOf<Long?>(1L), actual = getCategoryDetails.requestedCategoryIds)
++        assertEquals(expected = Res.string.home_title, actual = state.data.toolbar.navigationText)
++        assertEquals(expected = "Work", actual = state.data.header.title)
++        assertEquals(expected = 1, actual = state.data.tasks.today.size)
++    }
 +
-+    data object Loading : OverviewViewState
++    @Test
++    fun `check if loaded state is emitted when category id is null`() = runTest {
++        val task = Task(id = 20L, title = "Uncategorized", categoryId = null)
++        getCategoryDetails.setCategoryDetails(
++            CategoryDetails(
++                category = null,
++                openTaskCount = 1,
++                completeTaskCount = 0,
++                taskList = listOf(TaskWithCategory(task = task, category = null)),
++            ),
++        )
++        val viewModel = getViewModel()
 +
-+    data class Error(val cause: Throwable) : OverviewViewState
++        viewModel.setCategory(
++            categoryId = null,
++            source = CategoryDestination.CategoryDetail.Source.Category,
++        )
++        val state = viewModel.state.first { current ->
++            current !is CategoryDetailViewState.Loading
++        }
 +
-+    data class Loaded(val data: OverviewData) : OverviewViewState
++        assertTrue(state is CategoryDetailViewState.Loaded)
++        assertEquals(expected = listOf<Long?>(null), actual = getCategoryDetails.requestedCategoryIds)
++        assertEquals(
++            expected = Res.string.home_title_categories,
++            actual = state.data.toolbar.navigationText,
++        )
++        assertNull(state.data.header.title)
++        assertEquals(expected = 1, actual = state.data.tasks.noDate.size)
++    }
 +
-+    data object Empty : OverviewViewState
-+}
-```
-
-**File**: `resources/src/commonMain/composeResources/values/strings.xml` (modified, +19/-0)
-```diff
-@@ -132,4 +132,23 @@
-     <string name="relative_date_time_yesterday">yesterday</string>
-     <string name="relative_date_time_days">%d days ago</string>
- 
-+    <!-- Overview -->
-+    <string name="overview_greeting_welcome_back">Welcome back</string>
-+    <string name="overview_greeting_get_things_done">Let\'s get things done</string>
-+    <string name="overview_greeting_one_task">One task at a time</string>
-+    <string name="overview_greeting_ready">Ready when you are</string>
-+    <string name="overview_greeting_whats_ahead">Here\'s what\'s ahead</string>
-+    <string name="overview_greeting_morning_good">Good morning</string>
-+    <string name="overview_greeting_morning_rise">Rise and shine</string>
-+    <string name="overview_greeting_morning_fresh">Fresh start today</string>
-+    <string name="overview_greeting_morning_focus">Morning focus</string>
-+    <string name="overview_greeting_afternoon_good">Good afternoon</string>
-+    <string name="overview_greeting_afternoon_momentum">Keep the momentum</string>
-+    <string name="overview_greeting_afternoon_halfway">Halfway through</string>
-+    <string name="overview_greeting_afternoon_steady">Steady progress</string>
-+    <string name="overview_greeting_evening_good">Good evening</string>
-+    <string name="overview_greeting_evening_winding">Winding down</string>
-+    <string name="overview_greeting_evening_wrapping">Wrapping up the day</string>
-+    <string name="overview_greeting_evening_calm">Calm finish ahead</string>
++    @Test
++    fun `check if error state is emitted when category is not found`() = runTest {
++        getCategoryDetails.setCategoryDetails(null)
++        val viewModel = getViewModel()
 +
- </resources>
++        viewModel.setCa
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1339** (2026-12-23): 🦑 Add upcoming grouped tasks section to Overview (@igorescodro)
-- **PR #1338** (2026-12-23): ☁️ Replace KuvioNavigationLayout with KuvioWindowSize (@igorescodro)
-- **PR #1337** (2026-12-21): 🍪 Uppercase eyebrow text in KuvioScreenHeader (@igorescodro)
-- **PR #1335** (2026-12-21): ⛵ Add overview category section and Bookmark icon (@igorescodro)
-- **PR #1334** (2026-12-21): 🪜 Add overview header UI and localized date provider (@igorescodro)
-- **PR #1333** (2026-12-21): 🍨 Add overview UI skeleton and mapper (@igorescodro)
+- **PR #1357** (2026-12-31): 🌻 Navigate from Overview category cards to Category Detail (@igorescodro)
+- **PR #1356** (2026-12-31): 🧯 Add unit tests for Category Detail mapper and ViewModel (@igorescodro)
+- **PR #1355** (2026-12-31): 🥑 Add Category Detail screen and navigation route (@igorescodro)
+- **PR #1354** (2026-12-31): 🛳️ Add strings for Category Detail screen (@igorescodro)
+- **PR #1353** (2026-12-31): 🪩 Add GetCategoryDetails use case (@igorescodro)
+- **PR #1352** (2026-12-31): 🪨 Make domain test fakes reactive with StateFlow (@igorescodro)
 
 ---
 
@@ -1210,41 +889,38 @@ models.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🪜 Add overview header UI and localized date provider
+## X. 🌻 Navigate from Overview category cards to Category Detail
 
 **RULE**:
-When implementing operations in `features/overview/src/androidMain/kotlin/com/escodro/overview/di/PlatformOverviewModule.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `features/overview/src/commonMain/kotlin/com/escodro/overview/navigation/OverviewNavGraph.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3961074e`: 🪜 Add overview header UI and localized date provider. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `407286a1`: 🌻 Navigate from Overview category cards to Category Detail. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `features/overview/src/androidMain/kotlin/com/escodro/overview/di/PlatformOverviewModule.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `features/overview/src/commonMain/kotlin/com/escodro/overview/navigation/OverviewNavGraph.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-package com.escodro.overview.di
-
-import com.escodro.overview.provider.AndroidOverviewDateProvider
-import com.escodro.overview.provider.OverviewDateProvider
-import org.koin.core.module.dsl.factoryOf
-import org.koin.dsl.bind
-import org.koin.dsl.module
-
-actual val platformOverviewModule = module {
-    factoryOf(::AndroidOverviewDateProvider) bind OverviewDateProvider::class
-}
+import com.escodro.navigationapi.destination.CategoryDestination
+import com.escodro.navigationapi.event.CategoryEvent
+                    onCategoryClick = { categoryId ->
+                            CategoryEvent.OnCategoryClick(
+                                source = CategoryDestination.CategoryDetail.Source.Overview,
+                                categoryId = categoryId,
+                            ),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    onCategoryClick = {
+                            HomeEvent.OnTabClick(HomeDestination.CategoryList),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3961074e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `407286a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

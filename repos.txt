@@ -6376,3 +6376,7 @@ https://github.com/babysor/UniThroat
 # --- Automatically Discovered by AI Scout Engine [2027-01-01T12:23:45.352Z] ---
 # [AI-AGENTS] hindsightai/flywheel (1156 score) - Hindsight Flywheel: A memory-first agentic operating system.
 https://github.com/hindsightai/flywheel
+
+# --- Automatically Discovered by AI Scout Engine [2027-01-01T14:04:29.034Z] ---
+# [HUGGINGFACE-AI-MODELS] Agnes-AI/Agnes-3.1-Pro (1695 score) - Verified Hugging Face Model: Agnes-AI/Agnes-3.1-Pro (163 likes, 65 downloads)
+https://huggingface.co/Agnes-AI/Agnes-3.1-Pro

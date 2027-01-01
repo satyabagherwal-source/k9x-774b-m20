@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T13:45:33.769Z",
+  "updated_at": "2027-01-01T14:05:29.302Z",
   "stats": {
-    "total_discovered": 25370,
-    "approved_pending_harvest": 24130,
+    "total_discovered": 25371,
+    "approved_pending_harvest": 24131,
     "harvested_count": 0,
     "rejected_count": 1240,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24120,
+      "COMMUNITY_AND_EXPERT": 24121,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -549496,6 +549496,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
         "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-2D617BF79017": {
+      "id": "SRC-2D617BF79017",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+      "title": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T14:05:29.302Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-agnes-ai-agnes-3.1-pro-learnings.md",
+        "fileName": "hf-agnes-ai-agnes-3.1-pro-learnings.md"
       }
     }
   }
