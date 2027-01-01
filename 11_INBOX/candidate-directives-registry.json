@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T02:40:21.126Z",
+  "last_updated": "2027-01-01T02:56:04.374Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,14 +204183,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-LGRW",
+      "id": "CD-I4UT",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-LGRW-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-I4UT-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-31",
+      "date_staged": "2027-01-01",
       "domain_letter": "D"
     },
     {
@@ -212265,6 +212265,37 @@
       "source_repo": "ydb-platform-ydb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5D583F--rust-pass-the-macos-sdk-to-build-script.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-HVRL",
+      "directive_title": "Add a prover and nine new lints",
+      "source_repo": "oven-sh/bun",
+      "source_commit": "2d6f191b",
+      "staged_file": "11_INBOX/candidate-directives/CD-HVRL-add-a-prover-and-nine-new-lints.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-I1Z6",
+      "directive_title": "mordant: Add a prover and nine new lints",
+      "source_repo": "oven-sh-bun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I1Z6-mordant-add-a-prover-and-nine-new-lints.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F6D6F8",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F6D6F8-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2027-01-01"
     }
   ]

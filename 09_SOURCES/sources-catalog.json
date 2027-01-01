@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "1aef192f",
+    "sourceVersion": "2d6f191b",
     "license": "NOASSERTION",
-    "contentHash": "ce827af0335d272f7f613e7a089826c23304a5c07e088221ac8bf7f9def3aebb",
-    "lastHarvestedAt": "2026-12-30T02:42:29.514Z",
+    "contentHash": "b5af9df01a5252ce154311f8c82299eb0f107afcf35c7f53d807f60784a0d92d",
+    "lastHarvestedAt": "2027-01-01T02:55:52.167Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {
@@ -13305,8 +13305,8 @@
     "sourceUrl": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
     "sourceVersion": "hf-strata-engine-inkling-2-mini-strata",
     "license": "Open-Source",
-    "contentHash": "1abbbcfc006871320bb183584d0c7dc67f4018d32702e1f08d638dc5c1ed8ac9",
-    "lastHarvestedAt": "2026-12-17T20:53:04.043Z",
+    "contentHash": "953c0065eb343f9b59ba2cd7f524cbd434abfab08bd2b1ca8ddcb63d7cd7f5db",
+    "lastHarvestedAt": "2027-01-01T02:55:48.431Z",
     "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata"
   },
   "xinatian-mroffice": {

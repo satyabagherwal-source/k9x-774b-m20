@@ -23287,3 +23287,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inclusionai-ling-3-2-air` | `https://huggingface.co/inclusionAI/Ling-3.2-air` | `hf-inclusi` | Multi-dimensional audit evidence | 2027-01-01T02:39:57.052Z |
 | `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `a5f315c9` | Multi-dimensional audit evidence | 2027-01-01T02:39:58.758Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `b26735c0` | Multi-dimensional audit evidence | 2027-01-01T02:40:12.793Z |
+| `learn-huggingface-strata-engine-inkling-2-mini-strata` | `https://huggingface.co/strata-engine/Inkling-2-Mini-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2027-01-01T02:55:48.431Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `2d6f191b` | Multi-dimensional audit evidence | 2027-01-01T02:55:52.167Z |

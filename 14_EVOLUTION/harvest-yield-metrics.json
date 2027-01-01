@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T02:40:12.800Z",
-  "total_cycles_completed": 21797,
-  "total_learnings_persisted": 21797,
-  "total_rules_promoted": 18253,
+  "last_updated": "2027-01-01T02:55:52.174Z",
+  "total_cycles_completed": 21799,
+  "total_learnings_persisted": 21799,
+  "total_rules_promoted": 18254,
   "history": [
-    {
-      "timestamp": "2026-12-31T06:10:24.255Z",
-      "repository": "kucherenko/jscpd",
-      "learningId": "learn-github-kucherenko-jscpd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T06:10:36.045Z",
-      "repository": "langchain4j/langchain4j",
-      "learningId": "learn-github-langchain4j-langchain4j",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T06:25:51.137Z",
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-01T02:40:12.800Z",
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T02:55:48.439Z",
+      "repository": "strata-engine/Inkling-2-Mini-Strata",
+      "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T02:55:52.174Z",
+      "repository": "oven-sh/bun",
+      "learningId": "learn-github-oven-sh-bun",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

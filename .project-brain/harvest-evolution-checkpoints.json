@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T02:40:22.333Z",
+  "last_updated": "2027-01-01T02:56:05.769Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-31T23:14:39.529Z",
+      "processed_at": "2027-01-01T02:56:03.019Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -78,9 +78,9 @@
       "staged_for_review": 1
     },
     "oven-sh-bun-learnings.md": {
-      "processed_at": "2026-12-30T02:43:23.660Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2027-01-01T02:55:59.700Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-webai-official-twil-8b-learnings.md": {
       "processed_at": "2026-12-31T04:03:28.118Z",
@@ -3793,7 +3793,7 @@
       "staged_for_review": 1
     },
     "hf-strata-engine-inkling-2-mini-strata-learnings.md": {
-      "processed_at": "2026-12-17T20:53:27.413Z",
+      "processed_at": "2027-01-01T02:56:02.070Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15210,
+  "total_dossiers_evaluated": 15213,
   "total_canonical_promoted": 1321,
-  "total_staged_for_review": 11270
+  "total_staged_for_review": 11272
 }

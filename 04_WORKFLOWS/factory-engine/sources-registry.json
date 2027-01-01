@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T02:40:16.935Z",
-    "lastVerified": "2027-01-01T02:40:16.935Z",
+    "lastChecked": "2027-01-01T02:55:59.388Z",
+    "lastVerified": "2027-01-01T02:55:59.388Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,9 +280,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T01:53:13.597Z",
+    "lastChecked": "2027-01-01T02:55:59.380Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T01:53:13.597Z"
+    "lastVerified": "2027-01-01T02:55:59.380Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -666,8 +666,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T18:57:31.869Z",
-    "lastVerified": "2026-12-31T18:57:31.869Z",
+    "lastChecked": "2027-01-01T02:55:54.622Z",
+    "lastVerified": "2027-01-01T02:55:54.622Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -1587,9 +1587,9 @@
   "kubesphere-kubesphere": {
     "name": "kubesphere",
     "officialUrl": "https://github.com/kubesphere/kubesphere",
-    "lastChecked": "2026-12-30T19:57:48.837Z",
+    "lastChecked": "2027-01-01T02:55:51.922Z",
     "revisionIdentifier": "04a29b5c",
-    "lastVerified": "2026-12-30T19:57:48.837Z"
+    "lastVerified": "2027-01-01T02:55:51.922Z"
   },
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
@@ -6193,9 +6193,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-12-30T16:05:26.381Z",
+    "lastChecked": "2027-01-01T02:55:56.973Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-12-30T16:05:26.381Z"
+    "lastVerified": "2027-01-01T02:55:56.973Z"
   },
   "yvgude-lean-ctx": {
     "name": "yvgude/lean-ctx",
@@ -8157,9 +8157,9 @@
   "russhwolf-multiplatform-settings": {
     "name": "multiplatform-settings",
     "officialUrl": "https://github.com/russhwolf/multiplatform-settings",
-    "lastChecked": "2026-12-28T01:12:31.668Z",
+    "lastChecked": "2027-01-01T02:55:49.842Z",
     "revisionIdentifier": "f95cdff4",
-    "lastVerified": "2026-12-28T01:12:31.668Z"
+    "lastVerified": "2027-01-01T02:55:49.842Z"
   },
   "oxc-project-oxc": {
     "name": "oxc-project/oxc",
@@ -8341,14 +8341,14 @@
     "officialUrl": "https://github.com/oven-sh/bun",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T02:42:27.877Z",
-    "lastVerified": "2026-12-30T02:42:27.877Z",
+    "lastChecked": "2027-01-01T02:55:50.095Z",
+    "lastVerified": "2027-01-01T02:55:50.095Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "ce827af0335d272f7f613e7a089826c23304a5c07e088221ac8bf7f9def3aebb",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 2,
+    "contentHash": "b5af9df01a5252ce154311f8c82299eb0f107afcf35c7f53d807f60784a0d92d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15398,6 +15398,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-inclusionai-ling-3-2-air",
     "contentHash": "3a4c9d0fe9c776fbcf76fa7496ae7e603a9df9a47f2def050af3cda0741f35c5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-strata-engine-inkling-2-mini-strata": {
+    "name": "strata-engine/Inkling-2-Mini-Strata",
+    "officialUrl": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T02:55:47.226Z",
+    "lastVerified": "2027-01-01T02:55:47.226Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
+    "contentHash": "953c0065eb343f9b59ba2cd7f524cbd434abfab08bd2b1ca8ddcb63d7cd7f5db",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

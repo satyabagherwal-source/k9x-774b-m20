@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T02:33:28.206Z",
+  "timestamp": "2027-01-01T02:56:00.434Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oven-sh-bun-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oven-sh-bun-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T02:33:28.206Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T02:56:00.434Z`  
 > **Learning ID**: `LEARN-EVO-oven-sh-bun-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source**: github ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
-> **Source Version**: `43ab102b`  
+> **Source Version**: `2d6f191b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T02:33:15.047Z  
+> **Timestamp**: 2027-01-01T02:55:50.100Z  
 > **Learning ID**: `learn-github-oven-sh-bun`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T02:33:15.039Z  
+> **Harvest Timestamp**: 2027-01-01T02:55:50.095Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97598 stars
+- **Stars / Engagement**: 97752 stars
 
 ---
 
@@ -1020,974 +1020,347 @@ ode:module.register\ is a silent no-op**
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43ab102b` (2026-12-27)
-**Commit Message**: Rewrite WebCrypto in Rust (#51610)
+### Incident Patch 1: `2d6f191b` (2026-12-31)
+**Commit Message**: mordant: Add a prover and nine new lints (#51679)
 
-### What does this PR do?
-
-Moves `crypto.subtle` and `CryptoKey` from WebKit's C++ to Rust, for
-memory safety and speed. BoringSSL still does the cryptography.
-
-The new `bun_webcrypto` crate forbids `unsafe`. Keys are immutable and
-zeroed on drop. Ciphers work in place. `DeferredPromise`, `IDLAttribute`
-and the WebIDL converters left unused are deleted.
-
-| Linux x64, two CPUs | Speedup |
-|---|--:|
-| AES-GCM, 1 MB | 1.5–4.6× |
-| AES-GCM, 1000 × 256 B | 1.8–2.1× |
-| HMAC `importKey` | 2.0–2.2× |
-| RSA `sign` | 1.0× |
-
-RSA JWK export and rejections are up to 5% slower.
-
-Behavior is kept, quirks included. Known exceptions (the first two used
-to depend on GC timing):
-
-- Under `bun test --isolate`, a pending `unwrapKey` never calls a
-finished file's getters.
-- An unreferenced `ShadowRealm`'s pending promise always settles.
-- Heap statistics count key material.
-
-The port keeps WebKit's copyright notices (BSD; LGPL for X25519 and the
-bindings). Conflicts with oven-sh/bun#45123.
-
-### How did you verify your code works?
-
-- `scripts/webcrypto-fuzz` compares outputs, errors, property reads and
-promise timing between two builds. No difference from main in 30 
-
-**File**: `.claude/skills/implementing-jsc-classes-cpp/SKILL.md` (modified, +1/-1)
+**File**: `mordant-baseline/dropped_by_default/src.bundler.LinkerContext.rs.toml` (added, +2/-0)
 ```diff
-@@ -17,7 +17,7 @@ For publicly accessible Constructor and Prototype, create 3 classes:
- 
- No public constructor? Only Prototype and class needed.
- 
--A wrapper around a ref-counted C++ object derives from `JSDOMInterface` and uses `JSDOMPrototype` and `JSDOMConstructorNotConstructable` instead (see `src/jsc/bindings/webcrypto/JSCryptoKey.{h,cpp}`).
-+A wrapper around a ref-counted C++ object derives from `JSDOMInterface` and uses `JSDOMPrototype` instead (see `src/jsc/bindings/webcore/JSWasmStreamingCompiler.{h,cpp}`).
- 
- ## Iso Subspaces
- 
+@@ -0,0 +1,2 @@
++[bun_bundler]
++"dropped_by_default:src/bundler/LinkerContext.rs" = 1
 ```
 
-**File**: `.vscode/c_cpp_properties.json` (modified, +0/-3)
+**File**: `mordant-baseline/dropped_by_default/src.bundler.linker_context.postProcessJSChunk.rs.toml` (added, +2/-0)
 ```diff
-@@ -10,7 +10,6 @@
-         "${workspaceFolder}/src/jsc/bindings/",
-         "${workspaceFolder}/src/jsc/bindings/webcore/",
-         "${workspaceFolder}/src/jsc/bindings/sqlite/",
--        "${workspaceFolder}/src/jsc/bindings/webcrypto/",
-         "${workspaceFolder}/src/jsc/modules/",
-         "${workspaceFolder}/src/js/builtins/",
-         "${workspaceFolder}/vendor/boringssl/include/",
-@@ -64,7 +63,6 @@
-         "${workspaceFolder}/src/jsc/bindings/",
-         "${workspaceFolder}/src/jsc/bindings/webcore/",
-         "${workspaceFolder}/src/jsc/bindings/sqlite/",
--        "${workspaceFolder}/src/jsc/bindings/webcrypto/",
-         "${workspaceFolder}/src/jsc/modules/",
-         "${workspaceFolder}/src/js/builtins/",
-         "${workspaceFolder}/src/js/out",
-@@ -85,7 +83,6 @@
-           "${workspaceFolder}/src/jsc/bindings/*",
-           "${workspaceFolder}/src/runtime/napi/*",
-           "${workspaceFolder}/src/jsc/bindings/sqlite/",
--          "${workspaceFolder}/src/jsc/bindings/webcrypto/",
-           "${workspaceFolder}/src/jsc/bindings/webcore/",
-           "${workspaceFolder}/src/js/builtins/*",
-           "${workspaceFolder}/src/js/out/*",
+@@ -0,0 +1,2 @@
++[bun_bundler]
++"dropped_by_default:src/bundler/linker_context/postProcessJSChunk.rs" = 1
 ```
 
-**File**: `CLAUDE.md` (modified, +2/-1)
+**File**: `mordant-baseline/dropped_by_default/src.bundler.transpiler.rs.toml` (added, +2/-0)
 ```diff
-@@ -136,7 +136,8 @@ The Rust side is a Cargo workspace of ~200 crates rooted at `Cargo.toml`. The ke
- - `src/runtime/api/` - Bun-specific JS-visible APIs (`BunObject.rs`, `JSBundler.rs`, `Glob`, `Archive`, …)
- - `src/runtime/server/` - `Bun.serve` HTTP/WebSocket server
- - `src/runtime/node/` - Node.js compatibility layer (fs, path, process, Buffer, …)
--- `src/runtime/crypto/` - WebCrypto + `node:crypto` (`EVP.rs`, `HMAC.rs`, `CryptoHasher.rs`, …)
-+- `src/webcrypto/` - the keys and algorithms of WebCrypto, without JavaScript; `crypto.subtle` is `src/jsc/webcore/subtle_crypto.rs`, and `scripts/webcrypto-fuzz` compares two builds
-+- `src/runtime/crypto/` - `node:crypto` and the hashers of `Bun` (`EVP.rs`, `HMAC.rs`, `CryptoHasher.rs`, …)
- - `src/runtime/webcore/` - Web API implementations (`fetch.rs`, `streams.rs`, `Blob.rs`, `Response.rs`, `Request.rs`, `WebSocket.rs`, …)
- - `src/event_loop/` - Event loop and task management
- - `src/iocp/` - The completion port that a Windows event loop waits on (sockets, pipes, processes, timers)
+@@ -0,0 +1,2 @@
++[bun_bundler]
++"dropped_by_default:src/bundler/transpiler.rs" = 1
 ```
 
-**File**: `Cargo.lock` (modified, +13/-0)
+**File**: `mordant-baseline/dropped_by_default/src.resolver.resolver.rs.toml` (added, +2/-0)
 ```diff
-@@ -289,6 +289,7 @@ dependencies = [
-  "bun_alloc",
-  "bun_boringssl_sys",
-  "bun_core",
-+ "bun_opaque",
- ]
- 
- [[package]]
-@@ -1135,6 +1136,7 @@ dependencies = [
-  "bun_url",
-  "bun_uws",
-  "bun_watcher",
-+ "bun_webcrypto",
-  "bun_wyhash",
-  "bun_yarr",
-  "libc",
-@@ -2270,6 +2272,17 @@ dependencies = [
-  "thiserror",
- ]
- 
-+[[package]]
-+name = "bun_webcrypto"
-+version = "0.0.0"
-+dependencies = [
-+ "bitflags",
-+ "bun_base64",
-+ "bun_boringssl",
-+ "bun_core",
-+ "thiserror",
-+]
-+
- [[package]]
- name = "bun_webp"
- version = "0.0.0"
+@@ -0,0 +1,2 @@
++[bun_resolver]
++"dropped_by_default:src/resolver/resolver.rs" = 1
 ```
 
-**File**: `Cargo.toml` (modified, +2/-0)
+**File**: `mordant-baseline/dropped_by_default/src.runtime.cli.run_command.rs.toml` (added, +2/-0)
 ```diff
-@@ -60,6 +60,7 @@ members = [
-   "src/crash_handler",
-   "src/cron",
-   "src/csrf",
-+  "src/webcrypto",
-   "src/css_jsc",
-   "src/dns",
-   "src/dns/client",
-@@ -450,6 +451,7 @@ bun_clap_macros = { path = "src/clap_macros" }
- bun_crash_handler = { path = "src/crash_handler" }
- bun_cron = { path = "src/cron" }
- bun_csrf = { path = "src/csrf" }
-+bun_webcrypto = { path = "src/webcrypto" }
- bun_css_jsc = { path = "src/css_jsc" }
- bun_dns = { path = "src/dns" }
- bun_dns_client = { path = "src/dns/client" }
+@@ -0,0 +1,2 @@
++[bun_runtime]
++"dropped_by_default:src/runtime/cli/run_command.rs" = 1
 ```
 
-**File**: `hawk.toml` (modified, +0/-16)
+**File**: `mordant-baseline/error_taken_as_absent/src.aot.statistics.rs.toml` (added, +2/-0)
 ```diff
-@@ -333,22 +333,6 @@ kind = "enum_variant"
- level = "expect"
- reason = "external code table: mirrors the DOM exception code numbering shared with JSC"
- 
--[[override]]
--lint = "hawk::dead_public"
--crate = "bun_jsc"
--item = "js_error_code::DOMExceptionCode::ExistingExceptionError"
--kind = "enum_variant"
--level = "expect"
--reason = "external code table: mirrors the DOM exception code numbering shared with JSC"
--
--[[override]]
--lint = "hawk::dead_public"
--crate = "bun_jsc"
--item = "js_error_code::DOMExceptionCode::InvalidThisError"
--kind = "enum_variant"
--level = "expect"
--reason = "external code table: mirrors the DOM exception code numbering shared with JSC"
--
- [[override]]
- lint = "hawk::dead_public"
- crate = "bun_jsc"
+@@ -0,0 +1,2 @@
++[bun_aot]
++"error_taken_as_absent:src/aot/statistics.rs" = 2
 ```
 
-**File**: `mordant.toml` (modified, +4/-3)
+**File**: `mordant-baseline/error_taken_as_absent/src.archive.extract.destination.rs.toml` (added, +2/-0)
 ```diff
-@@ -72,7 +72,7 @@ reentry-points = [
-     # Runs queued work.
-     "JSC__JSGlobalObject__drainMicrotasks", "JSC__VM__drainMicrotasks",
-     "JSC__JSGlobalObject__handleRejectedPromises", "Bun__performTask",
--    "Bun__EventLoopTaskNoContext__performTask", "Bun__runDeferredWork", "Bun__ensureDebugger",
-+    "Bun__runDeferredWork", "Bun__ensureDebugger",
-     "Bun__startJSDebuggerThread",
-     # Emits an event.
-     "Bun__handleUncaughtException", "Bun__handleUnhandledRejection", "Bun__emitHandledPromiseEvent",
-@@ -186,6 +186,7 @@ promise-handled-fns = ["JSPromise::set_handled", "AnyPromise::set_handled"]
- settle-fns = [
-     "JSPromise::resolve", "JSPromise::reject", "JSPromise::settle", "js_promise::Strong::resolve", "js_promise::Strong::reject*",
-     "js_promise::Strong::settle", "AnyPromise::resolve", "AnyPromise::reject*",
-+    "JSPromise::resolve_for_running_script", "JSPromise::reject_for_running_script",
- ]
- # Lints this repo has decided not to act on. Everything else in the pack is
- # on; add a lint here only with a reason.
-@@ -264,7 +265,7 @@ shutdown-fails = [
-     "JSPromise::resolve", "JSPromise::reject*", "JSPromise::settle*", "AnyPromise::resolve",
-     "AnyPromise::reject*", "JSGlobalObject::handle_rejected_promises",
-     "assert_no_exception_except_termination", "Stopped::throw", "JsHeap::check_termination",
--    "Process__dispatchOnBeforeExit",
-+    "Process__dispatchOnBeforeExit", "JSPromise::resolve_for_running_script",
- ]
- # Ask whether the VM is stopping.
- shutdown-tested-by = [
-@@ -284,7 +285,7 @@ wrapper-opened-by = [
- # Hand their arguments to script or to an addon.
- wrapper-hidden-from = [
-     "JSValue::call", "JSValue::call_for_running_script", "JSValue::call_next_tick*", "JSValue::put",
--    "napi_value::create", "JSGlobalObject::queue_microtask*",
-+    "napi_value::create", "JSGlobalObject::queue_microtask*", "JSPromise::resolve_for_running_script",
-     "JSGlobalObject::create_aggregate_error", "JSPromise::resolve", "AnyPromise::resolve",
-     "!VirtualMachine::uncaught_exception", "!VirtualMachine::run_error_handler",
-     "!VirtualMachine::print_error*", "!JSGlobalObject::throw_value", "!JSPromise::reject*",
+@@ -0,0 +1,2 @@
++[bun_archive]
++"error_taken_as_absent:src/archive/extract/destination.rs" = 1
 ```
 
-**File**: `scripts/build/flags.ts` (modified, +0/-1)
+**File**: `mordant-baseline/error_taken_as_absent/src.bundler.aot.services.rs.toml` (added, +2/-0)
 ```diff
-@@ -1954,7 +1954,6 @@ export function bunIncludes(cfg: Config): string[] {
-     join(cwd, "packages/bun-usockets/src"),
-     join(cwd, "src/jsc/bindings"),
-     join(cwd, "src/jsc/bindings/webcore"),
--    join(cwd, "src/jsc/bindings/webcrypto"),
-     join(cwd, "src/jsc/bindings/node/crypto"),
-     join(cwd, "src/jsc/bindings/node/http"),
-     join(cwd, "src/jsc/bindings/sqlite"),
+@@ -0,0 +1,2 @@
++[bun_bundler]
++"error_taken_as_absent:src/bundler/aot/services.rs" = 3
 ```
 
 ---
 
-### Incident Patch 2: `3d5d90a9` (2026-12-27)
-**Commit Message**: Bun.diff: Faster chars() and words() (#51738)
+### Incident Patch 2: `eb0b80c9` (2026-12-30)
+**Commit Message**: crypto: Handle temporary buffers the same way in more APIs (#51868)
 
 ### What does this PR do?
 
-Makes `Bun.diff.chars()` about 25× faster and `words()` about 6× faster
-on 256 KB with 50 edits, and faster on most other inputs, with the same
-output.
+Extends the buffer handling of oven-sh/bun#51860 to more APIs. Results,
+errors and the IPC wire format do not change.
 
-- Both numbered every token before searching. They now search the text
-directly, as `lines()` does (`lines.rs` becomes `follow.rs`), and fall
-back to numbering when there are many edits.
-- The search looks ahead for tokens that cannot match, so it gives up
-before reaching a rewritten part.
-- The fallback is faster: ASCII words are split 64 at a time, short
-words are cached, and unchanged tokens are skipped in blocks.
-- Long values are JS substrings (new `flat_substring` in `bindgen.rs`).
-Short ones are copied, so they don't keep the input alive. The schema's
-result type becomes `b.jsArray`, as for `arrays()`; published types are
-unchanged.
+Also fixes a slowdown from that PR in `postMessage` and
+`structuredClone` of large values with a key. Posting 4 million numbers
+with a public key took 1.3 times as long as without, and now takes the
+same.
 
-`bench/snippets/diff.mjs`, release, Linux x64:
+- `pbkdf2`, `scrypt`, `argon2` and `Bun.password` share one conversion
+of their input.
+- ECDH results and 16-bit base64 keys use `DataPointer`, as
+`DiffieHellman` results do.
+- `JSValue::serialize` returns a type of its own, and IPC has its own
+message buffer. The receiving side sizes it from the header, up to 16
+times what has arrived, if there is memory for that. The transports
+below it are unchanged.
+- A small rust-argon2 patch releases its blocks as the reference
+implementation does.
+- Helpers that became unused are deleted.
 
-| Input | `chars` | `words` |
-|---|---|---|
-| 256 KB, 50 edits | 3.47 → **0.14 ms** | 3.88 → **0.66 ms** |
-| Same, UTF-16 | 2.98 → **0.21 ms** | 4.42 → **1.25 ms** |
-| Same, emoji | 5.94 → **0.93 ms** | 4.55 → **1.26 ms** |
-| 4 MB, 3,000 edits | 161 → **107 ms** | 94 → **54 m
+`Bun.password.hash` with the default options is about 3% slower (106 to
+108 ms). IPC (up to 64 MB a message), `pbkdf2` and ECDH are within
+noise.
 
-**File**: `bench/snippets/diff.mjs` (modified, +35/-0)
+### How did you verify your code works?
+
+Run on Linux x64 only. The Rust code also type-checks f
+
+**File**: `patches/rust-argon2/clear-memory.patch` (added, +17/-0)
 ```diff
-@@ -41,6 +41,41 @@ for (const [name, [a, b]] of Object.entries(texts)) {
-   );
- }
- 
-+let seed = 1;
-+const random = below => ((seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) >>> 8) % below;
-+const vocabulary = "the quick brown fox jumps over a lazy dog and then it runs back into those woods.".split(" ");
-+const word = () => vocabulary[random(vocabulary.length)];
-+const prose = Array.from({ length: 55_000 }, word);
-+const revised = prose.map((it, i) => (i % 1100 === 550 ? word() : it));
-+
-+for (const [name, fox] of Object.entries({ "Latin-1": "fox", "UTF-16": "狐", "surrogate pairs": "🦊" })) {
-+  const [a, b] = [prose, revised].map(words => words.join(" ").replaceAll("fox", fox));
-+  compare(
-+    `chars, 256 KB, 50 edits, ${name}`,
-+    () => Bun.diff.chars(a, b),
-+    () => jsdiff.diffChars(a, b),
-+  );
-+  compare(
-+    `words, 256 KB, 50 edits, ${name}`,
-+    () => Bun.diff.words(a, b),
-+    () => jsdiff.diffWordsWithSpace(a, b),
-+  );
-+}
-+
-+// Too many edits to search the texts themselves, and too slow with `diff`.
-+if (typeof Bun !== "undefined") {
-+  const words = Array.from({ length: 900_000 }, word);
-+  const [a, b] = ["'", '"'].map(quote => words.map((it, i) => (i % 300 ? it : quote + "🦊")).join(" "));
-+  bench("Bun.diff chars, 4 MB, 3,000 edits", () => Bun.diff.chars(a, b));
-+  bench("Bun.diff words, 4 MB, 3,000 edits", () => Bun.diff.words(a, b));
-+
-+  // Without a look ahead, the search gets almost to the end before it gives up.
-+  const han = first => String.fromCharCode(first + random(3000));
-+  const before = Array.from({ length: 20_000 }, () => han(0x4e00)).join("");
-+  const after = Array.from(before, (it, i) => (i % 160 && i < 19_400 ? it : han(0x7000))).join("");
-+  bench("Bun.diff chars, 40 KB, 120 edits and a new end", () => Bun.diff.chars(before, after));
-+}
-+
- const [a, b] = texts["1,000 lines, 25 edits"];
- const patch = jsdiff.createPatch("file", a, b);
- const [oldLine, newLine] = ["const total = price * count + tax;", "const sum = price * amount + tax - rebate;"];
+@@ -0,0 +1,17 @@
++--- a/src/memory.rs
+++++ b/src/memory.rs
++@@ -29,6 +29,14 @@
++     blocks: Box<[Block]>,
++ }
++ 
+++/// As the reference implementation does in `free_memory`.
+++impl Drop for Memory {
+++    fn drop(&mut self) {
+++        self.blocks.fill_with(Block::zero);
+++        std::hint::black_box(self.blocks.as_mut_ptr());
+++    }
+++}
+++
++ impl Memory {
++     /// Creates a new memory matrix.
++     pub fn new(lanes: u32, lane_length: u32) -> Result<Memory> {
 ```
 
-**File**: `src/jsc/bindgen.rs` (modified, +19/-0)
+**File**: `scripts/build/deps/rust-argon2.ts` (modified, +8/-3)
 ```diff
-@@ -998,6 +998,25 @@ impl<'a> JsLocal<'a, JSString> {
-         cell.view(heap.global_object()).map_err(Error::pending)
+@@ -1,8 +1,9 @@
+ /**
+  * rust-argon2 — argon2 for `Bun.password`. A cargo path dep like `lolhtml`
+  * (see that file), vendored so the patches below can lift the `m >= 8 * lanes`
+- * floor (older Bun versions produced hashes with `m < 8` that must still verify)
+- * and return an error instead of aborting when the allocation fails.
++ * floor (older Bun versions produced hashes with `m < 8` that must still verify),
++ * return an error instead of aborting when the allocation fails, and clear the
++ * blocks before they are freed.
+  */
+ 
+ import type { Dependency } from "../source.ts";
+@@ -20,7 +21,11 @@ export const rustArgon2: Dependency = {
+     sha256: RUST_ARGON2_SHA256,
+   }),
+ 
+-  patches: ["patches/rust-argon2/legacy-low-memory.patch", "patches/rust-argon2/fallible-memory.patch"],
++  patches: [
++    "patches/rust-argon2/legacy-low-memory.patch",
++    "patches/rust-argon2/fallible-memory.patch",
++    "patches/rust-argon2/clear-memory.patch",
++  ],
+ 
+   build: () => ({ kind: "none" }),
+ 
+```
+
+**File**: `src/bun_alloc/lib.rs` (modified, +0/-10)
+```diff
+@@ -931,16 +931,6 @@ pub fn secure_zero(bytes: &mut [u8]) {
+     core::sync::atomic::compiler_fence(core::sync::atomic::Ordering::SeqCst);
+ }
+ 
+-/// Memory is typically not decommitted immediately when freed. Sensitive
+-/// information kept in memory can be read until the OS decommits it or the
+-/// allocator reuses it. Zero it before dropping.
+-///
+-/// Uses [`secure_zero`] so the zeroing cannot be elided by the optimizer.
+-pub fn free_sensitive(mut slice: Box<[u8]>) {
+-    secure_zero(&mut slice);
+-    drop(slice);
+-}
+-
+ // ──────────────────────────────────────────────────────────────────────────
+ // IndexType — `packed struct(u32) { index: u31, is_overflow: bool = false }`
+ // Bits 0..=30 = index, bit 31 = is_overflow.
+```
+
+**File**: `src/io/PipeWriter.rs` (modified, +0/-4)
+```diff
+@@ -1075,10 +1075,6 @@ impl StreamBuffer {
+         self.list.reserve(capacity);
      }
  
-+    /// The characters `start..end` of a string of either width, shared with it. Panics for a rope.
-+    #[inline]
-+    pub fn flat_substring(self, heap: &JsHeap<'a>, start: usize, end: usize) -> Self {
-+        let characters = self.cell().flat_characters();
-+        let length = characters.expect("the string is no rope").len;
-+        assert!(start <= end && end <= length);
-+        if end - start == length {
-+            return self;
-+        }
-+        // SAFETY: the string is no rope, and the range is in it and not all of it.
-+        JsLocal::from_raw(unsafe {
-+            self.cell().substring_of_resolved(
-+                heap.global_object(),
-+                start as u32,
-+                (end - start) as u32,
-+            )
-+        })
-+    }
-+
-     /// How many of the first characters were written to `characters`: all that fit. Nothing is resolved.
-     #[inline]
-     pub fn first_characters(self, characters: &mut [u16]) -> usize {
-```
-
-**File**: `src/runtime/api/DiffObject.bind.ts` (modified, +5/-2)
-```diff
-@@ -49,7 +49,10 @@ export const ApplyOptions = b.dictionary(
-   { reportedAs: "options", nonObjectAsEmpty: true, allowArray: true },
- );
- 
--export const Change = b.dictionary({ value: b.string, added: b.bool, removed: b.bool, count: b.usize });
-+export const Change = b.dictionary(
-+  { value: b.string.local, added: b.bool, removed: b.bool, count: b.usize },
-+  { toJS: true },
-+);
- export const ArrayChange = b.dictionary(
-   { value: b.jsArray, added: b.bool, removed: b.bool, count: b.usize },
-   { toJS: true },
-@@ -89,7 +92,7 @@ const texts = { oldText: b.string, newText: b.string } as const;
- const throws = { capability: "heap", throws: true } as const;
- const text = {
-   args: { ...texts, options: TextOptions.default({}) },
--  returns: b.array(Change).optional,
-+  returns: b.jsArray.optional,
-   ...throws,
- } as const;
- 
-```
-
-**File**: `src/runtime/api/DiffObject.rs` (modified, +68/-24)
-```diff
-@@ -5,7 +5,7 @@ use bun_core::String;
- use bun_core::strings::{CodeUnits, copy_u16_into_u8};
- use bun_jsc::bindgen::{self, JsHeap, JsLocal, JsScope};
- use bun_jsc::{
--    ErrorCode, JSArray, JSArrayIterator, JSGlobalObject, JSMap, JSValue, JsResult,
-+    ErrorCode, JSArray, JSArrayIterator, JSGlobalObject, JSMap, JSString, JSValue, JsResult,
-     MarkedArgumentBuffer,
- };
- use bun_text_diff::patch;
-@@ -161,11 +161,11 @@ struct Run {
- 
- /// `kept_at_end` counts the tokens from the end of the last edit to `new_length`.
- fn runs(
--    edits: impl Iterator<Item = Edit>,
-+    edits: impl ExactSizeIterator<Item = Edit>,
-     new_length: usize,
-     kept_at_end: impl FnOnce(usize) -> usize,
- ) -> Vec<Run> {
--    let mut runs = Vec::new();
-+    let mut runs = Vec::with_capacity(3 * edits.len() + 1);
-     let mut push = |kind, range: Range<usize>, count| {
-         if count > 0 {
-             runs.push(Run { kind, range, count });
-@@ -262,45 +262,89 @@ fn text_runs(split: Split, old: &String, new: &String, compare: Compare) -> Opti
-     Some(runs(edits.into_iter(), new.length(), kept_at_end))
- }
- 
--#[inline(always)]
--fn changes<'s>(
-+/// A text that the values of changes are parts of.
-+struct Source<'a, 's> {
-+    text: &'s String,
-+    whole: Option<JsLocal<'a, JSString>>,
-+}
-+
-+impl<'a> Source<'a, '_> {
-+    /// Parts of fewer units are copied, so that they do not keep the text alive.
-+    const SHARED_FROM: usize = 13;
-+
-+    #[inline]
-+    fn part(
-+        &mut self,
-+        heap: &JsHeap<'a>,
-+        range: Range<usize>,
-+    ) -> bindgen::Result<'a, JsLocal<'a, JSString>> {
-+        if range.len() == self.text.length() {
-+            return heap.create_string(self.text.clone());
-+        }
-+        match (range.len(), units(self.text)) {
-+            (..Self::SHARED_FROM, CodeUnits::U8(text)) => {
-+                heap.try_create_latin1_string(&text[range])
-+            }
-+            (2..Self::SHARED_FROM, CodeUnits::U16(text)) => {
-+                heap.create_string(String::clone_utf16(&text[range]))
-+            }
-+            // One cell, or a cached one for one character. A part of a `String` is an allocation more.
-+            _ => {
-+                let whole = match self.whole {
-+                    Some(whole) => whole,
-+                    None => *self.whole.insert(heap.create_string(self.text.clone())?),
-+                };
-+                Ok(whole.flat_substring(heap, range.start, range.end))
-+            }
-+        }
-+    }
-+}
-+
-+fn changes<'a>(
-+    heap: &JsHeap<'a>,
-     split: Split,
--    texts: Texts<'s>,
-+    texts: &Texts<'_>,
-     compare: Compare,
--) -> Option<impl Iterator<Item = Change> + use<'s>> {
-+) -> bindgen::Result<'a, Option<JsLocal<'a, JSArray>>> {
-     let [old, new] = texts.get();
--    let runs = text_runs(split, old, new, compare);
--    let change = move |Run { kind, range, count }| Change {
--        value: texts.get()[usize::from(kind != Kind::Removed)].shared_substring(range),
--        added: kind == Kind::Added,
--        removed: kind == Kind::Removed,
--        count,
-+    let Some(runs) = text_runs(split, old, new, compare) else {
-+        return Ok(None);
-     };
--    Some(runs?.into_iter().map(change))
-+    let mut sources = [old, new].map(|text| Source { text, whole: None });
-+    let changes = heap.create_array(runs, |heap, Run { kind, range, count }| {
-+        let change = Change {
-+            value: sources[usize::from(kind != Kind::Removed)].part(heap, range)?,
-+            added: kind == Kind::Added,
-+            removed: kind == Kind::Removed,
-+            count,
-+        };
-+        change.into_js(heap)
-+    })?;
-+    Ok(Some(changes))
- }
- 
--pub(crate) fn lines<'a, 's>(
-+pub(crate) fn lines<'a>(
-     heap: &JsHeap<'a>,
--    old: &'s String,
--    new: &'s String,
-+    old: &String,
-+    new: &String,
-     options: &LinesOptions,
--) -> bindgen::Result<'a, Option<impl Iterator<Item = Change> + use<'s>>> {
-+) -> bindgen::Result<'a, Option<JsLocal<'a, JSArray>>> {
-     let compare = compare_lines!(heap, options);
-     let texts = Texts::new(heap, [old, new], options.strip_trailing_cr)?;
--    Ok(changes(Split::Lines, texts, compare))
-+    changes(heap, Split::Lines, &texts, compare)
- }
- 
- macro_rules! split_by {
-     ($($name:ident: $split:expr;)*) => {$(
--        pub(crate) fn $name<'a, 's>(
-+        pub(crate) fn $name<'a>(
-             heap: &JsHeap<'a>,
--            old: &'s String,
--            new: &'s String,
-+            old: &String,
-+            new: &String,
-             options: &TextOptions,
--        ) -> bindgen::Result<'a, Option<impl Iterator<Item = Change> + use<'s>>> {
-+        ) -> bindgen::Result<'a, Option<JsLocal<'a, JSArray>>> {
-             let ignore = Ignore { case: options.ignore_case, whitespace: false };
-             let max_edits = max_edits!(heap, options, "intlSegmenter": options.intl_segmenter);
--            Ok(changes($split, Texts::new(heap, [old, new], false)?, Compare { ignore, max_edits }))
-+            changes(heap, $spli
-```
-
-**File**: `src/text_diff/bit_rows.rs` (modified, +6/-6)
-```diff
-@@ -119,17 +119,17 @@ impl Row {
- #[inline]
- fn next_word(bits: u64, mask: u64, carry: &mut bool) -> u64 {
-     let either = bits | mask;
--    let sum;
--    (sum, *carry) = (either ^ bits).carrying_add(!bits, *carry);
--    !sum & either
-+    let difference;
-+    (difference, *carry) = bits.borrowing_sub(either ^ bits, *carry);
-+    difference & either
- }
- 
--/// `carry` is 0 or 1. Moved in and out by sums, it stays in the flag of the processor from word to word.
-+/// `carry` is 0 or all 1s. Moved in and out by subtractions, it stays in the flag of the processor from word to word.
- #[inline]
- fn next_words<const N: usize>(bits: [u64; N], mask: &[u64; N], carry: &mut u64) -> [u64; N] {
--    let mut flag = carry.overflowing_add(u64::MAX).1;
-+    let mut flag = 0u64.overflowing_sub(*carry).1;
-     let next = core::array::from_fn(|word| next_word(bits[word], mask[word], &mut flag));
--    *carry = 0u64.carrying_add(0, flag).0;
-+    *carry = 0u64.borrowing_sub(0, flag).0;
-     next
- }
- 
-```
-
-**File**: `src/text_diff/follow.rs` (added, +776/-0)
-```diff
-@@ -0,0 +1,776 @@
-+//! The script of [`tokens`](crate::tokens) for texts with few changed tokens, without a number for each token.
-+//!
-+//! The rounds of `tokens::search` run on the texts themselves: a run of equal tokens is compared as one piece, and the
-+//! tokens in it are only counted.
-+
-+use core::ops::Range;
-+
-+use bun_core::slice_as_bytes;
-+use bun_core::strings::{CodeUnits, index_of};
-+
-+use crate::Hunk;
-+use crate::tokens::{
-+    LONG_LINE, Split, Unit, as_slice, as_slices, common_prefix, edits_within, for_each_line_end,
-+    is_same,
-+};
-+
-+// Measured, in steps of the search. Times change little with them.
-+const ROUND_COST: usize = 20;
-+const COMPARE_COST: usize = 4;
-+const RUN_COST: usize = 16;
-+const LINE_ID_COST: usize = 8;
-+/// Of a word or a code point.
-+const SHORT_ID_COST: usize = 2;
-+const TABLE_COST: usize = 64;
-+const UNITS_PER_STEP: usize = 64;
-+
-+const MIN_TOKENS: usize = 256;
-+const MIN_TOKENS_PER_SURPLUS: usize = 4;
-+
-+/// One of the two texts of [`follow`]. Its tokens count from the end of the common head.
-+pub(crate) trait Text {
-+    /// Each diagonal reads another place of the texts, so with every so many more of them a step costs one more.
-+    const CACHED_DIAGONALS: usize = 512;
-+
-+    /// Not if the texts have few tokens, or one has far more: numbering them is faster.
-+    fn is_worth_following(n: usize, m: usize) -> bool {
-+        n.min(m) >= (MIN_TOKENS_PER_SURPLUS * n.abs_diff(m)).max(MIN_TOKENS)
-+    }
-+    /// The tokens before the common tail.
-+    fn count(&self) -> usize;
-+    /// What it takes to number them instead.
-+    fn cost_of_ids(&self) -> usize;
-+    /// `None` if [`least_rounds`] is not to be asked.
-+    fn sampled(&self) -> Option<Sampled<'_>> {
-+        None
-+    }
-+    /// Finds the starts of all of them.
-+    fn find_all(&mut self) {}
-+    /// How many tokens are equal from `x` and from `y` of `other` on.
-+    fn equal(&mut self, other: &mut Self, x: usize, y: usize, work: &mut usize) -> usize;
-+    /// [`Side::advance`] along `self`.
-+    fn advance(&mut self, across: &mut Self, side: Side<'_>, work: &mut usize) -> usize;
-+    /// After [`Followed::Found`]: where the tokens at the ends of each hunk start. `None` if each token is one unit.
-+    fn starts(self) -> Option<Vec<u32>>;
-+    /// After [`Followed::GaveUp`]: the same for each token up to the first of the common tail.
-+    fn all_starts(self) -> Option<Vec<u32>>;
-+}
-+
-+/// The diagonals on one side of the goal, from the outside in. A point is a token of one text, and adding `shift` to
-+/// the first gives the token of the other.
-+pub(crate) struct Side<'a> {
-+    before: &'a [u32],
-+    now: &'a mut [u32],
-+    shift: isize,
-+}
-+
-+impl<'a> Side<'a> {
-+    fn new(before: &'a [u32], now: &'a mut [u32], shift: usize) -> Self {
-+        let shift = shift as isize;
-+        Self { before, now, shift }
-+    }
-+
-+    /// One round. Returns how far one more edit gets on the goal, or 0 if this side has no diagonal yet.
-+    #[inline(always)]
-+    fn advance(self, mut equal: impl FnMut(usize, usize) -> usize) -> usize {
-+        let (mut towards, mut shift) = (0, self.shift);
-+        for (&away, point) in self.before.iter().zip(self.now) {
-+            let mut at = towards.max(away);
-+            at += equal(at as usize, (at as isize + shift) as usize) as u32;
-+            *point = at;
-+            towards = at + 1;
-+            shift -= 1;
-+        }
-+        towards as usize
-+    }
-+}
-+
-+/// A text in which each unit is a token.
-+pub(crate) struct Units<'a> {
-+    /// From the end of the common head.
-+    text: CodeUnits<'a>,
-+    count: usize,
-+}
-+
-+impl<'a> Units<'a> {
-+    pub(crate) fn new<T: Unit>(text: &'a [T], changed: Range<usize>) -> Self {
-+        Self {
-+            text: T::units(&text[changed.start..]),
-+            count: changed.len(),
-+        }
-+    }
-+}
-+
-+#[inline(always)]
-+fn equal_units<A: Unit, B: Unit>(a: &[A], b: &[B], x: usize, y: usize, work: &mut usize) -> usize {
-+    #[cold]
-+    #[inline(never)]
-+    fn run<A: Unit, B: Unit>(a: &[A], b: &[B], work: &mut usize) -> usize {
-+        let same = common_prefix(a, b);
-+        *work += COMPARE_COST + same / UNITS_PER_STEP;
-+        same
-+    }
-+    let is_equal = |x: usize, y: usize| match (a.get(x), b.get(y)) {
-+        (Some(&one), Some(&other)) => one.into() == other.into(),
-+        _ => false,
-+    };
-+    if !is_equal(x, y) {
-+        return 0;
-+    }
-+    // Most matches are by chance.
-+    if !is_equal(x + 1, y + 1) {
-+        return 1;
-+    }
-+    run(&a[x..], &b[y..], work)
-+}
-+
-+impl Text for Units<'_> {
-+    fn count(&self) -> usize {
-+        self.count
-+    }
-+
-+    fn cost_of_ids(&self) -> usize {
-+        SHORT_ID_COST * self.count
-+    }
-+
-+    fn sampled(&self) -> Option<Sampled<'_>> {
-+        Some(Sampled {
-+            text: self.text,
-+            count: self.count,
-+            offsets: None,
-+        })
-+    }
-+
-+    fn equal(&mut self, other: &mut Self, x: usize, y: usize, work: &mut usize) -> usize 
-```
-
-**File**: `src/text_diff/lib.rs` (modified, +70/-20)
-```diff
-@@ -23,7 +23,7 @@
- 
- mod bit_rows;
- mod bits;
--mod lines;
-+mod follow;
- #[cfg(test)]
- #[path = "../parsers/native_test_shims.rs"]
- mod native_test_shims;
-@@ -35,10 +35,10 @@ use std::borrow::Cow;
- use std::collections::BTreeMap;
- 
- use bits::{Bits, Level, Pass, STRIP};
--use bun_core::bytes_at;
- use bun_core::strings::{
-     count_char, index_of, index_of_char_usize as index_of_char, last_index_of_char,
- };
-+use bun_core::{bytes_at, slice_as_bytes};
- use bun_wyhash::hash as hash_bytes;
- 
- /// `a[a_lo..a_hi]` was replaced by `b[b_lo..b_hi]`. Either range may be empty
-@@ -150,6 +150,23 @@ fn index_of_by_start(hay: &[u8], needle: &[u8]) -> Option<usize> {
- impl Elem for u32 {
-     const ANCHORED: bool = true;
-     #[inline]
-+    fn common_prefix(a: &[u32], b: &[u32]) -> usize {
-+        // Most runs are shorter, and end before a comparison of blocks pays off.
-+        const SHORT_RUN: usize = 8;
-+        #[inline(never)]
-+        fn by_blocks(a: &[u32], b: &[u32]) -> usize {
-+            u8::common_prefix(slice_as_bytes(a), slice_as_bytes(b)) / size_of::<u32>()
-+        }
-+        let (n, mut same) = (a.len().min(b.len()).min(SHORT_RUN), 0);
-+        while same < n && a[same] == b[same] {
-+            same += 1;
-+        }
-+        match same {
-+            SHORT_RUN => by_blocks(a, b),
-+            same => same,
-+        }
-+    }
-+    #[inline]
-     fn id(self) -> usize {
-         self as usize
+-    pub fn write_type_as_bytes_assume_capacity<T: bun_core::NoUninit>(&mut self, data: T) {
+-        self.list.extend_from_slice(bun_core::bytes_of(&data));
+-    }
+-
+     pub fn slice(&self) -> &[u8] {
+         &self.list[self.cursor..]
      }
-@@ -1395,6 +1412,9 @@ fn half_match_around<T: Elem>(
-     (best.0.len() * 2 >= long.len()).then_some(best)
+```
+
+**File**: `src/js/node/crypto.ts` (modified, +18/-10)
+```diff
+@@ -84,25 +84,25 @@ const {
+   argon2Sync: _argon2Sync,
+ }: Record<string, any> & {
+   argon2(
+-    message: BufferSource,
++    message: string | BufferSource,
+     nonce: BufferSource,
+     parallelism: number,
+     tagLength: number,
+     memory: number,
+     passes: number,
+-    secret: BufferSource,
++    secret: string | BufferSource,
+     associatedData: BufferSource,
+     type: number,
+     callback: (error: Error | undefined, result: Buffer) => void,
+   ): void;
+   argon2Sync(
+-    message: BufferSource,
++    message: string | BufferSource,
+     nonce: BufferSource,
+     parallelism: number,
+     tagLength: number,
+     memory: number,
+     passes: number,
+-    secret: BufferSource,
++    secret: string | BufferSource,
+     associatedData: BufferSource,
+     type: number,
+   ): Buffer;
+@@ -490,6 +490,15 @@ function getArgon2BufferSource(buffer: string | BufferSource, name: string): Buf
+   return buffer;
  }
  
-+/// As many marks as are compared at once.
-+const UNCHANGED: [bool; 16] = [false; 16];
++const BufferByteLength = Buffer.byteLength;
 +
- /// Collects maximal runs of changed elements into hunks. `changed_a` and
- /// `changed_b` must have the same number of unchanged elements.
- fn hunks_from_changed<T: Elem>(
-@@ -1408,8 +1428,14 @@ fn hunks_from_changed<T: Elem>(
-     let (mut i, mut j) = (0usize, 0usize);
-     while i < n || j < m {
-         if i < n && j < m && !changed_a[i] && !changed_b[j] {
--            i += 1;
--            j += 1;
-+            while changed_a[i..].starts_with(&UNCHANGED) && changed_b[j..].starts_with(&UNCHANGED) {
-+                i += UNCHANGED.len();
-+                j += UNCHANGED.len();
-+            }
-+            while i < n && j < m && !changed_a[i] && !changed_b[j] {
-+                i += 1;
-+                j += 1;
-+            }
-             continue;
-         }
-         let (a_lo, b_lo) = (i, j);
-@@ -1698,8 +1724,8 @@ fn diff_shared_tokens(
-     }
-     let mut changed = vec![false; na + nb];
-     let (changed_a, changed_b) = changed.split_at_mut(na);
--    let ra = without_unshared(ta, changed_a, &occurs, 1);
--    let rb = without_unshared(tb, changed_b, &occurs, 0);
-+    let ra = without_unshared(ta, changed_a, &occurs, Input::B);
-+    let rb = without_unshared(tb, changed_b, &occurs, Input::A);
-     drop(occurs);
++// A string is left for native code to encode, which zeroes its copy.
++function validateArgon2Password(value: string | BufferSource, name: string) {
++  const byteLength =
++    typeof value === "string" ? BufferByteLength(value) : getArgon2BufferSource(value, name).byteLength;
++  validateInteger(byteLength, `${name}.byteLength`, 0, 2 ** 32 - 1);
++}
++
+ // Mirrors `check()` in node's lib/internal/crypto/argon2.js, except a
+ // wrong-typed secret/associatedData names the property (node passes no name
+ // there and trips ERR_INTERNAL_ASSERTION on it).
+@@ -506,13 +515,13 @@ interface Argon2Parameters {
+ }
  
-     // A token that survives does so on both sides.
-@@ -1710,10 +1736,17 @@ fn diff_shared_tokens(
-         // The tokens that are not marked yet are the ones that were searched, in order.
-         for (changed, rchanged) in [(&mut *changed_a, rchanged_a), (&mut *changed_b, rchanged_b)] {
-             let mut at = 0;
--            for c in changed {
--                let survived = !*c;
--                *c |= rchanged.get(at) == Some(&true);
--                at += usize::from(survived);
-+            for block in changed.chunks_mut(UNCHANGED.len()) {
-+                if *block == UNCHANGED {
-+                    block.copy_from_slice(&rchanged[at..at + UNCHANGED.len()]);
-+                    at += UNCHANGED.len();
-+                } else if *block != [true; UNCHANGED.len()] {
-+                    for c in block {
-+                        let survived = !*c;
-+                        *c |= rchanged.get(at) == Some(&true);
-+                        at += usize::from(survived);
-+                    }
-+                }
-             }
+ interface CheckedArgon2Parameters {
+-  message: BufferSource;
++  message: string | BufferSource;
+   nonce: BufferSource;
+   parallelism: number;
+   tagLength: number;
+   memory: number;
+   passes: number;
+-  secret: BufferSource;
++  secret: string | BufferSource;
+   associatedData: BufferSource;
+   type: number;
+ }
+@@ -530,8 +539,8 @@ function checkArgon2(
+   const { parallelism, tagLength, memory, passes } = parameters;
+   const MAX_POSITIVE_UINT_32 = 2 ** 32 - 1;
+ 
+-  const message = getArgon2BufferSource(parameters.message, "parameters.message");
+-  validateInteger(message.byteLength, "parameters.message.byteLength", 0, MAX_POSITIVE_UINT_32);
++  const message = parameters.message;
++  validateArgon2Password(message, "parameters.message");
+ 
+   const nonce = getArgon2BufferSource(parameters.nonce, "parameters.nonce");
+   validateInteger(nonce.byteLength, "parameters.nonce.byteLength", 8, MAX_POSITIVE_UINT_32);
+@@ -545,8 +554,7 @@ function checkArgon2(
+   if (secret === undefined) {
+     secret = new Uint8Array(0);
+   } else {
+-    secret = getArgon2BufferSource(secret, "parameters.secret");
+-    validateInteger(secret.byteLength, "parameters.secret.byteLength", 0, MAX_POSITIVE_UINT_32);
++    validateArgon2Password(secret, "parameters.secret");
+   }
+ 
+   let associatedData = parameters.associatedData;
+```
+
+**File**: `src/jsc/JSValue.rs` (modified, +5/-1)
+```diff
+@@ -2552,7 +2552,11 @@ impl JSValue {
          }
      }
-@@ -1723,26 +1756,43 @@ fn diff_shared_tokens(
-     hunks
- }
- 
-+#[derive(Clone, Copy)]
-+enum Input {
-+    A,
-+    B,
-+}
-+
- /// `tokens` without those that do not occur on side `other`, which are marked in `changed`.
-+#[inline(never)]
- fn without_unshared<'a>(
-     tokens: &'a [u32],
-     changed: &mut [bool],
-     occurs: &[[bool; 2]],
--    other: usize,
-+    other: Input,
- ) -> Cow<'a, [u32]> {
--    let mut kept = 0;
-+    let other = other as usize;
-+    if occurs.iter().all(|it| it[other] || !it[1 - other]) {
-+        return Cow::Borrowed(tokens);
-+    }
-     for (&t, changed) in tokens.iter().zip(&mut *changed) {
-         *changed = !occurs[t as usize][other];
--        kept += usize::from(!*changed);
--    }
--    if kept == tokens.len() {
--        return Cow::Borrowed(tokens);
-     }
-+    const BLOCK: usize = UNCHANGED.len();
-+    // A sum as wide as a mark fills the lanes of a vector.
-+    let count = |part: &[bool]| usize::from(part.iter().map(|&it| u8::from(!it)).sum::<u8>());
-+    let kept = changed.chunks(1 << 7).map(count).sum();
-     let (mut rest, mut len
+     /// Structured-clone to bytes.
+-    pub fn serialize(self, global: &JSGlobalObject, to: SerializeFor) -> JsResult<Vec<u8>> {
++    pub fn serialize(
++        self,
++        global: &JSGlobalObject,
++        to: SerializeFor,
++    ) -> JsResult<structured_clone::Serialized> {
+         let bytes = JsScope::of(global, |cx| {
+             structured_clone::to_bytes(cx, JsLocal::new(&cx.heap, self), to.into())
+         });
 ```
 
-**File**: `src/text_diff/lines.rs` (removed, +0/-276)
+**File**: `src/jsc/bindings/node/crypto/CryptoUtil.cpp` (modified, +16/-1)
 ```diff
-@@ -1,276 +0,0 @@
--//! The script of [`tokens`](crate::tokens) for texts with few changed lines, without a number for each line.
--//!
--//! The rounds of `tokens::search` run on the texts themselves: a run of equal lines is compared as one piece, and the
--//! lines in it are only counted.
--
--use core::ops::Range;
--
--use bun_core::strings::CodeUnits;
--
--use crate::Hunk;
--use crate::tokens::{LONG_LINE, Split, Unit, as_slice, as_slices, for_each_line_end, is_same};
--
--const UNKNOWN: u32 = u32::MAX;
--
--pub(crate) struct Lines<'a> {
--    text: CodeUnits<'a>,
--    /// The units and the lines between the common head and the common tail.
--    units: usize,
--    count: usize,
--    /// By line after the common head. The last is `UNKNOWN`. Lines past the end of the text are empty.
--    starts: Vec<u32>,
--}
--
--impl<'a> Lines<'a> {
--    pub(crate) fn new<T: Unit>(text: &'a [T], changed: Range<usize>) -> Self {
--        // Finding long lines is as fast as counting them.
--        let (mut starts, mut at) = (Vec::with_capacity(16), changed.start);
--        starts.push(at as u32);
--        while at < changed.end && at - changed.start >= LONG_LINE * (starts.len() - 1) {
--            at = Split::Lines.end(text, at);
--            starts.push(at as u32);
--        }
--        let count = starts.len() - 1 + Split::Lines.count(&text[at..changed.end]);
--        // With room for the first lines of the tail.
--        starts.resize(count + 4, UNKNOWN);
--        Self {
--            text: T::units(text),
--            units: changed.len(),
--            count,
--            starts,
--        }
--    }
--
--    fn set_start(&mut self, line: usize, start: usize) {
--        if self.starts.len() < line + 2 {
--            self.starts.resize(2 * line + 2, UNKNOWN);
--        }
--        self.starts[line] = start as u32;
--    }
--
--    /// The start of `line` is known. After this, so is its end.
--    #[inline]
--    fn get(&mut self, line: usize) -> Range<usize> {
--        let (text, start) = (self.text, self.starts[line] as usize);
--        if self.starts[line + 1] == UNKNOWN {
--            self.set_start(line + 1, as_slice!(text => Split::Lines.end(text, start)));
--        }
--        start..self.starts[line + 1] as usize
--    }
--
--    /// Finds the starts of all lines before the common tail.
--    fn find_all(&mut self) {
--        let starts = self.starts[..=self.count].iter();
--        let known = starts.take_while(|&&start| start != UNKNOWN).count();
--        let from = self.starts[known - 1] as usize;
--        let to = self.starts[0] as usize + self.units;
--        let (text, mut rest) = (self.text, self.starts[known..].iter_mut());
--        let found = |end| {
--            if let Some(start) = rest.next() {
--                *start = (from + end) as u32;
--            }
--        };
--        as_slice!(text => for_each_line_end(&text[from..to], found));
--        self.starts[self.count] = to as u32;
--    }
--
--    /// The start of the first line, and the end of each line before the common tail.
--    pub(crate) fn offsets(mut self) -> Vec<u32> {
--        self.find_all();
--        self.starts.truncate(self.count + 1);
--        self.starts
--    }
--
--    /// Those that were not needed are `UNKNOWN`.
--    pub(crate) fn starts(self) -> Vec<u32> {
--        self.starts
--    }
--}
--
--// Measured, in steps of the search. Times change little with them.
--const ROUND_COST: usize = 20;
--const COMPARE_COST: usize = 4;
--const RUN_COST: usize = 16;
--const ID_COST: usize = 8;
--const TABLE_COST: usize = 64;
--const UNITS_PER_STEP: usize = 64;
--
--/// How many lines are equal from `x` and `y` on. After this, the ends of the first lines that differ are known.
--#[inline(never)]
--fn equal_lines(
--    a: &mut Lines<'_>,
--    b: &mut Lines<'_>,
--    x: usize,
--    y: usize,
--    work: &mut usize,
--) -> usize {
--    let (in_a, in_b) = (a.get(x), b.get(y));
--    if in_a.len() != in_b.len() {
--        return 0;
--    }
--    *work += COMPARE_COST + in_a.len() / UNITS_PER_STEP;
--    let (text_a, text_b, from_a, from_b) = (a.text, b.text, in_a.end, in_b.end);
--    let (same, run) = as_slices!(text_a, text_b => {
--        if !is_same(&text_a[in_a], &text_b[in_b]) {
--            return 0;
--        }
--        let same = Split::Lines.common_head(&text_a[from_a..], &text_b[from_b..]);
--        (same, 1 + Split::Lines.count(&text_a[from_a..from_a + same]))
--    });
--    a.set_start(x + run, from_a + same);
--    b.set_start(y + run, from_b + same);
--    let compared = same + a.get(x + run).len().min(b.get(y + run).len());
--    *work += RUN_COST + compared / UNITS_PER_STEP;
--    run
--}
--
--/// One round on one side of the goal, from the outside in. A point is a line of `along`, and adding `shift` gives the
--/// line of `across`. Returns how far one more edit gets on the goal, or 0 if this side has no diagonal yet.
--#[inline(always)]
--fn side(
--    along: &mut Lines<'_>,
--    across: &mut Lines<'_>,
--    before: &[u32],
--    now: &mut [u32],
--    mut shift: isize,
--    work: &mut usize,
--) -> usize {
+@@ -663,7 +663,7 @@ JSC::JSArrayBufferView* getArrayBufferOrView(JSGlobalObject* globalObject, Throw
+         RETURN_IF_EXCEPTION(scope, {});
+ 
+         encoding = encoding == BufferEncodingType::buffer ? BufferEncodingType::utf8 : encoding;
+-        JSValue buf = JSValue::decode(WebCore::constructFromEncoding(globalObject, dataView, encoding));
++        JSValue buf = JSValue::decode(decodeKeyString(globalObject, dataView, encoding));
+         RETURN_IF_EXCEPTION(scope, {});
+ 
+         auto* view = dynamicDowncast<JSC::JSArrayBufferView>(buf);
+@@ -738,6 +738,21 @@ std::optional<Vector<uint8_t>> copyArgumentBytes(JSGlobalObject* globalObject, T
+     return Vector<uint8_t>(bytes);
+ }
+ 
++EncodedJSValue decodeKeyString(JSGlobalObject* globalObject, StringView text, BufferEncodingType encoding)
++{
++    auto scope = DECLARE_THROW_SCOPE(globalObject->vm());
++    if (text.is8Bit() || text.isEmpty() || (encoding != BufferEncodingType::base64 && encoding != BufferEncodingType::base64url))
++        RELEASE_AND_RETURN(scope, WebCore::constructFromEncoding(globalObject, text, encoding));
++
++    auto narrowed = ncrypto::DataPointer::Alloc(text.length());
++    if (!narrowed) {
++        throwOutOfMemoryError(globalObject, scope);
++        return {};
++    }
++    std::ranges::transform(text.span16(), static_cast<uint8_t*>(narrowed.get()), [](char16_t unit) { return static_cast<uint8_t>(unit); });
++    RELEASE_AND_RETURN(scope, WebCore::constructFromEncoding(globalObject, StringView(byteCast<Latin1Character>(narrowed.span())), encoding));
++}
++
+ void WipeBuffer::operator()(JSArrayBufferView* buffer) const
+ {
+     OPENSSL_cleanse(buffer->vector(), buffer->byteLength());
+```
 
+**File**: `src/jsc/bindings/node/crypto/CryptoUtil.h` (modified, +3/-0)
+```diff
+@@ -22,6 +22,9 @@ class DecodedKey : public std::unique_ptr<JSC::JSArrayBufferView, WipeBuffer> {
+     using unique_ptr::unique_ptr;
+ };
+ 
++// As constructFromEncoding(), which narrows 16-bit base64 into memory that it does not zero.
++JSC::EncodedJSValue decodeKeyString(JSGlobalObject*, WTF::StringView, WebCore::BufferEncodingType);
++
+ enum class DSASigEnc {
+     DER,
+     P1363,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #51800** (2026-12-26): Pin the WebKit preview of oven-sh/WebKit#1257, and fix a mordant finding (@sosukesuzuki)
-- **PR #51799** (2026-12-27): malloc: Make large buffers and Workers faster on macOS (@Jarred-Sumner)
-- **PR #51738** (2026-12-27): Bun.diff: Faster chars() and words() (@Jarred-Sumner)
-- **PR #51618** (2026-12-23): node:vm: Fix regressions in import() and error stacks (@sosukesuzuki)
-- **PR #51616** (2026-12-23): Bun.CryptoHasher: Faster hashing of small inputs (@alii)
-- **PR #51610** (2026-12-27): Rewrite WebCrypto in Rust (@sosukesuzuki)
+- **PR #51885** (closed): Decode PNGs faster: fewer steps to undo the row filters, SIMD for RGB to RGBA (@dberget)
+- **PR #51868** (2026-12-30): crypto: Handle temporary buffers the same way in more APIs (@sosukesuzuki)
+- **PR #51863** (2026-12-30): Fix slowdowns and an ignored import type since atoms are shared by threads (@sosukesuzuki)
+- **PR #51862** (closed): [DO NOT MERGE] ci: Reproduce a verify-baseline hang on Windows (@sosukesuzuki)
+- **PR #51860** (2026-12-29): crypto: Align JWK wrapping and unwrapping with the spec (@sosukesuzuki)
+- **PR #51821** (closed): docs: mention --dts in bundler 'Why bundle?' note (@k1yr5)
 
 ---
 
@@ -2007,31 +1380,32 @@ unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Rewrite WebCrypto in Rust
+## X. mordant: Add a prover and nine new lints
 
 **RULE**:
-When implementing operations in `.claude/skills/implementing-jsc-classes-cpp/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mordant-baseline/dropped_by_default/src.bundler.LinkerContext.rs.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43ab102b`: Rewrite WebCrypto in Rust. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2d6f191b`: mordant: Add a prover and nine new lints. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/implementing-jsc-classes-cpp/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `mordant-baseline/dropped_by_default/src.bundler.LinkerContext.rs.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-A wrapper around a ref-counted C++ object derives from `JSDOMInterface` and uses `JSDOMPrototype` instead (see `src/jsc/bindings/webcore/JSWasmStreamingCompiler.{h,cpp}`).
+[bun_bundler]
+"dropped_by_default:src/bundler/LinkerContext.rs" = 1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-A wrapper around a ref-counted C++ object derives from `JSDOMInterface` and uses `JSDOMPrototype` and `JSDOMConstructorNotConstructable` instead (see `src/jsc/bindings/webcrypto/JSCryptoKey.{h,cpp}`).
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43ab102b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2d6f191b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

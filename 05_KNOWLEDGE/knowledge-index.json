@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T02:40:21.976Z",
+  "last_updated": "2027-01-01T02:56:05.464Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43605,
+  "total_items": 43608,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c30c2921e05378783acc8f295f0242a1f84966e84b139d9598319f18d5773a3b",
+      "content_hash": "653ee9c07a49f514a7c7c4c5b02a08cb1f006d6185bc6b69cc7928cc4036f979",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T23:14:44.030Z"
+      "persisted_at": "2027-01-01T02:56:05.136Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8614aa78997d23d8f9c53f6b9c9bbbe2821cb5ea03a3d5fed65e307fa2bded72",
+      "content_hash": "8ad6b6b7a42afd5d34d05aad643b455ad0f8e664b0993acd8720b1b4c8eabc07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T23:14:44.507Z"
+      "persisted_at": "2027-01-01T02:56:05.464Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -248717,8 +248717,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "1aef192f",
-      "content_hash": "ce827af0335d272f7f613e7a089826c23304a5c07e088221ac8bf7f9def3aebb",
+      "source_version": "2d6f191b",
+      "content_hash": "b5af9df01a5252ce154311f8c82299eb0f107afcf35c7f53d807f60784a0d92d",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -248856,6 +248856,11 @@
           "number": 16220,
           "title": "Rewrite WebCrypto in Rust",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16880,
+          "title": "Add a prover and nine new lints",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248863,7 +248868,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T02:42:28.817Z",
+      "verified_at": "2027-01-01T02:55:51.642Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248879,10 +248884,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "1aef192f",
-      "content_hash": "81112abb84014ca2aa69bd428383a57f002c8fcfc6e263d20241635e4f2c9105",
+      "source_version": "2d6f191b",
+      "content_hash": "6f99617bf8e2009d6f0ffc0d5b83fd45df97a567e14d11b3e2bc3b3c5a773221",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T02:42:30.158Z"
+      "persisted_at": "2027-01-01T02:55:52.997Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun",
@@ -248891,10 +248896,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "1aef192f",
-      "content_hash": "f38adb454722f5cee05dd5df28f581d66fdf8f70d09c57a12479947ec811b793",
+      "source_version": "2d6f191b",
+      "content_hash": "502a63e8fbfefb271c2b8019b6edbf1a289cfb474d8d9643d2750f379cb4eec7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T02:42:30.621Z"
+      "persisted_at": "2027-01-01T02:55:53.374Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -248959,9 +248964,9 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "7548df9c1f0aa23e7ad29dc6b802043bd242434c5ec49ce06a916f41a1f5ad1b",
+      "content_hash": "3252c8efe94ac5bc570c87104ea33c888c5267ae612a10a43669ad0e4b16364d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T02:43:25.414Z"
+      "persisted_at": "2027-01-01T02:56:01.053Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings",
@@ -248971,9 +248976,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "92dfffcb5c4d2455658e1f9ace72b6422a74bf8e4c8c4dc039d476faf3342eab",
+      "content_hash": "718bc8b59ad8f9ecb10ce2d8098d0e5302a1178fb487dbc8dd6aa181b8aa0eb2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T02:43:25.904Z"
+      "persisted_at": "2027-01-01T02:56:01.410Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -278125,9 +278130,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee921f05ff6631f11df68fee547ce6beeb839f39cd2dc36ff65614d1f125faa3",
+      "content_hash": "5c0e4b7cb79c68a39cbd6edf981e898ca073f13b796e433530c7a2df6d34e601",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T23:14:43.493Z"
+      "persisted_at": "2027-01-01T02:56:04.782Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -281630,10 +281635,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "43ab102b",
-      "content_hash": "6c21d09c0105b73ec644706eb3d189f4b789d44847ac0b0acadccf660b3fcfa0",
+      "source_version": "2d6f191b",
+      "content_hash": "f8727e7d1de48368a372f59abfb774d954152a79fcc663100067cff52d389f6e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T02:33:19.543Z"
+      "persisted_at": "2027-01-01T02:55:53.680Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -281655,9 +281660,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "5805369f2530b887efb18888b2506c10fb20dc598dda288623331bf0ceca47b4",
+      "content_hash": "4c07ee76d3420dfc71fda7bac2db20503892ef2c9d2f584e4443cd0a693d28c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T02:33:29.783Z"
+      "persisted_at": "2027-01-01T02:56:01.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -362168,7 +362173,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
       "source_version": "hf-strata-engine-inkling-2-mini-strata",
-      "content_hash": "1abbbcfc006871320bb183584d0c7dc67f4018d32702e1f08d638dc5c1ed8ac9",
+      "content_hash": "953c0065eb343f9b59ba2cd7f524cbd434abfab08bd2b1ca8ddcb63d7cd7f5db",
       "dossier_path": "07_PROJECT_LEARNING/hf-strata-engine-inkling-2-mini-strata-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-strata-engine-inkling-2-mini-strata-learnings.md",
       "promoted_rules": [],
@@ -362177,7 +362182,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T20:53:03.508Z",
+      "verified_at": "2027-01-01T02:55:47.971Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -362194,9 +362199,9 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Inkling-2-Mini-Strata Core Invariants",
       "repository": "strata-engine/Inkling-2-Mini-Strata",
       "source_version": "hf-strata-engine-inkling-2-mini-strata",
-      "content_hash": "7f7b9b6c9be76a619ddd92a4af6144f610101f8831f826e6d1a74fa30943fc6a",
+      "content_hash": "05456d466f43a2ca02f889eb762cfc133c4058fd0dc69d22cfb391c5a0e6af1b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T20:53:04.455Z"
+      "persisted_at": "2027-01-01T02:55:48.869Z"
     },
     "rule-10180": {
       "learning_id": "rule-10180",
@@ -362232,9 +362237,9 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-inkling-2-mini-strata-learnings Core Invariants",
       "repository": "hf-strata-engine-inkling-2-mini-strata-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa6a027a01d113186af70d37e8fc4d539a639e4814e85dc9877c20129368f572",
+      "content_hash": "fe5c6ce665029161207d91baffdaefca42ff7a7e0ece926569a61fb113be5715",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T20:53:27.846Z"
+      "persisted_at": "2027-01-01T02:56:02.570Z"
     },
     "rule-10181": {
       "learning_id": "rule-10181",
@@ -602394,13 +602399,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LGRW-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-I4UT-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b68bfa318ff47c788a0257be26d3c1fe9e4c571c6015e2a2a879e0be0b04513e",
+      "content_hash": "19155860c7ed82fc9f59985625895830f750b435aa4723d874de1fb783431476",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T23:14:42.862Z"
+      "persisted_at": "2027-01-01T02:56:04.374Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -615720,6 +615725,44 @@
       "content_hash": "754b0003c24d62eb439923e1149e0b79d00eabd30f96ceb899848359c66a2415",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T02:40:18.090Z"
+    },
+    "rule-16880": {
+      "learning_id": "rule-16880",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16880,
+      "title": "Add a prover and nine new lints",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "2d6f191b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T02:55:51.642Z"
+    },
+    "candidate_directive-add-a-prover-and-nine-new-lints": {
+      "item_id": "candidate_directive-add-a-prover-and-nine-new-lints",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HVRL-add-a-prover-and-nine-new-lints.md",
+      "title": "Add a prover and nine new lints",
+      "repository": "oven-sh/bun",
+      "source_version": "2d6f191b",
+      "content_hash": "65b7f13e6a5e5d1db366d3833aa352ba9550c2c47d3323cbb2684786e0fd2ea1",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T02:55:52.594Z"
+    },
+    "candidate_directive-mordant-add-a-prover-and-nine-new-lints": {
+      "item_id": "candidate_directive-mordant-add-a-prover-and-nine-new-lints",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I1Z6-mordant-add-a-prover-and-nine-new-lints.md",
+      "title": "mordant: Add a prover and nine new lints",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8fe9d07e27f693c503fec5ca6dc0a285daa5f1344fe72151e7174577edb0d8bf",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T02:56:00.643Z"
     }
   },
   "ai-builder-brain": {

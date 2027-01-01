@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T02:40:21.579Z",
+  "last_updated": "2027-01-01T02:56:04.782Z",
   "total_records": 5136,
   "domains": {
     "A": {
@@ -19784,8 +19784,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "81112abb84014ca2aa69bd428383a57f002c8fcfc6e263d20241635e4f2c9105",
-      "created_at": "2026-12-30T02:42:30.158Z"
+      "content_hash": "6f99617bf8e2009d6f0ffc0d5b83fd45df97a567e14d11b3e2bc3b3c5a773221",
+      "created_at": "2027-01-01T02:55:52.997Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -19844,8 +19844,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "7548df9c1f0aa23e7ad29dc6b802043bd242434c5ec49ce06a916f41a1f5ad1b",
-      "created_at": "2026-12-30T02:43:25.414Z"
+      "content_hash": "3252c8efe94ac5bc570c87104ea33c888c5267ae612a10a43669ad0e4b16364d",
+      "created_at": "2027-01-01T02:56:01.053Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",
@@ -26307,8 +26307,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ee921f05ff6631f11df68fee547ce6beeb839f39cd2dc36ff65614d1f125faa3",
-      "created_at": "2026-12-31T23:14:43.493Z"
+      "content_hash": "5c0e4b7cb79c68a39cbd6edf981e898ca073f13b796e433530c7a2df6d34e601",
+      "created_at": "2027-01-01T02:56:04.782Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -44272,8 +44272,8 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Inkling-2-Mini-Strata Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-inkling-2-mini-strata-research-knowledge-intelligence-strata-en.md",
       "repository": "strata-engine/Inkling-2-Mini-Strata",
-      "content_hash": "7f7b9b6c9be76a619ddd92a4af6144f610101f8831f826e6d1a74fa30943fc6a",
-      "created_at": "2026-12-17T20:53:04.455Z"
+      "content_hash": "05456d466f43a2ca02f889eb762cfc133c4058fd0dc69d22cfb391c5a0e6af1b",
+      "created_at": "2027-01-01T02:55:48.869Z"
     },
     "DOM-D-7EDCAC07": {
       "record_id": "DOM-D-7EDCAC07",
@@ -44323,8 +44323,8 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-inkling-2-mini-strata-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-inkling-2-mini-strata-learnings-research-knowledge-intelligence.md",
       "repository": "hf-strata-engine-inkling-2-mini-strata-learnings",
-      "content_hash": "aa6a027a01d113186af70d37e8fc4d539a639e4814e85dc9877c20129368f572",
-      "created_at": "2026-12-17T20:53:27.846Z"
+      "content_hash": "fe5c6ce665029161207d91baffdaefca42ff7a7e0ece926569a61fb113be5715",
+      "created_at": "2027-01-01T02:56:02.570Z"
     },
     "DOM-K-AA8CD5C4": {
       "record_id": "DOM-K-AA8CD5C4",

@@ -23254,3 +23254,5 @@
 | `CYCLE-20270101-XEGN` | `2027-01-01T02:39:57.047Z` | `inclusionAI/Ling-3.2-air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md` | Yes (`3a4c9d0f...`) |
 | `CYCLE-20270101-XFS1` | `2027-01-01T02:39:58.753Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16878` | Yes (`2beed422...`) |
 | `CYCLE-20270101-XQLW` | `2027-01-01T02:40:12.788Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16879` | Yes (`2ea800c5...`) |
+| `CYCLE-20270101-HSJS` | `2027-01-01T02:55:48.424Z` | `strata-engine/Inkling-2-Mini-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-strata-engine-inkling-2-mini-strata-learnings.md` | Yes (`953c0065...`) |
+| `CYCLE-20270101-HVFJ` | `2027-01-01T02:55:52.159Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16880` | Yes (`b5af9df0...`) |
