@@ -23507,3 +23507,5 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `88d8e565` | Multi-dimensional audit evidence | 2027-01-01T22:31:41.482Z |
 | `learn-huggingface-alibaba-nlp-gte-multilingual-base` | `https://huggingface.co/Alibaba-NLP/gte-multilingual-base` | `hf-alibaba` | Multi-dimensional audit evidence | 2027-01-01T22:48:44.971Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bcd34c37` | Multi-dimensional audit evidence | 2027-01-01T22:49:02.592Z |
+| `learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora` | `https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA` | `hf-lpfchan` | Multi-dimensional audit evidence | 2027-01-01T23:03:07.308Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `5aaf8e54` | Multi-dimensional audit evidence | 2027-01-01T23:03:25.315Z |

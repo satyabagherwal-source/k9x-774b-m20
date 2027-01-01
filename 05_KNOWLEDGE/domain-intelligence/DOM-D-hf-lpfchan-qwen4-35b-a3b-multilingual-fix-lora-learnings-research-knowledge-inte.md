@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T14:13:56.790Z",
+  "timestamp": "2027-01-01T23:03:30.430Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T14:13:56.790Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T23:03:30.430Z`  
 > **Learning ID**: `LEARN-EVO-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-lpfchan-q`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T14:13:31.266Z  
+> **Timestamp**: 2027-01-01T23:03:06.183Z  
 > **Learning ID**: `learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T14:13:31.110Z  
+> **Harvest Timestamp**: 2027-01-01T23:03:06.031Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 75572 downloads | 713 likes
+- **Stars / Engagement**: 118613 downloads | 746 likes
 
 ---
 

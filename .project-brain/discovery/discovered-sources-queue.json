@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T22:31:47.192Z",
+  "updated_at": "2027-01-01T23:03:31.803Z",
   "stats": {
-    "total_discovered": 25478,
+    "total_discovered": 25479,
     "approved_pending_harvest": 24228,
     "harvested_count": 0,
-    "rejected_count": 1250,
+    "rejected_count": 1251,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24214,
+      "COMMUNITY_AND_EXPERT": 24215,
       "OFFICIAL_DOCUMENTATION": 724,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -551802,6 +551802,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/octodns-octodns-learnings.md",
         "fileName": "octodns-octodns-learnings.md"
+      }
+    },
+    "SRC-1A6138B3615E": {
+      "id": "SRC-1A6138B3615E",
+      "url": "http://localhost/bb/setup?token=abc",
+      "title": "http://localhost/bb/setup?token=abc",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-01T23:03:31.803Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
       }
     }
   }

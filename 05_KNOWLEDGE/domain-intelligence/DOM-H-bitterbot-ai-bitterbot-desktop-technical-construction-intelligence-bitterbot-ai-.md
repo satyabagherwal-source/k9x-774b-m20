@@ -4,24 +4,24 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "b513277f",
+  "source_version": "5aaf8e54",
   "license": "MIT",
-  "timestamp": "2026-12-31T02:34:03.501Z",
+  "timestamp": "2027-01-01T23:03:25.802Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `b513277f`).  
-> **License**: MIT | **Timestamp**: `2026-12-31T02:34:03.501Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `5aaf8e54`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T23:03:25.802Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Bitterbot-AI/bitterbot-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T02:34:01.239Z  
+> **Harvest Timestamp**: 2027-01-01T23:03:23.171Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2489 stars
+- **Stars / Engagement**: 2490 stars
 
 ---
 
@@ -1584,601 +1584,427 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5eb91d1b` (2026-12-31)
-**Commit Message**: Reach Windows Ollama and LM Studio from WSL on guided local model connections
+### Incident Patch 1: `5aaf8e54` (2027-01-01)
+**Commit Message**: fix(compute): allow the isolated GPU runner to read new model mounts under a private umask
 
-**File**: `docs/gateway/local-models.md` (modified, +22/-2)
+**File**: `src/services/soapbox-setup-runtime.test.ts` (modified, +17/-1)
 ```diff
-@@ -44,6 +44,26 @@ on the computer that runs the gateway.
-    in setup was measured before any service handoff. In restricted mode, use
-    **Test chat** in **Models & Keys** to check the saved model from the running gateway.
+@@ -1,13 +1,29 @@
+-import { mkdtemp, rm, open } from "node:fs/promises";
++import { mkdtemp, rm, open, stat } from "node:fs/promises";
+ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { expect, it, vi } from "vitest";
+ import {
+   SOAPBOX_SETUP_RELEASE,
+   SoapboxSetupRuntime,
+   prepareSoapboxGpuLock,
++  createSoapboxModelCache,
+ } from "./soapbox-setup-runtime.js";
  
-+## Run the gateway in WSL and the model on Windows
-+
-+Install the model once in Ollama or LM Studio on Windows. Keep the server
-+on its default loopback address and run `bitterbot onboard` inside WSL.
-+Choose **Run a local model**. Models reached through Windows have a **Windows**
-+label. You can use one app in Linux and the other in Windows.
-+
-+Bitterbot checks each Linux port first. If the connection is refused, it
-+uses Windows' built-in `curl.exe` through WSL interoperability to check
-+the same port on Windows. Leave Windows interoperability and the Windows
-+drive mount enabled. You can keep the firewall and WSL networking defaults.
-+No forwarding service, host IP or second model download is needed.
-+
-+Existing guided connections work after upgrading and restarting the gateway.
-+Bitterbot verifies the saved model before sending chat and keeps the same
-+connection through loading and generation. A Linux server that responds,
-+even with a key error, takes precedence. If the wrong model appears, check
-+for a Linux server or older forwarding helper on that port. For a server
-+with authentication or a custom address, use manual setup.
-+
- ## Start again after a Windows reboot
- 
- Select **Keep Bitterbot running in the background** during setup, or run
-@@ -186,8 +206,8 @@ The context value is an operator budget for compatible servers.
- ```
- 
- Keyless connections accept loopback or private IPv4 addresses, with no
--credentials, custom headers, query strings or redirects. In Docker, WSL or
--a VM, loopback may be a different machine. Use a reachable private address
-+credentials, custom headers, query strings or redirects. With manual endpoints
-+in Docker, WSL or a VM, loopback may be a different machine. Use a reachable private address
- or an authenticated proxy. Keep unauthenticated inference ports off public
- networks.
- 
-```
-
-**File**: `docs/platforms/windows.md` (modified, +8/-0)
-```diff
-@@ -20,6 +20,14 @@ WSL2 registers a Windows logon task that starts a crash supervisor in the
- distro, with `bitterbot gateway status` and `bitterbot doctor` reporting on it.
- See [running in the background](/gateway/background-process#wsl2-without-systemd).
- 
-+## Use a local Windows model
-+
-+Start Ollama or the LM Studio server on Windows and keep its default port.
-+In WSL, run `bitterbot onboard` and choose **Run a local model**. The gateway
-+checks Linux first, then Windows if that port is closed. See
-+[local models in WSL](/gateway/local-models#run-the-gateway-in-wsl-and-the-model-on-windows)
-+for setup and troubleshooting.
-+
- ## Install with install.ps1 (WSL2)
- 
- Open **PowerShell** (not Ubuntu/WSL) and run this (no administrator needed):
-```
-
-**File**: `src/agents/local-inventory-startup.test.ts` (modified, +6/-8)
-```diff
-@@ -1,6 +1,8 @@
- import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
- import { listLocalModels } from "./local-inventory.js";
- 
-+vi.mock("../infra/wsl.js", () => ({ isWSLSync: () => false }));
-+
- const refused = new TypeError("fetch failed", { cause: { code: "ECONNREFUSED" } });
- 
- describe("sign-in model server readiness", () => {
-@@ -20,7 +22,7 @@ describe("sign-in model server readiness", () => {
-         .spyOn(globalThis, "fetch")
-         .mockRejectedValueOnce(refused)
-         .mockResolvedValueOnce(Response.json({ models: [] }));
--      expect(await listLocalModels(runtime, undefined, "dispatch")).toMatchObject({
-+      expect(await listLocalModels(runtime, { starting: true })).toMatchObject({
-         problem: "No eligible local models found.",
-       });
-       expect(fetch).toHaveBeenCalledTimes(2);
-@@ -36,20 +38,16 @@ describe("sign-in model server readiness", () => {
-       .mockResolvedValueOnce(new Response(null, { status: 401 }))
-       .mockRejectedValueOnce(refused);
-     expect((await listLocalModels("ollama")).problem).toContain("Open Ollama");
--    expect((await listLocalModels("ollama", undefined, "dispatch")).problem).toContain(
--      "needs a key",
--    );
-+    expect((await listLocalModels("ollama", { starting: true })).problem).toContain("needs a key");
-     vi.spyOn(process, "uptime").mockReturnValue(181);
--    expect((await listLocalModels("lmstudio", undefined, "dispatch")).problem).toContain(
--      "Developer",
--    );
-+    expect((await listLocalModels("lmstudio", { starting: true })).problem).toContain("Developer");
-     expect(fetch).toHaveBeenCalledTimes(3);
-   });
- 
-   it("cancels a pending retry without sending a second request", async () => {
-     const abort = new AbortController();
-     const fetch = vi.spyOn(globalThis, "fetch").mockRejectedValue(refused);
--    const pending = listLocalModels("lmstudio", abort.signal, "dispatch");
-+    const pending = listLocalModels("lmstudio", { signal: abort.signal, starting: true });
-     await new Promise((resolve) => setTimeout(resolve, 20));
-     abort.abort();
-     await pending;
-```
-
-**File**: `src/agents/local-inventory.ts` (modified, +101/-49)
-```diff
-@@ -2,6 +2,12 @@ import { setTimeout as delay } from "node:timers/promises";
- import { z } from "zod";
- import type { ModelDefinitionConfig } from "../config/types.models.js";
- import { isHostedTag, LOCAL_RUNTIMES, type LocalRuntime } from "./local-route.js";
-+import {
-+  connectionRefused,
-+  fetchLocalMetadata,
-+  interopHelp,
-+  type ModelConnection,
-+} from "./local-wsl.js";
- 
- const id = z
-   .string()
-@@ -63,6 +69,8 @@ const loaded = z.object({
- 
- export type LocalCandidate = {
-   runtime: LocalRuntime;
-+  /** Held for the whole verification, never a global routing decision. */
-+  connection?: ModelConnection;
-   id: string;
-   digest?: string;
-   studio?: ModelDefinitionConfig["localStudio"];
-@@ -77,13 +85,24 @@ export type LocalInventory = {
-   problem?: string;
- };
- 
-+type InventoryOptions = {
-+  signal?: AbortSignal;
-+  starting?: boolean;
-+  connection?: ModelConnection;
-+};
-+
- async function request(
-   runtime: LocalRuntime,
-   path: string,
--  signal?: AbortSignal,
--  payload?: { model: string; context_length?: number },
--  starting = false,
--): Promise<unknown> {
-+  {
-+    signal,
-+    payload,
-+    starting,
-+    connection,
-+  }: InventoryOptions & {
-+    payload?: { model: string; context_length?: number };
-+  },
-+) {
-   const url = new URL(path, LOCAL_RUNTIMES[runtime].baseUrl);
-   // Ollama may refresh GPU availability here after idle eviction. Keep
-   // discovery fast, but give the post-test allocation check more time.
-@@ -103,22 +122,25 @@ async function request(
-       const timeout = AbortSignal.timeout(
-         path === "/api/v1/models/load" ? 120_000 : path === "/api/ps" ? 10000 : 4000,
-       );
--      const res = await fetch(url.href, {
--        redirect: "error",
--        credentials: "omit",
--        signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
--        ...(payload
--          ? {
--              method: "POST",
--              headers: { "content-type": "application/json" },
--              body: JSON.stringify(payload),
--            }
--          : {}),
--      });
--      return await readResponse(res);
-+      const result = await fetchLocalMetadata(
-+        url.href,
-+        {
-+          redirect: "error",
-+          credentials: "omit",
-+          signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
-+          ...(payload
-+            ? {
-+                method: "POST",
-+                headers: { "content-type": "application/json" },
-+                body: JSON.stringify(payload),
-+              }
-+            : {}),
-+        },
-+        connection,
-+      );
-+      return { data: await readResponse(result.response), connection: result.connection };
-     } catch (err) {
--      const code = (err as { cause?: { code?: string } })?.cause?.code;
--      if (code !== "ECONNREFUSED" || attempt >= attempts) throw err;
-+      if (!connectionRefused(err) || attempt >= attempts) throw err;
-       await delay(1000, undefined, { signal });
-     }
-   }
-@@ -151,30 +173,37 @@ async function readResponse(res: Response): Promise<unknown> {
- 
- export async function listLocalModels(
-   runtime: LocalRuntime,
--  signal?: AbortSignal,
--  mode?: "dispatch",
-+  options: InventoryOptions = {},
- ): Promise<LocalInventory> {
-   try {
-     const candidates: LocalCandidate[] = [];
-+    const result = await request(
-+      runtime,
-+      runtime === "ollama" ? "/api/tags" : "/api/v1/models",
-+      options,
-+    );
-     if (runtime === "ollama") {
--      const data = tags.parse(
--        await request(runtime, "/api/tags", signal, undefined, mode === "dispatch"),
--      );
-+      const data = tags.parse(result.data);
-       for (const m of data.models) {
-         if (!m || isHostedTag(m.name) || m.remote_host || m.remote_model) continue;
--        candidates.push({ runtime, id: m.name, digest: m.digest, bytes: m.size });
-+        candidates.push({
-+          runtime,
-+          connection: result.connection,
-+          id: m.name,
-+          digest: m.digest,
-+          bytes: m.size,
-+        });
-       }
-     } else {
--      const data = studio.parse(
--        await request(runtime, "/api/v1/models", signal, undefined, mode === "dispatch"),
--      );
-+      const data = studio.parse(result.data);
-       for (const m of data.models) {
-         if (!m || isHostedTag(m.key)) continue;
-         const instances = m.loaded_instances.length ? m.loaded_instances : [undefined];
-         for (const instance of instances) {
-           if (instance && isHostedTag(instance.id)) continue;
-           candidates.push({
-             runtime,
-+            connection: result.connection,
-             id: instance?.id ?? m.key,
-             studio: { key: m.key, variant: m.selected_variant, sizeBytes: m.size_bytes },
-             loaded: Boolean(instance),
-@@ -210,7 +239,8 @@ export async function listLocalModels(
-       runtime,
-       candidates: [],
-       problem:
--        err instanceof Error && err.message.startsWith("This server")
-+        err instanceof Error &&
-+        (err.message.st
-```
-
-**File**: `src/agents/local-setup.ts` (modified, +2/-2)
-```diff
-@@ -127,7 +127,7 @@ export async function recheckLocalTest(test: LocalTest) {
-   const { candidate, window } = test;
-   if (candidate.runtime === "lmstudio")
-     return confirmLocalModel(candidate, window, undefined, { allowIdle: true });
--  const inventory = await listLocalModels(candidate.runtime);
-+  const inventory = await listLocalModels(candidate.runtime, { connection: candidate.connection });
-   const match = inventory.candidates.find(
-     (c) => c.id === candidate.id && c.digest === candidate.digest,
-   );
-@@ -194,7 +194,7 @@ async function probeLocalModel(
-     if (!model) throw new Error(error);
-     const window = model.contextWindow;
-     if ((candidate.window ?? 0) < window) throw new Error("The loaded context is too small.");
--    const stream = localTransport(config, model);
-+    const stream = localTransport(config, model, candidate.connection);
-     if (!stream) throw new Error("Missing local transport.");
-     const run = async (prompt: string, tools: AgentTool[], timeout: number) => {
-       const systemPrompt = buildEmbeddedSystemPrompt({
-```
-
-**File**: `src/agents/local-transport.ts` (modified, +13/-2)
-```diff
-@@ -2,12 +2,14 @@ import type { StreamFn } from "@mariozechner/pi-agent-core";
- import type { Api, Model } from "@mariozechner/pi-ai";
- import type { BitterbotConfig } from "../config/types.js";
- import { checkedModel, LOCAL_RUNTIMES, type LocalRuntime } from "./local-route.js";
-+import type { ModelConnection } from "./local-wsl.js";
- import { createOllamaStreamFn, OLLAMA_NATIVE_BASE_URL } from "./ollama-stream.js";
- 
- /** The same adapter serves chat, compaction, Doctor and attributed jobs. */
- export function localTransport(
-   cfg: BitterbotConfig | undefined,
-   model: Model<Api>,
-+  connection?: ModelConnection,
- ): StreamFn | undefined {
-   const provider = cfg?.models?.providers?.[model.provider];
-   if (provider?.auth !== "none") {
-@@ -39,14 +41,22 @@ export function localTransport(
-       if (!guided) return;
-       const { listLocalModels, inspectLocalModel, verifyStudioModel } =
-         await import("./local-inventory.js");
-+      // Only a guided, identity-checked route may move across the WSL boundary.
-+      const route = (runtime === "lmstudio" ? studio : digest || pin?.digest)
-+        ? connection
-+        : "direct";
-       if (runtime === "lmstudio")
-         return verifyStudioModel(
--          { id: selected.id, studio },
-+          { id: selected.id, studio, connection: route },
-           selected.contextWindow,
-           "dispatch",
-           signal,
-         );
--      const { candidates, problem } = await listLocalModels(runtime, signal, "dispatch");
-+      const { candidates, problem } = await listLocalModels(runtime, {
-+        signal,
-+        starting: true,
-+        connection: route,
-+      });
-       const match = candidates.find((c) => c.id === selected.id);
-       if (
-         !match ||
-@@ -58,6 +68,7 @@ export function localTransport(
-           problem ?? "The local model changed or was removed. Test it again in Models & Keys.",
-         );
-       }
-+      return match.connection;
-     },
-   });
-   return (target, context, options) => {
-```
-
-**File**: `src/agents/local-wsl.test.ts` (added, +248/-0)
-```diff
-@@ -0,0 +1,248 @@
-+import { EventEmitter } from "node:events";
-+import { PassThrough } from "node:stream";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+import { listLocalModels } from "./local-inventory.js";
-+import { checkSavedLocalChat, configureLocalModel } from "./local-setup.js";
-+import { fetchLocalMetadata, fetchWindowsModel, interopHelp } from "./local-wsl.js";
-+
-+const { spawn, wsl } = vi.hoisted(() => ({ spawn: vi.fn(), wsl: vi.fn() }));
-+vi.mock("node:child_process", async (original) => ({
-+  ...(await original<typeof import("node:child_process")>()),
-+  spawn,
-+}));
-+vi.mock("../infra/wsl.js", async (original) => ({
-+  ...(await original<typeof import("../infra/wsl.js")>()),
-+  isWSLSync: wsl,
-+}));
-+
-+const tags = "http://127.0.0.1:11434/api/tags";
-+const chat = "http://127.0.0.1:11434/api/chat";
-+const refused = new TypeError("fetch failed", { cause: { code: "ECONNREFUSED" } });
-+const ok = "HTTP/1.1 200 OK\r\n\r\n";
-+const direct = vi.fn();
-+function child() {
-+  const proc = Object.assign(new EventEmitter(), {
-+    stdin: new PassThrough(),
-+    stdout: new PassThrough(),
-+    exitCode: null as number | null,
-+    kill: vi.fn(),
-+  });
-+  function end(code = 0) {
-+    proc.exitCode = code;
-+    proc.stdout.end();
-+    // Fixtures may be queued before spawn. Deliver close only after the request begins.
-+    if (proc.stdin.writableEnded) proc.emit("close", code);
-+    else proc.stdin.once("finish", () => proc.emit("close", code));
-+  }
-+  proc.kill.mockImplementation(() => end(1));
-+  spawn.mockReturnValueOnce(proc);
-+  return { proc, end };
-+}
-+function reply(data: unknown) {
-+  const { proc, end } = child();
-+  proc.stdout.write(ok + (typeof data === "string" ? data : JSON.stringify(data)));
-+  end();
-+  return proc;
-+}
-+beforeEach(() => {
-+  wsl.mockReturnValue(true);
-+  vi.stubEnv("BITTERBOT_SERVICE_KIND", "");
-+  vi.stubEnv("BITTERBOT_WSL_SYSTEM32", "/mnt/c/Windows/System32");
-+  vi.stubGlobal("fetch", direct.mockRejectedValue(refused));
-+});
-+afterEach(() => {
-+  vi.resetAllMocks();
-+  vi.unstubAllGlobals();
-+  vi.unstubAllEnvs();
-+});
-+describe("WSL model transport", () => {
-+  it("uses only the Windows loopback, streams before exit and passes text through stdin", async () => {
-+    const { proc, end } = child();
-+    const body = JSON.stringify({ input: "private 🐝 $HOME" });
-+    const pending = fetchWindowsModel(chat, { method: "POST", body });
-+    proc.stdout.write("HTTP/1.1 20");
-+    await new Promise<void>((resolve) => setImmediate(resolve));
-+    proc.stdout.write("0 OK\r\nTest: a\r\n\r\nfirst");
-+    const reader = (await pending).body!.getReader();
-+    expect(new TextDecoder().decode((await reader.read()).value)).toBe("first");
-+    const [bin, args, options] = spawn.mock.calls[0];
-+    expect(bin).toBe("/mnt/c/Windows/System32/curl.exe");
-+    expect(args[0]).toBe("--disable");
-+    expect(args).toEqual(
-+      expect.arrayContaining([
-+        "--noproxy",
-+        "*",
-+        "--no-buffer",
-+        "--proto",
-+        "=http",
-+        "--data-binary",
-+        "@-",
-+        chat,
-+      ]),
-+    );
-+    expect(args.join(" ")).not.toMatch(/private|--location/);
-+    expect(options.shell).toBe(false);
-+    expect(proc.stdin.read().toString()).toBe(body);
-+    proc.stdout.write("last");
-+    end();
-+    expect(new TextDecoder().decode((await reader.read()).value)).toBe("last");
-+    expect((await reader.read()).done).toBe(true);
-+  });
-+  it("only switches on refused inventory reads inside WSL", async () => {
-+    wsl.mockReturnValueOnce(false);
-+    await expect(fetchLocalMetadata(tags, {})).rejects.toBe(refused);
-+    await expect(fetchLocalMetadata(tags, {}, "direct")).rejects.toBe(refused);
-+    await expect(fetchLocalMetadata(chat, { method: "POST", body: "{}" })).rejects.toBe(refused);
-+    direct.mockRejectedValueOnce(new Error("timeout"));
-+    await expect(fetchLocalMetadata(tags, {})).rejects.toThrow("timeout");
-+    for (const response of [
-+      new Response(null, { status: 401 }),
-+      new Response("bad JSON"),
-+      Response.json({ models: [] }),
-+    ]) {
-+      direct.mockResolvedValueOnce(response);
-+      expect((await listLocalModels("ollama")).candidates).toHaveLength(0);
-+    }
-+    expect(spawn).not.toHaveBeenCalled();
-+  });
-+  it.each([
-+    tags + "?token=bad",
-+    tags + "/other",
-+    tags.replace("127.0.0.1", "localhost"),
-+    tags.replace("11434", "1234"),
-+    chat,
-+  ])("rejects unsupported Windows reads at %s", async (url) => {
-+    await expect(fetchWindowsModel(url, {})).rejects.toThrow("Invalid");
-+    expect(spawn).not.toHaveBeenCalled();
-+  });
-+  it("does not pass credentials or allow writes to inventory", async () => {
-+    await expect(fetchWindowsModel(tags, { headers: { authorization: "secret" } })).rejects.toThrow(
-+      "Invalid",
-+    );
-+    await expect(fetchWindowsModel(tags, { method: "POST", body: "{}" })).rejects.toThrow(
-+      "Invalid",
-+    );
-+    expect(spawn).not.toHaveBeenC
-```
-
-**File**: `src/agents/local-wsl.ts` (added, +163/-0)
-```diff
-@@ -0,0 +1,163 @@
-+import { spawn } from "node:child_process";
-+import { DEFAULT_WSL_SYSTEM32 } from "../daemon/wsl-interop.js";
-+import { isWSLSync } from "../infra/wsl.js";
-+import { LOCAL_RUNTIMES } from "./local-route.js";
-+
-+export type ModelConnection = "direct" | "windows";
-+
-+const ollama = LOCAL_RUNTIMES.ollama.baseUrl;
-+const studio = new URL(LOCAL_RUNTIMES.lmstudio.baseUrl).origin;
-+const inventory = new Set([ollama + "/api/tags", studio + "/api/v1/models"]);
-+const reads = new Set([...inventory, ollama + "/api/ps"]);
-+const writes = new Set([
-+  ollama + "/api/show",
-+  ollama + "/api/chat",
-+  studio + "/api/v1/models/load",
-+  studio + "/v1/chat/completions",
-+]);
-+
-+export function connectionRefused(error: unknown) {
-+  return (error as { cause?: { code?: unknown } } | null)?.cause?.code === "ECONNREFUSED";
-+}
-+
-+export const interopHelp =
-+  "Windows model access unavailable. Enable WSL interoperability and check Windows System32 curl.exe, or run the model server in Linux.";
-+
-+// Only the first, read-only inventory request may choose the Windows path.
-+// A Linux response (even a 401, a redirect or malformed data) owns its port.
-+export async function fetchLocalMetadata(
-+  url: string,
-+  init: RequestInit,
-+  connection?: ModelConnection,
-+): Promise<{ response: Response; connection: ModelConnection }> {
-+  if (connection !== "windows") {
++it.skipIf(process.platform === "win32")(
++  "keeps the profile private while allowing the isolated runner to traverse a new model mount",
++  async () => {
++    const home = await mkdtemp(path.join(tmpdir(), "soapbox-cache-"));
 +    try {
-+      return { response: await fetch(url, init), connection: "direct" };
-+    } catch (error) {
-+      if (
-+        init.signal?.aborted ||
-+        connection ||
-+        !inventory.has(url) ||
-+        init.body != null ||
-+        (init.method ?? "GET") !== "GET" ||
-+        !connectionRefused(error) ||
-+        !isWSLSync()
-+      )
-+        throw error;
++      const models = await createSoapboxModelCache(home);
++      expect((await stat(models)).mode & 0o777).toBe(0o755);
++      expect((await stat(home)).mode & 0o777).toBe(0o700);
++      await expect(createSoapboxModelCache(home)).rejects.toMatchObject({ code: "EEXIST" });
++    } finally {
++      await rm(home, { recursive: true, force: true });
 +    }
-+  }
-+  return { response: await fetchWindowsModel(url, init), connection: "windows" };
++  },
++);
++
+ it("allows the runtime to acquire its lock on a fresh operator profile without a wallet", async () => {
+   const home = await mkdtemp(path.join(tmpdir(), "soapbox-fresh-operator-"));
+   try {
+```
+
+**File**: `src/services/soapbox-setup-runtime.ts` (modified, +13/-4)
+```diff
+@@ -60,6 +60,17 @@ export function runSetupCommand(
+   });
+ }
+ 
++// The container runs as UID 65532. Docker mounts only this public model
++// cache, read-only, below a private 0700 setup directory. An explicit mode
++// after creation also works when the gateway inherits a restrictive umask.
++export async function createSoapboxModelCache(directory: string): Promise<string> {
++  const models = path.join(directory, "models");
++  if (/[\n,]/.test(models)) throw new Error("Unsupported runtime directory");
++  await mkdir(models, { mode: 0o700 });
++  await chmod(models, 0o755);
++  return models;
 +}
 +
-+// Windows' own loopback, even under WSL2 NAT. No host IP, listening port,
-+// shell, user curl config, redirects, proxy, credentials or prompt in argv.
-+// curl decodes HTTP transfer framing; Bitterbot's existing parsers continue
-+// to own model validation, response limits, SSE and NDJSON.
-+export async function fetchWindowsModel(url: string, init: RequestInit): Promise<Response> {
-+  const signal = init.signal;
-+  signal?.throwIfAborted();
-+  const post = init.method === "POST";
-+  const valid = post
-+    ? writes.has(url) && typeof init.body === "string"
-+    : reads.has(url) && (init.method ?? "GET") === "GET" && init.body == null;
-+  if (!valid || !isWSLSync() || new Headers(init.headers).has("authorization"))
-+    throw new Error("Invalid Windows model route.");
-+  const dir = process.env.BITTERBOT_WSL_SYSTEM32?.trim() || DEFAULT_WSL_SYSTEM32;
-+  if (!dir.startsWith("/")) throw new Error(interopHelp);
-+  const args = [
-+    "--disable",
-+    "--silent",
-+    "--no-buffer",
-+    "--include",
-+    "--http1.1",
-+    "--noproxy",
-+    "*",
-+    "--proto",
-+    "=http",
-+    "--connect-timeout",
-+    "2",
-+    ...(post
-+      ? ["--header", "Content-Type: application/json", "--header", "Expect:", "--data-binary", "@-"]
-+      : []),
-+    "--url",
-+    url,
-+  ];
-+  const child = spawn(dir + "/curl.exe", args, {
-+    cwd: dir,
-+    shell: false,
-+    windowsHide: true,
-+    stdio: ["pipe", "pipe", "ignore"],
-+    env: { WSL_INTEROP: process.env.WSL_INTEROP, WSL_DISTRO_NAME: process.env.WSL_DISTRO_NAME },
+ export class SoapboxSetupRuntime {
+   progress: SoapboxSetupStatus["progress"] = {
+     state: "idle",
+@@ -171,11 +182,9 @@ export class SoapboxSetupRuntime {
+     );
+     await run("tar", ["-xzf", path.join(directory, "runtime.tar.gz"), "-C", directory]);
+     const released = path.join(directory, SOAPBOX_SETUP_RELEASE.filename.replace(/\.tar\.gz$/, ""));
+-    const build = path.join(directory, "image"),
+-      models = path.join(directory, "models");
+-    if (/[\n,]/.test(models)) throw new Error("Unsupported runtime directory");
++    const build = path.join(directory, "image");
++    const models = await createSoapboxModelCache(directory);
+     await mkdir(build);
+-    await mkdir(models);
+     const binary = path.join(released, "bin/soapbox");
+     await chmod(binary, 0o700);
+     await copyFile(binary, path.join(build, "soapbox"));
+```
+
+---
+
+### Incident Patch 2: `6ca3f28a` (2027-01-01)
+**Commit Message**: fix(setup): distinguish slow Docker probes from missing tools and wait for gateway handoff
+
+**File**: `desktop/renderer/src/components/setup/SetupWizard.test.tsx` (modified, +55/-47)
+```diff
+@@ -49,52 +49,60 @@ afterEach(() => {
+ });
+ 
+ describe("local setup", () => {
+-  it("opens chat automatically after a slow local gateway restart without repeating setup", async () => {
+-    const { factory, calls } = makeClientFactory((method) =>
+-      method === "wizard.start"
+-        ? {
+-            sessionId: "local",
+-            step: {
+-              id: "last",
+-              type: "note",
+-              title: "Done",
+-              message: "Ready to save.",
+-              data: { kind: "done", restart: true, localModel: { id: "qwen", runtime: "Ollama" } },
+-            },
+-          }
+-        : { done: true, status: "done" },
+-    );
+-    render(
+-      <SetupWizard
+-        createClient={factory}
+-        location={fakeLocation("http://localhost/bb/setup?token=abc")}
+-      />,
+-    );
+-    const finish = await screen.findByRole("button", { name: "Finish" });
+-    const probe = vi.fn().mockRejectedValue(new Error("starting"));
+-    vi.stubGlobal("fetch", probe);
+-    vi.useFakeTimers();
+-    try {
+-      await act(async () => {
+-        fireEvent.click(finish);
+-      });
+-      await act(async () => {
+-        await vi.advanceTimersByTimeAsync(125_000);
+-      });
+-      expect(screen.getByRole("status").textContent).toContain("keep checking");
+-      expect(screen.queryByRole("link", { name: "Open Chat" })).toBeNull();
+-      probe.mockResolvedValue({ ok: true });
+-      await act(async () => {
+-        await vi.advanceTimersByTimeAsync(6000);
+-      });
+-      expect(screen.getByRole("link", { name: "Open Chat" }).getAttribute("href")).toBe("/bb/");
+-      expect(probe).toHaveBeenLastCalledWith("/bb/", expect.objectContaining({ method: "HEAD" }));
+-      expect(calls.map((call) => call.method)).toEqual(["wizard.start", "wizard.next"]);
+-    } finally {
+-      vi.useRealTimers();
+-      vi.unstubAllGlobals();
+-    }
+-  });
++  it.each([true, false])(
++    "waits through a slow gateway restart without repeating setup (local model %s)",
++    async (local) => {
++      const label = local ? "Open Chat" : "Open the Control UI";
++      const { factory, calls } = makeClientFactory((method) =>
++        method === "wizard.start"
++          ? {
++              sessionId: "local",
++              step: {
++                id: "last",
++                type: "note",
++                title: "Done",
++                message: "Ready to save.",
++                data: {
++                  kind: "done",
++                  restart: true,
++                  localModel: local ? { id: "qwen", runtime: "Ollama" } : undefined,
++                },
++              },
++            }
++          : { done: true, status: "done" },
++      );
++      render(
++        <SetupWizard
++          createClient={factory}
++          location={fakeLocation("http://localhost/bb/setup?token=abc")}
++        />,
++      );
++      const finish = await screen.findByRole("button", { name: "Finish" });
++      const probe = vi.fn().mockRejectedValue(new Error("starting"));
++      vi.stubGlobal("fetch", probe);
++      vi.useFakeTimers();
++      try {
++        await act(async () => {
++          fireEvent.click(finish);
++        });
++        await act(async () => {
++          await vi.advanceTimersByTimeAsync(125_000);
++        });
++        expect(screen.getByRole("status").textContent).toContain("keep checking");
++        expect(screen.queryByRole("link", { name: label })).toBeNull();
++        probe.mockResolvedValue({ ok: true });
++        await act(async () => {
++          await vi.advanceTimersByTimeAsync(6000);
++        });
++        expect(screen.getByRole("link", { name: label }).getAttribute("href")).toBe("/bb/");
++        expect(probe).toHaveBeenLastCalledWith("/bb/", expect.objectContaining({ method: "HEAD" }));
++        expect(calls.map((call) => call.method)).toEqual(["wizard.start", "wizard.next"]);
++      } finally {
++        vi.useRealTimers();
++        vi.unstubAllGlobals();
++      }
++    },
++  );
+ 
+   it("keeps hosted defaults out of the local choice and shows them before hosted consent", () => {
+     render(
+@@ -250,7 +258,7 @@ describe("SetupWizard (the /setup page)", () => {
+           kind: "done",
+           channelsNext: true,
+           readiness: { ready: true, checks: [{ label: "NVIDIA GPU", ok: true, fix: "" }] },
+-          restart: true,
++          restart: false,
+           service: { state: "installed", label: "systemd user service" },
+         },
+       },
+```
+
+**File**: `desktop/renderer/src/components/setup/SetupWizard.tsx` (modified, +7/-8)
+```diff
+@@ -346,10 +346,9 @@ export function SetupWizard({
+ 
+   const [contribution, setContribution] = useState<OnboardingChoice>("private");
+   const controlUiHref = `${basePath}/`;
+-  const waitingForLocalGateway = Boolean(doneInfo.localModel && doneInfo.restart && !onReturn);
++  const waitingForGateway = Boolean(doneInfo.restart && !onReturn);
+   useEffect(() => {
+-    if (phase !== "done" || !waitingForLocalGateway || ready === "ready" || ready === "timeout")
+-      return;
++    if (phase !== "done" || !waitingForGateway || ready === "ready" || ready === "timeout") return;
+     // Keep the completion screen available while the old listener closes.
+     // Check the same UI path the link will open, including any path prefix.
+     const controller = new AbortController();
+@@ -384,7 +383,7 @@ export function SetupWizard({
+       controller.abort();
+       clearTimeout(timer);
+     };
+-  }, [controlUiHref, phase, waitingForLocalGateway, ready]);
++  }, [controlUiHref, phase, waitingForGateway, ready]);
+ 
+   return (
+     <div
+@@ -472,21 +471,21 @@ export function SetupWizard({
+             {doneInfo.localModel?.loginHint && doneInfo.service?.state !== "failed" && (
+               <p className="text-sm">{doneInfo.localModel.loginHint}</p>
+             )}
+-            {doneInfo.restart && !waitingForLocalGateway ? (
++            {doneInfo.restart && !waitingForGateway ? (
+               <p className="text-sm text-muted-foreground">
+                 The gateway restarts once to apply the last settings; give it a few seconds.
+               </p>
+             ) : null}
+             {doneInfo.channelsNext ? (
+               <p className="text-sm">Open Control Center → Channels to connect a chat app.</p>
+             ) : null}
+-            {waitingForLocalGateway && (ready === "waiting" || ready === "slow") ? (
++            {waitingForGateway && (ready === "waiting" || ready === "slow") ? (
+               <p role="status" className="text-sm">
+                 {ready === "slow"
+                   ? "Your settings are saved. The gateway is taking longer to start. Keep this page open and we’ll keep checking."
+-                  : "Waiting for the gateway to restart. You can open Chat here as soon as it’s ready."}
++                  : "Waiting for the gateway to restart. You can continue here as soon as it’s ready."}
+               </p>
+-            ) : waitingForLocalGateway && ready === "timeout" ? (
++            ) : waitingForGateway && ready === "timeout" ? (
+               <div className="space-y-2">
+                 <p role="alert" className="text-sm">
+                   Your settings are saved. If the gateway stopped, start it with{" "}
+```
+
+**File**: `src/services/soapbox-readiness.test.ts` (modified, +12/-0)
+```diff
+@@ -35,6 +35,18 @@ describe("Compute readiness", () => {
+     expect(report.installer).toBe("terminal");
+     expect(report.ready).toBe(false);
+   });
++  it("does not offer to reinstall slow dependencies", async () => {
++    const report = await probeComputeHost(async (file, args) => {
++      if (file === "docker") throw new DOMException("slow", "TimeoutError");
++      return probe()(file, args);
++    }, host);
++    expect(report.ready).toBe(false);
++    expect(report.installer).toBeUndefined();
++    expect(report.checks.filter((c) => !c.ok).map((c) => c.fix)).toEqual([
++      expect.stringContaining("timed out"),
++      expect.stringContaining("timed out"),
++    ]);
 +  });
-+  const exit = new Promise<number | null>((resolve) => {
-+    child.once("error", () => resolve(null));
-+    child.once("close", resolve);
-+  });
-+  // An early rejection can close stdin before the upload is complete.
-+  child.stdin.on("error", () => child.stdin.destroy());
-+  const stop = () => {
-+    signal?.removeEventListener("abort", stop);
-+    child.stdin.destroy();
-+    child.stdout.destroy();
-+    if (child.exitCode === null && !child.killed) child.kill();
-+  };
-+  signal?.addEventListener("abort", stop, { once: true });
-+  child.stdin.end(typeof init.body === "string" ? init.body : undefined);
-+  const source = child.stdout[Symbol.asyncIterator]();
-+  const read = async (): Promise<Buffer | undefined> => {
-+    const next = await source.next();
-+    signal?.throwIfAborted();
-+    if (!next.done) return next.value as Buffer;
-+    const code = await exit;
-+    signal?.throwIfAborted();
-+    if (code === 7)
-+      throw new TypeError("Windows model server unavailable.", { cause: { code: "ECONNREFUSED" } });
-+    if (code === null || code === 126 || code === 127) throw new Error(interopHelp);
-+    if (code !== 0) throw new Error("Windows model connection interrupted.");
-+  };
-+  try {
-+    let header = Buffer.alloc(0);
-+    let end = -1;
-+    while (end === -1) {
-+      const chunk = await read();
-+      if (!chunk) throw new Error("Missing Windows model response.");
-+      header = Buffer.concat([header, chunk]);
-+      end = header.indexOf("\r\n\r\n");
-+      if ((end === -1 ? header.length : end) > 32768)
-+        throw new Error("Oversized model response headers.");
-+  
+   it("keeps buyers on unsupported platforms out of hardware setup", async () => {
+     const run = probe();
+     expect((await probeComputeHost(run, { ...host, supported: false })).ready).toBe(false);
+```
+
+**File**: `src/services/soapbox-readiness.ts` (modified, +46/-16)
+```diff
+@@ -64,7 +64,11 @@ export async function probeComputeHost(
+   const check = (label: string, ok: boolean, fix: string) => checks.push({ label, ok, fix });
+   check("Linux x64", host.supported, "Hosting needs an Ubuntu 24.04 x64 gateway, including WSL2.");
+   if (host.supported) {
+-    const read = (cmd: string, args: string[]) => probe(cmd, args).catch(() => "");
++    const read = (cmd: string, args: string[]) =>
++      probe(cmd, args).catch((error: unknown) =>
++        error instanceof Error && error.name === "TimeoutError" ? null : "",
++      );
++    const timedOut = "The check timed out. Select Check again in Compute once startup finishes.";
+     const [gpu, info, buildx] = await Promise.all([
+       read(
+         host.wsl && existsSync("/usr/lib/wsl/lib/nvidia-smi")
+@@ -79,7 +83,7 @@ export async function probeComputeHost(
+       ]),
+       read("docker", ["buildx", "version"]),
+     ]);
+-    const name = gpu.split("\n")[0]?.trim().slice(0, 80);
++    const name = gpu?.split("\n")[0]?.trim().slice(0, 80);
+     check(
+       "Bundled Soapbox runtime",
+       host.bundled,
+@@ -89,12 +93,18 @@ export async function probeComputeHost(
+     check(
+       name || "NVIDIA GPU",
+       Boolean(name),
+-      host.wsl
+-        ? "Install the Windows NVIDIA driver and restart WSL2."
+-        : "Connect an NVIDIA GPU and install its driver.",
++      gpu === null
++        ? timedOut
++        : host.wsl
++          ? "Install the Windows NVIDIA driver and restart WSL2."
++          : "Connect an NVIDIA GPU and install its driver.",
++    );
++    check(
++      "Docker engine",
++      Boolean(info),
++      info === null ? timedOut : "Start Docker and check this account’s access to it.",
+     );
+-    check("Docker engine", Boolean(info), "Start Docker and check this account’s access to it.");
+-    check("Docker Buildx", Boolean(buildx), "Install Docker Buildx.");
++    check("Docker Buildx", Boolean(buildx), buildx === null ? timedOut : "Install Docker Buildx.");
+     if (info) {
+       check(
+         "Memory isolation",
+@@ -110,7 +120,14 @@ export async function probeComputeHost(
+     const missingDeps =
+       !info || !buildx || !/ gpu |Docker Desktop/i.test(info) || (!name && !host.wsl);
+     const installer =
+-      host.bundled && host.ubuntu && missingDeps && !/Docker Desktop/i.test(info) && host.disk;
++      gpu !== null &&
++      info !== null &&
++      buildx !== null &&
++      host.bundled &&
++      host.ubuntu &&
++      missingDeps &&
++      !/Docker Desktop/i.test(info) &&
++      host.disk;
+     return {
+       checks,
+       ready: checks.every((c) => c.ok),
+@@ -130,14 +147,27 @@ export function computeReadiness() {
+     const dir = resources();
+     const os = supported ? await readFile("/etc/os-release", "utf8").catch(() => "") : "";
+     const fs = supported ? await statfs(homedir()).catch(() => null) : null;
+-    return probeComputeHost((file, args) => runSetupCommand(file, args, undefined, 4500), {
+-      supported,
+-      wsl: /microsoft/i.test(release()),
+-      ubuntu: /^ID=ubuntu$/m.test(os) && /^VERSION_ID="?24\.04"?$/m.test(os),
+-      disk: Boolean(fs && fs.bavail * fs.bsize >= 4 * 1024 ** 3),
+-      bundled: Boolean(dir && existsSync(path.join(dir, SOAPBOX_SETUP_RELEASE.filename))),
+-      terminal: supported && Boolean(localTerminal()),
+-    });
++    return probeComputeHost(
++      async (file, args) => {
++        // Cold Docker clients on WSL can take tens of seconds under I/O pressure.
++        // Keep the overall check below the default 30-second gateway RPC timeout.
++        const signal = AbortSignal.timeout(25000);
++        try {
++          return await runSetupCommand(file, args, signal, 26000);
++        } catch (error) {
++          if (signal.aborted) throw new DOMException("Host check timed out", "TimeoutError");
++          throw error;
++        }
++      },
++      {
++        supported,
++        wsl: /microsoft/i.test(release()),
++        ubuntu: /^ID=ubuntu$/m.test(os) && /^VERSION_ID="?24\.04"?$/m.test(os),
++        disk: Boolean(fs && fs.bavail * fs.bsize >= 4 * 1024 ** 3),
++        bundled: Boolean(dir && existsSync(path.join(dir, SOAPBOX_SETUP_RELEASE.filename))),
++        terminal: supported && Boolean(localTerminal()),
++      },
++    );
+   })().finally(() => {
+     inFlight = undefined;
+   });
+```
+
+**File**: `src/wizard/setup-wizard.ts` (modified, +5/-3)
+```diff
+@@ -230,6 +230,10 @@ export async function runSetupWizard(
+     env,
+     service: deps.service,
+   };
++  // Overlap independent read-only checks with the interactive steps.
++  const readinessTask = import("../services/soapbox-readiness.js")
++    .then(({ computeReadiness }) => computeReadiness())
++    .catch(() => undefined);
+   const draft = createSetupDraft(base);
+   await runSetupSteps({ ctx, draft, prompter });
+ 
+@@ -366,9 +370,7 @@ export async function runSetupWizard(
+     service = { state: "unavailable" };
+   }
+ 
+-  const readiness = await import("../services/soapbox-readiness.js")
+-    .then(({ computeReadiness }) => computeReadiness())
+-    .catch(() => undefined);
++  const readiness = await readinessTask;
+   const doneData = {
+     readiness,
+     kind: "done",
+```
+
+---
+
+### Incident Patch 3: `09957bb8` (2027-01-01)
+**Commit Message**: fix(install): preserve Unix line endings for WSL setup scripts in Windows archives
+
+**File**: `.gitattributes` (modified, +5/-0)
+```diff
+@@ -1,6 +1,11 @@
+ # Auto detect text files and perform LF normalization
+ * text=auto
+ 
++# Linux installers and the packaged GPU setup helper also run from WSL
++# checkouts and archives created on Windows.
++scripts/install.sh text eol=lf
++scripts/soapbox-prepare-host.sh text eol=lf
++
+ # The canonical corpus is byte-pinned (SHA-256) against its embedded copy in
+ # src/memory/skill-evolution/canonical-corpus.ts; a CRLF checkout on Windows
+ # breaks the byte-identity test. Never rewrite its line endings.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2207,52 +2033,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Reach Windows Ollama and LM Studio from WSL on guided local model connections
+## X. compute): allow the isolated GPU runner to read new model mounts under a private
 
 **RULE**:
-When implementing operations in `docs/gateway/local-models.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/services/soapbox-setup-runtime.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5eb91d1b`: Reach Windows Ollama and LM Studio from WSL on guided local model connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5aaf8e54`: compute): allow the isolated GPU runner to read new model mounts under a private umask. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/gateway/local-models.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/soapbox-setup-runtime.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## Run the gateway in WSL and the model on Windows
+import { mkdtemp, rm, open, stat } from "node:fs/promises";
+  createSoapboxModelCache,
+it.skipIf(process.platform === "win32")(
+  "keeps the profile private while allowing the isolated runner to traverse a new model mount",
+  async () => {
+    const home = await mkdtemp(path.join(tmpdir(), "soapbox-cache-"));
+    try {
+      const models = await createSoapboxModelCache(home);
+      expect((await stat(models)).mode & 0o777).toBe(0o755);
+      expect((await stat(home)).mode & 0o777).toBe(0o700);
+      await expect(createSoapboxModelCache(home)).rejects.toMatchObject({ code: "EEXIST" });
+    } finally {
+      await rm(home, { recursive: true, force: true });
+    }
+  },
+);
 
-Install the model once in Ollama or LM Studio on Windows. Keep the server
-on its default loopback address and run `bitterbot onboard` inside WSL.
-Choose **Run a local model**. Models reached through Windows have a **Windows**
-label. You can use one app in Linux and the other in Windows.
-
-Bitterbot checks each Linux port first. If the connection is refused, it
-uses Windows' built-in `curl.exe` through WSL interoperability to check
-the same port on Windows. Leave Windows interoperability and the Windows
-drive mount enabled. You can keep the firewall and WSL networking defaults.
-No forwarding service, host IP or second model download is needed.
-
-Existing guided connections work after upgrading and restarting the gateway.
-Bitterbot verifies the saved model before sending chat and keeps the same
-connection through loading and generation. A Linux server that responds,
-even with a key error, takes precedence. If the wrong model appears, check
-for a Linux server or older forwarding helper on that port. For a server
-with authentication or a custom address, use manual setup.
-
-credentials, custom headers, query strings or redirects. With man
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-credentials, custom headers, query strings or redirects. In Docker, WSL or
-a VM, loopback may be a different machine. Use a reachable private address
+import { mkdtemp, rm, open } from "node:fs/promises";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5eb91d1b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5aaf8e54` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -76,30 +76,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-01T22:00:59.923Z",
-    "lastVerified": "2027-01-01T22:00:59.923Z",
+    "lastChecked": "2027-01-01T23:03:23.171Z",
+    "lastVerified": "2027-01-01T23:03:23.171Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "80372be0f7ac27c851e568b408bfd276f22b536fc667b9dfa26e40009bf6830e",
+    "contentHash": "8bfb4be8a0cb117521cade0db69aa02d7e7d7ee10e22b0246f5cd065d24f30ee",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2126b119"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T22:49:07.608Z",
-    "lastVerified": "2027-01-01T22:49:07.608Z",
+    "lastChecked": "2027-01-01T23:03:29.791Z",
+    "lastVerified": "2027-01-01T23:03:29.791Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1380,8 +1379,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T14:49:22.270Z",
-    "lastVerified": "2027-01-01T14:49:22.270Z",
+    "lastChecked": "2027-01-01T23:03:13.460Z",
+    "lastVerified": "2027-01-01T23:03:13.460Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2991,9 +2990,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-31T12:00:32.539Z",
+    "lastChecked": "2027-01-01T23:03:15.849Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-31T12:00:32.539Z"
+    "lastVerified": "2027-01-01T23:03:15.849Z"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -3172,12 +3171,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "clementtsang-bottom": {
-    "name": "ClementTsang/bottom",
+    "name": "bottom",
     "officialUrl": "https://github.com/ClementTsang/bottom",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T23:33:17.496Z",
-    "lastVerified": "2026-12-30T23:33:17.496Z",
+    "lastChecked": "2027-01-01T23:03:03.435Z",
+    "lastVerified": "2027-01-01T23:03:03.435Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clementtsang-bottom",
@@ -3186,7 +3185,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b13defe7"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
@@ -5972,9 +5972,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-31T15:47:14.684Z",
+    "lastChecked": "2027-01-01T23:03:11.134Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-31T15:47:14.684Z"
+    "lastVerified": "2027-01-01T23:03:11.134Z"
   },
   "pingcap-talent-plan": {
     "name": "talent-plan",
@@ -10109,9 +10109,9 @@
   "kdchang-reactjs101": {
     "name": "reactjs101",
     "officialUrl": "https://github.com/kdchang/reactjs101",
-    "lastChecked": "2026-12-28T22:08:04.277Z",
+    "lastChecked": "2027-01-01T23:03:08.628Z",
     "revisionIdentifier": "9a6f238b",
-    "lastVerified": "2026-12-28T22:08:04.277Z"
+    "lastVerified": "2027-01-01T23:03:08.628Z"
   },
   "mitrovicsinisaa-schemaorg-rs": {
     "name": "schemaorg-rs",
@@ -16728,6 +16728,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
     "contentHash": "121ed0c8b7e778e9d2d7d0eeceb3825b22d54a4ca18e30c540510da631d4b94e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora": {
+    "name": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "officialUrl": "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T23:03:06.031Z",
+    "lastVerified": "2027-01-01T23:03:06.031Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
+    "contentHash": "9281a98edfee5afd25a384f69654d0adf5c59a50b10610142d3772d700a13900",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

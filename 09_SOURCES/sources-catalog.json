@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "2126b119",
+    "sourceVersion": "5aaf8e54",
     "license": "MIT",
-    "contentHash": "80372be0f7ac27c851e568b408bfd276f22b536fc667b9dfa26e40009bf6830e",
-    "lastHarvestedAt": "2027-01-01T18:32:38.966Z",
+    "contentHash": "8bfb4be8a0cb117521cade0db69aa02d7e7d7ee10e22b0246f5cd065d24f30ee",
+    "lastHarvestedAt": "2027-01-01T23:03:25.315Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -14465,8 +14465,8 @@
     "sourceUrl": "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
     "sourceVersion": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
     "license": "Open-Source",
-    "contentHash": "cc985a329aa161ad0b0f4fa42c0dd17b08142be5514764eb4f9a91c4360ea57b",
-    "lastHarvestedAt": "2026-12-18T14:13:32.265Z",
+    "contentHash": "9281a98edfee5afd25a384f69654d0adf5c59a50b10610142d3772d700a13900",
+    "lastHarvestedAt": "2027-01-01T23:03:07.308Z",
     "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora"
   },
   "hf-coherelabs-cohere-transcribe-2.0-nano": {

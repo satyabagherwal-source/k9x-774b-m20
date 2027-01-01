@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T22:49:16.854Z",
+  "last_updated": "2027-01-01T23:03:36.163Z",
   "total_verified_learnings": 9470,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44024,
+  "total_items": 44027,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223251,8 +223251,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "2126b119",
-      "content_hash": "80372be0f7ac27c851e568b408bfd276f22b536fc667b9dfa26e40009bf6830e",
+      "source_version": "5aaf8e54",
+      "content_hash": "8bfb4be8a0cb117521cade0db69aa02d7e7d7ee10e22b0246f5cd065d24f30ee",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223520,6 +223520,11 @@
           "number": 17005,
           "title": "require explicit unpaused escrow state before sending",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17033,
+          "title": "allow the isolated GPU runner to read new model mounts under a private",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223527,7 +223532,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T18:32:38.400Z",
+      "verified_at": "2027-01-01T23:03:24.737Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223569,10 +223574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "b513277f",
-      "content_hash": "054f2f9deda8f4bbc1a76a528cade4225016b401a82dfbc3fe2689a978b45825",
+      "source_version": "5aaf8e54",
+      "content_hash": "d7758262b79acc3943e74a7146acb4f84ae08ea68812416386ef7a61b3949c2a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T02:34:04.020Z"
+      "persisted_at": "2027-01-01T23:03:26.263Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
@@ -223582,9 +223587,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b6b740124da37f18e31bbc006fe855aea44d9e30b20dfae30ec15409b7c1938",
+      "content_hash": "67fb692da017ee58bcf6718cc3812eff1987cd9624f56090974f32d64efe38d1",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T18:33:29.391Z"
+      "persisted_at": "2027-01-01T23:03:33.456Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -223630,9 +223635,9 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "09cba1699e2870934b8c033daad945fba506af2c2e64454358d2e8e2de1bdb74",
+      "content_hash": "03c3a999f8a8942a22778ae3921cc5b1eff73573ec2e193fa87b6729627c1bb6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T01:49:31.915Z"
+      "persisted_at": "2027-01-01T23:03:32.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-timm-mobilenetv3_small_100-lamb_in1k-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-timm-mobilenetv3_small_100-lamb_in1k-learning",
@@ -469403,9 +469408,9 @@
       "title": "Research & Knowledge Intelligence: hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings Core Invariants",
       "repository": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "02c88b9ff11352b6e99534de1efc6b3ffe42bddfe18593a05412ad6476f5c079",
+      "content_hash": "29c6dc543e4c283729b4c132a9131984e1030f1d693d8c16f1deee76e8921130",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T14:13:56.954Z"
+      "persisted_at": "2027-01-01T23:03:30.614Z"
     },
     "rule-12919": {
       "learning_id": "rule-12919",
@@ -540758,7 +540763,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
       "source_version": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
-      "content_hash": "cc985a329aa161ad0b0f4fa42c0dd17b08142be5514764eb4f9a91c4360ea57b",
+      "content_hash": "9281a98edfee5afd25a384f69654d0adf5c59a50b10610142d3772d700a13900",
       "dossier_path": "07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md",
       "promoted_rules": [],
@@ -540767,7 +540772,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T14:13:31.758Z",
+      "verified_at": "2027-01-01T23:03:06.731Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -540784,9 +540789,9 @@
       "title": "Research & Knowledge Intelligence: LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA Core Invariants",
       "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
       "source_version": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
-      "content_hash": "ea26629194693ec79e781614527b16ec6491f033949c5dc5721d05c54bbe5cb7",
+      "content_hash": "32ba8700c6f59936cd1f23f60384edfc9b9f9a9b1701c283fbd955d86472f8ec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T14:13:32.716Z"
+      "persisted_at": "2027-01-01T23:03:07.833Z"
     },
     "rule-14800": {
       "learning_id": "rule-14800",
@@ -550926,9 +550931,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "8130d3b4a78c6969648d08113ae05f9494ccde5889f29566284d6c9a6767a745",
+      "content_hash": "68dfd490cf816c2a47206e9491ed1c14c3bb91f56bbc104a90f91973cba71f6c",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T21:10:33.651Z"
+      "persisted_at": "2027-01-01T23:03:36.163Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -607193,13 +607198,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EOUM-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N0AY-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3657bc09aa702a16ee55daf58a116d55c32362fb87c445af3c8529e0d1481c4",
+      "content_hash": "18625b832facd840208b6e093fa50b2fb5bba42cb61cf78cf2edbc655d7d97e9",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T22:01:07.919Z"
+      "persisted_at": "2027-01-01T23:03:35.243Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -607209,9 +607214,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8141c03d9e9cbd6a3d0863aab1e50680026ac49bf88821f5fa5250207c69bbb",
+      "content_hash": "3fc83fb294a10966d8670d66de3d3cf45f014f19683b70791f556de06efb78d6",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T21:10:33.179Z"
+      "persisted_at": "2027-01-01T23:03:35.706Z"
     },
     "rule-16621": {
       "learning_id": "rule-16621",
@@ -621874,6 +621879,44 @@
       "content_hash": "40ee07800c5e9a5a0431dedb14e8d8db83abc29cfc47bc73aa0f3c0fcd46fdfc",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T22:49:11.741Z"
+    },
+    "rule-17033": {
+      "learning_id": "rule-17033",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17033,
+      "title": "allow the isolated GPU runner to read new model mounts under a private",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "5aaf8e54",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T23:03:24.737Z"
+    },
+    "candidate_directive-allow-the-isolated-gpu-runner-to-read-new-model-mounts-under-a-private": {
+      "item_id": "candidate_directive-allow-the-isolated-gpu-runner-to-read-new-model-mounts-under-a-private",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MT0P-allow-the-isolated-gpu-runner-to-read-new-model-mounts-under-a-private.md",
+      "title": "allow the isolated GPU runner to read new model mounts under a private",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "5aaf8e54",
+      "content_hash": "91f87aa12902fe5ce261d30625187a579553648517281ca392c8d5c57dbdca28",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T23:03:25.803Z"
+    },
+    "candidate_directive-compute-allow-the-isolated-gpu-runner-to-read-new-model-mounts-under-a-private": {
+      "item_id": "candidate_directive-compute-allow-the-isolated-gpu-runner-to-read-new-model-mounts-under-a-private",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MY5A-compute-allow-the-isolated-gpu-runner-to-read-new-model-mounts-under-a-private.md",
+      "title": "compute): allow the isolated GPU runner to read new model mounts under a private",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf688475e9bb34f2feab2ffd4ede294c91bc9b7713bb1db1ca05bbfa04bdbb88",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T23:03:32.447Z"
     }
   },
   "ai-builder-brain": {

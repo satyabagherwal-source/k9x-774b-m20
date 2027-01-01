@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T22:49:15.989Z",
+  "last_updated": "2027-01-01T23:03:35.706Z",
   "total_records": 5200,
   "domains": {
     "A": {
@@ -14495,8 +14495,8 @@
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "054f2f9deda8f4bbc1a76a528cade4225016b401a82dfbc3fe2689a978b45825",
-      "created_at": "2026-12-31T02:34:04.020Z"
+      "content_hash": "d7758262b79acc3943e74a7146acb4f84ae08ea68812416386ef7a61b3949c2a",
+      "created_at": "2027-01-01T23:03:26.263Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -14513,8 +14513,8 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-learnings-technical-construction-intelligence-bit.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "09cba1699e2870934b8c033daad945fba506af2c2e64454358d2e8e2de1bdb74",
-      "created_at": "2026-12-21T01:49:31.915Z"
+      "content_hash": "03c3a999f8a8942a22778ae3921cc5b1eff73573ec2e193fa87b6729627c1bb6",
+      "created_at": "2027-01-01T23:03:32.988Z"
     },
     "DOM-D-62BFCC58": {
       "record_id": "DOM-D-62BFCC58",
@@ -64761,8 +64761,8 @@
       "title": "Research & Knowledge Intelligence: LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-research-knowledge-intelligence-l.md",
       "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
-      "content_hash": "ea26629194693ec79e781614527b16ec6491f033949c5dc5721d05c54bbe5cb7",
-      "created_at": "2026-12-18T14:13:32.716Z"
+      "content_hash": "32ba8700c6f59936cd1f23f60384edfc9b9f9a9b1701c283fbd955d86472f8ec",
+      "created_at": "2027-01-01T23:03:07.833Z"
     },
     "DOM-D-995F7F45": {
       "record_id": "DOM-D-995F7F45",
@@ -64812,8 +64812,8 @@
       "title": "Research & Knowledge Intelligence: hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings-research-knowledge-inte.md",
       "repository": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings",
-      "content_hash": "02c88b9ff11352b6e99534de1efc6b3ffe42bddfe18593a05412ad6476f5c079",
-      "created_at": "2026-12-18T14:13:56.954Z"
+      "content_hash": "29c6dc543e4c283729b4c132a9131984e1030f1d693d8c16f1deee76e8921130",
+      "created_at": "2027-01-01T23:03:30.614Z"
     },
     "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-nano-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-nano-core-invar",
@@ -92242,8 +92242,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "a8141c03d9e9cbd6a3d0863aab1e50680026ac49bf88821f5fa5250207c69bbb",
-      "created_at": "2027-01-01T21:10:33.179Z"
+      "content_hash": "3fc83fb294a10966d8670d66de3d3cf45f014f19683b70791f556de06efb78d6",
+      "created_at": "2027-01-01T23:03:35.706Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",

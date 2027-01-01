@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T22:49:17.251Z",
+  "last_updated": "2027-01-01T23:03:36.563Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -2233,7 +2233,7 @@
       "staged_for_review": 1
     },
     "bitterbot-ai-bitterbot-desktop-learnings.md": {
-      "processed_at": "2027-01-01T18:33:26.690Z",
+      "processed_at": "2027-01-01T23:03:31.173Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4613,7 +4613,7 @@
       "staged_for_review": 0
     },
     "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md": {
-      "processed_at": "2026-12-18T14:13:56.486Z",
+      "processed_at": "2027-01-01T23:03:30.036Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2027-01-01T21:10:30.905Z",
+      "processed_at": "2027-01-01T23:03:33.935Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5603,7 +5603,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15405,
+  "total_dossiers_evaluated": 15408,
   "total_canonical_promoted": 1336,
-  "total_staged_for_review": 11392
+  "total_staged_for_review": 11394
 }

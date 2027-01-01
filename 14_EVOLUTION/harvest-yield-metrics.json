@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T22:49:02.601Z",
-  "total_cycles_completed": 21999,
-  "total_learnings_persisted": 21999,
-  "total_rules_promoted": 18408,
+  "last_updated": "2027-01-01T23:03:25.322Z",
+  "total_cycles_completed": 22001,
+  "total_learnings_persisted": 22001,
+  "total_rules_promoted": 18409,
   "history": [
-    {
-      "timestamp": "2027-01-01T03:10:17.942Z",
-      "repository": "llamaindex/OCRia-nano",
-      "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T03:10:34.627Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T03:25:08.218Z",
       "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-01T22:49:02.601Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:03:07.316Z",
+      "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T23:03:25.322Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
