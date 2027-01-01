@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
   "source_version": "hf-nvidia-nemotron-labs-image-30b-a3b",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T23:30:13.524Z",
+  "timestamp": "2027-01-01T05:53:21.107Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nvidia/Nemotron-Labs-Image-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B) (Revision: `hf-nvidia-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T23:30:13.524Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T05:53:21.107Z`  
 > **Learning ID**: `learn-huggingface-nvidia-nemotron-labs-image-30b-a3b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T23:30:11.673Z  
+> **Harvest Timestamp**: 2027-01-01T05:53:19.044Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 5645 downloads | 639 likes
+- **Stars / Engagement**: 3243 downloads | 641 likes
 
 ---
 

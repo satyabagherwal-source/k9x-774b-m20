@@ -4,22 +4,22 @@
 {
   "source_repository": "RediSearch/RediSearch",
   "source_url": "https://github.com/RediSearch/RediSearch",
-  "source_version": "6e0151a6",
+  "source_version": "8267360e",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-30T19:41:35.933Z",
+  "timestamp": "2027-01-01T05:53:35.781Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-redisearch-redisearch",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `6e0151a6`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-30T19:41:35.933Z`  
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `8267360e`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T05:53:35.781Z`  
 > **Learning ID**: `learn-github-redisearch-redisearch`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `RediSearch/RediSearch` (Commit: `6e0151a6`)
+- **Target Repository**: `RediSearch/RediSearch` (Commit: `8267360e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T19:41:33.552Z  
+> **Harvest Timestamp**: 2027-01-01T05:53:32.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6258 stars
+- **Stars / Engagement**: 6256 stars
 
 ---
 
@@ -1971,181 +1971,418 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae5fc96f` (2026-12-29)
-**Commit Message**: [MOD-22382] Keep scoring statistics and index updates correct in release builds when internal checks fail (#13108)
+### Incident Patch 1: `b843b8c5` (2026-12-31)
+**Commit Message**: [MOD-22359] Recover missed updates after background indexing runs out of memory on Flex (#13137)
 
-* Handle two broken internal contracts explicitly in release builds
+* [MOD-22359] Recover missed updates after background indexing runs out of memory on Flex
 
-RS_LOG_ASSERT compiles to nothing unless assertions are enabled, so two
-conditions it guarded had no handling at all in release builds.
+* Keep full reindex mode until the recovery scan completes
 
-Scoring stats: removing more documents, document length or terms than
-were added wrapped the unsigned counter, which skews every later score.
-The decrement still asserts where assertions are enabled; elsewhere it
-logs a warning and clamps to zero. Crashing a production server over a
-statistics mismatch would be worse than the mismatch.
+An I/O error during OOM recovery can leave stale documents with valid IDs. Preserve the reindex requirement across SST snapshots until the current scanner exhausts the keyspace. Exercise both failure and completion through the async driver and RDB round trips.
 
-Post-notification jobs: when Redis refused to queue the job, the
-keyspace notification was dropped and the document was left stale in the
-index. The event is now handled inline, as the notifications that are
-never deferred already are, with a warning.
+* Track scan recovery on the index across SST restores
 
-The tests only build without assertions, where this handling is
-reachable; with assertions the same conditions abort.
+Start in resume mode and require a full reindex after OOM. Keep that requirement until the current scan completes or there is nothing to scan, including no pending imports. Persist the mode directly and cover both empty restores and ordinary I/O failures.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+* Trim redundant scan recovery comments
 
-* Abort on a refused notification job
+* Reindex renamed disk documents during OOM recovery
 
-Redis refuses a post-notification job only on API misuse. Handling the
-even
+A rename can move stale content behind the scan cursor. Keep the key mapping current and let the normal destination update refresh the document while recovery can accept writes.
 
-**File**: `src/indexer.c` (modified, +2/-5)
+* Keep the rename recovery check inside the disk branch
+
+* Exercise the async scan callback with an ex
+
+**File**: `src/disk_spec.c` (modified, +1/-10)
 ```diff
-@@ -257,11 +257,8 @@ void Indexer_HandleReplacedDocVectorAndGeometry(const IndexSpec *spec, t_docId o
+@@ -116,16 +116,7 @@ void Indexes_FinishSSTReplication(RedisModuleCtx *ctx) {
+     IndexSpec_StartGC(spec_ref, sp, GCPolicy_Disk);
+     IndexSpec_ResumeDiskSlotTrims(sp);
  
- // Contract documented on the declaration in indexer_internal.h.
- void Indexer_RemoveOldDocStats(IndexSpec *spec, uint32_t oldDocLen) {
--  RS_LOG_ASSERT(spec->stats.scoring.numDocuments > 0, "numDocuments cannot be negative");
--  --spec->stats.scoring.numDocuments;
--  RS_LOG_ASSERT(spec->stats.scoring.totalDocsLen >= oldDocLen,
--                "totalDocsLen is smaller than oldDocLen");
--  spec->stats.scoring.totalDocsLen -= oldDocLen;
-+  IndexSpec_SubtractScoringStat(&spec->stats.scoring.numDocuments, 1, "numDocuments");
-+  IndexSpec_SubtractScoringStat(&spec->stats.scoring.totalDocsLen, oldDocLen, "totalDocsLen");
- }
- 
- // Contract documented on the declaration in indexer_internal.h.
-```
-
-**File**: `src/notifications.c` (modified, +5/-6)
-```diff
-@@ -219,7 +219,9 @@ int KeySpaceNotificationCallback(RedisModuleCtx *ctx, int type, const char *even
-   if (ShouldDeferKeyspaceNotification(redisCommand)) {
-     int rc = RedisModule_AddPostNotificationJobForKey(ctx, HandlePerKeyJobFunc, key,
-                                                      (void *)(uintptr_t)redisCommand, NULL);
--    RS_LOG_ASSERT(rc == REDISMODULE_OK, "Failed to add post-notification job for key");
-+    // Redis refuses only on API misuse. Handling the event inline instead would run
-+    // while the command still holds its key handles open.
-+    RS_LOG_ASSERT_ALWAYS(rc == REDISMODULE_OK, "Failed to add post-notification job for key");
-     return REDISMODULE_OK;
+-    // If the source node was still background-indexing when the snapshot was
+-    // taken, the on-disk index is only partially populated. Restart the async
+-    // scan to backfill the remaining documents. Redelivery of an already
+-    // indexed document is a no-op (DocIdMeta skip / ADD_REPLACE), so this is a
+-    // safe backfill rather than a duplicate insert.
+-    if (sp->resume_bg_indexing) {
+-      sp->resume_bg_indexing = false;
+-      // Reset any persisted OOM failure so the restarted scan runs clean and
+-      // FT.INFO reflects it correctly while it progresses.
+-      RS_AtomicBoolStoreRelaxed(&sp->scan_failed_OOM, false);
++    if (sp->recoveryMode != SCAN_NONE) {
+       IndexSpec_ScanAndReindex(ctx, spec_ref);
+     }
    }
-   return HandleKeyspaceNotification(ctx, redisCommand, key, NULL, 0);
-@@ -266,11 +268,8 @@ void KeySpaceNotificationWithSubkeysCallback(RedisModuleCtx *ctx, int type, cons
- 
-   int rc = RedisModule_AddPostNotificationJobForKey(ctx, HandleSubkeyPerKeyJobFunc, key, jobCtx,
-                                                    freeSubkeyJobCtx);
--  if (rc != REDISMODULE_OK) {
--    // The job never runs, so nothing else will release the payload.
--    freeSubkeyJobCtx(jobCtx);
--    RS_LOG_ASSERT(false, "Failed to add post-notification job for key");
--  }
-+  // See KeySpaceNotificationCallback.
-+  RS_LOG_ASSERT_ALWAYS(rc == REDISMODULE_OK, "Failed to add post-notification job for key");
- }
- 
- int HandleKeyspaceNotification(RedisModuleCtx *ctx, enum RedisCmd redisCommand,
 ```
 
-**File**: `src/spec.c` (modified, +13/-6)
+**File**: `src/indexes.c` (modified, +6/-2)
 ```diff
-@@ -4838,10 +4838,8 @@ int IndexSpec_UpdateDocForAlter(IndexSpec *spec, RedisModuleCtx *ctx, RedisModul
- // IndexSpec_DeleteDocById_Unsafe).
- static void indexSpec_OnDocDeleted(IndexSpec *spec, t_docId docId, uint32_t docLen) {
-   // Update the stats
--  RS_LOG_ASSERT(spec->stats.scoring.totalDocsLen >= docLen, "totalDocsLen is smaller than docLen");
--  spec->stats.scoring.totalDocsLen -= docLen;
--  RS_LOG_ASSERT(spec->stats.scoring.numDocuments > 0, "numDocuments cannot be negative");
--  spec->stats.scoring.numDocuments--;
-+  IndexSpec_SubtractScoringStat(&spec->stats.scoring.totalDocsLen, docLen, "totalDocsLen");
-+  IndexSpec_SubtractScoringStat(&spec->stats.scoring.numDocuments, 1, "numDocuments");
+@@ -1392,13 +1392,17 @@ void Indexes_ReplaceMatchingWithSchemaRules(RedisModuleCtx *ctx, RedisModuleStri
+       // the source yet, leave the destination pending for indexing below.
+       uint64_t docId;
+       if (DocIdMeta_Get(ctx, to_key, spec->specId, &docId) == REDISMODULE_OK) {
++        SpecOpCtx *dest = &to_specs->specsOps[entry->v.u64];
+         if (SearchDisk_IsEnabled()) {
+           SearchDisk_ReplaceKey(spec->diskSpec, docId, to_str, to_len);
++          // Recovery may have already scanned the destination.
++          if (!IndexSpec_ShouldReindexExisting(spec)) {
++            dest->op = SpecOp_Renamed;
++          }
+         } else {
+           DocTable_SetKeyById(&spec->docs, (t_docId)docId, to_str, to_len);
++          dest->op = SpecOp_Renamed;
+         }
+-        // Keep dictionary offsets stable across overlapping indexes.
+-        to_specs->specsOps[entry->v.u64].op = SpecOp_Renamed;
+       }
  
-   IndexSpec_RemoveDocFromMemoryIndexes(spec, docId);
+       IndexSpec_Unlock(sctx.spec);
+```
+
+**File**: `src/indexes_asyncscan.c` (modified, +7/-12)
+```diff
+@@ -79,8 +79,7 @@ static RedisModuleAsyncScanDoneReason Indexes_AsyncScanWaitForDone(AsyncReindexD
+   return reason;
  }
-@@ -5175,6 +5173,15 @@ void IndexSpec_DecrementNumTerms(IndexSpec* sp, uint64_t num_terms_removed) {
-     return;
+ 
+-// Per-key callback. Main thread, GIL held, value pinned. AsyncScan is at-least-once, so a key
+-// may arrive more than once; the DocIdMeta guard below skips keys already indexed in this spec.
++// Per-key callback. Main thread, GIL held, value pinned.
+ static void Indexes_AsyncScanKeyCB(RedisModuleCtx *ctx, RedisModuleScanCursor *cursor,
+                                    RedisModuleKey *key, RedisModuleString *name, void *privdata) {
+   REDISMODULE_NOT_USED(cursor);
+@@ -112,9 +111,10 @@ static void Indexes_AsyncScanKeyCB(RedisModuleCtx *ctx, RedisModuleScanCursor *c
+     // through instead of reopening by name.
+     if (SchemaRule_ShouldIndex(sp, name, type, key)) {
+       uint64_t docId = 0;
+-      if (DocIdMeta_GetWithOpenKey(key, sp->specId, &docId) == REDISMODULE_OK && docId != 0) {
+-        // Already indexed in this spec; skip to avoid clobbering a fresher version.
+-      } else {
++      const bool skipExisting =
++          !IndexSpec_ShouldReindexExisting(sp) &&
++          DocIdMeta_GetWithOpenKey(key, sp->specId, &docId) == REDISMODULE_OK && docId != 0;
++      if (!skipExisting) {
+         IndexSpec_UpdateDoc(sp, ctx, name, type, key, NULL, 0);
+       }
+     }
+@@ -668,14 +668,9 @@ void Indexes_AsyncScanAndReindexTask(IndexesScanner *scanner) {
+   RedisModule_Log(ctx, "debug", "AsyncScan: index %s scan task exiting (scanned=%zu)",
+                   scanner->spec_name_for_logs, scanner->scannedKeys);
+ 
+-  // Take the GIL around IndexesScanner_Free: it clears sp->scanner / sp->scan_in_progress, both
+-  // read by FT.INFO (fillReplyWithIndexInfo) on the main thread. This task runs GIL-released
+-  // between batches, so without the GIL a scan finishing concurrently with INFO could race or
+-  // leave INFO dereferencing a freed scanner. The spec lock is not enough: Free
+-  // also touches the process-global global_spec_scanner, and INFO reads sp->scanner without any
+-  // per-spec lock (it relies on the GIL). The GIL is the real contract here, same as the sync scan.
++  // FT.INFO relies on the GIL to keep both the per-index and global scanner pointers alive.
+   ReindexPool_LockGIL(ctx);
+-  IndexesScanner_Free(scanner);
++  IndexesScanner_Free(scanner, rc == REDISMODULE_ASYNCSCAN_EXHAUSTED);
+   ReindexPool_UnlockGIL(ctx);
+ 
+   pthread_cond_destroy(&driver.cond);
+```
+
+**File**: `src/indexes_scan.c` (modified, +8/-3)
+```diff
+@@ -610,7 +610,7 @@ static void Indexes_ScanAndReindexTask(IndexesScanner *scanner) {
+     Indexes_SetTempSpecsTimers(TimerOp_Add);
    }
  
--  RS_ASSERT(num_terms_removed <= sp->stats.scoring.numTerms);
--  sp->stats.scoring.numTerms -= num_terms_removed;
-+  IndexSpec_SubtractScoringStat(&sp->stats.scoring.numTerms, num_terms_removed, "numTerms");
-+}
-+
-+void IndexSpec_SubtractScoringStat(size_t *stat, size_t delta, const char *name) {
-+  RS_LOG_ASSERT_FMT(*stat >= delta, "%s underflow: %zu - %zu", name, *stat, delta);
-+  if (*stat < delta) {
-+    RedisModule_Log(RSDummyContext, "warning", "%s underflow: %zu - %zu, clamping to 0", name,
-+                    *stat, delta);
-+    delta = *stat;
+-  IndexesScanner_Free(scanner);
++  IndexesScanner_Free(scanner, !hasMore && !IndexesScanner_IsCancelled(scanner));
+ 
+   ReindexPool_UnlockGIL(ctx);
+   RedisModule_ScanCursorDestroy(cursor);
+@@ -686,9 +686,14 @@ static bool ReindexPool_NothingToScan(RedisModuleCtx *ctx) {
+ 
+ // Assumes that the spec is in a safe state to set a scanner on it (write lock or main thread)
+ void IndexSpec_ScanAndReindex(RedisModuleCtx *ctx, StrongRef spec_ref) {
+-  if (!ReindexPool_NothingToScan(ctx)) {
+-    IndexSpec_ScanAndReindexAsync(spec_ref, (AddedFieldsRange){0});
++  if (ReindexPool_NothingToScan(ctx)) {
++    IndexSpec *spec = StrongRef_Get(spec_ref);
++    if (!spec->scanner) {
++      spec->recoveryMode = SCAN_NONE;
++    }
++    return;
+   }
++  IndexSpec_ScanAndReindexAsync(spec_ref, (AddedFieldsRange){0});
+ }
+ 
+ // See indexes_scan.h for the contract. Falls back to the same full scan
+```
+
+**File**: `src/indexes_scanner.c` (modified, +8/-7)
+```diff
+@@ -85,6 +85,7 @@ void IndexesScanner_RecordBackgroundFailure(RedisModuleCtx *ctx, IndexesScanner
+       // single key is to blame; IndexError_AddError falls back to the NA sentinel then.
+       IndexError_AddError(&sp->stats.indexError, error, error, scanner->OOMkey);
+       if (oom) {
++        sp->recoveryMode = SCAN_REINDEX;
+         RS_AtomicBoolStoreRelaxed(&sp->scan_failed_OOM, true);
+         // Freeze how far the aborted scan got: once IndexesScanner_Free clears the
+         // scanner, IndexesScanner_IndexedPercent would otherwise default to 1.0 and hide
+@@ -171,8 +172,6 @@ double IndexesScanner_IndexedPercent(RedisModuleCtx *ctx, IndexesScanner *scanne
+   size_t scannedKeys;
+   if (scanner) {
+     scannedKeys = scanner->scannedKeys;             // active scan: live progress
+-  } else if (sp->scan_in_progress) {
+-    return 0.0;                                     // scan pending, no scanner yet: 0%
+   } else if (RS_AtomicBoolLoadRelaxed(&sp->scan_failed_OOM)) {
+     scannedKeys = sp->scan_failed_OOM_scanned_keys; // last build OOM-aborted: frozen progress
+   } else {
+@@ -210,15 +209,15 @@ IndexesScanner *IndexesScanner_New(StrongRef global_ref) {
+   scanner->spec_name_for_logs = rm_strdup(IndexSpec_FormatName(spec, RSGlobalConfig.hideUserDataFromLog));
+   scanner->isDebug = false;
+ 
+-  // scan already in progress?
+   if (spec->scanner) {
+-    // cancel ongoing scan, keep on_progress indicator on
+     IndexesScanner_Cancel(spec->scanner);
+     const char* name = IndexSpec_FormatName(spec, RSGlobalConfig.hideUserDataFromLog);
+     RedisModule_Log(RSDummyContext, "notice", "Scanning index %s in background: cancelled and restarted", name);
+   }
+   spec->scanner = scanner;
+-  spec->scan_in_progress = true;
++  if (spec->recoveryMode == SCAN_NONE) {
++    spec->recoveryMode = SCAN_RESUME;
 +  }
-+  *stat -= delta;
- }
-```
-
-**File**: `src/spec.h` (modified, +5/-0)
-```diff
-@@ -1022,6 +1022,11 @@ bool IndexSpec_DecrementTrieTermCount(IndexSpec* sp, const char* term, size_t te
-  */
- void IndexSpec_DecrementNumTerms(IndexSpec* sp, uint64_t num_terms_removed);
- 
-+// Subtracts `delta` from a scoring stat. Removing more than was added is a bookkeeping bug,
-+// asserted where assertions are enabled. Elsewhere it is logged and the stat is clamped to 0:
-+// a wrapped counter would skew every later score.
-+void IndexSpec_SubtractScoringStat(size_t *stat, size_t delta, const char *name);
-+
- #ifdef __cplusplus
- }
- #endif
-```
-
-**File**: `tests/cpptests/redismock/redismock.cpp` (modified, +9/-0)
-```diff
-@@ -1505,10 +1505,15 @@ static int RMCK_AddPostNotificationJob(RedisModuleCtx *ctx, RedisModulePostNotif
-   return REDISMODULE_OK;
+   // A fresh scan supersedes any earlier OOM-aborted build: clear the persisted OOM state so
+   // percent_indexed, FT.INFO's background-indexing status, and the new-document write-block in
+   // IndexSpec_UpdateDoc reflect this run rather than the old failure. If this scan also aborts on
+@@ -231,7 +230,7 @@ IndexesScanner *IndexesScanner_New(StrongRef global_ref) {
+   return scanner;
  }
  
-+static bool refusePostNotificationJobsForKey = false;
-+
- static int RMCK_AddPostNotificationJobForKey(RedisModuleCtx *ctx,
-                                              RedisModulePostNotifyJobPerKeyFunc callback,
-                                              RedisModuleString *key, void *pd,
-                                              void (*free_pd)(void *)) {
-+  if (refusePostNotificationJobsForKey) {
-+    return REDISMODULE_ERR;
-+  }
-   callback(ctx, key, pd);
-   if (free_pd) {
-     free_pd(pd);
-@@ -2063,6 +2068,10 @@ void RMCK_Notify(const char *action, int events, const char *key) {
-   KeyspaceEventFunction::notify("hset", REDISMODULE_NOTIFY_HASH, key);
- }
- 
-+void RMCK_RefusePostNotificationJobsForKey(bool refuse) {
-+  refusePostNotificationJobsForKey = refuse;
-+}
-+
- void RMCK_FireServerEvent(RedisModuleCtx *ctx, RedisModuleEvent event, uint64_t subevent,
-                           void *data) {
-   for (auto cb : serverEventCallbacks[event.id]) {
+-void IndexesScanner_Free(IndexesScanner *scanner) {
++void IndexesScanner_Free(IndexesScanner *scanner, bool completed) {
+   rm_free(scanner->spec_name_for_logs);
+   if (global_spec_scanner == scanner) {
+     global_spec_scanner = NULL;
+@@ -241,7 +240,9 @@ void IndexesScanner_Free(IndexesScanner *scanner) {
+     if (spec) {
+       if (spec->scanner == scanner) {
+         spec->scanner = NULL;
+-        spec->scan_in_progress = false;
++        if (completed) {
++          spec->recoveryMode = SCAN_NONE;
++        }
+       }
+       StrongRef_Release(tmp);
+     }
 ```
 
-**File**: `tests/cpptests/redismock/redismock.h` (modified, +3/-0)
+**File**: `src/indexes_scanner.h` (modified, +1/-1)
 ```diff
-@@ -75,6 +75,9 @@ void RMCK_Bootstrap(RMCKModuleLoadFunction fn, const char **s, size_t n);
- 
- void RMCK_Notify(const char *action, int events, const char *key);
- 
-+// While set, post-notification jobs for a key are refused, as Redis does on API misuse.
-+void RMCK_RefusePostNotificationJobsForKey(bool refuse);
-+
- // Calls every callback subscribed to `event`.
- void RMCK_FireServerEvent(RedisModuleCtx *ctx, RedisModuleEvent event, uint64_t subevent, void *data);
+@@ -114,7 +114,7 @@ typedef struct DebugIndexesScanner {
+ IndexesScanner *IndexesScanner_NewGlobal();
+ IndexesScanner *IndexesScanner_New(StrongRef global_ref);
+ DebugIndexesScanner *DebugIndexesScanner_New(StrongRef global_ref);
+-void IndexesScanner_Free(IndexesScanner *scanner);
++void IndexesScanner_Free(IndexesScanner *scanner, bool completed);
+ // Latch the cancellation flag (relaxed-atomic store). The only supported way to set `cancelled`.
+ void IndexesScanner_Cancel(struct IndexesScanner *scanner);
+ void IndexesScanner_ResetProgression(struct IndexesScanner *scanner);
+```
+
+**File**: `src/info/indexes_info.c` (modified, +4/-3)
+```diff
+@@ -99,12 +99,13 @@ TotalIndexesInfo IndexesInfo_TotalInfo() {
+     // Index
+     size_t activeQueries = IndexSpec_GetActiveQueries(sp);
+     size_t activeWrites = IndexSpec_GetActiveWrites(sp);
++    const bool scanning = sp->scanner != NULL;
+     if (activeQueries) info.num_active_indexes_querying++;
+-    if (activeWrites || sp->scan_in_progress) info.num_active_indexes_indexing++;
+-    if (activeQueries || activeWrites || sp->scan_in_progress) info.num_active_indexes++;
++    if (activeWrites || scanning) info.num_active_indexes_indexing++;
++    if (activeQueries || activeWrites || scanning) info.num_active_indexes++;
+     info.total_active_queries += activeQueries;
+     info.total_active_write_threads += activeWrites;
+-    BGIndexerInProgress |= sp->scan_in_progress;
++    BGIndexerInProgress |= scanning;
+     info.total_num_docs_in_indexes += sp->stats.scoring.numDocuments;
+     info.total_inverted_index_blocks +=
+         cachedDisk ? diskMetrics.blocks : IndexSpec_TotalBlockCount(sp);
+```
+
+**File**: `src/info/info_command.c` (modified, +1/-2)
+```diff
+@@ -406,9 +406,8 @@ void fillReplyWithIndexInfo(RedisSearchCtx* sctx, RedisModule_Reply *reply, bool
+   // Legacy for not breaking changes
+   REPLY_KVINT("hash_indexing_failures", sp->stats.indexError.error_count);
+   REPLY_KVNUM("total_indexing_time", rs_wall_clock_convert_ns_to_ms_d(sp->stats.totalIndexTime));
+-  REPLY_KVINT("indexing", !!global_spec_scanner || sp->scan_in_progress);
+-
+   IndexesScanner *scanner = global_spec_scanner ? global_spec_scanner : sp->scanner;
++  REPLY_KVINT("indexing", scanner != NULL);
+   double percent_indexed = IndexesScanner_IndexedPercent(sctx->redisCtx, scanner, sp);
+   REPLY_KVNUM("percent_indexed", percent_indexed);
  
 ```
 
-**File**: `tests/cpptests/test_cpp_release_checks.cpp` (added, +73/-0)
+---
+
+### Incident Patch 2: `39ef0b5e` (2026-12-31)
+**Commit Message**: [MOD-22173] Bind VecSim allocation at build time and isolate test hooks (#13087)
+
+* [MOD-22173] Bind VecSim allocation at build time and isolate test hooks
+
+VecSim now allocates through rmalloc.h: Redis in the module build, libc in
+the standalone unit tests, benchmarks and Python extension. Remove the
+mutable memory-function table, the public VecSim_SetMemoryFunctions setter
+and its registration at module load.
+
+Allocate each VecSimAllocator and its shared control block in one backend
+allocation instead of a default-allocated control block, keeping the
+initial charge at sizeof(VecSimAllocator).
+
+Only VecSim unit-test builds may replace the backend. Add a reusable
+allocation probe that counts backend and default allocations and rejects
+large requests, and use it in place of swapping allocation functions. A
+flow test checks that dropping a vector index releases its VecSim memory
+from Redis used_memory.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Select the VecSim allocation backend per linked target
+
+VectorSimilarity now leaves vecsim_malloc and friends undefined. Each
+executable or module picks the library that defines them through its
+VECSIM_ALLOCATION_BACKEND property: 
+
+**File**: `deps/rmalloc/rmalloc.h` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,73 @@
+@@ -9,12 +9,14 @@
+ #ifndef __REDISEARCH_ALLOC__
+ #define __REDISEARCH_ALLOC__
+ 
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <stdarg.h>
+-#include "redismodule.h"
+ 
+ #ifdef REDIS_MODULE_TARGET /* Set this when compiling your code as a module */
++/* Unoptimized builds keep its static functions, which need the module API at link time. */
++#include "redismodule.h"
+ 
+ static inline void *rm_malloc(size_t n) {
+   return RedisModule_Alloc(n);
+```
+
+**File**: `src/CMakeLists.txt` (modified, +8/-1)
+```diff
+@@ -47,7 +47,10 @@ if(HAS_WNO_ERROR_INCOMPATIBLE_POINTER_TYPES_DISCARDS_QUALIFIERS)
+     target_compile_options(uv_a PRIVATE $<$<COMPILE_LANGUAGE:C>:-Wno-error=incompatible-pointer-types-discards-qualifiers>)
+ endif()
+ 
+-option(VECSIM_BUILD_TESTS "Build vecsim tests" OFF)
++# VecSim unit tests build in their own tree (make vecsim-tests).
++set(VECSIM_BUILD_TESTS OFF)
++# Targets in this build run inside Redis unless they select another VecSim allocation backend.
++set(VECSIM_DEFAULT_ALLOCATION_BACKEND VectorSimilarityRedisAllocation)
+ # The coverage report excludes VectorSimilarity, and instrumenting it slows SVS index builds enough
+ # to time out vector tests on the coverage lane.
+ set(SAVED_C_FLAGS "${CMAKE_C_FLAGS}")
+@@ -251,6 +254,10 @@ set(REDISEARCH_C_BUNDLE_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/libredisearch_c_bund
+ set(LIBS_TO_MERGE "")
+ set(VISITED_TARGETS "")
+ collect_static_libs(redisearch_c LIBS_TO_MERGE VISITED_TARGETS)
++# VectorSimilarity selects its allocation backend per linked target, which the collection above
++# cannot see. Consumers of the bundle run inside Redis or mock its allocator.
++list(APPEND LIBS_TO_MERGE $<TARGET_FILE:VectorSimilarityRedisAllocation>)
++list(APPEND VISITED_TARGETS VectorSimilarityRedisAllocation)
+ 
+ # On Linux, SVS may be precompiled and fetched via FetchContent.
+ # As a consequence, its IMPORTED targets aren't visible from this scope and won't
+```
+
+**File**: `src/module-init/module-init.c` (modified, +0/-10)
+```diff
+@@ -95,16 +95,6 @@ int RS_Initialized = 0;
+ RedisModuleCtx *RSDummyContext = NULL;
+ 
+ static int initLocalWorkers(RedisModuleCtx *ctx) {
+-  // Register rm_malloc memory functions as vector similarity memory functions.
+-  // Must be done before workersThreadPool_CreatePool, which calls VecSim_UpdateThreadPoolSize
+-  // and may allocate VecSim internal structures (shared SVS thread pool).
+-  VecSimMemoryFunctions vecsimMemoryFunctions = {
+-      .allocFunction = rm_malloc,
+-      .callocFunction = rm_calloc,
+-      .reallocFunction = rm_realloc,
+-      .freeFunction = rm_free,
+-  };
+-  VecSim_SetMemoryFunctions(vecsimMemoryFunctions);
+   VecSim_SetStopCallbackFunction(RS_VecSimShouldStop);
+   VecSim_SetLogCallbackFunction(VecSimLogCallback);
+ 
+```
+
+**File**: `src/vecsim/CMakeLists.txt` (modified, +30/-0)
+```diff
+@@ -16,6 +16,12 @@ get_filename_component(root ${CMAKE_CURRENT_LIST_DIR} ABSOLUTE)
+ message("# VectorSimilarity root: " ${root})
+ get_filename_component(SEARCH_ROOT "${root}/../.." ABSOLUTE)
+ 
++# The Search tree defines REDIS_MODULE_TARGET everywhere. Within VecSim only the Redis allocation
++# backend may see it, so the libc backend built from the same source calls libc.
++get_directory_property(vecsim_definitions COMPILE_DEFINITIONS)
++list(REMOVE_ITEM vecsim_definitions REDIS_MODULE_TARGET)
++set_directory_properties(PROPERTIES COMPILE_DEFINITIONS "${vecsim_definitions}")
++
+ get_filename_component(binroot ${CMAKE_CURRENT_BINARY_DIR} ABSOLUTE)
+ message("# VectorSimilarity binroot: " ${binroot})
+ # Mark standalone build output as a cache for source scanners.
+@@ -144,6 +150,24 @@ endif()
+ target_include_directories(VectorSimilarity PRIVATE ${SEARCH_ROOT}/deps)
+ target_link_libraries(VectorSimilarity VectorSimilaritySpaces fast_float_strtod)
+ 
++# VectorSimilarity leaves vecsim_malloc and friends undefined. Each executable or module selects
++# the backend that defines them by setting its VECSIM_ALLOCATION_BACKEND property to one of these
++# libraries; targets that leave it unset get VECSIM_DEFAULT_ALLOCATION_BACKEND. A single build can
++# then produce both the Redis module and tools that run without Redis.
++# Where the default is Redis, a tool that runs without Redis must select libc: unless it links the
++# Redis module API table (redisearch_c or its bundle), it fails to link, and if it does, its first
++# allocation calls an unset RedisModule_Alloc.
++foreach(backend VectorSimilarityRedisAllocation VectorSimilarityLibcAllocation)
++	add_library(${backend} STATIC memory/allocation_backend.cpp)
++	target_include_directories(${backend} PRIVATE ${SEARCH_ROOT}/deps/rmalloc)
++	# rmalloc.h defines static helpers the backend does not use.
++	target_compile_options(${backend} PRIVATE $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wno-unused-function>)
++endforeach()
++target_compile_definitions(VectorSimilarityRedisAllocation PRIVATE REDIS_MODULE_TARGET)
++if(NOT DEFINED VECSIM_DEFAULT_ALLOCATION_BACKEND)
++	set(VECSIM_DEFAULT_ALLOCATION_BACKEND VectorSimilarityLibcAllocation)
++endif()
++
+ if (TARGET svs::svs)
+     target_link_libraries(VectorSimilarity svs::svs)
+     if(TARGET svs::svs_static_library)
+@@ -160,9 +184,15 @@ if(VECSIM_BUILD_TEST_HELPERS OR VECSIM_BUILD_TESTS OR VECSIM_BUILD_BENCHMARKS)
+     target_link_libraries(VectorSimilarity VectorSimilaritySerializer)
+ endif()
+ 
++# Linked last so the backend follows every VecSim archive on the link line.
++target_link_libraries(VectorSimilarity
++	"$<IF:$<BOOL:$<TARGET_PROPERTY:VECSIM_ALLOCATION_BACKEND>>,$<TARGET_PROPERTY:VECSIM_ALLOCATION_BACKEND>,${VECSIM_DEFAULT_ALLOCATION_BACKEND}>")
++
+ # Needed for build as ExternalProject (like RediSearch does)
+ install(TARGETS VectorSimilarity DESTINATION ${CMAKE_INSTALL_PREFIX})
+ install(TARGETS VectorSimilaritySpaces DESTINATION ${CMAKE_INSTALL_PREFIX})
++# A consumer of the installed archives links one allocation backend after VectorSimilarity.
++install(TARGETS VectorSimilarityLibcAllocation VectorSimilarityRedisAllocation DESTINATION ${CMAKE_INSTALL_PREFIX})
+ 
+ # Print compiler flags (similar to RediSearch)
+ get_directory_property(COMPILE_DEFS COMPILE_DEFINITIONS)
+```
+
+**File**: `src/vecsim/memory/allocation_backend.cpp` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
 +/*
 + * Copyright (c) 2006-Present, Redis Ltd.
 + * All rights reserved.
@@ -2153,181 +2390,250 @@ even
 + * Licensed under your choice of the Redis Source Available License 2.0
 + * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
 + * GNU Affero General Public License v3 (AGPLv3).
-+*/
++ */
++// Allocation backend: Redis when compiled with REDIS_MODULE_TARGET, which requires Redis to
++// initialize the module API before the first VecSim allocation, and libc otherwise.
++#include "rmalloc.h"
++#include "vecsim_malloc.h"
 +
-+// How broken internal contracts are handled in release builds.
++void *vecsim_malloc(size_t n) { return rm_malloc(n); }
++void *vecsim_calloc(size_t nelem, size_t elemsz) { return rm_calloc(nelem, elemsz); }
++void *vecsim_realloc(void *p, size_t n) { return rm_realloc(p, n); }
++void vecsim_free(void *p) { rm_free(p); }
+```
+
+**File**: `src/vecsim/memory/vecsim_malloc.cpp` (modified, +25/-17)
+```diff
+@@ -8,13 +8,36 @@
+  */
+ #include "vecsim_malloc.h"
+ #include <stdlib.h>
++#include <cstddef>
+ #include <memory>
+ #include <string.h>
+ #include <sys/param.h>
+ 
++namespace {
++// Allocates an allocator's shared control block, which cannot be charged to the allocator it holds.
++template <typename T>
++struct BackendAllocator {
++    static_assert(alignof(T) <= alignof(std::max_align_t),
++                  "The allocation backend only guarantees malloc alignment.");
++    using value_type = T;
 +
-+#include "gtest/gtest.h"
-+#include "redismock/redismock.h"
-+#include "redismock/util.h"
++    BackendAllocator() noexcept = default;
++    template <typename U>
++    BackendAllocator(const BackendAllocator<U> &) noexcept {}
 +
-+#include "common.h"
-+#include "indexes.h"
-+#include "spec.h"
++    T *allocate(size_t n) { return static_cast<T *>(vecsim_malloc(n * sizeof(T))); }
++    void deallocate(T *p, size_t) noexcept { vecsim_free(p); }
 +
-+#include <string>
-+
-+extern "C" {
-+#include "indexer_internal.h"
-+}
-+
-+class ReleaseChecksTest : public ::testing::Test {
-+ protected:
-+  RedisModuleCtx *ctx = nullptr;
-+  IndexSpec *spec = nullptr;
-+
-+  void SetUp() override {
-+    ctx = RedisModule_GetThreadSafeContext(nullptr);
-+    RMCK::flushdb(ctx);
-+    static int counter = 0;
-+    std::string name = "releasechecks" + std::to_string(++counter);
-+    QueryError err = QueryError_Default();
-+    RMCK::ArgvList args(ctx, "FT.CREATE", name.c_str(), "ON", "HASH", "SCHEMA", "title", "TEXT");
-+    spec = Indexes_CreateNewSpec(ctx, args, args.size(), &err);
-+    ASSERT_NE(spec, nullptr) << QueryError_GetUserError(&err);
-+  }
-+
-+  void TearDown() override {
-+    RMCK_RefusePostNotificationJobsForKey(false);
-+    if (spec) {
-+      Indexes_RemoveSpecFromGlobals(IndexSpec_GetStrongRefUnsafe(spec), false);
++    template <typename U>
++    bool operator==(const BackendAllocator<U> &) const noexcept {
++        return true;
 +    }
-+    RedisModule_FreeThreadSafeContext(ctx);
-+  }
 +};
++} // namespace
 +
-+// With assertions enabled an unmatched decrement aborts instead.
-+#ifndef ENABLE_ASSERT
-+TEST_F(ReleaseChecksTest, UnmatchedStatDecrementClampsToZero) {
-+  spec->stats.scoring.numDocuments = 1;
-+  spec->stats.scoring.totalDocsLen = 3;
-+  Indexer_RemoveOldDocStats(spec, 5);
-+  EXPECT_EQ(spec->stats.scoring.numDocuments, 0);
-+  EXPECT_EQ(spec->stats.scoring.totalDocsLen, 0);
+ std::shared_ptr<VecSimAllocator> VecSimAllocator::newVecsimAllocator() {
+-    std::shared_ptr<VecSimAllocator> allocator(new VecSimAllocator());
+-    return allocator;
++    return std::allocate_shared<VecSimAllocator>(BackendAllocator<VecSimAllocator>(),
++                                                 ConstructionKey());
+ }
+ 
+ struct VecSimAllocationHeader {
+@@ -37,15 +60,6 @@ static unsigned char allocationOffset(const void *p, const VecSimAllocationHeade
+ 
+ size_t VecSimAllocator::allocation_header_size = sizeof(VecSimAllocationHeader);
+ 
+-VecSimMemoryFunctions VecSimAllocator::memFunctions = {.allocFunction = malloc,
+-                                                       .callocFunction = calloc,
+-                                                       .reallocFunction = realloc,
+-                                                       .freeFunction = free};
+-
+-void VecSimAllocator::setMemoryFunctions(VecSimMemoryFunctions memFunctions) {
+-    VecSimAllocator::memFunctions = memFunctions;
+-}
+-
+ void *VecSimAllocator::allocate(size_t size) {
+     auto ptr = static_cast<VecSimAllocationHeader *>(vecsim_malloc(size + allocation_header_size));
+     if (ptr) {
+@@ -143,10 +157,4 @@ std::unique_ptr<void, VecSimAllocator::Deleter> VecSimAllocator::allocate_unique
+     return {ptr, Deleter(*this)};
+ }
+ 
+-void *VecSimAllocator::operator new(size_t size) { return vecsim_malloc(size); }
+-
+-void *VecSimAllocator::operator new[](size_t size) { return vecsim_malloc(size); }
+-void VecSimAllocator::operator delete(void *p, size_t size) { vecsim_free(p); }
+-void VecSimAllocator::operator delete[](void *p, size_t size) { vecsim_free(p); }
+-
+ uint64_t VecSimAllocator::getAllocationSize() const { return this->allocated; }
+```
+
+**File**: `src/vecsim/memory/vecsim_malloc.h` (modified, +15/-23)
+```diff
+@@ -14,24 +14,23 @@
+ #include <cstring>
+ 
+ struct VecSimAllocator {
+-    // Allow global vecsim memory functions to access this class.
+-    friend inline void *vecsim_malloc(size_t n);
+-    friend inline void *vecsim_calloc(size_t nelem, size_t elemsz);
+-    friend inline void *vecsim_realloc(void *p, size_t n);
+-    friend inline void vecsim_free(void *p);
+-
+ private:
+     std::atomic_uint64_t allocated;
+ 
+     // Static member that indicates each allocation additional size.
+     static size_t allocation_header_size;
+-    static VecSimMemoryFunctions memFunctions;
+ 
+     // Forward declaration of the deleter for the unique_ptr.
+     struct Deleter;
+-    VecSimAllocator() : allocated(std::atomic_uint64_t(sizeof(VecSimAllocator))) {}
++    // Lets std::allocate_shared construct while only newVecsimAllocator can name the key.
++    struct ConstructionKey {
++        explicit ConstructionKey() = default;
++    };
+ 
+ public:
++    explicit VecSimAllocator(ConstructionKey)
++        : allocated(std::atomic_uint64_t(sizeof(VecSimAllocator))) {}
 +
-+  Indexer_RemoveOldDocStats(spec, 0);
-+  EXPECT_EQ(spec->stats.scoring.numDocuments, 0);
+     static std::shared_ptr<VecSimAllocator> newVecsimAllocator();
+     void *allocate(size_t size);
+     void *allocate_aligned(size_t size, unsigned char alignment);
+@@ -52,11 +51,6 @@ struct VecSimAllocator {
+     std::unique_ptr<void, Deleter> allocate_aligned_unique(size_t size, size_t alignment);
+     std::unique_ptr<void, Deleter> allocate_unique(size_t size);
+ 
+-    void *operator new(size_t size);
+-    void *operator new[](size_t size);
+-    void operator delete(void *p, size_t size);
+-    void operator delete[](void *p, size_t size);
+-
+     uint64_t getAllocationSize() const;
+     inline friend bool operator==(const VecSimAllocator &a, const VecSimAllocator &b) {
+         return a.allocated == b.allocated;
+@@ -66,8 +60,6 @@ struct VecSimAllocator {
+         return a.allocated != b.allocated;
+     }
+ 
+-    static void setMemoryFunctions(VecSimMemoryFunctions memFunctions);
+-
+     static size_t getAllocationOverheadSize() { return allocation_header_size; }
+ 
+ private:
+@@ -81,13 +73,17 @@ struct VecSimAllocator {
+     };
+ };
+ 
++// The global allocation functions are defined by the allocation backend that each linked target
++// selects (see VECSIM_ALLOCATION_BACKEND in src/vecsim/CMakeLists.txt): Redis in the module, libc
++// in targets that run without Redis, and a counting probe in some VecSim unit tests.
 +
-+  spec->stats.scoring.numTerms = 2;
-+  IndexSpec_DecrementNumTerms(spec, 3);
-+  EXPECT_EQ(spec->stats.scoring.numTerms, 0);
-+}
-+#endif  // ENABLE_ASSERT
-+
-+TEST_F(ReleaseChecksTest, RefusedNotificationJobAborts) {
-+  RMCK::hset(ctx, "doc1", "title", "hello");
-+  RMCK_RefusePostNotificationJobsForKey(true);
-+  EXPECT_THROW(RMCK_Notify("hset", REDISMODULE_NOTIFY_HASH, "doc1"), std::exception);
-+}
+ /**
+  * @brief Global function to call for allocating memory buffer (malloc style).
+  *
+  * @param n - Amount of bytes to allocate.
+  * @return void* - Allocated buffer.
+  */
+-inline void *vecsim_malloc(size_t n) { return VecSimAllocator::memFunctions.allocFunction(n); }
++void *vecsim_malloc(size_t n);
+ 
+ /**
+  * @brief Global function to call for allocating memory buffer initiliazed to zero (calloc style).
+@@ -96,9 +92,7 @@ inline void *vecsim_malloc(size_t n) { return VecSimAllocator::memFunctions.allo
+  * @param elemsz Element size.
+  * @return void* - Allocated buffer.
+  */
+-inline void *vecsim_calloc(size_t nelem, size_t elemsz) {
+-    return VecSimAllocator::memFunctions.callocFunction(nelem, elemsz);
+-}
++void *vecsim_calloc(size_t nelem, size_t elemsz);
+ 
+ /**
+  * @brief Global function to reallocate a buffer (realloc style).
+@@ -107,16 +101,14 @@ inline void *vecsim_calloc(size_t nelem, size_t elemsz) {
+  * @param n Number of bytes required to the new buffer.
+  * @return void* Allocated buffer with size >= n.
+  */
+-inline void *vecsim_realloc(void *p, size_t n) {
+-    return VecSimAllocator::memFunctions.reallocFunction(p, n);
+-}
++void *vecsim_realloc(void *p, size_t n);
+ 
+ /**
+  * @brief Global function to free an allocated buffer.
+  *
+  * @param p Allocated buffer.
+  */
+-inline void vecsim_free(void *p) { VecSimAllocator::memFunctions.freeFunction(p); }
++void vecsim_free(void *p);
+ 
+ template <typename T>
+ struct VecsimSTLAllocator {
+```
+
+**File**: `src/vecsim/vec_sim.cpp` (modified, +0/-4)
+```diff
+@@ -530,10 +530,6 @@ extern "C" void VecSimTieredIndex_ReleaseSharedLocks(VecSimIndex *index) {
+     index->releaseSharedLocks();
+ }
+ 
+-extern "C" void VecSim_SetMemoryFunctions(VecSimMemoryFunctions memoryfunctions) {
+-    VecSimAllocator::setMemoryFunctions(memoryfunctions);
+-}
+-
+ extern "C" bool VecSimIndex_PreferAdHocSearch(VecSimIndex *index, size_t subsetSize, size_t k,
+                                               bool initial_check) {
+     return index->preferAdHocSearch(subsetSize, k, initial_check);
 ```
 
 ---
 
-### Incident Patch 2: `edb83cef` (2026-12-29)
-**Commit Message**: Fix the master build after keyset pagination and wide-document indexing collided (#13119)
+### Incident Patch 3: `91a1400d` (2026-12-31)
+**Commit Message**: Fix a data race in the macOS thread pool barrier (#13149)
 
-Fix the master build: mark non-scalar fields through the schema index
+Initialize the macOS thread pool barrier counter and make it atomic
 
-Keyset pagination (#12256) marks a field as having non-scalar values
-through the document context's cached field specs, which the wide-document
-indexing change (#12913) had already removed. Each merged cleanly on its
-own; together assignDocId no longer compiles. Use each document field's
-schema index, as the other indexing paths do since #12913.
+Workers increment the fallback barrier completion count after unlocking the mutex. Initialize the inner counter separately from the wrapper and synchronize concurrent updates.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/indexer.c` (modified, +4/-7)
+**File**: `deps/thpool/barrier.c` (modified, +1/-0)
 ```diff
-@@ -378,20 +378,17 @@ static void assignDocId(RSAddDocumentCtx *aCtx, RedisSearchCtx *ctx) {
-       aCtx->sv = RSSortingVector_Empty();
-     }
- 
--    if (aCtx->fspecs) {
--      const Document *doc = aCtx->doc;
--      for (size_t ii = 0; ii < doc->numFields; ++ii) {
--        if (aCtx->fspecs[ii].fieldName && doc->fields[ii].unionType == FLD_VAR_T_ARRAY) {
--          spec->fields[aCtx->fspecs[ii].index].hasNonScalarValues = true;
--        }
-+    Document *doc = aCtx->doc;
-+    for (size_t ii = 0; ii < doc->numFields; ++ii) {
-+      if (doc->fields[ii].unionType == FLD_VAR_T_ARRAY) {
-+        spec->fields[doc->fields[ii].schemaIndex].hasNonScalarValues = true;
-       }
-     }
- 
-     if (aCtx->byteOffsets) {
-       DocTable_SetByteOffsets(md, ByteOffsetWriter_Move(&aCtx->offsetsWriter, aCtx->byteOffsets));
-       aCtx->byteOffsets = NULL;
-     }
--    Document* doc = aCtx->doc;
-     const bool hasExpiration = doc->docExpirationTime.tv_sec || doc->docExpirationTime.tv_nsec || FieldExpirations_Len(&doc->fieldExpirations) > 0;
-     if (hasExpiration) {
-       DocTable_UpdateExpiration(&ctx->spec->docs, md, doc->docExpirationTime,
+@@ -40,6 +40,7 @@ int pthread_barrier_init(pthread_barrier_t *barrier, void *attr, int count) {
+     barrier->threads_required = count;
+     barrier->threads_left = count;
+     barrier->cycle = 0;
++    atomic_init(&barrier->received, 0);
+     barrier->creator_id = pthread_self();
+     pthread_mutex_init(&barrier->mutex, NULL);
+     pthread_cond_init(&barrier->condition_variable, NULL);
 ```
 
----
-
-### Incident Patch 3: `683f8092` (2026-12-29)
-**Commit Message**: [MOD-22326] Add a regression test for RENAME across three overlapping index prefixes (#13100)
-
-Fix RENAME skipping an index when several indexes match the new key
-
-Indexes_ReplaceMatchingWithSchemaRules removed each index it had handled
-from the destination list with a swap-delete. The lookup dict stores each
-index's position in that list, and the swap moved the last element without
-updating its stored position. With three or more matching indexes a later
-removal then used a stale position and dropped an index that had not been
-handled yet, so the renamed document was missing from it until the next
-write to the key.
-
-Leave the list alone. A handled index is removed from the dict only, and
-the pass over the remaining indexes skips those no longer in it.
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `tests/pytests/test_followhashes.py` (modified, +25/-0)
+**File**: `deps/thpool/barrier.h` (modified, +1/-1)
 ```diff
-@@ -201,6 +201,31 @@ def testRename(env):
-     env.cmd('SET foo bar')
-     env.cmd('RENAME foo fubu')
+@@ -28,7 +28,7 @@ typedef struct {
+     int threads_required;
+     int threads_left;
+     volatile unsigned int cycle;
+-    volatile size_t received;
++    atomic_size_t received;
+     pthread_t creator_id;
+ } pthread_barrier_t;
  
-+@skip(cluster=True)
-+def testRenameAcrossOverlappingPrefixes(env):
-+    """A rename reaches every index matching the new key name.
-+
-+    Two of the indexes match both names and one matches only the new name. The order
-+    in which the matching indexes are visited is not part of the contract, so every
-+    creation order is tried.
-+    """
-+    conn = getConnectionByEnv(env)
-+    prefixes = {
-+        'allDocs': ['doc:'],
-+        'liveDocs': ['doc:live:'],
-+        'both': ['doc:draft:', 'doc:live:'],
-+    }
-+    for order in itertools.permutations(prefixes):
-+        for name in order:
-+            env.expect('FT.CREATE', name, 'PREFIX', len(prefixes[name]), *prefixes[name],
-+                       'SCHEMA', 't', 'TEXT').ok()
-+        conn.execute_command('HSET', 'doc:draft:x', 't', 'amber')
-+        conn.execute_command('RENAME', 'doc:draft:x', 'doc:live:x')
-+        for name in order:
-+            env.assertEqual(env.cmd('FT.SEARCH', name, 'amber', 'NOCONTENT'), [1, 'doc:live:x'],
-+                            message=f'index {name}, creation order {order}')
-+        env.flush()
-+
- @skip(cluster=True)
- def testCopy(env):
-     if not server_version_at_least(env, "6.2.0"):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13138** (2026-12-30): [MOD-22444] Keep a replica that joins during a slot migration import tracking the importing slots (@JoanFM)
-- **PR #13130** (2026-12-30): [8.10] [MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering (@oshadmi)
-- **PR #13128** (closed): Closed: opened by mistake (@dor-forer)
-- **PR #13120** (2026-12-29): [8.10] [MOD-21388] Fix FT.HYBRID coordinator crash when indexes are created or dropped concurrently (@oshadmi)
-- **PR #13119** (2026-12-29): Fix the master build after keyset pagination and wide-document indexing collided (@kei-nan)
-- **PR #13118** (2026-12-29): [MOD-22435] Extract shared index definitions (@nonirosenfeldredis)
+- **PR #13163** (2026-12-31): [MOD-21714] Document best-effort vector retrieval in getDataByLabel (@GuyAv46)
+- **PR #13149** (2026-12-31): Fix a data race in the macOS thread pool barrier (@Itzikvaknin)
+- **PR #13147** (2026-12-31): [MOD-22360] Don't block the main thread on disk reads when a disk query stops early (@kei-nan)
+- **PR #13143** (closed): [MOD-22391] Speed up standalone FT.HYBRID fusion for large result windows (@GuyAv46)
+- **PR #13142** (2026-12-31): [MOD-22442] Extract coordinator and index shard module entry points (@nonirosenfeldredis)
+- **PR #13139** (2026-12-31): [MOD-22174] Use VecSim for the FP16 normalization cache and remove the BF16 cache (@lerman25)
 
 ---
 
@@ -2347,36 +2653,40 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-22382] Keep scoring statistics and index updates correct in release builds 
+## X. [MOD-22359] Recover missed updates after background indexing runs out of memory 
 
 **RULE**:
-When implementing operations in `src/indexer.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/disk_spec.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ae5fc96f`: [MOD-22382] Keep scoring statistics and index updates correct in release builds when internal checks fail. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b843b8c5`: [MOD-22359] Recover missed updates after background indexing runs out of memory on Flex. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/indexer.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/disk_spec.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  IndexSpec_SubtractScoringStat(&spec->stats.scoring.numDocuments, 1, "numDocuments");
-  IndexSpec_SubtractScoringStat(&spec->stats.scoring.totalDocsLen, oldDocLen, "totalDocsLen");
+    if (sp->recoveryMode != SCAN_NONE) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  RS_LOG_ASSERT(spec->stats.scoring.numDocuments > 0, "numDocuments cannot be negative");
-  --spec->stats.scoring.numDocuments;
-  RS_LOG_ASSERT(spec->stats.scoring.totalDocsLen >= oldDocLen,
-                "totalDocsLen is smaller than oldDocLen");
-  spec->stats.scoring.totalDocsLen -= oldDocLen;
+    // If the source node was still background-indexing when the snapshot was
+    // taken, the on-disk index is only partially populated. Restart the async
+    // scan to backfill the remaining documents. Redelivery of an already
+    // indexed document is a no-op (DocIdMeta skip / ADD_REPLACE), so this is a
+    // safe backfill rather than a duplicate insert.
+    if (sp->resume_bg_indexing) {
+      sp->resume_bg_indexing = false;
+      // Reset any persisted OOM failure so the restarted scan runs clean and
+      // FT.INFO reflects it correctly while it progresses.
+      RS_AtomicBoolStoreRelaxed(&sp->scan_failed_OOM, false);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae5fc96f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b843b8c5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

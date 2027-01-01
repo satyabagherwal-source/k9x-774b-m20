@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T05:35:37.703Z",
+  "last_updated": "2027-01-01T05:53:46.794Z",
   "total_records": 5139,
   "domains": {
     "A": {
@@ -24823,8 +24823,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "9d1ac7059a2e055641671ed020c915e370e3059933e73697c46b263e8dd3a7a8",
-      "created_at": "2026-12-30T23:04:10.702Z"
+      "content_hash": "23135c81bc43602987a69e1b19f1917a310ec4d5ae8c1117ef201aa3c56de583",
+      "created_at": "2027-01-01T05:53:32.249Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -24892,8 +24892,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "7395a87fa3a247b4b2530a1fa5d15633f0ac5024a4745c122fba5d5a05223c39",
-      "created_at": "2026-12-30T23:04:29.558Z"
+      "content_hash": "1a6b1572afac52e1a7c64b361701e355de562be20a1dc0af5157439a076563ca",
+      "created_at": "2027-01-01T05:53:46.794Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -26793,8 +26793,8 @@
       "title": "Technical Construction Intelligence: yyjeqhc/webcodex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yyjeqhc-webcodex-technical-construction-intelligence-yyjeqhc-webcodex-core-invar.md",
       "repository": "yyjeqhc/webcodex",
-      "content_hash": "6be6cab072dec5bcb081a6119baf9e443b83d5416ec57365d4937d2bfe94d27e",
-      "created_at": "2026-12-28T05:36:45.345Z"
+      "content_hash": "1150cc7c4e8e305683e6277aeb8817934aa2faa26608c85acf860a6ab6249ba1",
+      "created_at": "2027-01-01T05:53:23.216Z"
     },
     "domain_intelligence-technical-construction-intelligence-yyjeqhc-webcodex-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yyjeqhc-webcodex-learnings-core-invariants",
@@ -26802,8 +26802,8 @@
       "title": "Technical Construction Intelligence: yyjeqhc-webcodex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yyjeqhc-webcodex-learnings-technical-construction-intelligence-yyjeqhc-webcodex-.md",
       "repository": "yyjeqhc-webcodex-learnings",
-      "content_hash": "65b3e072ea4acf9c983d1afce6cc2ba4bd9f0c6c80ea5b6d82c160ca541a7d5a",
-      "created_at": "2026-12-28T05:37:01.202Z"
+      "content_hash": "453f48d2e43281d469812ff58eaa3a05591daaf744fc626c26771e88fd1f7024",
+      "created_at": "2027-01-01T05:53:42.574Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-limbo-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-limbo-learnings-core-invariant",
@@ -30690,8 +30690,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "7022447d3a6962f557fec61f6c6af6dbd834195b9bccba4b1ddcc94363b851f3",
-      "created_at": "2026-12-30T19:41:36.337Z"
+      "content_hash": "851251f864cb4971d470b85abcb8ba2d5aa4d36a11087954de12b433f2aef6ce",
+      "created_at": "2027-01-01T05:53:36.274Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -47679,8 +47679,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-Labs-Image-30B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-labs-image-30b-a3b-research-knowledge-intelligence-nvidia-nem.md",
       "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
-      "content_hash": "2a3542e9ad6b846f0381fbbd2e0e49998c44a972cb5110522f12b1bfd7448303",
-      "created_at": "2026-12-17T23:30:13.527Z"
+      "content_hash": "42ee0ec9eff44d84ebd8abd1e8402d1a87957edbd34092f86613520b990d7b74",
+      "created_at": "2027-01-01T05:53:21.108Z"
     },
     "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-core-invariants",
@@ -47739,8 +47739,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-labs-image-30b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-labs-image-30b-a3b-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-nvidia-nemotron-labs-image-30b-a3b-learnings",
-      "content_hash": "f7bdd96f6b24be850a69baaf6ebdf404fa7243460287595bdec96946ee4f278b",
-      "created_at": "2026-12-17T23:30:37.844Z"
+      "content_hash": "06a34091869d7b6c5b0b76e3bdf03e3be1e9695730a1e565a502cbbbcd8e7d86",
+      "created_at": "2027-01-01T05:53:44.124Z"
     },
     "DOM-D-0A1336C6": {
       "record_id": "DOM-D-0A1336C6",

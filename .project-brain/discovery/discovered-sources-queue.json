@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T04:41:45.896Z",
+  "updated_at": "2027-01-01T05:53:45.576Z",
   "stats": {
-    "total_discovered": 25281,
-    "approved_pending_harvest": 24047,
+    "total_discovered": 25284,
+    "approved_pending_harvest": 24049,
     "harvested_count": 0,
-    "rejected_count": 1234,
+    "rejected_count": 1235,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24031,
+      "COMMUNITY_AND_EXPERT": 24034,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -547580,6 +547580,65 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
         "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-A37780119521": {
+      "id": "SRC-A37780119521",
+      "url": "http://127.0.0.1:8900/",
+      "title": "http://127.0.0.1:8900/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-01T05:53:41.062Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
+        "fileName": "yyjeqhc-webcodex-learnings.md"
+      }
+    },
+    "SRC-EBCDE62B91B6": {
+      "id": "SRC-EBCDE62B91B6",
+      "url": "https://client.example/callback",
+      "title": "https://client.example/callback",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T05:53:41.351Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
+        "fileName": "yyjeqhc-webcodex-learnings.md"
+      }
+    },
+    "SRC-9A5F12D88CA0": {
+      "id": "SRC-9A5F12D88CA0",
+      "url": "https://github.com/goodrain/rainbond.git",
+      "title": "https://github.com/goodrain/rainbond.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T05:53:45.576Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
       }
     }
   }

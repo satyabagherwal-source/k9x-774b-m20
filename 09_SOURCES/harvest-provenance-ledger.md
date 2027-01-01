@@ -23321,3 +23321,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-thinkingmachines-tml-d24-varloop-research` | `https://huggingface.co/thinkingmachines/TML-d24-varloop-research` | `hf-thinkin` | Multi-dimensional audit evidence | 2027-01-01T05:35:10.320Z |
 | `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `1fc2fea8` | Multi-dimensional audit evidence | 2027-01-01T05:35:13.104Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `a29dcd17` | Multi-dimensional audit evidence | 2027-01-01T05:35:27.706Z |
+| `learn-huggingface-nvidia-nemotron-labs-image-30b-a3b` | `https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2027-01-01T05:53:20.489Z |
+| `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `e26cdffa` | Multi-dimensional audit evidence | 2027-01-01T05:53:22.129Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `d6ca63ca` | Multi-dimensional audit evidence | 2027-01-01T05:53:31.110Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `8267360e` | Multi-dimensional audit evidence | 2027-01-01T05:53:35.183Z |

@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "7fb2733c",
+    "sourceVersion": "d6ca63ca",
     "license": "NOASSERTION",
-    "contentHash": "590620c28ddeb0691ca4e1c0587776cb71e3782436744b4776dfbe442805dec6",
-    "lastHarvestedAt": "2026-12-30T23:04:09.875Z",
+    "contentHash": "5fce1c956ed3de9551c1ec982aa1d3aa01e538c3ec4ef9bb07cf3db69ebf4058",
+    "lastHarvestedAt": "2027-01-01T05:53:31.110Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "6e0151a6",
+    "sourceVersion": "8267360e",
     "license": "NOASSERTION",
-    "contentHash": "1c3d7fde939f30aae723a870236aec31937849de47de5d402abf553b2fa5c99a",
-    "lastHarvestedAt": "2026-12-30T19:41:35.497Z",
+    "contentHash": "b5cfc56ca700c2c558206e43fe3c656fb8101acda51a958b9d42ca68cefd339a",
+    "lastHarvestedAt": "2027-01-01T05:53:35.183Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -12303,10 +12303,10 @@
     "repository": "yyjeqhc/webcodex",
     "platform": "github",
     "sourceUrl": "https://github.com/yyjeqhc/webcodex",
-    "sourceVersion": "e881bd2b",
+    "sourceVersion": "e26cdffa",
     "license": "Apache-2.0",
-    "contentHash": "6d2372cbbc0c72e24848f27c81de95c8d73e3a288a9a6724a320c4e98145d682",
-    "lastHarvestedAt": "2026-12-28T05:36:44.404Z",
+    "contentHash": "fb2db1a628842c7f5f74443cf91ab5dce45f53038a7eb570d3df1e5479fca657",
+    "lastHarvestedAt": "2027-01-01T05:53:22.129Z",
     "learningId": "learn-github-yyjeqhc-webcodex"
   },
   "hf-minimaxai-minimax-h3-image": {
@@ -13475,8 +13475,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
     "sourceVersion": "hf-nvidia-nemotron-labs-image-30b-a3b",
     "license": "Open-Source",
-    "contentHash": "68d7e36dfd4434ac1ce14feb447a84cc991477e6f6fa923e37b70a760f62175c",
-    "lastHarvestedAt": "2026-12-17T23:30:13.054Z",
+    "contentHash": "5180b67379e6ecc2be6d863af8ba040f85ddec9878c9e8399d7296bb89bd1dc8",
+    "lastHarvestedAt": "2027-01-01T05:53:20.489Z",
     "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b"
   },
   "hf-krafton-raon-1-mini": {

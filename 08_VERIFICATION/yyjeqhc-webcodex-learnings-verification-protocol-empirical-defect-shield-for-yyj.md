@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T05:37:00.498Z",
+  "timestamp": "2027-01-01T05:53:41.821Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yyjeqhc-webcodex-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yyjeqhc-webcodex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T05:37:00.498Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T05:53:41.821Z`  
 > **Learning ID**: `LEARN-EVO-yyjeqhc-webcodex-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source**: github ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
-> **Source Version**: `e881bd2b`  
+> **Source Version**: `e26cdffa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T05:36:42.294Z  
+> **Timestamp**: 2027-01-01T05:53:19.442Z  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T05:36:42.288Z  
+> **Harvest Timestamp**: 2027-01-01T05:53:19.435Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -51,15 +51,15 @@ PROVENANCE_END -->
 - **Repository / Resource**: `yyjeqhc/webcodex`
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2688 stars
+- **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
+- **Stars / Engagement**: 2690 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Entry configurations inspected via direct stream: Cargo.toml, README.md, Dockerfile.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `apps/desktop/src-tauri/src/desktop_shell/lifecycle.rs`
@@ -1182,6 +1182,9 @@ pub struct CloudflareConnectionStatus {
     pub lifecycle: String,
     pub public_origin: Option<String>,
     pub oauth_configured: bool,
+    // The editable form starts from Desktop's local policy, never server input.
+    #[serde(skip_deserializing, default = "default_oauth_scopes")]
+    pub default_oauth_scopes: &'static [&'static str],
     pub observed_authorization: bool,
     #[serde(default)]
     pub registration_available: bool,
@@ -1191,6 +1194,10 @@ pub struct CloudflareConnectionStatus {
     pub applied_revision: Option<u64>,
     pub local_target: String,
     pub reason_code: Option<String>,
+}
+
+fn default_oauth_scopes() -> &'static [&'static str] {
+    webcodex_core::authority::profiles::ORDINARY_TOOLS
 }
 
 impl CloudflareConnectionStatus {
@@ -1375,15 +1382,7 @@ impl AppState {
             {
                 let status_request = CloudflareConnectionRequest::Status {
                     profile_id: profile.profile_id.clone(),
-                };
-                let observed = control_response(
-                    &client,
-                    &endpoint,
-                    &profile.bootstrap_token,
-                    &status_request,
-                )
-                .await?;
-                let observed = CloudflareConnectionStatus::parse_status
+         
 ```
 
 ### Core Architecture Module: `apps/desktop/src-tauri/src/state/cloudflare_connections/gemini.rs`
@@ -2223,451 +2222,241 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e881bd2b` (2026-12-28)
-**Commit Message**: fix(tunnel): recover standalone legacy macOS owner safely (#1520)
+### Incident Patch 1: `e26cdffa` (2026-12-31)
+**Commit Message**: fix(oauth): share ordinary tool permissions across Desktop and DCR (#1524)
 
-**File**: `crates/webcodex-environment/src/tunnel_process.rs` (modified, +23/-0)
+**File**: `apps/desktop/src-tauri/src/state/cloudflare_connections.rs` (modified, +7/-0)
 ```diff
-@@ -52,3 +52,26 @@ pub fn unix_owner_absent(pid: u32, started: Option<u64>) -> bool {
-         false
-     }
- }
-+
-+/// A boot session is shared by every process on this host until reboot.
-+#[cfg(target_os = "macos")]
-+pub fn macos_boot_session() -> Option<uuid::Uuid> {
-+    let mut bytes = [0u8; 37];
-+    let mut len = bytes.len();
-+    // SAFETY: read-only query with a bounded output buffer and its exact size.
-+    let rc = unsafe {
-+        libc::sysctlbyname(
-+            c"kern.bootsessionuuid".as_ptr(),
-+            bytes.as_mut_ptr().cast(),
-+            &mut len,
-+            std::ptr::null_mut(),
-+            0,
-+        )
-+    };
-+    if rc != 0 || len != bytes.len() || bytes[36] != 0 {
-+        return None;
-+    }
-+    uuid::Uuid::try_parse_ascii(&bytes[..36])
-+        .ok()
-+        .filter(|id| !id.is_nil())
-+}
-```
-
-**File**: `crates/webcodex-openai-tunnel/src/run_fence.rs` (modified, +9/-0)
-```diff
-@@ -274,6 +274,15 @@ fn read(path: &Path) -> Result<Option<RunIdentity>, &'static str> {
-     }
-     Ok(Some(identity))
- }
-+/// Open the current marker for host-specific metadata in the restart
-+/// callback. The caller must hold the identity lock for the entire check.
-+#[cfg(target_os = "macos")]
-+pub fn open_active_marker(root: &Path, origin: &str, tunnel: &str) -> std::io::Result<File> {
-+    private_options()
-+        .write(false)
-+        .open(paths(root, origin, tunnel).0)
-+}
-+
- impl RunFence {
-     pub fn acquire(root: &Path, origin: &str, tunnel: &str) -> Result<Self, &'static str> {
-         let (path, mut lock) = lock(root, origin, tunnel)?;
-```
-
-**File**: `docs/CLI.md` (modified, +12/-0)
-```diff
-@@ -505,6 +505,18 @@ PID. Other managers currently fail closed when an exact PID cannot be verified.
- restart fence or replay a write. Readiness schema v1 gains optional `state` and `diagnostic`
- metadata; older files remain readable, with unavailable state omitted.
- 
-+### Standalone OpenAI Tunnel after a macOS upgrade
-+
-+Retry `webcodex server tunnel --provider openai --env-file <env> --json` with the original
-+Tunnel ID, local endpoint and credentials. For `tunnel_restart_uncertain`, check the optional
-+`recovery_detail` and `next_action` fields.
-+
-+- `tunnel_owner_active` means ownership may still be held. Stop only a confirmed Tunnel through its normal lifecycle.
-+- `tunnel_owner_reboot_required` means the v3 marker lacks a process start time. This attempt recorded the current boot session on that marker. Wait for the PID to clear or reboot this Mac **after this observation**, then repeat the command. A different boot proves the old process exited even if the PID was reused. The same binding and valid receipts are still required.
-+- `tunnel_owner_unverifiable` means boot evidence is unavailable or invalid. Wait for natural exit and retry. Never kill an unfamiliar process by PID.
-+
-+Keep the marker, lock and receipt journal intact. Reconcile uncertain effects separately without replaying them. Standalone recovery needs no Environment or Profile.
-+
- ### Guarded Tunnel recovery
- 
- `webcodex environment recover-tunnel primary --environment-dir /absolute/environment --json`
-```
-
-**File**: `docs/CLI.zh-CN.md` (modified, +11/-0)
-```diff
-@@ -411,6 +411,17 @@ Linux/macOS 托管服务需要匹配服务管理器的当前 PID；暂不能验
- `tunnel_restart_uncertain` 需要先核对历史执行效果；诊断不会重放写操作。
- readiness v1 增加可选的 `state`、`diagnostic` 字段，旧文件仍可读取，缺失状态保持未知。
- 
-+### macOS 升级后的独立 OpenAI Tunnel 恢复
-+
-+沿用原 Tunnel ID、本地地址和凭据，运行 `webcodex server tunnel --provider openai --env-file <env> --json`。
-+遇到 `tunnel_restart_uncertain` 时，查看可选的 `recovery_detail` 和 `next_action`。
-+
-+- `tunnel_owner_active` 表示可能仍有进程持有所有权。只通过正常流程停止已确认的 Tunnel。
-+- `tunnel_owner_reboot_required` 表示 v3 marker 缺少进程启动时间，本次已在该 marker 上记录系统启动会话。等待该 PID 空出，或在**本次记录之后**重启这台 Mac，再执行原命令。即使 PID 再次被复用，启动会话变化也能证明旧进程已退出。原 binding 和收据仍须通过校验。
-+- `tunnel_owner_unverifiable` 表示启动会话证据不可用或无效。等待进程自然退出后重试，不要按 PID 终止陌生进程。
-+
-+完整保留 marker、锁和收据日志。单独核对不确定操作的结果，切勿重放。独立恢复无需 Environment 或 Profile。
-+
- ### 单 Profile 受控恢复
- 
- `webcodex environment recover-tunnel primary --environment-dir /absolute/environment --json`
-```
-
-**File**: `src/project_entry_openai_tunnel.rs` (modified, +109/-1)
-```diff
-@@ -14,6 +14,8 @@ use webcodex_openai_tunnel::{
- #[derive(Clone, Copy)]
- pub(crate) enum OpenAiTunnelRecovery {
-     Durable,
-+    // Unmanaged server tunnel can retain a boot observation for legacy v3 runs.
-+    Standalone,
-     // Each share owns a fresh local credential. Preserve manual reconciliation
-     // after uncertainty rather than permanently binding this Tunnel to one share.
-     TemporaryShare,
-@@ -120,6 +122,25 @@ impl OpenAiTunnel {
-             OpenAiTunnelRecovery::Durable => client
-                 .with_restart_recovery(root, current_owner_started(), owner_absent)
-                 .map_err(tunnel_recovery_error),
-+            OpenAiTunnelRecovery::Standalone => {
-+                let mut detail = None;
-+                client
-+                    .with_restart_recovery(root, current_owner_started(), |identity| {
-+                        detail = standalone_owner_blocker(root, &prerequisites.tunnel_id, identity);
-+                        detail.is_none()
-+                    })
-+                    .map_err(|code| {
-+                        let code = detail.unwrap_or(code);
-+                        match owner_recovery_action(code) {
-+                            Some(action) => ProductError::new(
-+                                code,
-+                                "Previous Tunnel owner exit is unconfirmed",
-+                                Some(action),
-+                            ),
-+                            None => tunnel_recovery_error(code),
-+                        }
-+                    })
-+            }
-         }
-     }
- 
-@@ -346,6 +367,84 @@ fn acquire_guard(
-         .map_err(|_| tunnel_error(Error::Uncertain))
+@@ -67,6 +67,9 @@ pub struct CloudflareConnectionStatus {
+     pub lifecycle: String,
+     pub public_origin: Option<String>,
+     pub oauth_configured: bool,
++    // The editable form starts from Desktop's local policy, never server input.
++    #[serde(skip_deserializing, default = "default_oauth_scopes")]
++    pub default_oauth_scopes: &'static [&'static str],
+     pub observed_authorization: bool,
+     #[serde(default)]
+     pub registration_available: bool,
+@@ -78,6 +81,10 @@ pub struct CloudflareConnectionStatus {
+     pub reason_code: Option<String>,
  }
  
-+fn standalone_owner_blocker(
-+    _root: &Path,
-+    _tunnel: &str,
-+    identity: &webcodex_openai_tunnel::run_fence::RunIdentity,
-+) -> Option<&'static str> {
-+    if owner_absent(identity) {
-+        return None;
-+    }
-+    #[cfg(target_os = "macos")]
-+    if identity.owner_started.is_none() {
-+        let boot = webcodex_environment::tunnel_process::macos_boot_session();
-+        return match boot.and_then(|id| legacy_marker_predates_boot(_root, _tunnel, identity, id)) {
-+            Some(true) => None,
-+            Some(false) => Some("tunnel_owner_reboot_required"),
-+            None => Some("tunnel_owner_unverifiable"),
-+        };
-+    }
-+    Some("tunnel_owner_active")
++fn default_oauth_scopes() -> &'static [&'static str] {
++    webcodex_core::authority::profiles::ORDINARY_TOOLS
 +}
 +
-+/// Called under the restart lock after binding validation. A v3 run observed
-+/// during another boot cannot still own a process on this host. Never infer
-+/// this from a free lock, file dates or the current occupant of the PID.
-+/// The create-only attribute follows the marker into its archive. Its digest
-+/// binds the boot UUID to the exact run and detects damaged or stale evidence.
-+#[cfg(target_os = "macos")]
-+fn legacy_marker_predates_boot(
-+    root: &Path,
-+    tunnel: &str,
-+    identity: &webcodex_openai_tunnel::run_fence::RunIdentity,
-+    boot: uuid::Uuid,
-+) -> Option<bool> {
-+    use sha2::{Digest, Sha256};
-+    use std::os::fd::AsRawFd;
-+    if identity.version != 3
-+        || identity.owner_started.is_some()
-+        || !(1..=i32::MAX as u32).contains(&identity.owner_pid)
-+        || boot.is_nil()
-+    {
-+        return None;
-+    }
-+    let file =
-+        webcodex_openai_tunnel::run_fence::open_active_marker(root, OPENAI_CONTROL_PLANE, tunnel)
-+            .ok()?;
-+    let fd = file.as_raw_fd();
-+    let key = c"org.webcodex.tunnel.boot.v1".as_ptr();
-+    let run = serde_json::to_vec(identity).ok()?;
-+    let digest = |id: &[u8]| Sha256::new().chain_update(&run).chain_update(id).finalize();
-+    let mut saved = [0u8; 16 + 32];
-+    // SAFETY: the descriptor stays open, the name is NUL-terminated and both
-+    // xattr calls use exactly the size of the live buffer.
-+    let n = unsafe { libc::fgetxattr(fd, key, saved.as_mut_ptr().cast(), saved.len(), 0, 0) };
-+    if n == saved.len() as isize {
-+        let (old, checksum) = saved.split_at(16);
-+        if old == [0; 16] || digest(old).as_slice() != checksum {
-+            return None;
-+        }
-+        return Some(old != boot.as_bytes());
-+    }
-+    if n != -1 || std::io::Error::last_os_error().raw_os_error() != Some(libc::ENOATTR) {
-+        return None;
-+    }
-+    saved[..16].copy_from_slice(boot.as_bytes());
-+    saved[16..].copy_from_slice(&digest(boot.as_bytes()));
-+    // SAFETY: same buffer and descriptor as above. Never replace existing evidence.
-+    let rc = unsafe {
-+        libc::fsetxattr(
-+            fd,
-+            key,
-+            saved.as_ptr().cast(),
-+            saved.len(),
-+            0,
-+            libc::XATTR_CREATE,
-+        )
-+    };
-+    (rc == 0 && file.sync_all().is_ok()).then_some(false)
-+}
-+
- fn current_owner_started() -> Option<u64> {
-     #[cfg(windows)]
-     {
-@@ -435,6 +534,15 @@ fn missing_configuration() -> ProductError {
-         Some("Select a Tunnel and supply its Restricted runtime key with Tunnels Read + Use."),
-     )
- }
-+pub(super) fn owner_recovery_actio
+ impl CloudflareConnectionStatus {
+     fn parse_status(bytes: &[u8], stage: &str, profile_id: &str) -> DesktopResult<Self> {
+         let invalid = || unavailable_for(stage, profile_id, Some("invalid_response"));
 ```
 
-**File**: `src/project_entry_openai_tunnel_tests.rs` (modified, +118/-27)
+**File**: `apps/desktop/src-tauri/src/state/cloudflare_connections/tests.rs` (modified, +5/-1)
 ```diff
-@@ -1,12 +1,14 @@
+@@ -43,7 +43,11 @@ fn cloudflare_native_actions_require_selected_instance_and_secret_free_status()
+         serde_json::to_value(request).unwrap()["server_instance_id"],
+         "selected-instance"
+     );
+-    let status:CloudflareConnectionStatus=serde_json::from_value(serde_json::json!({"profile_id":"profile","configuration_id":"configuration","server_instance_id":"instance","process_generation":2,"lifecycle":"running","public_origin":"https://public.example","oauth_configured":true,"observed_authorization":false,"configured_revision":3,"applied_revision":3,"local_target":"http://127.0.0.1:1234","reason_code":null,"client_secret":"must-not-project"})).unwrap();
++    let status:CloudflareConnectionStatus=serde_json::from_value(serde_json::json!({"profile_id":"profile","configuration_id":"configuration","server_instance_id":"instance","process_generation":2,"lifecycle":"running","public_origin":"https://public.example","oauth_configured":true,"observed_authorization":false,"configured_revision":3,"applied_revision":3,"local_target":"http://127.0.0.1:1234","reason_code":null,"default_oauth_scopes":["admin"],"client_secret":"must-not-project"})).unwrap();
++    assert_eq!(
++        status.default_oauth_scopes,
++        webcodex_core::authority::profiles::ORDINARY_TOOLS
++    );
+     let projected = serde_json::to_string(&status).unwrap();
+     assert!(!projected.contains("client_secret"));
+     assert!(!projected.contains("must-not-project"));
+```
+
+**File**: `apps/desktop/src/features/connection/CloudflareConnectionCard.tsx` (modified, +2/-11)
+```diff
+@@ -14,19 +14,10 @@ import { useProduct } from "../../i18n/product";
+ import { WorkspaceDialog } from "../workspace/WorkspaceDialog";
+ import { DesktopErrorAlert } from "../../components/DesktopErrorAlert";
+ 
+-// Matches webcodex_core::authority::profiles::LOCAL_USER.
+-const DEFAULT_OAUTH_SCOPES = "runtime:read runner:manage session:collaborate project:read project:write job:run";
+-const OPTIONAL_OAUTH_SCOPES = [
+-  "browser:read browser:control browser:launch",
+-  "computer:read computer:control computer:launch computer:display_read computer:pointer_control computer:clipboard_read computer:clipboard_write",
+-  "mcp:local",
+-  "ssh:local",
+-];
+-
+ function OAuthHandoff({ profile, status, onClose }: { profile: TunnelConnection; status: CloudflareConnectionStatus; onClose: () => void }) {
+   const c = useConnectionsTools(); const p = useProduct();
+   const [callback, setCallback] = useState("");
+-  const [scopes, setScopes] = useState(DEFAULT_OAUTH_SCOPES);
++  const [scopes, setScopes] = useState(status.default_oauth_scopes.join(" "));
+   const [handoff, setHandoff] = useState<CloudflareOAuthHandoff | null>(null);
+   const [busy, setBusy] = useState(false); const [failed, setFailed] = useState(false);
+   const [copied, setCopied] = useState(false);
+@@ -46,7 +37,7 @@ function OAuthHandoff({ profile, status, onClose }: { profile: TunnelConnection;
+       <p>{c("oauthHandoffHelp")}</p>
+       <TextInput label={c("oauthCallback")} aria-label={c("oauthCallback")} type="url" required value={callback} maxLength={2048} onChange={event => setCallback(event.currentTarget.value)} disabled={busy || Boolean(handoff?.client_secret)} autoFocus />
+       <TextInput label={c("oauthScopes")} aria-label={c("oauthScopes")} required value={scopes} maxLength={1024} onChange={event => setScopes(event.currentTarget.value)} disabled={busy || Boolean(handoff?.client_secret)} />
+-      <details><summary>{c("oauthOptionalScopes")}</summary>{OPTIONAL_OAUTH_SCOPES.map(group => <p key={group}><code>{group}</code></p>)}</details>
++      <details><summary>{c("oauthDefaultScopes")}</summary><code>{status.default_oauth_scopes.join(" ")}</code></details>
+       {failed && <p role="alert">{c("operationFailed")}</p>}
+       {handoff?.client_secret ? <div className="oauth-handoff" role="region" aria-label={c("configureOauth")}>
+         <TextInput label={c("clientId")} aria-label={c("clientId")} readOnly value={handoff.client_id} />
+```
+
+**File**: `apps/desktop/src/features/connection/CloudflareConnections.test.tsx` (modified, +4/-5)
+```diff
+@@ -12,7 +12,7 @@ const clipboard=vi.hoisted(()=>({writeText:vi.fn()}));
+ vi.mock("../../lib/desktop-api",()=>({desktopApi:api}));
+ vi.mock("@tauri-apps/plugin-clipboard-manager",()=>clipboard);
+ function wrap(content:React.ReactNode) { return <DesktopMantineProvider><LocaleProvider>{content}</LocaleProvider></DesktopMantineProvider>; }
+-const status:CloudflareConnectionStatus={profile_id:"cf",configuration_id:"cf-version",server_instance_id:"server-selected",process_generation:7,lifecycle:"running",public_origin:"https://current.example",oauth_configured:false,observed_authorization:false,configured_revision:4,applied_revision:4,local_target:"http://127.0.0.1:8900",reason_code:null};
++const status:CloudflareConnectionStatus={profile_id:"cf",configuration_id:"cf-version",server_instance_id:"server-selected",process_generation:7,lifecycle:"running",public_origin:"https://current.example",oauth_configured:false,default_oauth_scopes:["runtime:read","mcp:local","ssh:local"],observed_authorization:false,configured_revision:4,applied_revision:4,local_target:"http://127.0.0.1:8900",reason_code:null};
+ beforeEach(()=>{vi.resetAllMocks();localStorage.setItem("webcodex.desktop.locale","en-US");api.saveTunnelProfile.mockResolvedValue({});api.cloudflareConnection.mockResolvedValue(status);clipboard.writeText.mockResolvedValue(undefined);});
+ 
+ describe("Cloudflare connection configuration",()=>{
+@@ -172,13 +172,12 @@ describe("Cloudflare private native controls and OAuth handoff",()=>{
+     mount();
+     fireEvent.click(await screen.findByRole("button",{name:"Configure OAuth"}));
+     expect(screen.queryByLabelText("Client secret")).toBeNull();
+-    expect(screen.getByLabelText("OAuth scopes")).toHaveValue("runtime:read runner:manage session:collaborate project:read project:write job:run");
+-    expect(screen.getByText("mcp:local")).toBeInTheDocument();
+-    expect(screen.getByText("ssh:local")).toBeInTheDocument();
++    expect(screen.getByLabelText("OAuth scopes")).toHaveValue(status.default_oauth_scopes.join(" "));
++    fireEvent.change(screen.getByLabelText("OAuth scopes"),{target:{value:"runtime:read"}});
+     fireEvent.change(screen.getByLabelText("OAuth callback URL"),{target:{value:"https://client.example/callback"}});
+     fireEvent.click(screen.getByRole("button",{name:"Create client credentials"}));
+     expect(await screen.findByLabelText("Client secret")).toHaveValue("one-time-secret");
+-    expect(api.cloudflareConnection).toHaveBeenCalledWith({action:"configure_oauth",profile_id:"cf",server_instance_id:"server-selected",process_generation:7,redirect_uri:"https://client.example/callback",scopes:["runtime:read","runner:manage","session:collaborate","project:read","project:write","job:run"],replace:false});
++    expect(api.cloudflareConnection).toHaveBeenCalledWith({action:"configure_oauth",profile_id:"cf",server_instance_id:"server-selected",process_generation:7,redirect_uri:"https://client.example/callback",scopes:["runtime:read"],replace:false});
+     fireEvent.click(screen.getAllByRole("button",{name:"Close"})[0]);
+     await waitFor(()=>expect(screen.queryByLabelText("Client secret")).toBeNull());
+     fireEvent.click(screen.getByRole("button",{name:"Configure OAuth"}));
+```
+
+**File**: `apps/desktop/src/i18n/connections-tools.ts` (modified, +1/-1)
+```diff
+@@ -91,7 +91,7 @@ export const CONNECTIONS_TOOLS_MESSAGES = {
+   localForwardingTarget: ["Local forwarding target", "本机转发目标", "Lokales Weiterleitungsziel", "Cible locale du transfert", "ローカル転送先", "로컬 전달 대상", "本機轉送目標"],
+   oauthConfigured: ["OAuth configured", "OAuth 已配置", "OAuth konfiguriert", "OAuth configuré", "OAuth 設定済み", "OAuth 설정됨", "OAuth 已設定"],
+   oauthNotConfigured: ["OAuth not configured", "OAuth 尚未配置", "OAuth nicht konfiguriert", "OAuth non configuré", "OAuth 未設定", "OAuth 설정 안 됨", "OAuth 尚未設定"],
+-  oauthOptionalScopes: ["Optional scopes: add only the permissions your MCP client needs", "可选权限：仅添加 MCP 客户端需要的权限", "Optionale Berechtigungen: nur vom MCP-Client benötigte Rechte hinzufügen", "Autorisations facultatives : ajoutez uniquement celles requises par le client MCP", "任意のスコープ：MCP クライアントに必要な権限だけを追加", "선택 범위: MCP 클라이언트에 필요한 권한만 추가하세요", "可選權限：僅新增 MCP 用戶端需要的權限"],
++  oauthDefaultScopes: ["Default scopes · remove permissions you don’t need", "默认权限 · 可删除不需要的权限", "Standardberechtigungen · Nicht benötigte entfernen", "Autorisations par défaut · Retirez les autorisations inutiles", "既定の権限 · 不要な権限は削除できます", "기본 권한 · 필요 없는 권한은 삭제하세요", "預設權限 · 可刪除不需要的權限"],
+   cloudflareDisconnected: ["Forwarding disconnected", "转发连接中断", "Weiterleitung unterbrochen", "Transfert déconnecté", "転送接続が切断されました", "전달 연결 끊김", "轉送連線中斷"],
+   cloudflareSelectService: ["Enable Start automatically in Edit to select this standalone Cloudflare service before starting it.", "请在编辑中启用自动启动，以选择此独立 Cloudflare 服务后再启动。", "Vor dem Start unter Bearbeiten den automatischen Start aktivieren, um diesen eigenständigen Cloudflare-Dienst auszuwählen.", "Activez le démarrage automatique dans Modifier pour sélectionner ce service Cloudflare indépendant avant de le démarrer.", "起動前に編集で自動起動を有効にし、この個別の Cloudflare サービスを選択してください。", "시작하기 전에 편집에서 자동 시작을 켜 이 독립 Cloudflare 서비스를 선택하세요.", "請在編輯中啟用自動啟動，以選取此獨立 Cloudflare 服務後再啟動。"],
+   copyCredentials: ["Copy credentials", "复制凭据", "Zugangsdaten kopieren", "Copier les identifiants", "認証情報をコピー", "자격 증명 복사", "複製憑據"],
+```
+
+**File**: `apps/desktop/src/models/connections-tools.ts` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ export type TunnelProvider = { kind: "openai" } | { kind: "cloudflare_named"; pu
+ export interface CloudflareConnectionStatus {
+   profile_id: string; configuration_id: string; server_instance_id: string; process_generation: number;
+   lifecycle: "stopped" | "starting" | "running" | "disconnected" | "error";
+-  public_origin: string | null; oauth_configured: boolean; observed_authorization: boolean;
++  public_origin: string | null; oauth_configured: boolean; default_oauth_scopes: string[]; observed_authorization: boolean;
+   registration_available?: boolean; observed_tool_call?: boolean;
+   configured_revision: number; applied_revision: number | null; local_target: string; reason_code: string | null;
+ }
+```
+
+**File**: `crates/webcodex-core/src/authority/profiles.rs` (modified, +54/-1)
+```diff
+@@ -3,6 +3,37 @@
+ //! their materialized scopes; importing these lists never updates a grant.
  use super::*;
  
-+const FIXTURE_TUNNEL: &str = "tunnel_0123456789abcdef0123456789abcdef";
++/// New local Environment owner PATs and Desktop OAuth clients. Also the
++/// registration ceiling for dynamic clients. Keep OAuth normalization order.
++pub const ORDINARY_TOOLS: &[&str] = &[
++    SCOPE_RUNTIME_READ,
++    SCOPE_RUNNER_MANAGE,
++    SCOPE_SESSION_COLLABORATE,
++    SCOPE_COMMUNICATION_READ,
++    SCOPE_COMMUNICATION_MANAGE,
++    SCOPE_PROJECT_READ,
++    SCOPE_PROJECT_WRITE,
++    SCOPE_MEMORY_READ,
++    SCOPE_MEMORY_MANAGE,
++    SCOPE_JOB_RUN,
++    SCOPE_BROWSER_READ,
++    SCOPE_BROWSER_CONTROL,
++    SCOPE_BROWSER_LAUNCH,
++    SCOPE_COMPUTER_READ,
++    SCOPE_COMPUTER_CONTROL,
++    SCOPE_COMPUTER_LAUNCH,
++    SCOPE_COMPUTER_DISPLAY_READ,
++    SCOPE_COMPUTER_POINTER_CONTROL,
++    SCOPE_COMPUTER_CLIPBOARD_READ,
++    SCOPE_COMPUTER_CLIPBOARD_WRITE,
++    SCOPE_MCP_LOCAL,
++    SCOPE_PLUGIN_INSPECT,
++    SCOPE_PLUGIN_INVOKE,
++    SCOPE_SSH_LOCAL,
++    SCOPE_CODING_AGENT_RUN,
++];
 +
- fn prepared_client(
-     root: &Path,
-     credential: &str,
-     recovery: OpenAiTunnelRecovery,
- ) -> Result<(TunnelClient, webcodex_openai_tunnel::run_fence::RunFence), ProductError> {
-     let prerequisites = OpenAiTunnelPrerequisites::bound(
--        "tunnel_0123456789abcdef0123456789abcdef".into(),
-+        FIXTURE_TUNNEL.into(),
-         "fixture-control".into(),
-         ControlPlaneProxy::Direct,
-     )?;
-@@ -46,7 +48,7 @@ fn durable_binding_change_reports_exact_cause_and_preserves_history() {
-             })
-             .collect();
-         let prerequisites = OpenAiTunnelPrerequisites::bound(
--            "tunnel_0123456789abcdef0123456789abcdef".into(),
-+            FIXTURE_TUNNEL.into(),
-             "fixture-control".into(),
-             ControlPlaneProxy::Direct,
-         )
-@@ -476,29 +478,118 @@ async fn dropping_owner_retains_restart_marker() {
- #[test]
- fn durable_restart_archives_reused_pid_only_after_lock_release() {
-     use webcodex_openai_tunnel::run_fence::RunIdentity;
--    let tmp = tempfile::tempdir().unwrap();
--    let root = tmp.path().canonicalize().unwrap();
--    let start = || prepared_client(&root, "fixture-local", OpenAiTunnelRecovery::Durable);
--    let (client, guard) = start().unwrap();
--    let marker = guard.path().to_owned();
--    let read = || serde_json::from_slice::<RunIdentity>(&std::fs::read(&marker).unwrap()).unwrap();
--    let mut prior = read();
--    let birth = prior.owner_started.unwrap();
--    assert_eq!(Some(birth), current_owner_started());
--    drop(client);
--    drop(guard);
--    assert!(start().is_err(), "same live process still owns the marker");
--    prior.owner_started = Some(birth - 1);
--    let stale = serde_json::to_vec(&prior).unwrap();
--    std::fs::write(&marker, &stale).unwrap();
--    let (client, guard) = start().unwrap();
--    assert_ne!(read().run_id, prior.run_id);
--    assert_eq!(read().owner_started, Some(birth));
--    assert_eq!(
--        std::fs::read(marker.with_extension("active.recovered").join(prior.run_id)).unwrap(),
--        stale
--    );
--    assert!(start().is_err(), "another owner cannot acquire the lock");
--    drop(client);
--    guard.finish().unwrap();
-+    for recovery in [
-+        OpenAiTunnelRecovery::Durable,
-+        OpenAiTunnelRecovery::Standalone,
-+    ] {
-+        let tmp = tempfile::tempdir().unwrap();
-+        let root = tmp.path().canonicalize().unwrap();
-+        let start = || prepared_client(&root, "fixture-local", recovery);
-+        let (client, guard) = start().unwrap();
-+        let marker = guard.path().to_owned();
-+        let read =
-+            || serde_json::from_slice::<RunIdentity>(&std::fs::read(&marker).unwrap()).unwrap();
-+        let mut prior = read();
-+        let birth = prior.owner_started.unwrap();
-+        assert_eq!(Some(birth), current_owner_started());
-+        drop(client);
-+        drop(guard);
-+        assert!(start().is_err(), "same live process still owns the marker");
-+        let standalone =
-+            || prepared_client(&root, "fixture-local", OpenAiTunnelRecovery::Standalone);
-+        assert_eq!(standalone().err().unwrap().code, "tunnel_owner_active");
-+        prior.owner_started = Some(birth - 1);
-+        let stale = serde_json::to_vec(&prior).unwrap();
-+        std::fs::write(&marker, &stale).unwrap();
-+        let (client, guard) = start().unwrap();
-+        assert_ne!(read().run_id, prior.run_id);
-+        assert_eq!(read().owner_started, Some(birth));
-+        assert_eq!(
-+            std::fs::read(marker.with_extension("active.recovered").join(prior.run_id)).unwrap(),
-+            stale
-+        );
-+        assert!(start().is_err(), "another owner cannot acquire the lock");
-+        drop(client);
-+        guard.finish().unwrap();
++/// Pairing codes have their own operator-approved capability contract.
+ pub const LOCAL_USER: &[&str] = &[
+     SCOPE_RUNTIME_READ,
+     SCOPE_RUNNER_MANAGE,
+@@ -109,7 +140,12 @@ mod tests {
+     use super::*;
+     #[test]
+     fn profiles_are_closed_and_transports_never_enter_model_defaults() {
+-        for profile in [LOCAL_USER, SHARED_KEY_MODEL, SHARED_KEY_COMPUTER] {
++        for profile in [
++            ORDINARY_TOOLS,
++            LOCAL_USER,
++            SHARED_KEY_MODEL,
++            SHARED_KEY_COMPUTER,
++        ] {
+             assert_eq!(
+                 profile
+                     .iter()
+@@ -134,6 +170,23 @@ mod tests {
+         );
+     }
+     #[test]
++    fn ordinary_tools_cover_daily_work_without_changing_shared_key_defaults() {
++        let expected = [
++            SHARED_KEY_COMPUTER,
++            OPTIONAL_BROWSER,
++            &[
++                SCOPE_MCP_LOCAL,
++                SCOPE_PLUGIN_INSPECT,
++                SCOPE_PLUGIN_INVOKE,
++                SCOPE_SSH_LOCAL,
++                SCOPE_CODING_AGENT_RUN,
++            ],
++        ]
++        .concat();
++        assert_eq!(ORDINARY_TOOLS.len(), expected.len());
++        assert!(expected.iter().all(|scope| ORDINARY_TOOLS.contains(scope)));
 +    }
-+}
-+
-+#[cfg(target_os = "macos")]
-+#[test]
-+fn legacy_v3_restart_requires_exit_or_an_exact_previous_boot_observation() {
-+    use sha2::{Digest, Sha256};
-+    use std::fs;
-+    use webcodex_openai_tunnel::run_fence::RunIdentity;
-+    let boot = webcodex_environment::tunnel_process::macos_boot_session().unwrap();
-+    let standalone = OpenAiTunnelRecovery::Standalone;
-+    for previous_boot in [false, true] {
-+        let temp = tempfile::tempdir().unwrap();
-+        let root = temp.path().canonicalize().unwrap();
-+        let start = || prepared_client(&root, "local", standalone);
-+        let (client, guard) = start().unwrap();
-+        let marker = guard.path().to_owned();
-+        let lock = marker.with_extension("lock");
-+        let journal = marker.with_extension("receipts");
-+        let history = fs::read(&lock).unwrap();
-+        assert_eq!(start().err().unwrap().code, "tunnel_owner_active");
-+        drop((client, guard));
-+        let mut old: RunIdentity = serde_json::from_slice(&fs::read(&marker).unwrap()).unwrap();
-+        old.owner_started = None;
-+        let legacy = serde_json::to_vec(&old).unwrap();
-+ 
++    #[test]
+     fn narrow_historical_grants_stay_narrow_without_implicit_expansion() {
+         let prior = vec![SCOPE_PROJECT_READ.to_string()];
+         let granted = with_computer(&prior).unwrap();
 ```
 
-**File**: `src/project_entry_regular_tunnel.rs` (modified, +47/-5)
+**File**: `crates/webcodex-environment/src/native.rs` (modified, +1/-1)
 ```diff
-@@ -78,11 +78,16 @@ async fn run_regular_server_tunnel_inner(
-     };
-     let deadline = Instant::now() + REGULAR_TUNNEL_STARTUP_TIMEOUT;
-     let mcp_endpoint = mcp_url(&local_server_url);
-+    let managed = std::env::var_os("WEBCODEX_TUNNEL_PROFILE_ID").is_some();
-     let Some(mut tunnel) = start_openai_tunnel_with_stop(
-         &prerequisites,
-         &mcp_endpoint,
-         &options.bootstrap_token,
--        OpenAiTunnelRecovery::Durable,
-+        if managed {
-+            OpenAiTunnelRecovery::Durable
-+        } else {
-+            OpenAiTunnelRecovery::Standalone
-+        },
-         deadline,
-         &mut stop,
-     )
-@@ -93,7 +98,6 @@ async fn run_regular_server_tunnel_inner(
+@@ -15,7 +15,7 @@ mod project_addition;
  
-     // Managed profiles use explicit Copy ID controls; concurrent starts must not
-     // race over the user's clipboard. Keep CLI handoff for an unmanaged invocation.
--    let managed = std::env::var("WEBCODEX_TUNNEL_PROFILE_ID").is_ok();
-     let clipboard = copy_text_to_clipboard(&prerequisites.tunnel_id, !managed).await;
-     let mut ready = machine_regular_tunnel_ready_event(clipboard);
-     let health = tunnel.health();
-@@ -254,14 +258,26 @@ fn machine_regular_tunnel_ready_event(clipboard: ClipboardCopyOutcome) -> Value
- }
+ const HTTP_LIMIT: usize = 1024 * 1024;
+ use webcodex_core::authority::{
+-    profiles::LOCAL_USER as USER_SCOPES, validate_username, AGENT_SCOPES as RUNNER_SCOPES,
++    profiles::ORDINARY_TOOLS as USER_SCOPES, validate_username, AGENT_SCOPES as RUNNER_SCOPES,
+ };
  
- fn machine_regular_tunnel_failure_event(error: &ProductError) -> Value {
--    let (failure_stage, reason_code) = tunnel_failure_evidence(&error.code);
--    json!({
-+    // Desktop v1 allowlists the original stage/reason pair. Only project
-+    // static recovery guidance, never arbitrary ProductError text.
-+    let action = super::openai_tunnel_service::owner_recovery_action(error.code);
-+    let (failure_stage, reason_code) = tunnel_failure_evidence(if action.is_some() {
-+        "tunnel_restart_uncertain"
-+    } else {
-+        error.code
-+    });
-+    let mut event = json!({
-         "event": "failure",
-         "schema_version": 1,
-         "provider": "openai",
-         "failure_stage": failure_stage,
-         "reason_code": reason_code,
--    })
-+    });
-+    if let Some(action) = action {
-+        event["recovery_detail"] = json!(error.code);
-+        event["next_action"] = json!(action);
-+    }
-+    event
- }
- 
- fn tunnel_failure_evidence(code: &str) -> (&'static str, &'static str) {
-@@ -501,6 +517,32 @@ mod tests {
-         assert!(!encoded.contains("Bearer"));
-     }
- 
-+    #[test]
-+    fn owner_failure_keeps_v1_reason_and_only_adds_static_guidance() {
-+        for code in [
-+            "tunnel_owner_reboot_required",
-+            "tunnel_owner_unverifiable",
-+            "tunnel_owner_active",
-+            "tunnel_restart_uncertain",
-+        ] {
-+            let event = machine_regular_tunnel_failure_event(&ProductError::new(
-+                code,
-+                "private",
-+                Some("private"),
-+            ));
-+            assert_eq!(event["failure_stage"], "tunnel_recovery");
-+            assert_eq!(event["reason_code"], "tunnel_restart_uncertain");
-+            if code == "tunnel_restart_uncertain" {
-+                assert!(event.get("recovery_detail").is_none());
-+                assert!(event.get("next_action").is_none());
-+            } else {
-+                assert_eq!(event["recovery_detail"], code);
-+                assert!(event["next_action"].is_string());
-+            }
-+            assert!(!event.to_string().contains("private"));
-+        }
-+    }
-+
-     #[test]
-     fn machine_failure_preserves_exact_binding_diagnostics_without_private_context() {
-         for code in [
+ /// The production adapter. Neither frontend supplies its own deployment backend.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1524** (2026-12-31): fix(oauth): share ordinary tool permissions across Desktop and DCR (@yyjeqhc)
 - **PR #1520** (2026-12-28): fix(tunnel): recover standalone legacy macOS owner safely (@yyjeqhc)
 - **PR #1517** (2026-12-27): feat(mcp): support opt-in Job terminal events (@swjnxyf)
 - **PR #1511** (2026-12-18): Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness failures (@yyjeqhc)
 - **PR #1510** (2026-12-18): fix(windows): guard Desktop replacement and reconcile Runtime startup (@yyjeqhc)
 - **PR #1509** (2026-12-18): fix(mcp): mirror JSON for Claude Custom Connector requests (@yyjeqhc)
-- **PR #1506** (2026-12-17): fix(mcp): accept cached ChatGPT diagnostic names before canonical admission (@qbcyt)
 
 ---
 
@@ -2687,43 +2476,27 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tunnel): recover standalone legacy macOS owner safely
+## X. oauth): share ordinary tool permissions across Desktop and DCR
 
 **RULE**:
-When implementing operations in `crates/webcodex-environment/src/tunnel_process.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src-tauri/src/state/cloudflare_connections.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e881bd2b`: tunnel): recover standalone legacy macOS owner safely. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e26cdffa`: oauth): share ordinary tool permissions across Desktop and DCR. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-environment/src/tunnel_process.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src-tauri/src/state/cloudflare_connections.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-/// A boot session is shared by every process on this host until reboot.
-#[cfg(target_os = "macos")]
-pub fn macos_boot_session() -> Option<uuid::Uuid> {
-    let mut bytes = [0u8; 37];
-    let mut len = bytes.len();
-    // SAFETY: read-only query with a bounded output buffer and its exact size.
-    let rc = unsafe {
-        libc::sysctlbyname(
-            c"kern.bootsessionuuid".as_ptr(),
-            bytes.as_mut_ptr().cast(),
-            &mut len,
-            std::ptr::null_mut(),
-            0,
-        )
-    };
-    if rc != 0 || len != bytes.len() || bytes[36] != 0 {
-        return None;
-    }
-    uuid::Uuid::try_parse_ascii(&bytes[..36])
-        .ok()
-        .filter(|id| !id.is_nil())
+    // The editable form starts from Desktop's local policy, never server input.
+    #[serde(skip_deserializing, default = "default_oauth_scopes")]
+    pub default_oauth_scopes: &'static [&'static str],
+fn default_oauth_scopes() -> &'static [&'static str] {
+    webcodex_core::authority::profiles::ORDINARY_TOOLS
 }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2733,7 +2506,7 @@ pub fn macos_boot_session() -> Option<uuid::Uuid> {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e881bd2b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e26cdffa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

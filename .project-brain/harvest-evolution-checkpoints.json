@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T05:35:38.496Z",
+  "last_updated": "2027-01-01T05:53:47.618Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -18,7 +18,7 @@
       "staged_for_review": 1
     },
     "yyjeqhc-webcodex-learnings.md": {
-      "processed_at": "2026-12-28T05:36:59.883Z",
+      "processed_at": "2027-01-01T05:53:40.073Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3038,7 +3038,7 @@
       "staged_for_review": 0
     },
     "goodrain-rainbond-learnings.md": {
-      "processed_at": "2026-12-30T23:04:22.569Z",
+      "processed_at": "2027-01-01T05:53:44.662Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3933,7 +3933,7 @@
       "staged_for_review": 1
     },
     "hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md": {
-      "processed_at": "2026-12-17T23:30:37.354Z",
+      "processed_at": "2027-01-01T05:53:43.442Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15243,
+  "total_dossiers_evaluated": 15246,
   "total_canonical_promoted": 1322,
-  "total_staged_for_review": 11291
+  "total_staged_for_review": 11293
 }

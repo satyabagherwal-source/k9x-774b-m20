@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-VUPS",
-    "timestamp": "2026-12-30T04:55:22.432Z",
-    "repository": "chocoford/ExcalidrawZ",
-    "learningId": "learn-github-chocoford-excalidrawz",
-    "contentHash": "ebfc85c0ca24378a2392641c96b82ea5e46e9111f3e8c6618795e55cd00cade0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-VWGP",
-    "timestamp": "2026-12-30T04:55:24.697Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "afbd0d6df84a74f045db3ae3e1de39bb0f22fc2c275118f222f04c3b1cd7db68",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-W0O7",
-    "timestamp": "2026-12-30T04:55:30.151Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "2d2a45716089e786c01ebaf4c9dd64580a6735054ea53260dba329ade046149c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-W0RV",
-    "timestamp": "2026-12-30T04:55:30.283Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "c5cf6a985b8e34dfbe53a83d90a0c5e85813a44778a514c5444a074600ac5ac3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-DZ3Y",
     "timestamp": "2026-12-30T05:09:27.934Z",
     "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
@@ -7490,6 +7430,66 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "c1050f200ba4fa247b50e04ccddd69ffdbf48124e042713a29c9ea7e9835488e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-U3QA",
+    "timestamp": "2027-01-01T05:53:20.482Z",
+    "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
+    "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
+    "contentHash": "5180b67379e6ecc2be6d863af8ba040f85ddec9878c9e8399d7296bb89bd1dc8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-U4ZU",
+    "timestamp": "2027-01-01T05:53:22.122Z",
+    "repository": "yyjeqhc/webcodex",
+    "learningId": "learn-github-yyjeqhc-webcodex",
+    "contentHash": "fb2db1a628842c7f5f74443cf91ab5dce45f53038a7eb570d3df1e5479fca657",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-UBXB",
+    "timestamp": "2027-01-01T05:53:31.103Z",
+    "repository": "goodrain/rainbond",
+    "learningId": "learn-github-goodrain-rainbond",
+    "contentHash": "5fce1c956ed3de9551c1ec982aa1d3aa01e538c3ec4ef9bb07cf3db69ebf4058",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-UF2G",
+    "timestamp": "2027-01-01T05:53:35.176Z",
+    "repository": "RediSearch/RediSearch",
+    "learningId": "learn-github-redisearch-redisearch",
+    "contentHash": "b5cfc56ca700c2c558206e43fe3c656fb8101acda51a958b9d42ca68cefd339a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
