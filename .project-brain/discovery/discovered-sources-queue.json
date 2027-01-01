@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T11:41:08.750Z",
+  "updated_at": "2027-01-01T11:56:37.313Z",
   "stats": {
-    "total_discovered": 25352,
-    "approved_pending_harvest": 24112,
+    "total_discovered": 25356,
+    "approved_pending_harvest": 24116,
     "harvested_count": 0,
     "rejected_count": 1240,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24102,
+      "COMMUNITY_AND_EXPERT": 24106,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -549100,6 +549100,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
         "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-0EF7BE1CCA98": {
+      "id": "SRC-0EF7BE1CCA98",
+      "url": "https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.3...v7.5.4",
+      "title": "https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.3...v7.5.4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:56:36.324Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md",
+        "fileName": "lottie-react-native-lottie-react-native-learnings.md"
+      }
+    },
+    "SRC-601D5D53D25E": {
+      "id": "SRC-601D5D53D25E",
+      "url": "https://github.com/lottie-react-native/lottie-react-native/issues/1503",
+      "title": "https://github.com/lottie-react-native/lottie-react-native/issues/1503",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:56:36.662Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md",
+        "fileName": "lottie-react-native-lottie-react-native-learnings.md"
+      }
+    },
+    "SRC-E3C5181EA61D": {
+      "id": "SRC-E3C5181EA61D",
+      "url": "https://github.com/lottie-react-native/lottie-react-native/commit/20926d0789d92f8b791e0ef3d6e597101f476500",
+      "title": "https://github.com/lottie-react-native/lottie-react-native/commit/20926d0789d92f8b791e0ef3d6e597101f476500",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:56:36.993Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md",
+        "fileName": "lottie-react-native-lottie-react-native-learnings.md"
+      }
+    },
+    "SRC-9A2EAE5F115C": {
+      "id": "SRC-9A2EAE5F115C",
+      "url": "https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.2...v7.5.3",
+      "title": "https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.2...v7.5.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:56:37.313Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md",
+        "fileName": "lottie-react-native-lottie-react-native-learnings.md"
       }
     }
   }

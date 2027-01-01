@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T11:41:15.172Z",
-  "total_records": 5171,
+  "last_updated": "2027-01-01T11:56:43.270Z",
+  "total_records": 5172,
   "domains": {
     "A": {
       "total": 66,
@@ -2818,7 +2818,7 @@
       ]
     },
     "H": {
-      "total": 1430,
+      "total": 1431,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4249,7 +4249,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learni",
         "domain_intelligence-technical-construction-intelligence-sliderforthewin-looped-qwen3-8-27b-core-inva",
         "DOM-H-38990171",
-        "domain_intelligence-technical-construction-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learni"
+        "domain_intelligence-technical-construction-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learni",
+        "DOM-H-8F14326C"
       ]
     },
     "I": {
@@ -24846,8 +24847,8 @@
       "title": "Technical Construction Intelligence: lottie-react-native/lottie-react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lottie-react-native-lottie-react-native-technical-construction-intelligence-lott.md",
       "repository": "lottie-react-native/lottie-react-native",
-      "content_hash": "9f1a82410a2c6f4a6d6436e1c1e1fab1c9232e5af1debb9ad23a740a2269766a",
-      "created_at": "2026-12-25T09:57:37.322Z"
+      "content_hash": "27f97e1d274ba2d9f61e362f00f5eab0ae58e625ab090c0a1865e422899d6f0d",
+      "created_at": "2027-01-01T11:55:56.292Z"
     },
     "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-core-invariants",
@@ -24915,8 +24916,8 @@
       "title": "Technical Construction Intelligence: lottie-react-native-lottie-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lottie-react-native-lottie-react-native-learnings-technical-construction-intelli.md",
       "repository": "lottie-react-native-lottie-react-native-learnings",
-      "content_hash": "2a7eacc9b04c40ce98d75dae80e075fd2215b30462d45baa51b9d652773035a8",
-      "created_at": "2026-12-25T10:01:42.835Z"
+      "content_hash": "29927f5f6c5042d103cf9c55797db73c59c0ed49c43cbfbe5987ccdc76352387",
+      "created_at": "2027-01-01T11:56:38.649Z"
     },
     "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-learnings-core-invariants",
@@ -26342,8 +26343,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "629d819c19cc2e540cecf206de07daebde7a815cedee81459d3b9c6c993f44fb",
-      "created_at": "2027-01-01T10:06:50.461Z"
+      "content_hash": "cca283f995dac4c397b363273f1146c3b3ec2d7339bce031ab298671f1d00272",
+      "created_at": "2027-01-01T11:56:43.270Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -54581,8 +54582,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Inkling-2-Mini-pi-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-research-knowledge-intelligence-harness.md",
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-      "content_hash": "dee70ff31435879bedae2598c13829132b34e11337bbe6658bd5f5fae60fdf73",
-      "created_at": "2026-12-18T04:14:13.966Z"
+      "content_hash": "91bda19bf99d69dc444f35f84f310ca2ce100c7bedaa06eae418c01c19a359b9",
+      "created_at": "2027-01-01T11:55:48.871Z"
     },
     "DOM-D-41170248": {
       "record_id": "DOM-D-41170248",
@@ -54632,8 +54633,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-inkling-2-mini-pi-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-learnings-research-knowledge-intelligen.md",
       "repository": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings",
-      "content_hash": "7484aad56f36f21b8d680d26f2def62e10fdda9c1418f2c0afe10b76e3e6fa7d",
-      "created_at": "2026-12-18T04:14:34.663Z"
+      "content_hash": "4e5759e8b9b915ba3a1adfa3efd84d095d06e164e01beb09b86f597e0761f407",
+      "created_at": "2027-01-01T11:56:00.542Z"
     },
     "DOM-H-80E0B335": {
       "record_id": "DOM-H-80E0B335",
@@ -94621,6 +94622,48 @@
       "repository": "babysor-unithroat-learnings",
       "content_hash": "98cc012b84b08bac596e08beed0b3fc287526a168001bc3e6e4fe94fb727f1e0",
       "created_at": "2027-01-01T11:41:10.117Z"
+    },
+    "DOM-H-8F14326C": {
+      "record_id": "DOM-H-8F14326C",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "release 7.5.4 [skip ci]",
+      "content": "When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lottie-react-native/lottie-react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "4ac11ec981e0af2280eb6d1b40ba4a5fced33bd1320da7b56b5bde79fa610688",
+      "summary": "Prevents defects observed in production commit `abc657b2`: release 7.5.4 [skip ci]. Unvalidated execution paths cause runtime exceptions, ra -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "provenance": {
+        "source_uri": "project://lottie-react-native-lottie-react-native/lottie-react-native-lottie-react-native-learnings.md",
+        "source_version": "abc657b2",
+        "observed_at": "2027-01-01T11:55:53.981Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lottie-react-native-lottie-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of lottie-react-native-lottie-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T11:56:35.411Z"
     }
   }
 }

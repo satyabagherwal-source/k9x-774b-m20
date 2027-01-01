@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T11:40:55.394Z",
+  "last_updated": "2027-01-01T11:55:55.284Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12187,14 +12187,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
-      "content_hash": "cda75a07a589987912ca24dd1432a8bfdfbc2bbe839fb243de45f2d7a89e34a4",
-      "verified_at": "2026-12-25T09:57:35.650Z",
+      "content_hash": "1c908dcb6705646ec7af543b17d78b8f002c9251a89f1127cc960f37a39ebeb3",
+      "verified_at": "2027-01-01T11:55:55.283Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T09:57:35.650Z"
+      "last_updated": "2027-01-01T11:55:55.283Z"
     },
     "react-native-maps/react-native-maps": {
       "repository": "react-native-maps/react-native-maps",
@@ -20872,14 +20872,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "5a28371e100f522df7f8cee6d9080a0d2dd3158ec667c795790b9a14ac5d280d",
-      "verified_at": "2026-12-18T04:14:13.652Z",
+      "content_hash": "45b09eada4f49c512cf4b5da4ad43ed3096a45beb658ba1ab480ecff3a47c359",
+      "verified_at": "2027-01-01T11:55:48.396Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:14:13.652Z"
+      "last_updated": "2027-01-01T11:55:48.396Z"
     },
     "netease-youdao/LobsterAI": {
       "repository": "netease-youdao/LobsterAI",

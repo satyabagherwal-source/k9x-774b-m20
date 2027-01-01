@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-M7R9",
-    "timestamp": "2026-12-30T11:19:47.397Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "0ebc89e3d332fe6f019dbc49dd57f744f8269f165a848d31f3ed8869fbb7c05f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-LY7L",
-    "timestamp": "2026-12-30T11:47:34.641Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "fcf39a70b0cdeada1756d95f327a6d7414689309c1fe0b2670fb44162f9d6e2f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-LYV6",
     "timestamp": "2026-12-30T11:47:35.490Z",
     "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
@@ -7492,6 +7462,36 @@
     "contentHash": "029896da30c856a1cf34a0941e70f9269672b63a85c4a5a96a97202fe7705161",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-S8IF",
+    "timestamp": "2027-01-01T11:55:48.375Z",
+    "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+    "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+    "contentHash": "45b09eada4f49c512cf4b5da4ad43ed3096a45beb658ba1ab480ecff3a47c359",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-SDPZ",
+    "timestamp": "2027-01-01T11:55:55.127Z",
+    "repository": "lottie-react-native/lottie-react-native",
+    "learningId": "learn-github-lottie-react-native-lottie-react-native",
+    "contentHash": "1c908dcb6705646ec7af543b17d78b8f002c9251a89f1127cc960f37a39ebeb3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

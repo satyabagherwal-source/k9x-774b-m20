@@ -8103,10 +8103,10 @@
     "repository": "lottie-react-native/lottie-react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/lottie-react-native/lottie-react-native",
-    "sourceVersion": "5450bcfc",
+    "sourceVersion": "abc657b2",
     "license": "Apache-2.0",
-    "contentHash": "cda75a07a589987912ca24dd1432a8bfdfbc2bbe839fb243de45f2d7a89e34a4",
-    "lastHarvestedAt": "2026-12-25T09:57:35.640Z",
+    "contentHash": "1c908dcb6705646ec7af543b17d78b8f002c9251a89f1127cc960f37a39ebeb3",
+    "lastHarvestedAt": "2027-01-01T11:55:55.136Z",
     "learningId": "learn-github-lottie-react-native-lottie-react-native"
   },
   "react-native-maps-react-native-maps": {
@@ -13805,8 +13805,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
     "sourceVersion": "hf-harness-hub-inkling-2-mini-pi-adapted",
     "license": "Open-Source",
-    "contentHash": "5a28371e100f522df7f8cee6d9080a0d2dd3158ec667c795790b9a14ac5d280d",
-    "lastHarvestedAt": "2026-12-18T04:14:13.638Z",
+    "contentHash": "45b09eada4f49c512cf4b5da4ad43ed3096a45beb658ba1ab480ecff3a47c359",
+    "lastHarvestedAt": "2027-01-01T11:55:48.383Z",
     "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted"
   },
   "netease-youdao-lobsterai": {

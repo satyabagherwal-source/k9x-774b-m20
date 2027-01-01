@@ -23398,3 +23398,6 @@ Every entry in this ledger must capture:
 | `learn-github-babysor-unithroat` | `https://github.com/babysor/UniThroat` | `5ea3ebe1` | Multi-dimensional audit evidence | 2027-01-01T11:40:37.737Z |
 | `learn-huggingface-baidu-unlimited-svg` | `https://huggingface.co/baidu/Unlimited-SVG` | `hf-baidu-u` | Multi-dimensional audit evidence | 2027-01-01T11:40:38.498Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ba638148` | Multi-dimensional audit evidence | 2027-01-01T11:40:55.380Z |
+| `learn-huggingface-harness-hub-inkling-2-mini-pi-adapted` | `https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2027-01-01T11:55:48.383Z |
+| `learn-github-lottie-react-native-lottie-react-native` | `https://github.com/lottie-react-native/lottie-react-native` | `abc657b2` | Multi-dimensional audit evidence | 2027-01-01T11:55:55.136Z |
+| `learn-dom-h-8f14326c` | `project://lottie-react-native-lottie-react-native` | `abc657b2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md` | 2027-01-01T11:56:35.512Z |

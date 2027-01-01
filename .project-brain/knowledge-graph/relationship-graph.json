@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-01T10:33:36.102Z",
+  "updated_at": "2027-01-01T11:56:35.503Z",
   "statistics": {
-    "total_nodes": 1351,
+    "total_nodes": 1352,
     "total_edges": 465,
     "domain_distribution": {
       "D": 621,
       "M": 1,
-      "H": 368,
+      "H": 369,
       "J": 46,
       "K": 126,
       "L": 43,
@@ -30106,6 +30106,28 @@
       ],
       "created_at": "2027-01-01T10:33:36.102Z",
       "updated_at": "2027-01-01T10:33:36.102Z"
+    },
+    "DOM-H-8F14326C": {
+      "id": "DOM-H-8F14326C",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "release 7.5.4 [skip ci]",
+      "summary": "Prevents defects observed in production commit `abc657b2`: release 7.5.4 [skip ci]. Unvalidated execution paths cause runtime exceptions, ra -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://lottie-react-native-lottie-react-native/lottie-react-native-lottie-react-native-learnings.md",
+        "source_version": "abc657b2",
+        "observed_at": "2027-01-01T11:55:53.981Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lottie-react-native-lottie-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2027-01-01T11:56:35.503Z",
+      "updated_at": "2027-01-01T11:56:35.503Z"
     }
   },
   "edges": [

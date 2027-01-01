@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T11:41:16.022Z",
+  "last_updated": "2027-01-01T11:56:44.192Z",
   "total_verified_learnings": 9465,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43841,
+  "total_items": 43842,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "811ae7c68ceb76acc473443f0e3bcef75ae5ce6476ae57a3161136b3cfc66598",
+      "content_hash": "e8cdd1507a3b3f2a23629cec71d5f928691f3cecb9df85698d05d26f857fb6f7",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T10:06:50.879Z"
+      "persisted_at": "2027-01-01T11:56:43.765Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9959d46a655d3d083dd8dfd68df26065781055f3de14bd18449c4a80b4bdf853",
+      "content_hash": "5ac7d4c1877b0d4b1efa7e745dd2a322629f8aff8952e5773e7a14e7e65d9a07",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T10:06:51.238Z"
+      "persisted_at": "2027-01-01T11:56:44.192Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -271871,8 +271871,8 @@
       "slug": "lottie-react-native-lottie-react-native",
       "platform": "github",
       "source_url": "https://github.com/lottie-react-native/lottie-react-native",
-      "source_version": "5450bcfc",
-      "content_hash": "cda75a07a589987912ca24dd1432a8bfdfbc2bbe839fb243de45f2d7a89e34a4",
+      "source_version": "abc657b2",
+      "content_hash": "1c908dcb6705646ec7af543b17d78b8f002c9251a89f1127cc960f37a39ebeb3",
       "dossier_path": "07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md",
       "promoted_rules": [
@@ -271907,7 +271907,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T09:57:35.185Z",
+      "verified_at": "2027-01-01T11:55:54.570Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271949,10 +271949,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lottie-react-native-lottie-react-native-technical-construction-intelligence-lott.md",
       "title": "Technical Construction Intelligence: lottie-react-native/lottie-react-native Core Invariants",
       "repository": "lottie-react-native/lottie-react-native",
-      "source_version": "5450bcfc",
-      "content_hash": "9f1a82410a2c6f4a6d6436e1c1e1fab1c9232e5af1debb9ad23a740a2269766a",
+      "source_version": "abc657b2",
+      "content_hash": "27f97e1d274ba2d9f61e362f00f5eab0ae58e625ab090c0a1865e422899d6f0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T09:57:37.322Z"
+      "persisted_at": "2027-01-01T11:55:56.292Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lottie-react-native-lottie-rea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lottie-react-native-lottie-rea",
@@ -271962,9 +271962,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lottie-react-native-lottie-react-native-learnings",
       "repository": "lottie-react-native-lottie-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7b411fb7705133492436b2556193bdc741ed09ed56bcd54d6b0bcfd7f94492c",
+      "content_hash": "60cc99ab42eb8508e1ec05cb35ffc504797f10be2ad44fca07b6f37d2441f7b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T10:01:43.301Z"
+      "persisted_at": "2027-01-01T11:56:39.221Z"
     },
     "learn-github-goodrain-rainbond": {
       "learning_id": "learn-github-goodrain-rainbond",
@@ -272263,9 +272263,9 @@
       "title": "Technical Construction Intelligence: lottie-react-native-lottie-react-native-learnings Core Invariants",
       "repository": "lottie-react-native-lottie-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a7eacc9b04c40ce98d75dae80e075fd2215b30462d45baa51b9d652773035a8",
+      "content_hash": "29927f5f6c5042d103cf9c55797db73c59c0ed49c43cbfbe5987ccdc76352387",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T10:01:42.835Z"
+      "persisted_at": "2027-01-01T11:56:38.649Z"
     },
     "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-learnings-core-invariants",
@@ -278325,9 +278325,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "629d819c19cc2e540cecf206de07daebde7a815cedee81459d3b9c6c993f44fb",
+      "content_hash": "cca283f995dac4c397b363273f1146c3b3ec2d7339bce031ab298671f1d00272",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T10:06:50.461Z"
+      "persisted_at": "2027-01-01T11:56:43.270Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -415206,7 +415206,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
       "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "5a28371e100f522df7f8cee6d9080a0d2dd3158ec667c795790b9a14ac5d280d",
+      "content_hash": "45b09eada4f49c512cf4b5da4ad43ed3096a45beb658ba1ab480ecff3a47c359",
       "dossier_path": "07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
       "promoted_rules": [],
@@ -415215,7 +415215,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T04:14:13.235Z",
+      "verified_at": "2027-01-01T11:55:47.815Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -415232,9 +415232,9 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Inkling-2-Mini-pi-adapted Core Invariants",
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
       "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "dee70ff31435879bedae2598c13829132b34e11337bbe6658bd5f5fae60fdf73",
+      "content_hash": "91bda19bf99d69dc444f35f84f310ca2ce100c7bedaa06eae418c01c19a359b9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T04:14:13.966Z"
+      "persisted_at": "2027-01-01T11:55:48.871Z"
     },
     "rule-11517": {
       "learning_id": "rule-11517",
@@ -415296,9 +415296,9 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-inkling-2-mini-pi-adapted-learnings Core Invariants",
       "repository": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings",
       "source_version": "HEAD",
-      "content_hash": "7484aad56f36f21b8d680d26f2def62e10fdda9c1418f2c0afe10b76e3e6fa7d",
+      "content_hash": "4e5759e8b9b915ba3a1adfa3efd84d095d06e164e01beb09b86f597e0761f407",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T04:14:34.663Z"
+      "persisted_at": "2027-01-01T11:56:00.542Z"
     },
     "candidate_directive-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates": {
       "item_id": "candidate_directive-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates",
@@ -602824,13 +602824,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-W3H4-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TDKO-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba2a1f26ca675b7ce42a1a1ca8bfc412d5523b26ffcf685219ad4738fa7a593d",
+      "content_hash": "1b4cf179e9b6d0659dc30a5a7b7b42dd7f313e5d02bfccfc420d7fa3904fb91c",
       "domain_letter": "D",
-      "persisted_at": "2027-01-01T10:06:50.009Z"
+      "persisted_at": "2027-01-01T11:56:41.611Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -619173,6 +619173,18 @@
       "content_hash": "90ba536829b4edd30c9af77ce8f13e5fc13da19679f9c8dc8ffa895f3a47fc19",
       "domain_letter": "K",
       "persisted_at": "2027-01-01T11:41:10.567Z"
+    },
+    "candidate_directive-release-7-5-4-skip-ci": {
+      "item_id": "candidate_directive-release-7-5-4-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TATQ-release-7-5-4-skip-ci.md",
+      "title": "release 7.5.4 [skip ci]",
+      "repository": "lottie-react-native-lottie-react-native-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad2c9525261196a63d49ef86ab6993dfd794be074ae402d6c09608a028573296",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T11:56:38.031Z"
     }
   },
   "ai-builder-brain": {
