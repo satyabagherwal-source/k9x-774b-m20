@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-XTNU",
-    "timestamp": "2026-12-30T20:48:41.322Z",
-    "repository": "streetwriters/notesnook",
-    "learningId": "learn-github-streetwriters-notesnook",
-    "contentHash": "73de4a0bce86c7fb4ab037a9dc967d5037941ff10f841f1fdc2b0bb4ba8b7419",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-Y0SM",
-    "timestamp": "2026-12-30T20:48:50.566Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3f39f2d8e85af492ff5d15367f20059552b9bb4a91f405f16dc16bfed2d25795",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-Y0YQ",
     "timestamp": "2026-12-30T20:48:50.786Z",
     "repository": "tursodatabase/libsql",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "5a4e6eb43b3050ece05bd6bc3e484ca820551d9874701a0d2fe5384718370d4c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-3XD0",
+    "timestamp": "2027-01-01T22:48:44.964Z",
+    "repository": "Alibaba-NLP/gte-multilingual-base",
+    "learningId": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
+    "contentHash": "121ed0c8b7e778e9d2d7d0eeceb3825b22d54a4ca18e30c540510da631d4b94e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-4AYH",
+    "timestamp": "2027-01-01T22:49:02.585Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "e334622ff6224da4ef5e46feaf88cb2e1753b4a2d86f741659981e663accf325",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

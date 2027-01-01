@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T22:31:41.493Z",
+  "last_updated": "2027-01-01T22:49:02.606Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "9df83e33ef77b150f345c9c874623b2e13d43b1b99f46e5ebec200a69a24548a",
-      "verified_at": "2027-01-01T21:43:50.100Z",
+      "content_hash": "e334622ff6224da4ef5e46feaf88cb2e1753b4a2d86f741659981e663accf325",
+      "verified_at": "2027-01-01T22:49:02.605Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T21:43:50.100Z"
+      "last_updated": "2027-01-01T22:49:02.605Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -21877,14 +21877,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
-      "content_hash": "deb9afd7361b0712c2a202b5a4bc1cda7b6f87f0f6480b0b7cee238f8e6f0b75",
-      "verified_at": "2026-12-18T13:54:34.380Z",
+      "content_hash": "121ed0c8b7e778e9d2d7d0eeceb3825b22d54a4ca18e30c540510da631d4b94e",
+      "verified_at": "2027-01-01T22:48:44.984Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T13:54:34.380Z"
+      "last_updated": "2027-01-01T22:48:44.984Z"
     },
     "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA": {
       "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d2480a0f",
+    "sourceVersion": "bcd34c37",
     "license": "Apache-2.0",
-    "contentHash": "9df83e33ef77b150f345c9c874623b2e13d43b1b99f46e5ebec200a69a24548a",
-    "lastHarvestedAt": "2027-01-01T21:43:50.089Z",
+    "contentHash": "e334622ff6224da4ef5e46feaf88cb2e1753b4a2d86f741659981e663accf325",
+    "lastHarvestedAt": "2027-01-01T22:49:02.592Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -14455,8 +14455,8 @@
     "sourceUrl": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
     "sourceVersion": "hf-alibaba-nlp-gte-multilingual-base",
     "license": "Open-Source",
-    "contentHash": "deb9afd7361b0712c2a202b5a4bc1cda7b6f87f0f6480b0b7cee238f8e6f0b75",
-    "lastHarvestedAt": "2026-12-18T13:54:34.353Z",
+    "contentHash": "121ed0c8b7e778e9d2d7d0eeceb3825b22d54a4ca18e30c540510da631d4b94e",
+    "lastHarvestedAt": "2027-01-01T22:48:44.971Z",
     "learningId": "learn-huggingface-alibaba-nlp-gte-multilingual-base"
   },
   "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora": {

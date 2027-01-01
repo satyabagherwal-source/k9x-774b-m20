@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T22:31:50.731Z",
+  "last_updated": "2027-01-01T22:49:17.251Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2027-01-01T21:10:27.110Z",
+      "processed_at": "2027-01-01T22:49:13.640Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2027-01-01T19:30:48.025Z",
+      "processed_at": "2027-01-01T22:49:09.261Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4608,7 +4608,7 @@
       "staged_for_review": 1
     },
     "hf-alibaba-nlp-gte-multilingual-base-learnings.md": {
-      "processed_at": "2026-12-18T13:55:41.229Z",
+      "processed_at": "2027-01-01T22:49:07.939Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5603,7 +5603,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15402,
+  "total_dossiers_evaluated": 15405,
   "total_canonical_promoted": 1336,
-  "total_staged_for_review": 11390
+  "total_staged_for_review": 11392
 }

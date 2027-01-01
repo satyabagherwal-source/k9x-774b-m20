@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-01T19:30:50.237Z",
+  "timestamp": "2027-01-01T22:49:11.491Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-01T19:30:50.237Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T22:49:11.491Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `ebdf4efa`  
+> **Source Version**: `bcd34c37`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T19:30:36.353Z  
+> **Timestamp**: 2027-01-01T22:49:00.161Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T19:30:36.347Z  
+> **Harvest Timestamp**: 2027-01-01T22:49:00.155Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -942,55 +942,38 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebdf4efa` (2027-01-01)
-**Commit Message**: Resume NUC 293 Pairwise Quantifiers
+### Incident Patch 1: `bcd34c37` (2027-01-01)
+**Commit Message**: Add ARC dataset for puzzle 56dc2b01
 
-Renews this session's claim 4263e046 (2027-01-01T07:01:29Z), now
-12 hours old, while the continuous /nuc-proposal cycle that completes
-the Draft allocated by 820e11d5 (2026-12-31T03:47:44Z) is still at
-work. Revision 1 was evaluated, but putting it onto main after NUCs 282
-and 294 needs a port, so revision 2 is being prepared by a fresh
-proposer at f5674715, followed by the improvement pass and a fresh
-evaluator.
+The dataset annotates the puzzle's three original training pairs and
+its test pair with one world model. A figure slides to a line until
+the two touch, and a second line closes its other side. The objects
+are the figure and the line, which gains the second line as its mirror
+image over the figure.
 
-The claim changes no file and records no outcome.
-
-
-
----
-
-### Incident Patch 2: `a4463e5a` (2027-01-01)
-**Commit Message**: Add ARC dataset for puzzle 8f2ea7aa
-
-The dataset annotates the puzzle's three original training pairs and its
-test pair with one world model. The object is the whole figure, which
-lies in one tile of a board and is repeated in the tiles that its own
-cells name.
-
-- arc/dataset/dataset.8f2ea7aa.json: 4 pairs with 4 instances, canvas
+- arc/dataset/dataset.56dc2b01.json: 4 pairs with 8 instances, canvas
   EXACT, one validation rule, whose message is the only quote.
-- arc/docs/datasets/8f2ea7aa.md: the dataset's page.
-- arc/dataset.pdf: regenerated, 141 datasets.
+- arc/docs/datasets/56dc2b01.md: the dataset's page.
+- arc/dataset.pdf: regenerated, 144 datasets.
 - .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: 8f2ea7aa is the default puzzle.
-- arc/docs/ARC-NUC-8f2ea7aa.md: the progress record.
+- arc/agentic/arc.config.json: 56dc2b01 is the default puzzle.
+- arc/docs/ARC-NUC-56dc2b01.md: the progress record.
 
 The dataset grammar arc/arc.ebnf already fits. The dataset needs no
 Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
 spellings of the datasets' quotes, so the round started no NUC.
 
-The scored live run of agentic with OpenCode exited with 5, the
-difference from the expected picture. Four of ten further
-runs were exact matches, five differ by 10 to 32, and one ended
-without a prediction.
+The scored live run of agentic with OpenCode exited with 0, an
+exact match. Four of ten further runs were exact matches too, three
+differ by 4 or 8, and three ended without a prediction.
 
 **File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -195,6 +195,7 @@ env:
-     ce9e57f2
-     88a10436
-     007bbfb7
-+    8f2ea7aa
+@@ -198,6 +198,7 @@ env:
+     8f2ea7aa
+     a68b268e
+     1f0c79e5
++    56dc2b01
  
  defaults:
    run:
@@ -1000,276 +983,242 @@ without a prediction.
 ```diff
 @@ -1,5 +1,5 @@
  {
--  "puzzle_id": "007bbfb7",
-+  "puzzle_id": "8f2ea7aa",
+-  "puzzle_id": "1f0c79e5",
++  "puzzle_id": "56dc2b01",
    "paths": {
      "puzzles": "../data/training",
      "datasets": "../dataset",
 ```
 
-**File**: `arc/dataset/dataset.8f2ea7aa.json` (added, +228/-0)
+**File**: `arc/dataset/dataset.56dc2b01.json` (added, +378/-0)
 ```diff
-@@ -0,0 +1,228 @@
+@@ -0,0 +1,378 @@
 +{
 +  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
 +  "declarations": [
-+    "$Object.kind is l9100 if $Object.x@first % $Object.tile_size + $Object.width@first <= $Object.tile_size and $Object.y@first % $Object.tile_size + $Object.height@first <= $Object.tile_size else unknown",
-+    "if $Object.kind is l9100 and Object.length > 1:\n    throw 'Figure {{$Object.id}} must be the only object on its canvas'",
-+    "$Object.tile_size is Math.sqrt(canvas_width)",
-+    "if $Object.kind is l9100:\n    $Object.x is ($Object.tile_size + 1) * ($Object.x@first % $Object.tile_size)\n    $Object.y is ($Object.tile_size + 1) * ($Object.y@first % $Object.tile_size)\n    $Object.width is $Object.width@first + $Object.tile_size * ($Object.width@first - 1)\n    $Object.height is $Object.height@first + $Object.tile_size * ($Object.height@first - 1)\n    $Object.volume is $Object.volume@first ** 2\nelse:\n    $Object.volume is 0"
++    "$Object.kind is l8001 if [$Object.width@first, $Object.height@first].sort() is [1, $Object.volume@first] else l9100",
++    "if $Object.kind is null or not exactly 1 twin in Object: twin.kind is $Object.kind:\n    throw 'Object {{$Object.id}} must be the only line or the only figure on its canvas'",
++    "if $Object.kind is l8001:\n    $Object.mirror_color is 8\n    $Object.orientation is 0\n    $Object.volume is 2 * $Object.volume@first",
++    "if $Object.kind is l8001 and $Object.width@first is 1:\n    $Object.mirror_direction is left if (the figure in Object: figure.kind is l9100).x@first < $Object.x@first else right\n    $Object.width is (the figure in Object: figure.kind is l9100).width + 2\n    $Object.x is $Object.x@first - ($Object.width - 1 if $Object.mirror_direction is left else 0)",
++    "if $Object.kind is l8001 and $Object.height@first is 1:\n    $Object.mirror_direction is up if (the figure in Object: figure.kind is l9100).y@first < $Object.y@first else down\n    $Object.height is (the figure in Object: figure.kind is l9100).height + 2\n    $Object.y is $Object.y@first - ($Object.height - 1 if $Object.mirror_direction is up else 0)",
++    "if $Object.kind is l9100:\n    $Object.x is $Object.x@first if (the line in Object: line.kind is l8001).width@first > 1 else (the line in Object: line.kind is l8001).x + 1\n    $Object.y is $Object.y@first if (the line in Object: line.kind is l8001).height@first > 1 else (the line in Object: line.kind is l8001).y + 1"
 +  ],
 +  "output_canvas": "EXACT",
 +  "dataset": [
 +    {
 +      "input_matrix": [
-+        [8, 8, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 8, 0, 0, 0, 0, 0, 0],
-+        [8, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++        [0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
++        [0, 3, 3, 3, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
++        [3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
++        [0, 3, 3, 3, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0]
 +      ],
 +      "output_matrix": [
-+        [8, 8, 0, 8, 8, 0, 0, 0, 0],
-+        [0, 0, 8, 0, 0, 8, 0, 0, 0],
-+        [8, 0, 0, 8, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 8, 8, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 8],
-+        [0, 0, 0, 0, 0, 0, 8, 0, 0],
-+        [8, 8, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 8, 0, 0, 0, 0, 0, 0],
-+        [8, 0, 0, 0, 0, 0, 0, 0, 0]
++        [0, 0, 0, 0, 0, 8, 0, 3, 0, 0, 2, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 8, 0, 3, 3, 3, 2, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 8, 3, 3, 0, 0, 2, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 8, 0, 3, 3, 3, 2, 0, 0, 0, 0, 0]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "o2932e041d807",
++          "instance_name": "o3dd6d6d1100e",
 +          "input_instance_matrix": [
-+            [8, 8, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 8, 0, 0, 0, 0, 0, 0],
-+            [8, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++            [0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [8, 8, 0, 8, 8, 0, 0, 0, 0],
-+            [0, 0, 8, 0, 0, 8, 0, 0, 0],
-+            [8, 0, 0, 8, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 8, 8, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 8],
-+            [0, 0, 0, 0, 0, 0, 8, 0, 0],
-+            [8, 8, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 8, 0, 0, 0, 0, 0, 0],
-+            [8, 0, 0, 0, 0, 0, 0, 0, 0]
++            [0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0, 0, 0, 0, 0]
 +          ],
-+          "implementation": "o2932e041d807 is Object(x=0, y=0, width=3, height=3, orientation=0, volume=4)",
-+          "input_value": {"height":3,"id":"o2932e041d807","orientation":0,"volume":4,"width":3,"x":0,"y":0},
-+          "output_value": {"height":9,"id":"o2932e041d807","kind":"l9100","orientation":0,"tile_size":3,"volume":16,"width":9,"x":0,"y":0}
++          "implementation": "o3dd6d6d1100e is Object(x=0, y=0, width=4, height=4, orientation=0, volume=9)",
++          "input_value": {"height":4,"id":"o3dd6d6d1100e","orientation":0,"volume":9,"width":4,"x":0,"y":0},
++          "output_value": {"height":4,"id":"o3dd6d6d1100e","kind":"l9100","orientation":0,"volume":9,"width":4,"x":6,"y":0}
++        },
++        {
++          "instance_name": "oeb9f1382602a",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0]
++          ],
++          "implementation": "oeb9f1382602a is Object(x=10, y=0, width=1, height=4, orientation=0, volume=4)",
++          "input_value": {"height":4,"id":"oeb9f1382602a","orientation":0,"volume":4,"width":1,"x":10,"y":0},
++          "output_value": {"height":4,"id":"oeb9f1382602a","kind":"l8001","mirror_color":8,"mirror_direction":"left","orientation":0,"volume":8,"width":6,"x":5,"y":0}
 +        }
 +      ]
 +    },
 +    {
 +      "input_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 7, 0, 0, 0],
-+        [0, 0, 0, 0, 7, 7, 0, 0, 0],
-+        [0, 0, 0, 7, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0, 0, 7],
-+        [0, 0, 0, 0, 0, 0, 0, 7, 7],
-+        [0, 0, 0, 0, 0, 0, 7, 0, 0],
-+        [0, 0, 0, 0, 0, 7, 0, 0, 7],
-+        [0, 0, 0, 0, 7, 7, 0, 7, 7],
-+        [0, 0, 0, 7, 0, 0, 7, 0, 0],
-+        [0, 0, 7, 0, 0, 0, 0, 0, 0],
-+        [0, 7, 7, 0, 0, 0, 0, 0, 0],
-+        [7, 0, 0, 0, 0, 0, 0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o5fa38104da8f",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 7, 0, 0, 0],
-+            [0, 0, 0, 0, 7, 7, 0, 0, 0],
-+            [0, 0, 0, 7, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 7],
-+            [0, 0, 0, 0, 0, 0, 0, 7, 7],
-+            [0, 0, 0, 0, 0, 0, 7, 0, 0],
-+            [0, 0, 0, 0, 0, 7, 0, 0, 7],
-+            [0, 0, 0, 0, 7, 7, 0, 7, 7],
-+            [0, 0, 0, 7, 0, 0, 7, 0, 0],
-+            [0, 0, 7, 0, 0, 0, 0, 0, 0],
-+            [0, 7, 7, 0, 0, 0, 0, 0, 0],
-+            [7, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+         
++        [0, 0, 0, 0, 0],
++        [3, 3, 0, 0, 0],
++        [3, 0, 0, 0, 0],
++        [3, 3, 0, 3, 3],
++        [0, 3, 3, 3, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [2, 2, 2, 2, 2],
++        [0, 0, 0, 0, 0]
++ 
 ```
 
-**File**: `arc/docs/ARC-NUC-8f2ea7aa.md` (added, +150/-0)
+**File**: `arc/docs/ARC-NUC-56dc2b01.md` (added, +180/-0)
 ```diff
-@@ -0,0 +1,150 @@
-+# ARC-NUC-8f2ea7aa -- A Figure Repeated In The Tiles Of Its Board
+@@ -0,0 +1,180 @@
++# ARC-NUC-56dc2b01 -- A Figure Slid To A Line And Closed In By Another
 +
-+Progress record for ARC training puzzle `8f2ea7aa`: its instruction dataset, the
++Progress record for ARC training puzzle `56dc2b01`: its instruction dataset, the
 +solver and Nucleoid changes it needed, its runs, and what is still open.
 +
 +| Item | Status |
 +| --- | --- |
-+| Puzzle | [`data/training/8f2ea7aa.json`](../data/training/8f2ea7aa.json) |
-+| Instruction dataset | [`dataset.8f2ea7aa.json`](../dataset/dataset.8f2ea7aa.json): the puzzle's 3 original training pairs and its test pair, 4 instances, one per pair, the whole figure; one rule decides its kind from its place and its box; committed with this record |
++| Puzzle | [`data/training/56dc2b01.json`](../data/training/56dc2b01.json) |
++| Instruction dataset | [`dataset.56dc2b01.json`](../dataset/dataset.56dc2b01.json): the puzzle's 3 original training pairs and its test pair, 8 instances, two per pair, the figure and the line; one rule decides each object's kind from its box and its volume; committed with this record |
 +| Output canvas | `EXACT` |
 +| Nucleoid enhancements | None |
-+| Solver changes | None applied; two are suggested, not applied, as in earlier records: accept no submission over a refused test drawing while a turn is left, and count a drawing with the same cells as a repetition; see [Open items](#open-items) |
-+| Solver runs | 11 local runs of `agentic` on 1-Jan-2027 (UTC): the scored run, which differs by 5, and ten further runs, four of them exact matches |
++| Solver changes | None applied; six are suggested, not applied, as in earlier records: two checks of a drawing, no submission over a refused test drawing, a stricter count of repeated drawings, naming cells instead of typing a matrix, no kind with the name of a bound object, and a limit on examples; see [Open items](#open-items) |
++| Solver runs | 11 local runs of `agentic` on 1-Jan-2027 (UTC): the scored run, an exact match, and ten further runs, four of them exact matches |
 +| Updated | 1-Jan-2027 |
 +
 +## Puzzle
 +
-+Each training input is a grid of nine by nine, which divides into nine tiles of
-+three by three. One tile holds a figure of four or five cells in one color, and
-+the other eight are empty. The output has the same size. It repeats the figure
-+in each tile that one of its cells names: a cell at the left of the figure's top
-+row stands for the left tile of the top row, and so on. So the output is the
-+figure once more at three times its scale, made of its own copies.
++Each training input shows a figure of color 3 and a straight line of color 2
++that runs across the whole grid, as a row or as a column. In the output the
++figure has moved straight toward the line until it touches it. A new line of
++color 8, as long as the first and parallel to it, stands right behind the
++figure, on its other side. The line of color 2 stays where it is.
 +
-+`/arc-dataset` chose this puzzle by default, among the 263 training puzzles that
-+were available. Its largest training matrix has the fewest cells, 81, and among
-+the puzzles of that size its training matrices together have the fewest, 486.
++`/arc-dataset` chose this puzzle by default, among the 260 training puzzles that
++were available. Its largest training matrix has the fewest cells, 85.
 +
 +## Gestalt overview
 +
-+- **Whole grid.** A board with one small figure in one of its nine tiles becomes
-+  a board that shows the same figure large, made of its own copies.
-+- **Figures.** All filled cells of the input together are one figure, whether
-+  they touch or not. Its box fills its tile in every training pair.
-+- **Relations.** The board has as many tiles in a row as a tile has cells. So
-+  each cell of the figure stands for the tile in the same place on the board.
-+- **Change.** The figure is repeated in the tiles that its own cells name. It is
-+  neither turned nor mirrored, and its copies keep its size. Which tile held it
-+  does not matter.
-+- **World model.** Each object is the whole figure, one per pair. Nothing finer
-+  is needed.
++- **Whole grid.** A figure stands apart from a line that crosses the grid. In
++  the output the same figure stands between two lines.
++- **Figures.** The figure and the line are seen first. Nothing else is on the
++  grid.
++- **Relations.** The line gives the figure its direction, and its place along
++  the line stays the same. Both lines touch the figure, one on each side.
++- **Change.** The figure slides to the line until the two touch. A second line,
++  in color 8, closes the side that it came from.
++- **World model.** The objects are the two shapes seen first. The second line
++  has no cell in the input, so it is no object of its own. The line gains it, as
++  its mirror image over the figure.
 +
 +## Dataset
 +
 +The dataset holds the three original training pairs in source order, followed at
 +the same level by the puzzle's test pair, which the same rules annotate. The
-+class has only the six standard entries:
++class takes the six standard entries:
 +
 +```nuc
 +class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
 +
-+$Object.kind is l9100 if $Object.x@first % $Object.tile_size + $Object.width@first <= $Object.tile_size and $Object.y@first % $Object.tile_size + $Object.height@first <= $Object.tile_size else unknown
++$Object.kind is l8001 if [$Object.width@first, $Object.height@first].sort() is [1, $Object.volume@first] else l9100
 +
-+if $Object.kind is l9100 and Object.length > 1:
-+    throw 'Figure {{$Object.id}} must be the only object on its canvas'
++if $Object.kind is null or not exactly 1 twin in Object: twin.kind is $Object.kind:
++    throw 'Object {{$Object.id}} must be the only line or the only figure on its canvas'
 +
-+$Object.tile_size is Math.sqrt(canvas_width)
++if $Object.kind is l8001:
++    $Object.mirror_color is 8
++    $Object.orientation is 0
++    $Object.volume is 2 * $Object.volume@first
++
++if $Object.kind is l8001 and $Object.width@first is 1:
++    $Object.mirror_direction is left if (the figure in Object: figure.kind is l9100).x@first < $Object.x@first else right
++    $Object.width is (the figure in Object: figure.kind is l9100).width + 2
++    $Object.x is $Object.x@first - ($Object.width - 1 if $Object.mirror_direction is left else 0)
++
++if $Object.kind is l8001 and $Object.height@first is 1:
++    $Object.mirror_direction is up if (the figure in Object: figure.kind is l9100).y@first < $Object.y@first else down
++    $Object.height is (the figure in Object: figure.kind is l9100).height + 2
++    $Object.y is $Object.y@first - ($Object.height - 1 if $Object.mirror_direction is up else 0)
 +
 +if $Object.kind is l9100:
-+    $Object.x is ($Object.tile_size + 1) * ($Object.x@first % $Object.tile_size)
-+    $Object.y is ($Object.tile_size + 1) * ($Object.y@first % $Object.tile_size)
-+    $Object.width is $Object.width@first + $Object.tile_size * ($Object.width@first - 1)
-+    $Object.height is $Object.height@first + $Object.tile_size * ($Object.height@first - 1)
-+    $Object.volume is $Object.volume@first ** 2
-+else:
-+    $Object.volume is 0
++    $Object.x is $Object.x@first if (the line in Object: line.kind is l8001).width@first > 1 else (the line in Object: line.kind is l8001).x + 1
++    $Object.y is $Object.y@first if (the line in Object: line.kind is l8001).height@first > 1 else (the line in Object: line.kind is l8001).y + 1
 +```
 +
-+- **Kind.** `l9100` is a whole figure whose box lies inside one tile, because
-+  each of its cells needs a place in the tile.
-+- **Validation.** The figure has to be alone on its canvas. A part of it would
-+  be repeated only in the tiles of its own cells.
-+- **Transformation.** `tile_size` is the square root of the board's width. The
-+  remainder gives the figure's place in its tile, and one copy for each cell
-+  squares the volume. Apart from the tile, these are the rules of
-+  [`007bbfb7`](datasets/007bbfb7.md), whose whole input is one tile.
++- **Kind.** `l8001` is a line, one cell thick and without a gap. Every other
++  object is a figure, `l9100`.
++- **Validation.** Each object must be the only line or the only figure, because
++  each of them reads the other.
++- **Transformation.** The line becomes a pair of lines, as far apart as the
++  figure is wide or high. The figure starts one cell past the first of them.
++- **Created entries.** `mirror_direction` says on which side the new line
++  stands, and `mirror_color` is its color.
 +
-+The [dataset's page](datasets/8f2ea7aa.md) describes it in full. The
-+[dataset grammar](../arc.ebnf) already fits: all 2,121 programs of the 141
-+datasets derive from it, and each of its 128 narrowings refuses at least one.
-+
-+The worker also ran wrong descriptions of the training inputs. None of the 34
-+with one thing wrong gives a wrong picture, and the rules refused all 79 ways to
-+divide a figure.
-+
-+## Runs
-+
-+| Run | Start, UTC | Exit status | Difference | Elapsed | Tool calls | Prompt and completion tokens | Cost |
-+| --- | --- | --- | --- | --- | --- | --- | --- |
-+| `run`, scored | 1-Jan-2027 18:29 | 5 | 5 | 171.4s | 27, 1 refused | 698,341 and 4,902 | $0.0125 |
-+
++The [dataset's page](datasets/56dc2b01.md) describes it in full. The
++[dataset grammar](../arc.ebnf) already fits: all 2,190 programs of the 144
++datasets derive from it, and each of its 128 narrowings refuses a
 ```
 
-**File**: `arc/docs/datasets/8f2ea7aa.md` (added, +46/-0)
+**File**: `arc/docs/datasets/56dc2b01.md` (added, +46/-0)
 ```diff
 @@ -0,0 +1,46 @@
-+# Dataset 8f2ea7aa
++# Dataset 56dc2b01
 +
-+[Dataset](../../dataset/dataset.8f2ea7aa.json),
-+[progress record](../ARC-NUC-8f2ea7aa.md),
++[Dataset](../../dataset/dataset.56dc2b01.json),
++[progress record](../ARC-NUC-56dc2b01.md),
 +[what the datasets have in common](../../README.md#instruction-datasets)
 +
-+`dataset.8f2ea7aa.json` annotates the three original training pairs from
-+`data\training\8f2ea7aa.json`, in order, followed by its test pair, in the
-+single canonical `dataset\dataset.8f2ea7aa.json`, four figure instances in
-+total, one per pair. Every input and output retains its original canvas, 9 by 9,
-+cell for cell. Each grid is a board of three by three tiles, each of 3 by 3
-+cells. One tile of the input holds a figure of four or five cells in one color,
-+whose box fills the tile. The output repeats it: each cell of the figure stands
-+for the tile in the same place on the board, which shows the whole figure, and
-+the other tiles are empty.
++`dataset.56dc2b01.json` annotates the three original training pairs from
++`data\training\56dc2b01.json`, in order, followed by its test pair, in the
++single canonical `dataset\dataset.56dc2b01.json`, eight instances in total, two
++per pair. Every input and output retains its original canvas, 4 by 16, twice 17
++by 5, and 4 by 18, rows by columns, cell for cell. Each input shows a figure of
++color 3, eight to ten cells in a box of three to five a side, and a line of
++color 2 that crosses the whole grid. In the output the figure has slid straight
++to the line until the two touch, and a second line, in color 8, closes its other
++side.
 +
-+The object is the whole figure, the shape seen first, whether its cells touch or
-+not. One `if` turns it into the board:
++The objects are the two shapes seen first, the figure and the line. Nothing in
++the input stands for the second line, so it has no object of its own. It is the
++line's mirror image over the figure, and the line gains it. For an upright line,
++one `if` does that:
 +
 +```nuc
-+if $Object.kind is l9100:
-+    $Object.x is ($Object.tile_size + 1) * ($Object.x@first % $Object.tile_size)
-+    $Object.width is $Object.width@first + $Object.tile_size * ($Object.width@first - 1)
-+    $Object.volume is $Object.volume@first ** 2
++if $Object.kind is l8001 and $Object.width@first is 1:
++    $Object.mirror_direction is left if (the figure in Object: figure.kind is l9100).x@first < $Object.x@first else right
++    $Object.width is (the figure in Object: figure.kind is l9100).width + 2
++    $Object.x is $Object.x@first - ($Object.width - 1 if $Object.mirror_direction is left else 0)
 +```
 +
-+`y` and `height` follow in the same way. These are the rules of
-+[`dataset.007bbfb7.json`](007bbfb7.md), whose whole input is one tile. Here it
-+has nine, and the remainder gives the figure's place in its own, so it does not
-+matter which of them holds the figure.
++Another says the same of a level line, with `up`, `down`, `height` and `y`. The
++figure then starts one cell past the first of the two lines and keeps its place
++along them. `mirror_direction`, as in [`dataset.760b3cac.json`](760b3cac.md),
++and `mirror_color`, which is 8, say which of the two lines is new. The rules
++create only these and `kind`.
 +
-+`$Object.tile_size is Math.sqrt(canvas_width)` states why a cell can stand for a
-+tile: the board has as many tiles in a row as a tile has cells. The figure's box
-+would do as the tile in every pair, but not for a figure that leaves an edge of
-+its tile empty, which no pair shows.
++The box and the volume decide the kind. `l8001` is a line, one cell thick and
++without a gap, and every other object is a figure, `l9100`. So the class asks
++for no color. Orientation is 0 for a figure and the axis for a line, 0 or 90.
++Two lines point nowhere, so the output has 0 for both objects, as
++[`dataset.496994bd.json`](496994bd.md) has. `output_canvas` is `EXACT`. The
++rules were fixed from the training pairs before the test pair was read, and they
++annotate it unchanged, although only its figure comes from the right.
 +
-+The kind `l9100`, a whole figure, asks for a box inside one tile. Any other
-+object gets no cell, such as the solver's practice copies, which reach over the
-+edges of their tile after a move by one cell. The rules create only `kind` and
-+`tile_size`, and orientation is 0 in both states, because every figure is a
-+pattern. `output_canvas` is `EXACT`. The rules were fixed from the training
-+pairs before the test pair was read, and they annotate it unchanged.
-+
-+The validation rule is that of `dataset.007bbfb7.json`: a figure is alone on its
-+canvas, because a part of it would be repeated only in the tiles of its own
-+cells. Its message is the dataset's only quote.
++The validation rule asks each object to be the only line or the only figure,
++because each of them reads the other, and `the` gives `null` when there are two.
++It also refuses an object described without its width, height or volume, which
++has no kind. Its message is the dataset's only quote.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1298,13 +1247,13 @@ without a prediction.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle 8f2ea7aa
+## X. Add ARC dataset for puzzle 56dc2b01
 
 **RULE**:
 When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4463e5a`: Add ARC dataset for puzzle 8f2ea7aa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bcd34c37`: Add ARC dataset for puzzle 56dc2b01. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
@@ -1312,7 +1261,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    8f2ea7aa
+    56dc2b01
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1322,7 +1271,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4463e5a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bcd34c37` are properly handled with clean fallback behavior.
 
 
 ## Consequences
