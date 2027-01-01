@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T12:23:54.525Z",
-  "total_cycles_completed": 21899,
-  "total_learnings_persisted": 21899,
-  "total_rules_promoted": 18346,
+  "last_updated": "2027-01-01T12:57:28.362Z",
+  "total_cycles_completed": 21902,
+  "total_learnings_persisted": 21902,
+  "total_rules_promoted": 18348,
   "history": [
-    {
-      "timestamp": "2026-12-31T18:12:45.034Z",
-      "repository": "juicedata/juicefs",
-      "learningId": "learn-github-juicedata-juicefs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T18:25:18.418Z",
-      "repository": "sensenova/SenseNova-Loop-9B",
-      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T18:25:35.035Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T18:25:36.405Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1382,27 @@
       "repository": "RightNowAI/duplex-v0",
       "learningId": "learn-huggingface-rightnowai-duplex-v0",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T12:57:14.578Z",
+      "repository": "Ashmotv/H3-Style-Transfer-LoRA",
+      "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T12:57:15.463Z",
+      "repository": "lapce/lapce",
+      "learningId": "learn-github-lapce-lapce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T12:57:28.362Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

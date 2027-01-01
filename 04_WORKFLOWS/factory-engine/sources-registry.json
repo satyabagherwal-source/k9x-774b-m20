@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T12:24:05.874Z",
-    "lastVerified": "2027-01-01T12:24:05.874Z",
+    "lastChecked": "2027-01-01T12:57:32.337Z",
+    "lastVerified": "2027-01-01T12:57:32.337Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T11:23:11.503Z",
+    "lastChecked": "2027-01-01T12:57:24.923Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T11:23:11.503Z"
+    "lastVerified": "2027-01-01T12:57:24.923Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -359,14 +359,14 @@
     "officialUrl": "https://github.com/lapce/lapce",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T12:38:35.952Z",
-    "lastVerified": "2026-12-30T12:38:35.952Z",
+    "lastChecked": "2027-01-01T12:57:13.193Z",
+    "lastVerified": "2027-01-01T12:57:13.193Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lapce-lapce",
-    "contentHash": "6024ab68b28e40b40f59af91a553b7b167774b5389e8c7af0a8b77748429c45a",
+    "contentHash": "bb3810d7856f67dca0b07dc92bafda9418549c96bff7cb18c86fd3b8106212c1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -446,14 +446,14 @@
     "officialUrl": "https://github.com/milvus-io/milvus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T01:19:34.891Z",
-    "lastVerified": "2026-12-31T01:19:34.891Z",
+    "lastChecked": "2027-01-01T12:57:26.473Z",
+    "lastVerified": "2027-01-01T12:57:26.473Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "1636b4983c1e56462b4e4ab81e74bebdf546f6ccba94f03a521db12bcd3a9c7a",
+    "contentHash": "8118e5e2d2e29844a82ed70c6ec5c964d4be50b390cac16b604f97f58c67c10e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -937,8 +937,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T03:38:48.014Z",
-    "lastVerified": "2027-01-01T03:38:48.014Z",
+    "lastChecked": "2027-01-01T12:57:19.899Z",
+    "lastVerified": "2027-01-01T12:57:19.899Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -3810,9 +3810,9 @@
   "liftbridge-io-liftbridge": {
     "name": "liftbridge",
     "officialUrl": "https://github.com/liftbridge-io/liftbridge",
-    "lastChecked": "2026-12-31T04:44:18.587Z",
+    "lastChecked": "2027-01-01T12:57:17.601Z",
     "revisionIdentifier": "f11b4395",
-    "lastVerified": "2026-12-31T04:44:18.587Z"
+    "lastVerified": "2027-01-01T12:57:17.601Z"
   },
   "llphant-llphant": {
     "name": "LLPhant/LLPhant",
@@ -9458,9 +9458,9 @@
   "vanniktech-gradle-maven-publish-plugin": {
     "name": "gradle-maven-publish-plugin",
     "officialUrl": "https://github.com/vanniktech/gradle-maven-publish-plugin",
-    "lastChecked": "2026-12-28T11:13:07.438Z",
+    "lastChecked": "2027-01-01T12:57:15.280Z",
     "revisionIdentifier": "e942de48",
-    "lastVerified": "2026-12-28T11:13:07.438Z"
+    "lastVerified": "2027-01-01T12:57:15.280Z"
   },
   "seo-skills-seo-audit-skill": {
     "name": "seo-audit-skill",
@@ -16031,6 +16031,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-rightnowai-duplex-v0",
     "contentHash": "25a2cb5afaf5779526ed4e1de5ac2fddfb5b6ad9279ce7ba92646e3e99bd3595",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ashmotv-h3-style-transfer-lora": {
+    "name": "Ashmotv/H3-Style-Transfer-LoRA",
+    "officialUrl": "https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T12:57:12.450Z",
+    "lastVerified": "2027-01-01T12:57:12.450Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
+    "contentHash": "9569cf54daeee0a550fb7622753d0ef8d15d4acbeaa2841bf20f49d915f66f47",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

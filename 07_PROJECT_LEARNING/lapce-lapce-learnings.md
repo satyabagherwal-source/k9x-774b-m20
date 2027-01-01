@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source**: github ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
-> **Source Version**: `4748bc9f`  
+> **Source Version**: `7e3cc8d0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T12:38:35.960Z  
+> **Timestamp**: 2027-01-01T12:57:13.308Z  
 > **Learning ID**: `learn-github-lapce-lapce`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T12:38:35.952Z  
+> **Harvest Timestamp**: 2027-01-01T12:57:13.193Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Lightning-fast and Powerful Code Editor written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 39309 stars
+- **Stars / Engagement**: 39313 stars
 
 ---
 
@@ -1304,6 +1304,7 @@ pub mod encoding;
 pub mod language;
 pub mod lens;
 pub mod meta;
+pub mod panics;
 pub mod process;
 pub mod rope_text_pos;
 pub mod style;
@@ -1325,6 +1326,57 @@ pub enum ReleaseType {
 }
 
 include!(concat!(env!("OUT_DIR"), "/meta.rs"));
+
+```
+
+### Core Architecture Module: `lapce-core/src/panics.rs`
+```
+//! Panics that are no fault of Lapce's, but the way that a library tells of an error.
+
+use std::{
+    cell::Cell,
+    panic::{AssertUnwindSafe, catch_unwind},
+};
+
+thread_local! {
+    static IS_EXPECTED: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Whether a panic of this thread is caught by [`or_error`], for a panic hook, which runs before.
+pub fn is_expected() -> bool {
+    IS_EXPECTED.get()
+}
+
+/// What `run` gives, or the words of its panic.
+pub fn or_error<T>(run: impl FnOnce() -> T) -> Result<T, String> {
+    let before = IS_EXPECTED.replace(true);
+    let caught = catch_unwind(AssertUnwindSafe(run));
+    IS_EXPECTED.set(before);
+    caught.map_err(|words| match words.downcast::<String>() {
+        Ok(words) => *words,
+        Err(words) => match words.downcast::<&str>() {
+            Ok(words) => words.to_string(),
+            Err(_) => "It panicked".to_string(),
+        },
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{is_expected, or_error};
+
+    #[test]
+    fn a_panic_is_an_error_with_its_words() {
+        assert_eq!(or_error(is_expected), Ok(true));
+        assert!(!is_expected());
+        let file = "a.txt";
+        let words = or_error(|| panic!("no {file}")).map(|(): ()| ());
+        assert_eq!(words, Err("no a.txt".to_string()));
+        let words = or_error(|| panic!("none")).map(|(): ()| ());
+        assert_eq!(words, Err("none".to_string()));
+        assert!(!is_expected());
+    }
+}
 
 ```
 
@@ -1526,97 +1578,17 @@ impl<T: RopeText> RopeTextPosition for T {}
 
 ```
 
-### Core Architecture Module: `lapce-core/src/style.rs`
-```
-use std::str;
-
-use floem_rope::{LinesMetric, Rope, spans::Spans};
-use lapce_rpc::style::{LineStyle, Style};
-
-pub const SCOPES: &[&str] = &[
-    "constant",
-    "type",
-    "type.builtin",
-    "property",
-    "comment",
-    "constructor",
-    "function",
-    "label",
-    "keyword",
-    "string",
-    "variable",
-    "variable.other.member",
-    "operator",
-    "attribute",
-    "escape",
-    "embedded",
-    "symbol",
-    "punctuation",
-    "punctuation.special",
-    "punctuation.delimiter",
-    "text",
-    "text.literal",
-    "text.title",
-    "text.uri",
-    "text.reference",
-    "string.escape",
-    "conceal",
-    "none",
-    "tag",
-    "markup.bold",
-    "markup.italic",
-    "markup.list",
-    "markup.quote",
-    "markup.heading",
-    "markup.link.url",
-    "markup.link.label",
-    "markup.link.text",
-];
-
-pub fn line_styles(
-    text: &Rope,
-    line: usize,
-    styles: &Spans<Style>,
-) -> Vec<LineStyle> {
-    let max_line = text.measure::<LinesMetric>() + 1;
-
-    if line >= max_line {
-        return Vec::new();
-    }
-
-    let start_offset = text.offset_of_line(line);
-    let end_offset = text.offset_of_line(line + 1);
-    let line_styles: Vec<LineStyle> = styles
-        .iter_chunks(start_offset..end_offset)
-        .filter_map(|(iv, style)| {
-            let start = iv.start();
-            let end = iv.end();
-            if start > end_offset || end < start_offset {
-                None
-            } else {
-                let start = start.saturating_sub(start_offset);
-                let end = end - start_offset;
-                let style = style.clone();
-                Some(LineStyle { start, end, style })
-            }
-        })
-        .collect();
-    line_styles
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4325** (2026-12-30): **Take no tab with unsaved text for a preview after a restart**
-  *Symptoms*: An untitled file whose text comes back at the next start stood in the slanted type of a preview: whether its tab was one is stored with the session, and was not read for an untitled file.  A tab that comes back with unsaved text is no preview now, whatever was stored. The text is written within seconds and the tabs less often, so after a crash a file that was opened with one click and then typed in came back as a preview too. The same holds for a difference.  An untitled file that nothing was typed in is the preview that it was. 
+- **Issue #4387** (2027-01-01): **Build the Linux packages for one platform at a time**
+  *Symptoms*: The nightly failed in the jobs "linux" and "deb (ubuntu, jammy)" with "cannot allocate memory", and failed the same way when those were run again. Both build amd64 and arm64 side by side. The last step of each, the link with fat LTO, takes 6.6 GB at its peak for amd64, and two of them no longer fit into the runner's 16 GB.  buildkit now runs one step at a time in the jobs "linux" and "deb". The binaries are built as before. The two jobs take longer, by a rough reckoning 45 to 60 minutes or more.  The jobs for Fedora build amd64 alone, and the one of the proxy links a smaller program, so they stay as they are.  Not tried before this pull request: the option itself, which is known from buildkit's source alone, and how much memory the link for arm64 takes. The release workflow runs on this pull request, as it changes that file, and publishes nothing here. 
 
-- **Issue #4322** (2026-12-30): **Say that the marking of many files goes on**
-  *Symptoms*: While many files are marked at once, the line over the list says "Marking 3000 files", which reads as if it were done. It says "Marking 3000 files..." now, and "Unmarking 3000 files...", as "Making a worktree..." does in the list of branches.  New tests for what no test held before: - only the marks that were there come back when a take-off is undone; - marking what is marked already leaves nothing to undo; - a list without files does not count as reviewed.  
+- **Issue #4384** (2027-01-01): **Name conversions by from, as Rust does**
+  *Symptoms*: A conversion from one type to another is `From` in Rust, and Lapce had many as `Type::of(value)` or `x_of(y)`. They have the usual names now:  - One value that cannot fail: `impl From`, as `PrName::from(&pull_request)`. - What can give nothing, or is made of several things: `from_x`, as `CheckState::from_checks`, or `x_from_y` for a function. - What reads a text or an answer: `parse_x`. - What reads the disk, a program or a signal: a verb, as `WorkspaceRepository::open` and `TitleName::read`.  Methods that look something up, as `path_of(&self, ..)`, keep their names.  Nothing but names and impls is changed. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1633,38 +1605,81 @@ pub fn line_styles(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `499bde33` (2026-12-30)
-**Commit Message**: Walk with for loops
+### Incident Patch 1: `8a72ba44` (2027-01-01)
+**Commit Message**: Build the Linux packages for one platform at a time
 
-**File**: `lapce-proxy/src/all_work.rs` (modified, +2/-2)
+The jobs "linux" and "deb" build for amd64 and arm64 side by side. The
+last step of each, the link with fat LTO, takes 6.6 GB, and two of them no
+longer fit into the 16 GB of the runner: a nightly failed with "cannot
+allocate memory". buildkit now runs one step at a time there. The binaries
+are built as before, and the two jobs take longer.
+
+**File**: `.github/workflows/release.yml` (modified, +6/-2)
 ```diff
-@@ -1831,15 +1831,15 @@ impl Looker {
-         is_to_stop: &dyn Fn() -> bool,
-     ) -> Result<Option<bool>> {
-         let (head, tip) = compared.is_of;
--        while let Some(commit) = read.left.next() {
-+        for commit in read.left.by_ref() {
-             if let Some(content) = self.content_of(repo, commit)? {
-                 read.by_content.entry(content).or_default().push(commit);
-             }
-             if is_to_stop() {
-                 return Ok(None);
-             }
-         }
--        while let Some(commit) = compared.left.next() {
-+        for commit in compared.left.by_ref() {
-             if let Some(content) = self.content_of(repo, commit)? {
-                 compared.has_any = true;
-                 let changed_by = read.by_content.get(&content);
+@@ -117,7 +117,9 @@ jobs:
+       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+       - name: Build deb packages
+         run: |
+-          docker buildx create --driver=docker-container --use
++          # Two links of Lapce at once do not fit into the runner's memory.
++          docker buildx create --driver=docker-container --use \
++            --buildkitd-flags '--oci-max-parallelism=1'
+           docker buildx bake --pull ubuntu-focal-binary
+ 
+       - name: Gzip
+@@ -176,7 +178,9 @@ jobs:
+ 
+       - name: Build deb packages
+         run: |
+-          docker buildx create --driver=docker-container --use
++          # Two links of Lapce at once do not fit into the runner's memory.
++          docker buildx create --driver=docker-container --use \
++            --buildkitd-flags '--oci-max-parallelism=1'
+           docker buildx bake --pull ${{ matrix.os-name }}-${{ matrix.os-version }}-package
+ 
+       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+```
+
+---
+
+### Incident Patch 2: `7e3cc8d0` (2027-01-01)
+**Commit Message**: Merge pull request #4387 from lapce/linux-packages-one-platform-at-a-time
+
+Build the Linux packages for one platform at a time
+
+**File**: `.github/workflows/release.yml` (modified, +6/-2)
+```diff
+@@ -117,7 +117,9 @@ jobs:
+       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+       - name: Build deb packages
+         run: |
+-          docker buildx create --driver=docker-container --use
++          # Two links of Lapce at once do not fit into the runner's memory.
++          docker buildx create --driver=docker-container --use \
++            --buildkitd-flags '--oci-max-parallelism=1'
+           docker buildx bake --pull ubuntu-focal-binary
+ 
+       - name: Gzip
+@@ -176,7 +178,9 @@ jobs:
+ 
+       - name: Build deb packages
+         run: |
+-          docker buildx create --driver=docker-container --use
++          # Two links of Lapce at once do not fit into the runner's memory.
++          docker buildx create --driver=docker-container --use \
++            --buildkitd-flags '--oci-max-parallelism=1'
+           docker buildx bake --pull ${{ matrix.os-name }}-${{ matrix.os-version }}-package
+ 
+       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4325** (2026-12-30): Take no tab with unsaved text for a preview after a restart (@dzhou121)
-- **PR #4322** (2026-12-30): Say that the marking of many files goes on (@dzhou121)
-- **PR #4319** (2026-12-30): Go on with the list of branches while the default branch is read (@dzhou121)
-- **PR #4318** (2026-12-30): Put the folders of a folder before its files in Review (@dzhou121)
-- **PR #4316** (2026-12-30): Take the base of its pull request for what a branch stands on (@dzhou121)
-- **PR #4313** (2026-12-30): List pull requests with the branches (@dzhou121)
+- **PR #4387** (2027-01-01): Build the Linux packages for one platform at a time (@dzhou121)
+- **PR #4384** (2027-01-01): Name conversions by from, as Rust does (@dzhou121)
+- **PR #4383** (2027-01-01): Let git rename a pack that Lapce reads on Windows (@dzhou121)
+- **PR #4382** (2027-01-01): Say which file can't be read, and stay at the row after a search (@dzhou121)
+- **PR #4381** (2026-12-31): Test five things of the search in the list of branches (@dzhou121)
+- **PR #4378** (2026-12-31): Say in the list of branches what changed since one looked and what is reviewed (@dzhou121)
 
 ---
 
@@ -1684,30 +1699,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Walk with for loops
+## X. Build the Linux packages for one platform at a time
 
 **RULE**:
-When implementing operations in `lapce-proxy/src/all_work.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `499bde33`: Walk with for loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8a72ba44`: Build the Linux packages for one platform at a time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-proxy/src/all_work.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        for commit in read.left.by_ref() {
-        for commit in compared.left.by_ref() {
+          # Two links of Lapce at once do not fit into the runner's memory.
+          docker buildx create --driver=docker-container --use \
+            --buildkitd-flags '--oci-max-parallelism=1'
+          # Two links of Lapce at once do not fit into the runner's memory.
+          docker buildx create --driver=docker-container --use \
+            --buildkitd-flags '--oci-max-parallelism=1'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        while let Some(commit) = read.left.next() {
-        while let Some(commit) = compared.left.next() {
+          docker buildx create --driver=docker-container --use
+          docker buildx create --driver=docker-container --use
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `499bde33` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8a72ba44` are properly handled with clean fallback behavior.

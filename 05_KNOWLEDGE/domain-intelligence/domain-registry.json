@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T12:24:10.929Z",
+  "last_updated": "2027-01-01T12:57:36.316Z",
   "total_records": 5174,
   "domains": {
     "A": {
@@ -12201,8 +12201,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "94daee7c53d6e22d0d31ab8394d2ae129ea45d6b328c7aff6862401eb9762cf5",
-      "created_at": "2026-12-31T01:19:38.477Z"
+      "content_hash": "7fd3f4a19dc299cf42267ae740596d9ee4a74bd75fe57569dbeec30eaafe564d",
+      "created_at": "2027-01-01T12:57:29.134Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -12261,8 +12261,8 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-learnings-technical-construction-intelligence-milvus-io-milvus-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "bd669c3bbfbfb3312b0c409994e46a26d5ac071e1bdda5849810be30437c0fa9",
-      "created_at": "2026-12-31T01:19:45.502Z"
+      "content_hash": "36cdc6a0e77c4aed3f689020bf9627f66f253f4eddeddba80e73b6dcf6534d5a",
+      "created_at": "2027-01-01T12:57:36.316Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -55162,8 +55162,8 @@
       "title": "Research & Knowledge Intelligence: Ashmotv/H3-Style-Transfer-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ashmotv-h3-style-transfer-lora-research-knowledge-intelligence-ashmotv-h3-sty.md",
       "repository": "Ashmotv/H3-Style-Transfer-LoRA",
-      "content_hash": "c711df03790e1d92b6939be41acb56b76efc0d102687b5bf77794b86d8b464ea",
-      "created_at": "2026-12-18T04:42:28.142Z"
+      "content_hash": "6c25bd9a7267410f16748078a6adf73e3130833a02b2dcb26a681e856f32469a",
+      "created_at": "2027-01-01T12:57:15.032Z"
     },
     "DOM-D-7CBB73C6": {
       "record_id": "DOM-D-7CBB73C6",
@@ -55213,8 +55213,8 @@
       "title": "Research & Knowledge Intelligence: hf-ashmotv-h3-style-transfer-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ashmotv-h3-style-transfer-lora-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-ashmotv-h3-style-transfer-lora-learnings",
-      "content_hash": "96c25ec2601de31bed614cbce1ae34ed9c82f3d90fc7560cdcb1593cbffb7b30",
-      "created_at": "2026-12-18T04:42:50.087Z"
+      "content_hash": "2b2a8483d83eebcddc189ec5075a97fa8ac1e35e78d75ea08422e36b19f9e701",
+      "created_at": "2027-01-01T12:57:34.695Z"
     },
     "domain_intelligence-content-information-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crate-crate-core-invariants",
@@ -92225,8 +92225,8 @@
       "title": "Architecture Intelligence: lapce/lapce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lapce-lapce-architecture-intelligence-lapce-lapce-core-invariants.md",
       "repository": "lapce/lapce",
-      "content_hash": "e6d1837b030a91c058157a4a032c8f364fba1dcc2ade6c2ebd52e85775a9612f",
-      "created_at": "2026-12-30T12:38:39.187Z"
+      "content_hash": "742920333161e6bcf79fdeb945a8857773dd1bba78df1ca47e25d1ec5bda4d03",
+      "created_at": "2027-01-01T12:57:16.238Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-learnings-core-invariants",
@@ -92234,8 +92234,8 @@
       "title": "Architecture Intelligence: lapce-lapce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lapce-lapce-learnings-architecture-intelligence-lapce-lapce-learnings-core-invar.md",
       "repository": "lapce-lapce-learnings",
-      "content_hash": "7f1791c68a9a34393e16a56fca530036307ff356531e1804435a3ac4143e7f93",
-      "created_at": "2026-12-30T12:38:56.908Z"
+      "content_hash": "31f7c011fa943b36aad5a8df71cbb4fae78b5289e2a211e5e7029f3df0d516f9",
+      "created_at": "2027-01-01T12:57:33.583Z"
     },
     "DOM-H-3F98EEF4": {
       "record_id": "DOM-H-3F98EEF4",

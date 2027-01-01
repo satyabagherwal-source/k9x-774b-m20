@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "2e1c7b7b",
+    "sourceVersion": "2136ce91",
     "license": "Apache-2.0",
-    "contentHash": "1636b4983c1e56462b4e4ab81e74bebdf546f6ccba94f03a521db12bcd3a9c7a",
-    "lastHarvestedAt": "2026-12-31T01:19:37.379Z",
+    "contentHash": "8118e5e2d2e29844a82ed70c6ec5c964d4be50b390cac16b604f97f58c67c10e",
+    "lastHarvestedAt": "2027-01-01T12:57:28.355Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -7913,10 +7913,10 @@
     "repository": "lapce/lapce",
     "platform": "github",
     "sourceUrl": "https://github.com/lapce/lapce",
-    "sourceVersion": "4748bc9f",
+    "sourceVersion": "7e3cc8d0",
     "license": "Apache-2.0",
-    "contentHash": "6024ab68b28e40b40f59af91a553b7b167774b5389e8c7af0a8b77748429c45a",
-    "lastHarvestedAt": "2026-12-30T12:38:38.264Z",
+    "contentHash": "bb3810d7856f67dca0b07dc92bafda9418549c96bff7cb18c86fd3b8106212c1",
+    "lastHarvestedAt": "2027-01-01T12:57:15.456Z",
     "learningId": "learn-github-lapce-lapce"
   },
   "sindresorhus-gifski": {
@@ -13835,8 +13835,8 @@
     "sourceUrl": "https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA",
     "sourceVersion": "hf-ashmotv-h3-style-transfer-lora",
     "license": "Open-Source",
-    "contentHash": "61b55a0c8ecac73a5c50750160cc8d9a45de0e17301c893017dfdc1b08614d0e",
-    "lastHarvestedAt": "2026-12-18T04:42:27.611Z",
+    "contentHash": "9569cf54daeee0a550fb7622753d0ef8d15d4acbeaa2841bf20f49d915f66f47",
+    "lastHarvestedAt": "2027-01-01T12:57:14.570Z",
     "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora"
   },
   "hf-ibm-granite-granite-docling-v2-500m": {

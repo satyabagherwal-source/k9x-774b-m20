@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T12:23:54.529Z",
+  "last_updated": "2027-01-01T12:57:28.365Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10072,14 +10072,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "1636b4983c1e56462b4e4ab81e74bebdf546f6ccba94f03a521db12bcd3a9c7a",
-      "verified_at": "2026-12-31T01:19:37.393Z",
+      "content_hash": "8118e5e2d2e29844a82ed70c6ec5c964d4be50b390cac16b604f97f58c67c10e",
+      "verified_at": "2027-01-01T12:57:28.364Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T01:19:37.393Z"
+      "last_updated": "2027-01-01T12:57:28.364Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -11902,14 +11902,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "6024ab68b28e40b40f59af91a553b7b167774b5389e8c7af0a8b77748429c45a",
-      "verified_at": "2026-12-30T12:38:38.274Z",
+      "content_hash": "bb3810d7856f67dca0b07dc92bafda9418549c96bff7cb18c86fd3b8106212c1",
+      "verified_at": "2027-01-01T12:57:15.466Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T12:38:38.274Z"
+      "last_updated": "2027-01-01T12:57:15.466Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",
@@ -20917,14 +20917,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-      "content_hash": "61b55a0c8ecac73a5c50750160cc8d9a45de0e17301c893017dfdc1b08614d0e",
-      "verified_at": "2026-12-18T04:42:27.633Z",
+      "content_hash": "9569cf54daeee0a550fb7622753d0ef8d15d4acbeaa2841bf20f49d915f66f47",
+      "verified_at": "2027-01-01T12:57:14.581Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:42:27.633Z"
+      "last_updated": "2027-01-01T12:57:14.581Z"
     },
     "ibm-granite/granite-docling-v2-500m": {
       "repository": "ibm-granite/granite-docling-v2-500m",

@@ -23370,3 +23370,6 @@
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T11:56:35.512Z` | `lottie-react-native-lottie-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8F14326C` [Domain H] | Yes (`4ac11ec9...`) |
 | `CYCLE-20270101-SAVS` | `2027-01-01T12:23:51.064Z` | `hindsightai/flywheel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16970` | Yes (`514ecb86...`) |
 | `CYCLE-20270101-SDJI` | `2027-01-01T12:23:54.510Z` | `RightNowAI/duplex-v0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md` | Yes (`25a2cb5a...`) |
+| `CYCLE-20270101-Z8SJ` | `2027-01-01T12:57:14.563Z` | `Ashmotv/H3-Style-Transfer-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md` | Yes (`9569cf54...`) |
+| `CYCLE-20270101-Z9H5` | `2027-01-01T12:57:15.449Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16971` | Yes (`bb3810d7...`) |
+| `CYCLE-20270101-ZJFH` | `2027-01-01T12:57:28.349Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16972` | Yes (`8118e5e2...`) |
